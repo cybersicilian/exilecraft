@@ -100,7 +100,7 @@ public final class RaidManager {
         for (SettlementData.Town t : SettlementData.get(server).towns()) {
             ServerLevel level = level(server, t.dimension);
             if (level == null || !watched(level, t.center)) continue;
-            watched.add(threat(t));
+            watched.add(threat(level, t));
         }
         boolean busy = data.active != null || InvasionData.get(server).busy(); // never beside an invasion
         RaidDirector.choose(watched, data.lastRaid, day, busy, RNG)
@@ -117,9 +117,13 @@ public final class RaidManager {
         return false;
     }
 
-    private static ThreatPressure.TownThreat threat(SettlementData.Town t) {
+    /** Chunks around a town's centre whose air counts toward its raid pressure. */
+    private static final int AIR_RADIUS = 4;
+
+    private static ThreatPressure.TownThreat threat(ServerLevel level, SettlementData.Town t) {
         Settlement s = t.settlement;
-        return new ThreatPressure.TownThreat(s.id, s.name, s.tier.ordinal(), s.population(), s.safety);
+        double air = com.cybersicilian.exile_core.api.ExileServices.pollution().pressure(level, t.center, AIR_RADIUS);
+        return new ThreatPressure.TownThreat(s.id, s.name, s.tier.ordinal(), s.population(), s.safety, air);
     }
 
     /** Sends a band at a town now. Returns a line for the command, or empty on success. */
@@ -150,7 +154,7 @@ public final class RaidManager {
             returning = false;
             data.leaders.put(leader.id, leader);
         }
-        double pressure = RaidDirector.pressure(threat(town));
+        double pressure = RaidDirector.pressure(threat(level, town));
         List<RaidDirector.Role> roles = RaidDirector.band(RaidDirector.bandSize(pressure), leader.trick);
         RaidData.Active raid = new RaidData.Active(UUID.randomUUID(), leader.id, s.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ());

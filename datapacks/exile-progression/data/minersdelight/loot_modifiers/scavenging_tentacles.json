@@ -1,0 +1,12 @@
+{
+  "type": "minersdelight:modify_drops",
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "item": "minersdelight:tentacles",
+  "min": 1,
+  "max": 8
+}

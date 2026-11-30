@@ -3,7 +3,7 @@
 Ian, 2026-11-29: "Let's figure out more invasions / raid type events and flesh that out, as well as content that
 comes from it and the base defense system."
 
-This builds on [invasions-and-command.md](invasions-and-command.md) (the invasion framework, the Hollowed Muster and
+This builds on [warfare.md](warfare.md) (Superb Warfare's fortifications, traps, crewed guns and towers), [invasions-and-command.md](invasions-and-command.md) (the invasion framework, the Hollowed Muster and
 the Command Post) and [ammo-and-turrets.md](ammo-and-turrets.md) (ammo stores and the turret core). It answers the
 first two open calls on #423 (more invasions; who moves in after a victory) and gathers the per-rung events already
 sketched in [the Acts 5 onward mechanics](inspiration/2026-11-29-acts-5-onward-mechanics.md) (#533) into one roster.
@@ -114,8 +114,8 @@ Notes, one per row:
 6. **Storm Night.** Gale-riders (the Orrery's weather) dive at players in the open and above the treeline. Roofed
    walks, the storm lens and archers answer them.
 7. **The Hush.** Listeners go to the loudest block in town: a running Create machine, a bell, a fight. Dampers
-   quiet the machines, and a lure bell outside the walls, struck by wire, draws them into a killing ground. The town's
-   own alarm bell is a lure too, so ringing it calls them to it.
+   quiet the machines. To draw them into a killing ground, ring the alarm bell there or loose a Trapper's lure arrow
+   (one lure, no separate lure block: design call, 2026-11-29).
 8. **Smog Night.** Soot wraiths go for the worst polluter in the region. Scrubbers lower the line (canon), and
    turrets by the stacks hold them.
 9. **Starfall Muster.** Bombards set up out of turret range behind shields and shell the walls. The town sallies
@@ -144,10 +144,10 @@ bands from that force (below).
 | Hollowed Muster | Its mobs' drops (as now) | Nothing new: stone holds | **The Wallwright**, a captive freed from the muster's cage: sells portcullises and coping, and later each act's defence pieces |
 | Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip) | |
 | Undermining | Rumble sacs | The **listening drum**: placed under a wall, it marks digging within 24 blocks in the Command Post and rings the alarm | |
-| Gleaning | Stolen stacks; the elder's **gleaner's cowl** (a Rogue accessory: unseen while still in the dark) | The answer is the **strongbox** (steel), which thieves pass by | |
-| Cinder Host | Cinder pitch; the Wildfire's crown (as Friends&Foes ships it) | **Pitch arrows**: the arrow turret's fire round | |
-| Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first and arcs to one more | |
-| The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) and **lure bell** | |
+| Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox** (iron-banded), which thieves pass by | |
+| Cinder Host | Cinder pitch; the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | |
+| Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
+| The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
 | Smog Night | Soot (canon: carbon black for rubber and ink) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side |
 | Starfall Muster | Spotter's glass | Fitted to the Command Post: mark a spot and every fire control in range shells it | |
 | The Eclipse | Resonant motes (canon) | The war engines' summons | |
@@ -172,16 +172,16 @@ The defence system is this table: one answer per threat, each something built in
 
 | Threat | The answer | From |
 | --- | --- | --- |
-| Fighters | Walls, light, guards, turrets | Acts 0 to 1 |
-| Breachers | Stone walls; a **portcullis** for the gate | Act 1 |
+| Fighters | Walls, light, guards, turrets; barbed wire and claymores make the killing ground, mortars break waves outside | Acts 0 to 4 |
+| Breachers | Stone walls; Macaw's portcullis for the gate, wired to the alarm bell | Act 1 |
 | Climbers | A one-block lip; **barbed coping** | Act 2 |
 | Sappers | Three blocks of foundation, or water or lava under the wall; the **listening drum** warns | Act 3 |
 | Thieves | **Strongboxes**; guards posted at the stores; haulers bring back what thieves drop | Act 4 |
-| Arsonists | Stone and tile roofs, water, menders | Act 5 |
+| Arsonists | Stone and tile roofs, water, menders; from Act 7 the CIWS shoots their fire down (Superb Warfare) | Act 5 |
 | Fliers | Roofed walks; the **storm lens**; archers | Act 5 |
-| Listeners | **Dampers** on machines; a **lure bell** at a killing ground | Act 6 |
+| Listeners | **Dampers** on machines; the alarm bell or a lure arrow at a killing ground | Act 6 |
 | Polluter-hunters | Scrubbers; turrets at the stacks | Act 7 |
-| Bombards | A sortie from the Command Post; counter-fire with the **spotter's glass** | Act 8 |
+| Bombards | A sortie from the Command Post (Superb Warfare's vehicles, Act 9); counter-fire with the **spotter's glass** and mortars; the CIWS shoots shells down | Act 8 |
 
 ### The defence ladder, act by act
 
@@ -190,33 +190,33 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 | Act | Walls and gates | Turrets and sentries | People |
 | --- | --- | --- | --- |
 | 0 | Palisade, light | Arrow rack | |
-| 1 | Stone walls, **portcullis**, **alarm bell** | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
+| 1 | Stone walls, Macaw's portcullis, **alarm bell**, barbed wire | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
 | 2 | **Barbed coping** | | |
-| 3 | **Listening drum** | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
-| 4 | **Strongbox** | Frost spire | |
-| 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell | |
-| 6 | **Damper**, **lure bell** | Lure arrow (Trapper) | |
-| 7 | Scrubbers | Storm coil, wireless resupply | **The Hollowed defector** |
+| 3 | **Listening drum**, sandbags, dragon teeth, claymores, C4 | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
+| 4 | **Strongbox** | Frost spire, mortar, Type-63 rocket battery | |
+| 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell, TOW | |
+| 6 | **Damper** | Lure arrow (Trapper) | |
+| 7 | Scrubbers | Storm coil, wireless resupply, H/PJ-11 CIWS | **The Hollowed defector** |
 | 8 | | **Spotter's glass**, Perch crystal | |
 
 ### New pieces
 
-Ten, each small, each on something that exists:
+Eight, each small, each on something that exists (the content-rules pass of 2026-11-29 cut the Core portcullis,
+the lure bell and the gleaner's cowl; see `docs/progression/DESIGN-CALLS.md`, invasions):
 
 - **Alarm bell** (Act 1). The vanilla bell, inside a town. Ringing it, by hand, by a guard who sees an invader or by
   a wired switch, sends every role but the guards home, gathers the guards at the bell and alerts anyone in a
   Command Post. The herald rings it at dusk. (Bells call stars down in this world, and the Hush comes to them.)
-- **Portcullis** (Act 1, Core). A gate as hard as stone bricks. It opens by hand, by wire, or for a townsperson when
-  no hostile is within 16 blocks, and it drops shut when the alarm rings.
+- **The gate is Macaw's wooden portcullis** (Act 1, already gated, #570), not a new block. The alarm bell's wired
+  switch drops it shut; guards hold it, since breachers can break wood.
 - **Barbed coping** (Act 2). A wall-top block with a lip: climbers can't pass it, and one that touches it falls.
 - **Listening drum** (Act 3, from the Undermining's rumble sacs). Placed under a wall, it marks digging within 24 blocks in the post's view
   and rings the alarm.
-- **Strongbox** (Act 4, Core). One more storage box on `StorageBoxBlock`: steel-banded, opened only by players and
+- **Strongbox** (Act 4, Core). One more storage box on `StorageBoxBlock`: iron-banded (iron is the infrastructure metal), opened only by players and
   townsfolk, ignored by thieves. Nearby storage reads it like the rest.
 - **Pitch arrows** and the **storm lens** (Act 5). An arrow that sets targets alight, and a turret fitting that picks
   fliers first. Both go through the existing arrow launcher and `Turrets` rules.
-- **Damper** and **lure bell** (Act 6). The damper silences machines within 4 blocks to listeners. The lure bell,
-  struck by wire, is the loudest thing within 32 blocks for 30 seconds.
+- **Damper** (Act 6, from hush husks). Machines within 4 blocks are silent to listeners.
 - **Spotter's glass** (Act 8, Exile Command). Fitted to a post: right-click a spot in the view and every fire control
   in range shells it.
 
@@ -249,7 +249,7 @@ medic tends the hurt, and a lost invasion goes to relief, where friends who brin
 | Piece | Owner | Issue |
 | --- | --- | --- |
 | Shared `RaidRole` with a goal per role; `when`, `target`, standard-bearer, `sacked` into relief, world spacing; heralds name roles | Exile Legends | #555 |
-| Alarm bell, portcullis, barbed coping, strongbox, pitch arrows, storm lens, damper, lure bell, listening drum | Exile Core | #556 |
+| Alarm bell, barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
 | Spotter's glass and the weak points layer | Exile Command | #556 |
 | Rosters 2 to 13 as data, war banners, the Wallwright and the defector (Frontier `residents/`) | Legends, Frontier | #557 (each roster waits on its mobs) |
 | Ian's calls below | Ian | #554 |

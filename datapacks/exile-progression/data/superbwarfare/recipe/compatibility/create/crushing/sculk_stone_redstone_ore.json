@@ -1,0 +1,29 @@
+{
+  "ingredients": [
+    {
+      "item": "deeperdarker:sculk_stone_redstone_ore"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "create",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processingTime": 450,
+  "results": [
+    {
+      "count": 12,
+      "id": "minecraft:redstone"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:redstone"
+    },
+    {
+      "chance": 0.125,
+      "id": "deeperdarker:cobbled_sculk_stone"
+    }
+  ],
+  "type": "create:crushing"
+}

@@ -1,11 +1,26 @@
 {
   "replace": true,
   "values": [
-    "mcwstairs:birch_bulk_stairs",
-    "mcwstairs:birch_compact_stairs",
-    "mcwstairs:birch_loft_stairs",
-    "mcwstairs:birch_skyline_stairs",
-    "mcwstairs:birch_terrace_stairs",
+    {
+      "id": "mcwstairs:birch_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:birch_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:birch_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:birch_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:birch_terrace_stairs",
+      "required": false
+    },
     "minecraft:birch_stairs"
   ]
 }

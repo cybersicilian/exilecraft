@@ -1,5 +1,7 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 5. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 5.",
+  "random_sequence": "minecraft:chests/bastion_hoglin_stable",
+  "type": "minecraft:chest",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -222,19 +224,18 @@
           "type": "minecraft:item"
         },
         {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 17.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
-          ],
-          "name": "minecraft:arrow",
-          "type": "minecraft:item"
+          ]
         },
         {
           "functions": [
@@ -326,8 +327,19 @@
           "weight": 11
         },
         {
-          "name": "minecraft:snout_armor_trim_smithing_template",
-          "type": "minecraft:item"
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0
@@ -340,15 +352,25 @@
           "weight": 9
         },
         {
-          "name": "minecraft:netherite_upgrade_smithing_template",
-          "type": "minecraft:item"
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -358,17 +380,17 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 20.0,
-                "max": 60.0
+                "min": 20,
+                "max": 60
               }
             }
           ]
         }
-      ]
+      ],
+      "name": "exile_coins"
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -378,13 +400,14 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 3.0
+                "min": 1,
+                "max": 3
               }
             }
           ]
         }
       ],
+      "name": "exile_coins",
       "conditions": [
         {
           "condition": "minecraft:random_chance",
@@ -394,7 +417,6 @@
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -402,15 +424,12 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 1.0
-              }
+              "count": 1
             }
           ]
         }
       ],
+      "name": "exile_coins",
       "conditions": [
         {
           "condition": "minecraft:random_chance",
@@ -418,7 +437,5 @@
         }
       ]
     }
-  ],
-  "random_sequence": "minecraft:chests/bastion_hoglin_stable",
-  "type": "minecraft:chest"
+  ]
 }

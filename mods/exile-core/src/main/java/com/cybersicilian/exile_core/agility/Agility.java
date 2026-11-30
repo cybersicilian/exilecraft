@@ -27,7 +27,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * Exile Core's Agility door for the movement mod (design bible: Body, movement and implants). The private fork of
  * Parkour Movement (or Simple Parkour as the fallback) drops its own points and tree and calls this instead:
  * {@link #allowed} before a move, {@link #maxStamina} and {@link #staminaCost} for its bar, {@link #moved} after a
- * move to train Agility. Numbers are in {@code config/exile_core-agility.toml}. Until the fork exists nothing in the
+ * move to train Agility. {@link AgilitySync} tells the client which moves are open (Jump Over Fences' hop, #670).
+ * Numbers are in {@code config/exile_core-agility.toml}. Until the fork exists nothing in the
  * pack calls it but {@code /exile agility}, which shows a player's moves.
  */
 public final class Agility {
@@ -38,6 +39,7 @@ public final class Agility {
 
     public static void init(IEventBus modBus, ModContainer container) {
         SETTINGS.register(container, modBus);
+        AgilitySync.init(modBus);
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> register(e.getDispatcher()));
     }
 

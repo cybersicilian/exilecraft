@@ -7,7 +7,7 @@ keeps NTGL's attachment screen.
     python3 tools/progression/generators/guns/guns_gen.py IRONS_JAR CGS_JAR NTGL_JAR
 
 Writes (idempotent; it owns these folders and clears them first):
-  - docs/progression/ledger/guns.csv (then run tools/progression/build.py)
+  - docs/progression/ledger/guns.csv (then run tools/progression/build.py --write)
   - datapacks/exile-progression/data/irons_artifice/: gun, hat and black powder recipes off; black powder becomes
     minecraft:gunpowder in every recipe and loot table (and a stray one converts); components and two cores rewritten
     to act metals; a lead bullet recipe (Act 2) for the iron one; emeralds in its mobs' loot become copper coins.
@@ -82,6 +82,25 @@ IRONS_REWRITES = {
     "lead_core_modifier": {"S": {"tag": "c:ingots/lead"}},                 # lead, Act 2
     "steel_core_modifier": {"S": {"tag": "c:ingots/steel"}},               # steel, Act 4
 }
+# whole-recipe replacements: the bayonet asked for the cut iron sword, so it is a blade of two iron ingots instead
+IRONS_REPLACE = {
+    "bayonet_attachment_modifier": {
+        "type": "minecraft:crafting_shaped", "category": "misc",
+        "key": {"#": {"tag": "c:ingots/iron"}, "*": {"item": "irons_artifice:simple_mechanical_components"}},
+        "pattern": ["*", "#", "#"], "result": {"count": 1, "id": "irons_artifice:bayonet_attachment_modifier"}},
+}
+# ids with no recipe or loot (render items, unfinished or creative-only modifiers): hidden, never offered
+IRONS_HIDDEN = {
+    "antigravity_modifer": ("Antigravity Modifier", "Misspelt duplicate of antigravity_powder_modifier"),
+    "fairy_dust_modifier": ("Fairy Dust Modifier", "Unfinished upstream"),
+    "heavy_bolt_modifier": ("Heavy Bolt Modifier", "Unfinished upstream"),
+    "infinity_modifier": ("Infinity Modifier", "Creative only; endless ammo would break rule 5"),
+    "gun": ("Gun (model)", "Render item, named in gun oil's recipe only as an internal id"),
+    "gun_display": ("Gun display", "Render item"),
+    "pistol_display": ("Pistol display", "Render item"),
+    "example_gun_display": ("Example gun display", "Render item"),
+    "illificer_spawn_egg": ("Illificer Spawn Egg", "Creative only"),
+}
 IRONS_OFF = {"blackpowder", "blackpowder_from_charcoal", "blackpowder_from_gunpowder", "bullet_from_iron",
              "cowboy_hat", "tricorne"} | set(IRONS_GUNS)
 # Modifier act from its ingredients: the highest act any of them opens at, Act 1 otherwise.
@@ -150,6 +169,7 @@ def irons(z, rows):
         new = swap(body, IRONS_INGREDIENTS)
         for key, ing in IRONS_REWRITES.get(rid, {}).items():
             new["key"][key] = ing
+        new = IRONS_REPLACE.get(rid, new)
         if new != body:
             write_json(os.path.join(out, "recipe", path), new)
         if rid.endswith("_modifier"):
@@ -168,6 +188,9 @@ def irons(z, rows):
             "minecraft:emerald": {"name": "exile_commons:copper_coin"}}
     for path, body in jar_json(z, "data/irons_artifice/loot_table/entities/").items():
         write_json(os.path.join(out, "loot_table/entities", path), swap(body, loot))
+    for i, (name, why) in IRONS_HIDDEN.items():
+        rows.append(row("irons_artifice", f"irons_artifice:{i}", name, "item", 0, "Not obtainable: no recipe or loot",
+                        "hide", "datapack", notes=why))
     for gun, (act, fittings) in IRONS_GUNS.items():
         rows.append(row("irons_artifice", f"irons_artifice:{gun}", gun.replace("_", " ").title(), "item", act,
                         f"{PARTS}, with {fittings}", "recipe", "core-hook", station=BENCH, skill="smithing",

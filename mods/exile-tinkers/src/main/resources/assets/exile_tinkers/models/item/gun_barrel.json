@@ -1,8 +1,7 @@
 {
-  "_comment": "Placeholder: Tinkers' tool_handle sprite until the gun part art (follow-up)",
   "parent": "neoforge:item/default",
   "loader": "tconstruct:material",
   "textures": {
-    "texture": "tconstruct:item/tool/parts/tool_handle"
+    "texture": "exile_tinkers:item/gun/barrel"
   }
 }

@@ -14,9 +14,9 @@ import java.util.Optional;
 public final class AgilityRules {
     private AgilityRules() {}
 
-    /** The moves the bible names, in unlock order. */
+    /** The moves the bible names, in unlock order; FENCE_HOP is Jump Over Fences' hop (#670). */
     public enum Move {
-        ROLL, LEDGE_CLIMB, WALL_RUN, SLIDE, WALL_JUMP_CHAIN, AIR_DASH, ROPE_SWING, ROLL_CANCELS_FALL;
+        ROLL, LEDGE_CLIMB, FENCE_HOP, WALL_RUN, SLIDE, WALL_JUMP_CHAIN, AIR_DASH, ROPE_SWING, ROLL_CANCELS_FALL;
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
 
@@ -36,6 +36,7 @@ public final class AgilityRules {
         return switch (move) {
             case ROLL -> cfg.rollLevel();
             case LEDGE_CLIMB -> cfg.ledgeClimbLevel();
+            case FENCE_HOP -> cfg.fenceHopLevel();
             case WALL_RUN -> cfg.wallRunLevel();
             case SLIDE -> cfg.slideLevel();
             case WALL_JUMP_CHAIN -> cfg.wallJumpChainLevel();

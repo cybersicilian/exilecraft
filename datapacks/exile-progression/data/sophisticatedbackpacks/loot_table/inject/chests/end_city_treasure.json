@@ -1,4 +1,33 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the End, Act 8.",
   "type": "minecraft:chest",
-  "pools": []
+  "random_sequence": "sophisticatedbackpacks:inject/chests/end_city_treasure",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sophisticatedbackpacks:diamond_backpack",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sophisticatedbackpacks:gold_backpack",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sophisticatedbackpacks:advanced_magnet_upgrade",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 90
+        }
+      ],
+      "name": "main",
+      "rolls": 1.0
+    }
+  ]
 }

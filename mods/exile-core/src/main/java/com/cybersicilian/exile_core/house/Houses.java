@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.Ledger;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
 import com.cybersicilian.exile_core.world.RoomSummaries;
 import java.util.ArrayList;
@@ -78,10 +79,18 @@ public final class Houses {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) {
                 HouseData.House h = HouseData.get(p.server).of(p.getUUID());
-                ExileXp.of(p).setHouseScore(h == null ? 0 : h.score);
+                setScore(p, h == null ? 0 : h.score);
                 if (h != null) h.rescanAtMs = System.currentTimeMillis();
             }
         });
+    }
+
+    /**
+     * The owner's home score: the house's score with the owner's Construction furniture-value bonus
+     * ({@code construction.furniture_value}, up to +20% at 99), so a builder's furniture counts for more.
+     */
+    static void setScore(ServerPlayer owner, double score) {
+        ExileXp.of(owner).setHouseScore(score * (1.0 + ExileSkills.bonus(owner, "construction.furniture_value")));
     }
 
     // ---- Scanning ----------------------------------------------------------------------------------------------
@@ -153,7 +162,7 @@ public final class Houses {
         h.settleAtMs = System.currentTimeMillis() + SETTLE_AFTER_MS;
         data.setDirty();
         LAST_SCAN.put(player.getUUID(), System.currentTimeMillis());
-        ExileXp.of(player).setHouseScore(h.score);
+        setScore(player, h.score);
         Ledger.syncHud(player, false);
         if (s.house().valid()) {
             player.playNotifySound(SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.7f, 0.9f);
@@ -225,7 +234,7 @@ public final class Houses {
             h.settleAtMs = Math.max(h.settleAtMs, now + PENDING_RECHECK_MS);
         }
         if (owner == null) return;
-        ExileXp.of(owner).setHouseScore(h.score);
+        setScore(owner, h.score);
         Ledger.syncHud(owner, false);
         if (!byChange || h.changedAt == null) return;
         BlockPos at = h.changedAt;

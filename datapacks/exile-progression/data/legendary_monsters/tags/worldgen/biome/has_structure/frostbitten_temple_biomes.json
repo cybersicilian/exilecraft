@@ -1,0 +1,14 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:snowy_taiga",
+    {
+      "id": "terralith:siberian_taiga",
+      "required": false
+    },
+    {
+      "id": "terralith:wintry_forest",
+      "required": false
+    }
+  ]
+}

@@ -15,6 +15,12 @@
     "category": "decor",
     "value": 1,
     "room": "study",
-    "act": 0
+    "act": 2
+  },
+  "butterflies:butterfly_feeder": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
   }
 }

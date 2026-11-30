@@ -90,9 +90,12 @@ public final class ExileFood {
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new FoodEvents());
+        game.register(new KeenNose());
+        game.register(new TautLine());
         game.register(new Vessels());
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(KitchenRecipes.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.food.kitchen.Handwork.INSTANCE);
             e.addListener(Beverages.INSTANCE);
         });
         game.addListener((RegisterCommandsEvent e) -> FoodCommand.register(e.getDispatcher()));

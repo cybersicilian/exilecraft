@@ -9,5 +9,7 @@
   "drops": "naturalist:entities/butterfly",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.butterfly.lore",
+  "behaviour": "exile_core.bestiary.naturalist.butterfly.behaviour"
 }

@@ -13,8 +13,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
 /**
- * The one door every skill XP award goes through: meals x home multiplier, and no calories, no XP. Each skill
- * level-up feeds the character level (Skills and perks tab). The vanilla XP bar shows the skill last trained.
+ * The one door every skill XP award goes through: meals x home multiplier, and no calories, no XP (with bodily needs
+ * off, body.Needs, the home alone and no calorie gate). Each skill level-up feeds the character level (Skills and
+ * perks tab). The vanilla XP bar shows the skill last trained.
  */
 public final class ExileXp {
     private ExileXp() {}
@@ -25,7 +26,8 @@ public final class ExileXp {
     public static long award(ServerPlayer player, Skill skill, double baseXp) {
         if (player instanceof FakePlayer) return 0; // machines (deployers, planes) running on their own train nothing
         PlayerData data = of(player);
-        long given = XpMultiplier.award(baseXp, data.multiplier(), !data.calories().empty());
+        data.setNeedsOff(com.cybersicilian.exile_core.body.Needs.off(player));
+        long given = XpMultiplier.award(baseXp, data.multiplier(), !data.calories().empty(), data.needsOff());
         if (given <= 0) return 0;
         Progress.Gain gain = data.progress().addXp(skill, given);
         report(player, gain);
@@ -53,12 +55,14 @@ public final class ExileXp {
 
     static void report(ServerPlayer player, Progress.Gain gain) {
         // No text (one-mod rule: feedback is diegetic). A skill level shows as the HUD ticker's gold flash; a
-        // character level rings out, and the Ledger's bookmark glows on the HUD until the new picks are spent.
+        // character level rings out, deals the next level-up draft, and the Ledger's bookmark glows on the HUD until
+        // every offer is chosen from.
         if (gain.leveled()) {
             player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.5f, 1.5f);
         }
         if (gain.characterLevelsGained() > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
+            com.cybersicilian.exile_core.skills.SkillDraft.dealIfNeeded(player);
         }
     }
 

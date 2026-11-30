@@ -1,10 +1,25 @@
 {
   "replace": true,
   "values": [
-    "mcwpaths:diorite_crystal_floor_path",
-    "mcwpaths:diorite_flagstone_path",
-    "mcwpaths:diorite_running_bond_path",
-    "mcwpaths:diorite_strewn_rocky_path",
-    "mcwpaths:diorite_windmill_weave_path"
+    {
+      "id": "mcwpaths:diorite_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_windmill_weave_path",
+      "required": false
+    }
   ]
 }

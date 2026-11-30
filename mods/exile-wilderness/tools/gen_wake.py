@@ -100,9 +100,15 @@ LANG = {}
 model("rush", {"parent": "minecraft:block/cross", "textures": {"cross": b("rush")}, "render_type": "minecraft:cutout"})
 states("rush", {"variants": {"": {"model": b("rush")}}})
 item_model("rush", {"parent": "minecraft:item/generated", "textures": {"layer0": b("rush")}})
+# The rushlight (#471): rush dipped in fat, on vanilla's torch model; RushlightBlock burns it out. No loot: it is spent.
+model("rushlight", {"parent": "minecraft:block/template_torch", "textures": {"torch": b("rushlight")},
+                    "render_type": "minecraft:cutout"})
+states("rushlight", {"variants": {"": {"model": b("rushlight")}}})
+item_model("rushlight", {"parent": "minecraft:item/generated", "textures": {"layer0": b("rushlight")}})
 loot("rush", [pool({"type": "minecraft:item", "name": i("rush"), "functions": [
     {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]}, SURVIVES)])
 LANG["block.exile_wilderness.rush"] = "Rush"
+LANG["block.exile_wilderness.rushlight"] = "Rushlight"
 
 # Chalk: three dressed forms, each with stairs, a slab and a wall; flinty chalk breaks into flint.
 STAIR_Y = {"east": 0, "south": 90, "west": 180, "north": 270}
@@ -268,6 +274,9 @@ merge_tag("block", "minecraft:sword_efficient", [i("rush")])
 recipe("cordage_from_rush", {"type": "minecraft:crafting_shapeless", "category": "misc",
                              "ingredients": [{"item": i("rush")}, {"item": i("rush")}],
                              "result": {"count": 1, "id": "exile_tinkers:cordage"}}, mod="exile_tinkers")
+recipe("rushlight", {"type": "minecraft:crafting_shapeless", "category": "misc",
+                     "ingredients": [{"item": i("rush")}, {"item": i("rush")}, {"item": "naturalist:fat"}],
+                     "result": {"count": 4, "id": i("rushlight")}}, mod="naturalist")
 shaped("thatch_from_rush", ["##", "##"], {"#": {"item": i("rush")}}, "quark:thatch", 1, mod="quark")
 shaped("polished_chalk", ["##", "##"], {"#": {"item": i("chalk")}}, i("polished_chalk"), 4)
 shaped("chalk_bricks", ["##", "##"], {"#": {"item": i("polished_chalk")}}, i("chalk_bricks"), 4)

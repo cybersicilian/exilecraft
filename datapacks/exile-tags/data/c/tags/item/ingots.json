@@ -1,0 +1,93 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ingots/aeternium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/aluminum",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/bellbronze",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/cast_iron",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/cincinnasite",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/cinderite",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/entro",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/graphite",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/lead",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/nethersteel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/rubber",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/scorchsteel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/silver",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/terminite",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/thallasium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/tin",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/tungsten",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/uranium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/wrought_iron",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/zinc",
+      "required": false
+    }
+  ]
+}

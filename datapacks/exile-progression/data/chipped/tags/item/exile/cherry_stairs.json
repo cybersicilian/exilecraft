@@ -1,11 +1,26 @@
 {
   "replace": true,
   "values": [
-    "mcwstairs:cherry_bulk_stairs",
-    "mcwstairs:cherry_compact_stairs",
-    "mcwstairs:cherry_loft_stairs",
-    "mcwstairs:cherry_skyline_stairs",
-    "mcwstairs:cherry_terrace_stairs",
+    {
+      "id": "mcwstairs:cherry_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:cherry_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:cherry_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:cherry_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:cherry_terrace_stairs",
+      "required": false
+    },
     "minecraft:cherry_stairs"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:oak-silk",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "lore": "exile_core.bestiary.butterflies.oak-silk.lore",
+  "behaviour": "exile_core.bestiary.butterflies.oak-silk.behaviour"
+}

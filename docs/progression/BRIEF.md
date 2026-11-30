@@ -7,7 +7,7 @@ You are one of 15 parallel auditors folding every mod in the Friendsgiving 2027 
 Repository: /home/user/friendsgiving-mc-27 (branch claude/project-thread-l955m0). Other auditors work in the SAME working tree at the same time, so:
 - Write ONLY inside your partition: docs/progression/ledger/<FAMILY>.csv, docs/progression/families/<FAMILY>.md, datapacks/exile-progression/data/<namespace>/... for YOUR mods' namespaces only, pack/config/<file> for YOUR mods' config files only, and Exile Core per-mod data files for your mods (mods/exile-core/src/main/resources/data/exile_core/exile/{skill_xp,furniture,machine_xp,foods}/<mod>.json). If a file you need already exists, read it first and extend it (e.g. pack/config/create-server.toml has world generation's fluid keys: keep them).
 - Do NOT run git commit, git checkout, git stash or anything that changes git state. Do not edit docs/progression/README.md, tools/progression/build.py or other families' files: put requests in your notes.
-- tools/progression/build.py also rewrites shared generated files (hidden tag, coverage.md, cuts.md); that is fine, they are regenerated at the end.
+- tools/progression/build.py --write also rewrites shared generated files (hidden tag, coverage.md, cuts.md); that is fine, they are regenerated at the end.
 
 Read first, in this order:
 1. docs/progression/README.md: the ledger columns, change words, acts, skills, stations, the rules, the mechanisms and the decisions since the doc copy. Follow it exactly.

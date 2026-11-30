@@ -1,0 +1,20 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_leaves"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "seeddelight:cherry",
+        "count": 1
+      },
+      "chance": 0.5
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  }
+}

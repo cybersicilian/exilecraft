@@ -118,7 +118,7 @@ dependencies {
         localRuntime 'maven.modrinth:yungs-better-witch-huts:AvedwcIe'
         localRuntime 'maven.modrinth:yungs-better-nether-fortresses:iopJiJQp'
         localRuntime 'maven.modrinth:yungs-better-end-island:I52NZ1qK'
-        localRuntime 'maven.modrinth:yungs-bridges:urkCzBf6'
+        localRuntime 'maven.modrinth:abridged:5Tdb8ziQ'
         // Our own world generation mod, from its last build (run `./gradlew build` in mods/exile-wilderness first).
         localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
     }

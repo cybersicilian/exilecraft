@@ -237,10 +237,10 @@ create,create:incomplete_track,,block,5,Engineering 30; Sequenced assembly,exile
 create,create:minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
 create,create:chest_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
 create,create:furnace_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
-create,create:weighted_ejector,Weighted Ejector,block,2,Engineering 10; Gold sheet,exile:engineering_bench,engineering,10,keep,none,,
-create,create:mechanical_arm,Mechanical Arm,block,2,Engineering 10; Precision mechanism,exile:engineering_bench,engineering,10,keep,none,,
-create,create:rotation_speed_controller,,block,2,Engineering 10; Precision mechanism,exile:engineering_bench,engineering,10,keep,none,,
-create,create:steam_engine,Steam Engine,block,2,"Engineering 10; Gold sheet, copper block",exile:engineering_bench,engineering,10,keep,none,,
+create,create:weighted_ejector,Weighted Ejector,block,2,Engineering 10; Gold sheet,exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
+create,create:mechanical_arm,Mechanical Arm,block,2,Engineering 10; Precision mechanism,exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
+create,create:rotation_speed_controller,,block,2,Engineering 10; Precision mechanism,exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
+create,create:steam_engine,Steam Engine,block,2,"Engineering 10; Gold sheet, copper block",exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
 create,create:steam_whistle,Steam Whistle,block,2,Engineering 10; Gold sheet,exile:engineering_bench,engineering,10,keep,none,,
 create,create:steam_whistle_extension,,block,2,Engineering 10; Whistle,exile:engineering_bench,engineering,10,keep,none,,
 create,create:cuckoo_clock,Cuckoo Clock,block,2,Engineering 10; Clock (gold),exile:engineering_bench,engineering,10,keep,none,,
@@ -268,16 +268,16 @@ create,create:railway_encased_fluid_pipe,,block,5,Engineering 30; train casing (
 create,create:track_station,Train Station,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:track_signal,Train Signal,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:track_observer,Train Observer,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
-create,create:controls,Train Controls,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
+create,create:controls,Train Controls,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,ring 5 recipe (#700)
 create,create:small_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:large_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:schedule,Train Schedule,item,4,Engineering 22; obsidian sheet and paper,exile:engineering_bench,engineering,22,keep,none,,
 create,create:fake_track,,block,4,Internal,,,,hide,datapack,,
-create,create:packager,Packager,block,4,"Engineering 22; cardboard, iron, redstone and steel",exile:engineering_bench,engineering,22,gate,datapack,,Steel added so package logistics open at Act 4 (storage ladder)
+create,create:packager,Packager,block,4,"Engineering 22; cardboard, iron, redstone and steel",exile:workbench,engineering,22,gate,datapack,,Steel added so package logistics open at Act 4 (storage ladder); ring 4 recipe (#700)
 create,create:repackager,,block,4,Engineering 22; from a packager,exile:engineering_bench,engineering,22,keep,none,,
-create,create:package_frogport,Package Frogport,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
+create,create:package_frogport,Package Frogport,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:stock_link,Stock Link,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
-create,create:stock_ticker,Stock Ticker,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
+create,create:stock_ticker,Stock Ticker,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:factory_gauge,Factory Gauge,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
 create,create:redstone_requester,Redstone Requester,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
 create,create:shopping_list,,item,4,From a stock ticker shop,exile:engineering_bench,engineering,22,keep,none,,Create shops sit beside Commons' shop counters: design call
@@ -287,7 +287,7 @@ create,create:cardboard_package_*,,item,4,Package items,,,,keep,none,,
 create,create:rare_*,,item,4,Cosmetic package skins,,,,hide,datapack,,Developer-name package skins; not offered
 create,create:package_transforms,,item,4,Internal,,,,hide,datapack,,
 create,create:redstone_link,Redstone Link,block,4,"Engineering 22; transmitter, glowstone, casing",exile:engineering_bench,engineering,22,gate,datapack,,Wireless wiring is Act 4 in the wiring plan (#22); glowstone added
-create,create:linked_controller,,item,4,Engineering 22; redstone links,exile:engineering_bench,engineering,22,keep,none,,
+create,create:linked_controller,,item,4,Engineering 22; redstone links,exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:linked_controller/*,,item,4,Model,,,,keep,none,,
 create,create:lectern_controller,,block,4,Linked controller on a lectern,exile:engineering_bench,engineering,22,keep,none,,
 create,create:item_vault,Item Vault,block,3,"Engineering 15; iron sheet, barrel and bronze",exile:engineering_bench,engineering,15,gate,datapack,,"Vaults are the Act 3 item storage (storage ladder); holds only items you cannot place (stockpile rule, Core #16)"
@@ -443,7 +443,7 @@ create_connected,create_connected:inventory_bridge,Inventory Bridge,item,1,Engin
 create_connected,create_connected:inverted_clutch,Inverted Clutch,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 create_connected,create_connected:inverted_gearshift,Inverted Gearshift,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 create_connected,create_connected:item_silo,Item Silo,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:kinetic_battery,Kinetic Battery,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
+create_connected,create_connected:kinetic_battery,Kinetic Battery,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
 create_connected,create_connected:kinetic_battery_level_0,,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:kinetic_battery_level_1,,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:kinetic_battery_level_2,,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
@@ -674,9 +674,9 @@ create_mixed_casing,create_mixed_casing:*railway*,,block,-,Not offered: see repl
 create_power_loader,create_power_loader:*andesite_chunk_loader,Andesite Chunk Loader,block,-,Not offered: see replaced_by,,,,cut,datapack,Exile Commons towns and Outpost Deeds (chunk keeping),"#72: chunk loading is the economy's; recipe removed, every mode off by config"
 create_power_loader,create_power_loader:*brass_chunk_loader,Brass Chunk Loader,block,-,Not offered: see replaced_by,,,,cut,datapack,Exile Commons towns and Outpost Deeds (chunk keeping),"#72: not needed. Create trains run through unloaded chunks on the rail graph by themselves, and their stations sit in towns or under Outpost Deeds, which keep them loaded; a loader on a contraption that never moves would be a stationary loader. Recipe removed, every mode off by config"
 create_mobile_packages,create_mobile_packages:robo_bee,Robo Bee,item,4,Engineering 22; needs a packager or stock ticker (Act 4),exile:engineering_bench,engineering,22,config,config,,beeMaxDistance = 256: local delivery; long range is trains (design call)
-create_mobile_packages,create_mobile_packages:bee_port,Bee Port,item,4,Engineering 22; needs a packager or stock ticker (Act 4),exile:engineering_bench,engineering,22,keep,none,,
+create_mobile_packages,create_mobile_packages:bee_port,Bee Port,item,4,Engineering 22; needs a packager or stock ticker (Act 4),exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create_mobile_packages,create_mobile_packages:drone_port,,item,4,Engineering 22; needs a packager or stock ticker (Act 4),exile:engineering_bench,engineering,22,keep,none,,
-create_mobile_packages,create_mobile_packages:mobile_packager,Mobile Packager,item,4,Engineering 22; needs a packager or stock ticker (Act 4),exile:engineering_bench,engineering,22,keep,none,,
+create_mobile_packages,create_mobile_packages:mobile_packager,Mobile Packager,item,4,Engineering 22; needs a packager or stock ticker (Act 4),exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create_mobile_packages,create_mobile_packages:portable_stock_ticker,Portable Stock Ticker,item,4,Engineering 22; needs a packager or stock ticker (Act 4),exile:engineering_bench,engineering,22,keep,none,,
 create_mobile_packages,mechanic:robo_bee_delivery,,mechanic,4,Bee ports and packagers,,,,config,config,,The one drone in the pack (Oritech's are cut); range capped
 create_pattern_schematics,create_pattern_schematics:empty_pattern_schematic,Empty Pattern Schematic,item,1,Engineering 5; iron sheet and paper,exile:engineering_bench,engineering,5,keep,none,,
@@ -927,3 +927,4 @@ numismatics,numismatics:sprocket,Sprocket (Numismatics coin),item,0,Not offered:
 numismatics,numismatics:cog,Cog (Numismatics coin),item,0,Not offered: see replaced_by,,,,hide,datapack,"exile_commons copper, silver, gold and platinum coins (the Core purse)","#507: never made (no recipe, starter money off, payouts go to the purse, coin slots give nothing); hidden by exile_compat's tag and the data pack's. The denomination is worth 1000 copper in prices"
 numismatics,numismatics:crown,Crown (Numismatics coin),item,0,Not offered: see replaced_by,,,,hide,datapack,"exile_commons copper, silver, gold and platinum coins (the Core purse)","#507: never made (no recipe, starter money off, payouts go to the purse, coin slots give nothing); hidden by exile_compat's tag and the data pack's. The denomination is worth 10000 copper in prices"
 numismatics,numismatics:sun,Sun (Numismatics coin),item,0,Not offered: see replaced_by,,,,hide,datapack,"exile_commons copper, silver, gold and platinum coins (the Core purse)","#507: never made (no recipe, starter money off, payouts go to the purse, coin slots give nothing); hidden by exile_compat's tag and the data pack's. The denomination is worth 100000 copper in prices"
+numismatics,numismatics:creative_vendor,Creative Vendor,block,0,Creative only,,,,hide,datapack,,Sells without stock; no recipe

@@ -522,6 +522,14 @@ and the Hall has sixteen figures.
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Fight size: 3 phases, 5 to 6 minutes each.
+- Gate: any order; the pod opens on the Hollow Star.
+- Afterlight material: Echo glass as Starforge fuel.
+
+The questions as the planning pass left them:
+
 1. **Fight size.** Each Echo is now 3 phases and 5-6 minutes, Dissonant changing the third, about 17 minutes for
    all three, so the curve does not dip after the Hollow Star. The bosses table gives Afterlight no row: should it
    say "Echoes: 5-6 min, 3 phases" (as here), or should the Echoes run the full Reach 6-8 minutes, with phase 3's

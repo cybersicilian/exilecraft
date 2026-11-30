@@ -1,0 +1,21 @@
+{
+  "group": "orn_garland",
+  "key": {
+    "P": {
+      "item": "alpinewhispers:garland"
+    },
+    "S": {
+      "item": "mcwholidays:blue_ornament"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "mcwholidays:orn_blue_garland"
+  },
+  "type": "minecraft:crafting_shaped"
+}

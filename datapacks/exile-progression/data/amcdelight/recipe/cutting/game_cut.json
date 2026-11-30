@@ -1,0 +1,25 @@
+{
+  "ingredients": [
+    {
+      "item": "amcdelight:game_cut"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "amcdelight:small_game_cut"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "naturalist:fat"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "amcdelight:knives"
+  },
+  "type": "farmersdelight:cutting"
+}

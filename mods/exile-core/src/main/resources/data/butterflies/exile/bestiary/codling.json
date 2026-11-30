@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:codling",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "lore": "exile_core.bestiary.butterflies.codling.lore",
+  "behaviour": "exile_core.bestiary.butterflies.codling.behaviour"
+}

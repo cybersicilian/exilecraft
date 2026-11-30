@@ -19,7 +19,8 @@
             {"from": "oritech:oil", "via": "fluid", "what": "naphtha for polymer resin and plastic; sulfuric acid for the acid leach"},
             {"from": "oritech:power", "via": "power", "what": "FE through Oritech cables"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
+            {"from": "create:processing", "via": "part", "what": "Create's crushed ore enters the fragment forge and pulverizer mid-chain, worth the raw ore (weave, #759)", "items": ["create:crushed_raw_iron", "oritech:iron_clump"]}
           ]},
         "power": {"name": "FE generators, cables and storage", "pillar": "power", "act": 7,
           "role": "The one FE network from Act 7: energy cables, batteries and the flux gate, fed by the basic and lava generators and later big solar and the bio generator; the grid AE2 and CelesTech run on.",
@@ -30,11 +31,12 @@
             {"from": "createdieselgenerators:engines", "via": "power", "what": "engine rotation through Crafts & Additions alternators onto the Oritech grid (design call 6 cut Oritech's fuel generator for this)"}
           ]},
         "oil": {"name": "Crude oil and the refinery", "pillar": "make", "act": 7,
-          "role": "The pack's one crude and one refinery: finite oil springs pumped and refined into heavy oil, diesel, naphtha and sulfuric acid, the feedstock of plastic and of Diesel Generators' fuels.",
+          "role": "The pack's one crude and one refinery: finite oil springs pumped and refined into heavy oil, diesel, naphtha and sulfuric acid, the feedstock of plastic and of Diesel Generators' fuels; the farm's biodiesel is its renewable second feed (diesel and naphtha only).",
           "takes": [
             {"from": "oritech:machines", "via": "part", "what": "the pump and refinery are built on motors and machine frames"},
             {"from": "create:fluids", "via": "part", "what": "the refinery module takes a Create fluid tank"},
             {"from": "oritech:power", "via": "power", "what": "FE for the pump and refinery"},
+            {"from": "createdieselgenerators:fuels", "via": "fluid", "what": "biodiesel and catalyst beads refine to diesel and naphtha, a renewable feed beside the finite crude"},
             {"from": "exile_core:finite", "via": "gate", "what": "oil springs are finite wells"}
           ]},
         "atomic": {"name": "Particle accelerator and atomic forge", "pillar": "make", "act": 8,
@@ -43,7 +45,9 @@
             {"from": "oritech:machines", "via": "part", "what": "motors, processing units, plastic and adamant in the ring and forge"},
             {"from": "oritech:power", "via": "power", "what": "FE"},
             {"from": "chemlib:elements", "via": "material", "what": "platinum (End ore) and uranium in the Act 8 parts"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55 (65 for prometheum and core 7)"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55 (65 for prometheum and core 7)"},
+            {"from": "ae2:network", "via": "part", "what": "the advanced computing engine thinks with an AE2 calculation processor (weave, #759)", "items": ["ae2:calculation_processor", "oritech:advanced_computing_engine"]},
+            {"from": "celestech:space", "via": "part", "what": "the dubious container holds a CelesTech containment crystal (weave, #759)", "items": ["celestech:containment_crystal", "oritech:dubios_container"]}
           ]},
         "reactor": {"name": "Uranium reactor", "pillar": "power", "act": 8,
           "role": "The one fission reactor (Ian's ruling): rods, ports, walls and vents turn uranium and plutonium pellets into FE, with radiation that lead lining blocks (hook 4).",
@@ -156,6 +160,6 @@
     }
   },
   "excluded": {
-    "creatingspace": "All content cut (design call 1: Cosmonautics and CelesTech own space); the jar is to be dropped (hook 11)."
+    "creatingspace": "Dropped from the pack (hook 11, #120): design call 1 gives space to Cosmonautics and CelesTech."
   }
 }

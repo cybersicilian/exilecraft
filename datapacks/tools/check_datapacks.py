@@ -3,7 +3,7 @@
   python3 datapacks/tools/check_datapacks.py
 
 Fails (exit 1) when: a JSON file doesn't parse; a placed feature or biome modifier names a feature that doesn't
-exist; an ore block is placed by more than one feature; a vanilla Overworld ore feature isn't removed; or
+exist; an ore block is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed; or
 ore_table.json disagrees with the features (regenerate with gen_ores.py).
 """
 import json, pathlib, sys
@@ -15,6 +15,8 @@ VANILLA_OVERWORLD_ORES = {
     "ore_diamond_large", "ore_diamond_buried", "ore_lapis", "ore_lapis_buried", "ore_copper", "ore_copper_large",
     "ore_emerald",
 }
+VANILLA_NETHER_ORES = {"ore_gold_nether", "ore_quartz_nether", "ore_gold_deltas", "ore_quartz_deltas",
+                       "ore_ancient_debris_large", "ore_debris_small"}
 errors = []
 
 def load(p):
@@ -68,7 +70,7 @@ for p, d in docs.items():
             if not f.startswith("#") and f not in placed:
                 errors.append(f"{p.relative_to(ROOT)} adds missing placed feature {f}")
 
-missing = VANILLA_OVERWORLD_ORES - removed
+missing = (VANILLA_OVERWORLD_ORES | VANILLA_NETHER_ORES) - removed
 if missing:
     errors.append(f"vanilla ore features still active: {sorted(missing)}")
 

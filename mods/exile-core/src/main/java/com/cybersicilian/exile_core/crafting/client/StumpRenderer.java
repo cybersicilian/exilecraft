@@ -2,9 +2,11 @@ package com.cybersicilian.exile_core.crafting.client;
 
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
+import com.cybersicilian.exile_core.crafting.StationKind;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -45,7 +47,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
     private static final class Memory {
         int crafts;
         long seen;
-        ItemStack[] grid = new ItemStack[CraftingStumpBlockEntity.SIZE * CraftingStumpBlockEntity.SIZE];
+        ItemStack[] grid = new ItemStack[36];
         ItemStack result = ItemStack.EMPTY;
         /** The tween in flight: what was on the grid and what it made, and when it started (-1 when none). */
         ItemStack[] flying;
@@ -63,40 +65,47 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         BlockState state = be.getBlockState();
         if (!state.hasProperty(CraftingStumpBlock.FACING)) return;
         Direction front = state.getValue(CraftingStumpBlock.FACING);
-        float y = CraftingStumpBlock.TOP + 0.002f, half = CraftingStumpBlock.CELL / 2 - INSET;
+        StationKind kind = be.kind();
+        int size = be.size();
+        float y = kind.top() + 0.002f, half = kind.cell() / 2 - INSET * kind.cell() * 4;
+        float itemScale = 0.22f * kind.cell() * 4;
 
         TextureAtlasSprite owned = sprite(CELL_OWNED), bare = sprite(CELL_BARE);
         Matrix4f m = pose.last().pose();
         if (owned != null && bare != null) {
             VertexConsumer vc = buffers.getBuffer(RenderType.translucent());
-            for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
-                for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
-                    float[] o = CraftingStumpBlock.cellCentre(front, r, c);
+            for (int r = 0; r < size; r++) {
+                for (int c = 0; c < size; c++) {
+                    float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
                     texturedQuad(vc, pose.last(), 0.5f + o[0], 0.5f + o[1], half, y, be.owns(r, c) ? owned : bare, light);
                 }
             }
         } else {
             VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
-            for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
-                for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
-                    float[] o = CraftingStumpBlock.cellCentre(front, r, c);
+            for (int r = 0; r < size; r++) {
+                for (int c = 0; c < size; c++) {
+                    float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
                     quad(vc, m, 0.5f + o[0], 0.5f + o[1], half, y, be.owns(r, c) ? OWNED : BARE);
                 }
             }
         }
 
-        for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
-            for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
+        for (int r = 0; r < size; r++) {
+            for (int c = 0; c < size; c++) {
                 ItemStack stack = be.item(r, c);
+                boolean ghost = stack.isEmpty();
+                if (ghost) stack = StumpGhost.at(be.getBlockPos(), r, c);   // the hovered rack card (#170)
                 if (stack.isEmpty()) continue;
-                float[] o = CraftingStumpBlock.cellCentre(front, r, c);
+                float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
                 pose.pushPose();
-                pose.translate(0.5f + o[0], y + 0.01f, 0.5f + o[1]);
+                pose.translate(0.5f + o[0], y + (ghost ? 0.06f : 0.01f), 0.5f + o[1]);
                 pose.mulPose(Axis.YP.rotationDegrees(180f - front.toYRot()));
                 pose.mulPose(Axis.XP.rotationDegrees(90f));
-                pose.scale(0.22f, 0.22f, 0.22f);
-                items.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(),
-                        (int) be.getBlockPos().asLong() + r * 3 + c);
+                float scale = ghost ? itemScale * 0.73f : itemScale;
+                pose.scale(scale, scale, scale);
+                // a ghost is drawn small, raised and in shade, so it never reads as a laid ingredient
+                items.renderStatic(stack, ItemDisplayContext.FIXED, ghost ? LightTexture.pack(2, 2) : light, overlay, pose,
+                        buffers, be.getLevel(), (int) be.getBlockPos().asLong() + r * size + c);
                 pose.popPose();
             }
         }
@@ -118,7 +127,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         if (!result.isEmpty() && be.getLevel() != null && !tweening) {
             float t = be.getLevel().getGameTime() + partialTick;
             pose.pushPose();
-            pose.translate(0.5f, CraftingStumpBlock.TOP + 0.4f + 0.03f * (float) Math.sin(t / 10f), 0.5f);
+            pose.translate(0.5f, be.kind().top() + 0.4f + 0.03f * (float) Math.sin(t / 10f), 0.5f);
             pose.mulPose(Axis.YP.rotationDegrees(t * 2f));
             pose.scale(0.4f, 0.4f, 0.4f);
             items.renderStatic(result, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(), (int) be.getBlockPos().asLong());
@@ -144,8 +153,9 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
             mem.crafts = be.crafts();
         }
         // stacks synced to the client are replaced, not changed in place, so holding them is safe
-        for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
-            for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) mem.grid[r * CraftingStumpBlockEntity.SIZE + c] = be.item(r, c);
+        int size = be.size();
+        for (int r = 0; r < size; r++) {
+            for (int c = 0; c < size; c++) mem.grid[r * size + c] = be.item(r, c);
         }
         mem.result = be.result();
         mem.seen = now;
@@ -155,24 +165,26 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
     /** The tween at t (0..1): grid items rise and gather to the centre, then the made thing pops and vanishes. */
     private void merge(CraftingStumpBlockEntity be, Memory mem, float t, Direction front, float y, PoseStack pose,
                        MultiBufferSource buffers, int light, int overlay) {
-        float tx = 0.5f, ty = CraftingStumpBlock.TOP + 0.4f, tz = 0.5f;
+        StationKind kind = be.kind();
+        int size = be.size();
+        float tx = 0.5f, ty = kind.top() + 0.4f, tz = 0.5f;
         if (t < MERGE && mem.flying != null) {
             float k = t / MERGE;
             float e = k * k * (3f - 2f * k);   // smoothstep
-            for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
-                for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
-                    ItemStack stack = mem.flying[r * CraftingStumpBlockEntity.SIZE + c];
+            for (int r = 0; r < size; r++) {
+                for (int c = 0; c < size; c++) {
+                    ItemStack stack = mem.flying[r * size + c];
                     if (stack == null || stack.isEmpty()) continue;
-                    float[] o = CraftingStumpBlock.cellCentre(front, r, c);
+                    float[] o = CraftingStumpBlock.cellCentre(kind, front, r, c);
                     float sx = 0.5f + o[0], sz = 0.5f + o[1], sy = y + 0.01f;
                     pose.pushPose();
                     pose.translate(sx + (tx - sx) * e, sy + (ty - sy) * e + 0.12f * (float) Math.sin(k * Math.PI), sz + (tz - sz) * e);
                     pose.mulPose(Axis.YP.rotationDegrees(180f - front.toYRot() + 90f * e));
                     pose.mulPose(Axis.XP.rotationDegrees(90f * (1f - e)));   // lying flat, standing up as it rises
-                    float sc = 0.22f * (1f - 0.7f * e);
+                    float sc = 0.22f * kind.cell() * 4 * (1f - 0.7f * e);
                     pose.scale(sc, sc, sc);
                     items.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(),
-                            (int) be.getBlockPos().asLong() + r * 3 + c);
+                            (int) be.getBlockPos().asLong() + r * size + c);
                     pose.popPose();
                 }
             }

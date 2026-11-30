@@ -1,0 +1,19 @@
+{
+  "key": {
+    "P": {
+      "item": "minecraft:cherry_planks"
+    },
+    "S": {
+      "item": "minecraft:cherry_slab"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "S S",
+    "PSP"
+  ],
+  "result": {
+    "id": "vinery:dark_cherry_barrel"
+  },
+  "type": "minecraft:crafting_shaped"
+}

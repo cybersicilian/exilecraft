@@ -120,10 +120,15 @@ dependencies {
     compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
     compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
     compileOnly 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    // It also puts Create: Gunsmithing 1.4.9 (7KCNsGPM, AmBZCjMo) with NTGL and Create 6.0.10 (LNytGWDc, UjX6dr61;
+    // Flywheel and Ponder ride inside it) on the runtime, for CgsGunGameTest and the vise's NTGL test (#490).
     if (project.findProperty('withGuns')) {
         localRuntime 'maven.modrinth:yOy4oSzi:ulTMIOdu'
         localRuntime 'maven.modrinth:9nfaJPtX:26w23ufT'
         localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+        localRuntime 'maven.modrinth:5m2kV8xK:zd7xJnqO'
+        localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'
+        localRuntime 'maven.modrinth:7KCNsGPM:AmBZCjMo'
     }
 
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only

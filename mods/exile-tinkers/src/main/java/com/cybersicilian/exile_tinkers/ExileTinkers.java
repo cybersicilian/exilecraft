@@ -33,6 +33,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
         com.cybersicilian.exile_tinkers.gunsmith.Gunsmith.register(modBus);
         com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
@@ -45,6 +46,7 @@ public final class ExileTinkers {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(FoundryBreakers::hookFrontier);
+        com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
     }
 
     public static ResourceLocation id(String path) {

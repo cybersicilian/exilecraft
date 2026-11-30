@@ -349,6 +349,14 @@ the Collection brands the four who have gone longest without one, while the rest
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Summon: the vanilla pattern on the Tithe Court dais.
+- Nether Stars: one per player present, up to four (ladder-wide).
+- Act 7 material: Tithebone stays (Denying: no healing for 60 ticks).
+
+The questions as the planning pass left them:
+
 1. **The summon.** (a) Vanilla's pattern only, on the court's dais (the skulls, hunted from Act 4-5 wither
    skeletons, are the work); or (b) the pattern plus a crafted Tithe Frame of Act 6 parts fitted into the dais, to
    keep "you build the thing that calls the boss". I lean (a), since the skulls are the most recognisable summon in

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.critters;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyComponents;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
@@ -28,31 +29,33 @@ public final class GiltGameTest {
 
     @GameTest(template = "empty")
     public static void aGildedBeeIsBrushedForGiltOnceADay(GameTestHelper helper) {
-        Bee bee = helper.spawn(EntityType.BEE, new BlockPos(1, 2, 1));
-        bee.setNoAi(true);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        ItemStack brush = new ItemStack(Items.BRUSH);
-        player.setItemInHand(InteractionHand.MAIN_HAND, brush);
-        if (GiltBrushing.brush(bee, player, InteractionHand.MAIN_HAND)) {
-            helper.fail("A plain bee has no gilt");
-            return;
-        }
-        Gilding.gild(bee);
-        if (!GiltBrushing.brush(bee, player, InteractionHand.MAIN_HAND)) {
-            helper.fail("A gilded bee should give gilt to the brush");
-            return;
-        }
-        if (GiltBrushing.brush(bee, player, InteractionHand.MAIN_HAND)) {
-            helper.fail("Its gilt should take a day to grow back");
-            return;
-        }
-        if (brush.getDamageValue() != GiltBrushing.BRUSH_WEAR) {
-            helper.fail("Brushing should wear the brush by " + GiltBrushing.BRUSH_WEAR + ", got " + brush.getDamageValue());
-            return;
-        }
-        helper.succeedWhen(() -> helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class,
-                bee.getBoundingBox().inflate(2), e -> e.getItem().is(AlchemyRegistry.GILT.get())).size() == 1,
-                "one gilt should lie by the bee"));
+        Arena.whenLoaded(helper, new BlockPos(-3, 0, -3), new BlockPos(5, 6, 5), () -> {
+            Bee bee = helper.spawn(EntityType.BEE, new BlockPos(1, 2, 1));
+            bee.setNoAi(true);
+            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+            ItemStack brush = new ItemStack(Items.BRUSH);
+            player.setItemInHand(InteractionHand.MAIN_HAND, brush);
+            if (GiltBrushing.brush(bee, player, InteractionHand.MAIN_HAND)) {
+                helper.fail("A plain bee has no gilt");
+                return;
+            }
+            Gilding.gild(bee);
+            if (!GiltBrushing.brush(bee, player, InteractionHand.MAIN_HAND)) {
+                helper.fail("A gilded bee should give gilt to the brush");
+                return;
+            }
+            if (GiltBrushing.brush(bee, player, InteractionHand.MAIN_HAND)) {
+                helper.fail("Its gilt should take a day to grow back");
+                return;
+            }
+            if (brush.getDamageValue() != GiltBrushing.BRUSH_WEAR) {
+                helper.fail("Brushing should wear the brush by " + GiltBrushing.BRUSH_WEAR + ", got " + brush.getDamageValue());
+                return;
+            }
+            helper.succeedWhen(() -> helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class,
+                    bee.getBoundingBox().inflate(2), e -> e.getItem().is(AlchemyRegistry.GILT.get())).size() == 1,
+                    "one gilt should lie by the bee"));
+        });
     }
 
     @GameTest(template = "empty")

@@ -335,6 +335,14 @@ it):
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Hollow: it learns the sluices.
+- Keeper's Crucible: one per participant (ladder-wide rule).
+- The Great Casting copies the current target's tool: the player it is fighting sees it coming.
+
+The questions as the planning pass left them:
+
 1. **Hollow's counter.** (a) It learns the sluices, as above: it counters the mastery plan. (b) Keep the built and
    design-doc "stand still and it pours where you stand", and drop only the untelegraphed leap. (c) Both, which
    breaks rule 6's one counter.

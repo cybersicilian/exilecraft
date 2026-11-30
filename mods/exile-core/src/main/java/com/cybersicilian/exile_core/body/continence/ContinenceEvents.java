@@ -55,7 +55,7 @@ public final class ContinenceEvents {
         ItemStack used = event.getItem();
         Food food = FoodStacks.food(used);
         boolean drink = used.getUseAnimation() == UseAnim.DRINK;
-        if (food == null && !drink) return;
+        if ((food == null && !drink) || com.cybersicilian.exile_core.body.Needs.off(p)) return;
         Continence meter = state(p).meter;
         if (food != null) meter.ate(food.calories(), CFG);
         if (drink) meter.drank(CFG);
@@ -66,7 +66,11 @@ public final class ContinenceEvents {
     public void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator()) return;
         if (p.tickCount % 20 != 0) return;
-        state(p).meter.tick(1, CFG);
+        if (com.cybersicilian.exile_core.body.Needs.off(p)) {
+            if (state(p).meter.fill() > 0) state(p).set(0);   // no bodily needs: nothing to pass
+        } else {
+            state(p).meter.tick(1, CFG);
+        }
         if (p.hasEffect(ExileContinence.SOILED) && p.isInWaterRainOrBubble()) {
             p.removeEffect(ExileContinence.SOILED);
             Cue.done(p.serverLevel(), p.blockPosition());

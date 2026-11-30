@@ -2236,7 +2236,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createaddition:portable_energy_interface",
@@ -2479,7 +2479,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createdieselgenerators:burner",
@@ -2487,7 +2487,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createdieselgenerators:canister",
@@ -3223,6 +3223,14 @@
       "change": "cut"
     },
     {
+      "id": "createhorsepower:horse_crank",
+      "act": 1,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:afdd_16a",
       "act": 3,
       "change": "recipe",
@@ -3408,10 +3416,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:ceiling_light",
       "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:chain_barrier",
@@ -4080,10 +4085,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:street_lamp",
       "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:subsea_cable",

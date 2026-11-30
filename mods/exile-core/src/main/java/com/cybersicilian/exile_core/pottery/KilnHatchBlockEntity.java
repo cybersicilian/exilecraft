@@ -9,6 +9,9 @@ import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -41,7 +44,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * out and the fire dies (the fuel is spent, the pieces wait). An empty hand takes fired pieces out.
  */
 @KeepsState.Exempt("A worksite: breaking the hatch drops the pieces and, unlit, the fuel.")
-public class KilnHatchBlockEntity extends BlockEntity {
+public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station {
     private final List<ItemStack> pieces = new ArrayList<>();
     private final List<ItemStack> fuel = new ArrayList<>();
     private int energy, kindling, burnLeft, burnTotal;
@@ -92,65 +95,79 @@ public class KilnHatchBlockEntity extends BlockEntity {
         return KilnRules.need(base > 0 ? base : FuelTable.kilnDefaultEnergy(), Math.max(1, volume()));
     }
 
-    // --- loading ----------------------------------------------------------------------------------------------
+    // --- loading: the player's clicks and a worker's actions both come here (docs/station-work.md) --------------
 
-    public boolean addPiece(ServerPlayer player, ItemStack stack) {
+    public boolean addPiece(ServerPlayer player, ItemStack stack) { return addPiece(Worker.of(player), stack); }
+
+    public boolean addPiece(Worker who, ItemStack stack) {
         if (lit() || fired || energy > 0 || kindling > 0) {
-            return say(player, fired ? "exile_core.kiln.take_first" : "exile_core.kiln.already_fuelled");
+            return say(who, fired ? "exile_core.kiln.take_first" : "exile_core.kiln.already_fuelled");
         }
         Chamber.Scan s = scan();
-        if (s == null || !s.formed()) return say(player, problem(s));
+        if (s == null || !s.formed()) return say(who, problem(s));
         if (KilnRecipes.firing(level, stack, true) == null) {
-            return say(player, KilnRecipes.refusal(level, stack, true));
+            return say(who, KilnRecipes.refusal(level, stack, true));
         }
         int room = KilnRules.capacity(volume()) - count();
-        if (room <= 0) return say(player, "exile_core.kiln.full");
+        if (room <= 0) return say(who, "exile_core.kiln.full");
         int n = Math.min(room, stack.getCount()); // one use sets the whole held stack in (fewer clicks)
         merge(pieces, stack.copyWithCount(n));
-        if (!player.getAbilities().instabuild) stack.shrink(n);
+        if (who.spends()) stack.shrink(n);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
         changed();
-        Cue.glance(player, worldPosition, Cue.Gauge.FILL, count() / (double) KilnRules.capacity(volume()), pieces.toArray(ItemStack[]::new));
+        double fill = count() / (double) KilnRules.capacity(volume());
+        ItemStack[] shown = pieces.toArray(ItemStack[]::new);
+        who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FILL, fill, shown));
         return true;
     }
 
-    public void addFuel(ServerPlayer player, ItemStack stack) {
-        if (lit() || fired) return;
+    public boolean addFuel(ServerPlayer player, ItemStack stack) { return addFuel(Worker.of(player), stack); }
+
+    /** Packs as much of {@code stack} as the firing still takes; true if any went in. */
+    public boolean addFuel(Worker who, ItemStack stack) {
+        if (lit() || fired) return false;
         if (pieces.isEmpty()) {
-            say(player, "exile_core.pottery.kiln.no_pieces");
-            return;
+            say(who, "exile_core.pottery.kiln.no_pieces");
+            return false;
         }
         int need = need(), min = FuelTable.kilnMinKindling();
         int took = 0;
         // One use packs as much of the held stack as the firing still takes (a big kiln wants a lot of fuel).
         while (!stack.isEmpty()) {
+            if (!takesFuel(stack, need, min)) break;
             boolean isKindling = FuelTable.kindling(stack);
-            int e = FuelTable.energy(stack);
-            if (!FireRules.accepts(energy, e, need) && !(isKindling && kindling < min)) break;
-            energy = FireRules.add(energy, e, need);
+            energy = FireRules.add(energy, FuelTable.energy(stack), need);
             if (isKindling) kindling++;
             boolean bucket = stack.hasCraftingRemainingItem();
             if (!bucket) merge(fuel, stack.copyWithCount(1));
-            FuelTable.consume(player, stack);
+            FuelTable.consume(who, stack);
             took++;
-            if (bucket || player.getAbilities().instabuild && took >= 64) break;
+            if (bucket || !who.spends() && took >= 64) break;
         }
         if (took == 0) {
-            say(player, FireRules.kilnReady(energy, need, kindling, min) ? "exile_core.pottery.kiln.packed"
+            say(who, FireRules.kilnReady(energy, need, kindling, min) ? "exile_core.pottery.kiln.packed"
                     : FuelTable.energy(stack) <= 0 && !FuelTable.kindling(stack) ? "exile_core.pottery.kiln.wont_burn"
                     : "exile_core.pottery.kiln.needs_kindling");
-            return;
+            return false;
         }
         if (level != null) level.playSound(null, worldPosition, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
         changed();
-        status(player);
+        status(who);
+        return true;
     }
 
-    public boolean light(ServerPlayer player) {
+    private boolean takesFuel(ItemStack stack, int need, int min) {
+        return FuelTable.burnable(stack)
+                && (FireRules.accepts(energy, FuelTable.energy(stack), need) || FuelTable.kindling(stack) && kindling < min);
+    }
+
+    public boolean light(ServerPlayer player) { return light(Worker.of(player)); }
+
+    public boolean light(Worker who) {
         Chamber.Scan s = scan();
-        if (s == null || !s.formed()) return say(player, problem(s));
+        if (s == null || !s.formed()) return say(who, problem(s));
         if (!FireRules.kilnReady(energy, need(), kindling, FuelTable.kilnMinKindling())) {
-            status(player);
+            status(who);
             return false;
         }
         int ticks = 0;
@@ -162,43 +179,100 @@ public class KilnHatchBlockEntity extends BlockEntity {
         burnLeft = burnTotal;
         setLit(true);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
-        say(player, "exile_core.pottery.kiln.lit");
+        say(who, "exile_core.pottery.kiln.lit");
         return true;
     }
 
+    /** Lights it with {@code igniter}, which is worn or spent if it caught (a torch is neither). */
+    public boolean ignite(Worker who, ItemStack igniter) {
+        if (lit() || !light(who)) return false;
+        if (!igniter.is(Items.TORCH)) who.use(igniter);
+        return true;
+    }
+
+    /** One stack of fired pieces out, or empty. */
+    public ItemStack takeFired() {
+        if (!fired || pieces.isEmpty()) return ItemStack.EMPTY;
+        ItemStack s = pieces.remove(pieces.size() - 1);
+        if (pieces.isEmpty()) fired = false;
+        changed();
+        return s;
+    }
+
+    public void handUse(ServerPlayer player) { handUse(Worker.of(player)); }
+
     /** An empty hand: fired pieces out (sneak: all of them), else the status or what is wrong with the chamber. */
-    public void handUse(ServerPlayer player) {
+    public void handUse(Worker who) {
         if (fired && !pieces.isEmpty()) {
-            int stacks = player.isShiftKeyDown() ? pieces.size() : 1;
-            for (int i = 0; i < stacks && !pieces.isEmpty(); i++) {
-                ItemStack s = pieces.remove(pieces.size() - 1);
-                if (!player.getInventory().add(s)) player.drop(s, false);
-            }
-            if (pieces.isEmpty()) fired = false;
-            changed();
+            int stacks = who.bulk() ? pieces.size() : 1;
+            for (int i = 0; i < stacks; i++) who.receive(takeFired());
             return;
         }
         if (lit()) {
-            Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, progress(), pieces.toArray(ItemStack[]::new));
+            float done = progress();
+            ItemStack[] shown = pieces.toArray(ItemStack[]::new);
+            who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, done, shown));
             return;
         }
         Chamber.Scan s = scan();
         if (s == null || !s.formed()) {
-            say(player, problem(s));
+            say(who, problem(s));
             if (s != null && level instanceof net.minecraft.server.level.ServerLevel sl) {
-                sl.sendParticles(player, net.minecraft.core.particles.ParticleTypes.SMOKE, true,
-                        s.x() + 0.5, s.y() + 0.5, s.z() + 0.5, 8, 0.2, 0.2, 0.2, 0.01);
+                who.cue(p -> sl.sendParticles(p, net.minecraft.core.particles.ParticleTypes.SMOKE, true,
+                        s.x() + 0.5, s.y() + 0.5, s.z() + 0.5, 8, 0.2, 0.2, 0.2, 0.01));
             }
             return;
         }
-        if (pieces.isEmpty()) Cue.glance(player, worldPosition, Cue.Gauge.FILL, 0);
-        else status(player);
+        if (pieces.isEmpty()) who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FILL, 0));
+        else status(who);
     }
 
-    private void status(ServerPlayer player) {
+    // --- the station's verbs for workers (Workable.Station) ----------------------------------------------------
+
+    @Override
+    public Step next() {
+        if (fired && !pieces.isEmpty()) return new Step.Take(pieces.get(pieces.size() - 1).copy());
+        if (lit()) return new Step.Wait(burnLeft);
+        Chamber.Scan s = scan();
+        if (s == null || !s.formed()) {
+            return new Step.Blocked(s == null ? List.of() : List.of(new BlockPos(s.x(), s.y(), s.z())));
+        }
         int need = need(), min = FuelTable.kilnMinKindling();
-        if (kindling < min) Cue.want(player, worldPosition, Items.STICK);
-        else Cue.glance(player, worldPosition, Cue.Gauge.FUEL, energy / (double) Math.max(1, need));
+        Step fuelOrLight = FireRules.kilnReady(energy, need, kindling, min)
+                ? new Step.Stroke(st -> st.is(PotteryRegistry.IGNITERS), List.of(Cue.of(PotteryRegistry.IGNITERS)))
+                : Step.Load.of("fuel", st -> takesFuel(st, need, min),
+                        kindling < min && energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(Items.CHARCOAL)});
+        boolean loading = energy == 0 && kindling == 0 && count() < KilnRules.capacity(volume());
+        if (!loading) return fuelOrLight;
+        Step.Load pieceStep = Step.Load.of("piece", st -> KilnRecipes.firing(level, st, true) != null, Cue.of(PotteryRegistry.FIRABLE));
+        return pieces.isEmpty() ? pieceStep : pieceStep.orElse(fuelOrLight);
+    }
+
+    /** Pieces while it is still being loaded, else fuel: the same choice the hatch makes for a held item. */
+    @Override
+    public boolean offer(Worker who, ItemStack held) {
+        boolean piece = energy == 0 && kindling == 0 && KilnRecipes.firing(level, held, true) != null;
+        if (!piece && FuelTable.burnable(held) && !pieces.isEmpty() && !fired) return addFuel(who, held);
+        return addPiece(who, held); // a piece, or a refusal the hatch shows
+    }
+
+    @Override
+    public boolean stroke(Worker who, ItemStack tool) {
+        return tool.is(PotteryRegistry.IGNITERS) && ignite(who, tool);
+    }
+
+    @Override
+    public ItemStack take(Worker who) {
+        return takeFired();
+    }
+
+    private void status(Worker who) {
+        int need = need(), min = FuelTable.kilnMinKindling();
+        if (kindling < min) who.cue(p -> Cue.want(p, worldPosition, Items.STICK));
+        else {
+            double share = energy / (double) Math.max(1, need);
+            who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FUEL, share));
+        }
     }
 
     private static String problem(@Nullable Chamber.Scan s) {
@@ -206,13 +280,14 @@ public class KilnHatchBlockEntity extends BlockEntity {
         return "exile_core.kiln.problem." + s.problem().name().toLowerCase(java.util.Locale.ROOT);
     }
 
-    private boolean say(ServerPlayer player, String key) {
+    private boolean say(Worker who, String key) {
         if (key.equals("exile_core.pottery.kiln.lit")) {
-            Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, 0, pieces.toArray(ItemStack[]::new));
+            ItemStack[] shown = pieces.toArray(ItemStack[]::new);
+            who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, 0, shown));
         } else if (key.equals("exile_core.pottery.kiln.needs_kindling")) {
-            Cue.want(player, worldPosition, Items.STICK);
+            who.cue(p -> Cue.want(p, worldPosition, Items.STICK));
         } else {
-            Cue.no(player, worldPosition);
+            who.cue(p -> Cue.no(p, worldPosition));
         }
         return false;
     }

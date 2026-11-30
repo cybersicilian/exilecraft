@@ -1,0 +1,11 @@
+{
+  "cookingTime": 540,
+  "ingredient": {
+    "item": "goety:jade_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:awakened_emerald_block"
+  },
+  "type": "goety:cursed_infuser_recipes"
+}

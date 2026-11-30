@@ -1,0 +1,81 @@
+package com.cybersicilian.exile_core.crafting.rules;
+
+import com.cybersicilian.exile.rules.recipes.RecipeRules;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.logging.LogUtils;
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+import org.slf4j.Logger;
+
+/**
+ * Reads the recipe rule files, {@code data/<any namespace>/exile/recipe_rules/**.json}, from the server's data
+ * ({@link RecipeRules} says what each list means). A data pack overrides a file at the same path, as with any data. The
+ * recipe manager reads them at the start of every recipe load (see {@code mixin.RecipeManagerRulesMixin}); the last
+ * load's rules and counts stay readable for tests and commands.
+ */
+public final class RecipeRuleFiles {
+    public static final String DIR = "exile/recipe_rules";
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    /** What the last recipe load did. */
+    public record Stats(RecipeRules rules, int files, int removedById, int removedParsed) {
+        static final Stats NONE = new Stats(RecipeRules.NONE, 0, 0, 0);
+    }
+
+    private static volatile Stats last = Stats.NONE;
+
+    private RecipeRuleFiles() {}
+
+    public static Stats last() { return last; }
+
+    /** Every rule file in {@code resources}, merged. A file that doesn't parse is logged and skipped. */
+    public static Stats load(ResourceManager resources) {
+        Map<ResourceLocation, Resource> found = resources.listResources(DIR, id -> id.getPath().endsWith(".json"));
+        List<RecipeRules.Spec> specs = new ArrayList<>();
+        for (Map.Entry<ResourceLocation, Resource> e : found.entrySet()) {
+            try (Reader reader = e.getValue().openAsReader()) {
+                specs.add(spec(JsonParser.parseReader(reader).getAsJsonObject()));
+            } catch (Exception ex) {
+                LOGGER.error("Exile recipe rules: skipping {}: {}", e.getKey(), ex.toString());
+            }
+        }
+        Stats stats = new Stats(RecipeRules.of(specs), specs.size(), 0, 0);
+        last = stats;
+        return stats;
+    }
+
+    /** Records how many recipes the load removed before parsing. */
+    public static void removedById(int removed) {
+        Stats s = last;
+        last = new Stats(s.rules(), s.files(), removed, 0);
+    }
+
+    /** Records how many it removed after parsing, and logs the load's totals. */
+    public static void removedParsed(int removed) {
+        Stats s = last;
+        last = new Stats(s.rules(), s.files(), s.removedById(), removed);
+        LOGGER.info("Exile recipe rules: {} files ({}); removed {} recipes by id and {} by type or output",
+                s.files(), s.rules().describe(), s.removedById(), removed);
+    }
+
+    static RecipeRules.Spec spec(JsonObject o) {
+        return new RecipeRules.Spec(strings(o, "remove"), strings(o, "keep"), strings(o, "remove_types"),
+                strings(o, "remove_outputs"));
+    }
+
+    private static List<String> strings(JsonObject o, String key) {
+        if (!o.has(key)) return List.of();
+        JsonArray a = o.getAsJsonArray(key);
+        List<String> out = new ArrayList<>(a.size());
+        for (JsonElement e : a) out.add(e.getAsString());
+        return out;
+    }
+}

@@ -128,9 +128,17 @@ public final class ToolPlans {
                 && !IMaterialItem.getMaterialFromStack(stack).getId().equals(MaterialId.UNKNOWN);
     }
 
-    /** Whether the stack can be laid on a bench: a Tinkers part with a material, or a fitting some plan takes. */
-    public static boolean canLay(ItemStack stack) {
-        return isPart(stack) || SOURCES.stream().anyMatch(s -> s.lays(stack));
+    /**
+     * Whether the stack can be laid beside {@code laid} on a bench: a Tinkers part with a material, or a piece some
+     * plan takes there.
+     */
+    public static boolean canLay(ItemStack stack, List<ItemStack> laid) {
+        return isPart(stack) || SOURCES.stream().anyMatch(s -> s.lays(stack, laid));
+    }
+
+    /** Whether sneak-using the stack on an empty bench starts laying: a Tinkers part, or what some plan starts with. */
+    public static boolean canStart(ItemStack stack) {
+        return isPart(stack) || SOURCES.stream().anyMatch(s -> s.starts(stack));
     }
 
     /** Everything these laid stacks make exactly, from every source, sorted by output id. */

@@ -1,0 +1,50 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:archer_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:miner_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:prize_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:skull_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:lapis_lazuli",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:tnt",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:gunpowder",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "exile_commons:silver_coin",
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:archaeology/desert_pyramid",
+  "type": "minecraft:archaeology"
+}

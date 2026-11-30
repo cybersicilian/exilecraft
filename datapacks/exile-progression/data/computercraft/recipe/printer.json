@@ -1,33 +1,40 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "computercraft"
-    }
-  ],
-  "type": "minecraft:crafting_shaped",
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:plates/iron"
-    },
     "B": {
       "tag": "c:plates/brass"
     },
-    "R": {
-      "tag": "c:dusts/redstone"
-    },
     "D": {
       "tag": "c:dyes"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
     }
   },
   "pattern": [
-    "III",
-    "BRB",
-    "IDI"
+    "IIII",
+    "BRMB",
+    "IDDI"
   ],
   "result": {
     "count": 1,
     "id": "computercraft:printer"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

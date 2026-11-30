@@ -20,7 +20,9 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import com.cybersicilian.exile.rules.units.EnergyUnits;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraft.world.item.crafting.RecipeType;
 
 /**
@@ -91,6 +93,26 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
         campfireMax = cMax;
     }
 
+    /**
+     * Furnaces burn what the table names for as long as a fire would (#35: one fuel table): a named item's burn time
+     * becomes its energy over the factor. Unnamed items keep their own burn time, which the table reads.
+     */
+    public static void furnaceBurnTime(FurnaceFuelBurnTimeEvent e) {
+        ItemStack stack = e.getItemStack();
+        if (stack.isEmpty() || perBurnTick <= 0) return;
+        for (Named o : overrides) {
+            if (matches(stack, o.match())) {
+                e.setBurnTime((int) Math.round(o.energy() / perBurnTick));
+                return;
+            }
+        }
+    }
+
+    /** A fire's energy in joules (one unit is one burn tick at the default factor, 2.5 kJ: coal is 4 MJ). */
+    public static double joules(ItemStack stack) {
+        return energy(stack) / perBurnTick * EnergyUnits.JOULES_PER_BURN_TICK;
+    }
+
     /** The energy one of this item gives a fire: a named value, else its burn time times the factor. */
     public static int energy(ItemStack stack) {
         if (stack.isEmpty()) return 0;
@@ -114,6 +136,14 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
         ItemStack left = held.hasCraftingRemainingItem() ? held.getCraftingRemainingItem().copy() : ItemStack.EMPTY;
         held.shrink(1);
         if (!left.isEmpty() && !player.getInventory().add(left)) player.drop(left, false);
+    }
+
+    /** As {@link #consume(Player, ItemStack)}, for anyone working a station; the bucket goes back to the worker. */
+    public static void consume(com.cybersicilian.exile_core.work.Worker who, ItemStack held) {
+        if (!who.spends()) return;
+        ItemStack left = held.hasCraftingRemainingItem() ? held.getCraftingRemainingItem().copy() : ItemStack.EMPTY;
+        held.shrink(1);
+        who.receive(left);
     }
 
     public static int kilnDefaultEnergy() { return kilnDefault; }

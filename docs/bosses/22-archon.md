@@ -362,6 +362,14 @@ and fires half as often. With eight, Seal Arcs come in pairs at 180° and the Sp
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Summon: the hatch opens on the Hollow Star; the Echoes are optional.
+- Length: 8 to 10 minutes, 3 phases.
+- Put-back: position and health, both ways.
+
+The questions as the planning pass left them:
+
 1. **What calls him.** (a) The hatch frosts and opens by itself when the Hollow Star falls and the Echoes stay
    optional (the roster's gate, as written). (b) The three Echo Cores set into the twelfth pod's panel, which makes the
    Echoes required; that changes the roster's gate, so it is Ian's call, and the Echoes plan would need the same change.

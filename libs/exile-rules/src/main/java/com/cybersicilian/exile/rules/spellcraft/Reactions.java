@@ -8,7 +8,7 @@ import java.util.Set;
 /**
  * How a hit reacts with the stains already on its target (docs/progression/spellcraft.md, Stains and liquids). A
  * reaction is a stain on the target plus what hits it (a school's words, or a stain being applied), and what happens.
- * The table is data: Exile Core reads {@code exile_core/stains/reactions.json} into {@link Rule}s, and
+ * The table is data: Exile Core reads {@code data/<ns>/exile/spellcraft/reactions/*.json} (Exile Core ships {@code exile_core:stains}) into {@link Rule}s, and
  * {@link #DEFAULT} is the table that file starts from (and what the tests check).
  */
 public final class Reactions {

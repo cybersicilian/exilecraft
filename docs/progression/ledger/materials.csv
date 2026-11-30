@@ -4,6 +4,13 @@ chemlib,chemlib:hydrogen,,item,3,no recipe makes it in this pack,,,,hide,datapac
 chemlib,chemlib:hydrogen_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:helium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:helium_bucket,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:magnesium,,item,3,electrolysis of molten salt beside sodium and chlorine (Act 3),,,,hide,datapack,exile_core Chemist's Chart entry (#34),"Isolation act decided (#371): in rock, leaves and obsidian from Act 0, isolated at Act 3; no item of its own"
+chemlib,chemlib:neon,,item,7,air separation beside nitrogen (Act 7),,,,hide,datapack,exile_core Chemist's Chart entry (#34),"Isolation act decided (#371): neon tubes hold it from Act 1, the gas is separated at Act 7; no item of its own"
+chemlib,chemlib:argon,,item,8,CelesTech's air intake and gas centrifuge (Act 8),,,,hide,datapack,celestech:argon,Isolation act decided (#371): CelesTech's argon is the one argon (materials Wave 3b)
+chemlib,chemlib:chromium,,item,8,reduced from chromite or ruby at Act 8,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): held by ruby; isolated at Act 8; no item of its own
+chemlib,chemlib:radon,,item,8,collected from uranium's decay at Act 8 (Alex's Caves radon lamps hold it),,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): the uranium act; no item of its own
+chemlib,chemlib:technetium,,item,9,made only in a reactor: CelesTech's technetium rod (Act 9),,,,hide,datapack,celestech:technetium_rod,"Isolation act decided (#371): synthetic, the rod is its one form"
+chemlib,chemlib:beryllium,,item,9,reduced from emerald (beryl) at Act 9 beside aluminium,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): held by emerald; isolated at Act 9; no item of its own
 chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lithium_dust,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_ingot,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
@@ -954,7 +961,7 @@ createchromaticreturn,recipe:createchromaticreturn:shadow_steel_recipe,Shadow St
 better_material,better_material:material_scrab,Material Scrap,item,-,crushing tuff,,,,cut,datapack,create:crushing/tuff (Create's own nugget recovery from tuff),a second stone-to-nuggets route; auto_tuff turned lava and cobblestone into ore
 better_material,recipe:better_material:auto_tuff,"Tuff from flint, cobblestone and lava",recipe,-,cut,,,,cut,datapack,tuff from the world (finite),rule 5: with the cobblestone generator it was an ore generator
 create_diamond_factory,create_diamond_factory:*,Freeze chain (synthetic diamond),item,7,freeze ingot base needs nickel (Act 7); superheated mixing,create:mechanical_mixer,alchemy,46,gate,datapack,,synthetic diamond is an Act 7 infinite-source verb: ice and nickel into diamond
-create_mechanical_extruder,create_mechanical_extruder:mechanical_extruder,Mechanical Extruder,block,7,nickel (Act 7): infinite stone waits for Act 7,exile:engineering_bench,engineering,46,gate,datapack,,
+create_mechanical_extruder,create_mechanical_extruder:mechanical_extruder,Mechanical Extruder,block,7,nickel (Act 7): infinite stone waits for Act 7,exile:engineering_bench,engineering,46,gate,datapack,,ring 5 recipe (#700)
 create_mechanical_extruder,create_mechanical_extruder:mechanical_brass_extruder,Mechanical Brass Extruder,block,7,nickel (Act 7),create:mechanical_crafter,engineering,46,gate,datapack,,kept: its verb is bulk output for the same recipes
 create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/cobblestone,Extruded cobblestone,recipe,-,cut,,,,cut,datapack,createcobblestone:mechanical_generator (the one early infinite),rule 1
 create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/*,"Extruded stones, obsidian, end stone",recipe,7,the extruder (Act 7); end stone needs the End (Act 8),create_mechanical_extruder:mechanical_extruder,,,gate,datapack,,
@@ -970,9 +977,9 @@ createoreexcavation,mechanic:createoreexcavation_veins,Endless veins,mechanic,8,
 almostunified,mechanic:almost_unified,Almost Unified: one item per element and alloy,config,0,pack/config/almostunified,,,,config,config,,priorities and overrides in families/materials.md (canonical table); recipe viewer hiding and loot unification on
 tfmg,tfmg:cinderblock,Cinderblock (item),item,-,folded,,,,cut,datapack,tfmg:cinder_block,wave 3 fold: concrete goes straight into the cinder block recipe
 tfmg,tfmg:cinderflourblock,Cinderflourblock (item),item,-,folded,,,,cut,datapack,tfmg:cinderflour_block,wave 3 fold: cinder flour goes straight into the cinderflour block recipe
-chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (interim tin),recipe,1,create:millstone,create:millstone,smithing,5,recipe,datapack,,"R9: no tin ore exists; 12% tin oxide per sand, smelted to tin. Remove when world generation places a tin ore (#7)"
+chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (interim tin),recipe,-,cut: tin stone is placed now (#7),,,,cut,datapack,exile_wilderness:cassiterite_ore,R9 interim removed: the recipe file is deleted
 chemlib,recipe:chemlib:smelting/tin_ingot_from_cassiterite,Tin from cassiterite,recipe,1,smelted in a blast furnace,exile_core:blast_furnace,smithing,5,recipe,datapack,,
-chemlib,mechanic:tin_ore,Tin ore (planned),hook,1,world generation (#7),,,,hook,core-hook,,"the real tin source; when it lands, drop the sand milling recipe"
+chemlib,mechanic:tin_ore,Tin ore,mechanic,1,"exile-ores row tin: tin stone in stone, -16 to 80",,,,worldgen,datapack,,the real tin source (#7); the sand milling interim is cut
 chemlib,recipe:chemlib:mixing/salt_from_water,Salt by evaporation,recipe,1,create:mixer (heated),create:mechanical_mixer,alchemy,5,recipe,datapack,,the one salt (c:dusts/salt) before Garnished's Act 3 chain
 chemlib,recipe:chemlib:mixing/lye_from_ash,Lye from wood ash,recipe,1,create:mixer,create:mechanical_mixer,alchemy,5,recipe,datapack,,leach ash with water: the one lye recipe
 chemlib,recipe:chemlib:crushing/ilmenite,Crushed ilmenite,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,
@@ -987,3 +994,4 @@ tfmg,tfmg:napalm_bomb,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,da
 tfmg,tfmg:napalm_potato,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
 tfmg,tfmg:concrete_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
 tfmg,tfmg:concrete_mixture,Concrete Mixture,item,1,"sand, cement and gravel",create:mechanical_mixer,construction,5,keep,none,,
+createoreexcavation,createoreexcavation:drill,Drill,block,8,"platinum (Act 8, Hardmode): endless veins wait for the End",exile:grand_assembly_table,engineering,55,gate,datapack,,split from the createoreexcavation:* row for its big-grid recipe; ring 6 recipe (#700)

@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "minecraft:end_stone_brick_slab"
+    },
+    {
+      "item": "minecraft:end_stone_brick_slab"
+    },
+    {
+      "item": "minecraft:end_stone_brick_slab"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "goety:ectoplasm"
+    }
+  ],
+  "reagent": {
+    "item": "goety:animation_core"
+  },
+  "result": {
+    "count": 3,
+    "id": "goety:plinth_end_stone"
+  },
+  "sourceCost": 100
+}

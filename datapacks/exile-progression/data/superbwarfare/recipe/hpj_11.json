@@ -1,0 +1,14 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "defense",
+  "inputs": [
+    "5 #c:storage_blocks/steel",
+    "superbwarfare:cannon_core",
+    "9 superbwarfare:small_battery_pack",
+    "oritech:motor",
+    "minecraft:observer"
+  ],
+  "result": {
+    "entity": "superbwarfare:hpj_11"
+  }
+}

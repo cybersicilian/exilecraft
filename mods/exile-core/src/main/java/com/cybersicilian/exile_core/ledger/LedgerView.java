@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.ledger;
 import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.CharacterLevel;
+import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Nutrients;
 import com.cybersicilian.exile.rules.Perks;
@@ -15,6 +16,7 @@ import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.SkillDraft;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,10 +28,11 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Everything the Ledger's pages show, read on the server and sent whole when the book opens (and again after each
- * choice made in it). Plain records so the client screen never touches server tables: perk states are worked out
- * here with the same {@link Progress#check} the commands use.
+ * choice made in it). Plain records so the client screen never touches server tables. Discovery first (Ian,
+ * 2026-11-29): only skills the player has trained are written, only the perks and feats they took or were dealt,
+ * and only the unlocks already reached; the perk trees themselves never leave the server.
  */
-public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> feats,
+public record LedgerView(Self character, List<Card> offer, List<SkillPage> skills, List<FeatLine> feats,
                          List<BackgroundLine> backgrounds, Meals meals, List<String> notes,
                          List<TableLine> table, List<ChapterPage> leads, String pinned, Home home,
                          List<LedgerPlaces.Place> places, BestiaryView bestiary) {
@@ -45,27 +48,38 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
     /** A chapter of the Leads, with only the leads the player knows: open first, then struck through. */
     public record ChapterPage(String id, String title, String closing, boolean closed, List<LeadPage> leads) {}
 
-    public record Self(int level, double xp, double from, double to, int perkFree, int picksFree, int featsFree,
-                            int featsEarned, int[] attributes, int limbBonus, int stamina, int carry, int mana,
+    public record Self(int level, double xp, double from, double to, int drafts, int[] attributes, int limbBonus,
+                            int stamina, int carry, int mana,
                             String background, String trait, String flaw, boolean flawOff, boolean canBuyFlaw) {}
 
     public record Bonus(String text, String value) {}
 
     public record Unlock(int level, String text) {}
 
-    /** state: 0 locked, 1 can take now, 2 taken. why: the check result when locked (e.g. SKILL_TOO_LOW). */
-    public record Star(String id, String name, String text, String branch, String requires, int level, boolean capstone,
-                       int state, String why) {}
+    /**
+     * One card of the level-up offer. kind is a {@link com.cybersicilian.exile.rules.Draft.Kind} id; an attribute
+     * card's name and text come from the client's lang file, so they are empty here. icon is an item id or "".
+     * fresh: no player in this world has kept it yet.
+     */
+    public record Card(String key, String kind, String id, String name, String text, String skill, String icon,
+                       boolean fresh) {
+        public boolean attribute() { return "attribute".equals(kind); }
+    }
 
-    public record SkillPage(Skill skill, int level, long xp, long from, long to, int legendary, boolean working,
-                            boolean canLegendary, String trainedBy, String stations, List<Bonus> bonuses,
-                            List<Unlock> unlocks, List<String> branches, List<Star> stars) {
-        public int taken() { return (int) stars.stream().filter(s -> s.state == 2 && s.branch != null).count(); }
+    /** A perk the player took, or was dealt and passed over (glimpsed). */
+    public record PerkLine(String id, String name, String text, String icon, boolean taken) {}
+
+    /** unlocks: only the ones reached. nextUnlock: the level of the next one, or 0 when none is left. */
+    public record SkillPage(Skill skill, int level, long xp, long from, long to, int legendary, boolean canLegendary,
+                            String trainedBy, String stations, List<Bonus> bonuses, List<Unlock> unlocks,
+                            int nextUnlock, List<PerkLine> perks) {
+        public int taken() { return (int) perks.stream().filter(PerkLine::taken).count(); }
 
         public float fraction() { return to <= from ? 1f : (float) (xp - from) / (to - from); }
     }
 
-    public record FeatLine(String id, String name, String text, boolean taken) {}
+    /** A feat the player took, or was dealt and passed over. */
+    public record FeatLine(String id, String name, String text, String icon, boolean taken) {}
 
     public record BackgroundLine(String id, String name, String headStart, String trait, String flaw) {}
 
@@ -75,11 +89,15 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
     public record MealLine(String food, double calories, String tier) {}
 
     public record Meals(double calories, int max, double[] nutrients, double density, double balance, double variety,
-                        double meals, double home, double homeScore, double total, List<MealLine> recent) {}
+                        double meals, double home, double homeScore, double total, List<MealLine> recent,
+                        boolean needsOff) {}
 
     /** One room of the home, as the Home spread draws it. plan: floor columns packed x << 16 | z from the house corner. */
     public record HomeRoom(String type, String source, double score, int tier, List<String> problems, boolean bed,
-                           int[] plan) {}
+                           int[] plan, String climate) {
+        /** The room's climate bands (#436), {@code warmth,wetness,storage} ids, or none when it was not read. */
+        public String[] bands() { return climate.isEmpty() ? new String[0] : climate.split(","); }
+    }
 
     /**
      * The player's home. present is false before a bed is claimed; found is false when the claimed bed's room
@@ -105,10 +123,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         c.putDouble("xp", p.characterXp());
         c.putDouble("from", CharacterLevel.xpForLevel(level));
         c.putDouble("to", CharacterLevel.xpForLevel(level + 1));
-        c.putInt("perk_free", p.perkPointsFree());
-        c.putInt("picks_free", p.attributePicksFree());
-        c.putInt("feats_free", p.featsFree());
-        c.putInt("feats_earned", p.featsEarned());
+        c.putInt("drafts", p.draftsPending());
         int[] attrs = new int[Attribute.values().length];
         for (Attribute a : Attribute.values()) attrs[a.ordinal()] = p.attribute(a);
         c.putIntArray("attrs", attrs);
@@ -123,20 +138,39 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
             c.putString("flaw", bg.flawText());
         }
         c.putBoolean("flaw_off", p.flawBoughtOff());
-        c.putBoolean("can_buy_flaw", bg != null && !p.flawBoughtOff() && p.perkPointsFree() >= Perks.FLAW_BUYOFF_POINTS);
+        c.putBoolean("can_buy_flaw", bg != null && p.canBuyOffFlaw());
         t.put("character", c);
+
+        ListTag offer = new ListTag();
+        java.util.Set<String> census = com.cybersicilian.exile_core.skills.PerkCensus.get(player.server).picked();
+        for (String key : SkillDraft.dealIfNeeded(player)) {
+            SkillDraft.describe(key).ifPresent(shown -> {
+                CompoundTag ct = new CompoundTag();
+                ct.putString("key", key);
+                ct.putString("kind", shown.card().kind().id());
+                ct.putString("id", shown.card().id());
+                ct.putString("name", shown.name());
+                ct.putString("text", shown.text());
+                ct.putString("skill", shown.skill() == null ? "" : shown.skill().id());
+                ct.putString("icon", shown.icon());
+                ct.putBoolean("fresh", shown.card().kind() != Draft.Kind.ATTRIBUTE && !census.contains(key));
+                offer.add(ct);
+            });
+        }
+        t.put("offer", offer);
 
         ListTag skills = new ListTag();
         for (Skill s : Skill.values()) {
+            if (!p.discovered(s)) continue;
             CompoundTag k = new CompoundTag();
             int lvl = p.level(s);
             k.putString("id", s.id());
+            k.putString("area", s.area().id());   // a data skill registers on the client from this
             k.putInt("level", lvl);
             k.putLong("xp", p.xp(s));
             k.putLong("from", XpCurve.xpForLevel(lvl));
             k.putLong("to", lvl >= XpCurve.MAX_LEVEL ? XpCurve.xpForLevel(lvl) : XpCurve.xpForLevel(lvl + 1));
             k.putInt("legendary", p.legendary(s));
-            k.putBoolean("working", p.workingAt(s));
             k.putBoolean("can_legendary", p.canMakeLegendary(s));
             SkillTable.def(s).ifPresent(def -> {
                 k.putString("trained_by", def.trainedBy());
@@ -153,31 +187,23 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
                 k.put("bonuses", bonuses);
                 ListTag unlocks = new ListTag();
                 for (SkillTable.Unlock u : def.unlocks()) {
+                    if (u.level() > lvl) {
+                        k.putInt("next_unlock", u.level());
+                        break;
+                    }
                     CompoundTag ut = new CompoundTag();
                     ut.putInt("level", u.level());
                     ut.putString("text", u.text());
                     unlocks.add(ut);
                 }
                 k.put("unlocks", unlocks);
-                ListTag branches = new ListTag();
-                for (String b : def.constellation().branches()) branches.add(net.minecraft.nbt.StringTag.valueOf(b));
-                k.put("branches", branches);
-                ListTag stars = new ListTag();
+                ListTag perks = new ListTag();
                 for (Perks.Node n : def.constellation().nodes()) {
-                    CompoundTag st = new CompoundTag();
-                    st.putString("id", n.id());
-                    st.putString("name", n.name());
-                    st.putString("text", n.text());
-                    if (n.branch() != null) st.putString("branch", n.branch());
-                    if (n.requires() != null) st.putString("requires", n.requires());
-                    st.putInt("level", n.level());
-                    st.putBoolean("capstone", n.capstone());
-                    Perks.TakeResult r = p.check(n);
-                    st.putInt("state", p.has(n.id()) ? 2 : r == Perks.TakeResult.OK ? 1 : 0);
-                    st.putString("why", r.name());
-                    stars.add(st);
+                    boolean taken = p.has(n.id());
+                    if (!taken && !p.seen().contains(new Draft.Card(Draft.Kind.PERK, n.id()).key())) continue;
+                    perks.add(line(n.id(), n.name(), n.text(), taken));
                 }
-                k.put("stars", stars);
+                k.put("perks", perks);
             });
             skills.add(k);
         }
@@ -185,12 +211,10 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
 
         ListTag feats = new ListTag();
         for (Feats.Feat f : SkillTable.feats().values()) {
-            CompoundTag ft = new CompoundTag();
-            ft.putString("id", f.id());
-            ft.putString("name", f.name());
-            ft.putString("text", f.text());
-            ft.putBoolean("taken", p.hasFeat(f.id()));
-            feats.add(ft);
+            boolean taken = p.hasFeat(f.id());
+            if (taken || p.seen().contains(new Draft.Card(Draft.Kind.FEAT, f.id()).key())) {
+                feats.add(line(f.id(), f.name(), f.text(), taken));
+            }
         }
         t.put("feats", feats);
 
@@ -221,6 +245,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         m.putDouble("balance", stomach.balance());
         m.putDouble("variety", stomach.variety());
         m.putDouble("meals", data.mealsMultiplier());
+        m.putBoolean("needs_off", data.needsOff());
         m.putDouble("home", data.homeMultiplier());
         m.putDouble("home_score", data.homeScore());
         m.putDouble("total", data.multiplier());
@@ -262,6 +287,16 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         t.put("places", LedgerPlaces.write(player));
         t.put(FishingPage.KEY, FishingPage.write(player));
         t.put("bestiary", Bestiary.view(player).write());
+        return t;
+    }
+
+    private static CompoundTag line(String id, String name, String text, boolean taken) {
+        CompoundTag t = new CompoundTag();
+        t.putString("id", id);
+        t.putString("name", name);
+        t.putString("text", text);
+        t.putString("icon", SkillTable.icon(id));
+        t.putBoolean("taken", taken);
         return t;
     }
 
@@ -365,6 +400,14 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
             rt.putString("problems", String.join(",", r.problems()));
             rt.putBoolean("bed", r.bed());
             rt.putIntArray("plan", r.plan());
+            if (player.level().dimension().location().toString().equals(house.dimension)) {
+                // the room's bands now, and how food keeps there over a day (crocks read the day's average)
+                var now = com.cybersicilian.exile_core.world.RoomClimates.nearby(player.level(), r.start(), false);
+                var day = com.cybersicilian.exile_core.world.RoomClimates.nearby(player.level(), r.start(), false,
+                        com.cybersicilian.exile.rules.RoomClimate.AVERAGE_SUN);
+                rt.putString("climate", now.warmth().id() + "," + now.wetness().id() + ","
+                        + day.storage().name().toLowerCase(Locale.ROOT));
+            }
             rooms.add(rt);
         }
         h.put("rooms", rooms);
@@ -378,8 +421,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         int[] attrs = c.getIntArray("attrs");
         if (attrs.length < Attribute.values().length) attrs = new int[Attribute.values().length];
         Self ch = new Self(c.getInt("level"), c.getDouble("xp"), c.getDouble("from"), c.getDouble("to"),
-                c.getInt("perk_free"), c.getInt("picks_free"), c.getInt("feats_free"), c.getInt("feats_earned"), attrs,
-                c.getInt("limb"), c.getInt("stamina"), c.getInt("carry"), c.getInt("mana"),
+                c.getInt("drafts"), attrs, c.getInt("limb"), c.getInt("stamina"), c.getInt("carry"), c.getInt("mana"),
                 c.contains("bg") ? c.getString("bg") : null, c.getString("trait"), c.getString("flaw"),
                 c.getBoolean("flaw_off"), c.getBoolean("can_buy_flaw"));
 
@@ -387,36 +429,44 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);
         for (int i = 0; i < sl.size(); i++) {
             CompoundTag k = sl.getCompound(i);
-            Skill s = Skill.byId(k.getString("id")).orElse(null);
-            if (s == null) continue;
+            Skill s;
+            try {
+                s = Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")));
+            } catch (IllegalArgumentException bad) {
+                continue;
+            }
             List<Bonus> bonuses = new ArrayList<>();
             ListTag bl = k.getList("bonuses", Tag.TAG_COMPOUND);
             for (int j = 0; j < bl.size(); j++) bonuses.add(new Bonus(bl.getCompound(j).getString("text"), bl.getCompound(j).getString("value")));
             List<Unlock> unlocks = new ArrayList<>();
             ListTag ul = k.getList("unlocks", Tag.TAG_COMPOUND);
             for (int j = 0; j < ul.size(); j++) unlocks.add(new Unlock(ul.getCompound(j).getInt("level"), ul.getCompound(j).getString("text")));
-            List<String> branches = new ArrayList<>();
-            ListTag brl = k.getList("branches", Tag.TAG_STRING);
-            for (int j = 0; j < brl.size(); j++) branches.add(brl.getString(j));
-            List<Star> stars = new ArrayList<>();
-            ListTag stl = k.getList("stars", Tag.TAG_COMPOUND);
-            for (int j = 0; j < stl.size(); j++) {
-                CompoundTag st = stl.getCompound(j);
-                stars.add(new Star(st.getString("id"), st.getString("name"), st.getString("text"),
-                        st.contains("branch") ? st.getString("branch") : null,
-                        st.contains("requires") ? st.getString("requires") : null, st.getInt("level"),
-                        st.getBoolean("capstone"), st.getInt("state"), st.getString("why")));
+            List<PerkLine> perks = new ArrayList<>();
+            ListTag pl = k.getList("perks", Tag.TAG_COMPOUND);
+            for (int j = 0; j < pl.size(); j++) {
+                CompoundTag pt = pl.getCompound(j);
+                perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getString("icon"),
+                        pt.getBoolean("taken")));
             }
             skills.add(new SkillPage(s, k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
-                    k.getInt("legendary"), k.getBoolean("working"), k.getBoolean("can_legendary"),
-                    k.getString("trained_by"), k.getString("stations"), bonuses, unlocks, branches, stars));
+                    k.getInt("legendary"), k.getBoolean("can_legendary"), k.getString("trained_by"),
+                    k.getString("stations"), bonuses, unlocks, k.getInt("next_unlock"), perks));
+        }
+
+        List<Card> offer = new ArrayList<>();
+        ListTag ol = t.getList("offer", Tag.TAG_COMPOUND);
+        for (int i = 0; i < ol.size(); i++) {
+            CompoundTag o = ol.getCompound(i);
+            offer.add(new Card(o.getString("key"), o.getString("kind"), o.getString("id"), o.getString("name"),
+                    o.getString("text"), o.getString("skill"), o.getString("icon"), o.getBoolean("fresh")));
         }
 
         List<FeatLine> feats = new ArrayList<>();
         ListTag fl = t.getList("feats", Tag.TAG_COMPOUND);
         for (int i = 0; i < fl.size(); i++) {
             CompoundTag f = fl.getCompound(i);
-            feats.add(new FeatLine(f.getString("id"), f.getString("name"), f.getString("text"), f.getBoolean("taken")));
+            feats.add(new FeatLine(f.getString("id"), f.getString("name"), f.getString("text"), f.getString("icon"),
+                    f.getBoolean("taken")));
         }
 
         List<BackgroundLine> bgs = new ArrayList<>();
@@ -436,14 +486,14 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         Meals meals = new Meals(m.getDouble("cal"), m.getInt("max"),
                 new double[] {m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")},
                 m.getDouble("density"), m.getDouble("balance"), m.getDouble("variety"), m.getDouble("meals"),
-                m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent);
+                m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent, m.getBoolean("needs_off"));
         List<String> notes = new ArrayList<>();
         ListTag nl = t.getList("notes", Tag.TAG_STRING);
         for (int i = 0; i < nl.size(); i++) notes.add(nl.getString(i));
         List<TableLine> table = new ArrayList<>();
         ListTag tl = t.getList("table", Tag.TAG_COMPOUND);
         for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));
-        return new LedgerView(ch, skills, feats, bgs, meals, notes, table, readLeads(t), opt(t, "pinned"),
+        return new LedgerView(ch, offer, skills, feats, bgs, meals, notes, table, readLeads(t), opt(t, "pinned"),
                 readHome(t.getCompound("home")), LedgerPlaces.read(t.getList("places", Tag.TAG_COMPOUND)),
                 BestiaryView.read(t.getCompound("bestiary")));
     }
@@ -459,7 +509,8 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
             CompoundTag r = rl.getCompound(i);
             String p = r.getString("problems");
             rooms.add(new HomeRoom(r.getString("type"), r.getString("source"), r.getDouble("score"), r.getInt("tier"),
-                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan")));
+                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan"),
+                    r.getString("climate")));
         }
         return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
                 h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"));

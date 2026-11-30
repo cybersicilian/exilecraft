@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Audit: no on-screen text from our mods' Java, outside an explicit allow-list (#518).
+"""Audit: no on-screen or chat text from our mods' Java, outside an explicit allow-list (#518, #665).
 
 Ian's rule (docs/feedback.md): feedback is diegetic. The client drops every action-bar message (Exile Core's
 mixin/ActionBarMixin), so a `displayClientMessage(..., true)` in our code is a message nobody sees; it belongs to the
-Cue kit (exile_core/cue/Cue.java) instead. Title cards are out too (#247). This check reads the Java sources of
+Cue kit (exile_core/cue/Cue.java) instead. Title cards are out too (#247), and so is game information sent to a
+player's chat with `sendSystemMessage` (#665): commands answer through their CommandSourceStack. This check reads the Java sources of
 mods/exile-* and fails on any call below in a file the allow-list does not name, and on allow-list entries that no
 longer match anything (so the list only shrinks). A method of ours that makes such a call is a wrapper (a bench's
 `say`, say): calling it from another file (`Bench.say(...)`, or a bare `say(...)` in a class that extends Bench) counts
@@ -25,7 +26,10 @@ GRADLE_CACHE = pathlib.Path.home() / ".gradle/caches/modules-2/files-2.1"
 # What puts words on the HUD: the action bar (from the server or the client) and title cards.
 NAMES = ("displayClientMessage|setOverlayMessage|setActionBarText|ClientboundSetActionBarTextPacket"
          "|ClientboundSetTitleTextPacket|ClientboundSetSubtitleTextPacket")
-CALLS = re.compile(rf"\b({NAMES})\b")
+# Chat to a player: only a call counts (a test player's override declares it); jars are not scanned for it (every mod
+# that has a command names it).
+CHAT = r"\.\s*sendSystemMessage\s*\("
+CALLS = re.compile(rf"\b({NAMES})\b|{CHAT}")
 NEEDLES = re.compile(NAMES.encode())
 
 # Files allowed to name a call above, each with its reason. Globs are relative to the repository root.
@@ -181,13 +185,13 @@ def main():
     for path, n, line in bad:
         print(f"{path}:{n}: {line}")
     if bad:
-        print(f"{len(bad)} on-screen text call(s) in our mods, direct or through a wrapper; use the Cue kit "
+        print(f"{len(bad)} on-screen or chat text call(s) in our mods, direct or through a wrapper; use the Cue kit "
               f"(docs/feedback.md) or allow-list the file with a reason in tools/pack-audit/action_bar.py.")
     for g in stale:
         print(f"Stale allow-list entry (nothing matches it any more, remove it): {g}")
     if bad or stale:
         return 1
-    print(f"No action-bar or title text in our mods outside {len(ALLOWED)} allow-listed file group(s).")
+    print(f"No action-bar, title or chat text in our mods outside {len(ALLOWED)} allow-listed file group(s).")
     return 0
 
 

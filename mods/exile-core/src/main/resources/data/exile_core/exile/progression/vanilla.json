@@ -593,7 +593,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 46,
-      "station": "exile:arcana_bench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:bedrock",
@@ -2141,7 +2141,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 10,
-      "station": "exile:arcana_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "minecraft:cooked_beef",
@@ -7978,7 +7978,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 30,
-      "station": "exile:arcana_bench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:rooted_dirt",

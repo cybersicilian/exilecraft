@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/chests/village/village_taiga_house",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -20,7 +23,5 @@
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/chests/village/village_taiga_house",
-  "type": "minecraft:chest"
+  ]
 }

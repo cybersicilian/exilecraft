@@ -23,6 +23,15 @@ public final class Circles {
         return clamp(2 * rarity + 1 + (upperHalf ? 1 : 0));
     }
 
+    /**
+     * Whether a spell level sits in the upper half of its rarity's levels, {@code lowest} to {@code highest}: the
+     * second of two levels, the last two of four. A rarity with one level has no upper half.
+     */
+    public static boolean upperHalf(int level, int lowest, int highest) {
+        if (highest <= lowest) return false;
+        return level - lowest >= (highest - lowest + 1) / 2;
+    }
+
     /** One cast: its biggest payload's circle, plus one for each circle-raising deck card that shaped it. */
     public static int ofShot(Shot shot) {
         int top = shot.payloads().stream().mapToInt(Card.Payload::circle).max().orElse(1);

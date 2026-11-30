@@ -38,6 +38,13 @@ class ActionBarTests(unittest.TestCase):
             self.write(root, "Title", "class Title { Object t = new ClientboundSetTitleTextPacket(c); }")
             self.assertEqual(len(audit(root, {})[0]), 1)
 
+    def test_chat_to_a_player_counts_but_an_override_does_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write(root, "Herald", "class Herald { void f() {\n  p.sendSystemMessage(line);\n} }")
+            self.write(root, "Mock", "class Mock {\n  public void sendSystemMessage(Component message) {}\n}")
+            self.assertEqual([(h[0], h[1]) for h in audit(root, {})[0]], [(JAVA.format("Herald"), 2)])
+
     def test_calls_through_a_wrapper_count_even_when_the_wrapper_is_allowed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

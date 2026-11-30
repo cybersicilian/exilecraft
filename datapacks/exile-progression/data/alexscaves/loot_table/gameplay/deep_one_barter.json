@@ -1,0 +1,211 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:kelp",
+          "type": "item",
+          "weight": 70
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "name": "minecraft:water_bucket",
+          "type": "item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:sponge",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "name": "alexscaves:ping_pong_sponge",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "name": "alexscaves:dusk_anemone",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "name": "alexscaves:twilight_anemone",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "name": "alexscaves:midnight_anemone",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexscaves:mussel",
+          "type": "item",
+          "weight": 25
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 15,
+                "min": 5
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexscaves:abyssmarine",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:ink_sac",
+          "type": "item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:glow_ink_sac",
+          "type": "item",
+          "weight": 10
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 5,
+                "min": 2
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexscaves:ink_bomb",
+          "type": "item",
+          "weight": 35
+        },
+        {
+          "name": "minecraft:clay_ball",
+          "type": "item",
+          "weight": 60
+        },
+        {
+          "name": "alexscaves:gazing_pearl",
+          "type": "item",
+          "weight": 26
+        },
+        {
+          "name": "alexscaves:rusty_barrel",
+          "type": "item",
+          "weight": 4
+        },
+        {
+          "name": "minecraft:glass_bottle",
+          "type": "item",
+          "weight": 6
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 15,
+                "min": 6
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:prismarine_shard",
+          "type": "item",
+          "weight": 80
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:cod",
+          "type": "item",
+          "weight": 80
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:salmon",
+          "type": "item",
+          "weight": 80
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:pufferfish",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 8,
+                "min": 4
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexscaves:sea_glass_shards",
+          "type": "item",
+          "weight": 10
+        }
+      ],
+      "name": "sea_pig_digestion",
+      "rolls": 1
+    }
+  ]
+}

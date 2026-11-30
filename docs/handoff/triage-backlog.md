@@ -40,7 +40,7 @@ Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps th
 - Human (Ian): [#475](https://github.com/cybersicilian/friendsgiving-mc-27/issues/475) small: step 1 (dry fields) is built; go-ahead on step 2 (cistern, dew cairn, wells), then it is an agents' medium.
 - Human (Ian): [#423](https://github.com/cybersicilian/friendsgiving-mc-27/issues/423) small: invasion and Command Post calls (more invasions per rung, who moves in after a victory, post recipe, act, height, art); done when each is answered in the design document.
 - Agents: [#234](https://github.com/cybersicilian/friendsgiving-mc-27/issues/234) small (needs the client slot free): launch the pack client once, run `keybinds.py --report <instance>/logs/exile-keys.tsv`, fix any CLASH, and try the checks on #234 (R with and without a chisel, falling, a Create seat); done when the report shows no pair outside the shared keys and each check passes.
-- Agents: [#528](https://github.com/cybersicilian/friendsgiving-mc-27/issues/528) medium: Spellcraft's Core slices (Ian said yes 2026-11-29; slice 1, the ten damage glyphs, is on main). Next: finish Core's `spellcraft/` from `wip/spellcraft-528` (GlyphSchools, StainTicks, ArsSpellcraft, IronsSpellcraft), then concentration and dual-cast GameTests, fallen stars, loot and words; done when each slice's box on #528 is ticked.
+- Agents: [#736](https://github.com/cybersicilian/friendsgiving-mc-27/issues/736) medium: Spellcraft's wands and staves as Exile Tinkers tools (parts' stats into `Vessel.Stats`, burn, staff charge, the Arcana bench, found wands), replacing the test wand of #552; done when a Tinkers wand plays its deck with its parts' stats and the test wand is gone from survival.
 - Agents: #406 small (client): energy wire checks; done when each passes.
 - Agents: [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460) small (client): ammo and bullet slot checks (slots and icons, Tinkers bow and crossbow, Iron's Arms and Gunsmithing reloads once the guns merge, pickups with a full bag, growth after a relog); Ian has two calls on it. Done when every box is ticked.
 - Agents: [#405](https://github.com/cybersicilian/friendsgiving-mc-27/issues/405) small: boot the pack server, tag any `unsorted` row in `logs/exile-power.tsv`, then the client checks on the issue; done when every box is ticked or split off.
@@ -126,7 +126,39 @@ Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps th
 
 - Agents: [#234](https://github.com/cybersicilian/friendsgiving-mc-27/issues/234) small (needs the client slot free): launch the pack client once, run `keybinds.py --report <instance>/logs/exile-keys.tsv`, fix any CLASH, and try the checks on #234 (R with and without a chisel, falling, a Create seat); done when the report shows no pair outside the shared keys and each check passes.
 - Agents: #406 small (client): energy wire checks; done when each passes.
-- Agents: [#528](https://github.com/cybersicilian/friendsgiving-mc-27/issues/528) medium: Spellcraft's Core slices (Ian said yes 2026-11-29; slice 1, the ten damage glyphs, is on main). Next: finish Core's `spellcraft/` from `wip/spellcraft-528` (GlyphSchools, StainTicks, ArsSpellcraft, IronsSpellcraft), then concentration and dual-cast GameTests, fallen stars, loot and words; done when each slice's box on #528 is ticked.
+- Agents: [#737](https://github.com/cybersicilian/friendsgiving-mc-27/issues/737) medium: where Spellcraft's cards come from (deck cards by act in loot and the Scribe, named cards at the inscription table, charge refills); done when a survival player gets a Twin card and a named card and refills a spent one.
 - Agents: [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460) small (client): ammo and bullet slot checks (slots and icons, Tinkers bow and crossbow, Iron's Arms and Gunsmithing reloads once the guns merge, pickups with a full bag, growth after a relog); Ian has two calls on it. Done when every box is ticked.
 - Agents: [#405](https://github.com/cybersicilian/friendsgiving-mc-27/issues/405) small: boot the pack server, tag any `unsorted` row in `logs/exile-power.tsv`, then the client checks on the issue; done when every box is ticked or split off.
+- Agents: [#613](https://github.com/cybersicilian/friendsgiving-mc-27/issues/613) small (dev client): fit Enhanced Celestials' blood and harvest moons against invasions (#422), crops and the action bar (#518); done when the issue's boxes are ticked.
+- Agents: [#640](https://github.com/cybersicilian/friendsgiving-mc-27/issues/640) medium: Exile Core merchant hook, other mods' emerald trades become coins (the quackling first); done when a GameTest turns an emerald offer into coins.
 
+## Moved from HANDOFF.md Triage (2026-11-29, third pass)
+
+- Agents: [#591](https://github.com/cybersicilian/friendsgiving-mc-27/issues/591) medium: an Exile Commons hook that turns Ribbit merchants' hard-coded amethyst trades into coin trades and drops their enchanted-gear trades; done when a GameTest shows a Ribbit's offers in coins.
+- Agents: [#662](https://github.com/cybersicilian/friendsgiving-mc-27/issues/662) small: food-table rows for Expanded Delight and Kaleidoscope, one peanut, one cinnamon; done when both food files exist and the checks pass.
+- Agents: [#560](https://github.com/cybersicilian/friendsgiving-mc-27/issues/560) medium: boss primitives, starting with a multipart-hitbox spike on the Tolling Ring after `claude/frontier-art-14` merges; done when a GameTest matches hitboxes to bones and the built four run on the shared core unchanged.
+- Agents: [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520) medium (dev client): drawing maps by skill (per-pixel detail, Core `SurveyRules` over IMC), the atlas screen, merging maps at a cartography table; done when the issue's Done-when holds.
+- Agents: [#610](https://github.com/cybersicilian/friendsgiving-mc-27/issues/610) small (at the #632 boot): Superb Warfare (docs/warfare.md) in a world: config holds, ores and chest loot gone, the CIWS shoots fireballs down and spares IFF carriers and townsfolk; done when the issue's points are shown and the numbers set in data.
+- Agents: [#609](https://github.com/cybersicilian/friendsgiving-mc-27/issues/609) large: Superb Warfare's perks as gun modifiers at the vise (Exile Tinkers; the mapping is in docs/warfare.md); done when each new modifier seats on both gun mods with a GameTest.
+- Agents: [#666](https://github.com/cybersicilian/friendsgiving-mc-27/issues/666) small (needs the content index): regenerate and check Abridged, Barbeque's, Crabber's and Dusty (build.py, gen_looks, matrix, merges, holes); done when they run clean and the outputs are committed.
+- Agents: [#646](https://github.com/cybersicilian/friendsgiving-mc-27/issues/646) medium: Goety's crafting rituals onto Ars' apparatus (generator rewrite); done when every kept `goety:craft` ritual is an apparatus recipe or listed as staying, and `check_datapacks.py` is clean.
+- Agents: [#645](https://github.com/cybersicilian/friendsgiving-mc-27/issues/645) medium: Resonance Bridge adapter for Goety's soul energy; done when foci and rituals draw on the body bar and the Totem of Souls is cut.
+- Agents: [#669](https://github.com/cybersicilian/friendsgiving-mc-27/issues/669) medium: the lich form in Exile Core (no bodily needs, multiplier from the home alone); done when the rules test and each need's tick cover a lich.
+- Agents: [#670](https://github.com/cybersicilian/friendsgiving-mc-27/issues/670) small: Jump Over Fences' hop gated by Agility; done when a test shows the hop below and at the level.
+
+Agents:
+- #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
+
+Human (Ian):
+- #3 small: make the Prism instance and register it in Modlab.
+- #9 medium: Frontier's client playtest (seven checks listed on the issue; needs the Mac's client).
+- #179 small (needs the client slot free): boot a separate client test instance to a singleplayer world with every mod and exile_compat; add BOOT_CLIENT=1 to boot-test.sh; done when BOOT-TEST.md records it.
+- #178 medium: restore the Immersive Portals and Sable hooks a later overwrite discards (ChunkMap.getPlayers first); done when each is patched or recorded harmless.
+- #150 small: play-test Immersive Portals with Sable ships and Create contraptions in the first-look client (exile_compat, Immersive Portals and the spark config in the instance); done when each check in the issue is noted in BOOT-TEST.md.
+- #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
+- #58 small: review the flora, fauna and food draft.
+- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
+
+**Agents can pick up:**
+1. [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243) — small — land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
+2. [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.

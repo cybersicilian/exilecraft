@@ -1,0 +1,13 @@
+name = "EMIDiscovery"
+filename = "emi_discovery-neoforge-1.21.1-2.2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/WO3G3DRj/versions/WzRBkhOh/emi_discovery-neoforge-1.21.1-2.2.0.jar"
+hash-format = "sha512"
+hash = "823fb1b385323429a5b2672e27de3a3487df0d6a855fdafc9588c422bf614bfe74c19b09cb592a820265386e0e7a97154f86765b9ad0a0b00b8302d2ad74a495"
+
+[update]
+[update.modrinth]
+mod-id = "WO3G3DRj"
+version = "WzRBkhOh"

@@ -1,0 +1,13 @@
+{
+  "entity": "twilightforest:redcap",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "twilightforest:small_hollow_hill",
+    "twilightforest:medium_hollow_hill",
+    "twilightforest:large_hollow_hill"
+  ],
+  "drops": "twilightforest:entities/redcap",
+  "lore": "exile_core.bestiary.twilightforest.redcap.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.redcap.behaviour"
+}

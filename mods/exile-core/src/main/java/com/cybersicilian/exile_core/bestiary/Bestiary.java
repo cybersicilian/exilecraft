@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.bestiary;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
+import com.cybersicilian.exile.rules.bestiary.SpawnRange;
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
@@ -45,19 +47,34 @@ public final class Bestiary {
         return BestiaryBook.get(entity).map(e -> e.stageReached(studies(p).count(entity), fillSpeed(p), oneStudy(p))).orElse(0);
     }
 
-    /** The fields the player has learned about this entity. */
+    /**
+     * The fields the player has learned about this entity, plus its weaknesses and resistances while a trophy of it
+     * is mounted near the player (#364, the ward's lesson, studied or not).
+     */
     public static Set<Field> revealed(ServerPlayer p, ResourceLocation entity) {
-        return BestiaryBook.get(entity).map(e -> e.revealed(studies(p).count(entity), fillSpeed(p), oneStudy(p)))
+        return BestiaryBook.get(entity).map(e -> shown(p, entity, e, studies(p).count(entity), fillSpeed(p), oneStudy(p)))
                 .orElse(EnumSet.noneOf(Field.class));
     }
 
+    private static Set<Field> shown(ServerPlayer p, ResourceLocation id, BestiaryEntry entry, int count, double fill, boolean one) {
+        Set<Field> shown = EnumSet.noneOf(Field.class);
+        if (count > 0) shown.addAll(entry.revealed(count, fill, one));
+        if (ExileServices.trophyWards().revealsNear(p, id)) {
+            shown.add(Field.WEAKNESSES);
+            shown.add(Field.RESISTANCES);
+        }
+        return shown;
+    }
+
     /**
-     * Records {@code n} studies of an entity type. Each stage newly reached pays its first (once per player and page
+     * Records {@code n} studies of an entity type (fewer with a head injury, {@link #dazed}). Each stage newly reached pays its first (once per player and page
      * stage, however the stage was reached) with a page-turn sound. Returns false when the entity has no page.
      */
     public static boolean study(ServerPlayer player, ResourceLocation entity, int n) {
         BestiaryEntry entry = BestiaryBook.get(entity).orElse(null);
         if (entry == null || n <= 0) return false;
+        n = dazed(player, n);   // a hurt head learns less from what it sees (#242)
+        if (n <= 0) return true;
         double fill = fillSpeed(player);
         boolean one = oneStudy(player);
         int before = entry.stageReached(studies(player).count(entity), fill, one);
@@ -71,20 +88,39 @@ public final class Bestiary {
         return true;
     }
 
+    /** Studies that count with a head injury: each one takes with the body's study speed (1 when the head is whole). */
+    static int dazed(ServerPlayer player, int n) {
+        double speed = com.cybersicilian.exile_core.body.ExileBody.penalties(player).studySpeed();
+        if (speed >= 1) return n;
+        int kept = 0;
+        for (int i = 0; i < n; i++) if (player.getRandom().nextDouble() < speed) kept++;
+        return kept;
+    }
+
     public static Component name(ResourceLocation entity) {
         return BuiltInRegistries.ENTITY_TYPE.getOptional(entity).map(EntityType::getDescription).orElse(Component.literal(entity.toString()));
     }
 
-    /** The Ledger's Bestiary page for a player: every studied creature, with only what its stage reveals. */
+    /**
+     * The Ledger's Bestiary page for a player: every studied creature, with only what its stage reveals, any creature
+     * whose trophy is mounted near, with its weaknesses and resistances, and a count of the unstudied ones this world can
+     * hold ({@link WorldRange}). A creature that can never spawn here is left out unless the player has studied it
+     * anyway (a spawn egg, a summon).
+     */
     public static BestiaryView view(ServerPlayer p) {
         double fill = fillSpeed(p);
         boolean one = oneStudy(p);
+        SpawnRange range = WorldRange.current();
         List<BestiaryView.Page> pages = new ArrayList<>();
+        int unstudied = 0;
         for (Map.Entry<ResourceLocation, BestiaryEntry> e : BestiaryBook.all().entrySet()) {
             int count = studies(p).count(e.getKey());
-            if (count <= 0) continue;
             BestiaryEntry entry = e.getValue();
-            Set<Field> shown = entry.revealed(count, fill, one);
+            Set<Field> shown = shown(p, e.getKey(), entry, count, fill, one);
+            if (shown.isEmpty()) {   // unstudied and no trophy of it near
+                if (count <= 0 && range.canSpawn(entry.entity(), entry.habitat())) unstudied++;
+                continue;
+            }
             int mask = 0;
             for (Field f : shown) mask |= 1 << f.ordinal();
             boolean wk = shown.contains(Field.WEAKNESSES), rs = shown.contains(Field.RESISTANCES);
@@ -95,7 +131,7 @@ public final class Bestiary {
                     wk ? entry.weaknesses() : List.of(), rs ? entry.resistances() : List.of(),
                     shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : ""));
         }
-        return new BestiaryView(pages);
+        return new BestiaryView(pages, unstudied);
     }
 
     /** A creature's base health, from its type's default attributes (0 when unknown). */

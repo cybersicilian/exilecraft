@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "furniture:lamp_white",
-    "mcwlights:white_lamp",
-    "mcwlights:white_paper_lamp"
+    {
+      "id": "furniture:lamp_white",
+      "required": false
+    },
+    {
+      "id": "mcwlights:white_lamp",
+      "required": false
+    },
+    {
+      "id": "mcwlights:white_paper_lamp",
+      "required": false
+    }
   ]
 }

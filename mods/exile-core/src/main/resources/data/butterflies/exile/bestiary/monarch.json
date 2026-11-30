@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:monarch",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_plains"
+  ],
+  "lore": "exile_core.bestiary.butterflies.monarch.lore",
+  "behaviour": "exile_core.bestiary.butterflies.monarch.behaviour"
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "fruitsdelight:lemon",
+      "required": false
+    }
+  ]
+}

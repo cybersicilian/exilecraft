@@ -131,6 +131,14 @@ public final class RoomClimate {
     }
 
     /**
+     * The vanilla biome temperature that reads as {@code celsius} (the inverse of {@link #celsiusOfBiome}), for mods
+     * that judge climate on vanilla's scale, such as bees' temperature tolerance (#751).
+     */
+    public static float biomeTemperatureOf(double celsius) {
+        return (float) (clamp(celsius, -30, 40) / 25.0 + 0.15);
+    }
+
+    /**
      * The outdoor temperature at height {@code y} from a biome's base temperature: vanilla's altitude cooling (0.05
      * of biome temperature per 40 blocks above y 80, without its noise), then {@link #celsiusOfBiome}.
      */

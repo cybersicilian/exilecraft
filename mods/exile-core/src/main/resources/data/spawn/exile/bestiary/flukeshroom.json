@@ -1,0 +1,12 @@
+{
+  "entity": "spawn:flukeshroom",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "minecraft:mushroom_fields"
+  ],
+  "drops": "spawn:entities/flukeshroom",
+  "lore": "exile_core.bestiary.spawn.flukeshroom.lore",
+  "behaviour": "exile_core.bestiary.spawn.flukeshroom.behaviour"
+}

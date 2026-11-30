@@ -190,6 +190,7 @@ public final class FolkRules {
         List<TieFormed> formed = new ArrayList<>();
         for (int i = 0; i < here.size(); i++) {
             for (int j = i + 1; j < here.size(); j++) {
+                if (here.get(i).isChild(s.day) || here.get(j).isChild(s.day)) continue; // children make no ties yet (#674)
                 TieFormed t = maybeTie(here.get(i), here.get(j), folk, book, jobs, day, r);
                 if (t != null) formed.add(t);
             }

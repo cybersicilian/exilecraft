@@ -48,8 +48,9 @@ def hide(item, name, kind, act, gate, notes, mech="datapack"):
 r("mechanic:mana_is_resonance", "Botania mana is Resonance (100 mana = 1 R)", "mechanic", 3, "the first mana pool (Resonium)",
   "hook", skill="arcana", mech="core-hook", rep="Resonance Bridge fluid faces: pools expose Liquid Resonance to Create pipes (#382)",
   notes="Lang override renames pool and spreader to Resonance pool and spreader (#32)")
-r("mechanic:mana_items_on_body_bar", "Mana-holding items charge from the body bar", "mechanic", 3, "Resonance Bridge", "hook",
-  mech="core-hook", rep=BRIDGE, notes="Mana tablet, band of mana, greater band of mana, mana mirror stay as stand-ins until then")
+r("mechanic:mana_items_on_body_bar", "Mana requests draw on the body bar", "mechanic", 3, "Resonance Bridge", "keep",
+  mech="core-hook", notes="Exile Core ManaItemsBodyBar (#383): a player's mana requests (rods, rings, tools) come off Iron's bar at "
+  "100 mana = 1 R before Botania's mana items; the tablet, bands and mirror are cut")
 r("mechanic:garden_flower_xp", "Planting, harvesting and first run of garden flowers", "mechanic", 3, "-", "hook",
   skill="farming", mech="core-hook", rep="Resonance Bridge XP adapter: Farming for planting and harvesting, Arcana once on a generating flower's first run (#99)")
 r("mechanic:endoflame_pollution", "Endoflame burning adds pollution", "mechanic", 3, "-", "hook", mech="core-hook",
@@ -369,11 +370,11 @@ r("materials_banner_pattern", "Materials banner pattern", "item", 3, "paper, fis
 r("tools_banner_pattern", "Tools banner pattern", "item", 4, "paper and manasteel (was a manasteel tool)", "recipe")
 cut("spark_augments_banner_pattern", "Spark augments banner pattern", "item", "Other Botania banner patterns", notes="Needs a cut spark augment")
 
-# ============================================================ hooks: mana-holding stand-ins
+# ============================================================ cuts: mana-holding stand-ins (the body bar pays, #383)
 for k, nm, a, g in [("mana_tablet", "Mana Tablet", 3, "livingrock and a mana gem"), ("band_of_mana", "Band of Mana", 4, "manasteel and a mana tablet"),
                     ("greater_band_of_mana", "Greater Band of Mana", 6, "terrasteel and a band of mana"),
                     ("mana_mirror", "Mana Mirror", 6, "terrasteel, a mana tablet, livingrock")]:
-    r(k, nm, "item", a, g, "hook", mech="core-hook", rep=BRIDGE)
+    cut(k, nm, "item", "the body's one bar (Exile Core ManaItemsBodyBar, #383)", notes="A second Resonance store in the pack (#383)")
 
 # ============================================================ cuts: gear (rule 5)
 for metal in ["manasteel", "elementium"]:

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:supremium_essence"
+    },
+    "X": {
+      "item": "oritech:prometheum_ingot"
+    }
+  },
+  "result": {
+    "id": "mysticalagradditions:insanium_essence"
+  }
+}

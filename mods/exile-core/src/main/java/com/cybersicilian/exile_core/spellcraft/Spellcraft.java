@@ -26,7 +26,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Spellcraft in Exile Core (docs/progression/spellcraft.md, #528): the one bar and school power through
- * {@link SpellBody}, stains and their reactions, concentration, dual-casting, fallen stars and school marks. The rules
+ * {@link SpellBody}, stains and their reactions, concentration, dual-casting, fallen stars, school marks, circles
+ * ({@link CircleGate}) and the deck runtime ({@code spellcraft/deck}). The rules
  * are {@code com.cybersicilian.exile.rules.spellcraft}; this package carries them out in the world, and
  * {@code compat/irons}, {@code compat/ars} and {@code compat/vitae} feed it each mod's casts, damage and sustained
  * spells, behind loaded-mod guards. {@link #init} is the one line ExileCore calls.
@@ -52,7 +53,9 @@ public final class Spellcraft {
         ATTACHMENTS.register(modBus);
         StainEffects.EFFECTS.register(modBus);
         FallenStars.init(modBus);
-        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(GlyphSchools.INSTANCE));
+        com.cybersicilian.exile_core.spellcraft.deck.DeckItems.init(modBus);
+        com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.init();
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> { e.addListener(GlyphSchools.INSTANCE); e.addListener(StainReactions.INSTANCE); });
         StainTicks.init();
         Concentrating.init();
         ModList mods = ModList.get();

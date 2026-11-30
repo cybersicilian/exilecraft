@@ -1,0 +1,22 @@
+{
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "f": {
+      "item": "goety:magic_emerald"
+    },
+    "s": {
+      "tag": "c:stones"
+    }
+  },
+  "pattern": [
+    "sfs",
+    "fef",
+    "sfs"
+  ],
+  "result": {
+    "id": "goety:quaking_focus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

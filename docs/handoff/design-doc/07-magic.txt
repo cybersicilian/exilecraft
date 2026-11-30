@@ -24,13 +24,15 @@ Magic
         Foci are Tinkers gear. A staff is a focus head, a shaft and a binding, built and repaired
         like any Tinkers tool, so its material traits apply. Iron's Spells' own staves, armour and
         spellbooks leave the pack, and its inscription table becomes Arcana's.
-        Iron's Spells' schools are elements. Fire, ice, lightning, earth, holy, ender, blood and
-        nature each come from a reagent you reach at an act, so new schools arrive with
-        places, not with numbers.
+        Iron's Spells' nine schools are elements, each opened by a reagent you reach at an act:
+        evocation and lightning at Act 1; ice, nature and holy at 2; fire at 4; blood at 5;
+        eldritch at 6; ender at 8. New schools arrive with places, not with numbers. There is
+        no earth school; stone spikes are nature. Every focus has one school.
         Damage scales with the act. Spell damage follows the Craft to Exile core's act bands
         and the Channeling flat bonus, as weapons do. A later wand casts a different spell, not
         a stronger copy of an earlier one.
-        Ars Nouveau is out. It would be a second magic system.
+        Ars Nouveau, Botania and Neo Vitae are rooted in the one magic (magic-roots.md): Ars
+        Nouveau and Botania from Act 3, Neo Vitae from Act 5, all drawing on the one bar.
 
 
   How magic gear is made
@@ -51,9 +53,12 @@ Magic
 
     Step                  Station                  Skill             What happens
 
-    Grow and tune the     Resonance                Arcana            The crystal's reagent
-    focus crystal         machines, Arcana                           sets its school; tuning
-                          bench                                      sets its spell
+    Grow and tune the     Arcana bench (Acts       Arcana            Acts 1-2: a Starglass or
+    focus crystal         1-2); Resonance                            purified Shardglass shard
+                          machines (Act 3 on)                        cut whole. From Act 3,
+                                                                     grown Resonium. The
+                                                                     reagent sets the school;
+                                                                     tuning sets the spell
 
     Charge the ink and    Inscription table        Arcana            Pages are Iron's Spells
     write pages                                                      spells, written in charged
@@ -83,17 +88,20 @@ Magic
     Act    Item           Kind        In a fight                    Outside a fight
 
     1      Spark wand     Wand        A crackling bolt that sets    Lights campfires,
-                                      foes alight                   furnaces and lamps
+           (lightning)                foes alight                   furnaces and lamps
 
     1      Gale staff     Staff       A gust that throws foes       Turns a Create windmill or
-                                      back and knocks arrows        fills a sail for a while
+           (evocation)                back and knocks arrows        fills a sail for a while
                                       aside
 
     2      Rainleaf       Staff       A cold downpour that          Waters crops and fills a
-           staff                      douses fire and slows foes    cistern in a dry spell
+           staff (nature)             douses fire and slows foes    cistern in a dry spell
 
     2      Frost needle   Wand        Ice shards that slow a limb   Freezes water into a
-                                                                    bridge you can walk on
+           (ice)                                                    bridge you can walk on
+
+    2      Starmoss       Wand        Healing light for allies,     Grows starmoss and
+           wand (holy)                burning for the undead        lights a room for a day
 
 
 
@@ -110,28 +118,25 @@ Magic
                          pages
 
     3     Stormwire      Wand        Lightning that jumps along    Charges a battery or a
-          rod                        wet or metal foes             Stormwire coil
+          rod (lightning)            wet or metal foes             Stormwire coil
 
     3     Quarry staff   Staff       Stone spikes from the         Raises stone pillars and
-                                     ground                        steps you can stand on
+          (nature)                   ground                        steps you can stand on
 
     4     Cinder wand    Wand        A burning arc that leaves     Melts ice and dries a
-                                     fire on the ground            flooded room
+          (fire)                     fire on the ground            flooded room
 
     4     Ember          Staff       A slow fireball that bursts   Smelts a stack of ore in
-          brazier                                                  the field
+          brazier (fire)                                           the field
 
     5     Grave          Wand        Spirit bolts that pass        Shows where creatures
-          lantern                    through shields               died, and what dropped
+          lantern (blood)            through shields               died, and what dropped
 
     5     Grimoire       Tome, 6     Six pages                     Pages can be cast as
                          pages                                     wards
 
     6     Lodestone      Staff       Pulls foes together, or       Lifts and moves a heavy
-          staff                      pushes them apart             block or a stuck cart
-
-    7     Starmoss       Wand        Healing light for allies,     Grows starmoss and
-          wand                       burning for the undead        lights a room for a day
+          staff (eldritch)           pushes them apart             block or a stuck cart
 
     8     Void staff     Staff       A tear that swallows          Short-range blink across a
                                      projectiles                   gap you can see
@@ -140,7 +145,10 @@ Magic
                          pages                                     sequence
 
     10    Reach foci     Staff       One signature spell per       Each Reach's own
-                                     Reach                         traversal verb
+                                     Reach, in its school:         traversal verb
+                                     Gearward evocation, Kiln
+                                     fire, Stormwire lightning,
+                                     Prism holy
 
 
 
@@ -243,8 +251,13 @@ Magic
         Progression. New schools come from places: holy and nature from Act 2 groves, fire
         from the Nether at Act 4, ender at Act 8. Each Reach adds one focus of its own.
         Logical completion. Every Tinkers material that can make a shaft or binding works in a
-        focus or whip, and every school has a wand, a staff, a sentry and a construct by the
-        time it is fully open.
+        focus or whip, and every school has at least one focus at the act it opens. Further
+        wands, staves, sentries and constructs fill in only where a school's play needs them.
+        Summoning. Until constructs exist, Iron's summon spells (Summon Vex, Summon Polar
+        Bear, Raise Dead) train Summoning, not Channeling.
+        Act 9's magic is CelesTech mana implants (mana, regeneration, cast speed), in Core's
+        implant slots; no new item. Iron's base pool is the floor: gear, implants and
+        Resonant Soul add to it, and nothing shrinks it.
 
 
 

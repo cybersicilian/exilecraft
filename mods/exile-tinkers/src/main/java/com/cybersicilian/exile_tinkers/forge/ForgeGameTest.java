@@ -90,6 +90,13 @@ public final class ForgeGameTest {
             helper.fail("the tool did not take the forged head's quality and temper: " + tool.getUpgrades());
             return;
         }
+        // A part swap at the station re-grades it (#393): a Plain head with the Superior fit kept gives Fine.
+        PartGrades.swap(tool, 0, new ItemStack(item("tconstruct:pick_head")));
+        if (tool.getUpgrades().getLevel(ForgedTools.qualityModifier(ForgeQuality.FINE)) != 1
+                || tool.getUpgrades().getLevel(ForgedTools.qualityModifier(ForgeQuality.SUPERIOR)) != 0) {
+            helper.fail("swapping in a Plain head did not re-grade the tool to Fine: " + tool.getUpgrades());
+            return;
+        }
         helper.succeed();
     }
 

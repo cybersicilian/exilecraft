@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:blockchain_goblin",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "twilightforest:knight_stronghold"
+  ],
+  "drops": "twilightforest:entities/blockchain_goblin",
+  "lore": "exile_core.bestiary.twilightforest.blockchain_goblin.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.blockchain_goblin.behaviour"
+}

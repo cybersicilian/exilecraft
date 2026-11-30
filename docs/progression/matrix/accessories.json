@@ -12,6 +12,18 @@
             {"from": "exile_core:stations", "via": "gate", "what": "combinations"}
           ]}
       }
+    },
+    "simplehats": {
+      "name": "Simple Hats",
+      "subsystems": {
+        "hats": {"name": "Hats and hat bags", "pillar": "settle", "act": 0,
+          "role": "Vanity: hats worn in their own Curios slot, found in bags that mobs drop; never stats, never the accessory pool.",
+          "leaf": "Worn: a look, nothing takes from it.",
+          "takes": [
+            {"from": "minecraft:mobs", "via": "drop", "what": "hat bags"},
+            {"from": "exile_core:body", "via": "host", "what": "the Curios hat slot"}
+          ]}
+      }
     }
   }
 }

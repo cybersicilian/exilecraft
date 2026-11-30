@@ -23,5 +23,7 @@ jobs:
         run: python3 tools/pack-audit/action_bar.py
       - name: No duplicate keys in our lang files (#536)
         run: python3 tools/pack-audit/lang_keys.py
+      - name: Every block entity keeps its state on the item or says why (#664)
+        run: python3 tools/pack-audit/keeps_state.py
       - name: Pack-audit regression tests
         run: python3 -m unittest discover -s tools/pack-audit -p 'test_*.py' -v

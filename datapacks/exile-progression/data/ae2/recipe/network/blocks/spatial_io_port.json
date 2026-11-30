@@ -1,6 +1,13 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "E": {
+      "item": "oritech:superconductor"
+    },
+    "M": {
+      "tag": "c:ingots/iron"
+    },
     "a": {
       "tag": "c:glass_blocks/cheap"
     },
@@ -18,13 +25,22 @@
     }
   },
   "pattern": [
-    "aaa",
-    "bcb",
-    "ded"
+    "aaaaaa",
+    "bdcEdb",
+    "MMeeMM"
   ],
   "result": {
     "count": 1,
     "id": "ae2:spatial_io_port"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
 }

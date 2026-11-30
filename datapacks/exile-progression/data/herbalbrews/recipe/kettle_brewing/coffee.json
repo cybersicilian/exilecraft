@@ -1,0 +1,20 @@
+{
+  "crafting_duration": 20,
+  "effect": "herbalbrews:deeprush",
+  "effect_duration": 1800,
+  "experience": 0.8,
+  "fluid_amount": 20,
+  "heat_amount": 50,
+  "ingredients": [
+    {
+      "item": "createcafe:coffee_beans"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "id": "herbalbrews:coffee"
+  },
+  "type": "herbalbrews:kettle_brewing"
+}

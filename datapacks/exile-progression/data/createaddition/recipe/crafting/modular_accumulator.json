@@ -1,0 +1,43 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "C": {
+      "item": "createaddition:capacitor"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "R": {
+      "tag": "c:rods/copper"
+    },
+    "S": {
+      "item": "createaddition:copper_spool"
+    },
+    "W": {
+      "tag": "c:wires/electrum"
+    }
+  },
+  "pattern": [
+    " RR ",
+    "CBSC",
+    "LWWL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createaddition:modular_accumulator"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ]
+}

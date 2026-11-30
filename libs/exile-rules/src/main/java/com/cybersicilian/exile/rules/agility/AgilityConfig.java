@@ -15,6 +15,7 @@ public record AgilityConfig(
         int airDashLevel,
         int ropeSwingLevel,
         int rollCancelsFallLevel,
+        int fenceHopLevel,
         double baseStamina,
         double staminaPerPoint,
         double armorCostPerPoint,
@@ -22,6 +23,7 @@ public record AgilityConfig(
 
     public static final AgilityConfig DEFAULTS = new AgilityConfig(
             1, 1, 20, 30, 40, 45, 60, 99,   // the bible: rolls and ledge climbs at Act 0, wall runs ~20, chains and dashes in the 40s
+            10,                             // the fence hop (Jump Over Fences, #670): Act 2
             100, 1.0,                       // a Stamina pick's +10 adds 10 to the bar
             0.02,                           // each armour point makes a move cost 2% more (full diamond, 20 points: +40%)
             6);                             // Agility XP per move done

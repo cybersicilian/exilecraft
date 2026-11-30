@@ -5,12 +5,16 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ItemStackBrokenMixin",
+    "EnchantActMixin",
     "CampfireColdMixin",
     "CampfireRainMixin",
     "CampfireFuelMixin",
     "CampfireStageMixin",
     "DryingRackWeatherMixin",
+    "DryingRackTakeMixin",
     "KegFermentingMixin",
+    "VineryBarrelMixin",
+    "CookingPotMealMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
     "storage.ShulkerBoxSlotItemsOnlyMixin",
@@ -43,9 +47,14 @@
     "elytra.ArmorSlotElytraMixin",
     "elytra.ElytraItemBackWearMixin",
     "SlotPositionAccess",
+    "FishingHookAccess",
     "RetiredFurnaceMixin",
     "PortalGateMixin",
-    "TwilightPortalLitMixin"
+    "TwilightPortalLitMixin",
+    "RecipeManagerRulesMixin",
+    "KegHandUseMixin",
+    "BeeRoomTemperatureMixin",
+    "BeeRoomHumidityMixin"
   ],
   "client": [
     "ActionBarMixin",

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "L": {
+      "tag": "c:dyes/blue"
+    }
+  },
+  "pattern": [
+    "P  ",
+    " PL",
+    "  P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersive_melodies:didgeridoo"
+  }
+}

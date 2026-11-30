@@ -1,0 +1,12 @@
+{
+  "entity": "species:quake",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "species:entities/quake",
+  "lore": "exile_core.bestiary.species.quake.lore",
+  "behaviour": "exile_core.bestiary.species.quake.behaviour"
+}

@@ -1,0 +1,187 @@
+package com.cybersicilian.exile_legends.talk;
+
+import com.cybersicilian.exile_commons.town.Relationship;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.DailyTick;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_legends.family.FamilyData;
+import com.cybersicilian.exile_legends.family.FamilyRules;
+import com.cybersicilian.exile_legends.family.FamilyTree;
+import com.cybersicilian.exile_legends.folk.Folk;
+import com.cybersicilian.exile_legends.folk.FolkData;
+import com.cybersicilian.exile_legends.folk.FolkHooks;
+import com.cybersicilian.exile_legends.folk.FolkRules;
+import com.cybersicilian.exile_legends.folk.Memory;
+import com.cybersicilian.exile_legends.folk.Tie;
+import com.cybersicilian.exile_legends.folk.Towns;
+import com.cybersicilian.exile_legends.reeve.Ask;
+import com.cybersicilian.exile_legends.reeve.ReeveData;
+import com.cybersicilian.exile_legends.reeve.ReeveHooks;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** What each talk option does (#674). Every choice is checked again here: the client only names it. */
+public final class TalkActions {
+    /** Ticks a "part ways" waits for the player to say it twice. */
+    static final int CONFIRM_TICKS = 600;
+    private static final Map<UUID, Long> PARTING = new ConcurrentHashMap<>();
+
+    private TalkActions() {}
+
+    record Ctx(MinecraftServer server, ServerPlayer player, Entity target, Towns.Found found, Folk folk, long day) {
+        Settlement town() { return found.town().settlement; }
+        Townsperson person() { return found.person(); }
+        void say(String key, Object... args) { Cue.say(target, Component.translatable("exile_legends.talk." + key, args)); }
+    }
+
+    static Optional<Ctx> ctx(ServerPlayer player, Entity target) {
+        MinecraftServer server = player.getServer();
+        if (server == null) return Optional.empty();
+        return Towns.find(server, target.getUUID()).map(found -> new Ctx(server, player, target, found,
+                FolkHooks.ensure(server, found.town().settlement, found.person()), Towns.day(server)));
+    }
+
+    static TalkRules.Facts facts(Ctx c) {
+        FamilyTree tree = FamilyData.get(c.server()).tree;
+        UUID me = c.player().getUUID();
+        boolean taken = tree.married(c.folk().id) || c.folk().ties.values().stream().anyMatch(t -> t.kind() == Tie.Kind.COUPLE);
+        return new TalkRules.Facts(c.person().isChild(c.town().day), me.equals(tree.spouse(c.folk().id).orElse(null)),
+                tree.married(me), taken, c.person().relationship(me));
+    }
+
+    /** Sneak-use on a townsperson: offer what can be said to them now. False when they aren't a townsperson. */
+    public static boolean open(ServerPlayer player, Entity target) {
+        Optional<Ctx> c = ctx(player, target);
+        if (c.isEmpty()) return false;
+        if (c.get().folk().refuses(player.getUUID(), c.get().day())) {
+            Cue.no(player, target);
+            return true;
+        }
+        List<String> ids = TalkRules.visible(TalkBook.options(), facts(c.get())).stream().map(TalkRules.Option::id).toList();
+        PacketDistributor.sendToPlayer(player, new TalkNet.Open(target.getId(), c.get().folk().name, ids));
+        return true;
+    }
+
+    public static void choose(ServerPlayer player, TalkNet.Choose msg) {
+        Entity target = player.serverLevel().getEntity(msg.entity());
+        if (target == null || target.distanceToSqr(player) > 64) return;
+        Optional<Ctx> found = ctx(player, target);
+        if (found.isEmpty()) return;
+        Ctx c = found.get();
+        boolean allowed = TalkRules.visible(TalkBook.options(), facts(c)).stream().anyMatch(o -> o.id().equals(msg.option()));
+        if (!allowed) return;
+        switch (msg.option()) {
+            case "chat" -> Cue.say(target, FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day())));
+            case "town" -> town(c);
+            case "work" -> work(c);
+            case "news" -> news(c);
+            case "court" -> court(c);
+            case "family" -> family(c);
+            case "start_family" -> c.say("start_family." + FamilyRules.startFamily(player.getUUID(), c.folk(), c.town(),
+                    DailyTick.goods, FamilyData.get(c.server()).tree, c.day()).orElse("yes"));
+            case "part_ways" -> partWays(c);
+            default -> { }
+        }
+        FolkData.get(c.server()).setDirty();
+        FamilyData.get(c.server()).setDirty();
+        SettlementData.get(c.server()).setDirty();
+    }
+
+    /** The town's worst need, averaged over its people, in the same words as a person's own complaint. */
+    private static void town(Ctx c) {
+        String[] names = {"food", "home", "work", "safety", "community"};
+        double[] sum = new double[5];
+        for (Townsperson p : c.town().people) {
+            double[] v = {p.needs.food, p.needs.home, p.needs.work, p.needs.safety, p.needs.community};
+            for (int i = 0; i < 5; i++) sum[i] += v[i];
+        }
+        int worst = 0;
+        for (int i = 1; i < 5; i++) if (sum[i] < sum[worst]) worst = i;
+        boolean fine = sum[worst] / Math.max(1, c.town().population()) >= 45;
+        Cue.say(c.target(), Component.translatable(fine ? "exile_legends.thought.content" : "exile_legends.thought.need." + names[worst]));
+    }
+
+    private static void work(Ctx c) {
+        List<Ask> open = ReeveData.get(c.server()).open(c.town().id);
+        if (open.isEmpty()) c.say("work.none");
+        else c.say("work.ask", ReeveHooks.what(open.get(0)));
+    }
+
+    /** Word of the nearest other town in this dimension, by how its people feel. */
+    private static void news(Ctx c) {
+        SettlementData.Town here = c.found().town();
+        List<SettlementData.Town> others = new ArrayList<>();
+        SettlementData.get(c.server()).towns().forEach(t -> {
+            if (t != here && t.dimension.equals(here.dimension)) others.add(t);
+        });
+        Optional<SettlementData.Town> near = others.stream().min(Comparator.comparingDouble(t -> t.center.distSqr(here.center)));
+        if (near.isEmpty()) {
+            c.say("news.none");
+            return;
+        }
+        double mood = near.get().settlement.averageMood();
+        c.say(mood >= 60 ? "news.good" : mood < 40 ? "news.bad" : "news.fair", near.get().settlement.name);
+    }
+
+    private static void court(Ctx c) {
+        UUID me = c.player().getUUID();
+        Optional<Memory> last = c.folk().memory("courted", me);
+        if (last.isPresent() && last.get().day() == c.day()) {
+            c.say("court.enough");
+            return;
+        }
+        c.person().feel(me, Relationship.Event.COURTED);
+        c.folk().remember(new Memory("courted", 2, c.day(), 3, me, c.player().getGameProfile().getName()), c.day());
+        c.say("court.yes");
+        c.player().serverLevel().sendParticles(ParticleTypes.HEART, c.target().getX(), c.target().getEyeY() + 0.4,
+                c.target().getZ(), 2, 0.3, 0.2, 0.3, 0);
+    }
+
+    /** Their family as a parchment: spouse, parents, children, brothers and sisters, the dead marked. */
+    private static void family(Ctx c) {
+        FamilyTree tree = FamilyData.get(c.server()).tree;
+        UUID id = c.folk().id;
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable("exile_legends.talk.family.title", c.folk().name));
+        tree.spouse(id).ifPresent(s -> lines.add(line(tree, "spouse", s)));
+        tree.parents(id).forEach(p -> lines.add(line(tree, "parent", p)));
+        tree.children(id).forEach(k -> lines.add(line(tree, "child", k)));
+        tree.siblings(id).forEach(k -> lines.add(line(tree, "sibling", k)));
+        if (lines.size() == 1) lines.add(Component.translatable("exile_legends.talk.family.none"));
+        Cue.read(c.player(), lines);
+    }
+
+    private static Component line(FamilyTree tree, String role, UUID who) {
+        boolean dead = tree.get(who).map(m -> !m.alive()).orElse(false);
+        return Component.translatable("exile_legends.talk.family." + role + (dead ? ".dead" : ""), tree.name(who));
+    }
+
+    /** Said once, they ask if you mean it; said again within half a minute, you part. */
+    private static void partWays(Ctx c) {
+        UUID me = c.player().getUUID();
+        long now = c.player().serverLevel().getGameTime();
+        Long asked = PARTING.remove(me);
+        if (asked == null || now - asked > CONFIRM_TICKS) {
+            PARTING.put(me, now);
+            c.say("part_ways.sure");
+            return;
+        }
+        FamilyData.get(c.server()).tree.part(me, c.folk().id);
+        c.person().feel(me, Relationship.Event.PARTED);
+        c.folk().remember(new Memory("heartbreak", -15, c.day(), 20, me, c.player().getGameProfile().getName()), c.day());
+        c.say("part_ways.done");
+    }
+}

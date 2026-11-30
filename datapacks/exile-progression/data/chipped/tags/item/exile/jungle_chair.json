@@ -1,10 +1,25 @@
 {
   "replace": true,
   "values": [
-    "candlelight:jungle_chair",
-    "furniture:jungle_desk_chair",
-    "handcrafted:jungle_chair",
-    "kaleidoscope_cookery:chair_jungle",
-    "kaleidoscope_cookery:cook_stool_jungle"
+    {
+      "id": "candlelight:jungle_chair",
+      "required": false
+    },
+    {
+      "id": "furniture:jungle_desk_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:jungle_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_jungle",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_jungle",
+      "required": false
+    }
   ]
 }

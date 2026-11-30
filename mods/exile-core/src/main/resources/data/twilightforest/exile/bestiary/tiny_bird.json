@@ -1,0 +1,21 @@
+{
+  "entity": "twilightforest:tiny_bird",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "twilightforest:clearing",
+    "twilightforest:dense_forest",
+    "twilightforest:dense_mushroom_forest",
+    "twilightforest:enchanted_forest",
+    "twilightforest:firefly_forest",
+    "twilightforest:forest",
+    "twilightforest:highlands",
+    "twilightforest:lake",
+    "twilightforest:mushroom_forest",
+    "twilightforest:oak_savannah",
+    "twilightforest:stream"
+  ],
+  "drops": "twilightforest:entities/tiny_bird",
+  "lore": "exile_core.bestiary.twilightforest.tiny_bird.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.tiny_bird.behaviour"
+}

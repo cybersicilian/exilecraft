@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
 
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
@@ -108,7 +109,8 @@ public final class AlchemyEffects {
 
         if (spec.heal() > 0) {
             double amount = AlchemyPotency.magnitude(spec.heal(), grade, str, CFG);
-            if (stats.instant() || player == null) target.heal((float) amount);
+            if (player == null) target.heal((float) amount);
+            else if (stats.instant()) heal(player, amount);
             else data(player).healOver(amount, FLASK_FLOW_TICKS);
         }
         if (spec.mana() > 0 && player != null) data(player).addMana(AlchemyPotency.magnitude(spec.mana(), grade, str, CFG));
@@ -155,13 +157,18 @@ public final class AlchemyEffects {
         }
     }
 
+    /** A flask's heal on a player: through the body's flask treatment when First Aid is loaded. */
+    private static void heal(ServerPlayer player, double amount) {
+        if (!ExileBody.flask(player, amount)) player.heal((float) amount);
+    }
+
     // --- ticking ---------------------------------------------------------------------------------------------
 
     /** Every player tick: flowing heals, expiry, and the effects that act over time (Smolder). */
     public static void tick(ServerPlayer player) {
         AlchemyData d = data(player);
         double heal = d.takeHeal();
-        if (heal > 0) player.heal((float) heal);
+        if (heal > 0) heal(player, heal);
         long now = player.level().getGameTime();
         if (now % 20 != 0) return;
         for (AlchemyData.Active a : d.expire(now)) if (a.attribute()) removeModifier(player, a.id());
@@ -243,7 +250,9 @@ public final class AlchemyEffects {
                 List<Animal> animals = player.level().getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r));
                 for (Animal a : animals) if (a.canFallInLove() && !a.isBaby()) a.setInLove(player);
             }
-            default -> Cue.no(player);   // an action this build does not know yet
+            default -> {
+                if (!AlchemyInstants.run(player, action, grade)) Cue.no(player);   // an action this build does not know yet
+            }
         }
     }
 }

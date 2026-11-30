@@ -1,10 +1,25 @@
 {
   "replace": true,
   "values": [
-    "mcwpaths:stone_crystal_floor_path",
-    "mcwpaths:stone_flagstone_path",
-    "mcwpaths:stone_running_bond_path",
-    "mcwpaths:stone_strewn_rocky_path",
-    "mcwpaths:stone_windmill_weave_path"
+    {
+      "id": "mcwpaths:stone_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_windmill_weave_path",
+      "required": false
+    }
   ]
 }

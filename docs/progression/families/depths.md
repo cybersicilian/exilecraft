@@ -95,3 +95,135 @@ mechanic row and no page.
 - Style pass: rename and retexture to the style guide, including Heart of the Deep -> Echo Heart. For Aquamirae this
   must happen in our resource pack only (licence above).
 - `niveis_tear` and `dead_sea_scroll` have no recipe or tooltip that shows their use. Check them in play.
+
+## 2026-11-29: Alex's Caves Continued (#574) and two holes
+
+Mod: Alex's Caves Continued 1.1.3 (`alexscaves`, LGPL-3.0; CodxLib is already in the pack). Ian approved the plan in
+#574. Generator: `tools/progression/generators/depths/gen_alexscaves.py`, called by `gen_depths.py` (one run writes
+all three mods). 342 ledger rows cover all 598 ids, plus 43 mobs, 14 structures, the 6 biomes and the mechanics.
+
+### Acts by depth and payout
+
+The six cave biomes follow the terrain, not the act rings (`docs/biomes.md`). As with the Ice Maze, each cave's act
+comes from how deep and hard it is and from what it pays out. The loot overrides (26 tables) hold each table to that
+act's materials. `alexscaves_biome_generation` keeps its defaults.
+
+| Act | Cave | Mobs (band) | Pays | Boss |
+| --- | --- | --- | --- | --- |
+| 2 | Primordial Caves | dinosaurs, Trilocaris (12-20) | meat, eggs (husbandry), tough hide, heavy bone, amber, pewen | **Luxtructosaurus**, Act 4 (28-36), woken by an ominous catalyst thrown into a volcano; Atlatitans appear after it |
+| 3 | Magnetic Caves | Teletor, Ferrouslime, Notor, Boundroid (20-28) | neodymium, galena iron, scrap metal, telecores | **Magnetron** (mini, 3) |
+| 4 | Abyssal Chasm | Deep Ones, deep fish, Mine Guardian (28-36) | pearls, sea glass, mussels, Deep One barter | **Hullbreaker**, Act 5 (36-45): immortal embryo, enigmatic engine |
+| 5 | Candy Cavity | Licowitch, Caniac, Gumbeeper... (36-45) | sweets, gelatin, radiant essence, the Conversion Crucible | **Gum Worm** (mini, 5), called by a gobthumper |
+| 6 | Forlorn Hollows | Underzealot, Watcher, Vesper, Corrodent (45-55) | guano and fertilizer, occult gems, pure darkness | **Forsaken** (6), made by an Underzealot ritual |
+| 8 | Toxic Caves | Nucleeper, Brainiac, Raycat, Gammaroach (65-75) | uranium, sulfur, radon, fissile cores | **Tremorzilla** (8): a legendary tame. Its egg takes a tremorsaurus egg, the Hullbreaker's embryo and the Luxtructosaurus's shard, and a nuke hatches it |
+
+Players find caves with cave tablets (vanilla structure loot, kept). The spelunkery table turns a tablet into a cave
+map (Exploration). The Cave Compendium and Codex are hidden and out of loot (rule 4: the Ledger).
+
+### For the bosses family (`docs/bosses/` belongs to another session)
+
+All six have `mob:` rows here with bands. Their loot is custom, Cornelia-style: the boss's own prize, an act
+material and coins (Luxtructosaurus: tectonic shard, blaze rods, silver; Hullbreaker: embryo, engine, cobalt, gold;
+Forsaken: pure darkness, diamond, gold; Gum Worm: sweet tooth, gold; Magnetron: coins, since it drops its heart of
+iron in code). Each needs an epic-and-fair plan. Two ocean bosses now share Act 5 with the Elder Guardian (Cornelia
+and the Hullbreaker); the bosses family should check that the verbs don't collide.
+
+### One uranium
+
+Before this mod the pack had one uranium chain: Oritech's ore and raw uranium (`c:ores/uranium`,
+`c:raw_materials/uranium` and `c:storage_blocks/raw_uranium` point at Oritech through Almost Unified priority
+overrides), ChemLib's ingot, nugget, dust, plate and block, Create's crushed uranium and Tinkers' molten uranium. TFMG
+has none, and New Age's thorium is cut. Alex's Caves ships its own tags on those same `c:` tags, so it merges in and
+adds no second uranium:
+- `alexscaves:uranium` merges into `oritech:raw_uranium`, `uranium_shard` into `chemlib:uranium_nugget`, and
+  `block_of_uranium` into `chemlib:uranium_metal_block`.
+- Six recipes are off. Shard to raw and raw to shard would dupe through crushing: nine ChemLib nuggets would make a
+  raw uranium that crushes to 1.75 ingots. The raw-uranium block pair and ore-to-raw smelting are off too.
+- `radrock_uranium_ore` becomes the Toxic Caves' uranium deposit: Act 8, Mining 55, `hook` on the Act 8 mining tier.
+- AC's Irradiated effect is a second radiation status beside Core's planned hazard. It is a `hook` row:
+  `mechanic:alexscaves:irradiated`.
+- No `material-roles.md` row changes: uranium stays "fission fuel". Neodymium is new, with its own verb, polarity:
+  magnets push or pull up to 27 metal blocks, and the Magnetic Caves' crystals supply it. Nickel keeps "coils and
+  motors".
+
+### Changes
+
+- **Config** `pack/config/alexscaves-general.toml`: the nuke breaks no blocks (`nuke_max_block_explosion_resistance =
+  0`), and Tremorzilla's beam breaks no blocks either. Drowned never wear the cut diving suit. Cabin maps are not sold
+  for emeralds. AC's enchantments stay out of loot. Sugar Rush no longer changes the server tick rate, and the
+  Totem of Possession can't take over players.
+- **Gear cut** (rule 6, 34 rows): club, spears, primordial, diving, hazmat, gingerbread and darkness armour,
+  ortholance, sea staff, conches, gauntlet, resistor shield, seeking and burrowing arrows, dreadbow, desolate dagger,
+  frostmint spear, sugar staff, shot gum, raygun, rainbounce boots and the polarity trim. Recipes are off, the gear is
+  out of every table, and it is added to `exile_frontier:cut_from_drops`. Each cut row's notes carry the
+  Tinkers-modifier idea.
+- **One-mod cuts:** the magnetic quarry and smasher (Create's drills do the job), the Sack of Sating (the backpack
+  feeding upgrade), the confection oven (a mob army from redstone, rule 5), the polymer plate (replaced by
+  `#c:plates/plastic`) and crafted amber monoliths (they respawn animals, rule 5; the generated ones stay).
+- **Recipes rewritten:** the nuclear furnace component now takes `exile_core:blast_furnace`. The hazmat block and
+  remote detonator take plastic plates. The candy cane hook and gobthumper take a candy cane in place of the cut
+  sharpened cane.
+- **Kept with a verb:** magnets and the maglev rail (polarity), the tesla bulb, holocoder and projector, the
+  submarine and drain, the floater, the Conversion Crucible and biome treats (biome change, Alchemy), the totem
+  (Summoning), the beholder (Exploration) and the nuclear furnace (Act 8). The nuclear furnace is a faster smelter for
+  blasting recipes only, which rule 1 allows; it burns uranium rods.
+- **Foods:** 47 entries in `exile_core/exile/foods/alexscaves.json`, with each cave's dishes at the kitchen (Cooking
+  at the act's level). The food family should review the numbers; the accdelight auditor owns the Delight add-on.
+- **Furniture:** 58 rows in `furniture/alexscaves.json`: radon lamps (Act 8), cave paintings (Act 2), tesla bulb,
+  magnetic light, projector, spelunkery table, idol, beholder, altar, gingerbarrel and torches.
+
+### Holes fixed in the family
+
+- `aquamirae:oxygen_tank` is a lang name with no registered item: it gets a `hide` row.
+- Deeper and Darker: the 14 Create crushing recipes for gloomslate and sculk-stone ores no longer output
+  `create:experience_nugget`. The two emerald crushing recipes and the four emerald smelting and blasting recipes are
+  off. The emerald ores are cut, since their replacement would be coins and coins are never made, and their two ore
+  features are `no_op`, so they no longer generate.
+
+### Systema names proposed (for `tools/bestiary/`, another session's)
+
+Trilocaris primordialis, Subterranodon volans, Vallumraptor velox, Grottoceratops speluncae, Relicheirus falcatus,
+Tremorsaurus rex, Atlatitan aeternus, Luxtructosaurus ignifer, Teletor magneticus, Ferrogelus magneticus, Notor
+volitans, Ferrobotus catenatus, Magnetronus ferrivorus, Myctophum lucernum (lanternfish), Bathypterois tripodis
+(tripodfish), Scotoplanes porcellus (sea pig), Bioluminaria gossamera, Minaguardia abyssalis, Bathyanthropus
+abyssalis / eques / magus (Deep One, knight, mage), Carinifrangus abyssalis (Hullbreaker), Zingiberanthropus glacitus,
+Caniacus saccharinus, Saccharicornis candidus, Caramellum cubicum, Gummicreepus displodens, Gummiursus gelatinus,
+Dulcipiscis gelatinus, Glycyrrhiza venefica (Licowitch), Gummivermis colossus, Tenebrolepis gloomi, Vespertilio
+umbrarum, Corrodens subterraneus, Zelotes subterraneus, Spectator occultus, Desertor tenebrarum (Forsaken),
+Nucleocreeperus fissilis, Felis radians, Blatta gammaradians, Radiobranchus viridis, Encephalomys mutatus,
+Tremorzilla atomica.
+
+### Design calls (default applied)
+
+1. **Subterranodon flight at Act 2.** A tamed Subterranodon flies, two acts before any other flight. Default: keep.
+2. **Two limestones.** AC's limestone is Primordial terrain beside Create's (Quark's was cut as a duplicate).
+   Default: keep it as the cave's palette.
+3. **Submarine vs the vehicles family.** Default: keep it as the chasm's own vehicle.
+4. **Nuclear furnace.** A faster smelter for blasting recipes beside Exile Core's blast furnace. Default: keep at Act 8.
+5. **Candy Cavity at Act 5.** The candy biome sits in the band of the Overworld bosses. Default: Act 5.
+
+### Requests to other families
+
+- materials: no Almost Unified change is needed. Record the AC merges in `materials.md`, and add neodymium (Act 3,
+  polarity) to `material-roles.md`.
+- gear: put `alexscaves:radrock_uranium_ore` in the Act 8 mining tier tag. Tinkers material and modifier candidates:
+  tectonic shard, heavy bone, tough hide, heart of iron, heavyweight, telecore, neodymium, shadow silk, pure darkness,
+  corrodent teeth and sweet tooth, with the modifier ideas in the cut rows.
+- late-tech: make Core's radiation hazard apply `alexscaves:irradiated`, so the pack has one radiation status. The
+  hazmat set is cut for Tinkers lead lining.
+- food: review `foods/alexscaves.json`. Have candy-block bites read the table (`mechanic:alexscaves:edible_terrain`).
+- bosses: plans for the six bosses above. Bestiary pages in Exile Frontier for the 43 mobs.
+- fishing: Tide could add lanternfish, tripodfish, radgill and sweetish fish to its cave catch tables (#322).
+- nature or fauna: the Gloomoth as `supplementaries:jar_catchable` (bug collecting).
+- vehicles: confirm the submarine (design call 3).
+- pack: `packwiz refresh` so that `pack/index.toml` lists `config/alexscaves-general.toml`.
+
+### Checks to run in a game (through `tools/game-slot`)
+
+- The biome injection with Tectonic, Terralith and Lithostitched: do all six caves generate?
+- A nuke and Tremorzilla's beam break no blocks.
+- The nuclear furnace assembles with the pack's blast furnace in the recipe.
+- No drowned wear diving gear.
+- The Magnetron drops its heart of iron.
+- The Gum Worm comes to a gobthumper.
+- The boot test runs clean with the new recipe and loot JSON.

@@ -2,14 +2,14 @@
   "loader": "tconstruct:tool",
   "parent": "tconstruct:item/base/tall",
   "textures": {
-    "handle": "tconstruct:item/tool/sledge_hammer/handle",
-    "head": "tconstruct:item/tool/sledge_hammer/head_broken",
-    "back": "tconstruct:item/tool/sledge_hammer/back_broken",
-    "front": "tconstruct:item/tool/sledge_hammer/front_broken",
-    "large_handle": "tconstruct:item/tool/sledge_hammer/large/handle",
-    "large_head": "tconstruct:item/tool/sledge_hammer/large/head_broken",
-    "large_back": "tconstruct:item/tool/sledge_hammer/large/back_broken",
-    "large_front": "tconstruct:item/tool/sledge_hammer/large/front_broken"
+    "handle": "exile_tinkers:item/tool/warhammer/handle",
+    "head": "exile_tinkers:item/tool/warhammer/head_broken",
+    "back": "exile_tinkers:item/tool/warhammer/back_broken",
+    "front": "exile_tinkers:item/tool/warhammer/front_broken",
+    "large_handle": "exile_tinkers:item/tool/warhammer/large/handle",
+    "large_head": "exile_tinkers:item/tool/warhammer/large/head_broken",
+    "large_back": "exile_tinkers:item/tool/warhammer/large/back_broken",
+    "large_front": "exile_tinkers:item/tool/warhammer/large/front_broken"
   },
   "modifier_maps": [
     "tconstruct:sledge_hammer_broken",

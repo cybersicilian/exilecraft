@@ -1,0 +1,33 @@
+{
+  "activation_item": {
+    "item": "goety:occult_fabric"
+  },
+  "craftType": "necroturgy",
+  "duration": 30,
+  "entity_to_convert": {
+    "display_name": "entity.minecraft.skeleton",
+    "tag": "goety:necromancer/regular_convert"
+  },
+  "entity_to_convert_into": "goety:necromancer_servant",
+  "ingredients": [
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "goety:soul_emerald"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "goety:rotting_focus"
+    }
+  ],
+  "research": "buried",
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:convert_complete_tamed",
+  "soulCost": 5,
+  "type": "goety:ritual"
+}

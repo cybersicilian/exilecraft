@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.calling;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.gear.Wares;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -312,7 +313,7 @@ public final class CallingManager {
                 "depicts", r == null || r.depicts().isEmpty() ? "nothing anyone remembers" : r.depicts()), people, true);
     }
 
-    /** The relic: a base item from the trait's list, named, with the scene it depicts and its verb in its lore. */
+    /** The relic: a base item from the trait's list (made whole by Core's Wares), named, with the scene it depicts and its verb in its lore. */
     static ItemStack makeRelic(MinecraftServer server, Calling c, String place) {
         List<RelicForge.Scene> scenes = new ArrayList<>();
         List<Chronicle.Entry> recent = ChronicleData.get(server).chronicle.page(e -> e.day() >= 0, 0, 100);
@@ -323,7 +324,7 @@ public final class CallingManager {
         ResourceLocation baseId = ResourceLocation.tryParse(plan.base());
         Item base = baseId == null ? Items.COMPASS : BuiltInRegistries.ITEM.get(baseId);
         if (base == Items.AIR) base = Items.COMPASS;
-        ItemStack stack = new ItemStack(base);
+        ItemStack stack = Wares.make(base, 1);   // a Tinkers tool base comes with real materials (Exile Tinkers)
         Relic relic = new Relic(plan.name(), c.makerName, plan.depicts(), plan.entryId(), plan.trait(),
                 ChronicleData.day(server));
         stack.set(CallingInit.RELIC.get(), relic);

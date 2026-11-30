@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:luna",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "lore": "exile_core.bestiary.butterflies.luna.lore",
+  "behaviour": "exile_core.bestiary.butterflies.luna.behaviour"
+}

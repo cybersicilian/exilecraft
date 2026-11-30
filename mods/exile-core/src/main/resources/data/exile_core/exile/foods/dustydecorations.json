@@ -1,0 +1,30 @@
+{
+  "dustydecorations:raw_bratwurst_sausage": {
+    "calories": 900,
+    "carbs": 0,
+    "protein": 24,
+    "fat": 24,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dustydecorations:smoked_bratwurst_sausage": {
+    "calories": 1100,
+    "carbs": 0,
+    "protein": 30,
+    "fat": 28,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "dustydecorations:bratwurst_hot_dog": {
+    "calories": 1350,
+    "carbs": 14,
+    "protein": 30,
+    "fat": 28,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "goety:shade_stone"
+    },
+    {
+      "item": "goety:haunted_planks"
+    },
+    {
+      "item": "goety:haunted_planks"
+    },
+    {
+      "item": "goety:haunted_planks"
+    },
+    {
+      "item": "goety:ectoplasm"
+    }
+  ],
+  "reagent": {
+    "item": "minecraft:armor_stand"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:haunted_armor_stand"
+  },
+  "sourceCost": 10
+}

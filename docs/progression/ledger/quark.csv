@@ -261,7 +261,6 @@ supplementaries,supplementaries:bunting*,Buntings,block,0,Flax or wool at the lo
 supplementaries,supplementaries:flag*,Flags,block,0,Wool and a stick at the loom,exile:loom,tailoring,1,keep,none,,
 supplementaries,supplementaries:ominous_flag,Ominous flag,block,0,Raid banner on a pole,exile:loom,tailoring,1,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:rope*,Rope (the one rope),block,0,Flax or string at the loom,exile:loom,tailoring,1,keep,none,,The one rope (Quark's off). Farmer's Delight's rope is a second: food family asked to merge it (#c:ropes)
-supplementaries,supplementaries:rope_*chandelier,Rope chandeliers,block,1,Rope and lights,exile:workbench,construction,5,keep,none,,
 supplementaries,supplementaries:*_tomatoes,Rope and stick tomatoes,block,0,Farmer's Delight tomatoes on rope or a stick,,,,keep,none,,Compat crop block
 supplementaries,supplementaries:flax*,Flax,item,0,Wild flax; planted on farmland,,,,keep,none,,"Crop: fibre for rope, string, awnings, doormats. RightClickHarvest and Farming XP via #minecraft:crops (#101)"
 supplementaries,supplementaries:wild_flax,Wild flax,block,0,Grows wild (worldgen kept),,,,keep,none,,
@@ -286,13 +285,14 @@ supplementaries,supplementaries:planter*,Planters,block,0,"Dirt, bricks and bone
 supplementaries,supplementaries:flower_box,Flower box,block,0,Dirt and wooden slabs,exile:carpentry_bench,construction,1,keep,none,,
 supplementaries,supplementaries:fire_pit,Fire pit,block,0,Copper and coal,exile:forge,smithing,1,keep,none,,A Fire-heat source (Act 0)
 supplementaries,supplementaries:urn,Urn,block,0,Found in caves; crafted from terracotta,,,,loot,datapack,,"Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)"
-supplementaries,supplementaries:candle_holder*,Candle holders,block,1,Iron and a candle at the forge,exile:forge,smithing,5,keep,none,,
 supplementaries,supplementaries:candelabra,Candelabra,block,2,Gold and candles,exile:forge,smithing,10,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:*sconce*,Sconces,block,0,An iron nugget and a torch at the forge,exile:forge,smithing,1,keep,none,,
 supplementaries,supplementaries:*soul*,Soul sconces and lights,block,4,Soul torches (Nether),exile:forge,smithing,22,keep,none,,
 supplementaries,supplementaries:*ender*,Ender sconces and lights,block,8,Ender (End),exile:forge,smithing,55,keep,none,,
 supplementaries,supplementaries:*nether_brass*,Nether brass sconces,block,4,Nether,exile:forge,smithing,22,keep,none,,
 supplementaries,supplementaries:*copper*,Copper sconces (weathering and waxed),block,0,Copper at the forge,exile:forge,smithing,1,keep,none,,
+supplementaries,supplementaries:candle_holder*,Candle holders,block,1,Not offered: Macaw's candle holders do this job,,,,hide,datapack,mcwlights:iron_candle_holder,"#594: Ian, 2026-11-29, picked Macaw's candle holders (iron, copper, gold; single to triple and wall); recipes off. After the soul and ender rows so it wins"
+supplementaries,supplementaries:rope_*chandelier,Rope chandeliers,block,1,Not offered: Macaw's chandeliers do this job,,,,hide,datapack,mcwlights:iron_chandelier,"#594: Ian, 2026-11-29, picked Macaw's candle holders and chandeliers; recipes off"
 supplementaries,supplementaries:iron_gate,Iron gate,block,1,Iron at the forge,exile:forge,smithing,5,keep,none,,
 supplementaries,supplementaries:gold_*,"Gold doors, gates and lanterns",block,2,Gold at the forge,exile:forge,smithing,10,keep,none,,
 supplementaries,supplementaries:gold_bars,Supplementaries gold bars,block,-,Cut: one gold bars,,,,cut,config,quark:gold_bars,

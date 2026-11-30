@@ -20,25 +20,82 @@
     "chipped:tile_windowed_birch_door",
     "chipped:tiled_birch_door",
     "chipped:windowed_birch_door",
-    "mcwdoors:birch_bamboo_door",
-    "mcwdoors:birch_bark_glass_door",
-    "mcwdoors:birch_barn_door",
-    "mcwdoors:birch_barn_glass_door",
-    "mcwdoors:birch_classic_door",
-    "mcwdoors:birch_cottage_door",
-    "mcwdoors:birch_four_panel_door",
-    "mcwdoors:birch_japanese2_door",
-    "mcwdoors:birch_japanese_door",
-    "mcwdoors:birch_modern_door",
-    "mcwdoors:birch_mystic_door",
-    "mcwdoors:birch_nether_door",
-    "mcwdoors:birch_stable_door",
-    "mcwdoors:birch_stable_head_door",
-    "mcwdoors:birch_swamp_door",
-    "mcwdoors:birch_tropical_door",
-    "mcwdoors:birch_waffle_door",
-    "mcwdoors:birch_western_door",
-    "mcwdoors:birch_whispering_door",
+    {
+      "id": "mcwdoors:birch_bamboo_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_bark_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_barn_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_barn_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_classic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_cottage_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_four_panel_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_japanese2_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_japanese_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_modern_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_mystic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_nether_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_stable_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_stable_head_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_swamp_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_tropical_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_waffle_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_western_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:birch_whispering_door",
+      "required": false
+    },
     "minecraft:birch_door"
   ]
 }

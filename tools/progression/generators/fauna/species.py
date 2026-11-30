@@ -162,13 +162,15 @@ ITEMS = [
      "minecraft:spectral_arrow", "Second recipe for the same output (one-mod rule)"),
     (f"recipe:{C}:ender_pearl_from_pearl", "Ender pearl from pearl", "-", "Recipe removed", "cut",
      "minecraft:ender_pearl", "Ender pearls come from endermen; a river-pearl route would skip the End's gate"),
+    (f"recipe:{N}:leather_from_smelting_hide", "Leather from smelting hide", "-", "Recipe removed",
+     "cut", "minecraft:leather", "Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"),
     (f"{N}:hide", "Hide", 0, "Boar, elephant, rhino, komodo dragon", "hook", "exile:tanning (#21)",
-     "Smelts to leather today; becomes the tanning step's input (oak-bark tannin) when it lands"),
+     "In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack"),
     (f"{N}:fur", "Fur", 0, "Bears, big cats, mammoth, rats, moles", "keep", "", "The design's fur lining (cold modifier); gear family to pick it up"),
     (f"{N}:fat", "Fat", 0, "Boar, mammoth, whale", "keep", "", "Lard and blubber: cooking fat, soap, lamp oil (industry)"),
-    (f"{N}:antler", "Antler", 0, "Deer", "keep", "", "Antler handles for Act 0 Tinkers (gear family)"),
-    (f"{N}:tooth", "Tooth", 0, "Alligator, shark, big cats, snakes", "keep", "", "Fangs: the serrated modifier ingredient"),
-    (f"{N}:scorpion_poison_gland", "Scorpion Poison Gland", 1, "Scorpions", "keep", "", "Alchemy: toxic; poison modifier"),
+    (f"{N}:antler", "Antler", 0, "Deer", "keep", "", "In #tconstruct:bones: Tinkers' bone material (handles), venombone once cast in venom"),
+    (f"{N}:tooth", "Tooth", 0, "Alligator, shark, big cats, snakes", "keep", "", "Fangs: Tinkers Sharpness, 4 points a tooth beside quartz (the design's serrated fangs)"),
+    (f"{N}:scorpion_poison_gland", "Scorpion Poison Gland", 1, "Scorpions", "keep", "", "Melts to 500 mB of Tinkers venom (venombone: poison); alchemy: toxic"),
     (f"{N}:glow_goop", "Glow Goop", 0, "Fireflies", "keep", "", "Light; alchemy"),
     (f"{N}:capture_net", "Capture Net", 0, "Workbench: sticks and string", "keep", "",
      "Catches bugs and small fish into items; a utility, not gear"),
@@ -179,8 +181,8 @@ ITEMS = [
      "Pet armour, not player gear; its tier follows the ingot's act. Netherite by smithing at Act 5"),
     (f"{C}:grappling_hook", "Grappling Hook", 1, "Workbench: silk and #c:ingots/iron", "hook", "exile_core:agility (#19)",
      "A traversal tool; Agility should gate its range (gear family call)"),
-    (f"{C}:pearl_necklace_*", "Pearl Necklace", 1, "Workbench: pearls", "hook", "curios slots (#143)",
-     "An accessory: move to the Curios accessory group when #143 lands"),
+    (f"{C}:pearl_necklace_*", "Pearl Necklace", 1, "Workbench: pearls", "keep", "",
+     "A Curios necklace (its own curios tag); Exile Tinkers' accessory category takes it for affixes (#143)"),
     (f"{C}:silk", "Silk", 1, "Jumping spiders", "keep", "", "Spider silk bowstrings (Tinkers), string, silk lead"),
     (f"{C}:pearl", "Pearl", 0, "Otters open fished clams", "keep", "", "Trade good; Apotheosis gem base candidate"),
     (f"{C}:*_spawn_egg", "Spawn eggs", 0, "Creative only", "hide", "", ""),
@@ -261,4 +263,5 @@ HERDS = HOOFED + [f"{N}:capybara", f"{N}:ostrich"]
 # Naturalist's own blacklist tags switch its duplicate species off everywhere in the Overworld.
 NATURALIST_OFF = ["duck", "turkey", "dragonfly", "crab", "butterfly", "rat"]
 REMOVED_RECIPES = [f"{N}:cooked_egg", f"{N}:cooked_egg_from_campfire_cooking", f"{N}:cooked_egg_from_smoking",
-                   f"{N}:knapsack", f"{N}:spectral_arrow_from_glow_goop", f"{C}:ender_pearl_from_pearl"]
+                   f"{N}:knapsack", f"{N}:spectral_arrow_from_glow_goop", f"{C}:ender_pearl_from_pearl",
+                   f"{N}:leather_from_smelting_hide"]

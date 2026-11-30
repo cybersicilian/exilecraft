@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "tag": "c:leathers"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:phantom_membrane"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

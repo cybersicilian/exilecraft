@@ -119,7 +119,7 @@ public final class GunAssemblyGameTest {
         return stack;
     }
 
-    private static ItemStack popped(GameTestHelper helper, BlockPos at, Item wanted) {
+    static ItemStack popped(GameTestHelper helper, BlockPos at, Item wanted) {
         for (ItemEntity e : helper.getLevel().getEntitiesOfClass(ItemEntity.class,
                 new AABB(helper.absolutePos(at)).inflate(2))) {
             if (e.getItem().is(wanted)) {
@@ -130,7 +130,7 @@ public final class GunAssemblyGameTest {
     }
 
     /** The first tick at or after {@code from} where the head hangs straight. */
-    private static long straight(long from, int phase) {
+    static long straight(long from, int phase) {
         long t = from;
         while (Math.floorMod(t + phase, com.cybersicilian.exile.rules.assembly.Fitting.SWAY_PERIOD / 2) != 0) {
             t++;
@@ -138,7 +138,7 @@ public final class GunAssemblyGameTest {
         return t;
     }
 
-    private static ItemStack part(Item part, String material) {
+    static ItemStack part(Item part, String material) {
         return TinkersParts.part(part, material);
     }
 

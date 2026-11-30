@@ -1,0 +1,7 @@
+{
+  "parent": "mcwlights:block/festive_lantern",
+  "textures": {
+    "particle": "exile_compat:block/snuffed/mcwlights/festive_lantern",
+    "lantern": "exile_compat:block/snuffed/mcwlights/festive_lantern"
+  }
+}

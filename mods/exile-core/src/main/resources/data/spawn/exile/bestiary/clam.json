@@ -1,0 +1,13 @@
+{
+  "entity": "spawn:clam",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_beach",
+    "#c:is_ocean",
+    "spawn:tide_pool"
+  ],
+  "lore": "exile_core.bestiary.spawn.clam.lore",
+  "behaviour": "exile_core.bestiary.spawn.clam.behaviour"
+}

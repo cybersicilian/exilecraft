@@ -97,14 +97,14 @@ for name, (order, result, rows, mats) in patterns.items():
 # ---- knapping: stone families (data/exile_tinkers/exile/knapping/stones/<family>.json)
 hard = {
   "flint": {"items": ["minecraft:flint"], "material": "tconstruct:flint", "display": "minecraft:blackstone"},
-  "obsidian": {"items": ["minecraft:obsidian"], "material": "tconstruct:flint", "display": "minecraft:obsidian"},
+  # No obsidian: its heads were flint's, so it brought no verb, and laying it as a stone stopped it placing (#168).
   "basalt": {"items": [f"{NS}:loose_basalt"], "material": "tconstruct:flint#basalt", "display": "minecraft:basalt"},
   "andesite": {"items": [f"{NS}:loose_andesite"], "material": "tconstruct:rock#andesite", "display": "minecraft:andesite"},
   "granite": {"items": [f"{NS}:loose_granite"], "material": "tconstruct:rock#granite", "display": "minecraft:granite"},
 }
 # Blows a stone takes as a hammerstone before it splits (fuel is energy: hand tools wear, docs/decisions.md).
-# Glassy obsidian and the soft sedimentary stones split soonest, the tough igneous ones last.
-HAMMER_USES = {"flint": 24, "obsidian": 12, "basalt": 64, "andesite": 64, "granite": 64, "stone": 48, "diorite": 64,
+# The soft sedimentary stones split soonest, the tough igneous ones last.
+HAMMER_USES = {"flint": 24, "basalt": 64, "andesite": 64, "granite": 64, "stone": 48, "diorite": 64,
                "tuff": 24, "deepslate": 64, "sandstone": 16, "limestone": 24, "calcite": 16}
 for fam, row in hard.items():
     w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True, hammer_uses=HAMMER_USES[fam]))
@@ -123,7 +123,7 @@ w(f"data/{NS}/tags/item/carving_knives.json", {"values": [f"#{NS}:fibre_cutters"
 
 # ---- tags
 w(f"data/{NS}/tags/item/loose_rocks.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS]})
-w(f"data/{NS}/tags/item/hard_knapping_stones.json", {"values": ["minecraft:flint", "minecraft:obsidian",
+w(f"data/{NS}/tags/item/hard_knapping_stones.json", {"values": ["minecraft:flint",
     *[f"{NS}:loose_{r}" for r in ["basalt", "andesite", "granite"]]]})
 w(f"data/{NS}/tags/item/soft_knapping_stones.json", {"values": [
     f"{NS}:loose_{r}" for r in ["stone", "diorite", "tuff", "deepslate", "sandstone", "limestone", "calcite"]]})

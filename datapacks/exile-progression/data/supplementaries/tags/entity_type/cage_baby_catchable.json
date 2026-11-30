@@ -97,6 +97,30 @@
     {
       "id": "hybrid_birds:swan",
       "required": false
+    },
+    {
+      "id": "spawn:seal",
+      "required": false
+    },
+    {
+      "id": "spawn:flukeshroom",
+      "required": false
+    },
+    {
+      "id": "species:flaminco",
+      "required": false
+    },
+    {
+      "id": "species:goober",
+      "required": false
+    },
+    {
+      "id": "species:springling",
+      "required": false
+    },
+    {
+      "id": "species:wraptor",
+      "required": false
     }
   ]
 }

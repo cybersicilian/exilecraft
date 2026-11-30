@@ -1,9 +1,18 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:mangrove_curved_gate",
-    "mcwfences:mangrove_highley_gate",
-    "mcwfences:mangrove_pyramid_gate",
+    {
+      "id": "mcwfences:mangrove_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mangrove_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mangrove_pyramid_gate",
+      "required": false
+    },
     "minecraft:mangrove_fence_gate"
   ]
 }

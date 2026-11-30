@@ -1,0 +1,25 @@
+{
+ "mod": "createoreexcavation",
+ "about": "Big-grid recipes (#700) for createoreexcavation: key items rewritten into 4x4 to 6x6 patterns. Generated into the data pack by tools/progression/big_recipes.py.",
+ "recipes": [
+  {
+   "item": "createoreexcavation:drill",
+   "id": "createoreexcavation:drill",
+   "pattern": [
+    "bi    ",
+    "iWi   ",
+    " iWi  ",
+    "  iWi ",
+    "   iWD",
+    "    DD"
+   ],
+   "key": {
+    "b": "#c:storage_blocks/steel",
+    "i": "#c:ingots/steel",
+    "W": "#c:plates/steel",
+    "D": "#c:gems/diamond"
+   },
+   "why": "A long diagonal steel drill (steel's role: drill heads) tipped with diamond (diamond's role: quarry bits) (6x6, Act 8)."
+  }
+ ]
+}

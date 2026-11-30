@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "terramity:block/brimslag",
+    "particle": "terramity:block/brimslag"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,26 @@
+{
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 400,
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "item": "accdelight:cooked_vesper_strips"
+    },
+    {
+      "item": "naturalist:fat"
+    },
+    {
+      "item": "alexscaves:pure_darkness"
+    },
+    {
+      "item": "alexscaves:moth_dust"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "accdelight:gloom_confit"
+  },
+  "type": "farmersdelight:cooking"
+}

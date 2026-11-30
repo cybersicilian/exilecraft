@@ -310,6 +310,14 @@ lands three attacks in 20 ticks over a 6000-tick soak with four fake players; no
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Arena: a fixed terraced heart-hollow at every Discord Heart (needs #13's worldgen).
+- Shatter payoff: killed fragments take her health, up to 12%.
+- Shardglass role: Unbinding (x2 against tethers and shields, holds halved).
+
+The questions as the planning pass left them:
+
 1. **The arena.** (a) A fixed heart-hollow structure at every Discord Heart (this plan: tuned terraces and peg
    heights, needs #13's worldgen), or (b) she strings whatever chasm the third heart sits in (no structure, but peg
    reach and fight shape vary).

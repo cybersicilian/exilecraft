@@ -1,0 +1,25 @@
+{
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "m": {
+      "item": "goety:jade"
+    },
+    "q": {
+      "tag": "c:gems/quartz"
+    }
+  },
+  "pattern": [
+    "mqi",
+    "qeq",
+    "iqm"
+  ],
+  "result": {
+    "id": "goety:burrowing_focus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

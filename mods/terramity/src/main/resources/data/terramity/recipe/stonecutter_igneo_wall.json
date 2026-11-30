@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "terramity:igneostone"
+  },
+  "result": {
+    "id": "terramity:igneostone_wall",
+    "count": 1
+  }
+}

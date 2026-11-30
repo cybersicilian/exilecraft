@@ -67,7 +67,7 @@
       "name": "Create: Diesel Generators",
       "subsystems": {
         "fuels": {"name": "Fermented fuels: ethanol, plant oil, biodiesel; wood chips; canister", "pillar": "make", "act": 1,
-          "role": "Liquid fuel from the farm: ferment crops to ethanol under a basin lid and press plant oil (Act 1), and carry it in the one portable canister.",
+          "role": "Liquid fuel from the farm: ferment crops to ethanol under a basin lid, press plant oil and mix the two into biodiesel (Act 1), and carry it in the one portable canister; at Act 7 biodiesel is the refinery's renewable feed.",
           "takes": [
             {"from": "minecraft:farming", "via": "material", "what": "crops to ferment and seeds to press"},
             {"from": "create:kinetics", "via": "part", "what": "andesite alloy in the basin lid", "items": ["create:andesite_alloy", "createdieselgenerators:basin_lid"]},

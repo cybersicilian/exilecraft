@@ -9,6 +9,9 @@
     },
     "exile_core:rot": {
       "chance": 0.85
+    },
+    "exile_tinkers:bark_strip": {
+      "chance": 0.3
     }
   }
 }

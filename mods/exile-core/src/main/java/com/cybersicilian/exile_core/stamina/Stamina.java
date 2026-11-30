@@ -8,6 +8,9 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
+import java.util.List;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -186,8 +189,14 @@ public final class Stamina {
         long now = now(player);
         if (meter.lastMelee == now) return; // one action if an integration also reports the same swing
         meter.lastMelee = now;
+        for (Predicate<ServerPlayer> free : FREE_SWINGS) if (free.test(player)) return;
         spend(player, MELEE_COST);
     }
+
+    private static final List<Predicate<ServerPlayer>> FREE_SWINGS = new CopyOnWriteArrayList<>();
+
+    /** A source of swings that cost nothing (the fury flask, #97); each is asked on every melee swing. */
+    public static void freeSwings(Predicate<ServerPlayer> when) { FREE_SWINGS.add(when); }
 
     private static void reset(Player player) {
         if (!(player instanceof ServerPlayer sp) || player instanceof FakePlayer) return;

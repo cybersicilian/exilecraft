@@ -1,0 +1,23 @@
+{
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "g": {
+      "tag": "c:gunpowders"
+    },
+    "r": {
+      "tag": "c:storage_blocks/redstone"
+    }
+  },
+  "pattern": [
+    "rgr",
+    "geg",
+    "rgr"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:scatter_focus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

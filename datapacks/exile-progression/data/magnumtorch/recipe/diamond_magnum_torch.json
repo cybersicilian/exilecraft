@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:ingots/prometheum"
+    },
+    "S": {
+      "tag": "c:ingots/silver"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "GPG",
+    "SLS",
+    "SLS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "magnumtorch:diamond_magnum_torch"
+  }
+}

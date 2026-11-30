@@ -1,0 +1,12 @@
+{
+  "entity": "species:spectre",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "species:spectralibur_chamber"
+  ],
+  "drops": "species:entities/spectre",
+  "lore": "exile_core.bestiary.species.spectre.lore",
+  "behaviour": "exile_core.bestiary.species.spectre.behaviour"
+}

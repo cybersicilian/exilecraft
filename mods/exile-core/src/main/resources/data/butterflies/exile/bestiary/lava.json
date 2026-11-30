@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:lava",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "lore": "exile_core.bestiary.butterflies.lava.lore",
+  "behaviour": "exile_core.bestiary.butterflies.lava.behaviour"
+}

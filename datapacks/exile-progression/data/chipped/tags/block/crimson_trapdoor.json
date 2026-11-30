@@ -23,21 +23,66 @@
     "chipped:warted_crimson_trapdoor",
     "chipped:windowed_crimson_trapdoor",
     "chipped:woven_crimson_trapdoor",
-    "mcwtrpdoors:crimson_bamboo_trapdoor",
-    "mcwtrpdoors:crimson_bark_trapdoor",
-    "mcwtrpdoors:crimson_barn_trapdoor",
-    "mcwtrpdoors:crimson_barrel_trapdoor",
-    "mcwtrpdoors:crimson_beach_trapdoor",
-    "mcwtrpdoors:crimson_blossom_trapdoor",
-    "mcwtrpdoors:crimson_cottage_trapdoor",
-    "mcwtrpdoors:crimson_four_panel_trapdoor",
-    "mcwtrpdoors:crimson_glass_trapdoor",
-    "mcwtrpdoors:crimson_mystic_trapdoor",
-    "mcwtrpdoors:crimson_paper_trapdoor",
-    "mcwtrpdoors:crimson_ranch_trapdoor",
-    "mcwtrpdoors:crimson_swamp_trapdoor",
-    "mcwtrpdoors:crimson_tropical_trapdoor",
-    "mcwtrpdoors:crimson_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:crimson_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:crimson_trapdoor"
   ]
 }

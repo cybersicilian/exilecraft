@@ -1,4 +1,12 @@
 {
+  "athena:loader": "athena:ctm",
+  "ctm_textures": {
+    "particle": "exile_frontier:block/polished_foundry_stone",
+    "empty": "exile_frontier:block/polished_foundry_stone_ctm/empty",
+    "horizontal": "exile_frontier:block/polished_foundry_stone_ctm/horizontal",
+    "vertical": "exile_frontier:block/polished_foundry_stone_ctm/vertical",
+    "center": "exile_frontier:block/polished_foundry_stone_ctm/center"
+  },
   "variants": {
     "": {
       "model": "exile_frontier:block/polished_foundry_stone"

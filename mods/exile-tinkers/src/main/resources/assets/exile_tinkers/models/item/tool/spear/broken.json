@@ -2,14 +2,14 @@
   "loader": "tconstruct:tool",
   "parent": "tconstruct:item/base/tall",
   "textures": {
-    "handle": "tconstruct:item/tool/javelin/handle",
-    "grip": "tconstruct:item/tool/javelin/grip",
-    "head": "tconstruct:item/tool/javelin/head_broken",
-    "guard": "tconstruct:item/tool/javelin/guard",
-    "large_handle": "tconstruct:item/tool/javelin/large/handle",
-    "large_grip": "tconstruct:item/tool/javelin/large/grip",
-    "large_head": "tconstruct:item/tool/javelin/large/head_broken",
-    "large_guard": "tconstruct:item/tool/javelin/large/guard"
+    "handle": "exile_tinkers:item/tool/spear/handle",
+    "grip": "exile_tinkers:item/tool/spear/grip",
+    "head": "exile_tinkers:item/tool/spear/head_broken",
+    "guard": "exile_tinkers:item/tool/spear/guard",
+    "large_handle": "exile_tinkers:item/tool/spear/large/handle",
+    "large_grip": "exile_tinkers:item/tool/spear/large/grip",
+    "large_head": "exile_tinkers:item/tool/spear/large/head_broken",
+    "large_guard": "exile_tinkers:item/tool/spear/large/guard"
   },
   "modifier_maps": [
     "tconstruct:javelin_broken",

@@ -389,6 +389,14 @@ collar takes double damage. Then the shoes overheat, and the levers come back 40
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Banking in a lock: x1.25, capped at 2%.
+- Falling off the dial: the catch ring and lifts.
+- Key of Motion: one per player present at a first kill (ladder-wide).
+
+The questions as the planning pass left them:
+
 1. **Banking in a lock.** Hits on the Escapement during a lock land at release ×1.25 (capped at 2% a lock), which
    makes each lock a choice between greed and safety. The other options: ×1.0, so locks are only about position, or
    no damage at all in a lock, which is purer but leaves melee idle for a fifth of the fight.

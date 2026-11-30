@@ -371,6 +371,13 @@ Ledger margin note. Its kill and Resonance mode go in the ledger (`docs/progress
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Material: gunmetal, a Tinkers armour material with Mantlet.
+- Counter-battery: players bring their own Create Big Cannons.
+
+The questions as the planning pass left them:
+
 1. **The Walker's Tinkers material.** Material call C8 recommends merging gunmetal into nethersteel. Options:
    (a) gunmetal stays, as the armour material with **Mantlet** (directional blast shield), the plan above;
    (b) follow C8: the Walker drops nethersteel (no Tinkers role of its own) and Mantlet moves to another material;

@@ -170,7 +170,7 @@ alexsmobs,mob:alexsmobs:rhinoceros,Rhinoceros,mob,1,Found in savanna; level band
 alexsmobs,mob:alexsmobs:roadrunner,Roadrunner,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Geococcyx californianus
 alexsmobs,mob:alexsmobs:rocky_roller,Rocky Roller,mob,3,Found in dripstone caves; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Lithodasypus volvens
 alexsmobs,mob:alexsmobs:seagull,Seagull,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Larus argentatus
-alexsmobs,mob:alexsmobs:seal,Seal,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phoca vitulina
+alexsmobs,mob:alexsmobs:seal,Seal,mob,2,Found in snowy; level band 20 (spawn removed),,,,worldgen,datapack,spawn:seal (carries you for fish; babies in buckets),Duplicate animal; Phoca vitulina. Page kept for eggs and kin
 alexsmobs,mob:alexsmobs:shoebill,Shoebill,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Balaeniceps rex
 alexsmobs,mob:alexsmobs:skelewag,Skelewag,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ossipiscis gladius
 alexsmobs,mob:alexsmobs:skreecher,Skreecher,mob,6,Found in deep dark; level band 60,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Stridulator ululans
@@ -251,8 +251,8 @@ friendsandfoes,mob:friendsandfoes:rascal,Rascal,mob,1,Found in cave; level band 
 friendsandfoes,mob:friendsandfoes:tuff_golem,Tuff Golem,mob,3,Found in overworld; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Golemus tofaceus
 friendsandfoes,mob:friendsandfoes:wildfire,Wildfire,miniboss,5,Its citadel in the Nether; it wakes when you enter. Shields of four blazes; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),"Mid-boss. Drops blaze rods and its crown fragments; no core, no ladder rung. Scientific name Flammator dominus"
 naturalist,mob:naturalist:alligator,Alligator,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Alligator mississippiensis
-naturalist,mob:naturalist:anglerfish,Anglerfish,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Melanocetus johnsonii
-naturalist,mob:naturalist:ant,Ant,mob,0,Found in plains; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Formica rufa
+naturalist,mob:naturalist:anglerfish,Anglerfish,mob,3,Found in deep ocean; level band 30 (spawn removed),,,,worldgen,datapack,"spawn:angler_fish (lure, night-vision meat, olive variant)",Duplicate animal; Melanocetus johnsonii. Page kept for eggs and kin
+naturalist,mob:naturalist:ant,Ant,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:ant (anthills, ant mounds, pupae, rot)",Duplicate animal; Formica rufa. Page kept for eggs and kin
 naturalist,mob:naturalist:bass,Bass,mob,0,Found in river; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Micropterus salmoides
 naturalist,mob:naturalist:bear,Bear,mob,1,Found in forest; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ursus arctos
 naturalist,mob:naturalist:bird,Bird,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cardinalis cardinalis
@@ -263,7 +263,7 @@ naturalist,mob:naturalist:butterfly,Butterfly,mob,0,Found in plains; level band 
 naturalist,mob:naturalist:capybara,Capybara,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hydrochoerus hydrochaeris
 naturalist,mob:naturalist:caterpillar,Caterpillar,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,Bok's butterflies' caterpillars,Duplicate animal; Pieris rapae. Page kept for eggs and kin
 naturalist,mob:naturalist:catfish,Catfish,mob,0,Found in river; level band 1 (spawn removed),,,,worldgen,datapack,"alexsmobs:catfish (three sizes, swallows items)",Duplicate animal; Silurus glanis. Page kept for eggs and kin
-naturalist,mob:naturalist:clam,Clam,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mercenaria mercenaria
+naturalist,mob:naturalist:clam,Clam,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:clam (shell fragments, clam cases, chowder, pigment variants)",Duplicate animal; Mercenaria mercenaria. Page kept for eggs and kin
 naturalist,mob:naturalist:crab,Crab,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,friendsandfoes:crab (claws extend reach),Duplicate animal; Minuca pugnax. Page kept for eggs and kin
 naturalist,mob:naturalist:deer,Deer,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Odocoileus virginianus
 naturalist,mob:naturalist:desert_scorpion,Desert Scorpion,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hadrurus arizonensis
@@ -288,7 +288,7 @@ naturalist,mob:naturalist:piranha,Piranha,mob,1,Found in jungle; level band 10,,
 naturalist,mob:naturalist:rat,Rat,mob,0,Found in overworld; level band 1 (spawn removed),,,,worldgen,datapack,exile_legends:rat (the settlement pest),Duplicate animal; Rattus norvegicus. Page kept for eggs and kin
 naturalist,mob:naturalist:ray,Ray,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Dasyatis pastinaca
 naturalist,mob:naturalist:rhino,Rhino,mob,1,Found in savanna; level band 10 (spawn removed),,,,worldgen,datapack,alexsmobs:rhinoceros,Duplicate animal; Ceratotherium simum. Page kept for eggs and kin
-naturalist,mob:naturalist:snail,Snail,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cornu aspersum
+naturalist,mob:naturalist:snail,Snail,mob,0,Found in forest; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:snail (shell, mucus, eggs, escargot)",Duplicate animal; Cornu aspersum. Page kept for eggs and kin
 naturalist,mob:naturalist:snake,Snake,mob,0,Found in swamp; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pantherophis guttatus
 naturalist,mob:naturalist:starfish,Starfish,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Asterias rubens
 naturalist,mob:naturalist:tiger,Tiger,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Panthera tigris
@@ -309,6 +309,7 @@ alexsmobs,enchantment:alexsmobs:board_return,,enchantment,-,"Not on any table, t
 alexsmobs,enchantment:alexsmobs:lavawax,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 alexsmobs,enchantment:alexsmobs:serpentfriend,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 alexsmobs,enchantment:alexsmobs:straddle_jump,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
+alexsmobs,recipe:alexsmobs:kangaroo_hide_to_leather,Leather from kangaroo hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
 naturalist,naturalist:duck,Raw Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:raw_duck,
 naturalist,naturalist:cooked_duck,Cooked Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:cooked_duck,
 naturalist,naturalist:duck_egg,Duck Egg (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:duck_egg,
@@ -320,12 +321,13 @@ naturalist,naturalist:dragonfly_spawn_egg,Dragonfly Spawn Egg,item,0,Creative on
 naturalist,naturalist:cooked_egg,Cooked Egg (Naturalist),item,0,Recipes removed,,,,merge,datapack,hybrid_birds:cooked_egg,Both mods smelt eggs; Hybrid Birds' recipe keeps the job and its egg tag now takes #c:eggs
 naturalist,naturalist:knapsack,Knapsack,item,-,Recipe removed,,,,cut,datapack,sophisticatedbackpacks:backpack,"One backpack system (Sophisticated Backpacks, #95)"
 naturalist,recipe:naturalist:spectral_arrow_from_glow_goop,Spectral arrow from glow goop,recipe,-,Recipe removed,,,,cut,datapack,minecraft:spectral_arrow,Second recipe for the same output (one-mod rule)
-naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),Smelts to leather today; becomes the tanning step's input (oak-bark tannin) when it lands
+naturalist,recipe:naturalist:leather_from_smelting_hide,Leather from smelting hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
+naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack
 naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,The design's fur lining (cold modifier); gear family to pick it up
 naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry)"
-naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,Antler handles for Act 0 Tinkers (gear family)
-naturalist,naturalist:tooth,Tooth,item,0,"Alligator, shark, big cats, snakes",,,,keep,none,,Fangs: the serrated modifier ingredient
-naturalist,naturalist:scorpion_poison_gland,Scorpion Poison Gland,item,1,Scorpions,,,,keep,none,,Alchemy: toxic; poison modifier
+naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,"In #tconstruct:bones: Tinkers' bone material (handles), venombone once cast in venom"
+naturalist,naturalist:tooth,Tooth,item,0,"Alligator, shark, big cats, snakes",,,,keep,none,,"Fangs: Tinkers Sharpness, 4 points a tooth beside quartz (the design's serrated fangs)"
+naturalist,naturalist:scorpion_poison_gland,Scorpion Poison Gland,item,1,Scorpions,,,,keep,none,,Melts to 500 mB of Tinkers venom (venombone: poison); alchemy: toxic
 naturalist,naturalist:glow_goop,Glow Goop,item,0,Fireflies,,,,keep,none,,Light; alchemy
 naturalist,naturalist:whistle,Whistle,item,0,Workbench: copper and string,,,,keep,none,,Calls tamed animals
 naturalist,naturalist:chrysalis,Chrysalis,item,0,No source: Naturalist's butterfly is off,,,,cut,datapack,butterflies:bottled_*,Hidden
@@ -358,15 +360,6 @@ naturalist,naturalist:clam_meat,Clam Meat,item,0,"Hunting, fishing or livestock;
 naturalist,naturalist:cooked_clam_meat,Cooked Clam Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (140 kcal)
 naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
 naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
-duckling,mob:duckling:duck,Duck (Duckling),mob,0,Spawns: rivers (#c:is_river),,,,keep,none,,"Owns the duck (Ian, 2026-11-29, #614; one animal, one mod): Hybrid Birds' duck spawn is off and its meat and eggs merge here"
-duckling,mob:duckling:quackling,Quackling,mob,0,"Spawns: swamps, rare",,,,hook,core-hook,exile_core merchant hook (#640),"Fisherman duck of the swamps (keep: it fishes and trades its catch). Its trades are coded in emeralds, which the pack cuts; they become coins with the general merchant hook (#640)"
-duckling,duckling:*,"Duckling items (duck meat, duck egg, holiday fruit cake)",item,0,Livestock and hunting: Duckling ducks; duck cooked at a campfire; fruit cake at the kitchen,,,,keep,none,,The pack's duck meat and duck egg (Hybrid Birds' and Naturalist's merge here). Food rows in foods/duckling.json
-duckling,duckling:*_spawn_egg,Duckling spawn eggs,item,0,Creative only,,,,hide,datapack,,
-hybrid_birds,hybrid_birds:duck_egg,Duck Egg (Hybrid Birds),item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:duck_egg,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
-hybrid_birds,hybrid_birds:duck_spawn_egg,Duck Spawn Egg (Hybrid Birds),item,0,Creative only,,,,hide,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
-hybrid_birds,recipe:hybrid_birds:turducken,Turducken,recipe,0,"Turkey, Duckling's raw duck and chicken",,,,recipe,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); the turducken_ingredients tag too"
-duckling,recipe:duckling:cake,Cake with a duck egg,recipe,-,Recipe removed,,,,cut,datapack,minecraft:cake,"One recipe per output: the pack's cake takes #c:eggs, which holds the duck egg"
-duckling,recipe:duckling:pumpkin_pie,Crust-less pumpkin pie with a duck egg,recipe,-,Recipe removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,The crust-less pie is cut (vanilla family)
 crittersandcompanions,mob:crittersandcompanions:otter,Otter,mob,0,Spawns: rivers,,,,keep,none,,"Opens fished clams for pearls (the design's oyster pearls: trade, Apotheosis gem bases)"
 crittersandcompanions,mob:crittersandcompanions:ferret,Ferret,mob,0,"Spawns: plains, forests; tamed with rabbit",,,,keep,none,,Hunts chickens and rabbits; digs up loot when fed
 crittersandcompanions,mob:crittersandcompanions:koi_fish,Koi,mob,0,Spawns: rivers,,,,keep,none,,Fish; a school gives luck (Fishing)
@@ -384,6 +377,9 @@ crittersandcompanions,mob:crittersandcompanions:sea_bunny,Sea Bunny,mob,0,Spawns
 crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: temperate and warm oceans,,,,keep,none,,Gives a drowning player an air bubble
 crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,naturalist:snail,Naturalist's snail stays
 hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps (spawn removed)",,,,worldgen,datapack,duckling:duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); duckling/neoforge/biome_modifier/one_duck.json, page moved to Duckling's"
+wildernature,mob:wildernature:turkey,Turkey,mob,0,Spawn removed,,,,worldgen,datapack,hybrid_birds:turkey,"one animal, one mod (Ian, 2026-11-29, #657): Hybrid Birds' turkey is the live bird, Autumnity's roast turkey the dish; wildernature/neoforge/biome_modifier/one_turkey.json"
+wildernature,wildernature:turkey_*,Turkey meat and egg,item,0,Never drops (its turkey never spawns),,,,hide,datapack,hybrid_birds:turkey,Hybrid Birds' turkey drops the pack's turkey meat and eggs (#657)
+wildernature,wildernature:cooked_turkey_meat,Cooked turkey meat,item,0,No raw meat to cook,,,,hide,datapack,hybrid_birds:turkey,With its raw meat (#657)
 hybrid_birds,mob:hybrid_birds:goose,Goose,mob,0,"Spawns: rivers, taiga",,,,keep,none,,"Livestock: goose, eggs, feathers (down for bedding)"
 hybrid_birds,mob:hybrid_birds:turkey,Turkey,mob,0,"Spawns: forests, taiga, plains",,,,keep,none,,Livestock: fattened on wheat for more meat; the Friendsgiving bird (turducken)
 hybrid_birds,mob:hybrid_birds:rooster,Rooster,mob,0,"Spawns: plains, forests",,,,keep,none,,"Chicken meat, feathers; waking near one gives Rooster's Calling"
@@ -397,7 +393,7 @@ hybrid_birds,mob:hybrid_birds:albatross,Albatross,mob,1,Spawns: deep oceans,,,,k
 crittersandcompanions,recipe:crittersandcompanions:ender_pearl_from_pearl,Ender pearl from pearl,recipe,-,Recipe removed,,,,cut,datapack,minecraft:ender_pearl,Ender pearls come from endermen; a river-pearl route would skip the End's gate
 crittersandcompanions,crittersandcompanions:*_dragonfly_armor,Dragonfly armour,item,0,Workbench: three #c:ingots in a line,,,,gate,datapack,,"Pet armour, not player gear; its tier follows the ingot's act. Netherite by smithing at Act 5"
 crittersandcompanions,crittersandcompanions:grappling_hook,Grappling Hook,item,1,Workbench: silk and #c:ingots/iron,,,,hook,core-hook,exile_core:agility (#19),A traversal tool; Agility should gate its range (gear family call)
-crittersandcompanions,crittersandcompanions:pearl_necklace_*,Pearl Necklace,item,1,Workbench: pearls,,,,hook,core-hook,curios slots (#143),An accessory: move to the Curios accessory group when #143 lands
+crittersandcompanions,crittersandcompanions:pearl_necklace_*,Pearl Necklace,item,1,Workbench: pearls,,,,keep,none,,A Curios necklace (its own curios tag); Exile Tinkers' accessory category takes it for affixes (#143)
 crittersandcompanions,crittersandcompanions:silk,Silk,item,1,Jumping spiders,,,,keep,none,,"Spider silk bowstrings (Tinkers), string, silk lead"
 crittersandcompanions,crittersandcompanions:pearl,Pearl,item,0,Otters open fished clams,,,,keep,none,,Trade good; Apotheosis gem base candidate
 crittersandcompanions,crittersandcompanions:*_spawn_egg,Spawn eggs,item,0,Creative only,,,,hide,datapack,,
@@ -425,3 +421,306 @@ hybrid_birds,hybrid_birds:cooked_puffin,Cooked Puffin,item,0,"Hunting, fishing o
 hybrid_birds,hybrid_birds:cooked_egg,Cooked Egg,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (150 kcal)
 hybrid_birds,hybrid_birds:cooked_turducken,Cooked Turducken,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (1600 kcal)
 crittersandcompanions,crittersandcompanions:koi_fish,Koi Fish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/crittersandcompanions.json (150 kcal)
+duckling,mob:duckling:duck,Duck (Duckling),mob,0,Spawns: rivers (#c:is_river),,,,keep,none,,"Owns the duck (Ian, 2026-11-29, #614; one animal, one mod): Hybrid Birds' duck spawn is off and its meat and eggs merge here"
+duckling,mob:duckling:quackling,Quackling,mob,0,"Spawns: swamps, rare",,,,keep,core-hook,,"Fisherman duck of the swamps (keep: it fishes and trades its catch). Its emerald trades become coins through Exile Core's merchant hook (shop/MerchantCoins, #640)"
+duckling,duckling:*,"Duckling items (duck meat, duck egg, holiday fruit cake)",item,0,Livestock and hunting: Duckling ducks; duck cooked at a campfire; fruit cake at the kitchen,,,,keep,none,,The pack's duck meat and duck egg (Hybrid Birds' and Naturalist's merge here). Food rows in foods/duckling.json
+duckling,duckling:*_spawn_egg,Duckling spawn eggs,item,0,Creative only,,,,hide,datapack,,
+spawn,spawn:*,,item,0,"Dropped by its mob, found on the coast and Spawn's islands, or crafted from those",,,,keep,none,,Catch-all; rows below override
+spawn,spawn:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
+spawn,spawn:spawn,Spawn,item,0,Not an item: creative tab icon,,,,hide,datapack,,
+spawn,spawn:spawn_eggs,Spawn Eggs,item,0,Not an item: creative tab icon,,,,hide,datapack,,
+spawn,spawn:block_entity_variants/*,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+spawn,spawn:*_bucket,,item,0,A water bucket on the fish or critter,,,,keep,none,,Fish and young sea mammals
+spawn,spawn:*_bucket_*,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+spawn,spawn:octopus,,item,0,Not an item: a model or state variant,,,,hide,datapack,,The captured octopus is spawn:captured_octopus
+spawn,spawn:octopus_*,,item,0,Not an item: a model or state variant,,,,hide,datapack,,An octopus caught in a vanilla container
+spawn,spawn:clam_giant_clam,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+spawn,spawn:clam_scallop,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+spawn,spawn:clam_wedge_shell,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+spawn,spawn:dodo_translator_worn,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+spawn,spawn:suspicious_stick_baby,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+spawn,spawn:potted_sweet_berries,,item,0,Not an item: a model or state variant,,,,hide,datapack,,The block is spawn:potted_sweet_berry_bush
+spawn,spawn:blue_footed_boots,Blue Footed Boots,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),"Swim, jump and footprints: a Tinkers boots modifier, if the gear family wants one"
+spawn,spawn:coastal_crab_claw*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),Bubble launcher; its crab's spawn is removed too
+spawn,spawn:casting_net*,,item,-,One catching verb,,,,cut,datapack,"supplementaries:jar, supplementaries:cage and buckets",Tide is the one fishing engine; jars and cages catch critters
+spawn,spawn:coastal_crab_bucket,Bucket of Coastal Crab,item,0,"Needs a coastal crab, whose spawn is removed (one animal, one mod)",,,,hide,datapack,,
+spawn,spawn:crab_boil*,,item,0,"Needs a coastal crab, whose spawn is removed (one animal, one mod)",,,,hide,datapack,,Feast; its recipe takes a bucket of coastal crab
+spawn,spawn:dodo_translator,Dodo Translator,item,2,Dodo islands (one per world),,,,keep,none,,"Worn, but no armour: a verb, not gear"
+spawn,spawn:pigment_shifter,Pigment Shifter,block,3,"A heart of the sea, prismarine and shell fragments",,,,keep,none,,"Recolours clams, seahorses, tropical fish and axolotls"
+spawn,spawn:*reefstone*,,item,2,Reefs and coastal stone,,,,keep,none,,Decor stone (Chipped carries variants)
+spawn,spawn:*coral*,,item,3,Warm reefs (deep warm ocean),,,,keep,none,,Decor coral; dies out of water
+spawn,spawn:*blasted_sand*,,item,3,Black sand of the volcanic islands,,,,keep,none,,Decor sandstone set
+spawn,spawn:*heliostone*,,item,3,Volcanic islands,,,,keep,none,,Volcanic decor stone; melts near heat
+spawn,spawn:unstable_heliostone,Unstable Heliostone,block,3,Shot out by volcano eruptions,,,,loot,datapack,,Minerals removed (finite early); drops itself
+spawn,spawn:heart_of_the_sun,Heart of the Sun,block,3,The core of a volcanic island's volcano,,,,keep,none,,Takes sunstone offerings; its eruptions give no ore here
+spawn,spawn:sunstone,Sunstone,block,3,Firekeepers on volcanic islands,,,,keep,none,,Volcano fuel
+spawn,spawn:moonstone,Moonstone,block,3,A sunstone that served as a volcano offering,,,,keep,none,,
+spawn,spawn:magmatic_splatter,Magmatic Splatter,block,3,Volcano eruptions,,,,keep,none,,Sets what touches it on fire
+spawn,spawn:date_*,,item,2,Date palms on tropical islands,,,,keep,none,,Wood set; Every Compat completes it
+spawn,spawn:*date_leaves,,item,2,Date palms on tropical islands,,,,keep,none,,
+spawn,spawn:potted_date_sapling,Potted Date Sapling,block,2,A date seed in a pot,,,,keep,none,,
+spawn,spawn:dates,Dates,item,2,Date bunches on date palms,,,,keep,none,,Fruit
+spawn,spawn:abnww/spawn/date_leaf_pile,,item,2,Date leaves (compat block),,,,keep,none,,Decor
+spawn,spawn:q/spawn/date_hedge,,item,2,Date leaves and a log (Quark hedge),,,,keep,none,,Decor
+spawn,spawn:*rotten_*,,item,0,Rotten logs in forests; anthills rot wood,,,,keep,none,,Wood set; Every Compat completes it
+spawn,spawn:fallen_leaves,Fallen Leaves,block,0,Anthills rot leaves,,,,keep,none,,Decor
+spawn,spawn:rotten_boat,Rotten Boat,item,0,Rotten planks,,,,keep,none,,Boat
+spawn,spawn:rotten_chest_boat,Rotten Boat with Chest,item,0,Rotten boat and a chest,,,,keep,none,,Boat
+spawn,spawn:*_pottery_sherd,,item,1,Brushed from ant mounds and sea cows' finds,,,,keep,none,,Archaeology
+spawn,spawn:music_disc_*,,item,1,Found or earned as the mod describes,,,,keep,none,,Jukebox
+spawn,spawn:octoduct,Octoduct,block,3,Sand and a Create deployer,,,,keep,none,,Holds and releases octopuses
+spawn,spawn:captured_octopus,Captured Octopus,item,2,An octopus caught in a container,,,,keep,none,,Locks a chest
+spawn,spawn:ant_farm,Ant Farm,block,1,"Glass, coarse dirt and an ant pupa",,,,keep,none,,A home for ants
+species,species:*,,item,1,"Dropped by its mob, found in its structure, or made from those drops",,,,keep,none,,Catch-all; rows below override
+species,species:*_egg,,item,1,Paleontology dig sites (badlands): ancient eggs,,,,keep,none,,Hatch prehistoric mobs
+species,species:crankbow,Crankbow,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:crossbow,Ask gear: werefang as an input to Tinkers' Quick Charge
+species,species:harpoon,Harpoon,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:javelin,Reeling in stays with the fauna Grapple modifier
+species,species:ricoshield,Ricoshield,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:travelers_shield,Ask gear: kinetic core as an input to Tinkers' Reflecting
+species,species:spectralibur,Spectralibur,item,2,The Spectralibur Chamber's prize; kills fill it with souls it releases as spectres,,,,hook,core-hook,"A Tinkers summoning modifier (gear family, #578)",Stays until the modifier exists (rule 9)
+species,species:spectralibur_pedestal,Spectralibur Pedestal,block,2,The chamber's pedestal; not craftable,,,,keep,none,,
+species,species:werefang,Werefang,item,1,Dropped by bewereagers,,,,keep,none,,"Bone meal, cranktraps, wicked treats"
+species,species:cranktrap,Cranktrap,block,1,Werefangs and iron (#c:ingots/iron),exile:forge,smithing,5,recipe,datapack,,"A placed jaw trap, not hand gear"
+species,species:deflector_dummy,Deflector Dummy,item,2,"A kinetic core (quake), a carved pumpkin and a slab",exile:workbench,construction,10,keep,none,,"Powered, it soaks 80 damage"
+species,species:coil,Coil,item,1,Dropped by hangers,,,,keep,none,,A line strung between two points
+species,species:kinetic_core,Kinetic Core,item,2,Dropped by quakes,,,,keep,none,,
+species,species:broken_links,Broken Links,item,2,Dropped by spectres,,,,keep,none,,Two make two chain: salvage of a chain drop
+species,species:*light,,item,3,Broken links from spectres,,,,keep,none,,Lights
+species,species:chaindelier,Chaindelier,block,2,"Broken links, chain and candles",,,,keep,none,,Furniture: lamp
+species,species:hopelight,Hopelight,block,2,Broken links and glass panes,,,,keep,none,,Furniture: lamp; dyeable
+species,species:speclight,Speclight,block,2,Broken links and a torch,,,,keep,none,,Furniture: lamp; dyeable
+species,species:wicked_*candle,Wicked Candle,block,1,The wicked's head: a fed cruncher's pellet,,,,keep,none,,Furniture: lamp
+species,species:ghoul_*head,Ghoul Head,block,1,A fed cruncher's pellet of ghoul remains,,,,keep,none,,Furniture: trophy
+species,species:bewereager_*head,Bewereager Head,block,1,A fed cruncher's pellet of bewereager remains,,,,keep,none,,Furniture: trophy; missing from #neoforge:heads (request)
+species,species:quake_*head,Quake Head,block,2,A fed cruncher's pellet of quake remains,,,,keep,none,,Furniture: trophy
+species,species:music_disc_dial,Music Disc (Dial),item,6,Disc fragments (ancient cities) around a birt egg,,,,keep,none,,
+species,species:music_disc_lapidarian,Music Disc (Lapidarian),item,1,Dig site epic finds,,,,keep,none,,
+species,species:music_disk_spawner,Music Disk (Spawner),item,2,Dropped by quakes,,,,keep,none,,
+species,species:wicked_*,,item,2,Wicked wax from the Wicked,,,,keep,none,,"Wicked items: wax, candle, treat, dope, swapper"
+species,species:wicked_mask,Wicked Mask,item,1,Wicked wax and string,exile:loom,tailoring,5,keep,none,,"Disguise, no armour; a design call"
+species,species:smoke_bomb,Smoke Bomb,item,1,Wicked wax and gunpowder,,,,keep,none,,Thrown
+species,species:wicked_swapper,Wicked Swapper,item,1,Wicked wax and an ender pearl,,,,keep,none,,Thrown: swaps places
+species,species:monster_meal,Monster Meal,item,1,Wicked wax and rotten flesh,exile:kitchen,cooking,5,keep,none,,Food row in foods/species.json (120 kcal); a random Wicked effect
+species,species:ghoul_tongue,Ghoul Tongue,item,1,Dropped by ghouls,,,,keep,none,,"Food row in foods/species.json (90 kcal, never eat); Alchemy request"
+species,species:wicked_wax,Wicked Wax,item,1,Dropped by the wicked,,,,keep,none,,
+species,species:wicked_dope,Wicked Dope,item,1,Wicked wax around a bone,exile:alchemy_bench,alchemy,5,keep,none,,A tonic: raises the levels of your Wicked effects
+species,species:wicked_treat,Wicked Treat,item,1,Werefangs and wicked wax,,,,keep,none,,Fed to a mob
+species,species:*_head,,item,2,"Its mob, as a rare head",,,,keep,none,,Trophy
+species,species:frozen_*,,item,3,Mammutilation remnants under frozen peaks and seas,,,,keep,none,,Decor; the hair and meat of an old mammoth
+species,species:ichor*,Ichor,item,2,Bottled from the Mammutilation,,,,keep,none,,Alchemy request; the youth potion's base
+species,species:youth_potion,Youth Potion,item,2,"Ichor, an egg (#c:eggs) and phantom membrane",exile:alchemy_bench,alchemy,10,keep,none,,Turns a mob into its young
+species,species:frozen_hair,Frozen Hair,block,2,Mammutilation remnants,,,,keep,none,,Two brown wool
+species,species:frozen_meat,Frozen Meat,block,2,Mammutilation remnants,,,,keep,none,,Its leather shortcut is cut
+species,species:ancient_pinecone,Ancient Pinecone,item,1,Dropped by treepers,,,,keep,none,,"Planted, a trooper grows"
+species,species:trooper,Trooper,block,1,A planted ancient pinecone,,,,keep,none,,
+species,species:potted_trooper,Potted Trooper,block,1,A trooper in a flower pot,,,,keep,none,,Furniture: decor
+species,species:cruncher_pellet,Cruncher Pellet,block,2,Coughed up by a fed cruncher,,,,keep,none,,"Broken, it gives its kills' drops"
+species,species:deepfish_bucket,Bucket of Deepfish,item,1,A water bucket on a deepfish,,,,keep,none,,
+species,species:birt_egg,Birt Egg,item,0,Laid in birt dwellings,,,,keep,none,,"Thrown, it roots a mob in place; in #c:eggs, so it bakes like an egg"
+species,species:birt_dwelling,Birt Dwelling,block,0,Birt eggs around a birch log; also in birted birches,,,,keep,none,,Furniture: decor
+species,species:birtday_cake,Birtday Cake,block,1,"Milk, birt eggs, iron (#c:ingots/iron) and redstone (#c:dusts/redstone)",exile:kitchen,cooking,5,recipe,datapack,,Placed and sliced
+species,species:birtday_cake_slice,Birtday Cake Slice,item,1,A slice of the placed cake,exile:kitchen,cooking,5,keep,none,,Food row in foods/species.json (220 kcal); roots you in place briefly
+species,species:wraptor_egg,Wraptor Egg,block,5,"Laid by wraptors on soul soil, magma or warped nylium",,,,keep,none,,Hatches under an anvil
+species,species:petrified_egg,Petrified Egg,block,1,Dig site epic finds,,,,keep,none,,Hatches by fire into a goober
+species,species:cruncher_egg,Cruncher Egg,block,1,Dig site epic finds,,,,keep,none,,The cruncher itself is Act 2: it must be fed meat
+species,species:springling_egg,Springling Egg,block,1,Dig site rare and epic finds,,,,keep,none,,
+species,species:red_suspicious_sand,Red Suspicious Sand,block,1,Placed in dig sites; brushed,,,,keep,none,,Brush is Act 0 copper
+species,species:fossilized_*,Fossils,block,1,Dig site common finds,,,,keep,none,,#species:fossils
+species,species:*_fossil_mount,Fossil mounts,block,1,Two fossil kinds on planks,exile:carpentry_bench,construction,5,keep,none,,Furniture: museum trophy (value 5)
+species,species:cracked_wraptor_egg,Cracked Wraptor Egg,item,5,A wraptor egg cracked open,,,,keep,none,,Food row in foods/species.json (320 kcal)
+species,species:*fossil*,,item,1,Paleontology dig sites (badlands),,,,keep,none,,Decor and fossil stands
+species,species:fossil_stand,Fossil Stand,item,1,Two fossils,exile:carpentry_bench,construction,5,keep,none,,"A display entity, like a painting"
+species,species:alphacene_*,Alphacene blocks,block,1,"Goober goo on grass, moss or mushrooms",,,,keep,none,,Prehistoric look; dirt and sniffer tags as their vanilla kin
+species,species:bone_*,"Bone blocks (bark, spike, vertebra)",block,0,Bone blocks and bones,,,,keep,none,,Building blocks; each crafts back to bone
+species,species:birt_*,,item,0,Birt dwellings in birch woods,,,,keep,none,,
+species,species:birtday_*,,item,0,"Birt eggs, milk and iron",,,,keep,none,,Cake; a slice stuns (birt'd)
+species,species:music_dis*,,item,1,Found or earned as the mod describes,,,,keep,none,,Jukebox
+species,species:music_disc_fractured,Fractured Music Disc,item,2,A music disc a fracture has held,,,,keep,none,,
+species,species:painting/the_composition,The Composition,item,0,A painting variant,,,,keep,none,,
+species,species:hopeful_banner,Hopeful Banner,block,1,Libra chests (an illager banner),,,,keep,none,,
+animal_feeding_trough,animal_feeding_trough:feeding_trough,Feeding Trough,block,1,"Wooden slabs at the carpentry bench, Farming 5",exile:carpentry_bench,farming,5,keep,none,,"The pack's one trough (Quark's is cut): fill it, or a hopper fills it, and penned animals walk to it, eat and breed while a player is near. Ian asked for it 2026-11-29"
+animal_feeding_trough,mechanic:animal_feeding_trough:self_feeding,Self-feeding,mechanic,1,Penned animals eat from the trough and fall in love,,,,hook,core-hook,Exile Core regional animal populations (#21),Breeding stays capped by love cooldown and a nearby player until Core's population caps land; it also banks breeding XP orbs (rule 8 check)
+alexsmobs,recipe:alexsmobs:flint_n_steel_dropbear_claw,Flint and steel from a dropbear claw,recipe,-,Removed,,,,cut,datapack,tconstruct:flint_and_brick,Made the cut vanilla flint and steel
+alexsmobs,alexsmobs:chorus_on_a_stick,Chorus on a Stick,item,8,A rod from #c:tools/fishing_rod (Tinkers' rod) and chorus fruit,exile:workbench,construction,55,recipe,datapack,,The vanilla rod is cut (gear)
+alexsmobs,recipe:alexsmobs:frontier_cap*,Frontiersman's cap,recipe,1,"Bear fur, a raccoon tail and tanned leather (#c:leathers)",,,,recipe,datapack,,Was a leather helmet (cut); the cap is vanity only
+friendsandfoes,recipe:friendsandfoes:trident,Trident from barnacle teeth,recipe,-,Removed,,,,cut,datapack,tconstruct:javelin,Made the cut vanilla trident; barnacle tooth as a Tinkers input is a gear request
+naturalist,recipe:naturalist:cooked_duck*,Naturalist duck cooking,recipe,-,Removed,,,,cut,datapack,hybrid_birds:cooked_duck,Its duck never spawns
+naturalist,recipe:naturalist:cake,Cake with a duck egg,recipe,-,Removed,,,,cut,datapack,minecraft:cake,Needed the cut duck egg
+naturalist,recipe:naturalist:pumpkin_pie,Pumpkin pie with a duck egg,recipe,-,Removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,Needed the cut duck egg
+crittersandcompanions,recipe:crittersandcompanions:slime_ball_from_snail_slime_bottle,Slime ball from snail slime,recipe,-,Removed,,,,cut,datapack,minecraft:slime_ball,Its snail never spawns
+species,species:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
+species,species:v1,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:v2,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:v3,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:v4,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:*_wall_*,,item,0,Not an item: the wall form of a head or candle,,,,hide,datapack,,
+species,species:crankbow_*,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+species,species:spectralibur_?,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+species,species:harpoon_*,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+species,species:coil_*,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+species,species:ricoshield_blocking,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:wicked_mask_worn,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:gem_apple,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:enchanted_gem_apple,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:large_handheld,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:crankbow_pulling_*,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:crankbow_standby,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:crankbow_template,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:crankbow_small_template,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:coil_placing,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:coil_not_placing,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:harpoon_cast,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:harpoon_not_cast,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:painting/*,,item,0,Not an item: a model or state variant,,,,hide,datapack,,
+species,species:logo*,,item,0,Not an item: creative tab icon,,,,hide,datapack,,
+species,species:tab,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:logo,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:logo_trinkets,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:v?,,item,0,Not an item: advancement icon,,,,hide,datapack,,
+species,species:totem_of_dying,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:tide_monk_bucket,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:*gem_apple,,item,0,"Registered, but nothing in the mod gives it",,,,hide,datapack,,"No lang, loot or recipe in 4.1"
+species,species:advanced_potion,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:tide_monk_*,,item,0,"Registered, but nothing in the mod gives it",,,,hide,datapack,,Unfinished mob: no lang and no spawn
+species,species:fractured_spawn_egg,Fractured Spawn Egg,item,0,Creative only,,,,hide,datapack,,The Fracture has no natural spawn
+naturalist,naturalist:anglerfish_bucket,Bucket of Anglerfish,item,0,Its fish no longer spawns,,,,hide,datapack,spawn:angler_fish_bucket,
+naturalist,naturalist:snail_shell,Snail Shell,block,0,Only Naturalist's snail dropped it; Spawn's snail replaces it,,,,hide,datapack,spawn:snail_shell,
+naturalist,naturalist:snail_eggs,Snail Eggs,block,0,Its snail no longer spawns,,,,hide,datapack,spawn:snail_eggs,
+spawn,recipe:spawn:tnt_from_blasted_sand,Tnt from blasted sand,recipe,-,Recipe removed,,,,cut,datapack,minecraft:tnt,"Second recipe for TNT, past the engineering bench"
+spawn,recipe:spawn:hummingbird_feeder,Hummingbird feeder,recipe,-,Recipe removed,,,,cut,datapack,alexsmobs:hummingbird_feeder,Second recipe for Alex's feeder
+spawn,recipe:spawn:slime_ball_from_smelting_mucus,Slime ball from smelting mucus,recipe,-,Recipe removed,,,,cut,datapack,minecraft:slime_ball,Second slime source; snails make mucus without end
+spawn,recipe:spawn:rotten_flesh_from_zombified_flower,Rotten flesh from zombified flower,recipe,-,Recipe removed,,,,cut,datapack,minecraft:rotten_flesh,Second recipe for rotten flesh
+spawn,recipe:spawn:bone_meal_from_dead_sea_star,Bone meal from dead sea star,recipe,-,Recipe removed,,,,cut,datapack,minecraft:bone_meal,Second recipe for bone meal
+spawn,recipe:spawn:bone_meal_from_dead_sea_urchin,Bone meal from dead sea urchin,recipe,-,Recipe removed,,,,cut,datapack,minecraft:bone_meal,Second recipe for bone meal
+spawn,recipe:spawn:bone_meal_from_shell_fragments,Bone meal from shell fragments,recipe,-,Recipe removed,,,,cut,datapack,minecraft:bone_meal,Second recipe for bone meal
+spawn,recipe:spawn:bone_meal_from_snail_shell,Bone meal from snail shell,recipe,-,Recipe removed,,,,cut,datapack,minecraft:bone_meal,Second recipe for bone meal
+spawn,recipe:spawn:shell_fragments_from_casting_net,Shell fragments from casting net,recipe,-,Recipe removed,,,,cut,datapack,spawn:shell_fragments (crafted from clams),The casting net is cut
+species,recipe:species:arrow_from_werefang,Arrows from a werefang,recipe,-,Removed,,,,cut,datapack,tconstruct:arrow,Vanilla arrows are Tinkers'
+species,recipe:species:bone_meal_from_werefang,Bone meal from werefang,recipe,-,Recipe removed,,,,cut,datapack,minecraft:bone_meal,Second recipe for bone meal
+species,recipe:species:chain_from_broken_links,Chain from broken links,recipe,-,Recipe removed,,,,cut,datapack,minecraft:chain,"Second recipe for chain, past the forge"
+species,recipe:species:leather_from_frozen_meat,Leather smelted from frozen meat,recipe,-,Removed,,,,cut,datapack,minecraft:leather,Leather is tanned on the drying rack; frozen meat into #exile_core:raw_hides is a request
+species,recipe:species:brown_wool_from_frozen_hair,Brown wool from frozen hair,recipe,-,Recipe removed,,,,cut,datapack,minecraft:white_wool (dyed),Second recipe for wool
+spawn,structure:spawn:ant_mount,,structure,0,Ant gardens,,,,keep,none,,Brushable ant mounds; chests lose emeralds and shovels
+spawn,structure:spawn:octopolis,,structure,3,Ocean floor,,,,keep,none,,Octopus houses
+spawn,structure:spawn:tide_pool,,structure,2,Deep cold ocean islands,,,,keep,none,,"Blennies, sea bunnies, red algae critters"
+spawn,structure:spawn:cold_island,,structure,2,Deep cold ocean,,,,keep,none,,Seals
+spawn,structure:spawn:sandy_island,,structure,2,Deep lukewarm ocean,,,,keep,none,,Boobies
+spawn,structure:spawn:dodo_island,,structure,2,Deep oceans,,,,keep,none,,Dodos
+spawn,structure:spawn:tropical_island,,structure,2,Deep warm ocean,,,,keep,none,,"Iguanas, date palms"
+spawn,structure:spawn:volcanic_island,,structure,3,Deep warm ocean,,,,keep,none,,"Firekeepers, the heart of the sun"
+spawn,biome:spawn:seagrass_meadow,,biome,3,Ocean (Spawn's own biome),,,,keep,none,,"Sea cows, seahorses, herring"
+spawn,biome:spawn:deep_warm_ocean,,biome,3,Ocean (Spawn's own biome),,,,keep,none,,"Reefs, marine iguanas, barracuda"
+spawn,biome:spawn:rocky_shore,,biome,0,Coast (Spawn's own biome),,,,keep,none,,"Clams, sea stars"
+spawn,biome:spawn:ant_gardens,,biome,0,Land (Spawn's own biome),,,,keep,none,,Anthills and the ant mount
+species,structure:species:paleontology_dig_site,Paleontology Dig Site,structure,1,Badlands (mesa mineshaft biomes); brushed red suspicious sand gives fossils and ancient eggs,,,,loot,datapack,,Rare finds lose raw gold (Act 2)
+species,structure:species:wraptor_coop,Wraptor Coop,structure,5,Warped forest (the Nether),,,,keep,none,,"Chest: gold, netherite scrap and a wither skull, all Act 4-5"
+species,loot:species:chests/libra_chest,Libra chest,loot,1,Libra,,,,loot,datapack,,XP bottles out; book plain
+species,loot:species:archaeology/paleontology_dig_site/rare,Dig site rare finds,loot,1,Paleontology dig site brushing,,,,loot,datapack,,Raw gold out
+species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and flower forests: a birch with a birt dwelling,,,,keep,none,,A vanilla-shaped birch beside Dynamic Trees' birches (nature family check)
+species,mechanic:species:mammutilation_remnant,Mammutilation remnant,mechanic,2,Frozen biomes: frozen meat and hair under the ice,,,,keep,none,,Lightning wakes the Mammutilation
+species,structure:species:spectralibur_chamber,Spectralibur Chamber,structure,2,Forests; waves of spectres guard Spectralibur on its pedestal,,,,hook,core-hook,"Spectralibur becomes a Tinkers summoning modifier (gear family, #578)",Its prize is gear (rule 6)
+species,structure:species:libra,Libra,structure,1,"Taiga, mountains, dark forest",,,,loot,datapack,,Chest loses XP bottles (rule 8) and the Scattershot book
+species,mechanic:species:limpet_ores,Limpet ores,mechanic,1,"A limpet's shell holds coal or amethyst; lapis, diamond, emerald and uranium entries are off",,,,config,datapack,,"data/species/gameplay/limpet_ores overrides. Lapis is Act 3, diamond Act 6, emerald cut (rule 8)"
+species,mechanic:species:cruncher_pellets,Cruncher pellets,mechanic,2,A fed cruncher coughs up a pellet holding the drops of the mobs it ate,,,,keep,none,,The drops are those mobs' own; mob heads come this way
+species,mechanic:species:goober_goo,Goober goo,mechanic,1,"A tickled goober sneezes goo that turns grass, moss and mushrooms alphacene",,,,keep,none,,
+species,mechanic:species:bewereager_full_moon,Full-moon wolves,mechanic,1,Tamed wolves turn into bewereagers on full-moon nights,,,,keep,none,,Server config tamedWolvesTransform (default true); a design call
+species,mechanic:species:wicked_mask_disguise,Wicked Mask disguise,mechanic,1,"The mask imprints a mob; worn, you look and sound like it",,,,keep,none,,A stealth verb no other item has; a design call
+species,mechanic:species:enchantments,Crankbow enchantments,mechanic,-,"Capacity, Quick Crank, Sparing, Scattershot: on no table, trade or loot (the vanilla family's enchantment tags replace every jar's lists)",,,,cut,datapack,Tinkers modifiers (gear family),
+spawn,loot:spawn:blocks/unstable_heliostone,,loot,3,Volcano eruptions,,,,loot,datapack,,Raw ores and diamonds removed: sunstone offerings would make volcanoes an endless ore source
+spawn,mechanic:spawn:island_crab_spawns,,mechanic,2,Spawn's islands,,,,worldgen,datapack,friendsandfoes:crab,The islands' own spawn features lose the coastal crab (remove_spawns can't reach them)
+spawn,recipe:spawn:octoduct,,recipe,3,Sand and a Create deployer,,,,recipe,datapack,,"The vanilla dispenser is cut (Create's deployer does its job), so the octoduct takes the deployer"
+spawn,mob:spawn:angler_fish,Angler Fish,mob,3,"Found in deep cold ocean, deep frozen ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Melanocetus johnsonii
+spawn,mob:spawn:ant,Ant,mob,0,"Found in plains, savanna, forest, ant gardens; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Formica rufa
+spawn,mob:spawn:barbed,Barbed,mob,3,"Found in warm ocean, lukewarm ocean, tropical island, volcanic island; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Diodon barbifer
+spawn,mob:spawn:barracuda,Barracuda,mob,3,"Found in deep lukewarm ocean, deep warm ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sphyraena barracuda
+spawn,mob:spawn:blenny,Blenny,mob,2,Found in tide pool; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Lipophrys pholis
+spawn,mob:spawn:bluefish,Bluefish,mob,3,"Found in ocean, cold ocean, deep ocean, deep cold ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pomatomus saltatrix
+spawn,mob:spawn:booby,Booby,mob,2,Found in sandy island; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sula nebouxii
+spawn,mob:spawn:clam,Clam,mob,0,"Found in beach, ocean, tide pool; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mercenaria mercenaria
+spawn,mob:spawn:coastal_crab,Coastal Crab,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,friendsandfoes:crab (claws extend reach),Duplicate animal; Minuca pugnax. Page kept for eggs and kin
+spawn,mob:spawn:dodo,Dodo,mob,2,Found in dodo island; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Raphus cucullatus
+spawn,mob:spawn:firekeeper,Firekeeper,mob,3,Found in volcanic island; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pyrocustos torridus
+spawn,mob:spawn:flukeshroom,Flukeshroom,mob,1,Found in mushroom fields; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Dugong dugon fungiferus
+spawn,mob:spawn:hamster,Hamster,mob,0,"Found in plains, sunflower plains, meadow; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mesocricetus auratus
+spawn,mob:spawn:herring,Herring,mob,3,"Found in ocean, lukewarm ocean, deep ocean, seagrass meadow; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Clupea harengus
+spawn,mob:spawn:iguana,Iguana,mob,2,"Found in tropical island, volcanic island; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Iguana iguana
+spawn,mob:spawn:marine_iguana,Marine Iguana,mob,3,Found in deep warm ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Amblyrhynchus cristatus
+spawn,mob:spawn:octopus,Octopus,mob,2,"Found in ocean, tide pool; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Octopus vulgaris
+spawn,mob:spawn:pilot_fish,Pilot Fish,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Naucrates ductor
+spawn,mob:spawn:sea_cow,Sea Cow,mob,3,Found in seagrass meadow; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Dugong dugon
+spawn,mob:spawn:seahorse,Seahorse,mob,2,"Found in seagrass meadow, warm ocean, tide pool; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hippocampus hippocampus
+spawn,mob:spawn:seal,Seal,mob,2,"Found in frozen ocean, deep frozen ocean, cold island; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phoca vitulina
+spawn,mob:spawn:snail,Snail,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cornu aspersum
+spawn,mob:spawn:spider_crab,Spider Crab,mob,3,"Found in cold ocean, frozen ocean, cold island, tide pool; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hyas araneus
+spawn,mob:spawn:stickbug,Stickbug,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Carausius morosus
+spawn,mob:spawn:stranded,Stranded,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Naufragus cirripes
+spawn,mob:spawn:sunfish,Sunfish,mob,3,"Found in cold ocean, lukewarm ocean, deep cold ocean, deep lukewarm ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mola mola
+spawn,mob:spawn:tuna,Tuna,mob,3,"Found in deep ocean, deep cold ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Thunnus thynnus
+species,mob:species:bewereager,Bewereager,mob,1,Found in overworld; tamed wolves turn on full-moon nights; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Castor lycanthropus. Hostile; drops werefang and iron
+species,mob:species:birt,Birt,mob,0,Found in birch and flower forests (birted birch trees); level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs
+species,mob:species:cliff_hanger,Cliff Hanger,mob,1,Found in overworld stone and cliffs; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pendulator insidians rupestris. Hostile ambusher; drops coil
+species,mob:species:cruncher,Cruncher,mob,2,"Found in hatched from a cruncher egg (dig sites, epic finds); level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),"Scientific name Frangosaurus vorax. Fed meat, it hunts and coughs up pellets of its kills' drops"
+species,mob:species:deepfish,Deepfish,mob,1,Found in underground water; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Abyssopiscis ululans. Bucketable; drops slime
+species,mob:species:droul,Droul,mob,2,Found in overworld; besieges at night; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ghula sanguinaria. Hostile
+species,mob:species:flaminco,Flaminco,mob,0,"Found in swamp, mangrove swamp, river, beach; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phoenicopterus gyrans. No loot table
+species,mob:species:ghoul,Ghoul,mob,1,Found in overworld at night; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ghula vigilans. Hostile
+species,mob:species:goober,Goober,mob,1,Found in hatched from a petrified egg (paleontology dig sites); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sternutosaurus somnolentus. Its sneeze (goober goo) turns blocks alphacene
+species,mob:species:leaf_hanger,Leaf Hanger,mob,1,"Found in swamp, mangrove swamp, lush caves; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pendulator insidians frondicola. Hostile ambusher; drops coil
+species,mob:species:limpet,Limpet,mob,1,Found in cave stone (not the deep dark); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Gemmipatella lapidaria. Rockhounding: its shell holds coal or amethyst only (mechanic row)
+species,mob:species:mammutilation,Mammutilation,mob,2,"Found in remnants in frozen peaks, ice spikes, frozen rivers and oceans; woken by lightning; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mammuthus fulminatus. Gives ichor; kin of Naturalist's mammoth
+species,mob:species:quake,Quake,mob,2,Found in overworld at night; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Tremor percussor. Hostile; drops the kinetic core and the Spawner disc
+species,mob:species:spectre,Spectre,mob,2,Found in the Spectralibur Chamber (forests); released by Spectralibur; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phantasma gladiatorium. Hostile; drops broken links
+species,mob:species:fracture,Fracture,mob,2,Found in a fractured item in a jukebox (unverified); level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),No Systema name yet: proposed Fractura dissonans (request); fractures music discs
+species,mob:species:springling,Springling,mob,1,Found in hatched from a springling egg (dig sites); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Spiracollis extensibilis. Tamed with saplings
+species,mob:species:stackatick,Stackatick,mob,1,"Found in badlands, savanna; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),"Scientific name Cumulixodes turritus. Tamed with honeycomb, bred on honeycomb blocks"
+species,mob:species:treeper,Treeper,mob,1,Found in old growth spruce and pine taiga; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Silvambulus pinifer. Drops the ancient pinecone
+species,mob:species:trooper,Trooper,mob,1,Found in grown from a planted ancient pinecone; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Silvambulus pinifer. The treeper's sapling form; tameable
+species,mob:species:wicked,Wicked,mob,1,Found in overworld at night; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Obsessor nequam. Hostile; drops wicked wax
+species,mob:species:wraptor,Wraptor,mob,5,"Found in warped forest (the Nether), wraptor coops; level band 50",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Plumiraptor distortus. Sheared for feathers; eggs hatch under an anvil
+species,enchantment:species:capacity,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
+species,enchantment:species:quick_crank,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
+species,enchantment:species:scattershot,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
+species,enchantment:species:sparing,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
+magnumtorch,magnumtorch:diamond_magnum_torch,Diamond Magnum Torch,block,9,"Prometheum (non-locality: it acts across the whole area) crowning silver (wards) and gold (the sigil) round a log (Act 9, very late tier: Ian, 2026-11-29); Arcana 65",exile:arcana_bench,arcana,65,recipe,datapack,,"The ward torch (Ian, 2026-11-29): keeps every natural monster spawn out of an ellipsoid 64 blocks across and 32 high, anywhere. Patrols, structure and event spawns still come (pack/config/magnumtorch-server.toml). The hunt trophy (#299) wards one species inside a town; whether both stay is DESIGN-CALLS fauna (#588)"
+magnumtorch,magnumtorch:emerald_magnum_torch,Emerald Magnum Torch,block,-,No emeralds (rule 8); stopping animal spawns works against Husbandry and the wild,,,,cut,datapack,mechanic:trophy_ward,"Its job (keep a species away) is the hunt trophy's ward, species by species (#299)"
+magnumtorch,magnumtorch:amethyst_magnum_torch,Amethyst Magnum Torch,block,-,Stops squid and fish spawning: nothing in the pack needs that,,,,cut,datapack,mechanic:trophy_ward,Aquatic spawns feed Tide and the bestiary; a species that must go is warded by its trophy (#299)
+hybrid_birds,hybrid_birds:duck_egg,Duck Egg (Hybrid Birds),item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:duck_egg,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
+hybrid_birds,hybrid_birds:duck_spawn_egg,Duck Spawn Egg (Hybrid Birds),item,0,Creative only,,,,hide,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
+hybrid_birds,recipe:hybrid_birds:turducken,Turducken,recipe,0,"Turkey, Duckling's raw duck and chicken",,,,recipe,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); the turducken_ingredients tag too"
+duckling,recipe:duckling:cake,Cake with a duck egg,recipe,-,Recipe removed,,,,cut,datapack,minecraft:cake,"One recipe per output: the pack's cake takes #c:eggs, which holds the duck egg"
+duckling,recipe:duckling:pumpkin_pie,Crust-less pumpkin pie with a duck egg,recipe,-,Recipe removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,The crust-less pie is cut (vanilla family)
+ribbits,ribbits:*,Ribbits blocks,block,1,Ribbit villages in swamps (Settling ring),,,,keep,none,,"mossy oak plank set, toadstools, giant lily pads, swamp daisy and lantern, umbrella leaf: decor"
+ribbits,ribbits:*_spawn_egg,,item,1,Creative only,,,,hide,datapack,,Every mob has its own mob: row
+ribbits,structure:ribbits:ribbit_village,Ribbit village,structure,1,"Swamps (Settling ring, 1,200 to 3,000 blocks)",,,,keep,none,,Lens tour deferred to #632 (#591)
+ribbits,loot:ribbits:*,Ribbit village chests,loot,1,Ribbit villages,,,,loot,datapack,,rewritten by generators/bosses/fit_structure_mods.py: fishing rod out; amethyst and nautilus (later acts) to act-1 materials
+ribbits,mob:ribbits:ribbit,Ribbit,mob,1,Ribbit villages,,,,hook,core-hook,,"Systema: Ranidomus cantor. Trades are hard-coded for amethyst shards, with enchanted gear for amethyst: Exile Commons must turn them into coin trades and drop the gear trades, as VillagerConversion does for villagers (#591)"
+ribbits,ribbits:maraca,Maraca,item,1,Ribbit villages,,,,keep,none,,An instrument: shaken to join the Ribbits' music
+moremobvariants,mechanic:moremobvariants,More Mob Variants,mechanic,0,Vanilla mobs' coats by biome,,,,keep,none,,"Coats and small traits on vanilla mobs (horned sheep in the cold, mossy and sandy skeletons, muddy pigs); no items or entities. Its extra wolf spawns (sparse jungle, savanna plateau, wooded badlands) stand (#592)"
+crabbersdelight,mob:crabbersdelight:crab,Crab,mob,-,"Never spawns: one animal, one mod",,,,cut,datapack,mob:quark:crab,"Quark owns the crab (decisions, 2026-11-29). biome_modifier/add_crab_spawns is neoforge:none; config generateCrabSpawns=false too. Its drops (a whole crab, a claw) go with it"
+crabbersdelight,crabbersdelight:crab_spawn_egg,Crab Spawn Egg,item,0,Creative only,,,,hide,datapack,,
+crabbersdelight,crabbersdelight:crab_bucket,Bucket of Crab,item,0,"Needs a Crabber's crab, which never spawns",,,,hide,datapack,,
+crabbersdelight,crabbersdelight:crab_claw,Crab Claw,item,-,Cut: no gear outside Tinkers,,,,cut,datapack,Tinkers reach modifier (gear family),Rule 6: a held item adding block and entity reach. Gear family: Tinkers' reach is the home for the idea; a Quark crab shell could be its ingredient (idea only)
+mobs_of_mythology,mobs_of_mythology:*,,item,1,Dropped by its mob,,,,keep,none,,Catch-all; rows below override
+mobs_of_mythology,mobs_of_mythology:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
+mobs_of_mythology,mobs_of_mythology:wendigo_spawn_egg,Wendigo Spawn Egg,item,0,"Registered, but nothing in the mod gives it",,,,hide,datapack,,Unfinished mob in 3.1.0: an egg with no entity name
+mobs_of_mythology,mobs_of_mythology:mythical_guide_book,,item,0,Guide books are hidden (rule 4),,,,hide,datapack,the Ledger's bestiary,
+mobs_of_mythology,mobs_of_mythology:kobold_spear,Kobold Spear,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers spears,Kobold Warriors' 20% drop leaves their loot
+mobs_of_mythology,mobs_of_mythology:bronze_ingot,Bronze Ingot,item,3,Automatons drop 3-5,,,,keep,none,,"Tagged c:ingots/bronze, so Almost Unified folds it into the pack's one bronze; its copper-and-iron recipe is cut"
+mobs_of_mythology,mobs_of_mythology:bronze_block,Bronze Block,block,3,Nine bronze ingots,,,,keep,none,,Tagged c:storage_blocks/bronze (Almost Unified)
+mobs_of_mythology,mobs_of_mythology:bronze_block_cut,,item,3,A bronze block,,,,keep,none,,Decor
+mobs_of_mythology,mobs_of_mythology:cut_bronze_block,Cut Bronze Block,block,3,A bronze block,,,,keep,none,,Decor
+mobs_of_mythology,mobs_of_mythology:gear,Automaton Gear,item,3,Automatons drop 0-2; or four bronze ingots,,,,keep,none,,Its one verb: tames an automaton (by chance) and mends a tame one
+mobs_of_mythology,mobs_of_mythology:automaton_head,Automaton Head,item,3,"Automatons, as a head",,,,keep,none,,Trophy
+mobs_of_mythology,mobs_of_mythology:basilisk_head,Basilisk Head,item,3,"Basilisks, as a head",,,,keep,none,,Trophy
+mobs_of_mythology,mobs_of_mythology:drake_egg,,item,3,Drakes in the badlands and deserts,,,,keep,none,,Hatches a tameable drake
+mobs_of_mythology,recipe:mobs_of_mythology:bronze_ingot,Bronze ingot,recipe,-,Recipe removed,,,,cut,datapack,the pack's bronze (Act 3 alloy),"Shapeless four copper and four iron: a second bronze route, and the wrong alloy (rules 1 and 7)"
+mobs_of_mythology,structure:mobs_of_mythology:automaton_structure,,structure,3,"Mountains (rare: spacing 50, frequency 0.1)",,,,keep,none,,An automaton's ruin; its guardian drops bronze and gears
+mobs_of_mythology,mob:mobs_of_mythology:automaton,Automaton,mob,3,Found in automaton structure; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Golemus aeneus
+mobs_of_mythology,mob:mobs_of_mythology:basilisk,Basilisk,mob,3,Found in badlands; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Petrophthalmus rex
+mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in temperate/overworld, hot/overworld; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Caprisuga nocturna
+mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Drakon minor
+mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Koboldus palustris
+mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Koboldus palustris bellator
+mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Equus alatus
+mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,0,Found in swamp; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Amanita ambulans

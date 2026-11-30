@@ -65,8 +65,7 @@ public final class IronsSpellcraftChecks {
         expect(cost, castFirebolt(h, p), "Resonance a plain book cast took");
         expect(1, lastLevel, "a plain cast's level");
 
-        // Firebolt's own school, whatever Iron's spell config says it is (the GameTest server's reads evocation), and a
-        // focus of that school in the off hand.
+        // Firebolt's own school (fire, once Iron's config is built: ironsSpellsReadTheirOwnSchool) and a focus of it.
         Optional<com.cybersicilian.exile.rules.spellcraft.School> school = IronsSpellcraft.school(bolt.getSchoolType());
         expectTrue(school.isPresent(), "Firebolt's school " + bolt.getSchoolType().getId() + " is one of ours");
         TagKey<Item> schoolFocus = bolt.getSchoolType().getFocus();
@@ -85,6 +84,17 @@ public final class IronsSpellcraftChecks {
         expect(cost * Casting.DUAL.costMultiplier(), castFirebolt(h, p), "Resonance a dual-cast took");
         expect(1 + Casting.DUAL.extraCircle(), lastLevel, "a dual-cast's level");
         h.succeed();
+    }
+
+    /** #663: Iron's spell config is built at server start, so Firebolt reads fire and Ray of Frost ice, not evocation. */
+    public static void spellsReadTheirOwnSchool(GameTestHelper h) {
+        expectTrue(school(SpellRegistry.FIREBOLT_SPELL.get()).equals("fire"), "Firebolt's school: " + school(SpellRegistry.FIREBOLT_SPELL.get()));
+        expectTrue(school(SpellRegistry.RAY_OF_FROST_SPELL.get()).equals("ice"), "Ray of Frost's school: " + school(SpellRegistry.RAY_OF_FROST_SPELL.get()));
+        h.succeed();
+    }
+
+    private static String school(AbstractSpell spell) {
+        return IronsSpellcraft.school(spell.getSchoolType()).map(com.cybersicilian.exile.rules.spellcraft.School::id).orElse("none");
     }
 
     /** Oakskin, then Evasion: the second self-buff ends the first. */

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:flours/nut",
+      "required": false
+    },
+    {
+      "id": "#c:flours/wheat",
+      "required": false
+    }
+  ]
+}

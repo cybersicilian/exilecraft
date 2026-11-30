@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "terramity:block/dark_dungeon_block"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_tinkers.vise;
 
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayList;
@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 @KeepsState.Exempt("A worksite: a clamped item and a laid fitting; breaking it drops both.")
 public class ViseBlockEntity extends BlockEntity {
-    /** Smithing XP for a fitting seated; the first of each fitting counts five times. */
+    /** XP (in the fitter's skill) for a fitting seated; the first of each fitting counts five times. */
     static final double XP_PER_SEAT = 6.0;
 
     private ItemStack clamped = ItemStack.EMPTY;
@@ -46,24 +46,20 @@ public class ViseBlockEntity extends BlockEntity {
         return laid;
     }
 
-    private Optional<ItemFitter> fitter() {
-        return Vise.fitter(clamped);
-    }
-
     /** Whether a use with this stack does something: clamp it into the empty jaws, or lay it on what is clamped. */
     boolean takes(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
         }
         if (clamped.isEmpty()) {
-            return Vise.fitter(stack).isPresent();
+            return !Vise.fitters(stack).isEmpty();
         }
-        return laid.isEmpty() && fitter().map(f -> f.fits(clamped, stack)).orElse(false);
+        return laid.isEmpty() && (GunWear.mends(clamped, stack) || Vise.fitter(clamped, stack).isPresent());
     }
 
     /** Clamps the stack (one of it) in the empty jaws. */
     public boolean clamp(ServerPlayer player, ItemStack stack) {
-        if (!clamped.isEmpty() || Vise.fitter(stack).isEmpty()) {
+        if (!clamped.isEmpty() || Vise.fitters(stack).isEmpty()) {
             Cue.no(player, worldPosition);
             return false;
         }
@@ -89,12 +85,21 @@ public class ViseBlockEntity extends BlockEntity {
 
     /** A hammer blow: seats the laid fitting. True when it struck something (and so wears the hammer). */
     public boolean strike(ServerPlayer player) {
-        Optional<ItemFitter> fitter = fitter();
-        if (laid.isEmpty() || fitter.isEmpty() || !fitter.get().seat(clamped, laid, level.registryAccess())) {
+        if (GunWear.mends(clamped, laid)) {   // a worn gun and its barrel's metal: the bore is dressed (#491)
+            GunWear.mend(clamped);
+            laid = ItemStack.EMPTY;
+            level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.0F);
+            Cue.done(player.serverLevel(), worldPosition);
+            sync();
+            return true;
+        }
+        Optional<ItemFitter> fitter = Vise.fitter(clamped, laid);
+        if (laid.isEmpty() || fitter.isEmpty() || !fitter.get().seat(clamped, laid, player)) {
             Cue.no(player, worldPosition);
             return false;
         }
-        ExileXp.awardFirst(player, Skill.SMITHING, XP_PER_SEAT, "seat:" + BuiltInRegistries.ITEM.getKey(laid.getItem()));
+        ExileXp.awardFirst(player, fitter.get().skill(), XP_PER_SEAT,
+                "seat:" + BuiltInRegistries.ITEM.getKey(laid.getItem()));
         laid = ItemStack.EMPTY;
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.4F);
         Cue.done(player.serverLevel(), worldPosition);
@@ -106,8 +111,9 @@ public class ViseBlockEntity extends BlockEntity {
     public ItemStack takeLast(ServerPlayer player) {
         ItemStack out = laid;
         laid = ItemStack.EMPTY;
-        if (out.isEmpty()) {
-            out = fitter().map(f -> f.unseat(clamped, level.registryAccess())).orElse(ItemStack.EMPTY);
+        List<ItemFitter> fitters = Vise.fitters(clamped);
+        for (int i = 0; out.isEmpty() && i < fitters.size(); i++) {
+            out = fitters.get(i).unseat(clamped, player);
         }
         if (out.isEmpty()) {
             Cue.no(player, worldPosition);

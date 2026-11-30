@@ -1,0 +1,7 @@
+{
+  "_comment": "Fauna (#339): Naturalist's antler is Tinkers' bone material (handles; venombone once cast in venom).",
+  "replace": false,
+  "values": [
+    {"id": "naturalist:antler", "required": false}
+  ]
+}

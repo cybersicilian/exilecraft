@@ -1,7 +1,17 @@
 {
   "replace": true,
   "values": [
-    "hearth_and_timber:acacia_railing",
-    "mcwstairs:acacia_railing"
+    {
+      "id": "dustydecorations:acacia_banister",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:acacia_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:acacia_railing",
+      "required": false
+    }
   ]
 }

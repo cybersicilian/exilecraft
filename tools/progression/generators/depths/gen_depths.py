@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Depths family (#327, #328): Aquamirae's Ice Maze at Acts 3 to 5 and Deeper and Darker's Otherside at Act 6.
+"""Depths family (#327, #328, #574): Aquamirae's Ice Maze at Acts 3 to 5, Deeper and Darker's Otherside at Act 6, and
+Alex's Caves' six cave biomes at Acts 2 to 8 (gen_alexscaves.py).
 
     python3 tools/progression/generators/depths/gen_depths.py --index DIR
 
-DIR holds index_jars.py output for the two jars (aquamirae*.json, deeperdarker*.json). Writes, re-runnably:
-  - docs/progression/ledger/depths.csv                          every id of both mods: act, gate, change
-  - datapacks/exile-progression/data/aquamirae|deeperdarker/... loot overrides, recipes off, loot modifiers off
+DIR holds index_jars.py output for the jars (aquamirae*, deeperdarker*, alexscaves*). Writes, re-runnably:
+  - docs/progression/ledger/depths.csv                          every id of the three mods: act, gate, change
+  - datapacks/exile-progression/data/aquamirae|deeperdarker|alexscaves/... loot overrides, recipes off or rewritten,
+    loot modifiers off, two emerald ore placements off
+  - Exile Core foods/alexscaves.json and furniture/alexscaves.json
 Loot rewriting reuses the bosses family's rules (bosses/gen_loot.py): vanilla and cut gear become the table's act
 materials, emeralds become coins, enchantments are stripped.
 """
 import csv, importlib.util, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_alexscaves
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -151,6 +156,7 @@ DD_BLOCK_GLOBS = [  # glob, name, act, gate, station, skill, level, notes
     ("deeperdarker:*sculk_stone*", "Sculk stone palette", 6, "Otherside stone; pieces at the masonry table", "exile:masonry_table", "construction", 38, "decor"),
     ("deeperdarker:*sculk_grime*", "Sculk grime palette", 6, "grime bricks at the masonry table", "exile:masonry_table", "construction", 38, "decor"),
     ("deeperdarker:*_ore", "Otherside ores", 6, "mined in the Otherside", "", "mining", 38, "drop vanilla raw ores; Otherside-only, so exile-ores stays the one Overworld ore table"),
+    ("deeperdarker:*_emerald_ore", "Otherside emerald ores", -1, "removed: emerald is gone (coins are never made)", "", "", "", "not placed (their ore features are no_op); smelting, blasting and crushing recipes off"),
     ("deeperdarker:soundproof_glass", "Soundproof Glass", 6, "glass and sculk", "", "", "", "blocks vibrations: a stealth verb for Ancient Cities"),
 ]
 DD_MOBS = {
@@ -217,6 +223,8 @@ def aquamirae(d):
         repl = "supplementaries:jar" if change == "merge" else ""
         row("aquamirae", "aquamirae:" + p, name_of(d, "aquamirae:" + p), "block" if "aquamirae:" + p in d["blocks"] else "item",
             act, gate, change, mech="datapack" if change != "keep" else "none", repl=repl, notes=notes)
+    row("aquamirae", "aquamirae:oxygen_tank", "Oxygen Tank", "item", 0, "a name with no item: Aquamirae registers none", "hide",
+        mech="none", notes="translation key only (lang); nothing to obtain")
     row("aquamirae", "aquamirae:*_spawn_egg", "Aquamirae spawn eggs", "item", 0, "creative only", "hide", mech="datapack")
     for e, (kind, act, band, hab, beh) in AQ_MOBS.items():
         row("aquamirae", "mob:aquamirae:" + e, d["lang"].get(f"entity.aquamirae.{e}", e), kind, act,
@@ -259,7 +267,12 @@ def aquamirae(d):
 # ---------------------------------------------------------------- Deeper and Darker out
 def deeperdarker(d):
     for glob_, name, a, gate, st, sk, lv, notes in DD_BLOCK_GLOBS:
-        row("deeperdarker", glob_, name, "block", a, gate, "keep", station=st, skill=sk, level=lv, mech="none", notes=notes)
+        cut = a == -1
+        row("deeperdarker", glob_, name, "block", a, gate, "cut" if cut else "keep", station=st, skill=sk, level=lv,
+            mech="datapack" if cut else "none", repl="nothing: emerald trading is gone (exile_commons coins)" if cut else "", notes=notes)
+    row("deeperdarker", "recipe:deeperdarker:compatibility/create/crushing/*", "Otherside ore crushing", "recipe", 6,
+        "Create crushing of gloomslate and sculk stone ores", "recipe", station="create:crushing_wheel", mech="datapack",
+        notes="experience nuggets out of every result (no vanilla XP, rule 8); the emerald ones are off")
     for glob_, name, repl in DD_GEAR_GLOBS:
         row("deeperdarker", glob_, name, "item", "-", "removed: all gear is Tinkers", "cut", mech="datapack",
             repl=repl or GEAR, notes="recipe off, out of every loot table and loot modifier")
@@ -289,6 +302,16 @@ def deeperdarker(d):
         res = r.get("result"); out = res.get("id", "") if isinstance(res, dict) else ""
         if is_gear(out) or "sculk_transmitter" in rid or out.endswith("resonarium_plate") or "smithing_template" in out:
             W(f"deeperdarker/recipe/{rid.split(':')[1]}.json", OFF)
+    for rid, r in d["recipes"].items():  # no XP nuggets, no emeralds (rules 8 and coins)
+        p = rid.split(":")[1]
+        if "emerald" in p:
+            W(f"deeperdarker/recipe/{p}.json", OFF); continue
+        if p.startswith("compatibility/create/crushing/") and any(x.get("id") == "create:experience_nugget" for x in r.get("results", [])):
+            r2 = json.loads(json.dumps(r)); r2["results"] = [x for x in r2["results"] if x.get("id") != "create:experience_nugget"]
+            W(f"deeperdarker/recipe/{p}.json", r2)
+    for cf in ("ore_gloomslate_emerald", "ore_sculk_emerald"):  # emerald ore is not placed anywhere in the pack
+        assert f"worldgen/deeperdarker:configured_feature/{cf}" in d["worldgen"], cf
+        W(f"deeperdarker/worldgen/configured_feature/{cf}.json", {"type": "minecraft:no_op", "config": {}})
     for g, item in DD_GLM_OFF.items():  # same modifier, a condition that never passes (the entry list cannot shrink)
         W(f"deeperdarker/loot_modifiers/{g}.json", {"type": "deeperdarker:add", "conditions": [
             {"condition": "minecraft:random_chance", "chance": 0.0}], "item": item, "min": 1, "max": 1})
@@ -318,11 +341,15 @@ def bestiary(ns, mobs, d):
 
 def main(argv):
     idx = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
-    aq, dd = load(idx, "aquamirae"), load(idx, "deeperdarker")
-    report = {**aquamirae(aq), **deeperdarker(dd)}
+    aq, dd, ac = load(idx, "aquamirae"), load(idx, "deeperdarker"), load(idx, "alexscaves")
+    ac_gear = gen_alexscaves.gear_ids(ac)
+    _prev = gl.is_gear
+    gl.is_gear = lambda i: i in ac_gear or _prev(i)
+    gl.MOD_ACT.update(gen_alexscaves.item_acts(ac))
+    report = {**aquamirae(aq), **deeperdarker(dd), **gen_alexscaves.run(ac, row, W, gl)}
     bestiary("aquamirae", AQ_MOBS, aq); bestiary("deeperdarker", DD_MOBS, dd)
     # Frontier's CutDrops strips these from any mob's drops, for bosses that drop held gear in code
-    cut = sorted(i for d in (aq, dd) for i in d["items"] if is_gear(i))
+    cut = sorted(i for d in (aq, dd, ac) for i in d["items"] if gl.is_gear(i) and i.split(":")[0] in ("aquamirae", "deeperdarker", "alexscaves"))
     W("exile_frontier/tags/item/cut_from_drops.json", {"_comment": "Generated by tools/progression/generators/depths: cut gear no mob may drop (CutDrops)",
                                                        "replace": False, "values": [{"id": i, "required": False} for i in cut]})
     header = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]

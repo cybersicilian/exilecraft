@@ -1,0 +1,15 @@
+{
+  "entity": "species:deepfish",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_cave"
+  ],
+  "drops": "species:entities/deepfish",
+  "weaknesses": [
+    "lightning"
+  ],
+  "lore": "exile_core.bestiary.species.deepfish.lore",
+  "behaviour": "exile_core.bestiary.species.deepfish.behaviour"
+}
