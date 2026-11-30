@@ -719,6 +719,13 @@ Defaults set:
     Skating, Shivering and Fasting. That makes 46 niche skills. Building them is #903. Defaults set: Pickpocketing
     works on townsfolk and hostiles, never players; Middle Management trains the employer while work still trains
     the worker; Undertaking waits on GraveStone letting a friend open a grave.
+14. **Wave 4: 100+ skills, with serious ones to deepen systems** (Ian: "I'd like 100+ skills please. Feel free to
+    add some more serious ones out to deepen systems"). He kept all thirty: eighteen serious
+    ([skills-niche-4.md](skills-niche-4.md), #904: Hydrology, Gardening, Bushcraft, Masonry, Logistics, Caravaneering,
+    Salvage, Programming, Pottery, Fermentation, Preserving, Dyeing, Property, Curating, Watchkeeping, Musicianship,
+    Teaching, Cybernetics) and twelve comedic ([skills-niche-5.md](skills-niche-5.md), #905). That makes 76 niche
+    skills and 106 in all. Defaults set: Teaching never adds XP or levels; Cybernetics never writes levels; Salvage
+    stays apart from research teardown; Allergies' sneeze is the one new effect, kept small.
 
 ## acts 5-9 kits (#533)
 
