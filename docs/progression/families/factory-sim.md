@@ -83,7 +83,7 @@ ingredients, count, time, unlocks), so the engine reads the same format.
 | Belts, underground belts, splitters, inserters | Create (0-6), lane belts (7+) |
 | Rails, trains, stops, signals, wagons | Create trains, Steam 'n' Rails |
 | Logistic and construction robots, roboports, logistic chests, blueprints, planners, ghosts | AE2, Create packages and frogports, Create schematics, Schematic Energistics |
-| Poles, substations, boilers, steam engines and turbines, solar, accumulators, heat pipes, nuclear, power switch | Crafts & Additions, Oritech, Ender IO wires, Create: New Age, FE breakers (#1117) |
+| Poles, substations, boilers, steam engines and turbines, solar, accumulators, heat pipes, nuclear, power switch | Crafts & Additions, Oritech (its big solar panel is the solar road), Ender IO wires, FE breakers (#1117) |
 | Pumpjack, refinery, chemical plant, barrels, oil, sulfur, plastic | Oritech's refinery and oil springs, TFMG |
 | Drills, furnaces, ore patches and deposits, offshore pump | Resource Nodes, Create, the ore table; infinite water waits for Act 7 |
 | Modules and beacons | Drive shards and echo cores (#1116) |

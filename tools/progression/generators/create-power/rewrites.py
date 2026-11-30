@@ -29,16 +29,7 @@ REWRITES["createaddition:crafting/biomass_pellet_from_biomass_pallet_block"] = {
     "type": "minecraft:crafting_shapeless", "category": "misc",
     "ingredients": [I("createaddition:biomass_pellet_block")], "result": {"id": "createbiomass:bio_pellet", "count": 9}}
 
-# --- New Age: Act 7 solar heat, Act 8 fission
-REWRITES["create_new_age:shaped/basic_solar_heating_plate"] = {
-    "type": "minecraft:crafting_shaped", "category": "misc",
-    "key": {"G": T("c:glass_blocks/colorless"), "I": T("c:ingots/nickel"), "P": I("create_new_age:heat_pipe")},
-    "pattern": ["GGG", "IPI", "IPI"], "result": {"id": "create_new_age:basic_solar_heating_plate", "count": 1}}
-hp = {"type": "minecraft:crafting_shaped", "category": "misc",
-      "key": {"C": T("c:plates/copper"), "N": T("c:plates/nickel"), "T": I("minecraft:terracotta")},
-      "pattern": ["NTN", "TCT"], "result": {"id": "create_new_age:heat_pipe", "count": 4}}
-REWRITES["create_new_age:shaped/heat_pipe"] = hp
-REWRITES["create_new_age:shaped/heat_pipe_mirrored"] = dict(hp, pattern=["TCT", "NTN"])
+# --- New Age: dropped (#1106); its solar heating plate and heat pipe are cut, fission is Oritech's
 # New Age's thorium reactor, fuel and ore are cut (Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor).
 
 # --- Diesel Generators

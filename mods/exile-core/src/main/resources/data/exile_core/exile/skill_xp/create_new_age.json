@@ -1,9 +1,0 @@
-{
-  "skill": "mining",
-  "entries": {
-    "create_new_age:thorium_ore": {
-      "xp": 50,
-      "calories": 6
-    }
-  }
-}

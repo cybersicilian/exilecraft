@@ -22,7 +22,7 @@ Five electricity addons became one line. For each job there is one system, and e
 | 0-2 | Create rotation only. Rolling mill (rods, wires) at Act 1; ethanol and plant oil by fermenting and pressing, mixed into biodiesel; bio-pellets | CA, Diesel, Biomass | — |
 | 3 | First electricity: alternator, electric motor, connectors and copper/gold/electrum spools, accumulator, tesla coil, capacitor. Fuses, breakers, lamps, switches, wooden utility poles, electric fence. Liquid-fuel burner, bulk fermenter | CA (bronze in every machine), Advanced Electricity, Diesel | Rotation to FE and back, wires that overheat past their rating, overload protection |
 | 4 | High voltage: steel pylons (128-block spans), transformers (2% loss), HV battery; steel doors | Advanced Electricity | A new place: long lines between bases |
-| 7 | Solar heating plate (sunlight heats a Create boiler; nickel); diesel engine and modular engine (steel pistons, plastic) on Oritech's refined diesel or Diesel's biodiesel; Oritech's refinery also takes biodiesel (diesel and naphtha, the renewable feed); asphalt from Oritech heavy oil; the energy wires (Act 3) carry it to Oritech's machines | New Age, Diesel | A new fuel (sunlight, refined oil); free power waits for Act 7 |
+| 7 | Diesel engine and modular engine (steel pistons, plastic) on Oritech's refined diesel or Diesel's biodiesel; Oritech's refinery also takes biodiesel (diesel and naphtha, the renewable feed); asphalt from Oritech heavy oil; the energy wires (Act 3) carry it to Oritech's machines | Diesel | A new fuel (refined oil); free power waits for Act 7 |
 | 8 | Fission is Oritech's uranium reactor (late-tech; Ian 2026-11-29). New Age's thorium reactor, fuel and ore are cut | Oritech | — |
 
 Units: 1 FE = 100 J (1 FE/t = 2 kW), 1 su = 10 W. Crafts & Additions shipped free power (an alternator took 164 kW of
@@ -32,7 +32,7 @@ instead of 240 kW.
 
 Kept per job: **wire** IE's LV and MV coils and connectors (CA's connectors, festive spool and redstone relay cut 2026-11-30, #1044, IE call 4a; CA's spools stay as the coil part in its machines); **alternator and motor** CA; **battery** CA modular accumulator (Act 3),
 Advanced Electricity HV battery (Act 4, HV only); **charger** CA tesla coil; **lamps and fittings** Advanced
-Electricity; **solar** New Age basic solar heating plate; **wind** Create's windmill bearing into a CA alternator;
+Electricity; **solar** Oritech's big solar panel (Act 8, late-tech; New Age left the pack, #1106); **wind** Create's windmill bearing into a CA alternator;
 **liquid-fuel heater** Diesel's burner; **combustion engine** Diesel's engine and modular engine; **fission** Oritech's
 uranium reactor (late-tech); **solid biofuel** Create: Biomass; **ethanol, plant oil, biodiesel** Diesel; **crude oil, refining,
 diesel** Oritech (late-tech, Act 7 finite wells; ruling R1), and the refinery's renewable feed is Diesel's biodiesel; **asphalt** Diesel's (bound with Oritech heavy oil);
@@ -42,7 +42,7 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1), and the refinery's 
 
 - **Data pack** (`datapacks/exile-progression/data/<ns>/`): 622 recipes removed, 106 rewritten, 2 added
   (`createdieselgenerators:crafting/sheet_metal_panel`, since compression molding is cut; `createaddition:crafting/straw_to_farmersdelight_straw`). Rewrites: bronze (Act 3) in
-  the alternator, motor, connectors and capacitor; nickel (Act 7) in the solar plate and heat pipe; steel (Act 4) in engine pistons, pylons, transformers, HV battery, steel
+  the alternator, motor, connectors and capacitor; steel (Act 4) in engine pistons, pylons, transformers, HV battery, steel
   doors; plastic (Act 7) in diesel engines; every kept Advanced
   Electricity recipe moved from item ids to `c:` tags. Wave 2: Diesel's burner and diesel engine and Advanced
   Electricity's flare stack take `minecraft:flint` instead of the cut flint and steel; asphalt (crafting and heated
@@ -150,7 +150,8 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1), and the refinery's 
    Age's reactor, fuel and thorium are cut.
 5. **Solar.** Options: New Age's solar heating plate (sunlight heats a boiler) or an FE panel (Advanced Electricity,
    Power Grid, Stats). Recommend the plate: it keeps sunlight lossy through the alternator. Default applied: the plate,
-   at Act 7 with free power.
+   at Act 7 with free power. **Superseded 2026-11-30 (#1106, Ian):** the factory engine grid (biomass burner Act 6,
+   geothermal vents Act 7) and Oritech's big solar panel (Act 8) cover it, so the plate and New Age are cut.
 
 6. **One liquid-fuel generator at Act 7.** Options: Diesel's engine (rotation, works on contraptions, feeds the CA
    alternator) or Oritech's fuel generator (FE direct, burns oil, diesel, heavy oil, naphtha). Recommend Diesel's: it
@@ -201,7 +202,7 @@ Kept, with reasons:
 Wave 3 requests:
 - **late-tech**: merge `oritech:ceiling_light` into Advanced Electricity's
   `ceiling_light` if it is plain decor; `creatingspace:flow_meter` into AE's `flow_meter`. Oritech's big solar panel
-  (Act 8, FE) next to New Age's heating plate (Act 7) is a different act and verb, so it can stay.
+  (Act 8, FE) is the one solar generator since New Age left (#1106).
 - **decor**: merge `dndecor`'s three catwalks into Create Deco's (AE's already go there).
 
 Design calls: none new. Fission was settled by Ian's ruling.

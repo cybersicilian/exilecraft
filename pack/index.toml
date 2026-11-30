@@ -465,6 +465,10 @@ file = "config/mysticalagriculture-common.toml"
 hash = "6db7df035e9de47f5fbdd48608fee0dd08b507604954c2893241c6701524c0cc"
 
 [[files]]
+file = "config/neovitae/materials.json"
+hash = "04a3285ea91da9d38310cbb71ef964a9d00d987f1c98935a42ff594f5f5436d1"
+
+[[files]]
 file = "config/numismatics-common.toml"
 hash = "fd368949efd15a8aa8c73439ace1c498d84a83a4dbb8393714b3e67cb09f8a65"
 
@@ -1198,11 +1202,6 @@ metafile = true
 [[files]]
 file = "mods/create-mobile-packages.pw.toml"
 hash = "f341b8307a3a9efd08d777fb4e572351ca0dac96a280efbd6ecb0e838420f905"
-metafile = true
-
-[[files]]
-file = "mods/create-new-age.pw.toml"
-hash = "39499039e11a6e0f50542d80af94c172342fdb686f3a59d5ee4457d978a54e75"
 metafile = true
 
 [[files]]
