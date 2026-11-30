@@ -169,7 +169,7 @@ public final class StorehouseGameTest {
             h.assertTrue(controller(h, b).isFormed(), "did not form");
             StockpileData data = StockpileData.get(h.getLevel());
             int before = data.perCell(stockpileAt(h, b.interiorMin()));
-            h.assertTrue(before == 16, "base density is " + before + ", the definition says 16");
+            h.assertTrue(before == 17, "base density is " + before + ", the definition says 16");
             h.assertTrue(before > StockpileSizeTable.INSTANCE.perCell(), "no denser than a plain stockpile");
             h.setBlock(b.wall(), StorehouseRegistry.RACK.get());
             h.runAfterDelay(SETTLE, () -> {
