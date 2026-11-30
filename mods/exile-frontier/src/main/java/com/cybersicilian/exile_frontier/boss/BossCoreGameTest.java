@@ -2,16 +2,22 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -21,7 +27,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * #181: the rung 5 bosses, summoned and killed, drop their cores (Regent's Ember with Cinderite, the Orrery Gimbal)
  * and set their world flags. The summon items' own conditions (a relit Nether furnace, a thunderstorm peak) are
- * the fight's business; this checks what the kill hands on.
+ * the fight's business; this checks what the kill hands on. #889: the core is the present player's to pick up, and
+ * a refight pays that player only the repeat table (Exile Core's boss shares).
  *
  * <p>Each test runs in its own batch and looks only near where its boss fell: tests in one batch stand a few blocks
  * apart, and one test clearing every item within 24 blocks once swept up the other boss's core before it was counted.
@@ -32,40 +39,87 @@ public final class BossCoreGameTest {
     private BossCoreGameTest() {
     }
 
+    /** What one kill should leave: the core owed to the player (if any), other drops, and items that must not drop. */
+    private record Expect(Optional<Item> core, List<Item> drops, List<Item> absent) {
+    }
+
     @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_core_slag_regent")
     public static void slagRegentDropsEmberAndCinderite(GameTestHelper helper) {
-        killAndCheck(helper, FrontierRegistries.SLAG_REGENT::get, SlagRegentEntity.FLAG,
-                FrontierRegistries.REGENTS_EMBER.get(), FrontierRegistries.CINDERITE_INGOT.get());
+        TestPlayer player = spawnPlayer(helper, "regent_test");
+        killAndCheck(helper, 2, FrontierRegistries.SLAG_REGENT::get, SlagRegentEntity.FLAG, player,
+                new Expect(Optional.of(FrontierRegistries.REGENTS_EMBER.get()),
+                        List.of(FrontierRegistries.CINDERITE_INGOT.get()), List.of()),
+                () -> finish(helper, player));
     }
 
     @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_core_gale_orrery")
     public static void galeOrreryDropsGimbal(GameTestHelper helper) {
-        killAndCheck(helper, FrontierRegistries.GALE_ORRERY::get, GaleOrreryEntity.FLAG,
-                FrontierRegistries.ORRERY_GIMBAL.get());
+        TestPlayer player = spawnPlayer(helper, "orrery_test");
+        killAndCheck(helper, 2, FrontierRegistries.GALE_ORRERY::get, GaleOrreryEntity.FLAG, player,
+                new Expect(Optional.of(FrontierRegistries.ORRERY_GIMBAL.get()), List.of(), List.of()),
+                () -> finish(helper, player));
     }
 
-    private static void killAndCheck(GameTestHelper helper, Supplier<? extends EntityType<? extends Mob>> type,
-            String flag, Item... cores) {
+    /** #889: the same player kills the Orrery twice; the second kill pays copper and membrane, no second gimbal. */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_core_refight")
+    public static void refightPaysOnlyTheRepeatTable(GameTestHelper helper) {
+        TestPlayer player = spawnPlayer(helper, "refight_test");
+        Item gimbal = FrontierRegistries.ORRERY_GIMBAL.get();
+        Expect first = new Expect(Optional.of(gimbal), List.of(), List.of());
+        Expect again = new Expect(Optional.empty(), List.of(Items.COPPER_INGOT, Items.PHANTOM_MEMBRANE), List.of(gimbal));
+        killAndCheck(helper, 2, FrontierRegistries.GALE_ORRERY::get, GaleOrreryEntity.FLAG, player, first,
+                () -> killAndCheck(helper, 10, FrontierRegistries.GALE_ORRERY::get, GaleOrreryEntity.FLAG, player,
+                        again, () -> finish(helper, player)));
+    }
+
+    private static TestPlayer spawnPlayer(GameTestHelper helper, String name) {
+        return TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 3))), name);
+    }
+
+    private static void finish(GameTestHelper helper, TestPlayer player) {
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
+    /**
+     * Spawns a boss at tick {@code at} and kills it; three ticks later checks its flag and what lies near where it
+     * fell against {@code expect}, clears those items and runs {@code then}.
+     */
+    private static void killAndCheck(GameTestHelper helper, int at, Supplier<? extends EntityType<? extends Mob>> type,
+            String flag, TestPlayer player, Expect expect, Runnable then) {
         ServerLevel level = helper.getLevel();
-        Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)));
-        ChunkPos centre = new ChunkPos(BlockPos.containing(at));
-        level.setChunkForced(centre.x, centre.z, true);
+        Vec3 pos = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)));
+        ChunkPos centre = new ChunkPos(BlockPos.containing(pos));
         Mob boss = type.get().create(level);
         helper.assertTrue(boss != null, "the boss type made no entity");
-        boss.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
-        level.addFreshEntity(boss);
-        helper.runAtTickTime(2, boss::kill);
-        helper.runAtTickTime(5, () -> {
+        helper.runAtTickTime(at, () -> {
+            level.setChunkForced(centre.x, centre.z, true);
+            boss.moveTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
+            level.addFreshEntity(boss);
+            boss.kill();
+        });
+        helper.runAtTickTime(at + 3, () -> {
             helper.assertTrue(!boss.isAlive(), "the boss survived kill()");
-            AABB around = boss.getBoundingBox().inflate(6.0);
             helper.assertTrue(FoundryData.get(level.getServer()).hasFlag(flag), "its death did not set " + flag);
-            for (Item core : cores) {
-                boolean dropped = !level.getEntitiesOfClass(ItemEntity.class, around, e -> e.getItem().is(core)).isEmpty();
-                helper.assertTrue(dropped, "the boss dropped no " + core);
-            }
+            AABB around = boss.getBoundingBox().inflate(6.0);
+            expect.core().ifPresent(core -> {
+                List<ItemEntity> found = items(level, around, core);
+                helper.assertTrue(found.size() == 1, "expected one " + core + " for the one player, found " + found.size());
+                CompoundTag saved = found.get(0).saveWithoutId(new CompoundTag());
+                helper.assertTrue(saved.hasUUID("Owner") && saved.getUUID("Owner").equals(player.getUUID()),
+                        "the " + core + " is not the present player's to pick up");
+            });
+            expect.drops().forEach(item -> helper.assertTrue(!items(level, around, item).isEmpty(),
+                    "the boss dropped no " + item));
+            expect.absent().forEach(item -> helper.assertTrue(items(level, around, item).isEmpty(),
+                    "the boss paid a second " + item));
             level.getEntitiesOfClass(ItemEntity.class, around).forEach(ItemEntity::discard);
             level.setChunkForced(centre.x, centre.z, false);
-            helper.succeed();
+            then.run();
         });
+    }
+
+    private static List<ItemEntity> items(ServerLevel level, AABB around, Item item) {
+        return level.getEntitiesOfClass(ItemEntity.class, around, e -> e.getItem().is(item));
     }
 }
