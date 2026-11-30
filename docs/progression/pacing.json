@@ -51,7 +51,7 @@
       "rows": [
         {"family": "letsdo", "mod": "^candlelight$", "kind": "^item$", "from": [0, 1], "not_item": ":(chefs_.*|dress|shirt|formal_shirt|necktie|trousers_and_vest|flower_crown|letter_.*|love_letter.*|note_paper_.*|plate|bowl|napkin|cloche)$"}
       ],
-      "keys": {"skill": "cooking", "from_rows": true},
+      "keys": {"skill": "cooking", "from_rows": true, "machines": ["farmersdelight:cooking"]},
       "subsystems": ["candlelight:dining"]
     },
     {

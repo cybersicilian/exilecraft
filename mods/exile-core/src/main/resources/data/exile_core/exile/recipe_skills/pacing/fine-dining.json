@@ -5,6 +5,20 @@
   "recipes": [
     "farm_and_charm:exile/cutting_board_assembly/beef_tartare",
     "farm_and_charm:exile/cutting_board_assembly/harvest_plate",
-    "farm_and_charm:exile/cutting_board_assembly/tomato_mozzarella_salad"
+    "farm_and_charm:exile/cutting_board_assembly/tomato_mozzarella_salad",
+    "farm_and_charm:exile/pot_cooking/chicken_teriyaki",
+    "farm_and_charm:exile/pot_cooking/chocolate_mousse",
+    "farm_and_charm:exile/pot_cooking/mushroom_soup",
+    "farm_and_charm:exile/pot_cooking/pasta_with_mozzarella",
+    "farm_and_charm:exile/pot_cooking/potroast",
+    "farm_and_charm:exile/pot_cooking/salmon_on_white_wine",
+    "farm_and_charm:exile/pot_cooking/tomato_soup",
+    "farm_and_charm:exile/roaster/beef_with_mushroom_in_wine_and_potatoes",
+    "farm_and_charm:exile/roaster/bolognese",
+    "farm_and_charm:exile/roaster/fillet_steak",
+    "farm_and_charm:exile/roaster/omelet",
+    "farm_and_charm:exile/roaster/pasta_broccoli",
+    "farm_and_charm:exile/roaster/pasta_with_bolognese",
+    "farm_and_charm:exile/roaster/roasted_lamb_with_lettuce"
   ]
 }

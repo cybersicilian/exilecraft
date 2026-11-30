@@ -4,6 +4,8 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.RecipeSkills;
+import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.UUID;
 import net.minecraft.Util;
 import net.minecraft.core.registries.Registries;
@@ -45,11 +47,33 @@ public final class Vessels {
     /** As {@link #batchDone(BlockEntity, ItemStack)}, and also credits the brewer with niche {@code act} (Fermentation). */
     public static void batchDone(BlockEntity vessel, ItemStack result, @Nullable ResourceLocation act) {
         if (!(vessel.getLevel() instanceof ServerLevel level) || result.isEmpty()) return;
-        UUID id = vessel.getData(ExileFood.VESSEL_COOK);
-        ServerPlayer cook = Util.NIL_UUID.equals(id) ? null : level.getServer().getPlayerList().getPlayer(id);
+        ServerPlayer cook = brewer(vessel, level);
         if (cook == null) return;
         if (act != null) NicheActs.credit(cook, act, BuiltInRegistries.ITEM.getKey(result.getItem()), 0);
         Cooking.dishCooked(cook, result.copy(), level, null);
+    }
+
+    /**
+     * The soft Cooking gate on a vessel's batch (#1085): Farmer's Delight's pot cooks on its own, so the gate the grid
+     * crafts have ({@link RecipeSkills}, README rule 12) is paid as the meal finishes. True when a recipe_skills rule
+     * names {@code recipe} and the brewer, below its level, botches it ({@link RecipeSkills.Rule#reach}): the brewer is
+     * told and keeps the rule's XP, and the caller takes the meal back (the ingredients are spent). A batch with no
+     * brewer online never botches.
+     */
+    public static boolean botches(BlockEntity vessel, ResourceLocation recipe) {
+        if (!(vessel.getLevel() instanceof ServerLevel level)) return false;
+        ServerPlayer cook = brewer(vessel, level);
+        RecipeSkills.Rule rule = cook == null ? null : RecipeSkills.INSTANCE.rule(recipe);
+        if (rule == null || (rule.allows(cook) && !rule.reach(cook).botches(level.random.nextDouble()))) return false;
+        if (rule.xp() > 0) ExileXp.award(cook, rule.skill(), rule.xp());
+        RecipeSkills.botched(cook, vessel.getBlockPos(), rule);
+        return true;
+    }
+
+    @Nullable
+    private static ServerPlayer brewer(BlockEntity vessel, ServerLevel level) {
+        UUID id = vessel.getData(ExileFood.VESSEL_COOK);
+        return Util.NIL_UUID.equals(id) ? null : level.getServer().getPlayerList().getPlayer(id);
     }
 
     Vessels() {}

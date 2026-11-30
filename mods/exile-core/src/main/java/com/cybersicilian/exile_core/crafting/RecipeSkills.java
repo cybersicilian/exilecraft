@@ -87,7 +87,7 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
     }
 
     /** Tells the player a craft botched and what level steadies it. */
-    static void botched(ServerPlayer player, BlockPos at, Rule rule) {
+    public static void botched(ServerPlayer player, BlockPos at, Rule rule) {
         player.displayClientMessage(Component.translatable("exile_core.recipe_skill.botched",
                 com.cybersicilian.exile_core.skills.SkillTable.name(rule.skill().id()), rule.level()), true);
         Cue.no(player, at);

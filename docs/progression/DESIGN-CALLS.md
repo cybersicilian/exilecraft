@@ -2905,3 +2905,13 @@ the measure of success is the curve.
 4. **Fauna level bands stay labels.** The fauna rows write `level band N`, which `build.py` does not read (it takes
    `A-B`), so these creatures still level with the player outside banded places. Moving fauna onto real `A-B` bands
    is its own change.
+
+## Soft Cooking gate in the pot (#1085, 30 Nov 2026)
+
+1. **The pot pays the gate as the meal finishes.** Candlelight's fine dining is cooked in Farmer's Delight's pot (the
+   Let's Do pot and roaster are cut into it), so the pacing keys now take the pot's recipes too: a move's keys may name
+   `"machines"` (recipe types), and fine dining names `farmersdelight:cooking` (3 keys became 17). Below Cooking 15 a
+   finished meal may botch (ReachRules, as at the grid): the meal is taken back from the pot, its ingredients spent,
+   and the cook is told what steadies it. The brewer is the vessel's last user; a pot with no one online never botches.
+2. **Not yet gated:** Farm & Charm's stove (two Candlelight dishes; its recipe class is the mod's own, so the hook needs
+   its type) and Kaleidoscope's stockpot (whose own failed dish, the suspicious stew, is the natural botch).
