@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Fit the late-game holes mods (#451's accepted rows, wave 3 lane mods-a). Safe to re-run.
 
-    python3 -I tools/progression/generators/_waves/fit_wave3_mods_a.py --index DIR [--only NS ...]
+    python3 -I tools/progression/generators/_waves/fit_wave3_mods_a.py --index DIR --jars JARS [--only NS ...]
 
-DIR is a content index holding these mods' jars (tools/progression/index_jars.py over them, beside the pack's index).
+DIR is a content index holding these mods' jars (tools/progression/index_jars.py over them, beside the pack's index);
+JARS is the folder of those jars (structure sets are read from them).
 Writes each mod's recipe rules, replaced recipes, ledger rows (every row of the mod is replaced) and matrix entry, and
 fit_wave3_mods_a.json beside this file (every file written, for staging by path). Helpers are fit_wave_1129d's.
 The calls are in docs/progression/DESIGN-CALLS.md, "Mod verdicts, wave 3 mods-a".
@@ -16,6 +17,7 @@ import fit_wave_1129d as W  # noqa: E402  (write, row, cut_row, write_ledger, wr
 from fit_wave_1129d import row, cut_row, sub, take, LEVEL  # noqa: E402
 
 REPORT = os.path.join(HERE, "fit_wave3_mods_a.json")
+JARS = ""
 FITS = {}
 
 
@@ -27,14 +29,10 @@ def fit(ns, stem):
     return deco
 
 
-def item_rows(d, ns, decide):
-    """One row per item or block of the jar: decide(path, name, kind) returns a row or None (the glob row covers it)."""
-    out = []
-    for i in W.ids(d):
-        r = decide(i.split(":")[1], W.name_of(d, ns, i), W.kind_of(d, i))
-        if r:
-            out.append(r)
-    return out
+def jar_read(d, name):
+    """A file from the mod's own jar (the index names it; --jars DIR says where the jars are)."""
+    import zipfile
+    return json.loads(zipfile.ZipFile(os.path.join(JARS, d["jar"])).read(name))
 
 # ---------------------------------------------------------------- Schematic Energistics (storage, #866)
 
@@ -239,6 +237,108 @@ def fit_not_enough_glyphs(d, idx):
         leaf="spells the player casts: a verb, not a resource")}})
     return len(rows), rewrites
 
+# ---------------------------------------------------------------- Ars Additions (ars, #865)
+
+AA = "ars_additions"
+TRAVEL = ("the travel rule (#29): roads, rails and flight", "no teleport or recall (#29)")
+REMOTE = ("ae2 wireless terminals (ae2wtlib)", "AE2 owns remote access to storage")
+CODEX = ("Ars' scribe's table", "codex pages are loot from its cut structures")
+AA_CUT = {  # exact path, or a suffix starting with "_": (replaced_by, why)
+    "glyph_mark": TRAVEL, "glyph_recall": TRAVEL, "unstable_reliquary": TRAVEL, "exploration_warp_scroll": TRAVEL,
+    "nexus_warp_scroll": TRAVEL, "warp_nexus": TRAVEL, "warp_index": REMOTE, "stabilized_warp_index": REMOTE,
+    "ritual_chunk_loading": ("exile_commons:keeping (Outpost Deeds)", "the pack's one chunk loader is paid upkeep"),
+    "ritual_locate_structure": ("exile:survey_desk maps", "Exploration's maps find places"),
+    "wayfinder": ("exile:survey_desk maps", "a structure compass; Exploration's maps find places"),
+    "xp_jar": ("Resonance (Liquid Resonance)", "rule 8: no vanilla XP"),
+    "handy_haversack": ("sophisticatedbackpacks", "rule 1: a second bag"),
+    "source_spawner": ("the world's own spawning", "rule 5: a mob spawner in a box"),
+    "advanced_dominion_wand": ("ars_nouveau:dominion_wand", "rule 2: the wand with more links at once"),
+    "memory_crystal": ("ars_nouveau:dominion_wand", "copies block settings: a convenience, not one of the three"),
+    "imbued_spell_parchment": ("Ars spell books and Iron's scrolls", "free casts from a parchment beside the books"),
+    "thread_reach": ("Tinkers armor and modifiers (gear family)", "Ars' armour threads are cut"),
+    "codex_entry": CODEX, "ancient_codex_entry": CODEX, "lost_codex_entry": CODEX,
+    "_charm": ("the accessory pool (docs/accessories.md)", "rule 1: a second accessory line of flat buffs"),
+}
+AA_DECOR = ("ars_nouveau sourcestone and archwood sets; mcwlights lamps; supplementaries chains",
+            "decor beside Ars' own sourcestone set and the pack's lamp and chain mods: not one of the three pieces")
+AA_KEEP_RECIPES = [f"{AA}:apparatus/ender_source_jar", f"{AA}:glyph_retaliate"]
+# the shapes Ars' sourcestone family lacks (rule 3); cracked ones are Immersive Weathering's job
+AA_FAMILY = {f"{AA}:{s}sourcestone_{shape}" for s in ("", "polished_") for shape in ("wall", "button", "door",
+                                                                                      "trapdoor")}
+
+
+def aa_cut(p):
+    return AA_CUT.get(p) or next((v for k, v in AA_CUT.items() if k.startswith("_") and p.endswith(k)), AA_DECOR)
+
+
+@fit(AA, "ars_additions")
+def fit_ars_additions(d, idx):
+    rows = [
+        row(AA, f"{AA}:ender_source_jar", "Ender Source Jar", "block", 8, "Apparatus: a Source jar, ender pearls and "
+            "popped chorus fruit (the End)", "ars_nouveau:enchanting_apparatus", "arcana", LEVEL[8], notes="Keep. "
+            "Verb: one Source pool reachable from every Ender jar, so a base's Resonance travels with you (Source, "
+            "not items: AE2 keeps remote storage)"),
+        row(AA, f"{AA}:glyph_retaliate", "Glyph: Retaliate", "item", 8, "Tier III glyph (archmage book, Act 8)",
+            "ars_nouveau:scribes_table", "arcana", LEVEL[8], change="recipe", mech="datapack", notes="Keep. Verb: "
+            "the spell lands on whoever last hurt you. exp 0 (XP cost becomes a hook); the netherite sword (cut "
+            "gear) becomes a netherite ingot"),
+        row(AA, f"{AA}:enchanting_wixie_cauldron", "Wixie's Enchanting Apparatus", "block", 4, "A wixie charm used "
+            "on an enchanting apparatus while sneaking", "", "arcana", LEVEL[4], notes="Keep. Verb: a wixie crafts "
+            "apparatus recipes on a signal, from linked storage: the apparatus automated. Made in the world, so it "
+            "comes with the apparatus and wixies (Act 4), not at Act 8"),
+        row(AA, f"structure:{AA}:*", "Arcane library, nexus tower, ruined warp portals", "structure", "-", "Cut",
+            change="cut", mech="datapack", rb="Ars' own world and the pack's structures",
+            notes="Their structure sets are at frequency 0: they hold the warp and codex loot the cuts remove"),
+    ]
+    kept = {r["item"] for r in rows}
+    for i in W.ids(d):
+        p, name, kind = i.split(":")[1], W.name_of(d, AA, i), W.kind_of(d, i)
+        if i in kept:
+            continue
+        if i in AA_FAMILY:
+            rows.append(row(AA, i, name, kind, 3, "Sourcestone or smooth sourcestone in the grid",
+                            "exile:masonry_table", "construction", LEVEL[3], notes="Keep: the wall, button, door and "
+                            "trapdoor Ars' sourcestone family lacks (rule 3)"))
+        elif p.startswith(("handy_haversack_", "wayfinder/")):
+            rows.append(row(AA, i, name, kind, "-", "Cut", change="hide", notes="a model state of a cut item"))
+        else:
+            rows.append(cut_row(AA, i, name, kind, *aa_cut(p)))
+    ret = json.loads(json.dumps(d["recipes"][f"{AA}:glyph_retaliate"]))
+    ret["exp"] = 0
+    ret["inputs"] = [{"tag": "c:ingots/netherite"} if x.get("item") == "minecraft:netherite_sword" else x
+                     for x in ret["inputs"]]
+    W.write(W.rpath(f"{AA}:glyph_retaliate"), ret)
+    cut = sorted(r["item"] for r in rows if r["change"] == "cut" and not r["item"].startswith("structure:"))
+    W.write(os.path.join(W.DP, "exile_core/exile/recipe_rules", AA + ".json"),
+            {"remove": [f"{AA}:*"], "remove_outputs": cut, "keep": AA_KEEP_RECIPES + sorted(
+                rid for rid, r in d["recipes"].items() if (r.get("result") or {}).get("id") in AA_FAMILY)})
+    for s in ("arcane_library", "nexus_tower", "ruined_portal"):
+        base = jar_read(d, f"data/{AA}/worldgen/structure_set/{s}.json")
+        base.pop("neoforge:conditions", None)
+        base["placement"]["frequency"] = 0.0
+        W.write(os.path.join(W.DP, AA, "worldgen/structure_set", s + ".json"),
+                {"_comment": "Ars Additions' structures are cut (#865, DESIGN-CALLS 'Mod verdicts, wave 3 mods-a'); "
+                 "frequency 0 keeps the set valid.", **base})
+    W.write_ledger("ars", rows, {AA})
+    W.write_matrix("ars", AA, {"name": "Ars Additions", "subsystems": {
+        "ender_jar": sub("The Ender Source Jar: one Source pool everywhere", "magic", 8,
+                         "Every Ender Source Jar opens onto one shared pool, so Source stored at the base is spent "
+                         "anywhere: Ars' Act 8 vessel.",
+                         [take("ars_nouveau:source", "part", "a Source jar is its base"),
+                          take("minecraft:end", "material", "ender pearls and popped chorus fruit")],
+                         leaf="a vessel the player draws on: Source, not items"),
+        "retaliate": sub("Retaliate: a spell aimed at your attacker", "magic", 8,
+                         "A tier III glyph that sends the spell to whatever last hurt you.",
+                         [take("ars_nouveau:glyphs", "host", "scribed into the archmage book")],
+                         leaf="a spell the player casts"),
+        "wixie_apparatus": sub("Wixie's Enchanting Apparatus: the apparatus automated", "magic", 4,
+                               "A wixie charm turns an enchanting apparatus into one that crafts its recipes on a "
+                               "signal from linked storage.",
+                               [take("ars_nouveau:apparatus", "host", "the apparatus it automates"),
+                                take("ars_nouveau:workers", "host", "the wixie charm")],
+                               leaf="automation of an existing station: it makes nothing new")}})
+    return len(rows)
+
 # ---------------------------------------------------------------- main
 
 
@@ -246,7 +346,9 @@ def main(argv):
     if "--index" not in argv:
         print(__doc__.strip().splitlines()[2].strip())
         return 2
+    global JARS
     idx = argv[argv.index("--index") + 1]
+    JARS = argv[argv.index("--jars") + 1] if "--jars" in argv else ""
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else set(FITS)
     counts = {ns: fn(W.load(idx, stem), idx) for ns, (stem, fn) in FITS.items() if ns in only}
     json.dump({"written": sorted(set(W.WRITTEN))}, open(REPORT, "w"), indent=1)
