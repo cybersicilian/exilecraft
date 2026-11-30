@@ -94,7 +94,8 @@ public final class FoodEvents {
             });
         }
 
-        double poison = Cuisine.poisonChance(food, stage, ExileFood.CFG);
+        double poison = com.cybersicilian.exile.rules.body.Hygiene.poisonChance(Cuisine.poisonChance(food, stage, ExileFood.CFG),
+                food.tier(), com.cybersicilian.exile_core.body.Grime.grimy(player));
         if (poison > 0 && player.getRandom().nextDouble() < poison
                 && !NeoForge.EVENT_BUS.post(new FoodPoisoningEvent(player, food, stage)).isCanceled()) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200));

@@ -77,6 +77,13 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         return changed;
     }
 
+    /** Grimy from dirty work until washed (body.Grime, #855); saved. */
+    private boolean grimy;
+
+    public boolean grimy() { return grimy; }
+
+    public void setGrimy(boolean value) { grimy = value; }
+
     /** Bodily needs off (a Goety lich, #669): copied from body.Needs once a second; not saved. */
     private boolean needsOff;
 
@@ -119,6 +126,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         tag.putDouble("house_score", houseScore);
         tag.putInt("inv_rows", inventoryRows);
         if (lastRestDay != Rest.UNKNOWN) tag.putLong("rest_day", lastRestDay);
+        if (grimy) tag.putBoolean("grimy", true);
         return tag;
     }
 
@@ -138,6 +146,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         inventoryRows = tag.contains("inv_rows") ? com.cybersicilian.exile.rules.Inventory.clampRows(tag.getInt("inv_rows"))
                 : com.cybersicilian.exile.rules.Inventory.START_ROWS;
         lastRestDay = tag.contains("rest_day") ? tag.getLong("rest_day") : Rest.UNKNOWN;
+        grimy = tag.getBoolean("grimy");
     }
 
     public List<String> summaryLines() {
