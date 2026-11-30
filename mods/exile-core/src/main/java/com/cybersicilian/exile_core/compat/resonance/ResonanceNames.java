@@ -1,13 +1,7 @@
 package com.cybersicilian.exile_core.compat.resonance;
 
-import com.cybersicilian.exile_core.ExileCore;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackSource;
+import com.cybersicilian.exile_core.compat.TopPacks;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 /**
  * One name for Resonance (#385): Core's built-in resource pack {@code resourcepacks/one_resonance}, always on and
@@ -17,15 +11,9 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
  * {@code tools/lang/one_resonance.py} from the mods' own strings; a pack without one of the mods just goes unused.
  */
 public final class ResonanceNames {
-    static final ResourceLocation PACK = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "resourcepacks/one_resonance");
-
     private ResonanceNames() {}
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((AddPackFindersEvent e) -> {
-            if (e.getPackType() != PackType.CLIENT_RESOURCES) return;
-            e.addPackFinders(PACK, PackType.CLIENT_RESOURCES, Component.literal("Exile: one Resonance"),
-                    PackSource.BUILT_IN, true, Pack.Position.TOP);
-        });
+        TopPacks.register(modBus, "one_resonance", "Exile: one Resonance");
     }
 }
