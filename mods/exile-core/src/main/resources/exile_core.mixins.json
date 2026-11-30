@@ -64,7 +64,8 @@
     "FarmersItemDropMixin",
     "BakingMatWorkMixin",
     "CheeseFormWorkMixin",
-    "CheeseFormTakeMixin"
+    "CheeseFormTakeMixin",
+    "CookingPotHandUseMixin"
   ],
   "client": [
     "ActionBarMixin",
