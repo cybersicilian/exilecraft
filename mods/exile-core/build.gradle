@@ -140,6 +140,12 @@ dependencies {
     // run only with -PwithBees (runs BeeRoomGameTest, #751); -PwithBees=<jar> takes a local jar, for --offline runs.
     // Core reaches it by name (compat/bees), so no compileOnly.
     if (project.hasProperty('withBees')) localRuntime(project.withBees ? files(project.withBees) : 'maven.modrinth:uhqEKIQS:mgIcHfld')
+    // The Tide fork (mods/tide, its own Gradle build; FORK.md) and Cloth Config 15.0.140, in the dev run only with
+    // -PwithTide (runs FishReleaseGameTest, #817); -PwithTide=<jar> takes a built jar from elsewhere.
+    if (project.hasProperty('withTide')) {
+        localRuntime files(project.withTide ?: '../tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar')
+        localRuntime 'maven.modrinth:cloth-config:izKINKFg'
+    }
     // In the dev run only with -PwithWeather2 (runs Weather2GameTest), so storms never touch the other GameTests.
     if (project.hasProperty('withWeather2')) {
         localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'

@@ -1,0 +1,7 @@
+{
+  "_comment": "#349: the Tinkers rod casts Tide's hook and takes Tide's tackle by hand (Tide fork changes 5 and 7), so Tide's rods and the angling table are cut. Their chest loot is off in data/tide/loot_modifiers.",
+  "remove_outputs": [
+    "tide:*_fishing_rod",
+    "tide:angling_table"
+  ]
+}

@@ -1121,8 +1121,8 @@
     },
     {
       "id": "tide:angling_table",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:apple_bobber",
@@ -1246,8 +1246,8 @@
     },
     {
       "id": "tide:blazing_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:blazing_swordfish",
@@ -1530,8 +1530,8 @@
     },
     {
       "id": "tide:crystal_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:crystal_shrimp",
@@ -1652,8 +1652,8 @@
     },
     {
       "id": "tide:diamond_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:diamond_line",
@@ -1728,8 +1728,8 @@
     },
     {
       "id": "tide:echo_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:echo_snapper",
@@ -1865,8 +1865,10 @@
     },
     {
       "id": "tide:fish_display",
-      "act": 0,
-      "change": "keep"
+      "act": 7,
+      "change": "gate",
+      "skill": "fishing",
+      "level": 50
     },
     {
       "id": "tide:fish_finder",
@@ -1988,8 +1990,8 @@
     },
     {
       "id": "tide:golden_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:golden_line",
@@ -2060,8 +2062,8 @@
     },
     {
       "id": "tide:honeycomb_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:incandescent_bait",
@@ -2110,8 +2112,8 @@
     },
     {
       "id": "tide:iron_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:iron_line",
@@ -2388,8 +2390,8 @@
     },
     {
       "id": "tide:midas_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:mirage_catfish",
@@ -2471,8 +2473,8 @@
     },
     {
       "id": "tide:netherite_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:obsidian_crate",
@@ -2614,8 +2616,8 @@
     },
     {
       "id": "tide:prismarine_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:purple_bobber",
@@ -2920,8 +2922,8 @@
     },
     {
       "id": "tide:stone_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:sturgeon",
@@ -2959,8 +2961,8 @@
     },
     {
       "id": "tide:sunflower_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:swordfish",
@@ -3037,8 +3039,8 @@
     },
     {
       "id": "tide:village_fishing_rod",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tide:violet_carp",

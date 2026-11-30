@@ -10,6 +10,9 @@ A fish's water is what the Fishing skill must open before it bites (libs/exile-r
 River and lake fish (Tide's freshwater, and vanilla fish) carry no tag. A fish in several tags counts as the hardest.
 crates.json takes Tide's #tide:crates. Entries are optional, so Exile Core loads without Tide.
 
+Legal lengths (data_maps/item/legal_length.json, #817): each fish's typical low length in cm, Tide's 10th percentile, so
+about one catch in ten is undersized and may be let go at Fishing 45 (skills/FishRelease). Each entry loads only with Tide.
+
 Food (exile/foods/tide.json): a raw fish's calories follow the cooked fish it becomes (Tide's #tide:cookable/<dish>
 tags); fish that cook into nothing (Nether and legendary fish) are eaten raw. Kitchen (exile/kitchen_recipes/tide.json):
 each cooked dish takes any fish of its tag over a fire, as vanilla cod does.
@@ -82,11 +85,13 @@ def optional(ids):
 
 def main():
     tags = {"sea": [], "lava": [], "night_storm": [], "void": []}
-    all_fish = set()
+    all_fish, legal = set(), {}
     folder_water = {"saltwater": "sea", "underground": "sea", "lava": "lava", "void": "void"}
     for f in sorted((TIDE / "fishing/fish").glob("*/*.json")):
         data = json.loads(f.read_text())
         all_fish.add(data["fish"])
+        if "size" in data:
+            legal[data["fish"]] = data["size"]["typical_low_cm"]
         water = folder_water.get(f.parent.name)
         if water:
             tags[water].append(data["fish"])
@@ -101,6 +106,13 @@ def main():
     for name, ids in {**tags, "legendary": legendary}.items():
         print(f"{name}: {len(set(ids))}")
     write_food(all_fish)
+    maps = CORE / "data_maps/item"
+    maps.mkdir(parents=True, exist_ok=True)
+    # Conditions go on each entry: NeoForge reads them per value in a data map, not on the file.
+    tide = [{"type": "neoforge:mod_loaded", "modid": "tide"}]
+    (maps / "legal_length.json").write_text(json.dumps({"values": {
+        fish: {"neoforge:conditions": tide, "value": cm} for fish, cm in sorted(legal.items())}}, indent=2) + "\n")
+    print(f"legal lengths: {len(legal)}")
 
 
 if __name__ == "__main__":
