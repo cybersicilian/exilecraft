@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -60,7 +61,7 @@ final class SurveyPostBuilder {
                 if (gone) {
                     continue;
                 }
-                pl.set(x, y, z, x == 0 ? planks : Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), x < 0 ? Direction.EAST : Direction.WEST, false));
+                pl.set(x, y, z, x == 0 ? planks : Ruin.stair(pl, Ruin.roof(pl, rnd), x < 0 ? Direction.EAST : Direction.WEST, false));
             }
         }
         for (int x = -1; x <= 1; x++) {
@@ -71,11 +72,12 @@ final class SurveyPostBuilder {
             int x = fell * (1 + rnd.nextInt(R));
             int z = rnd.nextInt(2 * R - 1) - R + 1;
             pl.set(x, 0, z, rnd.nextBoolean() ? Blocks.SPRUCE_SLAB.defaultBlockState()
-                    : Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), Direction.NORTH, false));
+                    : Ruin.stair(pl, Ruin.roof(pl, rnd), Direction.NORTH, false));
         }
         // The chart table and its cold lamp, the note, the barrel.
         int tx = -fell;
         pl.set(tx, 0, -1, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
+        pl.furnish(DecorStyles.RUSTIC, "chair", tx, 0, 0, Direction.NORTH, rnd);
         pl.set(tx, 1, -1, Blocks.OXIDIZED_COPPER_BULB.defaultBlockState().setValue(CopperBulbBlock.LIT, false));
         Ruin.lectern(pl, 0, 0, -1, Direction.SOUTH, WaysideLore.surveyNote(piece, RandomSource.create(piece.seed)));
         pl.loot(tx, 0, 1, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), LOOT,

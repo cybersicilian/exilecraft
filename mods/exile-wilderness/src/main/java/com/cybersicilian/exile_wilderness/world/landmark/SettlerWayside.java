@@ -1,11 +1,11 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -57,21 +56,19 @@ final class SettlerWayside {
         pl.set(0, 0, 2, seatX);
         pl.set(1, 0, 2, seatX);
         // The lean-to on the west side: two posts, a roof that falls away to the back, the bedroll and the pack.
-        BlockState post = Ruin.joined(pl, Blocks.SPRUCE_FENCE.defaultBlockState());
+        BlockState post = pl.decor(DecorStyles.RUSTIC, "post", null, rnd, Ruin.joined(pl, Blocks.SPRUCE_FENCE.defaultBlockState()));
         for (int z : new int[] {-2, 2}) {
             pl.set(-3, 0, z, post);
             pl.set(-3, 1, z, post);
         }
         for (int z = -2; z <= 2; z++) {
             pl.set(-3, 2, z, Blocks.SPRUCE_SLAB.defaultBlockState());
-            pl.set(-4, 1, z, Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), Direction.EAST, false));
-            pl.set(-5, 0, z, Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), Direction.EAST, false));
+            pl.set(-4, 1, z, Ruin.stair(pl, Ruin.roof(pl, rnd), Direction.EAST, false));
+            pl.set(-5, 0, z, Ruin.stair(pl, Ruin.roof(pl, rnd), Direction.EAST, false));
             pl.footing(-5, 0, z, spruce, 4);
         }
-        Block bed = rnd.nextBoolean() ? Blocks.BROWN_BED : Blocks.GRAY_BED;
-        Direction head = pl.turn(Direction.NORTH);
-        pl.set(-4, 0, 0, bed.defaultBlockState().setValue(BedBlock.FACING, head).setValue(BedBlock.PART, BedPart.FOOT));
-        pl.set(-4, 0, -1, bed.defaultBlockState().setValue(BedBlock.FACING, head).setValue(BedBlock.PART, BedPart.HEAD));
+        Ruin.bed(pl, DecorStyles.RUSTIC, -4, 0, 0, Direction.NORTH, rnd, rnd.nextBoolean() ? Blocks.BROWN_BED : Blocks.GRAY_BED);
+        pl.furnish(DecorStyles.RUSTIC, "lamp_post", -3, 0, 0, null, rnd);
         // A woodpile nobody burned.
         int logs = 2 + rnd.nextInt(3);
         for (int i = 0; i < logs; i++) {
@@ -106,8 +103,8 @@ final class SettlerWayside {
         Ruin.fill(pl, 1, 1, 0, 1, 2, 0, Ruin::stoneBrick, rnd);
         // The roof: a small gable over the niche.
         for (int z = -1; z <= 1; z++) {
-            pl.set(-1, 3, z, Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), Direction.EAST, false));
-            pl.set(1, 3, z, Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), Direction.WEST, false));
+            pl.set(-1, 3, z, Ruin.stair(pl, Ruin.roof(pl, rnd), Direction.EAST, false));
+            pl.set(1, 3, z, Ruin.stair(pl, Ruin.roof(pl, rnd), Direction.WEST, false));
             pl.set(0, 3, z, Blocks.SPRUCE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
         }
         pl.set(0, 4, 0, Blocks.SPRUCE_SLAB.defaultBlockState());
@@ -163,7 +160,7 @@ final class SettlerWayside {
                 }
             }
         }
-        BlockState post = Ruin.joined(pl, Blocks.SPRUCE_FENCE.defaultBlockState());
+        BlockState post = pl.decor(DecorStyles.RUSTIC, "post", null, rnd, Ruin.joined(pl, Blocks.SPRUCE_FENCE.defaultBlockState()));
         for (int x : new int[] {-1, 1}) {
             for (int y = 1; y <= 3; y++) {
                 pl.set(x, y, 0, post);
@@ -173,8 +170,8 @@ final class SettlerWayside {
         pl.set(0, 4, 0, Blocks.SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, pl.turn(Direction.EAST).getAxis()));
         pl.set(1, 4, 0, Blocks.SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, pl.turn(Direction.EAST).getAxis()));
         for (int x = -1; x <= 1; x++) {
-            pl.set(x, 4, -1, Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), Direction.SOUTH, false));
-            pl.set(x, 4, 1, Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), Direction.NORTH, false));
+            pl.set(x, 4, -1, Ruin.stair(pl, Ruin.roof(pl, rnd), Direction.SOUTH, false));
+            pl.set(x, 4, 1, Ruin.stair(pl, Ruin.roof(pl, rnd), Direction.NORTH, false));
             pl.set(x, 5, 0, Blocks.SPRUCE_SLAB.defaultBlockState());
         }
         int chain = 1 + rnd.nextInt(3);
