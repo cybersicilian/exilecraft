@@ -72,6 +72,7 @@ public final class ExileCompat {
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.MODID)) com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.init(game);
+        if (mods.isLoaded("complicated_bees")) com.cybersicilian.exile_core.compat.bees.BeeRooms.tests(modBus);   // #751
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // a lich has no bodily needs (#669)
         if (mods.isLoaded(PARCOOL)) com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);

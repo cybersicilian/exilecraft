@@ -589,6 +589,10 @@ the defaults applied, are in its notes:
    insanium is the Act 9 grade on Prometheum; no Act 10 grade, since resource crops of the Reach metals would make the
    last act's materials infinite. Options were (a) this; (b) bolted onto Prometheum at Act 9 and pure waiting for a
    Reach metal (Prometheum would then gate two grades, and insanium would have to move to Act 10). Default applied: (a).
+6. **Jar critters and room climate** (#751). Bees read their room's temperature and humidity (a Complicated Bees hive
+   or apiary in a closed room); critters in Supplementaries jars and cages do not, since a jar runs no process a
+   climate could slow. Options: (a) jars stay display-only; (b) a jarred critter outside its range sulks (no idle
+   animation, no Lepidopterist study). Default applied: (a).
 
 ## quark
 
