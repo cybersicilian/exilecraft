@@ -3552,3 +3552,19 @@ progression system." Guide: [advancements.md](advancements.md).
    residents, invasions #422) are left out until it lands. `ender_dragon/eyes` checks standing in a stronghold
    (vanilla's `follow_ender_eye` is stripped). An advancement the server doesn't know (its mod missing) never blocks
    an `after` or an act's opening, as a missing lead never blocked.
+
+## The factory engine's performance and units (#1143, #35, #1144; 30 Nov 2026)
+
+Ian: "we'll need to figure out how to manage this though because I'm sure that these tech mods aren't optimized for
+this". Defaults, built:
+
+1. **Two clocks and a budget.** Loaded engine components tick every tick; unloaded ones step every 20 ticks,
+   round-robin, inside 2 ms of each server tick (`ManifoldConfig`). A backlog past five steps is dropped as
+   dilation: distant factories slow down, the server never does. `/manifold stats` shows the cost.
+2. **Foreign machines never run unloaded.** An adapted Create, Oritech or IE machine is replayed from rates counted
+   where items, fluids and energy cross the engine's own ports, never by polling the machine (#1144).
+3. **Units.** The engine grid is in W; Satisfactory's MW is 10 kW (constructor 40 kW, miner 50 kW, biomass burner
+   300 kW), beside the alternator's 144 kW. FE meets the grid at the grid interface, 1 FE/t = 2 kW.
+4. **Power reservation.** An engine machine reserves its draw while it is placed and linked, not only while it
+   crafts, so a grid never flickers between powered and unpowered. Revisit if play shows idle draw matters.
+
