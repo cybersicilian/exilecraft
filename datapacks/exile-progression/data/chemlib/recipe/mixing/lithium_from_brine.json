@@ -4,17 +4,8 @@
   "ingredients": [
     {
       "type": "neoforge:single",
-      "fluid": "minecraft:water",
+      "fluid": "exile_core:brine",
       "amount": 1000
-    },
-    {
-      "tag": "c:dusts/salt"
-    },
-    {
-      "tag": "c:dusts/salt"
-    },
-    {
-      "tag": "c:dusts/salt"
     },
     {
       "tag": "c:dusts/salt"
@@ -24,10 +15,6 @@
     {
       "id": "chemlib:lithium_dust",
       "chance": 0.25
-    },
-    {
-      "id": "chemlib:sodium_chloride_dust",
-      "count": 2
     }
   ]
 }

@@ -194,3 +194,18 @@ Defaults taken while checking how a player gets each item the purpose audit call
 
 Naturalist's cattail row had claimed the design's reed (thatch, paper, bedding) and duckweed duck feed; neither
 exists in Naturalist 2.0.7 and nothing in the pack used them, so no hole opens.
+
+## Brine is a real fluid (#1246)
+
+Ian (30 Nov): a real brine fluid, made in a Create mixer from water and salt, pumped like any fluid, and the lithium
+road's feed. Defaults taken:
+
+1. **One fluid in Core, `exile_core:brine`**, with its bucket (`exile_core:brine_bucket`) and the block a poured bucket
+   leaves. No mod in the content index registers brine or salt water. It draws as water tinted sea-grey green, and a
+   source never multiplies (no infinite brine, like the pack's finite water).
+2. **Made by a Create mixer, unheated:** a bucket of water and one salt (`#c:dusts/salt`) give a bucket of brine
+   (`data/exile_core/recipe/mixing/brine.json`, loaded only with Create). The mechanical mixer is Act 1 in the ledger
+   (Engineering 5), so the brine map keeps Act 1.
+3. **The brine base tag holds the brine bucket**, so the cauldron fills the brine map from it and hands the bucket back.
+4. **Lithium from brine** (#946) now takes a bucket of brine and one more salt on the superheated mixer (25% lithium
+   dust). It took a water bucket and four salt and gave two back, so the salt per try is the same (two).

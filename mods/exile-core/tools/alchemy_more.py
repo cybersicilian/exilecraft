@@ -13,7 +13,7 @@ know yet cue a refusal. Both are tracked as issues until their systems read them
 # Extra bases: id -> map settings. Nodes on these maps are only their own (unlike tincture, which holds water's too).
 BASES = {
     "brine": dict(act=1, radius=10, scale=1.5, fill="#exile_core:alchemy_bases/brine",
-                  comment="Brine base (Act 1, sea water): brews for the sea, boats and fishing.",
+                  comment="Brine base (Act 1, Core's brine: water and salt stirred in a Create mixer, #1246): brews for the sea, boats and fishing.",
                   curdles=[(-5, -5, 1.4), (-7.5, -2, 1.1), (2, -7.5, 1.0)]),
     "milk": dict(act=1, radius=10, scale=1.5, fill="#exile_core:alchemy_bases/milk",
                  comment="Milk base (Act 1, a bucket of milk): tonics fed or splashed on animals, for husbandry.",
