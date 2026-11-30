@@ -1,0 +1,31 @@
+package com.cybersicilian.exile_core.mixin;
+
+import com.cybersicilian.exile_core.data.ActXpTable;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.LoomMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * The vanilla loom fires no craft event, so taking its result pays the {@code minecraft:loom} act (Tailoring, #829).
+ * The loom's result slot is an anonymous subclass whose {@code onTake} ends in {@code super.onTake}, so this hooks
+ * {@link Slot#onTake} and pays only for the open loom's own result slot (a click or a shift-click both end here).
+ */
+@Mixin(Slot.class)
+abstract class LoomResultMixin {
+    private static final ResourceLocation LOOM = ResourceLocation.withDefaultNamespace("loom");
+
+    @Inject(method = "onTake", at = @At("HEAD"))
+    private void exile$woven(Player player, ItemStack stack, CallbackInfo ci) {
+        if (player instanceof ServerPlayer sp && !stack.isEmpty() && player.containerMenu instanceof LoomMenu loom
+                && loom.getResultSlot() == (Object) this) {
+            ActXpTable.award(sp, LOOM, null, 0);
+        }
+    }
+}
