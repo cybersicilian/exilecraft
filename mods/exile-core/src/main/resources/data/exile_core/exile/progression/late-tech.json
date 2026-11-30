@@ -2294,7 +2294,8 @@
       "act": 9,
       "change": "gate",
       "skill": "engineering",
-      "level": 65
+      "level": 65,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:plasma_conduit",
@@ -2438,7 +2439,8 @@
       "act": 9,
       "change": "gate",
       "skill": "engineering",
-      "level": 65
+      "level": 65,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:security_core",
@@ -2716,7 +2718,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:structure_loader",
@@ -2871,7 +2873,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "celestech:rocket_shipyard"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:unfired_ceramic_crucible",
@@ -3952,7 +3954,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:accelerator_motor",
@@ -4042,7 +4044,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:augment_application_block",
@@ -4085,14 +4087,16 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:bio_generator_block",
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:biomass",
@@ -4316,7 +4320,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:deepslate_nickel_ore",
@@ -4791,7 +4795,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:laser_arm_block",
@@ -5176,7 +5181,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:pipe_booster_block",
@@ -5428,7 +5433,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:reactor_double_rod",
@@ -5645,7 +5650,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:silicon",

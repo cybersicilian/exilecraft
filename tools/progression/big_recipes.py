@@ -28,7 +28,7 @@ a cut/hidden/merged item, an override id the recipe rules remove, an override of
 ledger row that differs from what the specs make. It warns when another crafting recipe still makes the item or the
 big recipe asks for no more distinct parts than the jar's.
 """
-import csv, glob, io, json, os, sys
+import csv, glob, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -45,6 +45,9 @@ MAX = 6
 STATIONS = {4: "exile:workbench", 5: "exile:engineering_bench", 6: "exile:grand_assembly_table"}
 NOTE = "ring {} recipe (#700)"
 HIDDEN = {"cut", "hide", "merge"}
+STATION_WORDS = {"exile:workbench": "workbench", "exile:engineering_bench": "engineering bench",
+                 "exile:grand_assembly_table": "grand assembly table"}
+AT_STATION = re.compile(r"\bat the (?:" + "|".join(STATION_WORDS.values()) + r")\b")
 CRAFTING = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless", TYPE}
 
 
@@ -199,6 +202,8 @@ def rewrite_ledger(targets, write):
             new = list(row)
             new[col["station"]] = station
             new[col["notes"]] = with_note(row[col["notes"]], note)
+            if "gate" in col and station in STATION_WORDS:  # the gate's prose names the station the row now uses
+                new[col["gate"]] = AT_STATION.sub("at the " + STATION_WORDS[station], row[col["gate"]])
             if new != row:
                 differ.append(f"{os.path.basename(path)}:{n + 1} {item}")
                 buf = io.StringIO()
