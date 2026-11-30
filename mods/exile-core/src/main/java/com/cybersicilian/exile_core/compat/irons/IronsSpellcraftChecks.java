@@ -172,6 +172,20 @@ public final class IronsSpellcraftChecks {
         h.succeed();
     }
 
+    /** #121: a fresh player (Act 0) can't bind a fire scroll (fire opens at Act 4) into a book; creative can. */
+    public static void aFireScrollWontBindBeforeItsAct(GameTestHelper h) {
+        ServerPlayer p = caster(h, "spellcraft-bind");
+        var fire = new io.redspace.ironsspellbooks.api.spells.SpellData(SpellRegistry.FIREBOLT_SPELL.get(), 1);
+        expectTrue(com.cybersicilian.exile_core.leads.ExileLeads.act(p) < School.FIRE.openAct(), "a fresh caster is before Act 4");
+        expectTrue(NeoForge.EVENT_BUS.post(new io.redspace.ironsspellbooks.api.events.InscribeSpellEvent(p, fire)).isCanceled(),
+                "binding Firebolt before fire's act is refused");
+        p.gameMode.changeGameModeForPlayer(net.minecraft.world.level.GameType.CREATIVE);
+        expectTrue(!NeoForge.EVENT_BUS.post(new io.redspace.ironsspellbooks.api.events.InscribeSpellEvent(p, fire)).isCanceled(),
+                "creative binds anything");
+        p.gameMode.changeGameModeForPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        h.succeed();
+    }
+
     private static Holder<MobEffect> effect(String path) {
         return BuiltInRegistries.MOB_EFFECT.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(
                 net.minecraft.core.registries.Registries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath("irons_spellbooks", path)));

@@ -73,6 +73,11 @@ public final class SpellcraftGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void ironsFireScrollWontBindBeforeItsAct(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsSpellcraftChecks.aFireScrollWontBindBeforeItsAct(helper);
+    }
+
+    @GameTest(template = "empty")
     public static void ironsDualCastSpendsTwiceForOneLevelMore(GameTestHelper helper) {
         if (!skipped(helper, IRONS)) IronsSpellcraftChecks.dualCastSpendsTwiceForOneLevelMore(helper);
     }
