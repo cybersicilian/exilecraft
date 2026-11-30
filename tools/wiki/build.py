@@ -1014,7 +1014,9 @@ def slot_from(ing) -> dict | None:
 
 def results_from(j: dict) -> list[dict]:
     out = []
-    for key in ("result", "results", "output", "outputs", "itemOutput", "fluidOutput", "fluidOutputs"):
+    # CelesTech writes its recipes in Spanish: "salida"/"salidas"/"resultado" (#1071)
+    for key in ("result", "results", "output", "outputs", "itemOutput", "fluidOutput", "fluidOutputs",
+                "salida", "salidas", "resultado"):
         v = j.get(key)
         if v is None:
             continue
@@ -1031,8 +1033,8 @@ def add_recipe(rid: str, j: dict, mod: str, into: list | None = None):
     rtype = full(j.get("type", "")) if j.get("type") else ""
     if not rtype or any(rtype.startswith(s) for s in SKIP_RECIPE_TYPES) or "trim" in rtype:
         return
-    if ns_of(rtype) not in MODS:
-        return  # compat recipes for machines of mods that are not in the pack
+    if ns_of(rtype) not in loaded_mods():
+        return  # compat recipes for machines of mods that are not in the pack (MODS alone misses most jars' mods, #1071)
     r = {"id": rid, "ty": rtype, "m": mod}
     station = STATION_NAMES.get(rtype)
     if not station:
@@ -1041,7 +1043,7 @@ def add_recipe(rid: str, j: dict, mod: str, into: list | None = None):
             station = f"{MODS.get(ns_of(rtype), {}).get('short', pretty(ns_of(rtype)))} {station}"
     r["st"] = station
     ins: list[dict] = []
-    if rtype == "minecraft:crafting_shaped":
+    if j.get("pattern") and isinstance(j.get("key"), dict):  # any shaped grid: vanilla's, Exile Core's, a mod's (#1071)
         key = {k: slot_from(v) for k, v in (j.get("key") or {}).items()}
         pat = j.get("pattern", [])
         grid = []
@@ -1060,11 +1062,16 @@ def add_recipe(rid: str, j: dict, mod: str, into: list | None = None):
                 s["n"] = c
                 ins.append(s)
     else:
-        for k in ("ingredients", "ingredient", "input", "inputs", "base", "addition", "template", "fluidInput", "fluidInputs", "itemInput"):
+        # also Ars' apparatus and imbuement (reagent + pedestal items), Goety's rituals (activation item) and AE2's
+        # inscriber (ingredients as top/middle/bottom), so magic and ME parts get makeups from their recipes (#1071)
+        for k in ("ingredients", "ingredient", "input", "inputs", "base", "addition", "template", "fluidInput", "fluidInputs",
+                  "itemInput", "reagent", "pedestalItems", "activation_item", "entradas"):
             v = j.get(k)
             if v is None:
                 continue
-            if k in ("ingredients", "inputs", "fluidInputs") and isinstance(v, list):
+            if k == "ingredients" and isinstance(v, dict) and not any(x in v for x in ("item", "tag", "fluid")):
+                v = list(v.values())
+            if k in ("ingredients", "inputs", "fluidInputs", "pedestalItems", "entradas") and isinstance(v, list):
                 for x in v:
                     s = slot_from(x)
                     if s:
@@ -2975,3 +2982,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

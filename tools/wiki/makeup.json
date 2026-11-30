@@ -883,11 +883,6 @@
       "weak": true
     },
     {
-      "re": "charger|condenser|drive|inscriber|printer",
-      "el": "Fe Si O Cu",
-      "weak": true
-    },
-    {
       "re": "bearing|propeller|burner|arm|frogport|packager|repackager|ejector|extruder|accumulator|fermenter|physics assembler|handcar|mechanism",
       "el": "Fe Cu Zn",
       "weak": true
