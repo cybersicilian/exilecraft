@@ -1,5 +1,6 @@
 import json, glob, os, re, csv, sys
-IDX="/home/user/content-index"; REPO="/home/user/friendsgiving-mc-27"; DP=REPO+"/datapacks/exile-progression/data"
+# CONTENT_INDEX: a full content index (tools/progression/index_pack.sh); the repo is the one this file is in
+IDX=os.environ.get("CONTENT_INDEX","/home/user/content-index"); REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../..")); DP=REPO+"/datapacks/exile-progression/data"
 recs={}; tags={}
 def walk(d):
     recs.update(d.get('recipes',{}))
