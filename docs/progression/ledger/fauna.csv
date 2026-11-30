@@ -696,7 +696,6 @@ ribbits,structure:ribbits:ribbit_village,Ribbit village,structure,1,"Swamps (Set
 ribbits,loot:ribbits:*,Ribbit village chests,loot,1,Ribbit villages,,,,loot,datapack,,rewritten by generators/bosses/fit_structure_mods.py: fishing rod out; amethyst and nautilus (later acts) to act-1 materials
 ribbits,mob:ribbits:ribbit,Ribbit,mob,1,Ribbit villages,,,,hook,core-hook,,"Systema: Ranidomus cantor. Trades are hard-coded for amethyst shards, with enchanted gear for amethyst: Exile Commons must turn them into coin trades and drop the gear trades, as VillagerConversion does for villagers (#591)"
 ribbits,ribbits:maraca,Maraca,item,1,Ribbit villages,,,,keep,none,,An instrument: shaken to join the Ribbits' music
-moremobvariants,mechanic:moremobvariants,More Mob Variants,mechanic,0,Vanilla mobs' coats by biome,,,,keep,none,,"Coats and small traits on vanilla mobs (horned sheep in the cold, mossy and sandy skeletons, muddy pigs); no items or entities. Its extra wolf spawns (sparse jungle, savanna plateau, wooded badlands) stand (#592)"
 crabbersdelight,mob:crabbersdelight:crab,Crab,mob,-,"Never spawns: one animal, one mod",,,,cut,datapack,mob:quark:crab,"Quark owns the crab (decisions, 2026-11-29). biome_modifier/add_crab_spawns is neoforge:none; config generateCrabSpawns=false too. Its drops (a whole crab, a claw) go with it"
 crabbersdelight,crabbersdelight:crab_spawn_egg,Crab Spawn Egg,item,0,Creative only,,,,hide,datapack,,
 crabbersdelight,crabbersdelight:crab_bucket,Bucket of Crab,item,0,"Needs a Crabber's crab, which never spawns",,,,hide,datapack,,

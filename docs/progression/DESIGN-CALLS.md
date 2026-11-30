@@ -1109,7 +1109,7 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
    shipped.
 7. **Simple Hats, More Mob Variants and TrashSlot are kept as shipped.** Hats are vanity in their own Curios slot,
    not the accessory pool. The variants are coats on vanilla mobs, with no new entities. TrashSlot does the delete
-   job of the cut Trash Cans.
+   job of the cut Trash Cans. More Mob Variants was then set aside (#631): it stops the dedicated server at load.
 
 ## goety and the 2026-11-29 adds: Goety, Eternal Nether, Weapon Master, Explosive Enhancement, Jump Over Fences (#645-#647, #669, #670)
 

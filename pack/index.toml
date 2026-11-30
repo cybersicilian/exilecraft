@@ -2078,11 +2078,6 @@ hash = "f1bfac09f701fe8ac07b10bfc3c811e951611c770cd62b4d8b60eb4ead939ef6"
 metafile = true
 
 [[files]]
-file = "mods/more-mob-variants-renewed.pw.toml"
-hash = "f355291e358459207a3a52b47b5a34cd2d29f8685c92577ef7af4c3d82478d51"
-metafile = true
-
-[[files]]
 file = "mods/moreculling.pw.toml"
 hash = "e484cc8f8f03940addbb053b09e9efd2804785d95240719b81393942eb3883d3"
 metafile = true
