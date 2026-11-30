@@ -382,6 +382,12 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
     sappy logs), placed in Autumnity's biomes. Why: logical completion; one felling system. Where: the small Dynamic
     Trees addon of hook 9 (check first whether a DT-Autumnity addon exists for 1.21.1: a port candidate). Done when
     maple forests grow dynamic maples and the static maple features are off.
+    Checked 29 Nov 2026 (#656): no Dynamic Trees addon for Autumnity exists on Modrinth for any version (CurseForge
+    not checked), so the species is ours to write. Dynamic Trees 1.7.2 reads a `trees/<namespace>/` tree pack
+    from every mod jar, but the branch, sapling and seed blocks of a new family are registered by an addon's
+    `NeoForgeRegistryHandler.setup(modid, modBus)` and need their own models: this is the hook 9 addon (#812), and
+    maple is its first species. Dynamic Trees: Universal Compat (all rights reserved, beta, says it auto-generates
+    species for every modded wood) would cover hooks 9 and 10 at once; not added, a trial is a pack call.
 11. ~~**Foul Taste under Exile Core's calories.**~~ Ruled (#658): its "eat when full" half works (a full reserve
     still takes a meal's nutrients and variety); the extra hunger is cosmetic, since Core rewrites vanilla's food level
     from calories every second. No calorie bonus. The autumn crocus is on the Alchemy map as colchicine, a poison
