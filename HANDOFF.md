@@ -2,6 +2,7 @@
 
 **Last updated:** 2026-11-29 21:18 MST, by local-agent-mode-eng-journal: Mod wave 1129f on main (37404969): Create: Aeroworks, Streams Reflowing, CC:C Bridge (Animatronic + Target only), Mystical Agradditions (Insanium Act 9, boss seeds, paxels from grist blocks), Farmer's Spell (Gluttony sc… Earlier hand-offs are under Deltas and in `ej handoff log`.
 **Last updated:** 2026-11-29 15:52 MST, by local-agent-mode-eng-journal: Irrigation step 1 (#475) seen in a dev client (carries h-27a594): in a fillbiome'd desert a wheat row watered by one still water block ripened and drank the block, the dry row lagged at about a third. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 17:07 MST, by local-agent-mode-eng-journal: Modular Golems 3.2.1 (+ L2 Library 3.0.10) added as Summoning's constructs (fight, never work; worker golems unchanged), commit ac7657d4 on branch claude/modular-golems (worktree ../fg-modular-golems), rebased on main 6… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -262,6 +263,44 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - Let's Do (19 mods plus Biolith, `families/letsdo.md`): open [#581](https://github.com/cybersicilian/friendsgiving-mc-27/issues/581) worldgen, [#583](https://github.com/cybersicilian/friendsgiving-mc-27/issues/583) decor, [#584](https://github.com/cybersicilian/friendsgiving-mc-27/issues/584) gear, [#716](https://github.com/cybersicilian/friendsgiving-mc-27/issues/716) HerbalBrews hooks ([detail](docs/handoff/pack-state/08-moved-from-handoffmd-current-state-2026-11-29-fourth-pass.md)).
 - New mods 2026-11-29 (Ian): Vinery wired into brewing, food and Cooking XP (#572, closed); [#573](https://github.com/cybersicilian/friendsgiving-mc-27/issues/573) Trek on trial (villages off); [#574](https://github.com/cybersicilian/friendsgiving-mc-27/issues/574) Alex's Caves Continued (depths, bosses, uranium); the Alex's Mobs and Caves Delight bridges wired (#575, closed).
 - Food and nests 2026-11-29 (Ian: "Ube's Delight", "AND Miner's Delight", Incubation "extended to all birds"): [#598](https://github.com/cybersicilian/friendsgiving-mc-27/issues/598) Ube's Delight, Miner's Delight and Incubation into the food ledger … (…)
+- #3 Create the dev instance and register it in Modlab
+- #4 Pack manifest: first wave of third-party mods (roster pinned in PR #64; done when the exported .mrpack launches)
+- #72 Create: Power Loader: gate or limit its chunk loading
+- #73 Contraption Terminals: retool off Tom's Simple Storage
+- #76 Storage Drawers: Resonium-gated, drawers count as stockpiles
+- #91 Chipped: variants for our woods and stones
+- #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings
+- #101 RightClickHarvest: works with every crop, Farming XP, soil
+- #107 Immersive Portals vs Sable: server won't boot with both (compat mixin)
+- #108 Boot-test leftovers: Broken Bad duplicate (Ian's call), Advanced Electricity manual download, broken recipes and loot tables
+- #5 Exile Core: first slice (stats, skills, room scanner)
+- #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod; draft PR, needs a client check)
+- #209 One handle: in-game check of the tough handle merge; Ian to decide 2 handles for single-handle heavy tools
+- #141 Exile Tinkers: forging step; #142 Resonance pays enchanting and anvil costs; #143 Curios slot group and accessory affixes; #144 own tool and material art; #145 remove vanilla gear; #146 bridge sync hooks and game test
+- #65 Foundry stone breaker: wired from Exile Tinkers (cobalt-family heads); Frontier owner to check in a dev world
+- #7 The one ore data pack
+- #8 Oritech: fork and fit it as the multiblock tier; #266 Roast step and chain yields; #267 the fork on `user/Ian` and the 4 + 4 netherite; #268 retexture to the pack look
+- #9, #11, #13, #14 Exile Frontier (client playtest, town folk into Exile Commons, rest of the first wave, art); #53, #55 its new bosses
+- #16 Exile Core: world systems (left: multiblocks and storehouse, pollution and garbage)
+- #265 Exile Core: single-kind inventory slots from Exploration and Construction perks
+- #17 Later: dynamic content hooks for AI-generated content
+- #19 Exile Core: combat skills, Agility, bestiary (format and Frontier's pages done, see `docs/bestiary.md`; the book itself open), map, body parts, sickness, implants
+- #20 Exile Core: crafting overhaul
+- #24-#29 Exile Commons: server playtest, townsperson entity, market screen, Core wiring, Charter and data, links between towns
+- #60 Exile Commons: room pictures for Jev (client renders on close calls; glue uncompiled; Core's Jev client must send them as images)
+- #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
+- #35 Units: one energy, power and fluid system
+- #36 Shaders and performance stack
+- #49 Redundancy audit: nothing done two ways (table in the bible)
+- #38 Surfaces: in-world interfaces instead of menus
+- #39 Second wave of mods
+- Let's Do, all of it (Ian, 2026-11-29): 19 first-party mods with NeoForge 1.21.1 builds, plus Biolith (pack/ROSTER.md, "Let's Do (satisfyu)"). Fit passes: [#579](https://github.com/cybersicilian/friendsgiving-mc-27/issues/579) kitchen (Farm & Charm, Bakery, Candlelight, Smoker, Wok & Bowl), [#580](https://github.com/cybersicilian/friendsgiving-mc-27/issues/580) drinks against the one fermenter (Brewery, HerbalBrews, Meadow's cheese), [#581](https://github.com/cybersicilian/friendsgiving-mc-27/issues/581) worldgen, [#582](https://github.com/cybersicilian/friendsgiving-mc-27/issues/582) fauna, [#583](https://github.com/cybersicilian/friendsgiving-mc-27/issues/583) decor into the furniture catalogue, [#584](https://github.com/cybersicilian/friendsgiving-mc-27/issues/584) gear (Lucky Lures against Tide, Camping and Beachparty against the Curios slots, Legacy).
+- New mods 2026-11-29 (Ian): [#572](https://github.com/cybersicilian/friendsgiving-mc-27/issues/572) Vinery into brewing, food and Cooking XP; [#573](https://github.com/cybersicilian/friendsgiving-mc-27/issues/573) Trek on trial (villages off); [#574](https://github.com/cybersicilian/friendsgiving-mc-27/issues/574) Alex's Caves Continued (depths, bosses, uranium); [#575](https://github.com/cybersicilian/friendsgiving-mc-27/issues/575) Alex's Mobs and Caves Delight bridges. [#629](https://github.com/cybersicilian/friendsgiving-mc-27/issues/629) Modular Golems as Summoning's constructs (XP, whip marks, act gates, pack metals).
+- #37 Broken, not gone: repairable broken items
+- #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
+- #41 World gen: the reworked Nether on Incendium and Amplified Nether
+- #42 World gen: keep the world centre clear for the Sunken Foundry
+- #43 World gen: artificer ruins that tell the story (pylons, survey posts and wells built as wayside kinds; towers and workshops left)
 - [#527](https://github.com/cybersicilian/friendsgiving-mc-27/issues/527) Sedgemere pool crashes chunk generation (bug)
 - [#499](https://github.com/cybersicilian/friendsgiving-mc-27/issues/499) Wayside structures: look pass, spacing and loot tuning, faster goto
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
@@ -327,6 +366,16 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-29 14:48 MST** · local-agent-mode-eng-journal · `h-580880` — Ian reviewed the combat-class pass in session (#540 closed): every item kept except the Hide drum, with Mace and Quarterstaff added; all 16 boss trophy parts and the Starforge transfer kept. **Next:** #547: perk trees, unlocks and flat bonuses for the 30 skills (agents draft, Ian reviews). **Late for:** `h-051cd1`. **Issues:** opened #547, #548; closed #540.
 - **2026-11-29 14:46 MST** · local-agent-mode-eng-journal · `h-51b12c` — #530 fixed on branch claude/turret-530-54bd84 (9619a72c). **Next:** Integrator: merge claude/turret-530-54bd84. **Issues:** opened #546; closed #512, #530.
 - **2026-11-29 14:36 MST** · local-agent-mode-eng-journal (after codex-mcp-client) · `h-e2c5dc` — #289 knapping clarity seen in a dev client and closed. **Next:** Integration should take bd2b0318 (#519 re-fix) and 58684d0a (the tour) from claude/client-checks-240fab. **Issues:** closed #289.
+- **2026-11-29 17:07 MST** · local-agent-mode-eng-journal · `h-a58fd5` — Modular Golems 3.2.1 (+ L2 Library 3.0.10) added as Summoning's constructs (fight, never work; worker golems unchanged), commit ac7657d4 on branch claude/modular-golems (worktree ../fg-modular-golems), rebased on main 609b15bd. **Next:** Land claude/modular-golems on main (main checkout has other sessions' uncommitted edits to HANDOFF.md, DESIGN-CALLS.md, cuts.md, ROSTER.md, pack/index.toml, pack/pack.toml, so it was not fast-forward… **Issues:** opened #629.
+- **2026-11-29 16:50 MST** · local-agent-mode-eng-journal · `h-4ae7a6` — Decor looks pass (1c2a17b6): one job, one recipe. **Next:** #615: Every Compat modded woods and Let's Do woods into looks.json, oak looks refused blind (H7), Chipped bench check in a dev client. **Issues:** opened #613, #614, #615.
+- **2026-11-29 16:45 MST** · local-agent-mode-eng-journal · `h-8fe791` — The Undergarden 0.9.6 added as its own ledger family on branch claude/undergarden (20a63d6e). **Next:** Boot test with the Undergarden when the game slot is free (#331 stays open for it); #616 Tinkers materials; #617 Stoneborn trades; a full tools/progression/regen.sh from an installed pack; merge clau… **Issues:** opened #616, #617.
+- **2026-11-29 16:44 MST** · local-agent-mode-eng-journal · `h-338e50` — Weave pass on branch claude/weave-all-mods (990921d7, not merged or pushed). **Next:** #624: run the in-game checks through tools/game-slot, then merge claude/weave-all-mods into main (Ian's go-ahead). **Issues:** opened #618, #619, #620, #621, #622, #623, #624, #625, #626, #627.
+- **2026-11-29 16:36 MST** · local-agent-mode-eng-journal · `h-e4e0fe` — Added all 19 first-party Let's Do mods with NeoForge 1.21.1 builds (Foundation, Farm & Charm, Bakery/Brewery/Candlelight F&C compat lines, HerbalBrews, Smoker, Wok & Bowl, Meadow, BloomingNature, Alpine Whispers, WilderNature beta, Beachparty, Camping, Lili's… **Next:** Run pack/tools/boot-test.sh once the slot is free and record the result; then the fit passes #579 (kitchen), #580 (drinks vs the keg), #581 (worldgen/Biolith vs rings), #582 (fauna, one animal one mo… **Issues:** opened #579, #580, #581, #582, #583, #584.
+- **2026-11-29 16:04 MST** · local-agent-mode-eng-journal · `h-c166ff` — Late delta: Iron's dual-cast GameTest fixed (fc56665b on branch claude/spellcraft-dual-cast, off origin/main 72f1a387). **Next:** The integrator merges claude/spellcraft-dual-cast, then closes #528. **Late for:** `h-e2d3ef`.
+- **2026-11-29 15:58 MST** · local-agent-mode-eng-journal · `h-c69987` — Room climate (#436) step 8 seen in a dev client with `/exile scanroom` (tour mods/exile-lens/tours/climate.json): plains plank house warm; glass-roofed room warm at noon and cool at midnight; a stone room under 6 dirt cool, keeping as a cellar; one ice block… **Next:** #436 steps 3-7: CampWeather, greenhouse crops and critters, HeatRules "room above freezing", the Ledger and crock tooltip line, Serene Seasons.
+- **2026-11-29 15:57 MST** · codex-mcp-client · `h-99e58b` — Regenerated progression outputs from the complete manifest index; second writing pass unchanged, verification and datapack checks pass. **Next:** #190 overlaps this regeneration; close issues when the change lands.
+- **2026-11-29 15:54 MST** · local-agent-mode-eng-journal · `h-d009ed` — Aesthetic cohesion pass: one shared palette (tools/textures/palette.json) and Cohesion rules in tools/textures/README.md, measured by the new tools/textures/style_audit.py. **Next:** #586 in-game look at the redrawn textures (needs the game slot); #585 Oritech items and fluids; #587 small leftovers (Resonance-blue flask on the alchemy bench, unused *_material textures, stale gen_… **Issues:** opened #585, #586, #587.
+- **2026-11-29 15:52 MST** · local-agent-mode-eng-journal · `h-efc5bf` — Irrigation step 1 (#475) seen in a dev client (carries h-27a594): in a fillbiome'd desert a wheat row watered by one still water block ripened and drank the block, the dry row lagged at about a third. **Next:** #475 steps 2-4 (cisterns, channels, rain capture) wait for Ian's go-ahead; the issue stays open.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

@@ -9,6 +9,29 @@ ledger and generator. Collected from `families/*.md` on 2026-11-29; the family n
 Ruled by Ian, 2026-11-29: **fission** is Oritech's uranium reactor. New Age's thorium reactor, fuel and thorium ore are cut (create-power ledger), and its heat pipe stays for the solar heating plate. This overrides the create-power and late-tech defaults below.
 Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 
+## automata (Modular Golems, Summoning's constructs, #629)
+
+1. **Golem gear is cut (rule 6).** Modular Golems adds golem-only swords, axes, spears, mecha bows, cannons and about
+   60 armour pieces, most of them for mods not in the pack. Options: (a) cut them: humanoid golems wield and wear your
+   Tinkers gear, metal and dog golems take armour as upgrades (diamond, netherite); (b) keep them, since no player
+   can use them. Recommend (a): they only add numbers. Applied: (a), 143 recipes off
+   (`tools/progression/generators/automata/gen_modulargolems.py`). **Kept:** the Golem Slicing Axe. Only a metal
+   golem holds it, and its verb is salvage: an iron golem, Warden or Wroughtnaut it kills drops a golem part of that
+   metal (the only source of sculk parts).
+2. **The Golem Workbench is an allowed menu (rule 4),** like Tinkers' stations: it fits a metal into a part. Create's
+   sequenced assembly makes the same parts on a belt, the in-world route and the faster machine (rule 1 allows that).
+   Option: cut the workbench so parts come only off Create belts. Applied: both kept until a playtest says otherwise.
+3. **Upgrades: verbs, not numbers.** Speed Upgrade V and Attack Upgrade V are cut for Speed and Quartz (rule 2). The
+   Emerald Upgrade is cut with emeralds (rule 8). Mending from XP is cut because XP orbs never spawn; golems mend from
+   metal with the Mechanic Repair Arm. Creative items and items made only from mods not in the pack (Cataclysm, L2
+   Hostility, L2 Complements, Allthemodium, Legendary Monsters, Ice and Fire) are hidden.
+4. **Golem material collisions (rule 11), open.** Iron brings no trait; andesite alloy and brass both resist magic and
+   carry Create's mechanical modifiers; cardboard (a decoy) and chocolate are joke materials. Applied: unchanged; #629
+   settles them along with the pack's own metals (electrum, bellbronze, Scorchsteel, starsteel), one trait each.
+5. **Constructs take no Resonance cell.** The worker golems run on a cell (docs/automata.md); constructs cost their
+   metal and their repairs instead, so the two kinds stay apart. Option: make every golem, constructs too, need a cell.
+   Applied: no cell.
+
 ## bosses
 
 1. **Reaches: dimensions or quadrants of the outer ring.** Settled by world generation (22df525): the Reaches are Act 10

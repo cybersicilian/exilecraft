@@ -50,6 +50,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Modonomicon | `modonomicon` | 1.21.1-neoforge-1.123.1 | MIT AND CC-BY-4.0 | Library for Neo Vitae's guide book |
 | Goety - The Dark Arts | `goety` | 3.2.3 | MIT | Necromancy for the Summoning class from Act 5, and magic's fourth cast mode (Ian, 2026-11-29: "Keep its spells too"). You bind the dead as servants with summon foci in the Dark Wand, convert living mobs at the dark altar, and cast its other 102 foci at their rituals' acts. The lich form is an Act 8 reward with no bodily needs (#669). Its gear, accessories, staffs, brewing, enchanting and locating rituals and broom are cut. Bosses sit beside rungs 5-8, structures in the Frontier and Hardlands rings. Its `forge:` recipe tags are rewritten to `#c:`. Soul energy to Resonance is #645, crafting rituals to Ars' apparatus #646, in-game checks #647 (`docs/progression/families/goety.md`). A 98 MB jar (#443) |
 | Goety's Delight | `goetydelight` | 1.5.0 | LGPL-2.1 | The necromancer's kitchen for Farmer's Delight (Ian, 2026-11-29): dishes from Goety's larder (ectoplasm, corpse maggots, spider eggs, the ectoplasmic melon) at Act 5, ritual dishes and feasts at the dark altar (#646), and five farming foci for the Dark Wand. Its knives, sword, brushes, stoves, cursed pot, marble set, dolls, smithing shortcuts, echo shard and soul-enchant rituals are cut (`fit_goetydelight.py`). In-game checks #680 |
+| Modular Golems | `modular-golems` | 3.2.1 | LGPL-2.1-only | Both sides (Ian, 2026-11-29). Summoning's constructs: metal, humanoid and dog golems built from parts at the Golem Workbench, each part's metal its own trait. They fight and never work; the worker golems are docs/automata.md. Materials are data (`modulargolems_config/materials`). Summoning XP, whip marks, act gates and the pack's own metals: #629. Needs L2 Library |
 
 ## Bosses and dungeons
 
@@ -492,6 +493,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
 | MidnightLib | `midnightlib` | 1.10.0+1.21.1 | MIT | For Cull Leaves; client only |
 | Almanac | `almanac` | 1.26.11.1 | LGPL-3.0-only | For Let Me Despawn; server only |
+| L2 Library | `l2library` | 3.0.10 | LGPL-2.1-only | For Modular Golems |
 | AzureLib | `azurelib` | 3.2.10 | MIT | For Mobs of Mythology |
 | SmartBrainLib | `smartbrainlib` | 1.16.11 | MPL-2.0 | For Mobs of Mythology |
 | MezzConfig | `mezzconfig` | 0.7.1 (1.21.1 NeoForge) | MIT | jei (required `>=0.6.10 <1.0.0`, #553) |
