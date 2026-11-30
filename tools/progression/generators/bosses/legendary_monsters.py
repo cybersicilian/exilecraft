@@ -192,6 +192,11 @@ iron_ingot_knights_sword_half knights_sword molten_metal_ingot monstrous_anchor 
 resurrected_javelin sand_cannon shattered_greatsword shulker_helmet shulker_shield soul_summoner
 soul_summoner_activate spiky_shield stick_long_stick the_great_frost the_tesseract totem_of_moss void_entity_warper
 void_sword wand_of_clouds withered_ripcage withered_scythe""".split()
+# Decor merge check (#642): the diorite pillar and chiseled diorite are blocks the pack already has (Create's palette
+# pillar, Stoneworks' chiseled diorite), so their recipes go and the blocks are hidden; the ancient dripstone set and
+# the Soul Candle have no twin and stay.
+REMOVE += """chiseled_diorite diorite_polished_diorite_pillar_stonecutter polished_diorite_pillar
+polished_diorite_pillar_stonecutter stonecutter_chiseled_diorite stonecutter_polished_diorite_chiseled_diorite""".split()
 
 # Locator eyes keep their one verb (find the boss) and their themed item; each now also needs a material of the act
 # before its boss's act, so the boss is fought with that act's gear. Iron (the compass metal) and nickel (the magnet

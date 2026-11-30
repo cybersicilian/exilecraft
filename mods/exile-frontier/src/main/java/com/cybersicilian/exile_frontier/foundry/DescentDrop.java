@@ -40,6 +40,11 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * landing's centre, from the landing's roof up to {@link #DROP} blocks above its floor, lined only where it cuts
  * through lava or gravel so that open caverns stay open to the view. Anything that lands in the column takes no fall
  * damage. Feedback is sound and particles only.
+ *
+ * <p>The way back is a window only (#294): at the top of the shaft, under the blackstone plug, a reverse portal faces
+ * down and shows the Descent chamber's ceiling far above, so from the landing you can see which way home is. It
+ * carries nothing, so blazes and ghast fireballs rising up the shaft stop at the plug. Worlds whose Descent opened
+ * before this have no window until the floor is opened again.
  */
 public final class DescentDrop {
     /**
@@ -79,7 +84,7 @@ public final class DescentDrop {
         try {
             portals.open(new SeeThroughPortals.Link(overworld, SeeThroughPortals.Face.floor(new Vec3(gate.getX() + 0.5,
                     gate.getY(), gate.getZ() + 0.5), 2 * HALF + 1, 2 * HALF + 1), Level.NETHER, destination,
-                    SeeThroughPortals.Turn.NONE, false, false, TAG, List.of()));
+                    SeeThroughPortals.Turn.NONE, true, false, TAG, List.of(), false));
         } catch (RuntimeException error) {
             ExileFrontier.LOG.error("Couldn't open the Descent portal; the gate stays a teleport", error);
             close(overworld, gate);

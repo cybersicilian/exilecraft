@@ -95,6 +95,8 @@ BOOK = {
                               "Rises from a remnant struck by lightning, coughs ichor and hatches eggs around it."),
     "species:quake": ("It soaks up every blow, and gives them all back at once.",
                       "Stores the damage it takes and releases it in a smash that throws everything nearby."),
+    "species:fracture": ("A tear in the world that hums along to music discs.",
+                         "Breaks out, very rarely, when a block is broken or a portal lights; changes what it is given into something else."),
     "species:spectre": ("A soul given a sword's purpose.",
                         "Released by the Spectralibur; dashes at its owner's enemies."),
     "species:springling": ("A long neck on springs, from an age of long necks.",

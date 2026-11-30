@@ -22,9 +22,9 @@
     "minecraft:swamp"
   ],
   "drops": "naturalist:entities/snake",
-  "lore": "exile_core.bestiary.naturalist.snake.lore",
-  "behaviour": "exile_core.bestiary.naturalist.snake.behaviour",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.snake.lore",
+  "behaviour": "exile_core.bestiary.naturalist.snake.behaviour"
 }

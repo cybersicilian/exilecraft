@@ -11,9 +11,9 @@
     "minecraft:swamp"
   ],
   "drops": "naturalist:entities/bass",
-  "lore": "exile_core.bestiary.naturalist.bass.lore",
-  "behaviour": "exile_core.bestiary.naturalist.bass.behaviour",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.bass.lore",
+  "behaviour": "exile_core.bestiary.naturalist.bass.behaviour"
 }

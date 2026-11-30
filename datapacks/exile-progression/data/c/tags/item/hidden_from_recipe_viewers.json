@@ -34906,6 +34906,10 @@
       "required": false
     },
     {
+      "id": "legendary_monsters:chiseled_diorite",
+      "required": false
+    },
+    {
       "id": "legendary_monsters:chorus_blade",
       "required": false
     },
@@ -35499,6 +35503,10 @@
     },
     {
       "id": "legendary_monsters:overgrown_colossus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:polished_diorite_pillar",
       "required": false
     },
     {

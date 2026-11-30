@@ -1,0 +1,74 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+naturalist,naturalist:*_starfish,Starfish,item,0,Ocean floor,,,,keep,none,,Decor
+naturalist,naturalist:cattail*,Cattail and its fluff,item,0,Swamps and rivers,,,,keep,none,,"The design's reed: thatch, paper, bedding"
+naturalist,naturalist:music_disc_*,Music discs,item,1,Loot,,,,keep,none,,
+naturalist,naturalist:duck,Raw Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:raw_duck,
+naturalist,naturalist:cooked_duck,Cooked Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:cooked_duck,
+naturalist,naturalist:duck_egg,Duck Egg (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:duck_egg,
+naturalist,naturalist:cooked_egg,Cooked Egg (Naturalist),item,0,Recipes removed,,,,merge,datapack,hybrid_birds:cooked_egg,Both mods smelt eggs; Hybrid Birds' recipe keeps the job and its egg tag now takes #c:eggs
+naturalist,recipe:naturalist:spectral_arrow_from_glow_goop,Spectral arrow from glow goop,recipe,-,Recipe removed,,,,cut,datapack,minecraft:spectral_arrow,Second recipe for the same output (one-mod rule)
+naturalist,recipe:naturalist:leather_from_smelting_hide,Leather from smelting hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
+naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack
+naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,The design's fur lining (cold modifier); gear family to pick it up
+naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry)"
+naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,"In #tconstruct:bones: Tinkers' bone material (handles), venombone once cast in venom"
+naturalist,naturalist:tooth,Tooth,item,0,"Alligator, shark, big cats, snakes",,,,keep,none,,"Fangs: Tinkers Sharpness, 4 points a tooth beside quartz (the design's serrated fangs)"
+naturalist,naturalist:scorpion_poison_gland,Scorpion Poison Gland,item,1,Scorpions,,,,keep,none,,Melts to 500 mB of Tinkers venom (venombone: poison); alchemy: toxic
+naturalist,naturalist:glow_goop,Glow Goop,item,0,Fireflies,,,,keep,none,,Light; alchemy
+naturalist,naturalist:whistle,Whistle,item,0,Workbench: copper and string,,,,keep,none,,Calls tamed animals
+naturalist,naturalist:chrysalis,Chrysalis,item,0,No source: Naturalist's butterfly is off,,,,cut,datapack,butterflies:bottled_*,Hidden
+naturalist,naturalist:duckweed,Duckweed,item,0,Still water,,,,keep,none,,Duck feed; compost
+naturalist,naturalist:cooked_fish_fillet,Cooked Fish Fillet,item,0,None: 2.0.7 has its name but registers no item,,,,keep,none,,"No food row, because there is no item"
+naturalist,naturalist:plush_bear,Bear plush,item,0,Workbench: fur,,,,keep,none,,Furniture value row owed
+naturalist,naturalist:venison,Venison,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (280 kcal)
+naturalist,naturalist:cooked_venison,Cooked Venison,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (380 kcal)
+naturalist,naturalist:bushmeat,Bushmeat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (260 kcal)
+naturalist,naturalist:cooked_bushmeat,Cooked Bushmeat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (360 kcal)
+naturalist,naturalist:mammoth_meat,Mammoth Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (340 kcal)
+naturalist,naturalist:cooked_mammoth_meat,Cooked Mammoth Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (460 kcal)
+naturalist,naturalist:drumstick,Drumstick,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
+naturalist,naturalist:cooked_drumstick,Cooked Drumstick,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (300 kcal)
+naturalist,naturalist:morsel,Morsel,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (60 kcal)
+naturalist,naturalist:lizard_tail,Lizard Tail,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (80 kcal)
+naturalist,naturalist:cooked_lizard_tail,Cooked Lizard Tail,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
+naturalist,naturalist:bass,Bass,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (190 kcal)
+naturalist,naturalist:cooked_bass,Cooked Bass,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (300 kcal)
+naturalist,naturalist:catfish,Catfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (210 kcal)
+naturalist,naturalist:cooked_catfish,Cooked Catfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (320 kcal)
+naturalist,naturalist:piranha,Piranha,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (150 kcal)
+naturalist,naturalist:cooked_piranha,Cooked Piranha,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (240 kcal)
+naturalist,naturalist:blobfish,Blobfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
+naturalist,naturalist:cooked_blobfish,Cooked Blobfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
+naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
+naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
+species,species:deflector_dummy,Deflector Dummy,item,2,"A kinetic core (quake), a carved pumpkin and a slab",exile:workbench,construction,10,keep,none,,"Powered, it soaks 80 damage"
+species,species:ghoul_*head,Ghoul Head,block,1,A fed cruncher's pellet of ghoul remains,,,,keep,none,,Furniture: trophy
+species,species:bewereager_*head,Bewereager Head,block,1,A fed cruncher's pellet of bewereager remains,,,,keep,none,,Furniture: trophy; missing from #neoforge:heads (request)
+species,species:quake_*head,Quake Head,block,2,A fed cruncher's pellet of quake remains,,,,keep,none,,Furniture: trophy
+species,species:ancient_pinecone,Ancient Pinecone,item,1,Dropped by treepers,,,,keep,none,,"Planted, a trooper grows"
+species,species:trooper,Trooper,block,1,A planted ancient pinecone,,,,keep,none,,
+species,species:potted_trooper,Potted Trooper,block,1,A trooper in a flower pot,,,,keep,none,,Furniture: decor
+species,species:cruncher_pellet,Cruncher Pellet,block,2,Coughed up by a fed cruncher,,,,keep,none,,"Broken, it gives its kills' drops"
+species,species:deepfish_bucket,Bucket of Deepfish,item,1,A water bucket on a deepfish,,,,keep,none,,
+species,species:red_suspicious_sand,Red Suspicious Sand,block,1,Placed in dig sites; brushed,,,,keep,none,,Brush is Act 0 copper
+species,species:alphacene_*,Alphacene blocks,block,1,"Goober goo on grass, moss or mushrooms",,,,keep,none,,Prehistoric look; dirt and sniffer tags as their vanilla kin
+species,species:bone_*,"Bone blocks (bark, spike, vertebra)",block,0,Bone blocks and bones,,,,keep,none,,Building blocks; each crafts back to bone
+species,species:hopeful_banner,Hopeful Banner,block,1,Libra chests (an illager banner),,,,keep,none,,
+alexsmobs,recipe:alexsmobs:flint_n_steel_dropbear_claw,Flint and steel from a dropbear claw,recipe,-,Removed,,,,cut,datapack,tconstruct:flint_and_brick,Made the cut vanilla flint and steel
+alexsmobs,alexsmobs:chorus_on_a_stick,Chorus on a Stick,item,8,A rod from #c:tools/fishing_rod (Tinkers' rod) and chorus fruit,exile:workbench,construction,55,recipe,datapack,,The vanilla rod is cut (gear)
+alexsmobs,recipe:alexsmobs:frontier_cap*,Frontiersman's cap,recipe,1,"Bear fur, a raccoon tail and tanned leather (#c:leathers)",,,,recipe,datapack,,Was a leather helmet (cut); the cap is vanity only
+friendsandfoes,recipe:friendsandfoes:trident,Trident from barnacle teeth,recipe,-,Removed,,,,cut,datapack,tconstruct:javelin,Made the cut vanilla trident; barnacle tooth as a Tinkers input is a gear request
+naturalist,recipe:naturalist:cooked_duck*,Naturalist duck cooking,recipe,-,Removed,,,,cut,datapack,hybrid_birds:cooked_duck,Its duck never spawns
+naturalist,recipe:naturalist:cake,Cake with a duck egg,recipe,-,Removed,,,,cut,datapack,minecraft:cake,Needed the cut duck egg
+naturalist,recipe:naturalist:pumpkin_pie,Pumpkin pie with a duck egg,recipe,-,Removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,Needed the cut duck egg
+species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,loot:species:chests/libra_chest,Libra chest,loot,1,Libra,,,,loot,datapack,,XP bottles out; book plain
+species,loot:species:archaeology/paleontology_dig_site/rare,Dig site rare finds,loot,1,Paleontology dig site brushing,,,,loot,datapack,,Raw gold out
+species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and flower forests: a birch with a birt dwelling,,,,keep,none,,A vanilla-shaped birch beside Dynamic Trees' birches (nature family check)
+species,mechanic:species:mammutilation_remnant,Mammutilation remnant,mechanic,2,Frozen biomes: frozen meat and hair under the ice,,,,keep,none,,Lightning wakes the Mammutilation
+species,mechanic:species:cruncher_pellets,Cruncher pellets,mechanic,2,A fed cruncher coughs up a pellet holding the drops of the mobs it ate,,,,keep,none,,The drops are those mobs' own; mob heads come this way
+species,mechanic:species:goober_goo,Goober goo,mechanic,1,"A tickled goober sneezes goo that turns grass, moss and mushrooms alphacene",,,,keep,none,,
+species,mechanic:species:bewereager_full_moon,Full-moon wolves,mechanic,1,Tamed wolves turn into bewereagers on full-moon nights,,,,keep,none,,Server config tamedWolvesTransform (default true); a design call
+species,mechanic:species:wicked_mask_disguise,Wicked Mask disguise,mechanic,1,"The mask imprints a mob; worn, you look and sound like it",,,,keep,none,,A stealth verb no other item has; a design call
+species,mechanic:species:enchantments,Crankbow enchantments,mechanic,-,"Capacity, Quick Crank, Sparing, Scattershot: on no table, trade or loot (the vanilla family's enchantment tags replace every jar's lists)",,,,cut,datapack,Tinkers modifiers (gear family),

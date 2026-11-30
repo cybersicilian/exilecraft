@@ -421,7 +421,7 @@ legendary_monsters,legendary_monsters:somber_key_ring,Somber Key Ring,item,7,Res
 legendary_monsters,legendary_monsters:somber_key,Somber Key,item,7,blade and ring halves,,,,keep,none,,opens the Somber Trapdoors in the Collapsed Kingdom; damage multiplier 0 in config
 legendary_monsters,legendary_monsters:dinosaur_bone,Dinosaur Bone,item,5,Skeletosaurus drop,,,,keep,none,,Skeletosaurus Egg ingredient
 legendary_monsters,legendary_monsters:skeletosaurus_egg,Skeletosaurus Egg,item,5,"two dinosaur bones, basalt and a bone block",,,,keep,none,,hatches a rideable Skeloraptor (husbandry trophy)
-legendary_monsters,legendary_monsters:infected_chorus_fruit,Infected Chorus Fruit,item,8,Chorusling drop,,,,keep,none,,food: food family row
+legendary_monsters,legendary_monsters:infected_chorus_fruit,Infected Chorus Fruit,item,8,Chorusling drop,,,,keep,none,,"food: row in exile_core/exile/foods/legendary_monsters.json (#642): chorus fruit's fruit row, poisoned"
 legendary_monsters,legendary_monsters:music_disc_advance,Music Disc Advance,item,3,Cumulonimbus drop,,,,keep,none,,
 legendary_monsters,legendary_monsters:music_disc_possessed_paladin,Music Disc Possessed Paladin,item,7,Possessed Paladin drop,,,,keep,none,,
 legendary_monsters,legendary_monsters:music_disc_obliterator,Music Disc Obliterator,item,8,The Obliterator drop,,,,keep,none,,
@@ -438,11 +438,11 @@ legendary_monsters,legendary_monsters:eye_of_ghost,Eye Of Ghost,item,6,"themed i
 legendary_monsters,legendary_monsters:eye_of_chorus,Eye Of Chorus,item,7,"themed item, nickel and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 8)
 legendary_monsters,legendary_monsters:eye_of_shulker,Eye Of Shulker,item,7,"themed item, nickel and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 8)
 legendary_monsters,legendary_monsters:eye_of_annihilation,Eye Of Annihilation,item,7,"themed item, nickel and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 8)
-legendary_monsters,legendary_monsters:soul_candle,Soul Candle,item,2,the mod's recipe,,,,keep,none,,decor: merge check against Chipped/Quark/Supplementaries
-legendary_monsters,legendary_monsters:ancient_dripstone_*,decor: ancient dripstone,block,2,dripstone blocks (4); the Ancient Stronghold,,,,keep,none,,decor set; merge check with the decor family
-legendary_monsters,legendary_monsters:chiseled_ancient_dripstone_bricks,decor: chiseled ancient dripstone bricks,block,2,ancient dripstone bricks,,,,keep,none,,decor set; merge check with the decor family
-legendary_monsters,legendary_monsters:polished_diorite_pillar,decor: polished diorite pillar,block,0,polished diorite,,,,keep,none,,decor set; merge check with the decor family
-legendary_monsters,legendary_monsters:chiseled_diorite,decor: chiseled diorite,block,0,polished diorite,,,,keep,none,,decor set; merge check with the decor family
+legendary_monsters,legendary_monsters:soul_candle,Soul Candle,item,2,the mod's recipe,,,,keep,none,,decor: merge check (#642): the only soul-flame candle (Goety's soul candlestick is a ritual block; Supplementaries' holders are hidden for Macaw's); stays
+legendary_monsters,legendary_monsters:ancient_dripstone_*,decor: ancient dripstone,block,2,dripstone blocks (4); the Ancient Stronghold,,,,keep,none,,"decor set; merge check (#642): no twin (Quark, Create and Bits n Bobs cut vanilla dripstone, a different stone); stays as the Ancient Stronghold palette"
+legendary_monsters,legendary_monsters:chiseled_ancient_dripstone_bricks,decor: chiseled ancient dripstone bricks,block,2,ancient dripstone bricks,,,,keep,none,,"decor set; merge check (#642): no twin (Quark, Create and Bits n Bobs cut vanilla dripstone, a different stone); stays as the Ancient Stronghold palette"
+legendary_monsters,legendary_monsters:polished_diorite_pillar,decor: polished diorite pillar,block,0,Not offered: create:diorite_pillar does this job,,,,hide,datapack,create:diorite_pillar,"decor merge check (#642): a plain diorite pillar is already Create's palette pillar (Quark, Chipped and Stoneworks copies hidden for it too); recipes off"
+legendary_monsters,legendary_monsters:chiseled_diorite,decor: chiseled diorite,block,0,Not offered: stoneworks:chiseled_diorite does this job,,,,hide,datapack,stoneworks:chiseled_diorite,"decor merge check (#642): same name as Stoneworks' chiseled diorite, which stays; recipes off"
 legendary_monsters,legendary_monsters:*enderstone*,decor: enderstone,block,8,enderstone deposits in the End; Space Station,,,,keep,none,,decor set; merge check with the decor family
 legendary_monsters,legendary_monsters:ancient_dripstone_brick_pillar,Ancient Dripstone Brick Pillar,block,2,no recipe,,,,hide,datapack,,structure decor
 legendary_monsters,legendary_monsters:cloud_block,Cloud Block,block,3,structure piece; no recipe,,,,hide,datapack,,structure decor or trap

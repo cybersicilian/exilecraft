@@ -75,7 +75,7 @@ public class SlagRegentEntity extends FrontierBoss {
     private static final int HOLLOW_ABOVE_TICKS = 60;
     private static final int ERUPT_WARNING = 10;
 
-    private BlockPos arena = BlockPos.ZERO;
+    private final BossArena arena = new BossArena(LEASH);
     private int waveTimer;
     private final List<Wave> waves = new ArrayList<>();
     private int globTimer;
@@ -145,7 +145,7 @@ public class SlagRegentEntity extends FrontierBoss {
     }
 
     public void setArena(BlockPos center) {
-        arena = center;
+        arena.setCentre(center);
     }
 
     @Override
@@ -156,13 +156,8 @@ public class SlagRegentEntity extends FrontierBoss {
             putOutFires(level, false);
         }
 
-        if (!arena.equals(BlockPos.ZERO) && distanceToSqr(Vec3.atBottomCenterOf(arena)) > LEASH * LEASH) {
+        if (arena.pullHome(this)) {
             // Out of its forge: it goes home and cools.
-            setTarget(null);
-            getNavigation().moveTo(arena.getX() + 0.5, arena.getY(), arena.getZ() + 0.5, 1.2);
-            if (tickCount % 20 == 0) {
-                heal(getMaxHealth() * 0.01F);
-            }
             waves.clear();
             eruptions.clear();
             aboveTicks.clear();
@@ -225,8 +220,12 @@ public class SlagRegentEntity extends FrontierBoss {
 
     private void planWaves(LivingEntity target) {
         Vec3 home = position();
+        long now = level().getGameTime();
+        if (!director.admit(null, now, WAVE_TELEGRAPH)) {
+            return; // the tell cap is full: the next period brings the wave
+        }
         waves.add(newWave(home));
-        if (phase() >= 3) {
+        if (phase() >= 3 && director.admit(null, now, WAVE_TELEGRAPH)) {
             // A twin from behind the target, so they're caught between two rings.
             Vec3 dir = new Vec3(target.getX() - home.x, 0, target.getZ() - home.z);
             Vec3 behind = dir.lengthSqr() < 1.0E-4 ? home.add(6, 0, 0) : home.add(dir).add(dir.normalize().scale(6.0));
@@ -432,7 +431,7 @@ public class SlagRegentEntity extends FrontierBoss {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putLong("Arena", arena.asLong());
+        arena.save(tag);
         // The globs' fire is saved so it still goes out after a reload; the game time is absolute.
         long[] firePos = new long[fires.size()];
         long[] fireUntil = new long[fires.size()];
@@ -449,7 +448,7 @@ public class SlagRegentEntity extends FrontierBoss {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        arena = BlockPos.of(tag.getLong("Arena"));
+        arena.load(tag);
         if (phase() >= 2) {
             shedCrust();
         }

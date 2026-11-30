@@ -1,0 +1,81 @@
+package com.cybersicilian.exile_core.alchemy;
+
+import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
+import com.cybersicilian.exile.rules.spellcraft.Stain;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit;
+import com.cybersicilian.exile_core.spellcraft.Stains;
+import java.util.List;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.monster.Zombie;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** #718: alchemy's second-wave verbs read their brews (DraughtVerbs, OilVerbs, AlchemyInstants). */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class AlchemyVerbsGameTest {
+    private AlchemyVerbsGameTest() {}
+
+    private static void drink(ServerPlayer p, String id) {
+        AlchemyTables.EffectSpec spec = AlchemyTables.effect(id);
+        if (spec == null) throw new IllegalStateException("no alchemy effect " + id);
+        AlchemyEffects.applyOne(p, spec, 1, AlchemyFinish.stats(List.of(), false), false, true);
+    }
+
+    private static boolean teleportRefused(net.minecraft.world.entity.LivingEntity e) {
+        return NeoForge.EVENT_BUS.post(new EntityTeleportEvent.ChorusFruit(e, e.getX() + 8, e.getY(), e.getZ())).isCanceled();
+    }
+
+    @GameTest(template = "empty")
+    public static void draughtsBendTheirSystems(GameTestHelper h) {
+        ServerPlayer p = SpellcraftTestKit.caster(h, "alchemy-verbs");
+        AlchemyEffects.data(p).clearActive();
+        h.assertFalse(teleportRefused(p), "an unanchored drinker can teleport");
+        drink(p, DraughtVerbs.ANCHOR);
+        h.assertTrue(teleportRefused(p), "an anchor draught holds the drinker");
+
+        drink(p, DraughtVerbs.BATS);
+        p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200));
+        h.assertFalse(p.hasEffect(MobEffects.DARKNESS), "bat's draught keeps darkness off");
+
+        drink(p, DraughtVerbs.ASHEN);   // fake players can't be hurt, so the killing blow is its death event
+        h.assertTrue(NeoForge.EVENT_BUS.post(new LivingDeathEvent(p, h.getLevel().damageSources().generic())).isCanceled(),
+                "the ashen flask stands you up once");
+        h.assertTrue(AlchemyEffects.level(p, DraughtVerbs.ASHEN) == 0 && p.isOnFire(), "the ashen flask is spent, and you burn");
+        h.assertFalse(NeoForge.EVENT_BUS.post(new LivingDeathEvent(p, h.getLevel().damageSources().generic())).isCanceled(),
+                "only once");
+
+        Stains.put(p, Stain.WET);
+        AlchemyEffects.instant(p, "stain_wash", 1);
+        h.assertTrue(Stains.on(p).isEmpty(), "stainwash clears stains: " + Stains.on(p));
+
+        AlchemyEffects.data(p).clearActive();
+        p.removeAllEffects();
+        p.clearFire();
+        p.setHealth(p.getMaxHealth());
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void thrownTonicsWorkOnCreatures(GameTestHelper h) {
+        Sheep sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, 1, 2, 1);
+        Zombie zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, 3, 2, 3);
+        AlchemyFinish.Stats plain = AlchemyFinish.stats(List.of(), false);
+        AlchemyEffects.applyOne(sheep, AlchemyTables.effect("molting_tonic"), 1, plain, false, true);
+        h.assertTrue(sheep.isSheared(), "a molting tonic sheds the sheep's wool");
+        h.assertFalse(teleportRefused(zombie), "a free zombie can teleport");
+        AlchemyEffects.applyOne(zombie, AlchemyTables.effect(DraughtVerbs.BINDING), 1, plain, false, true);
+        h.assertTrue(teleportRefused(zombie), "a binding curse holds a struck creature");
+        h.succeed();
+    }
+}

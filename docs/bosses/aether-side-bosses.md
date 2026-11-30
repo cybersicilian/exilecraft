@@ -61,6 +61,9 @@ So each plan only says what is its own.
 - **Drops** keep each dungeon's key and reward chest (zanite at Act 5, enchanted gravitite at 6, ambrosium blocks at
   7, plus gold coins). Each fight adds one Apotheosis gem per player (epic below level 55, mythic from 55) and a
   Dissonant modifier. No new Tinkers materials: the act's materials already have their roles.
+  **Gems landed (#739):** the three dungeon bosses roll `exile_core:boss_shares/aether_gem_{normal,flawless}` per
+  player through Exile Core's boss shares (`data/aether/exile/boss_shares/`); the Keepers' eject tables carry the gem
+  and 3-5 gold coins. Purities and the shared Keeper table: DESIGN-CALLS bosses 10.
 
 ## Verb check
 

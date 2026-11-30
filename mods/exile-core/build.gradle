@@ -134,6 +134,10 @@ dependencies {
         localRuntime 'maven.modrinth:Rw1NrDzF:8421rqFF'
     }
     compileOnly 'maven.modrinth:4ZVIxU8x:9DZs33ZX'   // Goety 3.2.3 (MIT): its lich (#669) and soul energy as Resonance (#645), behind ModList/CompatMixinPlugin (compat/goety)
+    // Complicated Bees 3.6.2 (project uhqEKIQS, version mgIcHfld; MIT), as pack/mods/complicated-bees.pw.toml: in the dev
+    // run only with -PwithBees (runs BeeRoomGameTest, #751); -PwithBees=<jar> takes a local jar, for --offline runs.
+    // Core reaches it by name (compat/bees), so no compileOnly.
+    if (project.hasProperty('withBees')) localRuntime(project.withBees ? files(project.withBees) : 'maven.modrinth:uhqEKIQS:mgIcHfld')
     // In the dev run only with -PwithWeather2 (runs Weather2GameTest), so storms never touch the other GameTests.
     if (project.hasProperty('withWeather2')) {
         localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'

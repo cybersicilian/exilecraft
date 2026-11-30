@@ -13,6 +13,9 @@ Writes into datapacks/exile-progression (re-runnable; it owns every file it writ
   (FRONTIER below; their drops are code, so an empty entity table is written for the modifier to hook).
 - data/exile_core/loot_table/spellcraft/found_words.json and its modifiers: a one-in-four tier I glyph in Iron's
   library and bookshelf chests (MAGIC_CHESTS).
+- Deck cards (#737): every boss of act 3 or later also drops one Exile Core deck card of a kind its act has opened
+  (DECK_CARDS mirrors DeckCard.openAct; kinds that open at exactly that act weigh three times more), and the magic
+  chests hold a one-in-eight Act 3 card (Twin, Trigger, Timer).
 - data/neoforge/loot_modifiers/global_loot_modifiers.json: the modifiers above, in order.
 """
 import csv
@@ -36,6 +39,10 @@ NOT_ENTITIES = {"apotheosis:invaders"}
 MAGIC_CHESTS = ["irons_spellbooks:chests/additional_library_loot", "irons_spellbooks:chests/bookshelf_loot",
                 "irons_spellbooks:chests/citadel/citadel_bookshelf"]
 OPENING_WEIGHT, OPEN_WEIGHT = 3, 1
+# exile_core:deck_card kinds and the act each opens at (libs/exile-rules spellcraft/DeckCard.openAct).
+DECK_CARDS = {"twin": 3, "trigger": 3, "timer": 3, "triple": 5, "expiry": 5, "fan": 5,
+              "echo": 8, "last_echo": 8, "divide": 9}
+CHEST_CARD_CHANCE = 0.125
 
 
 def write(rel, obj):
@@ -82,7 +89,22 @@ def boss_words(act, glyphs):
         for name, (s, g_act) in sorted(glyphs.items()):
             if s == school and g_act <= act:
                 entries.append({"type": "minecraft:item", "name": glyph_item(name), "weight": weight})
-    return {"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": entries}]}
+    return {"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": entries}] + deck_cards(act)}
+
+
+def deck_card(kind, weight=1):
+    return {"type": "minecraft:item", "name": "exile_core:deck_card", "weight": weight,
+            "functions": [{"function": "minecraft:set_components", "components": {"exile_core:deck_card": kind}}]}
+
+
+def deck_cards(act):
+    """One pool: a deck card of a kind open by {@code act}; none before the first kind opens."""
+    opened = {k: a for k, a in DECK_CARDS.items() if a <= act}
+    if not opened:
+        return []
+    newest = max(opened.values())
+    return [{"rolls": 1, "entries": [deck_card(k, OPENING_WEIGHT if a == newest else OPEN_WEIGHT)
+                                     for k, a in sorted(opened.items(), key=lambda kv: (kv[1], kv[0]))]}]
 
 
 def modifier(table_id, loot_table):
@@ -106,7 +128,9 @@ def main():
     tier_one = [n for n, (tier, school, cut, *_r) in sorted(GLYPHS.items()) if tier == 1 and not cut]
     written.append(write("exile_core/loot_table/spellcraft/found_words.json", {"type": "minecraft:chest", "pools": [{
         "rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.25}],
-        "entries": [{"type": "minecraft:item", "name": glyph_item(n)} for n in tier_one]}]}))
+        "entries": [{"type": "minecraft:item", "name": glyph_item(n)} for n in tier_one]}, {
+        "rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": CHEST_CARD_CHANCE}],
+        "entries": [deck_card(k) for k, a in sorted(DECK_CARDS.items()) if a == min(DECK_CARDS.values())]}]}))
     for chest in MAGIC_CHESTS:
         ns, path = chest.split(":", 1)
         name = f"spellcraft/found_words/{ns}__{path.replace('/', '__')}"

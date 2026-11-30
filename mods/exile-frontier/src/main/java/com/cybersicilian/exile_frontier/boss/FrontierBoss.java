@@ -14,9 +14,9 @@ import net.minecraft.world.level.Level;
 /**
  * The shared core of Frontier's bosses (#560, first slice): the synced phase (saved, at least 1), the boss bar
  * (darkened sky, titled with the Resonance mode, shown to whoever sees the boss, filled by health), Hollow's
- * {@link ArenaSeal}, and persistence (never despawns, no vanilla XP). Each boss keeps its own attacks, phases,
- * death and drops; BossArena, Telegraph and AttackDirector join here as the plan in {@code docs/bosses/README.md}
- * extracts them.
+ * {@link ArenaSeal}, the {@link AttackDirector} (tell cap, landing spacing, per-player grace, group scaling, #892),
+ * and persistence (never despawns, no vanilla XP). Each boss keeps its own attacks, phases, death and drops;
+ * BossArena and Telegraph join here as the plan in {@code docs/bosses/README.md} extracts them.
  */
 public abstract class FrontierBoss extends Monster {
     protected static final EntityDataAccessor<Integer> PHASE =
@@ -25,6 +25,8 @@ public abstract class FrontierBoss extends Monster {
     protected final ServerBossEvent bossEvent;
     /** Hollow seals the fight in (#183). */
     protected final ArenaSeal seal;
+    /** The fairness rules its attacks ask first, and its group scaling (#892). */
+    protected final AttackDirector director = new AttackDirector();
 
     protected FrontierBoss(EntityType<? extends FrontierBoss> type, Level level, BossEvent.BossBarColor color,
             BossEvent.BossBarOverlay overlay, double sealRadius) {
@@ -46,6 +48,10 @@ public abstract class FrontierBoss extends Monster {
         return bossEvent;
     }
 
+    public AttackDirector director() {
+        return director;
+    }
+
     public int phase() {
         return entityData.get(PHASE);
     }
@@ -59,6 +65,7 @@ public abstract class FrontierBoss extends Monster {
         super.customServerAiStep();
         bossEvent.setProgress(getHealth() / getMaxHealth());
         seal.tick(this, Resonance.hollow(level().getServer()));
+        director.tick(this);
     }
 
     @Override

@@ -196,11 +196,13 @@ Spawn's ids in `tools/guides/critters.json`, keeping their gilding.
 - One catching verb: the casting net is cut (Supplementaries jars and cages, and buckets, stay). Buckets for fish
   stay.
 - Infinite and travel rules: the Youth Potion and the unused Species items (totem of dying, gem apples, advanced
-  potion, tide monk) are hidden or gated; limpet ore shells are switched off (`mechanic:species:limpet_ores`, 17
-  files under `species/gameplay/limpet_ores/` pointing at a missing mod, which Species skips), so limpets keep plain
-  shells. Unstable heliostone drops only itself (its loot gave raw ores and diamonds every eruption).
-- Loot: in Spawn and Species chests and dig sites, emeralds become copper coins and XP bottles and vanilla shovels
-  leave (`LOOT_SWAP`, 13 tables).
+  potion, tide monk) are hidden or gated; limpet ore shells are switched off for good (`mechanic:species:limpet_ores`,
+  all 18 files under `species/gameplay/limpet_ores/`, Alex's Caves uranium included, point at a missing mod, which
+  Species skips), so limpets keep plain shells. Act 7's renewable ores are Mystical Agriculture's crops (#644). Unstable heliostone drops only itself (its loot gave raw ores and diamonds every eruption).
+- Loot: in every fauna mod's own tables (mob drops, gameplay tables, rewards; wave 1's mods too since #644), emeralds
+  become copper coins at ten to the emerald and XP bottles and vanilla gear leave (`LOOT_SWAP`). Chest, archaeology and
+  pot tables belong to `tools/progression/structure_loot.py`: `gen_fauna.py` neither writes nor prunes a table that
+  carries its mark.
 - Single recipes off (`RECIPE_CUTS`): second routes to TNT, slime balls, rotten flesh, bone meal, arrows, chain,
   leather and wool, and the hummingbird feeder.
 - Octoduct: its dispenser (cut by the vanilla family) becomes Create's deployer (`recipe:spawn:octoduct`).
@@ -220,10 +222,23 @@ Spawn's ids in `tools/guides/critters.json`, keeping their gilding.
 - Decor stays: Spawn's woods (date), reefstone, coral and heliostone sets, Species' lights and chaindeliers. Every
   Compat completes the wood sets; Chipped is the decor-variant mod.
 
+### Wave 3 leftovers, settled (#644)
+
+- Spectralibur Chamber: still hands over the cut sword (rule 9) until gear's summoning modifier exists (#623); the Core
+  hook that swaps the reward lands with it.
+- Limpet ores: off for good (DESIGN-CALLS fauna 1).
+- Older mods' loot: wave 1's namespaces joined `LOOT_SWAP_NAMESPACES` (iceologer, illusioner, cave creeper and cave and
+  desert endermen pay coins; the rascal's reward and the seal's junk lose vanilla gear). Their structure chests were
+  already `structure_loot.py`'s.
+- The Fracture: a page (above).
+- Spawn's islands and Ant Gardens: Blueprint is on main (`pack/mods/blueprint.pw.toml`); the look on the Lens tour is on
+  the playtest checklist (#672).
+
 ### Gotchas
 
-- `gen_fauna.py --check` still reports the 42 stale files it did before wave 3 (wave 1's `gen.py` rows and pages are
-  not in its table). Wave 3 was generated into a scratch copy and only its additions applied; don't run it blind.
+- `gen_fauna.py --check` still reports stale files: wave 1's `gen.py` rows and Naturalist pages, Species' hand rows in
+  `fauna.csv` and two food files are not in its table (#515). Run it, then keep only the files your change meant to touch
+  (#644 did so); don't commit a whole run blind.
 - Mobs and loot have not been checked in a client.
 
 ## Species and Animal Feeding Trough (weave pass, 2026-11-29)
@@ -238,7 +253,7 @@ another mod owns (the Mammutilation is an undead remnant, not Naturalist's mammo
 | Gear (rule 6) | Crankbow, Ricoshield and Harpoon cut (Tinkers crossbow, traveller's shield, javelin); their 4 enchantments go nowhere. Spectralibur is a `hook` until the gear family has a summoning modifier (rule 9). Cranktrap (a placed trap), Deflector Dummy, Smoke Bomb, Wicked Swapper and the Wicked Mask (a disguise, no armour) stay | `species/recipe/{crankbow,ricoshield,harpoon}.json` off |
 | Recipes | Iron and redstone by tag in the cranktrap and Birtday Cake; arrows from a werefang cut (Tinkers arrows); leather smelted from frozen meat cut (the drying rack tans) | `species/recipe/` |
 | Loot | Libra chest: no XP bottles, a plain book instead of a Scattershot book. Dig site rare finds: no raw gold (Act 2 in an Act 1 site). Wraptor coop kept (gold, netherite scrap, wither skull are Act 4-5) | `species/loot_table/` |
-| Rockhounding | Limpets carry coal or amethyst only: the lapis (Act 3), diamond (Act 6), emerald (cut) and Alex's Caves uranium entries are off, so a limpet is never an early ore source | `species/gameplay/limpet_ores/` |
+| Rockhounding | Limpets keep plain shells: every ore entry is off (finite early, rule 5; #644 ruled the shells stay off, since Act 7's renewable ores are Mystical Agriculture's) | `species/gameplay/limpet_ores/` |
 | Food | Ghoul tongue (never eat, like rotten flesh), cracked wraptor egg, Birtday Cake slice, monster meal. Birt eggs are already `#c:eggs` | `exile_core/exile/foods/species.json` |
 | Furniture | Birt dwelling and potted trooper (decor), hopelight, speclight, chaindelier and wicked candle (lamps), ghoul, bewereager and quake heads (trophies), the four fossil mounts (museum trophies, value 5) | `exile_core/exile/furniture/species.json` |
 | Husbandry | The Feeding Trough is the one trough (Quark's is cut): wooden slabs at the carpentry bench, Farming 5, Act 1. Animals eat from it and breed while a player is near; Core's population caps (#21) are its bound | ledger rows |
@@ -247,11 +262,12 @@ The fauna holes `check_holes.py` reported are closed: dropbear-claw flint and st
 duck cooking, cake and pumpkin pie, and snail-slime slime balls are off; the chorus on a stick takes any
 `#c:tools/fishing_rod` (as the carrot on a stick does) and the frontiersman's cap is sewn on `#c:leathers`.
 
-Not done here (requests in the pass report): Systema names for the Fracture (proposed *Fractura dissonans*); bestiary
-pages; jars and cages rows (`tools/guides/critters.json`); Alchemy reagents; frozen meat into `#exile_core:raw_hides`;
+Not done here (requests in the pass report): bestiary pages (done since: the Fracture, *Fractor discophagus*, has a page
+with habitat `minecraft:overworld`, since it breaks out with a 1-in-100,000 chance where a block is broken or a portal
+lights, #644); jars and cages rows (`tools/guides/critters.json`); Alchemy reagents; frozen meat into `#exile_core:raw_hides`;
 the bewereager head in `#neoforge:heads`; the station assignments; Tinkers inputs (werefang for Quick Charge, kinetic
 core for Reflecting).
 
-Design calls (defaults applied): the trough stays though Quark's was cut as a free farm; limpets hold coal and amethyst
-only; tamed wolves still turn into bewereagers at full moon (`tamedWolvesTransform`, the mod's default); the Wicked Mask
+Design calls (defaults applied): the trough stays though Quark's was cut as a free farm; limpets keep plain shells
+(#644); tamed wolves still turn into bewereagers at full moon (`tamedWolvesTransform`, the mod's default); the Wicked Mask
 stays as a disguise; Spectralibur stays as the chamber's prize until its modifier exists.

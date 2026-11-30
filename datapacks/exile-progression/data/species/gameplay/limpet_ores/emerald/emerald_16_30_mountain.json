@@ -1,16 +1,7 @@
 {
-  "_comment": "Fauna family: limpets carry only Act 0-1 ores (coal, amethyst). Off twice over: the NeoForge condition, and weight 0 in case this reload listener ignores conditions.",
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
-    }
-  ],
-  "id": "species:emerald",
-  "item": "minecraft:emerald",
-  "block": "minecraft:emerald_ore",
-  "maxCount": 8,
-  "location": "#minecraft:is_mountain",
-  "spawnWeight": 0,
-  "maxSpawnHeight": 30,
-  "minSpawnHeight": 16
+  "_comment": "Fauna family: limpet ore shells are a renewable ore source (finite early, rule 5), so every one is off and limpets keep plain shells (#644). An item from a mod that isn't loaded makes Species skip the entry.",
+  "id": "species:off",
+  "item": "exile_off:none",
+  "block": "exile_off:none",
+  "spawnWeight": 1
 }

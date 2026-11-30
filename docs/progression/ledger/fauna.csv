@@ -105,202 +105,202 @@ endermanoverhaul,endermanoverhaul:summoner_pearl,Summoner Pearl,item,4,Dark oak 
 endermanoverhaul,endermanoverhaul:bubble_pearl,Bubble Pearl,item,3,Coral endermen,,,,keep,none,,Verb: floats you up
 endermanoverhaul,endermanoverhaul:icy_pearl,Icy Pearl,item,2,Snowy and ice spikes endermen,,,,keep,none,,Verb: freezes where it lands
 endermanoverhaul,endermanoverhaul:corrupted_pearl,Corrupted Pearl,item,8,End endermen,,,,keep,none,,Verb: random teleport
-alexsmobs,mob:alexsmobs:alligator_snapping_turtle,Alligator Snapping Turtle,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Macrochelys temminckii
-alexsmobs,mob:alexsmobs:anaconda,Anaconda,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Eunectes murinus
-alexsmobs,mob:alexsmobs:anteater,Anteater,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Myrmecophaga tridactyla
-alexsmobs,mob:alexsmobs:bald_eagle,Bald Eagle,mob,2,Found in mountain; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Haliaeetus leucocephalus
-alexsmobs,mob:alexsmobs:banana_slug,Banana Slug,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ariolimax columbianus
-alexsmobs,mob:alexsmobs:bison,Bison,mob,0,Found in plains; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Bison bison
-alexsmobs,mob:alexsmobs:blobfish,Blobfish,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Psychrolutes marcidus
-alexsmobs,mob:alexsmobs:blue_jay,Blue Jay,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cyanocitta cristata
-alexsmobs,mob:alexsmobs:bone_serpent,Bone Serpent,mob,5,Found in the nether; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ossophis ignifluus
-alexsmobs,mob:alexsmobs:bunfungus,Bunfungus,mob,1,Found in mushroom fields; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Fungilepus gigas
-alexsmobs,mob:alexsmobs:cachalot_whale,Cachalot Whale,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Physeter macrocephalus
-alexsmobs,mob:alexsmobs:caiman,Caiman,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Caiman crocodilus
-alexsmobs,mob:alexsmobs:capuchin_monkey,Capuchin Monkey,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cebus capucinus
-alexsmobs,mob:alexsmobs:catfish,Catfish,mob,0,Found in river; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Silurus glanis
-alexsmobs,mob:alexsmobs:cockroach,Cockroach,mob,0,Found in overworld; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Periplaneta americana
-alexsmobs,mob:alexsmobs:comb_jelly,Comb Jelly,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mnemiopsis leidyi
-alexsmobs,mob:alexsmobs:cosmaw,Cosmaw,mob,8,Found in the end; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cosmorictus vorax
-alexsmobs,mob:alexsmobs:cosmic_cod,Cosmic Cod,mob,8,Found in the end; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Gadus cosmicus
-alexsmobs,mob:alexsmobs:crimson_mosquito,Crimson Mosquito,mob,5,Found in crimson forest; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Culex infernalis
-alexsmobs,mob:alexsmobs:crocodile,Crocodile,mob,1,"Found in swamp, desert; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Crocodylus niloticus
-alexsmobs,mob:alexsmobs:crow,Crow,mob,0,Found in plains; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Corvus corone
-alexsmobs,mob:alexsmobs:devils_hole_pupfish,Devil's Hole Pupfish,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cyprinodon diabolis
-alexsmobs,mob:alexsmobs:dropbear,Dropbear,mob,5,Found in nether wastes; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Thylarctos plummetus
-alexsmobs,mob:alexsmobs:elephant,Elephant,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Loxodonta africana
-alexsmobs,mob:alexsmobs:emu,Emu,mob,1,Found in badlands; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Dromaius novaehollandiae
-alexsmobs,mob:alexsmobs:endergrade,Endergrade,mob,8,Found in the end; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Tardivacuus endericus
-alexsmobs,mob:alexsmobs:enderiophage,Enderiophage,mob,8,Found in the end; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phagovacuus endericus
-alexsmobs,mob:alexsmobs:farseer,Farseer,mob,6,Found in overworld; level band 60,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Speculator remotus
-alexsmobs,mob:alexsmobs:flutter,Flutter,mob,3,Found in lush caves; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Azaleptera florens
-alexsmobs,mob:alexsmobs:fly,Fly,mob,0,Found in overworld; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Musca domestica
-alexsmobs,mob:alexsmobs:flying_fish,Flying Fish,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Exocoetus volitans
-alexsmobs,mob:alexsmobs:frilled_shark,Frilled Shark,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Chlamydoselachus anguineus
-alexsmobs,mob:alexsmobs:froststalker,Froststalker,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Crystallosaurus insidians
-alexsmobs,mob:alexsmobs:gazelle,Gazelle,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Eudorcas thomsonii
-alexsmobs,mob:alexsmobs:gelada_monkey,Gelada Monkey,mob,2,Found in mountain; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Theropithecus gelada
-alexsmobs,mob:alexsmobs:giant_squid,Giant Squid,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Architeuthis dux
-alexsmobs,mob:alexsmobs:gorilla,Gorilla,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Gorilla gorilla
-alexsmobs,mob:alexsmobs:grizzly_bear,Grizzly Bear,mob,1,Found in taiga; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ursus arctos horribilis
-alexsmobs,mob:alexsmobs:guster,Guster,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ventulus arenarius
-alexsmobs,mob:alexsmobs:hammerhead_shark,Hammerhead Shark,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sphyrna mokarran
-alexsmobs,mob:alexsmobs:hummingbird,Hummingbird,mob,0,"Found in flower forest, forest; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Archilochus colubris
-alexsmobs,mob:alexsmobs:jerboa,Jerboa,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Jaculus jaculus
-alexsmobs,mob:alexsmobs:kangaroo,Kangaroo,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Osphranter rufus
-alexsmobs,mob:alexsmobs:komodo_dragon,Komodo Dragon,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Varanus komodoensis
-alexsmobs,mob:alexsmobs:laviathan,Laviathan,mob,5,Found in the nether; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Magmachelys colossa
-alexsmobs,mob:alexsmobs:leafcutter_ant,Leafcutter Ant,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Atta cephalotes
-alexsmobs,mob:alexsmobs:lobster,Lobster,mob,3,Found in beach; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Homarus americanus
-alexsmobs,mob:alexsmobs:maned_wolf,Maned Wolf,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Chrysocyon brachyurus
-alexsmobs,mob:alexsmobs:mantis_shrimp,Mantis Shrimp,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Odontodactylus scyllarus
-alexsmobs,mob:alexsmobs:mimic_octopus,Mimic Octopus,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Thaumoctopus mimicus
-alexsmobs,mob:alexsmobs:mimicube,Mimicube,mob,8,Found in the end; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Gelatinosus mimeticus
-alexsmobs,mob:alexsmobs:moose,Moose,mob,2,Found in taiga; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Alces alces
-alexsmobs,mob:alexsmobs:mudskipper,Mudskipper,mob,1,Found in mangrove swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Periophthalmus barbarus
-alexsmobs,mob:alexsmobs:mungus,Mungus,mob,1,Found in mushroom fields; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Fungitalpa mungus
-alexsmobs,mob:alexsmobs:murmur,Murmur,mob,3,Found in cave; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phantasma susurrans
-alexsmobs,mob:alexsmobs:orca,Orca,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Orcinus orca
-alexsmobs,mob:alexsmobs:platypus,Platypus,mob,1,Found in river; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ornithorhynchus anatinus
-alexsmobs,mob:alexsmobs:potoo,Potoo,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Nyctibius griseus
-alexsmobs,mob:alexsmobs:raccoon,Raccoon,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Procyon lotor
-alexsmobs,mob:alexsmobs:rain_frog,Rain Frog,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Breviceps macrops
-alexsmobs,mob:alexsmobs:rattlesnake,Rattlesnake,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Crotalus atrox
-alexsmobs,mob:alexsmobs:rhinoceros,Rhinoceros,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ceratotherium simum
-alexsmobs,mob:alexsmobs:roadrunner,Roadrunner,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Geococcyx californianus
-alexsmobs,mob:alexsmobs:rocky_roller,Rocky Roller,mob,3,Found in dripstone caves; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Lithodasypus volvens
-alexsmobs,mob:alexsmobs:seagull,Seagull,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Larus argentatus
+alexsmobs,mob:alexsmobs:alligator_snapping_turtle,Alligator Snapping Turtle,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Macrochelys temminckii
+alexsmobs,mob:alexsmobs:anaconda,Anaconda,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Eunectes murinus
+alexsmobs,mob:alexsmobs:anteater,Anteater,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Myrmecophaga tridactyla
+alexsmobs,mob:alexsmobs:bald_eagle,Bald Eagle,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Haliaeetus leucocephalus
+alexsmobs,mob:alexsmobs:banana_slug,Banana Slug,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Ariolimax columbianus
+alexsmobs,mob:alexsmobs:bison,Bison,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Bison bison
+alexsmobs,mob:alexsmobs:blobfish,Blobfish,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Psychrolutes marcidus
+alexsmobs,mob:alexsmobs:blue_jay,Blue Jay,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Cyanocitta cristata
+alexsmobs,mob:alexsmobs:bone_serpent,Bone Serpent,mob,5,Found in the nether; level band 50,,,,keep,none,,Scientific name Ossophis ignifluus
+alexsmobs,mob:alexsmobs:bunfungus,Bunfungus,mob,1,Found in mushroom fields; level band 10,,,,keep,none,,Scientific name Fungilepus gigas
+alexsmobs,mob:alexsmobs:cachalot_whale,Cachalot Whale,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Physeter macrocephalus
+alexsmobs,mob:alexsmobs:caiman,Caiman,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Caiman crocodilus
+alexsmobs,mob:alexsmobs:capuchin_monkey,Capuchin Monkey,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Cebus capucinus
+alexsmobs,mob:alexsmobs:catfish,Catfish,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Silurus glanis
+alexsmobs,mob:alexsmobs:cockroach,Cockroach,mob,0,Found in overworld; level band 1,,,,keep,none,,Scientific name Periplaneta americana
+alexsmobs,mob:alexsmobs:comb_jelly,Comb Jelly,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Mnemiopsis leidyi
+alexsmobs,mob:alexsmobs:cosmaw,Cosmaw,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Cosmorictus vorax
+alexsmobs,mob:alexsmobs:cosmic_cod,Cosmic Cod,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Gadus cosmicus
+alexsmobs,mob:alexsmobs:crimson_mosquito,Crimson Mosquito,mob,5,Found in crimson forest; level band 50,,,,keep,none,,Scientific name Culex infernalis
+alexsmobs,mob:alexsmobs:crocodile,Crocodile,mob,1,"Found in swamp, desert; level band 10",,,,keep,none,,Scientific name Crocodylus niloticus
+alexsmobs,mob:alexsmobs:crow,Crow,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Corvus corone
+alexsmobs,mob:alexsmobs:devils_hole_pupfish,Devil's Hole Pupfish,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Cyprinodon diabolis
+alexsmobs,mob:alexsmobs:dropbear,Dropbear,mob,5,Found in nether wastes; level band 50,,,,keep,none,,Scientific name Thylarctos plummetus
+alexsmobs,mob:alexsmobs:elephant,Elephant,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Loxodonta africana
+alexsmobs,mob:alexsmobs:emu,Emu,mob,1,Found in badlands; level band 10,,,,keep,none,,Scientific name Dromaius novaehollandiae
+alexsmobs,mob:alexsmobs:endergrade,Endergrade,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Tardivacuus endericus
+alexsmobs,mob:alexsmobs:enderiophage,Enderiophage,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Phagovacuus endericus
+alexsmobs,mob:alexsmobs:farseer,Farseer,mob,6,Found in overworld; level band 60,,,,keep,none,,Scientific name Speculator remotus
+alexsmobs,mob:alexsmobs:flutter,Flutter,mob,3,Found in lush caves; level band 30,,,,keep,none,,Scientific name Azaleptera florens
+alexsmobs,mob:alexsmobs:fly,Fly,mob,0,Found in overworld; level band 1,,,,keep,none,,Scientific name Musca domestica
+alexsmobs,mob:alexsmobs:flying_fish,Flying Fish,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Exocoetus volitans
+alexsmobs,mob:alexsmobs:frilled_shark,Frilled Shark,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Chlamydoselachus anguineus
+alexsmobs,mob:alexsmobs:froststalker,Froststalker,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Crystallosaurus insidians
+alexsmobs,mob:alexsmobs:gazelle,Gazelle,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Eudorcas thomsonii
+alexsmobs,mob:alexsmobs:gelada_monkey,Gelada Monkey,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Theropithecus gelada
+alexsmobs,mob:alexsmobs:giant_squid,Giant Squid,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Architeuthis dux
+alexsmobs,mob:alexsmobs:gorilla,Gorilla,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Gorilla gorilla
+alexsmobs,mob:alexsmobs:grizzly_bear,Grizzly Bear,mob,1,Found in taiga; level band 10,,,,keep,none,,Scientific name Ursus arctos horribilis
+alexsmobs,mob:alexsmobs:guster,Guster,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Ventulus arenarius
+alexsmobs,mob:alexsmobs:hammerhead_shark,Hammerhead Shark,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Sphyrna mokarran
+alexsmobs,mob:alexsmobs:hummingbird,Hummingbird,mob,0,"Found in flower forest, forest; level band 1",,,,keep,none,,Scientific name Archilochus colubris
+alexsmobs,mob:alexsmobs:jerboa,Jerboa,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Jaculus jaculus
+alexsmobs,mob:alexsmobs:kangaroo,Kangaroo,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Osphranter rufus
+alexsmobs,mob:alexsmobs:komodo_dragon,Komodo Dragon,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Varanus komodoensis
+alexsmobs,mob:alexsmobs:laviathan,Laviathan,mob,5,Found in the nether; level band 50,,,,keep,none,,Scientific name Magmachelys colossa
+alexsmobs,mob:alexsmobs:leafcutter_ant,Leafcutter Ant,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Atta cephalotes
+alexsmobs,mob:alexsmobs:lobster,Lobster,mob,3,Found in beach; level band 30,,,,keep,none,,Scientific name Homarus americanus
+alexsmobs,mob:alexsmobs:maned_wolf,Maned Wolf,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Chrysocyon brachyurus
+alexsmobs,mob:alexsmobs:mantis_shrimp,Mantis Shrimp,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Odontodactylus scyllarus
+alexsmobs,mob:alexsmobs:mimic_octopus,Mimic Octopus,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Thaumoctopus mimicus
+alexsmobs,mob:alexsmobs:mimicube,Mimicube,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Gelatinosus mimeticus
+alexsmobs,mob:alexsmobs:moose,Moose,mob,2,Found in taiga; level band 20,,,,keep,none,,Scientific name Alces alces
+alexsmobs,mob:alexsmobs:mudskipper,Mudskipper,mob,1,Found in mangrove swamp; level band 10,,,,keep,none,,Scientific name Periophthalmus barbarus
+alexsmobs,mob:alexsmobs:mungus,Mungus,mob,1,Found in mushroom fields; level band 10,,,,keep,none,,Scientific name Fungitalpa mungus
+alexsmobs,mob:alexsmobs:murmur,Murmur,mob,3,Found in cave; level band 30,,,,keep,none,,Scientific name Phantasma susurrans
+alexsmobs,mob:alexsmobs:orca,Orca,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Orcinus orca
+alexsmobs,mob:alexsmobs:platypus,Platypus,mob,1,Found in river; level band 10,,,,keep,none,,Scientific name Ornithorhynchus anatinus
+alexsmobs,mob:alexsmobs:potoo,Potoo,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Nyctibius griseus
+alexsmobs,mob:alexsmobs:raccoon,Raccoon,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Procyon lotor
+alexsmobs,mob:alexsmobs:rain_frog,Rain Frog,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Breviceps macrops
+alexsmobs,mob:alexsmobs:rattlesnake,Rattlesnake,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Crotalus atrox
+alexsmobs,mob:alexsmobs:rhinoceros,Rhinoceros,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Ceratotherium simum
+alexsmobs,mob:alexsmobs:roadrunner,Roadrunner,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Geococcyx californianus
+alexsmobs,mob:alexsmobs:rocky_roller,Rocky Roller,mob,3,Found in dripstone caves; level band 30,,,,keep,none,,Scientific name Lithodasypus volvens
+alexsmobs,mob:alexsmobs:seagull,Seagull,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Larus argentatus
 alexsmobs,mob:alexsmobs:seal,Seal,mob,2,Found in snowy; level band 20 (spawn removed),,,,worldgen,datapack,spawn:seal (carries you for fish; babies in buckets),Duplicate animal; Phoca vitulina. Page kept for eggs and kin
-alexsmobs,mob:alexsmobs:shoebill,Shoebill,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Balaeniceps rex
-alexsmobs,mob:alexsmobs:skelewag,Skelewag,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ossipiscis gladius
-alexsmobs,mob:alexsmobs:skreecher,Skreecher,mob,6,Found in deep dark; level band 60,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Stridulator ululans
-alexsmobs,mob:alexsmobs:skunk,Skunk,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mephitis mephitis
-alexsmobs,mob:alexsmobs:snow_leopard,Snow Leopard,mob,2,Found in mountain; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Panthera uncia
-alexsmobs,mob:alexsmobs:soul_vulture,Soul Vulture,mob,5,Found in soul sand valley; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Gyps animarum
-alexsmobs,mob:alexsmobs:spectre,Spectre,mob,8,Found in the end; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Spectrimanta pellucida
-alexsmobs,mob:alexsmobs:straddler,Straddler,mob,5,Found in basalt deltas; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Magmambulus major
-alexsmobs,mob:alexsmobs:stradpole,Stradpole,mob,5,Found in basalt deltas; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Magmambulus major
-alexsmobs,mob:alexsmobs:sugar_glider,Sugar Glider,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Petaurus breviceps
-alexsmobs,mob:alexsmobs:sunbird,Sunbird,mob,2,Found in mountain; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Solavis aurea
-alexsmobs,mob:alexsmobs:tarantula_hawk,Tarantula Hawk,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pepsis grossa
-alexsmobs,mob:alexsmobs:tasmanian_devil,Tasmanian Devil,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sarcophilus harrisii
-alexsmobs,mob:alexsmobs:terrapin,Terrapin,mob,0,Found in river; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Malaclemys terrapin
+alexsmobs,mob:alexsmobs:shoebill,Shoebill,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Balaeniceps rex
+alexsmobs,mob:alexsmobs:skelewag,Skelewag,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Ossipiscis gladius
+alexsmobs,mob:alexsmobs:skreecher,Skreecher,mob,6,Found in deep dark; level band 60,,,,keep,none,,Scientific name Stridulator ululans
+alexsmobs,mob:alexsmobs:skunk,Skunk,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Mephitis mephitis
+alexsmobs,mob:alexsmobs:snow_leopard,Snow Leopard,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Panthera uncia
+alexsmobs,mob:alexsmobs:soul_vulture,Soul Vulture,mob,5,Found in soul sand valley; level band 50,,,,keep,none,,Scientific name Gyps animarum
+alexsmobs,mob:alexsmobs:spectre,Spectre,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Spectrimanta pellucida
+alexsmobs,mob:alexsmobs:straddler,Straddler,mob,5,Found in basalt deltas; level band 50,,,,keep,none,,Scientific name Magmambulus major
+alexsmobs,mob:alexsmobs:stradpole,Stradpole,mob,5,Found in basalt deltas; level band 50,,,,keep,none,,Scientific name Magmambulus major
+alexsmobs,mob:alexsmobs:sugar_glider,Sugar Glider,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Petaurus breviceps
+alexsmobs,mob:alexsmobs:sunbird,Sunbird,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Solavis aurea
+alexsmobs,mob:alexsmobs:tarantula_hawk,Tarantula Hawk,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Pepsis grossa
+alexsmobs,mob:alexsmobs:tasmanian_devil,Tasmanian Devil,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Sarcophilus harrisii
+alexsmobs,mob:alexsmobs:terrapin,Terrapin,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Malaclemys terrapin
 alexsmobs,mob:alexsmobs:tiger,Tiger,mob,1,Found in jungle; level band 10 (spawn removed),,,,worldgen,datapack,"naturalist:tiger (tiger, white tiger, leopard and black panther coats)",Duplicate animal; Panthera tigris. Page kept for eggs and kin
-alexsmobs,mob:alexsmobs:toucan,Toucan,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ramphastos toco
-alexsmobs,mob:alexsmobs:triops,Triops,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Triops cancriformis
-alexsmobs,mob:alexsmobs:tusklin,Tusklin,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sus glacialis
-alexsmobs,mob:alexsmobs:underminer,Underminer,mob,3,Found in cave; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phantasma fodiens
-alexsmobs,mob:alexsmobs:void_worm,Void Worm,miniboss,8,Summoned by dropping a Mysterious Worm into the End's void; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),"Mid-boss. Drops its eye, mandible, beak and effigy; no core, no ladder rung. Scientific name Vermivacuus colossus"
-alexsmobs,mob:alexsmobs:warped_mosco,Warped Mosco,mob,5,Found in warped forest; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Culex monstrosus
-alexsmobs,mob:alexsmobs:warped_toad,Warped Toad,mob,5,Found in warped forest; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Bufo distortus
-creeperoverhaul,mob:creeperoverhaul:badlands_creeper,Badlands Creeper,mob,1,Found in badlands; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans rubra
-creeperoverhaul,mob:creeperoverhaul:bamboo_creeper,Bamboo Creeper,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans bambusae
-creeperoverhaul,mob:creeperoverhaul:beach_creeper,Beach Creeper,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans litoralis
-creeperoverhaul,mob:creeperoverhaul:birch_creeper,Birch Creeper,mob,0,Found in birch forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans betulae
-creeperoverhaul,mob:creeperoverhaul:cave_creeper,Cave Creeper,mob,3,Found in where creepers spawn; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans cavernicola
-creeperoverhaul,mob:creeperoverhaul:dark_oak_creeper,Dark Oak Creeper,mob,0,Found in dark forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans umbrosa
-creeperoverhaul,mob:creeperoverhaul:desert_creeper,Desert Creeper,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans deserti
-creeperoverhaul,mob:creeperoverhaul:dripstone_creeper,Dripstone Creeper,mob,3,Found in cave; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans stalactitica
-creeperoverhaul,mob:creeperoverhaul:hills_creeper,Hills Creeper,mob,2,Found in hill; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans collina
-creeperoverhaul,mob:creeperoverhaul:jungle_creeper,Jungle Creeper,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans silvestris
-creeperoverhaul,mob:creeperoverhaul:mushroom_creeper,Mushroom Creeper,mob,1,Found in mushroom; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans fungicola
-creeperoverhaul,mob:creeperoverhaul:ocean_creeper,Ocean Creeper,mob,3,"Found in deep lukewarm ocean, lukewarm ocean, warm ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans marina
-creeperoverhaul,mob:creeperoverhaul:savannah_creeper,Savannah Creeper,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans savannae
-creeperoverhaul,mob:creeperoverhaul:snowy_creeper,Snowy Creeper,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans nivalis
-creeperoverhaul,mob:creeperoverhaul:spruce_creeper,Spruce Creeper,mob,2,Found in taiga; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans piceae
-creeperoverhaul,mob:creeperoverhaul:swamp_creeper,Swamp Creeper,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans paludosa
-endermanoverhaul,mob:endermanoverhaul:badlands_enderman,Badlands Enderman,mob,8,Found in badlands spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes rubescens
-endermanoverhaul,mob:endermanoverhaul:cave_enderman,Cave Enderman,mob,8,Found in cave spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes cavernicola
-endermanoverhaul,mob:endermanoverhaul:coral_enderman,Coral Enderman,mob,8,Found in coral spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes corallinus
-endermanoverhaul,mob:endermanoverhaul:crimson_forest_enderman,Crimson Forest Enderman,mob,8,Found in crimson forest spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes coccineus
-endermanoverhaul,mob:endermanoverhaul:dark_oak_enderman,Dark Oak Enderman,mob,8,Found in dark oak spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes umbrosus
-endermanoverhaul,mob:endermanoverhaul:desert_enderman,Desert Enderman,mob,8,Found in desert spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes deserti
-endermanoverhaul,mob:endermanoverhaul:end_enderman,End Enderman,mob,8,Found in end spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes abyssalis
-endermanoverhaul,mob:endermanoverhaul:end_islands_enderman,End Islands Enderman,mob,8,Found in end islands spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes insularis
-endermanoverhaul,mob:endermanoverhaul:flower_fields_enderman,Flower Fields Enderman,mob,8,Found in flower fields spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes floralis
-endermanoverhaul,mob:endermanoverhaul:ice_spikes_enderman,Ice Spikes Enderman,mob,8,Found in ice spikes spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes glacialis
-endermanoverhaul,mob:endermanoverhaul:mushroom_fields_enderman,Mushroom Fields Enderman,mob,8,Found in mushroom fields spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes fungicola
-endermanoverhaul,mob:endermanoverhaul:nether_wastes_enderman,Nether Wastes Enderman,mob,8,Found in nether wastes spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes infernalis
-endermanoverhaul,mob:endermanoverhaul:savanna_enderman,Savanna Enderman,mob,8,Found in savanna spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes savannae
-endermanoverhaul,mob:endermanoverhaul:scarab,Scarab,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Scarabaeus transitorius
-endermanoverhaul,mob:endermanoverhaul:snowy_enderman,Snowy Enderman,mob,8,Found in snowy spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes nivalis
-endermanoverhaul,mob:endermanoverhaul:soulsand_valley_enderman,Soulsand Valley Enderman,mob,8,Found in soulsand valley spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes animarum
-endermanoverhaul,mob:endermanoverhaul:spirit,Spirit,mob,5,Found in soul sand valley; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phantasma vallis
-endermanoverhaul,mob:endermanoverhaul:swamp_enderman,Swamp Enderman,mob,8,Found in swamp spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes paludosus
-endermanoverhaul,mob:endermanoverhaul:warped_forest_enderman,Warped Forest Enderman,mob,8,Found in warped forest spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes distortus
-endermanoverhaul,mob:endermanoverhaul:windswept_hills_enderman,Windswept Hills Enderman,mob,8,Found in windswept hills spawns; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor longipes ventosus
-enderzoology,mob:enderzoology:concussion_creeper,Concussion Creeper,mob,1,Found in overworld; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia translatrix
-enderzoology,mob:enderzoology:dire_wolf,Dire Wolf,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Aenocyon dirus
-enderzoology,mob:enderzoology:enderminy,Enderminy,mob,1,Found in overworld; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Transitor minimus
-enderzoology,mob:enderzoology:fallen_knight,Fallen Knight,mob,2,Found in overworld; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ossarius eques
-enderzoology,mob:enderzoology:fallen_mount,Fallen Mount,mob,2,Found in overworld; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Necrosus equinus bellator
-enderzoology,mob:enderzoology:infested_zombie,Infested Zombie,mob,1,Found in overworld; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Necrosus infestus
-enderzoology,mob:enderzoology:owl,Owl,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Bubo bubo
-enderzoology,mob:enderzoology:wither_cat,Wither Cat,mob,4,Found in swamp; level band 40,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Felis marcescens
-enderzoology,mob:enderzoology:wither_witch,Wither Witch,mob,4,Found in swamp; level band 40,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Venefica marcescens
-friendsandfoes,mob:friendsandfoes:barnacle,Barnacle,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Balanus vorax
-friendsandfoes,mob:friendsandfoes:copper_golem,Copper Golem,mob,1,Found in overworld; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Golemus cupreus
-friendsandfoes,mob:friendsandfoes:crab,Crab,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Minuca pugnax
-friendsandfoes,mob:friendsandfoes:glare,Glare,mob,3,Found in lush caves; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Muscolux lucifuga
-friendsandfoes,mob:friendsandfoes:iceologer,Iceologer,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Exsulus glaciator
-friendsandfoes,mob:friendsandfoes:illusioner,Illusioner,mob,2,Found in taiga; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Exsulus illusor
-friendsandfoes,mob:friendsandfoes:mauler,Mauler,mob,1,"Found in savanna, badlands; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Gulocrocus avidus
-friendsandfoes,mob:friendsandfoes:moobloom,Moobloom,mob,0,Found in flower forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Bos taurus floriferus
-friendsandfoes,mob:friendsandfoes:penguin,Penguin,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Spheniscus humboldti
-friendsandfoes,mob:friendsandfoes:rascal,Rascal,mob,1,Found in cave; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Furunculus ludens
-friendsandfoes,mob:friendsandfoes:tuff_golem,Tuff Golem,mob,3,Found in overworld; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Golemus tofaceus
-friendsandfoes,mob:friendsandfoes:wildfire,Wildfire,miniboss,5,Its citadel in the Nether; it wakes when you enter. Shields of four blazes; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),"Mid-boss. Drops blaze rods and its crown fragments; no core, no ladder rung. Scientific name Flammator dominus"
-naturalist,mob:naturalist:alligator,Alligator,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Alligator mississippiensis
+alexsmobs,mob:alexsmobs:toucan,Toucan,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Ramphastos toco
+alexsmobs,mob:alexsmobs:triops,Triops,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Triops cancriformis
+alexsmobs,mob:alexsmobs:tusklin,Tusklin,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Sus glacialis
+alexsmobs,mob:alexsmobs:underminer,Underminer,mob,3,Found in cave; level band 30,,,,keep,none,,Scientific name Phantasma fodiens
+alexsmobs,mob:alexsmobs:void_worm,Void Worm,miniboss,8,Summoned by dropping a Mysterious Worm into the End's void; level band 80,,,,keep,none,,"Mid-boss. Drops its eye, mandible, beak and effigy; no core, no ladder rung. Scientific name Vermivacuus colossus"
+alexsmobs,mob:alexsmobs:warped_mosco,Warped Mosco,mob,5,Found in warped forest; level band 50,,,,keep,none,,Scientific name Culex monstrosus
+alexsmobs,mob:alexsmobs:warped_toad,Warped Toad,mob,5,Found in warped forest; level band 50,,,,keep,none,,Scientific name Bufo distortus
+creeperoverhaul,mob:creeperoverhaul:badlands_creeper,Badlands Creeper,mob,1,Found in badlands; level band 10,,,,keep,none,,Scientific name Displodia sibilans rubra
+creeperoverhaul,mob:creeperoverhaul:bamboo_creeper,Bamboo Creeper,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Displodia sibilans bambusae
+creeperoverhaul,mob:creeperoverhaul:beach_creeper,Beach Creeper,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Displodia sibilans litoralis
+creeperoverhaul,mob:creeperoverhaul:birch_creeper,Birch Creeper,mob,0,Found in birch forest; level band 1,,,,keep,none,,Scientific name Displodia sibilans betulae
+creeperoverhaul,mob:creeperoverhaul:cave_creeper,Cave Creeper,mob,3,Found in where creepers spawn; level band 30,,,,keep,none,,Scientific name Displodia sibilans cavernicola
+creeperoverhaul,mob:creeperoverhaul:dark_oak_creeper,Dark Oak Creeper,mob,0,Found in dark forest; level band 1,,,,keep,none,,Scientific name Displodia sibilans umbrosa
+creeperoverhaul,mob:creeperoverhaul:desert_creeper,Desert Creeper,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Displodia sibilans deserti
+creeperoverhaul,mob:creeperoverhaul:dripstone_creeper,Dripstone Creeper,mob,3,Found in cave; level band 30,,,,keep,none,,Scientific name Displodia sibilans stalactitica
+creeperoverhaul,mob:creeperoverhaul:hills_creeper,Hills Creeper,mob,2,Found in hill; level band 20,,,,keep,none,,Scientific name Displodia sibilans collina
+creeperoverhaul,mob:creeperoverhaul:jungle_creeper,Jungle Creeper,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Displodia sibilans silvestris
+creeperoverhaul,mob:creeperoverhaul:mushroom_creeper,Mushroom Creeper,mob,1,Found in mushroom; level band 10,,,,keep,none,,Scientific name Displodia sibilans fungicola
+creeperoverhaul,mob:creeperoverhaul:ocean_creeper,Ocean Creeper,mob,3,"Found in deep lukewarm ocean, lukewarm ocean, warm ocean; level band 30",,,,keep,none,,Scientific name Displodia sibilans marina
+creeperoverhaul,mob:creeperoverhaul:savannah_creeper,Savannah Creeper,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Displodia sibilans savannae
+creeperoverhaul,mob:creeperoverhaul:snowy_creeper,Snowy Creeper,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Displodia sibilans nivalis
+creeperoverhaul,mob:creeperoverhaul:spruce_creeper,Spruce Creeper,mob,2,Found in taiga; level band 20,,,,keep,none,,Scientific name Displodia sibilans piceae
+creeperoverhaul,mob:creeperoverhaul:swamp_creeper,Swamp Creeper,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Displodia sibilans paludosa
+endermanoverhaul,mob:endermanoverhaul:badlands_enderman,Badlands Enderman,mob,8,Found in badlands spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes rubescens
+endermanoverhaul,mob:endermanoverhaul:cave_enderman,Cave Enderman,mob,8,Found in cave spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes cavernicola
+endermanoverhaul,mob:endermanoverhaul:coral_enderman,Coral Enderman,mob,8,Found in coral spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes corallinus
+endermanoverhaul,mob:endermanoverhaul:crimson_forest_enderman,Crimson Forest Enderman,mob,8,Found in crimson forest spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes coccineus
+endermanoverhaul,mob:endermanoverhaul:dark_oak_enderman,Dark Oak Enderman,mob,8,Found in dark oak spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes umbrosus
+endermanoverhaul,mob:endermanoverhaul:desert_enderman,Desert Enderman,mob,8,Found in desert spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes deserti
+endermanoverhaul,mob:endermanoverhaul:end_enderman,End Enderman,mob,8,Found in end spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes abyssalis
+endermanoverhaul,mob:endermanoverhaul:end_islands_enderman,End Islands Enderman,mob,8,Found in end islands spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes insularis
+endermanoverhaul,mob:endermanoverhaul:flower_fields_enderman,Flower Fields Enderman,mob,8,Found in flower fields spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes floralis
+endermanoverhaul,mob:endermanoverhaul:ice_spikes_enderman,Ice Spikes Enderman,mob,8,Found in ice spikes spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes glacialis
+endermanoverhaul,mob:endermanoverhaul:mushroom_fields_enderman,Mushroom Fields Enderman,mob,8,Found in mushroom fields spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes fungicola
+endermanoverhaul,mob:endermanoverhaul:nether_wastes_enderman,Nether Wastes Enderman,mob,8,Found in nether wastes spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes infernalis
+endermanoverhaul,mob:endermanoverhaul:savanna_enderman,Savanna Enderman,mob,8,Found in savanna spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes savannae
+endermanoverhaul,mob:endermanoverhaul:scarab,Scarab,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Scarabaeus transitorius
+endermanoverhaul,mob:endermanoverhaul:snowy_enderman,Snowy Enderman,mob,8,Found in snowy spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes nivalis
+endermanoverhaul,mob:endermanoverhaul:soulsand_valley_enderman,Soulsand Valley Enderman,mob,8,Found in soulsand valley spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes animarum
+endermanoverhaul,mob:endermanoverhaul:spirit,Spirit,mob,5,Found in soul sand valley; level band 50,,,,keep,none,,Scientific name Phantasma vallis
+endermanoverhaul,mob:endermanoverhaul:swamp_enderman,Swamp Enderman,mob,8,Found in swamp spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes paludosus
+endermanoverhaul,mob:endermanoverhaul:warped_forest_enderman,Warped Forest Enderman,mob,8,Found in warped forest spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes distortus
+endermanoverhaul,mob:endermanoverhaul:windswept_hills_enderman,Windswept Hills Enderman,mob,8,Found in windswept hills spawns; level band 80,,,,keep,none,,Scientific name Transitor longipes ventosus
+enderzoology,mob:enderzoology:concussion_creeper,Concussion Creeper,mob,1,Found in overworld; level band 10,,,,keep,none,,Scientific name Displodia translatrix
+enderzoology,mob:enderzoology:dire_wolf,Dire Wolf,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Aenocyon dirus
+enderzoology,mob:enderzoology:enderminy,Enderminy,mob,1,Found in overworld; level band 10,,,,keep,none,,Scientific name Transitor minimus
+enderzoology,mob:enderzoology:fallen_knight,Fallen Knight,mob,2,Found in overworld; level band 20,,,,keep,none,,Scientific name Ossarius eques
+enderzoology,mob:enderzoology:fallen_mount,Fallen Mount,mob,2,Found in overworld; level band 20,,,,keep,none,,Scientific name Necrosus equinus bellator
+enderzoology,mob:enderzoology:infested_zombie,Infested Zombie,mob,1,Found in overworld; level band 10,,,,keep,none,,Scientific name Necrosus infestus
+enderzoology,mob:enderzoology:owl,Owl,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Bubo bubo
+enderzoology,mob:enderzoology:wither_cat,Wither Cat,mob,4,Found in swamp; level band 40,,,,keep,none,,Scientific name Felis marcescens
+enderzoology,mob:enderzoology:wither_witch,Wither Witch,mob,4,Found in swamp; level band 40,,,,keep,none,,Scientific name Venefica marcescens
+friendsandfoes,mob:friendsandfoes:barnacle,Barnacle,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Balanus vorax
+friendsandfoes,mob:friendsandfoes:copper_golem,Copper Golem,mob,1,Found in overworld; level band 10,,,,keep,none,,Scientific name Golemus cupreus
+friendsandfoes,mob:friendsandfoes:crab,Crab,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Minuca pugnax
+friendsandfoes,mob:friendsandfoes:glare,Glare,mob,3,Found in lush caves; level band 30,,,,keep,none,,Scientific name Muscolux lucifuga
+friendsandfoes,mob:friendsandfoes:iceologer,Iceologer,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Exsulus glaciator
+friendsandfoes,mob:friendsandfoes:illusioner,Illusioner,mob,2,Found in taiga; level band 20,,,,keep,none,,Scientific name Exsulus illusor
+friendsandfoes,mob:friendsandfoes:mauler,Mauler,mob,1,"Found in savanna, badlands; level band 10",,,,keep,none,,Scientific name Gulocrocus avidus
+friendsandfoes,mob:friendsandfoes:moobloom,Moobloom,mob,0,Found in flower forest; level band 1,,,,keep,none,,Scientific name Bos taurus floriferus
+friendsandfoes,mob:friendsandfoes:penguin,Penguin,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Spheniscus humboldti
+friendsandfoes,mob:friendsandfoes:rascal,Rascal,mob,1,Found in cave; level band 10,,,,keep,none,,Scientific name Furunculus ludens
+friendsandfoes,mob:friendsandfoes:tuff_golem,Tuff Golem,mob,3,Found in overworld; level band 30,,,,keep,none,,Scientific name Golemus tofaceus
+friendsandfoes,mob:friendsandfoes:wildfire,Wildfire,miniboss,5,Its citadel in the Nether; it wakes when you enter. Shields of four blazes; level band 50,,,,keep,none,,"Mid-boss. Drops blaze rods and its crown fragments; no core, no ladder rung. Scientific name Flammator dominus"
+naturalist,mob:naturalist:alligator,Alligator,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Alligator mississippiensis
 naturalist,mob:naturalist:anglerfish,Anglerfish,mob,3,Found in deep ocean; level band 30 (spawn removed),,,,worldgen,datapack,"spawn:angler_fish (lure, night-vision meat, olive variant)",Duplicate animal; Melanocetus johnsonii. Page kept for eggs and kin
 naturalist,mob:naturalist:ant,Ant,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:ant (anthills, ant mounds, pupae, rot)",Duplicate animal; Formica rufa. Page kept for eggs and kin
-naturalist,mob:naturalist:bass,Bass,mob,0,Found in river; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Micropterus salmoides
-naturalist,mob:naturalist:bear,Bear,mob,1,Found in forest; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ursus arctos
-naturalist,mob:naturalist:bird,Bird,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cardinalis cardinalis
-naturalist,mob:naturalist:black_bear,Black Bear,mob,1,Found in forest; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ursus americanus
+naturalist,mob:naturalist:bass,Bass,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Micropterus salmoides
+naturalist,mob:naturalist:bear,Bear,mob,1,Found in forest; level band 10,,,,keep,none,,Scientific name Ursus arctos
+naturalist,mob:naturalist:bird,Bird,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Cardinalis cardinalis
+naturalist,mob:naturalist:black_bear,Black Bear,mob,1,Found in forest; level band 10,,,,keep,none,,Scientific name Ursus americanus
 naturalist,mob:naturalist:blobfish,Blobfish,mob,3,Found in deep ocean; level band 30 (spawn removed),,,,worldgen,datapack,alexsmobs:blobfish (bursts when hauled up from the deep),Duplicate animal; Psychrolutes marcidus. Page kept for eggs and kin
-naturalist,mob:naturalist:boar,Boar,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sus scrofa
+naturalist,mob:naturalist:boar,Boar,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Sus scrofa
 naturalist,mob:naturalist:butterfly,Butterfly,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,"Bok's butterflies (40 species, the Bug Collector's Bible)",Duplicate animal; Pieris rapae. Page kept for eggs and kin
-naturalist,mob:naturalist:capybara,Capybara,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hydrochoerus hydrochaeris
+naturalist,mob:naturalist:capybara,Capybara,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Hydrochoerus hydrochaeris
 naturalist,mob:naturalist:caterpillar,Caterpillar,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,Bok's butterflies' caterpillars,Duplicate animal; Pieris rapae. Page kept for eggs and kin
 naturalist,mob:naturalist:catfish,Catfish,mob,0,Found in river; level band 1 (spawn removed),,,,worldgen,datapack,"alexsmobs:catfish (three sizes, swallows items)",Duplicate animal; Silurus glanis. Page kept for eggs and kin
 naturalist,mob:naturalist:clam,Clam,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:clam (shell fragments, clam cases, chowder, pigment variants)",Duplicate animal; Mercenaria mercenaria. Page kept for eggs and kin
 naturalist,mob:naturalist:crab,Crab,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,friendsandfoes:crab (claws extend reach),Duplicate animal; Minuca pugnax. Page kept for eggs and kin
-naturalist,mob:naturalist:deer,Deer,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Odocoileus virginianus
-naturalist,mob:naturalist:desert_scorpion,Desert Scorpion,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hadrurus arizonensis
-naturalist,mob:naturalist:dragonfly,Dragonfly,mob,0,Found in swamp; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Anax junius
-naturalist,mob:naturalist:duck,Duck,mob,0,Found in river; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Anas platyrhynchos
+naturalist,mob:naturalist:deer,Deer,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Odocoileus virginianus
+naturalist,mob:naturalist:desert_scorpion,Desert Scorpion,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Hadrurus arizonensis
+naturalist,mob:naturalist:dragonfly,Dragonfly,mob,0,Found in swamp; level band 1,,,,keep,none,,Scientific name Anax junius
+naturalist,mob:naturalist:duck,Duck,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Anas platyrhynchos
 naturalist,mob:naturalist:elephant,Elephant,mob,1,Found in savanna; level band 10 (spawn removed),,,,worldgen,datapack,"alexsmobs:elephant (carries a chest, trades)",Duplicate animal; Loxodonta africana. Page kept for eggs and kin
-naturalist,mob:naturalist:firefly,Firefly,mob,0,Found in swamp; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Photinus pyralis
-naturalist,mob:naturalist:giant_isopod,Giant Isopod,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Bathynomus giganteus
-naturalist,mob:naturalist:giraffe,Giraffe,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Giraffa camelopardalis
-naturalist,mob:naturalist:great_white_shark,Great White Shark,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Carcharodon carcharias
-naturalist,mob:naturalist:hedgehog,Hedgehog,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Erinaceus europaeus
-naturalist,mob:naturalist:hippo,Hippo,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hippopotamus amphibius
-naturalist,mob:naturalist:jellyfish,Jellyfish,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Aurelia aurita
-naturalist,mob:naturalist:jungle_scorpion,Jungle Scorpion,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Heterometrus spinifer
+naturalist,mob:naturalist:firefly,Firefly,mob,0,Found in swamp; level band 1,,,,keep,none,,Scientific name Photinus pyralis
+naturalist,mob:naturalist:giant_isopod,Giant Isopod,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Bathynomus giganteus
+naturalist,mob:naturalist:giraffe,Giraffe,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Giraffa camelopardalis
+naturalist,mob:naturalist:great_white_shark,Great White Shark,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Carcharodon carcharias
+naturalist,mob:naturalist:hedgehog,Hedgehog,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Erinaceus europaeus
+naturalist,mob:naturalist:hippo,Hippo,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Hippopotamus amphibius
+naturalist,mob:naturalist:jellyfish,Jellyfish,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Aurelia aurita
+naturalist,mob:naturalist:jungle_scorpion,Jungle Scorpion,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Heterometrus spinifer
 naturalist,mob:naturalist:komodo_dragon,Komodo Dragon,mob,1,Found in jungle; level band 10 (spawn removed),,,,worldgen,datapack,"alexsmobs:komodo_dragon (venomous spit, tameable)",Duplicate animal; Varanus komodoensis. Page kept for eggs and kin
-naturalist,mob:naturalist:lion,Lion,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Panthera leo
-naturalist,mob:naturalist:lizard,Lizard,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pogona vitticeps
-naturalist,mob:naturalist:mammoth,Mammoth,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mammuthus primigenius
-naturalist,mob:naturalist:mole,Mole,mob,0,Found in plains; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Talpa europaea
-naturalist,mob:naturalist:ostrich,Ostrich,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Struthio camelus
-naturalist,mob:naturalist:piranha,Piranha,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pygocentrus nattereri
+naturalist,mob:naturalist:lion,Lion,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Panthera leo
+naturalist,mob:naturalist:lizard,Lizard,mob,1,Found in desert; level band 10,,,,keep,none,,Scientific name Pogona vitticeps
+naturalist,mob:naturalist:mammoth,Mammoth,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Mammuthus primigenius
+naturalist,mob:naturalist:mole,Mole,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Talpa europaea
+naturalist,mob:naturalist:ostrich,Ostrich,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Struthio camelus
+naturalist,mob:naturalist:piranha,Piranha,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Pygocentrus nattereri
 naturalist,mob:naturalist:rat,Rat,mob,0,Found in overworld; level band 1 (spawn removed),,,,worldgen,datapack,exile_legends:rat (the settlement pest),Duplicate animal; Rattus norvegicus. Page kept for eggs and kin
-naturalist,mob:naturalist:ray,Ray,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Dasyatis pastinaca
+naturalist,mob:naturalist:ray,Ray,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Dasyatis pastinaca
 naturalist,mob:naturalist:rhino,Rhino,mob,1,Found in savanna; level band 10 (spawn removed),,,,worldgen,datapack,alexsmobs:rhinoceros,Duplicate animal; Ceratotherium simum. Page kept for eggs and kin
 naturalist,mob:naturalist:snail,Snail,mob,0,Found in forest; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:snail (shell, mucus, eggs, escargot)",Duplicate animal; Cornu aspersum. Page kept for eggs and kin
-naturalist,mob:naturalist:snake,Snake,mob,0,Found in swamp; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pantherophis guttatus
-naturalist,mob:naturalist:starfish,Starfish,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Asterias rubens
-naturalist,mob:naturalist:tiger,Tiger,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Panthera tigris
-naturalist,mob:naturalist:tortoise,Tortoise,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Testudo hermanni
+naturalist,mob:naturalist:snake,Snake,mob,0,Found in swamp; level band 1,,,,keep,none,,Scientific name Pantherophis guttatus
+naturalist,mob:naturalist:starfish,Starfish,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Asterias rubens
+naturalist,mob:naturalist:tiger,Tiger,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Panthera tigris
+naturalist,mob:naturalist:tortoise,Tortoise,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Testudo hermanni
 naturalist,mob:naturalist:turkey,Turkey,mob,0,Found in forest; level band 1 (spawn removed),,,,worldgen,datapack,"hybrid_birds:turkey (the live bird; Autumnity's roast is the dish, #657)",Duplicate animal; Meleagris gallopavo. Page kept for eggs and kin
-naturalist,mob:naturalist:vulture,Vulture,mob,1,Found in badlands; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cathartes aura
-naturalist,mob:naturalist:whale,Whale,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Megaptera novaeangliae
-naturalist,mob:naturalist:zebra,Zebra,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Equus quagga
-variantsandventures,mob:variantsandventures:gelid,Gelid,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Necrosus vulgaris glacialis
-variantsandventures,mob:variantsandventures:murk,Murk,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ossarius sagittarius submersus
-variantsandventures,mob:variantsandventures:thicket,Thicket,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Necrosus vulgaris silvestris
-variantsandventures,mob:variantsandventures:verdant,Verdant,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ossarius sagittarius silvicola
+naturalist,mob:naturalist:vulture,Vulture,mob,1,Found in badlands; level band 10,,,,keep,none,,Scientific name Cathartes aura
+naturalist,mob:naturalist:whale,Whale,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Megaptera novaeangliae
+naturalist,mob:naturalist:zebra,Zebra,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Equus quagga
+variantsandventures,mob:variantsandventures:gelid,Gelid,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Necrosus vulgaris glacialis
+variantsandventures,mob:variantsandventures:murk,Murk,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Ossarius sagittarius submersus
+variantsandventures,mob:variantsandventures:thicket,Thicket,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Necrosus vulgaris silvestris
+variantsandventures,mob:variantsandventures:verdant,Verdant,mob,1,Found in jungle; level band 10,,,,keep,none,,Scientific name Ossarius sagittarius silvicola
 enderzoology,enchantment:enderzoology:soulbound,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,tconstruct:soulbound,
 enderzoology,enchantment:enderzoology:repellent,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 enderzoology,enchantment:enderzoology:decay,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,tconstruct:necrotic,
@@ -619,7 +619,7 @@ species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and fl
 species,mechanic:species:mammutilation_remnant,Mammutilation remnant,mechanic,2,Frozen biomes: frozen meat and hair under the ice,,,,keep,none,,Lightning wakes the Mammutilation
 species,structure:species:spectralibur_chamber,Spectralibur Chamber,structure,2,Forests; waves of spectres guard Spectralibur on its pedestal,,,,hook,core-hook,"Spectralibur becomes a Tinkers summoning modifier (gear family, #578)",Its prize is gear (rule 6)
 species,structure:species:libra,Libra,structure,1,"Taiga, mountains, dark forest",,,,loot,datapack,,Chest loses XP bottles (rule 8) and the Scattershot book
-species,mechanic:species:limpet_ores,Limpet ores,mechanic,1,"A limpet's shell holds coal or amethyst; lapis, diamond, emerald and uranium entries are off",,,,config,datapack,,"data/species/gameplay/limpet_ores overrides. Lapis is Act 3, diamond Act 6, emerald cut (rule 8)"
+species,mechanic:species:limpet_ores,Limpet ores,mechanic,1,"A limpet keeps a plain shell: every ore entry (coal, amethyst, lapis, diamond, emerald, uranium) is off",,,,config,datapack,,"data/species/gameplay/limpet_ores overrides (fauna_wave3.py OVERRIDES). Ores are finite before Act 7 (rule 5), and Act 7's renewable ores are Mystical Agriculture's crops, so the shells stay off for good (#644)"
 species,mechanic:species:cruncher_pellets,Cruncher pellets,mechanic,2,A fed cruncher coughs up a pellet holding the drops of the mobs it ate,,,,keep,none,,The drops are those mobs' own; mob heads come this way
 species,mechanic:species:goober_goo,Goober goo,mechanic,1,"A tickled goober sneezes goo that turns grass, moss and mushrooms alphacene",,,,keep,none,,
 species,mechanic:species:bewereager_full_moon,Full-moon wolves,mechanic,1,Tamed wolves turn into bewereagers on full-moon nights,,,,keep,none,,Server config tamedWolvesTransform (default true); a design call
@@ -628,54 +628,54 @@ species,mechanic:species:enchantments,Crankbow enchantments,mechanic,-,"Capacity
 spawn,loot:spawn:blocks/unstable_heliostone,,loot,3,Volcano eruptions,,,,loot,datapack,,Raw ores and diamonds removed: sunstone offerings would make volcanoes an endless ore source
 spawn,mechanic:spawn:island_crab_spawns,,mechanic,2,Spawn's islands,,,,worldgen,datapack,friendsandfoes:crab,The islands' own spawn features lose the coastal crab (remove_spawns can't reach them)
 spawn,recipe:spawn:octoduct,,recipe,3,Sand and a Create deployer,,,,recipe,datapack,,"The vanilla dispenser is cut (Create's deployer does its job), so the octoduct takes the deployer"
-spawn,mob:spawn:angler_fish,Angler Fish,mob,3,"Found in deep cold ocean, deep frozen ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Melanocetus johnsonii
-spawn,mob:spawn:ant,Ant,mob,0,"Found in plains, savanna, forest, ant gardens; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Formica rufa
-spawn,mob:spawn:barbed,Barbed,mob,3,"Found in warm ocean, lukewarm ocean, tropical island, volcanic island; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Diodon barbifer
-spawn,mob:spawn:barracuda,Barracuda,mob,3,"Found in deep lukewarm ocean, deep warm ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sphyraena barracuda
-spawn,mob:spawn:blenny,Blenny,mob,2,Found in tide pool; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Lipophrys pholis
-spawn,mob:spawn:bluefish,Bluefish,mob,3,"Found in ocean, cold ocean, deep ocean, deep cold ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pomatomus saltatrix
-spawn,mob:spawn:booby,Booby,mob,2,Found in sandy island; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sula nebouxii
-spawn,mob:spawn:clam,Clam,mob,0,"Found in beach, ocean, tide pool; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mercenaria mercenaria
+spawn,mob:spawn:angler_fish,Angler Fish,mob,3,"Found in deep cold ocean, deep frozen ocean; level band 30",,,,keep,none,,Scientific name Melanocetus johnsonii
+spawn,mob:spawn:ant,Ant,mob,0,"Found in plains, savanna, forest, ant gardens; level band 1",,,,keep,none,,Scientific name Formica rufa
+spawn,mob:spawn:barbed,Barbed,mob,3,"Found in warm ocean, lukewarm ocean, tropical island, volcanic island; level band 30",,,,keep,none,,Scientific name Diodon barbifer
+spawn,mob:spawn:barracuda,Barracuda,mob,3,"Found in deep lukewarm ocean, deep warm ocean; level band 30",,,,keep,none,,Scientific name Sphyraena barracuda
+spawn,mob:spawn:blenny,Blenny,mob,2,Found in tide pool; level band 20,,,,keep,none,,Scientific name Lipophrys pholis
+spawn,mob:spawn:bluefish,Bluefish,mob,3,"Found in ocean, cold ocean, deep ocean, deep cold ocean; level band 30",,,,keep,none,,Scientific name Pomatomus saltatrix
+spawn,mob:spawn:booby,Booby,mob,2,Found in sandy island; level band 20,,,,keep,none,,Scientific name Sula nebouxii
+spawn,mob:spawn:clam,Clam,mob,0,"Found in beach, ocean, tide pool; level band 1",,,,keep,none,,Scientific name Mercenaria mercenaria
 spawn,mob:spawn:coastal_crab,Coastal Crab,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,friendsandfoes:crab (claws extend reach),Duplicate animal; Minuca pugnax. Page kept for eggs and kin
-spawn,mob:spawn:dodo,Dodo,mob,2,Found in dodo island; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Raphus cucullatus
-spawn,mob:spawn:firekeeper,Firekeeper,mob,3,Found in volcanic island; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pyrocustos torridus
-spawn,mob:spawn:flukeshroom,Flukeshroom,mob,1,Found in mushroom fields; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Dugong dugon fungiferus
-spawn,mob:spawn:hamster,Hamster,mob,0,"Found in plains, sunflower plains, meadow; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mesocricetus auratus
-spawn,mob:spawn:herring,Herring,mob,3,"Found in ocean, lukewarm ocean, deep ocean, seagrass meadow; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Clupea harengus
-spawn,mob:spawn:iguana,Iguana,mob,2,"Found in tropical island, volcanic island; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Iguana iguana
-spawn,mob:spawn:marine_iguana,Marine Iguana,mob,3,Found in deep warm ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Amblyrhynchus cristatus
-spawn,mob:spawn:octopus,Octopus,mob,2,"Found in ocean, tide pool; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Octopus vulgaris
-spawn,mob:spawn:pilot_fish,Pilot Fish,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Naucrates ductor
-spawn,mob:spawn:sea_cow,Sea Cow,mob,3,Found in seagrass meadow; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Dugong dugon
-spawn,mob:spawn:seahorse,Seahorse,mob,2,"Found in seagrass meadow, warm ocean, tide pool; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hippocampus hippocampus
-spawn,mob:spawn:seal,Seal,mob,2,"Found in frozen ocean, deep frozen ocean, cold island; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phoca vitulina
-spawn,mob:spawn:snail,Snail,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cornu aspersum
-spawn,mob:spawn:spider_crab,Spider Crab,mob,3,"Found in cold ocean, frozen ocean, cold island, tide pool; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Hyas araneus
-spawn,mob:spawn:stickbug,Stickbug,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Carausius morosus
-spawn,mob:spawn:stranded,Stranded,mob,3,Found in ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Naufragus cirripes
-spawn,mob:spawn:sunfish,Sunfish,mob,3,"Found in cold ocean, lukewarm ocean, deep cold ocean, deep lukewarm ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mola mola
-spawn,mob:spawn:tuna,Tuna,mob,3,"Found in deep ocean, deep cold ocean; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Thunnus thynnus
-species,mob:species:bewereager,Bewereager,mob,1,Found in overworld; tamed wolves turn on full-moon nights; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Castor lycanthropus. Hostile; drops werefang and iron
-species,mob:species:birt,Birt,mob,0,Found in birch and flower forests (birted birch trees); level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs
-species,mob:species:cliff_hanger,Cliff Hanger,mob,1,Found in overworld stone and cliffs; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pendulator insidians rupestris. Hostile ambusher; drops coil
-species,mob:species:cruncher,Cruncher,mob,2,"Found in hatched from a cruncher egg (dig sites, epic finds); level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),"Scientific name Frangosaurus vorax. Fed meat, it hunts and coughs up pellets of its kills' drops"
-species,mob:species:deepfish,Deepfish,mob,1,Found in underground water; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Abyssopiscis ululans. Bucketable; drops slime
-species,mob:species:droul,Droul,mob,2,Found in overworld; besieges at night; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ghula sanguinaria. Hostile
-species,mob:species:flaminco,Flaminco,mob,0,"Found in swamp, mangrove swamp, river, beach; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phoenicopterus gyrans. No loot table
-species,mob:species:ghoul,Ghoul,mob,1,Found in overworld at night; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ghula vigilans. Hostile
-species,mob:species:goober,Goober,mob,1,Found in hatched from a petrified egg (paleontology dig sites); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sternutosaurus somnolentus. Its sneeze (goober goo) turns blocks alphacene
-species,mob:species:leaf_hanger,Leaf Hanger,mob,1,"Found in swamp, mangrove swamp, lush caves; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pendulator insidians frondicola. Hostile ambusher; drops coil
-species,mob:species:limpet,Limpet,mob,1,Found in cave stone (not the deep dark); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Gemmipatella lapidaria. Rockhounding: its shell holds coal or amethyst only (mechanic row)
-species,mob:species:mammutilation,Mammutilation,mob,2,"Found in remnants in frozen peaks, ice spikes, frozen rivers and oceans; woken by lightning; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mammuthus fulminatus. Gives ichor; kin of Naturalist's mammoth
-species,mob:species:quake,Quake,mob,2,Found in overworld at night; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Tremor percussor. Hostile; drops the kinetic core and the Spawner disc
-species,mob:species:spectre,Spectre,mob,2,Found in the Spectralibur Chamber (forests); released by Spectralibur; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phantasma gladiatorium. Hostile; drops broken links
-species,mob:species:fracture,Fracture,mob,2,Found in a fractured item in a jukebox (unverified); level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),No Systema name yet: proposed Fractura dissonans (request); fractures music discs
-species,mob:species:springling,Springling,mob,1,Found in hatched from a springling egg (dig sites); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Spiracollis extensibilis. Tamed with saplings
-species,mob:species:stackatick,Stackatick,mob,1,"Found in badlands, savanna; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),"Scientific name Cumulixodes turritus. Tamed with honeycomb, bred on honeycomb blocks"
-species,mob:species:treeper,Treeper,mob,1,Found in old growth spruce and pine taiga; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Silvambulus pinifer. Drops the ancient pinecone
-species,mob:species:trooper,Trooper,mob,1,Found in grown from a planted ancient pinecone; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Silvambulus pinifer. The treeper's sapling form; tameable
-species,mob:species:wicked,Wicked,mob,1,Found in overworld at night; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Obsessor nequam. Hostile; drops wicked wax
-species,mob:species:wraptor,Wraptor,mob,5,"Found in warped forest (the Nether), wraptor coops; level band 50",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Plumiraptor distortus. Sheared for feathers; eggs hatch under an anvil
+spawn,mob:spawn:dodo,Dodo,mob,2,Found in dodo island; level band 20,,,,keep,none,,Scientific name Raphus cucullatus
+spawn,mob:spawn:firekeeper,Firekeeper,mob,3,Found in volcanic island; level band 30,,,,keep,none,,Scientific name Pyrocustos torridus
+spawn,mob:spawn:flukeshroom,Flukeshroom,mob,1,Found in mushroom fields; level band 10,,,,keep,none,,Scientific name Dugong dugon fungiferus
+spawn,mob:spawn:hamster,Hamster,mob,0,"Found in plains, sunflower plains, meadow; level band 1",,,,keep,none,,Scientific name Mesocricetus auratus
+spawn,mob:spawn:herring,Herring,mob,3,"Found in ocean, lukewarm ocean, deep ocean, seagrass meadow; level band 30",,,,keep,none,,Scientific name Clupea harengus
+spawn,mob:spawn:iguana,Iguana,mob,2,"Found in tropical island, volcanic island; level band 20",,,,keep,none,,Scientific name Iguana iguana
+spawn,mob:spawn:marine_iguana,Marine Iguana,mob,3,Found in deep warm ocean; level band 30,,,,keep,none,,Scientific name Amblyrhynchus cristatus
+spawn,mob:spawn:octopus,Octopus,mob,2,"Found in ocean, tide pool; level band 20",,,,keep,none,,Scientific name Octopus vulgaris
+spawn,mob:spawn:pilot_fish,Pilot Fish,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Naucrates ductor
+spawn,mob:spawn:sea_cow,Sea Cow,mob,3,Found in seagrass meadow; level band 30,,,,keep,none,,Scientific name Dugong dugon
+spawn,mob:spawn:seahorse,Seahorse,mob,2,"Found in seagrass meadow, warm ocean, tide pool; level band 20",,,,keep,none,,Scientific name Hippocampus hippocampus
+spawn,mob:spawn:seal,Seal,mob,2,"Found in frozen ocean, deep frozen ocean, cold island; level band 20",,,,keep,none,,Scientific name Phoca vitulina
+spawn,mob:spawn:snail,Snail,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Cornu aspersum
+spawn,mob:spawn:spider_crab,Spider Crab,mob,3,"Found in cold ocean, frozen ocean, cold island, tide pool; level band 30",,,,keep,none,,Scientific name Hyas araneus
+spawn,mob:spawn:stickbug,Stickbug,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Carausius morosus
+spawn,mob:spawn:stranded,Stranded,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Naufragus cirripes
+spawn,mob:spawn:sunfish,Sunfish,mob,3,"Found in cold ocean, lukewarm ocean, deep cold ocean, deep lukewarm ocean; level band 30",,,,keep,none,,Scientific name Mola mola
+spawn,mob:spawn:tuna,Tuna,mob,3,"Found in deep ocean, deep cold ocean; level band 30",,,,keep,none,,Scientific name Thunnus thynnus
+species,mob:species:bewereager,Bewereager,mob,1,Found in overworld; tamed wolves turn on full-moon nights; level band 10,,,,keep,none,,Scientific name Castor lycanthropus. Hostile; drops werefang and iron
+species,mob:species:birt,Birt,mob,0,Found in birch and flower forests (birted birch trees); level band 1,,,,keep,none,,Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs
+species,mob:species:cliff_hanger,Cliff Hanger,mob,1,Found in overworld stone and cliffs; level band 10,,,,keep,none,,Scientific name Pendulator insidians rupestris. Hostile ambusher; drops coil
+species,mob:species:cruncher,Cruncher,mob,2,"Found in hatched from a cruncher egg (dig sites, epic finds); level band 20",,,,keep,none,,"Scientific name Frangosaurus vorax. Fed meat, it hunts and coughs up pellets of its kills' drops"
+species,mob:species:deepfish,Deepfish,mob,1,Found in underground water; level band 10,,,,keep,none,,Scientific name Abyssopiscis ululans. Bucketable; drops slime
+species,mob:species:droul,Droul,mob,2,Found in overworld; besieges at night; level band 20,,,,keep,none,,Scientific name Ghula sanguinaria. Hostile
+species,mob:species:flaminco,Flaminco,mob,0,"Found in swamp, mangrove swamp, river, beach; level band 1",,,,keep,none,,Scientific name Phoenicopterus gyrans. No loot table
+species,mob:species:ghoul,Ghoul,mob,1,Found in overworld at night; level band 10,,,,keep,none,,Scientific name Ghula vigilans. Hostile
+species,mob:species:goober,Goober,mob,1,Found in hatched from a petrified egg (paleontology dig sites); level band 10,,,,keep,none,,Scientific name Sternutosaurus somnolentus. Its sneeze (goober goo) turns blocks alphacene
+species,mob:species:leaf_hanger,Leaf Hanger,mob,1,"Found in swamp, mangrove swamp, lush caves; level band 10",,,,keep,none,,Scientific name Pendulator insidians frondicola. Hostile ambusher; drops coil
+species,mob:species:limpet,Limpet,mob,1,Found in cave stone (not the deep dark); level band 10,,,,keep,none,,"Scientific name Gemmipatella lapidaria. Rockhounding: a plain shell, no ore (mechanic row)"
+species,mob:species:mammutilation,Mammutilation,mob,2,"Found in remnants in frozen peaks, ice spikes, frozen rivers and oceans; woken by lightning; level band 20",,,,keep,none,,Scientific name Mammuthus fulminatus. Gives ichor; kin of Naturalist's mammoth
+species,mob:species:quake,Quake,mob,2,Found in overworld at night; level band 20,,,,keep,none,,Scientific name Tremor percussor. Hostile; drops the kinetic core and the Spawner disc
+species,mob:species:spectre,Spectre,mob,2,Found in the Spectralibur Chamber (forests); released by Spectralibur; level band 20,,,,keep,none,,Scientific name Phantasma gladiatorium. Hostile; drops broken links
+species,mob:species:fracture,Fracture,mob,2,Overworld: very rarely breaks out where a block is broken or a portal lights; level band 20,,,,keep,none,,Scientific name Fractor discophagus. Changes what it is given (Species' fractured recipes); bestiary page (#644)
+species,mob:species:springling,Springling,mob,1,Found in hatched from a springling egg (dig sites); level band 10,,,,keep,none,,Scientific name Spiracollis extensibilis. Tamed with saplings
+species,mob:species:stackatick,Stackatick,mob,1,"Found in badlands, savanna; level band 10",,,,keep,none,,"Scientific name Cumulixodes turritus. Tamed with honeycomb, bred on honeycomb blocks"
+species,mob:species:treeper,Treeper,mob,1,Found in old growth spruce and pine taiga; level band 10,,,,keep,none,,Scientific name Silvambulus pinifer. Drops the ancient pinecone
+species,mob:species:trooper,Trooper,mob,1,Found in grown from a planted ancient pinecone; level band 10,,,,keep,none,,Scientific name Silvambulus pinifer. The treeper's sapling form; tameable
+species,mob:species:wicked,Wicked,mob,1,Found in overworld at night; level band 10,,,,keep,none,,Scientific name Obsessor nequam. Hostile; drops wicked wax
+species,mob:species:wraptor,Wraptor,mob,5,"Found in warped forest (the Nether), wraptor coops; level band 50",,,,keep,none,,Scientific name Plumiraptor distortus. Sheared for feathers; eggs hatch under an anvil
 species,enchantment:species:capacity,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 species,enchantment:species:quick_crank,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 species,enchantment:species:scattershot,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
@@ -713,11 +713,14 @@ mobs_of_mythology,mobs_of_mythology:basilisk_head,Basilisk Head,item,3,"Basilisk
 mobs_of_mythology,mobs_of_mythology:drake_egg,,item,3,Drakes in the badlands and deserts,,,,keep,none,,Hatches a tameable drake
 mobs_of_mythology,recipe:mobs_of_mythology:bronze_ingot,Bronze ingot,recipe,-,Recipe removed,,,,cut,datapack,the pack's bronze (Act 3 alloy),"Shapeless four copper and four iron: a second bronze route, and the wrong alloy (rules 1 and 7)"
 mobs_of_mythology,structure:mobs_of_mythology:automaton_structure,,structure,3,"Mountains (rare: spacing 50, frequency 0.1)",,,,keep,none,,An automaton's ruin; its guardian drops bronze and gears
-mobs_of_mythology,mob:mobs_of_mythology:automaton,Automaton,mob,3,Found in automaton structure; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Golemus aeneus
-mobs_of_mythology,mob:mobs_of_mythology:basilisk,Basilisk,mob,3,Found in badlands; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Petrophthalmus rex
-mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in temperate/overworld, hot/overworld; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Caprisuga nocturna
-mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Drakon minor
-mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Koboldus palustris
-mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Koboldus palustris bellator
-mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Equus alatus
-mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,0,Found in swamp; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Amanita ambulans
+mobs_of_mythology,mob:mobs_of_mythology:automaton,Automaton,mob,3,Found in automaton structure; level band 30,,,,keep,none,,Scientific name Golemus aeneus
+mobs_of_mythology,mob:mobs_of_mythology:basilisk,Basilisk,mob,3,Found in badlands; level band 30,,,,keep,none,,Scientific name Petrophthalmus rex
+mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in temperate/overworld, hot/overworld; level band 10",,,,keep,none,,Scientific name Caprisuga nocturna
+mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 30",,,,keep,none,,Scientific name Drakon minor
+mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 10",,,,keep,none,,Scientific name Koboldus palustris
+mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,keep,none,,Scientific name Koboldus palustris bellator
+mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Equus alatus
+mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,0,Found in swamp; level band 1,,,,keep,none,,Scientific name Amanita ambulans
+species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+moremobvariants,mechanic:moremobvariants,More Mob Variants,mechanic,0,Vanilla mobs' coats by biome,,,,keep,none,,"Coats and small traits on vanilla mobs (horned sheep in the cold, mossy and sandy skeletons, muddy pigs); no items or entities. Its extra wolf spawns (sparse jungle, savanna plateau, wooded badlands) stand (#592)"

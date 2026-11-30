@@ -58,6 +58,7 @@ TIERS = [
     Tier("imperium", "Bolted grist", 8, 55, {"tag": "c:ingots/platinum"}, "harvest: the harvester reaps and replants a field", 7),
     Tier("supremium", "Pure grist", 8, 60, {"item": "minecraft:dragon_breath"}, "the rarest seeds: diamond, emerald, netherite, platinum", 9),
 ]
+# Bolted and pure grist stay Act 8: Agradditions' insanium (Prometheum) is the Act 9 grade, and no grade is Act 10 (#360).
 CATALYST_NAMES = ["", "a certus quartz (Act 7)", "a fluix crystal (Act 7)", "a platinum ingot (Act 8)", "dragon's breath (Act 8)"]
 # Crops are registered tier by tier; #mysticalagriculture:crops lists them in that order. First crop of tiers 2..5:
 TIER_STARTS = ["nature", "iron", "gold", "diamond"]

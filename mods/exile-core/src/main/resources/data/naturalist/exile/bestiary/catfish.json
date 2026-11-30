@@ -10,9 +10,9 @@
     "minecraft:swamp"
   ],
   "drops": "naturalist:entities/catfish",
-  "lore": "exile_core.bestiary.naturalist.catfish.lore",
-  "behaviour": "exile_core.bestiary.naturalist.catfish.behaviour",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.catfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.catfish.behaviour"
 }
