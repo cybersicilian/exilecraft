@@ -2297,3 +2297,4 @@ wildernature,mob:wildernature:squirrel,Squirrel,mob,0,Act 0 wilds,,,,keep,none,,
 wildernature,mob:wildernature:swift_fox,Swift Fox,mob,0,Act 0 wilds,,,,keep,none,,Systema: Vulpes velox
 wildernature,mob:wildernature:termite,Termite,mob,0,Act 0 wilds,,,,keep,none,,Systema: Macrotermes bellicosus
 wildernature,mob:wildernature:turkey,Turkey,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,hybrid_birds:turkey,
+wildernature,loot:wildernature:bounty/*,Bounty rewards,loot,0,"Unreachable while the board is cut; rewritten so nothing pays emeralds or XP",,,,loot,datapack,,"Rule 8 (#990): emeralds become copper coins (silver in the elite bounty), experience bottles removed; bountyExperienceMultiplier 0 in wildernature-common.toml. Gear already Tinkers (gear scrub)"

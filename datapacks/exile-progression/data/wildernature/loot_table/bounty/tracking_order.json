@@ -93,7 +93,7 @@
         {
           "type": "minecraft:item",
           "weight": 8,
-          "name": "minecraft:emerald",
+          "name": "exile_commons:copper_coin",
           "functions": [
             {
               "function": "minecraft:set_count",
