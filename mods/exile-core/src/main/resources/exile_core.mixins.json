@@ -21,6 +21,7 @@
     "storage.BarrelItemsOnlyMixin",
     "storage.ShulkerBoxItemsOnlyMixin",
     "CraftingMenuStationMixin",
+    "LoomResultMixin",
     "MerchantPurseMixin",
     "MerchantCounterMixin",
     "ItemCostRefusedMixin",
