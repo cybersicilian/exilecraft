@@ -99545,11 +99545,8 @@
     },
     {
       "id": "dndesires:asphalt",
-      "act": 1,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:black_asphalt",

@@ -1833,7 +1833,8 @@ cut or moved rows in the ledger; check_holes adds no hole.
 13. **Linked controls.** Create: Connected's 17 linked levers, buttons and the like move to Act 4 (engineering 22),
     beside the redstone links.
 14. **Asphalt.** Diesel's crude-oil asphalt block is the one mix; D&D's mix is off and its colours take Diesel's block
-    through `#dndesires:asphalts`.
+    through `#dndesires:asphalts`. Plain `dndesires:asphalt` is cut for Diesel's block (#861): washing a coloured D&D
+    asphalt gives Diesel's block, and the dye-blowing sets take it.
 15. **Drying racks.** Already done: Petrolpark's rack is off; Twilight's stays.
 
 
