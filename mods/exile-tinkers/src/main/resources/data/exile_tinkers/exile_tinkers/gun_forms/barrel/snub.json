@@ -1,0 +1,23 @@
+{
+  "part": "barrel",
+  "made": {
+    "forging": "exile_tinkers:parts/gun_barrel_snub"
+  },
+  "effects": [
+    {
+      "when": "always",
+      "stat": "fire_rate",
+      "multiply": 1.25
+    },
+    {
+      "when": "always",
+      "stat": "spread",
+      "multiply": 1.4
+    },
+    {
+      "when": "always",
+      "stat": "damage",
+      "multiply": 0.9
+    }
+  ]
+}

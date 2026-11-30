@@ -2058,3 +2058,23 @@ in the overworld (686 graded by ring), 80 in the Nether, 59 in the Aether, 44 in
 8. **Not rebuilt:** our own landmarks (written for their ring), Creating Space's (unreachable), and the mods pack-run
    lacks: Goety, Eternal Nether, Goety's Delight, Superb Warfare, Weapon Master (#725). Older generators that still
    write single-act chest tables are #726. In-game check of the ring condition: boot test deferred to #632.
+
+## gun forms (Ian, 2026-11-29: "go full borderlands" on gun components)
+
+Design in `docs/gun-forms.md`; data from `mods/exile-tinkers/tools/gen_gun_forms.py`.
+
+1. **Forms on the three parts, no new part items.** A form is the row a part was forged or carved from, carried as a
+   component, so the bench, plans, vise and repairs need no change. Options: (a) forms on barrel, lock and stock;
+   (b) new sight, magazine and muzzle parts. Applied: (a); Iron's modifiers already fill the sight, muzzle and
+   magazine slots (scope, suppressor, bayonet, mechanical repeater) at the vise, and a second way would break rule 1.
+2. **The lock is the house, and a house's signature is a condition.** Iron's modifiers already own the flat verbs
+   (elements, explosions, seeking, ricochet, piercing, scatter, ammo saving), so a house turns one on only while
+   something is true: airborne, braced, sprinting, hurt, after a kill, steady fire, a pause, the last round. Eight
+   houses; barrels and stocks are trade-offs (rule 2: sidegrades, not tiers).
+3. **Rarity is the grade, colour-coded; relic beats grade.** Worn grey, Common white, Fine green, Superior blue,
+   Masterwork purple, Relic orange. No separate rarity roll: how well it was made is how rare it is.
+4. **Guns never drop; parts do.** Raiders 5% (killed by a player), bosses 35% for their relic at Superior or better.
+   Options: a relic on every boss kill, or once per player. Applied: 35% per kill, a sensible default to tune.
+5. **Houses open at Act 1, with no act gate.** They are sidegrades; the guns' own plans and fittings keep the acts.
+6. **Original names.** Kickwell, Steadman, Harrow, Lastwick, Spitefire, Redhand, Bracewright, Endmark; relics Last
+   Toll, Quenchbore, Damper, Leeward, each echoing its boss's signature verb.

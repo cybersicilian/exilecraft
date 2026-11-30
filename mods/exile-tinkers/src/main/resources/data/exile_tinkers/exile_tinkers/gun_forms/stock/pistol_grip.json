@@ -1,0 +1,18 @@
+{
+  "part": "stock",
+  "made": {
+    "carving": "exile_tinkers:gun_stock_pistol_grip"
+  },
+  "effects": [
+    {
+      "when": "always",
+      "stat": "fire_rate",
+      "multiply": 1.15
+    },
+    {
+      "when": "always",
+      "stat": "spread",
+      "multiply": 1.15
+    }
+  ]
+}
