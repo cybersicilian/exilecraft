@@ -424,7 +424,8 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
    10,000 FE/t) and Oritech's superconductor (Act 8, 4,194,304 FE/t), which the accelerator ring, core 7, the particle
    collector and motor, the shrinker and the overcharged crystal also take as a part. Options: (a) keep it as Oritech's
    late cable; (b) make it a faster energy wire tier (a second conduit JSON per colour); (c) keep it only as a crafting
-   part and give the late cable a new verb (rule 2 asks for a verb, not a number). **Applied: (a), left as is.**
+   part and give the late cable a new verb (rule 2 asks for a verb, not a number). **Ian, 2026-11-30: (c).** The late carrier is the
+   laser beam ([design-calls-laser-power.md](design-calls-laser-power.md) call 7).
 10. **Create's crushed ore into Oritech** (#396, weave). Letting Oritech's fragment forge take Create's `crushed_raw_*`
    would hand one tier to the next mid-chain, but it is a second recipe for one ore step (rule 1). **Applied: every tier
    starts from raw ore.** Ian to confirm.
