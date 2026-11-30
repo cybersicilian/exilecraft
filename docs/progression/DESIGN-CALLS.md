@@ -1280,7 +1280,7 @@ Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Crea
    the Horned Statue (emerald bargains, rule 8) are cut; Paraglider no longer charges running and swimming.
 2. **Heart Containers kept** at Paraglider's cap of 10 extra hearts, from Spirit Orbs at Wayside Statues (#653).
    A second heart source beside Vitality and food variety; a cap of 5 is the alternative.
-3. **Updrafts**: every heat source in the pack and any upward encased fan (spinning-only still open); lava lifts 4 blocks so
+3. **Updrafts**: every heat source in the pack and any upward encased fan while it spins (#970); lava lifts 4 blocks so
    lava seas can't be flown. Spirit Orbs: YUNG's 25%, Dungeons and Taverns and Mowzie's 50%, the Sunken Foundry vault
    always, act and Twilight bosses 4 (one heart).
 4. **Weathering reaches only one-state blocks** until #648; rates follow IW's own. IW's lava-and-water stone generators

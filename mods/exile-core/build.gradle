@@ -241,9 +241,11 @@ dependencies {
     // package names their classes, applied by CompatMixinPlugin when immersive_weathering is loaded.
     compileOnly 'maven.modrinth:AtjxBimt:n3NgrJOg'
     compileOnly 'maven.modrinth:twkfQtEc:FhoIf5nd'
+    // -PwithMovement=glider loads Paraglider alone: ParCool builds its actions from client config in every Player
+    // constructor, so a GameTest mock player crashes the server with it loaded (#970).
     if (project.hasProperty('withMovement')) {
         localRuntime 'maven.modrinth:esqWA0aQ:tkTruHIA'
-        localRuntime 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+        if (project.property('withMovement') != 'glider') localRuntime 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
     }
     // Iron's Spells (compileOnly above) also winds a Resonance cell from its mana bar (compat/irons).
     // Plain JUnit for logic with no Minecraft types, such as the HUD strip's layout (#678).

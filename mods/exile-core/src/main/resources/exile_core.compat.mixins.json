@@ -21,6 +21,7 @@
     "botania.ManaItemHandlerBodyBarMixin",
     "weathering.GrowthShapeMixin",
     "weathering.SkyTickRainMixin",
+    "paraglider.StillFanWindMixin",
     "weathering.RustRainMixin",
     "weathering.FrostRainMixin",
     "weathering.IcicleRainMixin",
