@@ -322,7 +322,8 @@ autumnity,autumnity:*ender_jack_o_lantern*,Ender jack o'lanterns,block,1,Enderge
 autumnity,mob:autumnity:turkey,Turkey (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,hybrid_birds:turkey,Hybrid Birds owns the turkey (ROSTER: one mod per animal); Systema Meleagris gallopavo kept for the record
 autumnity,autumnity:turkey,Raw turkey (placed),block,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey,
 autumnity,autumnity:turkey_piece,Raw turkey piece,item,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey,
-autumnity,autumnity:cooked_turkey*,Cooked turkey and pieces,block,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:cooked_turkey,Design call: Autumnity's placed roast as the Friendsgiving centrepiece
+autumnity,autumnity:cooked_turkey,Roast turkey (placed),block,1,"Two Hybrid Birds turkeys and a syrup bottle, roasted in the Cook's Table oven",exile:kitchen,cooking,5,recipe,datapack,,"The Friendsgiving centrepiece, eaten slice by slice (#965): a Cook's Table dish (kitchen_recipes/autumnity.json) and a food row (foods/autumnity.json); its own furnace recipes stay off"
+autumnity,autumnity:cooked_turkey_piece,Cooked turkey piece,item,1,Never made: cutting the roast into pieces is off,,,,merge,datapack,hybrid_birds:cooked_turkey,One cooked turkey item: Hybrid Birds' (#965)
 autumnity,autumnity:turkey_egg*,Turkey egg and crate,item,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey_egg,
 autumnity,mob:autumnity:snail,Snail (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,spawn:snail,Spawn owns the snail (#657; ROSTER); Systema Cepaea nemoralis kept for the record
 autumnity,autumnity:snail_goo*,Snail goo and goo block,block,-,Its snail never spawns,,,,cut,datapack,minecraft:slime_ball,

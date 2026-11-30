@@ -2579,6 +2579,11 @@ In-world checks: #1055.
   hopper pushing, pulling or picking up. A cart of a hopper that does nothing has no use, so it is cut with the crafter
   (Create's mechanical crafter is the one pattern system). Default applied; the alternative, cutting the hopper item and
   repointing its 21 consumers, costs more for no player-facing gain.
+- **Autumnity's roast is a Cook's Table feast of Hybrid Birds' turkey (#965).** Two Hybrid Birds turkeys and a syrup
+  bottle (Autumnity's own maple glaze) in the oven make `autumnity:cooked_turkey`, the placed roast eaten slice by
+  slice; its food row is a complex feast (warm belly). Autumnity's turkey pieces merge into Hybrid Birds' cooked turkey,
+  so there is one cooked turkey item. Default applied; the other way, one turkey per roast, makes the feast no bigger
+  than the bird.
 
 ## Pacing: spreading early content, soft gates (30 Nov 2026)
 

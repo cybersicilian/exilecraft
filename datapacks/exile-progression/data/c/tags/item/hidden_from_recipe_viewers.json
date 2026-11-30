@@ -5138,10 +5138,6 @@
       "required": false
     },
     {
-      "id": "autumnity:cooked_turkey",
-      "required": false
-    },
-    {
       "id": "autumnity:cooked_turkey_piece",
       "required": false
     },

@@ -25,13 +25,16 @@
     },
     {
       "id": "autumnity:cooked_turkey",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "autumnity:cooked_turkey_piece",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "autumnity:cupric_jack_o_lantern",
