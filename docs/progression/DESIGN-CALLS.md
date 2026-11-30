@@ -328,6 +328,22 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     plating, maille, a totem and two gold ingots, Act 2) is the first set. Earlier cuts made only because they weren't
     Tinkers (Mowzie's boss gear, Alex's Caves weapons and armor, golem weapons, Iron's Arms hats, the durian
     helmet) can be reopened as prefabs or legendaries. The remaining sets and those candidates are in #1007.
+    **The nine other sets (Ian, 30 Nov 2026, question cards; every recommendation taken).** Each set is a prefab
+    born with one verb:
+    - **Wither:** Withering (the existing modifier). **Warrior:** more damage the more you're hurt (Raging, on
+      armor). These were the defaults, since both modifiers already exist.
+    - **Heavy: Immovable.** No knockback; it can't be shoved or pulled; you walk slower.
+    - **Prismarine: Tideborn.** Faster swimming and longer breath, built with prismarine shards. Not its spikes, which
+      Tinkers' thorns already does.
+    - **Robe: Spellward.** Less magic damage, and attackers catch fire. The caster's armor, in dyeable cloth.
+    - **Slime: merged.** It is a look for Tinkers' slime armor, not a second slime set.
+    - **Wooden: Act 0 armor.** The first armor, before the smeltery, from wood plating and cordage. It catches arrows.
+    - **Bone: Skeleton guise.** With the full set worn, skeletons and strays don't aim at you until you hit one.
+    - **Steampunk: all four gadgets, one per piece, on steam.** A radar helmet, a clock chestplate, double-jump
+      leggings and steam-jet boots that stop fall damage.
+    - **Loot: legendaries.** The chests and mobs that carried Immersive Armors' pieces carry prefab pieces with
+      rolled materials and grade. Until that lands, its loot and mob armor are off (`pack/config/immersive_armors.json`)
+      so no hidden piece drops.
 
 ## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
 
