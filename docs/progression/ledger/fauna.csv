@@ -293,7 +293,7 @@ naturalist,mob:naturalist:snake,Snake,mob,0,Found in swamp; level band 1,,,,hook
 naturalist,mob:naturalist:starfish,Starfish,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Asterias rubens
 naturalist,mob:naturalist:tiger,Tiger,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Panthera tigris
 naturalist,mob:naturalist:tortoise,Tortoise,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Testudo hermanni
-naturalist,mob:naturalist:turkey,Turkey,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Meleagris gallopavo
+naturalist,mob:naturalist:turkey,Turkey,mob,0,Found in forest; level band 1 (spawn removed),,,,worldgen,datapack,"hybrid_birds:turkey (the live bird; Autumnity's roast is the dish, #657)",Duplicate animal; Meleagris gallopavo. Page kept for eggs and kin
 naturalist,mob:naturalist:vulture,Vulture,mob,1,Found in badlands; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cathartes aura
 naturalist,mob:naturalist:whale,Whale,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Megaptera novaeangliae
 naturalist,mob:naturalist:zebra,Zebra,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Equus quagga
@@ -375,7 +375,7 @@ crittersandcompanions,mob:crittersandcompanions:red_panda,Red Panda,mob,1,Spawns
 crittersandcompanions,mob:crittersandcompanions:shima_enaga,Shima Enaga,mob,0,Spawns: snowy biomes; tamed with seeds,,,,keep,none,,Feathers
 crittersandcompanions,mob:crittersandcompanions:sea_bunny,Sea Bunny,mob,0,Spawns: oceans,,,,keep,none,,Slime (a bottle of it)
 crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: temperate and warm oceans,,,,keep,none,,Gives a drowning player an air bubble
-crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,naturalist:snail,Naturalist's snail stays
+crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,spawn:snail,Spawn's snail stays (#657)
 hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps (spawn removed)",,,,worldgen,datapack,duckling:duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); duckling/neoforge/biome_modifier/one_duck.json, page moved to Duckling's"
 wildernature,mob:wildernature:turkey,Turkey,mob,0,Spawn removed,,,,worldgen,datapack,hybrid_birds:turkey,"one animal, one mod (Ian, 2026-11-29, #657): Hybrid Birds' turkey is the live bird, Autumnity's roast turkey the dish; wildernature/neoforge/biome_modifier/one_turkey.json"
 wildernature,wildernature:turkey_*,Turkey meat and egg,item,0,Never drops (its turkey never spawns),,,,hide,datapack,hybrid_birds:turkey,Hybrid Birds' turkey drops the pack's turkey meat and eggs (#657)

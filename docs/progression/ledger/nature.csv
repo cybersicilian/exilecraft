@@ -889,9 +889,9 @@ autumnity,autumnity:turkey,Raw turkey (placed),block,-,Its turkey never spawns,,
 autumnity,autumnity:turkey_piece,Raw turkey piece,item,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey,
 autumnity,autumnity:cooked_turkey*,Cooked turkey and pieces,block,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:cooked_turkey,Design call: Autumnity's placed roast as the Friendsgiving centrepiece
 autumnity,autumnity:turkey_egg*,Turkey egg and crate,item,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey_egg,
-autumnity,mob:autumnity:snail,Snail (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,naturalist:snail,Naturalist owns the snail (ROSTER); Systema Cepaea nemoralis kept for the record
+autumnity,mob:autumnity:snail,Snail (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,spawn:snail,Spawn owns the snail (#657; ROSTER); Systema Cepaea nemoralis kept for the record
 autumnity,autumnity:snail_goo*,Snail goo and goo block,block,-,Its snail never spawns,,,,cut,datapack,minecraft:slime_ball,
-autumnity,autumnity:*snail_shell*,"Snail shell blocks, bricks and tiles",block,-,Its snail never spawns,,,,cut,datapack,naturalist:snail_shell,Naturalist's shellstone family is the shell stone (rule 11)
+autumnity,autumnity:*snail_shell*,"Snail shell blocks, bricks and tiles",block,-,Its snail never spawns,,,,cut,datapack,spawn:snail_shell,Spawn's snail shell is the shell (#657) (rule 11)
 autumnity,autumnity:snail_shell_chestplate*,Snail shell chestplate,item,-,Cut (rule 6: no other mods' gear),,,,cut,datapack,Tinkers armor,Ask gear: a 'shell' modifier (crouch to take less damage) could carry the idea
 autumnity,autumnity:*_spawn_egg,Spawn eggs,item,0,Creative only,,,,hide,none,,
 blueprint,blueprint:template_chest,Template chest,block,0,Blueprint's technical block,,,,hide,none,,Library (Autumnity's); not an item in play

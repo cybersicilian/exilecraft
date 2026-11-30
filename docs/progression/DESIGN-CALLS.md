@@ -1047,6 +1047,10 @@ Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Crea
 6. **Autumnity in the Settling ring** (Act 1), maple as a full wood family, maples kept out of vanilla forests.
    Its turkey, snail and pancake are cut for Hybrid Birds, Naturalist and Supplementaries; with the Let's Do mods and
    Spawn now in, all three get one owner in #657 (Autumnity's slice-by-slice roast turkey is Ian's call there).
+   Settled (#657): the live turkey is Hybrid Birds' (WilderNature's and Naturalist's no longer spawn), Autumnity's
+   placed roast is the dish (Ian); the snail is Spawn's (Autumnity's and Critters' cut for it, Naturalist's spawn
+   off since the Spawn pass); the pancake is Supplementaries' (Let's Do Bakery's and Farm & Charm's oat pancake
+   merge into it). Rustic Delight's flavoured pot pancakes stay their own dish.
 7. **Cultural Delights**: a crop another mod grows goes to the copy with the most pack recipes (corn and butter to
    Farm & Charm, cheese to Brewin' and Chewin'); the Brewin' and Chewin' keg is the one fermenter (CD's vat cut, its
    14 aging recipes moved to the keg); CD's oven bakes only its own dishes (its copies of Farmer's Delight, Brewin' and

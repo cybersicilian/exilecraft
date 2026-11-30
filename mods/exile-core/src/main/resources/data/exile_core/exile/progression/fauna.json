@@ -6267,6 +6267,26 @@
       "id": "variantsandventures:verdant_spawn_egg",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "wildernature:cooked_turkey_meat",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_meat",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_spawn_egg",
+      "act": 0,
+      "change": "hide"
     }
   ]
 }
