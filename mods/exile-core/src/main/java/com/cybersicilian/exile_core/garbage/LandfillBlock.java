@@ -46,6 +46,7 @@ public final class LandfillBlock extends BaseEntityBlock {
         int taken = held.getCount() - rest.getCount();
         if (taken > 0) {
             if (!player.getAbilities().instabuild) held.shrink(taken);
+            com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.LANDFILL, null, taken);
             glance(player, pos, landfill, held);
         } else if (player instanceof ServerPlayer sp) {
             Cue.no(sp, pos);   // full, or the pit still wants its lining

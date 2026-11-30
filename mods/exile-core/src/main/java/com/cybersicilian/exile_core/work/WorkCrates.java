@@ -79,6 +79,19 @@ public final class WorkCrates {
         return out;
     }
 
+    /**
+     * What a station is asked to make: the lid sample of its first sampled <i>out</i> crate, or empty. A crafting
+     * station makes the recipe that turns it out (docs/station-work.md, #693).
+     */
+    public static ItemStack order(ServerLevel level, BlockPos station) {
+        for (WorkCrateBlockEntity crate : around(level, station)) {
+            if (crate.mark() != WorkMark.OUT) continue;
+            ItemStack s = sample(level, crate.getBlockPos());
+            if (!s.isEmpty()) return s;
+        }
+        return ItemStack.EMPTY;
+    }
+
     /** The sample set on a crate's lid, or empty. */
     public static ItemStack sample(ServerLevel level, BlockPos crate) {
         return Worktop.get(level, crate, WorkCrateBlock.SAMPLE);

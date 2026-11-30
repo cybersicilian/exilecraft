@@ -288,23 +288,28 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    table does not take Tinkers armor.
 10. **Prefabs and legendaries: non-Tinkers gear may stay (Ian, 30 Nov 2026).** In his words: "I am fine with some
     gear not coming from tinkers - armor, tools, weapons, etc., but we'll call them prefabs or legendaries and have
-    unique properties", and "I'm good with gun mods as long as it fits into the rest of the systems". Rule 6 now reads
-    "Tinkers, or a prefab or legendary". Each one must still be congruent with Tinkers gear:
-    - **One verb of its own.** It stays only for what no Tinkers build can do (rules 2 and 11); otherwise it is cut or
-      becomes a material or modifier, as before.
-    - **A quality grade.** It carries a `ForgeQuality` grade. When built, the grade comes from `ToolGrade` (the mean of
-      the part grades and the fit). When found, the grade is rolled with the loot.
-    - **Material congruency.** It names its materials. Its main material's trait comes along, it is repaired at the
-      vise with that metal, and the cross-system hooks see it (conduction, trims, wear).
-    - **The same upgrade systems.** It takes Apotheosis affixes and gem sockets like Tinkers gear.
-    - **Built at the bench where it can be.** A prefab is a plan on the assembly bench or Tinker Station, like
-      `gun_plans`: fixed parts, a material choice per part, and none of Tinkers' free layout or modifier slots. A
-      legendary may come only from its boss or structure, but it carries the same build component.
-    Names: a *prefab* is a fixed design anyone can build (guns, a mod's signature tool); a *legendary* is a one-off
-    found item (boss gear). Guns already meet the contract (`gunsmith/GunBuild`, `GunWear`), so their plans are the
-    model. Earlier cuts made only because they weren't Tinkers (Mowzie's boss gear, Alex's Caves weapons, the hats,
-    golem weapons, the durian helmet) can be reopened as prefabs or legendaries. The work, the shared component and
-    the list of candidates to revisit are in #1007.
+    unique properties", "I'm good with gun mods as long as it fits into the rest of the systems", and "both prefabs and
+    legendaries can be modified as well at tinkers, I just would like to be able to have immersive armors natively fit
+    in, for example and expand out content that way". Rule 6 now reads "Tinkers, or a prefab or legendary".
+    - **A prefab is a Tinkers item of one fixed design** (`exile_tinkers/prefab/`, built in #1007). It is a Tinkers
+      armor piece or tool defined in data like Tinkers' own plate armor or war pick. So it has materials (the plating's
+      trait, repair with that material, conduction, trims), the quality grade (`ForgedTools`, the parts' grades with
+      the fit), modifier slots at the Tinker Station and the Apotheosis bridge, all without new code. What makes it a
+      prefab: its set's gimmick is a trait it is born with, it has fewer slots than a free build, and it may wear
+      another mod's model (a look, `look/Looks`).
+    - **Built at the bench.** A prefab plan (`data/<ns>/exile_tinkers/prefab_plans/`) names the Tinkers parts that
+      give its materials and the fittings that carry its act. It is put together on the assembly bench like any tool.
+    - **A legendary** is a prefab that comes from a boss or structure with rolled materials (Tinkers'
+      `default_materials`, as on the war pick). It needs no new code; a legendary needs only a loot entry.
+    - **One verb of its own.** A set stays only for what no free build can do (rules 2 and 11).
+    - **Guns are the exception.** Their own mods' firing code needs their own items, so a gun cannot be a Tinkers item.
+      Guns carry `gun_build` (part materials and grades, fit, grade, wear and vise repair by the barrel's metal) and are
+      modified at the gunsmith's vise, not the Tinker Station.
+    Immersive Armors comes into the pack this way. Its ten sets become prefab sets drawn with its models. Its own
+    pieces are hidden, and their recipes are removed (`recipe_rules/immersive_armors.json`). Divine (born with Aegis;
+    plating, maille, a totem and two gold ingots, Act 2) is the first set. Earlier cuts made only because they weren't
+    Tinkers (Mowzie's boss gear, Alex's Caves weapons and armor, golem weapons, Iron's Arms hats, the durian
+    helmet) can be reopened as prefabs or legendaries. The remaining sets and those candidates are in #1007.
 
 ## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
 
@@ -2266,3 +2271,19 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
 - **Immersive Machinery (#868):** not with Immersive Aircraft. Add a thematic replacement that fills its Act 6 role without needing Aircraft.
 - **Oh My Meteors (#871):** meteors start when the Ender Dragon dies (the Second Starfall); Exile Core switches them on, and the mod waits for that hook. Its meteor cat stays as a rare critter with a bestiary entry and a Systema name.
 - **Froststeel (#616):** its verb is Shatter (1.5x damage on a frozen target, paired with Tinkers' Freezing).
+
+## nature: Mystical Agriculture for the pack's own materials (30 Nov 2026)
+
+Ian: "make sure Mystic Ag is thoroughly supported throughout all the new content we're adding." Details in
+`families/nature.md`, "The pack's own crops".
+
+1. **Which materials get a crop.** Options: (a) every material with an item that is mined, grown, smelted or alloyed
+   (35 crops: Undergarden, Aether, Exile Frontier, Alex's Caves, Goety, Oritech, Create, Tinkers, ChemLib, Big Cannons,
+   Iron's Spells); (b) only metals. Recommend (a): rule 3 (logical completion), since MA already grows iron, tin and
+   bronze. Applied: (a). Mob and boss drops, loot-only war metals, coins and processed forms get none.
+2. **Act 9 metals (titanium, tungsten, prometheum).** Options: (a) Agradditions' insanium grade (Act 9); (b) pure grist
+   with an act override. Recommend (a): the grade's act is the material's. Applied: (a).
+3. **Seasons.** Options: (a) resource crops grow year-round; (b) a season per material. Recommend (a): an infinite
+   source that stops in winter isn't one, and per-material seasons add numbers, not verbs. Applied: (a).
+4. **Cast iron.** It now has its own crop; the pig iron crop stays hidden (nature design call 1 settled).
+5. **Rubber.** `c:rubbers` holds the rubber sheet, so MA's rubber crop opens (Act 7). Applied.

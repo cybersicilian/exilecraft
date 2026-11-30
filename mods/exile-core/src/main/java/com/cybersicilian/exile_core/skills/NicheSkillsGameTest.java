@@ -11,6 +11,14 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheTicks;
 import java.util.List;
+import com.cybersicilian.exile_core.cue.Talk;
+import com.cybersicilian.exile_core.house.HomeCollections;
+import java.util.Map;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -303,5 +311,92 @@ public final class NicheSkillsGameTest {
             p.setTicksFrozen(140);
             for (int s = 0; s < 31; s++) NicheTicks.second(p);
         });
+    }
+
+    // ---- #999: hooks in Core's own systems and the small vanilla ones ----------------------------------------------
+
+    @GameTest(template = "empty")
+    public static void eatingBerriesTrainsSeedSpitting(GameTestHelper helper) {
+        gains(helper, "nk_spit", skill("seed_spitting"), 1, p ->
+                EventHooks.onItemUseFinish(p, new ItemStack(Items.SWEET_BERRIES), 0, ItemStack.EMPTY));
+    }
+
+    @GameTest(template = "empty")
+    public static void aSkeletonsMissNearYouTrainsDodging(GameTestHelper helper) {
+        Skeleton archer = helper.spawn(EntityType.SKELETON, new BlockPos(1, 2, 1));
+        archer.setNoAi(true);
+        gains(helper, "nk_dodge", skill("dodging"), 1, p -> {
+            archer.setTarget(p);
+            Arrow arrow = new Arrow(helper.getLevel(), archer, new ItemStack(Items.ARROW), null);
+            BlockPos beside = p.blockPosition().east();
+            EventHooks.onProjectileImpact(arrow, new BlockHitResult(Vec3.atCenterOf(beside), Direction.UP, beside, false));
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void aNightAwakeTrainsInsomnia(GameTestHelper helper) {
+        long was = helper.getLevel().getDayTime();
+        long day = was / 24_000L;
+        gains(helper, "nk_awake", skill("insomnia"), 1, p -> {
+            NicheTicks.second(p);                                     // the tally learns today
+            helper.getLevel().setDayTime(day * 24_000L + 18_000L);   // midnight, awake
+            NicheTicks.second(p);
+            helper.getLevel().setDayTime((day + 1) * 24_000L + 100L);   // dawn
+            NicheTicks.second(p);
+            helper.getLevel().setDayTime(was);
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void sneezingTrainsAllergies(GameTestHelper helper) {
+        gains(helper, "nk_sneeze", skill("allergies"), 1, NicheTicks::sneeze);
+    }
+
+    @GameTest(template = "empty")
+    public static void chattingWithSomeoneTrainsGossip(GameTestHelper helper) {
+        Cow neighbour = helper.spawn(EntityType.COW, new BlockPos(1, 2, 1));
+        gains(helper, "nk_gossip", skill("gossip"), 1, p ->
+                Talk.open(p, neighbour, Component.literal("Did you hear?"), List.of()));
+    }
+
+    @GameTest(template = "empty")
+    public static void aNewRecordStockpileTrainsHoarding(GameTestHelper helper) {
+        gains(helper, "nk_hoard", skill("hoarding"), 1, p ->
+                HomeCollections.hoard(p, Map.of(ResourceLocation.withDefaultNamespace("cobblestone"), 300L)));
+    }
+
+    @GameTest(template = "empty")
+    public static void aNewThingInAFrameTrainsCurating(GameTestHelper helper) {
+        BlockPos wall = new BlockPos(1, 2, 1);
+        helper.setBlock(wall, Blocks.STONE);
+        BlockPos face = helper.absolutePos(wall).north();
+        ItemFrame frame = new ItemFrame(helper.getLevel(), face, Direction.NORTH);
+        frame.setItem(new ItemStack(Items.DIAMOND), false);
+        helper.getLevel().addFreshEntity(frame);
+        gains(helper, "nk_curate", skill("curating"), 1, p ->
+                HomeCollections.curate(p, helper.getLevel(), new AABB(face).inflate(2)));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void aHitInAPumpkinHelmTrainsImprovisedArmour(GameTestHelper helper) {
+        Zombie z = foe(helper);
+        gains(helper, "nk_junk", skill("improvised_armour"), HURTABLE, p -> {
+            p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.CARVED_PUMPKIN));
+            p.hurt(p.damageSources().mobAttack(z), 1);
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void aSkullAmongCalmHostilesIsADisguise(GameTestHelper helper) {
+        Zombie z = foe(helper);
+        ServerPlayer p = MockPlayers.join(helper, "nk_disguise");
+        p.moveTo(z.getX() + 2, z.getY(), z.getZ());
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.ZOMBIE_HEAD));
+        boolean calm = NicheTicks.disguised(p);
+        z.setTarget(p);
+        boolean spotted = NicheTicks.disguised(p);
+        MockPlayers.leave(p);
+        if (!calm || spotted) helper.fail("disguised: calm " + calm + ", spotted " + spotted);
+        else helper.succeed();
     }
 }

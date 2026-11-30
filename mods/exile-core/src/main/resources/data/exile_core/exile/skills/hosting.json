@@ -2,7 +2,7 @@
   "skill": "hosting",
   "area": "odd",
   "discovered": "New skill: Hosting. You made too much food. On purpose.",
-  "trained_by": "a friend or a townsfolk eating a dish you cooked, in your home (the \"made by\" mark). Freeloading is the guest's side of the same meal.",
+  "trained_by": "a friend eating or sleeping in your home while you're online (once per guest per five minutes). Freeloading is the guest's side of the same visit.",
   "stations": "None",
   "root": {
     "name": "Hosting",

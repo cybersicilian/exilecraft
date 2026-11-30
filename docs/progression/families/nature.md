@@ -314,17 +314,69 @@ they are (ROSTER). Meteor and space moss ids are lang keys left from older versi
   `butterflies:fireproof_butterfly_net` (optional entries), with hook 1.
 - Materials: a shared silk tag (`c:silk`, new) with `butterflies:silk` and `crittersandcompanions:silk`, so moth and
   spider silk do the same jobs (string, silk lead, grappling hook, Tinkers bowstrings).
-- Materials: `c:rubbers` is empty; if rubber gets that tag, the hidden MA rubber crop can open (Act 7).
+- Materials: `c:rubbers` is empty; if rubber gets that tag, the hidden MA rubber crop can open (Act 7). Done
+  2026-11-30: `c:rubbers` holds `#c:ingots/rubber` (TFMG's rubber sheet) and the rubber crop is open.
 
 **Design calls.**
-1. Pig iron crop: hidden (default), since pig iron is merged into cast iron and the iron crop covers iron; the other
-   choice is a cast iron crop by rewriting its grist recipe to `#c:ingots/cast_iron`.
+1. Pig iron crop: hidden (default), since pig iron is merged into cast iron and the iron crop covers iron. Cast iron
+   now has its own crop (Exile Core's, below), so the pig iron crop stays hidden.
 2. Two silks: share a tag (default request) or merge one into the other with Almost Unified.
 3. The blue moon: kept with its Luck, its XP and enchanting discounts removed (default); or remove the blue moons.
 
 **In-game checks.** The butterfly golem swap respects Core's NoVillagerGolems and drops silk; Enhanced Celestials loads
 the 16 empty append tables and the two blue moon files without errors; CoroUtil's repairing block never appears after
 an F2+ funnel; no hidden MA crop shows in EMI, and aluminum seeds need aluminum.
+
+## The pack's own crops (2026-11-30)
+
+Ian: "make sure Mystic Ag is thoroughly supported throughout all the new content we're adding." MA grows vanilla and
+the common `c:` metals; the pack's own materials had no crop. Now every material of the role table
+(`material-roles.md`) that is mined, grown, smelted or alloyed and has an item in the pack has one, so the Act 7
+promise (resource crops are the first infinite source) covers the whole pack.
+
+**How.** One table, `CROPS` in `tools/progression/generators/nature/mystical_crops.py`, run by the MA generator. It
+writes Exile Core's `data/exile_core/exile/mystical_crops.json`, which `compat/mysticalagriculture/ExileCropsPlugin`
+(an MA plugin, found by MA's annotation scan, so never loaded without MA) registers when MA asks for crops. The items
+are MA's (`mysticalagriculture:<name>_seeds`, `_essence`, `_crop`); names are `crop.exile_core.<name>`. MA builds each
+seed's infusion itself (four of the material and four of its grade's grist around a seed blank; the plugin turns off
+the dynamic seed crafting and reprocessor recipes, both cut). The generator also writes each grist recipe
+(`data/mysticalagriculture/recipe/essence/exile_core/`, the material's tag where it has one, so Almost Unified's
+canonical item comes out), MA's `crops`, `seeds` and `essences` tags, names and item text, Farming XP and ledger rows. A
+crop whose mod isn't loaded is not registered at all.
+
+**Grades.** A material sits on the grade of MA's crops most like it, and never opens before its own act. Richer grades
+give less per recipe (eight grist: 6, 4, 2, 1 from fine to insanium; three sifted grist give 8).
+
+| Grade | Act | Crops |
+| --- | --- | --- |
+| Sifted (2) | 7 | andesite alloy, salt |
+| Fine (3) | 7 | cast iron, bellbronze, scarlet and azure neodymium, cloggrum |
+| Bolted (4) | 8 | froststeel, utherium, regalium, rogdorium, scorchsteel, forgotten metal, cinderite, zanite, ambrosium, golden amber, icestone, jade, cursed metal, pyrium, nethersteel, lithium |
+| Pure (5) | 8 | cinderslime, gravitite, echo shard, adamant, energite, chromatic compound, refined radiance, shadow steel, duratium |
+| Insanium (6, Agradditions) | 9 | titanium, tungsten, prometheum |
+
+Insanium is Mystical Agradditions' grade, registered by its own plugin in whatever order the mod scan gives: those three
+crops are made on grade 5 and moved to the grade of value 6 once every plugin has run (off without Agradditions).
+Agradditions' kept insanium crops (Nether Star, dragon egg, Gaia spirit) now pay Farming XP too (11, like ours).
+
+**Rubber.** `c:rubbers` (empty) now holds `#c:ingots/rubber`, so MA's own rubber crop opens (sifted, Act 7); its grist
+and infusion recipes left the recipe rules.
+
+**Seasons.** `#mysticalagriculture:crops` and `#mysticalagriculture:seeds` are year-round in Serene Seasons: resource
+crops are magic, and an infinite source that stops for winter isn't one.
+
+**Not given a crop** (each with its reason): mob and boss drops (carminite, ender slime; hunting supplies them, as for
+MA's cut mob crops); the war engines' loot-only metals (engine bronze, gunmetal, drill carbide, C8); coins; processed
+forms whose base has a crop (coke, plates, wires); materials with no item yet (resonium's salts, starsteel, verdigris,
+enderite, the Reach metals) and ChemLib's hidden arsenic and mercury: these get a row in `CROPS` when their item lands (#1010).
+
+**Design calls.** (1) Which materials get crops: every made or mined one with an item (default), or only those of a
+listed act. (2) Insanium for Act 9 metals (default) rather than pure grist with a later act. (3) Year-round resource
+crops (default), or seasonal ones by material.
+
+**In-game checks (#1011).** The log's `Exile Core: 35 resource crops for Mystical Agriculture`; seeds, grist and crops in EMI with
+their tint; each seed's infusion on the altar; titanium seeds need insanium grist with Agradditions loaded; a ripe cast
+iron crop pays Farming XP; rubber seeds infuse from TFMG rubber sheets.
 
 ## Autumnity (2026-11-29)
 

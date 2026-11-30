@@ -19,8 +19,8 @@ config setting to confirm.
 ### Hosting
 
 - **Line:** "New skill: Hosting. You made too much food. On purpose."
-- **Trained by:** a friend or a townsfolk eating a dish you cooked, in your home (the "made by" mark).
-  Freeloading is the guest's side of the same meal.
+- **Trained by:** a friend eating or sleeping in your home while you're online (once per guest per five minutes). Freeloading is
+  the guest's side of the same visit.
 - **Unlocks:** 20 Keep It Warm: a dish set out in your home doesn't turn while guests are there. 45 House Rules:
   guests can't break blocks or open chests you've marked. 70 Carve the Bird: a whole roast cut at your table feeds
   everyone in the room. 99 Friendsgiving: once a week, a feast in your home with three or more guests lets everyone

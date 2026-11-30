@@ -198,8 +198,8 @@ on dishes and beds, which nothing carries yet.
 ### Freeloading
 
 - **Line:** "New skill: Freeloading. Your friends have noticed. They're talking about it."
-- **Trained by:** eating a dish another player cooked, and sleeping in a bed another player placed (needs the new
-  "made by" mark on dishes and beds).
+- **Trained by:** eating or sleeping in another player's home (the home's bounds; once per host per five minutes). A "made by" mark
+  on dishes was the first draft; it would split dish stacks by cook, so the home stands in for it (#999).
 - **Unlocks:** 20 Smell Dinner: you know when a friend finishes a dish within 64 blocks. 45 Couch Surf: a friend's home
   counts as yours for the XP multiplier. 70 Borrowed: tools you take from a friend's chest wear only once you give them
   back. 99 Houseguest: townsfolk let you sleep in their homes, and those count as yours too.

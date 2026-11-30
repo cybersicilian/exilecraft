@@ -270,9 +270,13 @@ public class PitKilnBlockEntity extends BlockEntity implements Workable.Station 
 
     /** An empty hand: take a piece back (before any fuel goes in) or a fired piece out; otherwise the status. */
     public void handUse(Worker who) {
+        restage();
+        boolean fired = stage() == FIRED;
         ItemStack s = takePiece();
         if (!s.isEmpty()) {
             who.receive(s);
+            if (fired) who.asPlayer().ifPresent(p -> com.cybersicilian.exile_core.event.NicheActs.credit(p,
+                    com.cybersicilian.exile_core.event.NicheActs.FIRE_CLAY, null, 1));
             return;
         }
         if (stage() >= BURNING) {
