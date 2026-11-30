@@ -2338,3 +2338,13 @@ Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672)
 7. **Chum** baits the drinker's own line: for three minutes your bites come two lure levels faster (Tide's lure bonus),
    whether you drank it or were caught in its splash. Baiting a patch of water would need a place-bound bite rule
    Tide doesn't expose. Turnabout waits for animal sexes and coax for the keystone herbs' bloom (#58).
+
+
+## Mod verdicts, wave 3 mods-b
+
+The small mods of #274 Parts 2, 4 and 5 (DESIGN-CALLS "Games and mods, 29 Nov") wired in, with Ceramics (#776). Content
+rows are written by `tools/progression/generators/_waves/fit_wave3_mods_b.py` (re-run it with `--index` after a mod
+update). One call per mod; each names the mod's one verb.
+
+1. **Mouse Tweaks (#882): keep.** Verb: moving items by drag and scroll in the screens we keep. Client only, no
+   content, defaults kept. Its one risk is the 1x1 inventory and pack frames; that look goes to the playtest (#672).
