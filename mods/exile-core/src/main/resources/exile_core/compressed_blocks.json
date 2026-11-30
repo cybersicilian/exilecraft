@@ -1,0 +1,26 @@
+{
+  "_doc": "Tiered compressed blocks (docs/compression.md). One table for both sides: Exile Core's CompressionRegistry registers a block per material and tier from it at construction, and tools/compression/bulk.py writes their models, loot, recipes, tags, names and ledger rows from it. Each tier packs nine of the tier below (tier 1 nine of the base) in a 3x3 and unpacks to nine. Hardness and blast resistance are the base's times (1 + hardness_per_tier x tier). Inputs are the exact base item: c:cobblestones/normal and the like also hold other mods' stones, which an unpack could not give back.",
+  "tiers": 4,
+  "hardness_per_tier": 0.5,
+  "names": ["Compressed", "Double Compressed", "Triple Compressed", "Quadruple Compressed"],
+  "overlays": ["exile_core:block/compressed/compressed_overlay_1", "exile_core:block/compressed/compressed_overlay_2",
+               "exile_core:block/compressed/compressed_overlay_3", "exile_core:block/compressed/compressed_overlay_4"],
+  "act": 5,
+  "materials": [
+    {"id": "cobblestone", "base": "minecraft:cobblestone", "name": "Cobblestone", "tool": "pickaxe"},
+    {"id": "cobbled_deepslate", "base": "minecraft:cobbled_deepslate", "name": "Cobbled Deepslate", "tool": "pickaxe"},
+    {"id": "dirt", "base": "minecraft:dirt", "name": "Dirt", "tool": "shovel"},
+    {"id": "gravel", "base": "minecraft:gravel", "name": "Gravel", "tool": "shovel"},
+    {"id": "sand", "base": "minecraft:sand", "name": "Sand", "tool": "shovel"},
+    {"id": "red_sand", "base": "minecraft:red_sand", "name": "Red Sand", "tool": "shovel"},
+    {"id": "andesite", "base": "minecraft:andesite", "name": "Andesite", "tool": "pickaxe"},
+    {"id": "diorite", "base": "minecraft:diorite", "name": "Diorite", "tool": "pickaxe"},
+    {"id": "granite", "base": "minecraft:granite", "name": "Granite", "tool": "pickaxe"},
+    {"id": "tuff", "base": "minecraft:tuff", "name": "Tuff", "tool": "pickaxe"},
+    {"id": "netherrack", "base": "minecraft:netherrack", "name": "Netherrack", "tool": "pickaxe"},
+    {"id": "blackstone", "base": "minecraft:blackstone", "name": "Blackstone", "tool": "pickaxe",
+     "end": "minecraft:block/blackstone_top"},
+    {"id": "soul_sand", "base": "minecraft:soul_sand", "name": "Soul Sand", "tool": "shovel"},
+    {"id": "end_stone", "base": "minecraft:end_stone", "name": "End Stone", "tool": "pickaxe"}
+  ]
+}

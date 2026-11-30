@@ -1,0 +1,14 @@
+{
+  "_doc": "Storage-form pairs (tools/compression, docs/compression.md). families: tag patterns tried in order for each material m with the big tag; the first small tag with members claims the pair. infer: big tag patterns whose remaining blocks take their small from their own grid recipes. pairs: explicit untagged pairs. ratios: a big tag's ratio when it is not 9. exclude: never a pair (why). known: a flagged pair whose problem is understood and owned elsewhere (why and where); it reports but does not fail.",
+  "families": [
+    {"name": "raw", "big": "c:storage_blocks/raw_{m}", "small": ["c:raw_materials/{m}"], "ratio": 9},
+    {"name": "nugget", "big": "c:ingots/{m}", "small": ["c:nuggets/{m}"], "ratio": 9},
+    {"name": "gem nugget", "big": "c:gems/{m}", "small": ["c:nuggets/{m}"], "ratio": 9},
+    {"name": "block", "big": "c:storage_blocks/{m}", "small": ["c:ingots/{m}", "c:gems/{m}", "c:crops/{m}"], "ratio": 9}
+  ],
+  "infer": ["c:storage_blocks/{m}"],
+  "pairs": [],
+  "ratios": {},
+  "exclude": {},
+  "known": {}
+}
