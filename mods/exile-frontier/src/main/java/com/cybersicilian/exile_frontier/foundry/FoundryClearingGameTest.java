@@ -40,8 +40,11 @@ public final class FoundryClearingGameTest {
         }
         ServerLevel nether = helper.getLevel().getServer().getLevel(Level.NETHER);
         if (nether != null) {
-            helper.assertFalse(FoundryClearing.refuses(nether.getChunkSource().getGenerator(), village, new ChunkPos(0, 0)),
-                    "the clearing reaches into the Nether");
+            ChunkGenerator netherGenerator = nether.getChunkSource().getGenerator();
+            helper.assertTrue(FoundryClearing.refuses(netherGenerator, village, new ChunkPos(3, -3)),
+                    "a structure may start near the Nether landing");
+            helper.assertFalse(FoundryClearing.refuses(netherGenerator, village, new ChunkPos(4, 0)),
+                    "the Nether clearing reaches beyond its radius");
         }
         helper.succeed();
     }

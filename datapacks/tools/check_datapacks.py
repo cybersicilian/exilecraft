@@ -4,7 +4,7 @@
 
 Fails (exit 1) when: a JSON file doesn't parse; a placed feature or biome modifier names a feature that doesn't
 exist (unless it is switched off with a count of 0, or it is the mod's own feature named by an override of that mod's
-own biome modifier, which the checker can't see in the jar); an ore block is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed; or
+own biome modifier, which the checker can't see in the jar); an ore block is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed in its dimension; or
 ore_table.json disagrees with the features (regenerate with gen_ores.py).
 """
 import json, pathlib, sys
@@ -54,6 +54,7 @@ for name, d in placed.items():
         errors.append(f"placed feature {name} names missing configured feature {d.get('feature')}")
 
 ore_blocks = {}
+feature_blocks = {}
 for name, d in configured.items():
     if d and d.get("type") == "minecraft:ore":
         for t in d["config"]["targets"]:
@@ -61,9 +62,11 @@ for name, d in configured.items():
             if b in ore_blocks:
                 errors.append(f"{b} is placed by both {ore_blocks[b]} and {name}")
             ore_blocks[b] = name
+            feature_blocks.setdefault(name, set()).add(b)
 
-removed = set()
 ours = {name.split(":", 1)[0] for name in placed}  # namespaces whose features our data packs define
+removed = {"#minecraft:is_overworld": set(), "#minecraft:is_nether": set()}
+nether_added = set()
 for p, d in docs.items():
     if not d or "neoforge/biome_modifier" not in p.as_posix():
         continue
@@ -71,20 +74,50 @@ for p, d in docs.items():
     feats = d.get("features", [])
     feats = [feats] if isinstance(feats, str) else feats
     if t == "neoforge:remove_features":
-        removed |= {f.split(":", 1)[1] for f in feats if f.startswith("minecraft:")}
+        biomes = d.get("biomes", [])
+        biomes = [biomes] if isinstance(biomes, str) else biomes
+        for biome in removed.keys() & set(biomes):
+            removed[biome] |= {f.split(":", 1)[1] for f in feats if f.startswith("minecraft:")}
     if t == "neoforge:add_features":
         ns = p.relative_to(ROOT).parts[p.relative_to(ROOT).parts.index("data") + 1]
+        biomes = d.get("biomes", [])
+        biomes = [biomes] if isinstance(biomes, str) else biomes
+        if "#minecraft:is_nether" in biomes:
+            nether_added.update(feats)
         for f in feats:
             if not f.startswith("#") and f not in placed and not (f.startswith(ns + ":") and ns not in ours):
                 errors.append(f"{p.relative_to(ROOT)} adds missing placed feature {f}")
 
-missing = (VANILLA_OVERWORLD_ORES | VANILLA_NETHER_ORES) - removed
-if missing:
-    errors.append(f"vanilla ore features still active: {sorted(missing)}")
+for biome, required in (("#minecraft:is_overworld", VANILLA_OVERWORLD_ORES),
+                        ("#minecraft:is_nether", VANILLA_NETHER_ORES)):
+    missing = required - removed[biome]
+    if missing:
+        errors.append(f"vanilla ore features still active in {biome}: {sorted(missing)}")
 
 table = ROOT / "exile-ores/data/exile_ores/ore_table.json"
 if table.exists():
     t = json.loads(table.read_text())
+    nether_rows = [row for row in t["ores"] if row.get("dimension") == "the_nether"]
+    if not nether_rows:
+        errors.append("ore_table.json has no Nether ore rows")
+    if not any(row.get("name") == "cobalt" for row in nether_rows):
+        errors.append("ore_table.json has no Nether cobalt row")
+    if {row.get("act") for row in nether_rows} != {4, 5}:
+        errors.append("Nether ore rows must cover Acts 4 and 5")
+    table_removed = set(t.get("removed_vanilla_features", []))
+    if not {f"minecraft:{name}" for name in VANILLA_NETHER_ORES} <= table_removed:
+        errors.append("ore_table.json Nether removals disagree with required vanilla features")
+    for row in nether_rows:
+        name = row["name"]
+        feature = f"exile_ores:{name}"
+        if row.get("act") not in (4, 5):
+            errors.append(f"Nether ore {name} must specify Act 4 or 5")
+        if feature not in nether_added:
+            errors.append(f"Nether ore {name} has no Nether biome modifier")
+        if feature not in placed or placed[feature].get("feature") != feature:
+            errors.append(f"Nether ore {name} has no matching placed feature")
+        if set(row["blocks"]) != feature_blocks.get(feature, set()):
+            errors.append(f"Nether ore {name} blocks disagree with its configured feature")
     table_blocks = {b for row in t["ores"] for b in row["blocks"]} | {row["block"] for row in t.get("stones", [])}
     if table_blocks != set(ore_blocks):
         errors.append(f"ore_table.json and the features disagree: {sorted(table_blocks ^ set(ore_blocks))}")
@@ -92,4 +125,4 @@ if table.exists():
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {len(docs)} JSON files, {len(ore_blocks)} ore blocks each placed once, {len(removed)} vanilla ore features removed")
+print(f"OK: {len(docs)} JSON files, {len(ore_blocks)} ore blocks each placed once, {sum(map(len, removed.values()))} dimension-scoped vanilla ore features removed")
