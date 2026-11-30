@@ -38,6 +38,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | `exile_compat` | exile | Mixin patches between other mods; no content. |
 | `exile_lens` | exile | Dev-only screenshot client; not in the pack. |
 | `extendedwrenches` | create-core | All content cut: a second wrench; Create's wrench is the one (wave 3). |
+| `fastitemframes` | decor | Cut: Botania declares it incompatible (#881); vanilla item frames stay. |
 | `fragmentum` | depths | Library for Aquamirae. |
 | `frogport_overhaul` | create-core | No items: it reworks how Create's frogports behave (counted under create:packages). |
 | `guideme` | magic | Guide library for AE2; its item is hidden. |

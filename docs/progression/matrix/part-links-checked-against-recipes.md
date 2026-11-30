@@ -59,7 +59,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `create_things_and_misc:sprinkler` | `create:fluids` | a fluid tank in the sprinkler | `create_things_and_misc:sprinkler_craft` (Act 1 into Act 1) |
 | OK | `create_train_parts:train_parts` | `create:kinetics` | andesite, brass, copper and railway casings | 40 recipes, e.g. `create:andesite_casing`, `create:belt_connector`, `create:brass_casing` |
 | OK | `createaddition:cakes` | `create:food` | Create dough in the cake base | `createaddition:compacting/cake_base` (Act 0 into Act 1) |
-| OK | `createaddition:power` | `alloyed:alloys` | bronze plates in the alternator, motor and capacitor | 8 recipes, e.g. `#c:plates/bronze` |
+| OK | `createaddition:power` | `alexscaves:tech` | scarlet and azure neodymium ingots: the magnets of the alternator and electric motor (material roles C6, #404) | `createaddition:mechanical_crafting/alternator` (Act 3 into Act 3) |
 | OK | `createaddition:power` | `create:kinetics` | andesite alloy in the alternator | `createaddition:mechanical_crafting/alternator` (Act 0 into Act 3) |
 | OK | `createaddition:rolling` | `create:kinetics` | andesite alloy and a shaft in the rolling mill | `createaddition:crafting/rolling_mill` (Act 0 into Act 1) |
 | OK | `createbigcannons:artillery` | `create:kinetics` | andesite casing, shafts and a blaze burner | 78 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/copper`, `#c:plates/brass` |
@@ -101,15 +101,15 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `garnished:kitchen` | `farmersdelight:kitchen` | apple cider, cooked rice | `garnished:integration/glow_ink_roll` (Act 1 into Act 3) |
 | OK | `gnkinetics:gears` | `create:kinetics` | Create shafts and cogwheels | `gnkinetics:crafting/cogstone` (Act 0 into Act 0) |
 | OK | `interiors:seats` | `create:kinetics` | a Create seat in each colour | 64 recipes, e.g. `create:black_seat`, `create:blue_seat`, `create:brown_seat` |
-| OK | `irons_spellbooks:scribing` | `chemlib:elements` | silver in uncommon ink | 17 recipes, e.g. `#c:ingots/platinum`, `#c:ingots/silver` |
+| OK | `irons_spellbooks:scribing` | `chemlib:elements` | silver in uncommon ink | 11 recipes, e.g. `#c:ingots/silver` |
 | OK | `irons_spellbooks:scribing` | `create:processing` | brass sheets in the inscription table and scroll forge; every ink is a Create mixing recipe (heated from uncommon, superheated from epic) | 4 recipes, e.g. `#c:ingots/brass`, `#c:plates/brass` |
-| OK | `irons_spellbooks:spells` | `chemlib:elements` | silver in the Ironbound Tome (the Field tome stand-in); cobalt and platinum rebind the Grimoire and Codex | 17 recipes, e.g. `#c:ingots/platinum`, `#c:ingots/silver` |
-| OK | `irons_spellbooks:wards` | `chemlib:elements` | silver in the five crafted ward rings | 17 recipes, e.g. `#c:ingots/platinum`, `#c:ingots/silver` |
+| OK | `irons_spellbooks:spells` | `chemlib:elements` | silver in the Ironbound Tome (the Field tome stand-in); cobalt and platinum rebind the Grimoire and Codex | 11 recipes, e.g. `#c:ingots/silver` |
+| OK | `irons_spellbooks:wards` | `chemlib:elements` | silver in the five crafted ward rings | 11 recipes, e.g. `#c:ingots/silver` |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `create:processing` | electron tubes in the meters | `light_bulb_addon_create_crafts_and__addions:power_meter` (Act 1 into Act 3) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:power` | a capacitor in the fuse box | `light_bulb_addon_create_crafts_and__addions:fuse_box` (Act 3 into Act 3) |
-| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 54 recipes, e.g. `#c:ingots/electrum`, `#c:nuggets/electrum`, `#c:wires/copper` |
+| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 54 recipes, e.g. `#c:ingots/electrum`, `#c:wires/copper`, `#c:wires/electrum` |
 | OK | `light_bulb_addon_create_crafts_and__addions:high_voltage` | `createaddition:power` | a connector in every pylon arm | `light_bulb_addon_create_crafts_and__addions:pylon_arm` (Act 3 into Act 4) |
-| OK | `light_bulb_addon_create_crafts_and__addions:street` | `create:processing` | Create brass and sheets | 84 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/copper` |
+| OK | `light_bulb_addon_create_crafts_and__addions:street` | `create:processing` | Create brass and sheets | 86 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/copper` |
 | OK | `megacells:bulk` | `ae2:certus` | charged certus in sky steel | `extendedae:assembler/sky_steel` (Act 7 into Act 8) |
 | OK | `megacells:bulk` | `ae2:meteorites` | sky stone in sky steel | `extendedae:assembler/sky_steel` (Act 1 into Act 8) |
 | OK | `megacells:bulk` | `ae2:network` | the Resonium 4k component in the bulk component | `megacells:crafting/bulk_cell_component` (Act 7 into Act 8) |
@@ -194,6 +194,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | createdeco | chemlib | 22 | `#c:plates/zinc` |
 | everycomp | bloomingnature | 22 | `bloomingnature:aspen_planks`, `bloomingnature:baobab_planks`, `bloomingnature:cactus_planks`, `bloomingnature:chestnut_planks` |
 | rocketnautics | chemlib | 21 | `#c:ingots/titanium`, `#c:plates/aluminum`, `#c:plates/nickel`, `#c:plates/titanium` |
+| createbigcannons | tfmg | 20 | `#c:ingots/cast_iron`, `#c:plates/cast_iron` |
 | wok_and_bowl | farmersdelight | 20 | `farmersdelight:bacon`, `farmersdelight:minced_beef`, `farmersdelight:onion`, `farmersdelight:raw_pasta` |
 | ae2 | mysticalagriculture | 18 | `mysticalagriculture:certus_quartz_essence`, `mysticalagriculture:fluix_essence`, `mysticalagriculture:sky_stone_essence` |
 | light_bulb_addon_create_crafts_and__addions | alloyed | 16 | `#c:plates/steel` |
@@ -223,14 +224,13 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | undergarden | mysticalagriculture | 12 | `mysticalagriculture:cloggrum_essence`, `mysticalagriculture:forgotten_metal_essence`, `mysticalagriculture:froststeel_essence`, `mysticalagriculture:regalium_essence` |
 | create | oritech | 10 | `#c:ores/nickel`, `#c:ores/uranium`, `#c:raw_materials/nickel`, `#c:raw_materials/platinum` |
 | immersive_melodies | alloyed | 10 | `#c:ingots/steel` |
-| createbigcannons | tfmg | 10 | `#c:ingots/cast_iron` |
 | aether | mysticalagriculture | 10 | `mysticalagriculture:ambrosium_essence`, `mysticalagriculture:golden_amber_essence`, `mysticalagriculture:gravitite_essence`, `mysticalagriculture:icestone_essence` |
 | alexscaves | oritech | 10 | `#c:plates/plastic`, `#c:raw_materials/uranium` |
-| exile_core | create | 10 | `#c:ingots/brass`, `#c:plates/iron`, `create:andesite_casing`, `create:brass_casing` |
 | weather2 | create | 10 | `#c:ingots/brass`, `#c:plates/copper`, `#c:plates/iron`, `create:electron_tube` |
 | farmersdelight | create | 10 | `#c:foods/dough`, `create:dough`, `create:wheat_flour` |
 | createaddition | chemlib | 9 | `#c:ingots/silver`, `#c:plates/lead`, `#c:plates/zinc` |
 | create | simulated | 8 | `simulated:incomplete_engine_assembly`, `simulated:incomplete_gyroscopic_mechanism`, `simulated:white_symmetric_sail` |
+| light_bulb_addon_create_crafts_and__addions | pantographsandwires | 8 | `#c:ingots/graphite` |
 | wok_and_bowl | create | 8 | `create:dough` |
 | create_new_age | create | 8 | `#c:plates/copper`, `create:fluid_pipe` |
 | create_new_age | chemlib | 8 | `#c:ingots/nickel`, `#c:plates/nickel` |
@@ -253,6 +253,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | seeddelight | expandeddelight | 6 | `#c:foods/milk` |
 | exile_core | exile_wilderness | 6 | `#exile_wilderness:redwood_logs`, `exile_wilderness:redwood_planks`, `exile_wilderness:withy` |
 | exile_core | alloyed | 6 | `#c:ingots/steel`, `#c:plates/bronze` |
+| farmersdelight | tfmg | 6 | `#c:ingots/cast_iron` |
 | superbwarfare | createbigcannons | 6 | `#createbigcannons:big_cannon_propellant_bags`, `createbigcannons:ap_shot`, `createbigcannons:autocannon_cartridge`, `createbigcannons:he_shell` |
 | legendary_monsters | chemlib | 6 | `#c:ingots/nickel` |
 | cgs | alloyed | 6 | `#c:nuggets/steel` |
@@ -265,7 +266,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | create | ars_nouveau | 4 | `ars_nouveau:fire_essence` |
 | enderio | create | 4 | `#c:dusts/obsidian` |
 | petrolsparts | gnkinetics | 4 | `gnkinetics:shaftless_cogwheel`, `gnkinetics:shaftless_large_cogwheel` |
-| ars_nouveau | tconstruct | 4 | `#c:ingots/cobalt` |
 | light_bulb_addon_create_crafts_and__addions | createdieselgenerators | 4 | `createdieselgenerators:asphalt_block` |
 | chemlib | expandeddelight | 4 | `expandeddelight:salt_rock` |
 | irons_artifice | alloyed | 4 | `#c:ingots/steel` |
@@ -275,12 +275,11 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | brewery | garnished | 4 | `#farm_and_charm:flour` |
 | rocketnautics | ae2 | 4 | `#c:silicon` |
 | aeronautics | alloyed | 4 | `#c:plates/steel` |
-| offroad | alloyed | 4 | `#c:plates/steel` |
+| offroad | alloyed | 4 | `#c:plates/steel`, `#c:storage_blocks/steel` |
 | simulated | chemlib | 4 | `#c:plates/silver` |
 | create_dragons_plus | create | 4 | `create:copper_sheet`, `create:item_drain` |
 | quark | supplementaries | 4 | `supplementaries:feather_block`, `supplementaries:soap` |
 | alexscaves | mysticalagriculture | 4 | `mysticalagriculture:azure_neodymium_essence`, `mysticalagriculture:scarlet_neodymium_essence` |
-| exile_core | oritech | 4 | `#c:ingots/prometheum`, `oritech:machine_core_1`, `oritech:motor`, `oritech:processing_unit` |
 | exile_core | enderio | 4 | `enderio:conduit_binder` |
 | exile_core | culturaldelights | 4 | `culturaldelights:agave`, `culturaldelights:mint` |
 | exile_core | expandeddelight | 4 | `#c:dusts/cinnamon` |
@@ -293,7 +292,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | mcwholidays | chipped | 4 | `chipped:orange_oak_leaves`, `chipped:red_oak_leaves` |
 | complicated_bees | tconstruct | 4 | `#c:ingots/amethyst_bronze`, `#c:ingots/cobalt` |
 | legendary_monsters | createaddition | 4 | `#c:ingots/electrum` |
-| extendedae | chemlib | 4 | `#c:ingots/platinum` |
+| neovitae | create | 4 | `#c:ingots/brass`, `create:deployer` |
 | create_connected | chemlib | 4 | `#c:ingots/lead` |
 | pantographsandwires | chemlib | 4 | `#c:ingots/nickel` |
 | garnished | expandeddelight | 4 | `expandeddelight:peanut` |
@@ -308,4 +307,3 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | everycomp | spawn | 4 | `spawn:date_planks`, `spawn:rotten_planks` |
 | chemlib | supplementaries | 3 | `#c:dusts/ash` |
 | cgs | chemlib | 3 | `#c:nuggets/lead` |
-| irons_spellbooks | tconstruct | 3 | `#c:ingots/cobalt` |
