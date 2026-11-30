@@ -41,7 +41,7 @@ import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'encyclopedia'))
 import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -2865,6 +2865,7 @@ def main() -> int:
     ap.add_argument("--vanilla", default=CONF.get("vanilla_assets"))
     ap.add_argument("--jars", help="a folder of mod jars (tools/wiki/fetch_jars.py) for third-party names, models and textures")
     ap.add_argument("--makeup-out", help="also write the item makeups Exile Core's tooltips read, e.g. mods/exile-core/src/main/resources/assets/exile_core/makeup.json")
+    ap.add_argument("--makeup-missing", help="write the ids of the item pages with no makeup to this file, one a line (#373)")
     ap.add_argument("--ledger-root", help="a checkout whose docs/progression ledger (and exile-progression data pack) to read, e.g. an unmerged branch")
     a = ap.parse_args()
 
@@ -2931,6 +2932,12 @@ def main() -> int:
               f"{len(data['recipes'])} recipes, {len(data['guides'])} guides, {len(tex)} textures, {len(quads)} models, ledger rows {n_ledger}; "
               f"{'reference build' if a.reference else f'player build ({hidden_skill_pages} skill, perk and feat pages left out)'}; "
               f"makeups for {sum(1 for p in data['pages'] if p.get('mk'))} of {sum(1 for p in data['pages'] if p.get('id') and is_thing(p))} item pages, {len(mk_file['items'])} ids in all")
+    no_mk = sorted(p["id"] for p in data["pages"] if p.get("id") and is_thing(p) and not p.get("mk"))
+    if no_mk:  # what #373 still has to cover, by mod
+        by_ns = Counter(ns_of(i) for i in no_mk).most_common()
+        report += f" (none yet: {', '.join(f'{n} {c}' for n, c in by_ns[:10])}{', ...' if len(by_ns) > 10 else ''})"
+    if a.makeup_missing:
+        Path(a.makeup_missing).write_text("".join(i + "\n" for i in no_mk), encoding="utf-8")
     mk_json = json.dumps(mk_file, indent=0, ensure_ascii=False, sort_keys=False)
     if a.makeup_out:
         Path(a.makeup_out).write_text(mk_json, encoding="utf-8")
