@@ -529,18 +529,24 @@ IE_METAL = {"copper": 0, "iron": 1, "gold": 1, "lead": 2, "silver": 2, "electrum
 IE_KIND = {"ingot": "ingots", "nugget": "nuggets", "dust": "dusts", "plate": "plates", "raw": "raw_materials",
            "storage": "storage_blocks", "stick": "rods", "wire": "wires", "raw_block": "storage_blocks/raw"}
 MB, CB, EB, WB = "exile:masonry_table", "exile:carpentry_bench", "exile:engineering_bench", "exile:workbench"
+RM = "createaddition:rolling_mill"
 # (regex, act, station, skill, note); first match wins. Acts from DESIGN-CALLS § Immersive Engineering
 IE_KEEP = [
+    # rods and wires come off the rolling mill, the one machine that rolls them (create-power ledger; #797 dedup)
+    (r"stick_aluminum$", 9, RM, "engineering", "Rolled from aluminium on the rolling mill (#797); HV wire's part, so "
+     "aluminium's act (Act 9)"),
+    (r"wire_steel$", 4, RM, "engineering", "Rolled from a steel plate on the rolling mill (#797); the MV coil's and "
+     "electronic component's part"),
     (r"(hammer|wirecutter|voltmeter|screwdriver)$", 3, WB, "engineering", "IE's tools: form the kept multiblocks, "
      "cut and read wire (not gear, rule 6)"),
     (r"(wirecoil_copper(_ins)?|connector_lv(_relay)?|breaker_switch)$", 3, EB, "engineering",
      "LV overhead wire between buildings: IE's coils are the one overhead wire (call 4a)"),
     (r"(wirecoil_electrum(_ins)?|connector_mv(_relay)?|transformer|post_transformer|current_transformer|"
      r"feedthrough)$", 4, EB, "engineering", "MV wire, its transformer, meter and wall feedthrough (call 4a)"),
-    (r"(wirecoil_steel|connector_hv(_relay)?|transformer_hv|coil_hv|stick_aluminum)$", 9, EB, "engineering",
+    (r"(wirecoil_steel|connector_hv(_relay)?|transformer_hv|coil_hv)$", 9, EB, "engineering",
      "HV wire: aluminum connectors and coils, so aluminum's act (Act 9)"),
     (r"coil_lv$", 3, EB, "engineering", "A spool block of LV wire (a transformer part); steel wire"),
-    (r"(coil_mv|component_electronic|wire_steel)$", 4, EB, "engineering", "A spool block of MV wire and the electronic component, the transformers' parts (component: a plain recipe, the blueprint workbench is cut)"),
+    (r"(coil_mv|component_electronic)$", 4, EB, "engineering", "A spool block of MV wire and the electronic component, the transformers' parts (component: a plain recipe, the blueprint workbench is cut)"),
     (r"(treated_wood_\w+|slab_treated_wood_\w+|stairs_treated_wood_\w+|stick_treated|treated_\w+)$", 3, CB,
      "construction", "Treated wood, one verb: weatherproof wood, the posts and poles wires hang on. Creosote from "
      "TFMG's coke oven (Act 1) or IE's (Act 4)"),

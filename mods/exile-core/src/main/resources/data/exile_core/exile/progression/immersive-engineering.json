@@ -3502,7 +3502,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "createaddition:rolling_mill"
     },
     {
       "id": "immersiveengineering:stick_iron",
@@ -4209,7 +4209,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "createaddition:rolling_mill"
     },
     {
       "id": "immersiveengineering:wirecoil_copper",
