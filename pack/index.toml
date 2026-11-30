@@ -290,7 +290,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "eb589eba9cab8ab7b310dcd4efbe0748cfd3a0ad490c9560b6018e3c16a30583"
+hash = "5b54a5837085b848429c7ec947bdc21628c89301ec58240e8f78d980cf633dfb"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -986,6 +986,11 @@ metafile = true
 [[files]]
 file = "mods/create-advanced-electricity-addon.pw.toml"
 hash = "29634f863225c97c77a437c83a3192e32fd976aff3d467dd62bc2882fad3841f"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-curios-compat.pw.toml"
+hash = "e61d1d5d5c4681911e193c92cd6acf4c34dd8195b7a8d29d79618586f518c77a"
 metafile = true
 
 [[files]]

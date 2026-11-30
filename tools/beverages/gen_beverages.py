@@ -6,11 +6,13 @@
     python3 tools/beverages/gen_beverages.py --scan JAR_OR_DIR...   refresh shipped.json from the pack's jars
 
 The table is Exile Core's data, mods/exile-core/src/main/resources/data/exile_core/exile/beverages/*.json
-(drink item -> fluid, mB per serving, container, optional "drain": false). For every row this writes, under
+(drink item -> fluid, mB per serving, container, optional "drain": false and "keg": false). For every row this writes,
+under
 data/exile_core/recipe/beverage/ in Exile Core's resources:
   - filling/<ns>/<item>.json   create:filling: container + the serving of fluid -> the drink (a spout or basin)
   - emptying/<ns>/<item>.json  create:emptying: the drink -> container + the fluid (an item drain); not when drain is false
-  - pouring/<ns>/<item>.json   brewinandchewin:keg_pouring: the keg serves the same amount a spout fills
+  - pouring/<ns>/<item>.json   brewinandchewin:keg_pouring: the keg serves the same amount a spout fills; not when
+                               keg is false (soups: a keg brews, a tank holds stew)
 Each recipe carries neoforge:mod_loaded conditions for the mods it names, so a missing mod only skips it. A recipe
 some mod (or the pack's exile-progression data pack) already ships for that drink is skipped: shipped.json beside
 this script lists them, rebuilt by --scan from the jars with the data pack's overrides on top. A new drink is one row.
@@ -67,7 +69,8 @@ def recipes(drink, row):
             "unit": "millibuckets"}
     if not row.get("drain", True):
         pour["can_fill"] = False
-    out["pouring"] = pour
+    if row.get("keg", True):
+        out["pouring"] = pour
     return out
 
 
