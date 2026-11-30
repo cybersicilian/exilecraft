@@ -18,11 +18,11 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/industrial_iron",
+      "id": "#c:storage_blocks/grape",
       "required": false
     },
     {
-      "id": "#c:storage_blocks/lead",
+      "id": "#c:storage_blocks/industrial_iron",
       "required": false
     },
     {
@@ -46,19 +46,11 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/silver",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/tin",
       "required": false
     },
     {
       "id": "#c:storage_blocks/titanium",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/tungsten",
       "required": false
     },
     {

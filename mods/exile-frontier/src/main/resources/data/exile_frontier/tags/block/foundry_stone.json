@@ -45,6 +45,8 @@
     "exile_frontier:forge_brick_wall",
     "exile_frontier:forge_tile_stairs",
     "exile_frontier:forge_tile_slab",
-    "exile_frontier:forge_tile_wall"
+    "exile_frontier:forge_tile_wall",
+    "exile_frontier:foundry_shingles",
+    "exile_frontier:forge_shingles"
   ]
 }

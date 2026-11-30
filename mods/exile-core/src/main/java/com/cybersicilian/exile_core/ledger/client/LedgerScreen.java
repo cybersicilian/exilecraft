@@ -54,7 +54,7 @@ public final class LedgerScreen extends Screen {
     public static final int PAGE_W = 142;
 
     enum Spread {
-        SELF(0xFF8A2A22), DRAFT(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
+        SELF(0xFF8A2A22), DRAFT(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A), ODD(0xFF5A5A2A),
         MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), PLACES(0xFF4A5A3A), NOTES(0xFF5A4A3A),
         FISHING(0xFF2A5A7A), BESTIARY(0xFF2A6A5A);
 
@@ -67,6 +67,7 @@ public final class LedgerScreen extends Screen {
                 case SETTLE -> Skill.Area.SETTLE;
                 case MAKE -> Skill.Area.MAKE;
                 case FIGHT -> Skill.Area.FIGHT;
+                case ODD -> Skill.Area.ODD;
                 default -> null;
             };
         }
@@ -76,6 +77,7 @@ public final class LedgerScreen extends Screen {
                 case SETTLE -> SETTLE;
                 case MAKE -> MAKE;
                 case FIGHT -> FIGHT;
+                case ODD -> ODD;
             };
         }
     }
@@ -190,7 +192,7 @@ public final class LedgerScreen extends Screen {
         switch (spread) {
             case SELF -> self(g);
             case DRAFT -> skillPages.draft(ctx(g, mouseX, mouseY));
-            case SETTLE, MAKE, FIGHT -> {
+            case SETTLE, MAKE, FIGHT, ODD -> {
                 if (open != null && open.area() == spread.area()) skillPages.skill(ctx(g, mouseX, mouseY), open, () -> turnTo(spread, null));
                 else focus = skillPages.area(ctx(g, mouseX, mouseY), spread.area(), focus, s -> turnTo(spread, s));
             }
@@ -411,7 +413,7 @@ public final class LedgerScreen extends Screen {
         hot(x, y, w, 18, null, List.of(Component.translatable("exile_core.purse.title", PurseClient.format(Purse.ClientState.copper()))));
     }
 
-    private static Component skillName(String id) { return Component.translatable("exile_core.skill." + id.trim()); }
+    private static Component skillName(String id) { return com.cybersicilian.exile_core.skills.SkillTable.name(id); }
 
     // ---- Meals and home --------------------------------------------------------------------------------------
 
@@ -649,7 +651,7 @@ public final class LedgerScreen extends Screen {
                         .map(t -> (Component) t.getDescription()).orElse(what);
                 yield tr("step.kill", name);
             }
-            case "skill" -> tr("step.skill", Component.translatable("exile_core.skill." + s.trigger()), s.need());
+            case "skill" -> tr("step.skill", com.cybersicilian.exile_core.skills.SkillTable.name(s.trigger()), s.need());
             case "biome" -> {
                 ResourceLocation rl = s.match() == null ? null : ResourceLocation.tryParse(s.match().split("\\|")[0].trim());
                 yield tr("step.biome", rl == null ? what : Component.translatable("biome." + rl.getNamespace() + "." + rl.getPath()));
@@ -948,8 +950,8 @@ public final class LedgerScreen extends Screen {
         g.fill(x, y, x + PAGE_W - 6, y + 1, INK);
         y += 4;
         text(g, tr("home", String.format(Locale.ROOT, "%.1f", h.score())), x, y, INK);
-        right(g, mult(h.multiplier()), x + PAGE_W - 8, y, RESONANT);
-        hot(x, y - 1, PAGE_W - 6, 10, null, List.of(tr("home_tip")));
+        right(g, h.rested() ? mult(h.multiplier()) : tr("unrested").getString(), x + PAGE_W - 8, y, h.rested() ? RESONANT : INK);
+        hot(x, y - 1, PAGE_W - 6, 10, null, h.rested() ? List.of(tr("home_tip")) : List.of(tr("home_tip"), tr("unrested_tip")));
     }
 
     private static List<Component> roomTip(LedgerView.HomeRoom r, int index) {

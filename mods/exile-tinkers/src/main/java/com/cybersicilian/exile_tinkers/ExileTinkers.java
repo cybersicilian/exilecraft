@@ -40,6 +40,7 @@ public final class ExileTinkers {
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
         BridgeTables.register(NeoForge.EVENT_BUS);
         ResonanceCosts.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
@@ -48,6 +49,7 @@ public final class ExileTinkers {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(FoundryBreakers::hookFrontier);
         com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
+        com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
     }
 
     public static ResourceLocation id(String path) {

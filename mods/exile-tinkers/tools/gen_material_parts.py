@@ -1,4 +1,4 @@
-"""Part textures for our own Tinkers metals (#144): Bellbronze and Scorchsteel on the pack's ramps.
+"""Part textures for our own Tinkers metals (#144, #766): Bellbronze, Scorchsteel and Botania's three on the pack's ramps.
 
 Run from the repo root: python3 mods/exile-tinkers/tools/gen_material_parts.py [jar] [--check]
 
@@ -34,6 +34,10 @@ STOPS = (0, 63, 102, 140, 178, 216, 255)
 PALETTES = {
     "bellbronze": R["bellbronze"],
     "scorchsteel": [R["blackened_iron"][i] for i in (0, 1, 2, 3, 4, 5)] + [R["ember"][1]],
+    # Botania's metals (#766) on their own colours: manasteel's blue, terrasteel's green, elementium's pink
+    "manasteel": R["manasteel"],
+    "terrasteel": R["terrasteel"],
+    "elementium": R["elementium"],
 }
 TEMPLATE = "_tconstruct_copper.png"   # the parts Tinkers recolours for a metal
 

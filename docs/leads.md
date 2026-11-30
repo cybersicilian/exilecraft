@@ -20,7 +20,8 @@ built to the one-mod rules: no second quest book, no expository on-screen text, 
   stumble on its subject (picking up native copper opens Copper). There are no `???` rows.
 - **Nothing on screen.** A step ticked or a lead written in: a quiet quill scratch and the HUD's quill mark. A lead
   closed: the cartographer's pen, and the quill mark's slip carries a dab of red wax. A chapter closed: a soft
-  resonant chime. The inventory bookmark keeps a quill dot until the Leads page is read.
+  resonant chime, then the next act's title card (#775): letterbox bars like the kill cam's, "Act 1" and the act's name
+  ("The Tolling Ring", lang `exile_core.act.<n>`) in the lower bar, and a low bell. It waits for a kill cam to finish. The inventory bookmark keeps a quill dot until the Leads page is read.
 
 ## What closing a lead gives (verbs, never numbers)
 

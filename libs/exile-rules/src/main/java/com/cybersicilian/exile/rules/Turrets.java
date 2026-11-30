@@ -30,6 +30,8 @@ public final class Turrets {
      * barrel; this is a flat-ish autocannon round, to be tuned in a pack run (#477).
      */
     public static final Profile CANNON = new Profile(48, 5, 4.0, 0.025);
+    /** The coin turret (#505): the Coin Cannon's flat shot (gravity 0.01), a little quicker than the arrow turret, 16 blocks. */
+    public static final Profile COIN = new Profile(16, 15, 2.5, 0.01);
 
     /** Someone a turret might shoot: the offset from the muzzle to them, whether they are a raider, whether in sight. */
     public record Candidate(double dx, double dy, double dz, boolean raider, boolean visible) {

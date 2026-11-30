@@ -105,6 +105,26 @@ passes under unseen; a caged and released one ignores players; both mutations lo
 they name; a Lens tour shows the three forms in a ruin cell, a Fogwood floor and the Foundry; the bestiary pages,
 Systema names, food rows and alchemy row are in, and `gen_systema.py --check` passes.
 
+## Biomancy's ideas, folded in (#757)
+
+Ian, 2026-11-29: Biomancy (biopunk flesh tech-magic, MIT, Forge 1.20.1 only) is **folded into Exile: SCP, not
+ported**. We take three ideas and rebuild each as a small part of the specimen frame. No Biomancy asset, name, item id
+or texture ships. Its words (decomposer, primordial cradle, bio-injector, serum) are not used either.
+
+| Idea taken | Ours | Its one verb | Act | Plugs into | Matrix |
+| --- | --- | --- | --- | --- | --- |
+| Living flesh that digests organic matter into reagents (the decomposer) | **The gut**, a containment-cell fixture: a held flesh mass that eats what is dropped into its cell | **Digests** raw meat, rot, bones and specimen drops into **specimen reagents**, one per input family (sinew, bile, marrow), slowly, and only while it is fed and kept dark | 3 | Alchemy's ingredient roster (the reagents are cauldron ingredients with map paths), the garbage table (rot as its feed), Core rooms (it needs a scored containment room: dark, sealed) | `exile_scp:gut` |
+| Bio-mutation (serums injected into creatures) | **Mutation by feeding**, inside the one mutation mechanism (`data/exile_scp/mutation/`) | **Breeds** a mutation into a held specimen: feed a caged specimen a reagent from the gut and, over a day, it takes the mutation that reagent names (bile: tainted; marrow: volatile). No injector, no gear (rule 6) | 3 | The mutation files, Supplementaries cages, the bestiary (the mutated form's page and Systema subspecies) | `exile_scp:mutation` |
+| Flesh blocks | **Breach flesh**, decor that marks a failed cell, drawn by vanilla's rules | **Marks a breach**: placed by the ruin pieces around breached cells. A gut left unfed for days creeps one block onto a neighbouring wall, and fire burns it back | 1 | Artificer ruins (structure pieces), fire (`exile_core:fire`) | `exile_scp:breach_flesh` |
+
+**Not taken:** its weapons, armour and tools (Tinkers owns gear, rule 6); its nutrient and power economy (Resonance
+and the alchemy reagents already serve); its crafting machines (the digester, the bio-forge, the cradle as a
+spawner), each a second station for a job a pack station does (rule 1); and its living-flesh mobs, because Exile:
+SCP's roster is set by #522.
+
+**Order.** These wait on #522's frame and on the first specimen (#521). The gut is built first, since mutation by
+feeding needs its reagents.
+
 ## Left to Ian (#522)
 
 1. The frame: specimens from the echo worlds, found in the order's breached cells, explained by its logs.

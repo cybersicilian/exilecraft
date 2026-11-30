@@ -13,6 +13,7 @@ public final class RolesInit {
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(RoleGameTest.class);
             e.register(StationHandGameTest.class);
+            e.register(CrateHaulGameTest.class);
         });
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoleDefaults.INSTANCE));
         game.addListener(RoleGoal::onJoin);

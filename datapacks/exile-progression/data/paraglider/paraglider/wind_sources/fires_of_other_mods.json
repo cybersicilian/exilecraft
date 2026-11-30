@@ -1,0 +1,12 @@
+{
+  "conditions": {
+    "block": [
+      "tfmg:blue_fire",
+      "tfmg:green_fire",
+      "tfmg:lithium_fire",
+      "ars_nouveau:magic_fire",
+      "twilightforest:ominous_fire",
+      "oritech:still_sheol_fire_block"
+    ]
+  }
+}

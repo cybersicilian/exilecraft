@@ -700,11 +700,8 @@
     },
     {
       "id": "quark:acacia_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:acacia_post",
@@ -1354,11 +1351,8 @@
     },
     {
       "id": "quark:birch_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:birch_post",
@@ -2186,11 +2180,8 @@
     },
     {
       "id": "quark:cherry_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:cherry_post",
@@ -2681,11 +2672,8 @@
     },
     {
       "id": "quark:dark_oak_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:dark_oak_post",
@@ -3878,11 +3866,8 @@
     },
     {
       "id": "quark:jungle_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:jungle_post",
@@ -4444,11 +4429,8 @@
     },
     {
       "id": "quark:mangrove_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:mangrove_post",
@@ -4864,11 +4846,8 @@
     },
     {
       "id": "quark:oak_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:oak_post",
@@ -6825,11 +6804,8 @@
     },
     {
       "id": "quark:spruce_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:spruce_post",

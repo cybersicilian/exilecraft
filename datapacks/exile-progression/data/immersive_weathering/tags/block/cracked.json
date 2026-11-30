@@ -1,0 +1,729 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloomingnature:cracked_cragstone_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cracked_laterit_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cracked_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cracked_slate_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cracked_travertin_bricks",
+      "required": false
+    },
+    {
+      "id": "botania:cracked_livingrock_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_amethyst_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_ancient_debris_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_basalt_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_borderless_bricks_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_bricks_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_clay_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_coal_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_cobblestone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_crying_obsidian_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_dark_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_dirt_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_dripstone_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_end_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_amethyst_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_ancient_debris_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_andesite_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_basalt_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_blackstone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_blue_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_borderless_bricks_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_bricks_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_calcite_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_clay_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_coal_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_cobblestone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_crying_obsidian_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_dark_prismarine_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_diorite_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_dirt_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_dripstone_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_end_stone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_gilded_blackstone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_granite_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_lapis_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_lodestone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_magma_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_mossy_cobblestone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_mossy_stone_bricks_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_nether_bricks_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_netherrack_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_obsidian_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_packed_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_prismarine_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_purpur_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_quartz_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_raw_copper_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_raw_gold_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_raw_iron_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_red_nether_bricks_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_red_sandstone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_redstone_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_sandstone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_smooth_stone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_snow_block_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_stone_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_tuff_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_gilded_blackstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_glowstone",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_granite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_lapis_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_lodestone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_magma_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_mossy_cobblestone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_mud_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_mud_bricks_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_nether_bricks_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_obsidian_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_packed_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_packed_mud_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_purpur_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_quartz_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_raw_copper_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_raw_gold_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_raw_iron_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_red_nether_bricks_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_redstone_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_sea_lantern",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_shroomlight",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_smooth_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_snow_block_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_tuff_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_blue_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_blue_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_blue_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_blue_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dean_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dean_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dean_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dean_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dusk_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dusk_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dusk_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dusk_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_pearl_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_pearl_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_pearl_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_pearl_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_scarlet_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_scarlet_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_scarlet_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_scarlet_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_umber_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_umber_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_umber_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_umber_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_verdant_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_verdant_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_verdant_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_verdant_bricks",
+      "required": false
+    },
+    {
+      "id": "eternalnether:cracked_withered_blackstone",
+      "required": false
+    },
+    {
+      "id": "eternalnether:cracked_withered_blackstone_slab",
+      "required": false
+    },
+    {
+      "id": "eternalnether:cracked_withered_blackstone_stairs",
+      "required": false
+    },
+    {
+      "id": "eternalnether:cracked_withered_blackstone_wall",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cracked_forge_bricks",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cracked_forge_tiles",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cracked_foundry_bricks",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cracked_foundry_tiles",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_crag_pavement",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_crag_pavement_slab",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_marble",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_marble_slab",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_ominous_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_polished_ominous_stone",
+      "required": false
+    },
+    {
+      "id": "meadow:cracked_limestone_bricks",
+      "required": false
+    },
+    {
+      "id": "spawn:cracked_rotten_planks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_andesite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_basalt_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_basalt_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_blackstone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_calcite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_dark_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_dark_prismarine_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_diorite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_end_stone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_granite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_granite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_prismarine_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_purpur_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_purpur_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_quartz_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_quartz_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_red_sandstone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_sandstone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_stone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_tuff_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_tuff_tiles",
+      "required": false
+    },
+    {
+      "id": "terramity:cracked_dungeon_bricks",
+      "required": false
+    },
+    {
+      "id": "terramity:cracked_dungeon_tiles",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_castle_brick",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_castle_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_deadrock",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_etched_nagastone",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_mazestone",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_nagastone_pillar",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_nagastone_stairs_left",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_nagastone_stairs_right",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_towerwood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_underbrick",
+      "required": false
+    }
+  ]
+}

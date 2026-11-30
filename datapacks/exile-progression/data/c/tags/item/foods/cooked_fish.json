@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "amcdelight:cooked_fish_fillet",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_catfish_slice",
+      "required": false
+    },
+    {
+      "id": "accdelight:cooked_abyssal_fillet",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:cooked_guardian_tail",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:cooked_elder_guardian_slice",
+      "required": false
+    }
+  ]
+}

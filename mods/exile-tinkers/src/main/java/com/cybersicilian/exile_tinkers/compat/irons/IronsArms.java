@@ -31,6 +31,10 @@ import net.neoforged.neoforge.common.NeoForge;
  * {@code mixin/IronsModifierMenuMixin}). Loaded only with Iron's Arms present.
  */
 public final class IronsArms implements GunAdapter, ItemFitter {
+    /** Seating a gun's fittings trains Gunsmithing (#548). */
+    @Override
+    public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
+
     private static final IronsArms INSTANCE = new IronsArms();
 
     private IronsArms() {

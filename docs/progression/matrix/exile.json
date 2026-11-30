@@ -126,6 +126,12 @@
           "takes": [
             {"from": "sereneseasons:seasons", "via": "hook", "what": "the season"},
             {"from": "weather2:storms", "via": "hook", "what": "Sky reads WS&T's storms for rain, cold, wind and wildfire"}
+          ]},
+        "act_staging": {"name": "Act staging: the act card and the widening fog", "pillar": "explore", "act": 0,
+          "role": "The world opens act by act: closing a chapter of leads plays the next act's letterboxed title card (#775), and the overworld's fog starts at about half the render distance and widens each act until Act 5 (#774). A look, never a gate.",
+          "leaf": "A look: nothing takes from it.",
+          "takes": [
+            {"from": "exile_core:ledger", "via": "gate", "what": "the act, from the leads' closed chapters"}
           ]}
       }
     },
@@ -308,6 +314,34 @@
           "role": "A grove biome of giant trees: a wood set with every wood block, and hollow elders to explore.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "the biome map"}
+          ]}
+      }
+    },
+    "exile_scp": {
+      "name": "Exile: SCP (planned, #521, #522, #757)",
+      "subsystems": {
+        "gut": {"name": "The gut (containment-cell digester)", "pillar": "magic", "act": 3,
+          "role": "Digests raw meat, rot, bones and specimen drops into specimen reagents (sinew, bile, marrow), only while fed and kept in a dark, sealed containment room; Biomancy's decomposer idea, rebuilt as a specimen.",
+          "gap": "#757",
+          "takes": [
+            {"from": "exile_core:food", "via": "material", "what": "raw meat, bones and rot as its feed"},
+            {"from": "exile_core:home", "via": "host", "what": "a scored dark, sealed room as its containment cell"}
+          ]},
+        "mutation": {"name": "Mutation by feeding", "pillar": "magic", "act": 3,
+          "role": "Breeds a mutation into a caged specimen fed a gut reagent, through the one data-driven mutation mechanism; Biomancy's bio-mutation without an injector or gear.",
+          "leaf": "A mutated specimen goes to the bestiary and the containment cell; nothing is made from it.",
+          "gap": "#757",
+          "takes": [
+            {"from": "exile_scp:gut", "via": "hook", "what": "the reagent that names the mutation"},
+            {"from": "supplementaries:jars", "via": "host", "what": "the caged specimen"}
+          ]},
+        "breach_flesh": {"name": "Breach flesh", "pillar": "build", "act": 1,
+          "role": "Decor that marks a failed containment cell; an unfed gut creeps it one block at a time, and fire burns it back.",
+          "root": "Placed by the ruin pieces around breached cells.",
+          "leaf": "Decor: it marks a place.",
+          "gap": "#757",
+          "takes": [
+            {"from": "exile_core:fire", "via": "hook", "what": "fire burns it back"}
           ]}
       }
     }

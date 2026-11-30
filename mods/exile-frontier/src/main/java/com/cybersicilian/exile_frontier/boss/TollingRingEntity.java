@@ -3,14 +3,9 @@ package com.cybersicilian.exile_frontier.boss;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -38,16 +33,12 @@ import net.minecraft.world.phys.Vec3;
  * and every toll rings twice, the echo landing just after you come down from the first. In a Hollow world it
  * learns your timing: after a toll everyone cleared, the next one lands a little late.
  */
-public class TollingRingEntity extends Monster {
+public class TollingRingEntity extends FrontierBoss {
     public static final String FLAG = "boss/tolling_ring";
-    private static final EntityDataAccessor<Integer> PHASE =
-            SynchedEntityData.defineId(TollingRingEntity.class, EntityDataSerializers.INT);
     private static final int TELEGRAPH_TICKS = 20;
     /** Dissonant: the echo toll lands this long after the first, about when a jump comes down. */
     private static final int ECHO_TICKS = 13;
 
-    private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(getDisplayName(),
-            BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true);
     private int tollTimer;
     private int fadeTicks;
     /** Ticks until the echo toll, or 0 for none. */
@@ -64,11 +55,9 @@ public class TollingRingEntity extends Monster {
     public final AnimationState breakAnimation = new AnimationState();
 
     public TollingRingEntity(EntityType<? extends TollingRingEntity> type, Level level) {
-        super(type, level);
+        super(type, level, BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10, 32.0);
         setNoGravity(true);
         noPhysics = true;
-        xpReward = 0; // No vanilla XP in this pack; Exile Core grants character XP on boss kills.
-        setPersistenceRequired();
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -82,23 +71,8 @@ public class TollingRingEntity extends Monster {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PHASE, 1);
-    }
-
-    @Override
     protected void registerGoals() {
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
-    }
-
-    /** The boss bar, for tests. */
-    ServerBossEvent bossBar() {
-        return bossEvent;
-    }
-
-    public int phase() {
-        return entityData.get(PHASE);
     }
 
     /** Whether a bell is still on the hoop, or is falling away in the break-off animation. */
@@ -141,7 +115,6 @@ public class TollingRingEntity extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        bossEvent.setProgress(getHealth() / getMaxHealth());
         ServerLevel level = (ServerLevel) level();
 
         if (level.isDay()) {
@@ -170,12 +143,12 @@ public class TollingRingEntity extends Monster {
         getLookControl().setLookAt(target, 30.0F, 30.0F);
 
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
-            entityData.set(PHASE, 2);
+            setPhase(2);
             playSound(SoundEvents.BELL_RESONATE, 4.0F, 0.6F);
             spawnBells(level, target, TollingRingBells.breakingIn(2));
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
-            entityData.set(PHASE, 3);
+            setPhase(3);
             playSound(SoundEvents.BELL_RESONATE, 5.0F, 0.4F);
             spawnBells(level, target, TollingRingBells.breakingIn(3));
         }
@@ -271,37 +244,5 @@ public class TollingRingEntity extends Monster {
     @Override
     public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
         return false;
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distance) {
-        return false;
-    }
-
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        bossEvent.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        bossEvent.removePlayer(player);
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("Phase", phase());
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        entityData.set(PHASE, Math.max(1, tag.getInt("Phase")));
-        if (hasCustomName()) {
-            bossEvent.setName(getDisplayName());
-        }
     }
 }

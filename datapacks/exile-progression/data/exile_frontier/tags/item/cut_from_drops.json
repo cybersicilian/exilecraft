@@ -885,6 +885,10 @@
     {
       "id": "deeperdarker:yellow_sculk_transmitter_linked",
       "required": false
+    },
+    {
+      "id": "#exile_frontier:cut_from_drops/undergarden",
+      "required": false
     }
   ]
 }

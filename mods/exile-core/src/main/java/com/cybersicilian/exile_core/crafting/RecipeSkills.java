@@ -47,7 +47,7 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
         files.forEach((file, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
-                Skill skill = Skill.valueOf(o.get("skill").getAsString().toUpperCase(Locale.ROOT));
+                Skill skill = Skill.named(o.get("skill").getAsString());
                 List<String> ids = new ArrayList<>();
                 o.getAsJsonArray("recipes").forEach(r -> ids.add(r.getAsString()));
                 rules.add(new Rule(skill, o.has("level") ? o.get("level").getAsInt() : 0,
@@ -70,7 +70,7 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
     /** Tells the player what the recipe needs and shakes the station. */
     static void refuse(ServerPlayer player, BlockPos at, Rule rule) {
         player.displayClientMessage(Component.translatable("exile_core.recipe_skill.needs",
-                Component.translatable("exile_core.skill." + rule.skill().id()), rule.level()), true);
+                com.cybersicilian.exile_core.skills.SkillTable.name(rule.skill().id()), rule.level()), true);
         Cue.no(player, at);
     }
 }

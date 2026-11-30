@@ -6,8 +6,7 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.modifiers.ModifierManager;
 
 /**
- * Modifier ids. {@code smash}, {@code tolling}, {@code cling}, {@code uplift} and {@code aegis} are code
- * (static); the rest are data in
+ * Smash, tolling, cling, uplift, aegis and thunderstrike are static modifiers; the rest are data in
  * {@code data/exile_tinkers/tinkering/modifiers} and only declared here so a missing file is logged.
  */
 public final class TinkersModifiers {
@@ -21,6 +20,7 @@ public final class TinkersModifiers {
     public static final ModifierId AEGIS = new ModifierId(ExileTinkers.id("aegis"));
     /** Wither on hit; on armor, attackers wither and the wearer shrugs off Wither I (R3, #541; Immersive Armors' wither set). */
     public static final ModifierId WITHERING = new ModifierId(ExileTinkers.id("withering"));
+    public static final ModifierId THUNDERSTRIKE = new ModifierId(ExileTinkers.id("thunderstrike"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -40,10 +40,15 @@ public final class TinkersModifiers {
         event.registerStatic(CLING, new ClingModifier());
         event.registerStatic(UPLIFT, new UpliftModifier());
         event.registerStatic(AEGIS, new AegisModifier());
+        event.registerStatic(THUNDERSTRIKE, new ThunderstrikeModifier());
+        if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
+            com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
+        }
         event.registerExpected(SOCKET);
         event.registerExpected(SHRINK_TIGHT);
         event.registerExpected(WITHERING);
         event.registerExpected(Kindling.KINDLING);
+        event.registerExpected(LeadLining.LEAD_LINED);
         RARITIES.forEach(event::registerExpected);
     }
 

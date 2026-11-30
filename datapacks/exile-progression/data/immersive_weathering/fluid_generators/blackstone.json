@@ -1,0 +1,9 @@
+{
+  "_comment": "Cut (rule 5, finite early): IW's lava-and-water generator for this block. Inert: it names the empty fluid, which never flows. docs/progression/families/weathering.md.",
+  "type": "target_self",
+  "fluid": "minecraft:empty",
+  "generate": {
+    "Name": "minecraft:air"
+  },
+  "adjacent_blocks": {}
+}

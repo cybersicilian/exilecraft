@@ -3,9 +3,11 @@ package com.cybersicilian.exile_command.role.work;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -17,6 +19,9 @@ public abstract class Work {
     protected final PathfinderMob mob;
     private BlockPos walkingTo;
     private int repath;
+    /** What the unit held before the work put something in its hand, given back when the work ends. */
+    private ItemStack before = ItemStack.EMPTY;
+    private boolean holding;
 
     protected Work(PathfinderMob mob) {
         this.mob = mob;
@@ -32,6 +37,20 @@ public abstract class Work {
     public void stop() {
         walkingTo = null;
         mob.getNavigation().stop();
+        if (holding) mob.setItemSlot(EquipmentSlot.MAINHAND, before);
+        before = ItemStack.EMPTY;
+        holding = false;
+    }
+
+    /** The unit worked a minute without finishing (its target out of reach); {@link #stop} follows. */
+    public void gaveUp() {
+    }
+
+    /** Puts {@code stack} in the unit's hand for the work, keeping what it held to give back in {@link #stop}. */
+    protected void hold(ItemStack stack) {
+        if (!holding) before = mob.getItemBySlot(EquipmentSlot.MAINHAND);
+        holding = true;
+        mob.setItemSlot(EquipmentSlot.MAINHAND, stack);
     }
 
     public abstract Task task();

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "amcdelight:tendon_jerky",
+      "required": false
+    },
+    {
+      "id": "accdelight:radgill_jerky",
+      "required": false
+    }
+  ]
+}

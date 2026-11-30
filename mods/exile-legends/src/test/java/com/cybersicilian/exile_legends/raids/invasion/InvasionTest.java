@@ -33,6 +33,17 @@ class InvasionTest {
         assertEquals("boss/tolling_ring", d.unlock());
     }
 
+    /** The shipped muster brings Iron's Artifice's Illificer as its gunner from the second wave (#494). */
+    @Test
+    void theShippedMusterBringsGunners() throws java.io.IOException {
+        InvasionDefinition d = InvasionDefinition.parse("exile_legends:hollowed_muster", json(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/hollowed_muster.json"))));
+        assertTrue(d.waves().get(0).groups().stream().noneMatch(g -> g.entity().equals("irons_artifice:illificer")));
+        assertTrue(d.waves().get(1).groups().stream().anyMatch(g -> g.entity().equals("irons_artifice:illificer")));
+        assertTrue(d.waves().get(3).groups().stream().anyMatch(g -> g.entity().equals("irons_artifice:illificer")
+                && g.count() == 2 && g.role() == InvasionDefinition.Role.FIGHTER));
+    }
+
     @Test
     void refusesBrokenFiles() {
         assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b", json("{\"waves\": []}")));

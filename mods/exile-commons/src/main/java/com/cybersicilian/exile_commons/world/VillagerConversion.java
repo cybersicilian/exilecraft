@@ -38,8 +38,12 @@ public final class VillagerConversion {
     public static volatile boolean enabled = true;
     private static final int PER_TICK = 8;
 
-    /** {@code profession} is a vanilla villager profession id, or {@code duty} is a Commons duty to take up. */
-    private record Pending(ResourceKey<Level> dimension, BlockPos pos, ResourceLocation profession, String duty, float yaw) {
+    /**
+     * {@code profession} is a vanilla villager profession id, or {@code duty} is a Commons duty to take up;
+     * {@code village} is the villager's type ("desert", "snow"), or "" for a golem.
+     */
+    private record Pending(ResourceKey<Level> dimension, BlockPos pos, ResourceLocation profession, String duty, float yaw,
+                           String village) {
     }
 
     private static final Deque<Pending> QUEUE = new ArrayDeque<>();
@@ -52,10 +56,11 @@ public final class VillagerConversion {
         Pending p;
         if (event.getEntity() instanceof Villager v && v.getType() == EntityType.VILLAGER) {
             p = new Pending(event.getLevel().dimension(), v.blockPosition(),
-                    BuiltInRegistries.VILLAGER_PROFESSION.getKey(v.getVillagerData().getProfession()), null, v.getYRot());
+                    BuiltInRegistries.VILLAGER_PROFESSION.getKey(v.getVillagerData().getProfession()), null, v.getYRot(),
+                    BuiltInRegistries.VILLAGER_TYPE.getKey(v.getVillagerData().getType()).getPath());
         } else if (event.getEntity() instanceof IronGolem g && !g.isPlayerCreated()) {
             // A village's golem was its watch: it becomes the town's first guard. Golems players build stay golems.
-            p = new Pending(event.getLevel().dimension(), g.blockPosition(), null, Duties.GUARD, g.getYRot());
+            p = new Pending(event.getLevel().dimension(), g.blockPosition(), null, Duties.GUARD, g.getYRot(), "");
         } else {
             return;
         }
@@ -85,6 +90,7 @@ public final class VillagerConversion {
         person.profession = p.duty() != null ? p.duty()
                 : Workplaces.INSTANCE.fromVillager(p.profession()).orElse(null);
         town.settlement.people.add(person);
+        if (town.village.isEmpty()) town.village = p.village(); // the first villager's type dresses the town (#453)
         // They take a bedroom; a recount of the beds can only add (more of the village may have loaded since).
         town.settlement.freeBedrooms = Math.max(0, Math.max(town.settlement.freeBedrooms - 1,
                 beds(level, town.center) - town.settlement.population()));
@@ -93,6 +99,7 @@ public final class VillagerConversion {
             e.setUUID(person.id);
             e.setHome(town.center);
             e.setOutfit(person.profession);
+            e.setVillage(town.village);
             e.moveTo(p.pos().getX() + 0.5, p.pos().getY(), p.pos().getZ() + 0.5, p.yaw(), 0F);
         }
         if (e == null || !level.addFreshEntity(e)) person.spawnPending = true; // DailyTick places them at the centre

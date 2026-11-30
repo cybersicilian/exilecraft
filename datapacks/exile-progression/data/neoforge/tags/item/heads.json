@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "species:bewereager_head",
+      "required": false
+    }
+  ]
+}
