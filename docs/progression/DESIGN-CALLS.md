@@ -1873,3 +1873,20 @@ trophies would need a scan of the town's blocks, and the ward neither scans nor 
    at Farming 10 is the first). `build.py` does not write gates from the ledger, so no balance pass blocks on it.
 4. **Unmerged session branches merge now.** `claude/paragliders-weathering-wave` and `claude/undergarden` (PR #630)
    land on main, so their blocked issues can move.
+
+## gear lane, wave 3 (#841-#844, #849, #850)
+
+Defaults applied, Ian to confirm.
+
+1. **Cut vanilla gear in loot becomes Tinkers gear (#841-#843).** `tools/progression/scrub_gear_loot.py` (a post-pass
+   in regen.sh) rebuilds every cut vanilla piece a loot table can roll as the gear ledger's `replaced_by` tool, with
+   fixed materials by the tier it stood for: wood, rock, iron, rose gold for golden (gold has no head stats), cobalt
+   for diamond and manyullyn for netherite (Tinkers' own tier ladder), copper over leather for leather, iron over
+   leather for chainmail. Enchantments, damage and trims on the vanilla entry are dropped. Option: replace the piece
+   with the act's material instead of a tool.
+2. **Mob-equipment tables keep their bows, crossbows and tridents.** Skeletons, drowned, pillagers and piglins shoot
+   only with the vanilla class (as with vanilla spawns, #145); Loonium sets every worn slot's drop chance to 0, so the
+   player never gets them. Melee weapons and armour on those mobs are Tinkers builds.
+3. **Thunderstrike's rune (#849).** The Cumulonimbus drops 1-2 air runes on a player kill; the rune is kept (Act 3).
+4. **CGS's gunpowder (#850).** Its charcoal dust, its gunpowder-from-dust and its magma-block sulfur crushing are off
+   with the dust and sulfur they make; gunpowder stays chemistry's (`tfmg:mixing/gunpowder`, docs/guns-and-brewing.md).

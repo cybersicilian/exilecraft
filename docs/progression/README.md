@@ -140,7 +140,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   index, and Exile Core's act and gate table `data/exile_core/exile/progression/<family>.json`. Run
   `python3 tools/progression/build.py --index DIR --write` (it also validates every row; without `--write` it only
   reports what would change).
-- **After any family generator runs**: `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
+- **After any family generator runs**: `python3 tools/progression/scrub_gear_loot.py` (rebuilds any cut vanilla gear a
+  loot table rolls as its Tinkers replacement, rule 6), then `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
   ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
   `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.
   `tools/progression/consolidate.py` lists look-alikes, dead ends and single-use chains per family.
