@@ -22970,6 +22970,10 @@
       "required": false
     },
     {
+      "id": "dndesires:asphalt",
+      "required": false
+    },
+    {
       "id": "dndesires:blasting_sail",
       "required": false
     },
