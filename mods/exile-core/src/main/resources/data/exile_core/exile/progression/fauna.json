@@ -68,7 +68,7 @@
     },
     {
       "id": "alexsmobs:bear_dust",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "id": "alexsmobs:blood_sac",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "id": "alexsmobs:bone_serpent_tooth",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -301,7 +301,7 @@
     },
     {
       "id": "alexsmobs:dropbear_claw",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -461,7 +461,7 @@
     },
     {
       "id": "alexsmobs:gazelle_horn",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -556,7 +556,7 @@
     },
     {
       "id": "alexsmobs:leafcutter_ant_pupa",
-      "act": 0,
+      "act": 3,
       "change": "keep"
     },
     {
@@ -791,13 +791,13 @@
     },
     {
       "id": "alexsmobs:serrated_shark_tooth",
-      "act": 0,
+      "act": 3,
       "change": "keep"
     },
     {
       "id": "alexsmobs:shark_tooth",
-      "act": 0,
-      "change": "keep"
+      "act": 3,
+      "change": "merge"
     },
     {
       "id": "alexsmobs:shark_tooth_arrow",
@@ -1446,7 +1446,7 @@
     },
     {
       "id": "alexsmobs:tarantula_hawk_wing",
-      "act": 0,
+      "act": 3,
       "change": "keep"
     },
     {
@@ -1536,7 +1536,7 @@
     },
     {
       "id": "alexsmobs:warped_muscle",
-      "act": 0,
+      "act": 5,
       "change": "keep"
     },
     {

@@ -52,6 +52,11 @@ public final class ExileFood {
             COMPONENTS.registerComponentType("food_stamp",
                     b -> b.persistent(FoodStamp.CODEC).networkSynchronized(FoodStamp.STREAM_CODEC));
 
+    /** On a spoiling food fluid's stack: its averaged batch ({@link FoodFluids}, #1051). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<FluidBatch>> FLUID_BATCH =
+            COMPONENTS.registerComponentType("fluid_batch",
+                    b -> b.persistent(FluidBatch.CODEC).networkSynchronized(FluidBatch.STREAM_CODEC));
+
     /** The food system's player state; kept through death like PlayerData. */
     public static final Supplier<AttachmentType<FoodState>> STATE =
             ATTACHMENTS.register("food", () -> AttachmentType.serializable(FoodState::new).copyOnDeath().build());

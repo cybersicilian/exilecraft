@@ -9,6 +9,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -152,7 +153,7 @@ public final class PerfClient {
     private static void registerCommand(RegisterClientCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("graphics")
                 .executes(ctx -> {
-                    report(Minecraft.getInstance());
+                    report(ctx.getSource(), Minecraft.getInstance());
                     return 1;
                 })
                 .then(Commands.argument("profile", StringArgumentType.word())
@@ -169,18 +170,20 @@ public final class PerfClient {
                                 return 0;
                             }
                             choose(c);
-                            report(Minecraft.getInstance());
+                            report(ctx.getSource(), Minecraft.getInstance());
                             return 1;
                         })));
     }
 
-    private static void report(Minecraft mc) {
-        if (mc.player == null) return;
+    /** The /graphics command's answer, through its own source (docs/feedback.md: commands reply, nothing else does). */
+    private static void report(CommandSourceStack source, Minecraft mc) {
         if (lastHardware == null) lastHardware = HardwareProbe.read();
         if (lastVerdict == null) lastVerdict = PerfProfiles.get().detection().pick(lastHardware);
-        mc.player.displayClientMessage(Component.translatable("exile_core.graphics.report",
+        Component tiers = Component.translatable("exile_core.graphics.report",
                 choice() == Choice.AUTO ? Component.translatable("exile_core.graphics.choice.auto") : tierName(tier()),
-                tierName(tier()), tierName(lastVerdict.tier()), mc.getFps()), false);
-        mc.player.displayClientMessage(Component.literal(lastHardware.describe() + ": " + String.join("; ", lastVerdict.reasons())), false);
+                tierName(tier()), tierName(lastVerdict.tier()), mc.getFps());
+        Component why = Component.literal(lastHardware.describe() + ": " + String.join("; ", lastVerdict.reasons()));
+        source.sendSuccess(() -> tiers, false);
+        source.sendSuccess(() -> why, false);
     }
 }

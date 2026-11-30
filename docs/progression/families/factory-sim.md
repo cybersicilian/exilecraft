@@ -7,7 +7,7 @@ to accommodate all of this". The engine is `docs/simulation-engine.md`; this pag
 
 | Mod | Namespace | Version | License | Where |
 | --- | --- | --- | --- | --- |
-| Manifold (engine) | `manifold` | port of 0.6.2-alpha (26.1.2) | GPLv3 | `mods/manifold` |
+| Manifold (engine) | `manifold` | port of 0.6.2-alpha (26.1.2) | MIT | `mods/manifold` |
 | Satiscraftory | `satiscraftory` | port of 0.6.2-alpha (26.1.2) | GPLv3 | `mods/satiscraftory` |
 | Resource Nodes | `jd_resource_nodes` | fork of 1.1.1 (NeoForge 1.21.1) | Apache-2.0 | `mods/resource-nodes` |
 | MineTorio | `minetorio` | 1.21.1-0.1.0-beta.112 (CurseForge 1771001, file 9862268) | All Rights Reserved, closed | `pack/mods/minetorio.pw.toml` |
@@ -19,15 +19,22 @@ Create: each kept piece names its lens and its verb, and must play differently f
 
 Ian: throughput "should deplete" and "can be remediated with Act 7+ technology"; purity stays.
 
-- **Where.** Pack ores become nodes (Resource Nodes' custom node definitions): each act ring's own ores, a node
-  every few hundred blocks, purity weights impure 60, normal 30, pure 10. The mod's own vanilla-ore nodes are off
+- **Where.** Pack ores become nodes (Resource Nodes' custom node definitions, `pack/config/jd_resource_nodes.json`:
+  tin, zinc, nickel and lead; copper, iron and coal are built in): each act ring's own ores, a node every few hundred
+  blocks (placement per ring is #1221; until then upstream's 1-in-1000 ore replacement), purity weights impure 60,
+  normal 30, pure 10. The mod's own vanilla-ore nodes are off
   where a pack ore replaces them (emerald nodes off: emeralds are a gem only).
 - **Depletion (the fork's one rule, `NodeStrain`).** A node has a reserve set by purity (impure 64 harvests, normal
   160, pure 400; each harvest yields 1, 2 or 4 as the mod does). Each harvest adds strain, and the refill time
   stretches with strain (`base × (1 + strain / reserve × 3)`); at the full reserve the node is **spent**: it stays
   its base block and stops refilling. So an early node is a rich vein that slows, then ends (rule 5, finite early).
-- **Remediation, Act 7.** The **node pressurizer** (Satisfactory's resource well pressurizer; Engineering 46, an
-  Oritech motor and a Crafts & Additions capacitor, the weave) sits beside a node or spent node and burns power to
+- **Remediation is a condition: strain.** Anything that delivers strain relief through the node's API answers it
+  (README § Principles, open problems); the pressurizer is the first known road, and a ritual, a fertilizer or a
+  contraption can be another.
+- **Ledger.** Nodes are `worldgen` (Act 0), emerald nodes `cut`, the node configurator `hide` (an operator's tool), the
+  V-key scanner off by config. Mining XP on a node harvest and the pressurizer's own art are #1222.
+- **Remediation, Act 7.** The **node pressurizer** (Satisfactory's resource well pressurizer; Engineering 46 at the engineering bench,
+  a 5x3 recipe: an Oritech motor drives a Create pump, Crafts & Additions capacitors, pipes, copper wire, steel) sits beside a node or spent node and burns power to
   take strain off: at its rated draw a node holds steady at its pure rate, so a node becomes infinite only by
   spending power, from Act 7.
 - **Harvesters.** By hand and Create drills (Acts 0+, live), the Satiscraftory miner (Act 6, simulated). Mining a
@@ -104,9 +111,9 @@ New rows by act. Act 6, the thinnest act per level (#1092), takes the engine's f
 | 2 | Build gun; Shardglass kits |
 | 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits |
 | 4 | Combinators and numeric signals; medium biters and spitters; foundry kits |
-| 5 | Worms and flyers; defender capsules |
-| 6 | Miner on a node, container, biomass burner, power poles (the engine's grid); big biters; distractor capsules; echo kits; echo cores (#1116) |
-| 7 | Lane belts, splitters, mergers, constructor; node pressurizer (nodes become infinite on power); biter dimension and the queen; behemoths; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117) |
+| 5 | Worms, chargers and burrowers; defender capsules |
+| 6 | Bombardiers; miner on a node, container, biomass burner, power poles (the engine's grid); big biters; distractor capsules; echo kits; echo cores (#1116) |
+| 7 | Lane belts, splitters, mergers, constructor; node pressurizer (nodes become infinite on power); biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117) |
 | 8 | The overmind; seal kits |
 | 9 | Spidertron; orbit kits; factory halls run on the engine |
 
@@ -116,3 +123,77 @@ became a crowd or a valley.
 ## Open in this family
 
 Epic #1139: engine port #1140, Satiscraftory #1141, Resource Nodes #1142, two clocks #1143, adapters #1144, research #1145, MineTorio into the pack #1146, Flywheel #1147, ledger and pacing #1148. Related: #1115 (cumulative pollution sizes the biters), #1116 (echo cores), #1117, #1118, #22.
+
+## Applied (2026-11-30, #1146, #1148)
+
+**What is written.** `tools/progression/generators/minetorio/gen_minetorio.py INDEX_DIR` (INDEX_DIR: `index_jars.py`
+output for the jar) writes `ledger/factory-sim.csv`: one row for each of the 311 ids in MineTorio's en_us lang file
+(168 items, 105 blocks, 34 entities, 4 both), ten rows for its systems and config, and one placeholder `hook` row each
+for Manifold (#1140), Satiscraftory (#1141) and Resource Nodes (#1142). 324 rows: cut 196, hide 39, hook 44, keep 18,
+recipe 19, merge 5, config 3. It also writes its `deposits` biome modifier as `neoforge:none` (ore patches off, in the
+biter dimension too, whose biomes are the Overworld's), twelve small recipes in pack materials
+(`datapacks/exile-progression/data/minetorio/recipe/`), and a recipe rule removing the jar's other 218 recipes
+(`recipe_rules/progression/minetorio.json`). The seven key pieces (two combinators, three capsules, the dimension gate,
+the spidertron) are big-grid specs, `tools/progression/big_recipes/minetorio.json` (#700); `big_recipes.py` writes
+them and the generator writes the same station and ring note, so the two agree. The Biter Frame keeps the jar's own
+crafting-table recipe (four horns, four carapace, a resin; synthetic biomass stands in for any).
+
+**How its recipes load.** They are ordinary data: 238 files in `data/minetorio/recipe/`, 232 of type
+`minetorio:machine` (a `category`: crafting 175, crafting_with_fluid 22, chemistry 13, conversion 10, smelting 4,
+centrifuging 4, oil_processing 3, advanced_crafting 1), plus two `minecraft:smelting`, three vanilla crafting and one
+`minetorio:researched_shaped` (the dimensional converter, which a crafting table makes only after its research). So
+they reach the RecipeManager and Exile Core's recipe rules remove them like any mod's. Its hand-crafting screen (G)
+stays but has nothing left to offer; its 190 technologies stay as data, unused with research off.
+
+**Config** (`pack/config/minetorio-server.toml`, a server config with no sections; `minetorio-client.toml`; keys read
+from the jar's `ModConfigSpec`): `enablePollution=false` (its own pollution-drawn attacks stop with it, so waves must
+come through Exile Core's invasions, #1146), `pollutionKillsTrees=false`, `enableBiters=true`,
+`nestMinDistanceFromSpawn=3000` (nests from the Frontier ring), `bitersDestroyMachines=false`,
+`meltdownDestroysMachines=false`, `enableResearch=false`, `trainsLoadChunks=false`; client `factorioArt="OFF"`.
+
+**Where the audit moved.** Its guide says flyers live only in the biter dimension, so all flyers and their drops
+(acid gland, flyer stinger, pincer claw) are Act 7, not 5. By its evolution order: chargers and burrowers 5,
+bombardiers 6, tankers 7, overminds 8 (they lead attack groups from 80% evolution). Stone brick (0), concrete (1) and
+refined concrete (4) stay as paving floors, because MineTorio's floors make walkers faster, stop mob spawns, and
+burrowers can't dig under concrete. Its walls and gate, assemblers and the dimensional converter are cut. Its death
+"body" block is a `hook`: no config key turns it off, so it may compete with Gravestone.
+
+**Pacing.** No moves were needed: the generator writes each row at its act, and `pacing.py check` passes (the
+material-acts audit moves none of these rows). `pacing.py report`, live rows before and after: Act 0 1426 to 1428,
+Act 1 1280 to 1282, Act 3 1027 to 1031, Act 4 803 to 809, Act 5 609 to 617, Act 6 283 to 290 (35 to 36 a level),
+Act 7 408 to 434 (45 to 48 a level), Act 8 635 to 637, Act 9 465 to 467. No new crowd or valley. Act 7 stays below
+Act 8 a level, and Act 10 is still the one valley.
+
+**Checks.** `build.py` validates 23,179 rows with 0 errors. `big_recipes.py --check`, `check_holes.py` (no MineTorio
+hole), `recipe_rules.py check`, `check_datapacks.py`, `fixup_datapack.py`, `scrub_gear_loot.py`, `pacing.py check`,
+`progression_map.py --check` and `check_problems.py --check` pass. `check_merges.py` reports two problems, both
+older ones in late-tech. These ran against `pack-run/content-index` with the jar's own index added. That index is
+older than the committed outputs of ten other families, so `build.py --write` wrote only this family's files, and
+`regen.sh --check` and `build.py --verify` wait for a full index run after the jar is installed
+(`pack/tools/boot-test.sh`, then `tools/progression/index_pack.sh`).
+
+**Open.**
+- Do the combinators read other mods' containers (Create, engine containers)? Its guide says inserters work with any
+  container, but says nothing about wires on a chest. Checked at the boot.
+- Does the dimension gate charge from FE (the pack cuts MineTorio's poles; `joulesPerFe` suggests it can)? An open
+  gate keeps the ground loaded at both ends, which is chunk loading. Engine adapters (#1144) or a hook may need to
+  stop it.
+- Evolution grows with time, pollution and nests killed. With its pollution off, #1115 has to drive the sizes from
+  Exile Core's cumulative air.
+- Seven biter drops have no use yet ("no use yet" in its guide). Their jobs are
+  for #1133 (orphaned mob drops become alchemy ingredients or Tinkers modifiers). The Queen's heart and the Overmind's ganglion go to the bosses family.
+- The recipes are defaults picked by material role. The materials family may revise them, and the decor family may
+  fold the floors into a Chipped group.
+- Hand crafting is bound to G, and its key may clash (contextual keys, Exile Core's `exile_keys`).
+
+**Boot checks for #632.** These run with the jar installed and Exile Core in the pack:
+- The recipe-rule log line counts MineTorio's 218 removals.
+- EMI shows no cut MineTorio item, and the hidden tag lists 232.
+- The G screen lists nothing.
+- `minetorio-server.toml` loads with the eight keys above.
+- No ore patch appears in a new Overworld or biter-dimension chunk.
+- No nest appears within 3000 blocks of spawn, and world spawn sits near (0, 0).
+- The seven big-grid recipes and twelve small recipes show at their stations.
+- A gate charges from an FE source.
+- Dying leaves a Gravestone grave, not a MineTorio body.
+- Polluting a test region far out draws a biter wave (that needs #1146's invasion hook).

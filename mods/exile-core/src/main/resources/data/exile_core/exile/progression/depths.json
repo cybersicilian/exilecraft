@@ -5401,8 +5401,8 @@
     },
     {
       "id": "deeperdarker:reinforced_echo_shard",
-      "act": 6,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "deeperdarker:resonarium",

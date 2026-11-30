@@ -5,13 +5,12 @@ import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * A lit amber screen (design bible, the look of a surface: "lit amber screens with scan lines"). One phosphor colour:
- * the limbs are an amber wireframe that dims as parts are hurt and blinks red when broken; the vitals are rows of ten
- * lit segments with a soft glow; secondary readings are rows of small segments. Scan lines cross the whole screen.
+ * the limbs are an amber wireframe that dims as parts are hurt and blinks red when broken; the vitals are rows of lit
+ * segments with a soft glow; secondary readings are rows of small segments. Scan lines cross the whole screen.
  */
 final class LampFace extends HudFace {
     static final int GROUND = 0xFF120A05, HI = 0xFFFFB347, MID = 0xFFB8741F, DIM = 0xFF3A220C, OFF = 0xFF201206;
     static final int ALERT = 0xFFFF5030, SCAN = 0x46000000;
-    static final int SEGMENTS = 10, SMALL = 16;
 
     @Override
     int ground() { return GROUND; }
@@ -50,12 +49,12 @@ final class LampFace extends HudFace {
     }
 
     @Override
-    void vital(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
+    void vital(GuiGraphics g, int x, int y, int w, HudGauge.Reading r, float shown, long now) {
         int c = lit(r, now);
-        glyph(g, x, y, r.glyph(), c);
-        int n = Math.round(shown * SEGMENTS);
+        glyph(g, x, y + GLYPH_Y, r.glyph(), c);
+        int segments = Math.max(1, (w + 1) / 3), n = Math.round(shown * segments);
         boolean ready = r.signal() == HudGauge.Signal.READY;
-        for (int k = 0; k < SEGMENTS; k++) {
+        for (int k = 0; k < segments; k++) {
             int sx = x + BAR_X + k * 3;
             if (k < n) g.fill(sx - 1, y - 1, sx + 3, y + VITAL_H + 1, Bezel.fade(HI, 30));   // the glow
             g.fill(sx, y, sx + 2, y + VITAL_H, k < n ? (ready && k == n - 1 && blink(now) ? 0xFFFFE8C0 : c) : OFF);
@@ -63,13 +62,13 @@ final class LampFace extends HudFace {
     }
 
     @Override
-    void secondary(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
+    void secondary(GuiGraphics g, int x, int y, int w, HudGauge.Reading r, float shown, long now) {
         int c = lit(r, now);
         glyph(g, x, y, r.glyph(), c);
-        int n = Math.round(shown * SMALL);
+        int small = Math.max(1, w / 2), n = Math.round(shown * small);
         boolean ready = r.signal() == HudGauge.Signal.READY;
-        int sweep = (int) ((now / 60) % (SMALL + 6));
-        for (int k = 0; k < SMALL; k++) {
+        int sweep = (int) ((now / 60) % (small + 6));
+        for (int k = 0; k < small; k++) {
             int seg = k < n ? (ready && k == sweep ? 0xFFFFE8C0 : c) : OFF;
             g.fill(x + 7 + k * 2, y + 1, x + 8 + k * 2, y + 4, seg);
         }

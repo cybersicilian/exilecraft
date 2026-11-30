@@ -5,14 +5,13 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.Needs;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -137,7 +136,13 @@ public final class Forms {
         if (e.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer) && p.tickCount % 20 == 0) check(p);
     }
 
-    /** Notices forms gained and lost since the last check: a new form discovers its skill and says so. */
+    /**
+     * Hint triggers (subject: the form's id) for a form taken and lifted: its lines are written into the Ledger's Notes
+     * the first time ({@code exile/hints/forms.json}), never said in chat (docs/feedback.md).
+     */
+    static final String GAINED = "exile_core:form_gained", CURED = "exile_core:form_cured";
+
+    /** Notices forms gained and lost since the last check: a new form discovers its skill and notes it in the Ledger. */
     static void check(ServerPlayer p) {
         FormState s = state(p);
         Set<String> now = new LinkedHashSet<>();
@@ -146,22 +151,18 @@ public final class Forms {
             if (!s.held.contains(d.id())) gained(p, d);
         }
         for (String was : s.held) {
-            if (!now.contains(was)) FormTable.get(was).ifPresent(d -> say(p, d.cured()));
+            if (!now.contains(was)) ExileHints.fire(p, CURED, was);
         }
         s.held.clear();
         s.held.addAll(now);
     }
 
     private static void gained(ServerPlayer p, FormTable.Def d) {
-        say(p, d.gained());
+        ExileHints.fire(p, GAINED, d.id());
         var progress = ExileXp.of(p).progress();
         if (progress.discovered(d.skill())) return;
         ExileXp.award(p, d.skill(), d.discoverXp());
         if (!progress.discovered(d.skill())) progress.restoreXp(d.skill(), 1);   // a starved multiplier still shows it
-    }
-
-    private static void say(ServerPlayer p, String text) {
-        if (!text.isEmpty()) p.sendSystemMessage(Component.literal(text).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
     }
 
     /** Every kill made in a form trains it: act {@code exile_core:kill_as_<form>} in {@code exile/act_xp}. */

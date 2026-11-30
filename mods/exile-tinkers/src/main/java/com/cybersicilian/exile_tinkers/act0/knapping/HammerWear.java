@@ -23,6 +23,9 @@ import net.minecraft.world.item.ItemStack;
  * counted here, not through {@code hurtAndBreak}, so Core's broken-gear rule (which keeps broken tools instead of
  * destroying them) doesn't keep a broken pebble.
  *
+ * <p>A worn hammerstone no longer places as a block (Exile Core's {@code WornPlacement}), so setting it down and
+ * mining it back can't reset its wear.
+ *
  * <p>TODO(animation agent): a strike swing for the hammerstone hand would hook in at {@link #strike}.
  */
 public final class HammerWear {

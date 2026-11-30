@@ -1,0 +1,70 @@
+# Workshops: a room is the machine
+
+The kitchen's Cook's Table rule (Cooking for Blockheads), made general for every craft (#1120). A workshop is a table
+plus the appliances, counters and storage that touch it, or touch one that does. The table reads the whole room, so
+building the room is the progression. The one screen is the recipe rack, for choosing; the work happens at the
+appliances (docs/workshops-in-the-world.md).
+
+## The rule
+
+- **Appliance kinds come from block tags.** A block is in the workshop when it is in `exile_core:workshop/<domain>/appliances`
+  (the kitchen keeps its older `exile_core:kitchen/...` prefix). Its kinds are the `exile_core:workshop/<domain>/<kind>`
+  tags it is in, so any mod's block joins by tag alone. A joined block in no kind tag is a counter.
+- **Heat is a kind.** In a domain with `"heat": true`, a lit block (a campfire, a furnace) or one the heat ladder calls
+  hot adds the `heat` kind while it burns.
+- **Storage is a kind.** Chests and shelves in `.../storage` lend their items, as does the worker's inventory.
+- **A recipe lists the kinds it needs.** A room missing one cannot make it. Each kind beyond the first makes the work
+  faster (`speed_per_kind`, floored at `min_time_factor`).
+- **Bigger grids need skill.** A recipe's `ring` is the grid ring it needs; the worker's ring cap grows with the
+  domain's skill (`SkillRules.ringCap`).
+- **Use the table.** Right-click to open the recipe rack: lit cards can be made now, dimmed ones are one ingredient
+  short; a pick starts the batch, a shift-pick one batch per idle appliance (#1157). Sneak-right-click with an empty
+  hand to make the last recipe again. The work takes calories and time, and the worker earns XP in the recipe's skills
+  (or the domain's).
+- **The appliance works the batch** (#1156). A batch goes to an idle Core appliance of a kind the recipe needs; the
+  appliance shows its first ingredient while it works and its products when done (#1161: the tub's crystals, the
+  cupel's flash), until they are taken by hand, by a funnel or hopper, or into an *out* Work Crate touching the
+  appliance or the table. A batch whose appliances are all other mods' blocks stays on the table and pops out on top.
+- **Strokes speed it** (#1158). Using an appliance with a batch in takes `stroke` of its whole time off (twice that
+  with an item in `exile_core:workshop/<domain>/tools`). A batch left alone still finishes in its full time.
+- **The world speeds it** (#1159). The scanner adds condition kinds that start with `@`: `@water` on an appliance
+  touching water or a filled water cauldron, `@heat/<rung>` on a burning one. A domain's `boosts` turn conditions (and
+  kinds such as `vent`, a chimney or hood) into time or smoke factors of at most 1. Conditions don't count as kinds
+  for `speed_per_kind`.
+- **Townsfolk work it** (#1160). The table is a `work/Workable` station: the lid sample of an *out* crate touching it
+  names the order, *in* crates touching it lend ingredients, a stroke starts or speeds a batch, and finished products
+  go to the out crate.
+
+## Where it lives
+
+| Piece | Path |
+| --- | --- |
+| Pure rules (flood fill, check, time) | `libs/exile-rules/.../rules/Workshop.java` (tested in `WorkshopTest`) |
+| Domains | `exile/workshops/<domain>.json`: `skill`, `skills`, `heat`, `max_blocks`, `speed_per_kind`, `min_time_factor`, `yield_stat`, `stroke`, `boosts` |
+| Recipes | `exile/workshop_recipes/<domain>/*.json`: `result`, `ingredients`, `needs`, `ring`, `seconds`, `calories`, `xp`, `first_xp`, `byproducts`, `smoke`, `perks`, `skills` |
+| Tables and Core's own appliances | `workshop/Workshops.java`: a new workshop is one `table(...)` line |
+| Table behaviour | `workshop/WorkshopTableBlockEntity.java` (plans batches, the rack host, the townsfolk station); scanning in `WorkshopScanner.java` |
+| Appliances | `ApplianceBlock` (its `Look`: working and done particles, sounds), `ApplianceBlockEntity` (the batch, products, funnel output), `Batch`, `client/ApplianceRenderer` |
+| The rack | `WorkshopRack.java` on the stump's `crafting/RackScreen` and `RackPayloads`, through `crafting/RackHost` |
+| Progression guard | `tools/progression/check_workshops.py` against `docs/progression/workshops-baseline.json` |
+| Recipe viewer | one EMI category per table (`ExileEmiPlugin.workshops`), with the kinds as tooltips (`exile_core.emi.workshop.<domain>.kind.<kind>`) |
+
+A recipe whose result or byproduct item is missing is skipped, so a domain can name optional mods' items. `smoke` is
+air pollution added to the chunk per batch. `perks` maps a skill node id to `half_time`, `half_smoke` or `one_more`,
+applied when the worker holds that node. `yield_stat` is a skill bonus: the chance of one more of the first result.
+
+## Workshops today
+
+| Domain | Table | Kinds | Skill |
+| --- | --- | --- | --- |
+| kitchen | Cook's Table | the kitchen's appliances (docs/kitchen-by-hand.md) | Cooking |
+| lab | Chemist's Bench | `tub` (leaching tub), `hearth` (roasting hearth), `retort`, `cupel` (cupel hearth), `heat`, `storage`, `vent` (a chimney or hood) | Chemistry (docs/progression/chemistry-early.md) |
+
+The Arcana study, the smithy, the carpenter's shop and the textile room fit the same rule when they come.
+
+## Reuse and limits
+
+The rules class knows no domain, block or mod, so another project can lift `Workshop` and the scanner's contract (kinds
+from tags, a flood fill capped at `max_blocks`). Project-specific: the tag prefix, the calorie cost, Exile's skills and
+the pollution ledger. The kitchen keeps its own table entity for grades and stamps, on the same rules; it has the rack,
+and its batches stay on the table because its appliances are other mods' blocks.

@@ -968,6 +968,216 @@
       ]
     },
     {
+      "entity": "minetorio:behemoth_biter",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:behemoth_pincer_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:behemoth_spitter",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:behemoth_spitter_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:behemoth_stinger_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:behemoth_worm",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:big_biter",
+      "levels": [
+        45,
+        55
+      ]
+    },
+    {
+      "entity": "minetorio:big_pincer_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:big_spitter",
+      "levels": [
+        45,
+        55
+      ]
+    },
+    {
+      "entity": "minetorio:big_spitter_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:big_stinger_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:big_worm",
+      "levels": [
+        45,
+        55
+      ]
+    },
+    {
+      "entity": "minetorio:bombardier",
+      "levels": [
+        45,
+        55
+      ]
+    },
+    {
+      "entity": "minetorio:burrower",
+      "levels": [
+        36,
+        45
+      ]
+    },
+    {
+      "entity": "minetorio:charger",
+      "levels": [
+        36,
+        45
+      ]
+    },
+    {
+      "entity": "minetorio:medium_biter",
+      "levels": [
+        28,
+        36
+      ]
+    },
+    {
+      "entity": "minetorio:medium_pincer_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:medium_spitter",
+      "levels": [
+        28,
+        36
+      ]
+    },
+    {
+      "entity": "minetorio:medium_spitter_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:medium_stinger_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:medium_worm",
+      "levels": [
+        36,
+        45
+      ]
+    },
+    {
+      "entity": "minetorio:overmind",
+      "levels": [
+        65,
+        75
+      ]
+    },
+    {
+      "entity": "minetorio:queen",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:small_biter",
+      "levels": [
+        20,
+        28
+      ]
+    },
+    {
+      "entity": "minetorio:small_pincer_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:small_spitter",
+      "levels": [
+        28,
+        36
+      ]
+    },
+    {
+      "entity": "minetorio:small_spitter_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:small_stinger_flyer",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
+      "entity": "minetorio:small_worm",
+      "levels": [
+        36,
+        45
+      ]
+    },
+    {
+      "entity": "minetorio:tanker",
+      "levels": [
+        55,
+        65
+      ]
+    },
+    {
       "entity": "goety:apostle",
       "levels": [
         55,

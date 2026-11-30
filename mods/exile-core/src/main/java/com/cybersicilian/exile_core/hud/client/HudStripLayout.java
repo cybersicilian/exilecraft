@@ -3,8 +3,9 @@ package com.cybersicilian.exile_core.hud.client;
 import java.util.List;
 
 /**
- * The side strip's layout and bar arithmetic ({@link HudStrip}), free of Minecraft types so plain JUnit covers it
- * (#678). Columns count leftward from the plate's edge; each group of badges starts its own column, filled top down.
+ * The worn strips' layout and bar arithmetic ({@link HudStrip}), free of Minecraft types so plain JUnit covers it
+ * (#678). Columns count outward from the wing's edge (leftward on the left wing, rightward on the right); each group
+ * of badges starts its own column, filled top down.
  */
 final class HudStripLayout {
     static final int ICON = 8, ROW = ICON + 2, COLUMN = ICON + 2;
@@ -36,6 +37,11 @@ final class HudStripLayout {
     /** Left x of the icon in {@code column} (0 nearest the plate), inside a strip whose inside ends at {@code innerRight}. */
     static int iconX(int innerRight, int pad, int column) {
         return innerRight - pad - ICON - column * COLUMN;
+    }
+
+    /** Left x of the icon in {@code column} (0 nearest the wing), inside a right-wing strip whose inside starts at {@code innerLeft}. */
+    static int iconXOutward(int innerLeft, int pad, int column) {
+        return innerLeft + pad + column * COLUMN;
     }
 
     /** Top y of the icon in {@code row}, inside a strip whose inside starts at {@code innerTop}. */

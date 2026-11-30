@@ -1,0 +1,90 @@
+{
+  "scanner_enabled": false,
+  "silk_touch_pickup": false,
+  "disabled_nodes_global": [
+    "jd_resource_nodes:node_emerald_impure",
+    "jd_resource_nodes:node_emerald_normal",
+    "jd_resource_nodes:node_emerald_pure",
+    "jd_resource_nodes:node_deepslate_emerald_impure",
+    "jd_resource_nodes:node_deepslate_emerald_normal",
+    "jd_resource_nodes:node_deepslate_emerald_pure"
+  ],
+  "strain": {
+    "impure_reserve": 64,
+    "normal_reserve": 160,
+    "pure_reserve": 400,
+    "impure_yield": 1,
+    "normal_yield": 2,
+    "pure_yield": 4,
+    "stretch": 3.0,
+    "pressurizer_rated_draw_fe": 128
+  },
+  "impure_weight": 60,
+  "normal_weight": 30,
+  "pure_weight": 10,
+  "custom_nodes": [
+    {
+      "id": "tin",
+      "category": "tin",
+      "purity_mode": "all",
+      "ready_block": "exile_wilderness:cassiterite_ore",
+      "regenerating_block": "minecraft:stone",
+      "output_item": "chemlib:tin_oxide_dust",
+      "overlay_source": "iron"
+    },
+    {
+      "id": "zinc",
+      "category": "zinc",
+      "purity_mode": "all",
+      "ready_block": "create:zinc_ore",
+      "regenerating_block": "minecraft:stone",
+      "output_item": "create:raw_zinc",
+      "overlay_source": "iron"
+    },
+    {
+      "id": "deepslate_zinc",
+      "category": "zinc",
+      "purity_mode": "all",
+      "ready_block": "create:deepslate_zinc_ore",
+      "regenerating_block": "minecraft:deepslate",
+      "output_item": "create:raw_zinc",
+      "overlay_source": "deepslate_iron"
+    },
+    {
+      "id": "nickel",
+      "category": "nickel",
+      "purity_mode": "all",
+      "ready_block": "oritech:nickel_ore",
+      "regenerating_block": "minecraft:stone",
+      "output_item": "oritech:raw_nickel",
+      "overlay_source": "iron"
+    },
+    {
+      "id": "deepslate_nickel",
+      "category": "nickel",
+      "purity_mode": "all",
+      "ready_block": "oritech:deepslate_nickel_ore",
+      "regenerating_block": "minecraft:deepslate",
+      "output_item": "oritech:raw_nickel",
+      "overlay_source": "deepslate_iron"
+    },
+    {
+      "id": "lead",
+      "category": "lead",
+      "purity_mode": "all",
+      "ready_block": "tfmg:lead_ore",
+      "regenerating_block": "minecraft:stone",
+      "output_item": "tfmg:raw_lead",
+      "overlay_source": "iron"
+    },
+    {
+      "id": "deepslate_lead",
+      "category": "lead",
+      "purity_mode": "all",
+      "ready_block": "tfmg:deepslate_lead_ore",
+      "regenerating_block": "minecraft:deepslate",
+      "output_item": "tfmg:raw_lead",
+      "overlay_source": "deepslate_iron"
+    }
+  ]
+}

@@ -76,7 +76,7 @@ public final class AlchemyVerbsGameTest {
         h.assertTrue(SenseVerbs.priceFactor(p) == 1, "no draught, full price");
         drink(p, SenseVerbs.SILVERTONGUE);
         h.assertTrue(SenseVerbs.priceFactor(p) < 1, "silvertongue lowers the price: " + SenseVerbs.priceFactor(p));
-        h.assertTrue(!SenseVerbs.forecast(h.getLevel()).getString().isEmpty(), "the weatherglass reads the sky");
+        h.assertTrue(SenseVerbs.forecast(h.getLevel()).sky() != null, "the weatherglass reads the sky");
         AlchemyEffects.data(p).clearActive();
         h.succeed();
     }
@@ -91,6 +91,21 @@ public final class AlchemyVerbsGameTest {
         drink(p, "iodine_draught");
         h.assertTrue(ExileBody.sicken(p, Sickness.RADIATION_SICKNESS), "the iodine draught purged it, so it can set in again");
         ExileBody.cure(p, Sickness.Cure.IODINE_DRAUGHT);
+        h.succeed();
+    }
+
+    /** The fauna-drop brews (#1133): blink steps the drinker the way they look; a thrown wither curse withers. */
+    @GameTest(template = "empty")
+    public static void blinkStepsAndTheWitherCurseWithers(GameTestHelper h) {
+        ServerPlayer p = SpellcraftTestKit.caster(h, "alchemy-blink");
+        p.setYRot(0);   // facing south, +z
+        p.setXRot(0);
+        double z = p.getZ();
+        h.assertTrue(AlchemyInstants.run(p, "blink", 1), "blink found a spot to step to");
+        h.assertTrue(p.getZ() - z > 2, "blink stepped the drinker forward: " + (p.getZ() - z));
+        Sheep sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, 1, 2, 1);
+        AlchemyEffects.applyOne(sheep, AlchemyTables.effect("wither_curse"), 1, AlchemyFinish.stats(List.of(), false), false, true);
+        h.assertTrue(sheep.hasEffect(MobEffects.WITHER), "a wither curse withers what it strikes");
         h.succeed();
     }
 

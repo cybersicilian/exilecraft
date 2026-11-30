@@ -18,8 +18,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * The Cook's Table, the kitchen's hub (food tab: Building a kitchen). It reads every appliance that touches it or
- * touches one that does. Right-click to step through the dishes this kitchen can make (shown on the action bar);
- * sneak-right-click with an empty hand to cook the one shown. No screen: the pack's surfaces are in-world.
+ * touches one that does. Right-click to open the recipe rack (the one menu, for choosing: a pick cooks the dish);
+ * sneak-right-click with an empty hand to cook the last dish again.
  */
 public final class CooksTableBlock extends BaseEntityBlock {
     public static final MapCodec<CooksTableBlock> CODEC = simpleCodec(CooksTableBlock::new);
@@ -47,7 +47,7 @@ public final class CooksTableBlock extends BaseEntityBlock {
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof CooksTableBlockEntity table) {
             boolean cook = sp.isShiftKeyDown() && sp.getMainHandItem().isEmpty();
             if (cook) table.cook(sp);
-            else table.browse(sp);
+            else table.openRack(sp);
         }
         return InteractionResult.CONSUME;
     }

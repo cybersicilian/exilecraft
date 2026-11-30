@@ -36,3 +36,5 @@ brewinandchewin,recipe:brewinandchewin:pouring/*,Keg pouring,recipe,1,"A contain
 brewinandchewin,mechanic:brewinandchewin:keg_temperature,Keg temperature,mechanic,1,"Heat sources minus freeze sources in a 5x5x5 cube, plus biome and dimension",brewinandchewin:keg,,,retag,datapack,,Exile Core's pit kiln joins #farmersdelight:heat_sources (lit only); campfires were in
 brewinandchewin,fluid:brewinandchewin:*,Brewin' and Chewin' fluids,fluid,1,Fermented in the keg,brewinandchewin:keg,,,retag,datapack,,"Fluid tags for scarlet cheese, grenadine and saccharine rum fixed"
 brewinandchewin,effect:brewinandchewin:*,"Tipsy, Intoxication, Raging, Sweet Heart",effect,1,Drinking,,,,keep,none,,Intoxication's saturation block is moot (Exile Core keeps saturation at 0); Tipsy is ale's small buff and cost
+exile_core,exile_core:draught,,item,1,Filled at the alchemy bench,,,,keep,none,,verb: drunk: a brew the alchemy bench fills (code)
+exile_core,exile_core:coating,,item,1,Filled at the alchemy bench,,,,keep,none,,verb: applied: a weapon coating the alchemy bench fills (code)

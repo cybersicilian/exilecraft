@@ -641,8 +641,10 @@
     },
     {
       "id": "ars_nouveau:allow_scroll",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 22
     },
     {
       "id": "ars_nouveau:alteration_apparatus",
@@ -1075,8 +1077,10 @@
     },
     {
       "id": "ars_nouveau:deny_scroll",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 22
     },
     {
       "id": "ars_nouveau:dim_boundary",
@@ -2204,8 +2208,10 @@
     },
     {
       "id": "ars_nouveau:mimic_scroll",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 22
     },
     {
       "id": "ars_nouveau:mirrorweave",
@@ -2554,8 +2560,11 @@
     },
     {
       "id": "ars_nouveau:ritual_burrowing",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "ars_nouveau:ritual_brazier"
     },
     {
       "id": "ars_nouveau:ritual_challenge",
@@ -2638,8 +2647,11 @@
     },
     {
       "id": "ars_nouveau:ritual_harvest",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "ars_nouveau:ritual_brazier"
     },
     {
       "id": "ars_nouveau:ritual_moonfall",
@@ -3346,8 +3358,11 @@
     },
     {
       "id": "ars_nouveau:starbuncle_charm",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 22,
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "ars_nouveau:starbuncle_plush",
@@ -3366,8 +3381,8 @@
     },
     {
       "id": "ars_nouveau:starbuncle_shards",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "keep"
     },
     {
       "id": "ars_nouveau:starby_gift",

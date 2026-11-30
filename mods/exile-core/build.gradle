@@ -57,6 +57,7 @@ neoForge {
                             'create_dragons_plus', 'create_enchantment_industry'],
                 withCelestech: ['celestech'],
                 withLetsDo: ['herbalbrews', 'vinery', 'foundation', 'architectury'],
+                withChemLib: ['chemlib'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -120,6 +121,9 @@ dependencies {
         localRuntime 'curse.maven:neotinkers-1809650:9674115'
         localRuntime 'curse.maven:neomantle-1809664:9645601'
     }
+    // Pack-pinned ChemLib 2.1.5 (CurseForge 340666, file 8234603), optional: the Chemist's lab's products are its
+    // element and compound items (the lab workshop, #1120); its GameTest checks them with -PwithChemLib.
+    if (project.hasProperty('withChemLib')) localRuntime 'curse.maven:chemlib-340666:8234603'
     // Pack-pinned CC: Tweaked 1.122.0 (Modrinth gu7yAYhd, version 2jhB1Ii4), optional: TurtleToolDamageMixin's target,
     // and FsApiMixin's (program authors, #1000), which names its types; only CC-gated classes do (compat/computercraft).
     compileOnly 'maven.modrinth:gu7yAYhd:2jhB1Ii4'

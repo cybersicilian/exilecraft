@@ -165,27 +165,21 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Crafts & Additions | `createaddition` | neoforge-1.21.1-1.7.2 | MIT |  |
 | Immersive Engineering | `immersiveengineering` | 12.4.2-194 | LicenseRef-Blus-License-of-Common-Sense | Acts 3 to 6 (Ian, 2026-11-29, #329): overhead wire (LV 3, MV 4, HV 9 with aluminum), treated wood, the coke oven and blast furnace (the one steel, Act 4), core samples and the excavator (finite veins, Act 6). Every other machine, its guns, tools, armour, logistics, hemp and fluids are cut; its metals merge into the pack's (ledger family `immersive-engineering`, #796). Recipe dedup is #797 |
 | Create: New Age | `create-new-age` | 1.2.0+mc1.21.1 | BSD-3-Clause |  |
-| Create: Power Grid | `power-grid` | 0.6.2 | Apache-2.0 |  |
 | Create: Diesel Generators | `create-diesel-generators` | 1.21.1-1.3.16 | MIT |  |
-| Create: Better Motors | `create-better-motors` | 4.0.0 | MIT |  |
 | Create Horse Power | `create-horse-power` | mc1.21.1-1.1.0 | MIT | The Horse Crank, Act 1: a leashed draft animal walking a path turns a shaft (donkeys, mules and llamas too, `pack/config/createhorsepower-server.toml`). Modrinth lists JEI as required, but its `neoforge.mods.toml` (tag mc1.21.1-1.1.0) requires only Create and it has no JEI plugin; JEI is in the pack anyway, hidden under EMI (DESIGN-CALLS, #338) |
-| Create: Stats & Power | `create-graphs-power` | 1.16.0 | MIT |  |
 
 ## Create addons: processing and materials
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Create: TFMG Community Edition | `tfmg-community-edition` | 1.3.3a | LicenseRef-MIT-NON-AI | Replaces TFMG 1.2.0 (same mod id): Power Grid needs TFMG 1.3.x, Bits 'n' Bobs refuses TFMG <= 1.2.2 (BOOT-TEST.md) |
-| Create: Metallurgy | `create-metallurgy` | 1.0.3-1.21.1 | MIT |  |
 | Alloyed | `create-alloyed` | 3.0.7+1.21.1-neoforge | MIT |  |
 | Create Mechanical Extruder | `create-mechanical-extruder` | 1.21.1-2.2.2-6.0.10 | LGPL-3.0-only |  |
 | Create: Diamond & Factory | `create-diamond-factory` | 1.0.2 | LicenseRef-Academic-Free-License-v3.0 |  |
 | Create: Biomass | `create-biomass` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
-| Create Chromatic Return | `create-chromatic-return` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Dreams & Desires | `create-dreams-and-desires` | 2.3a-BETA | LicenseRef-MIT-Code-AND-ARR-Art |  |
 | Create: Ultimate Factory | `create-ultimate-factory` | 2.2.4 | LicenseRef-All-Rights-Reserved |  |
 | Create Cobblestone | `create-cobblestone` | 1.5.1+neoforge-1.21.1-160 | CC0-1.0 | Kept as is (Ian, 2026-11-28): the cobblestone generator is fine |
-| Create: Better Material | `create-better-material` | 1.0.0 | LicenseRef-All-Rights-Reserved |  |
 | Create: Enchantment Industry | `create-enchantment-industry` | 2.4.2 | LGPL-3.0-or-later |  |
 
 ## Create addons: kinetics and logistics
@@ -196,8 +190,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Gears n' Kinetics | `gears-n-kinetics` | 1.0m | LicenseRef-All-Rights-Reserved |  |
 | Petrol's Parts | `petrols-parts` | 1.21.1-1.3.8 | LicenseRef-All-Rights-Reserved |  |
 | Create Encased | `create-encased` | 1.21.1-1.10.1-fix1 | MIT |  |
-| Create: Mixed Casing | `create-mixed-casing` | 1.1.1 | MIT |  |
-| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | Not needed, so both loaders are cut (Ian, 2026-11-28: keep only if needed; #72): recipes removed and every mode off (`pack/config/create_power_loader-server.toml`). Create trains run through unloaded chunks on their own, and stations sit in towns or under Outpost Deeds, which keep chunks loaded. The jar is a candidate to drop |
 | Create: Mobile Packages | `create-mobile-packages` | 1.21.1-0.7.8 | MIT |  |
 | Create: Frogport Reworked | `create-frogport-reworked` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Kept; to be retooled so it does not stand up Tom's Simple Storage as a second storage system (Ian, 2026-11-28; #73) |
@@ -266,7 +258,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Integrated Farming | `create-integrated-farming` | 1.4.4 | LGPL-3.0-only | The Fishing tab's trawler (#352, Act 3): keep the fishing net and the roosts, hide the lava net and vacuum harvester (rows in `docs/progression/ledger/fishing.csv`); the net should catch only river fish (no `exile_core:fishing/<water>` tag). A machine, so it trains nothing. Needs Create and Create: Dragons Plus |
 | Create: Numismatics | `numismatics` | 1.1.0+neoforge-mc1.21.1 | LGPL-3.0 | Back 2026-11-29 for its machines on the four coins (#507): Exile Compat's bridge; its own coins hidden |
 | Create: Interiors | `interiors` | 0.6.1 | GPL-3.0-or-later |  |
-| Create: Wooden Sails | `create-wooden-sails` | 1.21.1-1.0 | MIT |  |
 | Create: Framed | `create-framed` | 1.8.2+1.21.1 | MIT |  |
 | Create: Garnished | `create-garnished` | 2.1.9.2+1.21.1-neoforged | MIT |  |
 | Delightful Creators | `delightful-creators` | 1.2.1 | CC0-1.0 | Both sides (Ian's list, 2026-11-29). The Act 3 Create rung of Farmer's Delight: soups as mixer fluids, dishes by sequenced assembly, the mechanical cutter for the board's cuts. Its cider and hot cocoa fluids are cut for Garnished's and Confectionery's. It also adds mixer versions of pot recipes at load: EMI check at #632 (docs/progression/design-calls-mod-wave-1129d.md) |
@@ -524,11 +515,10 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | CorgiLib | `corgilib` | 5.0.0.10 | LGPL-3.0-only | enhanced-celestials |
 | Data Anchor | `data-anchor` | 2.0.0.18 | MPL-2.0 | enhanced-celestials |
 | Apothic-Spawners | `apothic-spawners` | 1.21.1-1.4.0 | LicenseRef-All-Rights-Reserved | apotheosis; Pulled in by Apotheosis. Spawner module cut by config (#49) |
-| Architectury API | `architectury-api` | 13.0.12+neoforge | LGPL-3.0-only | power-grid, oritech, create-cobblestone, create-goggles, critters-and-companions, lets-do-vinery, observable |
+| Architectury API | `architectury-api` | 13.0.12+neoforge | LGPL-3.0-only | oritech, create-cobblestone, create-goggles, critters-and-companions, lets-do-vinery, observable |
 | Athena | `athena-ctm` | 4.0.6 | MIT | oritech |
 | Cucumber Library | `cucumber` | 8.0.16 | MIT | mystical-agriculture |
 | Azimuth API | `azimuth-api` | 1.4.10 | MIT | create-bits-n-bobs |
-| Better Library | `better-library` | 1.0.113 | MIT | create-better-motors |
 | Cloth Config API | `cloth-config` | 15.0.140+neoforge | LGPL-3.0-only | immersive-portals-neoforge, tide |
 | Create: Dragons Plus | `create-dragons-plus` | 1.11.9 | LGPL-3.0-or-later | create-enchantment-industry |
 | DragonLib | `dragonlib` | 3.0.29+1.21.1-neoforge | GPL-3.0-or-later | create-pantographs-and-wires |
@@ -586,6 +576,8 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | CelesTech | `celestech` (1797008) | 0.1.10-alpha | ARR alpha; upstream jar for compat only, private fork later, never published |
 | Chisels & Bits | `chisels-bits` (231095) | 21.1.40 | |
 | Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API, so its `.pw.toml` downloads from the CurseForge CDN by URL (`mediafilez.forgecdn.net/files/9482/843/...`, sha1 checked by packwiz-installer) and no install needs a hand download (#108). `packwiz update` still reads the CurseForge project |
+| MineTorio | `minetorio` (1771001, file 9862268) | 1.21.1-0.1.0-beta.112 | All Rights Reserved, closed source. Factorio in Minecraft; the pack takes what it lacks (factory-sim family, #1146): biters, spitters, worms, flyers and nests (Acts 3-8, waves through Exile Core's invasions), the biter dimension with its Queen and Overmind (7-8), numeric combinators (4), combat drone capsules (5-7), the spidertron (9), withered leaves and paving floors. Its pollution, research, tree-killing and machine-breaking are off by config; its belts, inserters, power, oil, trains, robots, armor, guns, modules and intermediates are cut or merged (`docs/progression/families/factory-sim.md`). Factorio art from an installed copy off |
+| Resource Nodes (our fork) | — (built from `mods/resource-nodes`) | 1.1.1 (upstream 3244eb7) | Apache-2.0 | Ore nodes with purity whose throughput depletes (NodeStrain) and is restored by the Act 7 node pressurizer or any strain relief through its API (#1142). Pack ores as custom nodes and the strain numbers in `pack/config/jd_resource_nodes.json`; emerald nodes and the V-key scanner off. Ledger `factory-sim.csv` |
 
 ## No NeoForge 1.21.1 build found
 
@@ -624,6 +616,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Krypton Reno (`krypton-fnp`; cut 2026-11-30): its server mixin redirects the same `getCipher` call in `ServerLoginPacketListenerImpl` that e4mc redirects. Krypton wins, e4mc's required redirect fails ("Critical injection failure"), and every singleplayer world disconnects with "failed to connect", leaving the world locked. Its config cannot turn that mixin off. e4mc is how the group hosts, so it stays; Krypton's bandwidth savings don't matter for four players.
 - Create: Harmonics (`create-harmonics`; cut 2026-11-30, Ian): on first launch it stops at a "Some libraries are missing" screen to download yt-dlp and FFmpeg, outside binaries a player shouldn't have to fetch. Its one verb (the andesite jukebox playing the brass ethereal record) goes with it; vanilla jukeboxes stay, and Kotlin for Forge stays for its other users.
 - Create Ore Excavation (#1043; cut 2026-11-30): its endless ore veins break finite early and repeat Immersive Engineering's excavator, the pack's one vein system (finite mineral veins, Act 6); zinc and lead come from exile-ores. Every recipe was off and every item hidden before the jar left.
+- Unloaded for being outside progression (#1105; cut 2026-11-30, Ian: "remove from the loading and storage anything that is outside of the progression"): every item each of these brings was already cut in the ledger, and no kept mod needs them, so their blocks, states, models and worldgen no longer load. Create: Stats & Power (`create-graphs-power`; a third power network with RPM/su/FE readouts, 188 blocks and 78k block states), Create: Power Grid (`power-grid`; a second electricity simulation), Create: Better Motors (`create-better-motors`; stat tiers of the Crafts & Additions motor) with Better Library, its only user, Create: Wooden Sails (`create-wooden-sails`; Things and Misc's sails are the one set), Create: Power Loader (`create-power-loader`; chunk keeping is Exile Commons'), Create: Mixed Casing (`create-mixed-casing`; Create Encased covers every wood), Create Chromatic Return (`create-chromatic-return`; Create's own refined radiance and shadow steel) Create: Metallurgy (`create-metallurgy`; the Tinkers smeltery and foundry are the one melting and casting system) and Create: Better Material (`create-better-material`; tuff crushing is Create's own, and its lava-and-cobblestone tuff was an ore generator). `tools/progression/unload.py` finds the next ones.
 
 ## Set aside
 

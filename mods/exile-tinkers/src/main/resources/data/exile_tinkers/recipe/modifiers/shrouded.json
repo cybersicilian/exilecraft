@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "alexscaves:shadow_silk"
+    },
+    {
+      "item": "alexscaves:shadow_silk"
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "exile_tinkers:shrouded",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/worn"
+  }
+}

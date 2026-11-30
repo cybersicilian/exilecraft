@@ -280,8 +280,8 @@ create,create:stock_link,Stock Link,block,4,"Engineering 22; needs packagers (st
 create,create:stock_ticker,Stock Ticker,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:factory_gauge,Factory Gauge,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
 create,create:redstone_requester,Redstone Requester,block,4,"Engineering 22; needs packagers (steel, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
-create,create:shopping_list,,item,4,From a stock ticker shop,exile:engineering_bench,engineering,22,keep,none,,Create shops sit beside Commons' shop counters: design call
-create,create:package,,item,4,Made by a packager,,,,keep,none,,
+create,create:shopping_list,,item,4,From a stock ticker shop,exile:engineering_bench,engineering,22,keep,none,,verb: carries: a Create package or order (code); Create shops sit beside Commons' shop counters: design call
+create,create:package,,item,4,Made by a packager,,,,keep,none,,verb: carries: a Create package or order (code)
 create,create:package/*,,item,4,Package models,,,,keep,none,,
 create,create:cardboard_package_*,,item,4,Package items,,,,keep,none,,
 create,create:rare_*,,item,4,Cosmetic package skins,,,,hide,datapack,,Developer-name package skins; not offered
@@ -926,7 +926,7 @@ numismatics,numismatics:salepoint,Salepoint,block,2,Engineering 10; precision me
 numismatics,numismatics:*card,Bank cards (16 dyes),item,2,Engineering 10; precision mechanism (Act 2),exile:engineering_bench,engineering,10,gate,core-hook,,"Done (#507, #920): a card spends its account, which is the holder's Town Ledger balance"
 numismatics,numismatics:*id_card,ID cards (16 dyes),item,2,"Engineering 10; brass nugget, paper, iron plate",exile:engineering_bench,engineering,10,keep,none,,Names a player for trust lists and sub-accounts; paced: shops
 numismatics,numismatics:*authorized_card,Authorized cards (16 dyes),item,2,Engineering 10; precision mechanism and gold plate (Act 2),exile:engineering_bench,engineering,10,gate,core-hook,,"Done (#507, #920): spends a sub-account's limit from a Town Ledger account"
-numismatics,numismatics:banking_guide,Banking Guide,item,4,"Engineering 22; a silver coin, sturdy sheet and paper (Act 4)",exile:engineering_bench,engineering,22,recipe,datapack,,#507: its Numismatics cog becomes exile_commons:silver_coin (Numismatics coins never exist). Used on a blaze burner it makes the Blaze Banker
+numismatics,numismatics:banking_guide,Banking Guide,item,4,"Engineering 22; a silver coin, sturdy sheet and paper (Act 4)",exile:engineering_bench,engineering,22,recipe,datapack,,verb: read: the banking guide (code); #507: its Numismatics cog becomes exile_commons:silver_coin (Numismatics coins never exist). Used on a blaze burner it makes the Blaze Banker
 numismatics,numismatics:blaze_banker,Blaze Banker,block,4,A Banking Guide used on a blaze burner (Act 4),,engineering,22,gate,core-hook,,"Done (#507, #920): a shared account for automation, held on the Town Ledger under the banker's id"
 numismatics,numismatics:spur,Spur (Numismatics coin),item,0,Not offered: see replaced_by,,,,hide,datapack,"exile_commons copper, silver, gold and platinum coins (the Core purse)","#507: never made (no recipe, starter money off, payouts go to the purse, coin slots give nothing); hidden by exile_compat's tag and the data pack's. The denomination is worth 1 copper in prices"
 numismatics,numismatics:bevel,Bevel (Numismatics coin),item,0,Not offered: see replaced_by,,,,hide,datapack,"exile_commons copper, silver, gold and platinum coins (the Core purse)","#507: never made (no recipe, starter money off, payouts go to the purse, coin slots give nothing); hidden by exile_compat's tag and the data pack's. The denomination is worth 10 copper in prices"

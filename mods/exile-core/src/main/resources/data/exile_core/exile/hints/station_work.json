@@ -10,5 +10,11 @@
     "match": "exile_command:command_post",
     "text": "exile_core.hint.first_command_post_work",
     "order": 1
+  },
+  "recipe_skill": {
+    "trigger": "exile_core:recipe_skill",
+    "match": "*",
+    "text": "exile_core.hint.recipe_skill",
+    "delay": 10
   }
 }

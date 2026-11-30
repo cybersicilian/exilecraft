@@ -21,6 +21,9 @@
     "exile_core:factory_controller",
     "exile_core:factory_port",
     "exile_core:coin_turret",
-    "exile_core:resonance_coil"
+    "exile_core:resonance_coil",
+    "exile_core:retort",
+    "exile_core:roasting_hearth",
+    "exile_core:cupel_hearth"
   ]
 }

@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.recipes.IdPatterns;
 import com.cybersicilian.exile.rules.recipes.ReachRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -15,7 +16,6 @@ import java.util.Locale;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -79,17 +79,18 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
         return null;
     }
 
-    /** Tells the player what the recipe needs and shakes the station. */
+    /** The hint trigger a refused or botched craft fires (subject: the skill), so the Ledger's Notes say why once. */
+    static final String HINT = "exile_core:recipe_skill";
+
+    /** A craft beyond the player's skill: the station knocks, and the first time the Notes say why. */
     static void refuse(ServerPlayer player, BlockPos at, Rule rule) {
-        player.displayClientMessage(Component.translatable("exile_core.recipe_skill.needs",
-                com.cybersicilian.exile_core.skills.SkillTable.name(rule.skill().id()), rule.level()), true);
         Cue.no(player, at);
+        ExileHints.fire(player, HINT, rule.skill().id());
     }
 
-    /** Tells the player a craft botched and what level steadies it. */
+    /** A craft that botched: the knock at the station, and the first time the Notes say practice steadies it. */
     public static void botched(ServerPlayer player, BlockPos at, Rule rule) {
-        player.displayClientMessage(Component.translatable("exile_core.recipe_skill.botched",
-                com.cybersicilian.exile_core.skills.SkillTable.name(rule.skill().id()), rule.level()), true);
         Cue.no(player, at);
+        ExileHints.fire(player, HINT, rule.skill().id());
     }
 }

@@ -551,3 +551,4 @@ ascended_quark,ascended_quark:slime_in_a_skyroot_bucket_excited,,item,5,Catch a 
 ascended_quark,ascended_quark:trapped_skyroot_chest,Trapped Skyroot Chest,item,-,Cut,,,,cut,datapack,minecraft:trapped_chest,as Quark's variant trapped chests
 ascended_quark,ascended_quark:valkyrie_pickarang,Valkyrie Pickarang,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a thrown tool
 ascended_quark,ascended_quark:zanite_button,Zanite Button,item,5,Zanite and a wooden button,exile:workbench,engineering,30,hook,core-hook,wiring (#22),as Quark's iron and gold buttons
+aether,structure:aether:large_aercloud,,structure,5,The Aether,,,,keep,none,,verb: terrain: a cloud bank in the Aether sky

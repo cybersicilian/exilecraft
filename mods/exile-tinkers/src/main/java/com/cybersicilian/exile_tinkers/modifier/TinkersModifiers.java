@@ -6,7 +6,8 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.modifiers.ModifierManager;
 
 /**
- * Smash, tolling, cling, uplift, aegis, thunderstrike, shatter, broadhead and displace are static modifiers; the rest are data in
+ * Smash, tolling, cling, uplift, aegis, thunderstrike, shatter, broadhead, displace and the depth verbs (wrecking,
+ * burrowing, abyssal sight, echolocation) are static modifiers; the rest are data in
  * {@code data/exile_tinkers/tinkering/modifiers} and only declared here so a missing file is logged.
  */
 public final class TinkersModifiers {
@@ -30,6 +31,13 @@ public final class TinkersModifiers {
      * shard's Hushed is a data modifier read by {@link Hushed}. */
     public static final ModifierId BROADHEAD = new ModifierId(ExileTinkers.id("broadhead"));
     public static final ModifierId DISPLACE = new ModifierId(ExileTinkers.id("displace"));
+    /** The depth drops' verbs (#347): heavyweight's Wrecking, corrodent teeth's Burrowing, abyssal amethyst's Abyssal
+     * Sight and sculk bone's Echolocation are code; shadow silk's Shrouded and resonarium's Sonic Ward are data read by
+     * {@link Shrouded} and {@link SonicWard}. */
+    public static final ModifierId WRECKING = new ModifierId(ExileTinkers.id("wrecking"));
+    public static final ModifierId BURROWING = new ModifierId(ExileTinkers.id("burrowing"));
+    public static final ModifierId ABYSSAL_SIGHT = new ModifierId(ExileTinkers.id("abyssal_sight"));
+    public static final ModifierId ECHOLOCATION = new ModifierId(ExileTinkers.id("echolocation"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -53,6 +61,10 @@ public final class TinkersModifiers {
         event.registerStatic(SHATTER, new ShatterModifier());
         event.registerStatic(BROADHEAD, new BroadheadModifier());
         event.registerStatic(DISPLACE, new DisplaceModifier());
+        event.registerStatic(WRECKING, new WreckingModifier());
+        event.registerStatic(BURROWING, new BurrowingModifier());
+        event.registerStatic(ABYSSAL_SIGHT, new AbyssalSightModifier());
+        event.registerStatic(ECHOLOCATION, new EcholocationModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }
@@ -63,6 +75,8 @@ public final class TinkersModifiers {
         event.registerExpected(WITHERING);
         event.registerExpected(Kindling.KINDLING);
         event.registerExpected(Hushed.HUSHED);
+        event.registerExpected(Shrouded.SHROUDED);
+        event.registerExpected(SonicWard.SONIC_WARD);
         event.registerExpected(LeadLining.LEAD_LINED);
         event.registerExpected(Conduction.LIGHTNING_ROD);
         RARITIES.forEach(event::registerExpected);

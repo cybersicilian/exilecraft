@@ -43,17 +43,6 @@ key.command	unknown
 key.create_sa.decrease_reach	unknown	
 key.create_sa.flying	unknown	
 key.create_sa.increase_reach	unknown	
-key.create_stats.aviator_helmet_goggles	custom	create_stats-1.16.0.jar
-key.create_stats.aviator_helmet_tone	custom	create_stats-1.16.0.jar
-key.create_stats.cine_camera_record	IN_GAME	create_stats-1.16.0.jar
-key.create_stats.driver_helmet_night_vision	custom	create_stats-1.16.0.jar
-key.create_stats.driver_helmet_theme	custom	create_stats-1.16.0.jar
-key.create_stats.driver_helmet_visor	custom	create_stats-1.16.0.jar
-key.create_stats.helmet_night_vision	IN_GAME	create_stats-1.16.0.jar
-key.create_stats.helmet_visor	IN_GAME	create_stats-1.16.0.jar
-key.create_stats.vcc4_aux1	IN_GAME	create_stats-1.16.0.jar
-key.create_stats.vcc4_aux2	IN_GAME	create_stats-1.16.0.jar
-key.create_stats.vcc4_aux3	IN_GAME	create_stats-1.16.0.jar
 key.createbigcannons.fire_controlled_cannon	unknown	
 key.createbigcannons.pitch_mode	unknown	
 key.creategbd.beam_reactor_toggle	IN_GAME	Create-Guardian-Beam-Defense-1.3.7.1b-1.21.1-neoforge.jar
@@ -155,12 +144,6 @@ petrolpark.key.tube.cancel	unknown
 petrolpark.key.tube.delete_control_point	unknown	
 placebo.toggleTrails	UNIVERSAL	Placebo-1.21.1-9.9.4.jar
 placebo.toggleWings	UNIVERSAL	Placebo-1.21.1-9.9.4.jar
-powergrid.keyinfo.alternate_wire_placement	unknown	
-powergrid.keyinfo.delete_area	unknown	
-powergrid.keyinfo.pick_component	unknown	
-powergrid.keyinfo.place_trace	unknown	
-powergrid.keyinfo.rotate_component	unknown	
-powergrid.keyinfo.switch_layer	unknown	
 quark.keybind.back	unknown	
 quark.keybind.camera_mode	unknown	
 quark.keybind.change_hotbar	unknown	

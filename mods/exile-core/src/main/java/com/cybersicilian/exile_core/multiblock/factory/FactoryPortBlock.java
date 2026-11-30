@@ -1,11 +1,12 @@
 package com.cybersicilian.exile_core.multiblock.factory;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Shell;
 import com.mojang.serialization.MapCodec;
 import java.util.Locale;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -89,9 +90,8 @@ public final class FactoryPortBlock extends BaseEntityBlock {
         if (!stack.is(WRENCHES)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FactoryPortBlockEntity be) {
             Role next = state.getValue(ROLE).next();
-            be.setRole(next);
-            player.displayClientMessage(Component.translatable("exile_core.factory.port_role",
-                    Component.translatable("exile_core.factory.role." + next.getSerializedName())), true);
+            be.setRole(next);   // the port's face shows its role (blockstate role=...)
+            if (player instanceof ServerPlayer sp) Cue.mark(sp, pos);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }

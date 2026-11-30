@@ -512,8 +512,8 @@ false,
 false
 ],
 "chemlib:calcium_hydroxide_dust": [
-false,
-false
+true,
+true
 ],
 "chemlib:calcium_ingot": [
 false,
@@ -540,8 +540,8 @@ false,
 false
 ],
 "chemlib:calcium_oxide_dust": [
-false,
-false
+true,
+true
 ],
 "chemlib:calcium_plate": [
 false,
@@ -1276,8 +1276,8 @@ false,
 false
 ],
 "chemlib:hydroxylapatite": [
-false,
-false
+true,
+true
 ],
 "chemlib:indium": [
 false,
@@ -1372,7 +1372,7 @@ false,
 false
 ],
 "chemlib:iron_ii_sulfate_dust": [
-false,
+true,
 false
 ],
 "chemlib:iron_iii_nitrate": [
@@ -1388,7 +1388,7 @@ false,
 false
 ],
 "chemlib:iron_oxide_dust": [
-false,
+true,
 false
 ],
 "chemlib:iron_plate": [
@@ -1492,7 +1492,7 @@ false,
 false
 ],
 "chemlib:lead_oxide_dust": [
-false,
+true,
 false
 ],
 "chemlib:lead_plate": [
@@ -1756,7 +1756,7 @@ false,
 false
 ],
 "chemlib:mercury": [
-false,
+true,
 false
 ],
 "chemlib:mercury_bucket": [
@@ -2092,7 +2092,7 @@ false,
 false
 ],
 "chemlib:phosphorus_dust": [
-false,
+true,
 false
 ],
 "chemlib:platinum": [
@@ -2168,8 +2168,8 @@ false,
 false
 ],
 "chemlib:potassium_carbonate_dust": [
-false,
-false
+true,
+true
 ],
 "chemlib:potassium_chloride": [
 false,

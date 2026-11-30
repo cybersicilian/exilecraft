@@ -45,6 +45,9 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.BroadheadModifier.register();
         com.cybersicilian.exile_tinkers.modifier.DisplaceModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();
+        com.cybersicilian.exile_tinkers.modifier.WreckingModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.Shrouded.register();
+        com.cybersicilian.exile_tinkers.modifier.SonicWard.register();
         com.cybersicilian.exile_tinkers.station.Worktops.register();
         BridgeTables.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);

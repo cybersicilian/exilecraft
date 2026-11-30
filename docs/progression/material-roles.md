@@ -113,6 +113,14 @@ Status key:
 | Gravitite (Aether) | 6 | Uplift: a full hit throws the target about three blocks up, less by knockback resistance; Galebrass's Ballast inverted (exile_tinkers:gravitite, #633). Vehicle lift stays levitite's | gear | ok |
 | Echo shard | 6 | Hushed: kills and footsteps make no vibration (sculk, the Warden and listeners don't hear them) | gear | ok (#541) |
 | Echo-bearing ore | 6 | Resonium bound in sculk: the echo resonators that open Apotheosis's deeper enchanting tiers | magic | ok |
+| Heavyweight (Alex's Caves) | 3 | Wrecking: with a chain on a melee tool, a full hit shoves harder and a target slammed into a wall takes the impact. Lead holds you still, gravitite throws up; this makes the wall the weapon | gear | ok (#347) |
+| Abyssal amethyst (Aquamirae) | 4 | Abyssal Sight: a helmet that sees under water as by day. Not amethyst's tuning nor amethyst bronze's broadhead | gear | ok (#347) |
+| Corrodent teeth (Alex's Caves) | 6 | Burrowing: a bow's or crossbow's arrows bore up to five blocks (deepslate or softer) and drop nothing, so it opens holes, not mines | gear | ok (#347) |
+| Shadow silk (Alex's Caves) | 6 | Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape | gear | ok (#347) |
+| Resonarium (Deeper and Darker) | 6 | Sonic Ward: armour plating that takes a fifth off the Warden's sonic boom per piece (`#exile_tinkers:sonic`) | gear | ok (#347) |
+| Sculk bone (Deeper and Darker) | 6 | Echolocation: a helmet hears as the blind Shattered do, lighting moving creatures within 16 blocks before you strike (bellbronze's Tolling lights them when you hit); Hushed and sneaking ones stay dark | gear | ok (#347) |
+| Soul crystal (Deeper and Darker) | 6 | Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed | gear | ok (#347) |
+| Reinforced echo shard (Deeper and Darker) | 6 | None: the warden armour and Soul Elytra it made are cut, and the echo shard already has Hushed | - | cut for resonarium's Sonic Ward (#347) |
 | Diamond | 6 | Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient | machine | ok (C9 applied) |
 | Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |

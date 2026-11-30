@@ -18,17 +18,19 @@ import net.minecraft.client.gui.GuiGraphics;
  *       {@code exile_core:hud_face/lamp}.</li>
  * </ul>
  *
- * Hierarchy is the same on every face: the limbs and the four vital bars beside them (health, stamina, mana,
- * calories) are the big pieces, secondary readings are thin rows above the vitals, and the skill you're training is a
- * small scale under a brass rule.
+ * Hierarchy is the same on every face: the four vital bars (health and stamina in the left wing beside the limbs,
+ * mana and calories in the right) are the big pieces, secondary readings are thin rows above them, and the skill
+ * you're training is a small scale over a brass rule in the right wing.
  */
 public abstract class HudFace {
     public static final HudFace SLATE = new SlateFace(), GAUGE = new GaugeFace(), LAMP = new LampFace();
 
-    /** Sizes every face draws to (GUI pixels). */
-    public static final int COLUMN_W = 39, VITAL_H = 6, VITAL_GAP = 2, SECONDARY_H = 6, TAPE_H = 8;
-    /** Where a bar starts after its glyph, and how wide it is. */
-    public static final int BAR_X = 7, BAR_W = COLUMN_W - BAR_X;
+    /** Sizes every face draws to (GUI pixels). A bar's width is the wing's to choose ({@link HudWingLayout}). */
+    public static final int VITAL_H = 7, VITAL_GAP = 2, SECONDARY_H = 6, TAPE_H = 8;
+    /** Where a bar starts after its glyph. */
+    public static final int BAR_X = 7;
+    /** Where a glyph sits in a vital row, centred on the bar. */
+    static final int GLYPH_Y = (VITAL_H - HudGlyph.SIZE) / 2;
 
     /** The plate's ground colour, used to dim things laid on it. */
     abstract int ground();
@@ -40,16 +42,21 @@ public abstract class HudFace {
     abstract void figure(GuiGraphics g, int x, int y, BodyClient.Readout body, long now);
 
     /**
-     * One vital bar, {@link #COLUMN_W} x {@link #VITAL_H}: the glyph, then a bar from x + {@link #BAR_X};
+     * One vital row, {@link #VITAL_H} tall: the glyph, then a bar {@code w} wide from x + {@link #BAR_X};
      * {@code shown} is the eased value.
      */
-    abstract void vital(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now);
+    abstract void vital(GuiGraphics g, int x, int y, int w, HudGauge.Reading r, float shown, long now);
 
-    /** One secondary row, {@link #COLUMN_W} x 5: the glyph, then a thinner bar from x + {@link #BAR_X}. */
-    abstract void secondary(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now);
+    /** One secondary row, 5 tall: the glyph, then a thinner bar {@code w} wide from x + {@link #BAR_X}. */
+    abstract void secondary(GuiGraphics g, int x, int y, int w, HudGauge.Reading r, float shown, long now);
 
     /** The skill scale, {@code w} x {@link #TAPE_H}, at {@code alpha}. */
     abstract void tape(GuiGraphics g, int x, int y, int w, float shown, boolean levelled, int alpha, long now);
+
+    /** The colour a reading's glyph and fill take on chalk-like faces: its own colour, lifted toward {@code ink}. */
+    static int tinted(HudGauge.Reading r, int ink, float lift) {
+        return Bezel.mix(r.colour(), ink, lift);
+    }
 
     /** Drawn over everything inside the bezel (glass glare, scan lines). */
     void overlay(GuiGraphics g, int x, int y, int w, int h, long now) {}

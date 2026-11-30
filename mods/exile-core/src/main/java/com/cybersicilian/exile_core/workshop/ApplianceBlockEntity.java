@@ -1,0 +1,199 @@
+package com.cybersicilian.exile_core.workshop;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.work.WorkCrates;
+import com.cybersicilian.exile_core.work.Worker;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * What a Core appliance holds (docs/workshops-in-the-world.md): the batch it works (#1156), the first ingredient's
+ * look while it works, and the products once it is done, until they are taken by hand, by a townsperson through the
+ * table (#1160), or by a hopper or funnel through {@link #output()}. Products go straight into an <i>out</i> Work
+ * Crate touching the appliance or its table when there is one.
+ */
+public final class ApplianceBlockEntity extends BlockEntity {
+    private static final Map<String, TagKey<Item>> TOOLS = new ConcurrentHashMap<>();
+
+    @Nullable private Batch batch;
+    private ItemStack working = ItemStack.EMPTY;
+    private final List<ItemStack> done = new ArrayList<>();
+
+    public ApplianceBlockEntity(BlockPos pos, BlockState state) { super(Workshops.APPLIANCE_BE.get(), pos, state); }
+
+    /** The items that strike harder at a workshop's appliances: {@code exile_core:workshop/<domain>/tools}. */
+    static TagKey<Item> tools(String domain) {
+        return TOOLS.computeIfAbsent(domain, d -> TagKey.create(Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "workshop/" + d + "/tools")));
+    }
+
+    public boolean busy() { return batch != null || !done.isEmpty(); }
+
+    public boolean working() { return batch != null; }
+
+    @Nullable public Batch batch() { return batch; }
+
+    /** The first ingredient, shown in the appliance while it works (client). */
+    public ItemStack shownWorking() { return working; }
+
+    /** The products waiting to be taken (client and server). */
+    public List<ItemStack> shownDone() { return done; }
+
+    ApplianceBlock.Look look() {
+        return getBlockState().getBlock() instanceof ApplianceBlock a ? a.look() : ApplianceBlock.Look.PLAIN;
+    }
+
+    /** Takes a batch to work; false when busy. */
+    boolean begin(Batch b, ItemStack look) {
+        if (busy()) return false;
+        batch = b;
+        working = look.copyWithCount(1);
+        changed();
+        return true;
+    }
+
+    /** A hand on the appliance: take what is done, else work a stroke. */
+    void use(Worker who, ItemStack held) {
+        if (!done.isEmpty()) {
+            for (ItemStack s : drain()) who.receive(s);
+            return;
+        }
+        stroke(who, held);
+    }
+
+    /** One stroke of hand work: a share of the batch's time off, twice that with the workshop's tool. */
+    boolean stroke(Worker who, ItemStack tool) {
+        if (batch == null || !(level instanceof ServerLevel sl)) return false;
+        WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(batch.domain());
+        batch.stroke(d.stroke() * (!tool.isEmpty() && tool.is(tools(d.id())) ? 2 : 1));
+        sl.playSound(null, worldPosition, look().strokeSound(), SoundSource.BLOCKS, 0.6f, 0.9f + sl.random.nextFloat() * 0.2f);
+        sl.sendParticles(look().working(), worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5,
+                3, 0.2, 0.05, 0.2, 0.01);
+        who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, batch.progress(), working));
+        changed();
+        return true;
+    }
+
+    /** Takes one finished stack; empty when there is none. */
+    ItemStack takeOne() {
+        if (done.isEmpty()) return ItemStack.EMPTY;
+        ItemStack s = done.remove(0);
+        changed();
+        return s;
+    }
+
+    /** Takes every finished stack. */
+    List<ItemStack> drain() {
+        List<ItemStack> out = new ArrayList<>(done);
+        done.clear();
+        if (!out.isEmpty()) changed();
+        return out;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, ApplianceBlockEntity be) {
+        if (be.batch == null || !(level instanceof ServerLevel sl)) return;
+        if (be.batch.ticksLeft() % 20 == 0) {
+            sl.sendParticles(be.look().working(), pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.01);
+        }
+        if (!be.batch.tick()) {
+            if (be.batch.ticksLeft() % 20 == 0) be.setChanged();
+            return;
+        }
+        Batch b = be.batch;
+        be.batch = null;
+        be.working = ItemStack.EMPTY;
+        for (ItemStack s : b.finish(sl)) {
+            ItemStack left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, pos), s, false);
+            if (!left.isEmpty()) left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, b.table()), left, false);
+            if (!left.isEmpty()) be.done.add(left);
+        }
+        ApplianceBlock.Look look = be.look();
+        sl.sendParticles(look.done(), pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 12, 0.25, 0.2, 0.25, 0.05);
+        sl.playSound(null, pos, look.doneSound(), SoundSource.BLOCKS, 0.7f, 1.2f);
+        Cue.done(sl, pos);
+        be.changed();
+    }
+
+    /** Hoppers and funnels take what is done; nothing goes in this way (the table plans every batch). */
+    public IItemHandler output() {
+        return new IItemHandler() {
+            @Override public int getSlots() { return Math.max(1, done.size()); }
+            @Override public ItemStack getStackInSlot(int slot) { return slot < done.size() ? done.get(slot) : ItemStack.EMPTY; }
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
+            @Override public int getSlotLimit(int slot) { return 64; }
+            @Override public boolean isItemValid(int slot, ItemStack stack) { return false; }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (slot >= done.size() || amount <= 0) return ItemStack.EMPTY;
+                ItemStack s = done.get(slot);
+                ItemStack out = s.copyWithCount(Math.min(amount, s.getCount()));
+                if (!simulate) {
+                    s.shrink(out.getCount());
+                    if (s.isEmpty()) done.remove(slot);
+                    changed();
+                }
+                return out;
+            }
+        };
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    // ---- Saving and the client's copy ----------------------------------------------------------------------
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+        super.saveAdditional(tag, provider);
+        if (batch != null) tag.put("batch", batch.save());
+        if (!working.isEmpty()) tag.put("working", working.save(provider));
+        ListTag list = new ListTag();
+        for (ItemStack s : done) list.add(s.save(provider));
+        tag.put("done", list);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+        super.loadAdditional(tag, provider);
+        batch = tag.contains("batch") ? Batch.load(tag.getCompound("batch")) : null;
+        working = tag.contains("working") ? ItemStack.parseOptional(provider, tag.getCompound("working")) : ItemStack.EMPTY;
+        done.clear();
+        for (Tag t : tag.getList("done", Tag.TAG_COMPOUND)) {
+            ItemStack s = ItemStack.parseOptional(provider, (CompoundTag) t);
+            if (!s.isEmpty()) done.add(s);
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider) { return saveWithoutMetadata(provider); }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+}

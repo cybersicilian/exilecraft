@@ -1,37 +1,44 @@
 # Content with no purpose: the map
 
-2026-11-30. What the pack keeps (not cut, hidden or merged) but nothing uses, grouped by why it lost its purpose, with a
+2026-11-30 (blocks, mobs and structures added the same day, #1136). What the pack keeps (not cut, hidden or merged) but nothing uses, grouped by why it lost its purpose, with a
 proposed verdict per group under [README.md](README.md) § "Rules every family follows". The full machine list is
 [purpose-audit.md](purpose-audit.md), from `tools/progression/check_purpose.py` (rerun after any ledger or recipe change).
 
 ## Calls (Ian, 30 Nov)
 
 Group 1 is split by fit, alchemy or Tinkers (#1133); group 2 is done now under #347; group 3 is #1134; groups 4 and 5
-are #1135 (hide dev items; check each orphan, cut if no source); the audit grows to blocks, mobs and structures (#1136).
+are #1135 (hide dev items; check each orphan, cut if no source); the audit grew to blocks, mobs and structures (#1136):
+groups 7 to 9 are #1190 to #1193 (and #1226); Ian settled #1192 (a drop or a job in the world) and #1193
+(scenery is world dressing).
 Recorded in [DESIGN-CALLS.md](DESIGN-CALLS.md) § Content with no purpose.
 
 ## How it was found
 
-`check_purpose.py` takes every live, named, non-block item (8,680 after the ledger's cuts, hides and merges) and asks
+`check_purpose.py` takes every live, named, non-block item (an `item.` lang name, not cut, hidden or merged) and asks
 whether anything gives it a job: an enabled recipe takes it (rules and the data pack applied), it sits in a use tag
 (food, tool, armour, curio, bucket, seed), a data file outside the ledger mirror names it (a Tinkers material, a gem,
-Core's foods or alchemy roster), or its name says it is held, worn, placed or eaten. 576 items are left. Placed blocks
-are out of scope: a block's use is being placed. Mobs still fight and fill the world; the audit only asks what they drop.
+Core's foods or alchemy roster), or its name says it is held, worn, placed or eaten. A ledger row whose notes start with
+`verb:` names a job the data can't show, and the audit skips it (621 ids today; mark more with
+`tools/progression/mark_verb.py`). The first pass (30 Nov) flagged 576 items; after the `verb:` rows (#1136) 153 are left,
+and the code-given false leads (Simple Hats' hats, CelesTech's chips, the butterflies, Steam 'n' Rails' smokestacks, Ube's
+Delight's baking stages, our draught and coating) are gone.
 
 | Why | Items | What it means |
 | --- | --- | --- |
-| Lost its use to a cut | 33 | its own mod's consumer (gear, vanilla brewing, a smelt) was cut and nothing took over |
-| Mob drop nothing uses | 10 | a drop with no recipe, alchemy row or system |
-| Found in loot, nothing uses it | 6 | chest-only items with no job |
-| Made, nothing uses it | 43 | a recipe makes it; most are tools that work in hand (false leads), the rest are broken chains |
-| Nothing makes, drops or uses it | 484 | mostly items given by code (hat bags, implant tables, our flasks); the rest is dev junk or real gaps |
+| Lost its use to a cut | 31 | its own mod's consumer (gear, vanilla brewing, a smelt) was cut and nothing took over |
+| Mob drop nothing uses | 7 | a drop with no recipe, alchemy row or system |
+| Found in loot, nothing uses it | 1 | chest-only items with no job |
+| Made, nothing uses it | 21 | broken chains, mostly (group 3) |
+| Nothing makes, drops or uses it | 93 | dev junk (group 4) and items to check (group 5) |
 
-12 mobs drop nothing but these items (dropbear, leafcutter ant queen, naga, Bluff, crab, penguin, barnacle, dragonfly,
-warped enderman, and the Otherside's stalker, sludge and shattered).
+Since #1136 the audit also covers blocks, mobs and structures (groups 7 to 9 below).
 
 ## The map
 
 ### 1. Mob drops whose use we cut: give them to alchemy (19 items)
+
+**Done (#1133, 30 Nov):** all 19 have a job and a ledger row naming it; the split and its reasons are in
+[DESIGN-CALLS.md](DESIGN-CALLS.md) § "How #1133 split the 19 drops". The table below is the proposal as audited.
 
 Their own mod used them for gear or vanilla potions, both cut (rule 6; brewing became Exile Core flasks). Core's
 alchemy roster (`exile_core/exile/alchemy_ingredients/roster.json`, 66 ingredients) still runs on vanilla placeholders
@@ -60,16 +67,12 @@ drop becomes one roster ingredient with its own path, so the mob it comes from b
 | `mowziesmobs:naga_fang` | Naga | poison-resist brew, dart, dagger | venom; also the gear family's Venom modifier (asked) |
 | `twilightforest:exanimate_essence` | Lich | a travellers' vest modifier | Arcana reagent (its ledger row already asks Core alchemy) |
 
-### 2. Depth materials waiting on the Tinkers table (#347) (8 items)
+### 2. Depth materials given their Tinkers verbs (#347, done 30 Nov) (8 items)
 
-Each is a "Tinkers material candidate" in the ledger. Until #347 gives them a material, trait or modifier they are
-loot with no job, and the Otherside's three mobs drop only these.
-
-`alexscaves:corrodent_teeth`, `alexscaves:heavyweight`, `alexscaves:shadow_silk`, `aquamirae:abyssal_amethyst`,
-`deeperdarker:resonarium`, `deeperdarker:sculk_bone`, `deeperdarker:soul_crystal`, `deeperdarker:reinforced_echo_shard`.
-
-Proposed: one material or modifier each, by its signature verb (rule 11): heavyweight weight and knockback, corrodent
-burrowing, shadow silk darkness and stealth, resonarium sound, soul crystal souls. Whatever #347 can't place, cut.
+Settled: each is a worktable modifier in Exile Tinkers by its verb, and the Otherside's three mobs now drop something
+with a job. Heavyweight is Wrecking, corrodent teeth Burrowing, shadow silk Shrouded, abyssal amethyst Abyssal Sight,
+resonarium Sonic Ward, sculk bone Echolocation, soul crystal Tinkers' Soulbound; the reinforced echo shard is cut. The
+verbs are in [material-roles.md](material-roles.md) and the calls in `DESIGN-CALLS.md` § depths.
 
 ### 3. Broken chains: a step is missing (holes, rule 9)
 
@@ -119,25 +122,72 @@ code; each needs one look in game or in the mod's source.
   `aquamirae:niveis_tear`, `irons_spellbooks:ice_spider_pheromones`, `integrated_aether:keepers_seal`,
   `exile_frontier:housing_ledger`
 
-### 6. False leads: they have a verb (no change)
+### 6. False leads: they have a verb (marked, #1136)
 
-The audit flags these because the verb lives in code; each ledger row should name it so the next audit skips it.
+The verb lives in code, so each ledger row now names it with a `verb:` note and the audit skips it: Simple Hats' hats
+(from hat bags), CelesTech's chips and modules (the implant table), the butterflies and moths (held critters), Steam 'n'
+Rails' smokestack and copycat variants, Ube's Delight's baking stages, our draught and coating (filled at the alchemy
+bench), the Goety horns, Botania's phantom ink and floral obedience stick, the annotated codex, jar of light, falconry
+glove, bee scoop, mortar and pestle, betrothal ring, raid trophy, Tide's baits, CBC's ram rod and machine gun round, the
+banking guide, Alex's Caves' cave maps, Create's package and shopping list, the obituary, the keyring, Chisels & Bits'
+bags and prints, manure, the garage remote, bunting, the keepsakes (cracked record, seashell) and the boss keys (eye
+crystal, heart of the deep, Bluff rod, automaton gear, dragonfly wing).
 
-- Code-given: Simple Hats' 203 hats (from hat bags), CelesTech's 42 chips and modules (the implant table), our survey
-  tools and flasks (`exile_core:coating`, `draught`, `star_chart`, `survey_chain`, `resonance_theodolite`), the raid
-  trophy, Alex's Caves' cave maps.
-- Used in hand: the Goety horns, hat bags, Botania's phantom ink and floral obedience stick, the annotated codex, jar of
-  light, the falconry glove, Complicated Bees' scoop, the mortar and pestle, the betrothal ring, Tide's void baits, CBC's
-  ram rod and machine gun round, music discs, `numismatics:banking_guide`.
-- Keepsakes kept on purpose: `butterflies:butterfly_zhuangzi`, `butterfly_net_burnt`, `botania:the_pinkinator`,
-  `beachparty:seashell`, `aquamirae:cracked_record`.
-- Boss keys: `legendary_monsters:eye_crystal`, `deeperdarker:heart_of_the_deep`, `mowziesmobs:bluff_rod` (the
-  Sculptor's trade), `mobs_of_mythology:gear` (tames an automaton), `crittersandcompanions:dragonfly_wing` (tames the
-  jumping spider).
+Not a false lead after all: our survey tools (`survey_chain`, `resonance_theodolite`, `star_chart`, and the brass compass
+and sextant the name rule hid) have no recipe at all (#1191).
+
+### 7. Blocks: stations with nothing left to do (#1190)
+
+The block pass lists every recipe type whose recipes are all removed (164 types; most belong to blocks already cut, such
+as Ender IO's machines, Neo Vitae's alchemy, the Aether's altar and freezer) and the kept station-like blocks of its mod
+whose names match. Checked by hand, three kept stations are idle:
+
+| Block | Its recipes | Where the job went | Proposed |
+| --- | --- | --- | --- |
+| `brewery:brew_kettle` (and its top) | `brewery:brewing`, 16, all removed | beers ferment in the Brewin' and Chewin' keg | cut, or decor |
+| `farm_and_charm:cooking_pan` | `farm_and_charm:pot_cooking`, 25, all removed | the one cooking pot (Farmer's Delight) | cut |
+| `meadow:cooking_frame` | `meadow:cooking`, 19, all removed | the one cooking pot | cut |
+
+The other name matches are false: the block keeps another recipe type (the modifier worktable, the fermentation barrel,
+the vehicle assembling table) or burns fuel in code (Oritech's generator; the fuel generator itself is cut).
+
+### 8. Mobs with no drop and no job (#1192)
+
+Ian's call (30 Nov): a mob needs a drop or a job in the world (a boss, mount, worker, trader or pollinator, a summon, a
+bucket, a system that names it). A bestiary page alone is not a job. 130 live mobs have neither: 121 drop nothing, 9
+drop only flagged items (the warped enderman #647, the Naga #1133).
+
+- **Only a bestiary page (67):** mostly Alex's Mobs (31) and Species (9), plus Friends and Foes, Mobs of Mythology,
+  Deeper Darker and our own peddler, wanderer and wayfarer. Many have a job in code (taming, riding, a buff, trading,
+  mining): check each and mark its `mob:` row `verb:`; the rest get a pack-material drop (alchemy first, as in group 1).
+- **Nothing at all (63):** Goety's constructs and summons (24), bosses and minibosses with no drop or boss tag (11:
+  Integrated Aether's keepers, Iron's dead king soul and catacomb mobs, Legendary Monsters' ambusher and fractured,
+  Twilight Forest's adherent and cubes), workers and critters (Ars' golem, drygmy and weald walkers, Meadow's wooly cow,
+  the sea bear, the lioness), and a few oddities. Summons and workers get a `verb:`; bosses get their loot table or boss
+  tag; a mob whose mod's job was cut goes with it.
+
+### 9. Structures: scenery and code-built (#1193)
+
+The structure pass follows each structure's jigsaw pools into its NBT pieces and reads the chest tables and spawner mobs
+named there. No structure's chest loot went hollow after the cuts. Left:
+
+- **Scenery (182):** pieces with no chest, spawner, map target or job: Additional Structures 124 (logs, bushes, bones,
+  cacti, boats, camps), Moog's Voyager 35 (log piles, lanterns, stalls, statues), Trek 7, Dungeons and Taverns 4, 12
+  singles. Ian's call (30 Nov): world dressing; they stay as they are.
+- **Built in code (4):** `aquamirae:shipwreck`, `goety:wrecked_mansion`, `minecraft:nether_fossil`,
+  `twilightforest:swamp_hollow_tree`: the audit can't see inside; check each and mark its row (#1226).
+- **Marked `verb:` (#1136):** the Twilight Forest's dark tower and Naga courtyard, the Wroughtnaut's chamber, Better
+  Mineshafts, the mesa mineshaft, the beached shipwreck, the AE2 meteorite, our old well, wayside shrine, relay pylon and
+  trapper's lodge, Alex's Caves' biome features and the Aether's cloud banks.
 
 ## Limits
 
 - Uses that live only in a mod's Java (vanilla brewing mixes, right-click handlers, entity feeding) are invisible to the
-  audit; that is why group 6 exists. Group 1's "was used for" comes from the recipes we removed.
-- Blocks, mobs, structures and mechanics are not audited for purpose here; mobs appear only through their drops.
-- The name heuristics are generous on purpose, so a real gap can hide behind a tool-like name (a `*_card` nothing reads).
+  audit; a `verb:` note on the ledger row records one once checked. Group 1's "was used for" comes from the recipes we
+  removed.
+- The block pass can't tie a recipe type to its block (that lives in each mod's recipe-viewer code), so it matches by
+  name; its list of dead types is the starting point, the table in group 7 the checked result.
+- A structure built in code has no NBT pieces to read; it lands in "built in code" until its row says what it holds.
+- The name heuristics are generous on purpose, so a real gap can hide behind a tool-like name (the survey tools did).
+- The audit reads our mods' recipes from the content index, so a recipe added since the last index (#347's modifiers)
+  shows only after `tools/progression/regen.sh` re-indexes.

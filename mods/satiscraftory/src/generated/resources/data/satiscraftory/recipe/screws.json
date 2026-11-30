@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "satiscraftory:iron_rod"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "satiscraftory:screws"
+  }
+}

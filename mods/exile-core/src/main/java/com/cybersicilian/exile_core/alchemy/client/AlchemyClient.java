@@ -23,6 +23,7 @@ public final class AlchemyClient {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(AlchemyRegistry.CAULDRON_BE.get(), ctx -> new CauldronMapRenderer()));
         modBus.addListener(BrewBottles::register);
+        MotionClient.init();
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(SchemeOverlay.LAYER, SchemeOverlay::render));
         modBus.addListener((RegisterClientReloadListenersEvent e) ->
                 e.registerReloadListener((ResourceManagerReloadListener) rm -> SchemeOverlay.clearIconCache()));

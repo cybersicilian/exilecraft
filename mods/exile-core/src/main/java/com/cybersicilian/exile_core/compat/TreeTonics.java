@@ -19,7 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * Tree tonics (#809): the Dynamic Trees agents brewed on the cauldron map instead of the brewing stand. A tonic acts on
  * every tree whose rooty soil is near, by handing that tree the matching agent as if it had been poured on its roots
  * ({@code Species.applySubstance}), so Dynamic Trees keeps every rule of what each agent does. Dynamic Trees is reached
- * by name, so Core has no compile dependency; without it a tonic does nothing.
+ * by name, so Core has no compile dependency; without it a tonic does nothing. The four Dynamic Trees 1.7 has no
+ * agent for (shrink, change species, stop growth, strip; #1128) are Core's own, in {@link TreeWork}.
  */
 public final class TreeTonics {
     /** Alchemy instant action -> Dynamic Trees agent ({@code DendroPotion.DendroPotionType} index). */
@@ -40,7 +41,7 @@ public final class TreeTonics {
     private TreeTonics() {}
 
     /** Whether {@code action} is a tree tonic. */
-    public static boolean is(String action) { return AGENTS.containsKey(action); }
+    public static boolean is(String action) { return AGENTS.containsKey(action) || TreeWork.ACTIONS.contains(action); }
 
     /** Drunk: pours tonic {@code action} on the trees rooted within {@code radius} of the drinker; how many took it. */
     public static int around(ServerLevel level, BlockPos at, int radius, String action, Player by) {
@@ -55,13 +56,18 @@ public final class TreeTonics {
     /** Pours tonic {@code action} on the trees rooted in the box {@code from} to {@code to}; how many took it. */
     static int pour(ServerLevel level, BlockPos from, BlockPos to, String action, Player by) {
         Integer agent = AGENTS.get(action);
+        boolean own = TreeWork.ACTIONS.contains(action);
         Item potion = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(ExileCompat.DYNAMIC_TREES, "dendro_potion"));
-        if (agent == null || potion == Items.AIR || IS_ROOTY == null || SPECIES_AT == null || INDEX_TAG == null || APPLY == null) return 0;
+        if ((agent == null && !own) || potion == Items.AIR || IS_ROOTY == null || SPECIES_AT == null || INDEX_TAG == null || APPLY == null) return 0;
         int took = 0;
         try {
             for (BlockPos p : BlockPos.betweenClosed(from, to)) {
                 if (!(boolean) IS_ROOTY.invoke(level.getBlockState(p))) continue;
                 BlockPos root = p.immutable();
+                if (own) {
+                    if (TreeWork.work(level, root, action, by) && ++took >= MAX_TREES) break;
+                    continue;
+                }
                 Object species = SPECIES_AT.invoke((Level) level, root);
                 if (species == null) continue;
                 ItemStack dose = (ItemStack) INDEX_TAG.invoke(new ItemStack(potion), (int) agent);

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.hud.client.HudBadge;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
+import com.cybersicilian.exile_core.hud.client.HudSide;
 import com.cybersicilian.exile_core.hud.client.HudStrip;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,7 +36,7 @@ import top.theillusivec4.curios.common.network.client.CPacketToggleRender;
  * ({@code compat/CuriosAccessories}): Curios' key opens the same inventory, and its toggle button is switched off in
  * {@code pack/config/curios-client.toml}. What Curios' screen offered comes along: each accessory that can be hidden
  * gets a small show/hide stud left of its slot (an eye, open or shut), on every inventory view. What you wear also
- * shows on the HUD plate's side strip ({@link HudStrip}), with any cooldown. Only loaded with Curios.
+ * shows on the worn strip beside the HUD's right wing ({@link HudStrip}), with any cooldown. Only loaded with Curios.
  */
 public final class CuriosCompat {
     private CuriosCompat() {}
@@ -45,7 +46,7 @@ public final class CuriosCompat {
             if (e.getNewScreen() instanceof ICuriosScreen && InventoryClient.openInstead()) e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener(CuriosCompat::renderToggles);
-        HudStrip.add(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "curios"), HudStrip.ORDER_CURIOS, CuriosCompat::worn);
+        HudStrip.add(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "curios"), HudStrip.ORDER_CURIOS, HudSide.RIGHT, CuriosCompat::worn);
     }
 
     /** The ammo rows are a store, not something worn: the hotbar's weapon shows what they feed. */

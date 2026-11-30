@@ -11,6 +11,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `families/<family>.md`: each family's notes: what was checked, what the data pack and configs change, open issues.
 - `map/`: the progression map, one page showing acts, bosses, classes, magic, materials, the matrix's subsystems and links, the weave and a ledger search. `python3 tools/progression/progression_map.py` regenerates its data from the files here (`--check` fails when stale); serve the folder (`progression-map` in `.claude/launch.json`) to view it. Published: https://claude.ai/artifact/PmKgtEUTLQWFDaAyuYXzqU
 - `ladder/<pillar>.json`: the tier ladder, one cell per pillar and act (0 to 10): the new verb, the materials that do it (each for its role), the gate and the subsystems that deliver it, with a status (built, wired, designed). `tools/progression/check_ladder.py` fails on an empty cell or a live material with no job, and writes `ladder.md`. Schema in `ladder/README.md`.
+- `terraria/`: the Terraria audit (2026-11-30, #1183): every boss, biome, event, item family, NPC and mechanic of Terraria and its biggest mods, sorted by the verb it gives against what the pack already has, how the arc lines up with our acts, the narrative fit, and the build list with its issues.
 - `combat-classes.md`: the four combat archetypes (Melee, Ranged, Magic, Summoning) and what each gets at every act; `magic-by-act.md` is magic's side of it.
 - `skills-30.md`: the 30-skill core layout that replaces the 21 skills below; the table under "Skills (21)" is stale until #547. The 30 are not a cap: more skills, uneven areas and odd-shaped constellations are fine (DESIGN-CALLS.md § skills: asymmetry is fine).
 
@@ -158,10 +159,17 @@ check for falling short of one.
 **Many roads, each distinct** (Ian, 2026-11-30: "For each 'problem' - especially at later tiers - you should consider
 having multiple orthogonal ways to approach solving that problem for players, and ideally facilitate emergent and
 creative gameplay", then "The multiple solutions thing should be a principle, not a rule, and methods should feel
-distinct"). A problem is an obstacle or goal the player faces: a hazard to survive, a place to reach, a boss to beat, a
-gate to open, a material to get or a job to get done. Aim for roads from two lenses from Act 4 and three from Act 7:
-fight, magic, summon, alchemy, tech, build, move, gear, stealth, husbandry, people, knowledge.
+distinct" and "Solutions to problems shouldn't be specific either, but allow creativity in their approach"). A problem is
+an obstacle or goal the player faces: a hazard to survive, a place to reach, a boss to beat, a gate to open, a material
+to get or a job to get done. Aim for roads from two lenses from Act 4 and three from Act 7: fight, magic, summon,
+alchemy, tech, build, move, gear, stealth, husbandry, people, knowledge.
 
+- **Open problems, not prescribed answers.** Design the problem, not its solution. A problem is defined by the
+  condition it tests, and anything that meets the condition solves it: the pack never asks for one item, one machine
+  or one sequence when a property would do. The roads a designer lists are examples that show the problem is
+  answerable from several lenses, not the answers the game expects; a player who finds another way has used the
+  problem as intended. Don't add a system's special case to block an unplanned answer: if an answer is too cheap,
+  raise its honest cost (time, risk, upkeep) instead.
 - **Methods feel distinct.** A road counts when the player does something different on it: a different verb, a
   different place to be, a different risk, rhythm or skill. Two roads that differ only in which item, mod or number is
   involved are one road (and rule 1 cuts the copy). Each road in the register says what the player does (`verb`).
@@ -174,7 +182,8 @@ fight, magic, summon, alchemy, tech, build, move, gear, stealth, husbandry, peop
 - **Roads differ in cost, not worth.** One may be slower, riskier or dearer; none is a trap, and none makes the others
   pointless.
 
-The register is [problems.json](problems.json), one entry per problem with its test and roads.
+The register is [problems.json](problems.json), one entry per problem with its test (the condition, which is the
+problem) and its known roads (examples, never the full list).
 `tools/progression/check_problems.py` checks its form and writes [problems.md](problems.md), which reports problems
 short of the aim and roads that may not feel distinct (same lens or same verb); it fails only on a malformed entry.
 A family that adds a later-tier hazard, boss, place or gate adds its row.
@@ -216,6 +225,13 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   Oritech, AE2, CelesTech, Cosmonautics), each tier's signature parts going into the next tier's. A recipe change to a
   machine in those mods must keep every hand-off: run `python3 tools/progression/check_weave.py --index DIR`, which
   writes `weave.md` (hand-offs, who takes parts from whom, islands) and fails on a broken one.
+- **Unloading** (#1105, `tools/progression/unload.py`; regen.sh runs it): content outside progression still costs heap
+  and disk while it loads (#1047), so it leaves the load. A jar whose every id is cut or merged, with no live mechanic or
+  recipe row for its mod and no kept mod requiring it, is dropped (`packwiz remove`, ROSTER's "Not added on purpose");
+  `unload.py --check` lists any still in `pack/mods`. Every Compat copies wood blocks onto every modded wood, so an
+  entry set whose vanilla-wood originals are cut (or hidden for a named `replaced_by`) and a wood type whose planks are
+  cut, merged or hidden for a replacement go in the generated section of `pack/config/everycomp-hazardous.toml`. A
+  `hide` with no `replaced_by` (a world-only block, a creative block, an intermediate) keeps loading.
 - **Config** `pack/config/<file>` for common, client and server configs alike. NeoForge 21.1 reads server configs from `config/` (a world's `serverconfig/` only overrides them), and `defaultconfigs/` only seeds a file that does not exist yet, so a pack value there never reaches an instance that already ran.
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/recipe_skills/<mod>.json`, `exile/furniture/<mod>.json`,
@@ -304,3 +320,4 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `letsdo` | farm_and_charm, bakery, candlelight, brewery, herbalbrews, smoker, wok_and_bowl, meadow, bloomingnature, alpinewhispers, wildernature, beachparty, camping, lilis_lucky_lures, furniture, hearth_and_timber, lilis_pottery; the Let's Do set (Acts 0-1): farmhouse kitchen, bakery, tea, cheese, two biome mods and their furniture; its pots and boards fold into Farmer's Delight's, its beers into the keg (`families/letsdo.md`, #579-#584) |
 | `guns` | cgs, irons_artifice, ntgl; Create: Gunsmithing, Iron's Artifice and NTGL, the pack's one gun line (`families/guns.md`, #489-#498) |
 | `pastimes` | exposure, immersive_melodies; the camera and film (Exploration) and the Bard's instruments (#576) |
+| `factory-sim` | minetorio, manifold, satiscraftory, jd_resource_nodes; the factory simulation engine (Manifold) and the three factory mods on it: MineTorio's biters, combinators, drones and biter dimension, Satiscraftory's pieces, depleting resource nodes (`families/factory-sim.md`, `docs/simulation-engine.md`, #1139) |

@@ -12,6 +12,8 @@ import com.cybersicilian.exile_core.crafting.StationAssignments;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
 import com.cybersicilian.exile_core.food.kitchen.KitchenRecipes;
+import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
+import com.cybersicilian.exile_core.workshop.Workshops;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.pottery.PotteryTables;
 import com.cybersicilian.exile_core.storage.StockpileRegistry;
@@ -88,8 +90,21 @@ public final class ExileEmiPlugin implements EmiPlugin {
         safely("camp", () -> camp(registry));
         safely("alchemy", () -> alchemy(registry));
         safely("kitchen", () -> KitchenRecipes.INSTANCE.all().forEach(r -> registry.addRecipe(new KitchenPages.Dish(COOKS_TABLE, r))));
+        safely("workshops", () -> workshops(registry));
         hide(registry);
         safely("inventory", () -> InventoryEmi.register(registry));
+    }
+
+    /** One page set per workshop table (docs/workshops.md); the kitchen's are the Cook's Table pages above. */
+    private static void workshops(EmiRegistry registry) {
+        Workshops.TABLE_ITEMS.forEach((domain, item) -> {
+            EmiStack table = EmiStack.of(item.get());
+            EmiRecipeCategory cat = category(id("workshop_" + domain), table);
+            registry.addCategory(cat);
+            registry.addWorkstation(cat, table);
+            WorkshopRecipes.WORKSHOPS.all(domain).forEach(r -> registry.addRecipe(
+                    new KitchenPages.Dish(cat, r, item.get().getDefaultInstance(), "workshop/" + domain + "/")));
+        });
     }
 
     private static void safely(String what, Runnable step) {

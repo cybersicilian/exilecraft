@@ -102,8 +102,12 @@ public final class RecipeRack {
     /** Lays a card's ingredients out on the stump, after handing back whatever was there. */
     static void pick(ServerPlayer player, RackPayloads.Pick pick) {
         Level level = player.level();
-        if (!(level.getBlockEntity(pick.pos()) instanceof CraftingStumpBlockEntity stump)) return;
         if (player.distanceToSqr(Vec3.atCenterOf(pick.pos())) > 64) return;
+        if (level.getBlockEntity(pick.pos()) instanceof RackHost host) {
+            host.pickCard(player, pick.recipe(), pick.max());
+            return;
+        }
+        if (!(level.getBlockEntity(pick.pos()) instanceof CraftingStumpBlockEntity stump)) return;
         stump.returnAll(player);
         if (layOut(player, stump, pick.recipe(), pick.max() ? MAX_SETS : 1, pick.kind()) == 0) {
             Cue.no(player, pick.pos());   // not enough in reach for one set

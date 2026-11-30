@@ -18,6 +18,11 @@ public final class ExileCompat {
     public ExileCompat(IEventBus modBus) {
         modBus.addListener(Snuffed::register);
         NeoForge.EVENT_BUS.addListener(Extinguishing::onPlace);
+        if (CompatPatch.ACCESSORIES_PLAYER_SLOTS.active()) com.cybersicilian.exile.compat.accessories.PoolKinds.install();
         if (CompatPatch.TRADING_POST.active()) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.tradingpost.MarketHallPost::onPlace);
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_commons")) {  // its test names Commons types (#1129)
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile.compat.tradingpost.TradingPostGameTest.class));
+        }
     }
 }

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "alexscaves:corrodent_teeth"
+    },
+    {
+      "item": "alexscaves:corrodent_teeth"
+    },
+    {
+      "item": "alexscaves:corrodent_teeth"
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "exile_tinkers:burrowing",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/ranged/launcher"
+  }
+}

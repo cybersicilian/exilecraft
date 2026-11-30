@@ -12,6 +12,14 @@
     {
       "id": "farmersdelight:cooking_pot",
       "required": false
+    },
+    {
+      "id": "farm_and_charm:stove",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:stockpot",
+      "required": false
     }
   ]
 }

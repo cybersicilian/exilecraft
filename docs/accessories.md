@@ -8,7 +8,7 @@ to add to it.
 
 | Slot | Holds | Size |
 | --- | --- | --- |
-| Accessory pool (`curio`) | every accessory of every mod: rings, necklaces, belts, charms, hats, gloves, shoes, goggles | 3, growing to 6 |
+| Accessory pool (`curio`) | any accessory of any mod but wings, packs, ammo and shields (Ian, 2026-11-30): rings, necklaces, belts, charms, hats, gloves, shoes, goggles, the atlas, Tide's gauges, the Aether's gloves and pendants | 3, growing to 6 |
 | Back (`back`) | one backpack, or wings (the elytra): fly or carry. The Paraglider is held, not worn | 1 |
 | Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
 | Linked Typewriter (`linked_typewriter`) | Simulated's Linked Typewriter, worn to drive a ship's links with Y (Create Aeronautics: Curios Compat reads only this slot) | 1 |
@@ -31,9 +31,16 @@ hand has passed on the use (eating, placing, drawing a bow and opening things co
 hand for the block and goes back to its slot when the block ends; it is the same stack, so durability and axe
 cooldowns are the held shield's (`gear/WornShield`, `compat/curios/CuriosShield`).
 
-- An item fits the pool when any mod tags it for any Curios slot kind, except the kinds that keep their own slot
-  (`AccessoryPool.OWN_SLOTS`: back, spellbook, the linked typewriter, the hidden parts slot, Neo Vitae's armour sockets). No retagging is
-  needed for a new mod. `#exile_core:accessories` adds an item; `#exile_core:not_accessories` keeps one out.
+- An item fits the pool when any mod makes it for any slot kind except those kept apart (`Accessories.APART`: back,
+  arrows, bullets, shield, spellbook, the linked typewriter, the hidden parts slot, Neo Vitae's armour sockets), and it
+  doesn't block as a shield. Two sources say what an item is made for: its Curios tags (`compat/CuriosPool`), and
+  Accessories' own rules for every kind it knows (Exile Compat's `accessories.PoolKinds`), which is how the Aether's
+  gloves, pendants, rings, capes and shield of repulsion, and items tagged only for Accessories' kinds (Artifacts, Let's
+  Do, Simple Hats), reach the pool now their own slots are cut. No retagging is needed for a new mod.
+  `#exile_core:accessories` adds an item; `#exile_core:not_accessories` keeps one out.
+- Items whose mods find them in any worn slot work from the pool: the atlas (`world/atlas/AtlasCurios`, its own `atlas`
+  slot cut) and Tide's informational gauges (its `informational` slot cut). The spellbook and the Linked Typewriter keep
+  their own slots because their mods read only those.
 - The per-kind slots mods give the player are taken off by data that `tools/accessories/gen_slots.py` writes into
   `datapacks/exile-progression/data/<mod>/curios/entities/`. Mobs keep theirs (Artifacts' zombies still wear
   artifacts). Re-run it when a mod is added: `python3 tools/accessories/gen_slots.py` (`--check` in CI).

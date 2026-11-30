@@ -103,6 +103,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.MultiblockRegistry.init(modBus);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
+        com.cybersicilian.exile_core.workshop.Workshops.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);
         com.cybersicilian.exile_core.world.FiniteWorld.init(modBus);
         com.cybersicilian.exile_core.world.WorldlyVessels.init(modBus);
@@ -123,6 +124,7 @@ public final class ExileCore {
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());
         game.register(new com.cybersicilian.exile_core.gear.NoArmor());
+        game.register(new com.cybersicilian.exile_core.gear.WornPlacement());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
         game.register(new com.cybersicilian.exile_core.event.HarvestEvents());

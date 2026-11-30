@@ -147,6 +147,20 @@ public final class Spoilage {
     public static long merge(long batchDayA, long batchDayB) { return Math.min(batchDayA, batchDayB); }
 
     /**
+     * The batch day of two batches of a food fluid poured together (#1051): the volume-weighted average, so a tank
+     * never refuses to mix. Kept as a fraction so a trickle of fresh fluid moves a big tank's day a little each time;
+     * the bowl or bottle filled from it takes the whole day below ({@link #pouredDay}).
+     */
+    public static double mix(double dayA, long amountA, double dayB, long amountB) {
+        long total = Math.max(0, amountA) + Math.max(0, amountB);
+        if (total == 0) return Math.min(dayA, dayB);
+        return (dayA * Math.max(0, amountA) + dayB * Math.max(0, amountB)) / total;
+    }
+
+    /** The batch day a vessel filled from a mixed fluid takes: the whole day at or before the average. */
+    public static long pouredDay(double day) { return (long) Math.floor(day); }
+
+    /**
      * The batch day of a stack leaving storage: it aged only {@code rate} of the days it spent there, so the batch
      * day moves later by the rest, rounded down to whole days.
      */

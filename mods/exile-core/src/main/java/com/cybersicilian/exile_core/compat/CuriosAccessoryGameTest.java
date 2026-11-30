@@ -60,6 +60,8 @@ public final class CuriosAccessoryGameTest {
         helper.assertTrue(worn.is(Items.FEATHER) && worn.has(AccessoryRegistry.MIRROR.get()), "the feather is worn as a mirror");
         helper.assertFalse(CuriosPool.fits(worn), "a mirror never fits the pool");
         helper.assertFalse(AccessoryPool.fits(new ItemStack(Items.LEATHER_BOOTS)), "untagged boots don't fit the pool");
+        helper.assertFalse(AccessoryPool.fits(new ItemStack(Items.SHIELD)), "a blocking shield goes in the shield slot, not the pool");
+        helper.assertFalse(AccessoryPool.fits(new ItemStack(Items.ELYTRA)), "wings go on the back, not in the pool");
 
         ItemStack changed = worn.copy();
         changed.set(DataComponents.CUSTOM_NAME, Component.literal("worn"));

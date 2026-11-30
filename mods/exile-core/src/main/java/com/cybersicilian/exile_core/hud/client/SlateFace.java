@@ -47,26 +47,29 @@ final class SlateFace extends HudFace {
     }
 
     @Override
-    void vital(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
-        int ink = ink(r, now), tint = r.low() ? ink : Bezel.mix(CHALK, r.colour(), 0.55f);   // coloured chalk
-        glyph(g, x, y, r.glyph(), ink);
-        int bx = x + BAR_X, n = Math.round((BAR_W - 2) * shown);
-        outline(g, bx, y, BAR_W, VITAL_H, FAINT);
-        for (int i = 0; i < n; i++) {   // hatched in strokes that lean, as chalk does
-            int sx = bx + 1 + i;
-            for (int j = 1; j < VITAL_H - 1; j++) if ((i + j) % 3 != 0) px(g, sx, y + j, tint);
+    void vital(GuiGraphics g, int x, int y, int w, HudGauge.Reading r, float shown, long now) {
+        int ink = ink(r, now), tint = r.low() ? ink : tinted(r, CHALK, 0.2f);   // coloured chalk, rubbed in
+        glyph(g, x, y + GLYPH_Y, r.glyph(), tint);
+        int bx = x + BAR_X, n = Math.round((w - 2) * shown);
+        outline(g, bx, y, w, VITAL_H, FAINT);
+        if (n > 0) {
+            g.fill(bx + 1, y + 1, bx + 1 + n, y + VITAL_H - 1, Bezel.mix(GROUND, tint, 0.85f));
+            int stroke = Bezel.mix(tint, CHALK, 0.45f);
+            for (int i = 0; i < n; i++) {   // strokes that lean, as chalk does
+                for (int j = 1; j < VITAL_H - 1; j++) if ((i + j) % 4 == 0) px(g, bx + 1 + i, y + j, stroke);
+            }
+            g.fill(bx + n, y + 1, bx + n + 1, y + VITAL_H - 1, CHALK);   // the hard edge where it stops
         }
-        if (n > 0) g.fill(bx + n, y + 1, bx + n + 1, y + VITAL_H - 1, ink);   // the hard edge where it stops
-        if (r.signal() == HudGauge.Signal.READY) px(g, bx + BAR_W - 2, y + 1, Bezel.fade(0xFFFFFFFF, Math.round(255 * pulse(now, 700))));
+        if (r.signal() == HudGauge.Signal.READY) px(g, bx + w - 2, y + 1, Bezel.fade(0xFFFFFFFF, Math.round(255 * pulse(now, 700))));
     }
 
     @Override
-    void secondary(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
-        int ink = ink(r, now);
+    void secondary(GuiGraphics g, int x, int y, int w, HudGauge.Reading r, float shown, long now) {
+        int ink = r.low() ? ink(r, now) : tinted(r, CHALK, 0.35f);
         glyph(g, x, y, r.glyph(), ink);
-        int n = Math.round(32 * shown);
-        for (int i = 0; i < 32; i++) {
-            int sx = x + 7 + i;
+        int n = Math.round(w * shown);
+        for (int i = 0; i < w; i++) {
+            int sx = x + BAR_X + i;
             if (i < n) {
                 if ((i * 5) % 7 != 0) g.fill(sx, y + 1, sx + 1, y + 4, ink);   // chalk skips on the grain
             } else if (i % 2 == 0) {
@@ -74,7 +77,7 @@ final class SlateFace extends HudFace {
             }
         }
         if (r.signal() == HudGauge.Signal.READY) {   // a chalk star at the end: ready
-            int sx = x + 7 + n + 2;
+            int sx = x + BAR_X + Math.min(n + 2, w - 2);
             int a = Math.round(140 + 115 * pulse(now, 700));
             g.fill(sx - 1, y + 2, sx + 2, y + 3, Bezel.fade(CHALK, a));
             g.fill(sx, y + 1, sx + 1, y + 4, Bezel.fade(CHALK, a));

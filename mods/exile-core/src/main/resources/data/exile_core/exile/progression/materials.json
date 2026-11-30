@@ -1430,8 +1430,11 @@
     },
     {
       "id": "chemlib:calcium_hydroxide_dust",
-      "act": 1,
-      "change": "hide"
+      "act": 0,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "chemlib:calcium_ingot",
@@ -1465,8 +1468,11 @@
     },
     {
       "id": "chemlib:calcium_oxide_dust",
-      "act": 1,
-      "change": "hide"
+      "act": 0,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:roasting_hearth"
     },
     {
       "id": "chemlib:calcium_plate",
@@ -2386,7 +2392,10 @@
     {
       "id": "chemlib:hydroxylapatite",
       "act": 0,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:roasting_hearth"
     },
     {
       "id": "chemlib:indium",
@@ -2506,7 +2515,10 @@
     {
       "id": "chemlib:iron_ii_sulfate_dust",
       "act": 0,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "chemlib:iron_iii_nitrate",
@@ -2525,8 +2537,11 @@
     },
     {
       "id": "chemlib:iron_oxide_dust",
-      "act": 1,
-      "change": "hide"
+      "act": 0,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:roasting_hearth"
     },
     {
       "id": "chemlib:iron_plate",
@@ -2655,8 +2670,11 @@
     },
     {
       "id": "chemlib:lead_oxide_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 2,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:cupel_hearth"
     },
     {
       "id": "chemlib:lead_plate",
@@ -2986,7 +3004,10 @@
     {
       "id": "chemlib:mercury",
       "act": 2,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:retort"
     },
     {
       "id": "chemlib:mercury_bucket",
@@ -3405,8 +3426,11 @@
     },
     {
       "id": "chemlib:phosphorus_dust",
-      "act": 3,
-      "change": "hide"
+      "act": 2,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:retort"
     },
     {
       "id": "chemlib:platinum",
@@ -3500,8 +3524,11 @@
     },
     {
       "id": "chemlib:potassium_carbonate_dust",
-      "act": 1,
-      "change": "hide"
+      "act": 0,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "chemlib:potassium_chloride",
@@ -3550,8 +3577,11 @@
     },
     {
       "id": "chemlib:potassium_hydroxide_dust",
-      "act": 1,
-      "change": "keep"
+      "act": 0,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "chemlib:potassium_ingot",
@@ -4270,7 +4300,7 @@
     },
     {
       "id": "chemlib:sulfur_dust",
-      "act": 1,
+      "act": 0,
       "change": "keep"
     },
     {

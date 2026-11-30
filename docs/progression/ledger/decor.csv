@@ -1450,7 +1450,7 @@ mcwdoors,mcwdoors:crimson_paper_door,Crimson Paper Door,block,0,Not offered: chi
 mcwdoors,mcwdoors:dark_oak_beach_door,Dark Oak Beach Door,block,0,Not offered: chipped:beach_dark_oak_door does this job,,,,hide,datapack,chipped:beach_dark_oak_door,"#570: same name as chipped:beach_dark_oak_door, which the pack already offers; recipes off"
 mcwdoors,mcwdoors:dark_oak_glass_door,Dark Oak Glass Door,block,0,Not offered: chipped:glass_dark_oak_door does this job,,,,hide,datapack,chipped:glass_dark_oak_door,"#570: same name as chipped:glass_dark_oak_door, which the pack already offers; recipes off"
 mcwdoors,mcwdoors:dark_oak_paper_door,Dark Oak Paper Door,block,0,Not offered: chipped:paper_dark_oak_door does this job,,,,hide,datapack,chipped:paper_dark_oak_door,"#570: same name as chipped:paper_dark_oak_door, which the pack already offers; recipes off"
-mcwdoors,mcwdoors:garage_remote,Garage Remote,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,#570
+mcwdoors,mcwdoors:garage_remote,Garage Remote,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,verb: used in hand: opens garage doors (code); #570
 mcwdoors,mcwdoors:garage_silver_door,Silver Garage Door,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,#570
 mcwdoors,mcwdoors:jail_door,Jail Door,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,#570
 mcwdoors,mcwdoors:jungle_glass_door,Jungle Glass Door,block,0,Not offered: chipped:glass_jungle_door does this job,,,,hide,datapack,chipped:glass_jungle_door,"#570: same name as chipped:glass_jungle_door, which the pack already offers; recipes off"
@@ -2095,8 +2095,8 @@ exile_legends,exile_legends:notice_board,Notice Board,block,0,"Planks, paper and
 exile_legends,exile_legends:coffin,Coffin,block,0,Planks,,,,keep,none,,Burial: the dead rest and their shade stays quiet (#682)
 exile_legends,exile_legends:headstone,Headstone,block,0,Stone bricks and cobblestone,,,,keep,none,,Marks a grave (GRAVE and TOMB rooms) (#682)
 exile_legends,exile_legends:rat_trap,Rat Trap,block,1,"Iron nuggets, string and wooden slabs",,,,keep,none,,Catches vermin at the stores (#177; the recipe is a placeholder) (#682)
-exile_legends,exile_legends:betrothal_ring,Betrothal Ring,item,2,A gold ingot and an amethyst shard,,,,keep,none,,Marriage to a townsperson (#674) (#682)
-exile_legends,exile_legends:raider_trophy,Raider Trophy,item,1,Dropped by raid leaders,,,,keep,none,,"A beaten raid's proof, hung in town (#682)"
+exile_legends,exile_legends:betrothal_ring,Betrothal Ring,item,2,A gold ingot and an amethyst shard,,,,keep,none,,verb: used in hand (code); Marriage to a townsperson (#674) (#682)
+exile_legends,exile_legends:raider_trophy,Raider Trophy,item,1,Dropped by raid leaders,,,,keep,none,,"verb: given by code: the raid's trophy; A beaten raid's proof, hung in town (#682)"
 exile_legends,exile_legends:wet_stone,Wet Stone,block,0,"World generation, y 8 to 56",,,,keep,none,,"Damp stone around seeps (gen_ores row, only with Exile Legends) (#682)"
 exile_legends,exile_legends:seep,Seep,block,0,World generation,,,,keep,none,,Water that floods a tunnel dug into it (#177) (#682)
 exile_legends,exile_legends:rat_spawn_egg,Rat Spawn Egg,item,0,Creative only,,,,hide,none,,Spawn eggs are hidden (#682)
@@ -2442,3 +2442,7 @@ fairylights,fairylights:ladder,Ladder,item,1,Uncraftable,,,,hide,none,,a creativ
 bannerflags,mechanic:bannerflags_flags,Banners flown as flags,mechanic,0,"A banner placed sneaking on a fence, wall, pane, bar, chain, rod or bamboo",,,,keep,none,,"Keep. Verb: a banner flies as a flag from a pole, and waves; hunt banners fly over a town (#299). Data pack in a jar: functions and item displays, no items. Its Gurkis tip advancements are hidden (rule 4: the Ledger explains); its own trigger advancements stay, they run the functions"
 mannequins,mannequins:mannequin,Mannequin,block,0,"Planks, sticks and a smooth stone slab, in the grid",exile_core:crafting_stump,construction,1,keep,none,,"Try (release candidate). Verb: armour and held items on show in a pose you set, and a training dummy you strike to try a swing. A block entity, not a mob: striking it trains no skill and drops nothing (no XP, rule 8). The armour stand stays until the trial ends"
 mannequins,mannequins:statue,Statue,block,0,"Stone and a smooth stone slab, in the grid",exile_core:crafting_stump,construction,1,keep,none,,"Try: the mannequin's stone look, posed the same way"
+chiselsandbits,chiselsandbits:bit_bag_dyed,,item,1,Wool and a bit; holds bits only,exile:loom,tailoring,5,keep,none,,verb: holds or applies: chiseled bits and patterns (code)
+chiselsandbits,chiselsandbits:monocle,Chisels & Bits,block,1,"Chisel a placed block into bits with the iron chisel (Act 1), Construction 5",exile:workbench,construction,5,keep,none,,verb: holds or applies: chiseled bits and patterns (code)
+chiselsandbits,chiselsandbits:negativeprint,Chisels & Bits,block,1,"Chisel a placed block into bits with the iron chisel (Act 1), Construction 5",exile:workbench,construction,5,keep,none,,verb: holds or applies: chiseled bits and patterns (code)
+chiselsandbits,chiselsandbits:positiveprint,Chisels & Bits,block,1,"Chisel a placed block into bits with the iron chisel (Act 1), Construction 5",exile:workbench,construction,5,keep,none,,verb: holds or applies: chiseled bits and patterns (code)

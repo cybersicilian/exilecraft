@@ -1,0 +1,280 @@
+{
+  "_note": "Hand chemistry in the Chemist's lab (docs/progression/chemistry-early.md, #1120; docs/workshops.md). Products are ChemLib's own items (rule 7) and Core's tannin; the materials generator keeps every item a workshop recipe makes. needs: tub (its own water: no bucket, which is Act 1; #1159 adds touching water as the condition), hearth, retort, cupel (Core's lab appliances) and heat (a lit fire touching the lab). smoke is air pollution per batch. perks name the Chemistry nodes that halve a batch's time or smoke or add a result. Saltpeter, alum and salt keep their own sources (rule 1); the heated mixer's cupellation (create:mixing/silver_cupellation) is the faster road to silver from Act 3.",
+  "exile_core:lab/potash": {
+    "result": {
+      "item": "chemlib:potassium_carbonate_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "c:dusts/ash",
+        "count": 4
+      }
+    ],
+    "needs": [
+      "tub",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 20,
+    "calories": 15,
+    "first_xp": 30,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 3
+  },
+  "exile_core:lab/tannin": {
+    "result": {
+      "item": "exile_core:tannin",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "exile_core:bark_strips",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "tub"
+    ],
+    "ring": 3,
+    "seconds": 20,
+    "calories": 10,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 2
+  },
+  "exile_core:lab/green_vitriol": {
+    "result": {
+      "item": "chemlib:iron_ii_sulfate_dust",
+      "count": 2
+    },
+    "ingredients": [
+      {
+        "item": "exile_core:pyrite_cube"
+      }
+    ],
+    "needs": [
+      "tub"
+    ],
+    "ring": 3,
+    "seconds": 20,
+    "calories": 10,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 4
+  },
+  "exile_core:lab/sulfur": {
+    "result": {
+      "item": "chemlib:sulfur_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "exile_core:pyrite_cube"
+      }
+    ],
+    "needs": [
+      "hearth",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 15,
+    "calories": 10,
+    "byproducts": [
+      {
+        "item": "chemlib:iron_oxide_dust",
+        "count": 1
+      }
+    ],
+    "first_xp": 30,
+    "smoke": 3,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 4
+  },
+  "exile_core:lab/quicklime": {
+    "result": {
+      "item": "chemlib:calcium_oxide_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "exile_core:chemistry/limestone"
+      }
+    ],
+    "needs": [
+      "hearth",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 15,
+    "calories": 10,
+    "first_xp": 30,
+    "smoke": 1,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 3
+  },
+  "exile_core:lab/bone_ash": {
+    "result": {
+      "item": "chemlib:hydroxylapatite",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:bone",
+        "count": 2
+      }
+    ],
+    "needs": [
+      "hearth",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 15,
+    "calories": 10,
+    "smoke": 1,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 2
+  },
+  "exile_core:lab/slaked_lime": {
+    "result": {
+      "item": "chemlib:calcium_hydroxide_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "chemlib:calcium_oxide_dust"
+      }
+    ],
+    "needs": [
+      "tub"
+    ],
+    "ring": 3,
+    "seconds": 10,
+    "calories": 5,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 2
+  },
+  "exile_core:lab/lye": {
+    "result": {
+      "item": "chemlib:potassium_hydroxide_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "chemlib:potassium_carbonate_dust"
+      },
+      {
+        "item": "chemlib:calcium_hydroxide_dust"
+      }
+    ],
+    "needs": [
+      "tub"
+    ],
+    "ring": 3,
+    "seconds": 20,
+    "calories": 10,
+    "perks": {
+      "chemistry.quick_leach": "half_time"
+    },
+    "xp": 3
+  },
+  "exile_core:lab/quicksilver": {
+    "result": {
+      "item": "chemlib:mercury",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:redstone",
+        "count": 4
+      }
+    ],
+    "needs": [
+      "retort",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 20,
+    "first_xp": 40,
+    "smoke": 3,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 6
+  },
+  "exile_core:lab/phosphorus": {
+    "result": {
+      "item": "chemlib:phosphorus_dust",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "item": "chemlib:hydroxylapatite",
+        "count": 2
+      },
+      {
+        "tag": "minecraft:sand"
+      },
+      {
+        "item": "minecraft:charcoal"
+      }
+    ],
+    "needs": [
+      "retort",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 20,
+    "first_xp": 40,
+    "xp": 8
+  },
+  "exile_core:lab/silver": {
+    "result": {
+      "item": "chemlib:silver_nugget",
+      "count": 2
+    },
+    "ingredients": [
+      {
+        "tag": "c:ingots/lead",
+        "count": 4
+      },
+      {
+        "item": "chemlib:hydroxylapatite"
+      }
+    ],
+    "needs": [
+      "cupel",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 40,
+    "calories": 25,
+    "byproducts": [
+      {
+        "item": "chemlib:lead_oxide_dust",
+        "count": 3
+      }
+    ],
+    "first_xp": 40,
+    "smoke": 1,
+    "perks": {
+      "chemistry.clean_cupel": "one_more",
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 6
+  }
+}

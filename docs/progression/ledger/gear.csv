@@ -127,7 +127,7 @@ exile_core,exile_core:dried_herbs,Dried Herbs,item,0,Herbs hung on a drying rack
 exile_core,exile_core:herb_tea,Herb Tea,item,0,Dried herbs in a bottle of water,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:ash_flatbread,Ash Flatbread,item,0,Dough cooked on a campfire,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:ladle,Water Ladle,item,0,A bowl and a stick on the stump,,,,keep,none,,#165 Act 0 camp
-exile_core,exile_core:mortar_and_pestle,Mortar and Pestle,item,0,"A bowl, a stone and a stick on the stump",,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:mortar_and_pestle,Mortar and Pestle,item,0,"A bowl, a stone and a stick on the stump",,,,keep,none,,verb: used in hand: grinds at the Act 0 camp (code); #165 Act 0 camp
 exile_core,exile_core:paddle,Paddle,item,0,Planks and a stick on the stump,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:splint,Splint,item,0,Two sticks and string on the stump,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:sketching_kit,Sketching Kit,item,0,"A feather, a stick and paper on the stump",,,,keep,none,,#165 Act 0 camp
@@ -600,7 +600,7 @@ parcool,parcool:hook,Hook,item,-,A one-use step with no verb,,,,cut,datapack,par
 parcool,parcool:*zipline*,Ziplines,item,1,"Iron, chain, string",exile:workbench,agility,60,gate,,,
 parcool,parcool:parcool_guide,ParCool Guide,item,0,Guide books are hidden,,,,hide,datapack,,recipe and join grant removed
 gravestone,gravestone:gravestone,Grave,block,0,Placed on death and holds your items,exile:masonry_table,construction,1,keep,,,
-gravestone,gravestone:obituary,Obituary,item,0,Given on death,,,,keep,,,
+gravestone,gravestone:obituary,Obituary,item,0,Given on death,,,,keep,,,verb: read: a death record the grave gives (code)
 gravestone,mob:gravestone:player_ghost,Ghost of Player,mob,0,Off (spawn_ghost=false),,,,keep,,,
 ftbultimine,ftbultimine:ultiminer,Ultiminer,item,0,Internal,,,,hide,,,
 ftbultimine,mechanic:ftbultimine:range,Ultimine,mechanic,1,"Block cap from Mining: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64; never logs (Logging) or Foundry stone; costs calories",,mining,10,keep,core-hook,,"Exile Core sets ftbultimine:max_blocks_modifier from Mining level (#932, rules UltimineRange); config max_blocks=3 is the floor"
@@ -759,3 +759,9 @@ immersive_armors,immersive_armors:wooden_leggings,Wooden Leggings,item,0,Not cra
 immersive_armors,immersive_armors:wooden_boots,Wooden Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
 immersive_armors,immersive_armors:emerald_chestplate,Emerald Chestplate,item,0,Not crafted,,,,hide,datapack,,"Emeralds are a gem, never gear stats (rule 8); no prefab"
 parcoolxsable,mechanic:parcoolxsable:ship_parkour,Parkour on ships,mechanic,3,"ParCool's moves on a Sable vehicle's blocks; each keeps its Agility level",,agility,1,keep,none,,"Keep. Verb: parkour on a moving ship (wall run, wall jump, ledge grab, vault, mast and chain climbing). Without it ParCool sees a ship as air, because Sable keeps a ship's blocks far off the map. Built against ParCool 4.0.0.2; the pack has 4.0.2.0, and a hook that no longer matches drops that move rather than crashing (#1055)"
+exile_core,exile_core:chemists_bench,Chemist's Bench,block,0,"Planks, logs and a bowl on the stump; the lab's table works the tub, hearths and retort in its room",,construction,1,keep,none,,#1120 docs/progression/chemistry-early.md
+exile_core,exile_core:leaching_tub,Leaching Tub,block,0,"Planks on the stump; soaks ash, bark and pyrite in water",,construction,1,keep,none,,#1120
+exile_core,exile_core:roasting_hearth,Roasting Hearth,block,0,Bricks on the stump; roasts over the lab's fire,,construction,1,keep,none,,#1120
+exile_core,exile_core:retort,Retort,block,1,Glass and copper on the stump; distils over the lab's fire,,construction,1,keep,none,,#1120
+exile_core,exile_core:cupel_hearth,Cupel Hearth,block,2,Bricks and bone ash on the stump; cupels lead into silver over the lab's fire,,construction,1,keep,none,,#1120
+exile_core,exile_core:tannin,Tannin,item,0,Leaching tub: bark strips in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,ChemLib has none (#1120); iron-gall ink (#1124)

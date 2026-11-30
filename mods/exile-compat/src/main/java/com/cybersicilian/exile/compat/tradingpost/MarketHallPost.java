@@ -3,14 +3,16 @@ package com.cybersicilian.exile.compat.tradingpost;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.world.MarketHalls;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -26,12 +28,17 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 public final class MarketHallPost {
     /** The hall of the use in progress, between the gate and the merchant search of one server-side click. */
     private static final ThreadLocal<RoomsAt.Room> HALL = new ThreadLocal<>();
+    /** The hint trigger a refused post fires; the subject is the room type it stands in, or {@code outdoors}. */
+    static final String REFUSED = "exile_compat:trading_post_refused";
     private static final ResourceLocation POST = ResourceLocation.fromNamespaceAndPath("tradingpost", "trading_post");
 
     private MarketHallPost() {
     }
 
-    /** True when the post at {@code pos} stands in a Market Hall; otherwise tells the player why it won't open. */
+    /**
+     * True when the post at {@code pos} stands in a Market Hall. Otherwise it won't open: the knock and dust at the post
+     * ({@code Cue.no}), and the first time, the Ledger's Notes get what a hall needs (hint {@code trading_post_hall}).
+     */
     public static boolean open(Level level, BlockPos pos, Player player) {
         HALL.remove();
         Optional<RoomsAt.Room> room = RoomsAt.roomAt(level, pos);
@@ -40,11 +47,10 @@ public final class MarketHallPost {
             if (level instanceof ServerLevel server) MarketHalls.record(server, pos);
             return true;
         }
-        Component why;
-        if (room.isEmpty()) why = Component.translatable("message.exile_compat.trading_post.outdoors");
-        else if (room.get().type() == RoomType.UNKNOWN) why = Component.translatable("message.exile_compat.trading_post.too_small");
-        else why = Component.translatable("message.exile_compat.trading_post.not_a_hall", room.get().type().id().replace('_', ' '));
-        player.displayClientMessage(why, true);
+        if (player instanceof ServerPlayer p) {
+            Cue.no(p, pos);
+            ExileHints.fire(p, REFUSED, room.map(r -> r.type().id()).orElse("outdoors"));
+        }
         return false;
     }
 

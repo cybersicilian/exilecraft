@@ -5,13 +5,16 @@
 
 Writes, re-runnably:
   - mods/exile-core/.../exile/foods/{alexscaves,accdelight,amcdelight}.json   calories, tier and shelf group per food
-  - docs/progression/ledger/depths.csv   accdelight rows (with Alex's Caves)
-  - docs/progression/ledger/fauna.csv    amcdelight rows (with Alex's Mobs)
+  - a fallback ledger row per bridge (accdelight with Alex's Caves, amcdelight with Alex's Mobs), only when no ledger
+    file has one yet (they now live in food.csv, with specific rows below them)
 Rows follow the pack's reference foods (beef 300 raw, cooked beef 400 campfire, rabbit stew 1000 complex, apple 80
-fruit); the numbers by kind are only a seed: refine_foods.py then reads each dish from its recipe (#747). Ingredients that are not eaten (tallow, fat, blubber,
-marrow) get no row. None of either bridge's 135 recipes uses an item the ledger cuts or hides (checked 2026-11-29).
+fruit); the numbers by kind are only a seed for an id the food file lacks. A row already in the file (refined from its
+recipe by refine_foods.py, #747, or tuned by hand: varieties, poison, the candy-biome sweets) is kept as it is, so a
+re-run changes nothing until a table names a new id. Tallow and fat are not eaten and get no row; marrow and blubber
+are eaten raw or rendered. None of either bridge's 135 recipes uses an item the ledger cuts or hides (checked
+2026-11-29).
 """
-import csv, io, json, os, sys
+import csv, glob, io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -30,17 +33,19 @@ KIND = {  # kind: row
     "fruit": {"calories": 80, "carbs": 4, "protein": 0, "fat": 0, "vitamins": 6, "tier": "raw", "group": "fruit"},
 }
 ALEXSCAVES = {
-    "raw_fish": "lanternfish radgill tripodfish trilocaris_tail stinky_fish",
-    "cooked": "cooked_lanternfish cooked_radgill cooked_tripodfish cooked_trilocaris_tail cooked_mussel dinosaur_nugget",
-    "dish": "primordial_soup seething_stew serene_salad vesper_stew deep_sea_sushi_roll green_soylent",
+    "raw_meat": "dinosaur_chop vesper_wing",
+    "raw_fish": "lanternfish radgill tripodfish trilocaris_tail stinky_fish sea_pig",
+    "cooked": "cooked_lanternfish cooked_radgill cooked_tripodfish cooked_trilocaris_tail cooked_mussel dinosaur_nugget "
+              "cooked_dinosaur_chop slam",
+    "dish": "primordial_soup seething_stew serene_salad vesper_stew deep_sea_sushi_roll green_soylent alex_meal",
     "sweet": "caramel jelly_bean sundae vanilla_ice_cream_scoop chocolate_ice_cream_scoop sweetberry_ice_cream_scoop "
              "hot_chocolate_bottle purple_soda_bottle gelatin_blue gelatin_green gelatin_pink gelatin_red "
              "gelatin_yellow sweetish_fish_blue sweetish_fish_green sweetish_fish_pink sweetish_fish_red "
-             "sweetish_fish_yellow",
+             "sweetish_fish_yellow spelunkie gingerbread_crumbs peppermint_powder gumball_pile candy_cane biome_treat",
     "fruit": "caramel_apple darkened_apple pine_nuts",
 }
 ACCDELIGHT = {
-    "raw_meat": "saurian_cutlet trilocaris_meat irradiated_cut grub_meat vesper_strips gloom_cut",
+    "raw_meat": "saurian_cutlet trilocaris_meat irradiated_cut grub_meat vesper_strips gloom_cut bone_marrow",
     "raw_fish": "abyssal_fillet radgill_fillet",
     "cooked": "cooked_saurian_cutlet cooked_trilocaris_meat cooked_abyssal_fillet cooked_radgill_fillet "
               "cooked_irradiated_cut roasted_grub_meat cooked_vesper_strips cooked_gloom_cut grub_skewer",
@@ -51,11 +56,11 @@ ACCDELIGHT = {
     "fruit": "caramel_apple_slices",
 }
 AMCDELIGHT = {
-    "raw_meat": "kangaroo_cuts moose_cuts game_cut predator_cut fowl_cut reptile_cut small_game_cut shark_steak",
+    "raw_meat": "kangaroo_cuts moose_cuts game_cut predator_cut fowl_cut reptile_cut small_game_cut shark_steak blubber",
     "raw_fish": "catfish_slice lobster_meat cosmic_cod_slice calamari fish_fillet",
     "cooked": "cooked_kangaroo_cuts cooked_moose_cuts cooked_catfish_slice cooked_lobster_meat cooked_game_cut "
               "cooked_predator_cut cooked_fowl_cut cooked_shark_steak fried_calamari cooked_reptile_cut "
-              "cooked_small_game_cut cooked_fish_fillet bug_skewer",
+              "cooked_small_game_cut cooked_fish_fillet bug_skewer rendered_blubber",
     "dish": "kangaroo_stew moose_roast lobster_bisque catfish_gumbo cosmic_chowder gongylidia_risotto emu_omelette "
             "flying_fish_roll void_worm_terrine soul_broth straddlite_stew orca_platter tiger_curry sunbird_roast "
             "serpent_soup farseer_confit banana_bread jungle_fruit_bowl",
@@ -66,13 +71,22 @@ AMCDELIGHT = {
 
 
 def foods(ns, table):
-    out = {f"{ns}:{i}": dict(KIND[k]) for k, ids in table.items() for i in ids.split()}
-    with open(os.path.join(FOODS, ns + ".json"), "w", encoding="utf-8") as f:
+    """The mod's food file: every row it has, kept, plus a kind seed for each table id it lacks."""
+    path = os.path.join(FOODS, ns + ".json")
+    out = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    named = {f"{ns}:{i}": k for k, ids in table.items() for i in ids.split()}
+    unlisted = sorted(set(out) - set(named))
+    if unlisted:
+        print(f"{ns}: rows no table names (kept; add them to the table): {', '.join(unlisted)}")
+    out.update({i: dict(KIND[k]) for i, k in named.items() if i not in out})
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2); f.write("\n")
     return out
 
 
 def ledger(family, ns, parent, act, gate):
+    if any(f"{ns},{ns}:*," in open(p, encoding="utf-8").read() for p in glob.glob(os.path.join(LEDGER, "*.csv"))):
+        return  # the bridge's fallback row is already in the ledger (food.csv), with its specific rows
     path = os.path.join(LEDGER, family + ".csv")
     with open(path, newline="", encoding="utf-8") as f:
         rd = list(csv.DictReader(f))

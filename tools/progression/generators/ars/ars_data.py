@@ -193,15 +193,14 @@ OFF = [
     "fill_potion_flask_2", "potion_jar", "potion_jar_empty", "potion_melder", "potion_diffuser", "splash_flask_cannon",
     "lingering_flask_cannon",
     # workers and familiars cut
-    "starbuncle_charm", "clear_starbuncle_charm", "clear_starbuncle_shard", "starbuncle_shades", "starbuncle_plush",
+    # the Starbuncle came back as a road (#1137): its charm, the charm reset and the filter scrolls stay on
+    "clear_starbuncle_shard", "starbuncle_shades", "starbuncle_plush",
     "starbuncle_painting", "whirlisprig_charm", "clear_whirlisprig_charm", "wixie_charm", "clear_wixie_charm", "wixie_hat",
     "dispel_entity/wixie_shard", "dispel_entity/blaze_powder", "alakarkinos_charm", "clear_alakarkinos_charm",
     "clear_bookwyrm_charm", "storage_lectern", "repository", "repository_controller",
     "blue_sbed", "green_sbed", "orange_sbed", "purple_sbed", "red_sbed", "yellow_sbed",
     "alakarkinos/desert_pyramid", "alakarkinos/desert_well", "alakarkinos/ocean_ruins_cold", "alakarkinos/ocean_ruins_warm",
     "alakarkinos/trail_ruins_common", "alakarkinos/trail_ruins_rare",
-    # filter scrolls (their owners, starbuncles, void jar and lectern, are cut)
-    "allow_scroll", "deny_scroll", "mimic_scroll", "clear_allow", "clear_deny",
     # XP, infinite and duplicate conversions
     "experience_gem", "greater_experience_gem", "budding_conversion/budding_amethyst", "reactive_1",
     "water_essence_to_bucket", "conjuration_essence_to_end_stone", "conjuration_essence_to_soul_sand",
@@ -212,8 +211,8 @@ OFF = [
     # warp portals and the pocket dimension
     "stable_warp_scroll", "reset_stable_warp_scroll", "planarium",
     # rituals that repeat a machine or a glyph, or break a rule
-    "ritual_binding", "ritual_burrowing", "ritual_challenge", "challenge_2", "ritual_disintegration", "ritual_flight",
-    "ritual_harvest", "ritual_overgrowth",
+    # (burrowing and harvest came back as roads, #1137: rewritten below without vanilla tools)
+    "ritual_binding", "ritual_challenge", "challenge_2", "ritual_disintegration", "ritual_flight", "ritual_overgrowth",
     # alternate recipes for the same output (rule 1)
     "novice_spellbook_alt", "moonfall_2", "sunrise_2", "wilden_summon_alt",
 ]
@@ -240,6 +239,16 @@ def shapeless(ings, result, count=1):
 
 
 REWRITE = {
+    # #1137: two rituals back as roads beside Create's drill and harvester; the cut vanilla tools become Tinkers parts (rule 6)
+    "ritual_burrowing": shapeless([I(f"{AN}:green_archwood_log"), I("tconstruct:pick_head"), T("c:storage_blocks/coal")],
+                                  f"{AN}:ritual_burrowing"),
+    "ritual_harvest": shapeless([I(f"{AN}:green_archwood_log"), I(f"{AN}:earth_essence"), I("tconstruct:small_blade")],
+                                f"{AN}:ritual_harvest"),
+    # #1137: the Starbuncle's charm made at the apparatus (Act 4) from a source gem and gilding gold; wild spawns stay off.
+    # Ars' own recipe (its shards and four gold) stays, so a fallen starbuncle's shards remake its charm.
+    "starbuncle_charm_from_source": {"type": "ars_nouveau:enchanting_apparatus", "keepNbtOfReagent": False,
+                                     "pedestalItems": [T("c:ingots/gold")] * 4, "reagent": T("c:gems/source"),
+                                     "result": {"count": 1, "id": f"{AN}:starbuncle_charm"}, "sourceCost": 0},
     # Act 3: the book, the scribe's table and the Source jar all need a source gem (Resonium in the pool)
     "novice_spell_book": shapeless([I("minecraft:book"), T("c:gems/source"), T("c:gems/source"), T("c:ingots/bronze"), T("c:ingots/bronze")],
                                    f"{AN}:novice_spell_book"),

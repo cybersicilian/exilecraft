@@ -123,17 +123,6 @@ create.keyinfo.ctrl_modifier:key.keyboard.left.control
 create.keyinfo.alt_modifier:key.keyboard.left.alt
 createcasing.keyinfo.material_selector:key.keyboard.left.alt
 framedblocks.key.update_cull:key.keyboard.f9
-key.create_stats.vcc4_aux1:key.keyboard.z
-key.create_stats.vcc4_aux2:key.keyboard.x
-key.create_stats.vcc4_aux3:key.keyboard.c
-key.create_stats.driver_helmet_visor:key.keyboard.v
-key.create_stats.driver_helmet_night_vision:key.keyboard.n
-key.create_stats.driver_helmet_theme:key.keyboard.h
-key.create_stats.helmet_night_vision:key.keyboard.g
-key.create_stats.helmet_visor:key.keyboard.v
-key.create_stats.cine_camera_record:key.keyboard.r
-key.create_stats.aviator_helmet_goggles:key.keyboard.v
-key.create_stats.aviator_helmet_tone:key.keyboard.h
 dndesires.keyinfo.saw_active:key.keyboard.left.alt
 dndesires.keyinfo.drill_active:key.keyboard.left.alt
 key.celestech.visor_alternar:key.keyboard.v
@@ -168,12 +157,6 @@ ftbultimine.change_shape.next:key.keyboard.up
 ftbultimine.change_shape.prev:key.keyboard.down
 key.createrailwaysnavigator.route_overlay_options:key.keyboard.r
 key.oritech.augment_screen:key.keyboard.g
-powergrid.keyinfo.alternate_wire_placement:key.keyboard.left.control
-powergrid.keyinfo.rotate_component:key.keyboard.r
-powergrid.keyinfo.place_trace:key.keyboard.t
-powergrid.keyinfo.delete_area:key.keyboard.d
-powergrid.keyinfo.pick_component:key.keyboard.s
-powergrid.keyinfo.switch_layer:key.keyboard.x
 # Iron's Artifice and NTGL (Create: Gunsmithing's library), read from their jars' bytecode (#489).
 key.irons_artifice.open_modifier_menu:key.keyboard.g
 key.irons_artifice.reload:key.keyboard.r

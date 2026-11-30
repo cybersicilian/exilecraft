@@ -179,7 +179,7 @@ R(T + "copper_nugget", 0, "merge", gate="Merged", kind="item", rep="#c:nuggets/c
 
 # ------------------------------------------------------------ TF materials and odds
 R(T + "raven_feather", 4, "keep", kind="item", notes="c:feathers; magic map focus")
-R(T + "exanimate_essence", 4, "keep", kind="item", notes="Lich drop; asks Core alchemy for an Arcana ingredient row")
+R(T + "exanimate_essence", 4, "keep", kind="item", notes="Lich drop. Role: the Arcana road: Core alchemy's exanimate_essence ingredient, a long northwest path toward the mana and arcane flasks (#1133)")
 R(T + "transformation_powder", 4, "keep", kind="item", notes="Turns some mobs into their TF cousins; loot only")
 R(T + "crown_splinter", 4, "keep", kind="item", notes="Lich tower loot; makes the Mystic Crown")
 R(T + "mystic_crown", 4, "keep", kind="item", station="exile:workbench", notes="Cosmetic crown (unverified: if it gives armor, the gear family converts it)")

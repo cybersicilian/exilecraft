@@ -882,6 +882,221 @@
           -0.5
         ]
       ]
+    },
+    "cockroach": {
+      "items": [
+        "alexsmobs:cockroach_wing",
+        "alexsmobs:cockroach_ootheca"
+      ],
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          -0.5,
+          1
+        ]
+      ]
+    },
+    "dropbear_claw": {
+      "items": [
+        "alexsmobs:dropbear_claw"
+      ],
+      "path": [
+        [
+          -1,
+          2.5
+        ]
+      ]
+    },
+    "gazelle_horn": {
+      "items": [
+        "alexsmobs:gazelle_horn"
+      ],
+      "path": [
+        [
+          2.5,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "tarantula_hawk_wing": {
+      "items": [
+        "alexsmobs:tarantula_hawk_wing"
+      ],
+      "path": [
+        [
+          0.5,
+          -1.5
+        ],
+        [
+          1,
+          -0.5
+        ]
+      ]
+    },
+    "mosquito_blood": {
+      "items": [
+        "alexsmobs:blood_sac"
+      ],
+      "path": [
+        [
+          -1,
+          -1.5
+        ],
+        [
+          -1,
+          0.5
+        ]
+      ]
+    },
+    "warped_muscle": {
+      "items": [
+        "alexsmobs:warped_muscle"
+      ],
+      "path": [
+        [
+          -2,
+          0
+        ],
+        [
+          0,
+          -1.5
+        ]
+      ]
+    },
+    "bone_serpent_tooth": {
+      "items": [
+        "alexsmobs:bone_serpent_tooth"
+      ],
+      "path": [
+        [
+          -2,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ]
+    },
+    "bear_dust": {
+      "items": [
+        "alexsmobs:bear_dust"
+      ],
+      "path": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    "withering_dust": {
+      "items": [
+        "enderzoology:withering_dust"
+      ],
+      "path": [
+        [
+          0,
+          -2
+        ],
+        [
+          -1.5,
+          -0.5
+        ]
+      ]
+    },
+    "enderman_tooth": {
+      "items": [
+        "endermanoverhaul:enderman_tooth"
+      ],
+      "path": [
+        [
+          0,
+          -1.5
+        ],
+        [
+          1.5,
+          -1.5
+        ]
+      ]
+    },
+    "crab_claw": {
+      "items": [
+        "friendsandfoes:crab_claw"
+      ],
+      "path": [
+        [
+          1.5,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "barnacle_tooth": {
+      "items": [
+        "friendsandfoes:barnacle_tooth"
+      ],
+      "path": [
+        [
+          -1.5,
+          2
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "penguin_feather": {
+      "items": [
+        "friendsandfoes:penguin_feather"
+      ],
+      "path": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0.5,
+          0
+        ]
+      ]
+    },
+    "exanimate_essence": {
+      "items": [
+        "twilightforest:exanimate_essence"
+      ],
+      "path": [
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
     }
   },
   "salts": {

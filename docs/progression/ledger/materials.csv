@@ -38,9 +38,9 @@ chemlib,chemlib:aluminum_metal_block,,block,9,made from aluminum (Act 9),,,,keep
 chemlib,chemlib:silicon,,item,7,one item: ae2:silicon,,,,merge,config,ae2:silicon,the other mod's item does this job (wave 3)
 chemlib,chemlib:silicon_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:phosphorus,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:phosphorus_dust,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:phosphorus_dust,,item,2,"Retort: bone ash, sand and charcoal on a fire (Chemist's lab)",exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Phosphorus (#1120); fertilizer, matches"
 chemlib,chemlib:sulfur,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:sulfur_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:sulfur_dust,,item,1,made from sulfur (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sulfur_dust,,item,0,made from sulfur (Act 1); roasting pyrite on the roasting hearth (Chemist's lab) (Act 0),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:chlorine,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:chlorine_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:potassium,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -120,7 +120,7 @@ chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep
 chemlib,chemlib:gold,,item,2,no recipe makes it in this pack,,,,hide,datapack,minecraft:gold_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:gold_dust,,item,2,made from gold (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:gold_plate,,item,2,one item: create:golden_sheet,,,,merge,config,create:golden_sheet,the other mod's item does this job (wave 3)
-chemlib,chemlib:mercury,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:mercury,,item,2,Retort: redstone (cinnabar) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
 chemlib,chemlib:mercury_bucket,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lead,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,no source: hidden (wave 3)
@@ -139,7 +139,7 @@ chemlib,chemlib:promethium,,item,9,no recipe makes it in this pack,,,,hide,datap
 chemlib,chemlib:water,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:water_bucket,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sodium_chloride,,item,0,no recipe makes it in this pack,,,,hide,datapack,chemlib:sodium_chloride_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sodium_chloride_dust,,item,0,made from sodium_chloride (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:hydroxylapatite,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:hydroxylapatite,,item,0,Roasting hearth: bones on a fire (Chemist's lab),exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Bone ash (#1120); the cupel bed and phosphorus's source
 chemlib,chemlib:calcium_carbonate,,item,0,no recipe makes it in this pack,,,,hide,datapack,create:limestone,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:calcium_carbonate_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:silicon_dioxide,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:quartz,Chemist's Chart entry (#34) shows it by formula
@@ -160,21 +160,23 @@ chemlib,chemlib:carbon_dioxide_bucket,,item,0,no recipe makes it in this pack,,,
 chemlib,chemlib:carbon_monoxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:carbon_monoxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:potassium_carbonate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:potassium_carbonate_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium_carbonate_dust,,item,0,Leaching tub: wood ash in water over a fire (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Potash (#1120); soil K, glass flux, lye"
 chemlib,chemlib:potassium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_hydroxide_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:potassium_hydroxide_dust,,item,1,made from potassium_hydroxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_hydroxide_dust,,item,0,Leaching tub: potash and slaked lime in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,Lye (#1120); soap; canonical form (Almost Unified)
 chemlib,chemlib:potassium_nitrate,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_nitrate_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_nitrate_dust,,item,1,made from potassium_nitrate (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:calcium_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:calcium_oxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_oxide_dust,,item,0,Roasting hearth: calcite or limestone on a fire (Chemist's lab),exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Quicklime (#1120); alchemy's quicklime, mortar, soil pH"
 chemlib,chemlib:calcium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:calcium_hydroxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_hydroxide_dust,,item,0,Leaching tub: quicklime in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Slaked lime (#1120); lye, mortar"
 chemlib,chemlib:sulfur_dioxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sulfur_dioxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:mercury_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:mercury_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:iron_oxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
+chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"
+chemlib,chemlib:lead_oxide_dust,,item,2,"Cupel hearth: lead on bone ash over a fire, with silver (Chemist's lab)",exile_core:cupel_hearth,chemistry,1,keep,none,,"Litharge, the cupel's byproduct (#1120); lead glass"
 chemlib,chemlib:iron_disulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_disulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:zinc_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -1022,9 +1024,9 @@ chemlib,chemlib:aluminum_metal_block,,block,9,made from aluminum (Act 9),,,,keep
 chemlib,chemlib:silicon,,item,7,one item: ae2:silicon,,,,merge,config,ae2:silicon,the other mod's item does this job (wave 3)
 chemlib,chemlib:silicon_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:phosphorus,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:phosphorus_dust,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:phosphorus_dust,,item,2,"Retort: bone ash, sand and charcoal on a fire (Chemist's lab)",exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Phosphorus (#1120); fertilizer, matches"
 chemlib,chemlib:sulfur,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:sulfur_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:sulfur_dust,,item,1,made from sulfur (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sulfur_dust,,item,0,made from sulfur (Act 1); roasting pyrite on the roasting hearth (Chemist's lab) (Act 0),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:chlorine,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:chlorine_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:potassium,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
@@ -1104,7 +1106,7 @@ chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep
 chemlib,chemlib:gold,,item,2,no recipe makes it in this pack,,,,hide,datapack,minecraft:gold_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:gold_dust,,item,2,made from gold (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:gold_plate,,item,2,one item: create:golden_sheet,,,,merge,config,create:golden_sheet,the other mod's item does this job (wave 3)
-chemlib,chemlib:mercury,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:mercury,,item,2,Retort: redstone (cinnabar) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
 chemlib,chemlib:mercury_bucket,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lead,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,no source: hidden (wave 3)
@@ -1123,7 +1125,7 @@ chemlib,chemlib:promethium,,item,9,no recipe makes it in this pack,,,,hide,datap
 chemlib,chemlib:water,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:water_bucket,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sodium_chloride,,item,0,no recipe makes it in this pack,,,,hide,datapack,chemlib:sodium_chloride_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sodium_chloride_dust,,item,0,made from sodium_chloride (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:hydroxylapatite,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:hydroxylapatite,,item,0,Roasting hearth: bones on a fire (Chemist's lab),exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Bone ash (#1120); the cupel bed and phosphorus's source
 chemlib,chemlib:calcium_carbonate,,item,0,no recipe makes it in this pack,,,,hide,datapack,create:limestone,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:calcium_carbonate_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:silicon_dioxide,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:quartz,Chemist's Chart entry (#34) shows it by formula
@@ -1144,21 +1146,23 @@ chemlib,chemlib:carbon_dioxide_bucket,,item,0,no recipe makes it in this pack,,,
 chemlib,chemlib:carbon_monoxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:carbon_monoxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:potassium_carbonate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:potassium_carbonate_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium_carbonate_dust,,item,0,Leaching tub: wood ash in water over a fire (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Potash (#1120); soil K, glass flux, lye"
 chemlib,chemlib:potassium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_hydroxide_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:potassium_hydroxide_dust,,item,1,made from potassium_hydroxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_hydroxide_dust,,item,0,Leaching tub: potash and slaked lime in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,Lye (#1120); soap; canonical form (Almost Unified)
 chemlib,chemlib:potassium_nitrate,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_nitrate_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_nitrate_dust,,item,1,made from potassium_nitrate (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:calcium_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:calcium_oxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_oxide_dust,,item,0,Roasting hearth: calcite or limestone on a fire (Chemist's lab),exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Quicklime (#1120); alchemy's quicklime, mortar, soil pH"
 chemlib,chemlib:calcium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:calcium_hydroxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_hydroxide_dust,,item,0,Leaching tub: quicklime in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),"Slaked lime (#1120); lye, mortar"
 chemlib,chemlib:sulfur_dioxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sulfur_dioxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:mercury_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:mercury_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:iron_oxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
+chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"
+chemlib,chemlib:lead_oxide_dust,,item,2,"Cupel hearth: lead on bone ash over a fire, with silver (Chemist's lab)",exile_core:cupel_hearth,chemistry,1,keep,none,,"Litharge, the cupel's byproduct (#1120); lead glass"
 chemlib,chemlib:iron_disulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_disulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:zinc_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula

@@ -125,7 +125,7 @@ w("loot_table/entities/wilden_boss.json", {"type": "minecraft:entity", "random_s
 ]})
 
 # ---------------------------------------------------------------- worldgen: cut workers stop spawning
-for bm in ("alakarkinos_spawn", "starbuncle_spawn", "gift_starbuncle_spawn", "whirlisprig_spawn"):
+for bm in ("alakarkinos_spawn", "starbuncle_spawn", "gift_starbuncle_spawn", "whirlisprig_spawn"):  # Starbuncles come from the charm (#1137)
     assert f"neoforge/{AN}:biome_modifier/{bm}" in ARS["worldgen"], bm
     w(f"neoforge/biome_modifier/{bm}.json", {"type": "neoforge:none"})
 

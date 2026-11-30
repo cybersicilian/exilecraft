@@ -3,7 +3,6 @@
     "block": [
       "create:encased_fan",
       "dndesires:industrial_fan",
-      "powergrid:electric_fan",
       "createcasing:brass_encased_fan",
       "createcasing:copper_encased_fan",
       "createcasing:creative_encased_fan",

@@ -7,7 +7,5 @@
   "cure": "cure_lycanthropy",
   "carriers": "exile_core:forms/werewolf_carriers",
   "carrier_chance": 0.25,
-  "carrier_at_night": true,
-  "gained": "Your blood runs hot. When the moon is full, the beast will come.",
-  "cured": "The wolf in you goes quiet."
+  "carrier_at_night": true
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "jd_resource_nodes:block/node_layered_cube",
+  "textures": {
+    "base": "minecraft:block/stone",
+    "overlay": "jd_resource_nodes:block/input/border_normal",
+    "particle": "minecraft:block/stone"
+  }
+}

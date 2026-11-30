@@ -1,0 +1,71 @@
+package com.cybersicilian.exile_core.workshop;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * A workshop's table (docs/workshops.md), the hub every appliance joins: the Chemist's bench is the lab's. One block
+ * class for every workshop; the domain names which. Right-click to open its recipe rack (#1157: lit cards can be made
+ * now, dimmed ones are one ingredient short; a pick starts the batch); sneak-right-click with an empty hand to make the
+ * last recipe again.
+ */
+public final class WorkshopTableBlock extends BaseEntityBlock {
+    public static final MapCodec<WorkshopTableBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            Codec.STRING.fieldOf("domain").forGetter(WorkshopTableBlock::domain),
+            propertiesCodec()).apply(i, WorkshopTableBlock::new));
+    private static final VoxelShape SHAPE = box(0, 0, 0, 16, 14, 16);
+
+    private final String domain;
+
+    public WorkshopTableBlock(String domain, Properties props) {
+        super(props);
+        this.domain = domain;
+    }
+
+    public String domain() { return domain; }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new WorkshopTableBlockEntity(pos, state); }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type, Workshops.TABLE_BE.get(), WorkshopTableBlockEntity::serverTick);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof WorkshopTableBlockEntity table) {
+            if (sp.isShiftKeyDown() && sp.getMainHandItem().isEmpty()) table.make(sp);
+            else table.openRack(sp);
+        }
+        return InteractionResult.CONSUME;
+    }
+}

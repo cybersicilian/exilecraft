@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.EconomyData;
@@ -13,6 +14,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -57,8 +59,7 @@ public final class MarketStallBlock extends Block {
         if (commodity == null || town == null) return InteractionResult.SUCCESS;
         double factor = factor(town, merchant, player);
         long price = Math.max(1, Math.round(town.settlement.market.price(commodity, town.settlement.target(commodity)) * factor));
-        player.displayClientMessage(Component.literal(commodity.id() + ": " + Coins.format(price) + " each; stock "
-                + (int) town.settlement.market.stock(commodity.id())), true);
+        quote(merchant, player, pos, commodity, price, (int) town.settlement.market.stock(commodity.id()));
         if (player.isShiftKeyDown()) return InteractionResult.SUCCESS;
         BlockState pile = level.getBlockState(pos.above());
         if (!(pile.getBlock() instanceof CoinPileBlock coins)) return InteractionResult.SUCCESS;
@@ -99,6 +100,14 @@ public final class MarketStallBlock extends Block {
     private static double factor(SettlementData.Town town, TownspersonEntity merchant, Player player) {
         return town.settlement.person(merchant.getUUID()).map(p -> Mood.priceFactor(p.needs.mood())
                 * Relationship.priceFactor(p.relationship(player.getUUID()))).orElse(1.0) * SenseVerbs.priceFactor(player);
+    }
+
+    /** The merchant names the good, its price and what is left; the good shows as a ghost over the counter. */
+    private static void quote(TownspersonEntity merchant, Player player, BlockPos pos, Commodity commodity, long price, int stock) {
+        var item = TownShop.goods(commodity.id());
+        Component name = item.map(i -> i.getDescription()).orElse(Component.literal(commodity.id()));
+        Cue.say(merchant, Component.translatable("exile_commons.stall.quote", name, Coins.format(price), stock));
+        if (player instanceof ServerPlayer sp) item.ifPresent(i -> Cue.show(sp, pos.above(), new ItemStack(i)));
     }
 
     private static void traded(ServerLevel level, SettlementData.Town town, TownspersonEntity merchant, Player player) {

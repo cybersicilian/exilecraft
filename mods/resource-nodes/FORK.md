@@ -1,0 +1,117 @@
+# Resource Nodes, forked for Friendsgiving 2027
+
+Upstream: https://github.com/JammingDino/Resource-Nodes, branch `feat/ore-replacement-1.21`, commit `3244eb7`
+(2026-10-26, "fix(scanner): ignore the scan key while it is unbound"): `mod_version=1.1.1`, Minecraft 1.21.1,
+NeoForge 21.1.215, the source of `jd_resource_nodes-1.1.1-1.21.1-neoforge.jar`. Upstream's release tags (`v1.1.1.58`
+to `.60`) all point at an April commit on `main`, so the branch head is the real 1.1.1 for 1.21.1; `build/1.21` is
+the 1.21 (NeoForge 21.0) build and `1.20.1-main` the Forge one. Licence Apache-2.0 (`LICENSE.txt`, kept; upstream
+ships no NOTICE file). Upstream's `gradle.properties` said `mod_license=All Rights Reserved`; the fork sets
+`Apache-2.0` to match the licence file. Changed files keep their notices; every change is marked
+`Friendsgiving fork (FORK.md, change N)` in the source. The fork is for the private pack only.
+
+The fork came in with `git subtree add --squash` (commits "Squashed 'mods/resource-nodes/' content from commit
+3244eb7d" and "Bring in Resource Nodes 1.1.1 ..."), so the base is recorded in history as `git-subtree-split: 3244eb7...`.
+
+Why a fork: Ian, 2026-11-30: node throughput "should deplete" and "can be remediated with Act 7+ technology"; purity
+stays. Design: `docs/progression/families/factory-sim.md` § Resource Nodes and `docs/simulation-engine.md`; issue #1142
+(part of #1139).
+
+## Ids (from the code)
+
+Mod id and namespace `jd_resource_nodes`; package `com.jamming_dino.jd_resource_nodes`.
+
+- Nodes: `jd_resource_nodes:node_<ore>_<purity>`, purity `impure`, `normal`, `pure`; `<ore>` is `coal`,
+  `deepslate_coal`, `copper`, `deepslate_copper`, `iron`, `deepslate_iron`, `gold`, `deepslate_gold`, `nether_gold`,
+  `redstone`, `deepslate_redstone`, `lapis`, `deepslate_lapis`, `emerald`, `deepslate_emerald`, `diamond`,
+  `deepslate_diamond`, `nether_quartz`, `ancient_debris` (57 blocks, each with a block item). Custom nodes from config:
+  `jd_resource_nodes:node_custom_<id>_<purity>`.
+- One block entity type for all nodes: `jd_resource_nodes:resource_node_be`.
+- Items: `jd_resource_nodes:node_configurator` (upstream's op tool that opens the node manager screen).
+- Fork: block, item and block entity type `jd_resource_nodes:node_pressurizer`.
+- Feature `jd_resource_nodes:ore_to_node` (biome modifiers `ore_to_node_overworld`, `ore_to_node_nether`), attachment
+  `jd_resource_nodes:scanner_data`, creative tab `jd_resource_nodes:general`.
+- Config: `config/jd_resource_nodes.json` (Gson, upstream's own file, not a NeoForge TOML).
+
+## Build
+
+Java 21, one ModDevGradle project in the house pattern (ModDevGradle 2.0.148, NeoForge 21.1.267, Parchment
+2024.11.17), a member of the root composite (`includeBuild 'mods/resource-nodes'`). `build` copies the jar to
+`dist/jd_resource_nodes.jar`; the root `./gradlew buildMods` builds it and `pack/tools/export.sh` collects it.
+
+    cd mods/resource-nodes
+    ../../gradlew build                  # compiles, runs the NodeStrain JUnit tests, writes dist/jd_resource_nodes.jar
+    ../../gradlew runGameTestServer      # NodeStrainGameTest; waits for the GameTest slot (AGENTS.md)
+
+Upstream's own wrapper (Gradle 9.2.0) is kept but not needed. Datagen (`runData`) still writes the lang, models and
+tags into `src/generated/resources`; the fork's lines are in the providers too, so a rerun keeps them.
+
+## Updating from upstream
+
+    git subtree pull --prefix mods/resource-nodes https://github.com/JammingDino/Resource-Nodes.git feat/ore-replacement-1.21 --squash
+
+Then rebuild, rerun the tests and the GameTest, and check the changes below still apply (search for "Friendsgiving
+fork").
+
+## Pack changes
+
+1. **NodeStrain, the depletion rule** (`strain/NodeStrain`, `StrainRules`, `Purity`; pure Java, no Minecraft types;
+   JUnit in `src/test/java/.../strain/NodeStrainTest`). Each harvest adds one strain. The reserve, in harvests before a
+   node is spent, is set by purity: impure 64, normal 160, pure 400. The yield per harvest is upstream's 1, 2 and 4
+   (`ResourceNodeTier.getDropCount` now reads it from the rule). The refill after a harvest takes
+   `base x (1 + strain / reserve x 3)`, using the strain the node carried when it was mined, so a fresh node refills at
+   the base time (upstream's `regeneration_ticks`, 600; upstream has one base for every purity) and the last harvest
+   before spent takes nearly four times as long. At strain at or above the reserve the node is **spent**: it stays its
+   base block and never refills. Every number is in `StrainRules` and in the config's `strain` block.
+2. **Strain per node.** `ResourceNodeBlockEntity` saves `Strain` (a double, NBT) beside upstream's `Timer`. A hand
+   harvest (`ResourceNodeBlock.deplete`) and a machine harvest (Create drill: the `onRemove` revive path) both call
+   `harvest()`; the machine path carries the strain over the block's re-placement, and a spent node broken by a machine
+   stays spent (upstream would restart its timer). The ticker never counts a spent node down; a regenerating node with
+   no timer (a spent node revived) starts its refill on the next tick.
+3. **Remediation is open; the node pressurizer is its first road.** Ian, 2026-11-30: "Solutions to problems shouldn't
+   be specific, but allow creativity" (README § Principles). `NodeStrain.relieve(strain, relief)` takes relief
+   *delivered*, in harvests of strain, from any source. `api/NodeStrainAccess` is the public, server-side way in for
+   any system: `isNode`, `strain`, `reserve`, `isSpent`, `relieve(level, pos, relief)` (returns the strain actually
+   removed, so a caller charges only for what it did) and `rule()`. A spent node revives as soon as strain falls below
+   its reserve. A magic ritual, a fertilizer or a Create contraption can call it later with no change here; gates
+   belong to the caller, never to the API.
+   The **node pressurizer** (`jd_resource_nodes:node_pressurizer`, `pressurizer/`; Satisfactory's resource well
+   pressurizer) is the first caller. It takes FE on every face (NeoForge `Capabilities.EnergyStorage.BLOCK`; buffer 40
+   ticks of its rated draw, intake 4 ticks' worth per tick, never gives power back) and each tick spends up to its rated
+   draw (`pressurizer_rated_draw_fe`, 128 FE/t, a first draft) on every adjacent node that carries strain, turning FE
+   into relief with `NodeStrain.reliefFromPower`: one harvest's strain per base refill time at the rated draw, in
+   proportion below it. That is exactly what a node mined as fast as it refills adds, so a powered node holds steady at
+   its base rate, for any purity. It draws nothing while its nodes carry no strain.
+   A finding the tests pin down: because strain also slows the refill, part power settles a node at a slower steady
+   rate instead of running it out. Any share above `1 / (1 + stretch)` (a quarter) holds a node forever; half power
+   holds it at twice the base time; below a quarter it still runs out, later. So nodes become infinite on power from
+   Act 7, as designed, and the power you spend sets the rate.
+   The Act 7 gate is on the pressurizer block itself (its recipe, below), not in this mod. Its model is a placeholder
+   that borrows vanilla's blast furnace textures (art is a follow-up).
+4. **Config defaults for the pack** (`ResourceNodesConfig`; the fork changes defaults, so an instance with no file
+   gets them):
+   - `scanner_enabled=false`, and the scan key is unbound (upstream: V). The resource scanner is Satiscraftory's item
+     (factory-sim.md); the V-key scanner and its `/scanner unlock` stay in the jar, off.
+   - `disabled_nodes_global` starts with the six emerald nodes (rule 8: emeralds are a gem, never a renewable). A
+     disabled node breaks like a plain block and world generation skips it.
+   - `silk_touch_pickup=false`: a picked-up node came back as a fresh item, which would reset its strain (rule 5).
+   - The pack's own ores as custom nodes: `pack-nodes.example.json` (data only) has the `custom_nodes` for tin
+     (Exile Wilderness's cassiterite), zinc (Create), nickel (Oritech) and lead (TFMG), stone and deepslate, plus the
+     pack's purity weights (60/30/10). Copper, iron and coal need no entry: the built-in nodes wrap the vanilla ore
+     blocks the ore pack places. Silver has none: the pack has no silver ore, and silver is cupelled from lead, so the
+     lead node is its road. Custom nodes register at mod construction from `config/jd_resource_nodes.json`, so the
+     array goes into `pack/config/jd_resource_nodes.json` (pack/ is another lane's; listed as a follow-up).
+5. **GameTests** (`gametest/NodeStrainGameTest`, template `jd_resource_nodes:empty`): a node refills at the base
+   time, slower after every harvest, and is spent after exactly its reserve and stays spent; a pressurizer fed its
+   rated draw brings a harvested pure node back to zero strain by refill and the next refill is the base time again; a
+   powered pressurizer revives a spent node; and relief through `NodeStrainAccess` alone (no power) revives one.
+
+## Still to do (follow-ups)
+
+- **Done 2026-11-30:** the pressurizer's recipe (`tools/progression/big_recipes/jd_resource_nodes.json`), the ledger
+  rows (`factory-sim.csv`, from `gen_minetorio.py`) and `pack/config/jd_resource_nodes.json`.
+- **Placement in the act rings** (#1221). Upstream turns 1 in `ore_replacement_chance` (1000) vanilla ores into nodes,
+  everywhere, built-in nodes only. Per-ring placement of the pack's ores (a node every few hundred blocks) needs Exile
+  Core's rings or the ore pack (`datapacks/exile-ores`).
+- **Mining XP on a node harvest** (#1222). Upstream cancels the break event for a harvest, so Exile Core's Mining XP on block
+  break may not fire; check and, if so, post the XP from `handlePlayerBreak`.
+- **Art** for the node pressurizer (#1222) (vanilla-style original, not a recolour).

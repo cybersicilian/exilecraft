@@ -86,10 +86,12 @@ Summoning belongs to Iron's summons and our constructs.
 
 ## Workers, accessories and gear
 
-- **Workers.** A worker stays only if no machine does its job yet. Ars' amethyst golem stays at Act 3 and the Drygmy at
-  Act 7 (mob drops without a kill counts as infinite). The Starbuncle is cut (Create logistics moves items) and so is the
-  Whirlisprig (the Agricarnation grows crops). Botania's functional flowers stay where each has a job of its own; the
-  rest are cut.
+- **Workers.** A worker is a road of its own beside the machine that does the same job (README § Principles; #1137
+  reversed the old "only if no machine does its job yet"), but one worker per job. Ars' amethyst golem stays at Act 3,
+  the Starbuncle at Act 4 (its charm made at the apparatus; it carries items where Create builds belts) and the Drygmy
+  at Act 7 (mob drops without a kill counts as infinite). The Whirlisprig stays cut (the Agricarnation is the magic
+  road to growing crops); the Wixie and the Bookwyrm are settled in #1155 and `rule1-review.md`. Botania's functional
+  flowers stay where each has a job of its own; the rest are cut.
 - **Accessories** go in the trinket slots. Each one is a verb and does not repeat another mod's verb. Accessories that
   only add a number are cut. Flight (the Flügel Tiara) waits for Act 9.
 - **Gear is Tinkers.** Every tool, weapon and armour piece from the three mods is cut: Ars' robes, Botania's manasteel,

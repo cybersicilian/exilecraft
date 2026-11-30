@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "satiscraftory:iron_plate"
+    },
+    "S": {
+      "item": "minecraft:shears"
+    },
+    "W": {
+      "item": "satiscraftory:wire"
+    }
+  },
+  "pattern": [
+    " W ",
+    "PSW",
+    " P "
+  ],
+  "result": {
+    "id": "manifold:cable_cutter"
+  }
+}

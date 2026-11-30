@@ -1,0 +1,162 @@
+package com.cybersicilian.exile_tinkers.modifier;
+
+import com.cybersicilian.exile_frontier.gametest.TestPlayers;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+
+/**
+ * The depth drops' verbs (#347): a wrecking hit slams its target into a wall, a burrowing arrow bores dirt but not
+ * obsidian, ore or a chest, a shroud hides its wearer in the dark only, a sonic ward takes a fifth off the Warden's boom
+ * per piece, echolocation lights movers and not still creatures, and abyssal sight works only under water. The drops
+ * themselves aren't on the dev runtime, so the recipes are checked by the boot test.
+ */
+@GameTestHolder(ExileTinkers.MODID)
+@PrefixGameTestTemplate(false)
+public final class DepthVerbsGameTest {
+    private DepthVerbsGameTest() {
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void aWreckingHitSlamsTheTargetIntoAWall(GameTestHelper helper) {
+        for (int x = 0; x < 5; x++) {
+            helper.setBlock(new BlockPos(x, 0, 1), Blocks.STONE);
+        }
+        helper.setBlock(new BlockPos(3, 1, 1), Blocks.STONE);
+        helper.setBlock(new BlockPos(3, 2, 1), Blocks.STONE);
+        TestPlayers.TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(0, 1, 1))), "wrecking_test");
+        player.setYRot(-90.0F); // facing east, toward the wall
+        player.setYHeadRot(-90.0F);
+        Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 1));
+        target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.0);
+        ToolStack tool = ToolStack.from(FightVerbsGameTest.build(helper, "tconstruct:pickaxe", "tconstruct:iron", "tconstruct:wood", "tconstruct:wood"));
+        tool.addModifier(TinkersModifiers.WRECKING, 1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, tool.createStack());
+        ToolAttackUtil.attackEntity(tool, player, InteractionHand.MAIN_HAND, target, ToolAttackUtil.NO_COOLDOWN, false);
+        TestPlayers.remove(player);
+        helper.assertTrue(WreckingModifier.inFlight(target), "a full hit sends the target flying");
+        float afterHit = target.getHealth();
+        helper.succeedWhen(() -> {
+            helper.assertFalse(WreckingModifier.inFlight(target), "it met the wall");
+            helper.assertTrue(target.getHealth() <= afterHit - WreckingModifier.IMPACT + 0.01F,
+                    "the wall hurts: " + afterHit + " -> " + target.getHealth());
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void burrowingBoresSoftBlocksOnly(GameTestHelper helper) {
+        BlockPos dirt = new BlockPos(0, 1, 0), obsidian = new BlockPos(1, 1, 0), chest = new BlockPos(2, 1, 0), ore = new BlockPos(3, 1, 0);
+        helper.setBlock(dirt, Blocks.DIRT);
+        helper.setBlock(obsidian, Blocks.OBSIDIAN);
+        helper.setBlock(chest, Blocks.CHEST);
+        helper.setBlock(ore, Blocks.IRON_ORE);
+        helper.assertTrue(BurrowingModifier.burrow(helper.getLevel(), helper.absolutePos(dirt), null), "dirt is bored");
+        helper.assertBlockPresent(Blocks.AIR, dirt);
+        for (BlockPos hold : new BlockPos[] {obsidian, chest, ore}) {
+            helper.assertFalse(BurrowingModifier.burrow(helper.getLevel(), helper.absolutePos(hold), null),
+                    helper.getBlockState(hold) + " holds");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void aShroudHidesOnlyInTheDark(GameTestHelper helper) {
+        // a sealed stone box: no sky light inside
+        for (int x = 0; x < 3; x++) for (int y = 0; y < 4; y++) for (int z = 0; z < 3; z++) {
+            boolean inside = x == 1 && z == 1 && (y == 1 || y == 2);
+            helper.setBlock(new BlockPos(x, y, z), inside ? Blocks.AIR : Blocks.STONE);
+        }
+        ArmorStand stand = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(1, 1, 1));
+        stand.setItemSlot(EquipmentSlot.HEAD, armour(helper, Shrouded.SHROUDED));
+        helper.setBlock(new BlockPos(3, 1, 4), Blocks.GLOWSTONE);
+        ArmorStand lit = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(4, 1, 4));
+        lit.setItemSlot(EquipmentSlot.HEAD, armour(helper, Shrouded.SHROUDED));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(Shrouded.hidden(stand), "in the dark box, the shroud hides");
+            helper.assertTrue(stand.getVisibilityPercent(null) <= Shrouded.SEEN + 0.01, "a quarter of the range");
+            helper.assertFalse(Shrouded.hidden(lit), "beside a light, it doesn't");
+            helper.assertTrue(lit.getVisibilityPercent(null) > Shrouded.SEEN + 0.01, "seen as usual");
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void aSonicWardTakesAFifthOffTheBoomPerPiece(GameTestHelper helper) {
+        Zombie boomer = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 1, 4));
+        Zombie plain = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 1, 0));
+        Zombie warded = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 0));
+        ItemStack helmet = armour(helper, null);
+        plain.setItemSlot(EquipmentSlot.HEAD, helmet.copy());
+        warded.setItemSlot(EquipmentSlot.HEAD, armour(helper, SonicWard.SONIC_WARD));
+        plain.hurt(boomer.damageSources().sonicBoom(boomer), 10.0F);
+        warded.hurt(boomer.damageSources().sonicBoom(boomer), 10.0F);
+        float lostPlain = plain.getMaxHealth() - plain.getHealth(), lostWarded = warded.getMaxHealth() - warded.getHealth();
+        helper.assertTrue(lostPlain > 0, "the boom lands");
+        helper.assertTrue(Math.abs(lostWarded - lostPlain * SonicWard.left(1)) < 0.05F,
+                "one piece takes a fifth off: " + lostPlain + " vs " + lostWarded);
+        helper.assertTrue(SonicWard.left(4) < 0.21F && SonicWard.left(6) == 0.0F, "a full set takes four fifths, never more than all");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void echolocationLightsMoversNotStillOnes(GameTestHelper helper) {
+        for (int x = 0; x < 6; x++) for (int z = 0; z < 3; z++) {
+            helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        }
+        Zombie listener = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 1, 0));
+        Pig still = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 0));
+        Pig mover = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 2));
+        helper.runAfterDelay(10, () -> {
+            listener.setDeltaMovement(Vec3.ZERO);
+            still.setDeltaMovement(Vec3.ZERO);
+            mover.setDeltaMovement(0.2, 0, 0);
+            helper.assertTrue(still.onGround(), "the still pig has settled");
+            EcholocationModifier.listen(listener);
+            helper.assertTrue(mover.hasEffect(MobEffects.GLOWING), "the moving pig is heard");
+            helper.assertFalse(still.hasEffect(MobEffects.GLOWING), "the still pig is not");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void abyssalSightWorksOnlyUnderWater(GameTestHelper helper) {
+        Zombie dry = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 1, 0));
+        helper.assertFalse(AbyssalSightModifier.see(dry), "nothing on dry land");
+        helper.assertFalse(dry.hasEffect(MobEffects.NIGHT_VISION), "no sight given");
+        for (int y = 1; y < 4; y++) {
+            helper.setBlock(new BlockPos(2, y, 2), Blocks.WATER);
+        }
+        Zombie diver = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 2));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(AbyssalSightModifier.see(diver), "its head is under water");
+            helper.assertTrue(diver.hasEffect(MobEffects.NIGHT_VISION), "and it sees");
+        });
+    }
+
+    /** An iron plate helmet, with {@code modifier} added when it isn't null. */
+    private static ItemStack armour(GameTestHelper helper, ModifierId modifier) {
+        ItemStack stack = FightVerbsGameTest.build(helper, "tconstruct:plate_helmet", "tconstruct:iron", "tconstruct:iron");
+        if (modifier == null) {
+            return stack;
+        }
+        ToolStack tool = ToolStack.from(stack);
+        tool.addModifier(modifier, 1);
+        return tool.createStack();
+    }
+}

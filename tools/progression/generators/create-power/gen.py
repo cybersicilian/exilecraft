@@ -3,7 +3,7 @@
 # rows.py holds the ledger rows, rewrites.py the recipe rewrites/additions (REWRITES, EXTRA).
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
-from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO, index_json as _index_json  # noqa: E402  (#1042)
 import csv, json, os, re, fnmatch, copy, sys
 sys.path.insert(0, os.path.dirname(__file__))
 exec(open(os.path.join(os.path.dirname(__file__), "rows.py")).read())
@@ -33,7 +33,7 @@ with open(f"{REPO}/docs/progression/ledger/create-power.csv", "w", newline="", e
 # ---- 2. ids and per-id rows
 data, ids = {}, {}
 for ns, j in JARS.items():
-    d = json.load(open(f"{IDX}/{j}.json"))
+    d = _index_json(j, IDX)
     data[ns] = d
     s = set(d.get("items", [])) | set(d.get("blocks", []))
     for k in d.get("lang", {}):

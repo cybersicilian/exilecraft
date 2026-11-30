@@ -814,6 +814,23 @@ have been loaded in a game yet.
 3. **Aquamirae's names (licence).** The Obscuria Modding License forbids presenting the mod under another name. The
    pack's rename rule therefore applies to in-game item and mob names in our resource pack only, and the mod list and
    credits keep "Aquamirae". Applied: no rename yet; the style pass does it this way.
+4. **The depth drops get modifiers, not materials** (#347, 2026-11-30). Ian's call was "do them now"; the shape is the
+   default. Each drop is a worktable modifier, not a Tinkers material: a mob drop has one verb to give, and a material
+   would need a full stat row and part art for a trait no tool head needs. Defaults applied, each reversible in
+   `mods/exile-tinkers/src/main/resources/data/exile_tinkers/recipe/modifiers/`:
+   - **Heavyweight: Wrecking** (melee, heavyweight and a chain). Not knockback alone: lead owns mass and Tinkers'
+     knockback stays the piston's. The wall impact is the verb.
+   - **Corrodent teeth: Burrowing** (bow or crossbow, three teeth): arrows bore five blocks up to deepslate's hardness and
+     drop nothing, so it never mines; ores and blocks with contents hold.
+   - **Shadow silk: Shrouded** (any armour, two silk): mobs see you at a quarter range in light 7 or less.
+   - **Abyssal amethyst: Abyssal Sight** (helmet, one): night vision only while your head is under water.
+   - **Resonarium: Sonic Ward** (armour defense slot, two): a fifth off `#exile_tinkers:sonic` per piece. Resonarium
+     was given "sound"; Hushed already owns silence and bellbronze's Tolling owns the ring, so it blocks sound instead.
+   - **Sculk bone: Echolocation** (helmet, three): the blind Shattered hear their prey; Hushed and sneaking defeat it.
+   - **Soul crystal: Soulbound.** Tinkers' own keep-through-death modifier now takes a soul crystal; the echo shard,
+     which it took before, keeps Hushed only (rule 11).
+   - **Reinforced echo shard: cut.** Its uses (warden armour, Soul Elytra) are cut; the warden carapace keeps the
+     ancient compass.
 
 ## bosses: Legendary Monsters
 
@@ -1660,6 +1677,17 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    Resonance never makes a screen cheaper. A level-30 offer needs 30 R held; its three-level charge at Apothic's table
    costs 15 R. Option: a higher rate, which would make Focus capacity a second gate on top of Eterna.
 
+## Exile Core HUD layout: hotbar wings (2026-11-30)
+
+1. **The HUD is two wings beside the hotbar** (Ian, 2026-11-30, question cards): the bottom-right plate was hard to read
+   at a glance and in the wrong place (it also covered the Wilderness minimap). Options were the corner plate restyled,
+   a fading corner plate, or wings; Ian picked wings. Body readings (limbs, health, stamina, air, adrenaline,
+   continence, armour) on the left, spent and learnt ones (skill, mana, calories, casts, accessories) on the right.
+2. **Look stays brass and slate** (Ian, 2026-11-30), not the Friendsgiving harvest palette of the title screen, and not
+   near-vanilla. The instrument faces (slate, dial glass, amber) stay.
+3. **Default applied: continence is a body-wing gauge**, not its own bar over the hotbar, so every reading joins one
+   instrument (`HudGauge`'s rule).
+
 ## Exile Core HUD faces (#306)
 
 1. **Dial glass is Create's Engineer's Goggles** (Ian, 2026-11-29): `hud_face/gauge` keeps `create:goggles`, the
@@ -2452,6 +2480,18 @@ Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672)
 7. **Chum** baits the drinker's own line: for three minutes your bites come two lure levels faster (Tide's lure bonus),
    whether you drank it or were caught in its splash. Baiting a patch of water would need a place-bound bite rule
    Tide doesn't expose. Turnabout waits for animal sexes and coax for the keystone herbs' bloom (#58).
+8. **The last wave-2 draughts (#1029, 30 Nov 2026).** Stillwing works on every creature that flees players through
+   vanilla's avoid goal (rabbits, fish, cats, mods' critters that use it), not a critter list. Mothlight draws
+   `#exile_core:drawn_to_light` (bats, the Butterflies mod's moths, fireflies, dragonflies, flies) from 24 blocks at
+   night to the drinker; it is drunk, not a lingering cloud, since custom brews make no cloud. Saltblood (Ian's call):
+   water breathing and half a heart every 4 s while in water in an ocean biome. Kindle: the drinker is a lit fire
+   (`Heat` reads FIRE) for blocks within 4: alchemy cauldrons, a keg's heat count (+1), kilns and forges through
+   `Heat.at`, and frost on crops. Overflow: refills past the bar (stars, mana flasks, flow) are held up to half the
+   bar and pour back as you cast; the held Resonance is lost when the flask ends. Stride: a double-tapped direction
+   key dashes 1.1 blocks a tick that way for 15 stamina, then rests a second (double-tapping forward also sprints, as
+   in vanilla). Tailwind: the boat you steer gains about half again its top speed while you row ahead, and a
+   paraglider is pushed the way it faces, up to the glider gust's top speed. Empath: the townsperson you look at
+   within 8 blocks shows a mood dial with their lowest need's token (bread, bed, crafting table, torch, bell).
 
 ## Exile Genomics, crops first (#54, 30 Nov 2026)
 
@@ -2877,11 +2917,14 @@ the measure of success is the curve.
 1. **The meter folds into the Ledger.** The Home spread's last line reads °C and humidity where you stood when the book
    opened, from Core's room or outdoor climate; its tooltip says indoors or out and the bee bands Complicated Bees
    reads there. No item: the meter is cut. Default (rule 1, one climate source).
-2. **Four tree tonics, not six.** Dynamic Trees 1.7.2 has four agents (burgeoning, mega, depletion, harvest); the
-   older shrink, change-species, stop-growth and strip agents don't exist, so no tonic is made for them (depletion
-   is stop growth). They sit on the tincture map at Act 2 (the old dendro row's act). Splashed, a tonic runs down a
-   trunk to roots up to 12 blocks below; drunk, it reaches every tree rooted within the instant's radius, eight at
-   most. Defaults.
+2. **Eight tree tonics.** Dynamic Trees 1.7.2 has four agents (burgeoning, mega, depletion, harvest), which the
+   first four tonics hand it. Ian (30 Nov, #1128): build the other four in Core (`compat/TreeWork`): **dwarfing**
+   (every branch one thinner, the thinnest tips gone), **grafting** (the tree becomes the species of the seed in the
+   pourer's off hand, same family only, so the branches stay valid: oak to apple oak, not birch), **stunting** (the
+   tree never grows again; its root is kept in a level list Dynamic Trees' soil update checks, so depletion slows a
+   tree and stunting stops it) and **debarking** (every branch strips to its family's stripped branch). All eight
+   sit on the tincture map at Act 2 (the old dendro row's act). Splashed, a tonic runs down a trunk to roots up to 12
+   blocks below; drunk, it reaches every tree rooted within the instant's radius, eight at most. Defaults.
 3. **A vanilla bee is the common species.** Scooped, it is a princess and drone of `complicated_bees:common`; the
    biome species come from the nests. Babies are left alone. Default; Ian may want biome species instead.
 
@@ -2982,6 +3025,17 @@ solving that problem for players, and ideally facilitate emergent and creative g
    that feel distinct. A road counts when the player does something different (a verb, a place, a risk, a rhythm or a
    skill); roads differing only in item, mod or number are one road. Each road in `problems.json` carries a `verb`,
    and `check_problems.py` reports roads sharing a lens and verb; it fails only on malformed entries.
+7. **Open problems, not prescribed answers** (Ian, 2026-11-30: "Solutions to problems shouldn't be specific either,
+   but allow creativity in their approach"). A problem is its test, a condition any system can meet; the register's
+   roads are known examples, not the answers. Gates, hazards and boss levers never ask for one item, machine or
+   sequence where a property would do, and an unplanned answer that is too cheap gets an honest cost, not a block.
+8. **The old rule-1 cuts, reviewed (#1137).** Of the cuts made for redundancy alone with a replacement in another lens,
+   four come back as roads: the Starbuncle (Act 4, a creature carries items), the Rituals of Burrowing and Harvest
+   (Act 5, rites beside the drill and harvester) and slime from snail mucus (Act 1, kept snails beside slime hunting).
+   The rest stay cut, nearly all being one verb in another mod's skin; each group's reason is in
+   [rule1-review.md](rule1-review.md). Defaults taken: one road per lens and job among the candidates (rule 1 still holds
+   among them), and Acts 0 to 3 restore nothing that is only a second recipe. The Wixie and Ars Additions' locate ritual
+   are open in #1155.
 
 
 ## Content with no purpose (purpose audit, 30 Nov 2026)
@@ -2998,6 +3052,42 @@ solving that problem for players, and ideally facilitate emergent and creative g
 Defaults taken without asking: dev and test items shipped in jars are hidden (#1135); broken chains get their step back or
 are cut, item by item (#1134).
 
+Defaults taken in #1136 (blocks, mobs and structures; map groups 6 to 9):
+
+- **A verified verb lives in the ledger, not in the audit's regexes.** A row whose notes start `verb: <what it does>` is
+  skipped; `tools/progression/mark_verb.py` adds it (copying the winning glob row, so gates stay). About 330 code-driven
+  false leads were marked this way.
+- **Idle stations are cut** unless kept as decor (#1190): the Brewery kettle, Farm & Charm's cooking pan and Meadow's
+  cooking frame lost every recipe to "one cooking pot" and the keg.
+- **Ian's call (30 Nov): a mob needs a drop or a job in the world** (#1192): a boss, a mount, worker, trader or
+  pollinator, a summon, a bucket, or a system that names it. A bestiary page alone is not a job. A mob with neither gets
+  a pack-material drop (alchemy first, as in group 1), a `verb:` on its `mob:` row once its job is checked, or goes with
+  its mod's cut job.
+- **Ian's call (30 Nov): scenery is world dressing** (#1193). The 182 structures with no chest, spawner or job stay as
+  they are; the audit lists them and judges nothing.
+
+### How #1133 split the 19 drops (30 Nov 2026)
+
+Defaults taken by the rule "one verb each", recorded in each item's ledger row:
+
+- **Alchemy, where the verb is a brew.** Alex's Mobs registers its own mob effects; the drops that brewed them in vanilla
+  stands now key the same effect on Core's cauldron, data-only: cockroach wing (and ootheca, folded into one Cockroach
+  ingredient) to Bug Pheromones, dropbear claw to Clinging, bone serpent tooth to Lava Vision, blood sac to Soulsteal (Leech
+  flask), tarantula hawk wing to Debilitating Sting (Sting oil), bear dust to Fear (Dread curse, gravewater). Warped muscle
+  keys Strength (Brawn flask), withering dust a thrown Wither curse, gazelle horn a Pronking draught (safe fall distance;
+  its AM speed potion would have been a second Hare's draught), the Enderman tooth a Blink draught (the one new Java verb,
+  `AlchemyInstants.blink`).
+- **Roads, where a brew for the verb exists.** Crab claw (reach), barnacle tooth (the sea), penguin feather (cold) and the
+  Lich's exanimate essence (Arcana) are ingredients with paths of their own toward the brews that already do the job
+  (rule 13), not new brews.
+- **Tinkers, where the verb is a weapon's.** The Naga fang gives Tinkers' own Venom modifier (its venombone home was cut);
+  two shark teeth give the new Serrated modifier (Exsanguination, a bleed). `shark_tooth` merges into the serrated tooth;
+  sharks still shed it in code, so `#exile_tinkers:shark_teeth` holds both.
+- **Code, where the mod already gives it a job.** The leafcutter pupa founds an anthill with a queen
+  (`ItemLeafcutterPupa.useOn`); its ledger row starts `verb:`, the audit's mark for a job that lives in code (#1136).
+- New brews go to the tincture map (Act 2) when the water map has no room, and brews added to an extra base later
+  (`alchemy_more.LATE`) take free spots around its shipped nodes instead of nudging them.
+
 ## Accessory slots: only the pack's kinds (30 Nov 2026)
 
 1. **Ian's call:** a player has 3 to 6 generic accessory slots, the coin purse, 1 to 3 arrow slots, 1 to 3 bullet slots
@@ -3009,6 +3099,198 @@ are cut, item by item (#1134).
 3. **Ian's call:** a shield in the shield slot blocks as if held when the off hand is empty (drawn into the off hand
    for the block, back afterwards). Default applied: any item that can shield-block fits; the main hand's own use
    always comes first. See docs/accessories.md.
+4. **Ian's call:** the generic slots take any accessory but wings, ammo and shields. Defaults applied: packs stay on
+   the back with the wings (one worn pack); the spellbook and the Linked Typewriter stay in their own slots, since
+   their mods read nothing else; items made only for cut kinds (the Aether's gloves, pendants, rings, capes and shield
+   of repulsion; Accessories-only hats and belts) go in the pool, asked of Accessories' own rules
+   (`accessories.PoolKinds`).
+5. **Default, Ian asked:** no atlas slot. The atlas works from anywhere in the inventory, so a slot of its own adds
+   nothing; it may go in a generic slot. Its old `atlas` slot (Exile Wilderness) is cut with the rest.
+
+## On-screen text from the 30 Nov wave, made diegetic (#1112, 30 Nov 2026)
+
+The action-bar audit (`tools/pack-audit/action_bar.py`, #518) failed on 22 calls. Every one became a Cue or Ledger
+note; none was allow-listed. Defaults applied:
+
+1. **The market stall's merchant quotes aloud.** "Bread, 3c apiece. I've 12 left." is a speech bubble over the merchant
+   (`Cue.say`), and the selected good shows as a ghost over the counter. A spoken price is dialogue, not a HUD figure
+   (`docs/feedback.md` now says so).
+2. **Why a refusal happened goes into the Ledger once.** The knock (`Cue.no`) is the feedback every time; the rule
+   behind it is a hint the first time: a craft below its skill (stump grid and cooking vessels, which also says what
+   the old "Botched it" line said, that practice steadies it) and a Trading Post outside a Market Hall (what a hall
+   needs). The skill and level a recipe wants are not shown at the moment of refusal; the Ledger's skill pages hold
+   them.
+3. **Flames in thin air fizzle** (hiss and smoke) when placed or relit in a flameless biome, instead of a line.
+4. **The weatherglass draught shows the sky to come** within five minutes, only to the drinker: drips before rain,
+   more as it nears; a far rumble too before a storm; glints of sun before the rain clears. Settled weather shows
+   nothing. The minutes and the season turn are no longer read out.
+5. **Plain knocks:** a full warband refusing a new member (at the member), a spell circle beyond the caster's or pen's
+   reach, and a spent found card fizzling in a cast. The factory port's role shows on its face; the wrench adds a
+   dust mark.
+6. **Forms' lines are Ledger notes,** not purple chat: `exile/hints/forms.json` (triggers `exile_core:form_gained`,
+   `form_cured`), so a form file no longer carries `gained` / `cured` text.
+7. **Allowed as text:** `/graphics` answers through its command source (a command's reply), and the Breeder's Loupe
+   reading opens as a parchment page (`Cue.read`), the home for lists and figures.
+
+## Workshops in the world (30 Nov 2026)
+
+1. **Ian's call:** all six shared changes go into the workshop mechanism: the batch sits in the appliance, a recipe
+   rack on the table, one stroke verb per appliance, the world as conditions (water, heat rungs, light, chimney),
+   townsfolk and Create work the appliances, done shows in the world. docs/workshops-in-the-world.md, #1156-#1161.
+2. **Ian's call:** none of it may change progression, the early game above all. Applied as the guard in that doc:
+   nothing new is required, the old way keeps working, strokes speed and never gate. Checked by
+   `tools/progression/check_workshops.py` against `docs/progression/workshops-baseline.json`.
+3. Defaults applied (not Ian's calls, change freely): order of work 2, 4, 1, 3, 6, 5 (cheapest and fewest-clicks
+   first); only Core's appliances hold batches, another mod's leaves it at the table; bare hands always stroke, the
+   alchemy paddle and bellows strike harder; the progress glance stays beside the done signals.
+
+## Unloading what sits outside progression (#1105, 30 Nov 2026)
+
+Ian: "go through and remove from the loading and storage anything that is outside of the progression of the modpack so
+we can save on those resources (and then everything that in turn generates from those)".
+
+1. **Nine jars leave the pack.** Every id each brings was already cut or merged in the ledger and no kept mod requires
+   it: Create: Stats & Power (188 blocks, 78k block states, its berry worldgen and helmets), Power Grid, Better Motors
+   with Better Library (its only user), Wooden Sails, Power Loader, Mixed Casing, Chromatic Return, Create: Metallurgy
+   and Create: Better Material. Their merge targets (Create Encased gearboxes, Alloyed steel, ChemLib dusts and
+   tungsten, Create's refined radiance and shadow steel) are other mods' items and stay. Chromatic Return's three
+   recipe overrides stay: they are plain `create:mixing` recipes that make Create's refined radiance, shadow steel and
+   chromatic compound, and need no jar.
+2. **What a jar drop takes with it.** Its configs, keybind defaults and contextual-key rules, Almost Unified
+   priorities and Paraglider wind sources naming its blocks (an unknown block can fail the whole wind file). Ledger
+   rows, recipe rules and generated tables stay as history; family generators now read a missing jar as empty
+   (`repo_paths.index_json`) instead of crashing.
+3. **Every Compat follows the ledger.** Its blacklist now carries a generated section: Quark's variant and Lootr chests
+   and leaf carpets (cut by Quark config, so their modded-wood copies are too), Ender IO's silent pressure plates,
+   Railways' TFC tracks, and the Crabber's Delight palm and Twilight mangrove wood types (merged) beside Vinery's dark
+   cherry. Default: an original counts as out when cut, or hidden with a `replaced_by`. A hide with no replacement
+   stays: Dynamic Trees branches are hidden because they are world blocks, and blacklisting them would strip
+   dynamic trees from modded woods; Iron's wisewood is structure-only but obtainable, so its furniture stays.
+4. **Left for follow-ups** ([#1106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1106)): mods with a few live ids among many cut ones (Ender IO keeps its conduits,
+   Create Stuff Additions its brass cube, New Age its solar plate); per-mod config switches that might unregister
+   hidden blocks rather than hide them (each needs a boot to confirm). Macaw's classic trapdoor is blacklisted for
+   modded woods by hand though the ledger now keeps it (`recipe`): a logical-completion gap for the decor family.
+
+## Terraria and its mods (audit, 30 Nov 2026, #1183)
+
+Ian: "Let's exhaustively audit Terraria (and its biggest mods) content, and figure out how we can fit that into our
+progression and narrative." The audit is [terraria/README.md](terraria/README.md), with 399 rows in four slices. It
+finds that the pack has most of Terraria already; the gaps are verbs no system teaches yet. Nothing is built yet.
+
+**Ruled by Ian, 2026-11-30** (question cards; the record is on #1183):
+
+1. **The Hollowed's boss** (#1163): **not kept.** The Wither stays their boss, and the defector arc from Act 7 stands
+   as written. The Surveyor (#1164, Act 9 Moon chase) and the boss catch (#1165, the three water bosses fished up)
+   **are kept**.
+2. **Travel between towns** (#1180): **not kept.** #29's no-teleport rule stands; Recall stays a Recurrence reward.
+3. **Charged weapons** (#1173): **kept** as charge cells, a third ammo kind for guns and turrets; the 28 Nov cut of
+   powered tools and armour stands.
+4. **The Dissonance** (#13): **kept**: spreads by contact, held by terrain and several lenses (`problems.json`
+   `dissonance-front`).
+5. **The Deep** (#1170): **kept**: breath, pressure and light by depth at Act 5, on Core's AREA trigger (#1169).
+6. **Challenge nights and events** (#1171, #1172): **kept**: the Long Toll, the Wreckers, the Sour Moon in place of
+   Enhanced Celestials' blood moon.
+7. **Capstones and keepsakes**: Lineage (#1175) and Heart Containers fitted at the pod (#1176) **kept**; the Hollow
+   relic (#1167) **not kept**.
+8. **Town finds**: carried instruments (#1174) and rare-creature bounties (#1177) **kept**; **music disks for biomes**
+   in place of cylinders (#1181, Ian's own option); sealed vaults (#1179) **not kept** (the Foundry's Cast Locks stay
+   as designed in `docs/inspiration/2026-11-29-acts-5-onward.md`).
+
+9. **Structures** (Ian's follow-up: a trap-filled pyramid, a dungeon that looks like one; `terraria/structures.md`).
+   The pyramid (#1196): **YUNG's Better Desert Temples back on**, rethemed, with three pieces of ours and the
+   Reliquary kept as the small tomb; **no guardian**, the traps and the star chart are the challenge. The Foundry
+   (#1198): **dressing and layout** (long and sloping halls, an atrium), with per-player chests. Traps (#1197): Ian,
+   "Use our turret system from base defence?": **a trap mode on the turret core**, which targets players in its cone
+   after a tell and draws from a hidden ammo store, swapped in for the templates' dispensers. The dispenser stays cut.
+
+Defaults with no call: invasion leaders become barred minibosses (#1166), the Thrummother gets Settling sites (#53),
+the Occultor changes verb rather than the Meridian (#1168), mob statues stay decor, no tax dividend, nothing new in
+Act 5.
+
+## MineTorio into the pack (factory-sim, #1146, 30 Nov 2026)
+
+Defaults taken without asking (`families/factory-sim.md` § Applied); Ian can overrule any:
+
+1. **Flyers open at Act 7.** MineTorio's guide puts them only in the biter dimension, so they come with the gate, not at
+   Act 5 as the audit's act table had them. Chargers and burrowers are 5, bombardiers 6, tankers 7 and overminds 8,
+   following its evolution order.
+2. **Nests from the Frontier ring.** `nestMinDistanceFromSpawn=3000`, where the Settling ring ends, so small biters wake at Act 3.
+3. **Its floors stay as paving.** Stone brick (0), concrete (1) and refined concrete (4) speed walkers and stop mob
+   spawns, and burrowers can't dig under concrete. Its walls and gate are cut for vanilla walls and Superb Warfare.
+4. **Recipes by material role.** The kept pieces' recipes are new. Redstone carries the signal wires, quartz the
+   combinators, cobalt the defender, sculk sensors and amethyst the distractor, silicon and plastic the destroyer,
+   nickel the gate, aluminium and lithium the spidertron, and Prometheum its remote. The key pieces are big grids (#700).
+5. **Its death body is a hook, not a cut.** No config key turns it off. The #632 boot shows whether it or Gravestone
+   takes a dead player's things.
+
+## XP sources lane xp3: stations, wave two, vehicles, senses (#1030, #915, #956, #744, #1029, 30 Nov 2026)
+1. **A station's craft pays its recipe type's row.** Any recipe a mod credits to a player through vanilla's
+   `triggerRecipeCrafted` (the "recipe crafted" advancement hook) pays the `exile/act_xp` row named by its recipe type
+   (`event/StationActs`). Botania reports this way, so the mana pool (3), petal apothecary (4), runic altar (6) and terra
+   plate (12) train Arcana from `act_xp/botania.json` with no Botania code. The crafting table and furnace report too;
+   their types have no row (crafting XP stays `recipe_skills`). Ars' apparatus (6, a craft started), scribe's table
+   (8, a glyph set) and ritual brazier (8, a ritual lit) pay from compat mixins; the blood altar (4 + 2 per tier) pays
+   the nearest survival player within 8 blocks, the one tending it, since the altar runs on its own.
+2. **Wild plants are Foraging.** Every `skill_xp` row for a `wild_*` plant, and the wild bushes (hazelnut, foul berry,
+   dry bush, wild sunflower and vines, Aether berry bush), pays Foraging instead of Farming (#915). Sown crops stay
+   Farming.
+3. **Second-wave acts (#915):** milking a cow or goat pays Husbandry 2, at most every 10 s (a cow milks without end);
+   mounting a hunt trophy pays Hunting 15, the first of each species; healing another player with an Iron's spell pays
+   Warding 3 + 1 per heart (up to ten); NTGL's rounds are Gunnery's (`projectiles/guns`). Create Big Cannons' shot
+   stays Siegecraft's job, not Gunnery's.
+4. **Driving a machine trains Exploration and Engineering (#956):** any vehicle that is no boat or mount (a minecart,
+   a train or contraption, an Offroad car) pays both, 4 per 50 m, whether you steer it or it has no driver; riding while
+   someone else steers is still Hitchhiking. A minecart passenger, Hitchhiking before, now drives.
+5. **Farming's yield bonus covers animals (#744):** a farm animal a player kills (no pet) may drop one more of its
+   first drop, at the same chance as a ripe crop.
+6. **The senses draughts (#1029)** show what they sense as particles only the drinker sees, sampled once a second:
+   dowsing marks groundwater on the ground above it, starwatch raises pillars over fallen stars within 96 blocks,
+   clearsight makes invisible creatures shimmer, soulsight trails soul fire over the undead and the place you last died,
+   the weatherglass reads the coming weather on the action bar every 30 s. Silvertongue takes a tenth off per grade, up
+   to half, at villagers and Exile Commons' shops and market stalls.
+
+## Performance defaults (30 Nov 2026)
+
+Calls from the performance pass. Measurements are in `docs/memory-budget.md`.
+
+1. **Simulation distance 8 by default** (`pack/config/defaultoptions/options.txt`, applied on a player's first launch).
+   The group plays on one host's world over e4mc, and that host ticks the chunks around every player: vanilla's 12
+   is 625 chunks a player, 8 is 289. Render distance stays 12, so the view is unchanged; farms, mobs and machines
+   beyond 128 blocks of every player pause. Players can raise it in Video Settings.
+2. **FerriteCore `compactFastMap` and ModernFix `deduplicate_location` on** (#1047). FerriteCore's
+   `useSmallThreadingDetector` and ModernFix's `dynamic_entity_renderers`, `faster_item_rendering` and
+   `clear_mixin_classinfo` stay off: each mod warns of crashes with other mods, and the pack has 559 mods.
+   CC: Tweaked's start-up tab build, which passed the watchdog on the full pack (#833), is handled by #968's
+   on-demand build (`CC_TABS_ON_DEMAND`).
+
+## Food fluids keep their age (#1051, 30 Nov 2026)
+
+Ian's call: fluids keep their age, it averages out naturally, and age matters only for fluids with spoilage.
+
+1. **The batch rides on the fluid.** A spoiling bowl or bottle emptied by Create (item drain, or by hand into a tank)
+   pours a fluid carrying `exile_core:fluid_batch`: its stamp's day, grade and cook level (an unstamped one counts as
+   made today). A food that never spoils pours a fluid with no batch, which behaves exactly as before.
+2. **Mixing averages by volume, never refuses.** Two batches of one fluid are one fluid to NeoForge's sameness test,
+   so tanks, pipes, basins and drains mix them. NeoForge's `FluidTank` (under Create's tanks, basins, drains and
+   spouts) sets the volume-weighted day as it fills; the day is kept as a fraction, so a trickle of fresh soup into a
+   big tank still moves it. Grade and cook level take the lower, as stacking does. Fluid that a machine made (no
+   batch) counts as today's when it meets a batch.
+3. **Filling takes the day.** A spout's filling recipe, or filling by hand from a tank, stamps the bowl or bottle with
+   the fluid's day rounded down to a whole day (never fresher than the average), the vessel's own shelf from the food
+   table, and the batch's grade.
+4. **Limits.** Another mod's tank that does not extend NeoForge's `FluidTank` keeps the day of what was there first
+   (it still mixes, because sameness ignores the batch). Fluids carry no storage climate: a tank is not a cellar
+   (Spoilage.Storage applies to items in rooms, not fluids), so a tank holds soup at room rate.
+
+## Soft Cooking gate on the stove and the stockpot (#1085, 30 Nov 2026)
+
+1. **Farm & Charm's stove** pays the gate as the dish leaves it, as the Farmer's Delight pot does: fine dining's keys
+   now name the `farm_and_charm:stove` machine (Candlelight's seven stove dishes; 17 keys became 24). Below Cooking 15
+   the finished dish may botch: it is taken back from the output slot, its ingredients spent.
+2. **Kaleidoscope's stockpot** botches into its own failed dish: when the lid goes on and the pot settles a recipe its
+   keys name, a cook below the level may get suspicious stew instead (the pot's no-match result). The stockpot move's
+   keys now name the `kaleidoscope_cookery:stockpot` and `flex_stockpot` machines (6 keys became 130).
+3. Both blocks joined `exile_core:kitchen/vessels`, so their last user is the cook the gate reads.
 
 ## Acts get Age names (30 Nov 2026)
 

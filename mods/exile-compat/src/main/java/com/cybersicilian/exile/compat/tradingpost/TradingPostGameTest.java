@@ -33,17 +33,17 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Fuzs' Trading Post in the pack's towns (run with {@code -PwithTradingPost}): out of doors it won't open; in a Market
- * Hall it lists the herder keeping shop inside and not the one standing just outside, and a trade there moves the
+ * Hall it lists the butcher keeping shop inside and not the one standing just outside, and a trade there moves the
  * town's market. A post opened in a hall tells the town it has one, and forgets it once the post is gone (#1005); at
- * the market hour a herder walks in through the door and stands by the post (#1006). Each test builds its own hall
- * above the test's spot, in a batch of its own.
+ * the market hour a butcher walks in through the door and stands by the post (#1006). Each test builds its own hall
+ * above the test's spot, in a batch of its own. Registered by {@link ExileCompat} only when Exile Commons is on the
+ * runtime: no {@code @GameTestHolder}, because NeoForge loads every holder class and this one names Commons types
+ * (a flagless compat run crashed on it, #1129).
  */
-@GameTestHolder(ExileCompat.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class TradingPostGameTest {
     private static final String BATCH = "exile_trading_post";
@@ -121,7 +121,7 @@ public final class TradingPostGameTest {
         helper.getLevel().getServer().getPlayerList().remove(p);
     }
 
-    @GameTest(template = "empty", batch = BATCH)
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
     public static void aTradingPostOutOfDoorsWontOpen(GameTestHelper helper) {
         if (!loaded()) {
             helper.succeed(); // not in this run; -PwithTradingPost adds it
@@ -138,7 +138,7 @@ public final class TradingPostGameTest {
         else helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH)
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH)
     public static void aMarketHallTradesOnlyWithTheMerchantsInside(GameTestHelper helper) {
         if (!loaded()) {
             helper.succeed();
@@ -184,7 +184,7 @@ public final class TradingPostGameTest {
         }
     }
 
-    @GameTest(template = "empty", batch = BATCH + "_known")
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH + "_known")
     public static void aTownKnowsItsHallUntilThePostGoes(GameTestHelper helper) {
         if (!loaded()) {
             helper.succeed();
@@ -222,7 +222,7 @@ public final class TradingPostGameTest {
         else helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH + "_market_hour", timeoutTicks = 1200)
+    @GameTest(template = "empty", templateNamespace = ExileCompat.MOD_ID, batch = BATCH + "_market_hour", timeoutTicks = 1200)
     public static void aShopkeeperWalksToTheHallAtTheMarketHour(GameTestHelper helper) {
         if (!loaded()) {
             helper.succeed();

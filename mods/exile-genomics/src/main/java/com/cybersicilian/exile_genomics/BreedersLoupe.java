@@ -3,7 +3,9 @@ package com.cybersicilian.exile_genomics;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.network.chat.Component;
@@ -22,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The Breeder's Loupe (#54, Act 1, from the sketching kit): reads genes with no analyzer and no cost. Carried anywhere
  * in the inventory, it shows what a seed shows on the seed's tooltip. Used on a planted crop, or with seed in the
- * other hand, it reads the whole genome as far as the player's Farming allows ({@link GenomeText}); a Complicated Bees
+ * other hand, it reads the whole genome as far as the player's Farming allows ({@link GenomeText}), on a parchment page; a Complicated Bees
  * bee in the other hand reads the same way ({@link BeeGenes}, #804).
  */
 public final class BreedersLoupe extends Item {
@@ -61,9 +63,12 @@ public final class BreedersLoupe extends Item {
         tell(p, what, GenomeText.lines(set, genome, ExileSkills.level(p, Skill.FARMING)));
     }
 
+    /** The reading opens as a parchment page (lists and figures go on a page, docs/feedback.md), headed by what it is. */
     static void tell(ServerPlayer p, Component what, List<Component> lines) {
-        p.sendSystemMessage(Component.translatable("exile_genomics.loupe.reading", what));
-        for (Component c : lines) p.sendSystemMessage(Component.literal("  ").append(c));
+        List<Component> page = new ArrayList<>();
+        page.add(Component.translatable("exile_genomics.loupe.reading", what));
+        page.addAll(lines);
+        Cue.read(p, page);
     }
 
     /** Whether the player carries a loupe anywhere in the inventory (the tooltip reads with it). */

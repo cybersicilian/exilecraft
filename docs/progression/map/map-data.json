@@ -1165,6 +1165,70 @@
    "status": "ok"
   },
   {
+   "material": "Heavyweight (Alex's Caves)",
+   "act": 3,
+   "acts": "3",
+   "role": "Wrecking: with a chain on a melee tool, a full hit shoves harder and a target slammed into a wall takes the impact. Lead holds you still, gravitite throws up; this makes the wall the weapon",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Abyssal amethyst (Aquamirae)",
+   "act": 4,
+   "acts": "4",
+   "role": "Abyssal Sight: a helmet that sees under water as by day. Not amethyst's tuning nor amethyst bronze's broadhead",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Corrodent teeth (Alex's Caves)",
+   "act": 6,
+   "acts": "6",
+   "role": "Burrowing: a bow's or crossbow's arrows bore up to five blocks (deepslate or softer) and drop nothing, so it opens holes, not mines",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Shadow silk (Alex's Caves)",
+   "act": 6,
+   "acts": "6",
+   "role": "Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Resonarium (Deeper and Darker)",
+   "act": 6,
+   "acts": "6",
+   "role": "Sonic Ward: armour plating that takes a fifth off the Warden's sonic boom per piece (`#exile_tinkers:sonic`)",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Sculk bone (Deeper and Darker)",
+   "act": 6,
+   "acts": "6",
+   "role": "Echolocation: a helmet hears as the blind Shattered do, lighting moving creatures within 16 blocks before you strike (bellbronze's Tolling lights them when you hit); Hushed and sneaking ones stay dark",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Soul crystal (Deeper and Darker)",
+   "act": 6,
+   "acts": "6",
+   "role": "Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Reinforced echo shard (Deeper and Darker)",
+   "act": 6,
+   "acts": "6",
+   "role": "None: the warden armour and Soul Elytra it made are cut, and the echo shard already has Hushed",
+   "where": "-",
+   "status": "cut for resonarium's Sonic Ward (#347)"
+  },
+  {
    "material": "Diamond",
    "act": 6,
    "acts": "6",
@@ -26211,40 +26275,40 @@
    "mods": 234
   },
   "ledger": {
-   "rows": 22855,
+   "rows": 23248,
    "byChange": {
-    "keep": 10025,
+    "keep": 10112,
     "loot": 520,
-    "cut": 5753,
-    "hide": 2221,
-    "hook": 691,
+    "cut": 5942,
+    "hide": 2247,
+    "hook": 735,
     "retag": 49,
-    "recipe": 1446,
-    "config": 84,
-    "gate": 1015,
-    "merge": 873,
-    "worldgen": 178
+    "recipe": 1470,
+    "config": 88,
+    "gate": 1027,
+    "merge": 879,
+    "worldgen": 179
    },
    "byActChange": {
     "1": {
-     "keep": 1873,
-     "hook": 85,
-     "hide": 442,
-     "recipe": 401,
+     "keep": 1883,
+     "hook": 87,
+     "hide": 443,
+     "recipe": 403,
      "loot": 50,
      "worldgen": 27,
      "retag": 13,
-     "merge": 204,
+     "merge": 209,
      "gate": 78,
      "config": 4,
      "cut": 1
     },
     "2": {
      "loot": 47,
-     "keep": 821,
+     "keep": 831,
      "recipe": 58,
      "hook": 33,
-     "hide": 37,
+     "hide": 35,
      "worldgen": 14,
      "config": 13,
      "merge": 53,
@@ -26252,97 +26316,97 @@
     },
     "4": {
      "loot": 141,
-     "recipe": 180,
-     "keep": 968,
+     "recipe": 191,
+     "keep": 975,
      "worldgen": 13,
-     "hook": 28,
+     "hook": 31,
      "gate": 120,
-     "hide": 68,
+     "hide": 71,
      "config": 13,
      "merge": 86,
      "retag": 1
     },
     "5": {
      "loot": 84,
-     "keep": 502,
-     "hide": 149,
+     "keep": 514,
+     "hide": 153,
      "retag": 3,
-     "recipe": 49,
+     "recipe": 52,
      "config": 13,
      "gate": 85,
-     "hook": 32,
+     "hook": 36,
      "worldgen": 20,
      "merge": 20
     },
     "8": {
      "loot": 24,
      "recipe": 48,
-     "gate": 218,
-     "keep": 449,
-     "hide": 148,
+     "gate": 230,
+     "keep": 450,
+     "hide": 149,
      "worldgen": 37,
      "config": 7,
      "merge": 105,
-     "hook": 128,
+     "hook": 129,
      "retag": 2,
      "cut": 3
     },
     "cut": {
-     "cut": 5743
+     "cut": 5932
     },
     "0": {
-     "hide": 948,
-     "hook": 56,
-     "keep": 3606,
+     "hide": 947,
+     "hook": 59,
+     "keep": 3636,
      "merge": 191,
      "loot": 74,
-     "config": 25,
-     "recipe": 409,
+     "config": 26,
+     "recipe": 410,
      "cut": 4,
      "gate": 9,
      "retag": 14,
-     "worldgen": 38
+     "worldgen": 39
     },
     "6": {
-     "keep": 278,
+     "keep": 279,
      "retag": 1,
      "loot": 28,
-     "recipe": 23,
+     "recipe": 24,
      "worldgen": 6,
-     "hide": 3,
+     "hide": 7,
      "gate": 22,
+     "hook": 17,
      "merge": 1,
-     "config": 1,
-     "hook": 13
+     "config": 1
     },
     "7": {
-     "keep": 392,
+     "keep": 401,
      "loot": 34,
-     "recipe": 88,
-     "hide": 147,
+     "recipe": 92,
+     "hide": 164,
      "worldgen": 6,
      "gate": 41,
      "config": 1,
      "cut": 1,
      "merge": 122,
-     "hook": 31,
+     "hook": 48,
      "retag": 4
     },
     "3": {
-     "keep": 977,
-     "hook": 21,
+     "keep": 984,
+     "hook": 31,
      "recipe": 145,
      "gate": 112,
-     "hide": 220,
+     "hide": 219,
      "loot": 38,
      "worldgen": 17,
-     "config": 7,
-     "merge": 60,
+     "config": 10,
+     "merge": 61,
      "cut": 1,
      "retag": 10
     },
     "9": {
-     "recipe": 29,
+     "recipe": 31,
      "keep": 159,
      "retag": 1,
      "hide": 57,
@@ -26367,16 +26431,16 @@
      "0": 3
     },
     "aether": {
-     "5": 87,
+     "5": 88,
      "6": 15,
      "7": 12
     },
     "ars": {
      "3": 136,
-     "5": 61,
+     "5": 63,
      "8": 30,
      "0": 61,
-     "4": 18,
+     "4": 24,
      "7": 24,
      "6": 5,
      "1": 1,
@@ -26410,7 +26474,7 @@
      "9": 1
     },
     "brewing": {
-     "1": 25,
+     "1": 27,
      "4": 9,
      "2": 1,
      "7": 1,
@@ -26447,7 +26511,7 @@
      "2": 25,
      "4": 303,
      "5": 28,
-     "1": 773,
+     "1": 777,
      "3": 31,
      "6": 1,
      "8": 16
@@ -26457,15 +26521,26 @@
      "4": 74,
      "5": 87,
      "0": 10,
-     "6": 73,
-     "2": 58,
+     "6": 72,
+     "2": 61,
      "8": 42
     },
+    "factory-sim": {
+     "7": 47,
+     "4": 16,
+     "1": 18,
+     "6": 11,
+     "3": 16,
+     "0": 7,
+     "5": 12,
+     "8": 3,
+     "9": 2
+    },
     "fauna": {
-     "0": 259,
-     "1": 131,
-     "5": 25,
-     "3": 127,
+     "0": 265,
+     "1": 136,
+     "5": 29,
+     "3": 131,
      "8": 13,
      "2": 67,
      "4": 4,
@@ -26486,7 +26561,7 @@
      "2": 135
     },
     "food": {
-     "1": 499,
+     "1": 500,
      "3": 510,
      "0": 376,
      "4": 86,
@@ -26505,12 +26580,12 @@
      "8": 3
     },
     "gear": {
-     "1": 143,
-     "0": 220,
+     "1": 144,
+     "0": 224,
      "4": 79,
      "8": 33,
      "3": 48,
-     "2": 38,
+     "2": 39,
      "5": 34,
      "6": 11,
      "7": 3,
@@ -26518,7 +26593,7 @@
      "10": 2
     },
     "goety": {
-     "5": 191,
+     "5": 194,
      "8": 17,
      "3": 5,
      "6": 57,
@@ -26547,7 +26622,7 @@
     },
     "late-tech": {
      "7": 231,
-     "8": 429,
+     "8": 441,
      "9": 402,
      "0": 4,
      "10": 112
@@ -26574,20 +26649,20 @@
      "9": 1
     },
     "materials": {
-     "0": 74,
-     "3": 73,
+     "0": 88,
+     "3": 71,
      "9": 76,
      "7": 83,
      "8": 39,
-     "1": 241,
+     "2": 72,
+     "1": 229,
      "5": 18,
-     "2": 68,
      "4": 52
     },
     "nature": {
-     "0": 147,
+     "0": 150,
      "4": 25,
-     "1": 55,
+     "1": 56,
      "8": 253,
      "2": 53,
      "3": 19,
@@ -26608,7 +26683,7 @@
      "4": 2
     },
     "quark": {
-     "0": 215,
+     "0": 216,
      "1": 80,
      "8": 15,
      "4": 37,
@@ -26622,7 +26697,7 @@
      "0": 11,
      "8": 44,
      "9": 25,
-     "3": 28,
+     "3": 29,
      "4": 6,
      "6": 14,
      "2": 2
@@ -26653,9 +26728,9 @@
     },
     "vehicles": {
      "0": 41,
-     "3": 87,
-     "4": 72,
-     "5": 33,
+     "3": 88,
+     "4": 74,
+     "5": 34,
      "8": 17,
      "1": 23,
      "7": 5,

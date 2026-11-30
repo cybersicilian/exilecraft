@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "furniture:brick_chimney",
+      "required": false
+    },
+    {
+      "id": "furniture:copper_chimney",
+      "required": false
+    },
+    {
+      "id": "furniture:stone_bricks_chimney",
+      "required": false
+    },
+    {
+      "id": "handcrafted:kitchen_hood",
+      "required": false
+    },
+    {
+      "id": "handcrafted:kitchen_hood_pipe",
+      "required": false
+    },
+    {
+      "id": "tfmg:brick_smokestack",
+      "required": false
+    },
+    {
+      "id": "tfmg:concrete_smokestack",
+      "required": false
+    },
+    {
+      "id": "tfmg:metal_smokestack",
+      "required": false
+    }
+  ]
+}

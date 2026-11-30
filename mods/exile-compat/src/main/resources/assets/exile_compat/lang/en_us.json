@@ -1,7 +1,5 @@
 {
-  "message.exile_compat.trading_post.outdoors": "A Trading Post works only in a Market Hall: build an enclosed hall around it",
-  "message.exile_compat.trading_post.too_small": "Too small for a Market Hall: the hall needs about a 7 by 6 floor, three blocks high",
-  "message.exile_compat.trading_post.not_a_hall": "This room reads as a %s, not a Market Hall: give the post a hall of its own",
+  "exile_compat.hint.trading_post_hall": "A Trading Post opens only in a Market Hall: an enclosed room of its own, about a 7 by 6 floor and three blocks high.",
   "exile_compat.numismatics.coin.spur": "Copper",
   "exile_compat.numismatics.coin.spur.plural": "Copper",
   "exile_compat.numismatics.coin.bevel": "Ten Copper",
@@ -14,6 +12,5 @@
   "exile_compat.numismatics.coin.crown.plural": "Gold",
   "exile_compat.numismatics.coin.sun": "Ten Gold",
   "exile_compat.numismatics.coin.sun.plural": "Ten Gold",
-  "block.exile_compat.snuffed": "Snuffed %s",
-  "exile_compat.extinguish.too_thin": "The air here is too thin to hold a flame"
+  "block.exile_compat.snuffed": "Snuffed %s"
 }

@@ -36,6 +36,15 @@ for k,r in recs.items():
     o=json.dumps({a:b for a,b in r.items() if a in OUTK}); i=json.dumps({a:b for a,b in r.items() if a not in OUTK})
     made|=set(re.findall(r'"(?:id|item)": "([^"]+)"',o)); made_tags.update(re.findall(r'"tag": "([^"]+)"',o)); used|=set(re.findall(r'"(?:id|item)": "([^"]+)"',i))
     used|={'#'+t for t in re.findall(r'"tag": "([^"]+)"',i)}
+# Exile Core's workshop recipes (docs/workshops.md; the Chemist's lab, #1120) make and use items too
+for p in glob.glob(REPO+'/mods/exile-core/src/main/resources/data/*/exile/workshop_recipes/**/*.json',recursive=True):
+    for k,r in json.load(open(p)).items():
+        if not isinstance(r,dict) or k.startswith('_'): continue
+        for o in [r.get('result',{})]+r.get('byproducts',[]):
+            if o.get('item'): made.add(o['item'])
+        for g in r.get('ingredients',[]):
+            if g.get('item'): used.add(g['item'])
+            if g.get('tag'): used.add('#'+g['tag'])
 # hidden per ledger (later wins)
 sys.path.insert(0,REPO+'/tools/progression'); import build
 rows,_=build.read_rows(); idx=build.load_index(IDX); per={}

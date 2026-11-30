@@ -3,7 +3,6 @@
     {
       "block": [
         "create:blaze_burner",
-        "powergrid:basin_heater",
         "create_new_age:heater",
         "createaddition:liquid_blaze_burner",
         "createdieselgenerators:burner"
@@ -15,7 +14,6 @@
     {
       "block": [
         "create:blaze_burner",
-        "powergrid:basin_heater",
         "create_new_age:heater",
         "createaddition:liquid_blaze_burner",
         "createdieselgenerators:burner"
@@ -27,7 +25,6 @@
     {
       "block": [
         "create:blaze_burner",
-        "powergrid:basin_heater",
         "create_new_age:heater",
         "createaddition:liquid_blaze_burner",
         "createdieselgenerators:burner"
@@ -43,7 +40,6 @@
     },
     {
       "block": [
-        "create_stats:biofuel_burner",
         "createdieselgenerators:burner"
       ],
       "properties": {

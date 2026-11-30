@@ -33,21 +33,21 @@ final class GaugeFace extends HudFace {
     }
 
     @Override
-    void vital(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
-        glyph(g, x, y, r.glyph(), r.low() ? RED : INK);
-        glass(g, x + BAR_X, y, VITAL_H, r, shown, now);
-        for (int t = 1; t < 4; t++) px(g, x + BAR_X + 1 + Math.round((BAR_W - 3) * t / 4f), y + 1, INK);   // quarter marks
+    void vital(GuiGraphics g, int x, int y, int w, HudGauge.Reading r, float shown, long now) {
+        glyph(g, x, y + GLYPH_Y, r.glyph(), r.low() ? RED : INK);
+        glass(g, x + BAR_X, y, w, VITAL_H, r, shown, now);
+        for (int t = 1; t < 4; t++) px(g, x + BAR_X + 1 + Math.round((w - 3) * t / 4f), y + 1, INK);   // quarter marks
     }
 
     @Override
-    void secondary(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
+    void secondary(GuiGraphics g, int x, int y, int w, HudGauge.Reading r, float shown, long now) {
         glyph(g, x, y, r.glyph(), r.low() ? RED : INK);
-        glass(g, x + BAR_X, y, 5, r, shown, now);
+        glass(g, x + BAR_X, y, w, 5, r, shown, now);
     }
 
-    /** A sight glass {@code h} tall with brass end caps, showing the reading's liquid up to {@code shown}. */
-    static void glass(GuiGraphics g, int bx, int y, int h, HudGauge.Reading r, float shown, long now) {
-        int w = BAR_W, inner = w - 2;
+    /** A sight glass {@code w} x {@code h} with brass end caps, showing the reading's liquid up to {@code shown}. */
+    static void glass(GuiGraphics g, int bx, int y, int w, int h, HudGauge.Reading r, float shown, long now) {
+        int inner = w - 2;
         g.fill(bx, y, bx + w, y + h, INK);
         g.fill(bx + 1, y + 1, bx + w - 1, y + h - 1, GLASS);
         int n = Math.round(inner * shown);

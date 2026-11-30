@@ -24,6 +24,8 @@ public final class Alchemy {
         NeoForge.EVENT_BUS.register(new DraughtVerbs());
         NeoForge.EVENT_BUS.register(new SenseVerbs());
         NeoForge.EVENT_BUS.register(new OilVerbs());
+        NeoForge.EVENT_BUS.register(new WildVerbs());
+        MotionVerbs.init(modBus);
         AlchemyInstants.init();
         BrewWares.register();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {

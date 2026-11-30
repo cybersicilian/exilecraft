@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'satiscraftory'
+
+// Manifold (the engine) builds from its sibling folder when Satiscraftory builds on its own (#1141).
+includeBuild '../manifold'

@@ -14,6 +14,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -56,8 +59,8 @@ public final class Vessels {
     /**
      * The soft Cooking gate on a vessel's batch (#1085): Farmer's Delight's pot cooks on its own, so the gate the grid
      * crafts have ({@link RecipeSkills}, README rule 12) is paid as the meal finishes. True when a recipe_skills rule
-     * names {@code recipe} and the brewer, below its level, botches it ({@link RecipeSkills.Rule#reach}): the brewer is
-     * told and keeps the rule's XP, and the caller takes the meal back (the ingredients are spent). A batch with no
+     * names {@code recipe} and the brewer, below its level, botches it ({@link RecipeSkills.Rule#reach}): the vessel
+     * knocks for the brewer ({@link RecipeSkills#botched}), who keeps the rule's XP, and the caller takes the meal back (the ingredients are spent). A batch with no
      * brewer online never botches.
      */
     public static boolean botches(BlockEntity vessel, ResourceLocation recipe) {
@@ -68,6 +71,21 @@ public final class Vessels {
         if (rule.xp() > 0) ExileXp.award(cook, rule.skill(), rule.xp());
         RecipeSkills.botched(cook, vessel.getBlockPos(), rule);
         return true;
+    }
+
+    /**
+     * The recipe of machine type {@code type} that made {@code made} and that a recipe_skills rule names, for vessels
+     * whose finishing hook sees only the dish (Farm & Charm's stove); null when none does.
+     */
+    @Nullable
+    public static ResourceLocation machineRecipe(Level level, ResourceLocation type, ItemStack made) {
+        RecipeType<?> want = BuiltInRegistries.RECIPE_TYPE.get(type);
+        if (want == null) return null;
+        for (RecipeHolder<?> h : level.getRecipeManager().getRecipes()) {
+            if (h.value().getType() == want && h.value().getResultItem(level.registryAccess()).is(made.getItem())
+                    && RecipeSkills.INSTANCE.rule(h.id()) != null) return h.id();
+        }
+        return null;
     }
 
     @Nullable
