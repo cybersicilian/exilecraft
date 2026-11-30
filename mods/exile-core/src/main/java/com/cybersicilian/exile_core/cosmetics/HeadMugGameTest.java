@@ -41,6 +41,9 @@ public final class HeadMugGameTest {
         helper.assertTrue(craft(helper, new ItemStack(Items.STONE), new ItemStack(Items.CLAY_BALL)).isEmpty(), "stone made a mug");
         helper.assertTrue(craft(helper, new ItemStack(Items.ZOMBIE_HEAD), new ItemStack(Items.CLAY_BALL),
                 new ItemStack(Items.CLAY_BALL)).isEmpty(), "two clay balls made a mug");
+        ItemStack named = new ItemStack(Items.ZOMBIE_HEAD);
+        named.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Keepsake"));
+        helper.assertTrue(craft(helper, named, new ItemStack(Items.CLAY_BALL)).isEmpty(), "custom head data would be lost");
         helper.succeed();
     }
 

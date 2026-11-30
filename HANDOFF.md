@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 05:33 MST, by codex-mcp-client: Moved the detailed 29 November integration inventory into a linked handoff snapshot to bring HANDOFF.md under its size budget. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 05:54 MST, by codex-mcp-client: Preserved the head-mug implementation, merged main, and guarded customized heads against data loss. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -58,7 +58,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Head mugs (#307): branch claude/head-mugs adds craftable cosmetic mugs; client render review remains open.
+Head mugs (#307): branch claude/head-mugs adds craftable cosmetic mugs; client render review remains open. Crafting rejects heads with custom components other than player profiles to avoid losing their data. The integrated Core build passes; GameTests could not start because the shared game-slot lock is not writable in this sandbox. Prior to the merge the original HeadMugGameTest passed; the added guard test still needs a run (#307).
 
 Exile: SCP merge (2026-11-30): preserved the branch’s carbuncle and Composer work while incorporating the newer main taxonomy, guide and Biomancy design. The Quiet has no survival entrance yet; specimen completion and design remain under #521 and #522.
 2026-11-29: Knapping clarity ([#289](https://github.com/cybersicilian/friendsgiving-mc-27/issues/289)) was seen in a dev client and the issue closed (handoff `h-e2c5dc`). The requested #519 re-fix and client tour commits are already ancestors of main.
@@ -266,11 +266,13 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-30 05:54 MST** · codex-mcp-client · `claude/head-mugs` `395552e`→`0ad07d7` (50 commits) · `h-a818c9` — Preserved the head-mug implementation, merged main, and guarded customized heads against data loss. **Next:** #307: review mug rendering in a dev client; verify build and GameTests on integrated main. **Decided:** Reject heads with item customizations other than profiles rather than silently discarding their data.
+- **2026-11-30 05:52 MST** · codex-mcp-client · `worktree-agent-add3b073d197d7e8d` `dfaea92`→`06697a0` (50 commits) · `h-ae0c61` — Preserved pollution GameTest diagnostics and merged main; the world systems and equivalent garbage test fix were already on main. **Next:** Run pollution and garbage GameTests during the consolidated boot (#632); resolve the pre-existing Systema taxonomy failures. **Decided:** Kept main's later cue and block state changes and retained the branch's diagnostic additions. Core build and focused rules tests pass; full rules suite has two unrelated SystemaDataTest failures.
 - **2026-11-30 05:33 MST** · codex-mcp-client · `claude/exile-scp` at `8562a67`, no commits · `h-0a66f3` — Moved the detailed 29 November integration inventory into a linked handoff snapshot to bring HANDOFF.md under its size budget. **Next:** Complete Exile SCP specimens and the Quiet survival entrance under #521 and #522. **Decided:** Preserve the full inventory in docs/handoff rather than dropping project history.
 - **2026-11-30 05:29 MST** · codex-mcp-client · `claude/exile-scp` at `7fccde6`, no commits · `h-737d04` — Resolved the existing origin/main merge by preserving both taxonomy datasets, regenerating the guide and taxonomy, and retaining the Biomancy design. **Next:** Complete and verify Exile SCP specimens and a survival entrance to the Quiet under #521 and #522. **Decided:** Use the newer main guide layout and regenerate it from the combined critter source; retain both sets of taxonomy records.
-- **2026-11-30 05:27 MST** · codex-mcp-client · `ej/20261129-125501-95608f` `9bcc460`→`ab6a412` (1 commit) · `h-36f7a6` — Preserved the #289 client-check handoff while merging current main; confirmed the issue is closed and both follow-up commits are already present. **Next:** No remaining work from this branch. **Decided:** Kept main's current handoff, recorded the client check, and removed its stale #289 open-work entry.
-- **2026-11-30 02:38 MST** · codex-mcp-client · `h-b567db` — Resolved the current main merge; kept the food ledger's new ordering, hauler cleanup and current manifest. **Next:** Composite can merge the branch; Modular Golems integration remains #629 and in-world checks #632.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-30 05:27 MST** · codex-mcp-client · `h-36f7a6` — Preserved the #289 client-check handoff while merging current main; confirmed the issue is closed and both follow-up commits are already present. **Next:** No remaining work from this branch.
+- **2026-11-30 02:38 MST** · codex-mcp-client · `h-b567db` — Resolved the current main merge; kept the food ledger's new ordering, hauler cleanup and current manifest. **Next:** Composite can merge the branch; Modular Golems integration remains #629 and in-world checks #632.
 - **2026-11-30 02:28 MST** · codex-mcp-client · `h-6245ed` — Resolved the in-progress origin/main merge into modular golems, retaining newer pack content and both hauler improvements. **Next:** Composite can merge the branch after verification; remaining construct integration is #629 and in-world checks are #632.
 - **2026-11-30 02:22 MST** · codex-mcp-client · `h-c33699` — Merged main into the Modular Golems branch, preserving newer pack changes and golem integration. **Next:** Composite can merge the resolved branch; remaining golem integration is #629 and boot checks are deferred to #632.
 - **2026-11-29 21:18 MST** · local-agent-mode-eng-journal · `h-96fcc2` — Mod wave 1129f on main (37404969): Create: Aeroworks, Streams Reflowing, CC:C Bridge (Animatronic + Target only), Mystical Agradditions (Insanium Act 9, boss seeds, paxels from grist blocks), Farmer's Spell (Gluttony school + arcane pot; gear, orbs, rings, st… **Next:** #895 in-world checks at the next boot; #896 measure Async, keep or drop; #897 name tag rename from the hand in Exile Core. **Issues:** opened #895, #896, #897.
@@ -280,8 +282,6 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-29 19:55 MST** · local-agent-mode-eng-journal · `h-3733f6` — Engineering weave (#759): the core tech mods now hand off both ways. **Next:** #759: at the #632 boot (or any later one), check the four swapped recipes in EMI, a crushed ore in the fragment forge and pulverizer, and the four in-world flows. **Issues:** opened #759.
 - **2026-11-29 19:50 MST** · local-agent-mode-eng-journal · `h-fa93bd` — Factory buildings (after Factorissimo) are in Exile Core on main (a5fda6c6, 0e238627): a 7x7 factory hall multiblock whose see-through Immersive Portals doorway opens on a 32x12x32 room in the new exile_core:factory dimension (one plot per factory, 512 apart)… **Next:** #712 in-game checks at the #632 boot (doorway yaw sign is the riskiest guess); #714 GameTests; #713 art; Ian decides the act in #715. **Issues:** opened #712, #713, #714, #715.
 - **2026-11-29 19:49 MST** · local-agent-mode-eng-journal · `h-a036e4` — Townsfolk talk in a Terraria-style box (8dbfe825).
-- **2026-11-29 19:40 MST** · codex-mcp-client (after local-agent-mode-eng-journal, me) · `h-d3a7de` — #685: Apotheosis socketing moved to the gunsmith's vise. **Next:** #683 adds the exile_tinkers:cut component: change GemSetting.cut() to read it so rough stones are refused. **Issues:** closed #685.
-- **2026-11-29 19:36 MST** · local-agent-mode-eng-journal · `h-051440` — Skills are discovery-first and leveling is a draft (Ian, 2026-11-29). **Next:** #632's single boot: run the draft flow (comment on #632 lists the checks). **Issues:** opened #740, #741, #744.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

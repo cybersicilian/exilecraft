@@ -33,7 +33,8 @@ public final class HeadMugRecipe extends CustomRecipe {
             filled++;
             if (s.is(Items.CLAY_BALL)) clay++;
             else if (s.is(HeadMugs.ITEM.get())) mug = s;
-            else if (HeadMugs.skullOf(s.getItem()) != null) head = s;
+            else if (HeadMugs.skullOf(s.getItem()) != null
+                    && s.getComponentsPatch().entrySet().stream().allMatch(e -> e.getKey() == net.minecraft.core.component.DataComponents.PROFILE)) head = s;
             else return ItemStack.EMPTY;
         }
         if (filled == 2 && clay == 1 && !head.isEmpty()) return HeadMugs.mugOf(head);
