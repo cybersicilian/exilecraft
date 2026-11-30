@@ -177,6 +177,7 @@ def item_rows(idx):
 
 
 def mob_rows(idx, table, gen, sp):
+    """One row per mob. Every mob in the table gets its bestiary page from write_data, so the rows are keep (#19 done)."""
     rows = []
     for e in sorted(table):
         act, kind, hab = table[e]
@@ -187,14 +188,14 @@ def mob_rows(idx, table, gen, sp):
         if e in MIDBOSSES:
             where, drops = MIDBOSSES[e]
             rows.append([ns, "mob:" + e, name(idx, "entity", e), "miniboss", act,
-                         f"{where}; level band {max(1, act * 10)}", "", "", "", "hook", "core-hook",
-                         "Bestiary entry (Exile Core #19)", f"Mid-boss. {drops}. Scientific name {taxon}"])
+                         f"{where}; level band {max(1, act * 10)}", "", "", "", "keep", "none",
+                         "", f"Mid-boss. {drops}. Scientific name {taxon}"])
         elif e in DEDUPE:
             rows.append([ns, "mob:" + e, name(idx, "entity", e), lk, act, gate + " (spawn removed)", "", "", "",
                          "worldgen", "datapack", DEDUPE[e], f"Duplicate animal; {taxon}. Page kept for eggs and kin"])
         else:
-            rows.append([ns, "mob:" + e, name(idx, "entity", e), lk, act, gate, "", "", "", "hook", "core-hook",
-                         "Bestiary entry (Exile Core #19)", f"Scientific name {taxon}"])
+            rows.append([ns, "mob:" + e, name(idx, "entity", e), lk, act, gate, "", "", "", "keep", "none",
+                         "", f"Scientific name {taxon}"])
     for ns, ench, rep in ENCHANTMENTS:
         rows.append([ns, f"enchantment:{ns}:{ench}", "", "enchantment", "-",
                      "Not on any table, trade or loot: the vanilla family's enchantment tags leave it out", "", "", "",
