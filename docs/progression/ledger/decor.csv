@@ -503,9 +503,9 @@ dndesires,dndesires:fluid_hatch,,block,0,Needs copper,exile:engineering_bench,en
 dndesires,dndesires:roll_table,,block,1,Needs iron and a depot,exile:engineering_bench,engineering,5,gate,none,,
 dndesires,dndesires:overburden_casing,,block,1,Needs andesite casing and iron,exile:engineering_bench,engineering,5,gate,none,,
 dndesires,dndesires:industrial_casing,,block,1,Needs copper casing and zinc,exile:engineering_bench,engineering,5,gate,none,,
-dndesires,dndesires:industrial_fan,,block,3,"Needs industrial casing; same fan recipes, faster",exile:workbench,engineering,15,gate,none,,ring 4 recipe (#700)
+dndesires,dndesires:industrial_fan,,block,-,Off: its recipe,,,,cut,datapack,create:encased_fan,"Rule 1 (#432): a faster fan, no verb of its own"
 dndesires,dndesires:hydraulic_press,,block,3,"Needs a press, a tank and copper; compacts palette stones",exile:workbench,engineering,15,gate,none,,ring 4 recipe (#700)
-dndesires,dndesires:gold_mixer,,block,2,"Needs gold whisk; same mixing recipes, faster",exile:workbench,engineering,10,gate,none,,ring 4 recipe (#700)
+dndesires,dndesires:gold_mixer,,block,-,Off: its recipe,,,,cut,datapack,create:mechanical_mixer,"Rule 1 (#432): a faster mixer, no verb of its own"
 dndesires,dndesires:gold_whisk,,block,2,Needs gold sheets (Act 2),exile:engineering_bench,engineering,10,gate,none,,
 dndesires,dndesires:stirling_engine,,block,1,Needs brass and zinc: a small fuel engine burning from the fuel table,exile:engineering_bench,engineering,5,gate,none,,
 dndesires,dndesires:sanding_sail,,block,-,Off: its recipe,,,,cut,datapack,create:encased_fan,Rule 1 (#432): Dragons Plus fan sanding is the one fan sanding
