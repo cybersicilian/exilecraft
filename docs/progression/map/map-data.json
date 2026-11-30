@@ -26278,30 +26278,30 @@
    "mods": 233
   },
   "ledger": {
-   "rows": 23398,
+   "rows": 23415,
    "byChange": {
-    "keep": 10227,
+    "keep": 10226,
     "loot": 520,
-    "cut": 5953,
-    "hide": 2269,
-    "hook": 731,
+    "cut": 5955,
+    "hide": 2271,
+    "hook": 730,
     "retag": 50,
-    "recipe": 1478,
+    "recipe": 1489,
     "config": 87,
     "gate": 1024,
-    "merge": 880,
+    "merge": 884,
     "worldgen": 179
    },
    "byActChange": {
     "1": {
      "keep": 1903,
-     "hook": 86,
+     "hook": 85,
      "hide": 436,
-     "recipe": 403,
+     "recipe": 404,
      "loot": 50,
      "worldgen": 27,
      "retag": 14,
-     "merge": 210,
+     "merge": 212,
      "gate": 78,
      "config": 4,
      "cut": 1
@@ -26309,7 +26309,7 @@
     "2": {
      "loot": 47,
      "keep": 837,
-     "recipe": 58,
+     "recipe": 59,
      "hook": 32,
      "hide": 36,
      "worldgen": 14,
@@ -26343,7 +26343,7 @@
     },
     "8": {
      "loot": 24,
-     "recipe": 48,
+     "recipe": 49,
      "gate": 227,
      "keep": 459,
      "hide": 149,
@@ -26355,13 +26355,13 @@
      "cut": 7
     },
     "cut": {
-     "cut": 5937
+     "cut": 5939
     },
     "0": {
-     "hide": 963,
+     "hide": 965,
      "hook": 60,
      "keep": 3659,
-     "merge": 191,
+     "merge": 192,
      "loot": 74,
      "config": 25,
      "recipe": 410,
@@ -26371,10 +26371,10 @@
      "worldgen": 39
     },
     "6": {
-     "keep": 287,
+     "keep": 286,
      "retag": 1,
      "loot": 28,
-     "recipe": 25,
+     "recipe": 31,
      "worldgen": 6,
      "hide": 7,
      "gate": 22,
@@ -26386,7 +26386,7 @@
      "keep": 402,
      "loot": 34,
      "hide": 165,
-     "recipe": 94,
+     "recipe": 95,
      "worldgen": 6,
      "gate": 41,
      "config": 1,
@@ -26404,12 +26404,12 @@
      "loot": 38,
      "worldgen": 17,
      "config": 10,
-     "merge": 61,
+     "merge": 62,
      "cut": 1,
      "retag": 10
     },
     "9": {
-     "recipe": 31,
+     "recipe": 32,
      "keep": 159,
      "retag": 1,
      "hide": 57,
@@ -26528,15 +26528,16 @@
      "8": 42
     },
     "factory-sim": {
-     "7": 51,
+     "7": 52,
      "4": 16,
-     "1": 18,
-     "6": 13,
-     "3": 16,
-     "0": 11,
+     "1": 20,
+     "6": 18,
+     "3": 17,
+     "0": 14,
      "5": 12,
-     "8": 3,
-     "9": 2
+     "8": 4,
+     "9": 3,
+     "2": 1
     },
     "fauna": {
      "0": 267,

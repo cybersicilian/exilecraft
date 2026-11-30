@@ -321,7 +321,6 @@ minetorio,mechanic:minetorio:biter_nests,Biter nests in the world,mechanic,3,Fro
 minetorio,dimension:minetorio:biter_dimension,The biter dimension,dimension,7,Through a charged dimension gate (Act 7),,,,keep,none,,"an expedition world: dense nests, the Queen (7) and the Overmind (8)"
 minetorio,config:minetorio-client.toml,Factorio art from an installed copy,config,-,Off (factorioArt=OFF),,,,cut,config,MineTorio's own placeholder art; the pack ships no Factorio assets,
 manifold,mechanic:manifold:engine,Manifold: the factory simulation engine,mechanic,0,"Always on: loaded components tick live, unloaded ones step every 20 ticks inside a 2 ms budget",,,,hook,fork,,"docs/simulation-engine.md; two clocks #1143, units W (#35), adapters #1144"
-satiscraftory,mechanic:satiscraftory:content,"Satiscraftory: scanner, build gun, miners, lanes, constructor",mechanic,1,"By piece: scanner 1, build gun 2, miner, container, burner and poles 6, lanes and constructor 7",,,,hook,fork,,placeholder: one row per id once the port lands (#1141); families/factory-sim.md table
 jd_resource_nodes,jd_resource_nodes:node_*,"Resource node (impure, normal, pure)",block,0,"Found in the world: an ore as a node, purity weights 60/30/10; mined by hand, Create drills, later the miner",,,,worldgen,fork,,"NodeStrain: reserve 64/160/400 harvests by purity, refill slows with strain, spent at the reserve (#1142); pack ores as nodes from pack/config/jd_resource_nodes.json; placement per act ring #1221"
 jd_resource_nodes,jd_resource_nodes:node_*emerald_*,Emerald node,block,-,Not offered: see replaced_by,,,,cut,config,none: emeralds are not a pack material (disabled_nodes_global),
 jd_resource_nodes,jd_resource_nodes:node_pressurizer,Node pressurizer,block,7,"Engineering 46 at the engineering bench: a motor, a pump and capacitors on steel",exile:engineering_bench,engineering,46,recipe,datapack,,burns FE to relieve a node's strain (rated 128 FE/t holds a node at its pure rate); one road of the open condition strain relief (NodeStrainAccess.relieve); ring 5 recipe (#700)
@@ -333,9 +332,27 @@ manifold,manifold:machine,Constructor,block,7,Built with the build gun from Act 
 manifold,manifold:splitter,Splitter,block,7,Built with the build gun from Act 7 materials (building cost),satiscraftory:build_gun,,,recipe,datapack,,lane belts are Act 7 (Ian: Create's belts before)
 manifold,manifold:merger,Merger,block,7,Built with the build gun from Act 7 materials (building cost),satiscraftory:build_gun,,,recipe,datapack,,
 manifold,manifold:grid_interface,Grid interface,block,7,"Engineering 46 at the engineering bench: nickel coils, a silicon switch, capacitors",exile:engineering_bench,engineering,46,recipe,datapack,,FE in and out of the engine grid at 2 kW per FE/t (#35); ring 5 recipe (#700)
-manifold,manifold:cable_cutter,Cable cutter,item,6,With the power poles (Act 6),,,,keep,none,,removes engine cables
+manifold,manifold:cable_cutter,Cable cutter,item,6,"Copper wire, an iron plate and shears",,,,recipe,datapack,,removes engine cables; its recipe is in Satiscraftory's data
 manifold,manifold:consumer,Consumer (void sink),block,-,Not offered: see replaced_by,,,,cut,datapack,teardown (#37) and townsfolk orders: no void sink (design call 17),
 manifold,manifold:producer,Producer (creative source),block,0,Creative only,,,,hide,datapack,,a test source of items
 manifold,manifold:power_producer,Power producer (creative source),block,0,Creative only,,,,hide,datapack,,a test source of power
 manifold,manifold:power_link,Power link,item,0,Creative only,,,,hide,datapack,,the generic linker; Satiscraftory's cable is the player's
 manifold,manifold:multiblock_filler,Multiblock filler,block,0,Placed by multiblocks,,,,hide,none,,technical block
+satiscraftory,satiscraftory:resource_scanner,Resource scanner,item,1,Brass and iron plates and a compass at the workbench,,,,recipe,datapack,,finds nodes and shows purity; reads Satiscraftory's old node index until #1271
+satiscraftory,satiscraftory:build_gun,Build gun,item,2,"Electrum, Shardglass, brass and iron at the workbench",,,,recipe,datapack,,places the engine's buildings at reach for their building cost; demolish refunds
+satiscraftory,satiscraftory:miner_mk1,Miner,block,6,"Built with the build gun from Act 6 materials (building cost): steel, screws, echo shards",satiscraftory:build_gun,,,recipe,datapack,,"mines a jd_resource_nodes node at the node's own refill rate, strain settled; runs unloaded (#1141)"
+satiscraftory,satiscraftory:biomass_burner,Biomass burner,block,6,"Built with the build gun from Act 6 materials (building cost): steel, iron rods, copper wire",satiscraftory:build_gun,,,recipe,datapack,,"the engine grid's first generator (300 kW), organic fuels"
+satiscraftory,satiscraftory:power_pole_mk1,Power pole,block,6,"Built with the build gun from Act 6 materials (building cost): a steel rod, copper wire",satiscraftory:build_gun,,,recipe,datapack,,
+satiscraftory,satiscraftory:cable,Cable,item,6,Copper wire,,,,recipe,datapack,,links engine power poles and machines
+satiscraftory,satiscraftory:screws,Screws,item,6,Iron rods,,,,recipe,datapack,,kept: no other live screw (tfmg:screw is cut)
+satiscraftory,satiscraftory:belt_mk1,Lane belt,block,7,Built with the build gun from Act 7 materials (building cost): plastic and steel,satiscraftory:build_gun,,,recipe,datapack,,"Ian: Create's belts for Acts 0-6, lane belts from Act 7"
+satiscraftory,satiscraftory:belt_mk2,Lane belt Mk2,block,8,"Built with the build gun from Act 8 materials (building cost): platinum, plastic, screws",satiscraftory:build_gun,,,recipe,datapack,,
+satiscraftory,satiscraftory:belt_mk3,Lane belt Mk3,block,9,"Built with the build gun from Act 9 materials (building cost): prometheum, titanium, plastic",satiscraftory:build_gun,,,recipe,datapack,,
+satiscraftory,satiscraftory:iron_plate,Iron plate,item,1,Unified into create:iron_sheet,,,,merge,datapack,create:iron_sheet (#c:plates/iron),
+satiscraftory,satiscraftory:iron_rod,Iron rod,item,1,Unified into createaddition:iron_rod,,,,merge,datapack,createaddition:iron_rod (#c:rods/iron),
+satiscraftory,satiscraftory:copper_sheet,Copper sheet,item,0,Unified into create:copper_sheet,,,,merge,datapack,create:copper_sheet (#c:plates/copper),
+satiscraftory,satiscraftory:wire,Wire,item,3,Unified into createaddition:copper_wire,,,,merge,datapack,createaddition:copper_wire (#c:wires/copper),
+satiscraftory,satiscraftory:iron_resource_node,Iron resource node,block,0,Not generated,,,,hide,datapack,,stays registered for old worlds; Resource Nodes' nodes replace it
+satiscraftory,satiscraftory:copper_resource_node,Copper resource node,block,0,Not generated,,,,hide,datapack,,stays registered for old worlds; Resource Nodes' nodes replace it
+satiscraftory,mechanic:satiscraftory:node_worldgen,Satiscraftory's own node worldgen,mechanic,-,Not offered: see replaced_by,,,,cut,datapack,Resource Nodes (one node system),
+satiscraftory,mechanic:satiscraftory:tier_unlocks,Satiscraftory's tier unlocks,mechanic,-,Not offered: see replaced_by,,,,cut,fork,building costs in act materials; research #1145,

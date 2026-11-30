@@ -245,9 +245,6 @@ PLACEHOLDERS = [
     row("mechanic:manifold:engine", "Manifold: the factory simulation engine", "mechanic", 0,
         "Always on: loaded components tick live, unloaded ones step every 20 ticks inside a 2 ms budget", "hook",
         mechanism="fork", notes="docs/simulation-engine.md; two clocks #1143, units W (#35), adapters #1144"),
-    row("mechanic:satiscraftory:content", "Satiscraftory: scanner, build gun, miners, lanes, constructor", "mechanic", 1,
-        "By piece: scanner 1, build gun 2, miner, container, burner and poles 6, lanes and constructor 7", "hook", mechanism="fork",
-        notes="placeholder: one row per id once the port lands (#1141); families/factory-sim.md table"),
 ]
 for r in PLACEHOLDERS:
     r["mod"] = r["item"].split(":")[1]
@@ -291,8 +288,8 @@ ENGINE_ROWS = [
     row("manifold:grid_interface", "Grid interface", "block", 7,
         "Engineering 46 at the engineering bench: nickel coils, a silicon switch, capacitors", "recipe", skill=ENG,
         mechanism="datapack", notes="FE in and out of the engine grid at 2 kW per FE/t (#35)"),
-    row("manifold:cable_cutter", "Cable cutter", "item", 6, "With the power poles (Act 6)", "keep", mechanism="none",
-        notes="removes engine cables"),
+    row("manifold:cable_cutter", "Cable cutter", "item", 6, "Copper wire, an iron plate and shears", "recipe",
+        mechanism="datapack", notes="removes engine cables; its recipe is in Satiscraftory's data"),
     row("manifold:consumer", "Consumer (void sink)", "block", "-", "Not offered: see replaced_by", "cut",
         mechanism="datapack", replaced_by="teardown (#37) and townsfolk orders: no void sink (design call 17)"),
     row("manifold:producer", "Producer (creative source)", "block", 0, "Creative only", "hide", mechanism="datapack",
@@ -306,6 +303,51 @@ ENGINE_ROWS = [
 ]
 for r in ENGINE_ROWS:
     r["mod"] = "manifold"
+
+# Satiscraftory (mods/satiscraftory, GPLv3): buildings come from the build gun at each act's building cost; its
+# tier unlocks are cut (costs and research gate it); its intermediates are the pack's c: items (#1141).
+GUN = "Built with the build gun from Act {} materials (building cost)"
+SATIS_ROWS = [
+    row("satiscraftory:resource_scanner", "Resource scanner", "item", 1, "Brass and iron plates and a compass at the workbench",
+        "recipe", mechanism="datapack", notes="finds nodes and shows purity; reads Satiscraftory's old node index until #1271"),
+    row("satiscraftory:build_gun", "Build gun", "item", 2, "Electrum, Shardglass, brass and iron at the workbench", "recipe",
+        mechanism="datapack", notes="places the engine's buildings at reach for their building cost; demolish refunds"),
+    row("satiscraftory:miner_mk1", "Miner", "block", 6, GUN.format(6) + ": steel, screws, echo shards", "recipe",
+        station=BUILD_GUN, mechanism="datapack",
+        notes="mines a jd_resource_nodes node at the node's own refill rate, strain settled; runs unloaded (#1141)"),
+    row("satiscraftory:biomass_burner", "Biomass burner", "block", 6, GUN.format(6) + ": steel, iron rods, copper wire",
+        "recipe", station=BUILD_GUN, mechanism="datapack", notes="the engine grid's first generator (300 kW), organic fuels"),
+    row("satiscraftory:power_pole_mk1", "Power pole", "block", 6, GUN.format(6) + ": a steel rod, copper wire", "recipe",
+        station=BUILD_GUN, mechanism="datapack"),
+    row("satiscraftory:cable", "Cable", "item", 6, "Copper wire", "recipe", mechanism="datapack",
+        notes="links engine power poles and machines"),
+    row("satiscraftory:screws", "Screws", "item", 6, "Iron rods", "recipe", mechanism="datapack",
+        notes="kept: no other live screw (tfmg:screw is cut)"),
+    row("satiscraftory:belt_mk1", "Lane belt", "block", 7, GUN.format(7) + ": plastic and steel", "recipe",
+        station=BUILD_GUN, mechanism="datapack", notes="Ian: Create's belts for Acts 0-6, lane belts from Act 7"),
+    row("satiscraftory:belt_mk2", "Lane belt Mk2", "block", 8, GUN.format(8) + ": platinum, plastic, screws", "recipe",
+        station=BUILD_GUN, mechanism="datapack"),
+    row("satiscraftory:belt_mk3", "Lane belt Mk3", "block", 9, GUN.format(9) + ": prometheum, titanium, plastic", "recipe",
+        station=BUILD_GUN, mechanism="datapack"),
+    row("satiscraftory:iron_plate", "Iron plate", "item", 1, "Unified into create:iron_sheet", "merge", mechanism="datapack",
+        replaced_by="create:iron_sheet (#c:plates/iron)"),
+    row("satiscraftory:iron_rod", "Iron rod", "item", 1, "Unified into createaddition:iron_rod", "merge", mechanism="datapack",
+        replaced_by="createaddition:iron_rod (#c:rods/iron)"),
+    row("satiscraftory:copper_sheet", "Copper sheet", "item", 0, "Unified into create:copper_sheet", "merge", mechanism="datapack",
+        replaced_by="create:copper_sheet (#c:plates/copper)"),
+    row("satiscraftory:wire", "Wire", "item", 3, "Unified into createaddition:copper_wire", "merge", mechanism="datapack",
+        replaced_by="createaddition:copper_wire (#c:wires/copper)"),
+    row("satiscraftory:iron_resource_node", "Iron resource node", "block", 0, "Not generated", "hide", mechanism="datapack",
+        notes="stays registered for old worlds; Resource Nodes' nodes replace it"),
+    row("satiscraftory:copper_resource_node", "Copper resource node", "block", 0, "Not generated", "hide",
+        mechanism="datapack", notes="stays registered for old worlds; Resource Nodes' nodes replace it"),
+    row("mechanic:satiscraftory:node_worldgen", "Satiscraftory's own node worldgen", "mechanic", "-",
+        "Not offered: see replaced_by", "cut", mechanism="datapack", replaced_by="Resource Nodes (one node system)"),
+    row("mechanic:satiscraftory:tier_unlocks", "Satiscraftory's tier unlocks", "mechanic", "-",
+        "Not offered: see replaced_by", "cut", mechanism="fork", replaced_by="building costs in act materials; research #1145"),
+]
+for r in SATIS_ROWS:
+    r["mod"] = "satiscraftory"
 
 for r in NODE_ROWS:
     r["mod"] = "jd_resource_nodes"
@@ -388,7 +430,7 @@ def main(argv):
     idx = load_index(argv[0])
     ids = lang_ids(idx)
     rows = [classify(i, n, k) for i, (n, k) in sorted(ids.items())]
-    rows = with_big_grid(rows + MECHANICS + PLACEHOLDERS + NODE_ROWS + ENGINE_ROWS)
+    rows = with_big_grid(rows + MECHANICS + PLACEHOLDERS + NODE_ROWS + ENGINE_ROWS + SATIS_ROWS)
     with open(LEDGER, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")
         w.writeheader()
