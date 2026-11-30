@@ -135,7 +135,7 @@ dependencies {
     // behind ModList.isLoaded("ae2") and CompatMixinPlugin.
     compileOnly 'maven.modrinth:XxWD5pD3:7Ac6mXbf'
     // In the dev run only with -PwithAe2 (runs Ae2BeamGameTest, #1104), with GuideME 21.1.22 (project Ck4E7v7R, version
-    // QeYKsstN), which AE2 requires. Opt-in like Ender IO: without the pack's data pack its recipes skew the congruency audit.
+    // QeYKsstN), which AE2 requires. Opt-in: without the pack's data pack its recipes skew the congruency audit.
     if (project.hasProperty('withAe2')) {
         localRuntime 'maven.modrinth:XxWD5pD3:7Ac6mXbf'
         localRuntime 'maven.modrinth:Ck4E7v7R:QeYKsstN'
@@ -156,12 +156,6 @@ dependencies {
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").
     compileOnly 'maven.modrinth:yNbhkSj2:WLe7DUE0'
     localRuntime 'maven.modrinth:yNbhkSj2:WLe7DUE0'
-    // Ender IO 8.2.14-beta (project 49ZofO4f, version dwJgjnxp; Unlicense): the energy conduits, as four wire colours.
-    // Soft: only compat/enderio names its classes, behind ModList.isLoaded("enderio"). Same version as pack/mods/enderio.pw.toml.
-    compileOnly 'maven.modrinth:49ZofO4f:dwJgjnxp'
-    // In the dev run only with -PwithEnderIO (runs EnergyWireGameTest): without the pack's data pack, all of Ender IO's
-    // machines and recipes are live there and skew the congruency audit the other GameTests check.
-    if (project.hasProperty('withEnderIO')) localRuntime 'maven.modrinth:49ZofO4f:dwJgjnxp'
     // Curios API 9.6.1+1.21.1 (project vvuO3ImH, version 8lywiRts; LGPL-3.0): the ammo slots are its `ammo` slot type.
     // Soft: only compat/curios names its classes, behind ModList.isLoaded("curios"). Same version as pack/mods/curios.pw.toml.
     compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
@@ -185,7 +179,7 @@ dependencies {
     compileOnly 'maven.modrinth:Rw1NrDzF:8421rqFF'
     // In the dev run only with -PwithMysticalAgriculture (runs MysticalCropsGameTest). Without the pack's data pack MA's
     // ores and reprocessor are live there, so the congruency audit (everyPieceWorksWithItsSiblingsSystems) fails in
-    // that run, as with -PwithEnderIO.
+    // that run.
     if (project.hasProperty('withMysticalAgriculture')) {
         localRuntime 'maven.modrinth:C95ReXie:4Wc9oVPI'
         localRuntime 'maven.modrinth:Rw1NrDzF:8421rqFF'
@@ -266,7 +260,7 @@ dependencies {
     compileOnly 'maven.modrinth:8BmcQJ2H:fTQxFFMT'   // GeckoLib 4.9.5: Neo Vitae's altar tile implements its GeoBlockEntity
     // In the dev run only with -PwithMagic (runs ResonanceFaceGameTest, #384): the three magic mods and their
     // libraries (Patchouli 1.21.1-93, GeckoLib 4.9.5, Modonomicon 1.123.1), plus Create 6.0.10, Create Dragons Plus
-    // 1.11.9 and Create: Enchantment Industry 2.4.2 for Liquid Resonance and a Create tank. Opt-in like Ender IO:
+    // 1.11.9 and Create: Enchantment Industry 2.4.2 for Liquid Resonance and a Create tank. Opt-in:
     // without the pack's data pack their recipes skew the congruency audit the other tests check.
     if (project.hasProperty('withMagic')) {
         localRuntime('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false }

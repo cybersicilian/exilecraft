@@ -1,0 +1,139 @@
+package com.cybersicilian.exile_core.wiring;
+
+import com.cybersicilian.exile.rules.wiring.WireColour;
+import java.util.Arrays;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Moves FE for one tile. Energy enters a colour's network at a block connection set to take it (extract or both),
+ * pulled each tick or pushed in by the block, and goes straight on to the network's connections that give it out
+ * (insert or both), taking turns so every machine gets its share. Each connection moves at most
+ * {@link Wiring#RATE} FE a tick. The wires hold nothing. A redstone signal into the tile stops it taking energy in,
+ * a breaker in the line.
+ */
+final class WireEnergy {
+    private final WireBundleBlockEntity be;
+    private final int[] used = new int[24];
+    private long usedTick = Long.MIN_VALUE;
+    private final int[] cachedAt = {-1, -1, -1, -1};
+    @SuppressWarnings("unchecked")
+    private final List<WireGrid.End>[] cached = new List[4];
+    private final int[] turn = new int[4];
+
+    WireEnergy(WireBundleBlockEntity be) { this.be = be; }
+
+    /** One tick: pull from every block connection that gives energy into the wire. */
+    void pull() {
+        Level level = be.getLevel();
+        if (level == null || breaker(level)) return;
+        WireLook look = be.look();
+        for (WireColour c : WireColour.values()) {
+            for (Direction d : Direction.values()) {
+                if (!look.toBlock(c, d) || !be.mode(c, d).extracts()) continue;
+                IEnergyStorage src = neighbour(level, be.getBlockPos(), d);
+                if (src == null || !src.canExtract()) continue;
+                int offer = src.extractEnergy(budget(level, c, d), true);
+                if (offer <= 0) continue;
+                int fits = deliver(level, c, offer, d, true);
+                if (fits <= 0) continue;
+                spend(c, d, deliver(level, c, src.extractEnergy(fits, false), d, false));
+            }
+        }
+    }
+
+    /** The storage a neighbour pushing in on {@code side} sees, or null when no colour takes energy there. */
+    @Nullable IEnergyStorage face(@Nullable Direction side) {
+        if (side == null) return null;
+        WireLook look = be.look();
+        for (WireColour c : WireColour.values()) {
+            if (look.toBlock(c, side) && be.mode(c, side).extracts()) return new Face(side);
+        }
+        return null;
+    }
+
+    private boolean breaker(Level level) { return level.hasNeighborSignal(be.getBlockPos()); }
+
+    private int budget(Level level, WireColour c, Direction d) {
+        if (level.getGameTime() != usedTick) {
+            usedTick = level.getGameTime();
+            Arrays.fill(used, 0);
+        }
+        return Math.max(0, Wiring.RATE - used[c.ordinal() * 6 + d.get3DDataValue()]);
+    }
+
+    private void spend(WireColour c, Direction d, int fe) { used[c.ordinal() * 6 + d.get3DDataValue()] += fe; }
+
+    /** Gives up to {@code amount} to colour {@code c}'s takers, never back to where it came in ({@code from}). */
+    private int deliver(Level level, WireColour c, int amount, Direction from, boolean simulate) {
+        List<WireGrid.End> ends = ends(level, c);
+        if (ends.isEmpty() || amount <= 0) return 0;
+        int left = amount;
+        int start = Math.floorMod(turn[c.ordinal()], ends.size());
+        for (int i = 0; i < ends.size() && left > 0; i++) {
+            WireGrid.End e = ends.get((start + i) % ends.size());
+            if (e.side() == from && e.wire().equals(be.getBlockPos())) continue;
+            IEnergyStorage to = neighbour(level, e.wire(), e.side());
+            if (to != null && to.canReceive()) left -= to.receiveEnergy(left, simulate);
+        }
+        if (!simulate) turn[c.ordinal()]++;
+        return amount - left;
+    }
+
+    private List<WireGrid.End> ends(Level level, WireColour c) {
+        int i = c.ordinal();
+        if (cachedAt[i] != WireGrid.version() || cached[i] == null) {
+            cached[i] = WireGrid.inserts(level, be.getBlockPos(), c);
+            cachedAt[i] = WireGrid.version();
+        }
+        return cached[i];
+    }
+
+    private static @Nullable IEnergyStorage neighbour(Level level, BlockPos wire, Direction side) {
+        BlockPos n = wire.relative(side);
+        return level.isLoaded(n) ? level.getCapability(Capabilities.EnergyStorage.BLOCK, n, side.getOpposite()) : null;
+    }
+
+    /** A block pushing FE in on one side: each colour that takes energy there passes it on, up to its rate. */
+    private final class Face implements IEnergyStorage {
+        private final Direction side;
+
+        Face(Direction side) { this.side = side; }
+
+        @Override
+        public int receiveEnergy(int amount, boolean simulate) {
+            Level level = be.getLevel();
+            if (level == null || level.isClientSide || amount <= 0 || breaker(level)) return 0;
+            WireLook look = be.look();
+            int taken = 0;
+            for (WireColour c : WireColour.values()) {
+                if (taken >= amount) break;
+                if (!look.toBlock(c, side) || !be.mode(c, side).extracts()) continue;
+                int sent = deliver(level, c, Math.min(amount - taken, budget(level, c, side)), side, simulate);
+                if (!simulate) spend(c, side, sent);
+                taken += sent;
+            }
+            return taken;
+        }
+
+        @Override
+        public int extractEnergy(int amount, boolean simulate) { return 0; }
+
+        @Override
+        public int getEnergyStored() { return 0; }
+
+        @Override
+        public int getMaxEnergyStored() { return 0; }
+
+        @Override
+        public boolean canExtract() { return false; }
+
+        @Override
+        public boolean canReceive() { return true; }
+    }
+}

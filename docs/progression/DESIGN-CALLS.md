@@ -3456,3 +3456,23 @@ Recorded in [design-calls-sweep-1130.md](design-calls-sweep-1130.md) while this 
 goggles worn as an accessory; the Netter's net perks; Enderite and its Foundry breaking; the Act 8 mining tier; the
 smeltery alloying only with the Keeper's Crucible (Create's mixer stays a road); brine lithium at Act 5; food-fluid
 batches averaged by volume and kept slower in cold tanks; Legend Seeker's marks, lures and night lines.
+## Energy wires without Ender IO (#1230, 30 Nov 2026)
+
+Ian chose "Rebuild wires, drop it": the four wire colours and the facades are Exile Core's own blocks
+(`docs/wiring-conduits.md`) and Ender IO left the pack. Defaults taken without asking; Ian can overrule any:
+
+1. **The wrench configures a side in place; there is no screen.** Right-clicking a strand's arm cycles that colour's
+   side both → insert → extract → off, and on a join to another wire turns it on or off; the action bar says which.
+   Fewer clicks than Ender IO's screen, and nothing to learn but the wrench.
+2. **No per-connection priority.** Ender IO let each connection carry a number; ours share round-robin, every insert
+   end in turn. Rule 2 (verbs, not numbers): a player who wants one machine fed first wires it on its own colour.
+3. **Redstone is a breaker.** A redstone signal into a wire tile stops it taking energy in; Ender IO's per-side
+   redstone modes are gone. A lever cuts a circuit, which is the one job redstone had on the wires.
+4. **Facades keep Ender IO's four kinds and their meaning.** Plain shows the wires only through a paint that lets light
+   through (glass); transparent hides them even then; hardened takes obsidian's blast resistance and hardness. An
+   unpainted facade can't be put on (it says to paint it at the bench first).
+5. **Ids kept 1:1 in Exile Core's namespace** (`exile_core:conduit_binder`, `exile_core:conduit_facade`, ...); the
+   four wires are `exile_core:<colour>_wire`, four items for one block, `exile_core:wire_bundle`. Recipes are the same
+   shapes as before (5 binder, 2 copper wire, a dye and a lead plate make 8).
+6. **Not checked in a client yet.** GameTests prove the colours, the flow, the rate and the facades; the look (strands,
+   facade tint, reveal) waits for a client check, #1252.

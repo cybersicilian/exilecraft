@@ -101,7 +101,6 @@
 		"mcwwindows:pane_window",
 		# unload.py begin (generated from the ledger, #1105)
 		# Entry sets whose vanilla-wood originals the ledger cuts, or hides for a named replacement
-		"enderio:silent_pressure_plate",
 		"quark:chest",
 		"quark:leaf_carpet",
 		"quark:lootr_chest",

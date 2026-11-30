@@ -55,7 +55,7 @@ Survive the Nether: its heat and the lava sea between you and anything worth hav
 | --- | --- | --- | --- | --- |
 | alchemy | drink a timed shield | Ember-hide draught: four minutes of fire resistance from cinderbloom and steam-toad oil. | `exile_core:alchemy` | ● built |
 | move | fly over it | Fly over it: a hot-air balloon craft or the hover pack. | `aeronautics:balloons`, `create_jetpack:jetpack` | ● built |
-| build | bridge and wall it | Bridge and wall it: obsidian and blast-proof facades. | `enderio:facades`, `minecraft:nether` | ● built |
+| build | bridge and wall it | Bridge and wall it: obsidian and blast-proof facades. | `exile_core:facades`, `minecraft:nether` | ● built |
 | gear | wear protection | Fire protection on Tinkers armour. | `tconstruct:modifiers` | ● built |
 
 ## Act 5: act5-bosses

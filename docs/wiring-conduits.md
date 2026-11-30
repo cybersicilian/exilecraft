@@ -1,77 +1,83 @@
-# Energy wires (Ender IO conduits)
+# Energy wires and facades (Exile Core)
 
-Ian, 2026-11-29: Ender IO is the pack's **energy conduit**, and a tile must hold the **four wire colours** (red, blue,
-green, yellow). Items, fluids and gases stay on Create (pipes, belts, funnels). Signal wiring (Terraria-style
-triggers, gates and actuators) stays Exile Core's own plan in #22; Ender IO's redstone conduit is not used.
+Ian, 2026-11-29: the pack's **energy conduit** holds **four wire colours** (red, blue, green, yellow) in one tile.
+Items, fluids and gases stay on Create (pipes, belts, funnels). Signal wiring (Terraria-style triggers, gates and
+actuators) is a separate plan, #22. Until 30 Nov 2026 the wires were four conduit types in Ender IO's bundle; Ian chose
+"Rebuild wires, drop it" (#1230), so they are Exile Core's own blocks and Ender IO is out of the pack. Ids kept Ender
+IO's names where it had them (`exile_core:conduit_binder`, `exile_core:conduit_facade`, ...).
 
 ## What a player gets
 
 | Thing | Act | Made | Notes |
 | --- | --- | --- | --- |
-| Red, Blue, Green, Yellow Energy Wire | 3 | 5 conduit binder, 2 copper wire, 1 dye, 1 bronze plate → 8 (Engineering 15) | Each colour is its own FE network. All four share one block and never join. 10,000 FE/t per wire (20 MW) |
-| Conduit Binder | 3 | gravel, sand and clay, fired in a furnace | Only wires and facades use it |
-| Conduit Facade, Transparent Facade | 3 | binder (and clear glass) | Hide wires inside a wall |
-| Hardened facades | 4 | add obsidian dust | Blast-proof |
-| Painting a facade | 3 | one facade and any block at the bench; the block comes back | `exile_core:paint_facade`, in place of Ender IO's Painting Machine |
-| Seeing wires behind facades | 0 | hold Create's wrench, or wear goggles (the wiring lens) | Create's wrench also configures and removes wires (Ender IO accepts any `#c:tools/wrench`). Worn: anything Create counts as goggles (#408) |
+| Red, Blue, Green, Yellow Energy Wire | 3 | 5 conduit binder, 2 copper wire, 1 dye, 1 lead plate → 8 (engineering bench, Engineering 15) | Each colour is its own FE network. All four share one tile and never join. 10,000 FE/t per connection (20 MW) |
+| Conduit Binder | 3 | gravel, sand and clay (the composite), fired in a furnace | Only wires and facades use it |
+| Conduit Facade, Transparent Conduit Facade | 3 | 8 binder (and clear glass) | Hide wires inside a wall |
+| Hardened facades | 4 | add obsidian dust | Blast-proof (obsidian's resistance and hardness) |
+| Painting a facade | 3 | one facade and any block at the bench; the block comes back | `exile_core:paint_facade` |
+| Seeing wires behind facades | 0 | hold a wrench (`#c:tools/wrench`), or wear goggles (anything Create counts: its goggles on the head or as an accessory, #918, or a helmet with goggles smithed on) | The facade goes and the strands show, so the wrench can aim at them |
 
-Wires connect to any block that holds FE (Crafts & Additions, the Oritech fork, AE2's energy acceptor and,
-once built, Exile Core's power cells). They replace Oritech's energy pipe, which is cut (#407): its charger and reactor
-energy port take any colour of wire. Oritech's superconductor is a crafting part only (late-tech call 9, Ian
-2026-11-30): power travels past Act 7 as a laser beam, its own grid (`docs/progression/design-calls-laser-power.md`). Right-clicking a connection with the wrench opens Ender IO's energy screen (insert, extract, redstone
-control, priority). Energy text reads in J and W (`libs/exile-rules` `units/EnergyUnits`, 1 FE = 100 J,
-1 FE/t = 2000 W).
+**Placing.** A wire item placed against a tile that lacks its colour joins that tile; otherwise it places a new tile.
+Wires connect to a neighbouring tile's same colour and to any block that holds FE (Crafts & Additions, the Oritech
+fork, AE2's energy acceptor, Exile Core's power cells). They replace Oritech's energy pipe, which is cut (#407): its
+charger, alt charger and reactor energy port take any colour (`#exile_core:energy_wires`). Past Act 7 power travels as a laser
+beam, its own grid (`docs/progression/design-calls-laser-power.md`, #1104); a Laser Receiver gives it back to wires.
+
+**The wrench** (any `#c:tools/wrench`, right-click):
+
+- on an arm to a block: cycles that colour's side **both → insert → extract → off**; the action bar says which;
+- on an arm to another wire, or on the core toward a side: turns that join **on or off**;
+- sneaking: takes the facade off first, then the strand aimed at (dropping the wire); the last strand breaks the tile.
+
+**Flow.** Wires hold nothing. Each tick a wire pulls from blocks on its *extract* sides and takes what is pushed into
+it, and hands it round-robin to every *insert* end of that colour's network, at most 10,000 FE per connection per
+tick. A **redstone signal into the tile stops it taking energy in** (a breaker), so a lever cuts a circuit.
+
+**Facades.** A painted facade on a tile makes it a full block in that paint's look (and tint), with full collision.
+Wires show through a plain facade only when its paint lets light through (glass); a transparent facade hides them even
+then. A wrench or goggles show them anyway. Breaking the tile drops every wire and the facade with its paint.
+
+Energy text reads in J and W (`libs/exile-rules` `units/EnergyUnits`, 1 FE = 100 J, 1 FE/t = 2000 W).
 
 ## How it is built
 
-- **Four conduit types** (`mods/exile-core/.../compat/enderio/`): an Ender IO bundle holds at most one conduit of each
-  type, so four colours in one tile need four types. `EnergyWires` registers `exile_core:{red,blue,green,yellow}_wire`
-  in Ender IO's conduit type registry, built like Ender IO's own energy type. `EnergyWire` is the conduit: Ender IO's
-  energy network, path speed limit and connection config, plus a colour that only joins itself.
-  `EnergyWireStorage` is the block-side FE handler (Ender IO's logic, reading the node's own wire). The bundle hands a
-  neighbour the first conduit's capability, so a wire answers only on a side where it is wired to a block in extract
-  mode. Otherwise one colour would shadow another.
-- **Data**: `data/exile_core/enderio/conduit/<c>_wire.json` (texture, name, rate, all data), recipes in
-  `data/exile_core/recipe/wiring/`, Engineering build XP in `exile/machine_xp/enderio.json`. All are conditional on
-  Ender IO being loaded. Textures are drawn by `tools/textures/wire_conduits.py` (our design on Ender IO's 64x64
-  layout).
-- **The rest of Ender IO is cut** (`docs/progression/ledger/wiring.csv`, generator
-  `tools/progression/generators/wiring/wiring_gen.py INDEX_DIR`):
-  - 1,240 of its 1,249 recipes are removed, keeping only the binder and facades.
-  - 36 Oritech `compat/enderio` recipes are removed.
-  - Its three global loot modifiers never fire.
-  - Its two Curios charm slots are not given to players.
-  - Create's wrench is added to `#enderio:enderio/hide_facades`.
-  - EMI: `enderio:conduit` is one item with a component per kind, so the hidden-items tag can't hide the cut kinds.
-    `assets/exile_core/emi/index/stacks/cut_conduits.json` removes Ender IO's own conduit stacks (energy tiers, item,
-    fluid, redstone, ME) from EMI's index by component, leaving the four wires.
-  - Ender IO's built-in data packs (`farming_station`, `enderface`, `niard`) are feature packs, off by default: the
-    boot-test world lists all three under `DataPacks.Disabled` (checked 2026-11-29). Nothing to do unless a world
-    turns them on.
-- **Worn reveal** (`mixin/compat/enderio/client/FacadeRevealMixin`, `compat/enderio/WornReveal`): Ender IO shows
-  wires only for a held `#enderio:enderio/hide_facades` item; the mixin also shows them while the player wears what
-  Create's `GogglesItem.isWearingGoggles` counts (Create goggles on the head or worn as an accessory, #918, and a helmet
-  with goggles smithed on). Create is reached by reflection.
-- **Dependency**: Exile Core compiles against Ender IO 8.2.14-beta (`build.gradle`, compileOnly). The dev run loads it
-  only with `-PwithEnderIO`, because without the pack's data pack all of Ender IO's machines are live and skew the
-  congruency audit.
+`mods/exile-core/src/main/java/com/cybersicilian/exile_core/wiring/`:
+
+- **One block, `exile_core:wire_bundle`** (`WireBundleBlock`, `WireBundleBlockEntity`): a colour bitmask, a mode per
+  colour per side (`WireMode`), packed links (per colour, six wire links and six block links, `WireLook`) and an
+  optional facade (`BlockState` + `FacadeKind`). The four wire items are `BlockItem`s of that block (`WireItem`).
+- **Geometry** (`WireGeometry`): the four cores sit on a tetrahedron around the centre, so seen down any axis the four
+  strands never touch. Shapes, the wrench's aim and the client model all use it.
+- **Network** (`WireGrid`, `WireEnergy`): a breadth-first walk of one colour's tiles, cached per tile and invalidated
+  by a version counter bumped on any wire change. Energy moves through NeoForge's `Capabilities.EnergyStorage.BLOCK`;
+  a side answers as an `IEnergyStorage` only where some colour extracts there, so one colour never shadows another.
+- **Wrench and reveal** (`WireWrench`, `WireReveal`, `WornReveal`): the wrench is a `RightClickBlock` handler, so it
+  works sneaking. `WornReveal` reaches Create's `GogglesItem.isWearingGoggles` by reflection.
+- **Client** (`client/WireBundleModel`, `client/WiringClient`): a baked-model wrapper draws the strands (baked once per
+  colours-and-links key) and the facade as its paint's own model; facades redraw when the reveal flips.
+- **Data**: recipes in `data/exile_core/recipe/wiring/`, `#exile_core:energy_wires`, Engineering build XP in
+  `exile/machine_xp/exile_core_wiring.json`; textures drawn by `tools/textures/wire_conduits.py`; ledger rows by
+  `tools/progression/generators/wiring/wiring_gen.py`.
 
 ## Checked
 
 - `libs/exile-rules` `WiringRulesTest` (colours, J/W) passes.
-- With `runGameTestServer -PwithEnderIO`, `EnergyWireGameTest` passes: four colours fit in one tile and a second red
-  does not, colours never join, and the facade paint recipe works and returns the block.
-- A clone of the pack's boot server with Ender IO, this Exile Core build and the repo's data packs reached Done in 33 s
-  with no Ender IO, Exile Core or Oritech parse errors (2026-11-29).
+- `runGameTestServer`: `WireGameTest` passes (2026-11-30, 319 required tests): four colours share a tile, a second red
+  does not fit, colours never join and an *off* side unjoins; FE runs on each colour alone between test batteries
+  (25,000 FE on red at no more than 10,000 a tick, and each other colour's own amount) and lands only in its own sink;
+  a stone-brick facade is a full block and hides the wires, glass shows them through a plain facade but not a
+  transparent one, hardened takes obsidian's blast resistance, the tile drops its wires and the painted facade; the
+  bench paints a facade and returns the block. `MachineXpGameTest` sees `exile_core:wire_bundle`.
 
 ## Not yet checked (needs a client)
 
-Placing and wiring in a world, energy actually flowing generator to machine on one colour only, the textures,
-facades in a wall, the wrench reveal, the tooltip. See the issue linked from HANDOFF.md.
+The look in a world: strands, sockets and textures, a facade in a wall and its tint, the wrench and goggles reveal,
+the action-bar messages, tooltips. [#1252](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1252).
 
 ## Extension points
 
-- More colours or a later tier: add a `WireColour` (libs/exile-rules) or a second conduit JSON per colour with a higher
-  `transfer_rate`. Ender IO lets a faster conduit of the same type replace a slower one in place, but rule 2 asks for a
-  new verb, not a number.
-- The signal wiring (#22) reuses `WireColour`.
+- More colours: add a `WireColour` (libs/exile-rules) and a `CORNER` in `WireGeometry`; the link packing has room for
+  five colours in a `long`.
+- A later tier would be a new verb, not a faster wire (rule 2); the power ladder's next step is lasers (#1104).
+- The signal wiring (#22) reuses `WireColour` and can reuse the bundle's colour/side model.
+- `TestBatteries` gives any GameTest an FE battery on a lodestone outside production.

@@ -31,37 +31,25 @@
   ],
   "wares": [
     {
-      "item": "enderio:conduit",
+      "item": "exile_core:red_wire",
       "count": 8,
-      "copper": 120,
-      "components": {
-        "enderio:conduit": "exile_core:red_wire"
-      }
+      "copper": 120
     },
     {
-      "item": "enderio:conduit",
+      "item": "exile_core:blue_wire",
       "count": 8,
-      "copper": 120,
-      "components": {
-        "enderio:conduit": "exile_core:blue_wire"
-      }
+      "copper": 120
     },
     {
-      "item": "enderio:conduit",
+      "item": "exile_core:green_wire",
       "count": 8,
       "copper": 120,
-      "components": {
-        "enderio:conduit": "exile_core:green_wire"
-      },
       "after": "boss/foundry_keeper"
     },
     {
-      "item": "enderio:conduit",
+      "item": "exile_core:yellow_wire",
       "count": 8,
       "copper": 120,
-      "components": {
-        "enderio:conduit": "exile_core:yellow_wire"
-      },
       "after": "boss/foundry_keeper"
     }
   ]

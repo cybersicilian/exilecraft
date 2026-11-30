@@ -41,7 +41,6 @@
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
-    "enderio.client.FacadeRevealMixin",
     "jumpoverfences.client.FenceHopMixin"
   ],
   "injectors": {

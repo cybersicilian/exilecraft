@@ -5,7 +5,7 @@ import java.util.Optional;
 
 /**
  * The pack's four wire colours (design document, Wiring instead of redstone): wires of different colours share a
- * block and never connect, so one tile can hold four separate circuits. The energy wires (Ender IO conduits, #22) use
+ * block and never connect, so one tile can hold four separate circuits. The energy wires (Exile Core wiring, #1230) use
  * them today; the signal wiring will use the same four.
  */
 public enum WireColour {

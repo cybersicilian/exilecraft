@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "exile_core:transparent_conduit_facade"
+    },
+    "O": {
+      "tag": "c:dusts/obsidian"
+    }
+  },
+  "pattern": [
+    " O ",
+    "OFO",
+    " O "
+  ],
+  "result": {
+    "id": "exile_core:transparent_hardened_conduit_facade",
+    "count": 1
+  }
+}
