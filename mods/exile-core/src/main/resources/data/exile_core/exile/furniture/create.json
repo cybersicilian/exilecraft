@@ -279,7 +279,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:black_postbox": {
     "category": "decor",
@@ -297,7 +297,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:blue_postbox": {
     "category": "decor",
@@ -321,7 +321,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:brown_postbox": {
     "category": "decor",
@@ -369,7 +369,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:cyan_postbox": {
     "category": "decor",
@@ -435,7 +435,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:gray_postbox": {
     "category": "decor",
@@ -453,7 +453,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:green_postbox": {
     "category": "decor",
@@ -495,7 +495,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:light_blue_postbox": {
     "category": "decor",
@@ -513,7 +513,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:light_gray_postbox": {
     "category": "decor",
@@ -531,7 +531,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:lime_postbox": {
     "category": "decor",
@@ -549,7 +549,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:magenta_postbox": {
     "category": "decor",
@@ -639,7 +639,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:olive_postbox": {
     "category": "decor",
@@ -681,7 +681,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:pink_postbox": {
     "category": "decor",
@@ -699,7 +699,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:purple_postbox": {
     "category": "decor",
@@ -717,7 +717,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:red_postbox": {
     "category": "decor",
@@ -855,7 +855,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:white_postbox": {
     "category": "decor",
@@ -873,7 +873,7 @@
     "category": "decor",
     "value": 2,
     "room": "study",
-    "act": 1
+    "act": 2
   },
   "create:yellow_postbox": {
     "category": "decor",
@@ -897,7 +897,7 @@
     "category": "lamp",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "create:placard": {
     "category": "decor",

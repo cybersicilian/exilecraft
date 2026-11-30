@@ -99,7 +99,7 @@
     "category": "storage",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "farmersdelight:canvas_rug": {
     "category": "rug",

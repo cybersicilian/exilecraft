@@ -3,13 +3,13 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:acacia_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:arolla_pine_bench": {
     "category": "seat",
@@ -27,7 +27,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:arolla_pine_desk_chair": {
     "category": "seat",
@@ -39,7 +39,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:aspen_bench": {
     "category": "seat",
@@ -57,7 +57,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:aspen_desk": {
     "category": "desk",
@@ -75,7 +75,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:aspen_wardrobe": {
     "category": "storage",
@@ -99,7 +99,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:baobab_desk": {
     "category": "desk",
@@ -117,7 +117,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:baobab_wardrobe": {
     "category": "storage",
@@ -129,13 +129,13 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:birch_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:boat_in_a_jar": {
     "category": "decor",
@@ -159,7 +159,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:cactus_desk": {
     "category": "desk",
@@ -177,7 +177,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:cactus_wardrobe": {
     "category": "storage",
@@ -189,13 +189,13 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:cherry_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:chestnut_bench": {
     "category": "seat",
@@ -213,7 +213,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:chestnut_desk": {
     "category": "desk",
@@ -231,7 +231,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:chestnut_wardrobe": {
     "category": "storage",
@@ -255,7 +255,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:cypress_desk": {
     "category": "desk",
@@ -273,7 +273,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:cypress_wardrobe": {
     "category": "storage",
@@ -285,55 +285,55 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:dark_cherry_cabinet": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:dark_cherry_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:dark_cherry_desk": {
     "category": "desk",
     "value": 6,
     "room": "study",
-    "act": 0
+    "act": 2
   },
   "furniture:dark_cherry_desk_chair": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 2
   },
   "furniture:dark_cherry_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:dark_cherry_wardrobe": {
     "category": "storage",
     "value": 5,
     "room": "bedroom",
-    "act": 0
+    "act": 2
   },
   "furniture:dark_oak_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:dark_oak_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:ebony_bench": {
     "category": "seat",
@@ -351,7 +351,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:ebony_desk": {
     "category": "desk",
@@ -369,7 +369,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:ebony_wardrobe": {
     "category": "storage",
@@ -393,7 +393,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:fan_palm_desk": {
     "category": "desk",
@@ -411,7 +411,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:fan_palm_wardrobe": {
     "category": "storage",
@@ -435,7 +435,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:fir_desk": {
     "category": "desk",
@@ -453,7 +453,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:fir_wardrobe": {
     "category": "storage",
@@ -465,13 +465,13 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:jungle_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:lamp_wall_black": {
     "category": "lamp",
@@ -639,7 +639,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:larch_desk": {
     "category": "desk",
@@ -657,7 +657,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:larch_wardrobe": {
     "category": "storage",
@@ -669,25 +669,25 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:mangrove_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:oak_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:oak_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:palm_bench": {
     "category": "seat",
@@ -705,7 +705,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:palm_desk": {
     "category": "desk",
@@ -723,7 +723,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:palm_wardrobe": {
     "category": "storage",
@@ -747,7 +747,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:pine_desk_chair": {
     "category": "seat",
@@ -759,7 +759,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:plated_street_lantern": {
     "category": "lamp",
@@ -873,13 +873,13 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:spruce_grandfather_clock": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:street_lantern": {
     "category": "lamp",
@@ -915,7 +915,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:swamp_cypress_desk": {
     "category": "desk",
@@ -933,7 +933,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:swamp_cypress_wardrobe": {
     "category": "storage",
@@ -957,7 +957,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:swamp_oak_desk": {
     "category": "desk",
@@ -975,7 +975,7 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "furniture:swamp_oak_wardrobe": {
     "category": "storage",
