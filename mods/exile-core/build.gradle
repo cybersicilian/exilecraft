@@ -58,6 +58,7 @@ neoForge {
                 withCelestech: ['celestech'],
                 withLetsDo: ['herbalbrews', 'vinery', 'foundation', 'architectury'],
                 withChemLib: ['chemlib'],
+                withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -188,6 +189,18 @@ dependencies {
     if (project.hasProperty('withTide')) {
         localRuntime files(project.withTide ?: '../tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar')
         localRuntime 'maven.modrinth:cloth-config:izKINKFg'
+    }
+    // Create 6.0.10 (LNytGWDc/UjX6dr61; MIT) and Create: Integrated Farming 1.4.4 (9k1pAsfR/3WTN4xaW; LGPL-3.0-or-later), as
+    // pinned in pack/mods/: the fishing net's Netter gates (#1062). Soft: only compat/cif and mixin/compat/cif name
+    // their classes, behind ModList.isLoaded and CompatMixinPlugin. In the dev run only with -PwithIntegratedFarming
+    // (runs FishTrapsGameTest), with Create Dragons Plus 1.11.9, which CIF needs; opt-in like -PwithMagic, since
+    // without the pack's data pack Create's recipes skew the congruency audit.
+    compileOnly 'maven.modrinth:LNytGWDc:UjX6dr61'
+    compileOnly 'maven.modrinth:9k1pAsfR:3WTN4xaW'
+    if (project.hasProperty('withIntegratedFarming')) {
+        localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'   // Create 6.0.10
+        localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9
+        localRuntime 'maven.modrinth:9k1pAsfR:3WTN4xaW'   // Create: Integrated Farming 1.4.4
     }
     // In the dev run only with -PwithWeather2 (runs Weather2GameTest), so storms never touch the other GameTests.
     if (project.hasProperty('withWeather2')) {
