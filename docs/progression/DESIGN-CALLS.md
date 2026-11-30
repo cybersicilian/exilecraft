@@ -350,6 +350,8 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
 11. **Ultimine reach from Mining (#932).** FTB Ultimine's own limit stays 3 blocks; the Mining skill adds to it
     through Ultimine's `max_blocks_modifier` attribute: 8 blocks at level 30, 16 at 45, 24 at 60, 32 at 70, 48 at 85,
     64 at 99 (`libs/exile-rules/.../skills/UltimineRange.java`). A sensible default; the steps are the numbers to tune.
+12. **Withering (#928).** Tinkers modifier from a wither skeleton skull at the tinker station: hits wither the target,
+    armor with it keeps wither off the wearer. Default: keep, the skull's one verb.
 
 ## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
 
