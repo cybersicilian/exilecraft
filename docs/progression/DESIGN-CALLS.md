@@ -2351,3 +2351,8 @@ update). One call per mod; each names the mod's one verb.
 2. **Create: Train Perspective (#883): keep.** Verb: the camera leans with the train you ride. Client only, no
    content. Budget: one camera transform per frame while seated on a train, so no row of the #36 budget moves
    (`BOOT-TEST.md` fps table); measured with the rest in #344.
+3. **Better Clouds (#884): keep, in place of Simple Clouds.** Verb: clouds with volume, the weather you can see
+   coming. Simple Clouds was never pinned, so nothing leaves. Client only. Budget: it replaces vanilla's cloud pass
+   rather than adding one, and its distance follows view distance, so the 12-chunk budget holds (`BOOT-TEST.md` fps
+   table). Under the pack shader it keeps drawing (Iris support on by default); its Complementary Reimagined preset is
+   chosen at the playtest (#672), since its config file format is the mod's own and a wrong one resets.
