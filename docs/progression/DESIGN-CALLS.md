@@ -298,7 +298,14 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    Recommend cut only the vein hammer: veining is Ultimine's, and 3x3 is a tool trait. Applied: vein hammer cut.
 5. **Smeltery alloying at Act 1.** The tab opens the alloy tank at Act 4, but Create's mixer makes brass at Act 1.
    Options: lock alloying (hook 4), or let the smeltery alloy the same recipes from Act 1 as a second machine.
-   Recommend lock. Applied: data unchanged, hook recorded.
+   Recommend lock. **Decided (Ian, 30 Nov 2026, #930):** no unlock flag. "It shouldn't be a hard unlock, but just
+   require the crucible. Skills and bosses are the only hard lock for content." The Keeper's Crucible (the Foundry
+   Keeper's drop) is now a block. A smeltery alloys only while one sits in its shell (wall, floor or a block
+   touching the structure); the alloyer only with one on a side (`exile_tinkers/alloy/AlloyCrucible`,
+   `AlloyingModuleMixin`, `AlloyCrucibleGameTest`). Melting and casting need no crucible. The crucible comes back
+   from a crafting grid like a bucket (`KeepersCrucibleItem`), so kindling it for the Slag Regent or fitting it to an
+   iron backpack never costs the player alloying; that makes the Regent's summon cost magma cream only. Create's mixer keeps its own
+   brass and bronze; whether other alloy routes need the crucible too is open in the report to Ian.
 6. **ParCool's own tree until the Agility hook.** Options: keep it (a second progression for a while), or unlock all
    moves now. Recommend keep. Applied: kept.
 7. **Lure modifier input (wave 2).** Cheese is cut. Options: spider eyes, a raw fish, or cut Lure. Applied: 3 spider eyes.
@@ -352,6 +359,11 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     64 at 99 (`libs/exile-rules/.../skills/UltimineRange.java`). A sensible default; the steps are the numbers to tune.
 12. **Withering (#928).** Tinkers modifier from a wither skeleton skull at the tinker station: hits wither the target,
     armor with it keeps wither off the wearer. Default: keep, the skull's one verb.
+13. **The Act 8 mining tier (#929, #860; Ian, 30 Nov 2026).** Enderite is the tier-8 head
+    (`exile_tinkers:tier_8_heads`). Blocks in `exile_tinkers:needs_tier_8_tool` drop and mine at speed only for a tool
+    with an Enderite head (`compat/TierEight`, a harvest check; `TierEightGameTest`). Defaults applied for the tag:
+    platinum, ilmenite, spodumene and Alex's Caves radrock uranium (Ian's list), plus titanium and the deepslate
+    uranium and uranium crystal, which sit at the same act. Every entry is optional, so a missing mod is skipped.
 
 ## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
 
@@ -638,6 +650,10 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     applied: (a)** in material-roles.md; the recipe and hide moves are in #1083.
 20. **Regalium's job (#617).** Applied: the Stoneborn's barter crystal, the Undergarden's one market currency, never
     coin and never melted to coin (rule: coins can't be made). Its row is `ok`.
+21. **Lithium from brine (#946; Ian, 30 Nov 2026: brine earlier and slower, spodumene the later bulk source).**
+    Default applied: Create superheated mixing, Act 5 (the Slag Regent's blaze tier), a bucket of water and 4 salt
+    give back 2 salt and a 1 in 4 chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene
+    stays Act 8 and gives lithium by the ore. The numbers are the ones to tune.
 
 ## nature
 
@@ -2849,8 +2865,13 @@ the measure of success is the curve.
 3. **Displace's lunge is a sprinting, fully charged hit**, so ordinary swings never teleport you. It needs open ground
    behind the target. An arrow turns the hit's knockback toward the shooter (0.4 to 1.6, more for far targets),
    still reduced by knockback resistance.
-4. **Enderite waits for its ore.** The Displace modifier is built and tested; the Enderite ore, ingot and Tinkers
-   material that carry it are not (no Enderite item exists since Cataclysm left), so the Act 8 cells stay `designed`.
+4. **Enderite is Exile Wilderness's outer-End ore** (Ian, 30 Nov, #1073). `exile_wilderness:enderite_ore` (end stone,
+   diamond tool) breaks into raw enderite, smelted or blasted to `exile_wilderness:enderite_ingot` (`#c:ingots/enderite`).
+   The ore pack places it in the outer End only: size 4, 16 tries a chunk, half the air-exposed blocks discarded
+   (platinum is size 5, 40 tries), so it is dug for. `exile_tinkers:enderite` is a tool-only material (head, handle,
+   binding, grip, limb; no armour, since Displace is a blow), netherite mining tier, 1300 durability, 3.5 attack,
+   8.0 speed, trait Displace; forged hot at 1500 °C on the steel anvil like cobalt. It is also the Act 8 head
+   material that mines the tier-8 ores (#929). Starting numbers.
 
 ## Remaining mod metals (#934, 30 Nov 2026)
 

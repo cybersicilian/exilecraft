@@ -15,6 +15,8 @@ import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
 import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
+import com.cybersicilian.exile_frontier.foundry.KeepersCrucibleBlock;
+import com.cybersicilian.exile_frontier.foundry.KeepersCrucibleItem;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -235,9 +237,15 @@ public final class FrontierRegistries {
             new Item.Properties());
     public static final DeferredItem<Item> BELL_SHARD = ITEMS.registerSimpleItem("bell_shard", new Item.Properties());
 
-    /** The Foundry Keeper's boss core. It gates the Nether tier of Exile Tinkers casting (high-heat alloys). */
-    public static final DeferredItem<Item> KEEPERS_CRUCIBLE = ITEMS.registerSimpleItem("keepers_crucible",
-            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    /**
+     * The Foundry Keeper's boss core, a block (#930): set into or against a Tinkers smeltery (or beside an alloyer), it
+     * lets that smeltery alloy. No unlock: the smeltery needs the crucible itself.
+     */
+    public static final DeferredBlock<KeepersCrucibleBlock> KEEPERS_CRUCIBLE_BLOCK = BLOCKS.registerBlock("keepers_crucible",
+            KeepersCrucibleBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(5.0F, 1200.0F)
+                    .sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops().lightLevel(s -> 7).noOcclusion());
+    public static final DeferredItem<KeepersCrucibleItem> KEEPERS_CRUCIBLE = ITEMS.registerItem("keepers_crucible",
+            p -> new KeepersCrucibleItem(KEEPERS_CRUCIBLE_BLOCK.get(), p), new Item.Properties().rarity(Rarity.RARE).fireResistant());
     /** Scorchsteel: the Keeper's metal. Exile Tinkers turns it into a fire-touched head material. */
     public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
             new Item.Properties().fireResistant());

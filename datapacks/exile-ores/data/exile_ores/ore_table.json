@@ -267,6 +267,17 @@
       "min_y": 0,
       "max_y": 256,
       "requires_mod": "oritech"
+    },
+    {
+      "name": "enderite",
+      "act": 8,
+      "blocks": [
+        "exile_wilderness:enderite_ore"
+      ],
+      "dimension": "the_end",
+      "min_y": 0,
+      "max_y": 256,
+      "requires_mod": "exile_wilderness"
     }
   ],
   "stones": [

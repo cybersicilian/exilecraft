@@ -4,6 +4,8 @@
 - The atlas: a leather-bound book seen from the upper left, so the light falls the way it does on every pack item:
   the gilt-edged page tops and the spine catch it, the bottom and right edges are in shadow. A brass compass rose is
   tooled into the cover, its top and left points lit.
+- Raw enderite and the enderite ingot (#1073): the pack's raw chunk and Frontier ingot (oritech_items' shapes, so every
+  raw metal and ingot shares a silhouette) on palette.json's `enderite` ramp.
 
     python3 tools/textures/wild_items.py [--check]
 """
@@ -15,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from core_items_art import DIGITS, Legend, pal  # noqa: E402
+from oritech_items import draw  # noqa: E402
 from sprite_kit import ascii_canvas  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -46,13 +49,21 @@ ATLAS_LEGEND: Legend = {**pal("leather", DIGITS), **{"a": ("parchment", 2), "b":
                         "k": ("brass", 1)}
 
 SPRITES = {"atlas": (ATLAS, ATLAS_LEGEND)}
+# item -> (oritech_items kind, ramp, seed)
+METALS = {"raw_enderite": ("raw", "enderite", 611), "enderite_ingot": ("ingot", "enderite", 612)}
+
+
+def images() -> dict[str, "Image.Image"]:
+    out = {name: ascii_canvas([row.replace(" ", ".") for row in art], legend).render(RAMPS)
+           for name, (art, legend) in SPRITES.items()}
+    out.update({name: draw(kind, mat, seed).render(RAMPS) for name, (kind, mat, seed) in METALS.items()})
+    return out
 
 
 def main() -> int:
     check = "--check" in sys.argv
     stale = []
-    for name, (art, legend) in SPRITES.items():
-        img = ascii_canvas([row.replace(" ", ".") for row in art], legend).render(RAMPS)
+    for name, img in images().items():
         path = OUT / f"{name}.png"
         if check:
             from PIL import Image, ImageChops

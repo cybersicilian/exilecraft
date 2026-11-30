@@ -173,6 +173,12 @@ dependencies {
         localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'
         localRuntime 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
     }
+    // -PwithCelestech (dev only): CelesTech 0.1.10 (CurseForge 1797008, file 9858526, as pack/mods pins) with GeckoLib
+    // 4.9.5, so TierEightGameTest mines a real tier-8 ore (spodumene) through the harvest check (#929); it skips without.
+    if (project.findProperty('withCelestech')) {
+        localRuntime "curse.maven:celestech-1797008:9858526"
+        localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    }
     // Exile Lens (dev only), for unattended tours of this client: only with -PlensTour, never in the jar.
     if (project.findProperty('lensTour')) localRuntime "com.cybersicilian.exile_lens:exile_lens:0.1.0"
     // Act 0 (act0/): knapping's fit rule (com.cybersicilian.exile.rules.knapping) and Smithing XP (ExileXp) come

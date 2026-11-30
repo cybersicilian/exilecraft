@@ -138,7 +138,7 @@ Status key:
 | Platinum | 8 | Catalysts | machine, alchemy | ok (its coin role is gone) |
 | Uranium | 8 | Fission fuel | world | ok |
 | Duratium | 8 | Late machine frames only: no armor, no Tinkers row | machine | ok (C2 applied) |
-| Lithium | 8-9 | The light cell: the advanced battery (portable power) | machine | ok (C6 applied) |
+| Lithium | 5-9 | The light cell: the advanced battery (portable power) | machine | ok (C6 applied) |
 | Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 | machine | ok |
 | Tungsten | 9 | Carbide: drill bits. Drill carbide is its form (Superb Warfare's cemented carbide) | machine | ok (C8 applied) |
 | Engine bronze, gunmetal, drill carbide | 9 | Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut | none | resolved (C8) |

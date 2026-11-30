@@ -2555,7 +2555,7 @@
     {
       "id": "alexscaves:radrock_uranium_ore",
       "act": 8,
-      "change": "hook",
+      "change": "gate",
       "skill": "mining",
       "level": 55
     },
