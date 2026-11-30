@@ -76,6 +76,13 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    table, so all three pay a normal gem (and 3-5 gold coins) per player; the Meridian Keeper's own table pays a
    flawless one. Options were: (a) the shared table at the Act 6 grade, Suns' mythic gem with its own entity (#734);
    (b) flawless for all three. Default applied: (a), no gem above its act.
+11. **The four Dissonant-only modifiers keep one verb each** (#888). The Keeper's plan gave it Thermal Shock (a hit
+   on a burning enemy puts the fire out for bonus damage), the same verb as the Regent's Smother. The Regent keeps
+   Smother: it is the fire boss. The Keeper's becomes **Brittle Cast**, from its own quench: a hit on a wet enemy (in
+   water or rain, or doused in the last 3 seconds) leaves it brittle for 60 ticks, and the next hit on it deals +4
+   and ends the mark. So the four are Afterring (the Ring: the same target rings again), Brittle Cast (the Keeper:
+   water sets up the next hit), Smother (the Regent: fire becomes damage) and Updraft (the Orrery: a crouch-jump
+   launch). Options were: (a) Brittle Cast; (b) drop the Keeper's modifier. Default applied: (a).
 
 ## by hand, Act 0 (#168)
 
