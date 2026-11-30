@@ -2563,3 +2563,9 @@ In-world checks: #1055.
   give vanilla effects (glowing, night vision, invisibility...) from `vinery-common.toml`; whether those become Vinery's
   own effects or go is Ian's. Other food mods' effects are not stripped yet: each needs its own look (Herbal Brews'
   teas are their verb); `check_foods.py` fails while any ledger row still waits on the strip.
+- **One iridium plate: CelesTech's (#963).** Iridium the element has no source in the pack (ChemLib's iridium items are
+  hidden), so ChemLib's plate was the only member of `#c:plates/iridium` and CelesTech's tier-4 fluid and gas tanks and
+  implant table, which ask for that tag, could not be made. CelesTech's plate (rolled from its iridium alloy) goes back
+  in the tag, Almost Unified picks it (`c:plates/iridium` priority override) and ChemLib's merges into it. If an
+  iridium element source is ever added (asteroid ore, Act 8-9), the plate can be split again. Tin oxide dust was never
+  sourceless: tin stone's loot table drops it.

@@ -109,7 +109,7 @@ chemlib,chemlib:iridium,,item,9,no recipe makes it in this pack,,,,hide,datapack
 chemlib,chemlib:iridium_dust,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:iridium_ingot,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:iridium_nugget,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
-chemlib,chemlib:iridium_plate,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iridium_plate,,item,9,Merged: the element has no source; CelesTech rolls the one iridium plate,,,,merge,config,celestech:iridium_plate,"#963: Almost Unified picks CelesTech for #c:plates/iridium (priority override), so its tier-4 tanks and implant table resolve"
 chemlib,chemlib:iridium_metal_block,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:platinum,,item,8,no recipe makes it in this pack,,,,hide,datapack,chemlib:platinum_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:platinum_dust,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
@@ -180,7 +180,7 @@ chemlib,chemlib:iron_disulfide_dust,,item,1,no recipe makes it in this pack,,,,h
 chemlib,chemlib:zinc_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:zinc_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:tin_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:tin_oxide_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:tin_oxide_dust,,item,1,made from tin_oxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin_oxide_dust,,item,1,"Breaks from tin stone (exile_wilderness:cassiterite_ore, Act 1); smelts to tin",,,,keep,none,,"canonical form (Almost Unified); its source is the ore's loot table, not a recipe (#963)"
 chemlib,chemlib:lead_sulfide,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_sulfide_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:ethanol,,item,2,no recipe makes it in this pack,,,,hide,datapack,createdieselgenerators:ethanol_bucket,Chemist's Chart entry (#34) shows it by formula
@@ -1104,7 +1104,7 @@ chemlib,chemlib:iridium,,item,9,no recipe makes it in this pack,,,,hide,datapack
 chemlib,chemlib:iridium_dust,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:iridium_ingot,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:iridium_nugget,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
-chemlib,chemlib:iridium_plate,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iridium_plate,,item,9,Merged: the element has no source; CelesTech rolls the one iridium plate,,,,merge,config,celestech:iridium_plate,"#963: Almost Unified picks CelesTech for #c:plates/iridium (priority override), so its tier-4 tanks and implant table resolve"
 chemlib,chemlib:iridium_metal_block,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:platinum,,item,8,no recipe makes it in this pack,,,,hide,datapack,chemlib:platinum_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:platinum_dust,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
@@ -1175,7 +1175,7 @@ chemlib,chemlib:iron_disulfide_dust,,item,1,no recipe makes it in this pack,,,,h
 chemlib,chemlib:zinc_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:zinc_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:tin_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:tin_oxide_dust,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:tin_oxide_dust,,item,1,made from tin_oxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin_oxide_dust,,item,1,"Breaks from tin stone (exile_wilderness:cassiterite_ore, Act 1); smelts to tin",,,,keep,none,,"canonical form (Almost Unified); its source is the ore's loot table, not a recipe (#963)"
 chemlib,chemlib:lead_sulfide,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_sulfide_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:ethanol,,item,2,no recipe makes it in this pack,,,,hide,datapack,createdieselgenerators:ethanol_bucket,Chemist's Chart entry (#34) shows it by formula

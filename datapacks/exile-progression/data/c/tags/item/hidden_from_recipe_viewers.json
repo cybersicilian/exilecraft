@@ -10438,6 +10438,10 @@
       "required": false
     },
     {
+      "id": "chemlib:iridium_plate",
+      "required": false
+    },
+    {
       "id": "chemlib:iron",
       "required": false
     },

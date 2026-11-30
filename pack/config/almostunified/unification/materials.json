@@ -37,6 +37,7 @@
     "c:ores/nickel": "oritech",
     "c:ores/platinum": "oritech",
     "c:ores/uranium": "oritech",
+    "c:plates/iridium": "celestech",
     "c:plates/plastic": "oritech",
     "c:plates/steel": "alloyed",
     "c:raw_materials/cobalt": "tconstruct",
