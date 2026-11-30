@@ -1,7 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:spruce_shelf",
-    "handcrafted:spruce_shelf"
+    {
+      "id": "candlelight:spruce_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:spruce_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:spruce_shelf",
+      "required": false
+    }
   ]
 }

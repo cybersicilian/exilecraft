@@ -31,5 +31,6 @@ public final class CallingInit {
         game.addListener(RelicVerbs::onRightClickItem);
         game.addListener(RelicVerbs::onPlayerTick);
         game.addListener(RelicVerbs::onLogout);
+        game.addListener(RelicVerbs::onServerStopping);
     }
 }

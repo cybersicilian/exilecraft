@@ -1,0 +1,15 @@
+{
+  "entity": "species:stackatick",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_badlands",
+    "#c:is_savanna"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.species.stackatick.lore",
+  "behaviour": "exile_core.bestiary.species.stackatick.behaviour"
+}

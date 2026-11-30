@@ -1,10 +1,5 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "aeronautics"
-    }
-  ],
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
     "A": {
@@ -13,21 +8,36 @@
     "C": {
       "tag": "aeronautics:burner_fire"
     },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
     "R": {
       "tag": "c:dusts/redstone"
     },
     "S": {
       "tag": "c:plates/steel"
+    },
+    "V": {
+      "tag": "create:valve_handles"
     }
   },
   "pattern": [
-    "S S",
-    "SCS",
-    "ARA"
+    "S  S",
+    "SCVS",
+    "ARPA"
   ],
   "result": {
     "count": 1,
     "id": "aeronautics:adjustable_burner"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

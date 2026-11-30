@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.Face;
 import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.Footprint;
 import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.Link;
 import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.Turn;
+import com.cybersicilian.exile_core.cue.Cue;
 import java.lang.reflect.Method;
 import java.util.ArrayDeque;
 import java.util.HashSet;
@@ -17,7 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -196,7 +196,7 @@ public final class TwilightPools {
         if (lock == null) return true;
         AdvancementHolder needed = player.server.getAdvancements().get(lock);
         if (needed == null || player.getAdvancements().getOrStartProgress(needed).isDone()) return true;
-        player.displayClientMessage(Component.translatable("misc.twilightforest.portal_unworthy"), true);
+        Cue.no(player);   // not yet worthy: the pool refuses
         return false;
     }
 

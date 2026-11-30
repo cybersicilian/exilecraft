@@ -233,15 +233,37 @@ public class BrewItem extends Item {
         };
     }
 
-    /** Tint for the liquid layer: by kind, darkened for sludge. */
+    /**
+     * Brew colours: muted, one per main effect, so bottles of different brews read apart on a shelf (the vessel's
+     * shape already says flask, draught or coating). Mid shades of palette.json ramps, multiplied over the liquid's
+     * greys; none in Resonance's blue-white or ember's orange, which mean glow (tools/textures/README.md, Cohesion).
+     */
+    private static final int[] LIQUIDS = {
+            0xA8562F,   // fired clay: madder
+            0x99752F,   // brass: ochre
+            0x7BA257,   // foliage: sage
+            0x57937F,   // verdigris
+            0x3F9A8F,   // platinum: teal
+            0x5F6672,   // steel: slate
+            0x8763CD,   // fluxite: violet
+            0xA73FA4,   // energite: plum
+            0x8F5A34,   // leather: umber
+            0xB8913E,   // brass: honey
+            0x6B9F5E,   // uranium: moss
+            0xAC966E,   // parchment: straw
+    };
+    private static final int SLUDGE = 0x4A5A2A, WATER = 0x75A3AD;   // water: glass's mid shade
+
+    /** The colour of a brew's liquid: its first effect's, sludge's, or water's when it has none; white when it holds no brew. */
+    public static int liquid(AlchemyComponents.Brew brew) {
+        if (brew == null) return 0xFFFFFF;
+        if (brew.sludge()) return SLUDGE;
+        if (brew.effects().isEmpty()) return WATER;
+        return LIQUIDS[Math.floorMod(brew.effects().get(0).id().hashCode(), LIQUIDS.length)];
+    }
+
+    /** Tint for the liquid layer of the item, and of the bottles drawn on a shelf or set down. */
     public static int tint(ItemStack stack) {
-        AlchemyComponents.Brew brew = brew(stack);
-        if (brew == null) return 0xFFFFFFFF;
-        if (brew.sludge()) return 0xFF4A5A2A;
-        return switch (brew.brewKind()) {
-            case FLASK -> 0xFFD04040;
-            case DRAUGHT -> 0xFF40A0E0;
-            case COATING -> 0xFFE0A030;
-        };
+        return 0xFF000000 | liquid(brew(stack));
     }
 }

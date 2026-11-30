@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
@@ -86,6 +87,21 @@ public final class Sky {
         } finally {
             ANSWERING.set(false);
         }
+    }
+
+    /**
+     * Vanilla's precipitation tick for one column, asked of the sky: the block on top (a cauldron) catches the rain or
+     * snow of the storm overhead, as it would under vanilla rain. Nothing when the weather isn't local or vanilla's own
+     * rain is on (vanilla has handled it). Snow cover is the engine's buildup, not added here (#510).
+     */
+    public static void catchPrecipitation(ServerLevel level, BlockPos column) {
+        if (!local() || level.isRaining()) return;
+        BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column), below = top.below();
+        if (!precipitating(level, top)) return;
+        Biome.Precipitation p = level.getBiome(top).value().getPrecipitationAt(below);
+        if (p == Biome.Precipitation.NONE) return;
+        BlockState state = level.getBlockState(below);
+        state.getBlock().handlePrecipitation(state, level, below, p);
     }
 
     /** Rain or snow is falling on this column now, in a biome that has any. Roofs don't count: see {@link #wetFromSky}. */

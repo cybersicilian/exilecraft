@@ -15,6 +15,10 @@
     "exile_core:kiln_hatch",
     "exile_core:blast_furnace",
     "exile_core:munitions_rack",
-    "exile_core:fire_control"
+    "exile_core:fire_control",
+    "exile_core:engineering_bench",
+    "exile_core:grand_assembly_table",
+    "exile_core:factory_controller",
+    "exile_core:factory_port"
   ]
 }

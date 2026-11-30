@@ -1,0 +1,15 @@
+{
+  "entity": "spawn:dodo",
+  "kind": "creature",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "spawn:dodo_island"
+  ],
+  "drops": "spawn:entities/dodo",
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.spawn.dodo.lore",
+  "behaviour": "exile_core.bestiary.spawn.dodo.behaviour"
+}

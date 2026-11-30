@@ -158,8 +158,11 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     write("search.html", f"Search · {title}", layout.view_search())
     write("random.html", f"Random page · {title}", '<article class="page"><p>Opening a random page…</p></article>')
     write("404.html", f"No such page · {title}", layout.view_missing())
+    held: dict[str, list[str]] = {}  # slug -> every other id the page holds (build.py "ids"), so #id/<id> finds it
+    for rid, slug in (data.get("ids") or {}).items():
+        held.setdefault(slug, []).append(rid)
     idx = [[p["t"], p["s"], site.sub(p) + (f' · Act {p["a"]}' if p.get("a") is not None else ""), names.get(icons.key(p["sp"])) if p.get("sp") else "",
-            " ".join([p.get("id") or ""] + [v[0] for v in p.get("var") or []])] for p in data["pages"]]
+            " ".join(dict.fromkeys([p.get("id") or ""] + [v[0] for v in p.get("var") or []] + held.get(p["s"], [])))] for p in data["pages"]]
     idx += [[g["t"], g["s"], "Guide", "", ""] for g in data["guides"]]
     (out / "search.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n_html = sum(1 for _ in out.glob("*.html"))

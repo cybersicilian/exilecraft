@@ -1,10 +1,25 @@
 {
   "replace": true,
   "values": [
-    "mcwpaths:brick_crystal_floor_path",
-    "mcwpaths:brick_flagstone_path",
-    "mcwpaths:brick_running_bond_path",
-    "mcwpaths:brick_strewn_rocky_path",
-    "mcwpaths:brick_windmill_weave_path"
+    {
+      "id": "mcwpaths:brick_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_windmill_weave_path",
+      "required": false
+    }
   ]
 }

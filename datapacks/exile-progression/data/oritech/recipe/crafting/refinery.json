@@ -1,0 +1,43 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "W": {
+      "tag": "c:plates/bronze"
+    },
+    "i": {
+      "item": "minecraft:cauldron"
+    },
+    "o": {
+      "tag": "c:ingots/steel"
+    },
+    "r": {
+      "item": "oritech:refinery_module_block"
+    },
+    "t": {
+      "item": "oritech:motor"
+    }
+  },
+  "pattern": [
+    "  t  ",
+    "PrrrP",
+    "WoioW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:refinery_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

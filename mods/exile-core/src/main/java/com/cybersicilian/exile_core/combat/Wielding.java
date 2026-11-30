@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.combat.WieldRules;
 import com.cybersicilian.exile.rules.combat.WieldRules.Wield;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import java.util.Collections;
@@ -13,9 +14,10 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -48,10 +50,12 @@ public final class Wielding {
 
     private record Held(ItemStack stack, boolean under) {}
 
-    /** The combat skill a held item belongs to: its blade/blunt/polearm class, or Archery for bows and crossbows. */
+    /** The combat skill a held item belongs to: Warrior for a melee weapon, Archery for a bow, Gunnery for a gun. */
     public static Skill classOf(ItemStack stack) {
         Skill melee = CombatEvents.classOf(stack);
-        return melee != null ? melee : stack.is(ARCHERY) ? Skill.ARCHERY : null;
+        if (melee != null) return melee;
+        if (stack.is(ARCHERY)) return Skill.ARCHERY;
+        return CombatEvents.isGun(stack) ? Skill.GUNNERY : null;
     }
 
     /** What the held stack costs this player right now. */
@@ -72,7 +76,7 @@ public final class Wielding {
             if (w.effectsOff()) EFFECTS_OFF.add(held); else EFFECTS_OFF.remove(held);
         }
         // A bow's attack speed only swings the bow as a club; its draw is not slowed.
-        setSpeed(player.getAttribute(Attributes.ATTACK_SPEED), classOf(held) == Skill.ARCHERY ? 0 : w.speedModifier());
+        setSpeed(player.getAttribute(Attributes.ATTACK_SPEED), classOf(held) == Skill.ARCHERY || classOf(held) == Skill.GUNNERY ? 0 : w.speedModifier());
         boolean toldAlready = prev != null && prev.under() && prev.stack().getItem() == held.getItem();
         if (w.underskilled() && !toldAlready) tell(player, held, w);
         HELD.put(player.getUUID(), new Held(held, w.underskilled()));
@@ -90,10 +94,10 @@ public final class Wielding {
     }
 
     private static void tell(ServerPlayer player, ItemStack held, Wield w) {
-        Skill skill = classOf(held);
-        int have = ExileXp.of(player).level(skill);
-        player.displayClientMessage(Component.translatable(w.effectsOff() ? "exile_core.wield.too_heavy" : "exile_core.wield.strained",
-                held.getHoverName(), Component.translatable("exile_core.skill." + skill.id()), have + w.gap(), have), true);
+        // Felt, not read: too heavy to use at all knocks; merely strained is a dull clank. The tooltip and Ledger
+        // say the level it needs.
+        if (w.effectsOff()) Cue.no(player);
+        else player.playNotifySound(SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 0.6f, 0.6f);
     }
 
     @SubscribeEvent

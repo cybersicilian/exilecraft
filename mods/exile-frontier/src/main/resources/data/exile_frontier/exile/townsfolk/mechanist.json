@@ -21,5 +21,48 @@
   },
   "goods": [
     "create_parts"
+  ],
+  "likes": [
+    "toolsmith",
+    "exile_frontier:archivist"
+  ],
+  "dislikes": [
+    "#c:is_swamp"
+  ],
+  "wares": [
+    {
+      "item": "enderio:conduit",
+      "count": 8,
+      "copper": 120,
+      "components": {
+        "enderio:conduit": "exile_core:red_wire"
+      }
+    },
+    {
+      "item": "enderio:conduit",
+      "count": 8,
+      "copper": 120,
+      "components": {
+        "enderio:conduit": "exile_core:blue_wire"
+      }
+    },
+    {
+      "item": "enderio:conduit",
+      "count": 8,
+      "copper": 120,
+      "components": {
+        "enderio:conduit": "exile_core:green_wire"
+      },
+      "after": "boss/foundry_keeper"
+    },
+    {
+      "item": "enderio:conduit",
+      "count": 8,
+      "copper": 120,
+      "components": {
+        "enderio:conduit": "exile_core:yellow_wire"
+      },
+      "after": "boss/foundry_keeper"
+    }
   ]
 }

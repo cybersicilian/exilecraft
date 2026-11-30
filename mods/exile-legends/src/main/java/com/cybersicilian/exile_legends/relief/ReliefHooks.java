@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.world.weather.WeatherEvents;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
@@ -22,7 +23,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -82,7 +82,7 @@ public final class ReliefHooks implements TownEvents.Listener {
         }
         data.setDirty();
         Towns.chronicle(server, town, "disaster_" + d.word, Map.of("town", s.name), List.of(), true);
-        tell(server, town, Component.translatable("exile_legends.relief.struck." + d.word, s.name).withStyle(ChatFormatting.RED));
+        tell(server, town, s.name, Component.translatable("exile_legends.relief.struck." + d.word, s.name));
         return true;
     }
 
@@ -165,11 +165,12 @@ public final class ReliefHooks implements TownEvents.Listener {
         return String.join(", ", out.subList(0, out.size() - 1)) + " and " + out.get(out.size() - 1);
     }
 
-    private static void tell(MinecraftServer server, SettlementData.Town town, Component line) {
+    /** News from a struck town: a sealed letter from its reeve to every player within reach (docs/feedback.md). */
+    private static void tell(MinecraftServer server, SettlementData.Town town, String townName, Component line) {
         ServerLevel level = Towns.level(server, town);
         double r2 = (double) HEARD_WITHIN * HEARD_WITHIN;
         for (ServerPlayer p : level.players()) {
-            if (p.blockPosition().distSqr(town.center) <= r2) p.sendSystemMessage(line);
+            if (p.blockPosition().distSqr(town.center) <= r2) Words.letter(p, townName, "The reeve of " + townName, line);
         }
     }
 }

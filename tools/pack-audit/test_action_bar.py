@@ -38,6 +38,29 @@ class ActionBarTests(unittest.TestCase):
             self.write(root, "Title", "class Title { Object t = new ClientboundSetTitleTextPacket(c); }")
             self.assertEqual(len(audit(root, {})[0]), 1)
 
+    def test_chat_to_a_player_counts_but_an_override_does_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write(root, "Herald", "class Herald { void f() {\n  p.sendSystemMessage(line);\n} }")
+            self.write(root, "Mock", "class Mock {\n  public void sendSystemMessage(Component message) {}\n}")
+            self.assertEqual([(h[0], h[1]) for h in audit(root, {})[0]], [(JAVA.format("Herald"), 2)])
+
+    def test_calls_through_a_wrapper_count_even_when_the_wrapper_is_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write(root, "Bench", "class Bench {\n  public static void say(Player p, Component c) {\n"
+                                      "    p.displayClientMessage(c, true);\n  }\n"
+                                      "  private void hush(Player p) { p.displayClientMessage(c, true); }\n}")
+            self.write(root, "Lathe", "class Lathe extends Bench {\n  @Override\n  void use(Player p) {\n"
+                                      "    say(p, c);\n    other.say(p, c);\n  }\n}")
+            self.write(root, "Kiln", "class Kiln {\n  void fire(Player p) {\n    Bench.say(p, c);\n  }\n"
+                                     "  static void hush(Player p) {}\n}")
+            self.write(root, "Shop", "class Shop {\n  void sell(Player p) {\n    Kiln.fire(p);\n    Kiln.hush(p);\n  }\n}")
+            bad, stale = audit(root, {JAVA.format("Bench"): "a wrapper under review"})
+            self.assertEqual([(h[0], h[1]) for h in bad],
+                             [(JAVA.format("Kiln"), 3), (JAVA.format("Lathe"), 4), (JAVA.format("Shop"), 3)])
+            self.assertEqual(stale, [])
+
     def test_third_party_scan_finds_senders_by_packwiz_ids(self):
         with tempfile.TemporaryDirectory() as tmp:
             root, cache = Path(tmp) / "repo", Path(tmp) / "cache"

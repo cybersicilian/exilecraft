@@ -18,7 +18,8 @@
     "numismatics.BankAccountMixin",
     "numismatics.GlobalBankManagerMixin",
     "numismatics.CoinBagSlotMixin",
-    "numismatics.CoinDisplaySlotMixin"
+    "numismatics.CoinDisplaySlotMixin",
+    "tradingpost.TradingPostHallMixin"
   ],
   "client": [
     "SableStandupPortalMixin"

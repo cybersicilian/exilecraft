@@ -90,7 +90,18 @@ public final class Beverages extends SimpleJsonResourceReloadListener {
                              DeferredHolder<Fluid, BaseFlowingFluid.Source> source,
                              DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flowing) {}
 
-    public static final List<DrinkFluid> FLUIDS = List.of(drinkFluid("melon_juice", 0xE0E5483A), drinkFluid("herb_tea", 0xE09A7B3C));
+    /** Let's Do Brewery's beers and whiskeys ferment in the keg (Ian, 2026-11-29), so each needs a fluid; the keg's
+     *  result ids are these names (tools/progression/generators/letsdo). */
+    private static final int BEER = 0xE0D9A441, WHISKEY = 0xE0A0521D;
+
+    public static final List<DrinkFluid> FLUIDS = List.of(drinkFluid("melon_juice", 0xE0E5483A), drinkFluid("herb_tea", 0xE09A7B3C),
+            drinkFluid("beer_barley", BEER), drinkFluid("beer_haley", 0xE0B07AC0), drinkFluid("beer_hops", BEER),
+            drinkFluid("beer_nettle", 0xE07A9A3C), drinkFluid("beer_oat", BEER), drinkFluid("beer_wheat", 0xE0E8C66A),
+            drinkFluid("dark_brew", 0xE03B2412), drinkFluid("whiskey_ak", WHISKEY), drinkFluid("whiskey_cristelwalker", WHISKEY),
+            drinkFluid("whiskey_carrasconlabel", WHISKEY), drinkFluid("whiskey_highland_hearth", WHISKEY),
+            drinkFluid("whiskey_jamesons_malt", WHISKEY), drinkFluid("whiskey_jojannik", WHISKEY),
+            drinkFluid("whiskey_lilitusinglemalt", WHISKEY), drinkFluid("whiskey_maggoallan", WHISKEY),
+            drinkFluid("whiskey_smokey_reverie", WHISKEY));
 
     private static DrinkFluid drinkFluid(String name, int tint) {
         DeferredHolder<FluidType, FluidType> type = TYPES.register(name, () -> new FluidType(FluidType.Properties.create()

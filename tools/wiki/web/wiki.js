@@ -18,6 +18,15 @@ function index() { // [title, slug, kind, icon, ids] for every page; loaded once
   if (!IDX) IDX = fetch("search.json").then(r => r.json()).then(rows => rows.map(r => ({ t: r[0], s: r[1], k: r[2], i: r[3], l: r[0].toLowerCase(), id: (r[4] || "").toLowerCase() })));
   return IDX;
 }
+
+/* ------------------------------------------------ #id/<namespace>:<path>, from the game's look-up key (Exile Core WikiLookup) */
+if (location.hash.startsWith("#id/")) {
+  const rid = decodeURIComponent(location.hash.slice(4)).toLowerCase();
+  index().then(all => {
+    const p = all.find(r => r.id.split(" ").includes(rid));
+    location.replace(p ? p.s + ".html" : "search.html?q=" + encodeURIComponent(rid.split(":").pop().replace(/_/g, " ")));
+  });
+}
 function score(p, q, words) {
   const t = p.l;
   let s = 0;

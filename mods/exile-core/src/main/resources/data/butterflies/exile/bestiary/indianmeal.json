@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:indianmeal",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_jungle"
+  ],
+  "lore": "exile_core.bestiary.butterflies.indianmeal.lore",
+  "behaviour": "exile_core.bestiary.butterflies.indianmeal.behaviour"
+}

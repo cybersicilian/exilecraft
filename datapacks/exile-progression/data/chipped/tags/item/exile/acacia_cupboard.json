@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:acacia_cabinet",
-    "furniture:acacia_cabinet",
-    "handcrafted:acacia_cupboard"
+    {
+      "id": "candlelight:acacia_cabinet",
+      "required": false
+    },
+    {
+      "id": "furniture:acacia_cabinet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:acacia_cupboard",
+      "required": false
+    }
   ]
 }

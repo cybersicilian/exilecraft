@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:peppered",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "lore": "exile_core.bestiary.butterflies.peppered.lore",
+  "behaviour": "exile_core.bestiary.butterflies.peppered.behaviour"
+}

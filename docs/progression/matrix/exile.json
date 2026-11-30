@@ -32,7 +32,10 @@
             {"from": "twilightforest:dimension", "via": "drop", "what": "Twilight berries, venison and dishes (foods/twilightforest.json)"},
             {"from": "naturalist:animals", "via": "drop", "what": "wild meats with calories and food poisoning"},
             {"from": "alexsmobs:creatures", "via": "drop", "what": "wild meats and fish"},
-            {"from": "tide:fishing", "via": "drop", "what": "Tide's fish"}
+            {"from": "tide:fishing", "via": "drop", "what": "Tide's fish"},
+            {"from": "spawn:creatures", "via": "drop", "what": "fish, clams, dodo and their dishes (foods/spawn.json)"},
+            {"from": "species:creatures", "via": "drop", "what": "wraptor eggs and birtday cake (foods/species.json)"},
+            {"from": "duckling:ducks", "via": "drop", "what": "duck meat and duck eggs (foods/duckling.json)"}
           ]},
         "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
           "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
@@ -52,7 +55,13 @@
             {"from": "chemlib:elements", "via": "material", "what": "elements and compounds as reagents"},
             {"from": "naturalist:animals", "via": "drop", "what": "fat and elastic tendon in the roster"},
             {"from": "alexsmobs:creatures", "via": "drop", "what": "the scorpion's poison gland"},
-            {"from": "quark:critters", "via": "drop", "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster"}
+            {"from": "quark:critters", "via": "drop", "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster"},
+            {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"}
+          ]},
+        "racks": {"name": "Racks and the brew shelf", "pillar": "store", "act": 0,
+          "role": "Storage you can see: weapons, armour and brews kept where they show (the brew shelf, bottles set down on a surface), read by nearby storage.",
+          "takes": [
+            {"from": "exile_core:alchemy", "via": "host", "what": "brews stacked on the shelf and stood on surfaces (#686)"}
           ]},
         "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
           "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
@@ -104,7 +113,9 @@
             {"from": "light_bulb_addon_create_crafts_and__addions:fittings", "via": "host", "what": "scored as furniture (exile/furniture/light_bulb_addon_create_crafts_and__addions.json)"},
             {"from": "create_things_and_misc:decor", "via": "host", "what": "scored as furniture (exile/furniture/create_things_and_misc.json)"},
             {"from": "handcrafted:furniture", "via": "host", "what": "scored as furniture (exile/furniture/handcrafted.json)"},
-            {"from": "mcwfurnitures:furniture", "via": "host", "what": "scored as furniture (exile/furniture/mcwfurnitures.json)"}
+            {"from": "mcwfurnitures:furniture", "via": "host", "what": "scored as furniture (exile/furniture/mcwfurnitures.json)"},
+            {"from": "mcwholidays:holidays", "via": "host", "what": "scored as furniture (exile/furniture/mcwholidays.json)"},
+            {"from": "mcwlights:lights", "via": "host", "what": "scored as furniture (exile/furniture/mcwlights.json)"}
           ]},
         "kits": {"name": "Backgrounds and starter kits", "pillar": "survive", "act": 0,
           "root": "Chosen at the first wake.",
@@ -133,6 +144,7 @@
           "takes": [
             {"from": "exile_commons:towns", "via": "trade", "what": "what towns make and need"},
             {"from": "exile_frontier:bosses", "via": "drop", "what": "coins from bosses"},
+            {"from": "neovitae:demon_realm", "via": "drop", "what": "gold coins and diamond chips from the Demon Realm's chests"},
             {"from": "mowziesmobs:bosses", "via": "drop", "what": "coins in boss loot"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "coins in boss loot"},
             {"from": "incendium:nether", "via": "drop", "what": "coins in Incendium chests"},
@@ -163,8 +175,7 @@
           "root": "Built at world creation; the Wake Hall is spawn.",
           "role": "The dungeon at the world's centre: spawn, the labyrinth, and the only way into the Nether."},
         "biomes": {"name": "Frontier biomes", "pillar": "explore", "act": 0,
-          "role": "Story biomes (Verdigris Wilds) placed into the overworld's biome map.",
-          "gap": "#427",
+          "role": "Story biomes placed into the overworld's biome map: the Verdigris Wilds' boulders are patina copper, the pack's source of verdigris.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "the biome map it slots into"}
           ]},
@@ -193,7 +204,37 @@
             {"from": "aquamirae:ice_maze", "via": "host", "what": "a bestiary page per mob and boss"},
             {"from": "deeperdarker:otherside", "via": "host", "what": "a bestiary page per mob"},
             {"from": "crittersandcompanions:animals", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
-            {"from": "hybrid_birds:birds", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
+            {"from": "hybrid_birds:birds", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "spawn:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:paleontology", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:hostiles", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "duckling:ducks", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
+          ]},
+        "reach_gates": {"name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array", "pillar": "power", "act": 10,
+          "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Discharge Tower and the Prism Array also charge and aim the Stellar Cannon's shot.",
+          "gap": "#447 (#461-#464): designed, not built",
+          "takes": [
+            {"from": "celestech:stellar", "via": "power", "what": "star power runs the four mega multiblocks"},
+            {"from": "create:kinetics", "via": "gate", "what": "the Great Flywheel's kinetic gate (the Gearward)"},
+            {"from": "tconstruct:smeltery", "via": "gate", "what": "the Mega Foundry's foundry gate (the Kiln)"},
+            {"from": "oritech:power", "via": "gate", "what": "the Discharge Tower's FE gate (the Stormwire)"}
+          ]},
+        "reaches": {"name": "The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism", "pillar": "explore", "act": 10,
+          "role": "Four Nether-sized dimensions played in any order, each with its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a boss that drops a key.",
+          "gap": "#434: the dimensions are not built yet; their gates are #461-#464",
+          "takes": [
+            {"from": "exile_frontier:reach_gates", "via": "gate", "what": "each Reach opens on its tech gate"},
+            {"from": "exile_frontier:bosses", "via": "place", "what": "the Reach bosses (docs/bosses/16-19)"}
+          ]},
+        "dark_realm": {"name": "The Dark Realm and the Hollow Star", "pillar": "fight", "act": 10,
+          "role": "The finale: the Stellar Cannon fires the four keys into the Dark Realm, where the Hollow Star is fought for Nullium.",
+          "leaf": "The end of the ladder: the Hollow Star ends the game, and the Recurrence refights it.",
+          "gap": "#434: not built yet",
+          "takes": [
+            {"from": "exile_frontier:reaches", "via": "drop", "what": "the four Reach keys"},
+            {"from": "celestech:stellar", "via": "gate", "what": "the Stellar Cannon fires the keys"},
+            {"from": "exile_frontier:bosses", "via": "place", "what": "the Hollow Star, the Echoes and the Archon (docs/bosses/20-22)"}
           ]}
       }
     },

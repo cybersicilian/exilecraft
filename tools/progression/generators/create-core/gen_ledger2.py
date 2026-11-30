@@ -67,8 +67,8 @@ for i in IDS['create'] :
 # create_mixed_casing also registers a few create:* ids? covered by create rows
 # ---- create_power_loader ----
 pl='create_power_loader'
-R(pl,f'{pl}:*andesite_chunk_loader','-','',name='Andesite Chunk Loader',kind='block',change='cut',mech='datapack',repl='Exile Commons towns and Outpost Deeds (chunk keeping); trains use the brass loader',notes='#72: stationary loading is the economy\'s; recipe removed, enableStatic = false')
-R(pl,f'{pl}:*brass_chunk_loader',4,'Engineering 22; precision mechanism and a respawn anchor (crying obsidian, glowstone: Act 4)',name='Brass Chunk Loader',kind='block',change='hook',mech='core-hook',repl='Draws from a town or Outpost Deed chunk budget (#72)',**ENG,notes='Config: trains and moving contraptions only (enableStatic and enableStation = false)')
+R(pl,f'{pl}:*andesite_chunk_loader','-','',name='Andesite Chunk Loader',kind='block',change='cut',mech='datapack',repl='Exile Commons towns and Outpost Deeds (chunk keeping)',notes='#72: chunk loading is the economy\'s; recipe removed, every mode off by config')
+R(pl,f'{pl}:*brass_chunk_loader','-','',name='Brass Chunk Loader',kind='block',change='cut',mech='datapack',repl='Exile Commons towns and Outpost Deeds (chunk keeping)',notes='#72: not needed. Create trains run through unloaded chunks on the rail graph by themselves, and their stations sit in towns or under Outpost Deeds, which keep them loaded; a loader on a contraption that never moves would be a stationary loader. Recipe removed, every mode off by config')
 # ---- create_mobile_packages ----
 mp='create_mobile_packages'
 for i,n in [('robo_bee','Robo Bee'),('bee_port','Bee Port'),('drone_port',''),('mobile_packager','Mobile Packager'),('portable_stock_ticker','Portable Stock Ticker')]:

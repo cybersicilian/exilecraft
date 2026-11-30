@@ -1,7 +1,7 @@
 {
   "skill": "summoning",
   "area": "fight",
-  "trained_by": "Commanding constructs and sentries in a fight",
+  "trained_by": "Commanding constructs, whips and sentries in a fight",
   "stations": "None",
   "root": {
     "name": "Summoning",
@@ -115,37 +115,37 @@
       ]
     },
     {
-      "id": "bard",
-      "name": "Bard",
+      "id": "keeper",
+      "name": "Keeper",
       "nodes": [
         {
-          "id": "instruments",
-          "name": "Instruments",
-          "text": "play a Tinkers horn, drum or lute",
+          "id": "pack_up",
+          "name": "Pack Up",
+          "text": "pick a placed sentry up whole, deck and all",
           "level": 15
         },
         {
-          "id": "inspiration",
-          "name": "Inspiration",
-          "text": "notes played on the beat fill Inspiration",
+          "id": "tripline",
+          "name": "Tripline",
+          "text": "wire a sentry to a tripwire so it fires only when the wire is crossed",
           "level": 30
         },
         {
-          "id": "songs",
-          "name": "Songs",
-          "text": "spend Inspiration on a song for everyone in earshot: haste, a guard stance or tireless sprint",
+          "id": "relay",
+          "name": "Relay",
+          "text": "two sentries in sight of each other share targets",
           "level": 50
         },
         {
-          "id": "duet",
-          "name": "Duet",
-          "text": "two bards' songs join into a chorus with a third effect",
+          "id": "carried_post",
+          "name": "Carried Post",
+          "text": "mount a sentry on a construct, which carries it",
           "level": 70
         },
         {
-          "id": "anthem",
-          "name": "Anthem",
-          "text": "one song holds for a whole boss fight",
+          "id": "standing_guard",
+          "name": "Standing Guard",
+          "text": "your sentries stay out when you leave and hold the spot until you return",
           "level": 90
         }
       ]

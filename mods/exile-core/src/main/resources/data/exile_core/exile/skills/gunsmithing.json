@@ -1,0 +1,154 @@
+{
+  "skill": "gunsmithing",
+  "area": "make",
+  "trained_by": "Laying gun plans on the assembly bench, seating fittings at the gunsmith's vise, casting barrel blanks, making rounds, and repairing wear and misfires (#491, #493)",
+  "stations": "Assembly bench, gunsmith's vise",
+  "root": {
+    "name": "Gunsmithing",
+    "text": "Free: names Gunsmithing as a skill you're working at and opens its three branches"
+  },
+  "bonuses": [
+    {
+      "stat": "gunsmithing.quality",
+      "at99": 2,
+      "text": "quality grades on gun parts"
+    },
+    {
+      "stat": "gunsmithing.wear",
+      "at99": 0.3,
+      "text": "less wear per shot"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "flintlock plans"
+    },
+    {
+      "level": 20,
+      "text": "read a gun's wear and misfire chance"
+    },
+    {
+      "level": 45,
+      "text": "rifled barrels"
+    },
+    {
+      "level": 70,
+      "text": "make rounds in batches at a Create press"
+    },
+    {
+      "level": 99,
+      "text": "a masterwork lock never misfires"
+    }
+  ],
+  "branches": [
+    {
+      "id": "bore",
+      "name": "Bore",
+      "nodes": [
+        {
+          "id": "choke_bore",
+          "name": "Choke Bore",
+          "text": "cut a scattergun barrel for a tight or wide spread",
+          "level": 15
+        },
+        {
+          "id": "swivel_mount",
+          "name": "Swivel Mount",
+          "text": "fit a long gun to a cart, boat or wall",
+          "level": 30
+        },
+        {
+          "id": "twin_barrel",
+          "name": "Twin Barrel",
+          "text": "a gun with two barrels fires both at once or in turn",
+          "level": 50
+        },
+        {
+          "id": "suppressor",
+          "name": "Suppressor",
+          "text": "a baffled muzzle, so shots make no sound or flash",
+          "level": 70
+        },
+        {
+          "id": "hand_cannon",
+          "name": "Hand Cannon",
+          "text": "build a one-shot shoulder piece from a cannon blank that fires Create Big Cannons shells",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "name": "Action",
+      "nodes": [
+        {
+          "id": "percussion_lock",
+          "name": "Percussion Lock",
+          "text": "convert a flintlock to caps, which don't misfire in rain",
+          "level": 15
+        },
+        {
+          "id": "clockwork_feed",
+          "name": "Clockwork Feed",
+          "text": "a wound clockwork chambers each round by itself",
+          "level": 30
+        },
+        {
+          "id": "safety_catch",
+          "name": "Safety Catch",
+          "text": "a gun you build can't hit an ally",
+          "level": 50
+        },
+        {
+          "id": "field_strip",
+          "name": "Field Strip",
+          "text": "swap a fitting anywhere, without the vise",
+          "level": 70
+        },
+        {
+          "id": "many_lock",
+          "name": "Many-Lock",
+          "text": "a gun with two locks takes two kinds of round and switches with a tap",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "powder",
+      "name": "Powder",
+      "nodes": [
+        {
+          "id": "paper_cartridges",
+          "name": "Paper Cartridges",
+          "text": "wrap powder and ball together, a step less per reload",
+          "level": 15
+        },
+        {
+          "id": "metal_rounds",
+          "name": "Metal Rounds",
+          "text": "rounds cast of a Tinkers metal take its trait",
+          "level": 30
+        },
+        {
+          "id": "loads",
+          "name": "Loads",
+          "text": "choose a light charge (quiet, short) or a heavy one (far, more wear)",
+          "level": 50
+        },
+        {
+          "id": "coated_rounds",
+          "name": "Coated Rounds",
+          "text": "rounds take an alchemy coating, as arrows do",
+          "level": 70
+        },
+        {
+          "id": "resonant_rounds",
+          "name": "Resonant Rounds",
+          "text": "rounds charged in a Resonance machine cast a spell card on hit",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:sea_pickle_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:sea_pickle_wicker_basket",
+      "required": false
+    }
+  ]
+}

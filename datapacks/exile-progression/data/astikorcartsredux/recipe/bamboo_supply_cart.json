@@ -5,22 +5,22 @@
     "p": {
       "item": "minecraft:bamboo_planks"
     },
+    "s": {
+      "item": "minecraft:chest"
+    },
     "r": {
       "tag": "exile_core:cordage"
     },
-    "c": {
-      "tag": "c:ingots/copper"
+    "i": {
+      "tag": "c:ingots/iron"
     },
     "w": {
       "item": "astikorcartsredux:wheel"
-    },
-    "s": {
-      "item": "minecraft:chest"
     }
   },
   "pattern": [
     "psp",
-    "rcr",
+    "rir",
     "wpw"
   ],
   "result": {

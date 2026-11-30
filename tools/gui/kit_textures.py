@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recolour vanilla's, Curios' and Sophisticated's container screens and slot icons into the UI kit (design bible, The UI kit: "dark
+"""Recolour vanilla's container screens and widgets, and Curios', Sophisticated's, Create's, Iron's and Tinkers' screens and slot icons into the UI kit (design bible, The UI kit: "dark
 parchment with brass trim and rivets; the same slot, button, tab and scrollbar art everywhere").
 
 Vanilla and Curios draw their panels in pure greys, so one ramp maps any grey to the kit: the panel becomes aged
@@ -12,7 +12,7 @@ plate are one material; the parchment grain is the same function as storage/clie
 Also writes Exile Core's own inventory in the same style: the six-row panel with the accessory column's pieces, and
 the blocked-slot sprite (ui/client/BlockedSlot.java), and engraves the pack's own slot icons from tools/gui/icons/.
 
-Usage: python3 tools/gui/kit_textures.py [client.jar [curios.jar [sophisticatedcore.jar]]]
+Usage: python3 tools/gui/kit_textures.py [client.jar [mod jars, in MODS order]]
 (defaults: the jars NeoForge's Gradle cache keeps). Writes under mods/exile-core/src/main/resources/assets/, which
 overrides the originals (a mod's resources sit above vanilla's and the other mods'). Re-run after an update.
 """
@@ -27,8 +27,6 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "mods/exile-core/src/main/resources"
 CACHE = Path.home() / ".gradle/caches"
 CLIENT_JAR = CACHE / "neoformruntime/artifacts/minecraft_1.21.1_client.jar"
-CURIOS_GLOB = "modules-2/files-2.1/maven.modrinth/vvuO3ImH/8lywiRts/*/*.jar"   # Curios 9.6.1, the pack's pin
-SOPHISTICATED_GLOB = "modules-2/files-2.1/maven.modrinth/nmoqTijg/h272jVeM/*/*.jar"   # Sophisticated Core 1.5.43
 
 # Bezel.java
 OUTLINE, BRASS, BRASS_DARK, BRASS_HI = 0x1E120A, 0xB8913E, 0x7A5A22, 0xE8CC80
@@ -52,6 +50,7 @@ VANILLA = [
     ("assets/minecraft/textures/gui/container/", "panel"),
     ("assets/minecraft/textures/gui/sprites/container/", "sprite"),
     ("assets/minecraft/textures/gui/sprites/recipe_book/", "sprite"),
+    ("assets/minecraft/textures/gui/sprites/widget/", "sprite"),   # buttons, tabs, scrollbars, sliders, text fields
     ("assets/minecraft/textures/item/empty_armor_slot_", "icon"),
     ("assets/minecraft/textures/item/empty_slot_", "icon"),
 ]
@@ -67,6 +66,27 @@ SOPHISTICATED = [
     ("assets/sophisticatedcore/textures/gui/slots_background.png", "sprite"),
     ("assets/sophisticatedcore/textures/gui/gui_controls.png", "sprite"),
 ]
+# Mod screens with their own atlases (#32): ramp only, since their panels share atlases with controls the brass
+# band would cut across. Coloured art (Create's brass and andesite, Iron's runes) is left as it is.
+def _sprites(ns, *names):
+    return [(f"assets/{ns}/textures/gui/{n}.png", "sprite") for n in names]
+
+
+CREATE = _sprites("create", "player_inventory", "schematics", "schematics_2", "filters", "filters_2", "curiosities",
+                  "curiosities_2", "display_link", "schedule", "schedule_2", "assemble", "computer",
+                  "frogport_and_mailbox")
+IRONS = _sprites("irons_spellbooks", "arcane_anvil", "inscription_table", "scroll_forge", "gui_vanilla")
+TINKERS = _sprites("tconstruct", "tinker", "generic", "panel", "blank", "blank_extra_row", "part_builder", "worktable",
+                   "tool_inventory", "melter", "alloyer", "heater", "heating_structure", "duct", "icons")
+# name, Gradle cache glob for the pack's pin, rules
+MODS = [
+    ("Curios", "modules-2/files-2.1/maven.modrinth/vvuO3ImH/8lywiRts/*/*.jar", None),   # 9.6.1
+    ("Sophisticated Core", "modules-2/files-2.1/maven.modrinth/nmoqTijg/h272jVeM/*/*.jar", None),   # 1.5.43
+    ("Create", "modules-2/files-2.1/curse.maven/create-328085/*/*/create-*.jar", CREATE),
+    ("Iron's Spells", "modules-2/files-2.1/curse.maven/irons-spells-n-spellbooks-855414/*/*/irons-*.jar", IRONS),
+    ("Tinkers' Construct", "modules-2/files-2.1/curse.maven/neotinkers-1809650/*/*/neotinkers-*.jar", TINKERS),
+]
+
 # Atlases whose panels touch their buttons: only these rectangles (x0, y0, x1, y1) get the brass band.
 PANEL_RECTS = {"assets/curios/textures/gui/curios/inventory.png": [(0, 0, 32, 256), (92, 0, 124, 256)]}
 # Creative tabs and the game-mode switcher keep vanilla's look: their tabs and icons are sprites this ramp doesn't reach.
@@ -319,17 +339,18 @@ def own_icons():
     return len(list(OWN_ICONS.glob("*.png")))
 
 
-def main(client=CLIENT_JAR, curios=None, sophisticated=None):
-    curios = curios or next(iter(sorted(CACHE.glob(CURIOS_GLOB))), None)
-    sophisticated = sophisticated or next(iter(sorted(CACHE.glob(SOPHISTICATED_GLOB))), None)
+def main(client=CLIENT_JAR, *jars):
     count = recolour(client, VANILLA) + inventory(client) + own_icons()
-    for jar, rules, name in ((curios, CURIOS, "Curios"), (sophisticated, SOPHISTICATED, "Sophisticated Core")):
+    rules = {"Curios": CURIOS, "Sophisticated Core": SOPHISTICATED}
+    for i, (name, pattern, own) in enumerate(MODS):
+        found = [j for j in sorted(CACHE.glob(pattern)) if "sources" not in j.name]
+        jar = jars[i] if i < len(jars) else (found[-1] if found else None)
         if jar:
-            count += recolour(jar, rules)
+            count += recolour(jar, own or rules[name])
         else:
             print(f"{name} jar not found (run a Gradle build first); its screens were skipped")
     print(f"wrote {count} textures under {OUT.relative_to(ROOT)}/assets")
 
 
 if __name__ == "__main__":
-    main(*[Path(a) for a in sys.argv[1:4]])
+    main(*[Path(a) for a in sys.argv[1:]])

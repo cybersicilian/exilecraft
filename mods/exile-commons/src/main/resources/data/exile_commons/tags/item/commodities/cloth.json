@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "handcrafted:white_sheet",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:canvas",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:magic_cloth",
+      "required": false
+    }
+  ]
+}

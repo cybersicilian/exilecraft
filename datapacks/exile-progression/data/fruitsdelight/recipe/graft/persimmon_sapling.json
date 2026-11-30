@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:persimmon_leaves"
+    },
+    {
+      "item": "dynamictrees:spruce_seed"
+    },
+    {
+      "item": "farmersdelight:straw"
+    }
+  ],
+  "result": {
+    "id": "fruitsdelight:persimmon_sapling",
+    "count": 1
+  }
+}

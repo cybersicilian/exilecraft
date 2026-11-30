@@ -375,6 +375,14 @@ All under `exile_frontier:entity.thrummother.*` unless noted.
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Third movement: Thrum is a push with no stun.
+- Material: Amberwax with Waggle.
+- Summon: the Uncapping Knife. Row: optional side rung at Act 2, with its core and gate (ladder-wide).
+
+The questions as the planning pass left them:
+
 1. **The draft's third movement.** #53's third movement was a pulse that stuns anyone who isn't moving. It is cut
    here: "keep moving" is already the Gale Orrery's Hollow counter, and a stun breaks the no-stun-lock rule. Options:
    (a) as planned, with Thrum as a push and no stun; (b) bring back a short slow (not a stun) on standing players in

@@ -353,6 +353,14 @@ leash-home-and-heal, `Resonance.dissonant/hollow/bossFell` and the world-flag-on
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Gleam gel: ours is renamed star glaze; Deeper and Darker's item keeps its name.
+- Core: the Prism is the core.
+- Row: optional side rung at Act 9, with the Prism as its core (ladder-wide).
+
+The questions as the planning pass left them:
+
 1. **Gleam gel's name collides** with Deeper and Darker's `deeperdarker:gleam_gel` (Act 6, in
    `docs/progression/ledger/depths.csv`). Options:
    - (a) Rename ours "star glaze", keeping the *gleaming* modifier.

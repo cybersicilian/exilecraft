@@ -256,12 +256,13 @@ public class MetalProcessingChainBuilder {
               .export(exporter, resourcePath + "raw/" + metalName);
         }
         
-        // raw ores -> clumps (falling back to dusts) in grinder
+        // raw ores -> clumps (falling back to dusts) in grinder. Pack yield (#266): a concentrate chain grinds 1 and 6/9
+        // grit per raw ore, so the wash (1 concentrate per grit) and the foundry (2 to 3 ingots) give 2.5 per raw ore.
         if (clumpItem != null || dustItem != null) {
             GrinderRecipeBuilder.build()
               .input(rawOreIngredient)
               .result(firstNonNull(clumpItem, dustItem))
-              .result(firstNonNullOptional(smallClumpItem, smallDustItem, nuggetItem), 3)
+              .result(firstNonNullOptional(smallClumpItem, smallDustItem, nuggetItem), concentrateChain() ? 6 : 3)
               .result(Optional.fromNullable(clumpByproduct), byproductAmount)
               .timeMultiplier(timeMultiplier)
               .export(exporter, resourcePath + "raw/" + metalName);
@@ -287,18 +288,20 @@ public class MetalProcessingChainBuilder {
               .result(Optional.fromNullable(dustByproduct), byproductAmount)
               .timeMultiplier(timeMultiplier)
               .export(exporter, resourcePath + "clump/" + metalName);
-            // water washed
+            // water washed (#266: a concentrate chain gets 1 concentrate per grit; upstream gave 2)
             CentrifugeFluidRecipeBuilder.build()
               .input(clumpIngredient)
               .fluidInput(Fluids.WATER)
-              .result(firstNonNull(centrifugeResult, gemItem), centrifugeResult != null ? centrifugeAmount * 2 : 2)
+              .result(firstNonNull(centrifugeResult, gemItem), centrifugeResult != null ? centrifugeAmount * 2 : 1)
               .timeMultiplier(timeMultiplier * 1.5f)
               .export(exporter, resourcePath + "clump/" + metalName);
-            // sulfuric acid washing
+            // sulfuric acid leach (#266: a concentrate chain gets the same concentrate plus the side metal the cut dry
+            // spin gave; upstream gave 3 concentrate). Acid's verb is separating the byproduct, not a bigger number.
             CentrifugeFluidRecipeBuilder.build()
               .input(clumpIngredient)
               .fluidInput(FluidContent.STILL_SULFURIC_ACID.get())
-              .result(firstNonNull(centrifugeResult, gemItem), centrifugeResult != null ? centrifugeAmount * 3 : 3)
+              .result(firstNonNull(centrifugeResult, gemItem), centrifugeResult != null ? centrifugeAmount * 3 : 1)
+              .result(concentrateChain() ? Optional.fromNullable(dustByproduct) : Optional.absent(), byproductAmount)
               .fluidOutput(FluidContent.STILL_MINERAL_SLURRY.get(), 0.25f)
               .timeMultiplier(timeMultiplier * 1.5f)
               .export(exporter, resourcePath + "clumpacid/" + metalName);
@@ -343,6 +346,11 @@ public class MetalProcessingChainBuilder {
                 ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, nuggetItem, 9).requires(ingotItem, 1).unlockedBy(RecipeProvider.getHasName(ingotItem), RecipeProvider.has(nuggetItem)).save(exporter);
             }
         }
+    }
+    
+    /** Grit refined to concentrate and reduced in the foundry (#266), not a chain whose centrifuge gives the metal. */
+    private boolean concentrateChain() {
+        return clumpItem != null && centrifugeResult == null && gemItem != null;
     }
     
     private Item firstNonNull(Item... items) {

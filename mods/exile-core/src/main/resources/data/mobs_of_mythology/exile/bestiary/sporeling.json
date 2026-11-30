@@ -1,0 +1,15 @@
+{
+  "entity": "mobs_of_mythology:sporeling",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_swamp"
+  ],
+  "drops": "mobs_of_mythology:entities/sporeling",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.mobs_of_mythology.sporeling.lore",
+  "behaviour": "exile_core.bestiary.mobs_of_mythology.sporeling.behaviour"
+}

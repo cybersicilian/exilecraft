@@ -1,0 +1,18 @@
+{
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "expandeddelight:chili_pepper"
+    }
+  },
+  "pattern": [
+    "CC",
+    "CC",
+    "CC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:chili_ristra"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -6,10 +6,12 @@ import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.town.Mood;
+import com.cybersicilian.exile_commons.town.Needs;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.ServiceGate;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +30,30 @@ class TownTest {
             s.people.add(new Townsperson(UUID.randomUUID(), null));
         }
         return s;
+    }
+
+    @Test
+    void aTownsGroundIsAColumnNotASphere() {
+        int r = TownGround.RADIUS;
+        assertTrue(TownGround.inColumn(0, 0, r - 1, 0));
+        assertTrue(TownGround.inColumn(10, 10, 10 + 60, 10 + 60));
+        assertFalse(TownGround.inColumn(0, 0, r, 1));
+    }
+
+    @Test
+    void aWeightedNeedMovesMoodMoreThanAnEvenOne() {
+        Needs even = new Needs(), wary = new Needs();
+        wary.weights = new Needs.Weights(1, 1, 1, 2, 1);   // a Wayfinder minds safety
+        assertEquals(even.mood(), wary.mood(), 1e-9);    // all needs at 50: weights change nothing
+        even.safety = wary.safety = 0;
+        assertTrue(wary.mood() < even.mood(), "the danger weighs more on the wary");
+        Needs.weightsOf = id -> "exile_frontier:wayfinder".equals(id) ? wary.weights : Needs.Weights.EVEN;
+        try {
+            assertEquals(wary.weights, new Townsperson(UUID.randomUUID(), "exile_frontier:wayfinder").needs.weights);
+            assertEquals(Needs.Weights.EVEN, new Townsperson(UUID.randomUUID(), null).needs.weights);
+        } finally {
+            Needs.weightsOf = id -> Needs.Weights.EVEN;
+        }
     }
 
     @Test

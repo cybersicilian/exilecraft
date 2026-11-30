@@ -29,6 +29,15 @@ irons_artifice,irons_artifice:trick_bullet_modifier,Trick Bullet,item,1,its reci
 irons_artifice,irons_artifice:venom_capsule_modifier,Venom Capsule,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
 irons_artifice,irons_artifice:voltaic_core_modifier,Voltaic Core,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
 irons_artifice,irons_artifice:wind_chamber_modifier,Wind Chamber,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:antigravity_modifer,Antigravity Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Misspelt duplicate of antigravity_powder_modifier
+irons_artifice,irons_artifice:fairy_dust_modifier,Fairy Dust Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Unfinished upstream
+irons_artifice,irons_artifice:heavy_bolt_modifier,Heavy Bolt Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Unfinished upstream
+irons_artifice,irons_artifice:infinity_modifier,Infinity Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Creative only; endless ammo would break rule 5
+irons_artifice,irons_artifice:gun,Gun (model),item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,"Render item, named in gun oil's recipe only as an internal id"
+irons_artifice,irons_artifice:gun_display,Gun display,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Render item
+irons_artifice,irons_artifice:pistol_display,Pistol display,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Render item
+irons_artifice,irons_artifice:example_gun_display,Example gun display,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Render item
+irons_artifice,irons_artifice:illificer_spawn_egg,Illificer Spawn Egg,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Creative only
 irons_artifice,irons_artifice:flintlock,Flintlock,item,1,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with flint",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats from the parts (exile_tinkers:gun_build); recipe off
 irons_artifice,irons_artifice:musket,Musket,item,1,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with flint",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats from the parts (exile_tinkers:gun_build); recipe off
 irons_artifice,irons_artifice:blunderbuss,Blunderbuss,item,2,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a lead ingot",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats from the parts (exile_tinkers:gun_build); recipe off

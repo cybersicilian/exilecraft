@@ -1,0 +1,20 @@
+{
+  "experience": 0.5,
+  "ingredients": [
+    {
+      "tag": "farm_and_charm:pasta"
+    },
+    {
+      "item": "farmersdelight:chicken_cuts"
+    },
+    {
+      "tag": "candlelight:all_effects"
+    }
+  ],
+  "requiresLearning": false,
+  "result": {
+    "count": 2,
+    "id": "candlelight:chicken_alfredo"
+  },
+  "type": "farm_and_charm:stove"
+}

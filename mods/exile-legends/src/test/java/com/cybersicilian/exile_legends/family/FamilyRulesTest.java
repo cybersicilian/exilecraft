@@ -1,0 +1,136 @@
+package com.cybersicilian.exile_legends.family;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.cybersicilian.exile_commons.economy.CommodityRegistry;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_legends.folk.Folk;
+import com.cybersicilian.exile_legends.folk.FolkRules;
+import com.cybersicilian.exile_legends.folk.Likes;
+import com.cybersicilian.exile_legends.folk.Tie;
+import com.cybersicilian.exile_legends.folk.Trait;
+import com.cybersicilian.exile_legends.folk.TraitBook;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+
+/** Marriage, children and the family tree (#674). */
+class FamilyRulesTest {
+    static final CommodityRegistry GOODS = CommodityRegistry.defaults();
+    static final TraitBook BOOK = new TraitBook(List.of(
+            new Trait("gourmand", Map.of(), "", "", "", 0, Set.of("frugal")),
+            new Trait("frugal", Map.of(), "", "", "", 0, Set.of()),
+            new Trait("gregarious", Map.of(), "", "", "", 0.6, Set.of()),
+            new Trait("tinkerer", Map.of(), "", "", "", 0, Set.of())),
+            List.of(new Likes.Material("c:ingots/copper", "copper")),
+            List.of(new Likes.Food("minecraft:bread", "bread", "meals")), List.of("tavern"),
+            List.of("Wren"), List.of("Ana"), List.of("Tobin"), List.of("Saltmarsh", "Reed"));
+
+    static Settlement fedTown() {
+        Settlement s = new Settlement(UUID.randomUUID(), "Test", 1000);
+        s.market.setStock("meals", 500);
+        return s;
+    }
+
+    static Townsperson resident(Settlement s) {
+        Townsperson p = new Townsperson(UUID.randomUUID(), null);
+        p.needs.food = p.needs.home = p.needs.work = p.needs.safety = p.needs.community = 90;
+        s.people.add(p);
+        return p;
+    }
+
+    @Test
+    void aProposalNeedsDevotionAndNobodyElse() {
+        Settlement s = fedTown();
+        Townsperson p = resident(s);
+        Folk f = new Folk(p.id, s.id, "Mara Reed");
+        FamilyTree tree = new FamilyTree();
+        UUID player = UUID.randomUUID();
+        tree.member(player, "Ian", true);
+        tree.member(f.id, f.name, false);
+        p.relationships.put(player, 70);
+        assertEquals(Optional.of("not_yet"), FamilyRules.refusesProposal(f, p, player, tree, s.day));
+        p.relationships.put(player, 95);
+        assertEquals(Optional.empty(), FamilyRules.refusesProposal(f, p, player, tree, s.day));
+        f.ties.put(UUID.randomUUID(), new Tie(UUID.randomUUID(), Tie.Kind.COUPLE, 0));
+        assertEquals(Optional.of("taken"), FamilyRules.refusesProposal(f, p, player, tree, s.day));
+        f.ties.clear();
+        p.grownOn = s.day + 3;
+        assertEquals(Optional.of("child"), FamilyRules.refusesProposal(f, p, player, tree, s.day));
+        p.grownOn = 0;
+        tree.born(f.id, f.name, List.of(player), 0);
+        assertEquals(Optional.of("kin"), FamilyRules.refusesProposal(f, p, player, tree, s.day));
+    }
+
+    @Test
+    void couplesConceiveOnlyWhenTheTownCanFeedAChild() {
+        Settlement s = fedTown();
+        Townsperson a = resident(s), b = resident(s);
+        Map<UUID, Folk> folk = new HashMap<>();
+        Folk fa = new Folk(a.id, s.id, "Mara Reed"), fb = new Folk(b.id, s.id, "Tobin Reed");
+        folk.put(a.id, fa);
+        folk.put(b.id, fb);
+        FolkRules.tie(fa, fb, Tie.Kind.COUPLE, Tie.Kind.COUPLE, 0);
+        FamilyTree tree = new FamilyTree();
+        Random always = new Random() { @Override public double nextDouble() { return 0; } };
+        assertEquals(1, FamilyRules.conceive(s, folk, tree, GOODS, 10, always).size());
+        assertEquals(10 + FamilyRules.EXPECTING_DAYS, tree.expecting.get(0).due());
+        assertTrue(FamilyRules.conceive(s, folk, tree, GOODS, 11, always).isEmpty(), "one child at a time");
+        tree.expecting.clear();
+        s.market.setStock("meals", 0);
+        assertTrue(FamilyRules.conceive(s, folk, tree, GOODS, 12, always).isEmpty(), "no child in hard times");
+    }
+
+    @Test
+    void aPlayerHouseholdWaitsForTheirChoiceAndStopsAtThree() {
+        Settlement s = fedTown();
+        Townsperson p = resident(s);
+        Folk spouse = new Folk(p.id, s.id, "Mara Reed");
+        FamilyTree tree = new FamilyTree();
+        UUID player = UUID.randomUUID();
+        tree.member(player, "Ian", true);
+        tree.member(spouse.id, spouse.name, false);
+        assertEquals(Optional.of("not_married"), FamilyRules.startFamily(player, spouse, s, GOODS, tree, 1));
+        tree.marry(player, spouse.id);
+        assertEquals(Optional.empty(), FamilyRules.startFamily(player, spouse, s, GOODS, tree, 1));
+        assertEquals(Optional.of("expecting"), FamilyRules.startFamily(player, spouse, s, GOODS, tree, 2));
+        assertEquals(1, tree.dueIn(s.id, 1 + FamilyRules.EXPECTING_DAYS).size());
+        for (int i = 0; i < FamilyRules.MAX_CHILDREN; i++) tree.born(UUID.randomUUID(), "c", List.of(player, spouse.id), 5);
+        assertEquals(Optional.of("enough"), FamilyRules.startFamily(player, spouse, s, GOODS, tree, 9));
+    }
+
+    @Test
+    void aChildTakesTheFamilyNameAndATraitFromEachParent() {
+        Folk mum = new Folk(UUID.randomUUID(), null, "Mara Saltmarsh"), dad = new Folk(UUID.randomUUID(), null, "Tobin Reed");
+        mum.traits.add("gregarious");
+        dad.traits.add("tinkerer");
+        Folk child = FamilyRules.child(UUID.randomUUID(), null, mum, dad, BOOK, new Random(3), true);
+        assertEquals("Ana Saltmarsh", child.name);
+        assertTrue(child.traits.containsAll(List.of("gregarious", "tinkerer")), child.traits.toString());
+        Folk ward = FamilyRules.child(UUID.randomUUID(), null, null, dad, BOOK, new Random(3), false);
+        assertTrue(ward.name.endsWith(" Reed"), "a player's child takes their townsperson parent's name");
+    }
+
+    @Test
+    void theTreeKnowsCloseKinAndKeepsTheDead() {
+        FamilyTree tree = new FamilyTree();
+        UUID gran = UUID.randomUUID(), mum = UUID.randomUUID(), kid = UUID.randomUUID(), sib = UUID.randomUUID();
+        tree.member(gran, "Gran", false);
+        tree.born(mum, "Mum", List.of(gran), 0);
+        tree.born(kid, "Kid", List.of(mum), 10);
+        tree.born(sib, "Sib", List.of(mum), 12);
+        assertTrue(tree.related(kid, gran));
+        assertTrue(tree.related(kid, sib));
+        assertFalse(tree.related(gran, UUID.randomUUID()));
+        tree.died(gran, 20);
+        assertEquals("Gran", tree.name(gran));
+        assertFalse(tree.get(gran).orElseThrow().alive());
+        assertEquals(List.of(kid, sib), tree.children(mum));
+    }
+}

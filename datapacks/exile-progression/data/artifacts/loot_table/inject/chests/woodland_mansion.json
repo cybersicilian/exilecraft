@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/chests/woodland_mansion",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -11,12 +14,15 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "artifacts:exile/act_2"
+          "value": "artifacts:items/chorus_totem",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:artifact"
         }
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/chests/woodland_mansion",
-  "type": "minecraft:chest"
+  ]
 }

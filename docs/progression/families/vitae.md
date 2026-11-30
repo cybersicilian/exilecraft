@@ -98,6 +98,8 @@ Config: none. `neovitae-server.toml` only tunes Spiritus, the crafter and ritual
 2. **Resonance Bridge: soul network on the body bar**
    What: sigil and altar-network drains draw from Iron's mana pool; then the six blood orbs are cut. Why: one bar in
    the body. Where: Exile Core compat (#382). Done when a toggled magnetism sigil drains Iron's mana with no orb.
+   Status (#767): sigils pay from the bar (SigilBodyBar, #383); the six orbs and the soul network are cut, orb-tier
+   keys moved to each tier's piece (vitae_gen.py `ORB_KEY`), and the two Demon Realm rituals cost no LP.
 3. **Demon Realm entry on Ars' ritual brazier**
    What: an Ars ritual tablet (or Core block) opens the Antechamber and the Endless Realm; then the ritual stones,
    master ritual stone, scribe tools, diviner, weak crystal and lava crystal are cut. Why: one ritual system; they

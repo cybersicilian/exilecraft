@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:oxidized_copper"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "count": 2,
+      "id": "chemlib:copper_carbonate_dust"
+    },
+    {
+      "chance": 0.5,
+      "id": "chemlib:copper_carbonate_dust"
+    },
+    {
+      "count": 6,
+      "id": "create:copper_nugget"
+    }
+  ],
+  "type": "create:crushing"
+}

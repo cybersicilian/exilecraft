@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:gems/quartz"
+    }
+  ],
+  "reagent": {
+    "item": "goety:empty_focus"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:tunnel_focus"
+  },
+  "sourceCost": 10
+}

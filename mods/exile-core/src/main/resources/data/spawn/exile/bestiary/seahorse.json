@@ -1,0 +1,16 @@
+{
+  "entity": "spawn:seahorse",
+  "kind": "creature",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "spawn:seagrass_meadow",
+    "minecraft:warm_ocean",
+    "spawn:tide_pool"
+  ],
+  "weaknesses": [
+    "lightning"
+  ],
+  "lore": "exile_core.bestiary.spawn.seahorse.lore",
+  "behaviour": "exile_core.bestiary.spawn.seahorse.behaviour"
+}

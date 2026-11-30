@@ -105,6 +105,9 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
     /** A gun the laid parts make. */
     public record GunPlan(Spec spec, List<ItemStack> ordered, HolderLookup.Provider registries) implements Plan {
         @Override
+        public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
+
+        @Override
         public ResourceLocation id() {
             return spec.id();
         }

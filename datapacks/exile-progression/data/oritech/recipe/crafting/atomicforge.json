@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:ingots/platinum"
+    },
+    "U": {
+      "item": "oritech:superconductor"
+    },
+    "b": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "item": "oritech:enderic_compound"
+    },
+    "f": {
+      "item": "oritech:flux_gate"
+    },
+    "m": {
+      "tag": "c:plates/plastic"
+    },
+    "s": {
+      "item": "oritech:duratium_ingot"
+    }
+  },
+  "pattern": [
+    "fUssUf",
+    "mPccPm",
+    "bbbbbb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:atomic_forge_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

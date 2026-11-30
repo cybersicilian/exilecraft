@@ -408,6 +408,21 @@ How we'd make it fit:
 
 With a private fork, these changes go into CelesTech's own code instead of being worked around: asteroid loot tables, implants writing Exile Core stats, its gear removed, and its machines merged into the shared ore chain. Risk: the upstream alpha will keep changing, so the fork tracks it and we rebase on each release we want. Oritech stays the fallback late tier.
 
+### One space spine: Ad Astra against CelesTech, Creating Space and Cosmonautics (#333)
+
+Checked on Modrinth on 2026-11-29. There is one space spine, so one mod leads each job and the rest are routes into it or stay out.
+
+| | Ad Astra | CelesTech | Creating Space | Create Cosmonautics |
+| --- | --- | --- | --- | --- |
+| NeoForge 1.21.1 | Yes, 1.16.26 (2026-09-13), stable; needs Resourceful Lib, Resourceful Config, Botarium | Yes, only that; 0.1.10 alpha | Yes, 1.7.23 (2026-10-21) | Yes, only that; 26.08.307 beta |
+| License | Terrarium Licence: pack use only, no modified copies | All Rights Reserved; private fork, never published | MIT | GPL-3.0-or-later |
+| Content | Four rocket tiers, a rover, space suits, oxygen distribution, fuel refining, its own generators, cables and machines, three metals (desh, ostrum, calorite), about 250 building blocks, five bodies (Moon, Mars, Venus, Mercury, Glacio) | Star power, uncrewed asteroid missions, implants, drones, the Stellar Cannon | Rockets built as Create contraptions, three planets | Crewed rockets on Sable physics, titanium, orbit and the Moon |
+| Fit with Oritech FE | Botarium speaks FE, but its generators, cables and processing machines make Oritech's outputs a second way (rule 1) | FE; its crusher and arc furnace are already cut back to Oritech's chain | Create rotation only, no FE | Create kinetics; the weave hands CelesTech's titanium into its hull alloy |
+| Acts 8-9 ladder | A whole second ladder: its metals collide with ours (rule 11), its space suits are gear outside Tinkers (rule 6) | Already placed: Act 8 star power, Act 9 space tier | Would duplicate Cosmonautics' rockets | Already placed: Act 9 rockets |
+| Server cost | About ten more dimensions (each body and its orbit), each generated and ticked | No new dimension | Three planets and their orbits | Sable steps once per tick; one Moon |
+
+**Recommendation: Ad Astra stays out.** It would be the most finished space mod in the pack, but every job it does is already someone's: Cosmonautics flies the crew to orbit and the Moon, CelesTech owns star power and the late machines, Oritech owns ore processing and power, and Tinkers owns suits. Taking it would mean cutting most of it back to its planets, and its licence forbids the fork that would need. Nothing else changes: the late-tech call (Cosmonautics for crewed flight, CelesTech for the rest, Creating Space cut) stands. If the Moon alone ever feels thin, Ad Astra's planets are the one piece worth asking its authors about.
+
 ## Frontier track: Terraria-style bosses, biomes and town folk
 
 This track brings Terraria's kind of play into the pack: summonable progression bosses, biomes you notice the moment you walk in, and town folk who move into houses you build (Ian, 28 Nov 2026). It starts at Terraria 1.1.2 scale, a handful of early bosses, and grows toward Calamity and Thorium scale over later waves.

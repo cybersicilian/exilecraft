@@ -80,7 +80,7 @@ public final class HudPlate {
     /** Vital bar order, top first: these four slots never move. */
     public static final int ORDER_HEALTH = 0, ORDER_STAMINA = 10, ORDER_MANA = 20, ORDER_CALORIES = 30;
     /** Secondary row order, bottom (nearest the vitals) first. Gaps leave room for other mods' gauges. */
-    public static final int ORDER_ADRENALINE = 30, ORDER_AIR = 40;
+    public static final int ORDER_CASTING = 20, ORDER_ADRENALINE = 30, ORDER_AIR = 40;
 
     static final int MARGIN = 3, FIG_W = 16, FIG_H = 27, DROP_W = 5, ICON = 8;
     static final int COL_X = FIG_W + 2 + DROP_W + 2;

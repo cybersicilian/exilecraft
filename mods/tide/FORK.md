@@ -68,6 +68,12 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
    the foreign stack, so accessories, bait and durability are that stack's. `TideFishingHook.getRodItem` and
    `clearHookItem` accept a foreign rod.
 
+6. **Off-style names.** Seven fish whose English names clash with the pack are renamed in `TideLanguageProvider` and
+   the generated `en_us.json` (#351): the planet names Neptune Koi, Pluto Snail, Saturn Cuttlefish, Urania's Pisces
+   and Marstilus become Moonless Koi, Crescent Snail, Halo Cuttlefish, Heavenfish and Rustilus (each still hints at
+   its moon phase or look); Red 40, a food dye, becomes Void Skitter; Angler Fish, beside Aquamirae's Anglerfish mob,
+   becomes Cave Anglerfish. Ids are unchanged. Other languages keep upstream's names.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
@@ -79,6 +85,6 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
 - #349: the Tinkers rod casts Tide's hook (change 5). Still to do: hooks, lines and bobbers onto the Tinkers rod (rod
   parts or modifiers) and bait by hand; only then cut Tide's rods and the angling table and turn `overrideVanillaRod`
   off, since a lava or void hook can reach a rod only through them today.
-- #351: Frontier's per-biome fish data is in (`tools/fishing/gen_frontier_fish.py`); the renames wait for Ian.
+- #351: done (per-biome data in `tools/fishing/gen_frontier_fish.py`, renames in change 6).
 - #352: Create: Integrated Farming's net as the trawler (river fish only).
 - #353: bait from mixers and the bonuses are in; size and release and the perk nodes are still to do.

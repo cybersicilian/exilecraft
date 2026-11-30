@@ -1,0 +1,17 @@
+{
+  "_comment": "Fauna family: the vanilla fishing rod is cut (gear); any rod in #c:tools/fishing_rod (Tinkers' rod) works, as for the carrot on a stick.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:tools/fishing_rod"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    }
+  ],
+  "result": {
+    "id": "alexsmobs:chorus_on_a_stick",
+    "count": 1
+  }
+}

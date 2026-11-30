@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.commission;
 
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
@@ -19,11 +20,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -60,8 +62,12 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
                 .sorted(Map.Entry.comparingByKey(Comparator.comparing(ResourceLocation::toString))).toList();
     }
 
-    /** Handles a talk with {@code resident}; false when it posts no commissions, so the usual greeting runs. */
-    public static boolean interact(ServerLevel level, SettlementData.Town town, ResourceLocation resident, Player player) {
+    /**
+     * Handles a talk with {@code resident} ({@code speaker} in the world); false when it posts no commissions, so the
+     * usual greeting runs. Spoken lines are bubbles over the speaker, lists are a page (docs/feedback.md).
+     */
+    public static boolean interact(ServerLevel level, SettlementData.Town town, ResourceLocation resident,
+                                   Entity speaker, ServerPlayer player) {
         List<Map.Entry<ResourceLocation, Commission>> posted = by(resident);
         if (posted.isEmpty()) return false;
         CommissionData done = CommissionData.get(level.getServer());
@@ -70,24 +76,27 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
         ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
         Optional<Survey> survey = photos.apply(held);
         if (open.isEmpty()) {
-            player.sendSystemMessage(Component.translatable("exile_commons.commission.all_done").withStyle(ChatFormatting.GRAY));
+            Cue.say(speaker, Component.translatable("exile_commons.commission.all_done"));
         } else if (survey.isEmpty()) {
-            player.sendSystemMessage(Component.translatable("exile_commons.commission.open").withStyle(ChatFormatting.GOLD));
-            for (var e : open) player.sendSystemMessage(brief(e.getValue()));
+            List<Component> page = new ArrayList<>();
+            page.add(Component.translatable("exile_commons.commission.open"));
+            for (var e : open) page.add(brief(e.getValue()));
+            Cue.read(player, page);
         } else {
-            judge(level, town, player, held, survey.get(), open, done);
+            judge(level, town, speaker, player, held, survey.get(), open, done);
         }
         return true;
     }
 
-    private static void judge(ServerLevel level, SettlementData.Town town, Player player, ItemStack photo, Survey survey,
+    private static void judge(ServerLevel level, SettlementData.Town town, Entity speaker, ServerPlayer player,
+                              ItemStack photo, Survey survey,
                               List<Map.Entry<ResourceLocation, Commission>> open, CommissionData done) {
         Map.Entry<ResourceLocation, Commission> closest = null;
         List<Component> closestMissing = List.of();
         for (var e : open) {
             List<Component> missing = e.getValue().missing(survey);
             if (missing.isEmpty()) {
-                pay(level, town, player, photo, e.getKey(), e.getValue(), done);
+                pay(speaker, town, player, photo, e.getKey(), e.getValue(), done);
                 return;
             }
             if (closest == null || missing.size() < closestMissing.size()) {
@@ -95,23 +104,21 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
                 closestMissing = missing;
             }
         }
-        MutableComponent line = Component.translatable("exile_commons.commission.not_yet",
-                Component.translatable(closest.getValue().title())).withStyle(ChatFormatting.GRAY);
-        for (int i = 0; i < closestMissing.size(); i++) {
-            line.append(i == 0 ? Component.literal(" ") : Component.literal("; "));
-            line.append(closestMissing.get(i).copy().withStyle(ChatFormatting.RED));
-        }
-        player.sendSystemMessage(line);
+        List<Component> page = new ArrayList<>();
+        page.add(Component.translatable("exile_commons.commission.not_yet", Component.translatable(closest.getValue().title())));
+        page.addAll(closestMissing);
+        Cue.no(player, speaker);
+        Cue.read(player, page);
     }
 
-    private static void pay(ServerLevel level, SettlementData.Town town, Player player, ItemStack photo,
+    private static void pay(Entity speaker, SettlementData.Town town, ServerPlayer player, ItemStack photo,
                             ResourceLocation id, Commission c, CommissionData done) {
         done.markDone(town.settlement.id, id);
         photo.shrink(1); // the builder keeps the photo
         ItemStack reward = new ItemStack(BuiltInRegistries.ITEM.get(c.reward()), c.count());
         if (!player.getInventory().add(reward)) player.drop(reward, false);
-        player.sendSystemMessage(Component.translatable("exile_commons.commission.paid",
-                Component.translatable(c.title()), reward.getHoverName()).withStyle(ChatFormatting.GREEN));
+        Cue.say(speaker, Component.translatable("exile_commons.commission.paid", Component.translatable(c.title()),
+                reward.getHoverName()));
     }
 
     static Component brief(Commission c) {
@@ -122,10 +129,10 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
         c.furniture().forEach((k, n) -> asks.add(Component.translatable("exile_commons.commission.ask.furniture", n,
                 Component.translatableWithFallback("exile_commons.furniture." + k, k))));
         for (ResourceLocation w : c.work()) asks.add(BuiltInRegistries.BLOCK.get(w).getName());
-        MutableComponent line = Component.literal("• ").append(Component.translatable(c.title())).withStyle(ChatFormatting.WHITE);
+        MutableComponent line = Component.literal("• ").append(Component.translatable(c.title()));
         for (int i = 0; i < asks.size(); i++) {
-            line.append(Component.literal(i == 0 ? ": " : ", ").withStyle(ChatFormatting.GRAY));
-            line.append(asks.get(i).copy().withStyle(ChatFormatting.GRAY));
+            line.append(Component.literal(i == 0 ? ": " : ", "));
+            line.append(asks.get(i));
         }
         return line.append(Component.translatable("exile_commons.commission.pays",
                 BuiltInRegistries.ITEM.get(c.reward()).getDescription()).withStyle(ChatFormatting.DARK_GRAY));

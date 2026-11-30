@@ -1,0 +1,21 @@
+{
+  "group": "garland_lights",
+  "key": {
+    "P": {
+      "item": "alpinewhispers:garland"
+    },
+    "S": {
+      "item": "mcwholidays:green_string_lights"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PSP",
+    "PPP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "mcwholidays:garland_green_lights"
+  },
+  "type": "minecraft:crafting_shaped"
+}

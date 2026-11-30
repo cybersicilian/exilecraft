@@ -1,11 +1,9 @@
 {
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "B": {
       "tag": "c:ingots/platinum"
-    },
-    "C": {
-      "item": "ae2:engineering_processor"
     },
     "I": {
       "item": "oritech:motor"
@@ -13,18 +11,37 @@
     "P": {
       "tag": "c:plates/steel"
     },
+    "S": {
+      "item": "oritech:superconductor"
+    },
     "V": {
       "item": "celestech:containment_crystal"
+    },
+    "c": {
+      "item": "ae2:engineering_processor"
     }
   },
   "pattern": [
-    "BPB",
-    "ICI",
-    "BVB"
+    "BPPPPB",
+    "IcVScI",
+    "BB  BB"
   ],
   "result": {
     "count": 1,
     "id": "celestech:structure_assembler"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
 }

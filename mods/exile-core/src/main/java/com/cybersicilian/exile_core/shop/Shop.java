@@ -73,6 +73,7 @@ public final class Shop {
                         applyUses(m, msg);
                 })));
         CounterTrade.init(modBus);
+        MerchantCoins.init(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);   // other mods' merchants trade in coins (#640)
     }
 
     /** Makes the trade at {@code index} once, or up to {@link #BATCH} times; returns how many trades were made. */

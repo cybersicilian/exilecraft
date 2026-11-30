@@ -1,0 +1,12 @@
+{
+  "block_result": "minecraft:gravel",
+  "ingredient": [
+    {
+      "tag": "c:cobblestones"
+    },
+    {
+      "item": "minecraft:blackstone"
+    }
+  ],
+  "type": "goety:pulverize"
+}

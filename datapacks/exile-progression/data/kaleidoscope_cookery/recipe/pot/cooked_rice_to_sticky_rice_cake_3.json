@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "farmersdelight:cooked_rice"
+    },
+    {
+      "item": "farmersdelight:cooked_rice"
+    },
+    {
+      "item": "farmersdelight:cooked_rice"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "kaleidoscope_cookery:sticky_rice_cake"
+  },
+  "type": "kaleidoscope_cookery:pot"
+}

@@ -32,7 +32,33 @@ public interface SeeThroughPortals {
          * Looking down into this side shows the sky above the far side. A cell {@code (dx, dz)} from this side's
          * centre lands at {@code (dx, -dz)} from the far centre.
          */
-        FLIP
+        FLIP,
+        /**
+         * Quarter turns about the vertical axis, counter-clockwise seen from above (+x goes to -z): a doorway in a
+         * wall facing one way that opens onto a wall facing another (a factory building's door, which may face any
+         * way, onto its room, which always faces south). See {@link #yaw}.
+         */
+        YAW_90, YAW_180, YAW_270;
+
+        /** The yaw turn of {@code quarterTurns} counter-clockwise quarter turns (0 is {@link #NONE}). */
+        public static Turn yaw(int quarterTurns) {
+            return switch (Math.floorMod(quarterTurns, 4)) {
+                case 1 -> YAW_90;
+                case 2 -> YAW_180;
+                case 3 -> YAW_270;
+                default -> NONE;
+            };
+        }
+
+        /** Degrees about +y for a yaw turn; 0 for {@link #NONE} and {@link #FLIP}. */
+        public int yawDegrees() {
+            return switch (this) {
+                case YAW_90 -> 90;
+                case YAW_180 -> 180;
+                case YAW_270 -> 270;
+                default -> 0;
+            };
+        }
     }
 
     /**

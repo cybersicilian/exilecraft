@@ -23,6 +23,7 @@ public final class MultiblockRegistry {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(MultiblockTable.INSTANCE));
         NeoForge.EVENT_BUS.register(new MultiblockWatcher());
         StorehouseRegistry.init(modBus);
+        com.cybersicilian.exile_core.multiblock.factory.FactoryRegistry.init(modBus);
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(StorehouseGameTest.class));
     }
 }

@@ -1,0 +1,26 @@
+{
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 400,
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "item": "accdelight:bone_marrow"
+    },
+    {
+      "item": "accdelight:cooked_saurian_cutlet"
+    },
+    {
+      "item": "alexscaves:raw_scarlet_neodymium"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "accdelight:magnetic_marrow_stew"
+  },
+  "type": "farmersdelight:cooking"
+}

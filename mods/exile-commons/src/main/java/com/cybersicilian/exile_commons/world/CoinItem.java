@@ -142,9 +142,7 @@ public class CoinItem extends Item {
         if (server.random.nextDouble() < chance) {
             data.economy().forgeryCaught(value);
             town.settlement.people.forEach(p -> p.feel(player.getUUID(), Relationship.Event.COUNTERFEIT));
-            player.displayClientMessage(Component.translatable("message.exile_commons.forgery.caught",
-                    town.settlement.name, Coins.format(value)), false);
-            Cue.no(player, pos);
+            Cue.no(player, pos);   // caught: the coin is gone and the townsfolk remember (no chat line, docs/feedback.md)
             server.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.8f);
         } else {
             data.deposit(town, player.getUUID(), value);

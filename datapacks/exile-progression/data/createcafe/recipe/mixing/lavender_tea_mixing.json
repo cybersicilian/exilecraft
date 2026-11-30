@@ -2,7 +2,7 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "biomesoplenty:lavender"
+      "item": "minecraft:lilac"
     },
     {
       "amount": 250,
@@ -13,12 +13,6 @@
       "amount": 250,
       "fluid": "create_confectionery:caramel",
       "type": "neoforge:single"
-    }
-  ],
-  "neoforge:conditions": [
-    {
-      "modid": "biomesoplenty",
-      "type": "neoforge:mod_loaded"
     }
   ],
   "results": [

@@ -1,0 +1,31 @@
+{
+  "key": {
+    "c": {
+      "item": "minecraft:chain"
+    },
+    "p": {
+      "tag": "c:ingots/silver"
+    },
+    "s": {
+      "tag": "c:slime_balls"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:ingots/silver",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "pattern": [
+    " c ",
+    "c c",
+    "psp"
+  ],
+  "result": {
+    "id": "goety:ominous_shackles"
+  },
+  "type": "minecraft:crafting_shaped"
+}

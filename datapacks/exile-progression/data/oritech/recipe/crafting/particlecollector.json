@@ -1,0 +1,39 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "oritech:magnetic_coil"
+    },
+    "L": {
+      "tag": "oritech:plating"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    },
+    "c": {
+      "item": "oritech:big_solar_panel_block"
+    },
+    "p": {
+      "item": "oritech:superconductor"
+    },
+    "s": {
+      "item": "oritech:heisenberg_compensator"
+    }
+  },
+  "pattern": [
+    "pppppp",
+    "sEcPEs",
+    "LLLLLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:particle_collector_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "ingredients": [
+    {
+      "item": "amcdelight:blubber"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "naturalist:fat"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "amcdelight:knives"
+  },
+  "type": "farmersdelight:cutting"
+}

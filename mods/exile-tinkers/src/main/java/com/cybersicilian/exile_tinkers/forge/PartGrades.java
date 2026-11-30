@@ -1,0 +1,129 @@
+package com.cybersicilian.exile_tinkers.forge;
+
+import com.cybersicilian.exile.rules.assembly.ToolGrade;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.modifier.TinkersModifiers;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook;
+import slimeknights.tconstruct.library.tools.part.IToolPart;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+
+/**
+ * What each part slot of a graded tool was made at, kept on the tool so swapping a part at the Tinker Station
+ * re-grades it (#393): the slot takes the new part's grade, the rest and the fit stay, and the tool's grade is
+ * worked out again by {@link ToolGrade}. Stored in the tool's persistent data: {@code exile_tinkers:part_grades} (one
+ * grade ordinal per part slot, -1 for a slot laid empty) and {@code exile_tinkers:fit} (absent for gear the station
+ * built). A tool with no record (loot, or built before records) counts every part at its current grade.
+ *
+ * <p>The temper and the fit's look stay as they were; a socket a Masterwork grade brought is never taken back, so a
+ * gem in it is never lost.
+ */
+public final class PartGrades {
+    static final ResourceLocation PARTS = ExileTinkers.id("part_grades");
+    static final ResourceLocation FIT = ExileTinkers.id("fit");
+    private static final int EMPTY = -1;
+
+    private PartGrades() {
+    }
+
+    /** Remembers the parts' grades, in part order, and the fit, on a freshly built tool. */
+    static void record(ToolStack tool, List<ItemStack> parts, Optional<ForgeQuality> fit) {
+        int[] grades = new int[parts.size()];
+        for (int i = 0; i < grades.length; i++) {
+            ItemStack part = parts.get(i);
+            grades[i] = part.isEmpty() ? EMPTY : ForgedTools.gradeOf(part).ordinal();
+        }
+        tool.getPersistentData().put(PARTS, new IntArrayTag(grades));
+        fit.ifPresent(f -> tool.getPersistentData().putInt(FIT, f.ordinal()));
+    }
+
+    /**
+     * If this station craft swapped a part on the tool in its tool slot, re-grades the result; true when it was a
+     * swap (so it is not also graded as a fresh build). The swapped slot is found as Tinkers finds it
+     * ({@code TinkerStationPartSwapping}): the first part in the inputs, at its own input index when the tool wants
+     * that part there, else at the first slot that takes it.
+     */
+    static boolean onSwap(Container station, ItemStack result) {
+        ItemStack held = station.getContainerSize() > 1 ? station.getItem(0) : ItemStack.EMPTY;
+        if (held.isEmpty() || !ToolStack.isInitialized(held) || held.getItem() != result.getItem()) {
+            return false;
+        }
+        ToolStack tool = ToolStack.from(result);
+        List<IToolPart> wanted = ToolPartsHook.parts(tool.getDefinition());
+        for (int i = 0; i + 1 < station.getContainerSize(); i++) {
+            ItemStack input = station.getItem(i + 1);
+            if (input.getItem() instanceof IToolPart part && wanted.contains(part)) {
+                int index = i < wanted.size() && wanted.get(i) == part ? i : wanted.indexOf(part);
+                if (swap(tool, index, input)) {
+                    tool.rebuildStats();
+                    tool.updateStack(result);
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Re-grades a tool whose part at {@code index} is now {@code part}; true when its modifiers changed. */
+    public static boolean swap(ToolStack tool, int index, ItemStack part) {
+        int size = ToolPartsHook.parts(tool.getDefinition()).size();
+        Optional<ForgeQuality> fit = tool.getPersistentData().contains(FIT, Tag.TAG_INT)
+                ? Optional.of(ForgeQuality.values()[tool.getPersistentData().getInt(FIT)]) : Optional.empty();
+        ForgeQuality current = current(tool);
+        int[] grades;
+        if (tool.getPersistentData().contains(PARTS, Tag.TAG_INT_ARRAY)) {
+            int[] kept = tool.getPersistentData().get(PARTS, (tag, key) -> tag.getIntArray(key));
+            grades = Arrays.copyOf(kept, size);
+            Arrays.fill(grades, Math.min(kept.length, size), size, EMPTY);   // slots the record never saw
+        } else {
+            grades = new int[size];
+            Arrays.fill(grades, current.ordinal());   // no record: every part at the tool's grade
+        }
+        if (index < 0 || index >= size) {
+            return false;
+        }
+        grades[index] = ForgedTools.gradeOf(part).ordinal();
+        tool.getPersistentData().put(PARTS, new IntArrayTag(grades));
+        List<ForgeQuality> laid = new ArrayList<>();
+        for (int g : grades) {
+            if (g != EMPTY) {
+                laid.add(ForgeQuality.values()[g]);
+            }
+        }
+        ForgeQuality grade = fit.map(f -> ToolGrade.of(laid, f)).orElseGet(() -> ToolGrade.ofParts(laid));
+        if (grade == current) {
+            return false;
+        }
+        if (current != ForgeQuality.PLAIN) {
+            ModifierId old = ForgedTools.qualityModifier(current);
+            tool.removeModifier(old, tool.getUpgrades().getLevel(old));
+        }
+        if (grade != ForgeQuality.PLAIN) {
+            tool.addModifier(ForgedTools.qualityModifier(grade), 1);
+        }
+        if (grade == ForgeQuality.MASTERWORK && tool.getUpgrades().getLevel(TinkersModifiers.SOCKET) == 0) {
+            tool.addModifier(TinkersModifiers.SOCKET, 1);
+        }
+        return true;
+    }
+
+    /** The grade the tool's quality modifier says, Plain with none. */
+    static ForgeQuality current(ToolStack tool) {
+        for (ForgeQuality q : ForgeQuality.values()) {
+            if (q != ForgeQuality.PLAIN && tool.getUpgrades().getLevel(ForgedTools.qualityModifier(q)) > 0) {
+                return q;
+            }
+        }
+        return ForgeQuality.PLAIN;
+    }
+}

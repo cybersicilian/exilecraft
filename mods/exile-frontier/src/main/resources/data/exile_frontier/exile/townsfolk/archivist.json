@@ -22,5 +22,15 @@
   },
   "goods": [
     "paper"
-  ]
+  ],
+  "likes": [
+    "scribe",
+    "exile_frontier:wayfinder"
+  ],
+  "dislikes": [
+    "#c:is_swamp"
+  ],
+  "verb": {
+    "id": "exile_commons:study"
+  }
 }

@@ -308,9 +308,9 @@ minecraft,minecraft:diamond,Diamond,item,6,Diamond ore (Act 6),,smithing,38,keep
 minecraft,minecraft:diamond_block,Diamond Block,item,6,Diamond ore (Act 6),,smithing,38,keep,none,,
 minecraft,minecraft:charcoal,Charcoal,item,0,Wood burnt in a charcoal pit (fuel table: Fire),,,,keep,none,,
 minecraft,minecraft:diamond_ore,Diamond Ore,block,6,Not placed: exile-ores puts diamonds in deepslate only,,mining,38,worldgen,datapack,,
-minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4); Nether ores are the Nether rework's (#41),,mining,22,keep,none,,
-minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 4),,mining,22,keep,none,,
-minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5); an Act 5 Tinkers pick,,mining,30,keep,none,,
+minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4): exile-ores row nether_gold (#41),,mining,22,keep,none,,
+minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 4): exile-ores row nether_quartz (#41),,mining,22,keep,none,,
+minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5): exile-ores row ancient_debris; an Act 5 Tinkers pick,,mining,30,keep,none,,
 minecraft,minecraft:netherite_scrap,Netherite Scrap,item,5,Ancient debris smelted (Blazing heat),exile_core:blast_furnace,smithing,30,keep,none,,
 minecraft,minecraft:netherite_ingot,Netherite Ingot,item,5,Four scrap and four gold: the one alloy recipe (Tinkers alloying is its faster tier),exile:forge,smithing,30,keep,none,,
 minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile:forge,smithing,30,keep,none,,
@@ -418,10 +418,10 @@ minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbenc
 minecraft,minecraft:slime_block,Slime Block,block,1,Slime balls,exile:workbench,construction,5,keep,none,,
 minecraft,minecraft:sponge,Sponge,block,3,Elder guardians (ocean monuments),,,,keep,none,,
 minecraft,minecraft:wet_sponge,Wet Sponge,block,3,Ocean monuments,,,,keep,none,,
-minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:arcana_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes)
-minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:arcana_bench,arcana,10,keep,none,,
+minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:engineering_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes); ring 5 recipe (#700)
+minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:workbench,arcana,10,keep,none,,ring 4 recipe (#700)
 minecraft,minecraft:end_crystal,End Crystal,item,8,"Glass, an eye and a ghast tear; respawns the dragon",exile:arcana_bench,arcana,55,keep,none,,
-minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:arcana_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner
+minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:engineering_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner; ring 5 recipe (#700)
 minecraft,minecraft:lodestone,Lodestone,block,5,Netherite (Act 5),exile:masonry_table,exploration,30,hook,core-hook,the Ledger map (#51),
 minecraft,minecraft:spawner,Monster Spawner,block,1,Dungeons only; can't be picked up,,,,hide,none,fauna rules (#21),Hook: dungeon spawners burn out after a set number of spawns (nothing infinite before Act 7)
 minecraft,minecraft:trial_spawner,Trial Spawner,block,3,Trial chambers only,,,,hide,none,fauna rules (#21),Hook: finite waves

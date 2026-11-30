@@ -1,0 +1,11 @@
+{
+  "entity": "butterflies:common",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#c:is_plains"
+  ],
+  "lore": "exile_core.bestiary.butterflies.common.lore",
+  "behaviour": "exile_core.bestiary.butterflies.common.behaviour"
+}

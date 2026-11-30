@@ -8,6 +8,10 @@ import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.PriceRule;
 import com.cybersicilian.exile_commons.economy.Tier;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -79,5 +83,23 @@ class EconomyTest {
         assertEquals(3, Tier.VILLAGE.townKeepSide());
         assertEquals(7, Tier.CITY.townKeepSide());
         assertEquals(0, Tier.HAMLET.townKeepSide());
+    }
+
+    private static JsonObject resource(String path) throws Exception {
+        try (var in = EconomyTest.class.getResourceAsStream(path)) {
+            assertNotNull(in, path);
+            return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+    }
+
+    /** A shopkeeper sells the first item of its product's tag, so every commodity needs a filled tag (#593). */
+    @Test
+    void everyCommodityHasAFilledItemTag() throws Exception {
+        JsonObject goods = resource("/data/exile_commons/exile/economy/defaults.json").getAsJsonObject("commodities");
+        for (var good : goods.entrySet()) {
+            String[] tag = good.getValue().getAsJsonObject().get("tag").getAsString().split(":", 2);
+            var values = resource("/data/" + tag[0] + "/tags/item/" + tag[1] + ".json").getAsJsonArray("values");
+            assertFalse(values.isEmpty(), good.getKey());
+        }
     }
 }

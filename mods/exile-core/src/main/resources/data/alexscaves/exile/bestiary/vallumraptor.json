@@ -1,0 +1,10 @@
+{
+  "entity": "alexscaves:vallumraptor",
+  "kind": "monster",
+  "act": 2,
+  "habitat": [
+    "alexscaves:primordial_caves"
+  ],
+  "lore": "exile_core.bestiary.alexscaves.vallumraptor.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.vallumraptor.behaviour"
+}

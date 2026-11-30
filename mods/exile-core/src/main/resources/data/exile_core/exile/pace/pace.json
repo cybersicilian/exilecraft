@@ -1,0 +1,6 @@
+{
+  "_comment": "The world's pace (docs/pacing.md; Ian, 29 Nov 2026: a casual pace, farming spread out). crop_growth: the share of vanilla's growth ticks every crop keeps (CropGrowEvent: farmland crops, stems, berries, cane, cactus, wart, cocoa, modded crops), multiplied with irrigation's parched share; bone meal is not a clock and still works at full. calorie_burn: the share of the resting and exertion burn. shelf_life: food keeps this many times longer; preserving multiplies on top. Trees (Dynamic Trees treeGrowthMultiplier) and seasons (Serene Seasons sub_season_duration) are set to match in pack/config.",
+  "crop_growth": 0.333,
+  "calorie_burn": 0.5,
+  "shelf_life": 3.0
+}

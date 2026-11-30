@@ -1,0 +1,23 @@
+{
+  "key": {
+    "e": {
+      "item": "goety:ectoplasm"
+    },
+    "i": {
+      "item": "minecraft:packed_ice"
+    },
+    "r": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "pattern": [
+    "eie",
+    "iri",
+    "eie"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:freezing_lamp"
+  },
+  "type": "minecraft:crafting_shaped"
+}

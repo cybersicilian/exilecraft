@@ -64,9 +64,13 @@ planning pass (one agent per boss); `README.md` is the index and the cross-boss 
    where you stand"). Read `boss/Resonance.java`.
 7. **Models are Minecraft style.** Boxes only, Box UV, 1/16 texel (one pixel is 1/16 of a block at scale 1), no
    mixels (no part scaled to a different texel density), no meshes. Original designs drawn by vanilla's rules, never a
-   recolour of a vanilla mob. Typed `HierarchicalModel` classes with vanilla `AnimationDefinition` keyframes, no
-   GeckoLib (as on `claude/frontier-art-14`). Glow layers for emissive parts (Resonance's one colour is soft
-   blue-white). Big bosses may be several entities (multipart) when one box hierarchy can't move right; say why.
+   recolour of a vanilla mob. Either typed `HierarchicalModel` classes with vanilla `AnimationDefinition` keyframes
+   (as on `claude/frontier-art-14`), or GeckoLib 4.9.5 (already in the pack) where a boss needs what keyframes do
+   badly: many bones, long blended attack chains, per-bone sound and particle keyframes (Ian, 2026-11-29). The box
+   rules above hold either way: a GeckoLib `.geo.json` is still cubes only, Box UV, 1/16 texel. Pick one per boss
+   and say why. Glow layers for emissive parts (Resonance's one colour is soft blue-white; on GeckoLib, an
+   `AutoGlowingGeoLayer`). Big bosses may be several entities (multipart) when one box hierarchy can't move right;
+   say why.
 8. **Animations come from the server** as entity events (vanilla's 4 for melee; Frontier's own numbers from 70 on,
    see `Keys.java` on the art branch) or synced data, so every client sees the same tell at the same tick.
 9. **Drops follow the pack's rules.** A core that opens the next tier, a Tinkers material (head, binding or armor,

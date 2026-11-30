@@ -3,10 +3,13 @@ package com.cybersicilian.exile_tinkers.compat.irons;
 import com.cybersicilian.exile.rules.gunsmithing.GunStats;
 import com.cybersicilian.exile_tinkers.gunsmith.GunAdapter;
 import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
+import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import io.redspace.irons_artifice.api.ComposeShotEvent;
+import io.redspace.irons_artifice.api.GunAboutToShootEvent;
+import io.redspace.irons_artifice.api.GunShootEvent;
 import io.redspace.irons_artifice.data.ComponentType;
 import io.redspace.irons_artifice.data.ShotComponents;
 import io.redspace.irons_artifice.data.Value;
@@ -16,7 +19,7 @@ import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
 import io.redspace.irons_artifice.menu.GunContainer;
 import io.redspace.irons_artifice.modifier.ModifierItem;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
@@ -28,6 +31,10 @@ import net.neoforged.neoforge.common.NeoForge;
  * {@code mixin/IronsModifierMenuMixin}). Loaded only with Iron's Arms present.
  */
 public final class IronsArms implements GunAdapter, ItemFitter {
+    /** Seating a gun's fittings trains Gunsmithing (#548). */
+    @Override
+    public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
+
     private static final IronsArms INSTANCE = new IronsArms();
 
     private IronsArms() {
@@ -37,6 +44,16 @@ public final class IronsArms implements GunAdapter, ItemFitter {
         Gunsmith.register(INSTANCE);
         Vise.register(INSTANCE);
         NeoForge.EVENT_BUS.addListener(IronsArms::onCompose);
+        NeoForge.EVENT_BUS.addListener((GunAboutToShootEvent e) -> {
+            if (GunWear.misfires(e.getEntity(), e.getShotProfile().itemStack())) {
+                e.setCanceled(true);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((GunShootEvent.Post e) -> {
+            if (!e.getEntity().level().isClientSide) {
+                GunWear.fired(e.getShotProfile().itemStack());
+            }
+        });
     }
 
     static void onCompose(ComposeShotEvent event) {
@@ -90,7 +107,7 @@ public final class IronsArms implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public boolean seat(ItemStack held, ItemStack fitting, HolderLookup.Provider registries) {
+    public boolean seat(ItemStack held, ItemStack fitting, ServerPlayer smith) {
         GunContainer slots = new GunContainer(held);
         int slot = freeSlot(slots, fitting);
         if (slot < 0) {
@@ -102,7 +119,7 @@ public final class IronsArms implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public ItemStack unseat(ItemStack held, HolderLookup.Provider registries) {
+    public ItemStack unseat(ItemStack held, ServerPlayer smith) {
         GunContainer slots = new GunContainer(held);
         for (int i = slots.getContainerSize() - 1; i >= 0; i--) {
             ItemStack in = slots.getItem(i);

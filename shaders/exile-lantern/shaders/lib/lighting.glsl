@@ -115,7 +115,7 @@ vec3 shadeSurface(Surface s, DayState ds, Place pl) {
     vec3 shadeWorldN = mat3(gbufferModelViewInverse) * n;
     float upness = shadeWorldN.y * 0.5 + 0.5;
     vec3 amb = ambientColor(ds, pl) * (pow(s.lm.y, 2.2) * (0.6 + 0.4 * upness));
-#if DIMENSION == DIM_NETHER || DIMENSION == DIM_END || DIMENSION == DIM_KILN || DIMENSION == DIM_DARK
+#ifndef HAS_SKY
     amb = ambientColor(ds, pl) * (0.75 + 0.25 * upness);
 #endif
 

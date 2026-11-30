@@ -11,8 +11,9 @@ import static com.cybersicilian.exile.rules.pottery.ClayPattern.inGrid;
  * done when every layer matches exactly, extra clay included.
  *
  * <p>Clay is counted in voxels. One clay ball is {@link #VOXELS_PER_BALL} voxels, banked when the ball goes in; a
- * pinched voxel goes back to the bank. So what is handed back (on completion or when the work is broken up) is the
- * bank plus what was laid, in whole balls, and no clay is made or lost along the way.
+ * pinched voxel goes back to the bank. Broken up, the work hands back the bank plus what was laid, which is always
+ * whole balls. Finished, a piece costs its voxels rounded to the nearest ball (at least one), and the rest of the
+ * clay put in comes back: no piece loses more than half a ball to rounding (a crucible's 52 voxels cost 3 balls, not 4).
  */
 public final class ClayForm {
     public static final int VOXELS_PER_BALL = 16;
@@ -46,8 +47,11 @@ public final class ClayForm {
     /** Whole clay balls to hand back: bank plus laid clay, rounded down. */
     public int ballsBack() { return (banked + voxels()) / VOXELS_PER_BALL; }
 
-    /** Clay balls left over once the finished piece takes its voxels. */
-    public int ballsLeftOver() { return banked / VOXELS_PER_BALL; }
+    /** Whole balls a finished piece costs: its laid voxels to the nearest ball, at least one. */
+    public int ballsCost() { return Math.max(1, (voxels() + VOXELS_PER_BALL / 2) / VOXELS_PER_BALL); }
+
+    /** Clay balls handed back once the finished piece takes its cost: every ball put in, less {@link #ballsCost}. */
+    public int ballsLeftOver() { return Math.max(0, ballsBack() - ballsCost()); }
 
     /** Banks one clay ball. */
     public void addBall() { banked += VOXELS_PER_BALL; }

@@ -1,8 +1,9 @@
 package com.cybersicilian.exile_core.garbage;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -45,10 +46,9 @@ public final class LandfillBlock extends BaseEntityBlock {
         int taken = held.getCount() - rest.getCount();
         if (taken > 0) {
             if (!player.getAbilities().instabuild) held.shrink(taken);
-            player.displayClientMessage(Component.translatable("exile_core.landfill.buried", taken, landfill.fill(), landfill.capacity()), true);
-        } else {
-            player.displayClientMessage(Component.translatable(landfill.fill() >= landfill.capacity()
-                    ? "exile_core.landfill.full" : "exile_core.landfill.needs_lining"), true);
+            glance(player, pos, landfill, held);
+        } else if (player instanceof ServerPlayer sp) {
+            Cue.no(sp, pos);   // full, or the pit still wants its lining
         }
         return ItemInteractionResult.CONSUME;
     }
@@ -56,9 +56,14 @@ public final class LandfillBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (level.getBlockEntity(pos) instanceof LandfillBlockEntity l) {
-            player.displayClientMessage(Component.translatable("exile_core.landfill.status", l.fill(), l.capacity(), l.garbage(), l.tailings()), true);
-        }
+        if (level.getBlockEntity(pos) instanceof LandfillBlockEntity l) glance(player, pos, l, ItemStack.EMPTY);
         return InteractionResult.CONSUME;
+    }
+
+    /** How full the landfill is: the fill dial over it (the figures are in the Ledger). */
+    private static void glance(Player player, BlockPos pos, LandfillBlockEntity l, ItemStack holds) {
+        if (player instanceof ServerPlayer sp) {
+            Cue.glance(sp, pos, Cue.Gauge.FILL, l.capacity() <= 0 ? 1 : l.fill() / (double) l.capacity(), holds);
+        }
     }
 }

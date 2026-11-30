@@ -1,7 +1,17 @@
 {
   "replace": true,
   "values": [
-    "hearth_and_timber:mangrove_railing",
-    "mcwstairs:mangrove_railing"
+    {
+      "id": "dustydecorations:mangrove_banister",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:mangrove_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mangrove_railing",
+      "required": false
+    }
   ]
 }

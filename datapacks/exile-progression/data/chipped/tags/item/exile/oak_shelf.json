@@ -1,7 +1,29 @@
 {
   "replace": true,
   "values": [
-    "candlelight:oak_shelf",
-    "handcrafted:oak_shelf"
+    {
+      "id": "candlelight:oak_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:cluttered_small_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:empty_small_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:oak_large_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:small_bookshelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_shelf",
+      "required": false
+    }
   ]
 }

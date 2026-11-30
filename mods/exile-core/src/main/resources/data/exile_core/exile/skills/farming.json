@@ -1,7 +1,7 @@
 {
   "skill": "farming",
   "area": "settle",
-  "trained_by": "Planting in a crop's climate range, harvesting, breeding crops, bees, trees and livestock, foraging",
+  "trained_by": "Planting in a crop's climate range, harvesting, and breeding crops and trees",
   "stations": "None (the gene lab, Act 7, has no grid)",
   "root": {
     "name": "Farming",
@@ -11,18 +11,18 @@
     {
       "stat": "farming.yield",
       "at99": 0.25,
-      "text": "crop and animal yield"
+      "text": "crop yield"
     },
     {
       "stat": "farming.breeding",
       "at99": 0.2,
-      "text": "breeding success"
+      "text": "crop breeding success"
     }
   ],
   "unlocks": [
     {
       "level": 1,
-      "text": "crops and foraging"
+      "text": "crops"
     },
     {
       "level": 10,
@@ -30,19 +30,11 @@
     },
     {
       "level": 20,
-      "text": "breeding pens and skeps"
-    },
-    {
-      "level": 30,
-      "text": "the Breeder's Loupe shows carried alleles"
+      "text": "see each crop's climate range in the field"
     },
     {
       "level": 45,
       "text": "grafting and orchards"
-    },
-    {
-      "level": 60,
-      "text": "the Loupe shows true-breeding lines"
     },
     {
       "level": 99,
@@ -109,51 +101,51 @@
           "level": 50
         },
         {
-          "id": "swarm_calling",
-          "name": "Swarm Calling",
-          "text": "split a hive into a new colony when you choose",
+          "id": "seed_vault",
+          "name": "Seed Vault",
+          "text": "seeds kept in a seed vault never spoil and keep their line",
           "level": 70
         },
         {
           "id": "geneweaver",
           "name": "Geneweaver",
-          "text": "lock one gene so crosses can never lose it",
+          "text": "lock one gene so crosses can never lose it, in crops and animals",
           "level": 90
         }
       ]
     },
     {
-      "id": "herder",
-      "name": "Herder",
+      "id": "orchardist",
+      "name": "Orchardist",
       "nodes": [
         {
-          "id": "gentle_touch",
-          "name": "Gentle Touch",
-          "text": "lead animals without a lead",
+          "id": "tree_sense",
+          "name": "Tree Sense",
+          "text": "see when a fruit tree next flowers and fruits, and its season",
           "level": 15
         },
         {
-          "id": "milking_parlour",
-          "name": "Milking Parlour",
-          "text": "dairy animals line up for a Create milking machine",
+          "id": "shake_the_tree",
+          "name": "Shake the Tree",
+          "text": "strike a fruiting trunk and every ripe fruit in its crown drops",
           "level": 30
         },
         {
-          "id": "rotational_grazing",
-          "name": "Rotational Grazing",
-          "text": "animals graze a field and fertilise it as they go",
+          "id": "smudge_pots",
+          "name": "Smudge Pots",
+          "text": "a lit pot keeps the fruit trees around it setting fruit out of season",
           "level": 50
         },
         {
-          "id": "training",
-          "name": "Training",
-          "text": "teach a dog to herd or guard, and a horse to come when whistled",
+          "id": "topworking",
+          "name": "Topworking",
+          "text": "graft a scion onto a grown tree of the same wood and its crown turns to that fruit",
           "level": 70
         },
         {
-          "id": "drover",
-          "name": "Drover",
-          "text": "drive a herd cross-country to market or another town",
+          "id": "twin_graft",
+          "name": "Twin Graft",
+          "text": "topwork half a crown, so one tree bears two fruits, each in its own season",
           "level": 90
         }
       ]

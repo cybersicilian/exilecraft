@@ -1,4 +1,4 @@
-> **Superseded in part (Ian, 2026-11-29):** the pack now has 30 skills, ten per area. Blades, Blunt and Polearms became Warrior, Defense became Sentinel, and eleven skills were added. See [docs/progression/skills-30.md](../../progression/skills-30.md). The perk trees below are rewritten in #547. Until then, read this tab through that file.
+> **Superseded in part (Ian, 2026-11-29):** the pack now has 30 skills, ten per area. Blades, Blunt and Polearms became Warrior, Defense became Sentinel, and eleven skills were added. See [docs/progression/skills-30.md](../../progression/skills-30.md). The perk trees below are rewritten in #547. Until then, read this tab through that file. Since skills are hidden until found, the areas need not be equal and constellations need not be three branches of five; more skills are welcome, niche ones included ([DESIGN-CALLS.md § skills: asymmetry is fine](../../progression/DESIGN-CALLS.md#skills-asymmetry-is-fine-more-is-better-ian-2026-11-29)).
 
 This tab maps every skill: what trains it, what its levels unlock, and its perk tree (Ian, 28 Nov 2026). It is the source for skill names, XP sources, level bonuses and unlocks, character level, feats, perk constellations and backgrounds. The XP curve and the meals × home multiplier stay in the Design tab's content spec, and this tab follows them. Exile Core owns all of it, in `libs/exile-rules` (rules and tests) and one skills JSON table.
 
@@ -34,7 +34,7 @@ This changes two lines elsewhere in the document:
   - Settle: Mining, Logging, Farming, Fishing, Exploration, Trade, Agility.
   - Make: Smithing, Engineering, Arcana, Alchemy, Cooking, Construction, Tailoring.
   - Fight: Blades, Blunt, Polearms, Archery, Channeling, Summoning, Defense.
-- **Every action trains exactly one skill.** Cooking a dish trains Cooking, even at a Create mixer. Brewing a flask or draught trains Alchemy. Felling a tree trains Logging, and turning its planks into furniture trains Construction. Casting a spell trains Channeling; inscribing the page it came from trains Arcana.
+- **Every action trains one core skill, and may train distinct others too** (Ian, 2026-11-29: "actions can train multiple skills simultaneously, as long as those two skills are distinct themselves"; [niche skills](../../progression/skills-niche.md)). A fall trains Falling as well as Agility's roll; the core skills below keep one owner each. Cooking a dish trains Cooking, even at a Create mixer. Brewing a flask or draught trains Alchemy. Felling a tree trains Logging, and turning its planks into furniture trains Construction. Casting a spell trains Channeling; inscribing the page it came from trains Arcana.
 - **Machines that run on their own train nothing.** The first time a machine you built runs a recipe, you get Engineering XP for it once. A factory pays you in output, not in XP. Constructs fighting for you train Summoning only while you command them.
 - **Firsts pay five times, once.** That covers the first time you make an item, cook a dish, fill a bestiary stage or catch a species. Variety pays, as it does in meals.
 - **Combat XP follows the level gap.** Monsters below your weapon skill's level give less and less, and monsters above it give more, so grinding easy mobs stops paying.
@@ -51,9 +51,11 @@ Implants and augments write stats, never skill levels.
 
 **One character level, fed by every skill.** As in Skyrim, each time any skill gains a level, you gain character XP equal to the skill's new level. Going from character level L to L+1 takes 12.5 × L + 62.5 character XP, Skyrim's own rule. Raising your best skills is the fastest way up, and every skill counts, whether you mine, cook or fight. Character level runs from 1 to 100. It is also the level the Craft to Exile core reads: monster bands, map tiers and drop levels stay keyed to the acts, as the content spec says.
 
-**Each character level gives one perk point**, to spend in any skill's constellation. A node also needs that skill's level, so points go where you've trained. Each level also gives one attribute pick, as in Skyrim: Vitality (+1 health to every limb), Stamina (+10 stamina and +5 carry weight) or Focus (+10 mana and a little more Resonance capacity).
+**Discovery first (Ian, 2026-11-29).** Players never see the skill list or the perk trees. A skill is written into the Ledger the first time it gains XP (a background's head start counts), with its level, its bonuses now and the unlocks already reached; the perks you kept or glimpsed are listed on its page. Everything below is the hidden rulebook, not a screen.
 
-**Every tenth level gives a feat.** A feat is a verb that belongs to no one skill. You pick ten over a whole game, from a list of about twenty:
+**Each character level deals a draft** (`libs/exile-rules` `Draft`, the Ledger's Growth page, `/exile draft`): the three stat boosts, Vitality (+1 health to every limb), Stamina (+10 stamina and +5 carry weight) and Focus (+10 mana and a little more Resonance capacity), and up to three perks or feats you are eligible for (always three when three are eligible). You keep two, any two. Perk and feat cards are drawn by weight: one nobody in the world has kept yet weighs 4×, one you were never dealt 2×, both 8×, so the draft leans toward what is still undiscovered. An offer stays on the table until chosen, and several levels' offers queue.
+
+**Feats are dealt from level 10.** A feat is a verb that belongs to no one skill. A feat can turn up in a draft while you hold fewer than one per ten character levels, so a whole game still holds about ten, from a list of about twenty:
 
 | Feat | What you can do |
 | --- | --- |
@@ -78,11 +80,11 @@ Implants and augments write stats, never skill levels.
 | Barehanded | Unarmed blows stagger |
 | Hardy Traveller | Rest in a tent as well as in a bed |
 
-**Health, stamina and mana grow two ways.** The attribute picks raise them a little every level, so where you put them shapes your build, as in Skyrim. Gear traits (Tinkers armour and traveller's gear) and CelesTech implants raise them further. The picks are one of the three places numbers grow, with the flat bonuses and act scaling (the Design tab's rule 4).
+**Health, stamina and mana grow two ways.** The attribute picks raise them a little every level, so where you put them shapes your build, as in Skyrim. Gear traits (Tinkers armour and traveller's gear) and CelesTech implants raise them further. The stat boosts are one of the three places numbers grow, with the flat bonuses and act scaling (the Design tab's rule 4).
 
-**The numbers.** With every skill at 99 you would pass level 100, so the cap is reached first. That gives about 100 perk points for 315 branch nodes across 21 skills, about a third, as in Skyrim. Every character is a real specialist, and a group of four covers each other.
+**The numbers.** With every skill at 99 you would pass level 100, so the cap is reached first. That gives about 100 drafts, two cards each, shared between stat boosts and 315 branch nodes across 21 skills, so a character holds well under a third of the perks, as in Skyrim. Every character is a real specialist, and a group of four covers each other.
 
-**Legendary skills.** At 99, you can make a skill Legendary, as in Skyrim. It drops back to 15, refunds its perk points, and keeps a gold star in the Ledger. It levels again from there, so it feeds character XP again and leaves room to try another build.
+**Legendary skills.** At 99, you can make a skill Legendary, as in Skyrim. It drops back to 15, gives its perks back as drafts (one per two perks, rounded up), and keeps a gold star in the Ledger. It levels again from there, so it feeds character XP again and leaves room to try another build.
 
 **Resets.** A town Scribe resets one constellation for coin in your act's coin. Attributes and feats are permanent.
 
@@ -116,11 +118,11 @@ The fixed unlocks in the next section are on top of these: ranges, tools, moves,
 
 ### How a perk constellation works
 
-Each skill has one constellation of 16 stars in the Ledger: a root and three branches of five.
+Each skill has one hidden constellation: a root (the skill itself, never dealt) and three branches of five. It decides only what a draft may deal.
 
-- **Root node.** It's free. Taking it names the skill as one you're working at and opens its three branches.
-- **Branch nodes** need the node before them and a skill level: 15, 30, 50, 70 or 90. Each costs one point.
-- **Capstones** sit at the end of each branch at skill 90. You can take all three if you have the points, as in Skyrim. Points are scarce, so few do.
+- **Branch nodes** can be dealt once the node before them is kept and the skill reaches 15, 30, 50, 70 or 90. A branch's first node needs only the level.
+- **Capstones** sit at the end of each branch at skill 90. You can hold all three if the draft deals them, but picks are scarce, so few do.
+- **Icons.** Every perk and feat has an icon: a drawn sprite at `textures/gui/sprites/perk/<skill>/<node>.png` (or `perk/<feat>.png`) when one exists, else a stand-in item from `data/exile_core/exile/perk_icons/icons.json`.
 - **What perks do.** Every perk is a new verb: something you can now do, build, see or choose. A perk is never only a bigger number. It never unlocks a recipe (research does that) or a grid ring (skill level does that).
 
 ## Every skill: what its levels unlock
@@ -139,7 +141,7 @@ Gathering, exploring, trading and moving: life on the frontier.
 | --- | --- | --- | --- |
 | Mining | Breaking ore and stone by hand, by tier; prospecting | None | 1 stone and copper, by tool tier. 10 Ultimine 3 blocks. 20 vein sense: ore glints within 4 blocks. 30 Ultimine 8. 45 the prospector's pick reads a vein's size; Ultimine 16. 60 Ultimine 24. 70 break a gem out of its matrix whole, as a raw gem; Ultimine 32. 85 Ultimine 48. 99 Ultimine 64, and ore never shatters |
 | Logging | Felling, bucking and clearing stumps by hand; tapping rubber trees | None | 1 small trees. 20 clean cuts: bucked logs come out debarked, ready as beams. 45 large 2x2 trees, and you choose where a tree falls. 70 stumps clear in one pull. 99 a felled tree always drops saplings |
-| Farming | Planting in a crop's climate range, harvesting, breeding crops, bees, trees and livestock, foraging | None (the gene lab, Act 7, has no grid) | 1 crops and foraging. 10 read soil nitrogen, phosphorus and potassium at a glance. 20 breeding pens and skeps. 30 the Breeder's Loupe shows carried alleles. 45 grafting and orchards. 60 the Loupe shows true-breeding lines. 99 seed saving keeps a line's genes exactly |
+| Farming | Planting in a crop's climate range, harvesting, breeding crops, bees, trees and livestock, foraging | None (the gene lab, Act 7, has no grid) | 1 crops and foraging. 10 read soil nitrogen, phosphorus and potassium at a glance; grafting and orchards. 20 breeding pens and skeps. 30 the Breeder's Loupe shows carried alleles. 60 the Loupe shows true-breeding lines. 99 seed saving keeps a line's genes exactly |
 | Fishing | Catches, crates, the Netmender's quest fish | None | 1 river and lake fish. 15 bait from Create mixers. 30 sea and deep-water fish. 45 read a fish's size on the line, and let small ones go to keep the stock up. 60 lava fishing in the Nether, with that act's line. 75 night and storm species. 99 each biome's legendary fish |
 | Exploration | Surveying land, bestiary stages, clearing maps, dungeons and bosses | Survey desk | 1 charcoal and paper map. 15 compass and survey chain. 20 ring 4. 30 sextant: structures and dungeons. 45 ring 5; higher map device tiers. 50 Resonance theodolite: ore regions and monster levels. 70 ring 6; the star chart. 99 bestiary entries fill in one kill |
 | Trade | Buying and selling with townsfolk, finishing their requests, haggling at a counter | Market counter | 1 haggle once per deal. 20 ring 4; see each townsperson's mood toward you. 30 read a shop's stock days ahead. 45 ring 5; place standing orders with a merchant. 60 open a market stall that sells for you while you're away. 70 ring 6. 99 one shop in each town gives you its best price always |
@@ -201,7 +203,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 | --- | --- | --- | --- | --- | --- |
 | Grower | Companion Planting: neighbouring crop pairs keep pests off each other | Cover Crops: sow clover or beans that put nitrogen back as they grow | Cold Frames: glass frames let one row grow out of season | Hot Compost: a compost heap that heats a greenhouse | Terracing: cut hillside terraces that hold water and grow paddy crops anywhere |
 | Breeder | Backcross: return a hybrid to a parent line in one generation | Hand Pollination: choose which flowers pollinate each other | Mutation Sense: the Ledger shows one more mutation condition | Swarm Calling: split a hive into a new colony when you choose | Geneweaver: lock one gene so crosses can never lose it |
-| Herder | Gentle Touch: lead animals without a lead | Milking Parlour: dairy animals line up for a Create milking machine | Rotational Grazing: animals graze a field and fertilise it as they go | Training: teach a dog to herd or guard, and a horse to come when whistled | Drover: drive a herd cross-country to market or another town |
+| Herder | Gentle Touch: lead animals without a lead | Milking Parlour: dairy animals line up for a Create milking machine | Rotational Grazing: animals graze a field and fertilise it as they go | Training: teach a dog to herd or guard, and a horse to come when whistled (Horseman's whistle, held behind this perk) | Drover: drive a herd cross-country to market or another town |
 
 ### Fishing
 
@@ -280,7 +282,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Weaver | Patterns: patterned cloth that counts as a new decor style | Upholstery: restyle furniture without rebuilding it | Tapestry: decor counts as one more variety category | Dye Vats: dye blocks and cloth in place, in the world | Resonant Weave: cloth woven with Resonium thread holds a rune or a coating |
-| Leatherworker | Tanning Pits: tan hides with bark tannin into leather grades | Tooling: stamp leather with patterns that count as decor | Quivers: a quiver that sorts arrows by type, so you switch without a menu | Saddler: saddles, packs and harness for mounts and pack animals | Hidebound: leather tooled from a studied beast's hide carries one of that beast's traits |
+| Leatherworker | Tanning Pits: tan hides with bark tannin into leather grades | Tooling: stamp leather with patterns that count as decor | Quivers: a quiver that sorts arrows by type, so you switch without a menu | Saddler: the better saddles, pack harness and draught harness for mounts and pack animals (anyone crafts a plain saddle) | Hidebound: leather tooled from a studied beast's hide carries one of that beast's traits |
 | Outfitter | Bedroll: sleep in the field and wake where you lay | Tents: a pitched tent counts as a small room for the home multiplier | Pouches: belt pouches that hold flasks or ammo outside the bag | Glider: a cloth glider that rides updrafts | Expedition Kit: one bundle that unfolds into tent, bedroll and campfire |
 
 ### Agility
@@ -337,7 +339,7 @@ Both traits are recorded on your character, like Skyrim's standing stones. You c
 | Sellsword | Blades, Defense | A better first sword head | Notorious: townsfolk start one step cooler |
 | Fisher | Fishing, Polearms | Reads the weather a day ahead | Landsick: 10% less stamina underground |
 | Woodsman | Logging, Archery | Chooses where trees fall from level 1 | Heavy-footed: mobs and sculk hear you from farther |
-| Hedge mage | Channeling, Arcana | Starts with a spark wand | Thin-blooded: Resonance sickness sets in sooner |
+| Hedge mage | Channeling, Arcana | Starts with three lightning scrolls (the Spark wand once it exists) | Thin-blooded: Resonance sickness sets in sooner |
 | Drifter | Tailoring, Agility | Starts with a bedroll and a patched pack | Rootless: a home's multiplier builds up slower |
 
 ## Redundancy check

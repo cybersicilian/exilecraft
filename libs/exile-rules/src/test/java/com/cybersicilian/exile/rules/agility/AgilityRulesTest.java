@@ -29,6 +29,13 @@ class AgilityRulesTest {
     }
 
     @Test
+    void theFenceHopIsEarnedAtAgilityTen() { // #670, Ian 2026-11-29: "Earned through Agility"
+        assertEquals(Verdict.LOCKED, AgilityRules.allowed(Move.FENCE_HOP, 9, BodyPenalties.NONE, CFG));
+        assertEquals(Verdict.ALLOWED, AgilityRules.allowed(Move.FENCE_HOP, 10, BodyPenalties.NONE, CFG));
+        assertEquals(Move.FENCE_HOP, Move.byId("fence_hop").orElseThrow());
+    }
+
+    @Test
     void aHurtLegStopsEveryMove() {
         BodyHealth body = BodyHealth.full(0, BodyConfig.DEFAULTS);
         body.damage(BodyPart.LEFT_LEG, body.max(BodyPart.LEFT_LEG) * 0.5);

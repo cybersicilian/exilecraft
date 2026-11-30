@@ -9,6 +9,13 @@ public enum RoomType {
     TOMB,
     /** A high room with a command post (Exile Command), from which a player directs the townspeople they can see. */
     COMMAND_POST,
+    /**
+     * A large hall with a Trading Post, where the town's shopkeepers and travelling merchants trade under one roof
+     * (Ian, 2026-11-29). The post works only here, and only with the merchants standing in the hall.
+     */
+    MARKET_HALL,
+    /** Exhibits on show: hunt trophies, mounted fish, fossils, photographs (#365). */
+    MUSEUM,
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

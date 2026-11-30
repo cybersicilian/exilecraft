@@ -3,16 +3,18 @@
 
     python3 -I vitae_gen.py --index DIR      (run vitae_ledger.py first: the cut list comes from vitae.csv)
 
-Writes datapacks/exile-progression/data/neovitae/** only (wiped and rewritten each run):
+Writes datapacks/exile-progression/data/neovitae/** (each run removes the files the last run wrote, listed in
+vitae_gen_log.json, so files other tools own there, such as gen_slots.py's curios slots, survive):
   - every jar recipe that makes or needs a cut item, or belongs to a cut station, is disabled;
   - altar crafts that are not blood-gated move to botania:mana_infusion, the alchemy table, arrays and soul forge
     crafts that stay move to ars_nouveau:enchanting_apparatus (recipe/resonant/**, mod_loaded on both mods);
   - a few recipes are rewritten to act materials; the altar gains Iron's blood vial;
-  - Demon Realm loot loses cut items, gear and XP, emeralds become coins;
-  - data maps: every ritual but the two dungeon rituals is unpayable, blank runes carry the size bonus;
+  - the blood orbs are cut (#767): an orb_tier key becomes that altar tier's own piece (ORB_KEY);
+  - Demon Realm loot loses cut items, gear and XP, emeralds become coins; a cut block the rooms still place drops nothing cut;
+  - data maps: every ritual but the two dungeon rituals is unpayable and those two cost no LP, blank runes carry the size bonus;
   - the tier 5 capstone tag becomes platinum blocks; First Aid sends self-sacrifice to the arms.
 """
-import copy, csv, json, os, re, shutil, sys
+import copy, csv, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
@@ -57,8 +59,7 @@ CUT = {i for i, row in last.items() if row["change"] in ("cut", "merge")}
 # ------------------------------------------------------------------ stations and recipes
 CUT_TYPES = re.compile(r"neovitae:(alchemytable|array|hellfire_forge.*|athanor.*|flask_.*|sentient_downgrade|meteor|anointment_apply|"
                        r"arcane_scribe_dye|upgrade_tome_combine|sigil_.*|fluid_tiered)$")
-ALTAR_KEEP = {"weak_blood_orb", "apprentice_blood_orb", "magician_blood_orb", "master_blood_orb", "archmage_blood_orb",
-              "transcendent_blood_orb", "bucket_life", "sands_of_vitae", "air_tool", "earth_tool", "fire_tool", "water_tool",
+ALTAR_KEEP = {"bucket_life", "sands_of_vitae", "air_tool", "earth_tool", "fire_tool", "water_tool",
               "tenebrae_tool", "weak_activation_crystal"}
 LE_TO_MANA = 100  # 1 R = 1 Life Essence = 100 Botania mana (magic-roots.md)
 POOL_MAX = 1_000_000
@@ -82,7 +83,7 @@ def ids(o, key=None, outs=None, ins=None):
 
 REWRITE = {
     "ara_vitae": {"type": "minecraft:crafting_shaped", "category": "misc",
-                  "key": {"s": I("#neovitae:vitae_stone"), "f": I("minecraft:furnace"), "c": I("#c:ingots/cobalt"),
+                  "key": {"s": I("#neovitae:vitae_stone"), "f": I("exile_core:kiln_hatch"), "c": I("#c:ingots/cobalt"),
                           "r": I("#c:dusts/resonium")},
                   "pattern": ["srs", "sfs", "ccc"], "result": {"count": 1, "id": "neovitae:ara_vitae"}},
     "bloodstone_brick": {"type": "minecraft:crafting_shaped", "category": "building",
@@ -92,27 +93,63 @@ REWRITE = {
                             "key": {"c": {"type": "neovitae:orb_tier", "tier": 2}, "o": I("minecraft:obsidian"),
                                     "q": I("#c:gems/certus_quartz"), "s": I("neovitae:ritual_stone")},
                             "pattern": ["oqo", "scs", "oqo"], "result": {"count": 1, "id": "neovitae:master_ritual_stone"}},
+    # the dispenser is cut (vanilla.csv); a deployer pushes the spikes out
+    "dungeon/spike_trap": {"category": "redstone", "key": {"S": I("neovitae:dungeon_stone"), "d": I("create:deployer"),
+                                                           "k": I("neovitae:spikes")},
+                           "pattern": ["SkS", "SdS", "SSS"], "result": {"count": 1, "id": "neovitae:spike_trap"},
+                           "type": "minecraft:crafting_shaped"},
 }
-ALTAR_INPUT = {"master_blood_orb": I("#c:storage_blocks/certus_quartz"), "archmage_blood_orb": I("#c:storage_blocks/platinum")}
+# the orbs are cut (#767): a recipe that wanted an orb of tier N takes that altar tier's own piece instead
+ORB_KEY = {0: I("neovitae:sands_of_vitae"), 1: I("neovitae:rune_blank"), 2: I("neovitae:blood_stained_glass"),
+           3: I("neovitae:bloodstone_brick"), 4: I("#c:ingots/platinum")}
+
+
+def unorb(o):
+    """o with every neovitae:orb_tier ingredient swapped for ORB_KEY's piece."""
+    if isinstance(o, dict):
+        if o.get("type") == "neovitae:orb_tier":
+            return copy.deepcopy(ORB_KEY[o["tier"]])
+        return {k: unorb(v) for k, v in o.items()}
+    return [unorb(v) for v in o] if isinstance(o, list) else o
 
 counts = {"off": 0, "kept": 0, "rewritten": 0, "infusion": 0, "apparatus": 0, "altar": 0, "loot": 0}
-if os.path.isdir(OUT):
-    shutil.rmtree(OUT)
+
+
+def without_cut(j):
+    """j with every cut alternative dropped from its ingredients, or None when an ingredient would be left empty."""
+    def ing(v):
+        if isinstance(v, list):
+            v = [x for x in v if not (isinstance(x, dict) and x.get("item", x.get("id")) in CUT)]
+            return v or None
+        return None if isinstance(v, dict) and v.get("item", v.get("id")) in CUT else v
+    k = copy.deepcopy(j)
+    slots = ([("ingredient", None)] if "ingredient" in k else []) + [("ingredients", i) for i in range(len(k.get("ingredients", [])))] \
+        + [("key", c) for c in k.get("key", {})]
+    for field, at in slots:
+        holder, idx = (k, field) if at is None else (k[field], at)
+        holder[idx] = ing(holder[idx])
+        if holder[idx] is None:
+            return None
+    outs, ins = [], []
+    ids(k, None, outs, ins)
+    return None if any(i in CUT for i in outs + ins) else k
+
+
+LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vitae_gen_log.json")
+for rel in (json.load(open(LOG)) if os.path.exists(LOG) else []):
+    if os.path.exists(os.path.join(OUT, rel)):
+        os.remove(os.path.join(OUT, rel))
 for rid, j in sorted(RECIPES.items()):
     t = j.get("type", "")
     outs, ins = [], []
     ids(j, None, outs, ins)
     if rid in REWRITE:
-        w(f"recipe/{rid}.json", REWRITE[rid]); counts["rewritten"] += 1
+        w(f"recipe/{rid}.json", unorb(REWRITE[rid])); counts["rewritten"] += 1
         continue
     if t == "neovitae:ara_vitae_recipe":
         name = rid.split("/", 1)[1]
         if name in ALTAR_KEEP:
-            if name in ALTAR_INPUT:
-                k = copy.deepcopy(j); k["input"] = ALTAR_INPUT[name]
-                w(f"recipe/{rid}.json", k); counts["rewritten"] += 1
-            else:
-                counts["kept"] += 1
+            counts["kept"] += 1
             continue
         if name in INFUSE:
             w(f"recipe/resonant/infusion/{name}.json", {
@@ -122,7 +159,13 @@ for rid, j in sorted(RECIPES.items()):
         w(f"recipe/{rid}.json", OFF); counts["off"] += 1
         continue
     if CUT_TYPES.match(t) or rid in OFF_SMELT or any(i in CUT for i in outs + ins):
-        w(f"recipe/{rid}.json", OFF); counts["off"] += 1
+        kept = None if CUT_TYPES.match(t) or rid in OFF_SMELT else without_cut(j)
+        if kept:  # a cut item was only one alternative (hellforged blocks in the dungeon metal stonecutting)
+            w(f"recipe/{rid}.json", kept); counts["rewritten"] += 1
+        else:
+            w(f"recipe/{rid}.json", OFF); counts["off"] += 1
+    elif unorb(j) != j:
+        w(f"recipe/{rid}.json", unorb(j)); counts["rewritten"] += 1
     else:
         counts["kept"] += 1
 
@@ -163,6 +206,9 @@ GEAR = re.compile(r"^minecraft:(.+_(sword|pickaxe|axe|shovel|hoe|helmet|chestpla
                   r"experience_bottle)$")
 
 
+PLACED_CUT = {"blocks/dungeon_ore"}  # cut blocks the Demon Realm's rooms still place: they drop no cut item
+
+
 def table_act(tid):
     return 8 if tid.startswith(("chests/mines/", "chests/foreman/")) else 7
 
@@ -186,7 +232,7 @@ def fix_entries(entries, act, tid):
 
 
 for tid, j in sorted(LOOT.items()):
-    if not tid.startswith(("chests/", "entities/")):
+    if not tid.startswith(("chests/", "entities/")) and tid not in PLACED_CUT:
         continue
     new = copy.deepcopy(j)
     pools = []
@@ -201,8 +247,11 @@ for tid, j in sorted(LOOT.items()):
 # ------------------------------------------------------------------ data maps, tags, First Aid
 DUNGEON_RITUALS = {"neovitae:simple_dungeon", "neovitae:standard_dungeon"}
 rit = MAPS["neovitae:neovitae/ritual/ritual_stats"]["values"]
-w("data_maps/neovitae/ritual/ritual_stats.json", {"values": {
-    k: dict(v, activation_cost=2147483647, crystal_level=2) for k, v in sorted(rit.items()) if k not in DUNGEON_RITUALS}})
+stats = {k: dict(v, activation_cost=2147483647, crystal_level=2) for k, v in rit.items() if k not in DUNGEON_RITUALS}
+# no orb fills a network any more (#767), so the two Demon Realm rituals cost no LP (80000 and 150000 in the jar's code);
+# the master ritual stone, the Tenebrae stones and the keys stay their gates
+stats.update({k: {"activation_cost": 0, "crystal_level": 0, "refresh_cost": 0} for k in DUNGEON_RITUALS})
+w("data_maps/neovitae/ritual/ritual_stats.json", {"values": dict(sorted(stats.items()))})
 w("data_maps/block/altar_rune_stats.json", {"values": {
     "neovitae:rune_blank": {"capacity_mod": 0.2, "sacrifice_mod": 0.1, "self_sacrifice_mod": 0.1}}})
 for kind in ("block", "item"):
@@ -212,4 +261,4 @@ w("firstaid/damage_distributions/self_sacrifice.json", {
     "algorithm": {"type": "firstaid:standard", "partMap": {"chest": ["left_arm", "right_arm"]}}})
 
 print(f"{len(written)} files under data/neovitae; " + ", ".join(f"{k} {v}" for k, v in counts.items()))
-json.dump(sorted(written), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vitae_gen_log.json"), "w"), indent=0)
+json.dump(sorted(written), open(LOG, "w"), indent=0)

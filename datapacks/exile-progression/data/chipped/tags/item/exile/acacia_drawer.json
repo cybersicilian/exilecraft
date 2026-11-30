@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:acacia_drawer",
-    "furniture:acacia_dresser",
-    "handcrafted:acacia_drawer"
+    {
+      "id": "candlelight:acacia_drawer",
+      "required": false
+    },
+    {
+      "id": "furniture:acacia_dresser",
+      "required": false
+    },
+    {
+      "id": "handcrafted:acacia_drawer",
+      "required": false
+    }
   ]
 }

@@ -126,6 +126,20 @@ merge when the second is built), SplitPool (Matriarch), Toll (Ring, plus the Cho
 
 ## Open questions for Ian
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Agents settle these with defaults (AGENTS.md, "Boot tests
+paused"). Across the ladder:
+
+1. **First-kill core and drops: one per player present** at the kill, so no one in the group goes without.
+2. **The side bosses are optional side rungs**, each with a core and a gate: the Ooze Regent at 1b, the Thrummother at
+   2, the Gleam Consort at 9 (the Prism is its core). Nothing past them waits on them.
+3. **Rung 5 and up have three phases** (#181), Dissonant on top.
+4. **The built slag wave is cut**, as both plans recommend.
+
+Per boss, each question takes the plan's recommended option; where a plan had none, the default and its reason are at
+the top of that plan's Open questions (06's Great Casting copies the current target; 08 adds no new material; 15
+stamps a one-floor Delving House; 16's Key of Motion is one per player; 17's monument crumbles). The questions as the
+planning pass left them follow.
+
 **Across the ladder (answer once)**
 - First-kill core and drops: one per player present (most plans) or one per kill, shared? Asked by 01, 02, 05, 06, 07, 10, 16.
 - Roster rows: the Ooze Regent, the Thrummother and the Gleam Consort have no row. Give each a core and a gate, or leave it out.

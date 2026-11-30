@@ -19,10 +19,10 @@ Five electricity addons became one line. For each job there is one system, and e
 
 | Act | What arrives | Mod | Verb |
 | --- | --- | --- | --- |
-| 0-2 | Create rotation only. Rolling mill (rods, wires) at Act 1; ethanol and plant oil by fermenting and pressing; bio-pellets | CA, Diesel, Biomass | — |
+| 0-2 | Create rotation only. Rolling mill (rods, wires) at Act 1; ethanol and plant oil by fermenting and pressing, mixed into biodiesel; bio-pellets | CA, Diesel, Biomass | — |
 | 3 | First electricity: alternator, electric motor, connectors and copper/gold/electrum spools, accumulator, tesla coil, capacitor. Fuses, breakers, lamps, switches, wooden utility poles, electric fence. Liquid-fuel burner, bulk fermenter | CA (bronze in every machine), Advanced Electricity, Diesel | Rotation to FE and back, wires that overheat past their rating, overload protection |
 | 4 | High voltage: steel pylons (128-block spans), transformers (2% loss), HV battery; steel doors | Advanced Electricity | A new place: long lines between bases |
-| 7 | Solar heating plate (sunlight heats a Create boiler; nickel); diesel engine and modular engine (steel pistons, plastic) on Oritech's refined diesel or Diesel's biodiesel; asphalt from Oritech heavy oil; the energy wires (Act 3) carry it to Oritech's machines | New Age, Diesel | A new fuel (sunlight, refined oil); free power waits for Act 7 |
+| 7 | Solar heating plate (sunlight heats a Create boiler; nickel); diesel engine and modular engine (steel pistons, plastic) on Oritech's refined diesel or Diesel's biodiesel; Oritech's refinery also takes biodiesel (diesel and naphtha, the renewable feed); asphalt from Oritech heavy oil; the energy wires (Act 3) carry it to Oritech's machines | New Age, Diesel | A new fuel (sunlight, refined oil); free power waits for Act 7 |
 | 8 | Fission is Oritech's uranium reactor (late-tech; Ian 2026-11-29). New Age's thorium reactor, fuel and ore are cut | Oritech | — |
 
 Units: 1 FE = 100 J (1 FE/t = 2 kW), 1 su = 10 W. Crafts & Additions shipped free power (an alternator took 164 kW of
@@ -35,7 +35,7 @@ Advanced Electricity HV battery (Act 4, HV only); **charger** CA tesla coil; **l
 Electricity; **solar** New Age basic solar heating plate; **wind** Create's windmill bearing into a CA alternator;
 **liquid-fuel heater** Diesel's burner; **combustion engine** Diesel's engine and modular engine; **fission** Oritech's
 uranium reactor (late-tech); **solid biofuel** Create: Biomass; **ethanol, plant oil, biodiesel** Diesel; **crude oil, refining,
-diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel's (bound with Oritech heavy oil);
+diesel** Oritech (late-tech, Act 7 finite wells; ruling R1), and the refinery's renewable feed is Diesel's biodiesel; **asphalt** Diesel's (bound with Oritech heavy oil);
 **concrete** TFMG (materials). No gasoline: the one refinery makes none.
 
 ## What the data pack, configs and Core data change
@@ -222,3 +222,35 @@ Design calls: none new. Fission was settled by Ian's ruling.
   Oritech diesel.
 - **Industrial lamp is electric** (answer to decor): the addon's config has `industrialLampConsumption = 10` FE/t
   (20 kW), and its recipe takes the addon's light bulb and CA copper wire. Kept; not merged into D&D's.
+
+## Biofuel refining: the farm's line into the refinery (Ian, 29 Nov 2026)
+
+Ian: "we probably want biofuel as an option and add a processing line from that". Biodiesel already ran the burner
+(Act 3) and the diesel engine (Act 7), but everything the refinery makes came only from finite crude. Now Oritech's
+refinery takes Diesel's biodiesel too, so the farm can feed the plastic line once the oil springs run dry.
+
+The line, all on machines the pack already has:
+
+| Step | Machine (act) | In | Out |
+| --- | --- | --- | --- |
+| Ferment | basin lid (1) or bulk fermenter (3) | sugar, cane, apples, potatoes | ethanol |
+| Press | mechanical press (1) | seeds, peanuts | plant oil |
+| Mix | mechanical mixer (1) | 100 mB plant oil, 100 mB ethanol | 200 mB biodiesel |
+| Refine | Oritech refinery (7) | 1000 mB biodiesel, clay catalyst beads | 500 mB diesel, 200 mB naphtha |
+| Resin | Oritech centrifuge (7) | 100 mB naphtha, sand | 2 polymer resin |
+| Plastic | furnace or centrifuge (7) | polymer resin | plastic sheet |
+
+- **One refinery, one plastic.** The refinery gains a feed, not a sibling: `oritech:refinery/biodiesel` is back, reading
+  `#c:biodiesel` (Diesel's fluid; Oritech's own `still_biofuel` stays cut). Plastic is still made one way, from naphtha;
+  Oritech's straight bio-plastic and biodiesel-to-resin shortcuts stay cut.
+- **Crude keeps its own verbs.** Biodiesel gives no heavy oil (so no asphalt and no heavy-oil cracking) and no sulfuric
+  acid (so no acid leach), and it eats a catalyst bead per batch. Crude is the rich feed; biodiesel is the slow,
+  renewable one.
+- **Never an energy gain.** A bucket of biodiesel is 18 MJ and its 500 mB of diesel is 12 MJ; in the engine biodiesel
+  is 4096 su against diesel's 6144, so a bucket refined gives back three quarters of its shaft work plus the naphtha.
+- **Act 7 is the right place.** Infinite sources start at Act 7 (README rule 5), and the refinery is Act 7.
+- **The weave:** Diesel Generators and Oritech now hand off both ways (Oritech's diesel and heavy oil into Diesel's
+  engines and asphalt; Diesel's biodiesel into Oritech's refinery), so the pair is a declared seam in `weave.json`.
+- **Verified from the jars (29 Nov):** Diesel's `fuel_type/*` read tags (`#c:diesel`, `#c:biodiesel`, ...), and
+  Oritech's jar puts `oritech:still_diesel` in `#c:diesel`, so the engines burn Oritech's diesel. That settles the
+  open check in Wave 3b above.

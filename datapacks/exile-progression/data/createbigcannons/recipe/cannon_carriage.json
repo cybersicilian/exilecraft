@@ -1,27 +1,40 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
     "P": {
       "tag": "minecraft:planks"
     },
     "S": {
       "item": "create:shaft"
-    },
-    "B": {
-      "tag": "c:plates/bronze"
-    },
-    "L": {
-      "tag": "minecraft:logs"
     }
   },
   "pattern": [
-    " SP",
-    "PPP",
-    "BLB"
+    " CSP",
+    "PPPP",
+    "BLLB"
   ],
   "result": {
     "count": 1,
     "id": "createbigcannons:cannon_carriage"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ]
 }

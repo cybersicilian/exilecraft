@@ -25,7 +25,8 @@ import net.minecraft.world.entity.LivingEntity;
 
 /**
  * The Bestiary spread of the Ledger (design bible: "Combat skills, the bestiary and the map"). The left page lists the
- * creatures you have studied; the right page is the selected one, showing only what its stage has revealed. Until the
+ * creatures you have studied, then a locked row for each other creature this world can hold (creatures that can never
+ * spawn here have no row), with studied of total in the header; the right page is the selected one, showing only what its stage has revealed. Until the
  * sketches land (#14) the creature itself is drawn where the sketch will be. Drawn by {@code LedgerScreen} inside its
  * book, with its colours and its hotspots.
  */
@@ -43,6 +44,8 @@ public final class BestiaryPage {
 
     public void draw(GuiGraphics g, Font font, BestiaryView view, int mouseX, int mouseY, int lx, int rx, int top, int bottom, Hot hot) {
         header(g, font, Component.translatable("exile_core.ledger.tab.bestiary"), lx, top);
+        String count = view.pages().size() + "/" + view.total();
+        g.drawString(font, count, lx + PAGE_W - 6 - font.width(count), top + 3, FADED, false);
         if (view.pages().isEmpty()) {
             wrap(g, font, Component.translatable("exile_core.ledger.bestiary.empty"), lx, top + 20, FADED);
             return;
@@ -50,8 +53,15 @@ public final class BestiaryPage {
         BestiaryView.Page open = view.pages().stream().filter(p -> p.entity().equals(selected)).findFirst().orElse(view.pages().get(0));
         int y = top + 20;
         int rows = Math.max(1, (bottom - y) / 11 - 1);
-        offset = Math.max(0, Math.min(offset, view.pages().size() - rows));
-        for (int i = offset; i < Math.min(view.pages().size(), offset + rows); i++) {
+        // Studied creatures first, then one locked row for each this world holds that is not studied yet.
+        int total = view.total();
+        offset = Math.max(0, Math.min(offset, total - rows));
+        for (int i = offset; i < Math.min(total, offset + rows); i++) {
+            if (i >= view.pages().size()) {
+                g.drawString(font, "  ???", lx, y, FADED, false);
+                y += 11;
+                continue;
+            }
             BestiaryView.Page p = view.pages().get(i);
             Component name = name(p);
             boolean on = p == open;
@@ -62,9 +72,9 @@ public final class BestiaryPage {
             y += 11;
         }
         if (offset > 0) hot.add(lx, bottom - 10, 40, 10, () -> offset = Math.max(0, offset - rows), null);
-        if (offset + rows < view.pages().size()) hot.add(lx + 50, bottom - 10, 40, 10, () -> offset += rows, null);
+        if (offset + rows < total) hot.add(lx + 50, bottom - 10, 40, 10, () -> offset += rows, null);
         if (offset > 0) g.drawString(font, "▲", lx, bottom - 10, FADED, false);
-        if (offset + rows < view.pages().size()) g.drawString(font, "▼", lx + 50, bottom - 10, FADED, false);
+        if (offset + rows < total) g.drawString(font, "▼", lx + 50, bottom - 10, FADED, false);
         detail(g, font, open, mouseX, mouseY, rx, top);
     }
 
@@ -82,10 +92,10 @@ public final class BestiaryPage {
         if (p.shows(Field.HABITAT)) y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.habitat", words(p.habitat())), x, y, w, INK);
         if (p.shows(Field.DROPS)) y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.drops", last(p.drops())), x, y, w, INK);
         if (p.shows(Field.WEAKNESSES) && !p.weaknesses().isEmpty()) {
-            y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.weak", words(p.weaknesses())), x, y, w, 0xFF3E6A2A);
+            y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.weak", kinds(p.weaknesses())), x, y, w, 0xFF3E6A2A);
         }
         if (p.shows(Field.RESISTANCES) && !p.resistances().isEmpty()) {
-            y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.resists", words(p.resistances())), x, y, w, RED_INK);
+            y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.resists", kinds(p.resistances())), x, y, w, RED_INK);
         }
         if (p.shows(Field.BEHAVIOUR)) y = wrap(g, font, Component.translatable(p.behaviour()), x, y + 3, w, INK);
         if (p.shows(Field.LORE)) y = wrap(g, font, Component.translatable(p.lore()).withStyle(net.minecraft.ChatFormatting.ITALIC), x, y + 3, w, FADED);
@@ -116,6 +126,17 @@ public final class BestiaryPage {
     /** "minecraft:overworld, the_nether" reads as "overworld, the nether". */
     private static String words(List<String> ids) {
         return String.join(", ", ids.stream().map(id -> id.substring(id.indexOf(':') + 1).replace('_', ' ').toLowerCase(Locale.ROOT)).toList());
+    }
+
+    /** Damage kinds in words: each its {@code exile_core.damage_kind.<id>} line, else the id itself (#242). */
+    private static Component kinds(List<String> ids) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        for (int i = 0; i < ids.size(); i++) {
+            String id = ids.get(i);
+            if (i > 0) out.append(", ");
+            out.append(Component.translatableWithFallback("exile_core.damage_kind." + id, id.replace('_', ' ')));
+        }
+        return out;
     }
 
     private static String last(String id) { return id.substring(id.lastIndexOf('/') + 1).replace('_', ' '); }

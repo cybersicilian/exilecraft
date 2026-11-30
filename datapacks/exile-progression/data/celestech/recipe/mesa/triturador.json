@@ -1,5 +1,6 @@
 {
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "G": {
       "item": "minecraft:grindstone"
@@ -12,16 +13,28 @@
     },
     "R": {
       "tag": "c:dusts/redstone"
+    },
+    "W": {
+      "tag": "c:plates/steel"
     }
   },
   "pattern": [
-    "HPH",
-    "GRG",
-    "HHH"
+    "HP  PH",
+    "GWRRWG",
+    "HHHHHH"
   ],
   "result": {
     "count": 1,
     "id": "celestech:resonant_pulverizer"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

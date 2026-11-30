@@ -1,0 +1,272 @@
+{
+  "candlelight:bamboo_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 0
+  },
+  "candlelight:bamboo_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 0
+  },
+  "candlelight:basalt_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:basalt_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:basalt_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:cobblestone_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:cobblestone_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:cobblestone_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:cooking_pot": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:deepslate_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:deepslate_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:deepslate_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:end_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:end_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:end_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:granite_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:granite_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:granite_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:mud_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:mud_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:mud_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:potted_rose": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:quartz_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 4
+  },
+  "candlelight:quartz_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 4
+  },
+  "candlelight:quartz_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 4
+  },
+  "candlelight:red_nether_bricks_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:red_nether_bricks_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:red_nether_bricks_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:sandstone_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:sandstone_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:sandstone_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:side_table": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:sideboard": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:sofa": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:stone_bricks_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:stone_bricks_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:stone_bricks_stove": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:table": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:table_set": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:table_sign": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:tomato_mozzarella_block": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}

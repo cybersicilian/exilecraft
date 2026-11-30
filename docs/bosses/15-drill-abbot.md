@@ -377,6 +377,14 @@ one stalling stalls the drill).
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Recurrence: stamp a one-floor Delving House.
+- Hull damage outside a stall: 25% (stalling is the fight).
+- The Descent: the whole deck falls.
+
+The questions as the planning pass left them:
+
 1. **The Recurrence.** Its arena is open sky, and this fight needs a spoil floor over plate and a deck to drop.
    Options: (a) `ArenaStage` stamps a one-floor Delving House (spoil deck and ribs, no Descent) at the Recurrence
    arena and restores it after; (b) in the Recurrence the ground around it turns to spoil 2 deep over plate as it

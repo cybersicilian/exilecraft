@@ -1,0 +1,13 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "crittersandcompanions:acorn"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "seeddelight:acorn_kernel"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:winter_wreath",
+      "required": false
+    },
+    {
+      "id": "mcwholidays:wreath_wall_deco_1",
+      "required": false
+    }
+  ]
+}

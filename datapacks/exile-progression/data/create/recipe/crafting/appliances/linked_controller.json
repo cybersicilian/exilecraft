@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "L": {
+      "tag": "c:plates/brass"
+    },
+    "P": {
+      "item": "create:redstone_link"
+    },
+    "S": {
+      "tag": "minecraft:wooden_buttons"
+    }
+  },
+  "pattern": [
+    "SSSS",
+    "LPEL",
+    "SSSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:linked_controller"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

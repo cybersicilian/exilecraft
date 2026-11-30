@@ -619,19 +619,11 @@
       "required": false
     },
     {
-      "id": "naturalist:ant",
-      "required": false
-    },
-    {
       "id": "naturalist:firefly",
       "required": false
     },
     {
       "id": "naturalist:dragonfly",
-      "required": false
-    },
-    {
-      "id": "naturalist:snail",
       "required": false
     },
     {
@@ -671,6 +663,10 @@
       "required": false
     },
     {
+      "id": "alexscaves:gloomoth",
+      "required": false
+    },
+    {
       "id": "crittersandcompanions:dragonfly",
       "required": false
     },
@@ -696,6 +692,46 @@
     },
     {
       "id": "crittersandcompanions:jumping_spider",
+      "required": false
+    },
+    {
+      "id": "spawn:ant",
+      "required": false
+    },
+    {
+      "id": "spawn:stickbug",
+      "required": false
+    },
+    {
+      "id": "spawn:snail",
+      "required": false
+    },
+    {
+      "id": "spawn:blenny",
+      "required": false
+    },
+    {
+      "id": "spawn:seahorse",
+      "required": false
+    },
+    {
+      "id": "species:limpet",
+      "required": false
+    },
+    {
+      "id": "species:stackatick",
+      "required": false
+    },
+    {
+      "id": "terramity:pink_fairy",
+      "required": false
+    },
+    {
+      "id": "terramity:blue_fairy",
+      "required": false
+    },
+    {
+      "id": "terramity:green_fairy",
       "required": false
     }
   ]

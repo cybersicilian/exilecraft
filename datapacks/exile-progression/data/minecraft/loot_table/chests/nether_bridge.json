@@ -1,5 +1,7 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 4. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 4.",
+  "random_sequence": "minecraft:chests/nether_bridge",
+  "type": "minecraft:chest",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -89,19 +91,51 @@
           "weight": 10
         },
         {
-          "name": "minecraft:golden_horse_armor",
           "type": "minecraft:item",
-          "weight": 8
+          "name": "minecraft:obsidian",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "name": "minecraft:iron_horse_armor",
-          "type": "minecraft:item",
-          "weight": 5
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "name": "minecraft:golden_horse_armor",
-          "type": "minecraft:item",
-          "weight": 3
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "functions": [
@@ -134,15 +168,25 @@
           "weight": 14
         },
         {
-          "name": "minecraft:rib_armor_trim_smithing_template",
-          "type": "minecraft:item"
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -152,17 +196,17 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 15.0,
-                "max": 40.0
+                "min": 15,
+                "max": 40
               }
             }
           ]
         }
-      ]
+      ],
+      "name": "exile_coins"
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -172,21 +216,20 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 3.0
+                "min": 1,
+                "max": 3
               }
             }
           ]
         }
       ],
+      "name": "exile_coins",
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.6000000000000001
+          "chance": 0.6
         }
       ]
     }
-  ],
-  "random_sequence": "minecraft:chests/nether_bridge",
-  "type": "minecraft:chest"
+  ]
 }

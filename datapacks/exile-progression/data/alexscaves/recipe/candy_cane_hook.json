@@ -1,0 +1,22 @@
+{
+  "key": {
+    "L": {
+      "item": "alexscaves:licoroot_vine"
+    },
+    "P": {
+      "item": "alexscaves:candy_cane_pole"
+    },
+    "S": {
+      "item": "alexscaves:candy_cane"
+    }
+  },
+  "pattern": [
+    "L S",
+    " L ",
+    "P L"
+  ],
+  "result": {
+    "id": "alexscaves:candy_cane_hook"
+  },
+  "type": "minecraft:crafting_shaped"
+}

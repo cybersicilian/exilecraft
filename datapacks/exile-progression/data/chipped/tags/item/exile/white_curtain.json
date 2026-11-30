@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:curtain_white",
-    "mcwwindows:white_curtain"
+    {
+      "id": "furniture:curtain_white",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:white_curtain",
+      "required": false
+    }
   ]
 }

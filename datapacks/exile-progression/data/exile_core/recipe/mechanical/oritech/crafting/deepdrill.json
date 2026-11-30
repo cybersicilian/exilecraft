@@ -1,0 +1,54 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:plates/steel"
+    },
+    "G": {
+      "tag": "c:gems/diamond"
+    },
+    "W": {
+      "item": "oritech:magnetic_coil"
+    },
+    "b": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "item": "oritech:heisenberg_compensator"
+    },
+    "f": {
+      "item": "oritech:duratium_ingot"
+    },
+    "m": {
+      "item": "oritech:motor"
+    },
+    "s": {
+      "item": "oritech:overcharged_crystal"
+    }
+  },
+  "pattern": [
+    "fsf",
+    "mcm",
+    "bbb",
+    "WDW",
+    " D ",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:deep_drill_block"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

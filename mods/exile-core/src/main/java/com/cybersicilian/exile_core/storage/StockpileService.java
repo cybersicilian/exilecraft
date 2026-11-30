@@ -186,6 +186,12 @@ public final class StockpileService implements StockpileAccess {
         // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
         // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
         for (BlockPos p : blockEntitiesIn(level, min, max)) {
+            // A remote store (a factory building's controller) counts its far storage as stored here.
+            if (level.getBlockEntity(p) instanceof RemoteStore remote) {
+                IItemHandler far = remote.remoteStore();
+                if (far != null) out.add(far);
+                continue;
+            }
             BlockState s = level.getBlockState(p);
             if (!s.is(StorageRules.ITEMS_ONLY)) continue;
             if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) continue;

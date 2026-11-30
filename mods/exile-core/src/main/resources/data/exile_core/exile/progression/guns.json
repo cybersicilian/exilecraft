@@ -471,6 +471,11 @@
       "change": "keep"
     },
     {
+      "id": "irons_artifice:antigravity_modifer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "irons_artifice:antigravity_powder_modifier",
       "act": 1,
       "change": "recipe",
@@ -574,6 +579,16 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "irons_artifice:example_gun_display",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "irons_artifice:fairy_dust_modifier",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "irons_artifice:flintlock",
       "act": 1,
       "change": "recipe",
@@ -593,6 +608,16 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "irons_artifice:gun",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "irons_artifice:gun_display",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "irons_artifice:gun_oil_modifier",
       "act": 1,
       "change": "recipe",
@@ -605,16 +630,31 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "irons_artifice:heavy_bolt_modifier",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "irons_artifice:hook_shot_modifier",
       "act": 1,
       "change": "recipe",
       "station": "exile:engineering_bench"
     },
     {
+      "id": "irons_artifice:illificer_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "irons_artifice:incendiary_tip_modifier",
       "act": 4,
       "change": "recipe",
       "station": "exile:engineering_bench"
+    },
+    {
+      "id": "irons_artifice:infinity_modifier",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "irons_artifice:lead_core_modifier",
@@ -652,6 +692,11 @@
       "act": 4,
       "change": "recipe",
       "station": "exile:engineering_bench"
+    },
+    {
+      "id": "irons_artifice:pistol_display",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "irons_artifice:scattershot_modifier",

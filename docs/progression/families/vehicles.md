@@ -57,10 +57,9 @@ helmet -> the turret. Creative physics staff.
 
 ## Hooks needed (each becomes an issue)
 
-1. **Core: machine XP for the vehicle mods.** What: one guarded compat class per mod calling `MachineBuilding.watch`
-   for simulated, aeronautics, offroad, railways, createbigcannons, creategbd, pantographsandwires. Why: the
-   machine_xp files are written but unread. Where: `exile_core.compat`. Done when placing a physics assembler pays
-   Engineering once per position.
+1. **Core: machine XP for the vehicle mods.** Done (#544): `MachineBuilding` now pays every block any machine_xp
+   table names, so simulated, aeronautics, offroad, railways, createbigcannons, creategbd and pantographsandwires pay
+   with no compat class; `MachineXpGameTest` checks one machine per loaded namespace.
 2. **Vehicles train Exploration and their work skill (#30).** What: Exploration XP per distance driven, flown or
    ridden; work heads train their job skill (borehead Mining, plow Farming) and deplete the ground like hands. Why:
    skills, not a vehicle skill (design). Where: Core, a Sable sub-level and train tick hook. Done when a 1 km drive
@@ -219,3 +218,59 @@ These sets are left out:
 - Simulated portable engines keep their grid recipe, as frameworks asked.
 - Symmetric sails have one item, and their colour follows Create's sails, which are create-core's request.
 - Pantograph insulators come in two colours only, so they are not a colour set.
+
+## AstikorCarts Redux, 2026-11-29 (weave pass, #335)
+
+All 67 ids now have rows (11 in `ledger/vehicles.csv`). The earlier fork (12c4c3dd, b1c28933, dd8c77a0) installed the
+mod, rewrote 44 recipes, added the plow's Farming XP mixin and put the supply cart in nearby storage; its boot test and
+GameTest never ran. This pass finishes the recipes and the ladder:
+
+| Act | Cart | Gate |
+| --- | --- | --- |
+| 0 | Hand cart (the design's Act 0 hand cart), wooden wheel | planks, chest, cordage; no metal |
+| 1 | Supply cart (the ox cart), animal cart, plow, seed drill | an iron axle, share or feed (iron is hardware) |
+| 4 | Crimson and warped versions of each | Nether wood |
+
+- **Copper left every cart** (copper's role is carrying power); iron gates the Act 1 draft-animal tier, which the
+  earlier copper recipes didn't (copper is Act 0). Sticks are `#c:rods/wooden`; the seed drill's hopper became iron
+  (the hopper waits for Create's chute).
+- **One job, one way with Create**: the plow and seed drill are the driven rung (a draft animal, the driver trains
+  Farming, the plow wears down the Tinkers hoes in its slots); Create's mechanical plough and harvester (Act 1) are
+  the unattended rung and train nothing; Create has no sower. **The reaper is cut** (11 recipes off): its swath
+  harvest breaks crops and skips RightClickHarvest's replant, XP and soil rules (#101), and Create's harvester and
+  RightClickHarvest already harvest.
+- The animal cart hauls livestock, which nothing else does (husbandry).
+- Draft animals: `pull_animals` left at the default (every saddleable animal not steered by an item).
+- Every Compat has no Astikor module, so carts exist in the 11 vanilla woods only (hook 3 below).
+
+### #335 checklist
+
+- [x] `packwiz` add, ROSTER.md row (12c4c3dd).
+- [x] Recipes at Act 1 (this pass; the hand cart is Act 0 by the design table; iron, not copper, is the gate).
+- [x] Supply cart's inventory as nearby storage (b1c28933, `PackAnimals.mobileStorage`).
+- [x] Plowing trains Farming (12c4c3dd, `UsePlowCriterionMixin`, hoe only).
+- [ ] Boot test and the supply-cart GameTest: not run (no game in this pass).
+- [ ] The design document's Vehicles table names the mod: not done (the design doc is outside this partition).
+
+### Hooks and checks (each an issue to file)
+
+1. **Hand carts as nearby storage, carts hold blocks.** What: add `astikorcartsredux:hand_cart` to
+   `PackAnimals.mobileStorage`, and let cart inventories take placeable blocks like pack animals (decisions.md,
+   2026-11-29). Why: the hand cart is the design's Act 0 block hauler. Where: Core `storage/PackAnimals.java` and the
+   items-only container rule. Done when a hand cart beside a stockpile feeds a craft and holds stone.
+2. **Seed drill trains Farming and follows the soil.** What: each seed sown pays the driver Farming (as planting by
+   hand) and reads soil fertility like hand sowing (#101). Where: a mixin on `SeedDrillEntity` (its
+   `SeedDrillPlaceCriterion` trigger, as the plow's). Done when a sown row pays Farming once per seed.
+3. **Carts in the pack's woods** (redwood, rubber, date palm, mango and the rest): needs code (entity types per wood)
+   or acceptance of vanilla woods only. Design call below.
+4. **Hand cart costs calories to pull** (design, Act 0 row). Where: Core body, on the player's pulled cart. Done when
+   a loaded hand cart drains calories faster than walking.
+5. **Check:** boot test with the mod, `./gradlew :exile-core:runGameTestServer -PwithAstikor` for the supply-cart
+   test, and that the overridden recipes load (no recipe errors in the log).
+
+### Design calls
+
+1. **The reaper.** Options: cut (Create's harvester and RightClickHarvest do it); keep with a hook so its harvest
+   replants, pays Farming and depletes soil. Applied: cut.
+2. **Carts in pack woods.** Options: write the entity types for the pack's woods (Exile code); vanilla woods only.
+   Applied: vanilla woods only until asked.

@@ -2,9 +2,9 @@ mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,not
 neovitae,mechanic:blood_altar_generator,Ara Vitae as a Resonance generator,mechanic,5,"cobalt and Resonium (Act 5); tiers 1-6 at Acts 5, 5, 6, 7, 8, 9",neovitae:ara_vitae,arcana,30,hook,core-hook,Resonance Bridge fluid face: the basin's Life Essence is Liquid Resonance at 1 R = 1 LE (#382),"Blood in, Resonance out; size (tier) sets rate and tank. Its crafting moved to the mana pool; it keeps only blood-gated crafts"
 neovitae,mechanic:altar_tiers,Altar tiers by act,mechanic,5,"tier 3 capstone: blood-stained glass (echo shard, 6); tier 4: bloodstone brick (certus, 7); tier 5: platinum block (8); tier 6: crystal cluster (prometheum, 9)",neovitae:ara_vitae,arcana,30,retag,datapack,,t5 capstone tag replaced with #c:storage_blocks/platinum; blank runes carry the size bonus (altar_rune_stats)
 neovitae,mechanic:altar_rune_maths,"Specialised altar runes (speed, sacrifice, capacity, orb, charging...)",mechanic,-,removed,,,,cut,datapack,Blank runes: the altar's size sets rate and tank,Rune-type altar maths cut (magic-roots.md Shape)
-neovitae,mechanic:self_sacrifice,Self-sacrifice (bare altar draws blood; orb right-click),mechanic,5,an Ara Vitae or a blood orb; the cut lands on an arm (First Aid),neovitae:ara_vitae,arcana,30,gate,datapack,,Neo Vitae has no sacrificial dagger. data/neovitae/firstaid/damage_distributions/self_sacrifice.json sends neovitae:self_sacrifice to the arms
-neovitae,mechanic:mob_sacrifice,"Mob blood (spikes, kills with an orb in the off hand)",mechanic,5,Ara Vitae; spikes,neovitae:ara_vitae,,,keep,none,,entity_sacrifice_value data map kept; the Well of Suffering went with the rituals
-neovitae,mechanic:soul_network,Soul network (Anima) and blood orbs,mechanic,5,a blood orb,,,,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),Stand-in until the bridge: sigils drain the orb's network; then orbs are cut
+neovitae,mechanic:self_sacrifice,Self-sacrifice (a bare altar draws blood from players nearby),mechanic,5,an Ara Vitae; the cut lands on an arm (First Aid),neovitae:ara_vitae,arcana,30,gate,datapack,,Neo Vitae has no sacrificial dagger. data/neovitae/firstaid/damage_distributions/self_sacrifice.json sends neovitae:self_sacrifice to the arms
+neovitae,mechanic:mob_sacrifice,Mob blood (spikes beside the altar),mechanic,5,Ara Vitae; spikes,neovitae:ara_vitae,,,keep,none,,entity_sacrifice_value data map kept; the Well of Suffering went with the rituals
+neovitae,mechanic:soul_network,Soul network (Anima) and blood orbs,mechanic,-,removed,,,,cut,datapack,"Exile Core body bar: sigils pay from Iron's bar (SigilBodyBar, #383)","No orb fills a network (#767): a sigil the bar can't pay costs health, as an empty network always has. Altar-tier keys are the tier's own pieces (sands, blank rune, blood-stained glass, bloodstone brick, platinum); the two Demon Realm rituals cost no LP (ritual_stats)"
 neovitae,mechanic:sigils_held_toggles,Sigils as held toggles,mechanic,5,blood focus at the apparatus,ars_nouveau:enchanting_apparatus,channeling,30,recipe,datapack,,"Kept: divination, frost (water walking), magnetism, void, suppression. Activation should train Channeling (#99)"
 neovitae,mechanic:rituals,"Ritual stones, diviners and the ritual grammar",mechanic,-,removed,,,,cut,datapack,Ars' ritual brazier and tablets (the one ritual system),"Every ritual but the two Demon Realm ones is unpayable (ritual_stats: activation 2147483647, crystal 2)"
 neovitae,mechanic:dungeon_rituals,Breaching the Edge / Highway to Hell (Demon Realm entry),mechanic,7,master ritual stone (certus quartz); Highway needs Tenebrae stones (altar tier 4),,,,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in: the only two rituals left; cut the stones once an Ars ritual tablet opens the Demon Realm
@@ -34,7 +34,7 @@ neovitae,recipe:neovitae:athanor/*,Athanor recipes,recipe,-,removed,,,,cut,datap
 neovitae,recipe:neovitae:flask/*,Flask recipes,recipe,-,removed,,,,cut,datapack,exile_core:flask,
 neovitae,recipe:neovitae:meteor/*,Meteor ritual recipes,recipe,-,removed,,,,cut,datapack,Botania's Orechid (Act 8),Endless ore; ritual cut
 neovitae,recipe:neovitae:downgrade/*,Sentient downgrades,recipe,-,removed,,,,cut,datapack,Tinkers tools and armour + modifiers (gear family),
-neovitae,recipe:neovitae:ara_vitae/*,Altar crafting,recipe,5,altar tier per recipe,neovitae:ara_vitae,arcana,30,recipe,datapack,,"Kept on the altar (blood-gated): orbs, blood vial, Essentia bucket, Sands of Vitae, scribe tools, weak activation crystal. Slates, lantern, spikes, disc moved to the mana pool"
+neovitae,recipe:neovitae:ara_vitae/*,Altar crafting,recipe,5,altar tier per recipe,neovitae:ara_vitae,arcana,30,recipe,datapack,,"Kept on the altar (blood-gated): blood vial, Essentia bucket, Sands of Vitae, scribe tools, weak activation crystal. Slates, lantern, spikes, disc moved to the mana pool"
 neovitae,recipe:neovitae:resonant/*,Neo Vitae recipes in the Resonant Art stations,recipe,3,mana pool (3) or apparatus (4) plus act materials,ars_nouveau:enchanting_apparatus,arcana,15,recipe,datapack,,"botania:mana_infusion and ars_nouveau:enchanting_apparatus, mod_loaded on both mods"
 neovitae,effect:neovitae:*,Flask and array effects,effect,-,removed,,,,cut,datapack,exile_core:flask effects,Only the flasks and arrays applied them
 neovitae,fluid:neovitae:essentia_vitae,Essentia Vitae (Life Essence),fluid,5,altar basin,,,,hook,core-hook,"Liquid Resonance (the bridge's fluid face, #382)",One fluid in the world
@@ -45,9 +45,9 @@ neovitae,neovitae:variant/*,Item model variants,item,0,model id,,,,hide,datapack
 neovitae,neovitae:lex_vitae/*,Lex Vitae models,item,0,model id,,,,hide,datapack,,model id of a cut item
 neovitae,neovitae:*_spawn_egg,Spawn eggs,item,0,creative only,,,,hide,datapack,,
 neovitae,neovitae:ara_vitae,Ara Vitae,block,5,cobalt and Resonium; Arcana 30,exile:arcana_bench,arcana,30,recipe,datapack,,Gold swapped for cobalt and a Resonium dust: the first piece that holds charge takes Resonium (rule 2)
-neovitae,neovitae:rune_blank,Blank Rune,block,5,weak orb + slate; useful once the altar stands,exile:arcana_bench,arcana,30,keep,datapack,,The only rune: each one in an upgrade slot adds capacity and sacrifice yield (altar_rune_stats)
+neovitae,neovitae:rune_blank,Blank Rune,block,5,Sands of Vitae + slate; useful once the altar stands,exile:arcana_bench,arcana,30,keep,datapack,,The only rune: each one in an upgrade slot adds capacity and sacrifice yield (altar_rune_stats)
 neovitae,neovitae:rune_*,Specialised altar runes,block,-,removed,,,,cut,datapack,Blank runes (the altar's size),Rune maths (magic-roots.md)
-neovitae,neovitae:rune_blank,Blank Rune,block,5,weak orb + slate,exile:arcana_bench,arcana,30,keep,datapack,,Re-stated after the rune_* cut
+neovitae,neovitae:rune_blank,Blank Rune,block,5,Sands of Vitae + slate,exile:arcana_bench,arcana,30,keep,datapack,,Re-stated after the rune_* cut
 neovitae,neovitae:sands_of_vitae,Sands of Vitae,block,5,soul sand on the altar (blood-gated),neovitae:ara_vitae,arcana,30,keep,datapack,,
 neovitae,neovitae:blood_stained_glass,Blood Stained Glass,block,6,Sands of Vitae + echo shard at the apparatus (tier 3 capstone),ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,Smelting recipe off
 neovitae,neovitae:blood_stained_glass_pane,Blood Stained Glass Pane,block,6,the glass,exile:workbench,,,keep,datapack,,
@@ -55,18 +55,17 @@ neovitae,neovitae:bloodstone,Polished Bloodstone,block,5,Essentia bucket + stone
 neovitae,neovitae:bloodstone_brick,Bloodstone Brick,block,7,deepslate + certus quartz (tier 4 capstone),exile:masonry_table,construction,46,recipe,datapack,,Weak blood shard swapped for certus
 neovitae,neovitae:crystal_cluster,Crystal Cluster,block,9,"nether star, prometheum, sculk at the apparatus (tier 6 capstone)",ars_nouveau:enchanting_apparatus,arcana,65,recipe,datapack,,
 neovitae,neovitae:crystal_cluster_brick,Crystal Cluster Brick,block,9,a crystal cluster,exile:masonry_table,,,keep,datapack,,
-neovitae,neovitae:hellforged_block,Hellforged Block,block,7,Demon Realm demonite,exile:workbench,,,keep,datapack,,No longer a capstone (tier 5 takes platinum blocks): demonite reached Act 7 through demon drops
-neovitae,neovitae:ingot_hellforged,Hellforged Ingot,item,7,smelt raw demonite,exile:forge,smithing,46,keep,datapack,,Design call: a Tinkers material (gear)
-neovitae,neovitae:raw_demonite,Raw Demonite,item,7,demons and Demon Realm chests; Demonite Ore in the Mines,,,,keep,none,,
-neovitae,neovitae:raw_demonite_block,Raw Demonite Block,block,7,raw demonite,exile:workbench,,,keep,datapack,,
-neovitae,neovitae:dungeon_ore,Demonite Ore,block,8,the Mines,,mining,55,keep,none,,
+neovitae,neovitae:hellforged_block,Hellforged Block,block,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)
+neovitae,neovitae:ingot_hellforged,Hellforged Ingot,item,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)
+neovitae,neovitae:raw_demonite,Raw Demonite,item,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)
+neovitae,neovitae:raw_demonite_block,Raw Demonite Block,block,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)
 neovitae,neovitae:prismatic_demonite,Prismatic Demonite Ore,block,8,the Mines,,,,hide,none,,Fed the Spiritus prismatic gem; left in the structures
-neovitae,neovitae:blood_orb_weak,Novicius Orb of Vitae,item,5,diamond on a tier 1 altar,neovitae:ara_vitae,arcana,30,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),
-neovitae,neovitae:blood_orb_apprentice,Discipulus Orb of Vitae,item,5,"redstone block, tier 2",neovitae:ara_vitae,arcana,30,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),
-neovitae,neovitae:blood_orb_magician,Veneficus Orb of Vitae,item,6,"gold block, tier 3",neovitae:ara_vitae,arcana,38,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),
-neovitae,neovitae:blood_orb_master,Magus Orb of Vitae,item,7,"certus quartz block, tier 4",neovitae:ara_vitae,arcana,46,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),Weak blood shard swapped for certus
-neovitae,neovitae:blood_orb_archmage,Dominus Orb of Vitae,item,8,"platinum block, tier 5",neovitae:ara_vitae,arcana,55,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),Hellforged block swapped for platinum
-neovitae,neovitae:blood_orb_transcendent,Divinus Orb of Vitae,item,9,"crystal cluster, tier 6",neovitae:ara_vitae,arcana,65,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),
+neovitae,neovitae:blood_orb_weak,Novicius Orb of Vitae,item,-,removed,,,,cut,datapack,"Exile Core body bar: sigils pay from Iron's bar (SigilBodyBar, #383)",Filled the soul network; altar-tier keys moved to the tier's pieces (#767)
+neovitae,neovitae:blood_orb_apprentice,Discipulus Orb of Vitae,item,-,removed,,,,cut,datapack,"Exile Core body bar: sigils pay from Iron's bar (SigilBodyBar, #383)",Filled the soul network; altar-tier keys moved to the tier's pieces (#767)
+neovitae,neovitae:blood_orb_magician,Veneficus Orb of Vitae,item,-,removed,,,,cut,datapack,"Exile Core body bar: sigils pay from Iron's bar (SigilBodyBar, #383)",Filled the soul network; altar-tier keys moved to the tier's pieces (#767)
+neovitae,neovitae:blood_orb_master,Magus Orb of Vitae,item,-,removed,,,,cut,datapack,"Exile Core body bar: sigils pay from Iron's bar (SigilBodyBar, #383)",Filled the soul network; altar-tier keys moved to the tier's pieces (#767)
+neovitae,neovitae:blood_orb_archmage,Dominus Orb of Vitae,item,-,removed,,,,cut,datapack,"Exile Core body bar: sigils pay from Iron's bar (SigilBodyBar, #383)",Filled the soul network; altar-tier keys moved to the tier's pieces (#767)
+neovitae,neovitae:blood_orb_transcendent,Divinus Orb of Vitae,item,-,removed,,,,cut,datapack,"Exile Core body bar: sigils pay from Iron's bar (SigilBodyBar, #383)",Filled the soul network; altar-tier keys moved to the tier's pieces (#767)
 neovitae,neovitae:essentia_vitae_bucket,Bucket of Essentia Vitae,item,5,bucket on the altar,neovitae:ara_vitae,,,hook,core-hook,Liquid Resonance bucket (#382),
 neovitae,neovitae:essentia_vitae_block,Essentia Vitae,block,5,fluid block,,,,hide,none,,fluid block
 neovitae,neovitae:spikes,Spikes,block,3,iron bars in the mana pool,botania:mana_pool,,,recipe,datapack,,Mob blood for the altar
@@ -96,8 +95,8 @@ neovitae,neovitae:sigil_seer,Seer's Sigil,item,-,removed,,,,cut,datapack,Divinat
 neovitae,neovitae:sigil_damned,Sigil of the Damned,item,-,removed,,,,cut,datapack,none needed,Made from Spiritus gems
 neovitae,neovitae:phantom_bridge,Phantom Bridge,block,-,removed,,,,cut,datapack,Ars Place glyph,Placed by a cut sigil
 neovitae,neovitae:blood_light,Blood Light,block,-,removed,,,,cut,datapack,Ars Light glyph,Placed by a cut sigil
-neovitae,neovitae:ritual_stone,Ritual Stone,block,7,obsidian + Tabula Robur,exile:arcana_bench,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
-neovitae,neovitae:master_ritual_stone,Master Ritual Stone,block,7,"ritual stones, obsidian, certus quartz, a tier 3 orb",exile:arcana_bench,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
+neovitae,neovitae:ritual_stone,Ritual Stone,block,7,"obsidian, Tabula Robur, a blank rune",exile:arcana_bench,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
+neovitae,neovitae:master_ritual_stone,Master Ritual Stone,block,7,"ritual stones, obsidian, certus quartz, blood-stained glass",exile:arcana_bench,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
 neovitae,neovitae:air_ritual_stone,Air Ritual Stone,block,7,inscribed ritual stone,exile:arcana_bench,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
 neovitae,neovitae:earth_ritual_stone,Earth Ritual Stone,block,7,inscribed ritual stone,exile:arcana_bench,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
 neovitae,neovitae:fire_ritual_stone,Fire Ritual Stone,block,7,inscribed ritual stone,exile:arcana_bench,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
@@ -110,7 +109,7 @@ neovitae,neovitae:water_scribe_tool,Inscription Tool: Water,item,6,lapis block o
 neovitae,neovitae:tenebrae_scribe_tool,Inscription Tool: Tenebrae,item,7,coal block on a tier 4 altar,neovitae:ara_vitae,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
 neovitae,neovitae:ritual_diviner,Ritual Diviner,item,6,the four elemental tools,exile:arcana_bench,arcana,38,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
 neovitae,neovitae:activation_crystal_weak,Weak Activation Crystal,item,6,lava crystal on a tier 3 altar,neovitae:ara_vitae,arcana,38,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
-neovitae,neovitae:lava_crystal,Lava Crystal,item,4,"glass, lava, obsidian, diamond",exile:arcana_bench,arcana,22,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
+neovitae,neovitae:lava_crystal,Lava Crystal,item,4,"glass, lava, obsidian, diamond, Sands of Vitae",exile:arcana_bench,arcana,22,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
 neovitae,neovitae:inverted_master_ritual_stone,Inverted Master Ritual Stone,block,7,Demon Realm structure,exile:arcana_bench,arcana,46,hook,core-hook,Ars' ritual brazier and tablets (the one ritual system),Stand-in for the two Demon Realm rituals only
 neovitae,neovitae:deus_ritual_stone,Deus Ritual Stone,block,-,removed,,,,cut,datapack,Ars' ritual brazier and tablets (the one ritual system),Deus rituals cut
 neovitae,neovitae:imperfect_ritual_stone,Imperfect Ritual Stone,block,-,removed,,,,cut,datapack,Ars' ritual brazier and tablets (the one ritual system),Imperfect rituals cut
@@ -125,7 +124,7 @@ neovitae,neovitae:deus_scribe_tool,Inscription Tool: Deus,item,-,removed,,,,cut,
 neovitae,neovitae:ritual_anchor,Ritual Anchor,block,-,removed,,,,cut,datapack,Ars' ritual brazier and tablets (the one ritual system),Ritual grammar cut
 neovitae,neovitae:activation_crystal_creative,Creative Activation Crystal,item,0,creative only,,,,hide,datapack,,
 neovitae,neovitae:dungeon_*,"Demon Realm stonework (bricks, tiles, pillars, slabs, stairs, walls; five aspects)",block,7,mined in the Demon Realm; cut and crafted among themselves,exile:masonry_table,,,keep,datapack,,"Aspect variants were forged with Spiritus; that recipe is off, the blocks are in the rooms"
-neovitae,neovitae:dungeon_ore,Demonite Ore,block,8,the Mines,,mining,55,keep,none,,
+neovitae,neovitae:dungeon_ore,Demonite Ore,block,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430); the ore stays in the Mines' walls and drops nothing
 neovitae,neovitae:dungeon_controller,Dungeon Controller,block,7,Demon Realm structure block,,,,hide,none,,
 neovitae,neovitae:dungeon_seal,Dungeon Seal,block,7,Demon Realm structure block,,,,hide,none,,
 neovitae,neovitae:dungeon_seal_inaccessible,Spent Dungeon Seal,block,7,Demon Realm structure block,,,,hide,none,,
@@ -140,18 +139,18 @@ neovitae,neovitae:standard_key,Standard Dungeon Key,item,7,Demon Realm chests an
 neovitae,neovitae:mine_entrance_key,Mine Entrance Key,item,8,"simple key, echo shard, diamond, platinum at the apparatus",ars_nouveau:enchanting_apparatus,,,recipe,datapack,,Removed from Act 7 chests: the Mines are Act 8
 neovitae,neovitae:mine_key,Mine Dungeon Key,item,8,the Foreman; Mines spawners,,,,keep,none,,
 neovitae,neovitae:boss_key,Boss Key,item,8,the Mines,,,,keep,none,,
-neovitae,mob:neovitae:daemonium_animaris,Daemonium Animaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_corrodis,Daemonium Corrodis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_cruoris,Daemonium Cruoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_doloris,Daemonium Doloris (and the Foreman),mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_fervidis,Daemonium Fervidis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_glaciaris,Daemonium Glaciaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_ignis,Daemonium Ignis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_pestis,Daemonium Pestis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_rancoris,Daemonium Rancoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_voraxis,Daemonium Voraxis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:slime_vitae,Slime of Vitae,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:foreman,The Foreman (empowered Daemonium Doloris),boss,8,Mine Entrance Key (Act 8),,,,loot,datapack,,"Treasure: nether star, hellforged ingot, standard key; upgrade tome and hellforged parts removed"
+neovitae,mob:neovitae:daemonium_animaris,Daemonium Animaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_corrodis,Daemonium Corrodis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_cruoris,Daemonium Cruoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_doloris,Daemonium Doloris (and the Foreman),mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_fervidis,Daemonium Fervidis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_glaciaris,Daemonium Glaciaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_ignis,Daemonium Ignis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_pestis,Daemonium Pestis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_rancoris,Daemonium Rancoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_voraxis,Daemonium Voraxis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:slime_vitae,Slime of Vitae,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:foreman,The Foreman (empowered Daemonium Doloris),boss,8,Mine Entrance Key (Act 8),,,,loot,datapack,,"Treasure: nether star and standard key; upgrade tome, hellforged ingot and parts removed"
 neovitae,mob:neovitae:necromancy_summon,Undead servants (all four),mob,-,removed,,,,cut,datapack,Iron's summons,Comes from cut content
 neovitae,mob:neovitae:blood_light,Blood Light,mob,-,removed,,,,cut,datapack,Ars Light glyph,Comes from cut content
 neovitae,mob:neovitae:blood_shield,Sanguine Ward,mob,-,removed,,,,cut,datapack,Tinkers tools and armour + modifiers (gear family),Comes from cut content
@@ -261,7 +260,7 @@ neovitae,neovitae:sulfur,Sulfur,item,4,merged,,,,merge,datapack,#c:dusts/sulfur,
 neovitae,neovitae:saltpeter,Saltpeter,item,4,merged,,,,merge,datapack,#c:dusts/saltpeter,One item per element; its recipes are off
 neovitae,neovitae:blood_battery,Blood Battery,block,0,no recipe (creative),,,,hide,none,,
 neovitae,neovitae:test_energy_block,Test energy block,block,0,debug,,,,hide,none,,
-neovitae,neovitae:*_path,"Paths (wood, stone, worn stone, obsidian)",block,0,planks or stone; obsidian paths from Act 4,exile:masonry_table,,,keep,datapack,,Decor now that the incense altar is cut
+neovitae,neovitae:*_path,"Paths (wood, stone, worn stone, obsidian)",block,0,"planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone, platinum)",exile:masonry_table,,,keep,datapack,,Decor now that the incense altar is cut
 neovitae,neovitae:guide_book,Scriptura Vitae (guide book),item,0,book + redstone,exile:workbench,,,keep,none,,"Guide books stay until the Ledger (#45); its ritual, Spiritus and flask chapters describe cut content (hook below)"
 neovitae,neovitae:guide_book_open,Scriptura Vitae (open model),item,0,model id,,,,hide,datapack,,
 neovitae,neovitae:book,Book model,item,0,model id,,,,hide,datapack,,

@@ -1,0 +1,25 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "S": {
+      "tag": "c:plates/silver"
+    },
+    "X": {
+      "item": "minecraft:heart_of_the_sea"
+    }
+  },
+  "pattern": [
+    "#S##",
+    "#  S",
+    "S X#",
+    "##S#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:conduit"
+  }
+}

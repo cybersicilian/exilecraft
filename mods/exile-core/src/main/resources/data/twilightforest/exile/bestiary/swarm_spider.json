@@ -1,0 +1,12 @@
+{
+  "entity": "twilightforest:swarm_spider",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "twilightforest:small_hollow_hill",
+    "twilightforest:medium_hollow_hill"
+  ],
+  "drops": "twilightforest:entities/swarm_spider",
+  "lore": "exile_core.bestiary.twilightforest.swarm_spider.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.swarm_spider.behaviour"
+}

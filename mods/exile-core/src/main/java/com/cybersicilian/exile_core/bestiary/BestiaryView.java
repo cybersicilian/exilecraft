@@ -13,9 +13,10 @@ import net.minecraft.nbt.Tag;
  * player has studied, and on each only the fields its stage has revealed (unrevealed fields are left empty, so the
  * client cannot show what the player has not learned).
  *
- * @param pages the studied creatures, in the order they were first met in the registry
+ * @param pages     the studied creatures, in the order they were first met in the registry
+ * @param unstudied creatures this world can hold that the player has not studied (only the count is sent)
  */
-public record BestiaryView(List<Page> pages) {
+public record BestiaryView(List<Page> pages, int unstudied) {
     /**
      * One studied creature.
      *
@@ -32,7 +33,10 @@ public record BestiaryView(List<Page> pages) {
         public boolean shows(Field f) { return (shown >> f.ordinal() & 1) != 0; }
     }
 
-    public static final BestiaryView EMPTY = new BestiaryView(List.of());
+    public static final BestiaryView EMPTY = new BestiaryView(List.of(), 0);
+
+    /** Every creature the book has room for in this world: studied ones and the rest. */
+    public int total() { return pages.size() + unstudied; }
 
     public CompoundTag write() {
         ListTag list = new ListTag();
@@ -56,6 +60,7 @@ public record BestiaryView(List<Page> pages) {
         }
         CompoundTag out = new CompoundTag();
         out.put("pages", list);
+        out.putInt("unstudied", unstudied);
         return out;
     }
 
@@ -70,7 +75,7 @@ public record BestiaryView(List<Page> pages) {
                     strings(t.getList("weaknesses", Tag.TAG_STRING)), strings(t.getList("resistances", Tag.TAG_STRING)),
                     t.getString("lore"), t.getString("behaviour")));
         }
-        return new BestiaryView(pages);
+        return new BestiaryView(pages, tag.getInt("unstudied"));
     }
 
     private static ListTag strings(List<String> values) {

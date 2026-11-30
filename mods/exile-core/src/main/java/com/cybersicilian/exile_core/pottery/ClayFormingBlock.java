@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -30,10 +31,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Clay on the ground, being formed (By hand tab: clay forming). Sneak-use a clay ball on a flat top to lay it. Then:
- * use with clay to add a voxel where you aim, on the working layer; attack (or sneak-use with an empty hand) to pinch
- * away the top voxel of the column you aim at; use with an empty hand to step through the forms (ghost outline).
- * Match the form exactly and it pops off as the unfired piece. While any clay is laid, attacking pinches instead of
- * breaking; an empty forming spot breaks like any block and hands back its clay.
+ * use with clay in either hand to add a voxel where you aim, on the working layer; attack to pinch away the top voxel
+ * of the column you aim at; use with both hands empty to step to the next form, sneak-use with both hands empty to
+ * step back (#286: anything in a hand, clay or not, never changes the form). Match the form exactly and it pops off
+ * as the unfired piece. While any clay is laid, attacking pinches instead of breaking, in creative too; an empty
+ * forming spot breaks like any block and hands back its clay.
  */
 public class ClayFormingBlock extends BaseEntityBlock {
     public static final MapCodec<ClayFormingBlock> CODEC = simpleCodec(ClayFormingBlock::new);
@@ -103,18 +105,30 @@ public class ClayFormingBlock extends BaseEntityBlock {
         return ItemInteractionResult.SUCCESS;
     }
 
+    /**
+     * Changes the form, only with both hands empty: forward, or back when sneaking. Clay in the off hand passes on to
+     * that hand's add; any other held thing passes too, so running out of clay can't switch the form under you.
+     */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()) return InteractionResult.PASS;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (level.getBlockEntity(pos) instanceof ClayFormingBlockEntity be && player instanceof ServerPlayer sp) {
-            if (sp.isShiftKeyDown()) {
-                int[] c = column(hit, pos);
-                be.pinch(c[0], c[1]);
-            } else {
-                be.cycle(sp, false);
-            }
+            be.cycle(sp, sp.isShiftKeyDown());
         }
         return InteractionResult.CONSUME;
+    }
+
+    /** Creative breaks at once and skips {@link #attack}: laid clay pinches there too, and only an empty spot breaks. */
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest,
+                                       FluidState fluid) {
+        if (player.getAbilities().instabuild && level.getBlockEntity(pos) instanceof ClayFormingBlockEntity be
+                && !be.form().isEmpty()) {
+            if (!level.isClientSide()) attack(state, level, pos, player);
+            return false;
+        }
+        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
 
     /** Hands back the clay (laid and banked) when unfinished work is broken up. */

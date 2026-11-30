@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_core.multiblock;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -64,7 +66,8 @@ public abstract class MultiblockControllerBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof MultiblockControllerBlockEntity be) {
             be.recheck();
-            player.displayClientMessage(Component.translatable(be.isFormed() ? "exile_core.multiblock.formed" : "exile_core.multiblock.unformed"), true);
+            if (be.isFormed()) Cue.done((ServerLevel) level, pos);
+            else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

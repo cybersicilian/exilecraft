@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.gametest.Arena;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,21 +48,31 @@ public final class FiniteWorldGameTest {
         });
     }
 
-    /** Below the cap two cows breed; at the cap they don't. */
+    /**
+     * Below the cap two cows breed; at the cap they don't. Counted from what stands near before each try, so a cow of
+     * a neighbouring test inside the radius doesn't change the answer; the ground is loaded first ({@link Arena}).
+     */
     @GameTest(template = "empty")
     public static void crowdedAnimalsDontBreed(GameTestHelper h) {
-        floor(h);
-        int cap = FiniteWorldTable.INSTANCE.rules().capFor(BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.COW));
-        Cow a = h.spawn(EntityType.COW, new BlockPos(0, 1, 0)), b = h.spawn(EntityType.COW, new BlockPos(1, 1, 0));
-        a.spawnChildFromBreeding(h.getLevel(), b);
-        int afterOne = FiniteWorld.crowd(a, FiniteWorldTable.INSTANCE.rules().breedRadius());
-        if (afterOne != 3) { h.fail("Uncrowded cows did not breed (" + afterOne + " cows)"); return; }
-        for (int i = afterOne; i < cap; i++) h.spawn(EntityType.COW, new BlockPos(-1, 1, i % 3 - 1));
-        Cow c = h.spawn(EntityType.COW, new BlockPos(1, 1, 1)), d = h.spawn(EntityType.COW, new BlockPos(0, 1, 1));
-        int before = FiniteWorld.crowd(c, FiniteWorldTable.INSTANCE.rules().breedRadius());
-        c.spawnChildFromBreeding(h.getLevel(), d);
-        int after = FiniteWorld.crowd(c, FiniteWorldTable.INSTANCE.rules().breedRadius());
-        if (after != before) h.fail("Crowded cows bred: " + before + " -> " + after + " (cap " + cap + ")");
-        else h.succeed();
+        FiniteWorldTable.Rules rules = FiniteWorldTable.INSTANCE.rules();
+        int reach = (int) Math.ceil(rules.breedRadius()) + 2;
+        Arena.whenLoaded(h, new BlockPos(-reach, 0, -reach), new BlockPos(reach, 2, reach), () -> {
+            floor(h);
+            int cap = rules.capFor(BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.COW));
+            Cow a = h.spawn(EntityType.COW, new BlockPos(0, 1, 0)), b = h.spawn(EntityType.COW, new BlockPos(1, 1, 0));
+            int start = FiniteWorld.crowd(a, rules.breedRadius());
+            if (start + 1 > cap) { h.fail("The test ground already holds " + start + " cows (cap " + cap + ")"); return; }
+            a.spawnChildFromBreeding(h.getLevel(), b);
+            int afterOne = FiniteWorld.crowd(a, rules.breedRadius());
+            if (afterOne != start + 1) { h.fail("Uncrowded cows did not breed (" + start + " -> " + afterOne + " cows)"); return; }
+            for (int i = afterOne; i < cap; i++) h.spawn(EntityType.COW, new BlockPos(-1, 1, i % 3 - 1));
+            Cow c = h.spawn(EntityType.COW, new BlockPos(1, 1, 1)), d = h.spawn(EntityType.COW, new BlockPos(0, 1, 1));
+            int before = FiniteWorld.crowd(c, rules.breedRadius());
+            c.spawnChildFromBreeding(h.getLevel(), d);
+            int after = FiniteWorld.crowd(c, rules.breedRadius());
+            if (before < cap) h.fail("Only " + before + " cows stood near for the crowded try (cap " + cap + ")");
+            else if (after != before) h.fail("Crowded cows bred: " + before + " -> " + after + " (cap " + cap + ")");
+            else h.succeed();
+        });
     }
 }

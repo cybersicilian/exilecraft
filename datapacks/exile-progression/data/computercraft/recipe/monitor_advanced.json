@@ -1,12 +1,6 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "computercraft"
-    }
-  ],
-  "type": "minecraft:crafting_shaped",
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "1": {
       "tag": "c:dyes/red"
@@ -17,20 +11,36 @@
     "3": {
       "tag": "c:dyes/blue"
     },
-    "P": {
-      "item": "create:precision_mechanism"
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "L": {
+      "tag": "c:plates/brass"
     },
     "M": {
       "item": "computercraft:monitor_normal"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
     }
   },
   "pattern": [
-    "M1M",
-    "2P3",
-    "M M"
+    "M12M",
+    "LPEL",
+    "M3 M"
   ],
   "result": {
     "count": 4,
     "id": "computercraft:monitor_advanced"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

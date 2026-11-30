@@ -327,19 +327,11 @@
       "required": false
     },
     {
-      "id": "naturalist:ant",
-      "required": false
-    },
-    {
       "id": "naturalist:firefly",
       "required": false
     },
     {
       "id": "naturalist:dragonfly",
-      "required": false
-    },
-    {
-      "id": "naturalist:snail",
       "required": false
     },
     {
@@ -448,6 +440,30 @@
     },
     {
       "id": "friendsandfoes:crab",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gloomoth",
+      "required": false
+    },
+    {
+      "id": "spawn:ant",
+      "required": false
+    },
+    {
+      "id": "spawn:snail",
+      "required": false
+    },
+    {
+      "id": "terramity:pink_fairy",
+      "required": false
+    },
+    {
+      "id": "terramity:blue_fairy",
+      "required": false
+    },
+    {
+      "id": "terramity:green_fairy",
       "required": false
     }
   ]

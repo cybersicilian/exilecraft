@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:sweet_berries_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:sweet_berries_wicker_basket",
+      "required": false
+    },
+    {
+      "id": "quark:berry_sack",
+      "required": false
+    }
+  ]
+}

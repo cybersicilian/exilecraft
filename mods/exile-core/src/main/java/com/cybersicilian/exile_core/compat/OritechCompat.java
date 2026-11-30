@@ -15,6 +15,6 @@ final class OritechCompat {
     private OritechCompat() {}
 
     static void init(IEventBus game) {
-        MachineBuilding.watch(ExileCompat.ORITECH);
+        // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
     }
 }

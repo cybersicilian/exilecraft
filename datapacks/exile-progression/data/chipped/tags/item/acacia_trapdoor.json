@@ -23,21 +23,66 @@
     "chipped:warted_acacia_trapdoor",
     "chipped:windowed_acacia_trapdoor",
     "chipped:woven_acacia_trapdoor",
-    "mcwtrpdoors:acacia_bamboo_trapdoor",
-    "mcwtrpdoors:acacia_bark_trapdoor",
-    "mcwtrpdoors:acacia_barn_trapdoor",
-    "mcwtrpdoors:acacia_barrel_trapdoor",
-    "mcwtrpdoors:acacia_beach_trapdoor",
-    "mcwtrpdoors:acacia_blossom_trapdoor",
-    "mcwtrpdoors:acacia_cottage_trapdoor",
-    "mcwtrpdoors:acacia_four_panel_trapdoor",
-    "mcwtrpdoors:acacia_glass_trapdoor",
-    "mcwtrpdoors:acacia_mystic_trapdoor",
-    "mcwtrpdoors:acacia_paper_trapdoor",
-    "mcwtrpdoors:acacia_ranch_trapdoor",
-    "mcwtrpdoors:acacia_swamp_trapdoor",
-    "mcwtrpdoors:acacia_tropical_trapdoor",
-    "mcwtrpdoors:acacia_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:acacia_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:acacia_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:acacia_trapdoor"
   ]
 }

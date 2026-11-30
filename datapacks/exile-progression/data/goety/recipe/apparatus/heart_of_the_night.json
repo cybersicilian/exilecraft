@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "goety:grave_dust"
+    },
+    {
+      "tag": "c:slime_balls"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:daylight_detector"
+    },
+    {
+      "tag": "minecraft:beds"
+    }
+  ],
+  "reagent": {
+    "item": "goety:soul_emerald"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:heart_of_the_night"
+  },
+  "sourceCost": 10
+}

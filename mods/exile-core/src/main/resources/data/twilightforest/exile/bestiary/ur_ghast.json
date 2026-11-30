@@ -1,0 +1,12 @@
+{
+  "entity": "twilightforest:ur_ghast",
+  "kind": "boss",
+  "act": 6,
+  "level": 42,
+  "habitat": [
+    "twilightforest:dark_tower"
+  ],
+  "drops": "twilightforest:entities/ur_ghast",
+  "lore": "exile_core.bestiary.twilightforest.ur_ghast.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.ur_ghast.behaviour"
+}

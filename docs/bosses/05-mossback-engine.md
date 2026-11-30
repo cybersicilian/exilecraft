@@ -357,6 +357,13 @@ the heart's ×2 weakness.
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Verdigris trait: sun-fed, stronger in daylight (C3).
+- Piers break after two flips.
+
+The questions as the planning pass left them:
+
 1. **Verdigris alloy's trait.** The materials table says "grows back durability in sunlight". `material-roles.md`
    C3 recommends (a) leaving regrowth to the slime metals and making Verdigris sun-fed, stronger in daylight.
    Options: (a) sun-fed, stronger in daylight; (b) keep regrowth in sunlight. The drop is written so either works.

@@ -1,11 +1,26 @@
 {
   "replace": true,
   "values": [
-    "mcwstairs:warped_bulk_stairs",
-    "mcwstairs:warped_compact_stairs",
-    "mcwstairs:warped_loft_stairs",
-    "mcwstairs:warped_skyline_stairs",
-    "mcwstairs:warped_terrace_stairs",
+    {
+      "id": "mcwstairs:warped_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:warped_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:warped_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:warped_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:warped_terrace_stairs",
+      "required": false
+    },
     "minecraft:warped_stairs"
   ]
 }

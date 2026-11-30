@@ -1,9 +1,18 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:warped_curved_gate",
-    "mcwfences:warped_highley_gate",
-    "mcwfences:warped_pyramid_gate",
+    {
+      "id": "mcwfences:warped_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:warped_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:warped_pyramid_gate",
+      "required": false
+    },
     "minecraft:warped_fence_gate"
   ]
 }

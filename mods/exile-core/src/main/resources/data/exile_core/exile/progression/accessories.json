@@ -270,6 +270,1761 @@
       "id": "artifacts:withered_bracelet",
       "act": 5,
       "change": "loot"
+    },
+    {
+      "id": "simplehats:acornhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:aegishat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:alien_antennae",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:alienphil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:amalgalichhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:angel_and_devil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:angrymask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:antlers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:apple",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:artsy",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:artsy_doll",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:astronaut",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:axolotl_on_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:azumanga_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:baby_crewmate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:babydolphin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:babyturtle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bandana",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bandanargb",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:baseballeaster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:baseballhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:baseballhatfestive",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:baseballhatjuly",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:baseballhatrgb",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:batwinghat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beanie",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beanieeaster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beaniefestive",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beaniejuly",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beaniergb",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beaniespooky",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bee_on_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beehat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beehatpride",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beehattrans",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beetle_on_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:beret_ribbon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bicorne",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bigbrain",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bigcrown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bigeyes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bigribbon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bigstevehead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:binky",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bluefireeye",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bowler",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:breadhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:brownbrick",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:bunnyhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:burgerhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:burning_m_bison",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:caddycap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:camera",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:camerabeard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:candleonhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:candycane",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:capbackwards",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cardboard_box",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:carrotonstick",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cartoonegg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cat_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cat_on_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:caterpillar_on_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:chalk_stick",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cheeseslice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:chefshat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:chi_ears",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:chickenhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:chickenonhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:chocolate_sauced",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:christmascakehat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:christmastree",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:circular_glasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:clockface",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cowboy",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cowboyrgb",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:crabonhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:crown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:crystal_horns",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cucumbereyemask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cuphead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:cyclopseye",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dairyqueen",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dangereqsue",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dangeresquejuly",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dejiko",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:demoneyes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:demonhorns",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:digger",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dimmahat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dipper",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:discoball",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:disguise",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:doctorhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dorkglassesandteeth",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:doubletake",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dragonhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dragonskull",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dragonskullender",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:drinkinhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:druid_antlers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:druid_antlers_rare",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dumhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dwarfbeard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:dwarfminerbeard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:easterhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eevee_ears",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eggcracked",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:egghead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eggheadspots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eggonhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:elfhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:explorerhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eyeholder_beeholder",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eyeholder_dark",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eyeholder_evil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eyeholder_warm",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eyeholder_xanath",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:eyepatch",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fakeblight",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fakefire",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:farmerbrim",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:festiveantlers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:festiveribbon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fez",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:finnhood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fireworks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fishing_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fishonhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:flagjuly",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:flies",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:floatinghearts",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:floatingstar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:flowercrown",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:floweronhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:foxhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fro",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fronthorns",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:frozenhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fulldiamondhelm",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fullgoldhelm",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fullironhelm",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:fullsteelhelm",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:ghostmask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:gnome",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:gnome_clover_wig",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:gnome_clover_wig_glasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:goggles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:grandmadisguise",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:greaser",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:greenbirb",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:greenstache",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:greyfoxhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:grinchhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:halo",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hat_of_discipline",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatbag_common",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatbag_easter",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatbag_epic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatbag_festive",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatbag_halloween",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatbag_rare",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatbag_summer",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatbag_uncommon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatdisplay",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:haticon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatparent",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatparent2",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatscraps_common",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatscraps_easter",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatscraps_festive",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatscraps_halloween",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatscraps_rare",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatscraps_summer",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hatscraps_uncommon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:headbolts",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:headphonesblue",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:headphonespink",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:headphonesred",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:headphonesreggae",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:headshot",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hockeymask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:holyhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:horsemask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:hosthat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:icedragonskull",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:jackohat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:jesterhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:julydouble",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:julysunglasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:julytophat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:kirbymouthful",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:ladybug_on_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:largehorns",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:lightning_eyes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:lil_bows",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:lil_termagant",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:lilbow",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:longfoxears",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:madscientist",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:magikarp",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:medusa",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:megamanhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:milady_doll",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:mimic_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:mimic_head_dark",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:mimic_head_gold",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:mindflayer",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:mindflayer_alhoon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:minerhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:mistletoe",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:mohawk",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:monkeyking",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:monocle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:moreeyes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:murdered",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:nekoears",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:nyan_doll",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:octodad",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:orange_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:palmtree",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:paperbag",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:partyhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:paypay",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:peepo",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:penguinbaby",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:penguinhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:peppino",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:pighead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:pika_ears",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:pinhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:plaguedoctor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:pog",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:pohatoe",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:policebucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:policesiren",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:pom_moog",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:poofballhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:poofballrgb",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:popehat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:potionhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:presentsstack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:propelhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:puchiko",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:questbook",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rabbitears",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rabbitonhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rabi_en_rose",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rabi_en_rose_wig",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rainboworbiters",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:raincloud",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:ranahat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:redeyes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rednose",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:redshroomcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:redstache",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbbigribbon",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbbowler",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbdragonskull",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbdrinkinhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbeasterhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbfullhelm",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbpartyhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbsmallbowler",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbsunglasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbtoptophathat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rgbushanka",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:right_hand_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:right_hand_hat_cyborg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rimglasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rock",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:round_purple_wig",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:round_purple_wig_glasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:round_red_wig",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:round_red_wig_glasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:rubbernipple",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sandcastle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:santaclaus",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:santahat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sausage",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:scouter",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:seaweedhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:shakehat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sheep",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:shinymagikarp",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:shrekears",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:shroomcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sidebow",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:simsgem",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sleepeyemask",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:slime_cube_dnd",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:slime_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:smokingpipe",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:snowmanbaby",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sombrero",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sonichood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:spadesoldier",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:special",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:spiderweb",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sport_sunglasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:springer",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sprout",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:spyzombie",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:stackofeggs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:stinkycheeseman",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:strawberry_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:stress",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:stuck_lollipop",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:summerhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sunglasses",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:sunglassesbig",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:supersandhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:swimmer",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tanuki_leaf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:teddy_bear",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:teddy_bear_bee",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:teddy_bear_ken",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:teddy_bear_panda",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:teddy_bear_rembo",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:teddy_bear_ryu",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:teddy_bear_scary",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:the_noise",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:the_noisier",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:thumbnail",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tick_on_head",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tinkerhat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:toast",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:toilet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tomato_splats",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:topcathat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tophat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:toptophathat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:toy_story_alien",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:traffic_cone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:triangleshades",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tricorne",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tvhead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tvheadrat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:tvheadstatic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:twilight_doll",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:udder_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:unicornhorn",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:ushanka",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:vikinghat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:vikinghatbeard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:villagernose",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:winghat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:worm_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:worms_mine",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "simplehats:zigzagwitchhat",
+      "act": 0,
+      "change": "keep"
     }
   ]
 }

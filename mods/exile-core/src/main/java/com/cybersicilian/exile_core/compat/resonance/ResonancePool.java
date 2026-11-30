@@ -36,6 +36,9 @@ public final class ResonancePool {
     /** Called by the adapter of the mod that holds the bar. */
     public static void install(Body serverSide) { server = serverSide; }
 
+    /** The server's body now, so a GameTest that installs its own can put this one back. */
+    public static Body installed() { return server; }
+
     /** Called by the client adapter: reads the local player's synced bar (read-only there). */
     public static void installClient(Body clientSide) { client = clientSide; }
 

@@ -366,6 +366,14 @@ start; health floors at 5% in the air and the Last Haul's timeout returns it at 
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Entity: vanilla's, driven by mixins and an access transformer.
+- Respawn mid-fight: on the End platform.
+- Create on winches: a shaft at 128 RPM or more counts as one cranker.
+
+The questions as the planning pass left them:
+
 1. **Vanilla entity or our own?** (a) Keep `minecraft:ender_dragon` and drive it with mixins and an access
    transformer (recommended: gateways, egg, ritual, advancements and other mods keep working; the cost is mixins into
    `EnderDragon`, `EndDragonFight` and the phase registry). (b) Cancel the vanilla spawn and register our own dragon:

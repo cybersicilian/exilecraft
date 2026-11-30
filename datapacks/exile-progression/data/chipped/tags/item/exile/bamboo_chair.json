@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "candlelight:bamboo_chair",
-    "handcrafted:bamboo_chair",
-    "kaleidoscope_cookery:chair_bamboo",
-    "kaleidoscope_cookery:cook_stool_bamboo"
+    {
+      "id": "candlelight:bamboo_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:bamboo_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_bamboo",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_bamboo",
+      "required": false
+    }
   ]
 }

@@ -83,8 +83,9 @@ public final class FoundryGameTest {
             List<FoundryKeeperEntity> keepers = keepers(level, keeperPos);
             helper.assertTrue(keepers.size() == 1, "talking to the Archivist at night woke " + keepers.size() + " Keepers");
 
+            // A sealed gate only knocks (a Cue, no message since the diegetic pass), so it must not move the player.
             useDescent(level, town, player);
-            helper.assertTrue(player.lastTeleport == null && player.messages.contains("exile_frontier.descent.sealed"),
+            helper.assertTrue(player.lastTeleport == null && player.level().dimension() == Level.OVERWORLD,
                     "the Descent opened before the Keeper fell");
             keepers.get(0).kill();
         });

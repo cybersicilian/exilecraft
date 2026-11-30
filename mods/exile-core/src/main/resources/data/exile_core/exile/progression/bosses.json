@@ -62,6 +62,1861 @@
       "change": "keep"
     },
     {
+      "id": "legendary_monsters:air_rune",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:ambusher_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:ambushers_skin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:anchor_handle",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:ancient_detonator",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_block",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_brick_pillar",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_brick_slab",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_brick_stairs",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_brick_wall",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_bricks",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_tile_slab",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_tile_stairs",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_tile_wall",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_tiles",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:ancient_guardian_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:ancient_sandstone_shard",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:ancient_sandstone_shard1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:ancient_spike",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:annihilation_lantern",
+      "act": 8,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:annihilation_pursuer_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:annihilator_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:annihilator_boots1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:annihilator_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:annihilator_chestplate1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:annihilator_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:annihilator_helmet1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:annihilator_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:annihilator_leggings1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:annihilator_unknown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:annihilator_upgrade_smithing_template",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:atm_boots1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:atmospheric_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:atom_splitter",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:atom_splitter1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:atom_splitter2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:atom_splitter3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:atom_splitter_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:atom_splitter_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:atom_splitter_3d_charging",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:beheaded_knight_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:big_spike_trap_block",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:blast_proof_helmet1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:blast_proof_helmet2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:blastproof_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:blastproof_metal_scrap",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:bomber_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:bottle_of_annihilation",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:bottled_lightning",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:bronzite_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:bronzite_axe_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:bronzite_axe_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:bronzite_ingot",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:bronzite_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:bronzite_sword_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:bronzite_sword_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:buckler_of_annihilation",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:buckler_of_annihilation1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:buckler_of_annihilation_blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chiseled_ancient_dripstone_bricks",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:chiseled_ancient_dripstone_shard",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:chiseled_diorite",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:chiseled_enderstone_bricks",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:chiseled_enderstone_pillar",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:chorus_blade",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:chorus_blade1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_blade2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_blade_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_blade_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_blade_3d2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_bomb_projectile",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon_3d2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_crystal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:chorus_helmet1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_helmet2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chorus_mask",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:chorusling_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:chrosus_blade_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:cloud_block",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:cloud_bread",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:cloud_bricks",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:cloud_golem_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:cloud_rod",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:cobbled_enderstone",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:cobbled_enderstone_slab",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:cobbled_enderstone_stairs",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:cobbled_enderstone_wall",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:corrupted_soul",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:corrupted_soul1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:crystal_of_air",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:crystal_of_sandstorm",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:custom_shield_blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:dark_cloud_bread",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:deactivated_guard_summoner",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:deactivated_knight_summoner",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:dino_club1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:dino_club2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:dino_shield",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club3d2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club_blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_meal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_shield",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:dune_sentinel_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:ender_anchor",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:ender_anchor1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:ender_hammer",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:ender_hammer2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:enderhammer3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:enderitium_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_gem",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_ingot",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_ore",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_pickaxe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_shovel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_sickle",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_sickle_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:enderitium_sickle_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:enderitium_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:enderitium_upgrade_smithing_template",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:endersent_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:enderstone",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:enderstone_brick_slab",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:enderstone_brick_stairs",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:enderstone_brick_wall",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:enderstone_bricks",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:enderstone_pillar",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:enderstone_slab",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:enderstone_stairs",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:enderstone_wall",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:entity_warper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:entity_warper1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:entity_warper2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:entity_warper_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:entity_warper_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:explosive_sand",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:eye_crystal",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:eye_of_air",
+      "act": 2,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_annihilation",
+      "act": 7,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_bones",
+      "act": 4,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_chorus",
+      "act": 7,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_frost",
+      "act": 4,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_ghost",
+      "act": 6,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_magma",
+      "act": 3,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_many_ribs",
+      "act": 1,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_moss",
+      "act": 3,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_sandstorm",
+      "act": 2,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_shulker",
+      "act": 7,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:eye_of_soul",
+      "act": 5,
+      "change": "recipe"
+    },
+    {
+      "id": "legendary_monsters:falling_cloud",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:falling_cloud_projectile",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:falling_cloud_small_projectile",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fatal_mortar",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fatal_mortar_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fiery_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:fiery_boots1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:flame_drifter_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:flameborn_guard_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:flameborn_warrior_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fractured_apostle_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:fractured_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:frost_shield1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:frost_shield2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:frostbitten_golem_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:frostbitten_shield",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:frostbitten_shield_blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:frozen_rune",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:golden_halberd1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:golden_halberd2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:golden_halbert",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:golden_halbert_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:golden_halbert_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:great_frost1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:great_frost2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:guard_summoner",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:guard_summoner1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:guard_summoner2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:guard_summoner3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:guard_summoner4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:guard_summoner5",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:guide_book",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:hand_cannon_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:hand_cannon_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:haunted_guard_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:haunted_knight_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:heart_of_tornado",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:heartoftornado1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:hovering_hurricane_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:indestructible_block",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:infected_chorus_fruit",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:knight_summoner",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:knight_summoner1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:knight_summoner2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:knight_summoner3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:knight_summoner4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:knight_summoner5",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:knights_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:knights_sword_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:knights_sword_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:knights_sword_blade_half",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:large_shulker_shell",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:lava_eater_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:lava_eaters_skin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:long_stick_half",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:m_anchor1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:m_anchor2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:m_anchor3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:metal_debris",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:molten_metal_ingot",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:monstrous_anchor",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:monstrous_anchor2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:monstrous_anchor3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:mossy_chestplate1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_chestplate2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_golem_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer5",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:music_disc_advance",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:music_disc_obliterator",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:music_disc_possessed_paladin",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:nature_crystal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:overgrown_colossus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:polished_diorite_pillar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:portal_shard",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:posessed_paladin_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:primal_ice_shard",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:purified_soul",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:raw_enderitium",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:reinforced_monstrous_anchor",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:reinforced_monstrous_anchor_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:reinforced_monstrous_anchor_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin_3d_throw",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin_throwing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:resurrected_knight_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:sand_cannon",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:sand_cannon1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:sapphire_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:sharp_battle_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:sharp_battle_axe2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:sharp_battle_axe3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:sharp_sai",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:shattered_greatsword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:shattered_greatsword1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:shattered_greatsword_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:shattered_greatsword_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:shulker_helmet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:shulker_helmet1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:shulker_mimic_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:shulker_shield",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:shulker_shield1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:shulker_shield2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:shulker_shield_blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:sickle_of_harvest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:skeloraptor_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:small_spike_trap_block",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:smooth_enderstone",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:smooth_enderstone_slab",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:smooth_enderstone_stairs",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:smooth_enderstone_wall",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:somber_key",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:somber_key_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:somber_key_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:somber_key_blade",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:somber_key_part",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:somber_key_ring",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:somber_trapdoor",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:somber_trapdoor1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_candle",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword5",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_3d_old",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_3d_parry",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_3d_summoning",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_parry",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_summoning",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:spike_bug_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:spiky_shield",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:spiky_shield1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:spiky_shield2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:spiky_shield3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:spiky_shield4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:spiky_shield_blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:spiky_spear",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:spiky_spear_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:spiky_spear_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:stratling_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:swinging_axe",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:teleport_machine",
+      "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:test_eye_item",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:the_great_frost",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:the_great_frost_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:the_great_frost_3d2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:the_obliterator_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:the_tesseract",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:the_tesseract1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:the_tesseract2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:the_tesseract_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:the_tesseract_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:totem_of_moss",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:totem_of_moss1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:totem_of_moss2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:totem_of_moss3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:void_gem",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:void_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds_3d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:wandering_eye_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:warped_fungussus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:warped_mushroom_cap_part",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:withered_abomination_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:withered_bone",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:withered_horn",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:withered_ribcage",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:withered_ribcage1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:withered_ribcage2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:withered_scythe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "legendary_monsters:withered_scythe1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:withered_scythe2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:withered_scythe_2d",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "legendary_monsters:withered_scythe_3d2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "lootr:decorated_pot",
       "act": 0,
       "change": "hide"

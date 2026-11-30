@@ -1,8 +1,12 @@
 {
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "A": {
       "item": "exile_core:blast_furnace"
+    },
+    "F": {
+      "item": "tfmg:fireproof_bricks"
     },
     "H": {
       "tag": "c:ingots/platinum"
@@ -12,16 +16,32 @@
     },
     "R": {
       "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "item": "oritech:superconductor"
     }
   },
   "pattern": [
-    "KKK",
-    "HAH",
-    "HRH"
+    "KKKKKK",
+    "FHSAHF",
+    "FRRRRF"
   ],
   "result": {
     "count": 1,
     "id": "celestech:plasma_arc_furnace"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ]
 }

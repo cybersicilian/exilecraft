@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "tag": "wok_and_bowl:mushrooms"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "wok_and_bowl:raw_vegetable_dumplings"
+  }
+}

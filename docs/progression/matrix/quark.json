@@ -72,7 +72,9 @@
             {"from": "minecraft:mobs", "via": "host", "what": "bees, fish, slimes and baby animals"},
             {"from": "minecraft:terrain", "via": "material", "what": "glass, iron and iron bars"},
             {"from": "alexsmobs:creatures", "via": "host", "what": "critters in jars and cages"},
-            {"from": "naturalist:animals", "via": "host", "what": "critters in jars and cages"}
+            {"from": "naturalist:animals", "via": "host", "what": "critters in jars and cages"},
+            {"from": "spawn:creatures", "via": "host", "what": "critters in jars and cages"},
+            {"from": "species:creatures", "via": "host", "what": "critters in jars and cages"}
           ]},
         "flax_and_rope": {"name": "Flax, rope, awnings, buntings, flags", "pillar": "make", "act": 0,
           "role": "Flax is the fibre crop: the pack's one rope (#c:ropes), awnings, buntings, flags and doormats come from it at the loom.",

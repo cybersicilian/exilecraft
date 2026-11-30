@@ -1,0 +1,43 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/obsidian"
+    },
+    "B": {
+      "tag": "c:plates/titanium_alloy"
+    },
+    "C": {
+      "tag": "c:plates/titanium"
+    },
+    "D": {
+      "tag": "c:ingots/titanium_alloy"
+    },
+    "E": {
+      "item": "rocketnautics:engine_pipes"
+    }
+  },
+  "pattern": [
+    "  AA  ",
+    " BEEB ",
+    "BC  CB",
+    "D    D"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rocketnautics:titanium_nozzle"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rocketnautics"
+    }
+  ]
+}

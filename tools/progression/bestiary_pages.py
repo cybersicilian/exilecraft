@@ -24,12 +24,13 @@ LANG = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_core/
 KINDS = ("monster", "boss", "creature", "townsfolk")
 DAMAGE = ("blunt", "blades", "piercing", "ranged", "fire", "cold", "lightning")  # the kinds docs/bestiary.md names
 MAX_ACT = 12
+MAX_LEVEL = 100
 SUFFIXES = ("lore", "behaviour")
 
 
 @dataclass(frozen=True)
 class Species:
-    """One row: what a page says. Name, level and health come from the entity itself."""
+    """One row: what a page says. Name and health come from the entity; level is act x 10 unless given."""
     id: str
     kind: str
     act: int
@@ -38,6 +39,7 @@ class Species:
     behaviour: str
     weaknesses: tuple[str, ...] = ()
     resistances: tuple[str, ...] = ()
+    level: int | None = None
 
     @property
     def ns(self) -> str:
@@ -58,6 +60,8 @@ class Species:
             out.append(f"kind '{self.kind}' is not one of {', '.join(KINDS)}")
         if not 0 <= self.act <= MAX_ACT:
             out.append(f"act {self.act} is outside 0 to {MAX_ACT}")
+        if self.level is not None and not 1 <= self.level <= MAX_LEVEL:
+            out.append(f"level {self.level} is outside 1 to {MAX_LEVEL}")
         if not self.habitat:
             out.append("no habitat")
         if not self.lore.strip() or not self.behaviour.strip():
@@ -86,7 +90,10 @@ def page_file(entity: str) -> str:
 
 
 def page(s: Species, drops: bool) -> dict:
-    out = {"entity": s.id, "kind": s.kind, "act": s.act, "habitat": list(s.habitat)}
+    out = {"entity": s.id, "kind": s.kind, "act": s.act}
+    if s.level is not None:
+        out["level"] = s.level
+    out["habitat"] = list(s.habitat)
     if drops:
         out["drops"] = f"{s.ns}:entities/{s.path}"
     if s.weaknesses:
@@ -174,6 +181,34 @@ def unresolved() -> list[str]:
             p = json.load(src)
         out += [f"{os.path.relpath(f, ROOT)}: {p[k]} unresolved" for k in SUFFIXES if k in p and p[k] not in lang]
     return out
+
+
+def ledger_acts(path: str) -> dict[str, int]:
+    """entity -> act for every mob, boss or miniboss row with an act in a family ledger (ledger/<family>.csv)."""
+    import csv
+    with open(path, encoding="utf-8") as f:
+        return {r["item"][len("mob:"):]: int(r["act"]) for r in csv.DictReader(f)
+                if r["kind"] in ("mob", "boss", "miniboss") and r["item"].startswith("mob:") and r["act"].strip().isdigit()}
+
+
+def json_table(table_path: str, ledger: str, namespaces: Iterable[str], label: str) -> Table:
+    """A Table from a hand-kept JSON of rows ({entity: {kind, habitat, lore, behaviour, weaknesses?, resistances?, level?}})
+    whose acts come from the family ledger. "_loot" lists the entities whose loot table has a pool."""
+    with open(table_path, encoding="utf-8") as f:
+        rows = json.load(f)
+    acts, species, missing = ledger_acts(ledger), [], []
+    for mob, r in rows.items():
+        if mob.startswith("_"):
+            continue
+        if mob not in acts:
+            missing.append(mob)
+            continue
+        species.append(Species(mob, r["kind"], acts[mob], tuple(r["habitat"]), r["lore"], r["behaviour"],
+                               tuple(r.get("weaknesses", [])), tuple(r.get("resistances", [])), r.get("level")))
+    if missing:
+        sys.exit(f"{label}: no mob row with an act in {os.path.relpath(ledger, ROOT)} for " + ", ".join(missing))
+    loot = frozenset(rows.get("_loot", []))
+    return Table(species, loot.__contains__, frozenset(namespaces), label)
 
 
 def generators() -> list[Table]:

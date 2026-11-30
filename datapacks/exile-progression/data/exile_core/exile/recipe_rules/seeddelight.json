@@ -1,0 +1,6 @@
+{
+  "remove_outputs": [
+    "seeddelight:cherry_wine",
+    "seeddelight:pine_needle_wine"
+  ]
+}

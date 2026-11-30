@@ -377,6 +377,14 @@ Add the sketch of the final silhouette at stage 1.
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Model: grows to 6 blocks with the tenor and chain.
+- First-kill core and drops: one per player present (ladder-wide).
+- Slag wave: cut (ladder-wide).
+
+The questions as the planning pass left them:
+
 1. **The verb overlaps the Slag Regent's.** Its slag wave is also "jump it, or step through a gap" (built). (a) The
    Regent drops the jump and keeps only the gaps: step through the wave. (b) Both keep jumping, and the Ring's verb
    is the rhythm and the Hush, not the jump. (c) The Ring changes verb. This plan recommends (a).

@@ -45,6 +45,7 @@ public final class FiniteWorld {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(FieldWaterGameTest.class));
         FieldWater.init();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FiniteWorldTable.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PaceTable.INSTANCE));
         // Low priority, so drops other mods add (affixed gear, coins) are filtered too.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, FiniteWorld::onDrops);
         NeoForge.EVENT_BUS.addListener(FiniteWorld::onBreed);

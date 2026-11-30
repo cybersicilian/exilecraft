@@ -1,0 +1,77 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:foods/blueberry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cassava",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_eggs",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_rice",
+      "required": false
+    },
+    {
+      "id": "#c:foods/durian",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fig",
+      "required": false
+    },
+    {
+      "id": "#c:foods/kiwi",
+      "required": false
+    },
+    {
+      "id": "#c:foods/lemon",
+      "required": false
+    },
+    {
+      "id": "#c:foods/lychee",
+      "required": false
+    },
+    {
+      "id": "#c:foods/milk",
+      "required": false
+    },
+    {
+      "id": "#c:foods/orange",
+      "required": false
+    },
+    {
+      "id": "#c:foods/peach",
+      "required": false
+    },
+    {
+      "id": "#c:foods/peanut",
+      "required": false
+    },
+    {
+      "id": "#c:foods/persimmon",
+      "required": false
+    },
+    {
+      "id": "#c:foods/pineapple",
+      "required": false
+    },
+    {
+      "id": "#c:foods/strawberry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/tentacles",
+      "required": false
+    },
+    {
+      "id": "#c:foods/tropical_fish",
+      "required": false
+    }
+  ]
+}

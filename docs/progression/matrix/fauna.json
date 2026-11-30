@@ -105,12 +105,104 @@
             {"from": "minecraft:terrain", "via": "place", "what": "biome modifiers place them"}
           ]}
       }
+    },
+    "spawn": {
+      "name": "Spawn",
+      "subsystems": {
+        "creatures": {"name": "Shore, sea and field animals", "pillar": "explore", "act": 0,
+          "role": "27 animals from ants, snails and hamsters to tuna, sea cows and the volcano's firekeeper: fish and clam meals, mucus and shell for alchemy, critters for jars and cages; the seal, anglerfish, clam, ant and snail are Spawn's alone.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
+            {"from": "spawn:islands", "via": "place", "what": "island, tide-pool and seagrass-meadow natives"}
+          ]},
+        "islands": {"name": "Islands, tide pools, seagrass meadows and the volcano", "pillar": "explore", "act": 2,
+          "role": "The sea's places: cold, sandy, tropical, dodo and volcanic islands, tide pools, ant mounds and the octopolis, with reefstone, date wood and heliostone to build with.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "ocean features and biomes"}
+          ]}
+      }
+    },
+    "species": {
+      "name": "Let's Do Species (The Species)",
+      "subsystems": {
+        "creatures": {"name": "Odd wildlife", "pillar": "explore", "act": 0,
+          "role": "Birts, flamincos, treepers, troopers, stackaticks, limpets, deepfish and the Nether's wraptor: eggs and cake for the kitchen, critters for jars and cages.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
+            {"from": "minecraft:nether", "via": "place", "what": "wraptors in the warped forest"}
+          ]},
+        "paleontology": {"name": "Dig sites and ancient eggs", "pillar": "explore", "act": 1,
+          "role": "Brushed dig sites give fossils and petrified eggs that hatch the goober, cruncher and springling.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "paleontology dig sites"}
+          ]},
+        "hostiles": {"name": "Night hunters and the Spectralibur chamber", "pillar": "fight", "act": 1,
+          "role": "Monsters that each fight one way: the ghoul hunts by sound, the quake returns stored damage, the wicked strengthens its allies, the droul besieges one player; their parts become Tinkers modifiers.",
+          "takes": [
+            {"from": "minecraft:mobs", "via": "place", "what": "the overworld's night spawns"},
+            {"from": "minecraft:terrain", "via": "place", "what": "the Spectralibur chamber"}
+          ]},
+        "animals": {"name": "Species wildlife", "pillar": "explore", "act": 0,
+          "role": "Prehistoric and odd wildlife (wraptors, cruncher, goobers, limpets): eggs and hides for husbandry, limpets that carry coal and amethyst only.",
+          "leaf": "Its drops join the shared #c: tags (meat, feathers, eggs), so takers link to the tags, not the mod.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
+          ]}
+      }
+    },
+    "magnumtorch": {
+      "name": "Magnum Torch",
+      "subsystems": {
+        "ward_torch": {"name": "The ward torch", "pillar": "settle", "act": 9,
+          "role": "Very late tier (Act 9, Ian): keeps natural monster spawns out of a wide area anywhere, a whole base at once; patrols and events still come. Before it, hunt trophies ward towns one species at a time (#299, #588).",
+          "leaf": "A protection placed in the world, not an ingredient: nothing should take from it.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 65"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the Arcana bench"}
+          ]}
+      }
+    },
+    "ribbits": {
+      "name": "Ribbits",
+      "subsystems": {
+        "villages": {"name": "Ribbit villages and the Ribbits", "pillar": "settle", "act": 1,
+          "role": "Frog folk's swamp villages in the Settling ring: fishermen, gardeners, merchants and a sorcerer whose music buffs; traders once Commons turns their amethyst trades into coins (#591).",
+          "leaf": "A place: visited, traded with, nothing builds on it.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "swamps"},
+            {"from": "exile_commons:market", "via": "hook", "what": "coin trades instead of amethyst (#591)"}
+          ]}
+      }
+    },
+    "duckling": {
+      "name": "Duckling",
+      "subsystems": {
+        "ducks": {"name": "Ducks and the quackling", "pillar": "survive", "act": 0,
+          "role": "The pack's one duck (Hybrid Birds' and Naturalist's merge here, #614): river ducks give duck meat and eggs; the rare swamp quackling fishes and trades its catch (coins once #640 lands).",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "rivers (#c:is_river) and swamps"}
+          ]}
+      }
+    },
+    "animal_feeding_trough": {
+      "name": "Animal Feeding Trough",
+      "subsystems": {
+        "trough": {"name": "The feeding trough", "pillar": "settle", "act": 1,
+          "role": "Self-feeding pens: animals eat from the trough, the one husbandry automation before Create.",
+          "leaf": "A pen fixture: it feeds animals and is taken by nothing.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "host", "what": "feeds the farm's animals"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
+          ]}
+      }
     }
   },
   "excluded": {
     "codxlib": "Library for Alex's Mobs.",
     "resourcefulconfig": "Config library.",
     "hapi": "Library for Hybrid Birds.",
-    "yet_another_config_lib_v3": "Config library."
+    "yet_another_config_lib_v3": "Config library.",
+    "moremobvariants": "Coats and small traits on vanilla mobs by biome; no items, blocks or entities."
   }
 }
