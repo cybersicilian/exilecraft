@@ -258,12 +258,12 @@ is the general mechanism the Magic tab's "lightning that jumps along wet or meta
 | Stain | From | Reacts with |
 | --- | --- | --- |
 | Wet | Rain and snow outdoors (Weather 2), water, Bubble, the Rainleaf staff | Lightning chains to you and stuns; fire does half and leaves you steaming (blinded a moment); cold freezes you twice as fast. Washes off fire and oil |
-| Oiled | Oil (Create, Core alchemy), an oil flask | Fire bursts instead of burning; you slip on stone |
+| Oiled | Standing in crude or plant oil (`#exile_core:oily`), a hit from a blade with a Core alchemy oil on it | Fire bursts instead of burning; you slip on stone |
 | Chilled | Ice words, a cold room or biome (room climate, #436). It is vanilla's freeze ticks, the powder-snow meter | Full ticks freeze: stopped until hit or thawed |
 | Frozen | A full freeze meter | A heavy hit shatters it for a burst; fire thaws it |
 | Burning | Fire words, lava, burning ground. It is vanilla's fire ticks | Wind words spread it; water douses it |
 | Shocked | Lightning words | Metal armour and wet ground pass it on |
-| Bloody | Wounds (First Aid), blood words | Blood words cost less against you; the altar draws from the puddle you leave |
+| Bloody | Wounds: a melee or projectile hit of 2 or more (not `#exile_core:bloodless` creatures, not `#exile_core:not_a_wound` damage), blood words | Blood words cost less against you; the altar draws from the puddle you leave |
 | Hallowed | Holy words, holy water | Undead take double from everything until it ends |
 | Cursed | Eldritch and blood words | Holy words can't heal you |
 
@@ -271,6 +271,10 @@ is the general mechanism the Magic tab's "lightning that jumps along wet or meta
 lightning card, oil before fire, lava, a Core alchemy brew to splash its effect, Liquid Resonance to refill an ally.
 Words that make liquid (Conjure Water, and new ones for oil and acid if the breadth pass finds them) leave real fluid
 in the world, which the pack's finite fluids keep.
+
+Two reactions act before the hit (`spellcraft/StainReaders`): a blood spell aimed at a Bloody creature costs half its
+Resonance, and a holy heal on a Cursed creature heals nothing (Iron's `SpellHealEvent`, then the heal is cancelled).
+Both ask the same table, so a reactions file moves them too.
 
 Reactions are one data table (`data/<ns>/exile/spellcraft/reactions/*.json`, Core ships `exile_core:stains`; an addon adds rows with its own file): a pair of stains, or a stain and a school, and what
 happens. Iron's damage carries its school; Ars' damage is mapped through the one glyph-school table. Storms make lightning mages

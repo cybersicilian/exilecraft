@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.spellcraft.Stains;
+import com.cybersicilian.exile.rules.spellcraft.Stain;
 
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
 import com.cybersicilian.exile.rules.alchemy.AlchemyConfig;
@@ -140,8 +142,9 @@ public final class AlchemyEffects {
 
     // --- coatings --------------------------------------------------------------------------------------------
 
-    /** A coated weapon's hit on a target. */
+    /** A coated weapon's hit on a target: the oil smears on (Oiled, for fire words to burst), then its effect. */
     public static void coatingHit(LivingEntity target, AlchemyComponents.Coating coating) {
+        Stains.apply(target, Stain.OILED);
         AlchemyTables.EffectSpec spec = AlchemyTables.effect(coating.effect());
         if (spec == null || spec.onHit() == null) return;
         AlchemyTables.OnHit hit = spec.onHit();
