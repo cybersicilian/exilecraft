@@ -254,6 +254,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-30 12:42 MST** · local-agent-mode-eng-journal · `h-aad21e` — Consolidated branches and worktrees. **Next:** #1112: Checks CI red only on the action-bar audit. **Issues:** opened #1112, #1113.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-30 12:37 MST** · local-agent-mode-eng-journal · `h-46fa6c` — Forms in Exile Core (forms/): werewolf, vampire and lich, each its own skill with a full tree that shows in the Ledger and level-up draft only while the player has the form; taking a form first discovers its skill. **Next:** Wire the trees' unlocks and nodes (#1107 werewolf, #1108 vampire, #1109 lich); Ledger Forms spread and beast look (#1110); fix placedStonePaysNoMiningXp, failing on main (#1119); in-world check of bi… **Issues:** opened #1107, #1108, #1109, #1110, #1119.
 - **2026-11-30 10:54 MST** · local-agent-mode-eng-journal · `h-e99f42` — Friendsgiving 2027 title screen in FancyMenu (db19f09b): ChatGPT-generated (via codex exec) "Minecraft: Friendsgiving 2027" logo and autumn harvest-feast backdrop, Friendsgiving splash lines, matching Drippy loading overlay and early window. **Next:** Full client boots need CLIENT_SKIP=terramity until the pink_fairy renderer crash is fixed (commented on #668), and ./gradlew buildMods so mods/exile-wilderness/dist has echo_ore and cassiterite_ore (…
