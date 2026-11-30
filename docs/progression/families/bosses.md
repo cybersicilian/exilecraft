@@ -383,7 +383,8 @@ this in game).
 **Hooks.**
 - The Stratling's trades are hardcoded (diamond, an emerald block, enchanted books, the Cloud Rod and the disc). An Exile
   Core hook must replace or block them.
-- Party-size health scaling: the mod has no key, so third-party bosses need an Exile Core hook.
+- Party-size health scaling: the mod has no key, so Exile Core's `combat/PartyScaling` scales its bosses
+  (`#exile_core:party_scaled`, DESIGN-CALLS bosses 8).
 
 **Near-collisions.**
 - Cumulonimbus and the Gale Orrery (rung 5) share a storm theme, but the verbs differ: laser, charge and falling clouds
@@ -396,9 +397,9 @@ this in game).
 
 **Requests.**
 - *gear:* the modifier candidates above.
-- *decor:* a merge check for the polished diorite pillar, chiseled diorite, the ancient dripstone set and the Soul Candle
-  against Chipped, Quark and Supplementaries.
-- *food:* a row for Infected Chorus Fruit.
+- *decor:* done (#642). The polished diorite pillar is hidden for Create's palette pillar and chiseled diorite for
+  Stoneworks' (their six recipes are off); the ancient dripstone set and the Soul Candle have no twin and stay.
+- *food:* done (#642): Infected Chorus Fruit has a poisoned fruit row (`exile_core/exile/foods/legendary_monsters.json`).
 - *materials:* note in `material-roles.md` that Enderitium is cut for platinum (C9).
 - *taxonomy:* Systema rows for the 36 mobs (proposed in the hand-off report; not written here).
 
