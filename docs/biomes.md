@@ -172,6 +172,10 @@ chunks (the redwood grove's deadfall) to one in 200 (crater lake). The fumarole 
 within 19 blocks of their chunk's centre, the most a feature may write. Design calls: `docs/progression/DESIGN-CALLS.md`,
 "microbiomes". Boot check (`place feature` and counts in force-loaded chunks) deferred to #632.
 
+**Finds** (`LandformFinds`, plain ids resolved at placement, so a row may name another mod's block or mob): a tor's or
+erratic's boulders set a rockhounding specimen of their own stone (#315) in a notch on top now and then, granite a
+quartz point or beryl, andesite and deepslate pyrite, diorite quartz, tuff a geode nodule (#788).
+
 ## How they would be built
 
 - **Where:** Exile Frontier owns biomes (TerraBlender regions, `data/exile_frontier/worldgen/biome/`), as with the

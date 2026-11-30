@@ -35,6 +35,16 @@
         "Name": "minecraft:mossy_cobblestone"
       }
     },
-    "inner_chance": 0.08
+    "inner_chance": 0.08,
+    "specimens": {
+      "minecraft:granite": [
+        "exile_core:quartz_point",
+        "exile_core:beryl_crystal"
+      ],
+      "minecraft:andesite": [
+        "exile_core:pyrite_cube"
+      ]
+    },
+    "specimen_chance": 0.03
   }
 }

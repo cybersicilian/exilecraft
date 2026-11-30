@@ -72,10 +72,10 @@ MICRO = {
                  ["#c:is_jungle", "#c:is_lush"], "a way down into the caves without digging"),
     "tor": ("boulders", (3, 4), (3, 5), 0, mix(granite=2, andesite=2), one("minecraft:mossy_cobblestone"), None, None, 0,
             0.08, False, 90, None, "local_modifications",
-            ["#c:is_windswept", "#c:is_hill", f"{NS}:chalk_downs"], "a lookout and a quarry"),
+            ["#c:is_windswept", "#c:is_hill", f"{NS}:chalk_downs"], "a lookout, a quarry and specimens in its cracks"),
     "erratic": ("boulders", (4, 6), 1, 0, mix(granite=1, diorite=1, andesite=1, tuff=1, deepslate=1),
                 one("minecraft:mossy_cobblestone"), None, None, 0, 0.02, False, 100, None, "local_modifications",
-                ["#c:is_plains", "#c:is_snowy_plains", "#c:is_taiga"], "a stone from far off"),
+                ["#c:is_plains", "#c:is_snowy_plains", "#c:is_taiga"], "a stone from far off, with specimens of it in its cracks"),
     "salt_lick": ("bowl", (4, 6), 1, 0, one("minecraft:mud"), mix(mud=3, calcite=1), None, None, 0, 0, False, 80, None,
                   "local_modifications", ["#c:is_plains", "#c:is_savanna"],
                   "a little salt: its pale calcite grinds to rock salt"),
@@ -91,6 +91,19 @@ MICRO = {
                        None, 0, 0.06, False, 60, "hardlands", "local_modifications",
                        ["#c:is_badlands", "terralith:volcanic_peaks", "terralith:volcanic_crater", "terralith:caldera"],
                        "a scalding hazard and a sulphur source"),
+}
+
+# What a player takes from a microbiome besides its blocks (LandformFinds), by plain id so another mod's may be named.
+# Specimens (#788, Core's rockhounding #315): a boulder's stone -> the specimens its top cracks can hold.
+CORE = "exile_core"
+EXTRA = {
+    "tor": {"specimens": {"minecraft:granite": [f"{CORE}:quartz_point", f"{CORE}:beryl_crystal"],
+                          "minecraft:andesite": [f"{CORE}:pyrite_cube"]}, "specimen_chance": 0.03},
+    "erratic": {"specimens": {"minecraft:granite": [f"{CORE}:quartz_point", f"{CORE}:beryl_crystal"],
+                              "minecraft:diorite": [f"{CORE}:quartz_point"],
+                              "minecraft:andesite": [f"{CORE}:pyrite_cube"],
+                              "minecraft:tuff": [f"{CORE}:geode_nodule"],
+                              "minecraft:deepslate": [f"{CORE}:pyrite_cube"]}, "specimen_chance": 0.03},
 }
 
 
@@ -113,6 +126,7 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
         config["inner_chance"] = ichance
     if thaw:
         config["thaw"] = True
+    config.update(EXTRA.get(name, {}))
     w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": f"{NS}:landform", "config": config})
     placement = [{"type": "minecraft:rarity_filter", "chance": rarity}, {"type": "minecraft:in_square"},
                  {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},

@@ -242,7 +242,10 @@ public class LandformFeature extends Feature<LandformConfig> {
         s.set(new BlockPos(s.x, floor - 3, s.z), s.pick(s.c.inner(), new BlockPos(s.x, floor - 3, s.z)));
     }
 
-    /** Boulders of one stone each, stacked and shifting a little as they rise; inner in a few of their cracks. */
+    /**
+     * Boulders of one stone each, stacked and shifting a little as they rise; inner in a few of their cracks, and now and
+     * then a specimen of the stone sitting in a notch on top, on the stone below it (#788).
+     */
     private static void boulders(Site s) {
         int count = s.c.height().sample(s.random);
         int bx = s.x;
@@ -266,7 +269,9 @@ public class LandformFeature extends Feature<LandformConfig> {
                         }
                         BlockPos pos = new BlockPos(bx + dx, (int) Math.round(cy) + dy, bz + dz);
                         boolean crack = v > 0.6 && s.random.nextFloat() < s.c.innerChance();
-                        s.set(pos, crack ? s.pick(s.c.inner(), pos) : stone);
+                        boolean top = (dx * dx + dz * dz) / (rx * rx) + (dy + 1) * (dy + 1) / (ry * ry) > 1 && dy > 0;
+                        BlockState here = crack ? s.pick(s.c.inner(), pos) : stone;
+                        s.set(pos, top ? s.c.finds().specimen(stone, s.random).orElse(here) : here);
                     }
                 }
             }

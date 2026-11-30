@@ -14,12 +14,13 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
  * One microbiome's shape and blocks (#503). Every field means the same in every shape, so a new landform is a data file:
  * {@code radius} is the footprint, {@code height} the rise (cone, boulders' count) or fall (bowl, shaft), {@code body}
  * the mass (cone, boulder, log, rim and shore, crust), {@code inner} the heart (throat, floor, specimens in cracks,
- * vents), {@code fluid} the water a hollow holds or a spring spills, {@code dressing} what grows on the rim or on top.
+ * vents), {@code fluid} the water a hollow holds or a spring spills, {@code dressing} what grows on the rim or on top,
+ * {@code finds} what a player can take from it ({@link LandformFinds}).
  */
 public record LandformConfig(Shape shape, IntProvider radius, IntProvider height, IntProvider rim,
                              BlockStateProvider body, BlockStateProvider inner, Optional<BlockState> fluid,
                              Optional<BlockStateProvider> dressing, float dressingChance, float innerChance,
-                             boolean thaw) implements FeatureConfiguration {
+                             boolean thaw, LandformFinds finds) implements FeatureConfiguration {
     /**
      * Largest radius: a feature may write only in the 3x3 chunks round its own (23 blocks from the centre), and the
      * outline wobbles up to 18% out.
@@ -37,7 +38,8 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
             BlockStateProvider.CODEC.optionalFieldOf("dressing").forGetter(LandformConfig::dressing),
             Codec.floatRange(0, 1).optionalFieldOf("dressing_chance", 0.3f).forGetter(LandformConfig::dressingChance),
             Codec.floatRange(0, 1).optionalFieldOf("inner_chance", 0.05f).forGetter(LandformConfig::innerChance),
-            Codec.BOOL.optionalFieldOf("thaw", false).forGetter(LandformConfig::thaw)
+            Codec.BOOL.optionalFieldOf("thaw", false).forGetter(LandformConfig::thaw),
+            LandformFinds.CODEC.forGetter(LandformConfig::finds)
     ).apply(i, LandformConfig::new));
 
     /** The six shapes the twelve microbiomes share (docs/biomes.md, "Microbiomes"). */
@@ -51,7 +53,10 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
         BOWL,
         /** A round shaft with walls of {@code body}, open to whatever lies below, a little fluid at the bottom. */
         SHAFT,
-        /** {@code height} boulders of one {@code body} stone each, stacked on the ground; {@code inner} in their cracks. */
+        /**
+         * {@code height} boulders of one {@code body} stone each, stacked on the ground; {@code inner} in their cracks,
+         * and a specimen of the stone ({@code finds}) set in a crack on a boulder's top now and then.
+         */
         BOULDERS,
         /** A fallen trunk of one {@code body} wood {@code radius * 2} long, partly {@code inner}, dressed on its top. */
         LOG,
