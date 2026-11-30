@@ -225,8 +225,12 @@ public class SlagRegentEntity extends FrontierBoss {
 
     private void planWaves(LivingEntity target) {
         Vec3 home = position();
+        long now = level().getGameTime();
+        if (!director.admit(null, now, WAVE_TELEGRAPH)) {
+            return; // the tell cap is full: the next period brings the wave
+        }
         waves.add(newWave(home));
-        if (phase() >= 3) {
+        if (phase() >= 3 && director.admit(null, now, WAVE_TELEGRAPH)) {
             // A twin from behind the target, so they're caught between two rings.
             Vec3 dir = new Vec3(target.getX() - home.x, 0, target.getZ() - home.z);
             Vec3 behind = dir.lengthSqr() < 1.0E-4 ? home.add(6, 0, 0) : home.add(dir).add(dir.normalize().scale(6.0));

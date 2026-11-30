@@ -62,7 +62,8 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 8. **Party-size health for bosses without their own** (#642). Exile Core's `combat/PartyScaling` scales everything
    in `#exile_core:party_scaled` (`#c:bosses` plus Legendary Monsters' bosses and minibosses) by
    1 + 0.75 x (players - 1), the brief's curve, counted within 48 blocks on each player hit and never lowered.
-   A boss with its own scaling (AttackDirector, #560) leaves the tag.
+   A boss with its own scaling (AttackDirector, #892) is listed in `#exile_core:scales_itself`, which wins over the
+   tag; the four built Frontier bosses are, and count their group every second instead of on each hit.
 9. **Refights pay no second core** (#114, hook 6). A boss's core is paid once per player: each player present at a kill
    who has not had that boss's core gets one, as call 6's first-kill rule. A refight (Iron's phylactery, our
    Recurrence, a re-summon) pays only the repeat table (its material, coins, gems), so four players each get a core and
