@@ -59,7 +59,7 @@ import java.util.UUID;
  * entity under the crosshair (else the nearest entity), "@use <dx> <dy> <dz>" right-clicks a block near the player,
  * "@cursor <x> <y>" moves the mouse, "@key <name>" presses a key binding by its mapping name (key.exile_core.ledger)
  * or else that key in the open screen (tab, period), and "@drag <x1> <y1> <x2> <y2>" drags the left button across
- * it, for shooting screens.
+ * it, for shooting screens. "@perf <label> <seconds>" measures frame times (LensPerf).
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -159,6 +159,7 @@ final class LensClient {
         if (mc.screen instanceof PauseScreen) {
             mc.setScreen(null);
         }
+        if (LensPerf.busy()) return;
         if (waitTicks > 0) {
             waitTicks--;
             return;
@@ -371,6 +372,10 @@ final class LensClient {
                 }
             }
             if (!binding) key(mc, name);
+            return;
+        }
+        if (c.startsWith("@perf ")) {
+            LensPerf.start(c.substring("@perf ".length()));
             return;
         }
         if (c.startsWith("@close")) {

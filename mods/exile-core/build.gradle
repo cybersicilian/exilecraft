@@ -96,6 +96,21 @@ repositories {
     }
 }
 
+// Sodium's NeoForge jar keeps its classes in META-INF/jarjar; client/perf compiles against the inner jar.
+configurations { sodiumOuter { transitive = false } }
+def sodiumApiJar = layout.buildDirectory.file('sodium-api/sodium-neoforge-mod.jar')
+tasks.register('sodiumApi', Copy) {
+    from({ zipTree(configurations.sodiumOuter.singleFile).matching { include 'META-INF/jarjar/net.caffeinemc.sodium-*-mod.jar' } })
+    into layout.buildDirectory.dir('sodium-api-unpacked')
+    eachFile { it.path = 'sodium-neoforge-mod.jar' }
+    includeEmptyDirs = false
+    doLast {
+        def out = sodiumApiJar.get().asFile
+        out.parentFile.mkdirs()
+        new File(destinationDir, 'sodium-neoforge-mod.jar').renameTo(out)
+    }
+}
+
 dependencies {
     // Pack-pinned AstikorCarts, optional for the cart integration GameTest.
     if (project.hasProperty('withAstikor')) localRuntime 'maven.modrinth:mnLFouB0:JtPCk233'
@@ -221,6 +236,14 @@ dependencies {
     // In the dev run only with -PwithCelestech (with -PwithMagic for Create and GeckoLib; runs CelestechWrenchGameTest, #944):
     // CelesTech 0.1.10-alpha (CurseForge 1797008, file 9858526), as pinned in pack/mods/. Core names its classes only by string.
     if (project.hasProperty('withCelestech')) localRuntime 'curse.maven:celestech-1797008:9858526'
+    // Graphics profiles (client/perf). Iris 1.8.14-beta.1 (project YL57xq9U, version KduFYu4t; LGPL-3.0): only its
+    // public api.v0 (shaders on or off). Sodium 0.8.13 (project AANobbMI, version uMOpc5uV; Polyform Shield, compiled
+    // against, never bundled): its options and its config API (the "Friendsgiving" page in Video Settings). Its classes
+    // sit in a jar-in-jar, so sodiumApi unpacks it. Soft: only client/perf/SodiumBridge and SodiumPerfPage name Sodium,
+    // client/perf/IrisBridge names Iris, each behind ModList.isLoaded.
+    compileOnly 'maven.modrinth:YL57xq9U:KduFYu4t'
+    sodiumOuter 'maven.modrinth:AANobbMI:uMOpc5uV'
+    compileOnly files(sodiumApiJar).builtBy('sodiumApi')
     // Immersive Portals 6.0.7 (project zf4Szzx2, version HbBv6YVB; Apache-2.0): see-through portals (compat/portals). The
     // pack ships the Sodium/Iris/DH compat fork of the same 6.0.7 (pack/mods/immersive-portals-sodium-iris-dh-compat-fork),
     // whose API classes are byte-identical to this jar. Soft: only compat/portals/ImmersivePortalsBridge names its

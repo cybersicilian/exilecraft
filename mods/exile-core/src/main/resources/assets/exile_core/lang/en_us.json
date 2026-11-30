@@ -2563,5 +2563,21 @@
   "item_text.exile_core.resonance_coil.does": "Burns piped Liquid Resonance into power, 5 kJ a mB and up to 200 kW, pushed out of every face. Power never turns back into Resonance.",
   "item_text.exile_core.resonance_coil.lore": "Charged certus wound round a magnetic coil: the star-charge leaves as current.",
   "exile_core.bestiary.species.fracture.lore": "A tear in the world that hums along to music discs.",
-  "exile_core.bestiary.species.fracture.behaviour": "Breaks out, very rarely, when a block is broken or a portal lights; changes what it is given into something else."
+  "exile_core.bestiary.species.fracture.behaviour": "Breaks out, very rarely, when a block is broken or a portal lights; changes what it is given into something else.",
+  "exile_core.graphics.page": "Graphics",
+  "exile_core.graphics.option": "Graphics profile",
+  "exile_core.graphics.choice.auto": "Auto",
+  "exile_core.graphics.choice.auto_with": "Auto (%s)",
+  "exile_core.graphics.tier.low": "Low",
+  "exile_core.graphics.tier.medium": "Medium",
+  "exile_core.graphics.tier.high": "High",
+  "exile_core.graphics.tier.ultra": "Ultra",
+  "exile_core.graphics.tooltip.auto": "Picks a profile from your graphics card and memory, then lowers it if the game runs slow for a minute. Your own changes to single settings stay until you pick a profile again.",
+  "exile_core.graphics.tooltip.low": "6 chunks, fast graphics, fewer particles, no clouds or shaders. For weak laptops and integrated graphics.",
+  "exile_core.graphics.tooltip.medium": "8 chunks, fast graphics, fast clouds, no shaders.",
+  "exile_core.graphics.tooltip.high": "12 chunks, fancy graphics, fancy clouds, no shaders.",
+  "exile_core.graphics.tooltip.ultra": "High with Exile Lantern shaders (Lantern quality).",
+  "exile_core.graphics.stepped_down": "Graphics lowered to %s",
+  "exile_core.graphics.stepped_down.where": "The game ran slow. Video Settings > Friendsgiving to change.",
+  "exile_core.graphics.report": "Graphics: %s, running %s (this machine: %s), %s fps"
 }

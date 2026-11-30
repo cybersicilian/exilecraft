@@ -28,6 +28,7 @@ public final class ExileClient {
             noTutorial();
         }));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
+        com.cybersicilian.exile_core.client.perf.PerfClient.init();
         com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
         com.cybersicilian.exile_core.client.wiki.WikiLookup.init(modBus);
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
