@@ -2356,3 +2356,7 @@ update). One call per mod; each names the mod's one verb.
    rather than adding one, and its distance follows view distance, so the 12-chunk budget holds (`BOOT-TEST.md` fps
    table). Under the pack shader it keeps drawing (Iris support on by default); its Complementary Reimagined preset is
    chosen at the playtest (#672), since its config file format is the mod's own and a wrong one resets.
+4. **Simple Backups (#885): keep, server only.** Verb: the world backs itself up. Full backups every two hours, 12
+   kept (one day back), 40 GB cap, one after the last player leaves, no chat line (feedback stays diegetic). Partial
+   backup types are off: they need their full backup kept, and the keep count deletes oldest first. Retune the timer
+   and cap once the host and the world's size are known.

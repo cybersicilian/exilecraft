@@ -501,6 +501,10 @@ file = "config/serilum/justmobheads.json"
 hash = "52c781282593b0547d1d9400f464ccf919ac3dd2af16b17ab8b5095e99caf1fd"
 
 [[files]]
+file = "config/simplebackups-common.toml"
+hash = "1c02436dac2122e4fa73fb111499a19147cd2364ac250f80ce4b8aee99d8b1c4"
+
+[[files]]
 file = "config/sophisticatedbackpacks-common.toml"
 hash = "f96f7a41917838dfee36c69b9558d13d38d595a5fc7e078de451d0e56296d7f5"
 
@@ -2403,6 +2407,11 @@ metafile = true
 [[files]]
 file = "mods/shatterbyte-lib.pw.toml"
 hash = "a5660f8f6c5ea56f4728c8ca44dd58b3108943e502827c2fea7eab0a4df295b9"
+metafile = true
+
+[[files]]
+file = "mods/simple-backups.pw.toml"
+hash = "bb3916bd466676b43fa6e5298a964c445191fa9178b956bf1692cc08249069a1"
 metafile = true
 
 [[files]]
