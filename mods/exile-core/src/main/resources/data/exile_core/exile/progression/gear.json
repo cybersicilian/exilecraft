@@ -934,32 +934,7 @@
       "change": "cut"
     },
     {
-      "id": "create_sa:andesite_exoskeleton_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:andesite_jetpack_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:blazing_axe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "create_sa:blazing_cleaver",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:blazing_pickaxe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:blazing_shovel",
       "act": -1,
       "change": "cut"
     },
@@ -969,27 +944,9 @@
       "change": "cut"
     },
     {
-      "id": "create_sa:brass_axe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_boots",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "create_sa:brass_cube",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "create_sa:brass_drill_head",
@@ -1002,107 +959,12 @@
       "change": "cut"
     },
     {
-      "id": "create_sa:brass_exoskeleton_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_helmet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_hoe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_jetpack_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_leggings",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_pickaxe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_shovel",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:brass_sword",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "create_sa:chains",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:copper_axe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_boots",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_exoskeleton_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_helmet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_hoe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_jetpack_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_leggings",
       "act": -1,
       "change": "cut"
     },
     {
       "id": "create_sa:copper_magnet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_pickaxe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_shovel",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:copper_sword",
       "act": -1,
       "change": "cut"
     },
@@ -1117,42 +979,7 @@
       "change": "cut"
     },
     {
-      "id": "create_sa:experience_axe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:experience_pickaxe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:experience_shovel",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:experience_sword",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "create_sa:fan_component",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:flamethrower",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:flamethrower_pr",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:flamethrower_pr_2",
       "act": -1,
       "change": "cut"
     },
@@ -1167,124 +994,14 @@
       "change": "cut"
     },
     {
-      "id": "create_sa:heat_engine",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:hydraulic_engine",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:incomplete_book",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:incomplete_heat_engine",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:incomplete_hydraulic_engine",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:incomplete_steam_engine",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:incomplete_web",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:large_filling_tank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:large_fueling_tank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:medium_filling_tank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:medium_fueling_tank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:netherite_exoskeleton_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:netherite_jetpack_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "create_sa:portable_drill",
       "act": -1,
       "change": "cut"
     },
     {
       "id": "create_sa:propeller_render_prop",
-      "act": 1,
-      "change": "hide"
-    },
-    {
-      "id": "create_sa:rose_quartz_axe",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "create_sa:rose_quartz_pickaxe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:rose_quartz_shovel",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:rose_quartz_sword",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:slime_boots",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:slime_helmet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:small_filling_tank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:small_fueling_tank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:steam_engine",
-      "act": 1,
-      "change": "hide"
     },
     {
       "id": "create_sa:vault_component",
@@ -1292,52 +1009,7 @@
       "change": "cut"
     },
     {
-      "id": "create_sa:zinc_axe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:zinc_boots",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:zinc_chestplate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "create_sa:zinc_handle",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:zinc_helmet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:zinc_hoe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:zinc_leggings",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:zinc_pickaxe",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:zinc_shovel",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_sa:zinc_sword",
       "act": -1,
       "change": "cut"
     },
@@ -1690,6 +1362,12 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:crafting_mat",
+      "act": 0,
+      "change": "keep",
+      "station": "exile_core:hand"
+    },
+    {
       "id": "exile_core:crimson_crafting_stump",
       "act": 4,
       "change": "keep"
@@ -1838,7 +1516,7 @@
     },
     {
       "id": "exile_core:greenheart_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -1935,7 +1613,7 @@
     },
     {
       "id": "exile_core:marsh_crate",
-      "act": 3,
+      "act": 5,
       "change": "keep"
     },
     {
@@ -1965,7 +1643,7 @@
     },
     {
       "id": "exile_core:nut_crate",
-      "act": 0,
+      "act": 3,
       "change": "keep"
     },
     {

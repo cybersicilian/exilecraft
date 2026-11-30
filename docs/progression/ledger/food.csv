@@ -1894,7 +1894,7 @@ culturaldelights,culturaldelights:bean_bag,Bag of Beans,block,1,Nine beans in a 
 culturaldelights,culturaldelights:magic_beans,Magic Beans,item,1,"Beans, a fermented spider eye, an amethyst shard and glow berries",exile:workbench,farming,5,recipe,datapack,,Rule 8: the emerald became glow berries. Grows a beanstalk (a climbable wood source). Twilight Forest's magic beans do a different job; both kept
 culturaldelights,culturaldelights:beanstalk_cabinet,Beanstalk Cabinet,block,1,Beanstalk planks,exile:carpentry_bench,construction,5,keep,none,,"Furniture: kitchen storage, value 4 (furniture/culturaldelights.json); request: exile_core:kitchen/storage tag"
 culturaldelights,culturaldelights:oven,Oven,block,1,"Bricks, stone bricks and iron",exile:masonry_table,construction,5,keep,none,,"A kitchen oven (culturaldelights:baking). Furniture: stove, value 7. Kept for its unique bakes; its duplicate oven routes to FD, B&C and Create dishes are removed (request). Design call: one oven"
-culturaldelights,culturaldelights:salt_block,Salt Block,block,0,Salt deposits in dripstone caves,,mining,1,keep,none,,Salt spikes grow on salt blocks under dripstone over water: a slow renewable salt
+culturaldelights,culturaldelights:salt_block,Salt Block,block,1,Salt deposits in dripstone caves,,mining,5,keep,none,,Salt spikes grow on salt blocks under dripstone over water: a slow renewable salt; paced: material-acts
 culturaldelights,culturaldelights:salt_spike,Salt Spike,block,0,Grows on salt blocks,,mining,1,keep,none,,Create crushing and milling give salt (AU makes it ChemLib)
 culturaldelights,culturaldelights:corn_dough,Corn Dough,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 100 kcal, tier raw"
 culturaldelights,culturaldelights:raw_sausage,Raw Sausage,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier raw"
@@ -1902,10 +1902,10 @@ culturaldelights,culturaldelights:smoked_eggplant,Smoked Eggplant,item,3,Smoker,
 culturaldelights,culturaldelights:smoked_white_eggplant,Smoked White Eggplant,item,3,Smoker,minecraft:smoker,cooking,1,keep,none,,"Food row: 200 kcal, tier campfire"
 culturaldelights,culturaldelights:smoked_cut_eggplant,Smoked Cut Eggplant,item,3,Smoker,minecraft:smoker,cooking,1,keep,none,,"Food row: 220 kcal, tier campfire"
 culturaldelights,culturaldelights:smoked_tomato,Smoked Tomato,item,0,Smoker,minecraft:smoker,cooking,1,keep,none,,"Food row: 150 kcal, tier campfire"
-culturaldelights,culturaldelights:cooked_sausage,Cooked Sausage,item,0,Campfire or Furnace or Smoker,minecraft:campfire,cooking,1,keep,none,,"Food row: 300 kcal, tier campfire"
+culturaldelights,culturaldelights:cooked_sausage,Cooked Sausage,item,1,Campfire or Furnace or Smoker,minecraft:campfire,cooking,5,keep,none,,"Food row: 300 kcal, tier campfire; paced: material-acts"
 culturaldelights,culturaldelights:popcorn,Popcorn,item,0,Campfire or Furnace or Smoker,minecraft:campfire,cooking,1,keep,none,,"Food row: 60 kcal, tier campfire"
-culturaldelights,culturaldelights:tortilla,Tortilla,item,0,Campfire or Furnace or Smoker,minecraft:campfire,cooking,1,keep,none,,"Food row: 250 kcal, tier campfire"
-culturaldelights,culturaldelights:tortilla_chips,Tortilla Chips,item,0,Assembled from parts or Cutting board,exile:kitchen,cooking,1,keep,none,,"Food row: 120 kcal, tier campfire"
+culturaldelights,culturaldelights:tortilla,Tortilla,item,1,Campfire or Furnace or Smoker,minecraft:campfire,cooking,5,keep,none,,"Food row: 250 kcal, tier campfire; paced: material-acts"
+culturaldelights,culturaldelights:tortilla_chips,Tortilla Chips,item,1,Assembled from parts or Cutting board,exile:kitchen,cooking,5,keep,none,,"Food row: 120 kcal, tier campfire; paced: material-acts"
 culturaldelights,culturaldelights:tofu,Tofu,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 400 kcal, tier cooked"
 culturaldelights,culturaldelights:refried_beans,Refried Beans,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
 culturaldelights,culturaldelights:fried_potato,Fried Potato,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked"

@@ -1701,10 +1701,10 @@
     },
     {
       "id": "chalk:chalk_box",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile_core:crafting_stump"
     },
     {
@@ -58721,61 +58721,6 @@
       "id": "create:verdant_valve_handle",
       "act": 1,
       "change": "hide"
-    },
-    {
-      "id": "create_wooden_sails:acacia_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:bamboo_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:birch_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:cherry_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:crimson_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:dark_oak_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:jungle_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:mangrove_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:oak_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:spruce_sail",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "create_wooden_sails:warped_sail",
-      "act": -1,
-      "change": "cut"
     },
     {
       "id": "createdeco:andesite_bars",

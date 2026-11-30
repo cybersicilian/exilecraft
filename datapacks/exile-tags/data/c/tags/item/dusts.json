@@ -2,11 +2,51 @@
   "replace": false,
   "values": [
     {
+      "id": "#c:dusts/calcium_hydroxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/calcium_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/cinnabar",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/ender_pearl",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/iron_ii_sulfate",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/iron_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/lead_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/mercury_sulfide",
+      "required": false
+    },
+    {
       "id": "#c:dusts/niter",
       "required": false
     },
     {
+      "id": "#c:dusts/phosphorus",
+      "required": false
+    },
+    {
       "id": "#c:dusts/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/potassium_carbonate",
       "required": false
     },
     {
@@ -15,6 +55,10 @@
     },
     {
       "id": "#c:dusts/potassium_nitrate",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/prismarine",
       "required": false
     },
     {

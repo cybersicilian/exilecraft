@@ -3780,10 +3780,10 @@
     },
     {
       "id": "culturaldelights:cooked_sausage",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "minecraft:campfire"
     },
     {
@@ -4370,10 +4370,10 @@
     },
     {
       "id": "culturaldelights:salt_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "mining",
-      "level": 1
+      "level": 5
     },
     {
       "id": "culturaldelights:salt_spike",
@@ -4493,18 +4493,18 @@
     },
     {
       "id": "culturaldelights:tortilla",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "minecraft:campfire"
     },
     {
       "id": "culturaldelights:tortilla_chips",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {

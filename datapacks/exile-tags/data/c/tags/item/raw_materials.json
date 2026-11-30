@@ -4,6 +4,10 @@
     {
       "id": "#c:raw_materials/pearl",
       "required": false
+    },
+    {
+      "id": "#c:raw_materials/reggarfonite",
+      "required": false
     }
   ]
 }

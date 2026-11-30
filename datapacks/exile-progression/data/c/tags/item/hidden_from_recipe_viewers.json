@@ -13882,183 +13882,11 @@
       "required": false
     },
     {
-      "id": "create_better_motors:alternator",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:andesite_alternator",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:andesite_alternator_tier_upgrade",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:basic_motor",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:basic_tier_upgrade",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:blazing_motor",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:blazing_tier_upgrade",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:brass_alternator",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:brass_alternator_tier_upgrade",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:copper_alternator",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:copper_alternator_tier_upgrade",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:copper_coil",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:copper_wire",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:creative_energy",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:crushed_raw_reggarfonite",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:deepslate_reggarfonite_ore",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:diamond_wire",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:empty_coil",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:golden_coil",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:golden_wire",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:hardened_motor",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:hardened_tier_upgrade",
-      "required": false
-    },
-    {
       "id": "create_better_motors:heavy_connector",
       "required": false
     },
     {
-      "id": "create_better_motors:incomplete_wire",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:iron_coil",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:iron_wire",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:lava_quartz",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:lava_tube",
-      "required": false
-    },
-    {
       "id": "create_better_motors:multimeter",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:niotic_motor",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:niotic_tier_upgrade",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:nitro_motor",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:nitro_tier_upgrade",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:polished_lava_quartz",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:raw_reggarfonite",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:raw_reggarfonite_block",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:reggarfonite_block",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:reggarfonite_coil",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:reggarfonite_gem",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:reggarfonite_nugget",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:reggarfonite_sheet",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:spirited_motor",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:spirited_tier_upgrade",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:starter_motor",
-      "required": false
-    },
-    {
-      "id": "create_better_motors:starter_tier_upgrade",
       "required": false
     },
     {
@@ -14778,259 +14606,7 @@
       "required": false
     },
     {
-      "id": "create_mixed_casing:acacia_casing_plank",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_acacia_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_acacia_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_acacia_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_acacia_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_acacia_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_acacia_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_cherry_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_cherry_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_cherry_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_cherry_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_cherry_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_cherry_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_dark_oak_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_dark_oak_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_dark_oak_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_dark_oak_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_dark_oak_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_dark_oak_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_mixed_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_mixed_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_mixed_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_mixed_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_mixed_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:andesite_mixed_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_acacia_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_acacia_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_acacia_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_acacia_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_acacia_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_acacia_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_cherry_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_cherry_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_cherry_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_cherry_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_cherry_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_cherry_gearbox",
-      "required": false
-    },
-    {
       "id": "create_mixed_casing:brass_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_mixed_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_mixed_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_mixed_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_mixed_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_mixed_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_mixed_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_spruce_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_spruce_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_spruce_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_spruce_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_spruce_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:brass_spruce_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:cherry_casing_plank",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_cherry_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_cherry_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_cherry_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_cherry_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_cherry_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_cherry_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_dark_oak_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_dark_oak_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_dark_oak_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_dark_oak_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_dark_oak_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_dark_oak_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_encased_fluid_pipe",
       "required": false
     },
     {
@@ -15038,287 +14614,7 @@
       "required": false
     },
     {
-      "id": "create_mixed_casing:copper_mixed_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_mixed_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_mixed_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_mixed_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_mixed_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_mixed_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_spruce_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_spruce_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_spruce_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_spruce_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_spruce_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:copper_spruce_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:dark_oak_casing_plank",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_acacia_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_acacia_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_acacia_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_acacia_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_acacia_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_acacia_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_dark_oak_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_dark_oak_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_dark_oak_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_dark_oak_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_dark_oak_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_dark_oak_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_mixed_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_mixed_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_mixed_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_mixed_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_mixed_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_mixed_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_spruce_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_spruce_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_spruce_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_spruce_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_spruce_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:iron_spruce_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:mixed_casing_plank",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_andesite_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_andesite_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_andesite_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_andesite_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_andesite_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_andesite_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_casing_plate",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_copper_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_copper_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_copper_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_copper_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_copper_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_copper_gearbox",
-      "required": false
-    },
-    {
       "id": "create_mixed_casing:railway_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_iron_casing",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_iron_encased_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_iron_encased_fluid_pipe",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_iron_encased_large_cogwheel",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_iron_encased_shaft",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:railway_iron_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:spruce_casing_plank",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_andesite_acacia_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_andesite_cherry_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_andesite_dark_oak_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_andesite_mixed_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_brass_acacia_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_brass_cherry_gearbox",
       "required": false
     },
     {
@@ -15326,59 +14622,7 @@
       "required": false
     },
     {
-      "id": "create_mixed_casing:vertical_brass_mixed_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_brass_spruce_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_copper_cherry_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_copper_dark_oak_gearbox",
-      "required": false
-    },
-    {
       "id": "create_mixed_casing:vertical_copper_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_copper_mixed_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_copper_spruce_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_iron_acacia_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_iron_dark_oak_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_iron_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_iron_mixed_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_iron_spruce_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_railway_andesite_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_mixed_casing:vertical_railway_copper_gearbox",
       "required": false
     },
     {
@@ -15386,39 +14630,11 @@
       "required": false
     },
     {
-      "id": "create_mixed_casing:vertical_railway_iron_gearbox",
-      "required": false
-    },
-    {
-      "id": "create_new_age:advanced_energiser",
-      "required": false
-    },
-    {
-      "id": "create_new_age:advanced_motor",
-      "required": false
-    },
-    {
-      "id": "create_new_age:advanced_motor_extension",
-      "required": false
-    },
-    {
       "id": "create_new_age:advanced_solar_heating_plate",
       "required": false
     },
     {
-      "id": "create_new_age:basic_energiser",
-      "required": false
-    },
-    {
-      "id": "create_new_age:basic_motor",
-      "required": false
-    },
-    {
-      "id": "create_new_age:basic_motor_extension",
-      "required": false
-    },
-    {
-      "id": "create_new_age:blank_circuit",
+      "id": "create_new_age:basic_solar_heating_plate",
       "required": false
     },
     {
@@ -15426,31 +14642,15 @@
       "required": false
     },
     {
-      "id": "create_new_age:copper_circuit",
-      "required": false
-    },
-    {
-      "id": "create_new_age:copper_wire",
-      "required": false
-    },
-    {
-      "id": "create_new_age:copper_wire_block",
-      "required": false
-    },
-    {
-      "id": "create_new_age:corium",
-      "required": false
-    },
-    {
       "id": "create_new_age:electrical_connector",
       "required": false
     },
     {
-      "id": "create_new_age:fluxuated_magnetite",
+      "id": "create_new_age:generator_coil",
       "required": false
     },
     {
-      "id": "create_new_age:generator_coil",
+      "id": "create_new_age:heat_pipe",
       "required": false
     },
     {
@@ -15466,79 +14666,7 @@
       "required": false
     },
     {
-      "id": "create_new_age:incomplete_fuel",
-      "required": false
-    },
-    {
-      "id": "create_new_age:incomplete_reactor_casing",
-      "required": false
-    },
-    {
-      "id": "create_new_age:incomplete_wire",
-      "required": false
-    },
-    {
       "id": "create_new_age:lamp_post",
-      "required": false
-    },
-    {
-      "id": "create_new_age:layered_magnet",
-      "required": false
-    },
-    {
-      "id": "create_new_age:magnetite_block",
-      "required": false
-    },
-    {
-      "id": "create_new_age:netherite_magnet",
-      "required": false
-    },
-    {
-      "id": "create_new_age:nuclear_fuel",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_diamond",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_diamond_wire",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_diamond_wire_block",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_gold",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_golden_sheet",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_golden_wire",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_golden_wire_block",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_iron",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_iron_sheet",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_iron_wire",
-      "required": false
-    },
-    {
-      "id": "create_new_age:overcharged_iron_wire_block",
       "required": false
     },
     {
@@ -15546,39 +14674,11 @@
       "required": false
     },
     {
-      "id": "create_new_age:reactor_casing",
-      "required": false
-    },
-    {
       "id": "create_new_age:reactor_fuel_acceptor",
       "required": false
     },
     {
-      "id": "create_new_age:reactor_glass",
-      "required": false
-    },
-    {
-      "id": "create_new_age:reactor_heat_vent",
-      "required": false
-    },
-    {
       "id": "create_new_age:reactor_rod",
-      "required": false
-    },
-    {
-      "id": "create_new_age:redstone_magnet",
-      "required": false
-    },
-    {
-      "id": "create_new_age:reinforced_energiser",
-      "required": false
-    },
-    {
-      "id": "create_new_age:reinforced_motor",
-      "required": false
-    },
-    {
-      "id": "create_new_age:solid_corium",
       "required": false
     },
     {
@@ -15598,43 +14698,7 @@
       "required": false
     },
     {
-      "id": "create_power_loader:andesite_chunk_loader",
-      "required": false
-    },
-    {
-      "id": "create_power_loader:brass_chunk_loader",
-      "required": false
-    },
-    {
-      "id": "create_power_loader:empty_andesite_chunk_loader",
-      "required": false
-    },
-    {
-      "id": "create_power_loader:empty_brass_chunk_loader",
-      "required": false
-    },
-    {
-      "id": "create_sa:andesite_exoskeleton_chestplate",
-      "required": false
-    },
-    {
-      "id": "create_sa:andesite_jetpack_chestplate",
-      "required": false
-    },
-    {
-      "id": "create_sa:blazing_axe",
-      "required": false
-    },
-    {
       "id": "create_sa:blazing_cleaver",
-      "required": false
-    },
-    {
-      "id": "create_sa:blazing_pickaxe",
-      "required": false
-    },
-    {
-      "id": "create_sa:blazing_shovel",
       "required": false
     },
     {
@@ -15642,15 +14706,7 @@
       "required": false
     },
     {
-      "id": "create_sa:brass_axe",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_boots",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_chestplate",
+      "id": "create_sa:brass_cube",
       "required": false
     },
     {
@@ -15662,87 +14718,11 @@
       "required": false
     },
     {
-      "id": "create_sa:brass_exoskeleton_chestplate",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_helmet",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_hoe",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_jetpack_chestplate",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_leggings",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_pickaxe",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_shovel",
-      "required": false
-    },
-    {
-      "id": "create_sa:brass_sword",
-      "required": false
-    },
-    {
       "id": "create_sa:chains",
       "required": false
     },
     {
-      "id": "create_sa:copper_axe",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_boots",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_chestplate",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_exoskeleton_chestplate",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_helmet",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_hoe",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_jetpack_chestplate",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_leggings",
-      "required": false
-    },
-    {
       "id": "create_sa:copper_magnet",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_pickaxe",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_shovel",
-      "required": false
-    },
-    {
-      "id": "create_sa:copper_sword",
       "required": false
     },
     {
@@ -15754,35 +14734,7 @@
       "required": false
     },
     {
-      "id": "create_sa:experience_axe",
-      "required": false
-    },
-    {
-      "id": "create_sa:experience_pickaxe",
-      "required": false
-    },
-    {
-      "id": "create_sa:experience_shovel",
-      "required": false
-    },
-    {
-      "id": "create_sa:experience_sword",
-      "required": false
-    },
-    {
       "id": "create_sa:fan_component",
-      "required": false
-    },
-    {
-      "id": "create_sa:flamethrower",
-      "required": false
-    },
-    {
-      "id": "create_sa:flamethrower_pr",
-      "required": false
-    },
-    {
-      "id": "create_sa:flamethrower_pr_2",
       "required": false
     },
     {
@@ -15794,58 +14746,6 @@
       "required": false
     },
     {
-      "id": "create_sa:heat_engine",
-      "required": false
-    },
-    {
-      "id": "create_sa:hydraulic_engine",
-      "required": false
-    },
-    {
-      "id": "create_sa:incomplete_book",
-      "required": false
-    },
-    {
-      "id": "create_sa:incomplete_heat_engine",
-      "required": false
-    },
-    {
-      "id": "create_sa:incomplete_hydraulic_engine",
-      "required": false
-    },
-    {
-      "id": "create_sa:incomplete_steam_engine",
-      "required": false
-    },
-    {
-      "id": "create_sa:incomplete_web",
-      "required": false
-    },
-    {
-      "id": "create_sa:large_filling_tank",
-      "required": false
-    },
-    {
-      "id": "create_sa:large_fueling_tank",
-      "required": false
-    },
-    {
-      "id": "create_sa:medium_filling_tank",
-      "required": false
-    },
-    {
-      "id": "create_sa:medium_fueling_tank",
-      "required": false
-    },
-    {
-      "id": "create_sa:netherite_exoskeleton_chestplate",
-      "required": false
-    },
-    {
-      "id": "create_sa:netherite_jetpack_chestplate",
-      "required": false
-    },
-    {
       "id": "create_sa:portable_drill",
       "required": false
     },
@@ -15854,55 +14754,7 @@
       "required": false
     },
     {
-      "id": "create_sa:rose_quartz_axe",
-      "required": false
-    },
-    {
-      "id": "create_sa:rose_quartz_pickaxe",
-      "required": false
-    },
-    {
-      "id": "create_sa:rose_quartz_shovel",
-      "required": false
-    },
-    {
-      "id": "create_sa:rose_quartz_sword",
-      "required": false
-    },
-    {
-      "id": "create_sa:slime_boots",
-      "required": false
-    },
-    {
-      "id": "create_sa:slime_helmet",
-      "required": false
-    },
-    {
-      "id": "create_sa:small_filling_tank",
-      "required": false
-    },
-    {
-      "id": "create_sa:small_fueling_tank",
-      "required": false
-    },
-    {
-      "id": "create_sa:steam_engine",
-      "required": false
-    },
-    {
       "id": "create_sa:vault_component",
-      "required": false
-    },
-    {
-      "id": "create_sa:zinc_axe",
-      "required": false
-    },
-    {
-      "id": "create_sa:zinc_boots",
-      "required": false
-    },
-    {
-      "id": "create_sa:zinc_chestplate",
       "required": false
     },
     {
@@ -15910,55 +14762,7 @@
       "required": false
     },
     {
-      "id": "create_sa:zinc_helmet",
-      "required": false
-    },
-    {
-      "id": "create_sa:zinc_hoe",
-      "required": false
-    },
-    {
-      "id": "create_sa:zinc_leggings",
-      "required": false
-    },
-    {
-      "id": "create_sa:zinc_pickaxe",
-      "required": false
-    },
-    {
-      "id": "create_sa:zinc_shovel",
-      "required": false
-    },
-    {
-      "id": "create_sa:zinc_sword",
-      "required": false
-    },
-    {
-      "id": "create_stats:acacia_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:advanced_power_connector",
-      "required": false
-    },
-    {
-      "id": "create_stats:advanced_signal_antenna",
-      "required": false
-    },
-    {
-      "id": "create_stats:advanced_topology_scanner",
-      "required": false
-    },
-    {
-      "id": "create_stats:advanced_topology_scanner_probe",
-      "required": false
-    },
-    {
       "id": "create_stats:air_fryer",
-      "required": false
-    },
-    {
-      "id": "create_stats:andesite_powered_door",
       "required": false
     },
     {
@@ -15970,22 +14774,6 @@
       "required": false
     },
     {
-      "id": "create_stats:atrium_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:auto_transmission_clutch",
-      "required": false
-    },
-    {
-      "id": "create_stats:aviator_helmet",
-      "required": false
-    },
-    {
-      "id": "create_stats:bankers_lamp",
-      "required": false
-    },
-    {
       "id": "create_stats:battle_screen_display",
       "required": false
     },
@@ -15994,43 +14782,7 @@
       "required": false
     },
     {
-      "id": "create_stats:birch_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:blank_monitor_bezel",
-      "required": false
-    },
-    {
       "id": "create_stats:blast_shutter",
-      "required": false
-    },
-    {
-      "id": "create_stats:blueberry",
-      "required": false
-    },
-    {
-      "id": "create_stats:blueberry_bush",
-      "required": false
-    },
-    {
-      "id": "create_stats:blueberry_cake",
-      "required": false
-    },
-    {
-      "id": "create_stats:blueberry_cake_mold",
-      "required": false
-    },
-    {
-      "id": "create_stats:brass_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:bread_slice",
-      "required": false
-    },
-    {
-      "id": "create_stats:bread_slicer",
       "required": false
     },
     {
@@ -16050,34 +14802,6 @@
       "required": false
     },
     {
-      "id": "create_stats:cable_bore",
-      "required": false
-    },
-    {
-      "id": "create_stats:cable_diagnostic_junction",
-      "required": false
-    },
-    {
-      "id": "create_stats:cable_tray",
-      "required": false
-    },
-    {
-      "id": "create_stats:cacao_cake",
-      "required": false
-    },
-    {
-      "id": "create_stats:cacao_cake_mold",
-      "required": false
-    },
-    {
-      "id": "create_stats:caged_bulkhead_lamp",
-      "required": false
-    },
-    {
-      "id": "create_stats:cake_mold",
-      "required": false
-    },
-    {
       "id": "create_stats:calculator",
       "required": false
     },
@@ -16086,59 +14810,11 @@
       "required": false
     },
     {
-      "id": "create_stats:carrot_cake",
-      "required": false
-    },
-    {
-      "id": "create_stats:carrot_cake_mold",
-      "required": false
-    },
-    {
       "id": "create_stats:ceramic_mug",
       "required": false
     },
     {
-      "id": "create_stats:ceramic_mug_chilled_water",
-      "required": false
-    },
-    {
-      "id": "create_stats:ceramic_mug_coffee",
-      "required": false
-    },
-    {
-      "id": "create_stats:ceramic_mug_latte",
-      "required": false
-    },
-    {
-      "id": "create_stats:ceramic_mug_milk",
-      "required": false
-    },
-    {
-      "id": "create_stats:ceramic_mug_sparkling_water",
-      "required": false
-    },
-    {
-      "id": "create_stats:ceramic_mug_spring_water",
-      "required": false
-    },
-    {
       "id": "create_stats:cine_camera",
-      "required": false
-    },
-    {
-      "id": "create_stats:cinnamon",
-      "required": false
-    },
-    {
-      "id": "create_stats:cinnamon_cake",
-      "required": false
-    },
-    {
-      "id": "create_stats:cinnamon_cake_mold",
-      "required": false
-    },
-    {
-      "id": "create_stats:cinnamon_shrub",
       "required": false
     },
     {
@@ -16162,35 +14838,11 @@
       "required": false
     },
     {
-      "id": "create_stats:control_clutch",
-      "required": false
-    },
-    {
-      "id": "create_stats:copper_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:copper_wire",
-      "required": false
-    },
-    {
-      "id": "create_stats:creative_main_breaker",
-      "required": false
-    },
-    {
-      "id": "create_stats:crystal_powered_door",
-      "required": false
-    },
-    {
       "id": "create_stats:current_collector",
       "required": false
     },
     {
       "id": "create_stats:damage_observer",
-      "required": false
-    },
-    {
-      "id": "create_stats:dark_oak_powered_door",
       "required": false
     },
     {
@@ -16202,55 +14854,7 @@
       "required": false
     },
     {
-      "id": "create_stats:dome_lamp",
-      "required": false
-    },
-    {
-      "id": "create_stats:double_switch",
-      "required": false
-    },
-    {
-      "id": "create_stats:driver_helmet",
-      "required": false
-    },
-    {
-      "id": "create_stats:duplex_power_outlet",
-      "required": false
-    },
-    {
       "id": "create_stats:eink_panel",
-      "required": false
-    },
-    {
-      "id": "create_stats:emergency_lamp",
-      "required": false
-    },
-    {
-      "id": "create_stats:enamel_mug",
-      "required": false
-    },
-    {
-      "id": "create_stats:enamel_mug_chilled_water",
-      "required": false
-    },
-    {
-      "id": "create_stats:enamel_mug_coffee",
-      "required": false
-    },
-    {
-      "id": "create_stats:enamel_mug_latte",
-      "required": false
-    },
-    {
-      "id": "create_stats:enamel_mug_milk",
-      "required": false
-    },
-    {
-      "id": "create_stats:enamel_mug_sparkling_water",
-      "required": false
-    },
-    {
-      "id": "create_stats:enamel_mug_spring_water",
       "required": false
     },
     {
@@ -16262,27 +14866,11 @@
       "required": false
     },
     {
-      "id": "create_stats:fe_motor_mk1",
-      "required": false
-    },
-    {
-      "id": "create_stats:fe_motor_mk2",
-      "required": false
-    },
-    {
       "id": "create_stats:filament_bulb",
       "required": false
     },
     {
-      "id": "create_stats:fire_sensor",
-      "required": false
-    },
-    {
       "id": "create_stats:flight_control_computer",
-      "required": false
-    },
-    {
-      "id": "create_stats:flood_lamp",
       "required": false
     },
     {
@@ -16298,27 +14886,7 @@
       "required": false
     },
     {
-      "id": "create_stats:fluid_pump_mk1",
-      "required": false
-    },
-    {
-      "id": "create_stats:fluid_pump_mk2",
-      "required": false
-    },
-    {
       "id": "create_stats:freight_manifest_clipboard",
-      "required": false
-    },
-    {
-      "id": "create_stats:garage_door_body",
-      "required": false
-    },
-    {
-      "id": "create_stats:garage_door_header",
-      "required": false
-    },
-    {
-      "id": "create_stats:governor_card",
       "required": false
     },
     {
@@ -16330,23 +14898,7 @@
       "required": false
     },
     {
-      "id": "create_stats:high_bay_lamp",
-      "required": false
-    },
-    {
       "id": "create_stats:hinge",
-      "required": false
-    },
-    {
-      "id": "create_stats:holographic_projector",
-      "required": false
-    },
-    {
-      "id": "create_stats:holographic_projector_mk3",
-      "required": false
-    },
-    {
-      "id": "create_stats:home_security_panel",
       "required": false
     },
     {
@@ -16354,31 +14906,7 @@
       "required": false
     },
     {
-      "id": "create_stats:incomplete_hv_line",
-      "required": false
-    },
-    {
-      "id": "create_stats:incomplete_shielded_wire",
-      "required": false
-    },
-    {
-      "id": "create_stats:indoor_cable",
-      "required": false
-    },
-    {
-      "id": "create_stats:induction_coil",
-      "required": false
-    },
-    {
-      "id": "create_stats:induction_heater",
-      "required": false
-    },
-    {
       "id": "create_stats:induction_range",
-      "required": false
-    },
-    {
-      "id": "create_stats:induction_smelter",
       "required": false
     },
     {
@@ -16386,39 +14914,7 @@
       "required": false
     },
     {
-      "id": "create_stats:industrial_iron_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:industrial_power_connector",
-      "required": false
-    },
-    {
-      "id": "create_stats:industrial_topology_scanner",
-      "required": false
-    },
-    {
-      "id": "create_stats:industrial_topology_scanner_probe",
-      "required": false
-    },
-    {
-      "id": "create_stats:insulated_wire",
-      "required": false
-    },
-    {
-      "id": "create_stats:iron_powered_door",
-      "required": false
-    },
-    {
       "id": "create_stats:isolator_switch",
-      "required": false
-    },
-    {
-      "id": "create_stats:jungle_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:kinetic_dynamo",
       "required": false
     },
     {
@@ -16438,39 +14934,11 @@
       "required": false
     },
     {
-      "id": "create_stats:machine_selection_card",
-      "required": false
-    },
-    {
-      "id": "create_stats:main_breaker",
-      "required": false
-    },
-    {
       "id": "create_stats:memory_cog",
       "required": false
     },
     {
-      "id": "create_stats:mini_display",
-      "required": false
-    },
-    {
       "id": "create_stats:mob_repeller",
-      "required": false
-    },
-    {
-      "id": "create_stats:motion_sensor",
-      "required": false
-    },
-    {
-      "id": "create_stats:oak_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:onyx_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:open_frame_dynamo",
       "required": false
     },
     {
@@ -16482,26 +14950,6 @@
       "required": false
     },
     {
-      "id": "create_stats:pa_brain",
-      "required": false
-    },
-    {
-      "id": "create_stats:pa_megaphone",
-      "required": false
-    },
-    {
-      "id": "create_stats:pa_speaker",
-      "required": false
-    },
-    {
-      "id": "create_stats:panel_lamp",
-      "required": false
-    },
-    {
-      "id": "create_stats:path_scanner",
-      "required": false
-    },
-    {
       "id": "create_stats:pathfinder_computer",
       "required": false
     },
@@ -16510,47 +14958,7 @@
       "required": false
     },
     {
-      "id": "create_stats:pendant_lamp",
-      "required": false
-    },
-    {
       "id": "create_stats:photovoltaic_array",
-      "required": false
-    },
-    {
-      "id": "create_stats:pilot_helmet",
-      "required": false
-    },
-    {
-      "id": "create_stats:porcelain_insulator",
-      "required": false
-    },
-    {
-      "id": "create_stats:portable_power_interface",
-      "required": false
-    },
-    {
-      "id": "create_stats:power_connector",
-      "required": false
-    },
-    {
-      "id": "create_stats:power_distribution_unit",
-      "required": false
-    },
-    {
-      "id": "create_stats:power_limiter",
-      "required": false
-    },
-    {
-      "id": "create_stats:power_meter",
-      "required": false
-    },
-    {
-      "id": "create_stats:power_outlet",
-      "required": false
-    },
-    {
-      "id": "create_stats:power_track",
       "required": false
     },
     {
@@ -16558,47 +14966,7 @@
       "required": false
     },
     {
-      "id": "create_stats:projected_light",
-      "required": false
-    },
-    {
-      "id": "create_stats:propeller_card",
-      "required": false
-    },
-    {
       "id": "create_stats:push_button",
-      "required": false
-    },
-    {
-      "id": "create_stats:quartz_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:refined_copper",
-      "required": false
-    },
-    {
-      "id": "create_stats:refined_copper_sheet",
-      "required": false
-    },
-    {
-      "id": "create_stats:reinforced_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:reinforced_solar_panel",
-      "required": false
-    },
-    {
-      "id": "create_stats:rocker_switch",
-      "required": false
-    },
-    {
-      "id": "create_stats:rotary_dimmer_dial",
-      "required": false
-    },
-    {
-      "id": "create_stats:rotary_dimmer_puck",
       "required": false
     },
     {
@@ -16606,31 +14974,7 @@
       "required": false
     },
     {
-      "id": "create_stats:safety_clutch",
-      "required": false
-    },
-    {
-      "id": "create_stats:safety_clutch_link_card",
-      "required": false
-    },
-    {
-      "id": "create_stats:salon_powered_door",
-      "required": false
-    },
-    {
       "id": "create_stats:section_insulator",
-      "required": false
-    },
-    {
-      "id": "create_stats:security_locker",
-      "required": false
-    },
-    {
-      "id": "create_stats:security_relay",
-      "required": false
-    },
-    {
-      "id": "create_stats:seismic_scanner",
       "required": false
     },
     {
@@ -16638,27 +14982,7 @@
       "required": false
     },
     {
-      "id": "create_stats:shielded_wire",
-      "required": false
-    },
-    {
       "id": "create_stats:slag",
-      "required": false
-    },
-    {
-      "id": "create_stats:slot_upgrade_first",
-      "required": false
-    },
-    {
-      "id": "create_stats:slot_upgrade_second",
-      "required": false
-    },
-    {
-      "id": "create_stats:slot_upgrade_third",
-      "required": false
-    },
-    {
-      "id": "create_stats:small_signal_antenna",
       "required": false
     },
     {
@@ -16666,139 +14990,7 @@
       "required": false
     },
     {
-      "id": "create_stats:smart_home_panel",
-      "required": false
-    },
-    {
-      "id": "create_stats:solar_panel",
-      "required": false
-    },
-    {
-      "id": "create_stats:spark_crown",
-      "required": false
-    },
-    {
-      "id": "create_stats:spark_crown_structure",
-      "required": false
-    },
-    {
-      "id": "create_stats:spruce_powered_door",
-      "required": false
-    },
-    {
-      "id": "create_stats:stack_upgrade_first",
-      "required": false
-    },
-    {
-      "id": "create_stats:stack_upgrade_second",
-      "required": false
-    },
-    {
-      "id": "create_stats:stack_upgrade_third",
-      "required": false
-    },
-    {
-      "id": "create_stats:stage_light",
-      "required": false
-    },
-    {
-      "id": "create_stats:stage_light_mk2",
-      "required": false
-    },
-    {
       "id": "create_stats:starter_capacitor",
-      "required": false
-    },
-    {
-      "id": "create_stats:stats_alarm",
-      "required": false
-    },
-    {
-      "id": "create_stats:stats_configurator",
-      "required": false
-    },
-    {
-      "id": "create_stats:stats_display_mk2",
-      "required": false
-    },
-    {
-      "id": "create_stats:stats_display_mk3",
-      "required": false
-    },
-    {
-      "id": "create_stats:stats_display_mk3_console",
-      "required": false
-    },
-    {
-      "id": "create_stats:stats_display_panel",
-      "required": false
-    },
-    {
-      "id": "create_stats:stats_handheld",
-      "required": false
-    },
-    {
-      "id": "create_stats:stats_recorder",
-      "required": false
-    },
-    {
-      "id": "create_stats:status_tower_light",
-      "required": false
-    },
-    {
-      "id": "create_stats:steel_mug",
-      "required": false
-    },
-    {
-      "id": "create_stats:steel_mug_chilled_water",
-      "required": false
-    },
-    {
-      "id": "create_stats:steel_mug_coffee",
-      "required": false
-    },
-    {
-      "id": "create_stats:steel_mug_latte",
-      "required": false
-    },
-    {
-      "id": "create_stats:steel_mug_milk",
-      "required": false
-    },
-    {
-      "id": "create_stats:steel_mug_sparkling_water",
-      "required": false
-    },
-    {
-      "id": "create_stats:steel_mug_spring_water",
-      "required": false
-    },
-    {
-      "id": "create_stats:storm_coil",
-      "required": false
-    },
-    {
-      "id": "create_stats:storm_coil_part",
-      "required": false
-    },
-    {
-      "id": "create_stats:strawberry",
-      "required": false
-    },
-    {
-      "id": "create_stats:strawberry_cake",
-      "required": false
-    },
-    {
-      "id": "create_stats:strawberry_cake_mold",
-      "required": false
-    },
-    {
-      "id": "create_stats:strawberry_crop",
-      "required": false
-    },
-    {
-      "id": "create_stats:strip_lamp",
       "required": false
     },
     {
@@ -16814,87 +15006,7 @@
       "required": false
     },
     {
-      "id": "create_stats:surface_cable",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/bubble",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/compass",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/crank",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/detent",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/glass0",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/glass1",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/glass2",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/glass3",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/hook",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/line",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/needle",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/reel",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/staff",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/vane_front",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/vane_rear",
-      "required": false
-    },
-    {
-      "id": "create_stats:surveyor_staff/jacob/wheel",
-      "required": false
-    },
-    {
-      "id": "create_stats:switch_link_card",
-      "required": false
-    },
-    {
       "id": "create_stats:table_alarm_clock",
-      "required": false
-    },
-    {
-      "id": "create_stats:tamper_sensor",
       "required": false
     },
     {
@@ -16902,127 +15014,11 @@
       "required": false
     },
     {
-      "id": "create_stats:toast",
-      "required": false
-    },
-    {
-      "id": "create_stats:toast_1",
-      "required": false
-    },
-    {
-      "id": "create_stats:toast_2",
-      "required": false
-    },
-    {
-      "id": "create_stats:toast_3",
-      "required": false
-    },
-    {
-      "id": "create_stats:toast_4",
-      "required": false
-    },
-    {
-      "id": "create_stats:toast_5",
-      "required": false
-    },
-    {
-      "id": "create_stats:toaster",
-      "required": false
-    },
-    {
-      "id": "create_stats:toggle_switch",
-      "required": false
-    },
-    {
-      "id": "create_stats:topology_scanner",
-      "required": false
-    },
-    {
-      "id": "create_stats:topology_scanner_probe",
-      "required": false
-    },
-    {
       "id": "create_stats:track_feeder",
       "required": false
     },
     {
-      "id": "create_stats:trt_signal_antenna",
-      "required": false
-    },
-    {
-      "id": "create_stats:unfired_insulator",
-      "required": false
-    },
-    {
       "id": "create_stats:universal_power_coupler",
-      "required": false
-    },
-    {
-      "id": "create_stats:vacuum_cleaner",
-      "required": false
-    },
-    {
-      "id": "create_stats:vacuum_collector",
-      "required": false
-    },
-    {
-      "id": "create_stats:vacuum_sniffer",
-      "required": false
-    },
-    {
-      "id": "create_stats:vanilla_bean",
-      "required": false
-    },
-    {
-      "id": "create_stats:vanilla_bean_vine",
-      "required": false
-    },
-    {
-      "id": "create_stats:vanilla_cake",
-      "required": false
-    },
-    {
-      "id": "create_stats:vanilla_cake_mold",
-      "required": false
-    },
-    {
-      "id": "create_stats:vapour_tight_lamp",
-      "required": false
-    },
-    {
-      "id": "create_stats:vcc_mk2",
-      "required": false
-    },
-    {
-      "id": "create_stats:vcc_mk3",
-      "required": false
-    },
-    {
-      "id": "create_stats:vcc_mk4",
-      "required": false
-    },
-    {
-      "id": "create_stats:vcc_mk4_aerial",
-      "required": false
-    },
-    {
-      "id": "create_stats:vcc_mk4_aerial_flight_deck",
-      "required": false
-    },
-    {
-      "id": "create_stats:vehicle_control_unit",
-      "required": false
-    },
-    {
-      "id": "create_stats:vehicle_light_amber",
-      "required": false
-    },
-    {
-      "id": "create_stats:vehicle_light_red",
-      "required": false
-    },
-    {
-      "id": "create_stats:vehicle_light_white",
       "required": false
     },
     {
@@ -17034,15 +15030,7 @@
       "required": false
     },
     {
-      "id": "create_stats:water_sensor",
-      "required": false
-    },
-    {
       "id": "create_stats:weather_panel",
-      "required": false
-    },
-    {
-      "id": "create_stats:well_glass_lamp",
       "required": false
     },
     {
@@ -17051,10 +15039,6 @@
     },
     {
       "id": "create_stats:wire_terminal_junction",
-      "required": false
-    },
-    {
-      "id": "create_stats:zinc_powered_door",
       "required": false
     },
     {
@@ -17167,50 +15151,6 @@
     },
     {
       "id": "create_things_and_misc:zinc_knife",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:acacia_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:bamboo_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:birch_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:cherry_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:crimson_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:dark_oak_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:jungle_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:mangrove_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:oak_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:spruce_sail",
-      "required": false
-    },
-    {
-      "id": "create_wooden_sails:warped_sail",
       "required": false
     },
     {
@@ -20882,18 +18822,6 @@
       "required": false
     },
     {
-      "id": "createmetallurgy:black_light_bulb",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:blue_light_bulb",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:brown_light_bulb",
-      "required": false
-    },
-    {
       "id": "createmetallurgy:casting_basin",
       "required": false
     },
@@ -20919,10 +18847,6 @@
     },
     {
       "id": "createmetallurgy:cute_transfer_ladle",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:cyan_light_bulb",
       "required": false
     },
     {
@@ -21002,14 +18926,6 @@
       "required": false
     },
     {
-      "id": "createmetallurgy:gray_light_bulb",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:green_light_bulb",
-      "required": false
-    },
-    {
       "id": "createmetallurgy:incomplete_industrial_crucible",
       "required": false
     },
@@ -21059,22 +18975,6 @@
     },
     {
       "id": "createmetallurgy:ladle_filter",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:light_blue_light_bulb",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:light_gray_light_bulb",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:lime_light_bulb",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:magenta_light_bulb",
       "required": false
     },
     {
@@ -21282,18 +19182,6 @@
       "required": false
     },
     {
-      "id": "createmetallurgy:orange_light_bulb",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:pink_light_bulb",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:purple_light_bulb",
-      "required": false
-    },
-    {
       "id": "createmetallurgy:rare_ladle",
       "required": false
     },
@@ -21303,10 +19191,6 @@
     },
     {
       "id": "createmetallurgy:raw_wolframite_block",
-      "required": false
-    },
-    {
-      "id": "createmetallurgy:red_light_bulb",
       "required": false
     },
     {
@@ -21382,75 +19266,11 @@
       "required": false
     },
     {
-      "id": "createmetallurgy:white_light_bulb",
-      "required": false
-    },
-    {
       "id": "createmetallurgy:wolframite_ore",
       "required": false
     },
     {
-      "id": "createmetallurgy:yellow_light_bulb",
-      "required": false
-    },
-    {
       "id": "createmetallurgy:zinc_dust",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:diamond_drill",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:drill",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:drilling_machine",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:extractor",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:io_block",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:kinetic_input",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:multiblock",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:netherite_drill",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:raw_diamond",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:raw_emerald",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:raw_redstone",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:sample_drill",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:vein_atlas",
-      "required": false
-    },
-    {
-      "id": "createoreexcavation:vein_finder",
       "required": false
     },
     {
@@ -28286,19 +26106,7 @@
       "required": false
     },
     {
-      "id": "immersive_portals:command_stick",
-      "required": false
-    },
-    {
       "id": "immersive_portals:nether_portal_block",
-      "required": false
-    },
-    {
-      "id": "immersive_portals:portal_helper",
-      "required": false
-    },
-    {
-      "id": "immersive_portals:portal_wand",
       "required": false
     },
     {
@@ -46106,263 +43914,7 @@
       "required": false
     },
     {
-      "id": "powergrid:acid",
-      "required": false
-    },
-    {
-      "id": "powergrid:acid_bucket",
-      "required": false
-    },
-    {
-      "id": "powergrid:alarm_bell",
-      "required": false
-    },
-    {
-      "id": "powergrid:andesite_encased_crt",
-      "required": false
-    },
-    {
-      "id": "powergrid:barretter_tube",
-      "required": false
-    },
-    {
-      "id": "powergrid:basin_heater",
-      "required": false
-    },
-    {
-      "id": "powergrid:battery",
-      "required": false
-    },
-    {
-      "id": "powergrid:bjt_npn",
-      "required": false
-    },
-    {
-      "id": "powergrid:bjt_pnp",
-      "required": false
-    },
-    {
-      "id": "powergrid:brass_encased_crt",
-      "required": false
-    },
-    {
-      "id": "powergrid:capacitor",
-      "required": false
-    },
-    {
-      "id": "powergrid:carbon_pile",
-      "required": false
-    },
-    {
-      "id": "powergrid:carbon_pile_coil",
-      "required": false
-    },
-    {
-      "id": "powergrid:ceiling_tile",
-      "required": false
-    },
-    {
-      "id": "powergrid:ceiling_tile_connector",
-      "required": false
-    },
-    {
-      "id": "powergrid:ceiling_tile_junction",
-      "required": false
-    },
-    {
-      "id": "powergrid:ceiling_tile_lamp",
-      "required": false
-    },
-    {
-      "id": "powergrid:ceiling_tile_solar",
-      "required": false
-    },
-    {
-      "id": "powergrid:circuit_board",
-      "required": false
-    },
-    {
-      "id": "powergrid:circuit_design_table",
-      "required": false
-    },
-    {
-      "id": "powergrid:circuit_schematic",
-      "required": false
-    },
-    {
-      "id": "powergrid:conductive_casing",
-      "required": false
-    },
-    {
-      "id": "powergrid:constant_speed_motor",
-      "required": false
-    },
-    {
-      "id": "powergrid:contactor",
-      "required": false
-    },
-    {
-      "id": "powergrid:copper_coil",
-      "required": false
-    },
-    {
-      "id": "powergrid:copper_cord",
-      "required": false
-    },
-    {
-      "id": "powergrid:copper_plating",
-      "required": false
-    },
-    {
-      "id": "powergrid:copper_plating_slab",
-      "required": false
-    },
-    {
-      "id": "powergrid:copper_plating_stairs",
-      "required": false
-    },
-    {
-      "id": "powergrid:cord_junction",
-      "required": false
-    },
-    {
-      "id": "powergrid:creative_current_source",
-      "required": false
-    },
-    {
-      "id": "powergrid:creative_resistor",
-      "required": false
-    },
-    {
-      "id": "powergrid:creative_voltage_source",
-      "required": false
-    },
-    {
-      "id": "powergrid:crt",
-      "required": false
-    },
-    {
-      "id": "powergrid:current_gauge",
-      "required": false
-    },
-    {
-      "id": "powergrid:debug",
-      "required": false
-    },
-    {
-      "id": "powergrid:device_connector",
-      "required": false
-    },
-    {
-      "id": "powergrid:diode",
-      "required": false
-    },
-    {
-      "id": "powergrid:display_module",
-      "required": false
-    },
-    {
-      "id": "powergrid:drill/head",
-      "required": false
-    },
-    {
-      "id": "powergrid:drill/item",
-      "required": false
-    },
-    {
-      "id": "powergrid:electric_fan",
-      "required": false
-    },
-    {
-      "id": "powergrid:electric_motor",
-      "required": false
-    },
-    {
-      "id": "powergrid:electric_pump",
-      "required": false
-    },
-    {
-      "id": "powergrid:electrical_gizmo",
-      "required": false
-    },
-    {
-      "id": "powergrid:electrobaton",
-      "required": false
-    },
-    {
-      "id": "powergrid:electrobaton/item",
-      "required": false
-    },
-    {
-      "id": "powergrid:electromagnet",
-      "required": false
-    },
-    {
-      "id": "powergrid:electrozapper",
-      "required": false
-    },
-    {
-      "id": "powergrid:electrozapper/cog",
-      "required": false
-    },
-    {
-      "id": "powergrid:electrozapper/item",
-      "required": false
-    },
-    {
-      "id": "powergrid:empty_circuit",
-      "required": false
-    },
-    {
-      "id": "powergrid:energy_meter",
-      "required": false
-    },
-    {
-      "id": "powergrid:factory_light",
-      "required": false
-    },
-    {
-      "id": "powergrid:factory_light_light",
-      "required": false
-    },
-    {
-      "id": "powergrid:fe_inverter",
-      "required": false
-    },
-    {
       "id": "powergrid:fuse_holder",
-      "required": false
-    },
-    {
-      "id": "powergrid:generator_clutch",
-      "required": false
-    },
-    {
-      "id": "powergrid:generator_commutator",
-      "required": false
-    },
-    {
-      "id": "powergrid:generator_housing",
-      "required": false
-    },
-    {
-      "id": "powergrid:generator_induction_rotor",
-      "required": false
-    },
-    {
-      "id": "powergrid:generator_large_induction_rotor",
-      "required": false
-    },
-    {
-      "id": "powergrid:generator_vertical_commutator",
-      "required": false
-    },
-    {
-      "id": "powergrid:golden_wire",
-      "required": false
-    },
-    {
-      "id": "powergrid:grounding_rod",
       "required": false
     },
     {
@@ -46370,303 +43922,7 @@
       "required": false
     },
     {
-      "id": "powergrid:heating_coil",
-      "required": false
-    },
-    {
-      "id": "powergrid:heavy_wire_connector",
-      "required": false
-    },
-    {
-      "id": "powergrid:hv_breaker",
-      "required": false
-    },
-    {
-      "id": "powergrid:hv_switch",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_battery",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_bjt_npn",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_bjt_pnp",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_circuit",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_electrical_gizmo",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_punch_card",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_solar_panel",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_transformer_core",
-      "required": false
-    },
-    {
-      "id": "powergrid:incomplete_unetched_circuit",
-      "required": false
-    },
-    {
-      "id": "powergrid:insulated_copper_wire",
-      "required": false
-    },
-    {
-      "id": "powergrid:integrated_circuit",
-      "required": false
-    },
-    {
-      "id": "powergrid:iron_wire",
-      "required": false
-    },
-    {
-      "id": "powergrid:light_bulb",
-      "required": false
-    },
-    {
-      "id": "powergrid:light_fixture",
-      "required": false
-    },
-    {
-      "id": "powergrid:lv_button",
-      "required": false
-    },
-    {
-      "id": "powergrid:lv_light_bulb",
-      "required": false
-    },
-    {
-      "id": "powergrid:lv_switch",
-      "required": false
-    },
-    {
-      "id": "powergrid:magnet",
-      "required": false
-    },
-    {
-      "id": "powergrid:modular_display",
-      "required": false
-    },
-    {
-      "id": "powergrid:multimeter",
-      "required": false
-    },
-    {
-      "id": "powergrid:multimeter/base",
-      "required": false
-    },
-    {
-      "id": "powergrid:multimeter/indicator",
-      "required": false
-    },
-    {
-      "id": "powergrid:multimeter/item",
-      "required": false
-    },
-    {
-      "id": "powergrid:mv_switch",
-      "required": false
-    },
-    {
-      "id": "powergrid:neon_bulb",
-      "required": false
-    },
-    {
-      "id": "powergrid:nether_transformer",
-      "required": false
-    },
-    {
-      "id": "powergrid:pentode",
-      "required": false
-    },
-    {
-      "id": "powergrid:pins",
-      "required": false
-    },
-    {
-      "id": "powergrid:plotter",
-      "required": false
-    },
-    {
-      "id": "powergrid:portable_battery",
-      "required": false
-    },
-    {
-      "id": "powergrid:portable_battery_placeable",
-      "required": false
-    },
-    {
-      "id": "powergrid:portable_drill",
-      "required": false
-    },
-    {
-      "id": "powergrid:portable_saw",
-      "required": false
-    },
-    {
-      "id": "powergrid:potato_battery",
-      "required": false
-    },
-    {
-      "id": "powergrid:potentiometer",
-      "required": false
-    },
-    {
-      "id": "powergrid:power_gauge",
-      "required": false
-    },
-    {
-      "id": "powergrid:power_resistor",
-      "required": false
-    },
-    {
-      "id": "powergrid:punch_card",
-      "required": false
-    },
-    {
-      "id": "powergrid:punch_card_reader",
-      "required": false
-    },
-    {
-      "id": "powergrid:redstone_converter",
-      "required": false
-    },
-    {
-      "id": "powergrid:redstone_relay",
-      "required": false
-    },
-    {
-      "id": "powergrid:regulator_tube",
-      "required": false
-    },
-    {
-      "id": "powergrid:relay",
-      "required": false
-    },
-    {
-      "id": "powergrid:relay_dpdt",
-      "required": false
-    },
-    {
-      "id": "powergrid:resistive_coil",
-      "required": false
-    },
-    {
-      "id": "powergrid:resistor",
-      "required": false
-    },
-    {
-      "id": "powergrid:rheostat",
-      "required": false
-    },
-    {
-      "id": "powergrid:saw/item",
-      "required": false
-    },
-    {
-      "id": "powergrid:servo",
-      "required": false
-    },
-    {
-      "id": "powergrid:socket",
-      "required": false
-    },
-    {
-      "id": "powergrid:solar_panel",
-      "required": false
-    },
-    {
-      "id": "powergrid:solar_panel_bearing",
-      "required": false
-    },
-    {
-      "id": "powergrid:spark_gap",
-      "required": false
-    },
-    {
-      "id": "powergrid:string_light_block",
-      "required": false
-    },
-    {
-      "id": "powergrid:string_light_cord",
-      "required": false
-    },
-    {
-      "id": "powergrid:thermometer",
-      "required": false
-    },
-    {
-      "id": "powergrid:thyratron",
-      "required": false
-    },
-    {
-      "id": "powergrid:transformer_core",
-      "required": false
-    },
-    {
-      "id": "powergrid:transformer_medium",
-      "required": false
-    },
-    {
-      "id": "powergrid:transformer_small",
-      "required": false
-    },
-    {
-      "id": "powergrid:triode",
-      "required": false
-    },
-    {
-      "id": "powergrid:unetched_circuit",
-      "required": false
-    },
-    {
-      "id": "powergrid:variac",
-      "required": false
-    },
-    {
-      "id": "powergrid:varistor",
-      "required": false
-    },
-    {
       "id": "powergrid:vertical_generator_housing",
-      "required": false
-    },
-    {
-      "id": "powergrid:vfet",
-      "required": false
-    },
-    {
-      "id": "powergrid:voltage_gauge",
-      "required": false
-    },
-    {
-      "id": "powergrid:winding",
-      "required": false
-    },
-    {
-      "id": "powergrid:wire",
-      "required": false
-    },
-    {
-      "id": "powergrid:wire_connector",
-      "required": false
-    },
-    {
-      "id": "powergrid:wire_cutter",
       "required": false
     },
     {

@@ -30,8 +30,21 @@ done
 [ -z "$clientonly" ] || echo "note: client-only jars not installed (no content to index):$clientonly" >&2
 [ -z "$missing" ] || echo "warning: not installed (their mods drop out of the index):$missing" >&2
 
-args=("$RUN/client/mods")
-for j in "$RUN"/server/mods/*.jar; do [ -f "$RUN/client/mods/$(basename "$j")" ] || args+=("$j"); done
+# Index only what the pack ships (#1250): a jar some pack/mods manifest names, or one of our own that boot-test.sh
+# copied (listed in mods/.exile-ours). A pack-run keeps jars of mods that left the pack (packwiz leaves files it
+# did not install, and copied pack-runs carry them along); indexing those brings back their ids, so a regeneration
+# would hide or pace content the pack no longer has (Ender IO's 957 ids after #1230).
+shipped=$'\n'
+for t in "$ROOT"/pack/mods/*.pw.toml; do shipped+="$(sed -n 's/^filename = "\(.*\)"$/\1/p' "$t")"$'\n'; done
+for o in "$RUN"/client/mods/.exile-ours "$RUN"/server/mods/.exile-ours; do [ -f "$o" ] && shipped+="$(cat "$o")"$'\n'; done
+args=() stale=""
+for j in "$RUN"/client/mods/*.jar "$RUN"/server/mods/*.jar; do
+  [ -f "$j" ] || continue
+  b=$(basename "$j")
+  case "$j" in "$RUN"/server/mods/*) [ -f "$RUN/client/mods/$b" ] && continue ;; esac
+  if [[ "$shipped" == *$'\n'"$b"$'\n'* ]]; then args+=("$j"); else stale+=$'\n'"  $b"; fi
+done
+[ -z "$stale" ] || echo "note: not indexed, no pack/mods manifest names them (they left the pack):$stale" >&2
 args+=("$MC_JAR" "$NEO")
 for r in "$ROOT"/mods/tide/src/main/resources "$ROOT"/mods/tide/src/main/resources-1.21.1 \
          "$ROOT"/mods/tide/src/generated-1.21.1/resources "$ROOT"/mods/tide/src/generated-1.21.1/neoforge-resources \
@@ -42,4 +55,6 @@ for r in "$ROOT"/mods/tide/src/main/resources "$ROOT"/mods/tide/src/main/resourc
 done
 rm -rf "$OUT"
 python3 "$ROOT/tools/progression/index_jars.py" "$OUT" "${args[@]}"
+# the pack jars this index lacks: build.py keeps what their mods generated before instead of dropping it (#1250)
+printf '%s\n' $missing > "$OUT/missing.txt"
 echo "indexed $(($(wc -l < "$OUT/index.tsv") - 1)) jars and resource roots into $OUT"

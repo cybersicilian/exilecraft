@@ -8627,17 +8627,12 @@
       "change": "keep"
     },
     {
-      "id": "exile_wilderness:enderite_ore",
-      "act": 8,
-      "change": "keep"
-    },
-    {
-      "id": "exile_wilderness:raw_enderite",
-      "act": 8,
-      "change": "keep"
-    },
-    {
       "id": "exile_wilderness:enderite_ingot",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:enderite_ore",
       "act": 8,
       "change": "keep"
     },
@@ -8687,6 +8682,11 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:raw_enderite",
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "exile_wilderness:rubber_log",

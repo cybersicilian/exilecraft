@@ -1490,11 +1490,159 @@
       "required": false
     },
     {
+      "id": "exile_core:space_ration",
+      "required": false
+    },
+    {
       "id": "exile_scp:cooked_carbuncle",
       "required": false
     },
     {
       "id": "exile_scp:raw_carbuncle",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:apple_juice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:asparagus_and_bacon_cheesy",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:asparagus_frittata",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:asparagus_mushroom_pasta",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:baked_sweet_potato",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:berry_sweet_roll",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cheese_sandwich",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:chili_pepper_salmon",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cinnamon_apples",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cinnamon_rice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cranberry_chicken",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cranberry_cobbler_slice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cranberry_goat_cheese_toast",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cranberry_jelly",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cranberry_jelly_sandwich",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cranberry_juice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:glow_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:glow_berry_jelly_sandwich",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:glow_berry_juice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:glow_berry_sweet_roll",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:goat_cheese_beetroot_salad",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:goat_milk_bottle",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:grilled_cheese",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:honeyed_goat_cheese_tart_slice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:mac_and_cheese",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:peanut",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:peanut_butter",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:peanut_butter_honey_sandwich",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:peanut_butter_sandwich",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:peanut_salad",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:peperonata",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:sweet_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:sweet_berry_jelly_sandwich",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:sweet_berry_juice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:sweet_potato_casserole",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:sweet_potato_salad",
       "required": false
     },
     {
@@ -3203,6 +3351,414 @@
     },
     {
       "id": "irons_spellbooks:cooked_ice_spider_egg",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:apple_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:bamboo_tube_rice",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:baozi",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:barley_tea",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:beef_meatball_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:beef_noodle",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:biluochun",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:blaze_lamb_chop",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:borscht",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:braised_beef",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:braised_beef_rice_bowl",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:braised_beef_with_potatoes",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:braised_pork_ribs",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:brown_mushroom_pot_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:buddha_jumps_over_the_wall",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:butter_tea",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_apple_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_caterpillar_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_chorus_fruit_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_glow_berry_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_potato",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_sweet_berry_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:caterpillar",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:caterpillar_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chicken_and_mushroom_stew",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chorus_fried_egg",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chorus_fruit_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:clay_pot_milk_tea",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cold_cut_ham_slices",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cold_roasted_meat",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cold_style_sashimi",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_cut_small_meats",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_meatball",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:crimson_fungus_pot_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:crystal_lamb_chop",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:dark_cuisine",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:desert_style_sashimi",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:dongpo_pork",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:donkey_burger",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:dough_drop_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:dumpling",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:egg_fried_rice",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:end_style_sashimi",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:fearsome_thick_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:fish_flavored_shredded_pork",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:fish_flavored_shredded_pork_rice_bowl",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:flower_tea",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:fondant_pie",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:fondant_spider_eye",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:four_joy_meatball_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:fried_caterpillar",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:fried_spring_roll",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:frost_lamb_chop",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:glow_berry_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:golden_salad",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:hot_dry_noodles",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:hui_noodle",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:laba_congee",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:lamb_and_radish_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:mantou",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:meat_pie",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:mystery_tea",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:nether_style_sashimi",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:numbing_spicy_chicken",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:oil_splashed_fish",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:oolong",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:pan_seared_knight_steak",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:pork_bone_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:pufferfish_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:qingtuan",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_cut_small_meats",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_meatball",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:red_mushroom_pot_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sakura_fubuki",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:samsa",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sashimi",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes_rice_bowl",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:seafood_miso_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:shengjian_mantou",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:slime_ball_meal",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:spicy_blood_stew",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:spicy_chicken",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:spicy_rabbit_head",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:stargazy_pie",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sticky_candy",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sticky_rice_cake",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:stir_fried_pork_with_peppers",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:stir_fried_pork_with_peppers_rice_bowl",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:stuffed_tiger_skin_pepper",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:suspicious_stir_fry",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sweet_and_sour_ender_pearls",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sweet_and_sour_pork",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sweet_and_sour_pork_rice_bowl",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sweet_berry_skewer",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:tea_egg",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:tieguanyin",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:tundra_style_sashimi",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:udon_noodle",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:warped_fungus_pot_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:wild_mushroom_rabbit_soup",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:zongzi",
       "required": false
     },
     {

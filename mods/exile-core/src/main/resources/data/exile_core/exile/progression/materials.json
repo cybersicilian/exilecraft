@@ -5986,21 +5986,6 @@
       "change": "cut"
     },
     {
-      "id": "createmetallurgy:black_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:blue_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:brown_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createmetallurgy:casting_basin",
       "act": -1,
       "change": "cut"
@@ -6032,11 +6017,6 @@
     },
     {
       "id": "createmetallurgy:cute_transfer_ladle",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:cyan_light_bulb",
       "act": -1,
       "change": "cut"
     },
@@ -6136,16 +6116,6 @@
       "change": "cut"
     },
     {
-      "id": "createmetallurgy:gray_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:green_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createmetallurgy:incomplete_industrial_crucible",
       "act": -1,
       "change": "cut"
@@ -6207,26 +6177,6 @@
     },
     {
       "id": "createmetallurgy:ladle_filter",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:light_blue_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:light_gray_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:lime_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:magenta_light_bulb",
       "act": -1,
       "change": "cut"
     },
@@ -6486,21 +6436,6 @@
       "change": "cut"
     },
     {
-      "id": "createmetallurgy:orange_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:pink_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:purple_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createmetallurgy:rare_ladle",
       "act": -1,
       "change": "cut"
@@ -6512,11 +6447,6 @@
     },
     {
       "id": "createmetallurgy:raw_wolframite_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:red_light_bulb",
       "act": -1,
       "change": "cut"
     },
@@ -6611,17 +6541,7 @@
       "change": "cut"
     },
     {
-      "id": "createmetallurgy:white_light_bulb",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createmetallurgy:wolframite_ore",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmetallurgy:yellow_light_bulb",
       "act": -1,
       "change": "cut"
     },
@@ -6629,76 +6549,6 @@
       "id": "createmetallurgy:zinc_dust",
       "act": 1,
       "change": "merge"
-    },
-    {
-      "id": "createoreexcavation:diamond_drill",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:drill",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:drilling_machine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:extractor",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:io_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:kinetic_input",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:multiblock",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:netherite_drill",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:raw_diamond",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:raw_emerald",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:raw_redstone",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:sample_drill",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:vein_atlas",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createoreexcavation:vein_finder",
-      "act": -1,
-      "change": "cut"
     },
     {
       "id": "tfmg:accumulator",
