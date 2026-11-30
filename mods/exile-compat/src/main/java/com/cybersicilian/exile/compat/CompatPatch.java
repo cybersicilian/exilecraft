@@ -44,7 +44,12 @@ public enum CompatPatch {
      * More Mob Variants: Renewed registers its payloads with handlers in its client class, which can't load on a
      * dedicated server; there they're registered with server-side handlers instead (#631).
      */
-    MORE_MOB_VARIANTS_PAYLOADS("ServerPayloadsMixin", null, Mods.MORE_MOB_VARIANTS);
+    MORE_MOB_VARIANTS_PAYLOADS("ServerPayloadsMixin", null, Mods.MORE_MOB_VARIANTS),
+    /**
+     * NTGL lists its config folder once per item on every reload, which froze the game for minutes on world creation
+     * and load; the listing is now walked once per folder per reload ({@code listing.ListingCache}, #1072).
+     */
+    NTGL_CONFIG_LISTING("ConfigListingMixin", null, Mods.NTGL);
 
     private final Set<String> mixins;
     private final Optional<String> replaces;
@@ -86,6 +91,7 @@ public enum CompatPatch {
         public static final String TRADING_POST = "tradingpost";
         public static final String UNDERGARDEN = "undergarden";
         public static final String MORE_MOB_VARIANTS = "moremobvariants";
+        public static final String NTGL = "ntgl";
 
         private Mods() {
         }
