@@ -335,7 +335,7 @@ alexscaves,alexscaves:peering_coprolith,Peering Coprolith,block,6,porous coproli
 alexscaves,alexscaves:coprolith_coal_ore,Coprolith Coal Ore,block,6,mined in the Forlorn Hollows,,mining,38,keep,none,,"c:ores/coal; Forlorn-only, so exile-ores stays the one ore table"
 alexscaves,alexscaves:guanostone_redstone_ore,Guanostone Redstone Ore,block,6,mined in the Forlorn Hollows,,mining,38,keep,none,,c:ores/redstone; deep redstone
 alexscaves,alexscaves:galena_iron_ore,Galena Iron Ore,block,3,mined in the Magnetic Caves,,mining,15,keep,none,,c:ores/iron; Magnetic-only
-alexscaves,alexscaves:radrock_uranium_ore,Radrock Uranium Ore,block,8,Mining 55; Act 8 tool tier,,mining,55,hook,datapack,the Act 8 mining tier tag (gear family),c:ores/uranium; the Toxic Caves are the pack's uranium deposit; needs the Act 8 mining tier (gear family)
+alexscaves,alexscaves:radrock_uranium_ore,Radrock Uranium Ore,block,8,Mining 55; Act 8 tool tier,,mining,55,gate,datapack,,"c:ores/uranium; the Toxic Caves are the pack's uranium deposit; in #exile_tinkers:needs_tier_8_tool, so only an Enderite-headed pick mines it (#860, #929)"
 alexscaves,alexscaves:occult_gem,Occult Gem,item,6,Watchers; forlorn ruins,,,,keep,none,,"totem, beholder, idol"
 alexscaves,alexscaves:totem_of_possession*,,item,6,"an occult gem, moth dust and thornwood",exile:arcana_bench,summoning,38,keep,none,,steer a bound mob; not on players (config)
 alexscaves,alexscaves:beholder,Beholder,block,6,an occult gem and thornwood,exile:arcana_bench,exploration,38,keep,none,,a remote eye to look through

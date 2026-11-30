@@ -357,6 +357,11 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
 
 The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-and-jewelry.md`, and code follows in
 #683-#685.
+13. **The Act 8 mining tier (#929, #860; Ian, 30 Nov 2026).** Enderite is the tier-8 head
+    (`exile_tinkers:tier_8_heads`). Blocks in `exile_tinkers:needs_tier_8_tool` drop and mine at speed only for a tool
+    with an Enderite head (`compat/TierEight`, a harvest check; `TierEightGameTest`). Defaults applied for the tag:
+    platinum, ilmenite, spodumene and Alex's Caves radrock uranium (Ian's list), plus titanium and the deepslate
+    uranium and uranium crystal, which sit at the same act. Every entry is optional, so a missing mod is skipped.
 
 1. **Gems drop rough.** Options: (a) the same Apotheosis item, uncut until a component marks it cut; (b) a new rough
    item for every gem kind; (c) no rough stones, with cutting only upgrading rarity. Recommend (a): it adds no items,
