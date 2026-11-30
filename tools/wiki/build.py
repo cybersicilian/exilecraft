@@ -38,6 +38,8 @@ import makeup as MK  # noqa: E402
 import jardata as JD  # noqa: E402
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'progression'))
 import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'encyclopedia'))
+import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -216,14 +218,18 @@ def md_table(rows: list[str]) -> str:
 # ---------------------------------------------------------------- the design document
 
 class Doc:
-    """The design document's tabs, split into sections by heading."""
+    """The design document's tabs, split into sections by heading. `player` is the Compendium's player pass
+    (book.json "player"): given, each tab's text goes through it first, so no skill or perk is named (#741, #839)."""
 
-    def __init__(self, src: Path):
+    def __init__(self, src: Path, player: dict | None = None):
         self.sections: dict[tuple[str, str], str] = {}
         self.order: list[tuple[str, str]] = []
         for f in sorted(src.glob("*.md")):
             heading, buf = None, []
-            for line in f.read_text(encoding="utf-8").split("\n"):
+            text = f.read_text(encoding="utf-8")
+            if player is not None:
+                text = PLAYER.apply(player, f.name, text)[0]
+            for line in text.split("\n"):
                 m = re.match(r"^(#{1,4})\s+(.*)$", line.strip())
                 if m:
                     if heading:
@@ -2877,7 +2883,9 @@ def main() -> int:
     for k, v in W.jar_tags.items():  # the mods' tags, then the repository's (which may replace them)
         W.tags[k] |= v
     read_tags(ALL_ROOTS)
-    doc = Doc((HERE / CONF["design_src"]).resolve())
+    design = (HERE / CONF["design_src"]).resolve()
+    book = design.parent / "book.json"
+    doc = Doc(design, None if a.reference or not book.is_file() else json.loads(book.read_text(encoding="utf-8")).get("player", {}))
     read_lang_entries()
     read_our_mods()
     n_ledger = read_ledger()

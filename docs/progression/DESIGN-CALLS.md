@@ -2167,6 +2167,9 @@ Trophies on stands (Supplementaries pedestals and statues, Mannequins) are still
    pay their own per-tree Logging when felled. Nature hook 9 (#812) covers the DT species half.
 2. **The Starfall Wiki has two builds (#741).** The player build, the default and the one CI publishes, has no skill,
    perk or feat pages and no skill names in gate lines (discovery-first). A reference build keeps them, for us.
+   The Compendium follows (#839, default call): its player build rewrites every skill, perk and branch mention in the
+   design tabs as practice ("with practice", "practised farmers"), drops the Alchemy skill section and every table's
+   Skill column, and `--reference` keeps the design text. The rewrites live in `tools/encyclopedia/book.json` → `player`.
 3. **Ledger levels stay descriptive (#803).** Only crafts that need a gate get an `exile/recipe_skills` rule (grafting
    at Farming 10 is the first). `build.py` does not write gates from the ledger, so no balance pass blocks on it.
 4. **Unmerged session branches merge now.** `claude/paragliders-weathering-wave` and `claude/undergarden` (PR #630)
