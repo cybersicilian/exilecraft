@@ -14,9 +14,9 @@
       "text": "speed on machines you build"
     },
     {
-      "stat": "engineering.breakdowns",
+      "stat": "engineering.spare_parts",
       "at99": 0.3,
-      "text": "fewer breakdowns"
+      "text": "spare parts: a craft at an engineering bench or grand assembly table may hand back one part unused"
     }
   ],
   "unlocks": [

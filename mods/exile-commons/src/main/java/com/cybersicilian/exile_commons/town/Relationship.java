@@ -33,7 +33,24 @@ public final class Relationship {
     /** Set by Exile Legends; without it every feeling fades. */
     public static volatile Bond bond = (person, player) -> false;
 
+    /**
+     * How much faster a player's good feelings grow: Trade's {@code trade.relationships} skill bonus (#1266), 0.5 at
+     * level 99. Set by {@link com.cybersicilian.exile_commons.ExileCommons}; 0 (no player, no skill) until then.
+     */
+    public static volatile java.util.function.ToDoubleFunction<java.util.UUID> warmth = player -> 0;
+
     private Relationship() {
+    }
+
+    /**
+     * Applies an event to a feeling, a good one grown by {@code warmth}: {@code delta * (1 + warmth)}, its fraction
+     * kept as a chance of one more ({@code roll} in [0, 1)). Bad events and the daily drift are never scaled.
+     */
+    public static int apply(int value, Event event, double warmth, double roll) {
+        if (event.delta <= 0 || warmth <= 0) return apply(value, event);
+        double grown = event.delta * (1 + warmth);
+        int delta = (int) Math.floor(grown) + (roll < grown - Math.floor(grown) ? 1 : 0);
+        return clamp(value + delta);
     }
 
     public static int apply(int value, Event event) {

@@ -49,14 +49,16 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
  *   <li>{@code defense.block}: a shield block wears the shield less.</li>
  *   <li>{@code trade.prices}: a villager's prices drop while you trade (vanilla clears it when trading stops).</li>
  * </ul>
- * {@link #spareOne} is the "less material" verb the crafting stations call (Cook's Table, crafting stump).
+ * {@link #spareOne} is the "less material" verb the crafting stations call (Cook's Table, crafting stump); an
+ * Engineering station's is {@code engineering.spare_parts} (#1266).
  */
 public final class SkillPassives {
     /** Which saving stat each station skill's "less material" bonus reads. */
     private static final Map<Skill, String> MATERIAL = Map.of(
             Skill.CONSTRUCTION, "construction.material",
             Skill.TAILORING, "tailoring.thread",
-            Skill.COOKING, "cooking.waste");
+            Skill.COOKING, "cooking.waste",
+            Skill.ENGINEERING, "engineering.spare_parts");   // #1266: the engineering bench and grand assembly table
     /** How near a villager trading with the player stands (vanilla's trade reach is 8 blocks). */
     private static final double TRADE_REACH = 8;
 

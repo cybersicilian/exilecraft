@@ -56,6 +56,7 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.register(DailyTick.class);
         com.cybersicilian.exile_commons.world.TrophyWard.init();
         com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
+        com.cybersicilian.exile_commons.town.Relationship.warmth = ExileCommons::tradeWarmth;   // Trade warms folk faster (#1266)
         // Core's coin turret fires our coins as Coin Cannon shots (#505).
         com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
                 new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));
@@ -71,6 +72,13 @@ public final class ExileCommons {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.register(com.cybersicilian.exile_commons.client.RoomViewCapture.class);
         }
+    }
+
+    /** Trade's {@code trade.relationships} bonus of an online player; 0 for anyone offline. */
+    private static double tradeWarmth(java.util.UUID player) {
+        net.minecraft.server.MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        net.minecraft.server.level.ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(player);
+        return p == null ? 0 : com.cybersicilian.exile_core.skills.ExileSkills.bonus(p, "trade.relationships");
     }
 
     public static ResourceLocation id(String path) {

@@ -102,7 +102,7 @@ Separate from perks, every skill's raw level gives a flat bonus to its own work,
 | Trade | 20% better prices; relationships with townsfolk rise 50% faster |
 | Agility | +20% movement speed; 30% less stamina per move |
 | Smithing | +2 quality grades on forged parts; +25% forge heat retention |
-| Engineering | +20% speed on machines you build; 30% fewer breakdowns |
+| Engineering | +20% speed on machines you build; 30% chance an engineering-station craft hands back a part |
 | Arcana | +30% Resonance machine output; enchanting costs 30% less Resonance |
 | Alchemy | +40% brew strength and duration; nodes catch the marker from 50% farther |
 | Cooking | +2 quality grades on dishes; 30% less waste |

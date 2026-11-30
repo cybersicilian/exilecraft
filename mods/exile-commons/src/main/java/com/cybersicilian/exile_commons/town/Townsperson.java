@@ -83,6 +83,7 @@ public final class Townsperson {
     }
 
     public void feel(UUID player, Relationship.Event event) {
-        relationships.put(player, Relationship.apply(relationship(player), event));
+        relationships.put(player, Relationship.apply(relationship(player), event,
+                Relationship.warmth.applyAsDouble(player), java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
     }
 }

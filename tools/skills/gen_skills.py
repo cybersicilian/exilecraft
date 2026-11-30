@@ -44,7 +44,7 @@ STATS = {
     "trade": [("trade.prices", "better prices"), ("trade.relationships", "faster relationships with townsfolk")],
     "agility": [("agility.move_speed", "movement speed"), ("agility.stamina_cost", "less stamina per move")],
     "smithing": [("smithing.quality", "quality grades on forged parts"), ("smithing.heat_retention", "forge heat retention")],
-    "engineering": [("engineering.machine_speed", "speed on machines you build"), ("engineering.breakdowns", "fewer breakdowns")],
+    "engineering": [("engineering.machine_speed", "speed on machines you build"), ("engineering.spare_parts", "spare parts at engineering stations")],
     "arcana": [("arcana.resonance_output", "Resonance machine output"), ("arcana.enchant_cost", "less Resonance per enchantment")],
     "alchemy": [("alchemy.brew_strength", "brew strength and duration"), ("alchemy.catch_radius", "node catch distance")],
     "cooking": [("cooking.quality", "quality grades on dishes"), ("cooking.waste", "less waste")],

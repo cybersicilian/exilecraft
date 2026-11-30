@@ -215,6 +215,29 @@ class TownTest {
     }
 
     @Test
+    void tradeWarmthGrowsGoodFeelingsOnly() {   // #1266: trade.relationships, 0.5 at level 99
+        assertEquals(12, Relationship.apply(0, Relationship.Event.WORK_ORDER_DONE, 0.5, 0.99), "8 grows to 12");
+        assertEquals(2, Relationship.apply(0, Relationship.Event.TRADE, 0.5, 0.4), "1.5: the half is a chance of one more");
+        assertEquals(1, Relationship.apply(0, Relationship.Event.TRADE, 0.5, 0.6));
+        assertEquals(1, Relationship.apply(0, Relationship.Event.TRADE, 0, 0), "no skill, no change");
+        assertEquals(-40, Relationship.apply(0, Relationship.Event.HARMED, 0.5, 0), "harm is never scaled");
+        assertEquals(29, Relationship.apply(30, Relationship.Event.DAILY_DRIFT, 0.5, 0), "nor the fade");
+        assertEquals(100, Relationship.apply(95, Relationship.Event.RELIEF, 0.5, 0), "still capped");
+
+        UUID player = UUID.randomUUID();
+        Townsperson smith = new Townsperson(UUID.randomUUID(), null);
+        java.util.function.ToDoubleFunction<UUID> before = Relationship.warmth;
+        Relationship.warmth = p -> p.equals(player) ? 0.5 : 0;
+        try {
+            smith.feel(player, Relationship.Event.WORK_ORDER_DONE);
+            smith.feel(UUID.randomUUID(), Relationship.Event.WORK_ORDER_DONE);
+        } finally {
+            Relationship.warmth = before;
+        }
+        assertEquals(12, smith.relationship(player), "feel reads the player's warmth");
+    }
+
+    @Test
     void relationshipsMoveAndGateService() {
         UUID player = UUID.randomUUID();
         Townsperson smith = new Townsperson(UUID.randomUUID(), "exile_frontier:tinker_smith");

@@ -426,3 +426,25 @@ Ian (30 Nov evening): `alchemy.brew_strength` should make brews stronger **and**
 3. **Coatings are not lengthened.** A coating's length is its hits, which already grow with grade; the bonus's grading
    half reaches them that way.
 4. The skill line reads "stronger and longer brews" again.
+
+## Engineering's second passive is spare parts; Trade warms townsfolk (#1266)
+
+Ian (30 Nov evening): rewrite `engineering.breakdowns` as a verb that reads a system we already have; no breakdown
+system gets built.
+
+1. **`engineering.breakdowns` is now `engineering.spare_parts`** (0.3 at 99): a craft at an Engineering station (the
+   engineering bench and the grand assembly table, both `"skill": "engineering"` in `exile/stations`) may hand back
+   one of its parts unused. It is the stations' existing "less material" verb (`SkillPassives.spareOne`, already
+   Construction's, Tailoring's and Cooking's), read through `SkillPassives.MATERIAL`, so it needed one map entry and
+   no new system. Chosen over faster wrench work (Create's wrench already dismantles at once, so there is nothing to
+   speed) and cheaper gear repair (that is Smithing's, via `GearRepair`). Recipes that craft back into their inputs
+   are never spared, as for the other stations.
+2. **`trade.relationships` is read now** (0.5 at 99): every good feeling a townsperson takes toward the player
+   (a trade, a liked gift, a finished work order, courting, relief, defending the town) grows by that share, its
+   fraction kept as a chance of one more (`Relationship.apply(value, event, warmth, roll)`). Bad events and the daily
+   fade are never scaled. `Townsperson.feel` reads `Relationship.warmth`, which Exile Commons sets to the online
+   player's Trade bonus; an offline player warms at the base rate.
+3. **Still waiting on their systems** (left on #1266): `arcana.resonance_output` and `arcana.crystal_growth` (no
+   Resonance machine or focus crystal exists; Liquid Resonance is a Create mixer recipe), `engineering.machine_speed`
+   (each machine mod ticks its own way; a hook per mod is more than a small change), `exploration.survey_radius` (the
+   map item that draws survey layers isn't built, #520), `tailoring.quality` (no tailoring quality grades exist).
