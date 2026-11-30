@@ -458,17 +458,17 @@ the defaults applied, are in its notes:
 2. **Charged certus by Resonance: keep.** A Create spout fills certus quartz with 100 mB of Liquid Resonance. AE2's
    charger and Crafts & Additions' charging recipe are cut, so there is one way (rule 1), and the charge is Resonance
    rather than power (rule 8). Applied: keep. The charger recipe's ID is unverified: boot test deferred to #632.
-3. **Accelerator stardust duplicates CelesTech's.** CelesTech's resonant pulverizer already makes stardust from stellar
-   slag, starlight crystal and presolar grain, all Act 9 space finds, and stardust's only use is the condenser, also
-   Act 9. The accelerator's Resonium + charged certus collision was a fourth way to the same output at the same act
-   (rule 1), from Act 3 materials. Options: (a) cut it, and stardust stays CelesTech's; (b) make the accelerator
-   stardust's one source: each space find collides with charged certus into stardust, and the pulverizer's three
-   recipes are cut, so the trip to space stays and Resonance is the catalyst; (c) keep both. Recommend (b): it keeps
-   seam 6, which Ian picked, under rule 1. Applied: (a), because (b) needs the pulverizer recipes' IDs from the jar;
-   the recipe file stays with a `neoforge:false` condition, so the switch is one line.
+3. **Accelerator stardust duplicated CelesTech's.** CelesTech's resonant pulverizer made stardust from stellar slag,
+   starlight crystal and presolar grain (`celestech:triturador/escoria`, `polvo_estelar`, `polvo_estelar_grano`; 1, 4
+   and 2 stardust), all Act 9 space finds, and stardust's only use is the condenser, also Act 9. The first seam 6
+   recipe (Resonium + charged certus) was a fourth way to the same output from Act 3 materials (rule 1). Options: (a)
+   cut seam 6, and stardust stays CelesTech's; (b) the accelerator is stardust's one source: each space find collides
+   with charged certus into the same count, and the pulverizer's three are cut, so the trip to space stays and
+   Resonance is the catalyst; (c) keep both. Recommend (b): it keeps seam 6, which Ian picked, under rule 1. Applied:
+   (b), in `oritech/recipe/particle/stardust_from_*.json`; the Resonium recipe is gone.
 4. **Amethyst counts as Resonium.** `#c:gems/resonium` holds `minecraft:amethyst_shard` beside the salts, so amethyst
    passes wherever Resonium is asked for: a material-role collision (rule 11) for the materials family. Applied:
-   nothing yet; no #558 recipe uses the tag now.
+   nothing yet; no #558 recipe uses the tag.
 
 ## materials
 
