@@ -7,7 +7,22 @@
   "mixins": [
     "SableCollidePortalMixin",
     "SableTrackingPortalMixin",
-    "SableIdlePhysicsMixin"
+    "SableIdlePhysicsMixin",
+    "SableEntityGetterPortalMixin",
+    "numismatics.CoinAccessor",
+    "numismatics.CoinMixin",
+    "numismatics.SliderStylePriceBehaviourMixin",
+    "numismatics.AndesiteDepositorBlockMixin",
+    "numismatics.VendorBlockEntityMixin",
+    "numismatics.AbstractDepositorBlockEntityMixin",
+    "numismatics.BankAccountMixin",
+    "numismatics.GlobalBankManagerMixin",
+    "numismatics.CoinBagSlotMixin",
+    "numismatics.CoinDisplaySlotMixin",
+    "tradingpost.TradingPostHallMixin",
+    "undergarden.DenizenSpearGoalMixin",
+    "undergarden.DenizenThrowMixin",
+    "moremobvariants.ServerPayloadsMixin"
   ],
   "client": [
     "SableStandupPortalMixin"

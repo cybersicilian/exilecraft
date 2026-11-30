@@ -2,6 +2,7 @@ package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.logic.SightGrid;
+import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.order.Sight;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -27,14 +28,14 @@ import org.joml.Matrix4f;
 /**
  * Covers what the post can't see while the view is open. The ground round the post is a {@link SightGrid} of
  * {@link #CELL}-block cells; each tick {@link #BUDGET} of them are tested with the same ray the server orders by
- * ({@link Sight#clear}), from the commander's eye at the post to just above the cell's top. Hidden cells get a dark
+ * ({@link Lookout#clear}), from the commander's eye at the post to just above the cell's top. Hidden cells get a dark
  * cap over their top and skirts down their sides to lower neighbours, so cliffs and the far sides of hills are
  * covered too; mobs standing in them aren't drawn ({@code mixin/EntityRenderDispatcherMixin}). The caps are one
  * vertex buffer, rebuilt at most twice a second while cells change.
  */
 @EventBusSubscriber(modid = ExileCommand.MODID, value = Dist.CLIENT)
 public final class FogOfWar {
-    static final int CELL = 2, BUDGET = 600, REBUILD_TICKS = 10;
+    static final int CELL = 2, BUDGET = 600, REBUILD_TICKS = 10, LOAD_TICKS = 40;
     /** Cells this close to the post count as seen: the post itself. */
     static final int NEAR = 2;
     /**
@@ -53,6 +54,8 @@ public final class FogOfWar {
     private static BlockPos post = BlockPos.ZERO;
     private static boolean dirty;
     private static int sinceBuild;
+    /** Ticks since the cover last looked for land that has loaded since. */
+    private static int sinceLoad;
 
     private FogOfWar() {
     }
@@ -83,7 +86,7 @@ public final class FogOfWar {
     }
 
     /** Tests the next cells from {@code eye} and rebuilds the cover when enough has changed. */
-    static void tick(Level level, Vec3 eye) {
+    static void tick(Level level, Lookout look) {
         SightGrid g = grid;
         if (g == null) return;
         for (int i : g.next(BUDGET)) {
@@ -92,20 +95,24 @@ public final class FogOfWar {
                 g.setTop(i, top);
                 dirty = true;
             }
-            dirty |= g.set(i, seen(level, g, i, eye) ? SightGrid.SEEN : SightGrid.HIDDEN);
+            dirty |= g.set(i, seen(level, g, i, look) ? SightGrid.SEEN : SightGrid.HIDDEN);
+        }
+        if (++sinceLoad >= LOAD_TICKS) {
+            sinceLoad = 0;
+            dirty = true;
         }
         if (dirty && ++sinceBuild >= REBUILD_TICKS) {
-            rebuild(g);
+            rebuild(level, g);
             dirty = false;
             sinceBuild = 0;
         }
     }
 
-    private static boolean seen(Level level, SightGrid g, int i, Vec3 eye) {
+    private static boolean seen(Level level, SightGrid g, int i, Lookout look) {
         double dx = g.centreX(i) - (post.getX() + 0.5), dz = g.centreZ(i) - (post.getZ() + 0.5);
         double d2 = dx * dx + dz * dz;
-        if (d2 <= NEAR * NEAR || d2 <= OWN * OWN && g.top(i) > eye.y - 1) return true;
-        return Sight.clear(level, eye, new Vec3(g.centreX(i), g.top(i) + 0.5, g.centreZ(i)));
+        if (d2 <= NEAR * NEAR || d2 <= OWN * OWN && g.top(i) > look.eye().y - 1) return true;
+        return look.clear(level, new Vec3(g.centreX(i), g.top(i) + 0.5, g.centreZ(i)));
     }
 
     /** The highest top among the cell's columns: the cover sits on it. */
@@ -119,17 +126,25 @@ public final class FogOfWar {
         return y;
     }
 
-    private static void rebuild(SightGrid g) {
+    /**
+     * Rebuilds the cover. A cell whose land hasn't loaded has no top yet (the world's floor): it gets one once its
+     * chunk loads, and until then it isn't covered and nothing hangs down to it, so no slab drops into the void.
+     */
+    private static void rebuild(Level level, SightGrid g) {
         BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        int floor = level.getMinBuildHeight();
         for (int i = 0; i < g.size * g.size; i++) {
-            if (g.state(i) == SightGrid.SEEN) continue;
+            if (g.top(i) <= floor && level.hasChunk(g.minX(i) >> 4, g.minZ(i) >> 4)) g.setTop(i, top(level, g, i));
+        }
+        for (int i = 0; i < g.size * g.size; i++) {
+            if (g.state(i) == SightGrid.SEEN || g.top(i) <= floor) continue;
             float x0 = g.minX(i) - g.originX, z0 = g.minZ(i) - g.originZ, x1 = x0 + g.cell, z1 = z0 + g.cell;
             float y = g.top(i) + LIP;
             quad(b, x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1);
             for (int[] s : sides) {
                 int n = g.neighbour(i, s[0], s[1]);
-                float low = n < 0 ? y - EDGE_DROP : g.top(n) + LIP;
+                float low = n < 0 || g.top(n) <= floor ? y - EDGE_DROP : g.top(n) + LIP;
                 if (low >= y) continue;
                 if (s[0] != 0) {
                     float ex = s[0] == 1 ? x1 : x0;

@@ -2,6 +2,19 @@
   "family": "nature",
   "about": "Living things and the calendar: Dynamic Trees is the one tree system (growth and felling), Serene Seasons the one season clock, Complicated Bees the one breeding and genetics system, Bok's Butterflies the bug collecting.",
   "mods": {
+    "mysticalagradditions": {
+      "name": "Mystical Agradditions",
+      "subsystems": {
+        "insanium": {"name": "Insanium and the boss seeds", "pillar": "make", "act": 9,
+          "role": "A sixth grist above pure grist that grows the boss materials (Nether Stars, Dragon Eggs, Gaia Spirits), plus one paxel per grist.",
+          "leaf": "boss materials without the fight, at the end of the ladder",
+          "takes": [
+            {"from": "mysticalagriculture:resource_crops", "via": "host", "what": "the infusion altar, grist and farmland"},
+            {"from": "oritech:machines", "via": "material", "what": "a Prometheum ingot per Insanium"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 65"}
+          ]}
+      }
+    },
     "dynamictrees": {
       "name": "Dynamic Trees",
       "subsystems": {
@@ -101,8 +114,79 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
           ]}
       }
+    },
+    "weather2": {
+      "name": "Weather, Storms & Tornadoes",
+      "subsystems": {
+        "storms": {"name": "Storms, tornadoes, sandstorms and wind", "pillar": "survive", "act": 0,
+          "role": "The pack's one weather engine: what the weather is (storms, tornadoes, sandstorms, wind); Exile Core decides what it does.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "forms over the overworld's biomes"}
+          ]}
+      }
+    },
+    "mysticalagriculture": {
+      "name": "Mystical Agriculture",
+      "subsystems": {
+        "resource_crops": {"name": "Resource crops", "pillar": "make", "act": 7,
+          "role": "Essence seeds that grow materials on farmland: the first renewable source of ores and materials, opened at Act 7 with the other infinite sources.",
+          "leaf": "A source: its essences go back into its own seeds and the materials they make.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming"},
+            {"from": "minecraft:farming", "via": "place", "what": "farmland and crops"}
+          ]}
+      }
+    },
+    "enhancedcelestials": {
+      "name": "Enhanced Celestials",
+      "subsystems": {
+        "lunar_events": {"name": "Lunar events (blood, blue, harvest and super moons)", "pillar": "survive", "act": 0,
+          "role": "Random overworld nights change the night: a blood moon doubles monster spawns and blocks sleep, a harvest moon gives better harvests; the blue moon's chest luck is emptied (fit: #613).",
+          "leaf": "A night event; nothing is made from it.",
+          "takes": [
+            {"from": "minecraft:mobs", "via": "host", "what": "blood moons raise the overworld's monster spawns"},
+            {"from": "minecraft:farming", "via": "host", "what": "harvest moons improve crop harvests"}
+          ]}
+      }
+    },
+    "autumnity": {
+      "name": "Autumnity",
+      "subsystems": {
+        "biomes": {"name": "Maple forest, pumpkin fields and the maple hut", "pillar": "explore", "act": 1,
+          "role": "The autumn country of the Settling ring: maple forests and pumpkin fields with foul berries, autumn crocus and wild giant pumpkins, and the witch's maple hut; the only place maples grow.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "Blueprint's biome slice takes a cold niche of the map; the ring layer keeps it to the Settling ring"}
+          ]},
+        "maple": {"name": "Maple wood and sap", "pillar": "build", "act": 1,
+          "role": "The maple wood set, a warm orange wood of its own, and the sappy maple log tapped with a bottle: the pack's one tree sap.",
+          "takes": [
+            {"from": "autumnity:biomes", "via": "place", "what": "maple forests"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Logging (#minecraft:logs) and Construction at the carpentry bench"}
+          ]},
+        "food": {"name": "Foul berries, maple syrup, pumpkin bread and foul soup", "pillar": "survive", "act": 1,
+          "role": "Autumn foods: maple syrup (the pack's one syrup, the topping for Supplementaries' pancakes), pumpkin bread, and foul berries whose Foul Taste lets you eat past full.",
+          "leaf": "Eaten: rated by Exile Core's food table (foods/autumnity.json) and cooked at the Cook's Table (kitchen_recipes/autumnity.json); Supplementaries' pancake takes the syrup through its own pancake_syrup tag.",
+          "takes": [
+            {"from": "autumnity:maple", "via": "part", "what": "sap boiled into syrup"},
+            {"from": "autumnity:biomes", "via": "place", "what": "foul berry bushes"},
+            {"from": "minecraft:farming", "via": "material", "what": "pumpkins and wheat"},
+            {"from": "sereneseasons:seasons", "via": "gate", "what": "foul berries grow in summer and autumn"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the kitchen"}
+          ]},
+        "pumpkins": {"name": "Giant pumpkins and jack o'lanterns", "pillar": "build", "act": 0,
+          "role": "Giant pumpkins built from eight slices, carved and lit, and the soul and redstone jack o'lanterns: blue soul light and a lantern a redstone signal lights.",
+          "leaf": "Decor and light.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "four pumpkins a slice"},
+            {"from": "minecraft:redstone", "via": "part", "what": "a redstone torch (Act 1)", "optional": true},
+            {"from": "minecraft:nether", "via": "material", "what": "a soul torch from soul soil (Act 4)", "optional": true}
+          ]}
+      }
     }
   },
   "excluded": {
+    "coroutil": "Library for Weather, Storms & Tornadoes.",
+    "cucumber": "Library for Mystical Agriculture.",
+    "blueprint": "Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden."
   }
 }

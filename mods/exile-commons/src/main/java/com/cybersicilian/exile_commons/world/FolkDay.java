@@ -48,7 +48,7 @@ final class FolkDay {
         phase = now;
         boolean watch = person.isGuard();
         BlockPos anchor = switch (now) {
-            case WORK -> work(level).orElse(person.home());
+            case WORK -> Payroll.station(level, person).or(() -> work(level)).orElse(person.home()); // a hired hand's station
             case SLEEP -> watch ? person.home() : bed(level).orElse(person.home());
             case MARKET, WAKE, EVENING -> person.home();
         };

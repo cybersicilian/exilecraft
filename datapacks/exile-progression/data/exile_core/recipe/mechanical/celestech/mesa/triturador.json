@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:grindstone"
+    },
+    "H": {
+      "tag": "c:ingots/platinum"
+    },
+    "P": {
+      "item": "create:mechanical_piston"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "W": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "HP  PH",
+    "GWRRWG",
+    "HHHHHH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:resonant_pulverizer"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

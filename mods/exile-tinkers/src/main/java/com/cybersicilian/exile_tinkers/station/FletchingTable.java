@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.station;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.ArrayList;
@@ -105,7 +106,7 @@ public final class FletchingTable {
             int index) {
         MaterialVariantId material = IMaterialItem.getMaterialFromStack(held);
         if (!parts.get(index).canUseMaterial(material.getId())) {
-            Bench.say(player, "exile_tinkers.fletching.unknown");
+            if (player instanceof ServerPlayer server) Cue.no(server, pos);
             return;
         }
         ItemStack one = held.copyWithCount(1);
@@ -119,7 +120,7 @@ public final class FletchingTable {
             List<IToolPart> parts) {
         List<Worktop.Placed> on = Worktop.items(level, pos);
         if (on.isEmpty()) {
-            Bench.say(player, "exile_tinkers.fletching.hint");
+            if (player instanceof ServerPlayer server) Cue.no(server, pos);
             return;
         }
         List<MaterialVariant> materials = new ArrayList<>();
@@ -127,7 +128,7 @@ public final class FletchingTable {
             ItemStack placed = Worktop.get(level, pos, slot(part));
             if (placed.isEmpty()) {
                 ItemStack last = Worktop.take(level, pos, on.getLast().slot());
-                Bench.say(player, "exile_tinkers.fletching.took", last.getHoverName());
+                Cue.took(level, pos);
                 Bench.handBack(player, last);
                 return;
             }

@@ -16,6 +16,19 @@ public interface ResonanceStore {
     /** What it can hold, in {@link #unit()}. */
     long capacity();
 
-    /** Adds {@code amount} of {@link #unit()}, or takes it away when negative. Callers stay within stored and capacity. */
+    /**
+     * Adds {@code amount} of {@link #unit()}, or takes it away when negative. Callers stay within stored, capacity,
+     * {@link #maxIn()} and {@link #maxOut()}, so the vessel takes all of it.
+     */
     void add(long amount);
+
+    /** The most one fill may add, in {@link #unit()}: a vessel with a per-transfer limit says so here. */
+    default long maxIn() {
+        return Long.MAX_VALUE;
+    }
+
+    /** The most one drain may take, in {@link #unit()}. */
+    default long maxOut() {
+        return Long.MAX_VALUE;
+    }
 }

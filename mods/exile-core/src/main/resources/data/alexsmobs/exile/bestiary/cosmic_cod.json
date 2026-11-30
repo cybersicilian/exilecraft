@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/cosmic_cod",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.cosmic_cod.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.cosmic_cod.behaviour"
 }

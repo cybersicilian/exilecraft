@@ -1,0 +1,15 @@
+{
+  "entity": "species:treeper",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:old_growth_pine_taiga"
+  ],
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.species.treeper.lore",
+  "behaviour": "exile_core.bestiary.species.treeper.behaviour"
+}

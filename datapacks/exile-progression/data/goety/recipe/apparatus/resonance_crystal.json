@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "c:gems/prismarine"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "item": "goety:wind_core"
+    }
+  ],
+  "reagent": {
+    "tag": "c:storage_blocks/jade"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:resonance_crystal"
+  },
+  "sourceCost": 10
+}

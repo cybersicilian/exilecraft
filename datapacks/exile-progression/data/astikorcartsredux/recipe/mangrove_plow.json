@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "r": {
+      "tag": "exile_core:cordage"
+    },
+    "p": {
+      "item": "minecraft:mangrove_planks"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "w": {
+      "item": "astikorcartsredux:wheel"
+    }
+  },
+  "pattern": [
+    "r p",
+    "pip",
+    "w w"
+  ],
+  "result": {
+    "count": 1,
+    "id": "astikorcartsredux:mangrove_plow"
+  }
+}

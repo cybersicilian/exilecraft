@@ -9,7 +9,7 @@
   "minecraft:lectern": {"category": "desk", "value": 5, "room": "study", "act": 1},
   "minecraft:flower_pot": {"category": "decor", "value": 1, "room": "any", "act": 0},
   "#minecraft:wool_carpets": {"category": "rug", "value": 1, "room": "any", "act": 0},
-  "minecraft:lantern": {"category": "lamp", "value": 2, "room": "any", "act": 0},
+  "minecraft:lantern": {"category": "lamp", "value": 2, "room": "any", "act": 1},
   "minecraft:chest": {"category": "storage", "value": 2, "room": "any", "act": 0},
   "minecraft:trapped_chest": {"category": "storage", "value": 2, "room": "any", "act": 1},
   "minecraft:ender_chest": {"category": "storage", "value": 5, "room": "any", "act": 8},

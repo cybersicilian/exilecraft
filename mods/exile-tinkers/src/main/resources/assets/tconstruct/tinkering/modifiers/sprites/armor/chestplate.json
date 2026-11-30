@@ -1,0 +1,20 @@
+{
+  "constant": {
+    "_trim_inlay_loose": {
+      "type": "tconstruct:crafted",
+      "model": {
+        "type": "tconstruct:custom_trim",
+        "root": "exile_tinkers:item/inlay/chestplate_loose"
+      },
+      "modifier": "exile_tinkers:inlay_loose"
+    },
+    "_trim_inlay_askew": {
+      "type": "tconstruct:crafted",
+      "model": {
+        "type": "tconstruct:custom_trim",
+        "root": "exile_tinkers:item/inlay/chestplate_askew"
+      },
+      "modifier": "exile_tinkers:inlay_askew"
+    }
+  }
+}

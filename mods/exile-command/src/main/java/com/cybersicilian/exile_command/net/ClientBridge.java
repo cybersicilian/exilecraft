@@ -9,7 +9,7 @@ final class ClientBridge {
     }
 
     static void open(CommandNetwork.OpenView msg) {
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TacticalScreen.open(msg.post(), msg.range());
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TacticalScreen.open(msg.post(), msg.range(), msg.land());
     }
 
     static void units(CommandNetwork.Units msg) {

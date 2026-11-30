@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "minecraft:packed_ice",
-    "minecraft:blue_ice"
+    "minecraft:blue_ice",
+    {
+      "id": "brewinandchewin:ice_crate",
+      "required": false
+    }
   ]
 }

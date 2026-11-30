@@ -3,10 +3,14 @@ package com.cybersicilian.exile_core.stamina;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
+import java.util.List;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -22,7 +26,6 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Server-owned work budget. Movement integrations spend through the same API as vanilla actions. */
@@ -186,8 +189,14 @@ public final class Stamina {
         long now = now(player);
         if (meter.lastMelee == now) return; // one action if an integration also reports the same swing
         meter.lastMelee = now;
+        for (Predicate<ServerPlayer> free : FREE_SWINGS) if (free.test(player)) return;
         spend(player, MELEE_COST);
     }
+
+    private static final List<Predicate<ServerPlayer>> FREE_SWINGS = new CopyOnWriteArrayList<>();
+
+    /** A source of swings that cost nothing (the fury flask, #97); each is asked on every melee swing. */
+    public static void freeSwings(Predicate<ServerPlayer> when) { FREE_SWINGS.add(when); }
 
     private static void reset(Player player) {
         if (!(player instanceof ServerPlayer sp) || player instanceof FakePlayer) return;
@@ -225,7 +234,7 @@ public final class Stamina {
         if (force || shudder || previous == null || next.enabled() != previous.enabled() || next.max() != previous.max()
                 || Math.abs(next.value() - previous.value()) >= SYNC_STEP || endpoint || low) {
             SENT.put(player.getUUID(), next);
-            PacketDistributor.sendToPlayer(player, next);
+            ToClient.send(player, next);
         }
     }
 

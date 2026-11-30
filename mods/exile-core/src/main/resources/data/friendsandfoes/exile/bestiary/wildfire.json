@@ -9,5 +9,7 @@
   "drops": "friendsandfoes:entities/wildfire",
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.friendsandfoes.wildfire.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.wildfire.behaviour"
 }

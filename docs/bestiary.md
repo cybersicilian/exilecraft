@@ -6,8 +6,10 @@ The Artificer's Bestiary (design bible: "Combat skills, the bestiary and the map
     data/<namespace>/exile/bestiary/<entity path>.json
 
 The file is named after its entity. The record that reads it is `com.cybersicilian.exile.rules.bestiary.BestiaryEntry`
-in `libs/exile-rules` (pure Java, tested in `BestiaryEntryTest`); Exile Core will load the files through it, and until
-then Exile Frontier's `BestiaryCheck` reads and validates them on every data reload, so a bad file is a startup error.
+in `libs/exile-rules` (pure Java, tested in `BestiaryEntryTest`). Exile Core's `bestiary.BestiaryBook` loads every
+namespace's pages through it on each data reload: a file that does not parse or is invalid is an error in the log and
+is skipped, an entity id that does not exist is a warning, and one warning lists the living entity types (anything
+but `MobCategory.MISC`) that have no page.
 
 ## Fields
 
@@ -17,7 +19,7 @@ then Exile Frontier's `BestiaryCheck` reads and validates them on every data rel
 | `kind` | no (`monster`) | `monster`, `boss`, `creature` or `townsfolk`: picks the default stages and the page's look |
 | `act` | no (0) | The act the creature belongs to, 0 to 12 |
 | `level` | no (act x 10, at least 1) | Its usual Exile level, 1 to 100. A monster spawned with Core's `exile_core:level` tag shows that instead |
-| `habitat` | yes | One id or a list: dimensions, biomes or structures where it is found |
+| `habitat` | yes | One id or a list: dimensions, biomes or structures where it is found, or `#` biome or structure tags. It also decides whether a world shows the page at all (below), so list every place |
 | `drops` | no | The loot table the drops page lists (`namespace:entities/<path>`) |
 | `weaknesses` | no | Damage kinds it takes more from (`blunt`, `blades`, `piercing`, `ranged`, `fire`, `cold`, `lightning`, ...) |
 | `resistances` | no | Damage kinds it takes less from |
@@ -26,7 +28,7 @@ then Exile Frontier's `BestiaryCheck` reads and validates them on every data rel
 | `stages` | no (by kind) | What each study count reveals, see below |
 
 The name and the sketch come from the entity: its translation key, and `assets/<namespace>/textures/bestiary/<path>.png`
-when the art lands (#14); until then the page draws the entity itself.
+when one exists (Frontier ships sketches for its four first-slice mobs, #14); without one the page draws the entity itself.
 
 ## Stages
 
@@ -72,6 +74,54 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   artificer order's engines). A name sits at one rank only, and each family under one order.
 - **What the book shows:** the page reveals the full name at the habitat stage, with the lineage (kingdom to
   species) down the margin and a kin line naming the other subspecies and forms studied so far.
+## The book in play
+
+- **Studies** are kept per player (attachment `exile_core:bestiary_studies`, kept through death). A player's kill of a
+  creature is `studies_per_kill` studies (default 1); the sketching kit (use on a creature in sight, within
+  `sketch_reach`) is one study without killing, then `sketch_cooldown_ticks`, and wears out (64 uses).
+- **Reaching a stage** pays `study_xp` (default 30) Exploration XP, five times over the first time, and says so on the
+  action bar. The numbers live in `config/exile_core-bestiary.toml`.
+- **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied, then a locked `???` row for each
+  other creature this world can hold, with studied of total in the header, and shows the selected page with only the
+  fields its stage has revealed (the server sends nothing else; for unstudied creatures, only their count). The Artificer's Bestiary item opens the
+  Ledger on that spread. Until the sketches land (#14) the page draws the creature itself.
+- Core ships pages for a few vanilla mobs (`data/minecraft/exile/bestiary/`); every other mod ships its own.
+
+## The book in play
+
+- **Studies** are kept per player (attachment `exile_core:bestiary_studies`, kept through death). A player's kill of a
+  creature is `studies_per_kill` studies (default 1); the sketching kit (use on a creature in sight, within
+  `sketch_reach`) is one study without killing, then `sketch_cooldown_ticks`, and wears out (64 uses).
+- **Catching** a critter whole is one study too (#414): an item in `#exile_core:critter_catchers` (Supplementaries'
+  jar and cage, the water bucket for fish, axolotls and tadpoles) used on a creature that is then taken, not killed
+  (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+- **Reaching a stage** pays `study_xp` (default 30) Exploration XP, five times over the first time, with a page-turn
+  sound (no text: the Ledger shows what was learned). The numbers live in `config/exile_core-bestiary.toml`.
+- **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied, then a locked `???` row for each
+  other creature this world can hold, with studied of total in the header, and shows the selected page with only the
+  fields its stage has revealed (the server sends nothing else; for unstudied creatures, only their count). The Artificer's Bestiary item opens the
+  Ledger on that spread. Until the sketches land (#14) the page draws the creature itself.
+- Core ships pages for a few vanilla mobs (`data/minecraft/exile/bestiary/`); every other mod ships its own.
+
+## Which creatures a world shows
+
+A world's biome layout is fixed when it is made: before any terrain exists, each dimension's generator already says
+which biomes and structures it can ever have. Once the server has started, Exile Core reads that
+(`bestiary/WorldRange`, read again when tags reload) into a `SpawnRange` (`libs/exile-rules`, tested in
+`SpawnRangeTest`): the dimensions, the possible biomes and their tags, the possible structures and their tags (a
+structure counts only where one of its own biomes is possible), and every entity that those biomes' spawn lists or
+those structures' spawn overrides name, with biome and structure modifiers applied.
+
+A page is left out of the book, and out of its total, when the creature is in none of those spawn lists **and** every
+id in its `habitat` is one the game knows but this world lacks. The check errs toward keeping pages:
+
+- an id the game does not know at all (a typo, a mod's spawn rule name) keeps the page;
+- a dimension id is present whenever that dimension is, so a mob that comes from an event, a conversion, a summon,
+  a spawner or a boss altar keeps its page by naming its dimension (`minecraft:overworld`);
+- a creature the player has studied anyway (a spawn egg) always shows.
+
+So a mob that only spawns by code, not by a biome's spawn list, needs a dimension or a structure in its `habitat`.
+The server log says how many biomes and structures the world can hold.
 
 ## Checklist for a new mob
 
@@ -80,3 +130,5 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
 3. Name it in `tools/bestiary/species.csv` (adding a genus to `genera.csv` only when no existing genus fits), then
    run `python3 tools/bestiary/gen_systema.py`.
 4. In Exile Frontier, add the type to `BestiaryCheck.LIVING` so a missing page fails loudly.
+5. Check the log after a reload: Core warns once, with names, about living entity types that have no page. Exile Frontier also
+   keeps a hard error for its own mobs (step 4).

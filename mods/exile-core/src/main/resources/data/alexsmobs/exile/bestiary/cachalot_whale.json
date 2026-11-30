@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_deep_ocean"
   ],
-  "drops": "alexsmobs:entities/cachalot_whale"
+  "drops": "alexsmobs:entities/cachalot_whale",
+  "lore": "exile_core.bestiary.alexsmobs.cachalot_whale.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.cachalot_whale.behaviour"
 }

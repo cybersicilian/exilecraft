@@ -1,0 +1,69 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): every structure in this set is cut (mvs:small_well, mvs:small_copper_well, mvs:small_tower_well, mvs:well, mvs:rare_well, mvs:rocky_well, mvs:oak_well, mvs:birch_well, mvs:dark_oak_well, mvs:spruce_well, mvs:jungle_well, mvs:acacia_well, mvs:desert_well, mvs:snowy_well); frequency 0 keeps the set valid.",
+  "placement": {
+    "min_distance_from_world_origin": 150,
+    "salt": 336692254,
+    "separation": 18,
+    "spacing": 24,
+    "type": "moogs_structures:advanced_random_spread",
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "mvs:small_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:small_copper_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:small_tower_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:rare_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:rocky_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:oak_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:birch_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:dark_oak_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:spruce_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:jungle_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:acacia_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:desert_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:snowy_well",
+      "weight": 1
+    }
+  ]
+}

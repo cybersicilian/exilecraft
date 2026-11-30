@@ -13,5 +13,7 @@
   ],
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.crimson_mosquito.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.crimson_mosquito.behaviour"
 }

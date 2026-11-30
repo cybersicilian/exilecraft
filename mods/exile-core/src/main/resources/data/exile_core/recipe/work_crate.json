@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PK",
+    "PC"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "K": {
+      "item": "minecraft:charcoal"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:work_crate",
+    "count": 1
+  }
+}

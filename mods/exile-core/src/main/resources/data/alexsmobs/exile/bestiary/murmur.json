@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_cave"
   ],
-  "drops": "alexsmobs:entities/murmur"
+  "drops": "alexsmobs:entities/murmur",
+  "lore": "exile_core.bestiary.alexsmobs.murmur.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.murmur.behaviour"
 }

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/resonance_cell"
+  },
+  "overrides": [
+    { "predicate": { "exile_core:charge": 0.01 }, "model": "exile_core:item/resonance_cell_charged" }
+  ]
+}

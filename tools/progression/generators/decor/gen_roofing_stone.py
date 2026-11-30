@@ -2,7 +2,7 @@
 """Roofing and stone pass (#320): Macaw's Roofs and Stoneworks into the ledger, data pack, Chipped groups and families.
 
     python3 tools/progression/generators/decor/gen_roofing_stone.py --index DIR
-    python3 tools/progression/build.py --index DIR        # then regenerate the hidden tag and per-act data
+    python3 tools/progression/build.py --index DIR --write # then regenerate the hidden tag and per-act data
 
 DIR is a content index built by tools/progression/index_jars.py over a pack-run with both mods installed.
 Re-runnable: it drops the rows, files and tag entries it wrote last time before writing them again.

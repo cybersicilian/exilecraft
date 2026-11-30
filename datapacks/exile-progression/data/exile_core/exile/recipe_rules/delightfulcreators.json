@@ -1,0 +1,14 @@
+{
+  "remove": [
+    "delightfulcreators:emptying/apple_cider",
+    "delightfulcreators:emptying/hot_cocoa",
+    "delightfulcreators:filling/apple_cider",
+    "delightfulcreators:filling/hot_cocoa",
+    "delightfulcreators:mixing/apple_cider",
+    "delightfulcreators:mixing/hot_cocoa"
+  ],
+  "remove_outputs": [
+    "delightfulcreators:apple_cider_bucket",
+    "delightfulcreators:hot_cocoa_bucket"
+  ]
+}

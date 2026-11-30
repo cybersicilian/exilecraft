@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "values": [
+    "crabbersdelight:raw_clam_meat",
+    "crabbersdelight:clawster",
+    "crabbersdelight:shrimp",
+    {
+      "id": "quark:crab_leg",
+      "required": false
+    }
+  ]
+}

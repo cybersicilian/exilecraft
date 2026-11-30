@@ -1,0 +1,92 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+/**
+ * Item uses that need a perk, from {@code data/<ns>/exile/perk_uses/*.json}:
+ * <pre>{ "horseman:copper_horn": { "perk": "farming.training", "on": "entity", "sneaking": true } }</pre>
+ * {@code on} is {@code entity} (using the item on a mob), {@code use} (using it in the air) or {@code any} (the
+ * default); {@code sneaking} limits the gate to the sneaking use. Without the perk the use does nothing, and the mob or
+ * the player puffs smoke, as a mob does that refuses to be tamed.
+ */
+public final class PerkUses extends SimpleJsonResourceReloadListener {
+    public static final PerkUses INSTANCE = new PerkUses();
+
+    /** One gate: the perk node id, which uses it covers, and whether only the sneaking use. */
+    record Gate(String perk, boolean entity, boolean use, boolean sneaking) {}
+
+    private final Map<ResourceLocation, Gate> byItem = new HashMap<>();
+
+    private PerkUses() { super(new Gson(), "exile/perk_uses"); }
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(INSTANCE));
+        NeoForge.EVENT_BUS.addListener(PerkUses::onEntity);
+        NeoForge.EVENT_BUS.addListener(PerkUses::onUse);
+    }
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+        byItem.clear();
+        files.forEach((file, json) -> {
+            try {
+                for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
+                    JsonObject o = e.getValue().getAsJsonObject();
+                    String on = GsonHelper.getAsString(o, "on", "any");
+                    byItem.put(ResourceLocation.parse(e.getKey()), new Gate(GsonHelper.getAsString(o, "perk"),
+                            !on.equals("use"), !on.equals("entity"), GsonHelper.getAsBoolean(o, "sneaking", false)));
+                }
+            } catch (RuntimeException ex) {
+                ExileCore.LOGGER.error("Bad perk_uses file {}: {}", file, ex.getMessage());
+            }
+        });
+        ExileCore.LOGGER.info("Exile Core: {} perk-gated item uses", byItem.size());
+    }
+
+    /** The gate this use of the stack falls under, or null when the player may use it. */
+    Gate blocked(ServerPlayer player, ItemStack stack, boolean onEntity) {
+        Gate g = byItem.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        if (g == null || !(onEntity ? g.entity() : g.use()) || g.sneaking() && !player.isSecondaryUseActive()) return null;
+        return ExileSkills.has(player, g.perk()) ? null : g;
+    }
+
+    private static void onEntity(PlayerInteractEvent.EntityInteract e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || INSTANCE.blocked(p, e.getItemStack(), true) == null) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.FAIL);
+        refuse(e.getTarget());
+    }
+
+    private static void onUse(PlayerInteractEvent.RightClickItem e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || INSTANCE.blocked(p, e.getItemStack(), false) == null) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.FAIL);
+        refuse(p);
+    }
+
+    /** The puff of smoke a mob gives when it won't be tamed. */
+    private static void refuse(Entity at) {
+        if (at.level() instanceof ServerLevel level)
+            level.sendParticles(ParticleTypes.SMOKE, at.getX(), at.getY() + at.getBbHeight() * 0.75, at.getZ(), 7, 0.3, 0.3, 0.3, 0.02);
+    }
+}

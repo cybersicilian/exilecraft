@@ -4,7 +4,9 @@ import com.cybersicilian.exile_command.logic.ScreenRect;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.net.CommandNetwork;
 import com.cybersicilian.exile_command.net.UnitState;
+import com.cybersicilian.exile_command.compat.CoreWork;
 import com.cybersicilian.exile_command.order.OrderKind;
+import com.cybersicilian.exile_command.logic.Footprint;
 import com.cybersicilian.exile_command.order.Sight;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.ArrayList;
@@ -33,7 +35,7 @@ import org.lwjgl.glfw.GLFW;
  * a digit stores a group, the digit recalls it (twice turns to it), Tab shows the roster.
  */
 final class TacticalInput {
-    static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F;
+    static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F, WORK_MARK = 0xFF9FFF7F;
     private static final double CLICK_SLOP = 4, TURN_PER_PIXEL = 0.3, GRAB_PER_PIXEL = 0.004;
     private static final long DOUBLE_CLICK_MS = 300;
 
@@ -99,6 +101,7 @@ final class TacticalInput {
             case GLFW.GLFW_KEY_V -> stance();
             case GLFW.GLFW_KEY_PERIOD -> nextIdle();
             case GLFW.GLFW_KEY_TAB -> screen.roster.open = !screen.roster.open;
+            case GLFW.GLFW_KEY_T -> TerritoryLayer.toggle();
             case GLFW.GLFW_KEY_ESCAPE -> {
                 if (armed == null) return false;
                 armed = null;
@@ -195,7 +198,10 @@ final class TacticalInput {
         lastClickAt = now;
     }
 
-    /** Right click: attack the hostile under the cursor, else move to the ground there (shift queues it). */
+    /**
+     * Right click: attack the hostile under the cursor; else, on a station (a kiln's hatch, a grindstone), set the
+     * selected townspeople to work it; else move to the ground there (shift queues it).
+     */
     private void order(double x, double y) {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
@@ -204,10 +210,17 @@ final class TacticalInput {
         List<Entity> foes = new ArrayList<>(mc.level.getEntitiesOfClass(LivingEntity.class, new AABB(screen.post).inflate(screen.range),
                 e -> e instanceof Enemy && e.isAlive()));
         Entity foe = entityAt(x, y, foes);
-        BlockHitResult ground = Sight.hit(mc.level, ray[0], end, true);
+        BlockHitResult ground = Sight.hit(mc.level, ray[0], end, true, Footprint.NONE);
+        if (foe != null && !screen.land.contains(foe.getX(), foe.getZ())) {
+            screen.toast(Component.translatable("message.exile_command.outside_town"));
+            return;
+        }
         if (foe != null && (ground == null || foe.distanceToSqr(ray[0]) < ground.getLocation().distanceToSqr(ray[0]))) {
             send(OrderKind.ATTACK, foe.blockPosition(), foe.getId(), false, Stance.DEFENSIVE);
             screen.mark(foe.position(), ATTACK_MARK);
+        } else if (ground != null && CoreWork.loaded() && CoreWork.isStation(mc.level, ground.getBlockPos())) {
+            send(OrderKind.WORK, ground.getBlockPos(), -1, false, Stance.DEFENSIVE);
+            screen.mark(Vec3.atCenterOf(ground.getBlockPos()), WORK_MARK);
         } else {
             place(OrderKind.MOVE, x, y);
         }
@@ -217,6 +230,10 @@ final class TacticalInput {
     private void place(OrderKind kind, double x, double y) {
         BlockPos at = groundAt(x, y);
         if (at == null || screen.selected.isEmpty()) return;
+        if (!screen.land.contains(at.getX() + 0.5, at.getZ() + 0.5)) {
+            screen.toast(Component.translatable("message.exile_command.outside_town"));
+            return;
+        }
         send(kind, at, -1, Screen.hasShiftDown() && kind != OrderKind.PATROL, Stance.DEFENSIVE);
         int color = kind == OrderKind.ATTACK_MOVE ? ATTACK_MARK : kind == OrderKind.PATROL ? PATROL_MARK : MOVE_MARK;
         screen.mark(Vec3.atBottomCenterOf(at).add(0, 0.05, 0), color);
@@ -227,7 +244,7 @@ final class TacticalInput {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
         if (ray == null || mc.level == null) return null;
-        BlockHitResult ground = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(screen.range + 16)), true);
+        BlockHitResult ground = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(screen.range + 16)), true, Footprint.NONE);
         if (ground == null) return null;
         return ground.getDirection() == Direction.UP ? ground.getBlockPos().above() : ground.getBlockPos().relative(ground.getDirection());
     }

@@ -19,25 +19,52 @@ So the textures are our own designs drawn by Mojang's rules, and a family's vari
 - `designs_wild.py` holds the Wake ring's designs (Exile Wilderness), merged into the same table by `build_families.py`:
   - Chalk: soft lumps with faint bedding and flint grit, the same chalk with flint nodules (white cortex, glint, cast shadow), a polished slab, and small ashlar.
   - Wetland and coppice: a rush tuft with lateral seed heads, smooth hazel bark with lenticels, a stool top ringed with cut stubs, hazel shoots at three heights, woven wattle (withies in front of one stake and behind the next), and the withy item.
+- `designs_town.py` holds the town buildings' designs (Exile Command), merged the same way:
+  - Command Post: a campaign table, an oak top in mitred boards around a pinned parchment map (inked shore, river, compass cross, copper and brass pins), plank aprons, square legs shod in brass, and a brass pointer rod (#752).
+- `designs_redwood_items.py` draws the redwood door, sign, hanging sign, boat and chest boat item icons (#297). Only the boat and sign entity textures and the hanging-sign screen stay recolours, because they are UV atlases.
+- `coverage.py` names who draws every block texture in our mods: a family member, an `elsewhere` entry in `families.json` (a glob and its generator or a note, for hand art and names built in code), or a generator script that names the file. It exits 1 on any unowned texture.
 - `families.json` holds the ramps and the members. A member with `"draw"` is a design. A member with `"from"` recolours a vanilla texture; only entity and item textures do that (boats, signs, the door item), because their UV layout must match vanilla's. `compare` names the vanilla texture that sits beside a design on review sheets.
 - `build_families.py` writes everything:
   - each texture;
   - LabPBR `_n`/`_s` maps (`pbr.py`);
   - for glowing designs, a flickering emissive overlay and a two-element model with `neoforge_data` light 15, so the forge glows without shaders;
   - for families with `"chipped"`, an item tag `<ns>:chipped/<group>` and a `chipped:workbench` recipe, conditional on Chipped being loaded.
+- `blockdata.py` writes, for a family with `"blocks"`, everything a block needs besides its Java registration: blockstates and models (cube, pillar, stairs, slab, wall; the tables match vanilla's stone bricks), item models, loot (with a `breaker:#tag` rule and Silk Touch drops), tags, stairs/slab/wall/mossy/smelting recipes, lang, and the family's members in Exile Core's families manifest. It fails if the Java source named in `"java"` lacks a registration for any id it writes.
+- `ctm.py` cuts Athena's four connected-texture sprites (empty, horizontal, vertical, center) from a framed texture; a member with `"ctm": true` gets them under `<texture>_ctm/` with `_n`/`_s` maps, and its blockstate gets the `athena:ctm` loader (#641). Polished foundry, forge and chalk connect; bricks, tiles and logs already tile.
 - `vanilla_kit.py` reads the client jar, makes contact sheets and holds the recolour tools used for entity and item textures.
 
 ```bash
 python3 tools/textures/build_families.py                          # build everything
 python3 tools/textures/build_families.py --family redwood --sheet /tmp/sheets   # vanilla / before / after sheets
 python3 tools/textures/build_families.py --check                  # exit 1 if any output is stale
+python3 tools/textures/coverage.py                                # exit 1 if any block texture has no owner
 ```
 
 The scripts need Pillow and numpy. Output is deterministic: every design has a fixed seed. The client jar is found in the launcher folder or the Gradle cache; pass `--jar` to use a different one.
 
+## Cohesion rules (the aesthetic pass, 2026-11-29)
+
+Every texture in our mods follows these, so the pack reads as one set. `style_audit.py` measures them.
+
+- **One palette.** Draw from `palette.json`'s shared ramps (fired clay, copper, brass, iron, steel, stone, wood, rope, leather, parchment, linen, glass, salt, resonance, ember, foliage, gold, ink). Two textures of one material use the same ramp. A new material gets one ramp there.
+- **Shades:** blocks 5–7 per material; items at most about 16 colours in all (vanilla's busiest items about 20). No downscaled painting, no gradients, no dithering.
+- **Items:** a silhouette lit from the top-left (`sprite_kit.dome_shade`), rimmed in the darkest shade of the material it bounds, never pure black. Vanilla's ingots, flint and bottle are the comparison. Size 16x16 (Tinkers' large tools 32x32).
+- **Blocks:** no outlines, every face textured (no flat fills: even smooth metal or glass has a clump or streak layer and a bevel), tiles seamlessly.
+- **Saturation:** at most about 0.75 mean; vivid colour is kept for glow (ember, Resonance) and for gems.
+- **Glow means something.** Resonance is the one blue-white (`resonance` ramp); heat is `ember`. Nothing else glows in those colours.
+- **By act:** a texture's materials match its act's signature look (design document, Look table; summary in `palette.json`'s `_doc`).
+
+```bash
+python3 tools/textures/style_audit.py mods/exile-*/src/main/resources/assets --out /tmp/audit   # audit.tsv + contact sheets
+```
+
 ## How Chipped variants work
 
-Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` (6 blocks) and `exile_frontier:chipped/forge_stone` (4). Redwood's Chipped variants come from Every Compat (#91).
+Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` and `exile_frontier:chipped/forge_stone` (every full-block member except cobbled and mossy, which are crafted, not chiselled). Redwood's Chipped variants come from Every Compat (#91).
+
+## Logical completion
+
+Ian (2026-11-29, #297): a stone family carries every member of Exile Core's `stone` family: raw, cobbled, polished, bricks, cracked and mossy bricks, tiles, pillar, chiseled, stairs, slab, wall, Chipped variants and a Create-style cut block. Foundry and forge stone both do. Raw stone drops cobbled unless mined with Silk Touch; cobbled smelts back to raw; mossy bricks are bricks plus a moss block; stairs, slabs and walls come from cobbled, polished, bricks and tiles. All of it needs `#exile_frontier:foundry_breakers` to drop.
 
 ## Adding or changing a design
 

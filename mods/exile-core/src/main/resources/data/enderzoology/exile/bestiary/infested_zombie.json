@@ -9,5 +9,7 @@
   "drops": "enderzoology:entities/infested_zombie",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.enderzoology.infested_zombie.lore",
+  "behaviour": "exile_core.bestiary.enderzoology.infested_zombie.behaviour"
 }

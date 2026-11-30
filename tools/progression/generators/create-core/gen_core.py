@@ -40,7 +40,6 @@ dump(f'{CORE}/machine_xp/petrolsparts.json',{f'petrolsparts:{k}':v for k,v in {'
  'colossal_cogwheel':{'build':8},'redstone_transmission':{'build':3},'friction_heater':{'build':15,'first_run':10}}.items()})
 dump(f'{CORE}/machine_xp/create_dragons_plus.json',{'create_dragons_plus:fluid_hatch':{'build':3},'create_dragons_plus:fragile_fluid_tank':{'build':3}})
 dump(f'{CORE}/machine_xp/createcobblestone.json',{'createcobblestone:mechanical_generator':{'build':15}})
-dump(f'{CORE}/machine_xp/create_power_loader.json',{'create_power_loader:brass_chunk_loader':{'build':15}})
 dump(f'{CORE}/machine_xp/create_mobile_packages.json',{'create_mobile_packages:bee_port':{'build':8}})
 dump(f'{CORE}/machine_xp/create_things_and_misc.json',{f'create_things_and_misc:{k}':v for k,v in {'sprinkler':{'build':3},'card_press':{'build':8,'first_run':5},'card_reader':{'build':3},'radar':{'build':8},'brass_speaker':{'build':3},'sticky_launcher':{'build':3},'brass_sticky_launcher':{'build':3},'train_stop':{'build':3}}.items()})
 # --- furniture/create.json ---

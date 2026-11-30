@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_ocean"
   ],
-  "drops": "alexsmobs:entities/orca"
+  "drops": "alexsmobs:entities/orca",
+  "lore": "exile_core.bestiary.alexsmobs.orca.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.orca.behaviour"
 }

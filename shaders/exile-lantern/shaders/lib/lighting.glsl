@@ -96,7 +96,9 @@ vec3 shadeSurface(Surface s, DayState ds, Place pl) {
     vec3 sunCol = sunlightColor(ds);
     vec3 vis = vec3(skyAccess);
   #ifdef SHADOWS // #ifdef, not #if defined: Iris only lists a toggle in the menu if some file tests it with #ifdef
+    #ifndef PROGRAM_DH // Distant Horizons land lies past the shadow map
     if ((diffuse > 0.001 || sss > 0.0) && skyAccess > 0.001) vis *= sampleShadow(s.playerPos, worldNormal, saturate(abs(NdotLgeo)), s.screen);
+    #endif
   #endif
     sun = sunCol * diffuse * vis;
     if (sss > 0.0) {
@@ -113,7 +115,7 @@ vec3 shadeSurface(Surface s, DayState ds, Place pl) {
     vec3 shadeWorldN = mat3(gbufferModelViewInverse) * n;
     float upness = shadeWorldN.y * 0.5 + 0.5;
     vec3 amb = ambientColor(ds, pl) * (pow(s.lm.y, 2.2) * (0.6 + 0.4 * upness));
-#if DIMENSION == DIM_NETHER || DIMENSION == DIM_END || DIMENSION == DIM_KILN || DIMENSION == DIM_DARK
+#ifndef HAS_SKY
     amb = ambientColor(ds, pl) * (0.75 + 0.25 * upness);
 #endif
 

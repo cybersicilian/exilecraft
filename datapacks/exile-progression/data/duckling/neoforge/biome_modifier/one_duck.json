@@ -1,0 +1,6 @@
+{
+  "_comment": "Fauna: one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614). Hybrid Birds' duck never spawns; Duckling's spawns in rivers, its quackling in swamps.",
+  "type": "neoforge:remove_spawns",
+  "biomes": "#minecraft:is_overworld",
+  "entity_types": "hybrid_birds:duck"
+}

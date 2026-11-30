@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.warped_mosco.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.warped_mosco.behaviour"
 }

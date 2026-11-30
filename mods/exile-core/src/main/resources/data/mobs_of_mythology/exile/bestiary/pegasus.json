@@ -1,0 +1,11 @@
+{
+  "entity": "mobs_of_mythology:pegasus",
+  "kind": "creature",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "#c:is_mountain"
+  ],
+  "lore": "exile_core.bestiary.mobs_of_mythology.pegasus.lore",
+  "behaviour": "exile_core.bestiary.mobs_of_mythology.pegasus.behaviour"
+}

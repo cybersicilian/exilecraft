@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CarryWeight;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.carry.Carrying;
@@ -26,7 +27,7 @@ import tschipp.carryon.common.carry.PickupHandler;
  * mods can refuse them. Core marks the right-click first (HIGHEST), then:
  * <ul>
  *   <li><b>Lift</b>: weighs the block ({@link Carrying#weigh}); too heavy cancels Carry On's break event, so nothing is
- *       lifted, the click does nothing else, and the action bar says "Too heavy: Construction 20".</li>
+ *       lifted, the click does nothing else, and a knock signals the refusal.</li>
  *   <li><b>Carry</b>: an allowed lift writes where it started and its class into Carry On's own carry data, which is
  *       saved and synced with the player. Nothing runs per tick.</li>
  *   <li><b>Set-down</b>: at least {@link CarryWeight#MIN_MOVE} blocks from the lift pays Construction XP by class,
@@ -66,8 +67,7 @@ final class CarryOnCompat {
         }
         e.setCanceled(true);
         refused = true;
-        p.displayClientMessage(Component.translatable("exile_core.carry.too_heavy",
-                Component.translatable("exile_core.skill." + Skill.CONSTRUCTION.id()), w.level), true);
+        Cue.no(p, e.getPos());
     }
 
     private static void afterCarryOn(RightClickBlock e) {

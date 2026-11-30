@@ -100,9 +100,15 @@ LANG = {}
 model("rush", {"parent": "minecraft:block/cross", "textures": {"cross": b("rush")}, "render_type": "minecraft:cutout"})
 states("rush", {"variants": {"": {"model": b("rush")}}})
 item_model("rush", {"parent": "minecraft:item/generated", "textures": {"layer0": b("rush")}})
+# The rushlight (#471): rush dipped in fat, on vanilla's torch model; RushlightBlock burns it out. No loot: it is spent.
+model("rushlight", {"parent": "minecraft:block/template_torch", "textures": {"torch": b("rushlight")},
+                    "render_type": "minecraft:cutout"})
+states("rushlight", {"variants": {"": {"model": b("rushlight")}}})
+item_model("rushlight", {"parent": "minecraft:item/generated", "textures": {"layer0": b("rushlight")}})
 loot("rush", [pool({"type": "minecraft:item", "name": i("rush"), "functions": [
     {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}]}, SURVIVES)])
 LANG["block.exile_wilderness.rush"] = "Rush"
+LANG["block.exile_wilderness.rushlight"] = "Rushlight"
 
 # Chalk: three dressed forms, each with stairs, a slab and a wall; flinty chalk breaks into flint.
 STAIR_Y = {"east": 0, "south": 90, "west": 180, "north": 270}
@@ -268,6 +274,9 @@ merge_tag("block", "minecraft:sword_efficient", [i("rush")])
 recipe("cordage_from_rush", {"type": "minecraft:crafting_shapeless", "category": "misc",
                              "ingredients": [{"item": i("rush")}, {"item": i("rush")}],
                              "result": {"count": 1, "id": "exile_tinkers:cordage"}}, mod="exile_tinkers")
+recipe("rushlight", {"type": "minecraft:crafting_shapeless", "category": "misc",
+                     "ingredients": [{"item": i("rush")}, {"item": i("rush")}, {"item": "naturalist:fat"}],
+                     "result": {"count": 4, "id": i("rushlight")}}, mod="naturalist")
 shaped("thatch_from_rush", ["##", "##"], {"#": {"item": i("rush")}}, "quark:thatch", 1, mod="quark")
 shaped("polished_chalk", ["##", "##"], {"#": {"item": i("chalk")}}, i("polished_chalk"), 4)
 shaped("chalk_bricks", ["##", "##"], {"#": {"item": i("polished_chalk")}}, i("chalk_bricks"), 4)
@@ -322,11 +331,17 @@ NEAR_WATER = {"type": "minecraft:any_of", "predicates": [
 RUSH_OK = {"type": "minecraft:would_survive", "state": {"Name": i("rush")}}
 
 # Sedgemere: shallow pools with clay and mud banks; rush thick by the water, scattered elsewhere.
+# A lake fills the 16x16 east and south of its origin and reads the biome of every column (to freeze it), and the
+# biome lookup's fuzz reaches four more blocks. From an in_square origin that touches the chunk two over, outside the
+# 3x3 region a feature may read, and chunk generation crashes ("Requested chunk unavailable", #527). Shifting the
+# origin 8 back on both axes keeps the footprint within a chunk of the centre chunk.
 feature("sedgemere_pool", {"type": "minecraft:lake", "config": {
     "fluid": block_state("minecraft:water", {"level": "0"}),
     "barrier": {"type": "minecraft:weighted_state_provider", "entries": [
         {"weight": 2, "data": {"Name": "minecraft:mud"}}, {"weight": 1, "data": {"Name": "minecraft:clay"}}]}}},
-    surface({"type": "minecraft:rarity_filter", "chance": 2}))
+    [{"type": "minecraft:rarity_filter", "chance": 2}, {"type": "minecraft:in_square"},
+     {"type": "minecraft:random_offset", "xz_spread": -8, "y_spread": 0},
+     {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}, {"type": "minecraft:biome"}])
 feature("rush_waterside", {"type": "minecraft:random_patch", "config": {"tries": 96, "xz_spread": 6, "y_spread": 2,
         "feature": simple(block_state(i("rush")), {"type": "minecraft:all_of", "predicates": [AIR, RUSH_OK, NEAR_WATER]})}},
     surface({"type": "minecraft:count", "count": 8}))

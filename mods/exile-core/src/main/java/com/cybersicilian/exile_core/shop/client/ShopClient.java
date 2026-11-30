@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * screen, or a menu with extra slots, is left alone.
  */
 public final class ShopClient {
-    static final int VANILLA_SLOTS = 39;
+    static final int VANILLA_SLOTS = 39 + com.cybersicilian.exile_core.shop.ShopCounter.SIZE; // vanilla's and the counter
 
     private ShopClient() {}
 

@@ -102,9 +102,9 @@ minecraft,minecraft:prismarine_shard,Prismarine Shard,item,3,"Guardians, in ocea
 minecraft,minecraft:prismarine_crystals,Prismarine Crystals,item,3,"Guardians, in ocean monuments",,,,keep,none,,
 minecraft,minecraft:terracotta,Terracotta,block,0,"Clay block fired in a pit kiln, dyed at the masonry table; glazed by a second firing; natural in badlands",exile_core:pit_kiln,construction,1,recipe,datapack,,Furnace recipe removed (#170)
 minecraft,minecraft:*_terracotta,Terracotta,block,0,"Clay fired in a furnace, dyed at the masonry table; glazed by a second firing; natural in badlands",exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_glazed_terracotta,Terracotta,block,0,"Clay fired in a furnace, dyed at the masonry table; glazed by a second firing; natural in badlands",exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_concrete,Concrete,block,0,Concrete powder set by water,exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_concrete_powder,Concrete powder,block,0,"Sand, gravel and a dye at the masonry table",exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:*_glazed_terracotta,Glazed terracotta,block,1,"Dyed terracotta glazed by a second firing in a built kiln (its hatch needs iron hinges)",exile_core:kiln_hatch,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): built kiln only (exile/kiln/pack.json built_only)"
+minecraft,minecraft:*_concrete,Concrete,block,1,Concrete powder set by water,,construction,1,keep,none,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): follows its powder"
+minecraft,minecraft:*_concrete_powder,Concrete powder,block,1,"Four sand, four gravel and a dye in Create's mechanical mixer (its whisk is iron)",create:mechanical_mixer,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): crafting off; act0_thinning.py"
 minecraft,minecraft:netherrack,Netherrack,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
 minecraft,minecraft:nether_brick*,Nether Brick,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
 minecraft,minecraft:red_nether_brick*,Red Nether Brick,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
@@ -156,14 +156,14 @@ minecraft,minecraft:waxed_*,Copper block family,block,0,"Copper ingots at the fo
 minecraft,minecraft:lightning_rod,Lightning Rod,block,0,Copper ingots at the forge,exile:forge,smithing,1,keep,none,,In-world recipe: a struck copper frame (design: Crafting)
 minecraft,minecraft:glass,Glass,block,0,Sand fired in a kiln,exile_core:kiln_hatch,construction,1,keep,none,,
 minecraft,minecraft:glass_pane,Glass Pane,block,0,Glass at the workbench,exile:workbench,construction,1,keep,none,,
-minecraft,minecraft:*_stained_glass,Stained glass,block,0,Glass and a dye at the workbench,exile:workbench,construction,1,keep,none,,
-minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,0,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:*_stained_glass,Stained glass,block,1,Eight glass and a dye in Create's mechanical mixer,create:mechanical_mixer,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): crafting off; act0_thinning.py"
+minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,1,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): follows its glass"
 minecraft,minecraft:tinted_glass,Tinted Glass,block,2,Glass and amethyst (Act 2),exile:workbench,construction,10,keep,none,,
 minecraft,minecraft:glass_bottle,Glass Bottle,item,0,Glass at the workbench; flask bodies are Exile Core's,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*_wool,Wool,block,0,Sheared from sheep; dyed at the loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_carpet,Carpet,block,0,Wool at the loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_bed,Bed,block,0,Wool and planks at the loom,exile:loom,tailoring,1,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
-minecraft,minecraft:*_banner,Banner,block,0,Wool and a stick at the loom; patterns on the vanilla loom,exile:loom,tailoring,1,keep,none,,
+minecraft,minecraft:*_banner,Banner,block,1,"Wool, a stick and an iron nugget for the crossbar fitting; patterns on the vanilla loom",exile:loom,tailoring,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): the iron nugget is the gate until the exile loom weaves banners from cloth (#20); act0_thinning.py"
 minecraft,minecraft:*_dye,Dye,item,0,"From flowers and minerals; one ingredient, so your own 1x1 grid",,farming,1,keep,none,,
 minecraft,minecraft:candle,Candle,block,0,String and wax (#c:wax: honeycomb or Complicated Bees' beeswax),exile:workbench,construction,1,recipe,datapack,,
 minecraft,minecraft:*_candle,Coloured candle,block,0,A candle and a dye,exile:workbench,construction,1,keep,none,,
@@ -308,19 +308,21 @@ minecraft,minecraft:diamond,Diamond,item,6,Diamond ore (Act 6),,smithing,38,keep
 minecraft,minecraft:diamond_block,Diamond Block,item,6,Diamond ore (Act 6),,smithing,38,keep,none,,
 minecraft,minecraft:charcoal,Charcoal,item,0,Wood burnt in a charcoal pit (fuel table: Fire),,,,keep,none,,
 minecraft,minecraft:diamond_ore,Diamond Ore,block,6,Not placed: exile-ores puts diamonds in deepslate only,,mining,38,worldgen,datapack,,
-minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4); Nether ores are the Nether rework's (#41),,mining,22,keep,none,,
-minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 4),,mining,22,keep,none,,
-minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5); an Act 5 Tinkers pick,,mining,30,keep,none,,
+minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4): exile-ores row nether_gold (#41),,mining,22,keep,none,,
+minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 4): exile-ores row nether_quartz (#41),,mining,22,keep,none,,
+minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5): exile-ores row ancient_debris; an Act 5 Tinkers pick,,mining,30,keep,none,,
 minecraft,minecraft:netherite_scrap,Netherite Scrap,item,5,Ancient debris smelted (Blazing heat),exile_core:blast_furnace,smithing,30,keep,none,,
 minecraft,minecraft:netherite_ingot,Netherite Ingot,item,5,Four scrap and four gold: the one alloy recipe (Tinkers alloying is its faster tier),exile:forge,smithing,30,keep,none,,
 minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile:forge,smithing,30,keep,none,,
 minecraft,minecraft:amethyst_*,Amethyst,block,2,Amethyst geodes (Act 2),,mining,10,keep,none,,
 minecraft,minecraft:*_amethyst_bud,Amethyst bud,block,2,Grows on budding amethyst,,mining,10,keep,none,,
 minecraft,minecraft:budding_amethyst,Budding Amethyst,block,2,Geodes only; can't be moved,,mining,10,keep,none,,
-minecraft,minecraft:emerald,Emerald,item,-,Not in the pack,,,,cut,datapack,exile_commons:copper_coin,"Money is the four coins (rule 8): recipes off, loot gives coins, ore not placed. Other mods' emerald recipes are their families' to re-ingredient"
-minecraft,minecraft:emerald_block,Block of Emerald,block,-,Not in the pack,,,,cut,datapack,exile_commons:silver_coin,
-minecraft,minecraft:emerald_ore,Emerald Ore,block,-,Not placed (exile-ores),,,,cut,datapack,exile_commons:copper_coin,
-minecraft,minecraft:deepslate_emerald_ore,Deepslate Emerald Ore,block,-,Not placed (exile-ores),,,,cut,datapack,exile_commons:copper_coin,
+minecraft,minecraft:amethyst_cluster,Amethyst Cluster,block,1,"Geodes under every ring; the shard's source, Act 1 for the tuning fork (#470)",,mining,5,keep,none,,
+minecraft,minecraft:amethyst_shard,Amethyst Shard,item,1,"Amethyst clusters in geodes under every ring (Act 1, the Tolling Ring's tuning fork, #470)",,mining,5,keep,none,,
+minecraft,minecraft:emerald,Emerald,item,2,"Mountain emerald ore (Act 2): a gem, never money",,mining,10,keep,none,,"Roles (material-roles.md): the Tinkers emerald modifier and emerald reinforcement, the emerald block for building, and a gem for the gem systems (Gemcutting #548, rockhounding #315). No trade, shop or merchant takes or gives it (rule 8, #640)"
+minecraft,minecraft:emerald_block,Block of Emerald,block,2,Nine emeralds; a building block with its Chipped looks,,smithing,10,keep,none,,Emerald's building role
+minecraft,minecraft:emerald_ore,Emerald Ore,block,2,"Single crystals in mountain stone (exile-ores, #c:is_mountain)",,mining,10,worldgen,datapack,,datapacks/tools/gen_ores.py
+minecraft,minecraft:deepslate_emerald_ore,Deepslate Emerald Ore,block,2,Mountain roots below y 0 (exile-ores),,mining,10,worldgen,datapack,,datapacks/tools/gen_ores.py
 minecraft,minecraft:redstone,Redstone Dust,item,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
 minecraft,minecraft:redstone_wire,Redstone Wire,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
 minecraft,minecraft:repeater,Redstone Repeater,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
@@ -416,10 +418,10 @@ minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbenc
 minecraft,minecraft:slime_block,Slime Block,block,1,Slime balls,exile:workbench,construction,5,keep,none,,
 minecraft,minecraft:sponge,Sponge,block,3,Elder guardians (ocean monuments),,,,keep,none,,
 minecraft,minecraft:wet_sponge,Wet Sponge,block,3,Ocean monuments,,,,keep,none,,
-minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:arcana_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes)
-minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:arcana_bench,arcana,10,keep,none,,
+minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:engineering_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes); ring 5 recipe (#700)
+minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:workbench,arcana,10,keep,none,,ring 4 recipe (#700)
 minecraft,minecraft:end_crystal,End Crystal,item,8,"Glass, an eye and a ghast tear; respawns the dragon",exile:arcana_bench,arcana,55,keep,none,,
-minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:arcana_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner
+minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:engineering_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner; ring 5 recipe (#700)
 minecraft,minecraft:lodestone,Lodestone,block,5,Netherite (Act 5),exile:masonry_table,exploration,30,hook,core-hook,the Ledger map (#51),
 minecraft,minecraft:spawner,Monster Spawner,block,1,Dungeons only; can't be picked up,,,,hide,none,fauna rules (#21),Hook: dungeon spawners burn out after a set number of spawns (nothing infinite before Act 7)
 minecraft,minecraft:trial_spawner,Trial Spawner,block,3,Trial chambers only,,,,hide,none,fauna rules (#21),Hook: finite waves
@@ -654,17 +656,17 @@ minecraft,minecraft:set_spawn,Respawn point set,effect,0,Not an item: a lang key
 minecraft,minecraft:sign,Sign,block,0,Not an item: a legacy lang key for signs,,,,keep,none,,
 minecraft,minecraft:smithing_template,Smithing Template,item,1,Not an item: the lang label shared by every smithing template,,,,keep,none,,The templates themselves are the gear family's
 minecraft,minecraft:written_book_tattered,Tattered book,item,0,Not a vanilla item: named by another mod's loot,,,,keep,none,,
-minecraft,mob:minecraft:pig,Pig,mob,0,Spawns: Wake ring grasslands,,,,keep,none,,"Livestock: feed, space and shelter (#21)"
-minecraft,mob:minecraft:cow,Cow,mob,0,Spawns: grasslands,,,,keep,none,,Livestock; milk
-minecraft,mob:minecraft:sheep,Sheep,mob,0,Spawns: grasslands,,,,keep,none,,Livestock; wool
+minecraft,mob:minecraft:pig,Pig,mob,0,Spawns: Wake ring grasslands,,,,loot,datapack,,"Livestock (feed, space and shelter, #21): pork; lard (naturalist:fat, loot); night soil when fed (Core continence)"
+minecraft,mob:minecraft:cow,Cow,mob,0,Spawns: grasslands,,,,hook,core-hook,,"Livestock: beef, hide, milk; night soil when fed (Core continence)"
+minecraft,mob:minecraft:sheep,Sheep,mob,0,Spawns: grasslands,,,,hook,core-hook,,"Livestock: mutton, wool; night soil when fed (Core continence)"
 minecraft,mob:minecraft:chicken,Chicken,mob,0,Spawns: grasslands,,,,keep,none,,"Livestock; eggs, feathers"
 minecraft,mob:minecraft:rabbit,Rabbit,mob,0,"Spawns: plains, deserts, snow",,,,keep,none,,
 minecraft,mob:minecraft:horse,Horse,mob,0,"Spawns: plains, savanna",,,,keep,none,,The Act 0-1 mount and cart puller
 minecraft,mob:minecraft:donkey,Donkey,mob,0,"Spawns: plains, savanna",,,,keep,none,,Pack animal
 minecraft,mob:minecraft:mule,Mule,mob,0,Spawns: bred,,,,keep,none,,
 minecraft,mob:minecraft:cat,Cat,mob,0,"Spawns: villages, swamp huts",,,,keep,none,,Morning gifts
-minecraft,mob:minecraft:wolf,Wolf,mob,0,"Spawns: forests, taiga",,,,keep,none,,Tamed companion
-minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,
+minecraft,mob:minecraft:wolf,Wolf,mob,0,"Spawns: forests, taiga",,,,loot,datapack,,"Tamed companion; wild, its fur (naturalist:fur, loot) lines cold-weather gear"
+minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,Critter: jar or cage (#314); no drop
 minecraft,mob:minecraft:squid,Squid,mob,0,Spawns: oceans and rivers,,,,keep,none,,
 minecraft,mob:minecraft:cod,Cod,mob,0,Spawns: oceans,,,,keep,none,,Fish follow water temperature (#21)
 minecraft,mob:minecraft:salmon,Salmon,mob,0,"Spawns: rivers, cold oceans",,,,keep,none,,
@@ -690,14 +692,14 @@ minecraft,mob:minecraft:parrot,Parrot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:camel,Camel,mob,3,Spawns: deserts and their villages,,,,keep,none,,Two-seat mount
 minecraft,mob:minecraft:panda,Panda,mob,5,Spawns: bamboo forests (Hardlands ring),,,,keep,none,,
-minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,keep,none,,
+minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,loot,datapack,,"Fat (naturalist:fat) for the Hearthblood draught, fur (naturalist:fur) for cold-weather linings (loot)"
 minecraft,mob:minecraft:mooshroom,Mooshroom,mob,7,Spawns: mushroom fields (Reaches ring),,,,keep,none,,
 minecraft,mob:minecraft:zombie,Zombie,mob,0,Spawns: everywhere at night; level by ring (Exile Core),,,,loot,datapack,,"Rare drop is copper, not iron (loot)"
 minecraft,mob:minecraft:skeleton,Skeleton,mob,0,Spawns: everywhere at night,,,,keep,none,,Its bow is the gear family's spawn equipment
 minecraft,mob:minecraft:spider,Spider,mob,0,Spawns: everywhere at night,,,,keep,none,,
 minecraft,mob:minecraft:creeper,Creeper,mob,0,Spawns: everywhere at night,,,,keep,none,,
 minecraft,mob:minecraft:drowned,Drowned,mob,0,Spawns: oceans and rivers,,,,keep,none,,Tridents become Exile Tinkers spear parts (gear hook)
-minecraft,mob:minecraft:zombie_villager,Zombie Villager,mob,0,Spawns: everywhere at night,,,,loot,datapack,,Rare drop copper; curing gives no discounts (Commons)
+minecraft,mob:minecraft:zombie_villager,Zombie Villager,mob,0,Spawns: everywhere at night,,,,loot,datapack,,"Rare drop copper; cured by a rot-oil blade (Weakness, Act 5) and a golden apple; curing gives no discounts (Commons)"
 minecraft,mob:minecraft:phantom,Phantom,mob,0,"Spawns: the sky, after nights without sleep",,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mob:minecraft:slime,Slime,mob,1,Spawns: swamps and slime chunks,,,,keep,none,,
 minecraft,mob:minecraft:witch,Witch,mob,1,Spawns: swamp huts and at night,,,,loot,datapack,,"Drops redstone, not glowstone (loot)"
@@ -712,7 +714,7 @@ minecraft,mob:minecraft:vex,Vex,mob,2,Spawns: summoned by evokers,,,,keep,none,,
 minecraft,mob:minecraft:ravager,Ravager,mob,2,Spawns: raids,,,,keep,none,,
 minecraft,mob:minecraft:illusioner,Illusioner,mob,2,Spawns: unused in survival,,,,keep,none,,
 minecraft,mob:minecraft:giant,Giant,mob,0,Spawns: unused in survival,,,,keep,none,,
-minecraft,mob:minecraft:husk,Husk,mob,3,Spawns: deserts (Frontier ring),,,,keep,none,,
+minecraft,mob:minecraft:husk,Husk,mob,3,Spawns: deserts (Frontier ring),,,,loot,datapack,,"Rare drop is copper, not iron, as the zombie's (loot, #438)"
 minecraft,mob:minecraft:guardian,Guardian,mob,3,Spawns: ocean monuments,,,,keep,none,,
 minecraft,mob:minecraft:bogged,Bogged,mob,3,Spawns: swamps and trial chambers,,,,keep,none,,
 minecraft,mob:minecraft:breeze,Breeze,mob,3,Spawns: trial chambers,,,,keep,none,,Wind charges
@@ -731,7 +733,7 @@ minecraft,mob:minecraft:shulker,Shulker,mob,8,Spawns: End cities,,,,keep,none,,
 minecraft,mob:minecraft:trader_llama,Trader Llama,mob,1,Spawns: with the wandering trader,,,,keep,none,,Joins the Commons caravan (hook)
 minecraft,mob:minecraft:villager,Villager,mob,0,Villages; becomes Commons' townsperson,,,,hook,core-hook,exile_commons townsperson (#25); trading over shop counters (#26),"Vanilla trade tables, cure discounts and bread-breeding go"
 minecraft,mob:minecraft:wandering_trader,Wandering Trader,mob,1,Wanders in near players,,,,hook,core-hook,Commons caravan merchant between settlements (#29),
-minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,hook,core-hook,Commons town guards; no villager-summoned golems (#25),Golem farms would be infinite iron before Act 7
+minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,hook,core-hook,Commons town guards; no villager-summoned golems (#25),"Golem farms would be infinite iron before Act 7. Iron, the guard (docs/automata.md): with a charged Resonance cell each one in a town adds 5 Safety (25 at most), and any iron golem takes Command Post orders"
 minecraft,mob:minecraft:elder_guardian,Elder Guardian,boss,3,Ocean monuments (three each),,,,keep,none,,The monument's mini-boss; wet sponges and the tide trim
 minecraft,mob:minecraft:warden,The Warden,boss,6,"Ancient cities, called by a Sculk Tuning Bell",,,,hook,core-hook,"Frontier boss fight: fixed arena, boss bar, guaranteed core",The Act 6 boss
 minecraft,mob:minecraft:wither,The Wither,boss,7,The Nether fortress altar,,,,hook,core-hook,"Frontier boss fight: fixed arena, guaranteed Nether Star",The Act 7 boss
@@ -775,7 +777,7 @@ minecraft,dimension:minecraft:overworld,The Overworld,dimension,0,The start; act
 minecraft,dimension:minecraft:the_nether,The Nether,dimension,4,Only through the Descent under the Sunken Foundry,,,,hook,core-hook,the Descent (Frontier),Portal lockout is done in Frontier; the rework is #41 (bosses family's row too)
 minecraft,dimension:minecraft:the_end,The End,dimension,8,After the Wither; Hardmode,,,,hook,core-hook,Frontier's gate on the End portal,
 minecraft,loot:minecraft:chests/*,Structure chests,loot,0,"Act of where each is found; gear becomes Tinkers casts, emeralds coins, diamonds and gold the act's material; coin pools added",,,,loot,datapack,,
-minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
+minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie and husk iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
 minecraft,loot:minecraft:gameplay/*,Gameplay loot,loot,0,"Fishing, bartering and hero gifts lose gear, enchanted books and brewed potions",,,,loot,datapack,,
 minecraft,loot:minecraft:archaeology/*,Archaeology,loot,0,"Emeralds become coins; diamonds become lapis (deserts, act 3); hoes and axes become casts",,,,loot,datapack,,
 minecraft,loot:minecraft:equipment/*,Trial chamber equipment,loot,0,Emptied: no vanilla armor or weapons; the gear family's bridge equips Tinkers builds,,,,loot,datapack,,
@@ -793,7 +795,7 @@ minecraft,mechanic:xp_costs,Xp costs,mechanic,1,Enchanting and anvil level costs
 minecraft,mechanic:grindstone_xp,Grindstone xp,mechanic,-,The grindstone still disenchants but pays nothing,,,,cut,core-hook,exile_core skill XP,Orbs never spawn
 minecraft,mechanic:vanilla_enchanting,Vanilla enchanting,mechanic,6,The enchanting table's screen,,,,hook,core-hook,Apothic Enchanting through the Tinkers bridge (#6),The gear family's
 minecraft,mechanic:brewing,Brewing,mechanic,-,No brewing stand,,,,cut,datapack,"exile_core alchemy: cauldron, alchemy bench, flasks",Recipe disabled in Exile Core
-minecraft,mechanic:villager_trading,Villager trading,mechanic,0,Vanilla trade tables and the merchant screen,,,,hook,core-hook,Commons' market over shop counters (#26),Emeralds are gone from loot already
+minecraft,mechanic:villager_trading,Villager trading,mechanic,0,Vanilla trade tables and the merchant screen,,,,hook,core-hook,Commons' market over shop counters (#26),"Emeralds are a gem, not money: loot pays coins and #640 turns any merchant's emerald offer into coins"
 minecraft,mechanic:villager_breeding,Villager breeding,mechanic,0,Bread-breeding,,,,hook,core-hook,Commons growth and migration (#29),
 minecraft,mechanic:raids,Raids,mechanic,1,Bad Omen raids,,,,hook,core-hook,"pollution raids (Frontier spawns, Core trigger, #59)",The ominous bottle stays the deliberate call
 minecraft,mechanic:patrols,Patrols,mechanic,1,Pillager patrols,,,,keep,none,,Raiders at their act
@@ -828,11 +830,11 @@ minecraft,mechanic:beacon_effects,Beacon effects,mechanic,7,Beacon pyramids,,,,k
 minecraft,mechanic:food_cooking_routes,Food cooking routes,mechanic,0,"Furnace, smoker and campfire all cook the same raw foods",,,,hook,core-hook,the exile:kitchen food table (food family),"Wave 3: one way per job per act; when the kitchen lands, the furnace food recipes go, the campfire stays the camp route and the smoker is the kitchen's oven"
 minecraft,mechanic:sleep,Sleep,mechanic,0,Sleeping skips the night,,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mechanic:villages,Villages,mechanic,0,Generated villages,,,,worldgen,datapack,,Commons-ready pools (#44): world generation's
-minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),
+minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),"Done: automata/NoVillagerGolems cancels the villager summon (MOB_SUMMONED)"
 minecraft,mechanic:tag_logs_that_burn,Darkwood burns,mechanic,4,#minecraft:logs_that_burn (block and item) gains #twilightforest:darkwood_logs,,,,retag,datapack,,Twilight family's request: congruency with every other overworld-style log
 minecraft,mechanic:tag_acquirable_job_site,Job sites,mechanic,0,#minecraft:acquirable_job_site replaced with vanilla's 13,,,,retag,datapack,,Drops AE2's fluix researcher (emerald trades for Act 7 certus and fluix; storage family's request); Commons owns professions
 minecraft,recipe:minecraft:*,Every other vanilla recipe,recipe,0,Unchanged; each output's row gives its station and act,,,,keep,none,,"Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's"
-minecraft,recipe:minecraft:emerald*,Emerald recipes,recipe,-,Removed (6 files),,,,cut,datapack,exile_commons coins,
+minecraft,recipe:minecraft:emerald*,Emerald recipes,recipe,2,Emerald block and back; emerald ore smelting and blasting,,,,keep,none,,"Back in the pack (2026-11-29): emerald is a gem, not money"
 minecraft,recipe:minecraft:dispenser,Dispenser,recipe,-,Cut: Create does this job,,,,cut,datapack,create:deployer,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
 minecraft,recipe:minecraft:ender_chest,Ender chest,recipe,8,Adds a shulker shell,exile:arcana_bench,arcana,55,recipe,datapack,,
 minecraft,recipe:minecraft:jukebox,Jukebox,recipe,2,Amethyst for the diamond,exile:carpentry_bench,construction,10,recipe,datapack,,

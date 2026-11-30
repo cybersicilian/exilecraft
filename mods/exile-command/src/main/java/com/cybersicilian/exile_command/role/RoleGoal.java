@@ -6,6 +6,7 @@ import com.cybersicilian.exile_command.role.work.Hauler;
 import com.cybersicilian.exile_command.role.work.Medic;
 import com.cybersicilian.exile_command.role.work.Mender;
 import com.cybersicilian.exile_command.role.work.Shelter;
+import com.cybersicilian.exile_command.role.work.StationHand;
 import com.cybersicilian.exile_command.role.work.Work;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
@@ -54,6 +55,7 @@ public final class RoleGoal extends Goal {
             case HAULER -> new Hauler(mob);
             case GUARD -> new Guard(mob);
             case MEDIC -> new Medic(mob);
+            case WORKER -> new StationHand(mob);
             case CIVILIAN -> null;
         };
     }
@@ -99,8 +101,14 @@ public final class RoleGoal extends Goal {
 
     @Override
     public void tick() {
-        boolean endless = active == shelter || role == RoleKind.GUARD;
-        busy = active.tick() && (endless || ++ticks < GIVE_UP);
+        // A guard's beat and a worker's shift run until they end themselves; other jobs give up after a minute.
+        boolean endless = active == shelter || role == RoleKind.GUARD || role == RoleKind.WORKER;
+        boolean going = active.tick();
+        if (going && !endless && ++ticks >= GIVE_UP) {
+            active.gaveUp();
+            going = false;
+        }
+        busy = going;
         Roles.task(mob, active.task());
     }
 

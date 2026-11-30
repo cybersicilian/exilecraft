@@ -1,0 +1,20 @@
+{
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmersdelight:rice"
+    },
+    {
+      "item": "alexscaves:pine_nuts"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "seeddelight:pinenut_gruel"
+  },
+  "type": "farmersdelight:cooking"
+}

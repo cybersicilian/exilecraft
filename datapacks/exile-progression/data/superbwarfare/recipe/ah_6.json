@@ -1,0 +1,15 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "aircraft",
+  "inputs": [
+    "3 #c:storage_blocks/steel",
+    "superbwarfare:light_armament_module",
+    "9 superbwarfare:small_battery_pack",
+    "superbwarfare:large_propeller",
+    "superbwarfare:propeller",
+    "oritech:motor"
+  ],
+  "result": {
+    "entity": "superbwarfare:ah_6"
+  }
+}

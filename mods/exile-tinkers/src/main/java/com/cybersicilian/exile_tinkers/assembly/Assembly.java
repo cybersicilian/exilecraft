@@ -55,6 +55,7 @@ public final class Assembly {
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        ToolPlans.register(TrimPlans.INSTANCE);
         // High: before the Tinker Station (or a stump) takes the sneak-use.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, AssemblyEvents::onRightClickBlock);
     }

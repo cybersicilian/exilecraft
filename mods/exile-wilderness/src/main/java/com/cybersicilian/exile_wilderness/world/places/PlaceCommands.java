@@ -8,7 +8,6 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import net.minecraft.Util;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -42,7 +41,7 @@ public final class PlaceCommands {
             return;
         }
         BlockPos spawn = level.getSharedSpawnPos();
-        CompletableFuture.supplyAsync(() -> lines(g, spawn, 1000), Util.backgroundExecutor()).whenComplete((lines, error) -> {
+        CompletableFuture.supplyAsync(() -> lines(g, spawn, 1000), Places.work()).whenComplete((lines, error) -> {
             if (error != null) {
                 ExileWilderness.LOGGER.error("Places: couldn't name the land round spawn", error);
                 return;
@@ -61,7 +60,7 @@ public final class PlaceCommands {
         }
         BlockPos at = BlockPos.containing(src.getPosition());
         src.sendSuccess(() -> Component.literal("Working out the places within " + radius + " blocks..."), false);
-        CompletableFuture.supplyAsync(() -> lines(g, at, radius), Util.backgroundExecutor())
+        CompletableFuture.supplyAsync(() -> lines(g, at, radius), Places.work())
                 .whenComplete((lines, error) -> level.getServer().execute(() -> {
                     if (error != null) {
                         ExileWilderness.LOGGER.error("Places: couldn't list the geography", error);
@@ -82,6 +81,7 @@ public final class PlaceCommands {
         WaterBody water = g.waterAt(at.getX(), at.getZ());
         out.add("Here: " + here.title() + (water == null ? "" : ", on " + water.name())
                 + "; a village here would be " + String.join(" or ", g.settlementNames(at.getX(), at.getZ()).stream().limit(3).toList()));
+        long t0 = System.nanoTime();
         List<Region> regions = g.regionsWithin(at.getX(), at.getZ(), radius);
         out.add(regions.size() + " regions:");
         for (Region r : regions) {
@@ -89,12 +89,17 @@ public final class PlaceCommands {
             out.add("  " + r.title() + " (" + r.kind().id + ", " + ring + ", " + r.voice() + ") at [" + r.x() + ", " + r.z() + "]"
                     + (r.peak() == null ? "" : "; " + r.peak().name() + " " + r.peak().y() + " at [" + r.peak().x() + ", " + r.peak().z() + "]"));
         }
+        long t1 = System.nanoTime();
         List<WaterBody> waters = g.waterWithin(at.getX(), at.getZ(), radius);
+        long t2 = System.nanoTime();
         out.add(waters.size() + " rivers and lakes:");
         for (WaterBody w : waters) {
             out.add("  " + w.title() + " (" + w.kind().id + ", about " + w.length() + " blocks" + (w.closed() ? "" : ", runs on past the trace")
                     + ") near [" + w.x() + ", " + w.z() + "]");
         }
+        int longest = waters.stream().mapToInt(w -> w.samples().length).max().orElse(0);
+        out.add("Worked out in " + (t1 - t0) / 1_000_000 + " ms for the regions and " + (t2 - t1) / 1_000_000
+                + " ms for the water; the biggest trace took " + longest + " samples");
         return out;
     }
 }

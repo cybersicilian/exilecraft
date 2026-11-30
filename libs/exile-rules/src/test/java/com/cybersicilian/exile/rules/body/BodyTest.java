@@ -213,6 +213,19 @@ class BodyTest {
                 "each sickness has its own cure");
     }
 
+    @Test
+    void exposureFadesInCleanAir() {
+        Sicknesses s = new Sicknesses();
+        s.expose(Sickness.LUNG_SICKNESS, 0.5, CFG);
+        s.expose(Sickness.RESONANCE_SICKNESS, 0.5, CFG);
+        s.airOut(0.25 / CFG.exposureDecayPerSecond(), CFG, EnumSet.of(Sickness.RESONANCE_SICKNESS));
+        assertEquals(0.25, s.exposure(Sickness.LUNG_SICKNESS), 1e-9);
+        assertEquals(0.5, s.exposure(Sickness.RESONANCE_SICKNESS), 1e-9, "still beside the machine");
+        s.airOut(1 / CFG.exposureDecayPerSecond(), CFG, Set.of());
+        assertEquals(0, s.exposure(Sickness.LUNG_SICKNESS), "it never goes below clean");
+        assertFalse(s.expose(Sickness.LUNG_SICKNESS, 0.9, CFG), "faded exposure starts again from zero");
+    }
+
     private static String sourceOf(Sickness.Cure cure) {
         return switch (cure) {
             case RESTORATIVE_FLASK -> "ALCHEMY";

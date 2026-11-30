@@ -27,6 +27,7 @@ CRITTERS = HERE / "critters.json"
 RECIPE = CORE_RES / "data/exile_core/recipe/bug_collectors_bible.json"
 TAGS = REPO / "datapacks/exile-progression/data/supplementaries/tags/entity_type"
 HOLDER_TAGS = {"jar": "jar_catchable", "cage": "cage_catchable", "cage_baby": "cage_baby_catchable"}
+GILDABLE = CORE_RES / "data/exile_core/tags/entity_type/gildable.json"  # Exile Core critters/Gilding (#457)
 
 LINE_WIDTH = 19  # characters on a book line
 PAGE_LINES = 12  # body lines left under a page's title
@@ -70,6 +71,12 @@ INTRO = [
     ("Mud, Flowers, Silk",
      "Butterflies gather on mud beside water, and it lengthens their lives. Many pollinate the flowers they visit, "
      "which then bud. A silk moth cocoon gives silk for string or paper, and kills the moth."),
+    ("Gilded Critters",
+     "Rarely, one in some four hundred, a critter is born gilded: gold from wing to toe. The Systema names it the "
+     "variety aurum of its kind (Apis mellifera var. aurum). It never wanders off, and stays gilded in a jar."),
+    ("Gilt",
+     "Draw a brush over a living gilded critter and it gives a pinch of gilt, once a day. At the Alchemy bench, gilt "
+     "makes a draught Gilded: whoever drinks it shares it with everyone close by, for half as long each."),
     ("Reading the Lists",
      "Each line names a species, when it flies and the flower it eats. Rare species are marked (rare). A species "
      "can live in more than one place. Clippers come in twelve colours."),
@@ -157,7 +164,9 @@ def tags(species: list[dict], critters: list[dict]) -> dict[Path, str]:
     ids = {holder: [c["id"] for c in critters if c["holder"] == holder] for holder in HOLDER_TAGS}
     bugs = [f"butterflies:{s['id']}" for s in species] + [f"butterflies:{s['id']}_caterpillar" for s in species]
     ids["jar"] = bugs + ids["jar"]
-    return {TAGS / f"{name}.json": to_json(tag(ids[holder])) for holder, name in HOLDER_TAGS.items()}
+    gild = [f"butterflies:{s['id']}" for s in species] + [c["id"] for c in critters if c.get("gild")]
+    return {TAGS / f"{name}.json": to_json(tag(ids[holder])) for holder, name in HOLDER_TAGS.items()} \
+        | {GILDABLE: to_json(tag(gild))}
 
 
 def from_jar(jar: Path) -> None:

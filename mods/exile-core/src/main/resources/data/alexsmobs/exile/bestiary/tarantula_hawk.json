@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/tarantula_hawk",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.tarantula_hawk.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.tarantula_hawk.behaviour"
 }

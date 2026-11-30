@@ -13,5 +13,7 @@
   ],
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.bone_serpent.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.bone_serpent.behaviour"
 }

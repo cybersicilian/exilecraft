@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:cherry_banister",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:cherry_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:cherry_railing",
+      "required": false
+    }
+  ]
+}

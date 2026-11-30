@@ -44,6 +44,9 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
             case "tincture" -> 0xE0B07A30;
             case "oil" -> 0xE08A7A20;
             case "resonant" -> 0xE09AD0FF;
+            case "brine" -> 0xE0307A78;
+            case "milk" -> 0xE0EDE6D6;
+            case "gravewater" -> 0xE03E3350;
             default -> 0xE02A5FA8;
         };
     }

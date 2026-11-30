@@ -3,17 +3,17 @@
   "minecraft:pig": {
     "kind": "creature",
     "lore": "The pig eats what it is given and gives back more than it ate. Most farmsteads after the Starfall began with one.",
-    "behaviour": "Follows anyone holding a carrot, potato or beetroot and breeds on them; a saddled pig is steered with a carrot on a stick. Gives pork and lard for the kitchen and manure for the soil."
+    "behaviour": "Follows anyone holding a carrot, potato or beetroot and breeds on them; a saddled pig is steered with a carrot on a stick. Gives pork and lard for the kitchen, and leaves night soil for the soil each time it is fed."
   },
   "minecraft:cow": {
     "kind": "creature",
     "lore": "A cow asks for grass and water and pays in milk, beef and hide. The first tanners' vats were filled from cows.",
-    "behaviour": "Grazes, follows wheat and breeds on it, and fills a bucket with milk. Gives beef for meals, hide for leather bindings, milk for the dairy and manure for the soil."
+    "behaviour": "Grazes, follows wheat and breeds on it, and fills a bucket with milk. Gives beef for meals, hide for leather bindings, milk for the dairy, and leaves night soil for the soil each time it is fed."
   },
   "minecraft:sheep": {
     "kind": "creature",
     "lore": "Shear a sheep and it grows the coat back by eating grass. Most of the cloth in the world began on one.",
-    "behaviour": "Eats grass to regrow its wool after shearing, takes any dye, and breeds on wheat. Gives mutton for meals, wool for cloth and manure for the soil."
+    "behaviour": "Eats grass to regrow its wool after shearing, takes any dye, and breeds on wheat. Gives mutton for meals, wool for cloth, and leaves night soil for the soil each time it is fed."
   },
   "minecraft:chicken": {
     "kind": "creature",
@@ -51,12 +51,12 @@
   "minecraft:wolf": {
     "kind": "creature",
     "lore": "Feed a wolf bones and it becomes a hound that will die for you. Keep it away from the lambs.",
-    "behaviour": "Tamed with bones; a tame wolf follows, sits on command, attacks what you attack, and wears armour made from armadillo scutes. Wild packs hunt sheep, rabbits, foxes and skeletons, and keep clear of llamas."
+    "behaviour": "Tamed with bones; a tame wolf follows, sits on command, attacks what you attack, and wears armour made from armadillo scutes. Wild packs hunt sheep, rabbits, foxes and skeletons, and keep clear of llamas. A wild wolf gives fur for cold-weather linings."
   },
   "minecraft:bat": {
     "kind": "creature",
-    "lore": "Bats hang in the dark places and leave when you bring a light. The swamps would be all mosquito without them.",
-    "behaviour": "Roosts upside down on cave ceilings and flutters about at random when woken; it drops nothing. In the pack it keeps the swamp mosquito down."
+    "lore": "Bats hang in the dark places and leave when you bring a light.",
+    "behaviour": "Roosts upside down on cave ceilings and flutters about at random when woken; it drops nothing, and fits a jar or cage."
   },
   "minecraft:squid": {
     "kind": "creature",
@@ -130,7 +130,7 @@
   "minecraft:frog": {
     "kind": "creature",
     "lore": "A frog eats anything small enough to swallow, small slimes included. What it leaves behind is worth picking up.",
-    "behaviour": "Its colour follows the climate it grew up in; it eats small slimes, which leave a slime ball, and small magma cubes, which leave a froglight in the frog's colour. Breeds on slime balls and lays frogspawn; in the pack it also keeps the swamp mosquito down."
+    "behaviour": "Its colour follows the climate it grew up in; it eats small slimes, which leave a slime ball, and small magma cubes, which leave a froglight in the frog's colour. Breeds on slime balls and lays frogspawn."
   },
   "minecraft:tadpole": {
     "kind": "creature",
@@ -201,7 +201,7 @@
     "kind": "creature",
     "resistances": ["cold"],
     "lore": "A polar bear is patient until its cub is near you. Then it is not.",
-    "behaviour": "Neutral; it attacks when hurt or when a player comes near its cub, swims well, and does not freeze in powder snow. Drops raw cod or salmon; in the pack its fat goes to the Hearthblood draught and its fur to cold-weather linings."
+    "behaviour": "Neutral; it attacks when hurt or when a player comes near its cub, swims well, and does not freeze in powder snow. Drops raw cod or salmon, fat for the Hearthblood draught, and fur."
   },
   "minecraft:mooshroom": {
     "kind": "creature",
@@ -211,11 +211,16 @@
   },
   "minecraft:zombie": {
     "kind": "monster",
+    "level": 3,
+    "weaknesses": ["fire"],
     "lore": "The dead walk at night and burn at dawn. They go for the villagers first and you second.",
     "behaviour": "Burns in sunlight, can turn the villagers it kills into zombie villagers, and breaks wooden doors on Hard; one that drowns becomes a drowned. Drops rotten flesh, and rarely copper, not iron."
   },
   "minecraft:skeleton": {
     "kind": "monster",
+    "level": 4,
+    "weaknesses": ["blunt"],
+    "resistances": ["piercing"],
     "lore": "Skeletons keep their bows long after they lose everything else. Their bones are the cheapest fertiliser there is.",
     "behaviour": "Shoots arrows from range, burns in sunlight, runs from wolves, and becomes a stray after freezing in powder snow. Drops bones, for bone meal and bone ash, and arrows; the bow it carries is the gear family's spawn equipment."
   },
@@ -237,7 +242,7 @@
   "minecraft:zombie_villager": {
     "kind": "monster",
     "lore": "A villager who lost to the dead. It can still be brought back, if you have the gold and the stomach.",
-    "behaviour": "Behaves like a zombie; Weakness and a golden apple cure it back into a villager over a few minutes. Drops rotten flesh and rarely copper; in the pack a cured villager gives no discounts."
+    "behaviour": "Behaves like a zombie; a blade coated in rot oil (Weakness) and then a golden apple cure it back into a villager over a few minutes. Drops rotten flesh and rarely copper; in the pack a cured villager gives no discounts."
   },
   "minecraft:phantom": {
     "kind": "monster",
@@ -319,7 +324,7 @@
     "kind": "monster",
     "job": "proposed",
     "lore": "The desert's dead do not burn. They walk under the noon sun and leave you hungry.",
-    "behaviour": "A zombie that does not burn in sunlight; its hit causes Hunger, and one that drowns becomes a zombie. Drops rotten flesh, and rarely iron, carrots or potatoes."
+    "behaviour": "A zombie that does not burn in sunlight; its hit causes Hunger, and one that drowns becomes a zombie. Drops rotten flesh, and rarely copper (not iron), carrots or potatoes."
   },
   "minecraft:guardian": {
     "kind": "monster",

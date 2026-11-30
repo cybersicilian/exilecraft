@@ -1,0 +1,26 @@
+{
+  "_note": "Engineering Bench: a grid station of cap 5x5 (design: Crafting, The grid; #700). It takes every recipe too big for the station it was assigned to, up to its cap (StationKind.forRing), and makes the smaller stations' recipes too (\"also\"). Its own recipe is ring 4, made at the station below it. Skill-level and part gates on rings 4-6 are #723.",
+  "station": "exile_core:engineering_bench",
+  "skill": "engineering",
+  "xp_per_ingredient": 1.0,
+  "reach": 4,
+  "cell_costs": {
+    "3": {
+      "tag": "exile_core:coins/copper",
+      "count": 3
+    },
+    "4": {
+      "tag": "exile_core:coins/silver",
+      "count": 2
+    },
+    "5": {
+      "tag": "exile_core:coins/gold",
+      "count": 2
+    }
+  },
+  "recipes": [],
+  "also": [
+    "exile_core:workbench",
+    "exile_core:crafting_stump"
+  ]
+}

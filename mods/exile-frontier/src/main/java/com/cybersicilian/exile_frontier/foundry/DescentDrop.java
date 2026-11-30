@@ -1,9 +1,10 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
-import com.cybersicilian.exile_frontier.compat.SeeThroughPortals;
+import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -29,9 +30,10 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The fall into hell. With a see-through portal mod installed ({@link SeeThroughPortals}), opening the Descent gate
- * breaks the dais floor open: a 3x3 hole that shows the Nether far below. Step in and you drop out of the Nether's
- * sky down a shaft onto the landing, unhurt. Without one, the gate stays a plain teleport ({@link DescentGateBlock}).
+ * The fall into hell. With a see-through portal mod installed (Exile Core's {@link SeeThroughPortals}), opening
+ * the Descent gate breaks the dais floor open: a 3x3 hole that shows the Nether far below. Step in and you drop out
+ * of the Nether's sky down a shaft onto the landing, unhurt. Without one, the gate stays a plain teleport
+ * ({@link DescentGateBlock}).
  *
  * <p>Geometry: the hole is centred on the gate, its plane level with the dais. Under it a pit three deep (so a
  * player's eyes, not just their feet, cross the plane). In the Nether the shaft is a 3x3 column one block east of the
@@ -45,6 +47,8 @@ public final class DescentDrop {
      * swallows the glow you look down at through the hole.
      */
     static final int DROP = 28;
+    /** The portal's tag (Exile Core's {@link SeeThroughPortals.Link#tag}). */
+    static final String TAG = "exile_frontier:descent";
     /** The hole: 3x3 blocks. */
     private static final int HALF = 1;
     /** Pit depth under the plane, so a crouching player's eyes still cross it. */
@@ -73,8 +77,9 @@ public final class DescentDrop {
         Vec3 destination = buildShaft(nether, landing);
         carvePit(overworld, gate);
         try {
-            portals.open(SeeThroughPortals.Spec.floor(overworld, new Vec3(gate.getX() + 0.5, gate.getY(),
-                    gate.getZ() + 0.5), 2 * HALF + 1, 2 * HALF + 1, Level.NETHER, destination));
+            portals.open(new SeeThroughPortals.Link(overworld, SeeThroughPortals.Face.floor(new Vec3(gate.getX() + 0.5,
+                    gate.getY(), gate.getZ() + 0.5), 2 * HALF + 1, 2 * HALF + 1), Level.NETHER, destination,
+                    SeeThroughPortals.Turn.NONE, false, false, TAG, List.of()));
         } catch (RuntimeException error) {
             ExileFrontier.LOG.error("Couldn't open the Descent portal; the gate stays a teleport", error);
             close(overworld, gate);

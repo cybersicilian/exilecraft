@@ -88,6 +88,14 @@ public final class RelicVerbs {
         }
     }
 
+    /** The server is stopping: take every bearer's light down before the chunks are saved with it (#173). */
+    public static void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        for (Map.Entry<UUID, Placed> e : List.copyOf(LIGHTS.entrySet())) {
+            clear(event.getServer().getLevel(e.getValue().dimension()), e.getValue(), e.getKey());
+        }
+        LIGHTS.clear();
+    }
+
     // --- waymark and remembrance ---
 
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {

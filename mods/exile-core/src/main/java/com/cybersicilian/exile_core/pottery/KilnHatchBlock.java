@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.heat.Heat;
+import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -16,10 +17,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -105,22 +104,17 @@ public class KilnHatchBlock extends BaseEntityBlock implements Heat.Source {
         // Anything else that isn't a piece passes, so you can still build against the hatch.
         if (!ignite && !fuel && !KilnRecipes.firable(level, stack, true)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
-        ServerPlayer sp = (ServerPlayer) player;
-        if (ignite && kiln.light(sp)) {
-            if (stack.isDamageableItem()) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-            else if (!stack.is(Items.TORCH) && !player.getAbilities().instabuild) stack.shrink(1);
-        } else if (fuel) {
-            kiln.addFuel(sp, stack);
-        } else if (!ignite) {
-            kiln.addPiece(sp, stack);
-        }
+        // The same calls a townsperson working the kiln makes (Workable.Station; docs/station-work.md).
+        Worker who = Worker.of((ServerPlayer) player);
+        if (ignite) kiln.ignite(who, stack);
+        else kiln.offer(who, stack);
         return ItemInteractionResult.SUCCESS;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (level.getBlockEntity(pos) instanceof KilnHatchBlockEntity kiln && player instanceof ServerPlayer sp) kiln.handUse(sp);
+        if (level.getBlockEntity(pos) instanceof KilnHatchBlockEntity kiln && player instanceof ServerPlayer sp) kiln.handUse(Worker.of(sp));
         return InteractionResult.CONSUME;
     }
 

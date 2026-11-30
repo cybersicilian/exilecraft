@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -78,7 +79,8 @@ final class HusbandryWayside {
         Ruin.floor(pl, -2, 2, 2, 4, -1, planks, Blocks.COBBLESTONE.defaultBlockState(), 4);
         Ruin.fill(pl, -2, 2, 2, 2, 2, 4, Blocks.SPRUCE_SLAB.defaultBlockState());
         Ruin.fill(pl, -1, 0, 4, 1, 1, 4, planks);
-        pl.set(-1, 1, 3, Blocks.CANDLE.defaultBlockState());
+        pl.decor(DecorStyles.RUSTIC, "lamp_table", -1, 1, 3, null, rnd, Blocks.CANDLE.defaultBlockState());
+        pl.furnish(DecorStyles.RUSTIC, "pot", 0, 1, 3, null, rnd);
         pl.set(1, 0, 3, Blocks.COMPOSTER.defaultBlockState());
         pl.loot(-1, 0, 3, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), APIARY_LOOT,
                 RandomSource.create(piece.seed));

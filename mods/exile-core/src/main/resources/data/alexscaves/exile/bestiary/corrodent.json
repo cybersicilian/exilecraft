@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:corrodent",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "alexscaves:forlorn_hollows"
+  ],
+  "drops": "alexscaves:entities/corrodent",
+  "lore": "exile_core.bestiary.alexscaves.corrodent.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.corrodent.behaviour"
+}

@@ -51,11 +51,22 @@
   "block.exile_wilderness.chalk_brick_slab": "Chalk brick slab",
   "block.exile_wilderness.chalk_brick_wall": "Chalk brick wall",
   "block.exile_wilderness.flinty_chalk": "Flinty Chalk",
+  "block.exile_wilderness.cassiterite_ore": "Tin Stone",
+  "block.exile_wilderness.echo_ore": "Echo-bearing Deepslate",
+  "block.exile_wilderness.fumarole": "Fumarole",
+  "block.exile_wilderness.rubber_log": "Rubber Log",
+  "item.exile_wilderness.latex": "Bowl of Latex",
+  "block.exile_wilderness.rushlight": "Rushlight",
   "block.exile_wilderness.coppice_stool": "Coppice Stool",
   "item.exile_wilderness.withy": "Withy",
   "block.exile_wilderness.wattle_fence": "Wattle Fence",
   "block.exile_wilderness.wattle_fence_gate": "Wattle Gate",
   "biome.exile_wilderness.sedgemere": "Sedgemere",
   "biome.exile_wilderness.chalk_downs": "Chalk Downs",
-  "biome.exile_wilderness.hazel_coppice": "Hazel Coppice"
+  "biome.exile_wilderness.hazel_coppice": "Hazel Coppice",
+  "item.exile_wilderness.atlas": "Atlas",
+  "item.exile_wilderness.atlas.contents": "%s maps, %s blank sheets",
+  "curios.identifier.atlas": "Atlas",
+  "exile_wilderness.discovered_by": "Discovered by %s",
+  "exile_wilderness.place_in": "%s in %s"
 }

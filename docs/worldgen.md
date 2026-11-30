@@ -37,15 +37,16 @@ vanilla-plus blocks, but the pack ships them to both).
 
 | Layer | Mod | Version | Role | Notes |
 |---|---|---|---|---|
-| Terrain | Tectonic | 3.0.28 | Continents, real mountains, deep valleys, big caves | Needs Lithostitched |
+| Terrain | Tectonic | 3.0.28 | Continents, real mountains, deep valleys, big caves | Needs Lithostitched. Default preset, no config shipped (#40) |
 | Library | Lithostitched | 1.8.1 | Worldgen modifiers, processor injection, compat glue | Also our tool for restyling vanilla structures |
-| Biomes | Terralith | 2.6.2 | ~95 vanilla-plus biomes, no new blocks | Its own structures (mage towers, fortified villages) clash with the lore: turn them off in its config (#40) |
+| Biomes | Terralith | 2.6.2 | ~95 vanilla-plus biomes, no new blocks | Its own structures (mage towers, fortified villages) clash with the lore, and its recipe changes double vanilla's: both modules off (`pack/config/terralith.json`, #40) |
 | Biome API | TerraBlender | 4.1.0.8 | How Exile Frontier's biomes join the world | Frontier depends on it |
 | Nether | Incendium | 5.4.4 | Big, varied Nether biomes and structures | Alpha on 1.21.x; the Act 4 to 5 rework sits on it (#41) |
 | Nether | Amplified Nether | 1.2.16 | A 256-high Nether: the "bigger Nether" | Same authors as Incendium, made to stack |
 | End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | |
-| Structures | YUNG's API + Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island, Bridges | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families |
+| Structures | YUNG's API + Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
 | Structures | Create: Let The Adventure Begin | 4.1.1 | Create-themed ruins and outposts | Needs Create (#4); fits the brass-and-copper look; loot routed through Exile Core later |
+| Structures | Abridged | 2.0.2 | Eleven bridges over creeks, rivers and canyons; two keep a chest | Replaced YUNG's Bridges (Ian, 2026-11-29): one bridge family, with canyon spans YUNG's lacked. Loot rewrite and a Tectonic placement check are #596 |
 
 Left out, and why: When Dungeons Arise (huge medieval castles; a second architectural style that doesn't fit the
 Starfall look), Towns and Towers and the other village packs (ARR or NC licences, and their houses don't follow
@@ -60,7 +61,11 @@ with its own structure and terrain adaptation, and this pack keeps other structu
 (#42). Frontier places the Foundry in code on first server start and owns the exclusion in code too: a hook skips
 structure starts within 32 chunks of the origin, with the tag `exile_frontier:allowed_near_foundry` for exceptions. The Foundry itself is a labyrinth about 115 by 115
 blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Frontier overwrites solid and carves, so
-ores and caves inside that box are simply replaced; the ore pack places nothing special there.
+ores and caves inside that box are simply replaced; the ore pack places nothing special there. The Wake Hall's door
+must open onto grass and trees (the first binding is plant fibre): when fewer than 12 fibre plants or 3 trunks stand
+within 32 blocks, Frontier raises a turf pad with grass, ferns and four young trees in front of it (`WakeGrove`, #213).
+The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
+a ticket, never on the start-up tick (#424).
 
 **Biomes.** Terralith over Tectonic, plus Frontier's three, the redwood grove, and Wilderness's three Wake biomes
 (Sedgemere, Chalk Downs, Hazel Coppice; built 2026-11-29, `tools/gen_wake.py`). The other ten candidates of our own are
@@ -92,19 +97,30 @@ or if a vanilla ore feature is still active. Numbers are first drafts, to tune o
 | Iron | 1 | -24 to 72, peak 24 | 9 | 10 | Create's brass tier, the smeltery's first casts |
 | Zinc (Create) | 1 | -16 to 64, peak 24 | 9 | 6 | Brass. Placed only when Create is loaded |
 | Redstone | 1 | -64 to 16, peak -32 | 8 | 5 | The wiring carrier (#22) |
+| Tin (tin stone, cassiterite) | 1 | -16 to 80, stone only | 9 | 7 | Bronze. Exile Wilderness's block (#7); breaks into cassiterite dust, smelted to tin |
 | Gold | 2 | -64 to 32, peak -16 | 9 | 4 | Shardglass parts and Resonance contacts |
 | Lapis | 3 | -64 to 32, peak -16 | 7 | 2 | Pigment and first multiblock lenses |
 | Diamond | 6 | -64 to -40, deepslate only | 8 | 3 | The Deep Dark rung: echo resonators and enchanting tiers |
 | Emerald | none | not placed | | | Emeralds leave the pack with emerald trading |
+| Nether quartz | 4 | Nether, 10 to 117, in netherrack | 14 | 16 | The Nether's first find; vanilla's numbers (#41) |
+| Nether gold | 4 | Nether, 10 to 117, in netherrack | 10 | 10 | Gold nuggets on the way in (#41) |
+| Cobalt (Neo Tinkers) | 5 | Nether, 8 to 118, in netherrack | 5 | 6 | The first Nether-side Tinkers metal; Tinkers' own generation is off (#41) |
+| Ancient debris | 5 | Nether, 8 to 24, any Nether stone, never exposed to air | 3 | 2 | Deep Nether, an Act 5 pick (#41) |
+| Echo-bearing deepslate (Exile Wilderness) | 6 | -64 to -32, deepslate only | 5 | 2 | Echo shards mined, not only looted: the Hushed rung (#782) |
 
-Not yet placed, each waiting on a decision elsewhere: tin and lead (which mod supplies them once AlmostUnified picks
-one item per metal, #4), echo-bearing ores (Act 6, an Exile Core item), Verdigris ore and Shardglass (Frontier's
-biomes, rows owed to this pack), cobalt and the Nether alloys (the Nether rework, #41), End and space ores (Act 8 to
-9). Vanilla's giant copper and iron veins come from the terrain noise rather than features; they stay, since they
+Rubber trees (#7) are Exile Wilderness's: a straight jungle tree of rubber logs under jungle leaves, one in three
+jungle chunks (`tools/gen_rubber.py`). A wild log weeps latex; a bowl held to it takes a Bowl of Latex (Act 0), and it
+weeps again in a few minutes. There is no sapling, so rubber stays wild.
+
+Not yet placed, each waiting on a decision elsewhere: lead (galena, Act 2, which mod supplies it once AlmostUnified
+picks one item per metal, #4), Verdigris ore and Shardglass (Frontier's
+biomes, rows owed to this pack), End and space ores (Act 8 to 9). In the Nether, the ore pack removes vanilla's six
+Nether ore features from every Nether biome (Incendium's biomes list them too, in `underground_decoration`) and places
+the four rows above in their place. Vanilla's giant copper and iron veins come from the terrain noise rather than features; they stay, since they
 are Act 0 and 1 metals in big veins, which is what the table wants anyway.
 
 Later acts, from the pack plan's old ore table (kept here so there is one source): the Nether gives cobalt and the
-Nether alloys (Acts 4 to 7, #41); deepslate and the Deep Dark give echo-bearing ores (Act 6); the End and space give
+Nether alloys (Acts 4 to 7, #41); deepslate gives echo-bearing deepslate (Act 6, placed above); the End and space give
 ores only the End and CelesTech's asteroid rockets return (Act 8); second-wave hangars drop engine bronze, gunmetal and
 drill carbide as boss and hangar loot only (Act 9); each Reach has one exotic found only there (spring steel, kiln
 glass, charged copper, starlit crystal; Act 10); and the maps and bosses give exotic materials that never generate in
@@ -139,7 +155,7 @@ structure's content stays where the ledger put it.
 | Buried treasure | Smuggler's Cache | Settler | Settling (2) | Heart of the sea | Planned (buried siting) |
 | Monument | Drowned Resonator | Artificer | Hardlands deep ocean (5) | Guardians, elder guardians | Planned |
 | Trial chambers | Proving Halls | Artificer | Frontier (3; ominous 5) | Trial spawners and vaults | Planned (underground siting) |
-| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal | Planned |
+| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal and its guardian: a boss arena, and the frames take eyes only once the guardian falls (replaces the Wither flag; Ian, 2026-11-29) | Planned |
 | Ancient city | Hushed City | Artificer | Hardlands (6) | The Warden's arena | Planned (underground siting) |
 | Mineshafts | Old Workings | Artificer | under every ring (1) | Rails, cave spiders | Planned; YUNG's mineshafts until then |
 | Villages | Settlements | Settler | by ring | Commons towns | #131 |
@@ -156,6 +172,22 @@ the same map record. The tour then checks every one against the palette. One tha
 (block swaps) or is cut, and each one moves into its act's ring. The YUNG's jars leave the roster as their rebuilds
 pass the tour. Twilight Forest keeps its own names, because it is its own world.
 
+**Loot by place** (2026-11-29). Every structure's chests, brushable blocks, pots and spawner rewards roll the act of
+where they stand: in the overworld the ring the chest is in (the `exile_wilderness:ring` loot condition picks the
+ring's copy of the pools), in another dimension that dimension's act, with the structure's own tier held inside that
+range. One tool writes them all: `python3 tools/progression/structure_loot.py` (data in `structure_loot.json`, the
+calls in docs/progression/DESIGN-CALLS.md "structure loot by place"). Rerun it after adding a structure mod.
+
+**Held to the rings** (#618). The ring filter works through biomes, and oceans and caves pass it, so a structure that
+lives in them would start in every ring, by spawn too. `data/exile_wilderness/rings/structures.json` gives such a
+structure its minimum ring, and `RingStructures` (a `tryGenerateStructure` hook, like Frontier's Foundry clearing)
+refuses a start whose cell lies inside it. Held today: D&T's Trident Trial Monument (Hardlands) and Conduit Ruin
+(Settling), and Trek's Sunken City (Frontier). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
+under every ring at Act 1. `/locate` and explorer maps skip a refused spot (#763). The `minecraft:` sets that Trek and D&T both
+overwrite are held in `datapacks/exile-world`: pillager outposts at frequency 0 (the Hollowed Watch rebuilt them),
+strongholds back to vanilla's single entry, End cities on Nullscape's spacing 26 and separation 18, and Trek's
+`stronghold_big` and four pillager outposts with no biomes.
+
 **Artificer ruins** (ours, Acts 0 to 3): the old order's works, weathered to verdigris. They tell the story and
 point the way to the centre. One family, several sizes:
 
@@ -171,7 +203,23 @@ Relay pylons, survey posts and old wells are built (2026-11-29) as wayside kinds
 see "The wayside" below. Tuning towers and workshop ruins are still to come (#43).
 
 **Create: Let The Adventure Begin** fills the Create-flavoured gap (mills, outposts) with the same brass-and-copper
-look. Its structures are checked on the tour; any that read as a different style are switched off.
+look. Its structures are checked on the tour; any that read as a different style are switched off. First pass
+(2026-11-29, #40), from each template's block palette, since the tour waits for the next boot (#632): five are off
+(structure set frequency 0 in `datapacks/exile-progression/data/create_ltab/`, cut rows in the bosses ledger). The
+two castles are a medieval style (34,000 blocks of deepslate, spruce and stone bricks), a second architecture; the
+bunker is modern and is placed in rings about 200 blocks from 0,0, inside the Wake; Juno's house is the author's joke
+(green concrete); the Nether roof house sits above the bedrock ceiling. The rest stay for the tour to judge: the
+biome houses and dungeons (spruce, dark oak, stone bricks and moss: the survivor look), the windmill, quarry, railroad,
+ruins and snow fort, the grottos (half Create blocks, some copper), the water ruins with the oil rig, and the pillaged
+works (oxidised copper shingles). Their loot is already held to the acts (bosses family).
+
+**Dungeons and Taverns** (`nova_structures`, #569) brings taverns, firewatch towers, remnant towns, ruins, the
+Hollowed's camps, hideouts and manor, keyed combat shrines, crypts and forts, and Nether and End forts. Each one sits
+at the act of the earliest ring its biomes reach. The keyed and boss structures get a ring floor, a biome tag
+`nova_structures:exile_ring/<name>`, so the combat shrines climb a tier per act and the stray fort and lone citadel
+stand only in the Hardlands. Its villages, wells, mangrove witch hut, bee keeper and extra mesa mineshafts are off for
+ours, and its two underground camps are thinned. Detail: `docs/progression/DESIGN-CALLS.md`, "Dungeons and Taverns".
+Its templates' cut blocks are #620, and the Lens tour of its rings is #632.
 
 Frontier's places (craters, Verdigris Wilds shrines, the Dissonance, the Sunken Foundry) sit on top of all this and
 follow the same palette.
@@ -330,12 +378,12 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
 
 - **The climate map still decides first.** Tectonic's terrain, Terralith's biomes and ours (through TerraBlender)
   pick every column as before. The ring layer only filters, so terrain shape never changes.
-- **Rings, drafted until the progression pass confirms the acts:**
+- **Rings** (acts confirmed against the ledger, DESIGN-CALLS "world generation: the rings"; the Reaches take no quadrant):
 
   | Ring | Radius | Acts | Brings |
   |---|---|---|---|
   | Wake | 0 to 1,200 | 0 | Plains, forests, birch, flower forest, gentle Terralith valleys; meadow on high ground. Holds the Foundry's 512-block exclusion. |
-  | Settling | 1,200 to 3,000 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; windswept hills. |
+  | Settling | 1,200 to 3,000 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; Autumnity's maple forest and pumpkin fields (Blueprint biome slice); windswept hills. |
   | Frontier | 3,000 to 5,400 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
   | Hardlands | 5,400 to 7,800 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
   | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
@@ -345,30 +393,56 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   edges. Each cell belongs to one ring, chosen from its centre's distance with a per-cell offset, so ring borders
   wander and the pattern never repeats. `tools/ring_map.py` draws it for any seed.
 - **What a ring does to a column.** Oceans, rivers, beaches and caves always pass through, so coasts and caves follow
-  the terrain. A land or mountain biome from a later ring is swapped for one of this ring's biomes of the same kind
-  (land for land, mountain for mountain), one choice per cell, so a swap reads as a region. A ring allows its own
-  biomes and every inner ring's.
+  the terrain. A land or mountain biome from a later ring is swapped for an allowed biome of the same kind that fits
+  its climate and ground (Ian, 2026-11-29: "make sure biome generation follows reasonable tectonics and
+  climatology"). A ring allows its own biomes and every inner ring's.
+- **Climate and ground decide the stand-in.** On each start Exile Wilderness samples the climate map (Tectonic's
+  terrain, Terralith's biomes, TerraBlender's regions) and learns every biome's niche: its mean temperature and
+  humidity (the climate) and continentalness, erosion and weirdness (the ground's shape), plus its own temperature,
+  rainfall and snow (`RingNiches`, `ClimateMatch`). A swapped biome becomes the allowed biome nearest its niche, one
+  of up to three close fits per cell, so the climate map's pattern stays and only its names change. Snow never
+  replaces rain or the reverse. When nothing the ring allows fits, a biome that gates nothing keeps its place (the
+  climate wins over the act's palette); a gating biome always gives way, to any fitting biome that gates nothing.
+  `/exile_wilderness rings audit` counts the breaks against the bare climate map. Seed 2027, 96-block grid over the
+  border: swaps that don't fit went from 94% to 3%, snow-for-rain breaks from 545 to 8 (the last resort is now
+  snow-safe too; measured again in #632's boot), and frozen-beside-hot pairs are no more than the climate map's own.
+  Follow-ups (startup cost, forced Wake anchors): #638.
 - **Only gating biomes are guaranteed** (Ian, 2026-11-29: "not every biome has to generate in that radius as long as
   no meaningful content is gated"). A ring's `guaranteed` list names the biomes that hold something found nowhere
-  else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells round the ring's middle
-  at seed-rotated angles, where it is forced on the matching ground. Every other biome appears where the climate map
+  else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells in its ring, sited in the
+  cells whose natural ground suits it best (five samples a cell) and spread apart; an anchor takes only the columns
+  it fits. A biome no cell of its ring suits is forced onto the nearest miss and logged, and even then never brings
+  snow to rain. Every other biome appears where the climate map
   puts it, and may not appear inside the border at all. The lists came from the progression ledger's gate column:
-  flower and birch forest (bees, birch); dark forest, swamp, taiga and savanna (Lantern, Hedge House, Observatory,
+  birch forest and Hazel Coppice (birch, withies); dark forest, swamp, taiga and savanna (Lantern, Hedge House, Observatory,
   woods); jungle, mangrove swamp, desert, badlands, cherry grove, jagged peaks, Verdigris Wilds and redwood grove
   (cocoa, Foliaath, mud, Reliquary, red sand, goats, woods); snowy plains and taiga, ice spikes, windswept savanna,
   frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); mushroom fields and amethyst
-  canyon (mycelium, mooshrooms, amethyst trees).
+  canyon (mycelium, mooshrooms, amethyst trees). Sedgemere, Chalk Downs and flower forest left the Wake's list (#638):
+  nothing they hold is found only there.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets a square border of
   `world_border` blocks (10,000) round the Foundry once the server has started. A border set with `/worldborder` is
-  left alone. Check on the first boot what the Nether's and the End's borders come out as.
+  left alone. The Nether and the End get the same size and centre (vanilla's `DelegateBorderChangeListener` copies
+  the overworld's border to every other dimension, unscaled), so the Nether's border sits 10,000 Nether blocks out,
+  which is 80,000 overworld blocks; a portal's exit is clamped inside the target dimension's border, so no portal
+  opens onto the overworld's void. Confirm with `/worldborder get` in each dimension in the post-wave boot (#632).
+- **Void beyond the border.** With `void_beyond_border` (on; Ian, 2026-11-29: "it should just be void beyond that
+  radius"), every overworld chunk wholly outside the border generates empty: no terrain, water, surface, caves,
+  structures, features or first mobs, so the world ends in open sky. Two mixins in Exile Wilderness
+  (`mixin/VoidEdge*Mixin`) ask the ring source (`VoidEdge`, unit-tested); a radius of 10,000 falls on a chunk edge,
+  so no chunk inside is cut. Boot-tested: chunk 624 (x up to 9,999) is whole, chunk 625 (x from 10,000) is empty.
+  A tree or building that starts inside can reach a block or two over the edge. Other dimensions are untouched.
 - **Story structures always generate.** Our landmarks are placed in code inside their ring (below), so they stand
   inside the border on every seed. Other mods' story structures (strongholds, ancient cities, monuments, Mowzie's
   Monastery, Umvuthana Grove and Wrought Chamber) use their own placement; checking that each has a copy inside the
   border is #158's job.
 - **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
   turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. The four Reaches are
-  their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands. The act per ring waits
-  on the progression pass.
+  their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands, one ring with no
+  quadrant split. Cell size, warp and radii are tuned in #638.
+- **Start cost.** Sampling the niches and siting the anchors takes seconds; the result is kept in the level
+  (`RingCache`, saved data `exile_wilderness_rings`) under a key of the seed, the ring data's text and the biome list,
+  so later starts load it (#638). Changing any of the three makes the next start sample again.
 - **Existing worlds** keep their wrapper in level.dat. Changing the JSON changes only chunks not yet generated.
 
 ## Landmarks
@@ -388,7 +462,8 @@ seed: which side fell in, which panels are missing, where the moss and vines gro
 share a plan but never the same ruin. Each copy picks the highest dry ground near its spot, so ruins stand on hills.
 
 **Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
-brassy, Latinate), the Starwatch (long vowels, light) and the Settlers (plain compounds). Titles read like
+brassy, Latinate), the Starwatch (long vowels, light), the Settlers (plain compounds) and the Hollowed (hard stops).
+The syllables are the same tables the land is named from (`geography/voices.json`, "Named geography" below). Titles read like
 "Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, and its
 book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
 they stand. Walking in for the first time shows the name as a title and records the place on the player
@@ -447,12 +522,25 @@ chunks (the pylon line, the fold's walls) finds its ground with `Placer.groundY`
 chunk agrees. Biome lists are tags, `exile_wilderness:has_structure/<kind>`; Terralith's biomes are optional entries.
 
 **Checking them.** `/exile_wilderness build <kind> [facing]` builds one where you stand.
-`/exile_wilderness goto exile_wilderness:<kind>` flies to the nearest generated one. The game test
+`/exile_wilderness goto exile_wilderness:<kind>` flies to the nearest candidate: `SpreadFinder` walks the spread's grid
+outward and tests each candidate's placement, biome and radius band from noise alone (#499), instead of vanilla's
+locate, which generated terrain and stalled a fresh Tectonic world for about 75 s a kind. A candidate can still fail
+on the ground (too steep or wet), so the spot may be empty. The game test
 `exile_wilderness:waysidegametest.waysidesbuild` builds all eight in each facing and checks each one's parts (fire,
 candles, water, ladder, bees, flock, copper, note, loot). The Lens tour `wayside` frames the nearest of each.
 
-**Not yet.** Loot tables are first drafts in vanilla items, all Act 0. The wayside isn't on the map or in the Ledger
-by design, but the survey note's bearing could become a map mark (#45). Tuning towers and workshop ruins (#43) and
+**Spacing** (recorded 2026-11-29, #499): spread is `spacing / separation` in chunks, so one copy per region of 26 to 40
+chunks (416 to 640 blocks) where the kind's biomes are, at least 9 to 14 chunks apart. The commonest (cold camp) is
+about one per 420 blocks of its biomes; the rarest (relay pylon line) one per 640. These are the drafts; the played
+world (#632) says whether they read as alive without being a theme park, and the numbers move in
+`worldgen/structure_set/<kind>.json`.
+
+**Loot.** Every chest of ours (wayside, landmarks, elder redwoods) goes through the pack's loot rules:
+`mods/exile-wilderness/tools/wild_loot.py` runs the vanilla family's `fix_table` (act-correct items, no vanilla gear,
+emeralds, XP bottles, enchanted books or potions) at each chest's act and adds the structure-chest coin pools. A new
+chest names its act in that script.
+
+**Not yet.** The wayside isn't on the map or in the Ledger by design; the survey note now charts landmarks (#130). Tuning towers and workshop ruins (#43) and
 more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing) wait on the tour.
 
 ## Named geography
@@ -483,16 +571,43 @@ from the seed alone, so nothing is saved and every player sees the same map.
   - *Landmarks* take their title from their site when their kind has sited titles: "The Observatory on the Greywether
     Fells", "Harrowling Knott Observatory", "The Hedge House on the Ashbourne". Founder and keeper are drawn as
     before. The wayside keeps its own names.
+  - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
+    "Stronghold on the Sedge Fells", "The Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
+    and `{own}`).
+  - *One naming table.* Landmark names and their founders and keepers come from `voices.json` too: a landmark's
+    name is its culture's `place` word, a person its `person` form ("{given} {place}"; "{given} the {epithet}" for
+    the Hollowed). `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server. A datapack's
+    copy renames the land, not the landmarks.
 - **Players see it.**
-  - Stepping into a region, onto a river or lake, or into a village for the first time shows its name as a title,
-    the same way landmark discovery does. After that, the name shows quietly above the hotbar when you come back.
+  - Stepping into a region, onto a river or lake, or into a village for the first time records it on the player and
+    rings the low arrival bell, the same way landmark discovery does; coming back rings it again (#518). There is no
+    title card (#247): the compass bar's location tag says where you are (below), and the map and the Ledger read
+    the record.
+  - Places nest. A landmark, village, peak or river lies in a region: its record keeps the region (`in`), and the
+    location tag names the innermost place first ("Hazelwyndcombe", with "Hazelwynd Fell" beneath).
+  - Climbing within 24 blocks of a region's peak finds the peak.
+  - **Discovered by.** The first player on the server to find a place is written down
+    (`world/places/Discoveries`, saved data `exile_wilderness_discoveries`). For a few seconds after you step into
+    it, the location tag says "Discovered by" them under the place's name.
+  - **Exploration XP** (Ian, 2026-11-29). Finding a place for the first time yourself trains Exploration; being first
+    on the server adds a bonus (`first_bonus`, half again). Coming back gives nothing. The XP is sized from a budget,
+    not set by hand (`geo/DiscoveryXp`, `discovery_xp` in `overworld.json`):
+    - Each kind's density per square kilometre over the area inside the border, times its weight and its ring's
+      factor (`ring_step`: each ring out is worth half again), adds up to twice the XP of level 99 (13,034,431). So
+      everyone could reach 99 by finding everything, and nobody needs to.
+    - The densities of regions, rivers, lakes and peaks were measured on the places tour; villages and landmarks are
+      estimates, to refine with a census.
+    - Exile Core does the awarding (`compat/WildernessExploration` hands its award over IMC as `exploration_xp`), so
+      meals, home and calories apply as to every XP award. Without Core, places are still named and credited.
   - Regions, rivers and lakes are recorded on the player in `exile_wilderness:places` (key: name, kind, x, y, z, day;
     the same shape as the landmark record). Villages go into `exile_wilderness:landmarks` with kind `village`.
   - The map (#130) and the survey map (#239) read these records.
 - **Checking it.** `/exile_wilderness places [radius]` lists the region and river you are on, what a village here
   would be called, every region round you with its kind, ring, voice and peak, and every river and lake. It works
   this out off the server thread and writes it to the log too. On server start, the places within 1,000 blocks of
-  spawn are logged as `Places:` lines.
+  spawn are logged as `Places:` lines, with how long the regions and the water took and the biggest trace, and
+  each first discovery logs a `Places: <player> found ...` line. The Lens tour `places` lists the places at spawn
+  and in the Settling and flies to the nearest river and through the Wake.
 
 **How it's built.**
 - The core is plain Java in `mods/exile-wilderness/.../geo/`, with no Minecraft types, and has JUnit tests
@@ -509,9 +624,60 @@ from the seed alone, so nothing is saved and every player sees the same map.
   Wilderness need Exile Core, and the Exile Lens runtime doesn't load Core. It has no Minecraft types, so it can move
   to `libs/exile-rules` when Wilderness takes Core as a dependency.
 
-**Not yet** (#485): the in-game check and tuning on the tour; drawing the records on the map; moving `LandmarkNames`'
-syllables onto `voices.json`; sited names for adopted structures (#158); and siting generated villages by fords
-(#131).
+**On screen** (Ian, 2026-11-29: "a location tag at the top next to a compass bar"). `client/CompassBar`:
+- While you carry anything tagged `exile_wilderness:shows_compass_bar` (the compasses), a strip across the top of the
+  screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
+  landmarks you've found within 1,024 blocks and the Foundry. It sits under any boss bars.
+- Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
+  brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
+  The server sends it as a `PlaceSync` payload when it changes.
+- Outside the overworld the card swings, as a compass does there, and marks nothing.
+- This is the one exception to the pack's "no words on the HUD" rule (`docs/feedback.md`), at Ian's request.
+
+## Maps and the atlas
+
+Ian (2026-11-29): the named geography goes into vanilla's own maps, improved, not a map of our own. The vanilla
+filled map is the survey map (#239). The plan and what's left is #520.
+
+- **Ink.** `mixin/MapInkMixin` wraps the call where vanilla's map drawing sets a pixel, and `world/places/MapInking`
+  re-inks it by the pure rules in `geo/MapInk`:
+  - Hill-shading is lit from the north-west, instead of vanilla's comparison with the pixel to the north.
+  - A contour is drawn every 16 blocks of height (wider on zoomed-out maps), on the upper side, one pixel wide.
+  - Region borders are dotted and ring edges solid.
+  - Contours and borders use the darkest map shade, which vanilla never uses, so they read as ink.
+  - Heights ignore leaves, so forests keep their contours; water keeps vanilla's ink.
+- **Names.** `world/places/PlaceMaps` letters an overworld map in your hand, or in your atlas, with the regions,
+  seas, peaks, rivers and lakes it covers and the villages and landmarks you've found on it:
+  - A name goes on only once the map is drawn there, and a river is lettered where it runs nearest the map's middle.
+  - They are map decorations of our own types, drawn by `client/MapLabels` in ink with a parchment halo: regions
+    brown, water blue italic, peaks, villages and landmarks with a small inked icon.
+  - Vanilla doesn't save decorations, so they are put back whenever the map is held again.
+- **Charting** (#130, `world/landmark/Charting`). Every landmark's book names two places its keeper knew of, and a
+  survey post's note names three (the survey left its charts). Reading one, in the hand or on its lectern, writes the
+  nearest landmarks you haven't found into your record as charted: the kind ("Failed Gate"), the spot, no name. They
+  are lettered on your maps and shown on the compass bar and in the Ledger ahead of you; walking in replaces the entry
+  with the found landmark, its name and its discovery credit. Each book charts once per player. Spots come from the
+  ring placement, so a spot the ground refused (too wet or steep) can be charted and found empty. Villages join the
+  record when settlements are named (#131).
+- **Maps in the hotbar** keep drawing as you walk, as the one in your hand does.
+- **The atlas** (`world/atlas/`): a book of maps, made from a book and an empty map.
+  - Drop filled maps on it to bind them in, and paper or empty maps for blank sheets.
+  - It works anywhere in your inventory, best in its own Curios slot (`atlas`).
+  - Carried, it draws the map you're on, starts a new map from a blank sheet when you walk off every map it has, and
+    letters its maps. New maps go on vanilla's map grid at the atlas's scale (256 blocks a map), so each meets the
+    last edge to edge.
+  - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
+    changed.
+- **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with
+  your arrow. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
+- **Checking it:** the Lens tour `atlas`.
+- **Not yet** (#520):
+  - Drawing by the drawer's skill: each pixel remembers its detail, and a more skilled drawer redraws it (the layers
+    come from Core's `SurveyRules`, #239).
+  - The atlas screen: all its maps stitched together, to pan and zoom.
+  - Merging maps of the same square at a cartography table.
+
+**Not yet** (#485): tuning on the tour, and siting generated villages by fords (#131).
 
 ## How we look at it
 

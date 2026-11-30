@@ -22,7 +22,7 @@ Cosmonautics 26.08.307). Our fork is Oritech 1.2.15 (`mods/oritech`); the index 
 
 | Act | Gate | What opens |
 | --- | --- | --- |
-| 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, energy cables, plastic and carbon fibre |
+| 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, plastic (FE runs on the Act 3 energy wires; Oritech's energy pipe is cut, #407) and carbon fibre |
 | 8 | Platinum (End only now), uranium, Engineering 55 | Oritech: flux gate and superconductor, large storage, solar, bio generator, reactor (radiation), particle accelerator, atomic forge, duratium, deep drill. CelesTech's entry: structure assembler, arc furnace (titanium from ilmenite under argon, invar, lithium), fabricator tiers I-II, PEM electrolyzer, cryogenizer, rocket shipyard and uncrewed asteroid missions |
 | 9 | Star matter, titanium alloy, Engineering 65 | CelesTech's stellar tier (star radar, Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implants, combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
 
@@ -85,7 +85,7 @@ biofuel (Diesel's biodiesel); drone port (trains and vehicles); nukes (Big Canno
 fluix); Oritech silicon routes (AE2 silicon); emerald and Overworld platinum nodes. Merged into one item: Oritech's and
 CelesTech's steel, electrum, silicon, nickel, platinum, uranium, titanium, lithium and dusts; CelesTech's ilmenite ores
 and ilmenite into Cosmonautics' titanium ore and raw titanium. CelesTech's cables
-(Oritech cables), item tubes and junction sorter (Create), charger, thermoelectric generator, solar panel, energy bank
+(the energy wires, Ender IO conduits; #407), item tubes and junction sorter (Create), charger, thermoelectric generator, solar panel, energy bank
 (Oritech), kinetic transducers (Crafts and Additions), water pump (Create). Creating Space: everything (Cosmonautics and
 CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 
@@ -123,7 +123,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    nebula gas, enriched gas and deuterium stay CelesTech's.
 7. **Asteroid loot and multiblock costs** (CelesTech fork).
    What: mission returns become loot tables returning only what maps don't drop; multiblock build costs use Act 8-9
-   materials; the Stellar Cannon fires the four keys (Act 11). Why: missions must not short-cut the acts. Where:
+   materials; the Stellar Cannon fires the four keys (Act 10). Why: missions must not short-cut the acts. Where:
    CelesTech's mission and multiblock code. Done when missions roll our loot tables and the Cannon takes the keys.
 8. **CelesTech tags point at stale ids** (materials or CelesTech fork).
    What: 0.1.10's tag files name Spanish ids (`lingote_niquel`, `mena_ilmenita`), so every celestech `c:` tag is empty.
@@ -137,13 +137,16 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     What: Cosmonautics' Moon has no ores, structures or loot; add the Act 9 space metals, Moon pieces of the
     second-wave hangars, and the space music disc as loot. Why: Act 9 needs a reason to land. Where: rocketnautics
     dimension data. Done when the Moon has Act 9 ores and a structure with loot.
-11. **Drop Creating Space from packwiz** (roster).
+11. **Drop Creating Space from packwiz** (roster). Done (#120): the jar, its data-pack overrides, its rule file and its
+    ledger rows are gone.
     What: remove the jar. Why: the data cut leaves it inert. Where: `pack/mods/`. Done when the jar is gone and the
     ledger's creatingspace rows are dropped.
 12. **Oritech cables take any FE** (Oritech fork; create-power's request).
     What: Oritech cables pull from and push to any block with an FE capability (CA alternators and accumulators, New
     Age generators). Why: one electric network after Act 7. Where: the cable network code in `mods/oritech`. Done when a
     CA alternator powers an Oritech machine through Oritech cables.
+    Since #407 the energy pipe is cut and the energy wires (Ender IO conduits) carry FE between mods; the fork change
+    now matters only for the superconductor (Act 8).
 
 13. **Sulfuric acid (closed in wave 3b).** Materials merged ChemLib's acid bucket into Oritech's acid (AU), so Oritech's
     acid is the survivor. The leach takes `#c:sulfuric_acid`, which holds both. Merging the other way would make a cycle.
@@ -152,6 +155,14 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     its own wrench (to rotate or dismantle machines), and if so make it accept `#c:tools/wrench`. Why: Create's wrench
     is the pack's wrench. Where: CelesTech's wrench handling. Done when Create's wrench rotates and dismantles CelesTech
     machines.
+15. **CelesTech's monitors as the Act 8-9 surface style** (Exile Core surfaces and the CelesTech fork, #705, #38).
+    What: Core's surfaces get a per-act style extension point; the fork registers CelesTech's monitor and hologram
+    renderer as the Act 8-9 style; Oritech's Act 8 machines (reactor, particle accelerator, atomic forge, deep drill,
+    large storage, flux gate) and our Act 8+ blocks draw through it. Why: rule 4 and one look per act. Done when one
+    Oritech Act 8 machine works through a CelesTech-style monitor in a dev world.
+16. **Holotablet without its guide apps** (CelesTech fork, #707). What: remove the Wiki and Blueprints apps; keep
+    telemetry, missions, atlas, meteorites and report. Why: rule 4 (the Ledger is the guide). Done when the tablet
+    opens with neither.
 
 ## Requests to other families
 
@@ -208,6 +219,12 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 10. **Two assembling machines** (new in wave 3). CelesTech's fabricator (tiers I-V, multi-step) and Oritech's assembler
     both assemble parts, in Act 8-9 and Act 7. Each makes only its own mod's parts, so both stay; the fork could move
     CelesTech's tier I recipes onto the assembler. **Applied: kept.**
+11. **CelesTech's displays at the top of the ladder** (Ian, 2026-11-29; DESIGN-CALLS late-tech 14). CelesTech's
+    machine monitors, holograms, camera optics and Neural Visor HUD are the Act 8-9 surface style; CelesTech's machines
+    keep them as their only interface, and Oritech's Act 8 machines join them (hook 15). The Holotablet moves from
+    hidden to an Act 8 gate (Engineering 55; platinum and a basic circuit in place of the book and redstone), because
+    its meteorite log is the only display of what the tracking antenna finds; its guide apps go (hook 16). Jade stays on
+    at every act, not tied to the Neural Visor (Ian: "Keep Jade on"). **Applied.**
 
 ## Wave 2
 
@@ -222,8 +239,9 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
   adds no refinery, fuel or fuel recipe. Gasoline is cut on Diesel's side; Oritech makes none.
 - **create-power under R1 (done)**: `oritech:fuel_generator_block` is cut for `createdieselgenerators:diesel_engine`
   (the one combustion engine, rotation into the CA alternator), with `crafting/fuelgen` and all `fuelgen/*`; the
-  centrifuge biofuel line is cut (`centrifuge/fluid/biofuel`, `refinery/biodiesel`; `still_biofuel` and its bucket
-  are cut for Diesel's biodiesel). Nothing kept used the generator or liquid biofuel as an input. Solid biofuel stays: it
+  centrifuge biofuel recipe is cut (`centrifuge/fluid/biofuel`; `still_biofuel` and its bucket are cut for Diesel's
+  biodiesel). `refinery/biodiesel` is back (Ian, 29 Nov 2026) and reads `#c:biodiesel`: the farm's renewable feed
+  into the one refinery, diesel and naphtha only (create-power § Biofuel refining). Solid biofuel stays: it
   feeds the bio generator and biopolymer for biosteel. Core's `machine_xp/oritech.json` drops the fuel generator.
   Oritech's FE generators left at Act 7 are the basic, lava and steam generators.
 - **Holes**: `check_holes.py --family late-tech` reports none (the mithril recipes are removed; the hunter, tree feller,

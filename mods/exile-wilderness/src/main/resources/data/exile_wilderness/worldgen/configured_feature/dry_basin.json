@@ -1,0 +1,57 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "bowl",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 8,
+      "max_inclusive": 12
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:coarse_dirt"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:packed_mud"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:packed_mud"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:mud"
+          }
+        }
+      ]
+    },
+    "dressing": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dead_bush"
+      }
+    },
+    "dressing_chance": 0.15
+  }
+}

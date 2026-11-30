@@ -1,41 +1,44 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Otherside, Act 6.",
+  "type": "minecraft:chest",
+  "random_sequence": "deeperdarker:chests/crystallized_amber",
   "pools": [
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
           "name": "minecraft:amethyst_shard",
-          "type": "minecraft:item",
           "weight": 5
         },
         {
+          "type": "minecraft:item",
           "name": "minecraft:gold_ingot",
-          "type": "minecraft:item",
           "weight": 5
         },
         {
+          "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
-          "type": "minecraft:item",
           "weight": 5
         },
         {
+          "type": "minecraft:item",
           "name": "minecraft:quartz",
-          "type": "minecraft:item",
           "weight": 5
         },
         {
+          "type": "minecraft:item",
           "name": "deeperdarker:sculk_bone",
-          "type": "minecraft:item",
           "weight": 5
         },
         {
+          "type": "minecraft:item",
           "name": "deeperdarker:soul_dust",
-          "type": "minecraft:item",
           "weight": 5
         },
         {
-          "name": "minecraft:diamond",
           "type": "minecraft:item",
+          "name": "minecraft:diamond",
           "weight": 3
         },
         {
@@ -100,25 +103,91 @@
           ]
         },
         {
-          "name": "deeperdarker:brittle_gloomsherd",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "deeperdarker:brittle_gloomsherd"
         },
         {
-          "name": "deeperdarker:temple_gloomsherd",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "deeperdarker:temple_gloomsherd"
         },
         {
-          "name": "deeperdarker:ward_gloomsherd",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "deeperdarker:ward_gloomsherd"
         },
         {
-          "name": "deeperdarker:wayfinder_gloomsherd",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "deeperdarker:wayfinder_gloomsherd"
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 25,
+                "max": 70
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ]
     }
-  ],
-  "random_sequence": "deeperdarker:chests/crystallized_amber",
-  "type": "minecraft:chest"
+  ]
 }

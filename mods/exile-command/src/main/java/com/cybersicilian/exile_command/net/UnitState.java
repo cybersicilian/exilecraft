@@ -16,23 +16,32 @@ import net.minecraft.network.codec.StreamCodec;
 /**
  * One unit as a commander's view sees it, sent by the server: its role and task for the roster, its health, and its
  * order (kind, stance, the points it walks through, and who gave it) so the view draws paths and marks units
- * another commander is driving. {@code order} is empty when the unit follows its own routine.
+ * another commander is driving. {@code order} is empty when the unit follows its own routine; {@code station} is the
+ * station a worker works (the roster's station column).
  */
 public record UnitState(int id, RoleKind role, Task task, float health, float maxHealth, Optional<OrderKind> order,
-                        Stance stance, List<BlockPos> path, Optional<UUID> by) {
+                        Stance stance, List<BlockPos> path, Optional<UUID> by, Optional<BlockPos> station) {
     public static final StreamCodec<FriendlyByteBuf, UnitState> CODEC = StreamCodec.of(UnitState::write, UnitState::read);
     /** Waypoints sent per unit; the rest of a long queue isn't drawn. */
     private static final int MAX_PATH = 17;
 
-    public static UnitState of(int id, RoleKind role, Task task, float health, float max, Optional<Order> o) {
-        if (o.isEmpty()) return new UnitState(id, role, task, health, max, Optional.empty(), Stance.DEFENSIVE, List.of(), Optional.empty());
+    public static UnitState of(int id, RoleKind role, Task task, float health, float max, Optional<Order> o,
+                               Optional<BlockPos> station) {
+        if (o.isEmpty()) {
+            return new UnitState(id, role, task, health, max, Optional.empty(), Stance.DEFENSIVE, List.of(), Optional.empty(), station);
+        }
         Order order = o.get();
         List<BlockPos> path = new ArrayList<>();
         path.add(order.post());
         order.from().ifPresent(path::add);
         path.addAll(order.queue());
         return new UnitState(id, role, task, health, max, Optional.of(order.kind()), order.stance(),
-                List.copyOf(path.subList(0, Math.min(MAX_PATH, path.size()))), order.by());
+                List.copyOf(path.subList(0, Math.min(MAX_PATH, path.size()))), order.by(), station);
+    }
+
+    /** This unit as it shows with another role (the roster's own change, before the server confirms it). */
+    public UnitState withRole(RoleKind r) {
+        return new UnitState(id, r, task, health, maxHealth, order, stance, path, by, station);
     }
 
     private static void write(FriendlyByteBuf buf, UnitState s) {
@@ -45,6 +54,7 @@ public record UnitState(int id, RoleKind role, Task task, float health, float ma
         buf.writeVarInt(s.stance.ordinal());
         buf.writeCollection(s.path, (b, p) -> b.writeBlockPos(p));
         buf.writeOptional(s.by, (b, u) -> b.writeUUID(u));
+        buf.writeOptional(s.station, (b, p) -> b.writeBlockPos(p));
     }
 
     private static UnitState read(FriendlyByteBuf buf) {
@@ -57,6 +67,7 @@ public record UnitState(int id, RoleKind role, Task task, float health, float ma
         Stance stance = Stance.values()[buf.readVarInt()];
         List<BlockPos> path = buf.readList(b -> b.readBlockPos());
         Optional<UUID> by = buf.readOptional(b -> b.readUUID());
-        return new UnitState(id, role, task, health, max, order, stance, path, by);
+        Optional<BlockPos> station = buf.readOptional(b -> b.readBlockPos());
+        return new UnitState(id, role, task, health, max, order, stance, path, by, station);
     }
 }

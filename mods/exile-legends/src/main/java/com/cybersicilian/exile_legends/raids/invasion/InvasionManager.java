@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_core.cue.Cue;
+
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_legends.raids.RaidData;
@@ -13,7 +15,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -104,10 +105,9 @@ public final class InvasionManager {
         String toward = InvasionPlan.compass(angle);
         ChronicleData.record(level, "invasion_heralded", town.center,
                 Map.of("invasion", def.name(), "town", town.settlement.name, "toward", toward), List.of(), true);
-        Component line = Component.translatable("exile_legends.invasion.herald", def.name(), town.settlement.name,
-                Component.translatable("exile_legends.compass." + toward)).withStyle(ChatFormatting.GOLD);
+        // Heard, not read (docs/feedback.md): a horn from the quarter they will come from and a smoke signal over it;
+        // the name and the town are in the Chronicle.
         for (ServerPlayer p : watchers(level, town.center)) {
-            p.sendSystemMessage(line);
             BlockPos far = p.blockPosition().offset((int) (Math.cos(angle) * 24), 0, (int) (Math.sin(angle) * 24));
             p.playNotifySound(SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 1.5F, 0.8F);
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_SIGNAL_SMOKE,
@@ -194,10 +194,9 @@ public final class InvasionManager {
                 a.sentPoints += g.points();
             }
         }
-        level.playSound(null, at.get(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 64F, 1F);
-        Component line = Component.translatable("exile_legends.invasion.wave", w + 1, def.waves().size(),
-                Component.translatable("exile_legends.compass." + InvasionPlan.compass(angle))).withStyle(ChatFormatting.RED);
-        for (ServerPlayer p : watchers(level, center)) p.displayClientMessage(line, true);
+        // The horn sounds at the muster point, conveying the direction of the incoming wave.
+        Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(at.get()), SoundEvents.RAID_HORN.value(),
+                64F, 1F, net.minecraft.core.particles.ParticleTypes.SMOKE, 6);
     }
 
     private static void end(MinecraftServer server, InvasionData data, InvasionPlan.Step how, long day) {
@@ -232,13 +231,11 @@ public final class InvasionManager {
             case LOST -> {
                 town.ifPresent(t -> t.settlement.safety = Math.max(0, t.settlement.safety - InvasionPlan.SAFETY_LOST));
                 ChronicleData.record(level, "invasion_lost", center, args, List.of(), true);
+                level.playSound(null, center, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 8F, 0.5F);   // a low knell
             }
             default -> ChronicleData.record(level, "invasion_faded", center, args, List.of(), false);
         }
         towns.setDirty();
-        Component line = Component.translatable("exile_legends.invasion." + how.name().toLowerCase(java.util.Locale.ROOT),
-                name, townName).withStyle(how == InvasionPlan.Step.WON ? ChatFormatting.GREEN : ChatFormatting.GRAY);
-        for (ServerPlayer p : watchers(level, center)) p.sendSystemMessage(line);
     }
 
     private static void showBar(ServerLevel level, InvasionData.Active a, InvasionDefinition def, BlockPos center) {

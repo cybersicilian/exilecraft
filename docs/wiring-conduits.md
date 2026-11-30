@@ -13,10 +13,12 @@ triggers, gates and actuators) stays Exile Core's own plan in #22; Ender IO's re
 | Conduit Facade, Transparent Facade | 3 | binder (and clear glass) | Hide wires inside a wall |
 | Hardened facades | 4 | add obsidian dust | Blast-proof |
 | Painting a facade | 3 | one facade and any block at the bench; the block comes back | `exile_core:paint_facade`, in place of Ender IO's Painting Machine |
-| Seeing wires behind facades | 0 | hold Create's wrench | Create's wrench also configures and removes wires (Ender IO accepts any `#c:tools/wrench`) |
+| Seeing wires behind facades | 0 | hold Create's wrench, or wear goggles (the wiring lens) | Create's wrench also configures and removes wires (Ender IO accepts any `#c:tools/wrench`). Worn: anything Create counts as goggles (#408) |
 
 Wires connect to any block that holds FE (Crafts & Additions, the Oritech fork, AE2's energy acceptor and,
-once built, Exile Core's power cells). Right-clicking a connection with the wrench opens Ender IO's energy screen (insert, extract, redstone
+once built, Exile Core's power cells). They replace Oritech's energy pipe, which is cut (#407): its charger and reactor
+energy port take any colour of wire, and Oritech's superconductor stays the Act 8 cable until a design call rules
+(`docs/progression/DESIGN-CALLS.md`, late-tech 9). Right-clicking a connection with the wrench opens Ender IO's energy screen (insert, extract, redstone
 control, priority). Energy text reads in J and W (`libs/exile-rules` `units/EnergyUnits`, 1 FE = 100 J,
 1 FE/t = 2000 W).
 
@@ -40,6 +42,16 @@ control, priority). Energy text reads in J and W (`libs/exile-rules` `units/Ener
   - Its three global loot modifiers never fire.
   - Its two Curios charm slots are not given to players.
   - Create's wrench is added to `#enderio:enderio/hide_facades`.
+  - EMI: `enderio:conduit` is one item with a component per kind, so the hidden-items tag can't hide the cut kinds.
+    `assets/exile_core/emi/index/stacks/cut_conduits.json` removes Ender IO's own conduit stacks (energy tiers, item,
+    fluid, redstone, ME) from EMI's index by component, leaving the four wires.
+  - Ender IO's built-in data packs (`farming_station`, `enderface`, `niard`) are feature packs, off by default: the
+    boot-test world lists all three under `DataPacks.Disabled` (checked 2026-11-29). Nothing to do unless a world
+    turns them on.
+- **Worn reveal** (`mixin/compat/enderio/client/FacadeRevealMixin`, `compat/enderio/WornReveal`): Ender IO shows
+  wires only for a held `#enderio:enderio/hide_facades` item; the mixin also shows them while the player wears what
+  Create's `GogglesItem.isWearingGoggles` counts (Create goggles, a helmet with goggles smithed on, and the Exile
+  Tinkers goggles modifier once it registers a predicate, #6). Create is reached by reflection.
 - **Dependency**: Exile Core compiles against Ender IO 8.2.14-beta (`build.gradle`, compileOnly). The dev run loads it
   only with `-PwithEnderIO`, because without the pack's data pack all of Ender IO's machines are live and skew the
   congruency audit.

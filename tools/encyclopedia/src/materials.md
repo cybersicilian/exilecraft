@@ -52,8 +52,8 @@ Each ore block is a mineral, and its tooltip shows the formula. Processing frees
 | Nickel | Pentlandite (Fe,Ni)₉S₈ | 7 | Ni, Fe, S | Adamant, energite. Moves from Oritech's ore generation into the ore data pack |
 | Crude oil | Hydrocarbons, from Oritech's oil springs | 7 | Refined fuels, plastic, CO₂ | Finite wells; they never refill |
 | Uranium | Uraninite UO₂ | 8 | U | Oritech's reactor. Moves into the ore data pack |
-| Platinum | Sperrylite PtAs₂, in the End | 8 | Pt, As | The platinum coin, catalysts, duratium. Moves into the ore data pack |
-| Emerald |  | none |  | Not placed; emerald trading is gone |
+| Platinum | Sperrylite PtAs₂, in the End | 8 | Pt, As | Catalysts, duratium. Moves into the ore data pack |
+| Emerald | Beryl, Be₃Al₂Si₆O₁₈ coloured by chromium | 2 | Be, Al, Si, O | A gem, never money: the Tinkers emerald modifier and reinforcement, the emerald block, and gemcutting. Mountains only |
 
 Story materials from the Frontier biomes and the Starfall, each a row the ore data pack owes:
 
@@ -111,7 +111,7 @@ Every row is a Tinkers material. "Made in" is the first machine that can make it
 | Adamant | Ni with diamond | 7 | Blazing | Oritech foundry | Very hard heads; machine parts | Hot-worked |
 | Energite | Ni with fluix | 7 | Blazing | Oritech foundry | Power parts only, not gear |  |
 | Biosteel | Fe with biopolymer | 7 | Hot | Oritech foundry | Bio machine parts only |  |
-| Platinum | Pt | 8 | Blazing | Oritech | Catalysts, the platinum coin | Soft |
+| Platinum | Pt | 8 | Blazing | Oritech | Catalysts | Soft |
 | Duratium | Pt with netherite | 8 | Blazing | Oritech foundry | Late machine frames; armor plates | Hot-worked |
 | Prometheum | Pm, made in Oritech's atomic forge | 9 | Starfire | Atomic forge | Oritech's top material |  |
 | Engine bronze, gunmetal, drill carbide | Cu with Al; Cu₈₈Sn₈Zn₄; tungsten carbide WC | 9 |  | The second-wave hangars' loot only | The war engines' materials | Hot-worked |
@@ -139,7 +139,7 @@ The six Starfall elements at the centre of the Chemist's Chart, from the Design 
 | Pyrrhium Py | 10 | The Kiln | Kiln glass (glass with Py) | Starfire heat, fuel-free | Volatile reagents, propellant |
 | Fulgurium Fg | 10 | The Stormwire | Charged copper (Cu with Fg) | Energy-weapon modifiers | Volatile reagents, propellant |
 | Prismium Px | 10 | The Prism | Starlit crystal | The Stellar Cannon's lens |  |
-| Nullium Nl | 11 | The Dark Realm | None: it unmakes matter |  |  |
+| Nullium Nl | 10 | The Dark Realm | None: it unmakes matter |  |  |
 
 ## Other materials
 
@@ -196,7 +196,7 @@ The forging steps from the What's in the pack tab, with the act each one opens a
 | --- | --- | --- | --- |
 | Hand forge | Act 0 | Hammer an ingot into a part on a stone anvil, without a cast. Quality tops out low | Copper |
 | Cast a blank | Act 1 | The smeltery casts a rough blank; the cast sets the family | Every castable metal |
-| Heat and shape | Act 1 | Draw, bend, upset, punch and fold on the anvil; sets profile and quality | Every metal but cast iron |
+| Heat and shape | Act 1 | Draw the metal out over the part's sprite on the anvil; blows and marks set quality | Every metal but cast iron |
 | Fold | Act 2 | Mokume-gane from two soft metals (copper with silver or gold) | Non-ferrous metals |
 | Fold | Act 4 | Damascus from two steels | Steels |
 | Quench and temper | Act 4 | Water, brine, oil or Create forge oil; the wait before quenching sets the temper color | Steels only, as in real metallurgy. Other metals work-harden instead |

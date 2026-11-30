@@ -6,6 +6,7 @@ import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.pottery.BlastRules;
 import com.cybersicilian.exile.rules.pottery.Chamber;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -18,7 +19,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -123,7 +123,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity {
     public void pump(ServerPlayer player) {
         Chamber.Scan s = scan();
         if (!s.formed()) {
-            player.displayClientMessage(Component.translatable("exile_core.blast.problem." + s.problem().name().toLowerCase(java.util.Locale.ROOT)), true);
+            Cue.no(player, worldPosition);
             return;
         }
         blast = BlastRules.pump(blast);
@@ -135,7 +135,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity {
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, worldPosition.getX() + 0.5 + f.getStepX() * 0.6,
                     worldPosition.getY() + 0.3, worldPosition.getZ() + 0.5 + f.getStepZ() * 0.6, 3, 0.1, 0.1, 0.1, 0.01);
         }
-        player.displayClientMessage(status(), true);
+        status(player);
     }
 
     /** An empty hand: tap the metal out of the front, else read the hearth. */
@@ -154,15 +154,15 @@ public class BlastFurnaceBlockEntity extends BlockEntity {
         }
         Chamber.Scan s = scan();
         if (!s.formed()) {
-            player.displayClientMessage(Component.translatable("exile_core.blast.problem." + s.problem().name().toLowerCase(java.util.Locale.ROOT)), true);
+            Cue.no(player, worldPosition);
             return;
         }
-        player.displayClientMessage(status(), true);
+        status(player);
     }
 
-    private Component status() {
-        return Component.translatable("exile_core.blast.status", Math.round(celsius), height, charged(),
-                BlastRules.capacity(height), Math.round(fuel * 100f / MAX_FUEL), Math.round(blast / 20f));
+    private void status(ServerPlayer player) {
+        Cue.glance(player, worldPosition, Cue.Gauge.HEAT,
+                (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT), charge.toArray(ItemStack[]::new));
     }
 
     // --- the fire ---------------------------------------------------------------------------------------------

@@ -1,0 +1,25 @@
+{
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "neovitae:vitae_stone"
+    },
+    {
+      "tag": "neovitae:vitae_stone"
+    },
+    {
+      "tag": "neovitae:vitae_stone"
+    },
+    {
+      "tag": "neovitae:vitae_stone"
+    },
+    {
+      "item": "neovitae:blood_stained_glass"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "neovitae:stone_brick_path"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

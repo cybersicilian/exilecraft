@@ -6,5 +6,7 @@
   "habitat": [
     "minecraft:flower_forest"
   ],
-  "drops": "friendsandfoes:entities/moobloom"
+  "drops": "friendsandfoes:entities/moobloom",
+  "lore": "exile_core.bestiary.friendsandfoes.moobloom.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.moobloom.behaviour"
 }

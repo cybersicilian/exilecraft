@@ -1,0 +1,45 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:storage_blocks/brass"
+    },
+    "F": {
+      "item": "create:fluid_tank"
+    },
+    "K": {
+      "tag": "c:plates/cast_iron"
+    },
+    "P": {
+      "item": "createdieselgenerators:engine_piston"
+    },
+    "Q": {
+      "item": "minecraft:flint"
+    },
+    "S": {
+      "tag": "c:plates/plastic"
+    }
+  },
+  "pattern": [
+    "  Q  ",
+    "PKBKP",
+    "SKFKS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createdieselgenerators:diesel_engine"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+ "mod": "dndesires",
+ "about": "Big-grid recipes (#700) for dndesires: key items rewritten into 4x4 to 6x6 patterns. Generated into the data pack by tools/progression/big_recipes.py.",
+ "recipes": [
+  {
+   "item": "dndesires:industrial_fan",
+   "id": "dndesires:crafting/industrial_fan",
+   "pattern": [
+    " PP ",
+    "LIIL",
+    "SCCS"
+   ],
+   "key": {
+    "P": "create:propeller",
+    "L": "#c:plates/iron",
+    "I": "dndesires:industrial_casing",
+    "S": "create:shaft",
+    "C": "create:cogwheel"
+   },
+   "why": "Twin propellers in an iron shroud, geared from two shafts (4x3)."
+  },
+  {
+   "item": "dndesires:hydraulic_press",
+   "id": "dndesires:crafting/hydraulic_press",
+   "pattern": [
+    " A ",
+    "WUW",
+    "WBW",
+    "CCC"
+   ],
+   "key": {
+    "A": "create:fluid_tank",
+    "W": "#c:plates/bronze",
+    "U": "create:mechanical_pump",
+    "B": "create:mechanical_press",
+    "C": "minecraft:copper_block"
+   },
+   "why": "A press driven by a pump and a tank; bronze faces the water (bronze's role) (3x4, tall)."
+  },
+  {
+   "item": "dndesires:gold_mixer",
+   "id": "dndesires:crafting/gold_mixer",
+   "pattern": [
+    "  S ",
+    "APBA",
+    "GWWG",
+    "GGGG"
+   ],
+   "key": {
+    "S": "create:shaft",
+    "A": "create:andesite_alloy",
+    "P": "create:precision_mechanism",
+    "B": "create:brass_casing",
+    "W": "create:whisk",
+    "G": "#c:plates/gold"
+   },
+   "why": "A gold bowl with two whisks under a brass drive (4x4, stepped)."
+  }
+ ]
+}

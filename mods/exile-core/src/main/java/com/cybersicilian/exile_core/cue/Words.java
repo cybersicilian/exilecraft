@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.cue;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -21,7 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.WrittenBookContent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
@@ -34,6 +34,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  *   <li>{@link #letter}: news from somewhere else (an outpost's upkeep), delivered as a sealed letter into the
  *       player's pack, to be read when they like.</li>
  * </ul>
+ * Talking to someone face to face opens {@link Talk}'s box instead: their line and buttons at the top of the screen,
+ * for that player only (Ian, 2026-11-29: townsfolk talk as Terraria's NPCs do).
  * The chat box is for players and commands. Client side: {@code cue.client.SpeechRenderer}.
  */
 public final class Words {
@@ -77,7 +79,7 @@ public final class Words {
         if (!(speaker.level() instanceof ServerLevel level)) return;
         Say msg = new Say(speaker.getId(), line);
         for (ServerPlayer p : level.players()) {
-            if (p.distanceToSqr(speaker) <= EARSHOT * EARSHOT) PacketDistributor.sendToPlayer(p, msg);
+            if (p.distanceToSqr(speaker) <= EARSHOT * EARSHOT) ToClient.send(p, msg);
         }
         level.playSound(null, speaker.getX(), speaker.getEyeY(), speaker.getZ(), SoundEvents.VILLAGER_AMBIENT,
                 SoundSource.NEUTRAL, 0.3f, 1.25f + level.random.nextFloat() * 0.2f);
@@ -88,7 +90,7 @@ public final class Words {
         if (lines.isEmpty()) return;
         List<Component> out = new ArrayList<>(lines.subList(0, Math.min(lines.size(), MAX_LINES)));
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.6f, 1.0f);
-        PacketDistributor.sendToPlayer(player, new Read(out));
+        ToClient.send(player, new Read(out));
     }
 
     public static void read(ServerPlayer player, Component... lines) { read(player, List.of(lines)); }

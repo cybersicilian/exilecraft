@@ -1,0 +1,13 @@
+name = "Integrated Aether"
+filename = "integrated_aether-1.0.2+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/KGRQZyfd/versions/u2Aa5BdD/integrated_aether-1.0.2%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "4853574cea46867e3f404a82c7c43e3ca0eb9eeab15caec2939f4eb86d0ebeaff9370f8ba7bfdb9c1059fedc227a7f8a4e37ae3cd82cb5339f45e08f937bda91"
+
+[update]
+[update.modrinth]
+mod-id = "KGRQZyfd"
+version = "u2Aa5BdD"

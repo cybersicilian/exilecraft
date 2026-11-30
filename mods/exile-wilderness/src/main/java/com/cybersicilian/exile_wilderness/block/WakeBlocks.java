@@ -34,6 +34,10 @@ public final class WakeBlocks {
             .mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS)
             .offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
+    /** Rush dipped in tallow: a dim light that burns out (#471). */
+    public static final DeferredBlock<RushlightBlock> RUSHLIGHT = block("rushlight", () -> new RushlightBlock(BlockBehaviour.Properties.of()
+            .noCollission().instabreak().lightLevel(s -> 10).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
+
     // Chalk Downs: soft rock, quick to dig, white on the map.
     private static BlockBehaviour.Properties chalk(float strength) {
         return BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instrument(NoteBlockInstrument.BASEDRUM)

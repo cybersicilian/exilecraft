@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.room.RoomTypeRules;
+import com.cybersicilian.exile_commons.town.Absences;
 import com.cybersicilian.exile_commons.town.MoodModifiers;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -20,6 +21,21 @@ import org.junit.jupiter.api.Test;
 
 /** The hooks other mods use: mood offsets, town events, and the burial room types. */
 class TownHooksTest {
+    /** #172: someone a mod marks away (a maker answering a calling) produces nothing that day. */
+    @Test
+    void someoneAwayProducesNothing() {
+        Settlement s = new Settlement(UUID.randomUUID(), "Away", 0);
+        s.rooms.put(RoomType.FARMHOUSE, 1);
+        Townsperson p = new Townsperson(UUID.randomUUID(), null);
+        p.profession = "farmer";
+        s.people.add(p);
+        Set<UUID> away = new java.util.HashSet<>();
+        Absences.register((town, person) -> town == s && away.contains(person.id));
+        assertTrue(s.step(CommodityRegistry.defaults(), Profession.defaults(), UUID::randomUUID).produced().getOrDefault("grain", 0.0) > 0);
+        away.add(p.id);
+        assertEquals(0.0, s.step(CommodityRegistry.defaults(), Profession.defaults(), UUID::randomUUID).produced().getOrDefault("grain", 0.0));
+    }
+
     @Test
     void moodModifiersAreClampedAndEventsFire() {
         Settlement s = new Settlement(UUID.randomUUID(), "Hooks", 0);

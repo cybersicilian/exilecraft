@@ -1,0 +1,30 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "conditions": [
+            {
+              "chance": 0.3,
+              "condition": "random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "count": {
+                "max": 5.0,
+                "min": 3.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "exile_commons:copper_coin",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "mobs_of_mythology:entities/kobold_warrior",
+  "type": "minecraft:entity"
+}

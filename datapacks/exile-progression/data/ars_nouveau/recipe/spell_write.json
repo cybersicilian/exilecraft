@@ -1,9 +1,0 @@
-{
-  "pedestalItems": [
-    {
-      "item": "ars_nouveau:spell_parchment"
-    }
-  ],
-  "sourceCost": 0,
-  "type": "ars_nouveau:spell_write"
-}

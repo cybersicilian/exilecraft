@@ -55,16 +55,26 @@ its README. No Reign of Nether code is carried over, so the mod can link Commons
   down, pans anywhere within the post's range, turns all the way round, tilts and zooms. Everything the post can't
   see is covered: a dark cap over each patch of ground no ray from the post reaches, and mobs standing there aren't
   drawn. So the picture is the post's line of sight seen from above, and what is uncovered is what can be ordered.
-  The player's body stays at the post; taking damage, Escape or walking away ends it. Line of sight has a foot:
-  the post room's floor hides the ground near the tower (about 25 blocks out from a 13-high post), so a glass floor
-  or a balcony is worth building.
+  The player's body stays at the post; taking damage, Escape or walking away ends it. The commander looks
+  over their own floor: the solid blocks at their floor level joined to the one under their feet (any shape of room,
+  balcony or keep), and everything under them, don't block sight, but only within 6 blocks of the post (Ian,
+  2026-11-29: measured from the post so a broad platform can't be abused to stretch it). Walls at eye height still
+  block, and nothing is seen down through the floor itself. (Found in a forest test where the floor hid everything
+  within 30 blocks of a 20-high tower.)
+- **The town's land** (Ian, 2026-11-29): a post must stand in a settlement and acts only inside it. Its territory is
+  Commons' town ground, a circle of 96 blocks round the hall (`SettlementData.TOWN_RADIUS`): units outside it can't
+  be selected, and move and attack targets outside it are refused, on the server and with a line in the view. The
+  view draws the edge as an optional layer, a gold band on the land above the fog (T toggles it). A view closes if
+  its town is gone. The ground is a column, not a sphere, in Commons and Command alike (`town/TownGround`, #524): a
+  hilltop post or a mine under the hall is still the town's. Held paper maps don't draw the edge (the post's view is
+  the map the edge is for), and the circle stays a fixed 96 blocks until towns grow (#29).
 - **Several commanders**: any number of players can use one post at once, each with their own camera and selection.
   A unit follows whoever ordered it last.
 - **Everyone else plays normally**: the view belongs to the players using a post, only while they use it.
   Outside it, that player and everyone else play in ordinary first person; no key or item gives orders from there.
   Orders outlast the view, so a player can set the defenders, leave the post and fight alongside them.
 - **Range is sight**: a unit can be selected and ordered only if a straight line from the post to it is clear (up
-  to 160 blocks), and a move order must land somewhere in sight. The server checks it.
+  to 160 blocks) and it stands on the town's land, and a move order must land somewhere in sight on that land. The server checks it.
 - **Units**: any mob in `#exile_command:commandable`: Commons' townspeople and iron golems first; a tamed mob only for
   its owner. The tag is the contract, so other mods can add units with data.
 - **Orders**: left drag selects, double click selects all of that kind in sight, right click on ground moves (spread
@@ -102,6 +112,15 @@ leaves, crops, snow and fire (`#exile_command:not_mended`). A mender with nothin
 waits, and the post says what the stores lack. So a town that keeps stone in its stockpiles repairs its own walls
 after a raid.
 
+**Fidelity rules (#466, 2026-11-29).** Ground that only silk touch keeps whole (grass, podzol, mycelium, rooted
+dirt: `#exile_command:mended_with_dirt`) is mended with dirt, which greens again by itself. A unit's work hands
+back whatever it was holding before. A gap a mender gave up on (a minute without reaching it) is left for five
+minutes, so the next gap gets its turn. The post's town line counts units under orders or fighting as neither idle
+nor working. Decided against for now: endermen lifting blocks are not losses (they are the Gleaning's thieves, and
+what they carry drops when they die); fire burning blocks out should be a loss and waits on a hook (no NeoForge
+event fires for it). Still open: menders walking to the store before carrying the block, and the panel counting
+the same stores the menders use (both need Core's stores to say where an item lies).
+
 ### Out of combat, and the RTS conveniences
 
 In peacetime the post is where the town is run from:
@@ -117,7 +136,18 @@ In peacetime the post is where the town is run from:
 
 ## Open calls for Ian
 
-- More invasions after the first (one per boss rung, say the Foundry Keeper and the Slag Regent), and who moves in
-  after each (the Tinkerer analogue).
-- The Command Post block's recipe and act (Act 1 assumed), and whether 12 blocks is the right height.
-- Whether the post should also show the town's stockpiles and rooms (Reign of Nether's building view).
+- More invasions after the first, and who moves in after each: proposed in
+  [invasions-and-defense.md](invasions-and-defense.md) (#554).
+
+## Settled by default (#423, 2026-11-29)
+
+Under the standing rule (sensible defaults, recorded in `docs/progression/DESIGN-CALLS.md` § "command post"):
+
+- **Act and recipe.** The Command Post is an Act 1 block, so a town can be commanded from its first
+  raid. The recipe stays planks, a map and two sheets of paper; a map is what you command from.
+- **Height.** 12 blocks above the ground (`CommandConfig.minElevation`), sight 160 blocks (`sightRange`): a two-storey
+  watchtower on a hill clears it, a hut does not. Both are config values, so a play-test can move them.
+- **Art.** The placeholder model is replaced by an original design drawn by vanilla's rules (the block-art rule:
+  never a recolour), a map table on a raised frame. That is the art lane's piece.
+- **The building view** (Reign of Nether's: the town's stockpiles and rooms from the post) waits until the stockpile
+  and room wiring (#27) reads the world; then it is a tab of the post's roster, not a new screen.

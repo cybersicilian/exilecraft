@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.Container;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -20,6 +24,8 @@ import net.neoforged.neoforge.items.wrapper.RangedWrapper;
  * it is how you haul stone and logs. Only the chest slots are read; the saddle slot is never touched.
  */
 public final class PackAnimals {
+    private static final ResourceLocation SUPPLY_CART = ResourceLocation.fromNamespaceAndPath("astikorcartsredux", "supply_cart");
+    public record MobileStorage(Entity entity, IItemHandler handler) {}
     private PackAnimals() {}
 
     /** Tamed, living, chested pack animals whose bodies touch the block box from {@code min} to {@code max}. */
@@ -43,9 +49,21 @@ public final class PackAnimals {
 
     /** The packs of every pack animal in the box. */
     public static List<IItemHandler> handlers(Level level, BlockPos min, BlockPos max) {
-        List<AbstractChestedHorse> animals = near(level, min, max);
-        List<IItemHandler> out = new ArrayList<>(animals.size());
-        for (AbstractChestedHorse a : animals) out.add(packs(a));
+        List<IItemHandler> out = new ArrayList<>();
+        for (MobileStorage storage : mobileStorage(level, min, max)) out.add(storage.handler());
+        return out;
+    }
+
+    /** Pack animals and supply carts, including their position for the nearby-search highlight. */
+    public static List<MobileStorage> mobileStorage(Level level, BlockPos min, BlockPos max) {
+        List<MobileStorage> out = new ArrayList<>();
+        for (AbstractChestedHorse animal : near(level, min, max)) out.add(new MobileStorage(animal, packs(animal)));
+        if (!level.isClientSide()) {
+            for (Entity entity : level.getEntities((Entity) null, AABB.encapsulatingFullBlocks(min, max),
+                    e -> e.isAlive() && SUPPLY_CART.equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())))) {
+                if (entity instanceof Container inventory) out.add(new MobileStorage(entity, new InvWrapper(inventory)));
+            }
+        }
         return out;
     }
 }

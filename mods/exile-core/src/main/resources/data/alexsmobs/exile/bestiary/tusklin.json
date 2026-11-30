@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.tusklin.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.tusklin.behaviour"
 }

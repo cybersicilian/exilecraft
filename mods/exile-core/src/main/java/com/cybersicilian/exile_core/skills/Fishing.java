@@ -10,6 +10,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiPredicate;
+import java.util.function.ToIntFunction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -35,8 +36,9 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
  *
  * <p>When Tide is loaded, its catch gates (the pack's Tide fork, {@code com.li64.tide.compat.CatchGates}) get two
  * predicates over InterModComms: a fish from a water the angler has not opened never bites, and a hook cast into lava
- * or the void before then works like a plain hook. Only JDK and Minecraft types cross, so neither mod compiles against
- * the other.
+ * or the void before then works like a plain hook. At cast, the hook also takes the angler's Fishing bonuses as luck
+ * ({@code fishing.power}) and lure speed ({@code fishing.bite_speed}, #353). Only JDK and Minecraft types cross, so
+ * neither mod compiles against the other.
  */
 public final class Fishing {
     public static final String TIDE = "tide";
@@ -96,8 +98,12 @@ public final class Fishing {
     private static void sendGates(InterModEnqueueEvent event) {
         BiPredicate<Player, Item> fish = (p, item) -> !(p instanceof ServerPlayer sp) || mayFish(sp, waterOf(item.builtInRegistryHolder()));
         BiPredicate<Player, ResourceLocation> medium = (p, id) -> !(p instanceof ServerPlayer sp) || mayFish(sp, FishingRules.forMedium(id.getPath()));
+        ToIntFunction<Player> luck = p -> p instanceof ServerPlayer sp ? FishingRules.luck(ExileSkills.bonus(sp, "fishing.power")) : 0;
+        ToIntFunction<Player> lure = p -> p instanceof ServerPlayer sp ? FishingRules.lure(ExileSkills.bonus(sp, "fishing.bite_speed")) : 0;
         InterModComms.sendTo(TIDE, "fish_gate", () -> fish);
         InterModComms.sendTo(TIDE, "medium_gate", () -> medium);
+        InterModComms.sendTo(TIDE, "luck_bonus", () -> luck);
+        InterModComms.sendTo(TIDE, "lure_bonus", () -> lure);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }

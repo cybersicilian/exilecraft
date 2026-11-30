@@ -1,0 +1,19 @@
+{
+  "group": "big_table",
+  "key": {
+    "S": {
+      "item": "minecraft:cherry_planks"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "iii",
+    "SSS"
+  ],
+  "result": {
+    "id": "vinery:dark_cherry_big_table"
+  },
+  "type": "minecraft:crafting_shaped"
+}

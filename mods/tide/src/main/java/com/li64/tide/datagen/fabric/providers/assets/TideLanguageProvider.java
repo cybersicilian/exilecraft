@@ -251,18 +251,18 @@ public class TideLanguageProvider extends FabricLanguageProvider {
         fishTranslation(TideFish.MAHI_MAHI, "Mahi-Mahi", builder);
         fishTranslation(TideFish.GREAT_WHITE_SHARK, "Great White Shark", builder);
         fishTranslation(TideFish.BULL_SHARK, "Bull Shark", builder);
-        fishTranslation(TideFish.NEPTUNE_KOI, "Neptune Koi", builder);
-        fishTranslation(TideFish.PLUTO_SNAIL, "Pluto Snail", builder);
+        fishTranslation(TideFish.NEPTUNE_KOI, "Moonless Koi", builder); // Friendsgiving fork (FORK.md, change 6)
+        fishTranslation(TideFish.PLUTO_SNAIL, "Crescent Snail", builder); // Friendsgiving fork (FORK.md, change 6)
         fishTranslation(TideFish.SUN_EMBLEM, "Sun Emblem", builder);
-        fishTranslation(TideFish.MARSTILUS, "Marstilus", builder);
-        fishTranslation(TideFish.SATURN_CUTTLEFISH, "Saturn Cuttlefish", builder);
-        fishTranslation(TideFish.URANIAS_PISCES, "Urania's Pisces", builder);
+        fishTranslation(TideFish.MARSTILUS, "Rustilus", builder); // Friendsgiving fork (FORK.md, change 6)
+        fishTranslation(TideFish.SATURN_CUTTLEFISH, "Halo Cuttlefish", builder); // Friendsgiving fork (FORK.md, change 6)
+        fishTranslation(TideFish.URANIAS_PISCES, "Heavenfish", builder); // Friendsgiving fork (FORK.md, change 6)
 
         fishTranslation(TideFish.CAVE_EEL, "Cave Eel", builder);
         fishTranslation(TideFish.CRYSTAL_SHRIMP, "Crystal Shrimp", builder);
         fishTranslation(TideFish.IRON_TETRA, "Iron Tetra", builder);
         fishTranslation(TideFish.GLOWFISH, "Glowfish", builder);
-        fishTranslation(TideFish.ANGLERFISH, "Angler Fish", builder);
+        fishTranslation(TideFish.ANGLERFISH, "Cave Anglerfish", builder); // Friendsgiving fork (FORK.md, change 6)
         fishTranslation(TideFish.CAVE_CRAWLER, "Cave Crawler", builder);
         fishTranslation(TideFish.GILDED_MINNOW, "Gilded Minnow", builder);
         fishTranslation(TideFish.ABYSS_ANGLER, "Abyss Angler", builder);
@@ -295,7 +295,7 @@ public class TideLanguageProvider extends FabricLanguageProvider {
         fishTranslation(TideFish.ENDERGAZER, "Endergazer", builder);
         fishTranslation(TideFish.VIOLET_CARP, "Violet Carp", builder);
         fishTranslation(TideFish.CHORUS_COD, "Chorus Cod", builder);
-        fishTranslation(TideFish.RED_40, "Red 40", builder);
+        fishTranslation(TideFish.RED_40, "Void Skitter", builder); // Friendsgiving fork (FORK.md, change 6)
         fishTranslation(TideFish.DUTCHMAN_SOCK, "Flying Dutchman's Sock", builder);
         fishTranslation(TideFish.ELYTROUT, "Elytrout", builder);
         fishTranslation(TideFish.MANTYVERN, "Mantyvern", builder);

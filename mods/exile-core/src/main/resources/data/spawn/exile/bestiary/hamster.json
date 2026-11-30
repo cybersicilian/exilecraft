@@ -1,0 +1,13 @@
+{
+  "entity": "spawn:hamster",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow"
+  ],
+  "lore": "exile_core.bestiary.spawn.hamster.lore",
+  "behaviour": "exile_core.bestiary.spawn.hamster.behaviour"
+}

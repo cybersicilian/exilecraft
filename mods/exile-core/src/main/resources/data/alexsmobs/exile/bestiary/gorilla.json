@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_jungle"
   ],
-  "drops": "alexsmobs:entities/gorilla"
+  "drops": "alexsmobs:entities/gorilla",
+  "lore": "exile_core.bestiary.alexsmobs.gorilla.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.gorilla.behaviour"
 }

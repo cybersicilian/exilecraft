@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_snowy"
   ],
-  "drops": "enderzoology:entities/dire_wolf"
+  "drops": "enderzoology:entities/dire_wolf",
+  "lore": "exile_core.bestiary.enderzoology.dire_wolf.lore",
+  "behaviour": "exile_core.bestiary.enderzoology.dire_wolf.behaviour"
 }

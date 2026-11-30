@@ -83,7 +83,36 @@ public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEnti
         pose.popPose();
 
         burrs(facing, draw, model.getParticleIcon(), pose, buffers, lit, overlay);
-        PixelCells.outline(facing, draw.piece(), TOP, pose, buffers.getBuffer(RenderType.lines()));
+        VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+        PixelCells.outline(facing, draw.piece(), TOP, pose, lines);
+        marks(facing, draw, pose, lines);
+    }
+
+    /** Chalk ticks on the drawable edge and a filled progress bar along the near edge of the anvil. */
+    private static void marks(Direction facing, DrawGrid.Work draw, PoseStack pose, VertexConsumer lines) {
+        PoseStack.Pose last = pose.last();
+        float c = PixelCells.CELL;
+        float h = TOP + 0.004F;
+        PixelMask frontier = draw.frontier();
+        for (int y = 0; y < PixelMask.SIZE; y++) {
+            for (int x = 0; x < PixelMask.SIZE; x++) {
+                if (!frontier.has(x, y)) continue;
+                int[] cell = PixelFace.toBlock(facing, x, y);
+                float cx = (cell[0] + 0.5F) * c;
+                float cz = (cell[1] + 0.5F) * c;
+                PixelCells.line(lines, last, cx - c * 0.22F, h, cz, cx + c * 0.22F, h, cz);
+                PixelCells.line(lines, last, cx, h, cz - c * 0.22F, cx, h, cz + c * 0.22F);
+            }
+        }
+        // Keep the bar outside the 16x16 working face, on the smith's side.
+        float progress = draw.metal().count() / (float) Math.max(1, draw.piece().count());
+        pose.pushPose();
+        pose.translate(0.5, 0, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(PixelFace.yaw(facing)));
+        PoseStack.Pose bar = pose.last();
+        PixelCells.line(lines, bar, -0.4F, h, 0.52F, 0.4F, h, 0.52F);
+        if (progress > 0) PixelCells.line(lines, bar, -0.4F, h, 0.54F, -0.4F + 0.8F * progress, h, 0.54F);
+        pose.popPose();
     }
 
     /** Metal thrown over the line: a fleck of the part's own colour on each pixel of it. */

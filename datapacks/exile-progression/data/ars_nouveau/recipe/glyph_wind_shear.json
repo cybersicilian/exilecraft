@@ -1,7 +1,25 @@
 {
-  "neoforge:conditions": [
+  "exp": 0,
+  "inputs": [
     {
-      "type": "neoforge:false"
+      "item": "ars_nouveau:air_essence"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "tag": "irons_spellbooks:evocation_focus"
     }
-  ]
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_wind_shear"
+  },
+  "type": "ars_nouveau:glyph"
 }

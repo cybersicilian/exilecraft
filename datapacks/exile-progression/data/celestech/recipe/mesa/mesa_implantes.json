@@ -1,5 +1,6 @@
 {
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "A": {
       "tag": "c:ingots/platinum"
@@ -12,16 +13,24 @@
     },
     "G": {
       "item": "celestech:containment_crystal"
+    },
+    "S": {
+      "tag": "c:plates/silver"
     }
   },
   "pattern": [
-    " G ",
-    "BCB",
-    "AAA"
+    "S GG S",
+    " BCCB ",
+    "AAAAAA"
   ],
   "result": {
     "count": 1,
     "id": "celestech:implant_table"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ]
 }

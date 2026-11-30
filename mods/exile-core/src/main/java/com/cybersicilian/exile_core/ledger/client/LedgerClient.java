@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import com.cybersicilian.exile_core.bestiary.BestiaryInit;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
@@ -10,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -35,8 +37,10 @@ public final class LedgerClient {
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(OPEN));
         Ledger.onPages = p -> {
             latest = LedgerView.read(p.data());
+            com.cybersicilian.exile_core.ledger.FishingPage.latest = com.cybersicilian.exile_core.ledger.FishingPage.read(p.data().getCompound("fishing"));
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
+        BestiaryInit.openBook = LedgerClient::openBestiary;
         Ledger.onGain = LedgerHud::gain;
         Ledger.onNoted = LedgerHud::noted;
         Ledger.onHud = LedgerHud::hud;
@@ -58,8 +62,17 @@ public final class LedgerClient {
     /** Called when the Ledger shows its Notes page. */
     static void notesRead() { LedgerHud.notesRead(); }
 
+    /** The Artificer's Bestiary in hand: the Ledger, opened on its Bestiary spread. */
+    public static void openBestiary() {
+        LedgerScreen.lastSpread = LedgerScreen.Spread.BESTIARY;
+        open();
+    }
+
     /** Called when the Ledger shows its Leads page. */
     static void leadsRead() { LedgerHud.leadsRead(); }
+
+    /** Called when the Ledger shows its Places page. */
+    static void placesRead() { LedgerHud.placesRead(); }
 
     // ---- The ribbon on the inventory --------------------------------------------------------------------------
 
@@ -81,7 +94,7 @@ public final class LedgerClient {
         g.fill(x, y - (hover ? 2 : 0), x + RIBBON_W, y + RIBBON_H, hover ? 0xFF9A3428 : 0xFF8A2A22);
         g.fill(x + 3, y + 3 - (hover ? 2 : 0), x + RIBBON_W - 3, y + 11, 0xFFEADCB8);   // a tiny open book
         g.fill(x + RIBBON_W / 2, y + 3 - (hover ? 2 : 0), x + RIBBON_W / 2 + 1, y + 11, 0xFFB8913E);
-        if (LedgerHud.notesUnread || LedgerHud.leadsUnread) {   // a new note or lead: a pale quill dot at the ribbon's foot
+        if (LedgerHud.notesUnread || LedgerHud.leadsUnread || LedgerHud.placesUnread) {   // a new note, lead or place: a pale quill dot at the ribbon's foot
             g.fill(x + 1, y + RIBBON_H - 5, x + 5, y + RIBBON_H - 1, 0xFF8C785A);
             g.fill(x + 2, y + RIBBON_H - 4, x + 4, y + RIBBON_H - 2, 0xFFF4E8C8);
         }
@@ -89,11 +102,34 @@ public final class LedgerClient {
             g.fill(x + RIBBON_W - 5, y - 1, x + RIBBON_W, y + 4, 0xFF7A5A22);
             g.fill(x + RIBBON_W - 4, y, x + RIBBON_W - 1, y + 3, 0xFFFFD27A);
         }
+        pinSlip(g, x - 13, y + 2);
         g.pose().popPose();
         if (hover) {
             g.renderTooltip(Minecraft.getInstance().font, Component.translatable("exile_core.ledger.ribbon", OPEN.getTranslatedKeyMessage()),
                     e.getMouseX(), e.getMouseY());
         }
+    }
+
+    /**
+     * The pinned lead's next step (#263), sketched faintly on a paper slip tucked beside the ribbon: the item its
+     * Leads page draws, at a small size under a wash of paper. No words or numbers; the page has those.
+     */
+    private static void pinSlip(GuiGraphics g, int x, int y) {
+        Ledger.Pin pin = LedgerHud.hud.pin();
+        if (pin.none()) return;
+        ItemStack sketch = LedgerScreen.sketch(pin.line());
+        if (sketch.isEmpty()) return;
+        g.fill(x, y, x + 12, y + 12, 0xFFD9C79E);
+        g.fill(x + 1, y + 1, x + 11, y + 11, 0xFFEADCB8);
+        g.pose().pushPose();
+        g.pose().translate(x + 1, y + 1, 0);
+        g.pose().scale(0.625f, 0.625f, 1f);
+        g.renderFakeItem(sketch, 0, 0);
+        g.pose().popPose();
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);   // over the item: a pale wash, so it reads as a pencil sketch
+        g.fill(x + 1, y + 1, x + 11, y + 11, 0x70EADCB8);
+        g.pose().popPose();
     }
 
     static void ribbonClick(ScreenEvent.MouseButtonPressed.Pre e) {

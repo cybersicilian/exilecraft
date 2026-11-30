@@ -48,7 +48,20 @@ public final class FolkRules {
      * sex Commons draws them as ({@link Looks#female}).
      */
     public static Folk create(UUID id, UUID town, TraitBook book, Random r) {
-        String given = pick(book.givenFor(Looks.female(id)), r, "Wren");
+        return create(id, town, book, r, Looks.female(id));
+    }
+
+    /**
+     * The sex Commons draws someone as, as its renderer decides it: an own skin's arms fix it ({@code ownSkinSlim}, a
+     * specialist's {@code slim}), else the layered look picked by UUID ({@link Looks#female}).
+     */
+    public static boolean drawnFemale(UUID id, Optional<Boolean> ownSkinSlim) {
+        return ownSkinSlim.orElseGet(() -> Looks.female(id));
+    }
+
+    /** As {@link #create(UUID, UUID, TraitBook, Random)}, for someone whose sex is fixed elsewhere (a specialist's skin, #454). */
+    public static Folk create(UUID id, UUID town, TraitBook book, Random r, boolean female) {
+        String given = pick(book.givenFor(female), r, "Wren");
         String family = pick(book.familyNames, r, "Ashdown");
         Folk f = new Folk(id, town, given + " " + family);
         List<Trait> pool = new ArrayList<>(book.all());
@@ -177,6 +190,7 @@ public final class FolkRules {
         List<TieFormed> formed = new ArrayList<>();
         for (int i = 0; i < here.size(); i++) {
             for (int j = i + 1; j < here.size(); j++) {
+                if (here.get(i).isChild(s.day) || here.get(j).isChild(s.day)) continue; // children make no ties yet (#674)
                 TieFormed t = maybeTie(here.get(i), here.get(j), folk, book, jobs, day, r);
                 if (t != null) formed.add(t);
             }

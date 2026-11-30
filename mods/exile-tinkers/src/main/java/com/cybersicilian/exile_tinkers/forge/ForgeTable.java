@@ -14,6 +14,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -23,6 +24,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -255,7 +257,18 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
         return parts.stream().filter(p -> p.id().equals(id)).findFirst();
     }
 
-    public static Optional<HeatLevel> heatAt(BlockState state) {
+    /**
+     * The heat a block gives a piece held over it. Exile Core's {@link com.cybersicilian.exile_core.heat.Heat#at}
+     * answers first (a lit Kiln Hatch, the Blast Furnace hearth by its temperature, {@code #exile_core:heat/*}
+     * tags); {@code heat_sources.json} rows cover the blocks that don't know their own heat (campfires, lava, the
+     * blaze burner).
+     */
+    public static Optional<HeatLevel> heatAt(Level level, BlockPos pos) {
+        Optional<HeatLevel> heat = com.cybersicilian.exile_core.heat.Heat.at(level, pos);
+        if (heat.isPresent()) {
+            return heat;
+        }
+        BlockState state = level.getBlockState(pos);
         return sources.stream().filter(s -> s.match().matches(state)).map(Source::heat)
                 .max(Comparator.naturalOrder());
     }

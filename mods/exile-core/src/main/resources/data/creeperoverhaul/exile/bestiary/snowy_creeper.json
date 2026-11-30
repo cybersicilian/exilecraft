@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.snowy_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.snowy_creeper.behaviour"
 }

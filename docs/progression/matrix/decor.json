@@ -2,6 +2,17 @@
   "family": "decor",
   "about": "Building blocks and furniture. Each mod brings one verb: Handcrafted furnishes, Macaw's fills the pieces Handcrafted lacks, Chipped varies a block's look, Chisels & Bits carves it, FramedBlocks shapes a frame that copies any look, Copycats+ puts a look on a working Create part, Every Compat completes every wood, and the Create addons dress Create's metals and parts. Most are sinks: they end in rooms (exile_core:home counts them through exile/furniture/<mod>.json).",
   "mods": {
+    "bedspreads": {
+      "name": "Bedspreads",
+      "subsystems": {
+        "bedspreads": {"name": "Banner bedspreads", "pillar": "build", "act": 0,
+          "role": "A banner's pattern laid over a bed and taken back off: the one way a bed carries heraldry.",
+          "leaf": "a look: the bed stays a bed",
+          "takes": [
+            {"from": "minecraft:workshop", "via": "gate", "what": "a bed and a banner in the grid"}
+          ]}
+      }
+    },
     "handcrafted": {
       "name": "Handcrafted",
       "subsystems": {
@@ -24,6 +35,156 @@
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "logs, planks and fences in every wood"},
             {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench, Construction"}
+          ]}
+      }
+    },
+    "mcwbridges": {
+      "name": "Macaw's Bridges",
+      "subsystems": {
+        "bridges": {"name": "Bridges, piers and bridge stairs", "pillar": "build", "act": 0,
+          "role": "Rope, log, stone and iron bridges and piers in every pack wood and stone, for crossings players build themselves.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:building", "via": "material", "what": "the vanilla stones, bricks and glass"},
+            {"from": "minecraft:terrain", "via": "material", "what": "iron, gold and copper for the metal pieces"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench, masonry table and forge, Construction"}
+          ]}
+      }
+    },
+    "mcwdoors": {
+      "name": "Macaw's Doors",
+      "subsystems": {
+        "doors": {"name": "Doors", "pillar": "build", "act": 0,
+          "role": "Barn, stable, glass and metal doors in every pack wood; most wooden ones are Chipped looks of a crafted door.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:terrain", "via": "material", "what": "iron, gold and copper for the metal pieces"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench and forge"},
+            {"from": "chipped:variants", "via": "gate", "what": "the other looks are made from a crafted piece at a Chipped bench"}
+          ]}
+      }
+    },
+    "mcwfences": {
+      "name": "Macaw's Fences and Walls",
+      "subsystems": {
+        "fences": {"name": "Fences, hedges and walls", "pillar": "build", "act": 0,
+          "role": "Picket, stockade, railing and metal fences, hedges and stone walls; wooden looks come from a crafted fence at a Chipped bench.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:building", "via": "material", "what": "the vanilla stones, bricks and glass"},
+            {"from": "minecraft:terrain", "via": "material", "what": "iron, gold and copper for the metal pieces"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench, masonry table and forge"},
+            {"from": "chipped:variants", "via": "gate", "what": "the other looks are made from a crafted piece at a Chipped bench"}
+          ]}
+      }
+    },
+    "mcwholidays": {
+      "name": "Macaw's Holidays",
+      "subsystems": {
+        "holidays": {"name": "Seasonal decorations", "pillar": "build", "act": 0,
+          "role": "Festive decorations for the holiday seasons, scored as furniture.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:building", "via": "material", "what": "the vanilla stones, bricks and glass"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the workbench, carpentry bench, loom and forge"}
+          ]}
+      }
+    },
+    "mcwlights": {
+      "name": "Macaw's Lights and Lamps",
+      "subsystems": {
+        "lights": {"name": "Lamps, lanterns and chandeliers", "pillar": "build", "act": 0,
+          "role": "Ceiling, wall and street lamps, lanterns and chandeliers in metal and wood, scored as furniture.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:terrain", "via": "material", "what": "iron, gold and copper for the metal pieces"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the forge, carpentry bench and workbench"},
+            {"from": "chipped:variants", "via": "gate", "what": "the tinkering table's other looks of a crafted lamp"}
+          ]}
+      }
+    },
+    "mcwpaintings": {
+      "name": "Macaw's Paintings",
+      "subsystems": {
+        "paintings": {"name": "Paintings", "pillar": "build", "act": 0,
+          "role": "Extra paintings: one carpentry-bench row.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench"}
+          ]}
+      }
+    },
+    "mcwpaths": {
+      "name": "Macaw's Paths and Pavings",
+      "subsystems": {
+        "paths": {"name": "Paths and pavings", "pillar": "build", "act": 0,
+          "role": "Stone and wooden pavings, cobbles and path slabs: the pack's road surfaces, quick to walk on (Block Runner).",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:building", "via": "material", "what": "the vanilla stones, bricks and glass"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the masonry table and carpentry bench"},
+            {"from": "chipped:variants", "via": "gate", "what": "the mason table's other looks of a crafted paving"}
+          ]}
+      }
+    },
+    "mcwstairs": {
+      "name": "Macaw's Stairs",
+      "subsystems": {
+        "stairs": {"name": "Stairs, railings and balconies", "pillar": "build", "act": 0,
+          "role": "Loft, compact, spiral and bulk stairs with railings and balconies in every pack wood and stone.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:building", "via": "material", "what": "the vanilla stones, bricks and glass"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench and masonry table"},
+            {"from": "chipped:variants", "via": "gate", "what": "the other looks are made from a crafted piece at a Chipped bench"}
+          ]}
+      }
+    },
+    "mcwtrpdoors": {
+      "name": "Macaw's Trapdoors",
+      "subsystems": {
+        "trapdoors": {"name": "Trapdoors", "pillar": "build", "act": 0,
+          "role": "Barn, glass, ranch and metal trapdoors; wooden looks come from a crafted trapdoor at a Chipped bench.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:terrain", "via": "material", "what": "iron, gold and copper for the metal pieces"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench and forge"},
+            {"from": "chipped:variants", "via": "gate", "what": "the other looks are made from a crafted piece at a Chipped bench"}
+          ]}
+      }
+    },
+    "mcwwindows": {
+      "name": "Macaw's Windows",
+      "subsystems": {
+        "windows": {"name": "Windows, shutters and curtains", "pillar": "build", "act": 0,
+          "role": "Windows, shutters, blinds, curtains and parapets in every pack wood and stone, curtains at the loom.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
+            {"from": "minecraft:building", "via": "material", "what": "the vanilla stones, bricks and glass"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench, masonry table, loom and forge"},
+            {"from": "chipped:variants", "via": "gate", "what": "the other looks are made from a crafted piece at a Chipped bench"}
+          ]}
+      }
+    },
+    "blockrunner": {
+      "name": "Block Runner",
+      "subsystems": {
+        "road_speeds": {"name": "Faster walking on roads", "pillar": "move", "act": 0,
+          "role": "Walking speed by surface job, never by look (gen_looks.py): path-height roads x1.35, pavings and pavers x1.15, so roads are worth laying.",
+          "leaf": "A movement bonus; nothing is made from it.",
+          "takes": [
+            {"from": "mcwpaths:paths", "via": "host", "what": "pavings and path slabs in the speed tags"},
+            {"from": "minecraft:building", "via": "host", "what": "dirt paths, pavers and stone bricks in the speed tags"}
           ]}
       }
     },
@@ -224,6 +385,29 @@
           "takes": [
             {"from": "create:logistics", "via": "host", "what": "nixie tubes show what a display link sends"},
             {"from": "minecraft:terrain", "via": "material", "what": "glass, iron, redstone and palette stones"}
+          ]}
+      }
+    },
+    "mcwroofs": {
+      "name": "Macaw's Roofs",
+      "subsystems": {
+        "roofs": {"name": "Roofs", "pillar": "build", "act": 0,
+          "role": "Every roof shape for every pack wood and stone, thatch from #c:thatch: the one roofing set.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks and logs of every wood"},
+            {"from": "quark:building_blocks", "via": "material", "what": "thatch (#c:thatch)"}
+          ]}
+      }
+    },
+    "stoneworks": {
+      "name": "Stoneworks",
+      "subsystems": {
+        "stone_forms": {"name": "Stone forms", "pillar": "build", "act": 0,
+          "role": "Cobbled, bricks, tiles, pillars, shingles and pavers for the vanilla stones, with stairs, slabs and walls.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:building", "via": "material", "what": "the vanilla stones"}
           ]}
       }
     }

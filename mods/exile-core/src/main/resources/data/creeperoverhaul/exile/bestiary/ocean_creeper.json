@@ -11,5 +11,7 @@
   "drops": "creeperoverhaul:entities/ocean_creeper",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.ocean_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.ocean_creeper.behaviour"
 }

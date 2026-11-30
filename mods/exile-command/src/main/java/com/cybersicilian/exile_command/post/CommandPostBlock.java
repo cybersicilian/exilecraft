@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_command.post;
 
+import com.cybersicilian.exile_core.cue.Cue;
+
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -37,7 +39,7 @@ public final class CommandPostBlock extends Block {
         if (!(player instanceof ServerPlayer sp) || !(level instanceof ServerLevel server)) return InteractionResult.PASS;
         Optional<Component> problem = PostRules.problem(server, pos);
         if (problem.isPresent()) {
-            sp.displayClientMessage(problem.get(), true);
+            Cue.no(sp, pos);
             return InteractionResult.CONSUME;
         }
         Sessions.open(sp, pos);

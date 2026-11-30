@@ -1,16 +1,19 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.cue.Cue;
+
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeHeat;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.cue.Cue;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -34,7 +37,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li>a quench bath ({@code exile/forging/quench}): quench a hot piece. Steel takes its temper from how hot it was;
  *       other metals just cool (they work-harden instead);</li>
- *   <li>a heat source ({@code heat_sources.json}): heat the piece towards that fire's rung of the heat ladder;</li>
+ *   <li>a heat source ({@link ForgeTable#heatAt}: Exile Core's {@code Heat.at}, else {@code heat_sources.json}):
+ *       heat the piece towards that fire's rung of the heat ladder;</li>
  *   <li>the top of an anvil ({@code anvils.json}): lay it down to work ({@link WorkpieceBlock}).</li>
  * </ul>
  * Sneak-use on a piece turns the part wheel; with an empty hand it lifts the piece. All decisions are server side.
@@ -115,7 +119,7 @@ public final class ForgeEvents {
         if (bath.isPresent()) {
             return quench(player, held, metal.get(), bath.get(), pos, now);
         }
-        Optional<HeatLevel> fire = ForgeTable.heatAt(state);
+        Optional<HeatLevel> fire = ForgeTable.heatAt(level, pos);
         if (fire.isPresent()) {
             heatInHand(player, hand, metal.get(), fire.get(), pos, now);
             return true;
@@ -143,6 +147,7 @@ public final class ForgeEvents {
         Heat before = piece.get(Forge.HEAT.get());
         long since = before == null ? Long.MIN_VALUE : now - before.since();
         double ticks = since > 0 && since <= HEAT_STEP + 1 ? since : HEAT_STEP;
+        double was = Heat.of(piece, now);
         double temp = heat(piece, fire.celsius(), ticks, now, Smith.heatRetention(player));
         ServerLevel level = player.serverLevel();
         if (player.getRandom().nextInt(4) == 0) {
@@ -152,9 +157,7 @@ public final class ForgeEvents {
         if (player.getRandom().nextInt(6) == 0) {
             level.playSound(null, at, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6F, 1.2F);
         }
-        String key = temp >= metal.workTemp() ? "exile_tinkers.forging.heat_ready" : "exile_tinkers.forging.heating";
-        player.displayClientMessage(Component.translatable(key, piece.getHoverName(), (int) temp,
-                (int) metal.workTemp()), true);
+        Cue.glance(player, at, Cue.Gauge.HEAT, temp / Math.max(1.0, metal.workTemp()), piece);
     }
 
     /** Heats a stack for {@code ticks} in a fire of {@code fire} °C; returns its temperature after. */
@@ -168,8 +171,7 @@ public final class ForgeEvents {
                             BlockPos at, long now) {
         ItemStack held = player.getItemInHand(hand);
         if (anvil.tier() < metal.anvil()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.anvil_too_soft",
-                    held.getHoverName()), true);
+            Cue.no(player, at.below());
             return;
         }
         // A piece already under way goes down whole; fresh ingots one at a time.
@@ -180,7 +182,7 @@ public final class ForgeEvents {
         if (level.getBlockEntity(at) instanceof WorkpieceBlockEntity entity) {
             entity.lay(piece, now);
             level.playSound(null, at, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.9F, 0.9F);
-            player.displayClientMessage(entity.status(now), true);
+            entity.glance(player, now);
         }
     }
 
@@ -212,27 +214,24 @@ public final class ForgeEvents {
                 0.2, 0.1, 0.2, 0.02);
         Forged forged = held.get(Forge.FORGED.get());
         if (forged == null || forged.temper().isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.cooled", held.getHoverName()),
-                    true);
+            Cue.done(level, at);
             return true;
         }
         if (!metal.quenchIn().contains(bath.id())) {
             held.set(Forge.FORGED.get(), forged.withTemper(Temper.SOFT));
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.wrong_bath",
-                    held.getHoverName()), true);
+            Cue.no(player, at);
             return true;
         }
         Temper temper = Temper.at(temp, metal.workTemp());
-        String note = "exile_tinkers.forging.quenched";
         if (temper != Temper.SOFT && !Smith.canTemper(player)) {
             temper = Temper.BRONZE;
-            note = "exile_tinkers.forging.quenched_unread";
         }
         ForgeQuality quality = forged.quality();
+        boolean cracked = false;
         if (temper == Temper.STRAW && player.getRandom().nextDouble() < bath.crackChance()
                 && quality != ForgeQuality.ROUGH) {
             quality = ForgeQuality.values()[quality.ordinal() - 1];
-            note = "exile_tinkers.forging.cracked";
+            level.playSound(null, at, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.7F, 0.8F);
         }
         if (bath.qualityBonus() > 0 && temper != Temper.SOFT) {
             int up = Math.min(ForgeQuality.SUPERIOR.ordinal(), quality.ordinal() + bath.qualityBonus());
@@ -242,8 +241,7 @@ public final class ForgeEvents {
         if (temper != Temper.SOFT) {
             ExileXp.award(player, Skill.SMITHING, 4.0);
         }
-        player.displayClientMessage(Component.translatable(note, held.getHoverName(),
-                Component.translatable("exile_tinkers.forging.temper." + temper.id())), true);
+        Cue.done(level, at);
         return true;
     }
 }

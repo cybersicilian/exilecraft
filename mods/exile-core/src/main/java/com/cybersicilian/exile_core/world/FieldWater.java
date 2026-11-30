@@ -34,6 +34,7 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  *   waterlogged block) within vanilla's hydration box of the crop's farmland, then within {@link #WIDE} blocks; with
  *   none in reach the debt waits for the next stage.</li>
  * </ul>
+ * Frost stops crops where the air is freezing, unless they stand in a warm room ({@link #frostHolds}, #750).
  * Moisture from flowing water fed by a source out of reach still counts as watered; the source is charged once
  * one is in reach. Ditches, ollas and cisterns (#475 steps 2 and 3) will become further places to draw from.
  */
@@ -41,6 +42,9 @@ public final class FieldWater {
     /** Crops of the dry band, which need no watering (millet, sorghum and the like as they join the pack). */
     public static final TagKey<Block> DRY_CROPS =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crops/dry"));
+    /** Crops frost doesn't stop (#750): Serene Seasons' winter crops and any the pack adds. */
+    public static final TagKey<Block> FROST_HARDY =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crops/frost_hardy"));
     /** Vanilla's hydration reach: 4 blocks out, the farmland's level and one above. */
     static final int REACH = 4;
     /** How far to look for a water block when none is within {@link #REACH}. */
@@ -64,10 +68,27 @@ public final class FieldWater {
 
     private static void onPre(CropGrowEvent.Pre e) {
         if (!(e.getLevel() instanceof ServerLevel level) || e.getResult() == CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
+        // One roll for the world's pace (every crop) times irrigation's share (crops on farmland), docs/pacing.md.
         Irrigation.Field field = fieldAt(level, e.getPos(), e.getState());
-        if (field == null) return;
-        if (Irrigation.holdsBack(field, FiniteWorldTable.INSTANCE.irrigation(), level.random.nextDouble()))
+        if (field != null && frostHolds(level, e.getPos(), e.getState())) {
             e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+            return;
+        }
+        double irrigated = field == null ? 1.0 : Irrigation.growth(field, FiniteWorldTable.INSTANCE.irrigation());
+        if (PaceTable.current().holdsBack(irrigated, level.random.nextDouble()))
+            e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+    }
+
+    /**
+     * Frost (#750): a crop doesn't grow where the air reads freezing. Outdoors that is the cold biomes, high ground and,
+     * with Serene Seasons, its winters (its winter crops are {@link #FROST_HARDY}, so seasons and frost never both say
+     * no). A crop inside a room reads the room's climate instead, so a warm glass room is a greenhouse. The room is
+     * scanned only where the open air is freezing.
+     */
+    public static boolean frostHolds(ServerLevel level, BlockPos crop, BlockState state) {
+        if (state.is(FROST_HARDY)) return false;
+        if (RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, crop), RoomClimates.sunNow(level)).cropsGrow()) return false;
+        return !RoomClimates.nearby(level, crop, false).cropsGrow();
     }
 
     private static void onPost(CropGrowEvent.Post e) {

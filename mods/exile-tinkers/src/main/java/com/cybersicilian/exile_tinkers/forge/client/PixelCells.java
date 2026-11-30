@@ -71,7 +71,7 @@ public final class PixelCells {
         }
     }
 
-    private static void line(VertexConsumer lines, PoseStack.Pose pose, float ax, float ay, float az,
+    public static void line(VertexConsumer lines, PoseStack.Pose pose, float ax, float ay, float az,
                              float bx, float by, float bz) {
         float nx = bx - ax;
         float nz = bz - az;

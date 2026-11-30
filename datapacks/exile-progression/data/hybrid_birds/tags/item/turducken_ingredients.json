@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "hybrid_birds:turkey",
+    "duckling:raw_duck",
+    "minecraft:chicken"
+  ]
+}

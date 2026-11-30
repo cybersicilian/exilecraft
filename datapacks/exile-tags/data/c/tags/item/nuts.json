@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:nuts/almond",
+      "required": false
+    },
+    {
+      "id": "#c:nuts/cashew",
+      "required": false
+    },
+    {
+      "id": "#c:nuts/chestnut",
+      "required": false
+    },
+    {
+      "id": "#c:nuts/hazelnut",
+      "required": false
+    },
+    {
+      "id": "#c:nuts/macadamia",
+      "required": false
+    },
+    {
+      "id": "#c:nuts/peanut",
+      "required": false
+    },
+    {
+      "id": "#c:nuts/pecan",
+      "required": false
+    },
+    {
+      "id": "#c:nuts/pistachio",
+      "required": false
+    },
+    {
+      "id": "#c:nuts/walnut",
+      "required": false
+    }
+  ]
+}

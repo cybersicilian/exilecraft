@@ -153,7 +153,7 @@ public final class WeatherGameTest {
     }
 
     /** A full blizzard caps frost at fully frozen; leather keeps it off; a roof keeps it off (once its shade is lit). */
-    @GameTest(template = "empty", batch = BATCH)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 400)
     public static void aBlizzardChillsUnlessYouAreWarmOrSheltered(GameTestHelper h) {
         ServerPlayer p = walker(h, BLIZZARD_WALKER, new BlockPos(0, 1, 0));
         Exposure.Config c = Exposure.Config.DEFAULT;
@@ -169,9 +169,10 @@ public final class WeatherGameTest {
         });
         if (caps[0] != Exposure.FULLY_FROZEN) { h.fail("Out in a full blizzard the frost cap was " + caps[0]); return; }
         if (caps[1] != 0) { h.fail("Leather did not keep the cold off (" + caps[1] + ")"); return; }
-        // Open sky is read from sky light, which the light engine updates over the next ticks.
+        // Open sky is read from sky light, which the light engine updates over the next ticks (more of them when the
+        // machine is busy): ask again each tick until the roof's shade is lit.
         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) h.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
-        h.runAfterDelay(20, () -> {
+        h.succeedWhen(() -> {
             Vec3 at = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(0, 1, 0)));
             p.moveTo(at.x, at.y, at.z);
             under(blizzard, () -> {
@@ -179,9 +180,8 @@ public final class WeatherGameTest {
                 caps[2] = WeatherHazards.frostCap(p);
             });
             WeatherHazards.forget(p.getUUID());
-            if (caps[2] != 0) h.fail("A roof did not keep the cold off (" + caps[2] + ", sky light "
+            h.assertTrue(caps[2] == 0, "A roof did not keep the cold off (" + caps[2] + ", sky light "
                     + h.getLevel().getBrightness(net.minecraft.world.level.LightLayer.SKY, p.blockPosition().above()) + ")");
-            else h.succeed();
         });
     }
 

@@ -69,18 +69,18 @@ final class CampPages {
             inputs.add(water);
             catalysts.add(pan);
             outputs.add(salt);
-            this.height = 26 + textHeight(tr("salt.how"), TEXT) + 2;
+            this.height = 26 + textHeight(tr("salt_pan.how"), TEXT) + 2;
         }
 
         @Override
         protected void draw(WidgetHolder w) {
-            w.addSlot(water, 4, 4).appendTooltip(tr("salt.water"));
+            w.addSlot(water, 4, 4).appendTooltip(tr("salt_pan.water"));
             w.addSlot(pan, 24, 4).catalyst(true);
             w.addDrawable(46, 5, 16, 16, (g, mx, my, d) -> drawBlock(g, Blocks.CAMPFIRE, 0, 0, 16, 16));
-            w.addTooltipText(List.of(tr("salt.fire")), 46, 5, 16, 16);
+            w.addTooltipText(List.of(tr("salt_pan.fire")), 46, 5, 16, 16);
             w.addFillingArrow(66, 5, 8000);
             w.addSlot(salt, 96, 4).recipeContext(this);
-            inkWrapped(w, tr("salt.how"), 4, 26, TEXT, FADED);
+            inkWrapped(w, tr("salt_pan.how"), 4, 26, TEXT, FADED);
         }
     }
 

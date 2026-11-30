@@ -3,6 +3,7 @@
   "values": [
     "#exile_core:work_blocks",
     "#exile_core:crafting_stumps",
+    "exile_core:prep_table",
     "minecraft:furnace",
     "minecraft:smoker",
     "minecraft:blast_furnace",

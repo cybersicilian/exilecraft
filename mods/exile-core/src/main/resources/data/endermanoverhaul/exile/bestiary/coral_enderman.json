@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.coral_enderman.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.coral_enderman.behaviour"
 }

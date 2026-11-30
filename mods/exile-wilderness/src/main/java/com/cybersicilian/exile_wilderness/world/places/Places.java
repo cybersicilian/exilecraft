@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Voices;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
@@ -11,8 +12,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.function.BiFunction;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -39,7 +42,24 @@ public final class Places {
 
     private static volatile Voices voices;
     private static volatile Geography.Config config;
+    private static volatile DiscoveryXp discoveryXp;
     private static final Map<RingBiomeSource, Geography> BY_SOURCE = new WeakHashMap<>();
+    /**
+     * Where the naming work runs (region builds, river traces, map lettering, the places command): two low-priority
+     * threads of its own. Not Minecraft's worker pool: chunk generation runs there, and vanilla's map drawing waits
+     * on chunks on the server thread, so seconds-long traces there stalled the server for minutes (atlas tour,
+     * 2026-11-29).
+     */
+    private static final ExecutorService WORK = Executors.newFixedThreadPool(2, r -> {
+        Thread t = new Thread(r, "Exile-Places");
+        t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
+        return t;
+    });
+
+    public static Executor work() {
+        return WORK;
+    }
 
     private Places() {
     }
@@ -58,6 +78,8 @@ public final class Places {
             }
             voices = Voices.parse(v, cfg.getAsJsonObject("ring_voices"));
             config = Geography.Config.parse(cfg);
+            Discoveries.reset();
+            discoveryXp = cfg.has("discovery_xp") ? DiscoveryXp.parse(cfg.getAsJsonObject("discovery_xp")) : null;
             synchronized (BY_SOURCE) {
                 BY_SOURCE.clear();
             }
@@ -85,8 +107,13 @@ public final class Places {
         synchronized (BY_SOURCE) {
             return BY_SOURCE.computeIfAbsent(rings, r -> new Geography(r.seed(), r.layout(),
                     new LevelTerrain(generator, random,
-                            LevelHeightAccessor.create(heights.getMinBuildHeight(), heights.getHeight())), voices, config, Util.backgroundExecutor()));
+                            LevelHeightAccessor.create(heights.getMinBuildHeight(), heights.getHeight())), voices, config, WORK));
         }
+    }
+
+    /** The rule for Exploration XP from finding places, or null without the data. */
+    public static DiscoveryXp discoveryXp() {
+        return discoveryXp;
     }
 
     public static Geography of(ServerLevel level) {

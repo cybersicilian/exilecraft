@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_snowy"
   ],
-  "drops": "friendsandfoes:entities/iceologer"
+  "drops": "friendsandfoes:entities/iceologer",
+  "lore": "exile_core.bestiary.friendsandfoes.iceologer.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.iceologer.behaviour"
 }

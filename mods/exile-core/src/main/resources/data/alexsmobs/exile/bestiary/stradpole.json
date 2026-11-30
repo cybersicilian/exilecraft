@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.stradpole.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.stradpole.behaviour"
 }

@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_desert"
   ],
-  "drops": "alexsmobs:entities/triops"
+  "drops": "alexsmobs:entities/triops",
+  "lore": "exile_core.bestiary.alexsmobs.triops.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.triops.behaviour"
 }

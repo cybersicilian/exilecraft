@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_core:block/grand_assembly_table"
+    },
+    "facing=east": {
+      "model": "exile_core:block/grand_assembly_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_core:block/grand_assembly_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_core:block/grand_assembly_table",
+      "y": 270
+    }
+  }
+}

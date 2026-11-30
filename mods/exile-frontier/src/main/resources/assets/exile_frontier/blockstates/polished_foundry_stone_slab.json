@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "exile_frontier:block/polished_foundry_stone_slab"
+    },
+    "type=top": {
+      "model": "exile_frontier:block/polished_foundry_stone_slab_top"
+    },
+    "type=double": {
+      "model": "exile_frontier:block/polished_foundry_stone"
+    }
+  }
+}

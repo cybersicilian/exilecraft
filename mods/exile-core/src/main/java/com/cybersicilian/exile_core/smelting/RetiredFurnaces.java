@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.smelting;
 
-import net.minecraft.network.chat.Component;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.pottery.PotteryRegistry;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -17,8 +19,8 @@ public final class RetiredFurnaces {
         BlockState state = e.getLevel().getBlockState(e.getPos());
         if (!state.is(SmeltingRegistry.RETIRED)) return;
         if (e.getEntity().isShiftKeyDown() && !e.getItemStack().isEmpty()) return; // placing a block against it
-        if (!e.getLevel().isClientSide()) {
-            e.getEntity().displayClientMessage(Component.translatable("exile_core.retired_furnace"), true);
+        if (e.getEntity() instanceof ServerPlayer player) {
+            Cue.want(player, e.getPos(), PotteryRegistry.KILN_HATCH.get(), SmeltingRegistry.BLAST_FURNACE.get());
         }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);

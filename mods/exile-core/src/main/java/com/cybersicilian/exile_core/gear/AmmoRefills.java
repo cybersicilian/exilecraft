@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.gear;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile.rules.AmmoRefill;
 import java.util.ArrayList;
@@ -67,7 +68,7 @@ public final class AmmoRefills {
         if (moved > 0) {
             store.setChanged();
             player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 0.6f, 1.2f);
-            player.displayClientMessage(Component.translatable("exile_core.ammo.refilled", moved), true);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.done(sp.serverLevel(), sp.blockPosition());
         }
         return moved;
     }

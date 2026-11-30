@@ -1,19 +1,24 @@
 package com.cybersicilian.exile_core.shop;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.purse.Purse;
 import com.mojang.authlib.GameProfile;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.WanderingTrader;
+import net.minecraft.world.Container;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.GameType;
@@ -24,8 +29,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The shop's one-click trades on vanilla's menu: a click trades once, a shift-click trades until the goods or the
- * stock run out, a trade that can't be paid takes nothing, and the hidden payment slots are always left empty.
- * Barters only: coins come from Exile Commons, which Core's test server doesn't load.
+ * stock run out, a trade that can't be paid takes nothing, and the hidden payment slots are always left empty. The
+ * counter: goods on it sell into the purse, come back on Return, and a buy sells the counter first, handing back
+ * any goods the offer itself asks for. Barters only: coins come from Exile Commons, which Core's test server
+ * doesn't load, so a test buyer stands in for its market (diamonds at {@link #DIAMOND} copper each).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -34,7 +41,37 @@ public final class ShopGameTest {
     private static final GameProfile BUYER =
             new GameProfile(UUID.fromString("5b0b0000-0000-4000-8000-00000000500b"), "shop_test");
 
+    private static final long DIAMOND = 50;
+    private static volatile boolean buyerRegistered;
+
+    /** Marks the test's stand-in forgeries, which the purse refuses as Exile Commons refuses its forged coins. */
+    private static final String FORGED = "exile_core_test_forged";
+
+    static {
+        Purse.refuse(s -> s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(FORGED));
+    }
+
     private ShopGameTest() {}
+
+    /** Stands in for Commons' market: buys diamonds, and only diamonds, as a market good. */
+    private static void registerBuyer() {
+        if (buyerRegistered) return;
+        buyerRegistered = true;
+        ShopValues.register(new ShopValues.Buyer() {
+            @Override
+            public Optional<ShopValues.Quote> quote(ServerPlayer player, ItemStack stack) {
+                return stack.is(Items.DIAMOND) ? Optional.of(new ShopValues.Quote(DIAMOND * stack.getCount(), true)) : Optional.empty();
+            }
+
+            @Override
+            public long sell(ServerPlayer player, ItemStack stack) {
+                if (!stack.is(Items.DIAMOND)) return 0;
+                long paid = DIAMOND * stack.getCount();
+                stack.setCount(0);
+                return paid;
+            }
+        });
+    }
 
     /** A still trader with these offers and a buyer standing next to it with the trade window open. */
     private static ServerPlayer open(GameTestHelper helper, MerchantOffer... offers) {
@@ -45,6 +82,7 @@ public final class ShopGameTest {
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), BUYER);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         p.getInventory().clearContent();
+        p.setData(Purse.COPPER, 0L);
         Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(TRADER.east(1)));
         p.moveTo(at.x, at.y, at.z);
         trader.setTradingPlayer(p);
@@ -122,5 +160,86 @@ public final class ShopGameTest {
         }
         assertPaymentEmpty(helper, p);
         helper.succeed();
+    }
+
+    private static Container counter(ServerPlayer p) {
+        return ShopCounter.of((MerchantMenu) p.containerMenu);
+    }
+
+    private static int onCounter(ServerPlayer p, Item item) {
+        return counter(p).countItem(item);
+    }
+
+    @GameTest(template = "empty")
+    public static void theCounterSellsWhatTheMerchantBuysAndKeepsTheRest(GameTestHelper helper) {
+        registerBuyer();
+        ServerPlayer p = open(helper, offer(Items.WHEAT, 4, Items.BREAD, 8));
+        MerchantMenu m = (MerchantMenu) p.containerMenu;
+        p.getInventory().add(new ItemStack(Items.DIAMOND, 3));
+        p.getInventory().add(new ItemStack(Items.DIRT, 5));
+        for (int slot = CounterTrade.FIRST_QUOTED; slot < ShopCounter.FIRST; slot++) {
+            if (m.getSlot(slot).hasItem()) CounterTrade.move(p, m, slot);
+        }
+        if (onCounter(p, Items.DIAMOND) != 3 || onCounter(p, Items.DIRT) != 5 || count(p, Items.DIAMOND) != 0) {
+            helper.fail("Shift-click didn't move both stacks onto the counter");
+        }
+        long paid = CounterTrade.settle(p, m, true);
+        if (paid != 3 * DIAMOND || Purse.balance(p) != 3 * DIAMOND) helper.fail("Selling 3 diamonds paid " + paid);
+        if (onCounter(p, Items.DIAMOND) != 0 || onCounter(p, Items.DIRT) != 5) helper.fail("The counter kept diamonds or lost dirt");
+        CounterTrade.settle(p, m, false);
+        if (onCounter(p, Items.DIRT) != 0 || count(p, Items.DIRT) != 5) helper.fail("Return didn't give the dirt back");
+        assertPaymentEmpty(helper, p);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aBuySellsTheCounterAndHandsBackWhatTheOfferTakes(GameTestHelper helper) {
+        registerBuyer();
+        ServerPlayer p = open(helper, offer(Items.WHEAT, 4, Items.BREAD, 8));
+        MerchantMenu m = (MerchantMenu) p.containerMenu;
+        counter(p).setItem(0, new ItemStack(Items.WHEAT, 4));
+        counter(p).setItem(1, new ItemStack(Items.DIAMOND, 2));
+        counter(p).setItem(2, new ItemStack(Items.DIRT, 1));
+        if (Shop.trade(p, 0, false) != 1 || count(p, Items.BREAD) != 1) helper.fail("Wheat on the counter didn't pay for bread");
+        if (count(p, Items.WHEAT) != 0 || onCounter(p, Items.WHEAT) != 0) helper.fail("The wheat wasn't spent");
+        if (Purse.balance(p) != 2 * DIAMOND || onCounter(p, Items.DIAMOND) != 0) helper.fail("The diamonds weren't sold in the deal");
+        if (onCounter(p, Items.DIRT) != 1) helper.fail("Dirt nobody buys left the counter");
+        assertPaymentEmpty(helper, p);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aBuyThatCantBeMadeSellsNothing(GameTestHelper helper) {
+        registerBuyer();
+        ServerPlayer p = open(helper, offer(Items.WHEAT, 4, Items.BREAD, 8));
+        counter(p).setItem(0, new ItemStack(Items.DIAMOND, 2));
+        if (Shop.trade(p, 0, false) != 0) helper.fail("Bread was bought without wheat");
+        if (onCounter(p, Items.DIAMOND) != 2 || Purse.balance(p) != 0) helper.fail("A failed buy still sold the counter");
+        assertPaymentEmpty(helper, p);
+        helper.succeed();
+    }
+
+    /** A stack the purse refuses (a forged coin) pays no trader, though the price ignores components (#506). */
+    @GameTest(template = "empty")
+    public static void aRefusedCoinPaysNoTrader(GameTestHelper helper) {
+        MerchantOffer bread = offer(Items.GOLD_NUGGET, 4, Items.BREAD, 8);
+        ServerPlayer p = open(helper, bread);
+        MerchantMenu m = (MerchantMenu) p.containerMenu;
+        CompoundTag mark = new CompoundTag();
+        mark.putBoolean(FORGED, true);
+        ItemStack forged = new ItemStack(Items.GOLD_NUGGET, 4);
+        forged.set(DataComponents.CUSTOM_DATA, CustomData.of(mark));
+        m.getSlot(Shop.PAY_A).set(forged.copy());
+        boolean forgedPays = m.getSlot(Shop.RESULT).hasItem();
+        m.getSlot(Shop.PAY_A).set(new ItemStack(Items.GOLD_NUGGET, 4));
+        boolean realPays = m.getSlot(Shop.RESULT).hasItem();
+        m.getSlot(Shop.PAY_A).set(ItemStack.EMPTY);
+        p.getInventory().add(forged.copy());
+        int counted = ShopPrice.have(p.getInventory(), bread.getItemCostA());
+        if (forgedPays) helper.fail("Forged nuggets in the payment slot completed the trade");
+        else if (!realPays) helper.fail("Real nuggets in the payment slot did not complete the trade");
+        else if (counted != 0) helper.fail("The shop counts " + counted + " forged nuggets toward the price");
+        else if (Purse.value(forged) != 0) helper.fail("The purse values a refused stack");
+        else helper.succeed();
     }
 }

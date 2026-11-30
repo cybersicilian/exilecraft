@@ -70,5 +70,11 @@
     "value": 3,
     "room": "command_post",
     "act": 1
+  },
+  "tradingpost:trading_post": {
+    "category": "trading_post",
+    "value": 3,
+    "room": "market_hall",
+    "act": 1
   }
 }

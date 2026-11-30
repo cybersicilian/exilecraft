@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile.rules.JudgeService.View;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.room.RoomViews;
+import com.cybersicilian.exile_core.net.ToClient;
 import io.netty.buffer.ByteBuf;
 import java.util.Comparator;
 import java.util.List;
@@ -22,7 +23,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -113,7 +113,7 @@ public final class RoomViewNetwork {
             PENDING.put(id, new Pending(player.getUUID(), new RoomViews.Assembler(), result));
             // However the wait ends (done, refused, or the judge's timeout), forget the request.
             result.whenComplete((v, t) -> PENDING.remove(id));
-            PacketDistributor.sendToPlayer(player, new Request(id,
+            ToClient.send(player, new Request(id,
                     new BlockPos(where.minX(), where.minY(), where.minZ()),
                     new BlockPos(where.maxX(), where.maxY(), where.maxZ())));
         });

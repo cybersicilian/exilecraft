@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.hunt;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.hunt.HuntTally;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.Codec;
@@ -114,7 +115,7 @@ public final class HuntTrophies {
 
     /**
      * Counts a player's kill. On every 50th kill of the species its trophy drops at the body, for the killer alone to
-     * pick up, and the action bar says so. Returns the dropped trophy, or null when this kill earned none.
+     * pick up, and a cue shows the trophy. Returns the dropped trophy, or null when this kill earned none.
      */
     @Nullable
     public static ItemEntity recordKill(ServerPlayer player, LivingEntity victim) {
@@ -126,8 +127,10 @@ public final class HuntTrophies {
             drop.setTarget(player.getUUID());
             drop.setExtendedLifetime();
         }
-        player.displayClientMessage(Component.translatable("exile_core.hunt.trophy",
-                victim.getType().getDescription(), tally.count(species)), true);
+        if (drop != null) {
+            Cue.show(player, victim.blockPosition(), drop.getItem());
+            Cue.done(player.serverLevel(), victim.blockPosition());
+        }
         return drop;
     }
 

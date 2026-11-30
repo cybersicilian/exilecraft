@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_taiga"
   ],
-  "drops": "alexsmobs:entities/moose"
+  "drops": "alexsmobs:entities/moose",
+  "lore": "exile_core.bestiary.alexsmobs.moose.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.moose.behaviour"
 }

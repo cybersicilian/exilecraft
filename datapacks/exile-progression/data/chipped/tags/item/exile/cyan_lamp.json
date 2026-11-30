@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:lamp_cyan",
+      "required": false
+    },
+    {
+      "id": "mcwlights:cyan_lamp",
+      "required": false
+    },
+    {
+      "id": "mcwlights:cyan_paper_lamp",
+      "required": false
+    }
+  ]
+}

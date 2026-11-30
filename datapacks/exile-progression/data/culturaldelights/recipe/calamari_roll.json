@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "farmersdelight:cooked_rice"
+    },
+    {
+      "tag": "c:foods/tentacles"
+    },
+    {
+      "tag": "c:foods/tentacles"
+    }
+  ],
+  "result": {
+    "id": "culturaldelights:calamari_roll",
+    "count": 2
+  }
+}

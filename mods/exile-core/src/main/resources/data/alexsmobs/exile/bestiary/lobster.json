@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/lobster",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.lobster.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.lobster.behaviour"
 }

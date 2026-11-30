@@ -20,10 +20,17 @@ craters planned) and the redwood grove are not repeated here.
 | Ring | Added |
 |---|---|
 | Wake (0) | Shield clearing, rocky shrubland; sunflower plains moved in from the Settling |
-| Settling (1 to 2) | Lavender valley, moonlight valley, cold shrubland, brushland, alpine highlands |
+| Settling (1 to 2) | Lavender valley, moonlight valley, cold shrubland, brushland, alpine highlands; Autumnity's maple forest and pumpkin fields (2026-11-29) |
 | Frontier (3 to 4) | Sakura valley, hot shrubland, arid highlands, rocky jungle, lush desert, red oasis, amethyst rainforest, jungle mountains, white cliffs, stony spires |
 | Hardlands (5 to 6) | Snowy cherry grove, snowy badlands, warped mesa, basalt cliffs, Siberian grove, snowy maple forest |
 | Outlands (7 to 9) | Alpha islands (both) |
+
+**Spawn's ten biomes** (Spawn 4.0.8, added 2026-11-29; they reach the climate map through Blueprint's biome slices and
+Lithostitched injectors). The deep warm ocean and the seagrass meadow are oceans and the rocky shore is a beach, so they
+pass through every ring like any coast. The six islands (cold, dodo, sandy, tide pool, tropical, volcanic) are land
+biomes inside the sea: they are listed in the Wake by Spawn's own tag `#spawn:is_island`, so an island keeps its biome in
+any ring instead of being held back to the Frontier or swapped. Ant Gardens, an inland biome of anthills, is a Settling
+biome (Acts 1 to 2).
 
 The amethyst rainforest is also on the Frontier's `guaranteed` list: amethyst trees are Act 2, and until now the only
 guaranteed home for them was the Outlands' amethyst canyon.
@@ -51,11 +58,13 @@ guaranteed home for them was the Outlands' amethyst canyon.
 **Built** (2026-11-29, Exile Wilderness, not Frontier: they are plain nature biomes, beside the redwood grove).
 `tools/gen_wake.py` writes their data; `WakeBlocks`, `RushBlock` and `CoppiceStoolBlock` are the code; textures are
 `tools/textures/designs_wild.py`. TerraBlender gives them the swamp, sunflower plains and dark forest slots in
-Wilderness's region, and the Wake ring lists and guarantees all three. Lens tour: `-PlensTour=wake`. As built: rush
+Wilderness's region; the Wake ring lists all three and guarantees the Hazel Coppice (#638). Lens tour: `-PlensTour=wake`. As built: rush
 drops 1 to 2 rush (two twist into cordage, four lay as Quark thatch); chalk, polished chalk and chalk bricks each
 have stairs, a slab and a wall, cut at the masonry table; flinty chalk drops 1 to 2 flint; a coppice stool cuts 2 to 3
-withies at full growth (four weave a basket; with sticks, wattle fences and gates). The rushlight waits on a tallow
-source, and the chalk family's Chipped group on #297.
+withies at full growth (four weave a basket; with sticks, wattle fences and gates). Two rush and a fat (`naturalist:fat`,
+from pigs, boars and polar bears: the pack's one tallow) make four rushlights (#471): a dim light (10) that burns out a
+quarter of a day after it is set, with a hiss and a curl of smoke, and drops nothing. The chalk family's Chipped group
+waits on #297.
 
 **Sedgemere.** Low, flat ground along the rivers: shallow pools, waist-high sedge and rush beds, clay banks, old oaks
 leaning over the water. Palette: wet sage, straw gold, grey clay. Rush (new) is cut for cordage and thatch; dipped in
@@ -126,6 +135,43 @@ pack animals as the biggest one. Wolves follow the herds.
 wood, banded inside. Palette: rust, cream, opal glints. Petrified wood (new) is a stone family with a wood grain, so
 it gets the full stone set; breaking a trunk's heart can give opal or agate specimens. Vultures, lizards.
 
+## Microbiomes: small places inside the biomes
+
+Draft for Ian, 2026-11-29 ("we'll of course need microbiomes like volcanoes, calderas, basins"). A microbiome is a
+landform tens of blocks across, placed as a world-generation feature inside the biomes that suit it, not a biome of
+its own: it doesn't take a climate slot, so any number can share one biome, and the ring layout doesn't have to
+change. Terralith's volcanic peaks, volcanic crater and caldera stay as they are, whole biomes in the outer rings; the
+small cone and crater below put the same kind of place in every ring, at a walk's distance.
+
+Each is lean by the same rule as the biomes: one thing to do, through a system we already have, no new block family
+unless noted (#503). Each is named by the named-geography thread (#485) when it is found ("Ashcone", "the Kettle"), and
+counts as a place the Lens can tour.
+
+| Microbiome | Where (biome kind, ring) | Shape | The one thing it gives | Plugs into |
+|---|---|---|---|---|
+| **Cinder cone** | Dry hills and mountains, Settling outward | A cone of basalt, tuff and blackstone, 20 to 40 blocks high, a cold lava throat sealed in magma | Basalt, tuff and magma blocks above ground; heat from the throat for a forge or kiln built on it | Stations' heat, masonry |
+| **Crater lake** | Mountains and highlands, Frontier outward | A round crater rim of tuff around a still, deep lake | Clear deep water with its own fish table | Fishing (#351) |
+| **Kettle pond** | Plains, forests and the Wake | A round hollow, a pond in it, rush and clay at the edge | Clay and still water where there is no river | Act 0 pottery, fishing |
+| **Dry basin** | Deserts, savanna, badlands | A shallow bowl with a cracked mud floor, a dried spring at the low point | Dig the low point for water in dry country | Wells and water (#16) |
+| **Warm spring** | Any cold biome, Settling outward | A small steaming pool in a calcite rim, green grass round it in snow | A warm spot: Core's climate reads it warm, so a camp or a crop survives the winter there | Climate (#21), seasons |
+| **Spring head** | Hills above a named river | A spring pouring out of a rock face into the river's first stream | The source of a river, named with it | Named geography (#485), Leads |
+| **Sinkhole** | Limestone ground (Terralith karst, jungles), Frontier outward | A round shaft open to a cave below, water at the bottom | A way down into the caves without digging | Caves, archaeology |
+| **Tor** | Moors, highlands, the Downs | A stack of granite or andesite boulders on a crest | A lookout and a quarry; rockhounding specimens in the cracks | Rockhounding (#315) |
+| **Erratic** | Plains and tundra, anywhere | One huge boulder of a stone that doesn't belong there | A specimen of a stone from far off | Rockhounding (#315) |
+| **Salt lick** | Grassland and steppe | A pale patch of salty mud, trampled bare | Wild grazers gather there at dawn and dusk; a little salt | Hunting, husbandry (#330), salt (#169) |
+| **Deadfall** | Old forests, the redwood grove | A great fallen trunk, rotten, ferns and fungus on it | Forage and slugs or beetles for terrariums | Foraging, critters (#314) |
+| **Fumarole field** | Volcanic and badland biomes, Hardlands outward | Steam vents through cracked ground, yellow-crusted | A hazard and a sulphur source; new block: a vent that puffs steam | Chemistry, Create |
+
+**Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
+(`world/landform/`), six shapes (cone, bowl, shaft, boulders, log, vents) configured in data. The table in
+`mods/exile-wilderness/tools/gen_microbiomes.py` writes each one's configured and placed features, a biome tag
+`exile_wilderness:has_microbiome/<name>` (biome kinds by `c:` tag, plus our own biomes by id), a biome modifier, and
+the Lens tour `mods/exile-lens/tours/microbiomes.json` (one stop each). The ring hold is the placement filter
+`exile_wilderness:ring` (`world/rings/RingFilter`), which any placed feature may use. Rarity runs from one in 30
+chunks (the redwood grove's deadfall) to one in 200 (crater lake). The fumarole is the one new block. Shapes stay
+within 19 blocks of their chunk's centre, the most a feature may write. Design calls: `docs/progression/DESIGN-CALLS.md`,
+"microbiomes". Boot check (`place feature` and counts in force-loaded chunks) deferred to #632.
+
 ## How they would be built
 
 - **Where:** Exile Frontier owns biomes (TerraBlender regions, `data/exile_frontier/worldgen/biome/`), as with the
@@ -138,8 +184,8 @@ it gets the full stone set; breaking a trunk's heart can give opal or agate spec
 
 ## Not taken
 
-Kinds of place in both catalogues that we already have, or that break the look: maple and autumn forests
-(Terralith, Serene Seasons' autumn), lavender and flower fields (Terralith), cherry and blossom groves (vanilla,
-Terralith), redwoods (ours), volcanoes and calderas (Terralith), floating and crystal biomes, and glowing or
+Maple forests and pumpkin fields came in with Autumnity (Ian, 2026-11-29) and sit in the Settling.
+Kinds of place in both catalogues that we already have, or that break the look: lavender and flower fields (Terralith), cherry and blossom groves (vanilla,
+Terralith), redwoods (ours), volcanic biomes and calderas (Terralith's are whole biomes; small cones and craters are microbiomes, above), floating and crystal biomes, and glowing or
 candy-coloured forests (vanilla-plus rule). Cave biomes: Terralith already has eleven, and caves follow the terrain
 in every ring, so a cave biome of ours couldn't be tied to an act.

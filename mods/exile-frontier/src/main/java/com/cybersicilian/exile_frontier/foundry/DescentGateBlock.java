@@ -2,7 +2,7 @@ package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
-import com.cybersicilian.exile_frontier.compat.SeeThroughPortals;
+import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;

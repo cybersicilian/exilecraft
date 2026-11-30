@@ -1,0 +1,103 @@
+package com.cybersicilian.exile_core.compat.irons;
+
+import com.cybersicilian.exile.rules.spellcraft.Card;
+import com.cybersicilian.exile.rules.spellcraft.Circles;
+import com.cybersicilian.exile.rules.spellcraft.School;
+import com.cybersicilian.exile_core.spellcraft.CircleGate;
+import com.cybersicilian.exile_core.spellcraft.Spellcraft;
+import com.cybersicilian.exile_core.spellcraft.deck.CardSource;
+import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
+import com.cybersicilian.exile_core.spellcraft.deck.Origin;
+import io.redspace.ironsspellbooks.api.events.InscribeSpellEvent;
+import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
+import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
+import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.api.spells.CastSource;
+import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import io.redspace.ironsspellbooks.api.spells.SpellData;
+import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import io.redspace.ironsspellbooks.item.Scroll;
+import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
+
+/**
+ * Iron's Spells' named spells in the deck and the circles (docs/progression/spellcraft.md, Cards and decks, Circles).
+ * <ul>
+ *   <li><b>Named cards.</b> An Iron's scroll laid on a wand is a named card: its one spell at its level. A scroll is a
+ *   found card, so it has charges. It goes off through Iron's own cast ({@code castSpell}) and draws on the one bar.</li>
+ *   <li><b>Casting.</b> A spellbook or imbued cast beyond the caster's Channeling circle is refused at Iron's pre-cast.
+ *   Scrolls are exempt: anyone can read one, which is how a mage hands a spell to a friend.</li>
+ *   <li><b>Writing.</b> Inscribing a spell into a spellbook beyond the caster's Arcana circle is refused.</li>
+ * </ul>
+ */
+public final class IronsCards implements CardSource {
+
+    static void init() {
+        DeckRuntime.source(new IronsCards());
+        NeoForge.EVENT_BUS.addListener(IronsCards::preCast);
+        NeoForge.EVENT_BUS.addListener(IronsCards::inscribe);
+    }
+
+    /** A spell's circle at a level: its rarity there, and whether the level is in that rarity's upper half. */
+    public static int circle(AbstractSpell spell, int level) {
+        return Circles.ofNamed(spell.getRarity(level).getValue(), upper(spell, level));
+    }
+
+    /** Whether {@code level} is in the upper half of the levels {@code spell} has at that level's rarity. */
+    static boolean upper(AbstractSpell spell, int level) {
+        SpellRarity r = spell.getRarity(level);
+        SpellRarity[] all = SpellRarity.values();
+        int next = r.ordinal() + 1;
+        int highest = next < all.length && all[next].getValue() <= spell.getMaxRarity()
+                ? spell.getMinLevelForRarity(all[next]) - 1 : spell.getMaxLevel();
+        return Circles.upperHalf(level, spell.getMinLevelForRarity(r), highest);
+    }
+
+    private static Optional<SpellData> scrollSpell(ItemStack stack) {
+        if (!(stack.getItem() instanceof Scroll) || !ISpellContainer.isSpellContainer(stack)) return Optional.empty();
+        SpellData d = ISpellContainer.get(stack).getSpellAtIndex(0);
+        return d == null || d == SpellData.EMPTY || d.getSpell() == SpellRegistry.none() ? Optional.empty() : Optional.of(d);
+    }
+
+    @Override
+    public Optional<Card.Payload> read(ItemStack card) {
+        return scrollSpell(card).map(d -> {
+            AbstractSpell s = d.getSpell();
+            School school = IronsSpellcraft.school(s.getSchoolType()).orElse(School.EVOCATION);
+            return new Card.Named(s.getSpellId(), school, s.getRarity(d.getLevel()).getValue(), upper(s, d.getLevel()));
+        });
+    }
+
+    @Override
+    public boolean found(ItemStack card) { return true; }
+
+    @Override
+    public boolean fire(ServerPlayer caster, ItemStack card, Origin origin) {
+        Optional<SpellData> d = scrollSpell(card);
+        if (d.isEmpty()) return false;
+        AbstractSpell s = d.get().getSpell();
+        int level = d.get().getLevel();
+        if (Spellcraft.body().mana(caster) < s.getManaCost(level) && !caster.isCreative()) return false;
+        s.castSpell(caster.serverLevel(), level, caster, CastSource.SPELLBOOK, false);
+        return true;
+    }
+
+    private static void preCast(SpellPreCastEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        CastSource src = e.getCastSource();
+        if (src == CastSource.SCROLL || src == CastSource.COMMAND || src == CastSource.MOB) return;
+        AbstractSpell s = SpellRegistry.getSpell(ResourceLocation.parse(e.getSpellId()));
+        if (s != null && s != SpellRegistry.none() && !CircleGate.mayCast(p, circle(s, e.getSpellLevel()))) e.setCanceled(true);
+    }
+
+    private static void inscribe(InscribeSpellEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        SpellData d = e.getSpellData();
+        if (d != null && d.getSpell() != SpellRegistry.none() && !CircleGate.mayWrite(p, circle(d.getSpell(), d.getLevel()))) {
+            e.setCanceled(true);
+        }
+    }
+}

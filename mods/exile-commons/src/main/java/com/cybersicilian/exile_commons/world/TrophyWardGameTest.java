@@ -1,9 +1,12 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import com.mojang.authlib.GameProfile;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -76,9 +79,19 @@ public final class TrophyWardGameTest {
             helper.fail("A player 10 blocks from the trophy should see the zombie's weaknesses");
             return;
         }
+        // the bestiary (#364): the zombie's page shows its weaknesses and resistances to an unstudied visitor
+        if (!Bestiary.revealed(visitor, ZOMBIE).containsAll(Set.of(Field.WEAKNESSES, Field.RESISTANCES))
+                || Bestiary.view(visitor).pages().stream().noneMatch(pg -> pg.entity().equals(ZOMBIE.toString()))) {
+            helper.fail("The bestiary should show the zombie's weaknesses 10 blocks from its trophy");
+            return;
+        }
         visitor.moveTo(at.getX() + 30.5, at.getY(), at.getZ() + 0.5);
         if (ExileServices.trophyWards().revealsNear(visitor, ZOMBIE)) {
             helper.fail("A player 30 blocks away should not");
+            return;
+        }
+        if (Bestiary.revealed(visitor, ZOMBIE).contains(Field.WEAKNESSES)) {
+            helper.fail("The bestiary should hide the zombie's weaknesses 30 blocks from its trophy");
             return;
         }
 

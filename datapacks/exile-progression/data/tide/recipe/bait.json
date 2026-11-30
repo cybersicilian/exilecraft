@@ -1,0 +1,24 @@
+{
+  "_comment": "Fishing family (docs/progression/families/fishing.md, #353): bait comes from a Create mixer, Fishing 15 (ledger fishing.csv); Tide's crafting recipe is replaced.",
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "tide:bait_plants"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    }
+  ],
+  "results": [
+    {
+      "id": "tide:bait",
+      "count": 4
+    }
+  ]
+}

@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_command.order;
 
 import com.cybersicilian.exile_command.CommandRegistries;
+import com.cybersicilian.exile_command.compat.CommonsRoles;
+import com.cybersicilian.exile_command.compat.CoreWork;
 import com.cybersicilian.exile_command.logic.Formation;
 import com.cybersicilian.exile_command.logic.Stance;
+import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
@@ -17,6 +20,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 
 /**
  * Server side of the view's commands: checks each unit and the target against what the commander can see from the
@@ -43,42 +47,60 @@ public final class Orders {
      */
     public static int issue(ServerLevel level, BlockPos post, int range, Player player, List<Integer> ids,
                             OrderKind kind, BlockPos target, int targetEntity, boolean queue, @Nullable Stance stance) {
-        Vec3 eye = Sight.viewpoint(player, post);
-        List<PathfinderMob> units = units(level, eye, range, player, ids);
+        Lookout look = PostRules.lookout(level, player, post, range);
+        List<PathfinderMob> units = units(level, look, player, ids);
         if (units.isEmpty()) return 0;
         switch (kind) {
-            case RELEASE -> units.forEach(u -> u.removeData(CommandRegistries.ORDER));
+            case RELEASE -> units.forEach(u -> {
+                u.removeData(CommandRegistries.ORDER);
+                Roles.unassign(u);
+            });
+            case WORK -> {
+                List<PathfinderMob> hands = units.stream().filter(Orders::canWork).toList();
+                if (hands.isEmpty() || !CoreWork.loaded() || !CoreWork.isStation(level, target)
+                        || !look.reachesBlock(level, target)) return 0;
+                hands.forEach(u -> Roles.assign(u, target, player.getUUID()));
+                return hands.size();
+            }
             case HOLD -> units.forEach(u -> put(u, Order.hold(u.blockPosition()).withStance(stanceOf(u)), player));
             case STANCE -> units.forEach(u -> put(u, (u.hasData(CommandRegistries.ORDER) ? u.getData(CommandRegistries.ORDER)
                     : Order.hold(u.blockPosition())).withStance(stance == null ? Stance.DEFENSIVE : stance), player));
             case ATTACK -> {
                 Entity t = level.getEntity(targetEntity);
-                if (!(t instanceof LivingEntity living) || !living.isAlive() || units.contains(t) || !Sight.sees(level, eye, range, t)) return 0;
+                if (!(t instanceof LivingEntity living) || !living.isAlive() || units.contains(t) || !look.sees(level, t)) return 0;
                 units.forEach(u -> put(u, Order.attack(u.blockPosition(), t.getUUID()).withStance(stanceOf(u)), player));
             }
             case MOVE, ATTACK_MOVE, PATROL -> {
                 Vec3 to = Vec3.atCenterOf(target);
-                if (eye.distanceToSqr(to) > (double) range * range || !Sight.clear(level, eye, to)) return 0;
+                if (!look.reaches(level, to)) return 0;
                 spread(level, units, kind, target, queue, player);
             }
         }
         return units.size();
     }
 
-    /** Sets the role of each unit the commander may order; refused (0) without an open session at a post. */
+    /** Townspeople work stations; golems and servants keep their own duties. */
+    private static boolean canWork(PathfinderMob u) {
+        return ModList.get().isLoaded("exile_commons") && CommonsRoles.isTownsperson(u);
+    }
+
+    /**
+     * Sets the role of each unit the commander may order; refused (0) without an open session at a post, and for
+     * WORKER, which only a WORK order on a station sets.
+     */
     public static int setRole(ServerLevel level, Player player, List<Integer> ids, RoleKind role) {
         Sessions.Session s = Sessions.get(player.getUUID());
-        if (s == null || s.dimension() != level.dimension()) return 0;
-        List<PathfinderMob> units = units(level, Sight.viewpoint(player, s.post()), s.range(), player, ids);
+        if (s == null || s.dimension() != level.dimension() || !role.pickable()) return 0;
+        List<PathfinderMob> units = units(level, PostRules.lookout(level, player, s.post(), s.range()), player, ids);
         units.forEach(u -> Roles.set(u, role));
         return units.size();
     }
 
-    private static List<PathfinderMob> units(ServerLevel level, Vec3 eye, int range, Player player, List<Integer> ids) {
+    private static List<PathfinderMob> units(ServerLevel level, Lookout look, Player player, List<Integer> ids) {
         List<PathfinderMob> units = new ArrayList<>();
         for (int id : ids) {
             Entity e = level.getEntity(id);
-            if (e != null && Sight.commandable(e, player) && Sight.sees(level, eye, range, e)) units.add((PathfinderMob) e);
+            if (e != null && Sight.commandable(e, player) && look.sees(level, e)) units.add((PathfinderMob) e);
         }
         return units;
     }

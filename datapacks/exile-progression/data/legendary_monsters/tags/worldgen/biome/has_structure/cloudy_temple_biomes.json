@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:stony_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:cherry_grove",
+    {
+      "id": "terralith:rocky_mountains",
+      "required": false
+    }
+  ]
+}

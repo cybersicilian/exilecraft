@@ -1,0 +1,12 @@
+{
+  "experience": 0.2,
+  "ingredient": {
+    "item": "farmersdelight:bacon"
+  },
+  "recipe_type": "MEAT",
+  "result": {
+    "count": 1,
+    "id": "wok_and_bowl:chopped_pork"
+  },
+  "type": "farm_and_charm:mincer"
+}

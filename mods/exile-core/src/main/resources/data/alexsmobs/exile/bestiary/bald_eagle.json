@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/bald_eagle",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.bald_eagle.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.bald_eagle.behaviour"
 }

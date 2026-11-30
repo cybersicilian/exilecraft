@@ -93,6 +93,7 @@ for rid,r in sorted(ALL.items()):
         put(rid,r,'recipe: 1.21.1 result format (id, not item)')
 # --- Power Loader: stationary andesite loader cut ---
 off('create_power_loader:empty_andesite_chunk_loader','stationary chunk loader; towns and Outpost Deeds keep chunks loaded (#72)')
+off('create_power_loader:empty_brass_chunk_loader','chunk loader; trains run through unloaded chunks on their own and stations sit in kept towns or deeds (#72)')
 for k,why in [('freezing/breeze_rod_from_blaze_rod','breeze rods come from breezes (trial chambers)'),('freezing/slime_ball_from_magma_cream','second source of slime'),
   ('freezing/blue_ice_from_packed_ice','second recipe for blue ice'),('freezing/packed_ice_from_ice','second (1:1) recipe for packed ice')]: off('create_dragons_plus:'+k,why)
 off('create_connected:crafting/kinetics/item_silo','silos come from item vaults (Act 3) by conversion, like vaults themselves')

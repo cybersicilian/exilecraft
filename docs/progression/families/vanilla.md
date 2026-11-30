@@ -14,7 +14,7 @@ templates belong to the gear family, so this ledger has no rows for them.
   item I meant to cut. As a result, hopper, crafter, comparator, compass and the redstone torch became hooks, not cuts.
 - **All 196 non-block loot tables** (chests, entities, gameplay, archaeology, trial spawners, dispensers, pots and
   equipment). 80 of them changed. The 982 block tables are unchanged. Their shears checks are vanilla's raw data, and
-  NeoForge patches those checks to tool abilities, so the Tinkers kama still shears. Emerald ore is never placed.
+  NeoForge patches those checks to tool abilities, so the Tinkers kama still shears. Emerald ore is placed in mountains only.
 - **Overrides by other mods**, which my files take into account:
   - Create: Let The Adventure Begin adds Create items to the mineshaft, bastion-treasure, buried-treasure,
     cartographer and fishing tables. My rewrites start from its versions.
@@ -47,7 +47,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 **Data pack** (`datapacks/exile-progression/data/minecraft/`):
 
 - **Recipes (9 files).**
-  - Emeralds are removed: `emerald`, `emerald_block` and the four smelting and blasting recipes for emerald ore.
+  - Emerald recipes stay (2026-11-29: emerald is a gem, never money): the block, and smelting and blasting emerald ore.
   - `dispenser` uses string where vanilla uses a bow, since the bow is cut. This file also overrides Incendium's
     version.
   - `ender_chest` adds a shulker shell, which moves it to Act 8.
@@ -57,13 +57,14 @@ templates belong to the gear family, so this ledger has no rows for them.
     the trident (tough-handle cast) and armor (plating casts).
   - Flint and steel becomes flint.
   - Horse armor stays, at the act's own metal.
-  - Emeralds become coins: copper ×10 at Acts 0-1, silver from Act 2, gold from Act 5, platinum at Act 8.
+  - Emeralds become coins: copper ×10 at Acts 0-1, silver from Act 2, gold from Act 5, platinum at Act 8. Loot pays
+    money, and emerald is not money; emeralds come from mountain ore.
   - XP bottles become copper coins.
   - Enchanted books become plain books, and enchantments are stripped from everything else.
   - Brewed potions are removed. Water bottles stay.
   - A material from a later act is swapped for one from the table's own act. For example, diamonds become iron in
     mineshafts and lapis in desert temples. Gold becomes iron at Act 1, and obsidian becomes flint before Act 4.
-  - Structure chests get coin pools, with silver, gold and platinum chances by act.
+  - Structure chests get coin pools, with silver, gold and diamond chip chances by act.
   - The trial-chamber equipment tables are emptied.
   - Mob drops:
     - Zombie and zombie-villager rare drops give copper, not iron.
@@ -92,7 +93,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 
 | Cut | Replaced by |
 | --- | --- |
-| Emerald, emerald block, emerald ores, emerald recipes | `exile_commons` copper and silver coins |
+| Emerald trades and emeralds in loot (the emerald stays as a gem, 2026-11-29) | `exile_commons` copper and silver coins |
 | Bottle o' enchanting; vanilla XP; grindstone XP | Exile Core skill XP; Resonance |
 | Brewing stand (Core's file) | Exile Core alchemy bench, alchemist cauldron, flasks |
 | Nether portal | The Descent (Frontier) |
@@ -118,10 +119,13 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Where: Exile Core, a spawn budget per spawner block entity.
    - Done when: a spawner stops after N spawns. #16, #21.
 4. **End portal gate**
-   - What: end portal frames take eyes of ender only after the Wither has fallen (a world flag).
-   - Why: the End is Act 8, but eyes of ender exist from Act 4.
-   - Where: Exile Frontier.
-   - Done when: an eye fails on a frame before the Wither falls.
+   - What: the only End portal frames are in the Sealed Gate (the rebuilt stronghold), and each Gate's frames take
+     eyes of ender only after that Gate's guardian has fallen. The guardian is the lock, not a world flag: the Wither
+     stays an Act 7 milestone, not a key (Ian, 2026-11-29).
+   - Why: the End is Act 8, but eyes of ender exist from Act 4; a lock fought at the door reads better than a flag set
+     by a fight somewhere else.
+   - Where: Exile Wilderness (the Sealed Gate landmark, #157) with the frame check in Exile Frontier.
+   - Done when: an eye fails on a Sealed Gate frame while its guardian lives and fits once it is dead.
 5. **Elytra in End ships**
    - What: the elytra in End ships' item frames becomes the Exile Tinkers wing membrane.
    - Why: gear cuts the elytra, and this one sits in an item frame, not in loot.
@@ -248,13 +252,13 @@ run from the repo root). The older `vanilla-family-x7/` copy there is superseded
 
 **late-tech**
 - Swap the crafter out of the Oritech assembler recipes (hook 2).
-- `oritech:deepdrill/emerald` is dead.
+- `oritech:deepdrill/emerald` stays off: Mystical Agriculture's seed is the one renewable emerald (Act 8).
 
 **materials**
 - These `#c:` tags must resolve: `c:cobblestones`, `c:strings`, `c:dusts/redstone`, `c:obsidians`,
   `c:gems/amethyst` and `c:nuggets/copper` (used in loot).
-- The emerald crushing, cutting and doubling recipes (`create`, `createchromaticreturn`, `createoreexcavation`) are
-  dead and can be hidden.
+- Create's emerald ore crushing is back (2026-11-29). Chromatic Return's doubling and Ore Excavation's emerald vein
+  stay off.
 
 **nature**
 - `complicated_bees` emerald comb and the emeradic mutation are dead.
@@ -356,7 +360,7 @@ their rows.
 3. **Rails and minecarts.**
    - Options: keep at Act 1 as the track Create's cart contraptions run on; or cut them for one vehicle family (Exile
      carts, then Create trains at Act 5).
-   - Applied: keep.
+   - **Decided (Ian, 29 Nov 2026): keep.** A cut was made and undone the same day ("We like minecarts").
 4. **Ender chest.**
    - Options: Act 8 with a shulker shell; or cut it, since dimensional storage is Act 9.
    - Applied: Act 8.

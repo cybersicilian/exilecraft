@@ -33,6 +33,13 @@ class SystemaTest {
     }
 
     @Test
+    void aGildedCritterIsTheVarietyAurumOfItsTaxon() {
+        assertEquals("Apis mellifera var. aurum", Taxon.parse("Apis mellifera").orElseThrow().variety(Taxon.GILDED));
+        assertEquals("Necrosus vulgaris glacialis var. aurum",
+                Taxon.parse("Necrosus vulgaris glacialis").orElseThrow().variety(Taxon.GILDED));
+    }
+
+    @Test
     void aSoundTableHasNoProblemsAndNamesEveryEntityInIt() {
         Systema s = Systema.parse(GENERA, SPECIES);
         assertEquals(List.of(), s.problems());

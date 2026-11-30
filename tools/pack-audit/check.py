@@ -42,7 +42,7 @@ def local_tag_gaps(data, root=ROOT):
     """Resolve source-defined item tags recursively for locally declared items."""
     tags = {}
     for path in root.glob('mods/*/src/main/resources/data/*/tags/item/**/*.json'):
-        parts = path.relative_to(path.parents[3]).parts
+        parts = path.parts[path.parts.index('data') + 1:]  # <ns>/tags/item/<path...>.json; tag paths may nest
         namespace = parts[0]
         tag = namespace + ':' + '/'.join(parts[3:]).removesuffix('.json')
         tags.setdefault(tag, []).extend(json.loads(path.read_text()).get('values', []))

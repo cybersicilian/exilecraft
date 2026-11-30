@@ -2,12 +2,15 @@ package com.cybersicilian.exile_core.compat.emi;
 
 import static com.cybersicilian.exile_core.compat.emi.ExileEmi.*;
 
+import com.cybersicilian.exile.rules.alchemy.AlchemyConfig;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
+import com.cybersicilian.exile.rules.alchemy.AlchemyIngredient;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile.rules.alchemy.Vec2;
 import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlock;
 import com.cybersicilian.exile_core.alchemy.AlchemyComponents;
+import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.alchemy.AlchemyTables;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -161,6 +164,95 @@ final class AlchemyPages {
             w.addSlot(EmiStack.of(AlchemyRegistry.BENCH_ITEM.get()), 24, 4).catalyst(true);
             ink(w, Component.translatable("exile_core.alchemy.finish." + name), 48, 4);
             inkWrapped(w, Component.translatable("exile_core.emi.finish." + name), 48, 14, 98, FADED);
+        }
+    }
+
+    /**
+     * A salt (#253): a pinch turns the brew's marker and its path around the map's centre by the salt's degrees
+     * ({@code exile/alchemy_ingredients}, {@code salts}), clockwise when positive; a turn that sweeps a curdle blot
+     * spoils the brew. Drawn as the turn on a small chart.
+     */
+    static final class Salt extends Page {
+        private static final int R = 13, CX = 48 + R + 2, CY = 4 + R + 2;
+        private final AlchemyTables.Salt salt;
+        private final EmiIngredient items;
+        private final Component how;
+
+        Salt(EmiRecipeCategory category, AlchemyTables.Salt salt) {
+            super(category, id("/alchemy_salt/" + salt.id()), 150, 2 * R + 12);
+            this.salt = salt;
+            this.items = anyOf(salt.items());
+            inputs.add(items);
+            catalysts.add(EmiStack.of(AlchemyRegistry.CAULDRON_ITEM.get()));
+            double deg = salt.degrees();
+            this.how = Component.translatable("exile_core.emi.alchemy_salt.how", String.format(Locale.ROOT, "%.0f", Math.abs(deg)),
+                    Component.translatable(deg >= 0 ? "exile_core.emi.alchemy_salt.clockwise" : "exile_core.emi.alchemy_salt.counter"));
+            this.height = Math.max(2 * R + 12, 4 + textHeight(how, 150 - 84) + 2);
+        }
+
+        @Override
+        public boolean supportsRecipeTree() { return false; }
+
+        @Override
+        protected void draw(WidgetHolder w) {
+            w.addSlot(items, 4, 4);
+            w.addSlot(EmiStack.of(AlchemyRegistry.CAULDRON_ITEM.get()), 24, 4).catalyst(true);
+            double turn = Math.toRadians(salt.degrees());
+            w.addDrawable(0, 0, 150, 2 * R + 8, (g, mx, my, d) -> {
+                circle(g, CX, CY, R, FADED);
+                // the marker starts due north of the centre and ends turned by the salt
+                line(g, CX, CY, CX, CY - R + 2, FADED);
+                float ex = CX + (float) Math.sin(turn) * (R - 2), ey = CY - (float) Math.cos(turn) * (R - 2);
+                line(g, CX, CY, ex, ey, INK);
+                int steps = Math.max(2, (int) Math.abs(Math.toDegrees(turn) / 5));
+                for (int i = 0; i <= steps; i++) {
+                    double a = turn * i / steps;
+                    dot(g, CX + (float) Math.sin(a) * (R - 5), CY - (float) Math.cos(a) * (R - 5), RED_INK);
+                }
+            });
+            inkWrapped(w, how, 82, 4, 150 - 84, FADED);
+        }
+    }
+
+    /**
+     * The mortar and pestle (#253): with the mortar in one hand and an ingredient in the other, each use grinds it
+     * finer, and a finer ingredient carries the marker further along its path ({@link AlchemyIngredient#scaleFor}).
+     * Drawn as the unground step beside the whole path; the numbers come from {@link AlchemyEffects#CFG}.
+     */
+    static final class Grind extends Page {
+        private static final int W = 40;
+        private final EmiIngredient items;
+        private final Component how;
+        private final float unground;
+
+        Grind(EmiRecipeCategory category) {
+            super(category, id("/alchemy_grind"), 150, 34);
+            List<String> keys = new ArrayList<>();
+            for (AlchemyTables.Ingredient i : AlchemyTables.ingredients()) keys.addAll(i.items());
+            this.items = anyOf(keys);
+            inputs.add(items);
+            catalysts.add(EmiStack.of(AlchemyRegistry.MORTAR.get()));
+            AlchemyConfig cfg = AlchemyEffects.CFG;
+            this.unground = (float) AlchemyIngredient.scaleFor(0, cfg);
+            int turns = (int) Math.ceil(1 / Math.max(1e-3, cfg.grindStep()));
+            this.how = tr("alchemy_grind.how", turns, Math.round(unground * 100));
+            this.height = Math.max(34, 4 + textHeight(how, 150 - 48) + 2);
+        }
+
+        @Override
+        public boolean supportsRecipeTree() { return false; }
+
+        @Override
+        protected void draw(WidgetHolder w) {
+            w.addSlot(EmiStack.of(AlchemyRegistry.MORTAR.get()), 4, 4).catalyst(true);
+            w.addSlot(items, 24, 4);
+            // the unground step in red ink, the whole path below it in black
+            w.addDrawable(4, 26, W, 6, (g, mx, my, d) -> {
+                line(g, 0, 1, W * unground, 1, RED_INK);
+                line(g, 0, 4, W, 4, INK);
+                dot(g, W, 4, INK);
+            });
+            inkWrapped(w, how, 46, 4, 150 - 48, FADED);
         }
     }
 

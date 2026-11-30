@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_confectionery:candy_cane",
+      "required": false
+    }
+  ]
+}

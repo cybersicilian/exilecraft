@@ -6,8 +6,16 @@ import copy, json, os, re, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 IDX = "/home/user/content-index/"
-V = json.load(open(IDX + "server-1.21.1-20240808.144430-extra.json"))["loot_tables"]
-LTAB = json.load(open(IDX + "create_ltab-4.1.1.json"))["loot_tables"]
+
+
+def _index(name):
+    """A content-index table set; empty when the index is absent, so the rules below import anywhere (tide_loot.py)."""
+    path = IDX + name
+    return json.load(open(path))["loot_tables"] if os.path.exists(path) else {}
+
+
+V = _index("server-1.21.1-20240808.144430-extra.json")
+LTAB = _index("create_ltab-4.1.1.json")
 OUT = os.path.join(ROOT, "datapacks/exile-progression/data/minecraft/loot_table")
 
 ACT = {
@@ -54,6 +62,35 @@ for k in V:
     p = k.split(":", 1)[1]
     if p.startswith("entities/"):
         ACT[p] = MOB_ACT[p.split("/")[1]]
+# A husk is a desert zombie: its rare drops follow the zombie's (copper, not iron), though it spawns in Act 3 (#438).
+ACT["entities/husk"] = MOB_ACT["zombie"]
+
+
+def _drop(item, lo, hi):
+    """One pool: lo-hi of item, one more per Looting level (vanilla's leather and pork shape)."""
+    return {"bonus_rolls": 0.0, "rolls": 1.0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+        {"function": "minecraft:set_count", "add": False,
+         "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}},
+        {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+         "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}]}]}
+
+
+def _stock(item, lo, hi):
+    """One pool: lo-hi of item, no Looting (chest stock)."""
+    return {"bonus_rolls": 0.0, "rolls": 1.0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+        {"function": "minecraft:set_count", "add": False,
+         "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}}]}]}
+
+
+# Pack jobs the bestiary pages promise (#439): Naturalist's fat is the one lard and blubber, its fur the one fur
+# lining. Manure is not a drop: fed livestock leave night soil (Exile Core body/continence/LivestockNightSoil).
+# The bonus chest's axe and pickaxe have no cast at Act 0 (cast_for), so it gives flint to knap the first heads (#764).
+JOBS = {
+    "entities/pig": [_drop("naturalist:fat", 0, 1)],
+    "entities/polar_bear": [_drop("naturalist:fat", 1, 2), _drop("naturalist:fur", 0, 2)],
+    "entities/wolf": [_drop("naturalist:fur", 0, 1)],
+    "chests/spawn_bonus_chest": [_stock("minecraft:flint", 2, 4)],
+}
 
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"
                      r"shield|trident|mace|elytra|fishing_rod|shears|flint_and_steel)$")
@@ -67,7 +104,7 @@ MAT_ACT = {
     "minecraft:redstone": 1, "minecraft:bucket": 1, "minecraft:compass": 1, "minecraft:chain": 1, "minecraft:lantern": 1,
     "minecraft:gold_ingot": 2, "minecraft:gold_nugget": 2, "minecraft:raw_gold": 2, "minecraft:gold_block": 2,
     "minecraft:golden_apple": 2, "minecraft:golden_carrot": 2, "minecraft:glistering_melon_slice": 2,
-    "minecraft:clock": 2, "minecraft:amethyst_shard": 2, "minecraft:ender_pearl": 1, "minecraft:heart_of_the_sea": 2,
+    "minecraft:clock": 2, "minecraft:amethyst_shard": 1, "minecraft:ender_pearl": 1, "minecraft:heart_of_the_sea": 2,
     "minecraft:light_weighted_pressure_plate": 2, "minecraft:bell": 2, "minecraft:spyglass": 2, "minecraft:totem_of_undying": 2,
     "minecraft:lapis_lazuli": 3, "minecraft:prismarine_crystals": 3, "minecraft:prismarine_shard": 3,
     "minecraft:obsidian": 4, "minecraft:crying_obsidian": 4, "minecraft:quartz": 4, "minecraft:glowstone_dust": 4,
@@ -120,7 +157,12 @@ SUB = {
     "minecraft:golden_horse_armor": [(1, "minecraft:iron_horse_armor"), (0, "minecraft:leather_horse_armor")],
     "minecraft:diamond_horse_armor": [(2, "minecraft:golden_horse_armor"), (1, "minecraft:iron_horse_armor"), (0, "minecraft:leather_horse_armor")],
 }
-COIN = {0: "copper", 1: "copper", 2: "silver", 3: "silver", 4: "silver", 5: "gold", 6: "gold", 7: "gold", 8: "platinum"}
+def coin_item(coin):
+    """The item for a coin kind: the top coin is the diamond chip (Ian, 2026-11-29), the rest are coins."""
+    return "exile_commons:diamond_chip" if coin == "diamond" else f"exile_commons:{coin}_coin"
+
+
+COIN = {0: "copper", 1: "copper", 2: "silver", 3: "silver", 4: "silver", 5: "gold", 6: "gold", 7: "gold", 8: "diamond"}
 STATS = {"removed_gear": 0, "emerald": 0, "xp": 0, "book": 0, "potion": 0, "downgraded": 0}
 ENCHANT_FUNCS = {"minecraft:enchant_randomly", "minecraft:enchant_with_levels", "minecraft:set_enchantments"}
 
@@ -139,12 +181,30 @@ def sub_for(item, act):
     return "DROP"
 
 
+PARTS = {part for _, part in CAST}
+CAST_RE = re.compile(r"tconstruct:(\w+?)(_sand|_red_sand)?_cast$")
+
+
 def cast_for(item, act):
+    """The gear piece's Tinkers cast at the ledger's acts (gear.csv): sand casts Act 1, gold casts Act 2. Act 0 has no
+    smeltery, so its chests get none."""
+    if act < 1:
+        return None
     name = item.split(":")[1]
     for suf, part in CAST:
         if name.endswith(suf) or name == suf:
-            return f"tconstruct:{part}{'_cast' if act >= 1 else '_sand_cast'}"
+            return f"tconstruct:{part}{'_cast' if act >= 2 else '_sand_cast'}"
     return None
+
+
+def recast(name, act):
+    """A cast already in a table, held to the same acts: a gold cast below Act 2 becomes sand, none at Act 0."""
+    m = CAST_RE.match(name)
+    if not m or m.group(1) not in PARTS:
+        return name
+    if act < 1:
+        return None
+    return f"tconstruct:{m.group(1)}_sand_cast" if act < 2 and not m.group(2) else name
 
 
 def clean_funcs(fs):
@@ -179,6 +239,8 @@ def fix_entry(e, act):
     if t != "minecraft:item":
         return e
     name, fs = e["name"], e.get("functions", [])
+    if recast(name, act) != name:
+        return dict(e, name=recast(name, act)) if recast(name, act) else None
     if name == "minecraft:flint_and_steel":
         STATS["removed_gear"] += 1
         e = {k: v for k, v in e.items() if k != "functions"}
@@ -198,7 +260,7 @@ def fix_entry(e, act):
         factor = 10 if coin == "copper" else 1
         if name.endswith("block"):
             factor = 90 if coin == "copper" else 3
-        return dict(e, name=f"exile_commons:{coin}_coin", functions=scale_count(clean_funcs(fs), factor))
+        return dict(e, name=coin_item(coin), functions=scale_count(clean_funcs(fs), factor))
     if name == "minecraft:experience_bottle":
         STATS["xp"] += 1
         return dict(e, name="exile_commons:copper_coin", functions=scale_count(clean_funcs(fs), 3))
@@ -232,13 +294,24 @@ def fix_entry(e, act):
     return e
 
 
+def strip_enchants(o):
+    """Pool- and table-level enchant functions (Tide's crates enchant a whole pool) would enchant the plain books."""
+    fs = [f for f in o.get("functions", []) if f.get("function") not in ENCHANT_FUNCS]
+    if fs:
+        o["functions"] = fs
+    else:
+        o.pop("functions", None)
+
+
 def fix_table(t, act):
     t = copy.deepcopy(t)
+    strip_enchants(t)
     pools = []
     for p in t.get("pools", []):
         ents = [x for x in (fix_entry(e, act) for e in p.get("entries", [])) if x]
         if ents:
             p["entries"] = ents
+            strip_enchants(p)
             pools.append(p)
     if "pools" in t:
         t["pools"] = pools
@@ -249,7 +322,7 @@ def coin_pools(act):
     lo, hi = {0: (2, 6), 1: (4, 12), 2: (6, 20), 3: (10, 30), 4: (15, 40), 5: (20, 60), 6: (25, 70), 7: (30, 80), 8: (40, 90)}[min(act, 8)]
 
     def pool(coin, a, b, chance=None):
-        p = {"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": f"exile_commons:{coin}_coin",
+        p = {"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": coin_item(coin),
              "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": float(a), "max": float(b)}}]}]}
         if chance:
             p["conditions"] = [{"condition": "minecraft:random_chance", "chance": chance}]
@@ -260,7 +333,7 @@ def coin_pools(act):
     if act >= 5:
         ps.append(pool("gold", 1, 1 + (act - 5) // 2, chance=0.1 + 0.05 * (act - 5)))
     if act >= 8:
-        ps.append(pool("platinum", 1, 1, chance=0.1))
+        ps.append(pool("diamond", 1, 1, chance=0.1))
     return ps
 
 
@@ -289,6 +362,23 @@ def mod_overrides():
     write("blocks/jungle_leaves", {"_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work) plus Oritech's banana pool. Oritech's own override tested for minecraft:shears, which gear cuts.", **t})
 
 
+REQUESTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../bosses/structures/request_minecraft_loot")
+
+
+def requested():
+    """Dungeons and Taverns' own minecraft: tables (mansion rooms, fortress, jungle and swamp houses, archaeology), which
+    the bosses family rewrote at each structure's act (#618): held to the same rules again and written with ours."""
+    n = 0
+    for dirpath, _, files in os.walk(REQUESTED):
+        for f in sorted(files):
+            src = os.path.join(dirpath, f)
+            t = json.load(open(src))
+            act = int(re.search(r"Act (\d+)", t["_comment"]).group(1))
+            write(os.path.relpath(src, REQUESTED)[:-5], fix_table(t, act))
+            n += 1
+    return n
+
+
 def main():
     n = 0
     for key, table in V.items():
@@ -298,6 +388,8 @@ def main():
         act = ACT[path]
         base = LTAB.get(key, table)  # keep Create: Let The Adventure Begin's additions
         new = fix_table(base, act)
+        if path in JOBS:
+            new["pools"] = new.get("pools", []) + copy.deepcopy(JOBS[path])
         if path.startswith("equipment/"):
             new = {"type": "minecraft:equipment", "pools": []}
         if path.startswith("chests/") and "dispenser" not in path and "intersection_barrel" not in path and "supply" not in path:
@@ -313,7 +405,7 @@ def main():
             f.write("\n")
         n += 1
     mod_overrides()
-    print(n, "tables", STATS)
+    print(n, "tables,", requested(), "requested", STATS)
 
 
 if __name__ == "__main__":

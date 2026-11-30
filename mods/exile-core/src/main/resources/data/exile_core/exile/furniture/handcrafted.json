@@ -1221,7 +1221,7 @@
     "category": "trophy",
     "value": 6,
     "room": "any",
-    "act": 2
+    "act": 4
   },
   "handcrafted:creeper_trophy": {
     "category": "trophy",
@@ -1233,7 +1233,7 @@
     "category": "trophy",
     "value": 6,
     "room": "any",
-    "act": 2
+    "act": 5
   },
   "handcrafted:fox_trophy": {
     "category": "trophy",
@@ -1317,7 +1317,7 @@
     "category": "trophy",
     "value": 6,
     "room": "any",
-    "act": 2
+    "act": 4
   },
   "handcrafted:wolf_trophy": {
     "category": "trophy",

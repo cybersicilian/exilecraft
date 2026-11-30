@@ -89,6 +89,7 @@ public final class ExileEmiPlugin implements EmiPlugin {
         safely("alchemy", () -> alchemy(registry));
         safely("kitchen", () -> KitchenRecipes.INSTANCE.all().forEach(r -> registry.addRecipe(new KitchenPages.Dish(COOKS_TABLE, r))));
         hide(registry);
+        safely("inventory", () -> InventoryEmi.register(registry));
     }
 
     private static void safely(String what, Runnable step) {
@@ -105,6 +106,8 @@ public final class ExileEmiPlugin implements EmiPlugin {
             // special grid recipes (dyeing, map copying) stay in EMI's own Crafting pages; the stump makes them
             r.addWorkstation(VanillaEmiRecipeCategories.CRAFTING, EmiStack.of(i.get()));
         });
+        // the bigger grid stations also make the stump's recipes (exile/stations "also"); their own pages are by station
+        CraftingRegistry.STATION_ITEMS.values().forEach(i -> r.addWorkstation(STUMP, EmiStack.of(i.get())));
         r.addWorkstation(CLAY_FORMING, EmiIngredient.of(PotteryRegistry.CLAY));
         r.addWorkstation(PIT_KILN, EmiIngredient.of(PotteryRegistry.KINDLING));
         r.addWorkstation(FIRE_FUEL, EmiStack.of(Items.CAMPFIRE));
@@ -136,6 +139,7 @@ public final class ExileEmiPlugin implements EmiPlugin {
         HolderLookup.Provider registries = mc.level.registryAccess();
         StationAssignments stations = StationAssignments.INSTANCE;
         StationAssignments.Cost ringCost = stations.station(StationAssignments.STUMP).cellCost(3);
+        r.addRecipe(new StationPages.Inlay(STUMP, EmiStack.of(stump()), ringCost));
         Map<ResourceLocation, EmiRecipeCategory> other = new HashMap<>();
         Set<ResourceLocation> filed = new HashSet<>();
         for (RecipeHolder<CraftingRecipe> holder : r.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
@@ -145,12 +149,13 @@ public final class ExileEmiPlugin implements EmiPlugin {
             ResourceLocation rid = holder.id();
             String path = rid.getNamespace() + "/" + rid.getPath();
             boolean single = grid.used() == 1;
+            boolean own = stations.allows(StationAssignments.HAND, holder, registries);   // EMI may fill your own grid
             if (a.station().equals(StationAssignments.HAND)) {
                 if (single) r.addRecipe(new StationPages.Hand(HAND, id("/hand/" + path), grid));
-                else r.addRecipe(new StationPages.Stump(STUMP, id("/crafting_stump/" + path), grid, false, ringCost));
+                else r.addRecipe(stump(id("/crafting_stump/" + path), grid, false, ringCost, own));
             } else if (a.station().equals(StationAssignments.STUMP)) {
                 boolean byHand = single && !a.named();
-                r.addRecipe(new StationPages.Stump(STUMP, id("/crafting_stump/" + path), grid, byHand, ringCost));
+                r.addRecipe(stump(id("/crafting_stump/" + path), grid, byHand, ringCost, own));
                 if (byHand) r.addRecipe(new StationPages.Hand(HAND, id("/hand/" + path), grid));
             } else {
                 // a later station (workbench, carpentry bench...): its own page set, named by its station id
@@ -167,6 +172,11 @@ public final class ExileEmiPlugin implements EmiPlugin {
         }
         // EMI's own Crafting pages for the same recipes would show them twice, on a table the pack doesn't have
         r.removeRecipes(e -> e.getCategory() == VanillaEmiRecipeCategories.CRAFTING && e.getId() != null && filed.contains(e.getId()));
+    }
+
+    private static StationPages.Stump stump(ResourceLocation id, StationPages.Grid grid, boolean byHand,
+                                            StationAssignments.Cost cost, boolean ownGrid) {
+        return ownGrid ? new StationPages.OwnStump(STUMP, id, grid, byHand, cost) : new StationPages.Stump(STUMP, id, grid, byHand, cost);
     }
 
     // ---- by hand ------------------------------------------------------------------------------------------------
@@ -205,6 +215,12 @@ public final class ExileEmiPlugin implements EmiPlugin {
                 if (page.brewable()) r.addRecipe(page);
             }
         }
+        for (AlchemyTables.Salt salt : AlchemyTables.salts()) {
+            AlchemyPages.Salt page = new AlchemyPages.Salt(ALCHEMY, salt);
+            if (!page.getInputs().get(0).isEmpty()) r.addRecipe(page);
+        }
+        AlchemyPages.Grind grind = new AlchemyPages.Grind(ALCHEMY);
+        if (!grind.getInputs().get(0).isEmpty()) r.addRecipe(grind);
         for (Map.Entry<AlchemyFinish, List<String>> f : AlchemyTables.finishes().entrySet()) {
             AlchemyPages.Finish page = new AlchemyPages.Finish(ALCHEMY_FINISH, f.getKey(), f.getValue());
             if (!page.getInputs().get(0).isEmpty()) r.addRecipe(page);

@@ -2,7 +2,6 @@ package com.cybersicilian.exile_tinkers.station;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -38,7 +37,4 @@ final class Bench {
         }
     }
 
-    static void say(Player player, String key, Object... args) {
-        player.displayClientMessage(Component.translatable(key, args), true);
-    }
 }

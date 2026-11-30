@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:winter_wolf",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "twilightforest:snowy_forest"
+  ],
+  "drops": "twilightforest:entities/winter_wolf",
+  "lore": "exile_core.bestiary.twilightforest.winter_wolf.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.winter_wolf.behaviour"
+}

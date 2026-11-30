@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.weather;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.weather.Exposure;
 import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile.rules.weather.Storm;
@@ -66,6 +67,8 @@ public final class WeatherHazards {
         game.addListener(WeatherHazards::onLevelTick);
         game.addListener(WeatherHazards::onPlayerTick);
         game.addListener(WeatherHazards::onJoin);
+        StormSleep.init(game);
+        SkyHooks.init(game);
         game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forget(e.getEntity().getUUID()));
         game.addListener((LevelEvent.Unload e) -> {
             if (e.getLevel() instanceof ServerLevel l) Wildfires.clear(l);
@@ -108,9 +111,10 @@ public final class WeatherHazards {
         if (h == Exposure.Hazard.SCOUR && level.getGameTime() % c.scourTicks() < 20) scour(p, c);
     }
 
-    /** Warm clothing (vanilla's freeze-immune wearables), a Warm Belly dish, or a fire within three blocks. */
+    /** Warm clothing (vanilla's freeze-immune wearables), a Warm Belly dish, a fire within three blocks, or no bodily needs. */
     static boolean warm(ServerPlayer p) {
         if (!p.canFreeze() || TableEffects.has(p, TableEffects.WARM_BELLY)) return true;
+        if (com.cybersicilian.exile_core.body.Needs.off(p)) return true;   // no bodily needs: the cold doesn't bite
         for (BlockPos q : BlockPos.betweenClosed(p.blockPosition().offset(-3, -1, -3), p.blockPosition().offset(3, 2, 3))) {
             if (p.level().getBlockState(q).is(AlchemistCauldronBlock.HEAT_SOURCES)) return true;
         }
@@ -145,7 +149,11 @@ public final class WeatherHazards {
         Set<Long> warned = WARNED.computeIfAbsent(p.getUUID(), k -> new LinkedHashSet<>());
         if (!warned.add(w.get().storm().id())) return;
         if (warned.size() > 32) warned.remove(warned.iterator().next());
-        p.displayClientMessage(warning(w.get()), true);
+        Forecast.Warning warning = w.get();
+        double angle = Math.toRadians(warning.from().ordinal() * 45.0);
+        BlockPos direction = at.offset((int) Math.round(Math.sin(angle) * 4), 2, (int) Math.round(-Math.cos(angle) * 4));
+        Cue.mark(p, direction);
+        Cue.glance(p, direction, Cue.Gauge.TIME, 1.0 - Math.min(1.0, warning.etaTicks() / (double) rules.horizonTicks()));
     }
 
     /** "You feel a tornado building to the west, before long." */

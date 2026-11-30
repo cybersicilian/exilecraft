@@ -8,6 +8,10 @@
     {
       "id": "twilightforest:blueberry",
       "required": false
+    },
+    {
+      "id": "fruitsdelight:blueberry",
+      "required": false
     }
   ]
 }

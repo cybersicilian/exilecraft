@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.station;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.ArrayList;
@@ -65,7 +66,7 @@ public final class Grindstone {
             Bench.handBack(player, Worktop.place(level, pos, WHEEL, held.split(1), new Vector3f()));
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8F, 0.8F);
         } else if (Worktop.get(level, pos, WHEEL).isEmpty()) {
-            Bench.say(player, "exile_tinkers.grindstone.hint");
+            if (player instanceof ServerPlayer server) Cue.no(server, pos);
         } else if (player.isSecondaryUseActive()) {
             Bench.handBack(player, Worktop.take(level, pos, WHEEL));
         } else {
@@ -111,14 +112,13 @@ public final class Grindstone {
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 6, 0.2, 0.05, 0.2, 0.15);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, piece), x, y, z, 3, 0.15, 0.05, 0.15, 0.05);
         if (done < CRANKS) {
-            Bench.say(player, "exile_tinkers.grindstone.cranking", done, CRANKS);
+            if (player instanceof ServerPlayer server) Cue.glance(server, pos, Cue.Gauge.PROGRESS, (double) done / CRANKS, piece);
             return;
         }
         ItemStack taken = Worktop.take(level, pos, WHEEL);
-        boolean broken = ToolStack.from(taken).isBroken();
         salvage(taken).forEach(part -> Bench.pop(level, pos, part));
         level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8F, 0.9F);
-        Bench.say(player, broken ? "exile_tinkers.grindstone.apart_broken" : "exile_tinkers.grindstone.apart");
+        Cue.done(level, pos);
         if (player instanceof ServerPlayer server) {
             ExileXp.award(server, Skill.SMITHING, XP_PER_SALVAGE);
         }

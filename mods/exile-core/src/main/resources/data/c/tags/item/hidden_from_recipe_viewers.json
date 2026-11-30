@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "exile_core:stockpile_stake"
+    "exile_core:stockpile_stake",
+    "exile_core:test_wand",
+    "exile_core:deck_card"
   ]
 }

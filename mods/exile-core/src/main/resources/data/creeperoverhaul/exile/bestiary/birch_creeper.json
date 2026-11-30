@@ -9,5 +9,7 @@
   "drops": "creeperoverhaul:entities/birch_creeper",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.birch_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.birch_creeper.behaviour"
 }

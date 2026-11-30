@@ -9,5 +9,7 @@
   "drops": "enderzoology:entities/fallen_mount",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.enderzoology.fallen_mount.lore",
+  "behaviour": "exile_core.bestiary.enderzoology.fallen_mount.behaviour"
 }

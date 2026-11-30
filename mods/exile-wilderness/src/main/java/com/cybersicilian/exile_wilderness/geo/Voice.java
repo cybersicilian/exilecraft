@@ -104,7 +104,8 @@ public record Voice(String id, Map<String, List<Slot>> words, Map<String, List<S
 
     /** No letter three times running. */
     static String collapse(String s) {
-        return s.replaceAll("(?i)([a-z])\\1\\1+", "$1$1");
+        // A run of four or more vowels (Orieael, Naeion) keeps its first and last: Oriel, Naon.
+        return s.replaceAll("(?i)([a-z])\\1\\1+", "$1$1").replaceAll("(?i)([aeiou])[aeiou]{2,}([aeiou])", "$1$2");
     }
 
     public static String capitalise(String s) {

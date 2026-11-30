@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "exile_frontier:block/forge_pillar"
+    },
+    "axis=z": {
+      "model": "exile_frontier:block/forge_pillar",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "exile_frontier:block/forge_pillar",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

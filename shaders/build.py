@@ -29,6 +29,11 @@ WORLDS = {
     "stormwire": (5, True),
     "prism": (6, True),
     "dark_realm": (7, False),
+    "aether": (8, True),
+    "twilight": (9, True),
+    "otherside": (10, False),
+    "space": (11, True),
+    "elsewhere": (12, True),
 }
 
 # stub name -> (program file, extra defines)
@@ -51,6 +56,8 @@ PROGRAMS = {
     "gbuffers_hand": ("gbuffers_lit", ["PROGRAM_HAND"]),
     "gbuffers_water": ("gbuffers_water", []),
     "gbuffers_hand_water": ("gbuffers_water", ["PROGRAM_HAND"]),
+    "dh_terrain": ("gbuffers_dh", ["PROGRAM_DH", "PROGRAM_DH_TERRAIN"]),
+    "dh_water": ("gbuffers_dh", ["PROGRAM_DH", "PROGRAM_DH_WATER"]),
     "composite": ("composite", []),
     "final": ("final", []),
 }
@@ -72,7 +79,38 @@ def programs_for(world):
     return [p for p in PROGRAMS if p != "shadow" or has_sun]
 
 
+BLOCK_PROPS = re.compile(r"^block\.(\d+)\s*=\s*((?:.*\\\n)*.*)$", re.M)
+
+
+def read_blocks(path):
+    """{material id: [entries]} from a block.properties file (continuation lines joined)."""
+    if not os.path.exists(path):
+        return {}
+    return {int(m.group(1)): m.group(2).replace("\\\n", " ").split() for m in BLOCK_PROPS.finditer(open(path).read())}
+
+
+def merge_blocks(out_shaders):
+    """Append block_ids.py's modded blocks (exile-lantern/block.mods.properties) to the hand-written ids. A block the
+    hand file names, in any state, keeps its hand id."""
+    path = os.path.join(out_shaders, "block.properties")
+    hand = read_blocks(path)
+    mods = read_blocks(os.path.join(SRC, "block.mods.properties"))
+    taken = {e.split(":lit=")[0].split(":half=")[0] for es in hand.values() for e in es}
+    text = open(path).read()
+    for mat, entries in sorted(mods.items()):
+        extra = [e for e in entries if e.split(":lit=")[0].split(":half=")[0] not in taken]
+        if not extra:
+            continue
+        line = " \\\n  ".join(" ".join(extra[i:i + 8]) for i in range(0, len(extra), 8))
+        if mat in hand:
+            text = BLOCK_PROPS.sub(lambda m: m.group(0) + " \\\n  " + line if int(m.group(1)) == mat else m.group(0), text)
+        else:
+            text += f"\nblock.{mat} = {line}\n"
+    open(path, "w").write(text)
+
+
 def generate(out_shaders):
+    merge_blocks(out_shaders)
     for world in WORLDS:
         d = os.path.join(out_shaders, world) if world else out_shaders
         os.makedirs(d, exist_ok=True)

@@ -1,0 +1,12 @@
+{
+  "entity": "species:wicked",
+  "kind": "monster",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "species:entities/wicked",
+  "lore": "exile_core.bestiary.species.wicked.lore",
+  "behaviour": "exile_core.bestiary.species.wicked.behaviour"
+}

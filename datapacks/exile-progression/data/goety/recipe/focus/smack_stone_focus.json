@@ -1,0 +1,25 @@
+{
+  "key": {
+    "c": {
+      "tag": "c:stones"
+    },
+    "d": {
+      "item": "create:deployer"
+    },
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "g": {
+      "tag": "c:gunpowders"
+    }
+  },
+  "pattern": [
+    "gdg",
+    "cec",
+    "gdg"
+  ],
+  "result": {
+    "id": "goety:smack_stone_focus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

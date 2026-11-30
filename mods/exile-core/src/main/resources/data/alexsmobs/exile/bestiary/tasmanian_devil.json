@@ -6,5 +6,7 @@
   "habitat": [
     "#minecraft:is_forest"
   ],
-  "drops": "alexsmobs:entities/tasmanian_devil"
+  "drops": "alexsmobs:entities/tasmanian_devil",
+  "lore": "exile_core.bestiary.alexsmobs.tasmanian_devil.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.tasmanian_devil.behaviour"
 }

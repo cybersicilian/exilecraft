@@ -15,25 +15,11 @@
       "heat": "fire"
     },
     {
-      "block": "minecraft:furnace",
-      "state": {
-        "lit": "true"
-      },
-      "heat": "fire"
-    },
-    {
       "block": "minecraft:smoker",
       "state": {
         "lit": "true"
       },
       "heat": "fire"
-    },
-    {
-      "block": "minecraft:blast_furnace",
-      "state": {
-        "lit": "true"
-      },
-      "heat": "hot"
     },
     {
       "block": "minecraft:lava",

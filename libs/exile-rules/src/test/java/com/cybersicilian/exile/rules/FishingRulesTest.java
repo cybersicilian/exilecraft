@@ -60,6 +60,23 @@ class FishingRulesTest {
     }
 
     @Test
+    void powerBecomesLuckOnTheHook() {
+        assertEquals(0, FishingRules.luck(0));
+        assertEquals(0, FishingRules.luck(9.9));
+        assertEquals(1, FishingRules.luck(10));
+        assertEquals(3, FishingRules.luck(30), "Fishing 99's power is Luck of the Sea III");
+        assertEquals(0, FishingRules.luck(-5));
+    }
+
+    @Test
+    void biteSpeedBecomesLure() {
+        assertEquals(0, FishingRules.lure(0));
+        assertEquals(0, FishingRules.lure(0.1));
+        assertEquals(1, FishingRules.lure(0.3), "Fishing 99's faster bites are one level of lure");
+        assertEquals(0, FishingRules.lure(-1));
+    }
+
+    @Test
     void mediumsMapToTheirWaters() {
         assertEquals(Water.LAVA, FishingRules.forMedium("lava"));
         assertEquals(Water.VOID, FishingRules.forMedium("void"));

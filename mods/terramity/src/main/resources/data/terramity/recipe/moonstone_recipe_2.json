@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "terramity:moonstone"
+  },
+  "result": {
+    "id": "terramity:moonstone_slab",
+    "count": 2
+  }
+}

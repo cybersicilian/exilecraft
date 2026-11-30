@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "exile_core:block/resonance_coil_side",
+    "end": "exile_core:block/resonance_coil_end"
+  }
+}

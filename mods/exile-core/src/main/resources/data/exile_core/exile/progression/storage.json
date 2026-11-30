@@ -479,7 +479,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:controller",
@@ -1997,7 +1997,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:quantum_ring",
@@ -2495,7 +2495,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:spatial_pylon",
@@ -2668,7 +2668,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:wireless_booster",
@@ -2804,6 +2804,62 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:ammo_crate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:armour_rack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:arrow_rack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:brew_shelf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:factory_controller",
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:factory_port",
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:factory_wall",
+      "act": 9,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:munitions_rack",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:set_down_brews",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:weapon_rack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "extendedae:active_formation_plane",
       "act": 8,
       "change": "keep",
@@ -2913,7 +2969,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "extendedae:crystal_fixer",
@@ -4125,11 +4181,8 @@
     },
     {
       "id": "sophisticatedbackpacks:auto_smelting_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:auto_smoking_upgrade",
@@ -4341,11 +4394,8 @@
     },
     {
       "id": "sophisticatedbackpacks:smelting_upgrade",
-      "act": 1,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 5,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:smithing_upgrade",
@@ -4787,7 +4837,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:carpentry_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "storagedrawers:controller_io",

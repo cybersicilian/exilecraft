@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/toucan",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.toucan.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.toucan.behaviour"
 }

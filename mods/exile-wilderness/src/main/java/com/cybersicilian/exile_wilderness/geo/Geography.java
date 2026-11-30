@@ -13,6 +13,8 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * The named geography of one world: regions, rivers and lakes, and the names of the places that stand in them. All of
@@ -45,6 +47,8 @@ public final class Geography {
             return o.has(k) ? o.get(k).getAsInt() : d;
         }
     }
+
+    private static final Pattern TOKEN = Pattern.compile("\\{([a-z]+)}");
 
     private final long seed;
     private final Regions regions;
@@ -184,32 +188,49 @@ public final class Geography {
      * landmark's own culture name); a pattern whose places aren't there is skipped.
      */
     public String landmarkTitle(String kind, int x, int z, String ownName, long h) {
+        return landmarkTitle(kind, x, z, Map.of("name", ownName == null ? "" : ownName), h);
+    }
+
+    /**
+     * As above, with the caller's own tokens beside the place's (an adopted structure brings {label} and {own}, its
+     * culture title). A pattern naming a token that isn't there is skipped; null when none is left.
+     */
+    public String landmarkTitle(String kind, int x, int z, Map<String, String> extra, long h) {
         List<String> patterns = config.landmarkTitles().get(kind);
         if (patterns == null || patterns.isEmpty()) {
             return null;
         }
         Region region = regionAt(x, z);
-        WaterBody river = patterns.stream().anyMatch(p -> p.contains("{river}")) ? nearest(x, z, WaterBody.Kind.RIVER, 64) : null;
+        Map<String, String> tokens = new LinkedHashMap<>();
+        extra.forEach((k, v) -> {
+            if (v != null && !v.isEmpty()) {
+                tokens.put(k, v);
+            }
+        });
+        tokens.put("region", region.name());
+        tokens.put("on", region.kind().on);
+        tokens.put("stem", region.stem());
+        tokens.putIfAbsent("name", region.stem());
+        if (region.peak() != null) {
+            tokens.put("peak", region.peak().name());
+        }
+        if (patterns.stream().anyMatch(p -> p.contains("{river}"))) {
+            WaterBody river = nearest(x, z, WaterBody.Kind.RIVER, 64);
+            if (river != null) {
+                tokens.put("river", river.name());
+            }
+        }
         List<String> usable = new ArrayList<>();
         for (String p : patterns) {
-            if ((p.contains("{peak}") && region.peak() == null) || (p.contains("{river}") && river == null)) {
-                continue;
+            if (TOKEN.matcher(p).results().allMatch(m -> tokens.containsKey(m.group(1)))) {
+                usable.add(p);
             }
-            usable.add(p);
         }
         if (usable.isEmpty()) {
             return null;
         }
         String p = usable.get(Seeded.index(h, usable.size()));
-        p = p.replace("{region}", region.name()).replace("{on}", region.kind().on).replace("{stem}", region.stem())
-                .replace("{name}", ownName == null ? region.stem() : ownName);
-        if (region.peak() != null) {
-            p = p.replace("{peak}", region.peak().name());
-        }
-        if (river != null) {
-            p = p.replace("{river}", river.name());
-        }
-        return Voice.capitalise(p);
+        return Voice.capitalise(TOKEN.matcher(p).replaceAll(m -> Matcher.quoteReplacement(tokens.get(m.group(1)))));
     }
 
     /** Every region with land within radius of (cx, cz), nearest first: for the places command and tours. */

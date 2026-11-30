@@ -9,5 +9,7 @@
   "drops": "creeperoverhaul:entities/savannah_creeper",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.savannah_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.savannah_creeper.behaviour"
 }

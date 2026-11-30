@@ -1,0 +1,12 @@
+{
+  "entity": "twilightforest:minoshroom",
+  "kind": "boss",
+  "act": 5,
+  "level": 32,
+  "habitat": [
+    "twilightforest:labyrinth"
+  ],
+  "drops": "twilightforest:entities/minoshroom",
+  "lore": "exile_core.bestiary.twilightforest.minoshroom.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.minoshroom.behaviour"
+}

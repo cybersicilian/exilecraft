@@ -7,7 +7,8 @@ and complex mechanics."
 This file is that system. It overrides the Magic tab's "Ars Nouveau is out" and the pack plan's "Botania: skip,
 borrow". Everything else in the Magic tab stands: Iron's Spells is the combat engine, mana is Resonance your body holds,
 schools open with places, gear is Tinkers, and nothing is infinite before Act 7. Tracked in #382; the act-by-act pass of
-Iron's Spells is [magic-by-act.md](magic-by-act.md) (#368).
+Iron's Spells is [magic-by-act.md](magic-by-act.md) (#368). How a mage makes their own spells (Skyrim, Terraria and D&D
+as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian. Where magic meets the late industry mods (Acts 4-10) is [magic-industry.md](magic-industry.md) (#558).
 
 ## The idea in one paragraph
 
@@ -72,11 +73,14 @@ All three draw on the body's one bar, and all three train Channeling.
 
 | Mode | Owner | What it's for | Cut because a mode already owns it |
 | --- | --- | --- | --- |
-| Fight spells | Iron's Spells: foci, tomes, scrolls (the Magic tab) | Damage, wards and combat movement, by school and act | Ars' damage glyphs (Harm, Flare, Fangs, Cold Snap, Wither, Hex, Explosion, Lightning, Crush, Wind Shear); Botania's combat rods |
-| Composed utility | Ars Nouveau's spell book: forms, effects and augments you combine | Shaping the world: break, place, harvest, grow, light, blink, leap, pick up, smelt | Botania's rods (the Lands, Skies, Bifrost, Terra Firma and others are glyphs already); Neo Vitae's one-shot sigils |
+| Named spells | Iron's Spells, written whole onto cards, tome pages and scrolls | Set pieces by school and act: Fireball, Blizzard, the summons | Botania's combat rods |
+| Composed spells | Ars Nouveau's grammar: sentences of forms, effects and augments, written onto cards and played from wands as decks ([spellcraft.md](spellcraft.md)) | Fighting and shaping the world: bolts, zones and traps of any school; break, place, harvest, grow, light, blink, leap | Botania's rods (the Lands, Skies, Bifrost, Terra Firma and others are glyphs already); Neo Vitae's one-shot sigils |
 | Held toggles | Neo Vitae's sigils: switch one on, and it drains while it runs | Standing effects: magnetism, water walking, fire ward, projectile deflection, void-of-fluid | Sigils that repeat a glyph, a machine or a number: water, lava, blood light, green grove, phantom bridge, haste, holding |
 
-A glyph or sigil with a school (Ignite and Freeze, for example) takes that school's reagent, the scroll forge's
+**A fourth mode: Goety's foci** (Ian, 2026-11-29: "Keep its spells too"). A focus in Goety's Dark Wand casts one of its 127 spells. Its 25 summon foci are the necromancer's (servants that stay) and train Summoning; the rest train Channeling. Its soul energy becomes the one bar through the bridge (#645). Where a focus repeats an Iron's spell (fireball, lightning, blizzard), both stay: one is cast from a focus, the other from a scroll or tome (families/goety.md).
+
+Since Spellcraft (2026-11-29, #528), Ars' ten damage glyphs are back, each under its Iron's school, and both kinds of
+spell are cast from the same vessels. A glyph or sigil with a school (Ignite and Freeze, for example) takes that school's reagent, the scroll forge's
 `irons_spellbooks:<school>_focus` tag, so it opens with its school. Ars' summon glyphs and familiars are cut:
 Summoning belongs to Iron's summons and our constructs.
 
@@ -115,6 +119,21 @@ becomes the Resonance jar, the mana pool and spreader become the Resonance pool 
 in play: 1 R = 1 mB of Liquid Resonance = 1 Source = 100 Botania mana = 1 Life Essence. Iron's spells already cost
 R on this scale.
 
+The renamed terms (#385), as `tools/lang/one_resonance.py` applies them to each mod's own `en_us.json`. Its output is
+Exile Core's built-in resource pack `resourcepacks/one_resonance`, which is always on and loads above every mod:
+
+| Mod | Player-facing word | Reads as |
+|---|---|---|
+| Ars Nouveau | Source (Source jar, Source gem, ...) | Resonance |
+| Ars Nouveau | Sourcelink, Sourcestone, Sourceberry | Resonance Link, Resonance Stone, Resonance Berry |
+| Ars Nouveau | `%s Source` (counts) | `%s R` |
+| Botania | mana (Mana Pool, Mana Spreader, ...) | Resonance |
+| Iron's Spells | Mana (the bar label), `%s Mana` | Resonance, `%s R` |
+| Neo Vitae | Essentia Vitae (its Life Essence), `%s EV`, EV | Resonance, `%s R`, R |
+
+Material names that only contain the word (Manasteel, Manaweave) keep it; Mana Diamond reads Resonance Diamond. Left (#385): Botania
+draws its numeric mana in code (100 mana = 1 R) rather than through lang, and a client check that the pack loads.
+
 ## The Resonance Bridge (Exile Core)
 
 The one piece of code the system needs: an Exile Core compat module with one small adapter per mod. Each adapter is
@@ -125,9 +144,11 @@ optional, and loads only when its mod is present.
 2. **Fluid faces.** Mana pools, Source jars and the blood altar's tank expose Liquid Resonance at the fixed rates, so
    Create pipes, pumps, spouts and drains reach all of them. Only whole mB cross a face, rounded down (a pool with
    250 mana gives 2 mB and keeps 50 for its spreaders), so a pump loop never makes or loses Resonance. The creative
-   pool gets no face: it always reads full. A full mana pool is 10,000 mB, a diluted one 100 mB. **Mana pools
-   landed 2026-11-29** (`mods/exile-core` `compat/botania`, rates in exile-rules `ResonanceUnit`); the Source jar and
-   the altar are still open on #384, one `ResonanceStore` each.
+   pool and creative jar get no face: they always read full. A full mana pool is 10,000 mB, a diluted one 100 mB, a
+   Source jar 10,000 mB. The altar already pipes its own Essentia Vitae at 1 mB = 1 LP, so its face is Neo Vitae's
+   own handler with the fluid renamed: Resonance in, Resonance out, Essentia Vitae still accepted. **Landed
+   2026-11-29 for all three** (`mods/exile-core` `compat/resonance`, `compat/botania`, `compat/ars`, `compat/vitae`;
+   rates in exile-rules `ResonanceUnit`). Restoring the Ars Source costs that waited on it is #509.
 3. **XP.** Shaping trains Arcana, casting trains Channeling and summoning trains Summoning; growing garden flowers
    trains Farming. A Draw machine's first run pays Arcana once (#99).
 
@@ -149,5 +170,5 @@ Guide books (the Botania lexicon, Ars' worn notebook, Neo Vitae's book) stay unt
 Each mod has a ledger family: `docs/progression/ledger/{ars,botania,vitae}.csv`,
 `docs/progression/families/{ars,botania,vitae}.md`, and data under `datapacks/exile-progression/data/<namespace>/`.
 A recipe moved to another mod's station lives in the source mod's folder, in the destination's recipe format, with a
-`neoforge:mod_loaded` condition on both mods. Build with `python3 tools/progression/build.py`, and check with
+`neoforge:mod_loaded` condition on both mods. Build with `python3 tools/progression/build.py --index DIR --write`, and check with
 `tools/progression/check_holes.py --family <family>`.

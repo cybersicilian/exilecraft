@@ -2,6 +2,18 @@
   "family": "gear",
   "about": "All gear is Tinkers' with Apotheosis rarity on top. Other mods' tools, weapons and armour are cut and carried on as Tinkers materials and modifiers; the rest of this family is the body and movement layer around combat (First Aid, ParCool, GraveStone, Better Combat, Ultimine).",
   "mods": {
+    "distractingtrims": {
+      "name": "Distracting Trims",
+      "subsystems": {
+        "piglin_trims": {"name": "Gold trims calm piglins", "pillar": "fight", "act": 2,
+          "role": "A gold trim on any Tinkers armour piece keeps piglins neutral: gold's piglin role on the pack's real armour.",
+          "leaf": "a world rule: nothing is made from it",
+          "takes": [
+            {"from": "tconstruct:armor", "via": "hook", "what": "trims inlaid by hand on Tinkers armour"},
+            {"from": "minecraft:nether", "via": "place", "what": "the piglins it calms"}
+          ]}
+      }
+    },
     "tconstruct": {
       "name": "Neo Tinkers' Construct",
       "subsystems": {
@@ -35,12 +47,13 @@
           "takes": [
             {"from": "tconstruct:smeltery", "via": "part", "what": "cast reinforcements and the seared worktable"},
             {"from": "tconstruct:armor", "via": "hook", "what": "armour takes modifiers and trims like a tool"},
-            {"from": "creategoggles", "via": "part", "what": "the goggle trim template (#minecraft:trim_templates)"},
+            {"from": "creategoggles", "via": "material", "what": "the goggle trim template, one of #minecraft:trim_templates for the trim modifier"},
             {"from": "apothic_enchanting:enchanting", "via": "hook", "what": "enchanted books become modifiers at the worktable"},
             {"from": "apotheosis:dungeons", "via": "drop", "what": "enchanted books from tome towers"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "naga scale, a trim material for the trim modifier"},
             {"from": "exile_core:stations", "via": "gate", "what": "the worktable at the forge"},
-            {"from": "alexsmobs:creatures", "via": "drop", "what": "crocodile and spiked scutes, rocky shells, froststalker horns and lost tentacles as modifier inputs"}
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "crocodile and spiked scutes, rocky shells, froststalker horns and lost tentacles as modifier inputs"},
+            {"from": "species:hostiles", "via": "drop", "what": "kinetic cores and broken links (reflecting) and hanger coils (grapple) as modifier inputs"}
           ]},
         "foundry": {"name": "The foundry, alloying and the Nether metals", "pillar": "make", "act": 4,
           "role": "Scorched bricks, the foundry controller and the alloyer: Act 4 alloying (steel, manyullyn, hepatizon) and every Nether, Twilight and boss metal melted into tool material.",

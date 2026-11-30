@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "exile_frontier:block/forge_tile_slab"
+    },
+    "type=top": {
+      "model": "exile_frontier:block/forge_tile_slab_top"
+    },
+    "type=double": {
+      "model": "exile_frontier:block/forge_tiles"
+    }
+  }
+}

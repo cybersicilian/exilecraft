@@ -1,0 +1,30 @@
+{
+  "family": "fishing",
+  "mods": {
+    "tide": {
+      "name": "Tide (our fork)",
+      "subsystems": {
+        "fishing": {"name": "Fishing", "pillar": "survive", "act": 0,
+          "role": "The one fishing engine: catches by water, biome, depth, weather, time and moon, the minigame and crates; Fishing opens each kind of water by level.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Fishing"},
+            {"from": "minecraft:terrain", "via": "place", "what": "rivers, seas, lava and the void"}
+          ]}
+      }
+    },
+    "create_integrated_farming": {
+      "name": "Create: Integrated Farming",
+      "subsystems": {
+        "roosts": {"name": "Roosts and the fishing net on contraptions", "pillar": "settle", "act": 0,
+          "role": "Contraption husbandry: chicken roosts lay at Act 0, and a fishing net on a moving contraption trawls at Act 3.",
+          "leaf": "Its eggs and fish join the shared tags.",
+          "takes": [
+            {"from": "create:contraptions", "via": "host", "what": "nets and roosts ride contraptions"},
+            {"from": "minecraft:farming", "via": "material", "what": "chickens and their feed"},
+            {"from": "tide:fishing", "via": "hook", "what": "the net draws from the fishing loot"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:workbench, exile:engineering_bench"}
+          ]}
+      }
+    }
+  }
+}

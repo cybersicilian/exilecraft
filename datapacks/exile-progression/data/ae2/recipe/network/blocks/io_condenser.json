@@ -1,6 +1,10 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "M": {
+      "item": "oritech:duratium_ingot"
+    },
     "a": {
       "tag": "c:ingots/platinum"
     },
@@ -12,13 +16,23 @@
     }
   },
   "pattern": [
-    "aba",
-    "bcb",
-    "aba"
+    "aMbbMa",
+    "bc  cb",
+    "bc  cb",
+    "aMbbMa"
   ],
   "result": {
     "count": 1,
     "id": "ae2:condenser"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
 }

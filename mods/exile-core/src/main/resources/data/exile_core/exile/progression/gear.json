@@ -3,8 +3,8 @@
   "entries": [
     {
       "id": "apotheosis:ancient_material",
-      "act": 11,
-      "change": "keep"
+      "act": 10,
+      "change": "hide"
     },
     {
       "id": "apotheosis:arcane_sands",
@@ -490,19 +490,13 @@
     },
     {
       "id": "apotheosis:vial_of_expulsion",
-      "act": 3,
-      "change": "keep",
-      "skill": "alchemy",
-      "level": 15,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apotheosis:vial_of_extraction",
-      "act": 3,
-      "change": "keep",
-      "skill": "alchemy",
-      "level": 15,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apotheosis:vial_of_unnaming",
@@ -1477,6 +1471,376 @@
       "change": "cut"
     },
     {
+      "id": "exile_core:acacia_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:acacia_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ash_flatbread",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:axe_head_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bamboo_crafting_stump",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bamboo_crate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:barked_hide",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:basket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:birch_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:birch_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:blade_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bow_drill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:charcoal_pile",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:charcoal_pit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cherry_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cherry_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clay_cauldron",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clay_cooking_pot",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:crimson_crafting_stump",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:crimson_crate",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:crock",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:crucible",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dark_oak_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dark_oak_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dried_herbs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:herb_tea",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hide_sack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ingot_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:jungle_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:jungle_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ladle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:landfill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:lined_landfill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mangrove_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mangrove_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mortar_and_pestle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:night_soil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:oak_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:oak_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:paddle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pick_head_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pit_kiln",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:raw_hide",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:redwood_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rock_salt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:roof_shingles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rot",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:salt_pan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:sea_salt",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:sketching_kit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:splint",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:spruce_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:spruce_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:stick_post",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:stockpile_pile",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:stockpile_stake",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:storage_jar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:toilet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_axe_head_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_blade_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_bowl",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_bricks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_clay_cauldron",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_cooking_pot",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_crock",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_crucible",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_flower_pot",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_ingot_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_pick_head_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_roof_shingles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_storage_jar",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:unfired_toilet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:warped_crafting_stump",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:warped_crate",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_tinkers:bark_strip",
       "act": 0,
       "change": "keep"
@@ -1488,6 +1852,66 @@
       "skill": "construction",
       "level": 1,
       "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "exile_tinkers:fallen_sticks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:knapping_surface",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_andesite",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_basalt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_calcite",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_deepslate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_diorite",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_granite",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_limestone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_sandstone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_stone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:loose_tuff",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:plant_fibre",
@@ -2117,7 +2541,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:adze_head_cast",
@@ -2274,7 +2698,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:arrow_shaft",
@@ -2282,7 +2706,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_core:hand"
     },
     {
       "id": "tconstruct:bacon",
@@ -2898,7 +3322,7 @@
     {
       "id": "tconstruct:budding_blood_slime_crystal",
       "act": 4,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "tconstruct:budding_earth_slime_crystal",
@@ -3698,7 +4122,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_core:hand"
     },
     {
       "id": "tconstruct:flint_and_brick",
@@ -3712,7 +4136,7 @@
       "id": "tconstruct:flint_shuriken",
       "act": 0,
       "change": "keep",
-      "skill": "polearms",
+      "skill": "throwing",
       "level": 1,
       "station": "exile:workbench"
     },
@@ -4823,13 +5247,13 @@
     },
     {
       "id": "tconstruct:molten_emerald_bucket",
-      "act": 1,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_emerald_fluid",
-      "act": 1,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_ender_bucket",
@@ -5144,7 +5568,7 @@
     {
       "id": "tconstruct:molten_steeleaf",
       "act": 4,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "tconstruct:molten_steeleaf_bucket",
@@ -5350,7 +5774,7 @@
     },
     {
       "id": "tconstruct:part_builder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
@@ -5378,7 +5802,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:pick_head_cast",
@@ -5611,7 +6035,7 @@
       "id": "tconstruct:quartz_shuriken",
       "act": 4,
       "change": "keep",
-      "skill": "polearms",
+      "skill": "throwing",
       "level": 22,
       "station": "exile:workbench"
     },
@@ -5675,7 +6099,7 @@
     },
     {
       "id": "tconstruct:repair_kit",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
@@ -6424,7 +6848,7 @@
     {
       "id": "tconstruct:skull",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "tconstruct:sky_cake",
@@ -6763,7 +7187,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:small_axe_head_cast",
@@ -6795,7 +7219,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:small_blade_cast",
@@ -7743,7 +8167,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:carving"
     },
     {
       "id": "tconstruct:tool_handle_cast",

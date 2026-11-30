@@ -16,6 +16,6 @@ final class Ae2Compat {
     private Ae2Compat() {}
 
     static void init(IEventBus game) {
-        MachineBuilding.watch(ExileCompat.AE2);
+        // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
     }
 }

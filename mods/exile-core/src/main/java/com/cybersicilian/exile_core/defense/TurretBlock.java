@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -40,6 +41,7 @@ public final class TurretBlock extends BaseEntityBlock {
     /** What a turret fires. */
     public enum Kind {
         ARROW(ArrowLauncher::new),
+        COIN(CoinLauncher::new),
         CANNON(CannonFireControl::new);
 
         private final Supplier<Launcher> make;
@@ -92,9 +94,9 @@ public final class TurretBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server) {
-            String key = launcher.muzzle(server, pos) == null ? "exile_core.turret.no_cannon" : "exile_core.turret.rounds";
-            player.displayClientMessage(Component.translatable(key, TurretBlockEntity.rounds(server, pos, launcher)), true);
+        if (level instanceof ServerLevel server && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            if (launcher.muzzle(server, pos) == null) Cue.no(sp, pos);
+            else Cue.glance(sp, pos, Cue.Gauge.FILL, Math.min(1.0, TurretBlockEntity.rounds(server, pos, launcher) / 64.0));
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

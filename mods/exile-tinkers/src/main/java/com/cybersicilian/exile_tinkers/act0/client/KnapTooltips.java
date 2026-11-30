@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 /** Says on the stone itself how knapping works, so nobody has to ask: lay it, choose a head, strike the chips. */
 @EventBusSubscriber(modid = ExileTinkers.MODID, value = Dist.CLIENT)
 public final class KnapTooltips {
-    private static final TagKey<Item> SOFT = TagKey.create(Registries.ITEM, ExileTinkers.id("soft_knapping_stones"));
+    private static final TagKey<Item> SOFT = Act0.SOFT_STONES;
 
     private KnapTooltips() {
     }

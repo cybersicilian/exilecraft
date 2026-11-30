@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_jungle"
   ],
-  "drops": "alexsmobs:entities/capuchin_monkey"
+  "drops": "alexsmobs:entities/capuchin_monkey",
+  "lore": "exile_core.bestiary.alexsmobs.capuchin_monkey.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.capuchin_monkey.behaviour"
 }

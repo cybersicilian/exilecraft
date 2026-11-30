@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/platinum"
+    },
+    "B": {
+      "item": "celestech:copper_coil"
+    },
+    "C": {
+      "item": "celestech:basic_circuit"
+    },
+    "G": {
+      "item": "celestech:containment_crystal"
+    },
+    "S": {
+      "tag": "c:plates/silver"
+    }
+  },
+  "pattern": [
+    "S GG S",
+    " BCCB ",
+    "AAAAAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:implant_table"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

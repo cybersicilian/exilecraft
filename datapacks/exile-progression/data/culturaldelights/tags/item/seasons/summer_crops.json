@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "culturaldelights:beans",
+    "culturaldelights:cucumber_seeds",
+    "culturaldelights:eggplant_seeds",
+    "culturaldelights:mint",
+    "culturaldelights:agave",
+    "culturaldelights:avocado_pit",
+    "culturaldelights:avocado_sapling",
+    "culturaldelights:lemon_sapling"
+  ]
+}

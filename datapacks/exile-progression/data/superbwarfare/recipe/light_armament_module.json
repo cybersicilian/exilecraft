@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "superbwarfare:mortar_barrel"
+    },
+    "b": {
+      "item": "create:precision_mechanism"
+    },
+    "c": {
+      "item": "minecraft:dispenser"
+    },
+    "d": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "ddd",
+    "abc",
+    "ddd"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superbwarfare:light_armament_module"
+  }
+}

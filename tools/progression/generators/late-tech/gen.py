@@ -14,7 +14,6 @@ def load(name):
 
 ORI = load("oritech-neoforge-1.21.1-1.2.14.json")
 CEL = load("celestech-0.1.10-alpha-1.21.1-neoforge.json")
-CS = load("creatingspace-1.21.1-1.7.23.json")
 COS = load("cosmonautics-26.08.307.json")
 
 written = {"recipe_off": 0, "recipe_rewrite": 0, "loot": 0, "worldgen": 0}
@@ -101,8 +100,7 @@ DRONES = ["drone_port_block"]
 NUKES = ["nuke", "low_yield_nuke"]
 FLUXITE = ["fluxite", "fluxite_block", "still_molten_fluxite_block", "still_molten_fluxite_bucket"]
 TECH_HIDE = ["addon_indicator_block", "black_hole_inner", "black_hole_middle", "black_hole_outer", "creative_storage_block",
-             "creative_tank_block", "creative_tank_item_model", "tank_item_model", "energy_pipe_connection",
-             "framed_energy_pipe_connection", "superconductor_connection", "framed_superconductor_connection",
+             "creative_tank_block", "creative_tank_item_model", "tank_item_model", "superconductor_connection", "framed_superconductor_connection",
              "hangar_door_helper", "machine_core_hidden", "pump_trunk_block", "quarry_beam_ring",
              "reactor_explosion_large", "reactor_explosion_medium", "reactor_explosion_small", "tech_door_hinge",
              "frame_gantry_arm", "block_destroyer_head", "block_fertilizer_head", "block_placer_head",
@@ -161,6 +159,11 @@ W3 = {
     "steam_engine_block": ("cut", "create:steam_engine", "Wave 3: one steam engine. Create's boiler and steam engine with the Crafts & Additions alternator turn steam into power from Act 2."),
     "steam_boiler_addon": ("cut", "create:steam_engine (Create's boiler)", "Wave 3: made Oritech generators boil water for the cut steam engine."),
     "wrench": ("cut", "create:wrench", "Wave 3: one wrench. Oritech's is a pipe wrench and its pipes are cut."),
+    # #407: the energy wires (Ender IO conduits, Act 3) carry FE, so the energy pipe goes the way of the item and fluid pipes
+    **{k: ("cut", "enderio:conduit (an energy wire)", "One-mod rule (#407): the energy wires (Ender IO conduits, Act 3, 10,000 FE/t, docs/wiring-conduits.md) carry FE at the pipe's rate. The charger and the reactor energy port take an energy wire instead.")
+       for k in ("energy_pipe", "energy_pipe_duct_block", "framed_energy_pipe")},
+    **{k: ("cut", "enderio:conduit (an energy wire)", "Technical part of a cut pipe (#407).")
+       for k in ("energy_pipe_connection", "framed_energy_pipe_connection")},
     "ceiling_light": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3 (create-power's request): plain decor (steel and glowstone, no power, no function); Advanced Electricity's ceiling light is the pack's industrial ceiling light."),
     "ceiling_light_hanging": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3: the hanging form of the merged ceiling light (chain plus light)."),
     # wave 3b (frameworks)
@@ -370,7 +373,7 @@ ORI_OFF_IDS = [
     # wave 2: raw mithril is cut by magic; the assembler had two recipes
     "grinder/compat/ironsspellbooks/rawmithril", "pulverizer/compat/ironsspellbooks/rawmithril", "crafting/assembleralt",
     # wave 2, create-power (R1): Diesel's engine is the one combustion engine; biodiesel is Diesel's
-    "crafting/fuelgen", "centrifuge/fluid/biofuel", "refinery/biodiesel",
+    "crafting/fuelgen", "centrifuge/fluid/biofuel",  # refinery/biodiesel is back (Ian, 29 Nov): reads #c:biodiesel
     *[k.split(":", 1)[1] for k in ORI["recipes"] if k.startswith("oritech:fuelgen/")],
     # wave 3: the steam engine's fuel, the wheat bale's uses, the second biopolymer route from a block
     "steamgen/steameng", "biogen/packedwheat", "centrifuge/fluid/biopolymer", "centrifuge/fluid/biopolymer_bioblock",
@@ -392,6 +395,10 @@ ORI_OFF |= {"oritech:deepdrill/emerald", "oritech:deepdrill/platinum"} | ORI_EXT
 
 SUBS = {"oritech:fluxite": {"tag": "c:gems/fluix"}, "oritech:fluxite_block": {"tag": "c:storage_blocks/fluix"},
         "oritech:item_pipe": {"item": "minecraft:hopper"}, "oritech:fluid_pipe": {"tag": "c:plates/copper"},
+        # #407: any of the four energy wire colours (Ender IO conduit stacks differ only by component)
+        "oritech:energy_pipe": {"type": "neoforge:compound", "children": [
+            {"type": "neoforge:components", "items": "enderio:conduit", "components": {"enderio:conduit": f"exile_core:{c}_wire"}, "strict": False}
+            for c in ("red", "blue", "green", "yellow")]},
         "create:zinc_ingot": {"tag": "c:ingots/zinc"},
         # wave 2: vanilla cuts the crafter, gear cuts vanilla tools
         "minecraft:crafter": {"item": "minecraft:crafting_table"}, "minecraft:iron_sword": {"tag": "c:ingots/steel"},
@@ -442,11 +449,40 @@ def sub_ings(o):
         return out, ch
     return o, False
 
+# #266: the ore chain's yield. A concentrate chain (grit, concentrate, then the foundry's 2 to 3 ingots) grinds 1 and 6/9
+# grit per raw ore and washes 1 concentrate per grit: 2.5 ingots per raw ore. The acid leach gives the same concentrate
+# plus the side metal of the cut dry spin. The Oritech fork's MetalProcessingChainBuilder makes the same numbers.
+CHAIN = re.compile(r"^oritech:(grinder/(compat/[a-z_]+/)?raw|centrifuge/fluid/(compat/[a-z_]+/)?(clump|clumpacid))/")
+
+def chain_yield(rid, r):
+    m = CHAIN.match(rid)
+    if not m or not isinstance(r.get("results"), list) or not r["results"]:
+        return r, False
+    n = copy.deepcopy(r)
+    res = n["results"]
+    if not rid.startswith("oritech:grinder/") and not res[0]["id"].endswith("_gem"):
+        return r, False
+    if rid.startswith("oritech:grinder/"):
+        ns, name = res[0]["id"].split(":", 1)
+        if len(res) < 2 or res[1]["id"] != f"{ns}:small_{name}" or res[1].get("count") != 3:
+            return r, False
+        res[1]["count"] = 6
+    elif m.group(4) == "clump":
+        res[0]["count"] = max(1, res[0].get("count", 1) // 2)
+    else:
+        res[0]["count"] = max(1, res[0].get("count", 1) // 3)
+        dry = ORI["recipes"].get(re.sub(r"centrifuge/fluid/(compat/[a-z_]+/)?clumpacid/", lambda g: f"centrifuge/{g.group(1) or ''}clump/", rid))
+        if dry:
+            res.extend(copy.deepcopy(dry["results"][1:]))
+    return n, True
+
 ori_rewrites = {}
 for k, r in ORI["recipes"].items():
     if k in ORI_OFF or not loads_here(r):
         continue
     nr, ch = sub_ings(r)
+    nr, ych = chain_yield(k, nr)
+    ch = ch or ych
     res = nr.get("results")
     if isinstance(res, list) and any(isinstance(x, dict) and x.get("id") == "oritech:fluxite" for x in res):
         nr["results"] = [x for x in res if not (isinstance(x, dict) and x.get("id") == "oritech:fluxite")]
@@ -491,8 +527,9 @@ row(O, "recipe:oritech:centrifuge/clump/*", "-", "none", "cut", "Dry clump refin
     replaced_by="recipe:oritech:centrifuge/fluid/clump/* (wash) and clumpacid (leach)", notes="One refine step; the dry variant was a third route.")
 row(O, "recipe:oritech:fuelgen/*", "-", "none", "cut", "Fuel generator fuels", "recipe", mechanism="datapack",
     replaced_by="createdieselgenerators:diesel_engine", notes="Wave 2 (create-power, R1): the fuel generator is cut.")
-row(O, "recipe:oritech:refinery/biodiesel", "-", "none", "cut", "Biofuel to diesel", "recipe", mechanism="datapack",
-    replaced_by="createdieselgenerators:biodiesel", notes="Wave 2 (create-power, R1): biodiesel is Diesel's; Oritech's refinery keeps crude to heavy oil to diesel.")
+row(O, "recipe:oritech:refinery/biodiesel", 7, "Engineering 46", "recipe", "Biodiesel refining", "recipe", station="oritech:refinery_block",
+    skill="engineering", level=46, mechanism="datapack",
+    notes="The farm's feed into the one refinery (Ian, 29 Nov 2026): reads #c:biodiesel; see the ledger row.")
 row(O, "recipe:oritech:centrifuge/fluid/biofuel", "-", "none", "cut", "Biomass to biofuel", "recipe", mechanism="datapack",
     replaced_by="createdieselgenerators:biodiesel", notes="Wave 2 (create-power, R1).")
 row(O, "recipe:oritech:refinery/rawsheol/*", "-", "none", "cut", "Raw ore to clumps in sheol fire", "recipe", mechanism="datapack",
@@ -535,7 +572,7 @@ cids = sorted(set(cids))
 
 C_CUT = {
     # one ore chain, one power network, Create for items and fluids
-    "copper_cable": "oritech:energy_pipe", "steel_cable": "oritech:energy_pipe", "solar_alloy_cable": "oritech:superconductor",
+    "copper_cable": "enderio:conduit (an energy wire)", "steel_cable": "enderio:conduit (an energy wire)",  # #407 "solar_alloy_cable": "oritech:superconductor",
     "superconductor_cable": "oritech:superconductor",
     "iron_item_tube": "create:belt, chutes and funnels", "steel_item_tube": "create:belt, chutes and funnels",
     "solar_alloy_item_tube": "create:belt, chutes and funnels", "iridium_item_tube": "create:belt, chutes and funnels",
@@ -606,9 +643,11 @@ for i in cids:
             notes="Gases are fluids in sealed vessels carried by Create (materials). Stays until the fork checks CelesTech's gases are fluid stacks Create can move, and its recipes stop asking for these pipes; tank tiers II-V are stat tiers (rule 2).")
     elif p.startswith("creative_") or p in ("machine_part", "machine_volume", "celda_contencion_llena", "fantasma"):
         row(C, i, 8, "not obtainable", "hide", nm, "block", mechanism="datapack", notes="Creative or technical.")
-    elif p == "holotablet":
-        row(C, i, 8, "not offered", "hide", nm, "item", mechanism="config", replaced_by="the Ledger (Exile Core)",
-            notes="Guide books are hidden (rule 4); no longer handed out on first join.")
+    elif p == "holotablet":  # design call late-tech 14: CelesTech's displays at the top of the ladder
+        row(C, i, 8, "Engineering 55; platinum and a basic circuit", "gate", nm, "item", skill="engineering", level=55,
+            mechanism="datapack",
+            notes="Act 8 handheld display (design call late-tech 14): telemetry from linked machines, missions, the atlas and the meteorite impact log the tracking antenna fills, with its HUD route. "
+                  "Recipe: the book becomes a basic circuit and the redstone a platinum ingot. Not handed out on first join (config). Its Wiki and Blueprints apps are guide content (rule 4): the fork removes them (#707).")
     elif p.endswith("_spawn_egg"):
         row(C, i, 9, "not obtainable", "hide", nm, "item", mechanism="datapack")
     elif any(p.startswith(s) and p.endswith(("_2", "_3")) for s in [c + "_chip" for c in STAT_CHIPS]):
@@ -645,7 +684,7 @@ for i in cids:
     elif p == "stellar_cannon":
         row(C, i, 9, "Engineering 65; the star radar and a star tablet", "hook", nm, "block", station="celestech:structure_assembler",
             skill="engineering", level=65, mechanism="fork", replaced_by="the pack's Stellar Cannon (one cannon)",
-            notes="Design call: CelesTech's cannon is the base of the Stellar Cannon; the fork adds firing the four keys (Act 11).")
+            notes="Design call: CelesTech's cannon is the base of the Stellar Cannon; the fork adds firing the four keys (Act 10).")
     elif p in ("rocket_shipyard", "launch_platform", "rocket_part", "avionics_module", "cargo_bay_module", "propulsion_module",
                "tank_module", "bay_module", "mission_tablet", "tableta_mision_cargada", "minor_body_tracking_module",
                "minor_body_tracking_chip", "tracking_antenna", "telemetry_cartridge", "telemetry_chip_1", "prospecting_chip",
@@ -751,6 +790,11 @@ row(C, "fluid:celestech:oxygen", 8, "Engineering 55; the PEM electrolyzer", "mer
 for _g, _a in (("helium", 9), ("argon", 8), ("nitrogen", 8)):
     row(C, "fluid:celestech:" + _g, _a, "CelesTech machines (code)", "hook", _g.title(), "fluid", mechanism="fork",
         replaced_by="chemlib:" + _g, notes="Wave 3b: merges into ChemLib's once the fork makes CelesTech's code-made gases ChemLib's and its recipes accept #c:" + _g + " (hook 6). The fluid tag already holds both.")
+_ht = copy.deepcopy(CEL["recipes"]["celestech:mesa/holotableta"])  # design call late-tech 14
+_ht["pattern"] = ["CVC", "CNC", "CPC"]
+_ht["key"] = {"C": {"tag": "c:ingots/copper"}, "V": {"tag": "c:glass_blocks/colorless"},
+              "N": {"item": "celestech:basic_circuit"}, "P": {"tag": "c:ingots/platinum"}}
+put("celestech:mesa/holotableta", _ht)
 _sc = copy.deepcopy(CEL["recipes"]["celestech:mesa/consola_seguridad"])
 _sc["key"]["N"] = {"item": "celestech:basic_circuit"}
 put("celestech:mesa/consola_seguridad", _sc)
@@ -760,54 +804,10 @@ row(C, "recipe:celestech:fabricador/ensamblador_estructuras", "-", "none", "cut"
 row(C, "recipe:celestech:mesa/*", 8, "Engineering 55; platinum", "gate", "CelesTech entry recipes", "recipe", mechanism="datapack",
     notes="Structure assembler, structure loader, arc furnace, resonant pulverizer, rolling mill, PEM electrolyzer, implant table, tracking antenna, chip bank and neural visor each take a platinum ingot in place of one iron, steel or copper input.")
 
-# =====================================================================================================================
-# CREATING SPACE (cut: one space spine is Cosmonautics + CelesTech)
-# =====================================================================================================================
-S = "creatingspace"
-sids = sorted(set(CS["items"]) | set(CS["blocks"]))
-row(S, "creatingspace:*", "-", "none", "cut", "Creating Space (all content)", "item", mechanism="datapack",
-    replaced_by="rocketnautics (crewed rockets, orbit and the Moon) and celestech (space tier)",
-    notes="Design call: one space spine. Its rockets are a second vehicle system beside Aeronautics, its Moon duplicates Cosmonautics', Mars and Venus have no act, spacesuits are gear, its alloys (monel, inconel, hastelloy, copronickel, reinforced copper) have no Tinkers rows. Recommend dropping the jar; until then every recipe, loot table and its Overworld nickel ore are off.")
-SPEC = {
-    "creatingspace:nickel_ore": "oritech:nickel_ore", "creatingspace:deepslate_nickel_ore": "oritech:deepslate_nickel_ore",
-    "creatingspace:nickel_ingot": "#c:ingots/nickel", "creatingspace:raw_nickel": "#c:raw_materials/nickel",
-    "creatingspace:cobalt_ingot": "#c:ingots/cobalt (Tinkers, Act 5)", "creatingspace:raw_cobalt": "#c:raw_materials/cobalt",
-    "creatingspace:aluminum_ingot": "#c:ingots/aluminum (TFMG/ChemLib)", "creatingspace:raw_aluminum": "#c:raw_materials/aluminum",
-    "creatingspace:basic_spacesuit_helmet": "celestech:implante_sellado_hermetico_1 (vacuum) and Tinkers armor",
-    "creatingspace:advanced_spacesuit_helmet": "celestech:implante_sellado_hermetico_1 (vacuum) and Tinkers armor",
-    "creatingspace:copper_oxygen_backtank": "celestech:implante_pulmones_1", "creatingspace:netherite_oxygen_backtank": "celestech:implante_pulmones_1",
-    "creatingspace:rocket_engine": "rocketnautics:rocket_thruster", "creatingspace:small_rocket_engine": "rocketnautics:rocket_thruster",
-    "creatingspace:big_rocket_engine": "rocketnautics:booster_thruster", "creatingspace:rocket_controls": "aeronautics ship controls",
-    "creatingspace:oxygen_sealer": "Exile Core room scanner (sealed rooms)", "creatingspace:room_pressuriser": "Exile Core room scanner (sealed rooms)",
-    "creatingspace:air_liquefier": "celestech:cryogenizer", "creatingspace:mechanical_electrolyzer": "celestech:pem_electrolyzer",
-    "creatingspace:space_food": "the food family's Act 9 rations",
-}
-for i, rb in SPEC.items():
-    row(S, i, "-", "none", "cut", name_of(CS, i), "item", mechanism="datapack", replaced_by=rb)
-for it, nm, kind in [("dimension:creatingspace:moon", "Creating Space Moon", "dimension"), ("dimension:creatingspace:mars", "Mars", "dimension"),
-                     ("dimension:creatingspace:venus", "Venus", "dimension"), ("dimension:creatingspace:earth_orbit", "Orbits (space biome)", "dimension"),
-                     ("structure:creatingspace:moon/abandoned_outpost", "Abandoned outpost", "structure"),
-                     ("structure:creatingspace:moon/crashed_rocket", "Crashed rocket", "structure"),
-                     ("structure:creatingspace:moon/crashed_ship", "Crashed ship", "structure"),
-                     ("structure:creatingspace:mars/underground_outpost_1", "Underground Mars outpost", "structure"),
-                     ("loot:creatingspace:chests/*", "Moon and Mars chests", "loot"),
-                     ("mob:creatingspace:rocket_contraption", "Rocket contraption", "mob"),
-                     ("mechanic:creatingspace:oxygen_rooms", "Oxygen rooms", "mechanic")]:
-    row(S, it, "-", "none", "cut", nm, kind, mechanism="datapack",
-        replaced_by={"dimension": "dimension:rocketnautics moon and orbit", "structure": "Act 9 Moon structures from world generation (request)",
-                     "loot": "empty (unreachable)", "mob": "rocketnautics thrusters on Aeronautics ships", "mechanic": "Exile Core room scanner, CelesTech hermetic seal"}[kind],
-        notes="Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).")
-for k in sorted(CS["recipes"]):
-    off(k)
-for k in sorted(CS["loot_tables"]):
-    if "/chests/" in k or k.split(":", 1)[1].startswith("chests/"):
-        wjson(f"creatingspace/loot_table/{k.split(':', 1)[1]}.json", {"type": "minecraft:chest", "pools": []})
-        written["loot"] += 1
+# Creating Space left the pack (#120, late-tech hook 11): design call 1 gives space to Cosmonautics and CelesTech.
 # CelesTech's pentlandite shares a biome modifier with spodumene (menas_tier1), so its placement is emptied instead:
 # a placed feature with count 0 (pointed at a vanilla feature so the data pack checker resolves it).
 wjson("celestech/worldgen/placed_feature/mena_pentlandita.json", {"feature": "minecraft:ore_iron", "placement": [{"type": "minecraft:count", "count": 0}]})
-written["worldgen"] += 1
-wjson("creatingspace/neoforge/biome_modifier/add_nickel_overworld_ore.json", {"type": "neoforge:none"})
 written["worldgen"] += 1
 
 # =====================================================================================================================

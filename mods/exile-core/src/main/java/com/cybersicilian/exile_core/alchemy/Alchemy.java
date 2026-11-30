@@ -20,6 +20,8 @@ public final class Alchemy {
         AlchemyRegistry.register(modBus);
         modBus.addListener(Alchemy::creativeTabs);
         NeoForge.EVENT_BUS.register(new AlchemyEvents());
+        NeoForge.EVENT_BUS.register(new FlaskVerbs());
+        BrewWares.register();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(AlchemyTables.MAPS_LISTENER);
             e.addListener(AlchemyTables.INGREDIENTS_LISTENER);
@@ -46,6 +48,7 @@ public final class Alchemy {
             e.accept(AlchemyRegistry.ROCK_SALT);
             e.accept(AlchemyRegistry.SALTPETER);
             e.accept(AlchemyRegistry.ALUM);
+            e.accept(AlchemyRegistry.GILT);
         }
     }
 }

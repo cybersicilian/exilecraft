@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:spruce_bench",
+      "required": false
+    },
+    {
+      "id": "handcrafted:spruce_bench",
+      "required": false
+    }
+  ]
+}

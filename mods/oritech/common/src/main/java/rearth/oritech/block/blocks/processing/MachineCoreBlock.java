@@ -29,6 +29,8 @@ import rearth.oritech.block.base.block.MachineBlock;
 import rearth.oritech.block.entity.MachineCoreEntity;
 import rearth.oritech.block.entity.interaction.DeepDrillEntity;
 import rearth.oritech.util.MultiblockMachineController;
+import rearth.oritech.util.TagUtils;
+import net.minecraft.tags.TagKey;
 
 import java.util.List;
 import java.util.Objects;
@@ -37,6 +39,7 @@ import java.util.function.BiConsumer;
 public class MachineCoreBlock extends Block implements EntityBlock {
     
     public static final BooleanProperty USED = BooleanProperty.create("core_used");
+    private static final TagKey<Item> WRENCHES = TagUtils.cItemTag("tools/wrench");
     
     private final float coreQuality;
     
@@ -145,6 +148,15 @@ public class MachineCoreBlock extends Block implements EntityBlock {
     
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        
+        // Pack change (#449): a wrench steps the core's port role (plain, item in, item out, fluid in, fluid out, power).
+        if (stack.is(WRENCHES) && world.getBlockEntity(pos) instanceof MachineCoreEntity core) {
+            if (!world.isClientSide) {
+                core.setPortRole(core.getPortRole().next());
+                Cues.stepped(player, core.getPortRole().ordinal());
+            }
+            return ItemInteractionResult.sidedSuccess(world.isClientSide);
+        }
         
         if (!state.getValue(USED)) super.useItemOn(stack, state, world, pos, player, hand, hit);
         

@@ -28,6 +28,17 @@ public record Taxon(String genus, String species, String subspecies) {
         return genus + " " + species;
     }
 
+    /**
+     * The epithet of a gilded critter's variety (#457, Terraria's gold critters): the noun "aurum", gold. A noun in
+     * apposition needs no agreement with the genus's gender, so one word serves every genus.
+     */
+    public static final String GILDED = "aurum";
+
+    /** This taxon's named variety, e.g. {@code Apis mellifera var. aurum}. */
+    public String variety(String epithet) {
+        return this + " var. " + epithet;
+    }
+
     @Override
     public String toString() {
         return subspecies.isEmpty() ? binomial() : binomial() + " " + subspecies;

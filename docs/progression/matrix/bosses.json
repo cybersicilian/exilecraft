@@ -151,14 +151,16 @@
           ]}
       }
     },
-    "yungsbridges": {
-      "name": "YUNG's Bridges",
+    "abridged": {
+      "name": "Abridged",
       "subsystems": {
-        "bridges": {"name": "Bridges over rivers", "pillar": "explore", "act": 0,
-          "role": "Old stone and wood bridges over rivers: crossings and landmarks, no loot.",
-          "leaf": "A crossing and a landmark; no loot.",
+        "bridges": {"name": "Bridges over creeks, rivers and canyons", "pillar": "explore", "act": 0,
+          "role": "Eleven bridges from creek planks to canyon spans: crossings and landmarks; the pillager and badlands mining bridges keep a chest. Replaced YUNG's Bridges (Ian, 2026-11-29).",
+          "leaf": "A crossing and a landmark; two bridges keep a chest.",
           "takes": [
-            {"from": "tectonic:terrain", "via": "place", "what": "rivers"}
+            {"from": "tectonic:terrain", "via": "place", "what": "rivers and canyons"},
+            {"from": "tectonic:terrain", "via": "place", "what": "rivers"},
+            {"from": "terralith:biomes", "via": "place", "what": "the biome picks the bridge's wood or stone"}
           ]}
       }
     },
@@ -202,11 +204,85 @@
             {"from": "minecraft:end", "via": "place", "what": "the End dimension"}
           ]}
       }
+    },
+    "additionalstructures": {
+      "name": "Additional Structures",
+      "subsystems": {
+        "structures": {"name": "Overworld structures", "pillar": "explore", "act": 1,
+          "role": "200+ ruins, towers and camps across the overworld whose chests roll the remapped vanilla tables: places to find, named as our landmarks once adopted (#589).",
+          "gap": "#589",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "across the overworld rings"}
+          ]}
+      }
+    },
+    "trek": {
+      "name": "Trek",
+      "subsystems": {
+        "structures": {"name": "Trek's structures (on trial)", "pillar": "explore", "act": 1,
+          "role": "Small and mid-size vanilla-style finds across the biomes (camps, towers, islands, ruins), on trial through the adoption tour (#573); villages off.",
+          "leaf": "Places to find: their loot (held to the act) ends in the player, and takers link to the materials, not the structure.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "its biome tags; Terralith supported"},
+            {"from": "terralith:biomes", "via": "place", "what": "ring biomes"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
+          ]}
+      }
+    },
+    "nova_structures": {
+      "name": "Dungeons and Taverns",
+      "subsystems": {
+        "structures": {"name": "Taverns, Hollowed hideouts, ruins, shrines and keyed forts", "pillar": "explore", "act": 1,
+          "role": "Vanilla-style finds placed by ring: taverns and remnant towns to rest and trade in, Hollowed camps, hideouts and manors, and keyed combat shrines, crypts and forts whose floors climb from the Settling to the Hardlands ring; their chests pay the act's materials and coins.",
+          "leaf": "A place: its loot ends in the player.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "its own biome tags, floored by ring (exile_ring/* tags)"},
+            {"from": "terralith:biomes", "via": "place", "what": "ring biomes, floored by exile_ring biome tags"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"},
+            {"from": "exile_commons:market", "via": "trade", "what": "tavern traders sell for coins", "optional": true}
+          ]}
+      }
+    },
+    "tlc": {
+      "name": "The Lost Castle",
+      "subsystems": {
+        "castle": {"name": "The Lost Castle", "pillar": "explore", "act": 7,
+          "role": "The End's herald: a ruined illager castle only in the Outlands ring, its throne and treasure holding Eyes of Ender and pearls, the first sign the stronghold's portal leads somewhere.",
+          "leaf": "A place: its loot ends in the player.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "Outlands land biomes"}
+          ]}
+      }
+    },
+    "explorify": {
+      "name": "Explorify",
+      "subsystems": {
+        "structures": {"name": "Small ruins and dungeons", "pillar": "explore", "act": 0,
+          "role": "Small finds along the roads: ruins, dungeons and outposts not already covered by the YUNG's or D&T versions.",
+          "leaf": "Places to find: their loot (held to the act) ends in the player, and takers link to the materials, not the structure.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "ring biomes"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
+          ]}
+      }
+    },
+    "mvs": {
+      "name": "Moog's Voyager Structures",
+      "subsystems": {
+        "structures": {"name": "Moog's Voyager Structures", "pillar": "explore", "act": 0,
+          "role": "Many small structures (stalls, ruins, towers) as wayside finds, floored by ring.",
+          "leaf": "Places to find: their loot (held to the act) ends in the player, and takers link to the materials, not the structure.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "ring biomes"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
+          ]}
+      }
     }
   },
   "excluded": {
     "lithostitched": "World generation library; no content.",
     "betterdeserttemples": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour.",
-    "betterwitchhuts": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour."
+    "betterwitchhuts": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour.",
+    "moogs_structures": "Library for Moog's Voyager Structures; no content."
   }
 }

@@ -1,0 +1,16 @@
+{
+  "group": "couple_presents",
+  "ingredients": [
+    {
+      "item": "supplementaries:present_green"
+    },
+    {
+      "item": "supplementaries:present_green"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mcwholidays:couple_green_presents"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

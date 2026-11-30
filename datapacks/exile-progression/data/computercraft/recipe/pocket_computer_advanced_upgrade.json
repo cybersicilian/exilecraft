@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    }
+  ],
+  "type": "computercraft:transform_shaped",
+  "category": "redstone",
+  "function": [
+    {
+      "type": "computercraft:copy_components",
+      "from": {
+        "item": "computercraft:pocket_computer_normal"
+      }
+    }
+  ],
+  "key": {
+    "1": {
+      "tag": "c:dyes/red"
+    },
+    "2": {
+      "tag": "c:dyes/green"
+    },
+    "3": {
+      "tag": "c:dyes/blue"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "computercraft:pocket_computer_normal"
+    }
+  },
+  "pattern": [
+    "123",
+    " C ",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "computercraft:pocket_computer_advanced"
+  }
+}

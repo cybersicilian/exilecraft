@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:carrot_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:carrot_wicker_basket",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:carrot_crate",
+      "required": false
+    }
+  ]
+}

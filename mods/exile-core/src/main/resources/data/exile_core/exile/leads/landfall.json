@@ -120,7 +120,7 @@
       "early": {
         "kind": "trigger",
         "trigger": "pickup",
-        "match": "minecraft:flint|exile_tinkers:loose_*"
+        "match": "#exile_tinkers:hard_knapping_stones"
       },
       "notes": [
         "exile_core:first_knap_stone",
@@ -360,8 +360,8 @@
       "steps": [
         {
           "kind": "have",
-          "match": "#exile_core:pottery/native_copper",
-          "count": 3,
+          "match": "#c:raw_materials/copper|#exile_core:pottery/native_copper",
+          "count": 2,
           "text": "exile_core.lead.copper.step0"
         },
         {
@@ -387,7 +387,7 @@
       "early": {
         "kind": "trigger",
         "trigger": "pickup",
-        "match": "#exile_core:pottery/native_copper"
+        "match": "#c:raw_materials/copper|#exile_core:pottery/native_copper"
       },
       "notes": [
         "exile_core:first_copper"

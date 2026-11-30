@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:case-bearing-clothes",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:village"
+  ],
+  "lore": "exile_core.bestiary.butterflies.case-bearing-clothes.lore",
+  "behaviour": "exile_core.bestiary.butterflies.case-bearing-clothes.behaviour"
+}

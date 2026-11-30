@@ -1,0 +1,88 @@
+{
+  "replace": true,
+  "values": [
+    "chipped:airy_crimson_trapdoor",
+    "chipped:barred_crimson_trapdoor",
+    "chipped:checkered_crimson_trapdoor",
+    "chipped:classic_crimson_trapdoor",
+    "chipped:classic_windowed_crimson_trapdoor",
+    "chipped:cobweb_crimson_trapdoor",
+    "chipped:distorted_crimson_trapdoor",
+    "chipped:fancy_crimson_trapdoor",
+    "chipped:golden_barred_crimson_trapdoor",
+    "chipped:heavy_crimson_trapdoor",
+    "chipped:iron_barred_crimson_trapdoor",
+    "chipped:leafy_crimson_trapdoor",
+    "chipped:meshed_crimson_trapdoor",
+    "chipped:overgrown_crimson_trapdoor",
+    "chipped:pointless_crimson_trapdoor",
+    "chipped:slotted_crimson_trapdoor",
+    "chipped:solid_crimson_trapdoor",
+    "chipped:twisted_crimson_trapdoor",
+    "chipped:vined_crimson_trapdoor",
+    "chipped:warted_crimson_trapdoor",
+    "chipped:windowed_crimson_trapdoor",
+    "chipped:woven_crimson_trapdoor",
+    {
+      "id": "mcwtrpdoors:crimson_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:crimson_whispering_trapdoor",
+      "required": false
+    },
+    "minecraft:crimson_trapdoor"
+  ]
+}

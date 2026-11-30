@@ -100,10 +100,13 @@ public final class AlchemyTables {
 
     public static EffectSpec effect(String id) { return EFFECTS.get(id); }
 
+    public static Collection<EffectSpec> effects() { return List.copyOf(EFFECTS.values()); }
+
     public static Salt salt(String id) { return SALTS.get(id); }
 
     /** Every salt, and every finish with the items that add it (for the recipe viewer). */
     public static Collection<Salt> salts() { return List.copyOf(SALTS.values()); }
+    public static Collection<Ingredient> ingredients() { return List.copyOf(INGREDIENTS.values()); }
     public static Map<AlchemyFinish, List<String>> finishes() { return Map.copyOf(FINISHES); }
 
     /** The ingredient this stack counts as, or null. */

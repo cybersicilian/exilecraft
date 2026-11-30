@@ -1,7 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
     "G": {
       "tag": "c:glass_blocks/colorless"
     },
@@ -13,12 +19,22 @@
     }
   },
   "pattern": [
-    "GGG",
-    "IPI",
-    "IPI"
+    "GGGGG",
+    "CPCPC",
+    "IFFFI"
   ],
   "result": {
-    "id": "create_new_age:basic_solar_heating_plate",
-    "count": 1
-  }
+    "count": 1,
+    "id": "create_new_age:basic_solar_heating_plate"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ]
 }

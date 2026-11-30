@@ -1,0 +1,11 @@
+{
+  "ingredient": {
+    "item": "farmersdelight:onion"
+  },
+  "recipe_type": "MEAT",
+  "result": {
+    "count": 1,
+    "id": "minecraft:bone_meal"
+  },
+  "type": "farm_and_charm:drying"
+}

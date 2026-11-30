@@ -1,4 +1,5 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
     "C": {
@@ -10,18 +11,33 @@
     "I": {
       "tag": "c:plates/bronze"
     },
+    "L": {
+      "item": "create:large_cogwheel"
+    },
     "S": {
       "item": "create:shaft"
+    },
+    "W": {
+      "item": "create:cogwheel"
     }
   },
   "pattern": [
-    "ISI",
-    "SCS",
-    "GSG"
+    "ISSI",
+    "LCWL",
+    "GSSG"
   ],
   "result": {
     "count": 1,
     "id": "createbigcannons:cannon_mount"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ]
 }

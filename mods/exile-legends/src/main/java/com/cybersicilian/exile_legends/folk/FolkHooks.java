@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_legends.folk;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_commons.resident.ResidentDefinition;
+import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -71,7 +73,7 @@ public final class FolkHooks implements TownEvents.Listener {
         FolkData data = FolkData.get(server);
         Folk f = data.folk.get(p.id);
         if (f == null) {
-            f = FolkRules.create(p.id, s.id, FolkTraits.book(), new Random(p.id.getMostSignificantBits()));
+            f = FolkRules.create(p.id, s.id, FolkTraits.book(), new Random(p.id.getMostSignificantBits()), drawnFemale(p));
             data.folk.put(p.id, f);
             data.setDirty();
         } else if (!s.id.equals(f.town)) {
@@ -79,6 +81,17 @@ public final class FolkHooks implements TownEvents.Listener {
             data.setDirty();
         }
         return f;
+    }
+
+    /** The sex Commons draws them as: a specialist's own skin fixes it ({@code slim}, #454), else the look by UUID. */
+    static boolean drawnFemale(Townsperson p) {
+        return FolkRules.drawnFemale(p.id, specialist(p).filter(d -> d.skin().isPresent()).map(ResidentDefinition::slim));
+    }
+
+    private static Optional<ResidentDefinition> specialist(Townsperson p) {
+        if (!p.isSpecialist()) return Optional.empty();
+        ResourceLocation id = ResourceLocation.tryParse(p.specialist);
+        return id == null ? Optional.empty() : Optional.ofNullable(ResidentDefinitions.get(id));
     }
 
     @Override
@@ -135,14 +148,18 @@ public final class FolkHooks implements TownEvents.Listener {
 
     /** Townsfolk carry their name from the moment they appear (shown when looked at, as vanilla does). */
     public static void onJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
-        if (e.getLevel().isClientSide() || e.getEntity().hasCustomName()) return;
+        if (e.getLevel().isClientSide()) return;
         if (!(e.getEntity() instanceof com.cybersicilian.exile_commons.world.TownspersonEntity person)) return;
         MinecraftServer server = e.getLevel().getServer();
         if (server == null) return;
         Towns.find(server, person.getUUID()).ifPresent(found -> {
+            Optional<ResidentDefinition> role = specialist(found.person());
+            if (role.isEmpty() && person.hasCustomName()) return;
             Folk f = ensure(server, found.town().settlement, found.person());
-            person.setCustomName(Component.literal(f.name));
-            person.setCustomNameVisible(false);
+            // A specialist living in a town keeps their role as a title (#454): "Mara Reed, the Mender".
+            person.setCustomName(role.<Component>map(d -> Component.translatable("exile_legends.folk.titled", f.name,
+                    Component.translatableWithFallback(d.name(), d.name()))).orElseGet(() -> Component.literal(f.name)));
+            if (role.isEmpty()) person.setCustomNameVisible(false);
         });
     }
 
@@ -293,6 +310,10 @@ public final class FolkHooks implements TownEvents.Listener {
             if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
             return;
         }
-        if (player instanceof ServerPlayer sp) Cue.read(sp, census(level.getServer(), town.get()));
+        if (player instanceof ServerPlayer sp) {
+            List<Component> lines = new ArrayList<>(census(level.getServer(), town.get()));
+            lines.addAll(CensusWaiting.lines(level, town.get()));
+            Cue.read(sp, lines);
+        }
     }
 }

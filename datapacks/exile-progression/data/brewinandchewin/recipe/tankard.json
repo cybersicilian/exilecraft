@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "i": {
+      "tag": "c:nuggets/iron"
+    },
+    "p": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "p p",
+    "i i",
+    "ppp"
+  ],
+  "result": {
+    "count": 4,
+    "id": "brewinandchewin:tankard"
+  }
+}

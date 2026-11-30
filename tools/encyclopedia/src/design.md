@@ -59,7 +59,7 @@ The pack today, one job per row, with the single choice that stays:
 | Maps | Minimaps, JourneyMap, Xaero's | The drawn map in the Ledger | No minimap mods |
 | Quests and guides | FTB Quests, Patchouli books, mod wikis in game | The Ledger | Mod guide books are folded into the Ledger |
 | Chunk loading | Mekanism, FTB Chunks, Create addons | Towns and Outpost Deeds | All other chunk loaders are cut |
-| Money | Emeralds, Numismatics | Four coins | Others are cut |
+| Money | Emerald trades, Numismatics | Four coins | Others are cut; the emerald stays as a gem |
 | Signals | Redstone, Create links, logic mods | Terraria-style wiring on a redstone carrier; Create links as wireless wiring | Redstone dust and its parts are removed |
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
 
@@ -214,9 +214,9 @@ Game settings, the pause screen and server lists are outside the world and stay 
 
 ## Progression map
 
-The pack is played in twelve acts. Each act ends with a boss, and each boss drops a core that the next act's tech needs. Act 8, the Ender Dragon, starts Hardmode (the Second Starfall). Act 10 is the four Reaches, pillar-style dimensions as large as the Nether or the End, played in any order. Each Reach ends in a boss that drops a key. The Stellar Cannon fires the four keys to open the Dark Realm, where the Hollow Star is fought.
+The pack is played in eleven acts, 0 to 10. Each act ends with a boss, and each boss drops a core that the next act's tech needs. Act 8, the Ender Dragon, starts Hardmode (the Second Starfall). Act 10, the final act, is the four Reaches, pillar-style dimensions as large as the Nether or the End, played in any order. Each Reach ends in a boss that drops a key. The Stellar Cannon fires the four keys to open the Dark Realm, still Act 10, where the Hollow Star is fought.
 
-&#91;embedded content: progression map · 12 acts, 4 Reaches, 1 finale\]
+&#91;embedded content: progression map · 11 acts, 4 Reaches, 1 finale\]
 
 What each act gives you. Level bands are Exile Core monster levels (and the item level of their drops). Coins are the highest coin that act's trade deals in.
 
@@ -226,14 +226,13 @@ What each act gives you. Level bands are Exile Core monster levels (and the item
 | 1 The Tolling Ring | Cracked Tuning Fork, at night | Create brass tier, the smeltery's first casts | Starfall craters | Iron, zinc, tin, Starglass | 5–12 | Copper |
 | 2 Splinter Matriarch | Three Discord Hearts broken | The Harmonizer (purifier), Shardglass parts | The Dissonance, purified | Shardglass, lead | 12–20 | Silver |
 | 3 Mossback Engine | The shrine's heart repaired with Create parts | First electricity (Crafts and Additions), first multiblocks | Verdigris Wilds shrines | Verdigris, bronze | 20–28 | Silver |
-| 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the only way into the Nether | Nether metals | 28–36 | Silver |
+| 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the only way into the Nether; below the deep mine, the Undergarden (its portal of deepslate bricks lit with a steel Catalyst; its catacombs and the Forgotten Guardian, whose forgotten ingot is its core, are Act 5) | Nether metals | 28–36 | Silver |
 | 5 Overworld bosses | Their own structures | Mid-tier Tinkers materials from their cores | The reworked Nether | Cobalt, Nether alloys | 36–45 | Gold |
 | 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, Ars Nouveau | The deep Deep Dark, and past the Warden the Otherside (Deeper and Darker: its portal in the Ancient City opens with the Heart of the Deep, the Warden's drop) | Echo-bearing ores | 45–55 | Gold |
 | 7 The Wither | The Nether fortress altar | AE2, Oritech power, the first infinite sources | Nether fortresses, wide open | Nether Star alloys | 55–65 | Gold |
 | 8 The Ender Dragon | The End | Hardmode recipes, CelesTech rockets | The outer End | End and asteroid ores | 65–75 | Platinum |
 | 9 Second wave | Woken by the Second Starfall | The CelesTech space tier, the Stellar Cannon's frame | Orbit and the Moon | Space metals | 75–85 | Platinum |
-| 10 The four Reaches | Each Reach's own tech gate (below) | Each key's tech: motion, heat, current, light | The Gearward, the Kiln, the Stormwire, the Prism | One exotic per Reach | 85–95 | Platinum |
-| 11 The Dark Realm | The four keys, fired from the Stellar Cannon | None: this is the end | The Dark Realm | None | 95–100 | Platinum |
+| 10 The final act: the four Reaches, then the Dark Realm | Each Reach's own tech gate (below); then the four keys, fired from the Stellar Cannon | Each key's tech: motion, heat, current, light; past the Dark Realm none, this is the end | The Gearward, the Kiln, the Stormwire, the Prism; then the Dark Realm | Tensium, Pyrrhium, Fulgurium, Prismium (one per Reach), then Nullium | 85–100 | Platinum |
 
 **The four Reaches.** Each is gated by the tech it's named for, so you need your whole factory to reach all four: the Gearward needs a Create kinetic gate, the Kiln a Tinkers foundry gate, the Stormwire an FE gate (AE2 or Mekanism power), and the Prism a CelesTech optics gate. The Terraria-track thread designs the Reaches themselves; their ores get rows in the ore data pack.
 
@@ -386,7 +385,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Mending, Bottle o' Enchanting, the grindstone's XP | Tinkers repair and Smithing perks | Mending leaves the enchantment pool. |
 | Create: Enchantment Industry's liquid XP | Liquid Resonance | Same machines; the fluid comes from Resonance machines, not from mobs. |
 | Vanilla tools, weapons and armor | Tinkers gear with Apotheosis on top | As the plan's gear rule says. |
-| Emeralds and emerald trading | Copper, silver, gold and platinum coins | The villages thread owns prices. Create: Numismatics leaves the roster. |
+| Emerald trading (the emerald stays as a gem) | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics leaves the roster. |
 | Chests holding blocks | Stockpiles and storehouses for blocks; chests for everything else | See "Storage" below. |
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |
@@ -527,16 +526,27 @@ Most vanilla redstone content goes, and a Terraria-style wiring system replaces 
 - **Removed:** redstone dust, repeaters, comparators and observers, plus hoppers in favour of Create's funnels and chutes. Redstone ore stays as an ore, and the dust is a crafting material for wire and electronics.
 - **On the map:** the wrench, red wire and switches at Act 1; all four colours, timers and actuators at Act 3; logic gates and Create's redstone links as wireless wiring at Act 4; and compact circuit boards later, with [Create: Circuit Board](https://github.com/cubypig/Create-Circuit-Board) (NeoForge 1.21.1) as a candidate.
 
-No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on cables from its own mods, and rotation runs on Create's shafts.
+**Signals run on electricity (Ian, 2026-11-29; #405).** A trigger passes on only the power it is given: a lever,
+button, plate or sensor emits nothing unless a charged cell or a block holding FE touches it, and the wires and dust
+carry that signal on unchanged. The Block of Redstone is the first cell, a single-use battery whose charge decays
+with a half-life and makes you mildly sick close by. Pistons, dispensers, droppers, observers and redstone lamps are
+cut for Create's machines and Advanced Electricity's lamps. A closed switch draws nothing from its source, and the
+traps in vanilla structures stay dead (`docs/progression/DESIGN-CALLS.md`, redstone on electricity). How it is built:
+`docs/progression/families/vanilla.md`, "Redstone runs on electricity".
+
+No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on the energy wires, and rotation runs on Create's shafts.
+
+**Energy wires.** FE has one carrier: energy wires on Ender IO's conduits, in the same four colours (red, blue, green and yellow). All four share one block and never join, so four power networks can run through one wall, hidden behind facades and shown by the wrench like signal wires. They arrive at Act 3 with Crafts & Additions' first electricity, carry 10,000 FE/t each, and replace Oritech's and CelesTech's cables; the rest of Ender IO (its machines and its item, fluid and redstone conduits) is cut. Signal wiring stays Exile Core's own, above.
 
 ### Vehicles
 
-Vehicles carry goods and do work, as in Eco, and you build them yourself. There's one vehicle family: simple carts from Exile Core early on, then vehicles built block by block on [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (NeoForge 1.21.1, 1.3.3), which builds cars, trucks, planes and airships as physical contraptions. [Create: Vehicle Surplus](https://github.com/PhlompfDev/CreateVehicleSurplus) (MIT) adds fuel tanks, a differential and a gearshift transmission. Create Aeronautics uses its own Simulated Project License, which we check before it goes in.
+Vehicles carry goods and do work, as in Eco, and you build them yourself. There's one vehicle family: animal-drawn carts from [AstikorCarts Redux](https://modrinth.com/mod/astikorcarts-redux) (MIT, NeoForge 1.21.1, 1.2.4) early on, then vehicles built block by block on [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (NeoForge 1.21.1, 1.3.3), which builds cars, trucks, planes and airships as physical contraptions. [Create: Vehicle Surplus](https://github.com/PhlompfDev/CreateVehicleSurplus) (MIT) adds fuel tanks, a differential and a gearshift transmission. Create Aeronautics uses its own Simulated Project License, which we check before it goes in.
 
 | Act | Vehicle | Does |
 | --- | --- | --- |
-| 0 | Hand cart | Carries a small stockpile of blocks; costs calories to push |
-| 1 | Ox cart and wagon | Larger loads, pulled by livestock that needs feed |
+| 0 | AstikorCarts hand cart | Carries a small stockpile of blocks; costs calories to push |
+| 1 | AstikorCarts supply and animal carts, plow and seed drill | Larger loads, pulled by livestock that needs feed; the plow tills behind a draft animal |
+| 1 | Mounts and pack animals | A plain saddle anyone crafts (leather over cordage, a copper nugget); tamed, chested donkeys, mules and llamas count as nearby storage; [Horseman](https://modrinth.com/mod/horseman) keeps a horse where you leave it; a horse walking a [Create Horse Power](https://modrinth.com/mod/create-horse-power) mill turns a shaft before water wheels |
 | 3 | Steam tractor (built on Aeronautics) | Pulls work heads: plow, seeder, harvester |
 | 4 | Skid steer and excavator | A digging bucket and a loader, for moving earth and mining |
 | 5 | Create trains | Bulk haulage between storehouses and towns |
@@ -791,9 +801,9 @@ What the fork changes:
 | Act | Multiblocks |
 | --- | --- |
 | 1 | Bloomery and the first forge (ours) |
-| 3 | Storehouse (ours), Oritech's pulverizer and foundry, scrubbers |
-| 4 | Power hammer and quench tank (ours), Oritech's centrifuge and assembler |
-| 7 | Oritech's large reactors and generators, laser drills, the endless well |
+| 3 | Storehouse (ours), scrubbers; ore processing stays Create's |
+| 4 | Power hammer and quench tank (ours); Immersive Engineering's multiblocks fill Acts 4 to 6 (#329) |
+| 7 | Oritech opens, gated on nickel: its pulverizer, foundry, centrifuge and assembler, large reactors and generators, laser drills, the endless well |
 | 8 | Oritech's particle accelerator, Hardmode processing |
 | 9 | The Stellar Cannon (ours) |
 
@@ -895,6 +905,8 @@ Every system takes something from another and gives something back. This table i
 | Bosses, biomes, Reaches | Each act's tech | Cores, keys, exotic materials | Exile Frontier |
 | Ore and worldgen | Nothing: it is the start | Every ore, by act | Ore data pack |
 | Pollution and garbage | Machines, fuel, meals, broken parts | Pressure on crops, homes and village mood; recycling outputs | Exile Core |
+
+**The weave: each tier's signature parts go into the next tier's.** A new tech tier is built from the one before it, never beside it: Oritech's first machine core is a ring of Create casing, AE2's inscriber starts on a Create press, CelesTech's structure assembler runs on an Oritech motor and an AE2 processor. Each tier still starts its ore chain from raw ore, so no step is done two ways (Create's crushed ore does not feed Oritech's fragment forge). The hand-off list is `docs/progression/weave.md`, written and checked by `tools/progression/check_weave.py` from `docs/progression/weave.json`.
 
 ### Gaps this pass found
 

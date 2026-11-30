@@ -86,9 +86,13 @@ public final class PowerCells {
         return false;
     }
 
-    /** The gate {@code SignalNeedsPowerMixin} applies: true when this state's signal is cut for want of power. */
+    /**
+     * The gate {@code SignalNeedsPowerMixin} applies: true when this state's signal is cut for want of power. A switch
+     * a powered copper golem just pressed has power from the golem's cell ({@code automata.GolemPresses}).
+     */
     public static boolean unpowered(BlockState s, BlockGetter getter, BlockPos pos) {
-        return getter instanceof ServerLevel level && s.is(NEEDS_POWER) && !touchesPower(level, pos);
+        return getter instanceof ServerLevel level && s.is(NEEDS_POWER) && !touchesPower(level, pos)
+                && !com.cybersicilian.exile_core.automata.GolemPresses.live(level, pos);
     }
 
     /**

@@ -8,5 +8,7 @@
   ],
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.spirit.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.spirit.behaviour"
 }

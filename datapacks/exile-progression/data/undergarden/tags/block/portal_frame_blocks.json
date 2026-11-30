@@ -1,0 +1,16 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:deepslate_bricks",
+    "minecraft:cracked_deepslate_bricks",
+    "minecraft:deepslate_tiles",
+    "minecraft:cracked_deepslate_tiles",
+    "minecraft:polished_deepslate",
+    "minecraft:reinforced_deepslate",
+    "undergarden:depthrock_bricks",
+    "undergarden:depthrock_tiles",
+    "undergarden:polished_depthrock",
+    "undergarden:shiverstone_bricks",
+    "undergarden:dreadrock_bricks"
+  ]
+}

@@ -34,7 +34,6 @@
           ]},
         "critters": {"name": "Crabs, shibas, stonelings, the Forgotten, foxhounds, wraiths", "pillar": "fight", "act": 0,
           "role": "Quark's fauna: crabs (crab legs to eat, shells), shibas that fetch, stonelings that carry loot, the Forgotten skeleton, foxhounds that warm a furnace they sit on, and wraiths that drop soul beads.",
-          "gap": "#428",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "beaches, mountains and caves below y 0"},
             {"from": "minecraft:nether", "via": "place", "what": "Nether wastes, basalt deltas and soul sand valleys (Act 4)"}
@@ -73,7 +72,9 @@
             {"from": "minecraft:mobs", "via": "host", "what": "bees, fish, slimes and baby animals"},
             {"from": "minecraft:terrain", "via": "material", "what": "glass, iron and iron bars"},
             {"from": "alexsmobs:creatures", "via": "host", "what": "critters in jars and cages"},
-            {"from": "naturalist:animals", "via": "host", "what": "critters in jars and cages"}
+            {"from": "naturalist:animals", "via": "host", "what": "critters in jars and cages"},
+            {"from": "spawn:creatures", "via": "host", "what": "critters in jars and cages"},
+            {"from": "species:creatures", "via": "host", "what": "critters in jars and cages"}
           ]},
         "flax_and_rope": {"name": "Flax, rope, awnings, buntings, flags", "pillar": "make", "act": 0,
           "role": "Flax is the fibre crop: the pack's one rope (#c:ropes), awnings, buntings, flags and doormats come from it at the loom.",

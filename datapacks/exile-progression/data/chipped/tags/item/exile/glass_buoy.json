@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:glass_buoy",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:small_glass_buoys",
+      "required": false
+    }
+  ]
+}

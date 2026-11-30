@@ -11,6 +11,15 @@ class ResonanceUnitTest {
         assertEquals(100, ResonanceUnit.BOTANIA_MANA.perMb);
         assertEquals(1, ResonanceUnit.ARS_SOURCE.perMb);
         assertEquals(1, ResonanceUnit.VITAE_LP.perMb);
+        assertEquals(1, ResonanceUnit.GOETY_SOUL.perMb);
+    }
+
+    @Test
+    void aCostRoundsUpAndIsNeverNegative() { // #645: a focus's soul cost from the body bar
+        assertEquals(25, ResonanceUnit.GOETY_SOUL.costMb(25));
+        assertEquals(0, ResonanceUnit.GOETY_SOUL.costMb(-3));
+        assertEquals(3, ResonanceUnit.BOTANIA_MANA.costMb(250)); // 2.5 mB of mana costs 3 whole R
+        assertEquals(1, ResonanceUnit.BOTANIA_MANA.costMb(1));
     }
 
     @Test

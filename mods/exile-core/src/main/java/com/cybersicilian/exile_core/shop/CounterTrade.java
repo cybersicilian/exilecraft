@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.shop;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.Optional;
 import net.minecraft.network.FriendlyByteBuf;
@@ -17,7 +18,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -223,7 +223,7 @@ public final class CounterTrade {
             copper[i] = q.map(ShopValues.Quote::copper).orElse(0L);
             kind[i] = q.isEmpty() ? NONE : q.get().market() ? MARKET : BUYS;
         }
-        PacketDistributor.sendToPlayer(p, new Quotes(m.containerId, copper, kind));
+        ToClient.send(p, new Quotes(m.containerId, copper, kind));
     }
 
     private static ResourceLocation id(String path) {

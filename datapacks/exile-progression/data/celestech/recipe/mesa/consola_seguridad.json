@@ -1,5 +1,6 @@
 {
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:plates/steel"
@@ -12,16 +13,24 @@
     },
     "N": {
       "item": "celestech:basic_circuit"
+    },
+    "Q": {
+      "item": "celestech:quantum_circuit"
     }
   },
   "pattern": [
-    " G ",
-    "INI",
-    "CCC"
+    "Q GG Q",
+    "IINNII",
+    "CCCCCC"
   ],
   "result": {
     "count": 1,
     "id": "celestech:security_console"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ]
 }

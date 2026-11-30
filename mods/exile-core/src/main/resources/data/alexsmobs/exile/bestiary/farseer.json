@@ -6,5 +6,7 @@
   "habitat": [
     "minecraft:overworld"
   ],
-  "drops": "alexsmobs:entities/farseer"
+  "drops": "alexsmobs:entities/farseer",
+  "lore": "exile_core.bestiary.alexsmobs.farseer.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.farseer.behaviour"
 }

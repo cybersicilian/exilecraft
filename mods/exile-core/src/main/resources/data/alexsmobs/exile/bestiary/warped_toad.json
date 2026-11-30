@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/warped_toad",
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.warped_toad.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.warped_toad.behaviour"
 }

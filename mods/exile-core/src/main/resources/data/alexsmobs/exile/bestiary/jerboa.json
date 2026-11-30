@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_desert"
   ],
-  "drops": "alexsmobs:entities/jerboa"
+  "drops": "alexsmobs:entities/jerboa",
+  "lore": "exile_core.bestiary.alexsmobs.jerboa.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.jerboa.behaviour"
 }

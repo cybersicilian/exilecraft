@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/devils_hole_pupfish",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.devils_hole_pupfish.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.devils_hole_pupfish.behaviour"
 }

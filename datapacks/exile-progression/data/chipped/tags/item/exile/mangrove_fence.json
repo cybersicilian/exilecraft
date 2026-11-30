@@ -1,0 +1,22 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwfences:mangrove_horse_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mangrove_picket_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mangrove_stockade_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:mangrove_wired_fence",
+      "required": false
+    },
+    "minecraft:mangrove_fence"
+  ]
+}

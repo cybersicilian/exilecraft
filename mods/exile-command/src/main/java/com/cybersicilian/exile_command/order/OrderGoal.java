@@ -87,7 +87,7 @@ public final class OrderGoal extends Goal {
                 set(Order.hold(mob.blockPosition()).withStance(order.stance()));
                 yield false;
             }
-            case RELEASE, STANCE -> {
+            case RELEASE, STANCE, WORK -> {
                 mob.removeData(CommandRegistries.ORDER); // never stored, but harmless if it is
                 yield false;
             }

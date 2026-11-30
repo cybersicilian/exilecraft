@@ -6,5 +6,7 @@
   "habitat": [
     "#minecraft:is_forest"
   ],
-  "drops": "alexsmobs:entities/raccoon"
+  "drops": "alexsmobs:entities/raccoon",
+  "lore": "exile_core.bestiary.alexsmobs.raccoon.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.raccoon.behaviour"
 }

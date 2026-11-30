@@ -1,0 +1,15 @@
+{
+  "entity": "species:ghoul",
+  "kind": "monster",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "species:entities/ghoul",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.species.ghoul.lore",
+  "behaviour": "exile_core.bestiary.species.ghoul.behaviour"
+}

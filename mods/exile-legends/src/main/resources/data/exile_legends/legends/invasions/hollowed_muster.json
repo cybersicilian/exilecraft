@@ -11,7 +11,8 @@
     ]},
     {"groups": [
       {"entity": "minecraft:pillager", "count": 5},
-      {"entity": "minecraft:vindicator", "count": 3, "points": 2, "role": "breacher"}
+      {"entity": "minecraft:vindicator", "count": 3, "points": 2, "role": "breacher"},
+      {"entity": "irons_artifice:illificer", "count": 1, "points": 3}
     ]},
     {"groups": [
       {"entity": "minecraft:pillager", "count": 4},
@@ -21,7 +22,8 @@
     {"groups": [
       {"entity": "minecraft:vindicator", "count": 3, "points": 2, "role": "breacher"},
       {"entity": "minecraft:evoker", "count": 1, "points": 5},
-      {"entity": "minecraft:ravager", "count": 1, "points": 8, "role": "breacher"}
+      {"entity": "minecraft:ravager", "count": 1, "points": 8, "role": "breacher"},
+      {"entity": "irons_artifice:illificer", "count": 2, "points": 3}
     ]}
   ]
 }

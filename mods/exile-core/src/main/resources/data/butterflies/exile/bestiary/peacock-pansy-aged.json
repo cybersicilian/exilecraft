@@ -1,0 +1,11 @@
+{
+  "entity": "butterflies:peacock-pansy-aged",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_plains",
+    "#minecraft:is_savanna"
+  ],
+  "lore": "exile_core.bestiary.butterflies.peacock-pansy-aged.lore",
+  "behaviour": "exile_core.bestiary.butterflies.peacock-pansy-aged.behaviour"
+}

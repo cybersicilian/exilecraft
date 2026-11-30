@@ -1,17 +1,19 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Region;
+import com.cybersicilian.exile_wilderness.geo.Terrain;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -21,19 +23,27 @@ import net.minecraft.tags.StructureTags;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Names as you walk: stepping into a region or onto a river or lake you haven't seen shows its name as a title and
- * records it on the player ("exile_wilderness:places": key -> {name, kind, x, y, z, day}, the same shape as the
- * landmark record, for the map and the survey). Coming back later shows the name quietly above the hotbar. Walking into
- * a village shows its name, from the place it stands, and records it with the landmarks, so the map marks villages too.
+ * Stepping into a region, river or lake rings an arrival bell and records its name on the player
+ * ("exile_wilderness:places": key -> {name, kind, x, y, z, day}, the same shape as the landmark record, for the map
+ * and the survey). Returning rings the same bell (#518); the compass bar's location tag (a {@link PlaceSync} sent
+ * whenever the place or the nearby marks change) always says where you are. A village is named from the place it
+ * stands and recorded with the landmarks, so the map marks villages too.
  */
 public final class PlaceDiscovery {
     public static final String KEY = "exile_wilderness:places";
 
-    /** Where each player last was, so a name shows when it changes and not every check. Not saved. */
-    private record Here(Region.Key region, long water) {
+    /** Where each player last was, so a name shows when it changes and not every check, and what they were last sent. */
+    private record Here(Region.Key region, long water, PlaceSync sent) {
     }
+
+    /** How far the compass bar marks discovered places, and how many at most. */
+    private static final int MARK_RANGE = 1024;
+    private static final int MARK_MAX = 24;
+    /** How near a peak's top (in blocks, each way) counts as having climbed it. */
+    private static final int PEAK_REACH = 24;
 
     private static final Map<UUID, Here> HERE = new ConcurrentHashMap<>();
     private static final Map<Long, CompletableFuture<String>> VILLAGES = new ConcurrentHashMap<>();
@@ -50,40 +60,95 @@ public final class PlaceDiscovery {
             return;
         }
         Geography g = Places.of(player.serverLevel());
+        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, 0, PlaceSync.EMPTY));
         if (g == null) {
+            if (was.sent() != PlaceSync.EMPTY) { // left the overworld: the tag and the marks go
+                PacketDistributor.sendToPlayer(player, PlaceSync.EMPTY);
+                HERE.put(player.getUUID(), new Here(null, 0, PlaceSync.EMPTY));
+            }
             return;
         }
         BlockPos pos = player.blockPosition();
-        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, 0));
-        Here now = was;
+        Region.Key regionKey = was.region();
+        String regionName = was.sent().region();
         Optional<Region> region = g.regionNow(pos.getX(), pos.getZ());
-        if (region.isPresent() && !region.get().key().equals(was.region())) {
+        if (region.isPresent()) {
             Region r = region.get();
-            now = new Here(r.key(), now.water());
-            arrive(player, "region:" + r.key().id(), r.title(), "region/" + r.kind().id,
-                    new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(r.kind().label));
+            regionName = r.title();
+            if (!r.key().equals(was.region())) {
+                regionKey = r.key();
+                arrive(player, "region:" + r.key().id(), r.title(), "region/" + r.kind().id,
+                        new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(r.kind().label));
+            }
+            Region.Peak peak = r.peak();
+            if (peak != null && Math.abs(pos.getX() - peak.x()) <= PEAK_REACH && Math.abs(pos.getZ() - peak.z()) <= PEAK_REACH) {
+                arrive(player, "peak:" + r.key().id(), peak.name(), "peak", new BlockPos(peak.x(), peak.y(), peak.z()),
+                        Component.literal("Peak"));
+            }
         }
+        // A river is traced off-thread; until it is known, keep what we last said rather than flicker.
+        long waterId = was.water();
+        String waterName = was.sent().water();
         Optional<WaterBody> water = g.waterNow(pos.getX(), pos.getZ());
-        if (water.isPresent() && water.get().id() != was.water()) {
+        if (water.isPresent()) {
             WaterBody w = water.get();
-            now = new Here(now.region(), w.id());
-            arrive(player, w.kind().id + ":" + w.id(), w.title(), w.kind().id, pos, Component.literal(w.kind().label));
-        }
-        if (now != was) {
-            HERE.put(player.getUUID(), now);
+            waterName = w.title();
+            if (w.id() != was.water()) {
+                waterId = w.id();
+                arrive(player, w.kind().id + ":" + w.id(), w.title(), w.kind().id, pos, Component.literal(w.kind().label));
+            }
+        } else if (g.ground(pos.getX(), pos.getZ()) != Terrain.Ground.RIVER) { // still water or the sea: unnamed, or quick
+            waterId = 0;
+            waterName = "";
         }
         village(player, g, pos);
+        String innerKey = LandmarkDiscovery.keyHere(player);
+        String inner = LandmarkDiscovery.nameHere(player, innerKey);
+        String byKey = innerKey != null ? innerKey : regionKey == null ? null : "region:" + regionKey.id();
+        String by = byKey == null ? null : Discoveries.firstBy(player.server, byKey);
+        PlaceSync sync = new PlaceSync(inner == null ? "" : inner, regionName, waterName, by == null ? "" : by,
+                marks(player, pos));
+        if (!sync.equals(was.sent())) {
+            PacketDistributor.sendToPlayer(player, sync);
+        }
+        Here now = new Here(regionKey, waterId, sync);
+        if (!now.equals(was)) {
+            HERE.put(player.getUUID(), now);
+        }
     }
 
-    /** First time: a title and a record. Again: the name above the hotbar. */
+    /** The compass bar's marks: discovered villages and landmarks within range, nearest first, and the Foundry. */
+    private static List<PlaceSync.Mark> marks(ServerPlayer player, BlockPos pos) {
+        CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
+        List<PlaceSync.Mark> out = new ArrayList<>();
+        for (String key : all.getAllKeys()) {
+            CompoundTag e = all.getCompound(key);
+            int x = e.getInt("x");
+            int z = e.getInt("z");
+            if (Math.abs(x - pos.getX()) <= MARK_RANGE && Math.abs(z - pos.getZ()) <= MARK_RANGE) {
+                out.add(new PlaceSync.Mark("village".equals(e.getString("kind")) ? "village" : "landmark", x, z));
+            }
+        }
+        out.sort(Comparator.comparingLong(m -> (long) (m.x() - pos.getX()) * (m.x() - pos.getX())
+                + (long) (m.z() - pos.getZ()) * (m.z() - pos.getZ())));
+        List<PlaceSync.Mark> marks = new ArrayList<>(out.subList(0, Math.min(MARK_MAX, out.size())));
+        marks.add(new PlaceSync.Mark("foundry", 0, 0)); // the Sunken Foundry, which everything points toward
+        return List.copyOf(marks);
+    }
+
+    /** First time: a record, the bell and the credit. Again: the bell (the location tag already says where). */
     private static void arrive(ServerPlayer player, String key, String name, String kind, BlockPos at, Component label) {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
         if (all.contains(key)) {
-            player.displayClientMessage(Component.literal(name).withStyle(ChatFormatting.GOLD), true);
+            LandmarkDiscovery.announce(player, name, label); // #518: coming back rings the same bell
             return;
         }
         CompoundTag entry = new CompoundTag();
         entry.putString("name", name);
+        String in = kind.startsWith("region") ? null : LandmarkDiscovery.regionOf(player, at);
+        if (in != null) {
+            entry.putString("in", in);
+        }
         entry.putString("kind", kind);
         entry.putInt("x", at.getX());
         entry.putInt("y", at.getY());
@@ -91,7 +156,8 @@ public final class PlaceDiscovery {
         entry.putLong("day", player.level().getDayTime() / 24000L);
         all.put(key, entry);
         player.getPersistentData().put(KEY, all);
-        LandmarkDiscovery.announce(player, name, label);
+        LandmarkDiscovery.announce(player, name, Discoveries.credit(player, key, kind.startsWith("region") ? "region" : kind, at, label));
+        ExileWilderness.LOGGER.info("Places: {} found {} ({}) at {}", player.getGameProfile().getName(), name, kind, at.toShortString());
     }
 
     /** A vanilla village: named once from its site, off the server thread, then announced like a landmark. */
@@ -111,11 +177,12 @@ public final class PlaceDiscovery {
         String name = VILLAGES.computeIfAbsent(chunk, c -> CompletableFuture.supplyAsync(() -> {
             List<String> names = g.settlementNames(at.getX(), at.getZ());
             return names.isEmpty() ? null : names.get(0);
-        }, Util.backgroundExecutor()).exceptionally(t -> null)).getNow(null);
+        }, Places.work()).exceptionally(t -> null)).getNow(null);
         if (name == null) {
             return; // still working it out; the next check announces it
         }
         LandmarkDiscovery.record(player, all, key, name, "village", at);
-        LandmarkDiscovery.announce(player, name, Component.literal("Village"));
+        LandmarkDiscovery.announce(player, name, Discoveries.credit(player, key, "village", at, Component.literal("Village")));
+        ExileWilderness.LOGGER.info("Places: {} found the village {} at {}", player.getGameProfile().getName(), name, at.toShortString());
     }
 }

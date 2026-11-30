@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:gunpowder"
+    },
+    "$": {
+      "item": "minecraft:redstone"
+    },
+    "*": {
+      "item": "minecraft:ghast_tear"
+    },
+    "B": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    " BB",
+    "#*B",
+    "$# "
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:bloodletting_tip_modifier"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "P": {
+      "tag": "c:ingots/prometheum"
+    },
+    "a": {
+      "item": "ae2:quartz_glass"
+    },
+    "b": {
+      "item": "ae2:fluix_pearl"
+    }
+  },
+  "pattern": [
+    "aabbaa",
+    "a    a",
+    "b PE b",
+    "b EP b",
+    "a    a",
+    "aabbaa"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:quantum_link"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}
