@@ -289,4 +289,7 @@ Ian: "Paraglider early, cut glider". Paragliders replaces the Ornithopter Glider
 - **Spirit Orbs**: one loot-modifier file per structure family in `data/paraglider/loot_modifiers/exile/` (YUNG's,
   Dungeons and Taverns, the Sunken Foundry vault, Mowzie's chests) and four per act boss and Twilight boss. Four buy a
   Heart Container at a Wayside Statue (renamed Goddess Statue). Stamina Vessels, elixirs and the Horned Statue are cut.
+- **Where the statues stand** (#653): villages and Tarrey Town (Paragliders' own), the niche of a tended wayside shrine
+  (a third of them; Exile Wilderness `SettlerWayside`), and every new town: placing an Exile Commons charter sets the
+  town's statue down beside it to raise in the square.
 
