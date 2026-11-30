@@ -47,14 +47,6 @@ Frontier biomes, and the Sunken Foundry at the world's center.
     ordering="NONE"
     side="BOTH"
 
-# Immersive Portals: the Descent becomes a see-through drop into the Nether. Without it, a teleport.
-[[dependencies.${mod_id}]]
-    modId="immersive_portals_core"
-    type="optional"
-    versionRange="[6.0,)"
-    ordering="NONE"
-    side="BOTH"
-
 [[dependencies.${mod_id}]]
     modId="exile_commons"
     type="required"

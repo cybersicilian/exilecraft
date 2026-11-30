@@ -417,10 +417,6 @@ file = "config/immersive_melodies.json"
 hash = "80507a5abd8ab605ab8e52ffa5d43157facb06902b56f39b3f28e8defec68b42"
 
 [[files]]
-file = "config/immersive_portals.json"
-hash = "9048dd6c24161cdbeb032cd4614c13b8cc9dd02bc0829a8cee54c5bcf36d7b2a"
-
-[[files]]
 file = "config/immersive_weathering-common.toml"
 hash = "5636d0b9c29534507900435859693e22c78556459a20a7defb7b8d3df1884435"
 
@@ -1757,11 +1753,6 @@ metafile = true
 [[files]]
 file = "mods/immersive-melodies.pw.toml"
 hash = "39cd237dbf3da57a49ca7fd0db1a5a4ed65179e8a1c242677059fcdc721fa3db"
-metafile = true
-
-[[files]]
-file = "mods/immersive-portals-sodium-iris-dh-compat-fork.pw.toml"
-hash = "a68c466c09e6298d9473e88d89834bad62310a31c474ad8d125a3d89a83d4ba5"
 metafile = true
 
 [[files]]

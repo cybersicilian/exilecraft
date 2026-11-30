@@ -75,7 +75,6 @@
     "FishingHookAccess",
     "RetiredFurnaceMixin",
     "RetiredHopperMixin",
-    "PortalGateMixin",
     "TwilightPortalLitMixin",
     "RecipeManagerRulesMixin",
     "KegHandUseMixin",

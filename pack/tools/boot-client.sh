@@ -17,7 +17,7 @@
 #   CLIENT_TOUR     an Exile Lens tour file to run instead of the plain boot tour (its first shot must be named "boot",
 #                   which is how a reached world is detected)
 #   CLIENT_OURS=0   leave out our own built mods (default: in, as boot-test.sh's BOOT_OURS; Exile Compat carries the
-#                   Sable and Immersive Portals mixin fixes, so a full-pack client without it crashes at load, #637)
+#                   pack's mixin fixes, #637)
 #
 # The world is made by Exile Lens (mods/exile-lens, dev only, copied in from its build/libs jar) running tours/boot.json:
 # it waits for the world, takes one screenshot and quits. The client refuses to start while another Minecraft client
@@ -59,7 +59,7 @@ if [ "${CLIENT_OURS:-1}" = 1 ]; then
   done
   [ -n "${stale:-}" ] && echo "warning: built before their latest source change (run ./gradlew buildMods):$stale" >&2
   if [ -n "$ours" ]; then echo "Our mods:$ours"
-  else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): no Exile Compat, so Sable and Immersive Portals clash (#637)" >&2; fi
+  else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): no Exile Compat and its mixin fixes (#637)" >&2; fi
 fi
 for jar in ${CLIENT_EXTRA:-}; do cp "$jar" "$GAME/mods/"; done
 # Last, so it also leaves out our own built jars (a half-ported mod in mods/*/dist).
