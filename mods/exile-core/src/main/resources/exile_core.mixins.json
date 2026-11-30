@@ -77,7 +77,9 @@
     "BakingMatWorkMixin",
     "CheeseFormWorkMixin",
     "CheeseFormTakeMixin",
-    "CookingPotHandUseMixin"
+    "CookingPotHandUseMixin",
+    "CreateStoreBlocksMixin",
+    "ToolboxBlocksMixin"
   ],
   "client": [
     "ActionBarMixin",

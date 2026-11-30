@@ -104,6 +104,8 @@ legacy chromatic items and Encased's creative, radiance, shadow steel, chorium a
    recipe pays x5 Engineering.
 8. **Blocks stay out of vaults.** What: item vaults, item silos and toolboxes refuse placeable blocks. Why: storage
    rule (blocks go in the world, not in a box). Where: Core #16. Done when a vault rejects a placeable block.
+   Done (#919): Core's `CreateStoreBlocksMixin` (vault and silo handlers) and `ToolboxBlocksMixin`, checked by
+   `CreateStoresGameTest`.
 9. **Rubber belts.** What: the belt recipe uses dried kelp until raw rubber exists (materials table). Why: belts are
    rubber in the materials table. Where:
    materials, then a recipe change here. Done when belts take `#c:` raw rubber.
