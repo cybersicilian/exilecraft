@@ -264,7 +264,7 @@ final class LensClient {
         if (tour.has("stops")) {
             for (JsonElement e : tour.getAsJsonArray("stops")) {
                 JsonObject s = e.getAsJsonObject();
-                String stopName = s.get("name").getAsString();
+                String stopName = s.has("name") ? s.get("name").getAsString() : null;
                 List<Phase> phases;
                 if (s.has("phases")) {
                     phases = new ArrayList<>();

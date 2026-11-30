@@ -14,15 +14,17 @@ import java.util.List;
  *   <li>Immersive Portals {@code @Overwrite}s {@code Player.canPlayerFitWithinBlocksAndEntitiesWhen} at priority 1000,
  *       and Mixin refuses Sable's same-priority {@code player_standup.PlayerMixin} wrap inside it, so the client
  *       crashes at start-up.
+ *   <li>Gears n' Kinetics' remapping mixins, a callback on every {@code getBlock} and {@code getItem} for a swap the
+ *       pack's cuts make moot ({@link CompatPatch#GNKINETICS_REMAPPING}, #1047).
  * </ul>
  *
- * Our replacement mixin in each case does the same job at a priority above Immersive Portals'.
+ * In the portal cases our replacement mixin does the same job at a priority above Immersive Portals'.
  */
 public final class CompatCanceller implements MixinCanceller {
     @Override
     public boolean shouldCancel(List<String> targetClassNames, String mixinClassName) {
         String name = mixinClassName.replace('/', '.');
         return Arrays.stream(CompatPatch.values())
-                .anyMatch(p -> p.replaces().filter(name::equals).isPresent() && p.active());
+                .anyMatch(p -> p.replaces().contains(name) && p.active());
     }
 }
