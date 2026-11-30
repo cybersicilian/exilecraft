@@ -59,6 +59,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 Exile: SCP merge (2026-11-30): preserved the branch’s carbuncle and Composer work while incorporating the newer main taxonomy, guide and Biomancy design. The Quiet has no survival entrance yet; specimen completion and design remain under #521 and #522.
+2026-11-29: Knapping clarity ([#289](https://github.com/cybersicilian/friendsgiving-mc-27/issues/289)) was seen in a dev client and the issue closed (handoff `h-e2c5dc`). The requested #519 re-fix and client tour commits are already ancestors of main.
 
 2026-11-30: Merged local `main` into `claude/spellcraft-dual-cast`. Main already includes the reported-school dual-cast test and the server-start spell configuration fix (#663); the regression and main's additional event checks are retained.
 
@@ -219,7 +220,6 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - [#286](https://github.com/cybersicilian/friendsgiving-mc-27/issues/286): clay forming controls: no accidental form change when clay runs out, backward cycling, a whole-form view or layer count.
 - [#287](https://github.com/cybersicilian/friendsgiving-mc-27/issues/287): native copper has no source; the first_copper hint and its melting row are dead.
 - [#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288): verify crucible pours: casting matches `#c:molten_copper`, the crucible makes `tconstruct:molten_copper`.
-- [#289](https://github.com/cybersicilian/friendsgiving-mc-27/issues/289): knapping clarity: soft-stone tooltip on servers, hint matches, empty chert tag, head hints.
 - [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274): Ian's verdicts on the inspiration wave in `docs/inspiration/`.
 - [#298](https://github.com/cybersicilian/friendsgiving-mc-27/issues/298): Carry On gated by Construction. (…)
 - [#314](https://github.com/cybersicilian/friendsgiving-mc-27/issues/314): bug collecting (Bok's Butterflies, critter jars). (…)
@@ -280,6 +280,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-30 02:38 MST** · codex-mcp-client · `h-b567db` — Resolved the current main merge; kept the food ledger's new ordering, hauler cleanup and current manifest. **Next:** Composite can merge the branch; Modular Golems integration remains #629 and in-world checks #632.
 - **2026-11-30 02:28 MST** · codex-mcp-client · `h-6245ed` — Resolved the in-progress origin/main merge into modular golems, retaining newer pack content and both hauler improvements. **Next:** Composite can merge the branch after verification; remaining construct integration is #629 and in-world checks are #632.
 - **2026-11-30 02:22 MST** · codex-mcp-client · `h-c33699` — Merged main into the Modular Golems branch, preserving newer pack changes and golem integration. **Next:** Composite can merge the resolved branch; remaining golem integration is #629 and boot checks are deferred to #632.
+- **2026-11-29 21:18 MST** · local-agent-mode-eng-journal · `h-96fcc2` — Mod wave 1129f on main (37404969): Create: Aeroworks, Streams Reflowing, CC:C Bridge (Animatronic + Target only), Mystical Agradditions (Insanium Act 9, boss seeds, paxels from grist blocks), Farmer's Spell (Gluttony school + arcane pot; gear, orbs, rings, st… **Next:** #895 in-world checks at the next boot; #896 measure Async, keep or drop; #897 name tag rename from the hand in Exile Core. **Issues:** opened #895, #896, #897.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
