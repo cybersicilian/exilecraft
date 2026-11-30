@@ -19,7 +19,7 @@ How an act is found: a structure's earliest ring (mods/exile-wilderness/.../ring
 floor if it has one, the Nether at 4 and the End at 8. A table takes the lowest act of the live structures whose
 templates (walked through their jigsaw pools) or tables reach it.
 """
-import copy, csv, glob, gzip, io, json, os, re, struct, sys
+import copy, glob, gzip, io, json, os, re, struct, sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,6 +28,7 @@ sys.path.insert(0, HERE)
 import gen_loot as G  # noqa: E402  (rules only)
 sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
 import structure_loot as SL  # noqa: E402  (the one writer of structure tables; we take only what it leaves)
+from ledger_rows import upsert  # noqa: E402
 
 NS = "nova_structures"
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -410,14 +411,18 @@ def title(sid):
     return sid.split(":", 1)[1].replace("_", " ").capitalize()
 
 
+# Ledger calls made by hand on rows this fitter writes: they win over what it would write (#1041).
+HAND = {f"structure:{NS}:{p}": dict(gate="ocean/underground, every ring, levels 5-12", change="hook", mechanism="core-hook",
+                                    notes="oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)")
+        for p in ("deepslate_camp", "undead_crypt", "underground_house")}
+
+
 def ledger(pol, tact, stats):
-    with open(LEDGER, newline="", encoding="utf-8") as f:
-        rows = list(csv.reader(f))
-    head, body = rows[0], [r for r in rows[1:] if r and r[0] != NS]
+    """Its structure and loot rows, replaced in place; rows under nova_structures it doesn't write (the traders,
+    functions, enchantment) stay, and a structure the jar no longer has loses its row (#1041)."""
     new = []
     def row(**kw):
-        r = dict({c: "" for c in head}, mod=NS, **kw)
-        new.append([r[c] for c in head])
+        new.append(dict(kw, mod=NS, **HAND.get(kw["item"], {})))
     for sid, p in sorted(pol.items()):
         if sid.startswith("minecraft:"):  # D&T's biome override of a vanilla village: the vanilla family's row
             continue
@@ -451,9 +456,7 @@ def ledger(pol, tact, stats):
         "fortress pieces, jungle and swamp houses, ruins)", kind="loot", act="1", gate="by the ring each chest stands in",
         change="loot", mechanism="datapack", notes="19 new paths, none colliding with the vanilla family's tables; "
         "graded by structure_loot.py (its Nether glob takes nether_fortress/*)")
-    out = io.StringIO()
-    csv.writer(out, lineterminator="\n").writerows([head] + body + new)
-    open(LEDGER, "w", encoding="utf-8").write(out.getvalue())
+    upsert(LEDGER, new, owned=lambda r: r["mod"] == NS and r["item"].startswith(f"structure:{NS}:"))
     return len(new)
 
 
