@@ -76,3 +76,15 @@ room's storage rate (`Spoilage.kept`): cellar 0.5, icebox 0.25, cold room 0.1, w
 numbers: a tank is an open container (factor 1.0), so it never beats a crock in the same room. Only Create's fluid
 tanks keep (basins, drains, spouts and pipes hold fluid briefly and age it as a warm room); a batch moving between
 tanks keeps the later settle day, so at most a day of cold credit is lost on a transfer.
+
+## Second card on metals and fishing (Ian, 30 Nov)
+- **Slag Regent (#930):** repeatable is fine. The Keeper's Crucible comes back from crafting, so the summon costs only
+  magma cream.
+- **Alloy routes (#930):** only the Tinkers smeltery needs the crucible. Create's mixer stays a separate road to bronze
+  and brass.
+- **Brine lithium (#946):** Act 5 on the superheated mixer, a 25% chance, as built.
+- **Enderite (#1073):** Enderite heads also break Foundry stone (`exile_tinkers:foundry_breakers`), beside Displace.
+- **Legend Seeker (#1153):** map marks for the two biome legendaries. The other five show as ripples and a glint on the
+  water at their hour and depth, seen only by a player who has the node.
+- **Lures (#1151):** wear out after about 64 casts and are mended at the bench. **Night lines (#1152):** a baited rod
+  set in a rod-holder block.
