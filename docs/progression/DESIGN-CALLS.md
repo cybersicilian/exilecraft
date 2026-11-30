@@ -2348,3 +2348,6 @@ update). One call per mod; each names the mod's one verb.
 
 1. **Mouse Tweaks (#882): keep.** Verb: moving items by drag and scroll in the screens we keep. Client only, no
    content, defaults kept. Its one risk is the 1x1 inventory and pack frames; that look goes to the playtest (#672).
+2. **Create: Train Perspective (#883): keep.** Verb: the camera leans with the train you ride. Client only, no
+   content. Budget: one camera transform per frame while seated on a train, so no row of the #36 budget moves
+   (`BOOT-TEST.md` fps table); measured with the rest in #344.

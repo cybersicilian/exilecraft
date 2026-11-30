@@ -221,6 +221,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Jetpack | `create-jetpack` | 5.2.1 | LicenseRef-Custom |  |
 | Steam 'n' Rails Neoforge | `create-steam-n-rails-1.21.1` | 0.2.1+neoforge-mc1.21.1 | LGPL-3.0-or-later | Unofficial 1.21.1 port; test first |
 | Create: Hypertubes | `hypertube` | 0.6.1 | Apache-2.0 | Both sides (Ian's list, 2026-11-29). Ride a powered glass tube between entrances in a base, from Act 3 (brass, Engineering 15). Trains stay the long haul. In active development upstream (docs/progression/design-calls-mod-wave-1129d.md) |
+| Create: Train Perspective | `create-train-perspective` | 1.1.1 | MIT | Client only (#883). The camera leans and turns with the train you ride, first and third person. No content; defaults kept. Expected fps cost in `BOOT-TEST.md` (fps budget table) |
 | Create Train Parts | `create-train-parts` | 0.6.1 | MIT |  |
 | Create: Bells & Whistles | `bellsandwhistles` | v0.4.7-1.21.1 | GPL-3.0-or-later |  |
 | Create: Blocks & Bogies | `blocks-bogies` | 1.0.8-1.21.1 | LGPL-3.0-only |  |
