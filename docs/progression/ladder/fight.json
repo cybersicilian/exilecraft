@@ -75,7 +75,21 @@
       ],
       "status": "designed",
       "issue": "#1073",
-      "notes": "Built at Act 3: Tinkers bronze, cast cannons on bronze mounts (Siegecraft), the nailgun, the Wilden Chimera. The broadhead is #1073; verdigris alloy as a Tinkers material is #934 (verdigris is its ingredient, crushed from patina copper)."
+      "notes": "Built at Act 3: Tinkers bronze, cast cannons on bronze mounts (Siegecraft), the nailgun, the Wilden Chimera. The broadhead is #1073; verdigris alloy as a Tinkers material is #934 (verdigris is its ingredient, crushed from patina copper).",
+      "also": [
+        {
+          "verb": "Make the wall the weapon: a heavyweight chain on a melee tool shoves harder on a full hit, and a foe slammed into a wall takes the impact (Wrecking).",
+          "materials": [
+            "heavyweight"
+          ],
+          "gate": "Boundroids in the Magnetic Caves; the Tinker's worktable",
+          "by": [
+            "exile_tinkers:modifiers",
+            "alexscaves:creatures"
+          ],
+          "status": "built"
+        }
+      ]
     },
     "4": {
       "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manasteel pays its wear from carried mana, ironwood roots you, steeleaf tends the garden.",
@@ -98,7 +112,21 @@
         "undergarden:metals"
       ],
       "status": "built",
-      "notes": "Ironwood's and steeleaf's verbs are the material-roles settlement (#404). Folding (Damascus) is #302. Obsidian's blast-proof plates become the obsidian-faced shield (#543). Mowzie's and Twilight's bosses run beside the act."
+      "notes": "Ironwood's and steeleaf's verbs are the material-roles settlement (#404). Folding (Damascus) is #302. Obsidian's blast-proof plates become the obsidian-faced shield (#543). Mowzie's and Twilight's bosses run beside the act.",
+      "also": [
+        {
+          "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
+          "materials": [
+            "abyssal amethyst"
+          ],
+          "gate": "the Maze Mother and the Ice Maze's treasure pouches; the Tinker's worktable",
+          "by": [
+            "exile_tinkers:modifiers",
+            "aquamirae:ice_maze"
+          ],
+          "status": "built"
+        }
+      ]
     },
     "5": {
       "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, and forgotten metal is at home in the Undergarden. Netherite is an upgrade, never a tier.",
@@ -146,7 +174,27 @@
       ],
       "status": "designed",
       "issue": "#1073",
-      "notes": "Built beside it: gravitite's Uplift, terrasteel's Terra Beam and elementium's Pixie Kin (#633, #766). The Warden's rework is #562; the Sculk tine trophy #543."
+      "notes": "Built beside it: gravitite's Uplift, terrasteel's Terra Beam and elementium's Pixie Kin (#633, #766). The Warden's rework is #562; the Sculk tine trophy #543.",
+      "also": [
+        {
+          "verb": "Fit out for the dark below: shadow silk armour shrouds you from mobs in the dark (Shrouded), a sculk bone helmet lights moving creatures before you strike (Echolocation), resonarium plating takes the Warden's sonic boom down a fifth per piece (Sonic Ward), corrodent teeth make arrows bore through stone (Burrowing), and a soul crystal keeps a Soulbound tool with you through death.",
+          "materials": [
+            "shadow silk",
+            "sculk bone",
+            "resonarium",
+            "corrodent teeth",
+            "soul crystal"
+          ],
+          "gate": "the Forlorn Hollows and the Otherside; the Tinker's worktable; Tailoring 38 for shadow silk",
+          "by": [
+            "exile_tinkers:modifiers",
+            "tconstruct:modifiers",
+            "alexscaves:creatures",
+            "deeperdarker:otherside"
+          ],
+          "status": "built"
+        }
+      ]
     },
     "7": {
       "verb": "Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering.",

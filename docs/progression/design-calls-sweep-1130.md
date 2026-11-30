@@ -387,3 +387,14 @@ Defaults taken (Ian may overrule):
    (cancel at opening, not close: First Aid re-queues a notice that closes unconfirmed).
 3. **Unattended Exile Lens runs keep other mods' screens shut until the tour's first stop** (`LensClient
    .onScreenOpening`), so a join notice can't stall a boot test again. Vanilla screens (loading, pause) are left alone.
+
+## The depth drops' ladder cells (#1242)
+
+Defaults taken to give #347's seven depth drops their ladder jobs:
+
+1. **All seven sit in the Fight pillar, as `also` tracks** beside each act's headline: heavyweight (Wrecking) at Act 3,
+   abyssal amethyst (Abyssal Sight) at Act 4, and shadow silk, sculk bone, resonarium, corrodent teeth and the soul
+   crystal at Act 6 as one "fit out for the dark below" kit. Each is a Tinkers modifier, which is the Fight pillar's
+   `exile_tinkers:modifiers` slot; the headlines (the broadhead, tempering, Hushed) stay unchanged.
+2. **The soul crystal goes to Fight, not Magic.** Its role row is `gear`: it feeds Tinkers' Soulbound in the echo shard's
+   place, so its verb (keep a tool through death) is gear, and Magic 6's forbidden school doesn't use it.
