@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,9 +21,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
@@ -75,12 +74,17 @@ public final class FishRelease {
         return FishingRules.undersized(length(stack), legal(stack));
     }
 
-    /** Whether {@code player} is facing water within reach. */
+    /** Whether {@code player} is facing water within reach: the first non-air step along the look is water. */
     static boolean facingWater(Player player) {
+        Level level = player.level();
         Vec3 eye = player.getEyePosition();
-        Vec3 end = eye.add(player.getLookAngle().scale(THROW_REACH));
-        BlockHitResult hit = player.level().clip(new ClipContext(eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, player));
-        return hit.getType() == HitResult.Type.BLOCK && player.level().getFluidState(hit.getBlockPos()).is(FluidTags.WATER);
+        Vec3 look = player.getLookAngle();
+        for (double d = 0.25; d <= THROW_REACH; d += 0.25) {
+            BlockPos at = BlockPos.containing(eye.add(look.scale(d)));
+            if (level.getFluidState(at).is(FluidTags.WATER)) return true;
+            if (!level.getBlockState(at).getCollisionShape(level, at).isEmpty()) return false;
+        }
+        return false;
     }
 
     /**

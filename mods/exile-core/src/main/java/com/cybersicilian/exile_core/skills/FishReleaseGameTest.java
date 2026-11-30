@@ -54,8 +54,14 @@ public final class FishReleaseGameTest {
     public static void fishing45LetsAnUndersizedFishGoAndKeepsALegalOne(GameTestHelper h) {
         if (!ModList.get().isLoaded(Fishing.TIDE)) { h.succeed(); return; } // skipped without Tide
         h.setBlock(new BlockPos(1, 0, 1), Blocks.WATER);
+        for (int y = 1; y <= 4; y++) h.setBlock(new BlockPos(1, y, 1), Blocks.AIR);
         ServerPlayer angler = angler(h, FishingRules.RELEASE_LEVEL, "release_45");
-        if (!FishRelease.facingWater(angler)) { h.fail("the angler should be facing the water below"); return; }
+        if (!FishRelease.facingWater(angler)) {
+            h.fail("the angler should be facing the water below: eye " + h.relativeVec(angler.getEyePosition()) + " look "
+                    + angler.getLookAngle() + " column " + h.getBlockState(new BlockPos(1, 3, 1)) + "/" + h.getBlockState(new BlockPos(1, 2, 1))
+                    + "/" + h.getBlockState(new BlockPos(1, 1, 1)) + "/" + h.getLevel().getFluidState(h.absolutePos(new BlockPos(1, 0, 1))));
+            return;
+        }
         ItemStack small = fish(1.0);
         double legal = FishRelease.legal(small);
         if (legal <= 0) { h.fail("the arapaima has no legal length: is data_maps/item/legal_length.json loaded?"); return; }
