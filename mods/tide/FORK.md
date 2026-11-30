@@ -77,7 +77,8 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
 7. **Tackle by hand on other mods' rods.** On NeoForge's item-stacked-on-other event, `compat/ForeignRods.stackOn`
    lets a hook, line or bobber right-clicked onto a `#tide:casts_tide_hook` rod in an inventory clip on (the one it
    had comes back to the cursor), and bait go in and out as on Tide's own rods (#349). So the Tinkers rod takes Tide's
-   tackle without the angling table; once that is checked in game, Tide's rods and the angling table can be cut.
+   tackle without the angling table, and Tide's rods and the angling table are cut from the pack (recipe rule
+   `exile_core/exile/recipe_rules/tide.json`, their chest loot off, `overrideVanillaRod=false`).
 
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
@@ -87,9 +88,8 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
 
 ## Still to do (issues)
 
-- #349: the Tinkers rod casts Tide's hook (change 5) and takes Tide's tackle and bait by hand (change 7). Still to do:
-  a GameTest or playtest of tackle on the Tinkers rod, then cut Tide's rods and the angling table (recipe rule and
-  ledger rows) and turn `overrideVanillaRod` off.
+- #349: the Tinkers rod casts Tide's hook (change 5) and takes Tide's tackle and bait by hand (change 7); Tide's rods
+  and the angling table are cut. Left: a dev-world look that a Tinkers rod catches a gated Tide fish (#672).
 - #351: done (per-biome data in `tools/fishing/gen_frontier_fish.py`, renames in change 6).
 - #352: Create: Integrated Farming's net as the trawler (river fish only).
 - #353: bait from mixers and the bonuses are in; size and release and the perk nodes are still to do.

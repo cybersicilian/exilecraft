@@ -554,7 +554,7 @@ hash = "4c8abdb9b1be5da22ca17babc1923b12b9ca503f540054d96a36e05c5d45528a"
 
 [[files]]
 file = "config/tide/tide_server.json"
-hash = "e5a0c895128eb4bc373d70944f044372003bd17f400b1e01d804ac277724b256"
+hash = "4d0db7298ac27d5a2bf39bacab395ba781f90b9e11bec9e6eccb218ed70c728c"
 
 [[files]]
 file = "config/twilightforest-common.toml"

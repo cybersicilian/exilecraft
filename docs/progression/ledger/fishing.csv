@@ -107,19 +107,19 @@ tide,tide:voidseeker,Voidseeker,item,10,Fishing 99 (each biome's legendary fish)
 tide,tide:*_bucket,Fish buckets,item,0,A water bucket and a live fish (Tide's bucketable fish),,,,keep,none,,Act of the fish inside; water and lava sources are finite
 tide,tide:*_spawn_egg,Fish spawn eggs,item,0,Creative only,,,,hide,datapack,,
 tide,mob:tide:*,Tide fish,mob,0,Spawn by biome (Tide's spawn configs),,,,keep,none,,Same waters as the catches; killing one is not a catch and pays no Fishing XP
-tide,tide:*_fishing_rod,Tide fishing rods,item,0,"Tide's recipes and loot (wooden to netherite, crystal, echo, midas, blazing, prismarine, honeycomb, sunflower, village)",,,,keep,none,,"Interim: the only rods that cast Tide's hook until the Tinkers rod does (#349), then cut, replaced by tconstruct:fishing_rod. overrideVanillaRod makes minecraft:fishing_rod Tide's basic rod; its recipe stays cut (gear)"
-tide,tide:angling_table,Angling Table,block,0,Planks and string at the carpentry bench (Tide's recipe),,,,keep,none,,"Interim: fits hooks, lines and bobbers to Tide's rods; cut with them (#349)"
-tide,tide:fishing_hook,Fishing Hook,item,0,Iron nugget,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
-tide,tide:permafrost_hook,Permafrost Hook,item,1,Ice (cold water),,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
-tide,tide:lavaproof_hook,Lavaproof Hook,item,4,Nether materials,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
-tide,tide:fiery_hook,Fiery Hook,item,4,Blaze heat,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
-tide,tide:twilight_hook,Twilight Hook,item,4,Twilight Forest materials,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
-tide,tide:void_hook,Hook of the Depths,item,8,End materials,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
-tide,tide:fishing_line,Fishing Line,item,0,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
-tide,tide:copper_line,Copper Line,item,0,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
-tide,tide:iron_line,Iron Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
-tide,tide:golden_line,Golden Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
-tide,tide:diamond_line,Diamond Line,item,5,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
+tide,tide:*_fishing_rod,Tide fishing rods,item,-,"Not offered: recipes cut (recipe_rules/tide.json), chest loot off (data/tide/loot_modifiers)",,,,cut,datapack,tconstruct:fishing_rod,"The Tinkers rod casts Tide's hook and takes its tackle by hand (Tide fork changes 5 and 7, #349); overrideVanillaRod=false"
+tide,tide:angling_table,Angling Table,block,-,Not offered: recipe cut (recipe_rules/tide.json),,,,cut,datapack,Tackle by hand on the Tinkers rod (Tide fork change 7),A menu for what a right-click does (#349)
+tide,tide:fishing_hook,Fishing Hook,item,0,Iron nugget,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
+tide,tide:permafrost_hook,Permafrost Hook,item,1,Ice (cold water),,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
+tide,tide:lavaproof_hook,Lavaproof Hook,item,4,Nether materials,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
+tide,tide:fiery_hook,Fiery Hook,item,4,Blaze heat,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
+tide,tide:twilight_hook,Twilight Hook,item,4,Twilight Forest materials,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
+tide,tide:void_hook,Hook of the Depths,item,8,End materials,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
+tide,tide:fishing_line,Fishing Line,item,0,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
+tide,tide:copper_line,Copper Line,item,0,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
+tide,tide:iron_line,Iron Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
+tide,tide:golden_line,Golden Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
+tide,tide:diamond_line,Diamond Line,item,5,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Clips onto the Tinkers rod by hand (#349)
 tide,tide:*_bobber,Bobbers,item,0,Tide's recipes (dyes and trims),,,,keep,none,,Cosmetic; move onto the Tinkers rod with #349
 tide,tide:bait,Bait,item,1,"Create mixer (bait plants, rotten flesh, seeds, bone meal)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
 tide,tide:lucky_bait,Lucky Bait,item,1,"Create mixer (8 bait, a rabbit's foot)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
