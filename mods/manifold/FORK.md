@@ -25,7 +25,8 @@ root composite (`settings.gradle`), or on its own:
     ./gradlew -p mods/manifold test                 # JUnit only (inside a bootstrapped game: MDG unitTest)
     ./gradlew -p mods/manifold runGameTestServer    # GameTests; goes through the game slot (AGENTS.md)
 
-Tests: `src/test/java` (`BeltLaneTest`, `SplitterTest`, `PowerGridTest`; upstream has none for the core) and
+Tests: `src/test/java` (`BeltLaneTest`, `SplitterTest`, `PowerGridTest`, `FactoryClockTest`, `MeasuredClockTest`;
+upstream has none for the core) and
 `gametest/ManifoldGameTests` (a producer feeds a machine through a 16-block lane far outside any loaded chunk, across
 a chunk border, and the machine's output reaches a consumer; no chunk gets loaded).
 
@@ -81,6 +82,35 @@ Client side (26.1's render-state/submit pipeline does not exist in 1.21.1):
 - Datagen is dropped (26.1's model generators have no 1.21.1 form); its committed output in `src/generated` is kept,
   with 26.1 item model definitions (`assets/manifold/items`) turned into 1.21.1 `models/item` parents.
 
+## The two clocks (#1143)
+
+Upstream ticks every component every tick, loaded or not. The pack runs unloaded factories at measured rates
+(`docs/simulation-engine.md`, "Performance"), so:
+
+- `factory_component/Steppable`: `step(tick, dt)` and `setMeasuredWindow(ticks)`. Producer, BeltLane, Merger,
+  Machine, Container and Consumer implement it; their `tick(t)` is `step(t, 1)` and behaves as upstream's did.
+  `BeltLane.step` moves items `dt` ticks in one pass.
+- `Port.acceptAged(payload, overflow, ageTicks)`: a hand-over that left `ageTicks` ago; lanes place it that far along,
+  `LanePort` and the splitter pass the age on, everything else ignores it.
+- Stretched buffers while measured or fed by something measured: `Consumer.canAccept`, the machine's input and output
+  slots, and the merger's inputs (now a queue per input; the save keeps the queue behind the front item under
+  `backlog`, so old saves load unchanged).
+- `factory/FactoryClock` (no Minecraft types) runs the live pass, then the measured pass round-robin within the
+  budget; `rules/ClockSettings` (step, budget, catch-up cap, phase grid) and `rules/ClockStats` (the last 100 ticks)
+  are the arithmetic. `factory/LoadedChunks` caches `hasChunk` per chunk.
+- `FactoryNetwork.tickAll` now calls `tickEngine(tick, loaded)` (power, scheduler, clocks) and then the belt sync.
+  `computeTickOrder` builds clock entries with a phase per connected line (union-find), each entry's feeders, and a
+  lane's anchors (its ends and its feeders' positions).
+- **Order fix.** Producer and container outputs now resolve to the lane they feed, as machine outputs already did.
+  Upstream returned the raw position, which the depth-first order could not follow into a lane, so producers ticked
+  before their lanes; now the order is downstream first everywhere, as the scheduler comment intends. A produced
+  item first moves on the tick after it is handed over.
+- Config: `measuredStepTicks`, `measuredBudgetMs`, `maxCatchUpSteps`. Command: `/manifold stats`. Chunk load and
+  unload events mark the clock to re-sort components (`ManifoldEventHandlers`).
+- Tests: `FactoryClockTest` (budget, deferral, catch-up cap, re-entry), `MeasuredClockTest` (live against measured,
+  a 20-tick lane step against 20 single ticks, a line straddling the loaded border conserves items, 1,000 and 10,000
+  measured components against the budget).
+
 ## Not changed yet (where the pack's rules hook in)
 
 - **Power units (#35).** The grid is unit-free doubles that upstream's content treats as MW
@@ -90,7 +120,7 @@ Client side (26.1's render-state/submit pipeline does not exist in 1.21.1):
   summed per network in `tick()`. Plan: rates in W; an FE edge component (a grid node with an `IEnergyStorage`
   capability) registers as a producer of `feIn * 2000` W or a consumer of `feOut * 2000` W each tick; the screens
   print W. Nothing converts yet.
-- Machine kinds from data, the two clocks (live and measured), adapters, pollution: phases of #1139, not started.
+- Machine kinds from data, adapters, pollution: phases of #1139, not started.
 - Flywheel: compiled against (Flywheel 1.0.6 from Create 6.0.10's jar-in-jar, `extractCreateLibraries` in
   `build.gradle`, as `mods/exile-compat`); no visuals yet (#1147).
 
