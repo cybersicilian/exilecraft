@@ -1890,3 +1890,12 @@ Draft numbers under rule 10 (don't block on balance); tune in playtest (#672).
 - **Lightning (#876):** each metal piece adds 1.5% per 10-second check, capped at 12%; a rod makes the strike harmless (#911).
 - **Lead lining (#828):** three lead ingots, one upgrade slot; one lined piece is enough.
 - **Loom (#829):** 3 Tailoring per pattern woven. **Grape stomping (#853):** 3 Cooking per batch.
+
+## Mod verdicts, wave 3 mods-a
+
+The accepted late-game rows of #451, wired in by `tools/progression/generators/_waves/fit_wave3_mods_a.py` (re-run it
+with `--index` after a mod update). One call per mod; each names the mod's one verb.
+
+1. **Schematic Energistics (#866): keep.** Verb: the schematicannon prints from the ME network and autocrafts what is
+   missing. Its recipe needs only AE2 parts (Act 7), so Act 8 is held by Engineering 55 at the engineering bench:
+   copying a build stays Create's schematics, and mass printing from storage comes a step after the network opens.

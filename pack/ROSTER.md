@@ -12,6 +12,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Apothic-Enchanting | `apothic-enchanting` | 1.21.1-1.6.4 | LicenseRef-All-Rights-Reserved |  |
 | Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38) |
 | Applied Energistics 2 Wireless Terminals | `applied-energistics-2-wireless-terminals` | 19.5.1 | MIT |  |
+| Schematic Energistics | `schematic-energistics` | 1.5.6 | MIT | The Cannon Interface: Create's schematicannon prints from the ME network and autocrafts what it lacks. Act 8 (Engineering 55); late building on the one copy tool, no second builder (#866, DESIGN-CALLS "Mod verdicts, wave 3 mods-a") |
 | MEGA Cells | `mega` | 4.11.0 | LGPL-3.0-only | Late tier, Acts 8-9 |
 | Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md). Kept with Accessories on purpose (Ian, 2026-11-29, #516): our pool, combinations, HUD plate row and ammo slots are written against `CuriosApi`, and the Accessories Compatibility Layer runs every Curios slot on Accessories, so the player sees one slot system. Boot check: #632 |
 | Artifacts | `artifacts` | 13.2.5 | MIT | About 45 Terraria-style accessories found in loot, worn in the pool; combinations join them (docs/accessories.md) |
