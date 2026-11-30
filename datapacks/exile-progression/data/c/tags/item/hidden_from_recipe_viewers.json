@@ -346,6 +346,1970 @@
       "required": false
     },
     {
+      "id": "aether:aechor_plant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:aerbunny_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:aerwhale_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:aether_portal",
+      "required": false
+    },
+    {
+      "id": "aether:aether_portal_frame",
+      "required": false
+    },
+    {
+      "id": "aether:agility_cape",
+      "required": false
+    },
+    {
+      "id": "aether:altar",
+      "required": false
+    },
+    {
+      "id": "aether:blue_cape",
+      "required": false
+    },
+    {
+      "id": "aether:blue_swet_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:book_of_lore",
+      "required": false
+    },
+    {
+      "id": "aether:boss_doorway_angelic_stone",
+      "required": false
+    },
+    {
+      "id": "aether:boss_doorway_carved_stone",
+      "required": false
+    },
+    {
+      "id": "aether:boss_doorway_hellfire_stone",
+      "required": false
+    },
+    {
+      "id": "aether:boss_doorway_light_angelic_stone",
+      "required": false
+    },
+    {
+      "id": "aether:boss_doorway_light_hellfire_stone",
+      "required": false
+    },
+    {
+      "id": "aether:boss_doorway_sentry_stone",
+      "required": false
+    },
+    {
+      "id": "aether:candy_cane_sword",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chainmail_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:chest_mimic",
+      "required": false
+    },
+    {
+      "id": "aether:cloud_staff",
+      "required": false
+    },
+    {
+      "id": "aether:cockatrice_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:cold_parachute",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:diamond_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:enchanted_dart",
+      "required": false
+    },
+    {
+      "id": "aether:enchanted_dart_shooter",
+      "required": false
+    },
+    {
+      "id": "aether:evil_whirlwind_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:fire_minion_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:flaming_sword",
+      "required": false
+    },
+    {
+      "id": "aether:flying_cow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:freezer",
+      "required": false
+    },
+    {
+      "id": "aether:frosted_ice",
+      "required": false
+    },
+    {
+      "id": "aether:golden_dart",
+      "required": false
+    },
+    {
+      "id": "aether:golden_dart_shooter",
+      "required": false
+    },
+    {
+      "id": "aether:golden_feather",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:golden_parachute",
+      "required": false
+    },
+    {
+      "id": "aether:golden_pendant",
+      "required": false
+    },
+    {
+      "id": "aether:golden_ring",
+      "required": false
+    },
+    {
+      "id": "aether:golden_swet_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_axe",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_hoe",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_shovel",
+      "required": false
+    },
+    {
+      "id": "aether:gravitite_sword",
+      "required": false
+    },
+    {
+      "id": "aether:green_candy_cane_sword",
+      "required": false
+    },
+    {
+      "id": "aether:hammer_of_jeb",
+      "required": false
+    },
+    {
+      "id": "aether:hammer_of_kingbdogz",
+      "required": false
+    },
+    {
+      "id": "aether:holy_sword",
+      "required": false
+    },
+    {
+      "id": "aether:holystone_axe",
+      "required": false
+    },
+    {
+      "id": "aether:holystone_hoe",
+      "required": false
+    },
+    {
+      "id": "aether:holystone_pickaxe",
+      "required": false
+    },
+    {
+      "id": "aether:holystone_shovel",
+      "required": false
+    },
+    {
+      "id": "aether:holystone_sword",
+      "required": false
+    },
+    {
+      "id": "aether:ice_pendant",
+      "required": false
+    },
+    {
+      "id": "aether:ice_ring",
+      "required": false
+    },
+    {
+      "id": "aether:invisibility_cloak",
+      "required": false
+    },
+    {
+      "id": "aether:iron_bubble",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:iron_pendant",
+      "required": false
+    },
+    {
+      "id": "aether:iron_ring",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:leather_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:life_shard",
+      "required": false
+    },
+    {
+      "id": "aether:lightning_knife",
+      "required": false
+    },
+    {
+      "id": "aether:lightning_sword",
+      "required": false
+    },
+    {
+      "id": "aether:locked_angelic_stone",
+      "required": false
+    },
+    {
+      "id": "aether:locked_carved_stone",
+      "required": false
+    },
+    {
+      "id": "aether:locked_hellfire_stone",
+      "required": false
+    },
+    {
+      "id": "aether:locked_light_angelic_stone",
+      "required": false
+    },
+    {
+      "id": "aether:locked_light_hellfire_stone",
+      "required": false
+    },
+    {
+      "id": "aether:locked_sentry_stone",
+      "required": false
+    },
+    {
+      "id": "aether:mimic_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:moa_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:nature_staff",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:neptune_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:netherite_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:obsidian_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_bow",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_bow_pulling_0",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_bow_pulling_1",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_bow_pulling_2",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phoenix_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:phyg_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:pig_slayer",
+      "required": false
+    },
+    {
+      "id": "aether:poison_dart",
+      "required": false
+    },
+    {
+      "id": "aether:poison_dart_shooter",
+      "required": false
+    },
+    {
+      "id": "aether:red_cape",
+      "required": false
+    },
+    {
+      "id": "aether:regeneration_stone",
+      "required": false
+    },
+    {
+      "id": "aether:sentry_boots",
+      "required": false
+    },
+    {
+      "id": "aether:sentry_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:sheepuff_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:shield_of_repulsion",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_axe",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_axolotl_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_cod_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_hoe",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_milk_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_pickaxe",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_poison_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_powder_snow_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_pufferfish_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_remedy_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_salmon_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_shovel",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_sword",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_tadpole_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_tropical_fish_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:skyroot_water_bucket",
+      "required": false
+    },
+    {
+      "id": "aether:slider_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:sun_spirit_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:swet_cape",
+      "required": false
+    },
+    {
+      "id": "aether:trapped_angelic_stone",
+      "required": false
+    },
+    {
+      "id": "aether:trapped_carved_stone",
+      "required": false
+    },
+    {
+      "id": "aether:trapped_hellfire_stone",
+      "required": false
+    },
+    {
+      "id": "aether:trapped_light_angelic_stone",
+      "required": false
+    },
+    {
+      "id": "aether:trapped_light_hellfire_stone",
+      "required": false
+    },
+    {
+      "id": "aether:trapped_sentry_stone",
+      "required": false
+    },
+    {
+      "id": "aether:treasure_doorway_angelic_stone",
+      "required": false
+    },
+    {
+      "id": "aether:treasure_doorway_carved_stone",
+      "required": false
+    },
+    {
+      "id": "aether:treasure_doorway_hellfire_stone",
+      "required": false
+    },
+    {
+      "id": "aether:treasure_doorway_light_angelic_stone",
+      "required": false
+    },
+    {
+      "id": "aether:treasure_doorway_light_hellfire_stone",
+      "required": false
+    },
+    {
+      "id": "aether:treasure_doorway_sentry_stone",
+      "required": false
+    },
+    {
+      "id": "aether:unstable_obsidian",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_axe",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_boots",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_cape",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_chestplate",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_helmet",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_hoe",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_lance",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_leggings",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_pickaxe",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_queen_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_shovel",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:vampire_blade",
+      "required": false
+    },
+    {
+      "id": "aether:whirlwind_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "aether:white_cape",
+      "required": false
+    },
+    {
+      "id": "aether:yellow_cape",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_axe",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_gloves_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_hoe",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_pendant",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_ring",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_shovel",
+      "required": false
+    },
+    {
+      "id": "aether:zanite_sword",
+      "required": false
+    },
+    {
+      "id": "aether:zephyr_spawn_egg",
+      "required": false
+    },
+    {
       "id": "alexsmobs:animal_dictionary",
       "required": false
     },
@@ -2170,6 +4134,194 @@
       "required": false
     },
     {
+      "id": "autumnity:chiseled_snail_shell_bricks",
+      "required": false
+    },
+    {
+      "id": "autumnity:cooked_turkey",
+      "required": false
+    },
+    {
+      "id": "autumnity:cooked_turkey_piece",
+      "required": false
+    },
+    {
+      "id": "autumnity:cupric_jack_o_lantern",
+      "required": false
+    },
+    {
+      "id": "autumnity:ender_jack_o_lantern",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berry_basket",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berry_bush_pips",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berry_pips",
+      "required": false
+    },
+    {
+      "id": "autumnity:large_cupric_jack_o_lantern_slice",
+      "required": false
+    },
+    {
+      "id": "autumnity:large_ender_jack_o_lantern_slice",
+      "required": false
+    },
+    {
+      "id": "autumnity:large_maple_boat",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_furnace_boat",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "autumnity:orange_maple_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "autumnity:pancake",
+      "required": false
+    },
+    {
+      "id": "autumnity:red_maple_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_goo",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_goo_block",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_block",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_brick_slab",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_brick_wall",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_bricks",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_piece",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_tile_slab",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_tile_wall",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_tiles",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "autumnity:swirl_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_egg",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_egg_crate",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_piece",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "autumnity:yellow_maple_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "beachparty:thatch",
       "required": false
     },
@@ -2331,6 +4483,10 @@
     },
     {
       "id": "bits_n_bobs:yellow_chair",
+      "required": false
+    },
+    {
+      "id": "blueprint:template_chest",
       "required": false
     },
     {
@@ -16298,7 +18454,139 @@
       "required": false
     },
     {
+      "id": "createornithopterglider:ornithopterglider",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_black",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_blue",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_brown",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_cyan",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_damaged",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_gray",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_green",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_light_blue",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_light_gray",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_lime",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_magenta",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_orange",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_pink",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_purple",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_red",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_yellow",
+      "required": false
+    },
+    {
       "id": "createornithopterglider:rope",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_black",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_blue",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_brown",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_cyan",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_gray",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_green",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_light_blue",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_light_gray",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_lime",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_magenta",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_orange",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_pink",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_purple",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_red",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_yellow",
       "required": false
     },
     {
@@ -17255,6 +19543,154 @@
     },
     {
       "id": "crittersandcompanions:weevil_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:acid",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:apple_cider",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:avocado_bundle",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:avocado_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:bamboo_mat",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:beer",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:bloody_mary",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:butter",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:caramelized_marshmallow_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:charred_marshmallow_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cheese_block",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cheese_wedge",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cinnamon",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cooked_calamari",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cooked_squid",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn_cob",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn_cob_crate",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn_kernels",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:fried_eggplant_pasta",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:ginger",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:glow_squid",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:glow_wine",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:marshmallow",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:marshmallow_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:mead",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:raw_calamari",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rum",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:salt",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:smoked_corn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:squid",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:sunflower_seeds",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:vat",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:vodka",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wild_corn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wine",
       "required": false
     },
     {
@@ -24107,6 +26543,326 @@
     },
     {
       "id": "immersive_portals:portal_wand",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:acacia_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:alexscaves/pewen_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:alexscaves/thornwood_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:alpinewhispers/arolla_pine_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:autumnity/maple_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bamboo_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:beachparty/palm_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:birch_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/aspen_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/baobab_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/chestnut_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/cypress_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/ebony_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/fan_palm_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/fir_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/larch_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/swamp_cypress_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/swamp_oak_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:botania/dreamwood_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:botania/livingwood_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:cherry_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:crabbersdelight/palm_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:crimson_scales",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:dark_oak_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:deeperdarker/echo_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:enchanted_golden_moss_clump",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:exile_wilderness/redwood_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:expandeddelight/cinnamon_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:fire",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_ace",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_akashii",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_aro",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_bee",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_bi",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_bob",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_enby",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_flax",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_fluid",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_gay",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_genderqueer",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_intersex",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_jar",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_lesbian",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_nekomaster",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_pan",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_rainbow",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_trans",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:garnished/nut_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:garnished/sepia_scales",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:golden_moss_clump",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:ice_sickle",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:immersive_weathering/charred_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:jungle_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:mangrove_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:meadow/pine_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:mulch_block",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:nulch_block",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:oak_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:quark/ancient_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:quark/azalea_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:quark/blossom_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:soul_fire",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:spawn/date_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:spawn/rotten_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:spruce_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:tconstruct/bloodshroom_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:tconstruct/enderbark_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:tconstruct/greenheart_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:tconstruct/skyroot_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/canopy_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/dark_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/mangrove_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/mining_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/sorting_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/time_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/transformation_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/twilight_oak_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:vinery/dark_cherry_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:warped_scales",
       "required": false
     },
     {
@@ -33494,6 +36250,58 @@
       "required": false
     },
     {
+      "id": "paraglider:anti_vessel",
+      "required": false
+    },
+    {
+      "id": "paraglider:enduring_elixir_1",
+      "required": false
+    },
+    {
+      "id": "paraglider:enduring_elixir_2",
+      "required": false
+    },
+    {
+      "id": "paraglider:enduring_elixir_3",
+      "required": false
+    },
+    {
+      "id": "paraglider:enduring_mixture",
+      "required": false
+    },
+    {
+      "id": "paraglider:energizing_elixir_1",
+      "required": false
+    },
+    {
+      "id": "paraglider:energizing_elixir_2",
+      "required": false
+    },
+    {
+      "id": "paraglider:energizing_elixir_3",
+      "required": false
+    },
+    {
+      "id": "paraglider:energizing_mixture",
+      "required": false
+    },
+    {
+      "id": "paraglider:essence",
+      "required": false
+    },
+    {
+      "id": "paraglider:horned_statue",
+      "required": false
+    },
+    {
+      "id": "paraglider:paraglider_on",
+      "required": false
+    },
+    {
+      "id": "paraglider:stamina_vessel",
+      "required": false
+    },
+    {
       "id": "parcool:hook",
       "required": false
     },
@@ -34306,6 +37114,10 @@
       "required": false
     },
     {
+      "id": "quark:acacia_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:ancient_chest",
       "required": false
     },
@@ -34343,6 +37155,10 @@
     },
     {
       "id": "quark:birch_chest",
+      "required": false
+    },
+    {
+      "id": "quark:birch_leaf_carpet",
       "required": false
     },
     {
@@ -34394,6 +37210,10 @@
       "required": false
     },
     {
+      "id": "quark:cherry_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:chiseled_limestone_bricks",
       "required": false
     },
@@ -34431,6 +37251,10 @@
     },
     {
       "id": "quark:dark_oak_chest",
+      "required": false
+    },
+    {
+      "id": "quark:dark_oak_leaf_carpet",
       "required": false
     },
     {
@@ -34535,6 +37359,10 @@
     },
     {
       "id": "quark:jungle_chest",
+      "required": false
+    },
+    {
+      "id": "quark:jungle_leaf_carpet",
       "required": false
     },
     {
@@ -34706,6 +37534,10 @@
       "required": false
     },
     {
+      "id": "quark:mangrove_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:matrix_enchanter",
       "required": false
     },
@@ -34719,6 +37551,10 @@
     },
     {
       "id": "quark:oak_chest",
+      "required": false
+    },
+    {
+      "id": "quark:oak_leaf_carpet",
       "required": false
     },
     {
@@ -34835,6 +37671,10 @@
     },
     {
       "id": "quark:spruce_chest",
+      "required": false
+    },
+    {
+      "id": "quark:spruce_leaf_carpet",
       "required": false
     },
     {
@@ -43395,1970 +46235,6 @@
     },
     {
       "id": "weather2:wind_vane",
-      "required": false
-    },
-    {
-      "id": "aether:aechor_plant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:aerbunny_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:aerwhale_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:aether_portal",
-      "required": false
-    },
-    {
-      "id": "aether:aether_portal_frame",
-      "required": false
-    },
-    {
-      "id": "aether:agility_cape",
-      "required": false
-    },
-    {
-      "id": "aether:altar",
-      "required": false
-    },
-    {
-      "id": "aether:blue_cape",
-      "required": false
-    },
-    {
-      "id": "aether:blue_swet_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:book_of_lore",
-      "required": false
-    },
-    {
-      "id": "aether:boss_doorway_angelic_stone",
-      "required": false
-    },
-    {
-      "id": "aether:boss_doorway_carved_stone",
-      "required": false
-    },
-    {
-      "id": "aether:boss_doorway_hellfire_stone",
-      "required": false
-    },
-    {
-      "id": "aether:boss_doorway_light_angelic_stone",
-      "required": false
-    },
-    {
-      "id": "aether:boss_doorway_light_hellfire_stone",
-      "required": false
-    },
-    {
-      "id": "aether:boss_doorway_sentry_stone",
-      "required": false
-    },
-    {
-      "id": "aether:candy_cane_sword",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chainmail_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:chest_mimic",
-      "required": false
-    },
-    {
-      "id": "aether:cloud_staff",
-      "required": false
-    },
-    {
-      "id": "aether:cockatrice_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:cold_parachute",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:diamond_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:enchanted_dart",
-      "required": false
-    },
-    {
-      "id": "aether:enchanted_dart_shooter",
-      "required": false
-    },
-    {
-      "id": "aether:evil_whirlwind_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:fire_minion_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:flaming_sword",
-      "required": false
-    },
-    {
-      "id": "aether:flying_cow_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:freezer",
-      "required": false
-    },
-    {
-      "id": "aether:frosted_ice",
-      "required": false
-    },
-    {
-      "id": "aether:golden_dart",
-      "required": false
-    },
-    {
-      "id": "aether:golden_dart_shooter",
-      "required": false
-    },
-    {
-      "id": "aether:golden_feather",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:golden_parachute",
-      "required": false
-    },
-    {
-      "id": "aether:golden_pendant",
-      "required": false
-    },
-    {
-      "id": "aether:golden_ring",
-      "required": false
-    },
-    {
-      "id": "aether:golden_swet_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_axe",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_boots_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_chestplate_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_helmet_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_hoe",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_leggings_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_pickaxe",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_shovel",
-      "required": false
-    },
-    {
-      "id": "aether:gravitite_sword",
-      "required": false
-    },
-    {
-      "id": "aether:green_candy_cane_sword",
-      "required": false
-    },
-    {
-      "id": "aether:hammer_of_jeb",
-      "required": false
-    },
-    {
-      "id": "aether:hammer_of_kingbdogz",
-      "required": false
-    },
-    {
-      "id": "aether:holy_sword",
-      "required": false
-    },
-    {
-      "id": "aether:holystone_axe",
-      "required": false
-    },
-    {
-      "id": "aether:holystone_hoe",
-      "required": false
-    },
-    {
-      "id": "aether:holystone_pickaxe",
-      "required": false
-    },
-    {
-      "id": "aether:holystone_shovel",
-      "required": false
-    },
-    {
-      "id": "aether:holystone_sword",
-      "required": false
-    },
-    {
-      "id": "aether:ice_pendant",
-      "required": false
-    },
-    {
-      "id": "aether:ice_ring",
-      "required": false
-    },
-    {
-      "id": "aether:invisibility_cloak",
-      "required": false
-    },
-    {
-      "id": "aether:iron_bubble",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:iron_pendant",
-      "required": false
-    },
-    {
-      "id": "aether:iron_ring",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:leather_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:life_shard",
-      "required": false
-    },
-    {
-      "id": "aether:lightning_knife",
-      "required": false
-    },
-    {
-      "id": "aether:lightning_sword",
-      "required": false
-    },
-    {
-      "id": "aether:locked_angelic_stone",
-      "required": false
-    },
-    {
-      "id": "aether:locked_carved_stone",
-      "required": false
-    },
-    {
-      "id": "aether:locked_hellfire_stone",
-      "required": false
-    },
-    {
-      "id": "aether:locked_light_angelic_stone",
-      "required": false
-    },
-    {
-      "id": "aether:locked_light_hellfire_stone",
-      "required": false
-    },
-    {
-      "id": "aether:locked_sentry_stone",
-      "required": false
-    },
-    {
-      "id": "aether:mimic_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:moa_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:nature_staff",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_boots_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_chestplate_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_helmet_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:neptune_leggings_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:netherite_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_boots_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_chestplate_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_helmet_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:obsidian_leggings_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_boots_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_bow",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_bow_pulling_0",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_bow_pulling_1",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_bow_pulling_2",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_chestplate_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_helmet_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phoenix_leggings_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:phyg_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:pig_slayer",
-      "required": false
-    },
-    {
-      "id": "aether:poison_dart",
-      "required": false
-    },
-    {
-      "id": "aether:poison_dart_shooter",
-      "required": false
-    },
-    {
-      "id": "aether:red_cape",
-      "required": false
-    },
-    {
-      "id": "aether:regeneration_stone",
-      "required": false
-    },
-    {
-      "id": "aether:sentry_boots",
-      "required": false
-    },
-    {
-      "id": "aether:sentry_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:sheepuff_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:shield_of_repulsion",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_axe",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_axolotl_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_cod_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_hoe",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_milk_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_pickaxe",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_poison_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_powder_snow_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_pufferfish_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_remedy_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_salmon_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_shovel",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_sword",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_tadpole_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_tropical_fish_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:skyroot_water_bucket",
-      "required": false
-    },
-    {
-      "id": "aether:slider_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:sun_spirit_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:swet_cape",
-      "required": false
-    },
-    {
-      "id": "aether:trapped_angelic_stone",
-      "required": false
-    },
-    {
-      "id": "aether:trapped_carved_stone",
-      "required": false
-    },
-    {
-      "id": "aether:trapped_hellfire_stone",
-      "required": false
-    },
-    {
-      "id": "aether:trapped_light_angelic_stone",
-      "required": false
-    },
-    {
-      "id": "aether:trapped_light_hellfire_stone",
-      "required": false
-    },
-    {
-      "id": "aether:trapped_sentry_stone",
-      "required": false
-    },
-    {
-      "id": "aether:treasure_doorway_angelic_stone",
-      "required": false
-    },
-    {
-      "id": "aether:treasure_doorway_carved_stone",
-      "required": false
-    },
-    {
-      "id": "aether:treasure_doorway_hellfire_stone",
-      "required": false
-    },
-    {
-      "id": "aether:treasure_doorway_light_angelic_stone",
-      "required": false
-    },
-    {
-      "id": "aether:treasure_doorway_light_hellfire_stone",
-      "required": false
-    },
-    {
-      "id": "aether:treasure_doorway_sentry_stone",
-      "required": false
-    },
-    {
-      "id": "aether:unstable_obsidian",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_axe",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_boots",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_cape",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_chestplate",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_helmet",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_hoe",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_lance",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_leggings",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_pickaxe",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_queen_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_shovel",
-      "required": false
-    },
-    {
-      "id": "aether:valkyrie_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:vampire_blade",
-      "required": false
-    },
-    {
-      "id": "aether:whirlwind_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "aether:white_cape",
-      "required": false
-    },
-    {
-      "id": "aether:yellow_cape",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_axe",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_boots_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_chestplate_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_gloves_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_helmet_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_hoe",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_amethyst_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_copper_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_diamond_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_gold_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_iron_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_lapis_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_netherite_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_quartz_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_leggings_redstone_trim",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_pendant",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_pickaxe",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_ring",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_shovel",
-      "required": false
-    },
-    {
-      "id": "aether:zanite_sword",
-      "required": false
-    },
-    {
-      "id": "aether:zephyr_spawn_egg",
       "required": false
     }
   ]

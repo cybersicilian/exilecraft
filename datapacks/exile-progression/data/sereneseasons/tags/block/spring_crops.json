@@ -120,6 +120,10 @@
     {
       "id": "autumnity:yellow_maple_sapling",
       "required": false
+    },
+    {
+      "id": "#culturaldelights:seasons/spring_crops",
+      "required": false
     }
   ]
 }

@@ -108,6 +108,10 @@
     {
       "id": "autumnity:tall_foul_berry_bush",
       "required": false
+    },
+    {
+      "id": "#culturaldelights:seasons/autumn_crops",
+      "required": false
     }
   ]
 }

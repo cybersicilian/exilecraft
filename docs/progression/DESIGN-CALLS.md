@@ -414,3 +414,30 @@ applied by config; the boot check is deferred to #632.
    and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
    replaces those).
 
+
+## The 2026-11-29 wave: Paragliders, Immersive Weathering, Autumnity, Cultural Delights
+
+Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Create Ornithopter Glider left the pack.
+**Euphonium** is ported natively to replace AmbientSounds (#612), not run through Sinytra Connector. The family notes
+(`families/vehicles.md`, `weathering.md`, `nature.md`, `food.md`) hold the reasoning; defaults applied:
+
+1. **One stamina wheel** (vehicles). Exile Core's meter is the wheel; Paraglider and ParCool spend from it at a 0.1
+   scale (a full bar glides about 16 s). Once empty, gliding waits for a full bar. Stamina Vessels, elixirs and
+   the Horned Statue (emerald bargains, rule 8) are cut; Paraglider no longer charges running and swimming.
+2. **Heart Containers kept** at Paraglider's cap of 10 extra hearts, from Spirit Orbs at Wayside Statues (#653).
+   A second heart source beside Vitality and food variety; a cap of 5 is the alternative.
+3. **Updrafts**: every heat source in the pack and any upward encased fan (#654 for spinning-only); lava lifts 4 blocks so
+   lava seas can't be flown. Spirit Orbs: YUNG's 25%, Dungeons and Taverns and Mowzie's 50%, the Sunken Foundry vault
+   always, act and Twilight bosses 4 (one heart).
+4. **Weathering reaches only one-state blocks** until #648; rates follow IW's own. IW's lava-and-water stone generators
+   and lightning conversions are off (rule 5). The Exile Tinkers bark strip is the one bark (#652); mulch is Garnished's.
+5. **Leaf piles**: IW's are the one fallen-leaf layer (Quark's leaf carpets off); Autumnity keeps its four coloured maple
+   piles; Woodworks' piles are settled in #608.
+6. **Autumnity in the Settling ring** (Act 1), maple as a full wood family, maples kept out of vanilla forests.
+   Its turkey, snail and pancake are cut for Hybrid Birds, Naturalist and Supplementaries; with the Let's Do mods and
+   Spawn now in, all three get one owner in #657 (Autumnity's slice-by-slice roast turkey is Ian's call there).
+7. **Cultural Delights**: a crop another mod grows goes to the copy with the most pack recipes (corn and butter to
+   Farm & Charm, cheese to Brewin' and Chewin'); the Brewin' and Chewin' keg is the one fermenter (CD's vat cut, its
+   14 aging recipes moved to the keg); CD's oven bakes only its own dishes (its copies of Farmer's Delight, Brewin' and
+   Create bakes are off, and the seven FD recipes and vanilla's stews, fermented spider eye and squid loot it overrode
+   are restored); its drinks stay bottles until #659.

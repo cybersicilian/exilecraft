@@ -189,7 +189,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
 | `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd |
-| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest |
+| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, culturaldelights |
 | `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint |
 | `weathering` | immersive_weathering; moss, cracks and rust carried to every fitting block family in the pack (`families/weathering.md`) |
 | `storage` | ae2, ae2wtlib, megacells, extendedae, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph |

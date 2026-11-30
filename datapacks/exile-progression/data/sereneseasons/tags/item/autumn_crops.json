@@ -48,6 +48,10 @@
     {
       "id": "autumnity:foul_berries",
       "required": false
+    },
+    {
+      "id": "#culturaldelights:seasons/autumn_crops",
+      "required": false
     }
   ]
 }

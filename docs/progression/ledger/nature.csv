@@ -620,12 +620,12 @@ autumnity,autumnity:*maple_leaf_pile,Maple leaf piles,block,1,Maple leaves in yo
 autumnity,autumnity:*maple_leaf_carpet,Maple leaf carpets,block,1,Lang key only: Autumnity 6.0.1 registers no leaf carpet,,,,hide,none,,Not a block in this version
 autumnity,autumnity:sappy_maple_*,Sappy maple log and wood,block,1,On wild maples; or a sap bottle on stripped maple,,logging,5,keep,none,,A glass bottle on it draws sap
 autumnity,autumnity:sap_bottle,Sap bottle,item,1,A glass bottle on a sappy maple log,,farming,5,keep,none,,Boiled into syrup
-autumnity,autumnity:maple_chest,Maple chest,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,Chests are vanilla's (Quark's variant chests are off too)
-autumnity,autumnity:trapped_maple_chest,Trapped maple chest,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,Chests are vanilla's
-autumnity,autumnity:*maple_bookshelf,Maple bookshelves,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,Every Compat's Quark module makes maple's bookshelf like every modded wood's (check on the first boot)
-autumnity,autumnity:maple_ladder,Maple ladder,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,Every Compat's Quark module makes maple's ladder (check on the first boot)
-autumnity,autumnity:maple_beehive,Maple beehive,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,The vanilla beehive is the one Act 1 skep
-autumnity,autumnity:maple_boards,Maple boards,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,
+autumnity,autumnity:maple_chest,Maple chest,block,1,Woodworks' recipe (Woodworks is in the pack since 2026-11-29),,,,keep,none,,"Woodworks' maple set, as Every Compat gives every modded wood; whether Woodworks' chests, beehives and boards stay is #608. Chests are vanilla's (Quark's variant chests are off too)"
+autumnity,autumnity:trapped_maple_chest,Trapped maple chest,block,1,Woodworks' recipe (Woodworks is in the pack since 2026-11-29),,,,keep,none,,"Woodworks' maple set, as Every Compat gives every modded wood; whether Woodworks' chests, beehives and boards stay is #608. Chests are vanilla's"
+autumnity,autumnity:*maple_bookshelf,Maple bookshelves,block,1,Woodworks' recipe (Woodworks is in the pack since 2026-11-29),,,,keep,none,,"Woodworks' maple set, as Every Compat gives every modded wood; whether Woodworks' chests, beehives and boards stay is #608. Every Compat's Quark module makes maple's bookshelf like every modded wood's (check on the first boot)"
+autumnity,autumnity:maple_ladder,Maple ladder,block,1,Woodworks' recipe (Woodworks is in the pack since 2026-11-29),,,,keep,none,,"Woodworks' maple set, as Every Compat gives every modded wood; whether Woodworks' chests, beehives and boards stay is #608. Every Compat's Quark module makes maple's ladder (check on the first boot)"
+autumnity,autumnity:maple_beehive,Maple beehive,block,1,Woodworks' recipe (Woodworks is in the pack since 2026-11-29),,,,keep,none,,"Woodworks' maple set, as Every Compat gives every modded wood; whether Woodworks' chests, beehives and boards stay is #608. The vanilla beehive is the one Act 1 skep"
+autumnity,autumnity:maple_boards,Maple boards,block,1,Woodworks' recipe (Woodworks is in the pack since 2026-11-29),,,,keep,none,,"Woodworks' maple set, as Every Compat gives every modded wood; whether Woodworks' chests, beehives and boards stay is #608"
 autumnity,autumnity:maple_furnace_boat,Maple boat with furnace,item,1,Boatload's recipe only (not in the pack),,,,hide,none,,
 autumnity,autumnity:large_maple_boat,Large maple boat,item,1,Boatload's recipe only (not in the pack),,,,hide,none,,
 autumnity,autumnity:maple_leaf_banner_pattern,Banner pattern (maple leaf),item,1,Maple hut chests,exile:loom,tailoring,5,keep,none,,

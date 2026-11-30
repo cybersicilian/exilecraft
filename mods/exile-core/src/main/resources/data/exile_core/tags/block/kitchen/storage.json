@@ -59,6 +59,10 @@
     "exile_core:cherry_crate",
     "exile_core:bamboo_crate",
     "exile_core:crimson_crate",
-    "exile_core:warped_crate"
+    "exile_core:warped_crate",
+    {
+      "id": "culturaldelights:beanstalk_cabinet",
+      "required": false
+    }
   ]
 }

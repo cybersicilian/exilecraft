@@ -56,7 +56,6 @@ key_key.create_stats.vcc4_aux3:key.keyboard.c:NONE
 key_key.createbigcannons.fire_controlled_cannon:key.mouse.left:NONE
 key_key.createbigcannons.pitch_mode:key.keyboard.c:NONE
 key_key.creategbd.beam_reactor_toggle:key.keyboard.unknown:NONE
-key_key.paraglider.paragliderSettings:key.keyboard.unknown:NONE
 key_key.createrailwaysnavigator.route_overlay_options:key.keyboard.r:NONE
 key_key.curios.open.desc:key.keyboard.g:NONE
 key_key.disable_voice_chat:key.keyboard.n:NONE
@@ -96,6 +95,7 @@ key_key.left:key.keyboard.a:NONE
 key_key.loadToolbarActivator:key.keyboard.unknown:NONE
 key_key.mute_microphone:key.keyboard.m:NONE
 key_key.oritech.augment_screen:key.keyboard.g:SHIFT
+key_key.paraglider.paragliderSettings:key.keyboard.unknown:NONE
 key_key.parcool.breakfall:key.keyboard.r:NONE
 key_key.parcool.crawl:key.keyboard.c:NONE
 key_key.parcool.dodge:key.keyboard.unknown:NONE

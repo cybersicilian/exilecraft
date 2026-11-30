@@ -77,13 +77,14 @@ ticks, which Core's warmth already reads.
 - README Families table: add `| \`weathering\` | immersive_weathering |`.
 - `#exile_core:pottery/kiln_kindling`: add `#immersive_weathering:leaf_piles` (then `fuel/immersive_weathering.json`
   counts).
-- Quark: cut leaf carpets (`quark:*_leaf_carpet`, replaced_by IW leaf piles). Iron plates: cut `quark:iron_plate` and
-  `quark:rusty_iron_plate` (replaced_by `immersive_weathering:plate_iron`), or keep them, since their rust pair is
-  already woven.
-- Autumnity leaf piles, Every Compat leaf piles (`everycomp:abnww/*_leaf_pile` and similar) and Dusty Decorations'
-  snowy cobblestone and stone bricks: cut, replaced_by IW leaf piles and IW snowy stone.
-- Nature: Weather2's cut sand layer can name `immersive_weathering:sand_layer_block` as replaced_by.
-- Food and bark: Farmer's Delight `tree_bark` and the Exile Tinkers bark strip are two bark items; one should go.
+- Quark: leaf carpets cut (done: `quark.csv`, `Leaf Carpet = false`). Iron plates: kept for now, since their rust pair
+  is woven; cut `quark:iron_plate` and `quark:rusty_iron_plate` for `immersive_weathering:plate_iron` if they turn out
+  to be a second iron-plate block.
+- Autumnity's four coloured maple leaf piles stay (declined 2026-11-29: they are drawn art, and IW has no maple pile of
+  its own). Every Compat and Woodworks leaf piles and Dusty Decorations' snowy cobblestone and stone bricks: settled in
+  #608 and the decor family.
+- Nature: Weather2's cut sand layer names `immersive_weathering:sand_layer_block` (done).
+- Food and bark: Farmer's Delight `tree_bark` and the Exile Tinkers bark strip are two bark items (#652).
 
 ## Gotchas
 

@@ -5,6 +5,18 @@
       "id": "farmersdelight:cutting_board",
       "required": false
     },
-    "minecraft:crafting_table"
+    "minecraft:crafting_table",
+    {
+      "id": "culturaldelights:brick_counter",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:ash_brick_counter",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:silt_brick_counter",
+      "required": false
+    }
   ]
 }
