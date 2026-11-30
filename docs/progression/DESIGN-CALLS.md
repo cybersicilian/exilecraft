@@ -680,9 +680,11 @@ Players never see the full list (discovery first, above), so the list no longer 
 
 What every skill still needs (Ian's bar), checked before it lands:
 
-- **Meaningful progression:** trained by at least one action no other skill trains (rule: every action trains exactly
-  one skill, so a niche skill owns a narrow action or carves one out of a broad skill, named in its row), and fixed
-  unlocks at levels from 1 to 99, at least one at each tier (20, 45, 70) and one at 99.
+- **Meaningful progression:** trained by a named action, and fixed unlocks at levels from 1 to 99, at least one at
+  each tier (20, 45, 70) and one at 99. An action may train several skills at once (Ian, 2026-11-29: "actions can
+  train multiple skills simultaneously, as long as those two skills are distinct themselves"), so a niche skill can
+  share an action with a core skill. Distinct means its own verbs, perks and bonus stat: no skill is another's
+  subset or rename.
 - **Perks:** at least one branch, every node a verb (the skills tab's rule), none repeating another skill's node or a
   feat.
 - **A passive scaling bonus:** a flat bonus row (one or two stats at 99) that `skills/SkillPassives` reads.
@@ -699,6 +701,14 @@ Defaults set:
 7. **Code follows the data.** `Skill` in `libs/exile-rules` is a closed enum of the 21; #548 makes the skill set
    come from the skill JSON so a new skill is one file, not a code change.
 8. **Comedic still means a verb.** A joke skill earns its laugh from what you can do, not from numbers or text alone.
+9. **The touchstone is Dungeon Crawler Carl** (Ian, 2026-11-29): narrow skills trained by doing the thing, often
+   absurd, each announced when found. Our names and lines are our own; nothing is lifted from the books.
+10. **Every skill gets a discovery line.** The Ledger's toast when a skill first gains XP reads one dry line in an
+    announcer's voice (`"discovered"` in the skill's JSON). It is text on the discovery that already happens, so it
+    adds no system. Drafts: [skills-niche.md](skills-niche.md).
+11. **Ian kept all sixteen of the first wave** on question cards: Falling, Running Away, Last Legs, Bomb Squad,
+    Improvised Weapons, Trapfinding, Rummaging, Vandalism, Gossip, Carousing, Eating, Napping, Firemaking, Petting,
+    Swimming and Riding. Building them is #836; Helm, Pest Control and Stargazing wait on the bench, #837.
 
 ## acts 5-9 kits (#533)
 

@@ -70,7 +70,7 @@ follow these text exports.
    school's play needs them.
 6. **Summoning has nothing to train it.** No construct exists, and #99 has no source for Summoning. Iron's own summon
    spells cover the gap: Summon Vex (evocation, Act 1), Summon Polar Bear (ice, 2) and Raise Dead (blood, 5). Fix:
-   casting a summon spell trains Summoning, not Channeling, until constructs exist. Each action still trains one skill.
+   casting a summon spell trains Summoning, not Channeling, until constructs exist. Each action still trains one core skill.
    Confirm the spell ids against the id dump that hook 9 needs.
 7. **The Hedge mage's spark wand.** The background's trait is "Starts with a spark wand" (`backgrounds/landfall.json`),
    but the wand doesn't exist, it belongs to Act 1, and no code reads the trait. Fix: until wands exist, the Hedge mage

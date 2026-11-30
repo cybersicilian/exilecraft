@@ -1,7 +1,7 @@
 # Roster wiring
 
-How each third-party mod on the roster (PR #64, NeoForge 1.21.1) feeds Exile Core, so every action trains exactly one
-skill and nothing is done two ways. Data lives in `mods/exile-core/src/main/resources/data/exile_core/`; event glue in
+How each third-party mod on the roster (PR #64, NeoForge 1.21.1) feeds Exile Core, so every action trains one core skill
+(and any distinct niche skill that shares it, [skills-niche.md](progression/skills-niche.md)) and nothing is done two ways. Data lives in `mods/exile-core/src/main/resources/data/exile_core/`; event glue in
 `com.cybersicilian.exile_core.compat`, one class per mod, each loaded only when `ModList.get().isLoaded(id)`.
 
 Tables:
