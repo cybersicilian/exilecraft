@@ -117,8 +117,9 @@ public final class SicknessSources {
         return found;
     }
 
-    /** Adds one source's exposure, cut by worn protection. */
+    /** Adds one source's exposure, cut by worn protection; none while a ward against its sickness holds. */
     static void expose(ServerPlayer player, Source s) {
+        for (Ward w : WARDS) if (w.sickness() == s.sickness() && w.holds().test(player)) return;
         double amount = s.amount();
         if (s.protectedBy() != null && shielded(player, s.protectedBy())) amount *= 1 - s.protection();
         if (amount > 0) ExileBody.expose(player, s.sickness(), amount);
@@ -138,6 +139,15 @@ public final class SicknessSources {
     private record Shield(TagKey<Item> counts, Predicate<ServerPlayer> worn) {}
 
     private static final List<Shield> SHIELDS = new CopyOnWriteArrayList<>();
+
+    private record Ward(Sickness sickness, Predicate<ServerPlayer> holds) {}
+
+    private static final List<Ward> WARDS = new CopyOnWriteArrayList<>();
+
+    /** While {@code holds}, exposure builds none of {@code sickness} (the clearbreath and earthing draughts, #718). */
+    public static void ward(Sickness sickness, Predicate<ServerPlayer> holds) {
+        WARDS.add(new Ward(sickness, holds));
+    }
 
     /**
      * Protection no item tag can see (a Tinkers modifier such as lead lining, #828): while {@code worn} holds, the

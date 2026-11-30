@@ -22,12 +22,24 @@ public final class ExileXp {
 
     public static PlayerData of(ServerPlayer player) { return player.getData(ExileAttachments.PLAYER); }
 
+    private static final java.util.List<java.util.function.ToDoubleFunction<ServerPlayer>> BOOSTS =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** A multiplier on every skill's XP while it holds (the scholar's draught, #718); 1 when it doesn't apply. */
+    public static void boost(java.util.function.ToDoubleFunction<ServerPlayer> factor) { BOOSTS.add(factor); }
+
+    private static double boost(ServerPlayer player) {
+        double f = 1;
+        for (var b : BOOSTS) f *= b.applyAsDouble(player);
+        return f;
+    }
+
     /** Awards {@code baseXp} to {@code skill}; returns the XP actually given. */
     public static long award(ServerPlayer player, Skill skill, double baseXp) {
         if (player instanceof FakePlayer) return 0; // machines (deployers, planes) running on their own train nothing
         PlayerData data = of(player);
         data.setNeedsOff(com.cybersicilian.exile_core.body.Needs.off(player));
-        long given = XpMultiplier.award(baseXp, data.multiplier(), !data.calories().empty(), data.needsOff());
+        long given = XpMultiplier.award(baseXp * boost(player), data.multiplier(), !data.calories().empty(), data.needsOff());
         if (given <= 0) return 0;
         Progress.Gain gain = data.progress().addXp(skill, given);
         report(player, gain);

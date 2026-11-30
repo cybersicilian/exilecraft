@@ -153,7 +153,9 @@ public class GaleOrreryEntity extends FrontierBoss {
             default -> 60;
         };
         gustTimer++;
-        if (gustTimer == period - TELEGRAPH_TICKS) {
+        if (gustTimer == period - TELEGRAPH_TICKS && !director.admit(null, level.getGameTime(), TELEGRAPH_TICKS)) {
+            gustTimer -= 10; // two tells already in the air: try again half a second later
+        } else if (gustTimer == period - TELEGRAPH_TICKS) {
             double a = random.nextDouble() * Math.PI * 2.0;
             gustDir = new Vec3(Math.cos(a), 0, Math.sin(a));
             playSound(SoundEvents.ELYTRA_FLYING, 3.0F, 1.4F);
@@ -218,8 +220,8 @@ public class GaleOrreryEntity extends FrontierBoss {
         if (++strikeTimer >= 45) {
             strikeTimer = 0;
             List<Player> players = playersInReach();
-            if (!players.isEmpty()) {
-                Player p = players.get(random.nextInt(players.size()));
+            Player p = players.isEmpty() ? null : players.get(random.nextInt(players.size()));
+            if (p != null && director.admit(p.getUUID(), level.getGameTime(), STRIKE_TELEGRAPH_TICKS)) {
                 strikes.add(new Strike(p.blockPosition(), STRIKE_TELEGRAPH_TICKS));
                 level.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2.0F, 1.6F);
             }

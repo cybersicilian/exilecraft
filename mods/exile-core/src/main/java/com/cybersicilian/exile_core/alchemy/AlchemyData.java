@@ -49,6 +49,11 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
         active.add(a);
     }
 
+    /** Ends an active effect now (a once-only verb that has fired, such as the ashen flask). */
+    public void end(String effectId) {
+        active.removeIf(x -> x.id().equals(effectId));
+    }
+
     /** The grade of an active custom effect (0 when none), for other systems to read: vein sense, crit, spawns... */
     public int level(String effectId, long now) {
         for (Active a : active) if (a.id().equals(effectId) && a.untilTick() > now) return a.grade();

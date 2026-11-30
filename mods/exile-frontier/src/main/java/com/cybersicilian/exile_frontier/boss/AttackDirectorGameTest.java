@@ -1,0 +1,66 @@
+package com.cybersicilian.exile_frontier.boss;
+
+import com.cybersicilian.exile_core.combat.PartyScaling;
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * #892: a four-player fight scales the boss to 3.25 times its health, and its director lets at most two tells fly at
+ * once, spaces two landings on one player and gives a player grace after a big hit.
+ */
+@GameTestHolder(ExileFrontier.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class AttackDirectorGameTest {
+    private AttackDirectorGameTest() {
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "attack_director")
+    public static void fourPlayersScaleAndTellsAreCapped(GameTestHelper helper) {
+        List<TestPlayer> players = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            players.add(TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(i, 2, 3))),
+                    "director_" + i));
+        }
+        GaleOrreryEntity boss = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(1, 2, 1));
+        helper.runAtTickTime(25, () -> {
+            // The factor, not the health: vanilla caps max health at 1024, under 3.25 x 480.
+            AttributeModifier party = boss.getAttribute(Attributes.MAX_HEALTH).getModifier(PartyScaling.MODIFIER);
+            double factor = party == null ? 1.0 : 1.0 + party.amount();
+            helper.assertTrue(Math.abs(factor - 3.25) < 1.0E-6, "four players scaled the boss by " + factor);
+            helper.assertTrue(boss.getHealth() == boss.getMaxHealth(), "scaling lost the boss's share of health");
+
+            AttackDirector director = new AttackDirector();
+            long now = 1000L;
+            UUID a = players.get(0).getUUID();
+            UUID b = players.get(1).getUUID();
+            helper.assertTrue(director.admit(a, now, 30), "the first tell was refused");
+            helper.assertTrue(!director.admit(a, now + 2, 30), "a second landing on one player within the spacing");
+            helper.assertTrue(director.admit(null, now, 20), "an arena tell was refused with one in flight");
+            helper.assertTrue(!director.admit(b, now, 40), "a third tell flew while two were in flight");
+            helper.assertTrue(director.inFlight(now) == AttackDirector.CAP, "expected two tells in flight");
+            helper.assertTrue(director.inFlight(now + 30) == 0, "landed tells still count as in flight");
+
+            TestPlayer hit = players.get(2);
+            director.hitTaken(hit, hit.getMaxHealth() * AttackDirector.BIG_HIT, now);
+            helper.assertTrue(!director.admit(hit.getUUID(), now + 1, 20), "a tell picked a player in grace");
+            helper.assertTrue(director.admit(hit.getUUID(), now + AttackDirector.GRACE, 20), "grace never ended");
+
+            boss.discard();
+            players.forEach(TestPlayers::remove);
+            helper.succeed();
+        });
+    }
+}

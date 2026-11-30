@@ -389,6 +389,10 @@ file = "config/horseman-server.toml"
 hash = "dc0fae1fec5cb0863b402a732cccad44a0fef99cf3c0f23338243c5dd15a5ff6"
 
 [[files]]
+file = "config/immersive_armors.json"
+hash = "1be370212df51ceff27b8c17ef8b9fbe5e28c52702181cb7f1d5a8fb6a5b05ab"
+
+[[files]]
 file = "config/immersive_melodies.json"
 hash = "80507a5abd8ab605ab8e52ffa5d43157facb06902b56f39b3f28e8defec68b42"
 

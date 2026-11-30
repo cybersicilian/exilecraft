@@ -10,9 +10,9 @@
     "minecraft:swamp"
   ],
   "drops": "naturalist:entities/alligator",
-  "lore": "exile_core.bestiary.naturalist.alligator.lore",
-  "behaviour": "exile_core.bestiary.naturalist.alligator.behaviour",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.alligator.lore",
+  "behaviour": "exile_core.bestiary.naturalist.alligator.behaviour"
 }

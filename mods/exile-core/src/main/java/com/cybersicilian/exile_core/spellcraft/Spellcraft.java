@@ -57,6 +57,7 @@ public final class Spellcraft {
         com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.init();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> { e.addListener(GlyphSchools.INSTANCE); e.addListener(StainReactions.INSTANCE); });
         StainTicks.init();
+        StainReaders.init();
         Concentrating.init();
         ModList mods = ModList.get();
         if (mods.isLoaded("irons_spellbooks")) com.cybersicilian.exile_core.compat.irons.IronsSpellcraft.init();

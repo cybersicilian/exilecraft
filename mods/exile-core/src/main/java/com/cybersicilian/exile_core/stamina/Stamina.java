@@ -193,6 +193,13 @@ public final class Stamina {
         spend(player, MELEE_COST);
     }
 
+    /** Fills the meter to its maximum (the second-wind flask's kill, #718). */
+    public static void refill(ServerPlayer player) {
+        if (!enabled(player)) return;
+        meter(player).value = max(player);
+        sync(player, false, false);
+    }
+
     private static final List<Predicate<ServerPlayer>> FREE_SWINGS = new CopyOnWriteArrayList<>();
 
     /** A source of swings that cost nothing (the fury flask, #97); each is asked on every melee swing. */

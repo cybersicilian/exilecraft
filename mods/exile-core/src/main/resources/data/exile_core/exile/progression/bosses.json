@@ -399,7 +399,7 @@
     {
       "id": "legendary_monsters:chiseled_diorite",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "legendary_monsters:chiseled_enderstone_bricks",
@@ -1314,7 +1314,7 @@
     {
       "id": "legendary_monsters:polished_diorite_pillar",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "legendary_monsters:portal_shard",
@@ -2362,6 +2362,11 @@
     },
     {
       "id": "mowziesmobs:wroughtnaut_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "streamsreflowing:stream",
       "act": 0,
       "change": "hide"
     }
