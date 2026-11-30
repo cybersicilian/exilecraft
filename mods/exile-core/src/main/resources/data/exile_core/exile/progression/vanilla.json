@@ -8,10 +8,50 @@
       "skill": "smithing"
     },
     {
+      "id": "exile_core:brass_compass",
+      "act": 1,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:kiln_hatch",
       "act": 1,
       "change": "keep",
       "skill": "construction"
+    },
+    {
+      "id": "exile_core:resonance_theodolite",
+      "act": 6,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 38,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:sextant",
+      "act": 3,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:star_chart",
+      "act": 8,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 55,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:survey_chain",
+      "act": 1,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 5,
+      "station": "exile:workbench"
     },
     {
       "id": "minecraft:absorption",

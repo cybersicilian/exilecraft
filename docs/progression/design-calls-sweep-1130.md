@@ -150,3 +150,14 @@ act at a multiplier under 1x paid nothing at all: stone broken by a player who h
 trained Mining. Now two such stones pay one point, and every award pays what the multiplier says over time. The
 fraction isn't saved, so a relog loses under one point a skill. No table values changed; actions of 1 or 2 XP pay a
 little more on average than before at non-whole multipliers, which is the multiplier as designed.
+
+## Survey tools get recipes (#1191)
+Defaults taken (no card): each of Exile Core's five survey tools is made at the workbench, beside the spyglass and
+brush, except the theodolite, a Resonance instrument, at the engineering bench (station files, recipes
+`exile_core:survey/*`). Skeuomorphic, from each act's materials: the brass compass is brass round an iron needle under
+glass (Act 1); the survey chain is iron-nugget links round a brass tally (Act 1); the sextant is a spyglass, a
+silvered mirror (silver) and a bronze arc (bronze faces water) on brass (Act 3); the resonance theodolite is a
+diamond lens (diamond's precise cuts) and a resonance cell with electrum contacts on a brass mount and wooden tripod
+(Act 6); the star chart is paper inked with legendary ink, glow ink for the stars and dragon's breath (Act 8, after
+the dragon). The ledger levels are the act's usual Exploration level; the layer each tool opens still needs its own
+level (15, 30, 50, 70).
