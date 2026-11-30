@@ -15,6 +15,7 @@
     "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin",
     "celestech.ImplantTableCleanRoomMixin",
+    "celestech.PipeWrenchMixin",
     "goety.SoulEnergyMixin",
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",

@@ -155,6 +155,9 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     its own wrench (to rotate or dismantle machines), and if so make it accept `#c:tools/wrench`. Why: Create's wrench
     is the pack's wrench. Where: CelesTech's wrench handling. Done when Create's wrench rotates and dismantles CelesTech
     machines.
+    Status: done (#944). CelesTech's pipes read its own wrench class; Exile Core's `PipeWrenchMixin` lets any
+    `#c:tools/wrench` toggle them. Its machines have no wrench code, so they join `#create:wrench_pickup` (Core data):
+    sneak with Create's wrench to pick one up. GameTest `CelestechWrenchGameTest` (`-PwithMagic -PwithCelestech`).
 15. **CelesTech's monitors as the Act 8-9 surface style** (Exile Core surfaces and the CelesTech fork, #705, #38).
     What: Core's surfaces get a per-act style extension point; the fork registers CelesTech's monitor and hologram
     renderer as the Act 8-9 style; Oritech's Act 8 machines (reactor, particle accelerator, atomic forge, deep drill,

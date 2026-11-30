@@ -55,6 +55,7 @@ neoForge {
                 withTide : ['tide'],
                 withMagic: ['botania', 'ars_nouveau', 'neovitae', 'patchouli', 'modonomicon', 'create',
                             'create_dragons_plus', 'create_enchantment_industry'],
+                withCelestech: ['celestech'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -217,6 +218,9 @@ dependencies {
         localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9
         localRuntime 'maven.modrinth:JWGBpFUP:qUpvzZ83'   // Create: Enchantment Industry 2.4.2
     }
+    // In the dev run only with -PwithCelestech (with -PwithMagic for Create and GeckoLib; runs CelestechWrenchGameTest, #944):
+    // CelesTech 0.1.10-alpha (CurseForge 1797008, file 9858526), as pinned in pack/mods/. Core names its classes only by string.
+    if (project.hasProperty('withCelestech')) localRuntime 'curse.maven:celestech-1797008:9858526'
     // Immersive Portals 6.0.7 (project zf4Szzx2, version HbBv6YVB; Apache-2.0): see-through portals (compat/portals). The
     // pack ships the Sodium/Iris/DH compat fork of the same 6.0.7 (pack/mods/immersive-portals-sodium-iris-dh-compat-fork),
     // whose API classes are byte-identical to this jar. Soft: only compat/portals/ImmersivePortalsBridge names its
