@@ -21,4 +21,5 @@ includeBuild 'mods/exile-wilderness'  // redwoods and wild biomes (docs/worldgen
 includeBuild 'mods/exile-ramps'      // Eco-style ramps for anything with stairs, with corners
 includeBuild 'mods/exile-compat'     // compat patches between third-party mods (Immersive Portals x Sable)
 includeBuild 'mods/exile-lens'      // dev only: camera tours for judging world generation
+includeBuild 'mods/exile-scp'       // Exile: SCP, anomalous specimens from the echo worlds (docs/exile-scp.md)
 includeBuild 'mods/exile-command'   // the Command Post: a tactical view to direct townspeople (docs/invasions-and-command.md)

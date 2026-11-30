@@ -51,6 +51,10 @@
       "required": false
     },
     {
+      "id": "exile_scp:carbuncle",
+      "required": false
+    },
+    {
       "id": "twilightforest:raven",
       "required": false
     },
