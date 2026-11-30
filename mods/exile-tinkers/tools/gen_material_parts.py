@@ -1,5 +1,5 @@
-"""Part textures for our own Tinkers metals (#144, #766, #991): Bellbronze, Scorchsteel, Botania's three and the
-Undergarden's three on the pack's ramps.
+"""Part textures for our own Tinkers metals (#144, #766, #991, #1073): Bellbronze, Scorchsteel, Botania's three, the
+Undergarden's three, adamant and Enderite on the pack's ramps.
 
 Run from the repo root: python3 mods/exile-tinkers/tools/gen_material_parts.py [jar] [--check]
 
@@ -45,13 +45,16 @@ PALETTES = {
     "forgotten": R["forgotten_metal"],
     # Oritech's adamant (#934): Hardbite, a mining head only, so no armour sprites
     "adamant": R["adamant"],
+    # Enderite (#1073), Act 8: Displace on heads, grips and bow limbs, so no armour sprites
+    "enderite": R["enderite"],
 }
 # Tinkers' own materials the pack recolours in place (#934): pig iron is the pack's cast iron (gear ledger: pig iron
 # merged into #c:ingots/cast_iron), so its parts are cast iron's graphite grey, not Tinkers' pink. These overwrite
 # Tinkers' pre-recoloured sprites under assets/tconstruct, and its render info, so its generator agrees.
 RECOLOURED = {"pig_iron": R["cast_iron"]}
 # materials without armour stats skip Tinkers' armour bases, and their render info names the stats they support
-TOOL_ONLY = {"utherium": ["head", "handle", "binding", "limb"], "adamant": ["head", "handle", "binding"]}
+TOOL_ONLY = {"utherium": ["head", "handle", "binding", "limb"], "adamant": ["head", "handle", "binding"],
+             "enderite": ["head", "handle", "binding", "limb", "grip"]}
 ARMOUR = ("/tool/armor/", "/plate/", "/travelers/")
 TEMPLATE = "_tconstruct_copper.png"   # the parts Tinkers recolours for a metal
 

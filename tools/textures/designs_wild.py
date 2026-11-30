@@ -384,6 +384,53 @@ def echo_ore(seed=131):
     return c, None
 
 
+ENDERITE = [  # enderite nuggets in end stone: 'c' metal, 'h' glint, 'l' lit edge, 'd' shadowed face, 'k' rim
+    "................",
+    "................",
+    "...hl...........",
+    "..hccd......hl..",
+    "..lccdk....hccd.",
+    "...cddk....lcdk.",
+    "....kk......kk..",
+    "................",
+    ".......hl.......",
+    "......hccd......",
+    "......lcccd.....",
+    ".......cddk.....",
+    "........kk......",
+    ".hl.........hl..",
+    ".cdk.......lccd.",
+    "..k.........dkk.",
+]
+END_PITS = ((5, 9), (13, 2), (10, 6), (2, 12), (14, 11), (8, 14))
+
+
+def end_stone_face(seed: int) -> Canvas:
+    """End stone as vanilla draws it: pale and fine-grained, small clumps in four close shades, pitted by a few
+    holes whose top-left lip is in shadow and whose bottom-right lip catches the light."""
+    c = Canvas("end_stone", 3)
+    c.set(ALL, clumps(seed, [1, 2, 3, 4], [2, 5, 5, 3], grain=1))
+    for x, y in END_PITS:
+        c.idx[y, x] = 0
+        c.idx[(y + 1) % N, (x + 1) % N] = 5
+    return c
+
+
+def enderite_ore(seed=149):
+    """Enderite-bearing end stone (Act 8, #1073): angular nuggets of indigo-violet metal, lit along their top-left
+    with a pale glint, shadowed on their lower-right rim, each casting a shadow down and to the right on the stone."""
+    c = end_stone_face(seed)
+    m = stamp(ENDERITE)
+    xl = m["c"] | m["h"] | m["l"] | m["d"] | m["k"]
+    c.shift((np.roll(xl, 1, 0) | np.roll(xl, 1, 1)) & ~xl, -2, 0)
+    c.set(m["c"], clumps(seed + 3, [2, 3], [3, 2]), "enderite")
+    c.set(m["d"], 1, "enderite")
+    c.set(m["k"], 0, "enderite")
+    c.set(m["l"], 5, "enderite")
+    c.set(m["h"], 6, "enderite")
+    return c, None
+
+
 FUMAROLE = [  # a vent's top: 'v' the dark throat, 'w' its wet lip, 'y' sulphur crust, 'b' bright crystals, 'r' crust shadow
     "................",
     "........b.......",
@@ -494,5 +541,5 @@ def latex(seed=163):
 
 DESIGNS = {f.__name__: f for f in (
     chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
-    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore, fumarole,
+    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore, enderite_ore, fumarole,
     rubber_log, rubber_log_weeping, rubber_log_top, latex)}

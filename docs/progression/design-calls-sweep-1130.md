@@ -27,3 +27,14 @@ unattended on a stationary contraption. Defaults taken for the rest:
 5. **A trap trains no one**, as the moving net and other machines.
 6. **Fleetmaster (Netter 90) is split out** (#1154): a deeded outpost already keeps its chunks loaded for
    everyone, so traps there already work; the node needs a rule that traps elsewhere stop when no one is near first.
+
+## Enderite, the outer-End ore (#1073)
+Enderite is Exile Wilderness's outer-End ore (Ian, 30 Nov). `exile_wilderness:enderite_ore` (end stone, diamond tool)
+breaks into raw enderite, smelted or blasted to `exile_wilderness:enderite_ingot` (`#c:ingots/enderite`). The ore pack
+places it in the outer End only: size 4, 16 tries a chunk, half the air-exposed blocks discarded (platinum is size 5,
+40 tries), so it is dug for. `exile_tinkers:enderite` is a tool-only material (head, handle, binding, grip, limb; no
+armour, since Displace is a blow): netherite mining tier, 1300 durability, 3.5 attack, 8.0 speed, trait Displace,
+forged hot at 1500 °C on the steel anvil like cobalt. It is also the Act 8 head that mines the tier-8 ores (#929). The
+numbers are starting values. This replaces `DESIGN-CALLS.md` "Fight verbs built" item 4 ("Enderite waits for its
+ore"), and the `gear.csv` row `mechanic:exile_tinkers:displace` should become keep/fork, station
+`exile_tinkers:steel_anvil`, built in #1073; both files were held by another session at landing.
