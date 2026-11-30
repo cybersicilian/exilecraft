@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/factory-sim.csv")
 RULES = os.path.join(DP, "exile_core/exile/recipe_rules/progression/minetorio.json")
-BIG = os.path.join(ROOT, "tools/progression/big_recipes/minetorio.json")
+BIGS = [os.path.join(ROOT, "tools/progression/big_recipes", f) for f in ("minetorio.json", "jd_resource_nodes.json")]
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 NS = "minetorio"
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75}
@@ -248,12 +248,35 @@ PLACEHOLDERS = [
     row("mechanic:satiscraftory:content", "Satiscraftory: scanner, build gun, miners, lanes, constructor", "mechanic", 1,
         "By piece: scanner 1, build gun 2, miner, container, burner and poles 6, lanes and constructor 7", "hook", mechanism="fork",
         notes="placeholder: one row per id once the port lands (#1141); families/factory-sim.md table"),
-    row("mechanic:jd_resource_nodes:nodes", "Resource Nodes: depleting nodes in every ring", "mechanic", 0,
-        "Each ring's own ores; the node pressurizer restores throughput from Act 7", "hook", mechanism="fork",
-        notes="placeholder until the fork lands (#1142): purity, depletion (NodeStrain), remediation"),
 ]
 for r in PLACEHOLDERS:
     r["mod"] = r["item"].split(":")[1]
+
+# Resource Nodes (the fork in mods/resource-nodes, #1142). Specific rows follow the glob: later rows win for an id.
+NODE_ROWS = [
+    row("jd_resource_nodes:node_*", "Resource node (impure, normal, pure)", "block", 0,
+        "Found in the world: an ore as a node, purity weights 60/30/10; mined by hand, Create drills, later the miner",
+        "worldgen", mechanism="fork",
+        notes="NodeStrain: reserve 64/160/400 harvests by purity, refill slows with strain, spent at the reserve (#1142); "
+              "pack ores as nodes from pack/config/jd_resource_nodes.json; placement per act ring #1221"),
+    row("jd_resource_nodes:node_*emerald_*", "Emerald node", "block", "-", "Not offered: see replaced_by", "cut",
+        mechanism="config", replaced_by="none: emeralds are not a pack material (disabled_nodes_global)"),
+    row("jd_resource_nodes:node_pressurizer", "Node pressurizer", "block", 7,
+        "Engineering 46 at the engineering bench: a motor, a pump and capacitors on steel", "recipe",
+        skill=ENG, mechanism="datapack",
+        notes="burns FE to relieve a node's strain (rated 128 FE/t holds a node at its pure rate); one road of the open "
+              "condition strain relief (NodeStrainAccess.relieve)"),
+    row("jd_resource_nodes:node_configurator", "Node configurator", "item", 0, "Creative only: an operator's tool",
+        "hide", mechanism="datapack", notes="sets a node's purity and output by hand; creative and ops only"),
+    row("mechanic:jd_resource_nodes:strain", "Node strain and relief", "mechanic", 0,
+        "Always on: every node harvest adds strain; anything that relieves strain answers it (Act 7 pressurizer first)",
+        "hook", mechanism="fork", notes="api.NodeStrainAccess is open to any mod or script (README § Principles)"),
+    row("mechanic:jd_resource_nodes:scanner", "The V-key node scanner", "mechanic", 0, "Off by config",
+        "config", mechanism="config", replaced_by="satiscraftory resource scanner (Act 1, #1141)",
+        notes="scanner_enabled=false and the key unbound"),
+]
+for r in NODE_ROWS:
+    r["mod"] = "jd_resource_nodes"
 
 
 # --- recipes ------------------------------------------------------------------------------------------------------
@@ -297,8 +320,11 @@ KEEP_JAR = {"minetorio:biter_frame_crafting_table"}  # already a crafting_shaped
 
 
 def big_specs():
-    with open(BIG, encoding="utf-8") as f:
-        return json.load(f)["recipes"]
+    specs = []
+    for path in BIGS:
+        with open(path, encoding="utf-8") as f:
+            specs += json.load(f)["recipes"]
+    return specs
 
 
 def big_ids():
@@ -330,7 +356,7 @@ def main(argv):
     idx = load_index(argv[0])
     ids = lang_ids(idx)
     rows = [classify(i, n, k) for i, (n, k) in sorted(ids.items())]
-    rows = with_big_grid(rows + MECHANICS + PLACEHOLDERS)
+    rows = with_big_grid(rows + MECHANICS + PLACEHOLDERS + NODE_ROWS)
     with open(LEDGER, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")
         w.writeheader()

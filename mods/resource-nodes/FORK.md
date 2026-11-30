@@ -107,16 +107,11 @@ fork").
 
 ## Still to do (follow-ups)
 
-- **Pressurizer recipe and gate.** Not written here: big-grid recipes come from `tools/progression/big_recipes/` and
-  need the item's ledger row (`docs/progression/ledger/factory-sim.csv`, on the factory-sim branch) to check the act.
-  Draft spec for `tools/progression/big_recipes/jd_resource_nodes.json` (ring 5, engineering bench, Act 7,
-  Engineering 46): `oritech:motor`, `createaddition:capacitor`, `#c:plates/steel`, `#c:wires/copper`.
-- **Pack config.** Copy `pack-nodes.example.json`'s keys into `pack/config/jd_resource_nodes.json`; check
-  `oritech:raw_nickel` and `tfmg:raw_lead` against the pack index.
-- **Placement in the act rings.** Upstream turns 1 in `ore_replacement_chance` (1000) vanilla ores into nodes,
+- **Done 2026-11-30:** the pressurizer's recipe (`tools/progression/big_recipes/jd_resource_nodes.json`), the ledger
+  rows (`factory-sim.csv`, from `gen_minetorio.py`) and `pack/config/jd_resource_nodes.json`.
+- **Placement in the act rings** (#1221). Upstream turns 1 in `ore_replacement_chance` (1000) vanilla ores into nodes,
   everywhere, built-in nodes only. Per-ring placement of the pack's ores (a node every few hundred blocks) needs Exile
   Core's rings or the ore pack (`datapacks/exile-ores`).
-- **Mining XP on a node harvest.** Upstream cancels the break event for a harvest, so Exile Core's Mining XP on block
+- **Mining XP on a node harvest** (#1222). Upstream cancels the break event for a harvest, so Exile Core's Mining XP on block
   break may not fire; check and, if so, post the XP from `handlePlayerBreak`.
-- **Art** for the node pressurizer (vanilla-style original, not a recolour).
-- **Hide or cut** the node configurator and its manager screen (an op tool and a menu) in the ledger.
+- **Art** for the node pressurizer (#1222) (vanilla-style original, not a recolour).

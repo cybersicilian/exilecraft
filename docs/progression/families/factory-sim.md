@@ -19,8 +19,10 @@ Create: each kept piece names its lens and its verb, and must play differently f
 
 Ian: throughput "should deplete" and "can be remediated with Act 7+ technology"; purity stays.
 
-- **Where.** Pack ores become nodes (Resource Nodes' custom node definitions): each act ring's own ores, a node
-  every few hundred blocks, purity weights impure 60, normal 30, pure 10. The mod's own vanilla-ore nodes are off
+- **Where.** Pack ores become nodes (Resource Nodes' custom node definitions, `pack/config/jd_resource_nodes.json`:
+  tin, zinc, nickel and lead; copper, iron and coal are built in): each act ring's own ores, a node every few hundred
+  blocks (placement per ring is #1221; until then upstream's 1-in-1000 ore replacement), purity weights impure 60,
+  normal 30, pure 10. The mod's own vanilla-ore nodes are off
   where a pack ore replaces them (emerald nodes off: emeralds are a gem only).
 - **Depletion (the fork's one rule, `NodeStrain`).** A node has a reserve set by purity (impure 64 harvests, normal
   160, pure 400; each harvest yields 1, 2 or 4 as the mod does). Each harvest adds strain, and the refill time
@@ -29,8 +31,10 @@ Ian: throughput "should deplete" and "can be remediated with Act 7+ technology";
 - **Remediation is a condition: strain.** Anything that delivers strain relief through the node's API answers it
   (README § Principles, open problems); the pressurizer is the first known road, and a ritual, a fertilizer or a
   contraption can be another.
-- **Remediation, Act 7.** The **node pressurizer** (Satisfactory's resource well pressurizer; Engineering 46, an
-  Oritech motor and a Crafts & Additions capacitor, the weave) sits beside a node or spent node and burns power to
+- **Ledger.** Nodes are `worldgen` (Act 0), emerald nodes `cut`, the node configurator `hide` (an operator's tool), the
+  V-key scanner off by config. Mining XP on a node harvest and the pressurizer's own art are #1222.
+- **Remediation, Act 7.** The **node pressurizer** (Satisfactory's resource well pressurizer; Engineering 46 at the engineering bench,
+  a 5x3 recipe: an Oritech motor drives a Create pump, Crafts & Additions capacitors, pipes, copper wire, steel) sits beside a node or spent node and burns power to
   take strain off: at its rated draw a node holds steady at its pure rate, so a node becomes infinite only by
   spending power, from Act 7.
 - **Harvesters.** By hand and Create drills (Acts 0+, live), the Satiscraftory miner (Act 6, simulated). Mining a

@@ -35498,6 +35498,34 @@
       "required": false
     },
     {
+      "id": "jd_resource_nodes:node_configurator",
+      "required": false
+    },
+    {
+      "id": "jd_resource_nodes:node_deepslate_emerald_impure",
+      "required": false
+    },
+    {
+      "id": "jd_resource_nodes:node_deepslate_emerald_normal",
+      "required": false
+    },
+    {
+      "id": "jd_resource_nodes:node_deepslate_emerald_pure",
+      "required": false
+    },
+    {
+      "id": "jd_resource_nodes:node_emerald_impure",
+      "required": false
+    },
+    {
+      "id": "jd_resource_nodes:node_emerald_normal",
+      "required": false
+    },
+    {
+      "id": "jd_resource_nodes:node_emerald_pure",
+      "required": false
+    },
+    {
       "id": "kaleidoscope_cookery:chili_crop",
       "required": false
     },
