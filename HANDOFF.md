@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 05:52 MST, by codex-mcp-client: Preserved pollution GameTest diagnostics and merged main; the world systems and equivalent garbage test fix were already on main. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 06:07 MST, by local-agent-mode-eng-journal: Mystical Agriculture now covers the pack's own materials: Exile Core's MA plugin (compat/mysticalagriculture) registers 35 resource crops from one generated table (tools/progression/generators/nature/mystical_crops.py,… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -57,6 +57,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-11-30: **Mystical Agriculture covers the pack's own materials.** Exile Core's MA plugin (`compat/mysticalagriculture`) registers 35 resource crops from one generated table (`mystical_crops.py`, run by the MA generator): Undergarden, Aether, Exile Frontier, Alex's Caves, Goety, Oritech, Create, Tinkers, ChemLib, Big Cannons and Iron's Spells materials, graded like MA's peers (Act 9 metals on Agradditions' insanium). MA's rubber crop is open (`c:rubbers`), resource crops are year-round, insanium crops pay Farming XP. Design in `docs/progression/families/nature.md`, "The pack's own crops"; open: [#1010](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1010) (materials with no item yet), [#1011](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1011) (in-game check at a full boot).
 
 Pollution and garbage (#16, 2026-11-30): the world systems were already present on main. The rescued branch retains additional pollution GameTest diagnostics; Exile Core builds and focused air, landfill and room rules tests pass from a temporary export. The full rules suite has two existing SystemaDataTest failures because Pendentiformes is assigned to both Astrozoa and Amphibia. Runtime GameTests remain pending the consolidated boot (#632).
 
@@ -151,6 +153,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 Entries marked (…) keep their first sentence; the full text is in [pack-state/07](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md).
 
+- Mystical Agriculture, the pack's own crops: [#1011](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1011) in-game check at a full boot (#632); [#1010](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1010) crops for materials that get items later.
 - Factory buildings (docs/factory-buildings.md): [#712](https://github.com/cybersicilian/friendsgiving-mc-27/issues/712) in-game checks at the #632 boot (the doorway's turn is the riskiest guess); [#713](https://github.com/cybersicilian/friendsgiving-mc-27/issues/713) art; [#714](https://github.com/cybersicilian/friendsgiving-mc-27/issues/714) GameTests.
 - [#803](https://github.com/cybersicilian/friendsgiving-mc-27/issues/803) Ledger skill levels are not enforced: gate crafts pack-wide through `recipe_skills`, or keep it opt-in (Ian's call).
 - [#758](https://github.com/cybersicilian/friendsgiving-mc-27/issues/758) Decocraft (added 2026-11-29): the boot check of its 3,530 blocks against the 8 GB budget (at #632). Ian kept the whole catalogue, duplicate jobs included.
@@ -266,6 +269,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-30 06:07 MST** · local-agent-mode-eng-journal · `h-df819a` — Mystical Agriculture now covers the pack's own materials: Exile Core's MA plugin (compat/mysticalagriculture) registers 35 resource crops from one generated table (tools/progression/generators/nature/mystical_crops.py, run by the MA generator), which also wri… **Next:** #1011: check the 35 crops in a full pack boot (fold into #632). **Issues:** opened #1010, #1011.
 - **2026-11-30 05:52 MST** · codex-mcp-client · `worktree-agent-add3b073d197d7e8d` `dfaea92`→`06697a0` (50 commits) · `h-ae0c61` — Preserved pollution GameTest diagnostics and merged main; the world systems and equivalent garbage test fix were already on main. **Next:** Run pollution and garbage GameTests during the consolidated boot (#632); resolve the pre-existing Systema taxonomy failures. **Decided:** Kept main's later cue and block state changes and retained the branch's diagnostic additions. Core build and focused rules tests pass; full rules suite has two unrelated SystemaDataTest failures.
 - **2026-11-30 05:33 MST** · codex-mcp-client · `claude/exile-scp` at `8562a67`, no commits · `h-0a66f3` — Moved the detailed 29 November integration inventory into a linked handoff snapshot to bring HANDOFF.md under its size budget. **Next:** Complete Exile SCP specimens and the Quiet survival entrance under #521 and #522. **Decided:** Preserve the full inventory in docs/handoff rather than dropping project history.
 - **2026-11-30 05:29 MST** · codex-mcp-client · `claude/exile-scp` at `7fccde6`, no commits · `h-737d04` — Resolved the existing origin/main merge by preserving both taxonomy datasets, regenerating the guide and taxonomy, and retaining the Biomancy design. **Next:** Complete and verify Exile SCP specimens and a survival entrance to the Quiet under #521 and #522. **Decided:** Use the newer main guide layout and regenerate it from the combined critter source; retain both sets of taxonomy records.
