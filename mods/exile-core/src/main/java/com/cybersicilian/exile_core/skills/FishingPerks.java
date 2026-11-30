@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile_core.ExileCore;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -15,7 +16,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.Item;
@@ -36,6 +39,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li>Clean Gut ({@code fishing.clean_gut}): every fish also gives one of each item in
  *       {@code #exile_core:fishing/gut_yield} (fish meal as bone meal, fish oil).</li>
  *   <li>Sea Legs ({@code fishing.sea_legs}): without it, a line cast from a boat under way snaps.</li>
+ *   <li>Salvage Hook ({@code fishing.salvage_hook}): a catch also brings up every dropped item lying in the water
+ *       within {@value #SALVAGE_REACH} blocks of the hook, anyone's, the angler's own included (#1062).</li>
  *   <li>Wreck Diver ({@code fishing.wreck_diver}): a crate on the line also brings up a roll of the shipwreck
  *       tables ({@code exile_core:gameplay/fishing/wreck_diver}).</li>
  * </ul>
@@ -46,6 +51,9 @@ public final class FishingPerks {
     public static final String CLEAN_GUT = "fishing.clean_gut";
     public static final String SEA_LEGS = "fishing.sea_legs";
     public static final String WRECK_DIVER = "fishing.wreck_diver";
+    public static final String SALVAGE_HOOK = "fishing.salvage_hook";
+    /** How far from the hook Salvage Hook reaches for things lying in the water. */
+    public static final int SALVAGE_REACH = 3;
     /** Cold Water: Tide's permafrost hook clips onto a rod only with it ({@code exile/perk_uses/tide.json}, #1063). */
     public static final String COLD_WATER = "fishing.cold_water";
     public static final TagKey<Item> GUT_YIELD = TagKey.create(Registries.ITEM,
@@ -71,6 +79,7 @@ public final class FishingPerks {
             if (kind == FishingRules.Catch.FISH && ExileSkills.has(player, CLEAN_GUT)) give(player, gutYield());
             if (kind == FishingRules.Catch.CRATE && ExileSkills.has(player, WRECK_DIVER)) give(player, wreckHaul(player));
         }
+        if (ExileSkills.has(player, SALVAGE_HOOK)) give(player, salvage(event.getHookEntity()));
     }
 
     /** One of each item in {@code #exile_core:fishing/gut_yield}. */
@@ -87,6 +96,17 @@ public final class FishingPerks {
                 .withLuck(player.getLuck())
                 .create(LootContextParamSets.CHEST);
         return level.getServer().reloadableRegistries().getLootTable(WRECK_HAUL).getRandomItems(params);
+    }
+
+    /** Takes up every dropped item lying in water within {@link #SALVAGE_REACH} blocks of {@code hook}. */
+    public static List<ItemStack> salvage(Entity hook) {
+        List<ItemStack> out = new ArrayList<>();
+        for (ItemEntity lost : hook.level().getEntitiesOfClass(ItemEntity.class, hook.getBoundingBox().inflate(SALVAGE_REACH),
+                e -> e.isAlive() && e.level().getFluidState(e.blockPosition()).is(FluidTags.WATER))) {
+            out.add(lost.getItem().copy());
+            lost.discard();
+        }
+        return out;
     }
 
     private static void give(ServerPlayer player, List<ItemStack> stacks) {

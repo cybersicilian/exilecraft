@@ -5,17 +5,20 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -45,7 +48,13 @@ public final class FishingPerksGameTest {
 
     /** Posts a catch of {@code caught} for {@code p}, as a rod does when it reels in. */
     static void land(ServerPlayer p, ItemStack caught) {
+        land(p, caught, p.position());
+    }
+
+    /** Posts a catch of {@code caught} for {@code p} on a hook at {@code at}. */
+    static void land(ServerPlayer p, ItemStack caught, Vec3 at) {
         FishingHook hook = new FishingHook(p, p.level(), 0, 0);
+        hook.setPos(at);
         NeoForge.EVENT_BUS.post(new ItemFishedEvent(List.of(caught), 1, hook));
         hook.discard();
     }
@@ -61,6 +70,38 @@ public final class FishingPerksGameTest {
         land(gutter, new ItemStack(Items.STICK));
         if (gutter.getInventory().countItem(Items.BONE_MEAL) != 1) { h.fail("junk on the hook is not gutted"); return; }
         h.succeed();
+    }
+
+    /** Salvage Hook (#1062): a catch brings up what lies in the water near the hook, nothing on dry land. */
+    @GameTest(template = "empty")
+    public static void salvageHookBringsUpWhatLiesInTheWater(GameTestHelper h) {
+        BlockPos pool = new BlockPos(1, 2, 3);
+        h.setBlock(pool, Blocks.WATER);
+        h.setBlock(pool.east(2), Blocks.AIR);
+        Vec3 hookAt = h.absoluteVec(Vec3.atCenterOf(pool));
+        ItemEntity sunk = lying(h, pool, Items.IRON_INGOT);
+        ItemEntity ashore = lying(h, pool.east(2), Items.GOLD_INGOT);
+
+        land(angler(h, "no_salvage_hook"), new ItemStack(Items.COD), hookAt);
+        if (sunk.isRemoved()) { h.fail("without Salvage Hook a catch leaves what's in the water"); return; }
+        ServerPlayer salvager = angler(h, "salvage_hook", FishingPerks.SALVAGE_HOOK);
+        land(salvager, new ItemStack(Items.COD), hookAt);
+        if (!sunk.isRemoved() || salvager.getInventory().countItem(Items.IRON_INGOT) != 1) {
+            h.fail("Salvage Hook should bring up the ingot lying in the water"); return;
+        }
+        if (ashore.isRemoved() || salvager.getInventory().countItem(Items.GOLD_INGOT) != 0) {
+            h.fail("Salvage Hook takes nothing off dry land"); return;
+        }
+        ashore.discard();
+        h.succeed();
+    }
+
+    private static ItemEntity lying(GameTestHelper h, BlockPos at, Item item) {
+        Vec3 c = h.absoluteVec(Vec3.atCenterOf(at));
+        ItemEntity e = new ItemEntity(h.getLevel(), c.x, c.y, c.z, new ItemStack(item));
+        e.setNoGravity(true);
+        h.getLevel().addFreshEntity(e);
+        return e;
     }
 
     @GameTest(template = "empty")
