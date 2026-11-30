@@ -6,6 +6,13 @@ Run `python3 tools/pack-audit/check.py` from the repository, and `python3 -m uni
 
 ## Source audits
 
+- `python3 tools/pack-audit/check.py --redundancy` (#31): the design doc's redundancy audit as data (`FORBIDDEN`, per
+  job, the packwiz mods the pack does not keep beside its one choice) over `pack/mods`, plus competing source
+  implementations of one job in our mods. Runs in CI. A removed system's items and recipes are held out elsewhere:
+  the ledger's cuts drop their recipes by output (`recipe_rules/ledger_cuts.json`, #607), `check_datapacks.py`
+  refuses our own recipe for a cut item (#922), `check_holes.py` lists `cut-made`, and `no_vanilla_gear.py` covers
+  gear. Without `--redundancy` it also runs the family inventory (#90), which still exits 1.
+
 - `python3 tools/pack-audit/action_bar.py` (#518): fails on any action-bar or title-card call (`displayClientMessage`, `setOverlayMessage`, `ClientboundSetActionBarTextPacket`, title packets) and any chat to a player (`.sendSystemMessage(`, #665) in `mods/exile-*` Java outside the allow-list in the script, each entry with its reason, and on allow-list entries that no longer match anything. Feedback goes through Exile Core's Cue kit (`docs/feedback.md`). Runs in CI (`.github/workflows/checks.yml`) with the unit tests above.
 - `python3 tools/pack-audit/keeps_state.py`: every block entity keeps its state on the item or is `@KeepsState.Exempt`. A mod that doesn't depend on Exile Core (Ramps, the Tide fork) can't name the annotation, so its exemptions and reasons sit in the script's `EXEMPT`. Runs in CI (`.github/workflows/checks.yml`).
 - `python3 tools/pack-audit/lang_keys.py` (#536): fails when any of our lang JSONs (mods/, datapacks/, resourcepacks/) names a key twice: the JSON still parses, but the game keeps only the last text. Runs in CI with the others.

@@ -26,7 +26,8 @@ class AuditTests(unittest.TestCase):
 
     def test_conflicts_and_approved_choices(self):
         self.assertEqual(mod_gaps({'chipped', 'sophisticated-backpacks', 'emi'}), [])
-        self.assertEqual(mod_gaps({'emi', 'jei'}), ['recipe viewer: forbidden system jei'])
+        self.assertEqual(mod_gaps({'emi', 'jei'}), [])  # JEI is EMI's hidden plugin source (#338)
+        self.assertEqual(mod_gaps({'emi', 'rei'}), ['recipe viewer: forbidden system rei'])
 
 if __name__ == '__main__':
     unittest.main()

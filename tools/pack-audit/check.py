@@ -8,14 +8,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / 'mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json'
 
-# File stems are packwiz identities, not necessarily NeoForge mod IDs.
+# The redundancy audit (design doc, 01-how-to-use-this-bible.md#redundancy-audit) as data: per job, the packwiz
+# identities (file stems, not always NeoForge mod ids) of the systems the pack does not keep beside its one choice.
+# Kept on purpose, so not here: JEI (EMI's hidden plugin source, DESIGN-CALLS #338), Ars Nouveau (brought back on
+# Iron's schools, 2026-11-29, #382), Sophisticated Backpacks and Chipped (approved later decisions).
 FORBIDDEN = {
-    'recipe viewer': ['jei', 'rei'], 'block variety': ['rechiseled'],
-    'magic': ['ars-nouveau'], 'seasons': ['primal-winter'],
-    'health': ['first-aid', 'body-health'], 'maps': ['journeymap', 'xaeros-minimap', 'xaeros-world-map'],
-    'quests': ['ftb-quests'], 'chunk loading': ['ftb-chunks'],
-    'ore processing': ['mekanism'], 'settlements': ['minecolonies'],
-    'storage': ['sophisticated-storage', 'functional-storage'],
+    'recipe viewer': ['rei', 'roughly-enough-items'], 'block variety': ['rechiseled'],
+    'power and ore processing': ['mekanism'], 'item transport': ['pipez', 'mekanism-generators'],
+    'seasons': ['primal-winter', 'fabric-seasons'], 'health': ['body-health'],
+    'movement': ['smart-moving'], 'maps': ['journeymap', 'xaeros-minimap', 'xaeros-world-map', 'ftb-chunks-forge'],
+    'quests': ['ftb-quests', 'ftb-quests-forge'], 'chunk loading': ['ftb-chunks'],
+    'settlements': ['minecolonies'], 'storage': ['sophisticated-storage', 'functional-storage'],
+    'client rendering': ['embeddium', 'rubidium', 'optifine', 'sodium-options-api'],
+    'dynamic light': ['lambdynamiclights'], 'server speed-ups': ['c2me'],
+    'sound': ['ambient-environment', 'dynamic-surroundings'],
 }
 
 def family_gaps(data):
@@ -80,13 +86,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--families', type=Path, default=MANIFEST)
     parser.add_argument('--mods', type=Path, default=ROOT / 'pack/mods', help='packwiz mod metadata directory')
+    parser.add_argument('--redundancy', action='store_true',
+                        help='only the one-mod-per-job checks (#31), not the family inventory (#90)')
     args = parser.parse_args()
     try:
         data = json.loads(args.families.read_text())
         mods = {p.name.removesuffix('.pw.toml') for p in args.mods.glob('*.pw.toml')}
         if not mods:
             raise ValueError('no packwiz metadata found')
-        gaps = family_gaps(data) + local_tag_gaps(data) + mod_gaps(mods) + source_gaps()
+        gaps = mod_gaps(mods) + source_gaps()
+        if not args.redundancy:
+            gaps = family_gaps(data) + local_tag_gaps(data) + gaps
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f'audit error: {exc}', file=sys.stderr)
         return 2
