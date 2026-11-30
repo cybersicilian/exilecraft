@@ -2495,3 +2495,12 @@ Draft numbers under rule 10; tune in playtest (#672).
 7. **Guide books** (Alex's Caves cave book, Book of Lore) are kept out of structure chests, like cut items.
 8. **Surface ore samples (#792, #793, #777):** the sample block lives in Exile Core; Wilderness's feature places it (Wilderness can't depend on exile-tinkers).
 9. **Blooming Nature trees (#581):** aspen, baobab, cypress and larch are switched off as static trees and come in as Dynamic Trees species through our addon (#812), per Ian's DT call.
+
+## Core umbrellas, wave 3 core-a2 (30 Nov 2026)
+
+1. **Food poisoning's cure is the purging draught (#80).** The cures proposal (food poisoning by a restorative
+   flask, lung sickness by a bed in a good home, infection by a medicinal dish, Resonance sickness by a town
+   healer) was half live already: the good-home bed and the Mender cure in code. Options for the restorative
+   cure: (a) any healing flask; (b) the purging draught, whose one verb is already "purge what poisons you".
+   Applied: (b), so the life flask keeps its one verb (heal the head or torso) and the draught gains a reason to
+   brew at Act 1. Infection's medicinal dish waits on a dish property for it (Remedy Cook perk, #98).

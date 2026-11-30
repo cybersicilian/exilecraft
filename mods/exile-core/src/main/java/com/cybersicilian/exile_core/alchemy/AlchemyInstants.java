@@ -2,7 +2,9 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
+import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
+import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.spellcraft.Stains;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -76,6 +78,8 @@ final class AlchemyInstants {
             case "purge" -> {
                 player.removeEffect(MobEffects.POISON);
                 player.removeEffect(MobEffects.WITHER);
+                // the purging draught is the restorative cure for food poisoning (#80)
+                ExileBody.cure(player, Sickness.Cure.RESTORATIVE_FLASK);
             }
             case "quench" -> {
                 player.clearFire();

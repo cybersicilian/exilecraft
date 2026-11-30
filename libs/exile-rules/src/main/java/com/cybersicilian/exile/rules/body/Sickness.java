@@ -8,7 +8,8 @@ import java.util.Optional;
  * one, so the pack's pieces lean on each other. What each does is a set of factors on the body's penalties.
  */
 public enum Sickness {
-    /** Raw or spoiled food (meals). Cured by a restorative flask (Alchemy). Slows healing and turns the stomach. */
+    /** Raw or spoiled food (meals). Cured by a restorative brew, the purging draught (Alchemy). Slows healing and
+     *  turns the stomach. */
     FOOD_POISONING(Source.MEALS, Cure.RESTORATIVE_FLASK, true, false, false, true),
     /** Long stays in polluted air or mining dust (pollution). Cured by sleeping in a good home (homes). Less stamina. */
     LUNG_SICKNESS(Source.POLLUTION, Cure.GOOD_HOME_BED, false, true, false, false),
