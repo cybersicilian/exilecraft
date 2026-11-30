@@ -251,9 +251,11 @@ striker, agglomeratios are compounds. Old names show on the tooltip's second lin
 redrawn by `tools/textures/mystical_agriculture.py` (contact sheets in `docs/media/mystical-agriculture/`).
 
 **Design calls.**
-1. Bolted and pure grist sit at Act 8 because Acts 9 and 10 have no materials in the pack yet (rule 9). When space
-   metals and the Reach metals exist, move bolted grist to Act 9 and pure grist to Act 10 by changing their catalysts
-   in the generator (#360).
+1. Bolted and pure grist stay at Act 8 (platinum, dragon's breath). The Act 9 grade is Mystical Agradditions'
+   insanium grist (four pure grist around a Prometheum ingot, Farming 65), which came in after this call was first
+   written, so the ladder already reaches Act 9 with one material per step. Moving bolted grist onto Prometheum too
+   would give one material two grades. There is no Act 10 grade: the Reach metals are what the Reaches are for, and a
+   resource crop for them would be an infinite source of the last act's materials (#360, DESIGN-CALLS nature 5).
 2. Grist farmland keeps MA's code tint (it reuses vanilla farmland and dirt with a tint per grade); a texture override
    can't change the tint.
 3. Air, earth, water and fire grist, their compounds and MA's templates are grey textures that MA tints in code with
@@ -314,17 +316,69 @@ they are (ROSTER). Meteor and space moss ids are lang keys left from older versi
   `butterflies:fireproof_butterfly_net` (optional entries), with hook 1.
 - Materials: a shared silk tag (`c:silk`, new) with `butterflies:silk` and `crittersandcompanions:silk`, so moth and
   spider silk do the same jobs (string, silk lead, grappling hook, Tinkers bowstrings).
-- Materials: `c:rubbers` is empty; if rubber gets that tag, the hidden MA rubber crop can open (Act 7).
+- Materials: `c:rubbers` is empty; if rubber gets that tag, the hidden MA rubber crop can open (Act 7). Done
+  2026-11-30: `c:rubbers` holds `#c:ingots/rubber` (TFMG's rubber sheet) and the rubber crop is open.
 
 **Design calls.**
-1. Pig iron crop: hidden (default), since pig iron is merged into cast iron and the iron crop covers iron; the other
-   choice is a cast iron crop by rewriting its grist recipe to `#c:ingots/cast_iron`.
+1. Pig iron crop: hidden (default), since pig iron is merged into cast iron and the iron crop covers iron. Cast iron
+   now has its own crop (Exile Core's, below), so the pig iron crop stays hidden.
 2. Two silks: share a tag (default request) or merge one into the other with Almost Unified.
 3. The blue moon: kept with its Luck, its XP and enchanting discounts removed (default); or remove the blue moons.
 
 **In-game checks.** The butterfly golem swap respects Core's NoVillagerGolems and drops silk; Enhanced Celestials loads
 the 16 empty append tables and the two blue moon files without errors; CoroUtil's repairing block never appears after
 an F2+ funnel; no hidden MA crop shows in EMI, and aluminum seeds need aluminum.
+
+## The pack's own crops (2026-11-30)
+
+Ian: "make sure Mystic Ag is thoroughly supported throughout all the new content we're adding." MA grows vanilla and
+the common `c:` metals; the pack's own materials had no crop. Now every material of the role table
+(`material-roles.md`) that is mined, grown, smelted or alloyed and has an item in the pack has one, so the Act 7
+promise (resource crops are the first infinite source) covers the whole pack.
+
+**How.** One table, `CROPS` in `tools/progression/generators/nature/mystical_crops.py`, run by the MA generator. It
+writes Exile Core's `data/exile_core/exile/mystical_crops.json`, which `compat/mysticalagriculture/ExileCropsPlugin`
+(an MA plugin, found by MA's annotation scan, so never loaded without MA) registers when MA asks for crops. The items
+are MA's (`mysticalagriculture:<name>_seeds`, `_essence`, `_crop`); names are `crop.exile_core.<name>`. MA builds each
+seed's infusion itself (four of the material and four of its grade's grist around a seed blank; the plugin turns off
+the dynamic seed crafting and reprocessor recipes, both cut). The generator also writes each grist recipe
+(`data/mysticalagriculture/recipe/essence/exile_core/`, the material's tag where it has one, so Almost Unified's
+canonical item comes out), MA's `crops`, `seeds` and `essences` tags, names and item text, Farming XP and ledger rows. A
+crop whose mod isn't loaded is not registered at all.
+
+**Grades.** A material sits on the grade of MA's crops most like it, and never opens before its own act. Richer grades
+give less per recipe (eight grist: 6, 4, 2, 1 from fine to insanium; three sifted grist give 8).
+
+| Grade | Act | Crops |
+| --- | --- | --- |
+| Sifted (2) | 7 | andesite alloy, salt |
+| Fine (3) | 7 | cast iron, bellbronze, scarlet and azure neodymium, cloggrum |
+| Bolted (4) | 8 | froststeel, utherium, regalium, rogdorium, scorchsteel, forgotten metal, cinderite, zanite, ambrosium, golden amber, icestone, jade, cursed metal, pyrium, nethersteel, lithium |
+| Pure (5) | 8 | cinderslime, gravitite, echo shard, adamant, energite, chromatic compound, refined radiance, shadow steel, duratium |
+| Insanium (6, Agradditions) | 9 | titanium, tungsten, prometheum |
+
+Insanium is Mystical Agradditions' grade, registered by its own plugin in whatever order the mod scan gives: those three
+crops are made on grade 5 and moved to the grade of value 6 once every plugin has run (off without Agradditions).
+Agradditions' kept insanium crops (Nether Star, dragon egg, Gaia spirit) now pay Farming XP too (11, like ours).
+
+**Rubber.** `c:rubbers` (empty) now holds `#c:ingots/rubber`, so MA's own rubber crop opens (sifted, Act 7); its grist
+and infusion recipes left the recipe rules.
+
+**Seasons.** `#mysticalagriculture:crops` and `#mysticalagriculture:seeds` are year-round in Serene Seasons: resource
+crops are magic, and an infinite source that stops for winter isn't one.
+
+**Not given a crop** (each with its reason): mob and boss drops (carminite, ender slime; hunting supplies them, as for
+MA's cut mob crops); the war engines' loot-only metals (engine bronze, gunmetal, drill carbide, C8); coins; processed
+forms whose base has a crop (coke, plates, wires); materials with no item yet (resonium's salts, starsteel, verdigris,
+enderite, the Reach metals) and ChemLib's hidden arsenic and mercury: these get a row in `CROPS` when their item lands (#1010).
+
+**Design calls.** (1) Which materials get crops: every made or mined one with an item (default), or only those of a
+listed act. (2) Insanium for Act 9 metals (default) rather than pure grist with a later act. (3) Year-round resource
+crops (default), or seasonal ones by material.
+
+**In-game checks (#1011).** The log's `Exile Core: 35 resource crops for Mystical Agriculture`; seeds, grist and crops in EMI with
+their tint; each seed's infusion on the altar; titanium seeds need insanium grist with Agradditions loaded; a ripe cast
+iron crop pays Farming XP; rubber seeds infuse from TFMG rubber sheets.
 
 ## Autumnity (2026-11-29)
 
@@ -367,7 +421,7 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
 | Autumnity | Owner | What happens |
 | --- | --- | --- |
 | Turkey (mob, raw and roast, pieces, eggs) | Hybrid Birds (ROSTER: one mod per animal) | Spawn modifier off, so chickens stay; recipes removed; items cut |
-| Snail, snail goo, snail shell blocks | Naturalist (snail, shellstone family) | Spawn modifier off; recipes removed; items cut; the Extension potion (snail goo) goes with it |
+| Snail, snail goo, snail shell blocks | Spawn (snail, shell; #657) | Spawn modifier off; recipes removed; items cut; the Extension potion (snail goo) goes with it |
 | Snail shell chestplate | Tinkers armor (rule 6) | Cut |
 | Pancake | Supplementaries' pancake, which takes Autumnity's syrup as a topping | Recipe removed |
 | Sugar from sap | Sugar cane | Recipe removed; sap goes to syrup |
@@ -382,9 +436,16 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
     sappy logs), placed in Autumnity's biomes. Why: logical completion; one felling system. Where: the small Dynamic
     Trees addon of hook 9 (check first whether a DT-Autumnity addon exists for 1.21.1: a port candidate). Done when
     maple forests grow dynamic maples and the static maple features are off.
-11. **Foul Taste under Exile Core's calories.** What: Autumnity's Foul Taste lets you eat when full and adds hunger to
-    the next meal through vanilla food data. Check what Core's food model does with it; give it a calorie bonus or let
-    it go. Where: Exile Core food. Done when the effect does something in the pack's food model.
+    Checked 29 Nov 2026 (#656): no Dynamic Trees addon for Autumnity exists on Modrinth for any version (CurseForge
+    not checked), so the species is ours to write. Dynamic Trees 1.7.2 reads a `trees/<namespace>/` tree pack
+    from every mod jar, but the branch, sapling and seed blocks of a new family are registered by an addon's
+    `NeoForgeRegistryHandler.setup(modid, modBus)` and need their own models: this is the hook 9 addon (#812), and
+    maple is its first species. Dynamic Trees: Universal Compat (all rights reserved, beta, says it auto-generates
+    species for every modded wood) would cover hooks 9 and 10 at once; not added, a trial is a pack call.
+11. ~~**Foul Taste under Exile Core's calories.**~~ Ruled (#658): its "eat when full" half works (a full reserve
+    still takes a meal's nutrients and variety); the extra hunger is cosmetic, since Core rewrites vanilla's food level
+    from calories every second. No calorie bonus. The autumn crocus is on the Alchemy map as colchicine, a poison
+    (`exile/alchemy_ingredients/autumnity.json`).
 
 **Requests to other families.**
 - **fauna:** Hybrid Birds' turkey should spawn in `#autumnity:is_autumnal` (the Friendsgiving bird in the autumn
@@ -401,5 +462,5 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
    turkey roost; Hybrid Birds' turkey would then be cut.
 5. **Which ring.** Default applied: Settling (Act 1), by climate. The Wake would put the autumn country at the start,
    but its niche is the cold band, so most anchors there would be forced.
-6. **Autumnity's snail.** Default applied: cut (Naturalist owns the snail). The other way: keep it as a second,
+6. **Autumnity's snail.** Default applied: cut (Spawn owns the snail since the Spawn pass, #657). The other way: keep it as a second,
    larger species (*Cepaea nemoralis*, the grove snail) for its sticky goo; its shell blocks would still be cut.

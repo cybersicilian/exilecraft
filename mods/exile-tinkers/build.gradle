@@ -139,12 +139,21 @@ dependencies {
         localRuntime 'maven.modrinth:7KCNsGPM:AmBZCjMo'
     }
 
+    // Immersive Armors 1.7.7+1.21.1 (Modrinth eE2Db4YU, version LSCebAiM: the file pack/mods pins). Optional: only
+    // compat/immersive names its classes, on the client, behind ModList.isLoaded("immersive_armors"), to draw a set's
+    // model as a look on Tinkers armor (look/, docs/gear/immersive-armors.md). -PwithImmersiveArmors puts it on the dev
+    // runtime for a client look check.
+    compileOnly('maven.modrinth:eE2Db4YU:LSCebAiM') { transitive = false }
+    if (project.findProperty('withImmersiveArmors')) localRuntime('maven.modrinth:eE2Db4YU:LSCebAiM') { transitive = false }
+
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
     // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
     // composite build; Frontier needs Exile Core and Exile Commons at runtime.
     compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
     localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
-    // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive.
+    // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive. Compiled
+    // against only for ToolsmithShopGameTest (#754), which reuses Commons' shop fixture; nothing in the jar names it.
+    compileOnly "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
     // -PwithTide (dev only): the Tide fork's jar (build mods/tide first, FORK.md) and Cloth Config 15.0.140 (Modrinth

@@ -1,0 +1,79 @@
+{
+  "skill": "cybernetics",
+  "area": "odd",
+  "discovered": "New skill: Cybernetics. Parts of you are under warranty now.",
+  "trained_by": "living with implants: each dawn with an implant working (one credit per implant), and each time one is put to use.",
+  "stations": "None",
+  "root": {
+    "name": "Cybernetics",
+    "text": "Free: names Cybernetics as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "cybernetics.implant_strength_floor",
+      "at99": 0.2,
+      "text": "implant strength at the floor"
+    },
+    {
+      "stat": "cybernetics.part_wear_implants",
+      "at99": 0.3,
+      "text": "less part wear from implants"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Diagnostics: see each implant's strength, and the part health holding it back"
+    },
+    {
+      "level": 45,
+      "text": "Recalibrate: move an implant between parts it allows without surgery"
+    },
+    {
+      "level": 70,
+      "text": "Redline: once a fight, run an implant at full strength whatever its part's damage, at the cost of a wound to that limb"
+    },
+    {
+      "level": 99,
+      "text": "Integration: one implant counts as part of your body, and limb wounds no longer weaken it"
+    }
+  ],
+  "branches": [
+    {
+      "id": "chrome",
+      "name": "Chrome",
+      "nodes": [
+        {
+          "id": "phantom_feel",
+          "name": "Phantom Feel",
+          "text": "feel when an implant is about to fail",
+          "level": 15
+        },
+        {
+          "id": "interface",
+          "name": "Interface",
+          "text": "work a CelesTech terminal or a computer by touch, without a keyboard",
+          "level": 30
+        },
+        {
+          "id": "hardened",
+          "name": "Hardened",
+          "text": "lightning and electric shocks can't knock your implants out",
+          "level": 50
+        },
+        {
+          "id": "signal_boost",
+          "name": "Signal Boost",
+          "text": "an optic implant picks out hostiles through walls within 8 blocks",
+          "level": 70
+        },
+        {
+          "id": "uplink",
+          "name": "Uplink",
+          "text": "allies with implants within 16 blocks see what your optic implant sees",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

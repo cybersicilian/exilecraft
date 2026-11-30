@@ -1,9 +1,18 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:crimson_curved_gate",
-    "mcwfences:crimson_highley_gate",
-    "mcwfences:crimson_pyramid_gate",
+    {
+      "id": "mcwfences:crimson_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:crimson_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:crimson_pyramid_gate",
+      "required": false
+    },
     "minecraft:crimson_fence_gate"
   ]
 }

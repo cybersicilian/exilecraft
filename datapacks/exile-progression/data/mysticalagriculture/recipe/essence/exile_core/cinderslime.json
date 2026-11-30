@@ -1,0 +1,23 @@
+{
+  "type": "cucumber:shaped_tag",
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "exile_core:cinderslime"
+    }
+  ],
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:cinderslime_essence"
+    }
+  },
+  "result": {
+    "tag": "c:ingots/cinderslime",
+    "count": 2
+  }
+}

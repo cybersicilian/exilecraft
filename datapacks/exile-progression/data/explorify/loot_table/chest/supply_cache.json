@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_tannery"
+          "value": "minecraft:chests/village/village_tannery"
         }
       ],
       "conditions": [
@@ -102,7 +102,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_tannery"
+          "value": "minecraft:chests/village/village_tannery"
         }
       ],
       "conditions": [
@@ -197,7 +197,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_tannery"
+          "value": "minecraft:chests/village/village_tannery"
         }
       ],
       "conditions": [
@@ -325,7 +325,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_tannery"
+          "value": "minecraft:chests/village/village_tannery"
         }
       ],
       "conditions": [
@@ -482,7 +482,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_tannery"
+          "value": "minecraft:chests/village/village_tannery"
         }
       ],
       "conditions": [

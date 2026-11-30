@@ -1,0 +1,6 @@
+{
+  "values": [
+    "minecraft:written_book",
+    { "id": "patchouli:guide_book", "required": false }
+  ]
+}

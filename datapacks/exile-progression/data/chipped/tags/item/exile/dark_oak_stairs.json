@@ -1,11 +1,26 @@
 {
   "replace": true,
   "values": [
-    "mcwstairs:dark_oak_bulk_stairs",
-    "mcwstairs:dark_oak_compact_stairs",
-    "mcwstairs:dark_oak_loft_stairs",
-    "mcwstairs:dark_oak_skyline_stairs",
-    "mcwstairs:dark_oak_terrace_stairs",
+    {
+      "id": "mcwstairs:dark_oak_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:dark_oak_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:dark_oak_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:dark_oak_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:dark_oak_terrace_stairs",
+      "required": false
+    },
     "minecraft:dark_oak_stairs"
   ]
 }

@@ -50,7 +50,7 @@ class ProgressTest {
         p.addXp(Skill.COOKING, XpCurve.xpForLevel(10));
         // 9 + (2..10) = 9 + 54 = 63 < 75
         assertEquals(63, p.characterXp());
-        p.addXp(Skill.BLADES, XpCurve.xpForLevel(5));
+        p.addXp(Skill.WARRIOR, XpCurve.xpForLevel(5));
         assertEquals(63 + 14, p.characterXp());
         assertEquals(2, p.characterLevel());
         assertEquals(1, p.draftsPending());
@@ -59,24 +59,62 @@ class ProgressTest {
     @Test
     void everySkillAt99GoesPastTheOldCapOf100() {
         Progress p = new Progress();
-        for (Skill s : Skill.values()) p.addXp(s, XpCurve.xpForLevel(99));
-        assertEquals(124, p.characterLevel());
-        assertEquals(123, p.draftsEarned());
-        assertEquals(12, Feats.earned(p.characterLevel()));
+        for (Skill s : Skill.core()) p.addXp(s, XpCurve.xpForLevel(99));
+        assertEquals(149, p.characterLevel());   // 30 core skills (#548); was 124 with 21
+        assertEquals(148, p.draftsEarned());
+        assertEquals(14, Feats.earned(p.characterLevel()));
     }
 
     @Test
-    void twentyOneSkillsInThreeAreasOfSeven() {
-        assertEquals(21, Skill.values().length);
-        for (Skill.Area a : Skill.Area.values()) assertEquals(7, a.skills().size());
-        assertEquals(List.of(Skill.MINING, Skill.LOGGING, Skill.FARMING, Skill.FISHING, Skill.EXPLORATION, Skill.TRADE,
-                Skill.AGILITY), Skill.Area.SETTLE.skills());
-        assertEquals(List.of(Skill.SMITHING, Skill.ENGINEERING, Skill.ARCANA, Skill.ALCHEMY, Skill.COOKING,
-                Skill.CONSTRUCTION, Skill.TAILORING), Skill.Area.MAKE.skills());
-        assertEquals(List.of(Skill.BLADES, Skill.BLUNT, Skill.POLEARMS, Skill.ARCHERY, Skill.CHANNELING,
-                Skill.SUMMONING, Skill.DEFENSE), Skill.Area.FIGHT.skills());
-        for (Skill s : Skill.values()) assertEquals(s.area() == Skill.Area.FIGHT, s.isCombat(), s.id());
+    void thirtyCoreSkillsInThreeAreasOfTen() {
+        assertEquals(Skill.CORE_COUNT, Skill.core().size());
+        for (Skill.Area a : List.of(Skill.Area.SETTLE, Skill.Area.MAKE, Skill.Area.FIGHT)) {
+            assertEquals(10, a.skills().stream().filter(Skill::isCore).count(), a.id());
+        }
+        assertEquals(List.of(Skill.WARRIOR, Skill.SENTINEL, Skill.ARCHERY, Skill.GUNNERY, Skill.CHANNELING,
+                Skill.WARDING, Skill.SUMMONING, Skill.PERFORMANCE, Skill.THROWING, Skill.SIEGECRAFT),
+                Skill.Area.FIGHT.skills().stream().filter(Skill::isCore).toList());
+        for (Skill s : Skill.core()) assertEquals(s.area() == Skill.Area.FIGHT, s.isCombat(), s.id());
         assertEquals(Skill.CHANNELING, Skill.byId("channeling").orElseThrow());
+        assertEquals(Skill.CHANNELING, Skill.byId(" Channeling ").orElseThrow());
+    }
+
+    @Test
+    void dataSkillsRegisterOnceAndTheirTableSetsTheArea() {
+        Skill falling = Skill.named("test_falling");   // an XP table loaded first
+        assertEquals(Skill.Area.ODD, falling.area());
+        assertSame(falling, Skill.of("test_falling", Skill.Area.FIGHT));   // then its skill table
+        assertEquals(Skill.Area.FIGHT, falling.area());
+        assertSame(falling, Skill.named("test_falling"));
+        assertEquals(Skill.Area.FIGHT, falling.area());
+        assertSame(falling, Skill.of("test_falling", Skill.Area.ODD));
+        assertFalse(falling.isCore());
+        assertFalse(falling.isCombat());
+        assertSame(falling, Skill.byId("test_falling").orElseThrow());
+        assertTrue(Skill.Area.ODD.skills().contains(falling));
+        assertSame(Skill.MINING, Skill.of("mining", Skill.Area.ODD));
+        assertEquals(Skill.Area.SETTLE, Skill.MINING.area());
+        assertThrows(IllegalArgumentException.class, () -> Skill.of("Bad Id", Skill.Area.ODD));
+        assertThrows(IllegalArgumentException.class, () -> Skill.named("defense"));
+        assertThrows(IllegalArgumentException.class, () -> Skill.require("no_such_skill_here"));
+        assertEquals(Skill.Area.ODD, Skill.Area.byId("nonsense"));
+        Progress p = new Progress();
+        p.addXp(falling, XpCurve.xpForLevel(3));
+        assertEquals(3, p.level(falling));
+        assertTrue(p.discovered(falling));
+    }
+
+    @Test
+    void retiredSkillsMigrateToWarriorAndSentinel() {
+        for (String old : List.of("blades", "blunt", "polearms")) {
+            assertTrue(Skill.byId(old).isEmpty(), old);
+            assertTrue(Skill.retired(old), old);
+            assertEquals(Skill.WARRIOR, Skill.migrated(old).orElseThrow(), old);
+            assertThrows(IllegalArgumentException.class, () -> Skill.of(old, Skill.Area.FIGHT));
+        }
+        assertEquals(Skill.SENTINEL, Skill.migrated("defense").orElseThrow());
+        assertEquals(Skill.MINING, Skill.migrated("mining").orElseThrow());
+        assertTrue(Skill.migrated("no_such_skill").isEmpty());
     }
 
     @Test

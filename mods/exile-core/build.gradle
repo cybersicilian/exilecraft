@@ -95,7 +95,9 @@ dependencies {
         localRuntime 'curse.maven:neotinkers-1809650:9674115'
         localRuntime 'curse.maven:neomantle-1809664:9645601'
     }
-    // Pack-pinned CC: Tweaked 1.122.0 (Modrinth gu7yAYhd, version 2jhB1Ii4), optional: TurtleToolDamageMixin's target.
+    // Pack-pinned CC: Tweaked 1.122.0 (Modrinth gu7yAYhd, version 2jhB1Ii4), optional: TurtleToolDamageMixin's target,
+    // and FsApiMixin's (program authors, #1000), which names its types; only CC-gated classes do (compat/computercraft).
+    compileOnly 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
     if (project.hasProperty('withCC')) localRuntime 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
     // Pack-pinned Farmer's Delight 1.3.4 (Modrinth R2OftAxM, version XTVZDOol), optional: CookingPotMealMixin's target (#497).
     if (project.hasProperty('withFarmersDelight')) localRuntime 'maven.modrinth:R2OftAxM:XTVZDOol'
@@ -121,7 +123,23 @@ dependencies {
     compileOnly 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
     // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
     compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'
+    // Mystical Agriculture 8.0.29 (project C95ReXie, version 4Wc9oVPI; MIT) and Cucumber 8.0.16 (Rw1NrDzF, 8421rqFF; MIT):
+    // the pack's own resource crops (compat/mysticalagriculture). MA finds the plugin by its annotation, so nothing
+    // loads it when MA is absent. Same versions as pack/mods/mystical-agriculture.pw.toml and cucumber.pw.toml.
+    compileOnly 'maven.modrinth:C95ReXie:4Wc9oVPI'
+    compileOnly 'maven.modrinth:Rw1NrDzF:8421rqFF'
+    // In the dev run only with -PwithMysticalAgriculture (runs MysticalCropsGameTest). Without the pack's data pack MA's
+    // ores and reprocessor are live there, so the congruency audit (everyPieceWorksWithItsSiblingsSystems) fails in
+    // that run, as with -PwithEnderIO.
+    if (project.hasProperty('withMysticalAgriculture')) {
+        localRuntime 'maven.modrinth:C95ReXie:4Wc9oVPI'
+        localRuntime 'maven.modrinth:Rw1NrDzF:8421rqFF'
+    }
     compileOnly 'maven.modrinth:4ZVIxU8x:9DZs33ZX'   // Goety 3.2.3 (MIT): its lich (#669) and soul energy as Resonance (#645), behind ModList/CompatMixinPlugin (compat/goety)
+    // Complicated Bees 3.6.2 (project uhqEKIQS, version mgIcHfld; MIT), as pack/mods/complicated-bees.pw.toml: in the dev
+    // run only with -PwithBees (runs BeeRoomGameTest, #751); -PwithBees=<jar> takes a local jar, for --offline runs.
+    // Core reaches it by name (compat/bees), so no compileOnly.
+    if (project.hasProperty('withBees')) localRuntime(project.withBees ? files(project.withBees) : 'maven.modrinth:uhqEKIQS:mgIcHfld')
     // In the dev run only with -PwithWeather2 (runs Weather2GameTest), so storms never touch the other GameTests.
     if (project.hasProperty('withWeather2')) {
         localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'
@@ -204,6 +222,11 @@ dependencies {
     // the dev run only with -PwithMovement.
     compileOnly 'maven.modrinth:esqWA0aQ:tkTruHIA'
     compileOnly 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+    // The weathering wave (#648, #650): Immersive Weathering: Renewed 1.0.4 beta (project AtjxBimt, version n3NgrJOg;
+    // GPL-3.0) and its library Moonlight 3.8.5 (twkfQtEc, FhoIf5nd; LGPL-3.0). Soft: only the mixin.compat.weathering
+    // package names their classes, applied by CompatMixinPlugin when immersive_weathering is loaded.
+    compileOnly 'maven.modrinth:AtjxBimt:n3NgrJOg'
+    compileOnly 'maven.modrinth:twkfQtEc:FhoIf5nd'
     if (project.hasProperty('withMovement')) {
         localRuntime 'maven.modrinth:esqWA0aQ:tkTruHIA'
         localRuntime 'maven.modrinth:Fsvx2bdR:kMBO0X7s'

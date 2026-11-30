@@ -1,10 +1,25 @@
 {
   "replace": true,
   "values": [
-    "candlelight:acacia_chair",
-    "furniture:acacia_desk_chair",
-    "handcrafted:acacia_chair",
-    "kaleidoscope_cookery:chair_acacia",
-    "kaleidoscope_cookery:cook_stool_acacia"
+    {
+      "id": "candlelight:acacia_chair",
+      "required": false
+    },
+    {
+      "id": "furniture:acacia_desk_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:acacia_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_acacia",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_acacia",
+      "required": false
+    }
   ]
 }

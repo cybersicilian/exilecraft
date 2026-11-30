@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:cherry_shelf",
-    "dustydecorations:cherry_large_shelf",
-    "handcrafted:cherry_shelf"
+    {
+      "id": "candlelight:cherry_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:cherry_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:cherry_shelf",
+      "required": false
+    }
   ]
 }

@@ -270,8 +270,7 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
-          "name": "aether:book_of_lore",
+          "type": "minecraft:empty",
           "weight": 5
         },
         {

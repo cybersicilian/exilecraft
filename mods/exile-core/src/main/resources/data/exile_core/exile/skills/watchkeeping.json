@@ -1,0 +1,79 @@
+{
+  "skill": "watchkeeping",
+  "area": "odd",
+  "discovered": "New skill: Watchkeeping. You stared at the horizon all night. It stared back.",
+  "trained_by": "standing watch at night on a wall, tower or roof in or near a town (in the town's bounds and above the ground, read on the stamina tick), more for being first to spot a raid or invasion.",
+  "stations": "None",
+  "root": {
+    "name": "Watchkeeping",
+    "text": "Free: names Watchkeeping as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "watchkeeping.night_sight_high",
+      "at99": 0.3,
+      "text": "night sight from high ground"
+    },
+    {
+      "stat": "watchkeeping.guards_rota_tire",
+      "at99": 0.3,
+      "text": "guards on your rota tire slower"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Silhouettes: from a height at night, hostiles show as shapes out to twice your sight"
+    },
+    {
+      "level": 45,
+      "text": "Turn Out: ring the alarm from wherever you stand watch, and the town's watch turns out"
+    },
+    {
+      "level": 70,
+      "text": "Count Them: look at a raid on the move and know its size and kinds"
+    },
+    {
+      "level": 99,
+      "text": "Watch Rota: set a rota, and townsfolk guards stand the watch in your place as well as you would"
+    }
+  ],
+  "branches": [
+    {
+      "id": "lookout",
+      "name": "Lookout",
+      "nodes": [
+        {
+          "id": "night_shift",
+          "name": "Night Shift",
+          "text": "a night on watch counts as rest at dawn",
+          "level": 15
+        },
+        {
+          "id": "alarm_line",
+          "name": "Alarm Line",
+          "text": "string a line at the town's edge that rings a bell when crossed",
+          "level": 30
+        },
+        {
+          "id": "wake_the_town",
+          "name": "Wake the Town",
+          "text": "when you spot a raid first, every townsfolk gets indoors before it arrives",
+          "level": 50
+        },
+        {
+          "id": "tracks_at_dawn",
+          "name": "Tracks at Dawn",
+          "text": "after a night on watch, you see where each hostile came from, back to its source",
+          "level": 70
+        },
+        {
+          "id": "never_surprised",
+          "name": "Never Surprised",
+          "text": "a town you watch can't be raided by surprise: every raid shows itself a minute out",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

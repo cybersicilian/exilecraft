@@ -33,6 +33,15 @@ public final class Implants {
 
     public static ImplantData data(Player player) { return player.getData(ImplantInit.IMPLANTS); }
 
+    /** How many known implants the player has installed (Cybernetics' dawn credit). */
+    public static int count(Player player) {
+        int n = 0;
+        for (BodyPart part : BodyPart.values()) {
+            for (String item : data(player).loadout.at(part)) if (ImplantTable.INSTANCE.spec(item) != null) n++;
+        }
+        return n;
+    }
+
     /** The id of the modifier for modifier {@code index} of the implant in slot {@code slot} of {@code part}. */
     public static ResourceLocation modifierId(BodyPart part, int slot, int index) {
         return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "implant/" + part.id() + "/" + slot + "/" + index);

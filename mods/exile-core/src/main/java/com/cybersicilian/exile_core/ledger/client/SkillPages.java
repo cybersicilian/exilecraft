@@ -39,7 +39,7 @@ final class SkillPages {
 
     private static Component tr(String key, Object... args) { return Component.translatable("exile_core.ledger." + key, args); }
 
-    static Component skillName(Skill s) { return Component.translatable("exile_core.skill." + s.id()); }
+    static Component skillName(Skill s) { return com.cybersicilian.exile_core.skills.SkillTable.name(s.id()); }
 
     // ---- Growth: the level-up draft ---------------------------------------------------------------------------
 

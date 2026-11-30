@@ -65,7 +65,53 @@ does one taught task", `automata.md`) should reuse `StationWork` later.
 | Crafting stations (stump, workbench, cook's table and others in `exile/stations`) | The recipe set by the out-crate's lid sample, laid out from the in-crates by the rack's planner (`RecipeRack` plan) | One craft per set | The result |
 
 The kiln hatch and blast furnace already have item handlers. The grindstone and fletching table have no block entity,
-so they get block capabilities over `Worktop` (NeoForge `registerBlock` with a null block entity).
+so they register a `Workable` by block.
+
+Built in #692:
+- **Blast furnace** (`exile_core` `smelting/BlastFurnaceBlockEntity` is a `Workable.Station`; trains Smithing).
+  - Fuel goes in first whenever the hearth is below a quarter full. Ore goes next, through the same `take` a chute uses.
+  - While there is ore in, the worker pumps the bellows from its supply whenever the blast has room for another pump,
+    and waits otherwise. A shaft that isn't built shows as `Blocked` on the spot above the hearth.
+  - The metal is tapped one stack at a time. The player's charging click and `pump` go through the same calls.
+- **Grindstone and fletching table** (`exile_tinkers` `station/Grindstone.WORK`, `FletchingTable.WORK`, registered by
+  `station/Worktops`; they train Smithing and Archery).
+  - The grindstone takes a piece onto the wheel, then cranks.
+  - The fletching table takes each missing part, from whichever the supply holds, then one fletch.
+  - What a worker makes lies on the block in `out` slots (`Bench.deliver`) until a `Take` moves it into the out
+    crate, so a full crate leaves it there. A player's work still pops out of the block. A player's empty hand
+    gathers anything a worker left.
+- `Worker.asPlayer()` is how a station gives what only a player gets: the XP from its own door.
+- Tests:
+  - `SmeltingGameTest.aWorkerRunsTheHearthFromItsSupply`
+  - `WorktopWorkGameTest`, which grinds a pickaxe and fletches arrows from a supply
+
+Decided in #692, against the issue's plan: the worktops get no block capability. A Create deployer already works them
+through the player path: it sets parts, cranks or fletches with an empty hand, and what they make pops out for a
+funnel to catch. A capability would add a second way in with nothing new to do.
+
+Built in #693:
+- **The crafting stations** (stump, workbench, prep table and the rest in `exile/stations`). Each one's block entity
+  is a `Workable.Station`, and `exile_core` `crafting/StumpWork` holds the verbs.
+- **What to make:** the lid sample of the station's out crate names the result (`WorkCrates.order`). The station makes
+  it only by a recipe its own assignment allows and its owned cells can hold, its own recipe first. Otherwise it is
+  `Blocked`, and the worker refuses.
+- **Laying out:** the worker lays the ingredients one at a time (`Step.Load`) on the cells the rack would use
+  (`RecipeRack.layout`). A checked recipe keeps to the first kind laid, as the rack's planner does.
+  - This differs from the plan above, which had the planner lay a whole set per stroke. One at a time, a short supply
+    shows exactly which ingredients are missing.
+  - Anything else on the grid (a player's things) blocks the station until it is cleared.
+- **Crafting:** one stroke is one craft, and a skill-gated recipe (`RecipeSkills`) needs the worker at its level.
+  - Remainders, such as an emptied bucket, go to the out crate.
+  - A Cooking station's dish gets its batch-day stamp.
+  - The result lies on the station (worktop slot `made`) until a `Take` moves it into the out crate. A player's
+    side-click gathers it.
+- **The player's path:** a player's craft and a worker's take ingredients off the grid through one method
+  (`CraftingStumpBlockEntity.spend`).
+- **Inputs nobody sampled** (the note from #691): give each ingredient its own in crate, sampled with it, and haulers
+  keep each one stocked. A station has five free faces (the top is its grid), so a recipe of up to four kinds is
+  covered with no new code.
+- **Tests:** `crafting/StumpWorkGameTest` has a worker craft sticks from planks into the out crate, and refuse a
+  pumpkin pie, which belongs to the prep table.
 
 ### 2. The Work Crate (Exile Core)
 
@@ -171,6 +217,20 @@ After loose items, a hauler has two more jobs:
    ingredients for a stack of the result. Haulers bring those without a sample on the *in* crate.
 
 The tuff golem's carry duty (`automata/Porter`) stays as it is in this pass.
+
+Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`takeOut`/`fill`; Core's
+`WorkCrates.near`; test `role/CrateHaulGameTest`). What landed, and the defaults it took:
+
+- A hauler takes the first job it finds, in this order: a loose item, an *out* crate that holds anything, then an *in*
+  crate short of a stack of its sample that the stores can top up. Crates count only within 24 blocks of the hauler
+  and inside a town. Each crate is claimed while a hauler is on its way, so two don't go for the same one.
+- An *out* crate is emptied a stack per trip, into the stores round home (else the town's centre). An *in* crate gets
+  up to the stack it is short of, as much as the stores have, matched by item. A coin works as a sample like
+  anything else, so a crate sampled with copper keeps a worker's wages stocked.
+- Work Crates are not stores: only blocks tagged `exile_core:items_only` are, so a hauler never fills an *in* crate
+  from another crate or stores into one.
+- Not built: beside a crafting station, the *out* crate's sample naming the *in* crate's needs. That comes with the
+  crafting stations (#693).
 
 ## Feedback
 

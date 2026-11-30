@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:oak_cabinet",
-    "furniture:oak_cabinet",
-    "handcrafted:oak_cupboard"
+    {
+      "id": "candlelight:oak_cabinet",
+      "required": false
+    },
+    {
+      "id": "furniture:oak_cabinet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_cupboard",
+      "required": false
+    }
   ]
 }

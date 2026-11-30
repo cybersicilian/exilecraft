@@ -268,15 +268,26 @@ not in the pack.
 - **The vat is cut** (the B&C keg is the one fermenter). CD's own drinks are keg recipes: a cold keg chills (cola, ice
   cream, margarita, mojito), a warm keg distils (brandy, gin, tequila, whiskey, lemon liqueur on vodka, butterbeer on
   beer); ginger beer, vinegar, pickles and pickled eggs ferment plain. Tofu moves to the cooking pot. Acid hidden.
+- **Drinks are fluids (#659).** Each of CD's own drinks (cola, ginger beer, lemonade, tequila, gin, brandy, whiskey,
+  lemon liqueur, butterbeer, mojito, margarita) is an Exile Core fluid of the same name (`food/Beverages` FLUIDS): the
+  keg makes 250 mB of it in place of a bottle (no glass bottle in the keg; the margarita now chills on tequila as its
+  base fluid), and the beverage table pours it into a glass bottle at the keg, fills a bottle at a spout and empties
+  one at a drain. Lemonade stays a cooking pot dish that a drain can turn back into fluid.
 - **Removed second routes:** nine tofu stand-ins, milk from beans, raw pasta, the baked eggplant parmesan plate (the
   feast serves it), the vat's poisonous potato and rotten tomato. CD overrides FD's pie crust to need its butter, so
   `culturaldelights:pie_crust_alt` now carries FD's own recipe (wheat around a milk) until that override is lifted.
-- **No emeralds:** magic beans take glow berries in place of the emerald. CD's farmer villager emerald trades are code
-  (hook).
+- **No emeralds:** magic beans take glow berries in place of the emerald. CD's farmer villager emerald trades (code,
+  `VillagerTradesEvent`: an emerald for its crops) become coins through Exile Core's `shop/MerchantCoins` (#640), like
+  every other merchant's; an offer of a cut item is dropped (#660).
+- **No eat effects (#660):** `exile/food_effect_strip/culturaldelights.json` (Exile Core `food/FoodEffectStrip`,
+  `mixin/EatEffectMixin`) skips every effect a CD food would apply when eaten (cheesy, intoxication, speed, FD comfort
+  and nourishment, and its few harmful ones: raw-food poisoning is Core's one mechanism). The mechanism is the food
+  family's hook 1 (#84): one file per mod, with a `keep` list for exempt foods.
 - **The oven** stays as a kitchen oven for its own bakes (muffins, crackers, wafer, rustic loaf, sausages and mash,
   chips with cheese, the butterscotch pie). Its copies of FD, B&C and Create dishes are other namespaces' files
   (request to remove them).
-- **Core data:** `foods` (83 rows; complex plates carry table effects; spirits never spoil), `beverages` (cooking oil),
+- **Core data:** `foods` (83 rows; complex plates carry table effects; spirits never spoil), `beverages` (cooking oil
+  and the eleven drinks),
   `skill_xp` (farming), `furniture` (oven, cabinet, counters), `alchemy_ingredients` (mint, agave), `garbage` (bowl
   and plate dishes). No `kitchen_recipes`: the dishes are made on FD stations, which the Cook's Table drives.
 - **Market:** `culturaldelights:commodities/produce` and `/meals` tags, for exile_commons to include.
@@ -289,8 +300,8 @@ include CD's season tags; nature adds Dynamic Trees species for lemon and avocad
 woods.
 
 Design calls: **one oven** (CD's or the Let's Do stove; recommend the Let's Do stove if it stays, default: CD's kept
-as the kitchen oven). **Drinks as fluids** (CD drinks stay bottles until Core registers drink fluids; default:
-bottles).
+as the kitchen oven). ~~**Drinks as fluids**~~ done (#659): Core registers the fluids, so the default of bottles is
+retired.
 
 ## Food family gaps (logical completion)
 

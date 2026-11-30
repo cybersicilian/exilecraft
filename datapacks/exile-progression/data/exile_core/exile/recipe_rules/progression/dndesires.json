@@ -14,14 +14,17 @@
     "dndesires:crafting/fan_catalyst/blasting_sail",
     "dndesires:crafting/fan_catalyst/freezing_sail",
     "dndesires:crafting/fan_catalyst/haunting_sail",
+    "dndesires:crafting/fan_catalyst/sanding_sail",
     "dndesires:crafting/fan_catalyst/seething_sail",
     "dndesires:crafting/fan_catalyst/smoking_sail",
     "dndesires:crafting/fan_catalyst/splashing_sail",
     "dndesires:crafting/fluid_hatch",
     "dndesires:crafting/frogport",
+    "dndesires:crafting/gold_mixer",
     "dndesires:crafting/gold_whisk",
     "dndesires:crafting/handheld_drill",
     "dndesires:crafting/handheld_saw",
+    "dndesires:crafting/industrial_fan",
     "dndesires:crafting/lapis_lazuli_from_lapis_lazuli_shard",
     "dndesires:crafting/lapis_lazuli_shard_from_lapis_lazuli",
     "dndesires:crafting/large_cog_crank",
@@ -37,6 +40,8 @@
     "dndesires:hydraulic_compacting/basalt_gen",
     "dndesires:hydraulic_compacting/cobblestone_gen",
     "dndesires:hydraulic_compacting/stone_gen",
+    "dndesires:mechanical_crafting/gatling_breaker",
+    "dndesires:mixing/asphalt",
     "dndesires:seething/*"
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "part": "stock",
+  "made": {
+    "carving": "exile_tinkers:gun_stock_cheekpiece"
+  },
+  "effects": [
+    {
+      "when": "always",
+      "stat": "recoil",
+      "multiply": 0.6
+    },
+    {
+      "when": "always",
+      "stat": "spread",
+      "multiply": 0.85
+    },
+    {
+      "when": "always",
+      "stat": "reload",
+      "multiply": 1.2
+    }
+  ]
+}

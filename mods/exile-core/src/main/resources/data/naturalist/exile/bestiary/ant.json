@@ -9,9 +9,9 @@
     "#minecraft:is_savanna"
   ],
   "drops": "naturalist:entities/ant",
-  "lore": "exile_core.bestiary.naturalist.ant.lore",
-  "behaviour": "exile_core.bestiary.naturalist.ant.behaviour",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.ant.lore",
+  "behaviour": "exile_core.bestiary.naturalist.ant.behaviour"
 }

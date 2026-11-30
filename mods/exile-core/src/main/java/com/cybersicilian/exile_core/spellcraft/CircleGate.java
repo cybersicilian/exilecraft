@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.spellcraft;
 
+import com.cybersicilian.exile.rules.spellcraft.School;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.leads.ExileLeads;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -23,6 +26,17 @@ public final class CircleGate {
     /** Whether {@code p} can write a spell of {@code circle} onto a card, page or parchment. */
     public static boolean mayWrite(ServerPlayer p, int circle) {
         return allowed(p, circle, Skill.ARCANA, "write");
+    }
+
+    /**
+     * Whether {@code p} may bind words of {@code school} into a book (#121): only once their act has opened it
+     * ({@link School#openAct}, the player's act from the Ledger's leads). A found scroll of a later school still casts
+     * from the scroll; binding it waits. A refusal is the vessel's "no" cue, not words.
+     */
+    public static boolean mayBind(ServerPlayer p, School school) {
+        if (p.isCreative() || school.openAct() <= ExileLeads.act(p)) return true;
+        Cue.no(p);
+        return false;
     }
 
     /** {@code p}'s reach for a spell of {@code circle} by {@code skill}, without telling them anything. */

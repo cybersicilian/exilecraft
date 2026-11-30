@@ -1,0 +1,19 @@
+{
+  "part": "lock",
+  "house": true,
+  "made": {
+    "forging": "exile_tinkers:parts/gun_lock_steadman"
+  },
+  "effects": [
+    {
+      "when": "sustained",
+      "stat": "spread",
+      "multiply": 0.35
+    },
+    {
+      "when": "sustained",
+      "stat": "recoil",
+      "multiply": 0.5
+    }
+  ]
+}

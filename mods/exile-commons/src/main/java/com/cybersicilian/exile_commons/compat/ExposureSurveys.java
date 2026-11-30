@@ -1,5 +1,11 @@
 package com.cybersicilian.exile_commons.compat;
 
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
+import java.util.Set;
+import java.util.LinkedHashSet;
+import io.github.mortuusars.exposure.neoforge.api.event.FrameAddedEvent;
+import com.cybersicilian.exile_core.event.NicheMods;
 import com.cybersicilian.exile_commons.commission.Commissions;
 import com.cybersicilian.exile_commons.commission.Survey;
 import io.github.mortuusars.exposure.Exposure;
@@ -36,6 +42,7 @@ public final class ExposureSurveys {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ExposureSurveys::stamp);
         NeoForge.EVENT_BUS.addListener(ExposureSurveys::firstPhoto);
+        NeoForge.EVENT_BUS.addListener(ExposureSurveys::subjects);
         Commissions.setPhotoReader(ExposureSurveys::read);
     }
 
@@ -56,6 +63,21 @@ public final class ExposureSurveys {
         for (var s : level.structureManager().getAllStructuresAt(at).keySet())
             structures.getResourceKey(s).ifPresent(k ->
                     ExileXp.awardFirst(p, Skill.EXPLORATION, PHOTO_XP, "photo:structure:" + k.location()));
+    }
+
+    /** Photography (#1000): each mob kind, biome and structure in a frame, paid the first time it's shot. */
+    private static void subjects(FrameAddedEvent e) {
+        if (!(e.getCameraHolderEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        ServerLevel level = p.serverLevel();
+        BlockPos at = p.blockPosition();
+        Set<String> seen = new LinkedHashSet<>();
+        for (LivingEntity mob : e.getEntitiesInFrame())
+            if (mob != p) seen.add("mob:" + BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()));
+        level.getBiome(at).unwrapKey().ifPresent(k -> seen.add("biome:" + k.location()));
+        var structures = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        for (var s : level.structureManager().getAllStructuresAt(at).keySet())
+            structures.getResourceKey(s).ifPresent(k -> seen.add("structure:" + k.location()));
+        NicheMods.photographed(p, seen);
     }
 
     static Optional<Survey> read(ItemStack stack) {

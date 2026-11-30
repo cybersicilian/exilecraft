@@ -1,0 +1,145 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalagriculture:andesite_alloy_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:salt_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cast_iron_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:bellbronze_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:scarlet_neodymium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:azure_neodymium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cloggrum_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:froststeel_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:utherium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:regalium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:rogdorium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:scorchsteel_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:forgotten_metal_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cinderite_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:zanite_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:ambrosium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:golden_amber_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:icestone_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:jade_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cursed_metal_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pyrium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:nethersteel_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:lithium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cinderslime_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:gravitite_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:echo_shard_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:adamant_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:energite_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:chromatic_compound_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:refined_radiance_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:shadow_steel_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:duratium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:titanium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tungsten_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prometheum_essence",
+      "required": false
+    }
+  ]
+}

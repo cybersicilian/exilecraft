@@ -1,0 +1,5 @@
+{
+  "_comment": "Worn armour that cuts a radiation dose (exile/exposure, #875). Empty, as resonance_shielding: the pack's protection is Tinkers lead lining, a modifier no item tag can see, which Exile Tinkers registers through SicknessSources.shielding.",
+  "replace": false,
+  "values": []
+}

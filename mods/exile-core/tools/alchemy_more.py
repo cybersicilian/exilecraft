@@ -110,7 +110,7 @@ def add(eff, ing):
         attribute=att("minecraft:generic.attack_speed", 0.15, "add_multiplied_total"), **flask)
     eff("lunge", F, 3, ["deer_sinew", "cogvine"], "Lunge flask", "Reach a block farther in melee",
         attribute=att("minecraft:player.entity_interaction_range", 1.0), **flask)
-    eff("bulwark", F, 3, ["armadillo_scute", "goat_horn"], "Bulwark flask", "Shield blocks cost no stamina", custom=True, **flask)
+    eff("bulwark", F, 3, ["armadillo_scute", "goat_horn"], "Bulwark flask", "Your shield can't be knocked down: axes and shatter oil don't stop your guard", custom=True, **flask)
     eff("draw", F, 3, ["chicken_feather", "deer_sinew"], "Draw flask", "Bows and crossbows draw twice as fast", custom=True, **flask)
     eff("second_wind", F, 2, ["rabbit_foot", "honey"], "Second-wind flask", "Each kill refills your stamina", custom=True, **flask)
     eff("adrenal", F, 4, ["coffee_beans", "ember_pepper"], "Adrenal flask", "Adrenaline builds twice as fast", custom=True, **flask)

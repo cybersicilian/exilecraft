@@ -1,23 +1,77 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:chicken_jockey_paper_lantern",
-    "dustydecorations:creeper_paper_lantern",
-    "dustydecorations:orchid_paper_lantern",
-    "dustydecorations:panda_paper_lantern",
-    "dustydecorations:paper_lantern",
-    "dustydecorations:pillager_paper_lantern",
-    "dustydecorations:sakura_paper_lantern",
-    "dustydecorations:taiga_paper_lantern",
-    "dustydecorations:villager_paper_lantern",
-    "dustydecorations:warden_paper_lantern",
-    "furniture:lamp_chambray",
-    "furniture:lamp_homespun",
-    "furniture:lamp_jacquard",
-    "furniture:lamp_linen",
-    "furniture:lamp_plaid",
-    "furniture:lamp_rustic",
-    "furniture:lamp_tweed",
-    "mcwlights:white_paper_lamp"
+    {
+      "id": "dustydecorations:chicken_jockey_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:creeper_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:orchid_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:panda_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:pillager_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:sakura_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:taiga_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:villager_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:warden_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "furniture:lamp_chambray",
+      "required": false
+    },
+    {
+      "id": "furniture:lamp_homespun",
+      "required": false
+    },
+    {
+      "id": "furniture:lamp_jacquard",
+      "required": false
+    },
+    {
+      "id": "furniture:lamp_linen",
+      "required": false
+    },
+    {
+      "id": "furniture:lamp_plaid",
+      "required": false
+    },
+    {
+      "id": "furniture:lamp_rustic",
+      "required": false
+    },
+    {
+      "id": "furniture:lamp_tweed",
+      "required": false
+    },
+    {
+      "id": "mcwlights:white_paper_lamp",
+      "required": false
+    }
   ]
 }

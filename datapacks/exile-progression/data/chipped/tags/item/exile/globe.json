@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:globe",
-    "dustydecorations:vintage_globe"
+    {
+      "id": "dustydecorations:globe",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:vintage_globe",
+      "required": false
+    }
   ]
 }

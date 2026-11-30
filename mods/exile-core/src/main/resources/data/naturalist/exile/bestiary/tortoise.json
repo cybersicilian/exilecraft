@@ -13,9 +13,9 @@
     "minecraft:swamp"
   ],
   "drops": "naturalist:entities/tortoise",
-  "lore": "exile_core.bestiary.naturalist.tortoise.lore",
-  "behaviour": "exile_core.bestiary.naturalist.tortoise.behaviour",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.tortoise.lore",
+  "behaviour": "exile_core.bestiary.naturalist.tortoise.behaviour"
 }

@@ -1,8 +1,0 @@
-{
-  "cookingTime": 540,
-  "ingredient": {
-    "tag": "c:storage_blocks/iron"
-  },
-  "result": "goety:cursed_metal_block",
-  "type": "goety:cursed_infuser_recipes"
-}

@@ -5,6 +5,11 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ItemStackBrokenMixin",
+    "EnchantActMixin",
+    "CraftedByActMixin",
+    "PiglinBarterMixin",
+    "MelodyPlayMixin",
+    "CreateTrainStopMixin",
     "CampfireColdMixin",
     "CampfireRainMixin",
     "CampfireFuelMixin",
@@ -15,6 +20,7 @@
     "VineryBarrelMixin",
     "VineryStompMixin",
     "CookingPotMealMixin",
+    "EatEffectMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
     "storage.ShulkerBoxSlotItemsOnlyMixin",
@@ -57,7 +63,13 @@
     "RecipeManagerRulesMixin",
     "KegHandUseMixin",
     "BeeRoomTemperatureMixin",
-    "BeeRoomHumidityMixin"
+    "BeeRoomHumidityMixin",
+    "CuttingBoardWorkMixin",
+    "FarmersItemDropMixin",
+    "BakingMatWorkMixin",
+    "CheeseFormWorkMixin",
+    "CheeseFormTakeMixin",
+    "CookingPotHandUseMixin"
   ],
   "client": [
     "ActionBarMixin",

@@ -1,0 +1,21 @@
+{
+  "item.exile_genomics.breeders_loupe": "Breeder's Loupe",
+  "exile_genomics.loupe.reading": "Through the loupe: %s",
+  "exile_genomics.line": "Line: %s",
+  "exile_genomics.carries": " (carries %s)",
+  "exile_genomics.true_bred": "True-bred: its own seed comes up the same",
+  "exile_genomics.not_true_bred": "Not true-bred: its own seed will vary",
+  "exile_genomics.vigor": "Hybrid vigor: %s%%",
+  "exile_genomics.gene.yield": "Yield",
+  "exile_genomics.gene.growth": "Growth",
+  "exile_genomics.gene.hardiness": "Hardiness",
+  "exile_genomics.allele.yield.fair": "Fair",
+  "exile_genomics.allele.yield.bountiful": "Bountiful",
+  "exile_genomics.allele.yield.meagre": "Meagre",
+  "exile_genomics.allele.growth.steady": "Steady",
+  "exile_genomics.allele.growth.brisk": "Brisk",
+  "exile_genomics.allele.growth.sluggish": "Sluggish",
+  "exile_genomics.allele.hardiness.tender": "Tender",
+  "exile_genomics.allele.hardiness.frost_hardy": "Frost-hardy",
+  "exile_genomics.allele.hardiness.drought_hardy": "Drought-hardy"
+}

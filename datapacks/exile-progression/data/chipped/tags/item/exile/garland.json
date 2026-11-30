@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "alpinewhispers:garland",
-    "dustydecorations:fall_garland",
-    "dustydecorations:winter_garland"
+    {
+      "id": "alpinewhispers:garland",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:fall_garland",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:winter_garland",
+      "required": false
+    }
   ]
 }

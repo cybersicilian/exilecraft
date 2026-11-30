@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
+import com.cybersicilian.exile_core.alchemy.DraughtVerbs;
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile.rules.FishingRules.Water;
 import com.cybersicilian.exile.rules.Skill;
@@ -98,8 +100,10 @@ public final class Fishing {
     private static void sendGates(InterModEnqueueEvent event) {
         BiPredicate<Player, Item> fish = (p, item) -> !(p instanceof ServerPlayer sp) || mayFish(sp, waterOf(item.builtInRegistryHolder()));
         BiPredicate<Player, ResourceLocation> medium = (p, id) -> !(p instanceof ServerPlayer sp) || mayFish(sp, FishingRules.forMedium(id.getPath()));
-        ToIntFunction<Player> luck = p -> p instanceof ServerPlayer sp ? FishingRules.luck(ExileSkills.bonus(sp, "fishing.power")) : 0;
-        ToIntFunction<Player> lure = p -> p instanceof ServerPlayer sp ? FishingRules.lure(ExileSkills.bonus(sp, "fishing.bite_speed")) : 0;
+        ToIntFunction<Player> luck = p -> p instanceof ServerPlayer sp ? FishingRules.luck(ExileSkills.bonus(sp, "fishing.power")
+                + (AlchemyEffects.level(sp, DraughtVerbs.ANGLERS) > 0 ? DraughtVerbs.ANGLERS_POWER : 0)) : 0;
+        ToIntFunction<Player> lure = p -> p instanceof ServerPlayer sp ? FishingRules.lure(ExileSkills.bonus(sp, "fishing.bite_speed"))
+                + (AlchemyEffects.level(sp, DraughtVerbs.CHUM) > 0 ? DraughtVerbs.CHUM_LURE : 0) : 0;
         InterModComms.sendTo(TIDE, "fish_gate", () -> fish);
         InterModComms.sendTo(TIDE, "medium_gate", () -> medium);
         InterModComms.sendTo(TIDE, "luck_bonus", () -> luck);

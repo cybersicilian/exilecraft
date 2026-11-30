@@ -53,8 +53,8 @@ public final class Concentrating {
     /** How to end a sustained spell of this kind: switch the sigil off, take the zone away. */
     public static void ender(Kind kind, BiConsumer<ServerPlayer, Sustained> end) { ENDERS.put(kind, end); }
 
-    /** Who always holds: the Spellguard charm's adapter sets this. */
-    public static void spellguard(Predicate<ServerPlayer> holds) { spellguard = holds; }
+    /** Who always holds: the Spellguard charm's adapter and the focus flask each add theirs. */
+    public static void spellguard(Predicate<ServerPlayer> holds) { spellguard = spellguard.or(holds); }
 
     public static Optional<Sustained> held(ServerPlayer p) { return Optional.ofNullable(HELD.get(p.getUUID())); }
 

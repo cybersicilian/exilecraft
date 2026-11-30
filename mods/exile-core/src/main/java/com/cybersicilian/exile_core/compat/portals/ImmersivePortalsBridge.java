@@ -46,6 +46,7 @@ final class ImmersivePortalsBridge implements SeeThroughPortals {
         if (link.bothWays()) {
             Portal back = PortalAPI.createReversePortal(portal);
             dress(back, link);
+            back.setTeleportable(link.backTeleports());
             PortalAPI.spawnServerEntity(back);
             ids.add(back.getUUID());
         }

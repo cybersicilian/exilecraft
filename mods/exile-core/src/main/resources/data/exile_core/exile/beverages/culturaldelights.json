@@ -3,5 +3,60 @@
     "fluid": "createdieselgenerators:plant_oil",
     "mb": 250,
     "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:cola": {
+    "fluid": "exile_core:cola",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:ginger_beer": {
+    "fluid": "exile_core:ginger_beer",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:lemonade": {
+    "fluid": "exile_core:lemonade",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:tequila": {
+    "fluid": "exile_core:tequila",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:gin": {
+    "fluid": "exile_core:gin",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:brandy": {
+    "fluid": "exile_core:brandy",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:whiskey": {
+    "fluid": "exile_core:whiskey",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:lemon_liqueur": {
+    "fluid": "exile_core:lemon_liqueur",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:butterbeer": {
+    "fluid": "exile_core:butterbeer",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:mojito": {
+    "fluid": "exile_core:mojito",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "culturaldelights:margarita": {
+    "fluid": "exile_core:margarita",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
   }
 }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.api;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -35,6 +36,18 @@ public interface StockpileAccess {
 
     default ItemStack putNear(Level level, BlockPos center, int radius, ItemStack stack, boolean simulate) {
         return put(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius), stack, simulate);
+    }
+
+    /**
+     * Where in the box a matching item lies (a stockpile cell or a container), for a worker who walks there before
+     * taking it; empty when nothing matches, or when these stores can't say where.
+     */
+    default Optional<BlockPos> locate(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter) {
+        return Optional.empty();
+    }
+
+    default Optional<BlockPos> locateNear(Level level, BlockPos center, int radius, Predicate<ItemStack> filter) {
+        return locate(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius), filter);
     }
 
     /** Until stockpiles ship: nothing stored, nothing moves. */

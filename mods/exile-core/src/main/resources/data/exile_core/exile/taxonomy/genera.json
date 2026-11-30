@@ -3,8 +3,7 @@
     "Animalia",
     "Actinopterygii",
     "Ophidiiformes",
-    "Abyssopiscidae",
-    "Anguilliformes"
+    "Abyssopiscidae"
   ],
   "Acer": [
     "Plantae",
@@ -384,6 +383,12 @@
     "Anura",
     "Brevicipitidae"
   ],
+  "Bruta": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Suidae"
+  ],
   "Bubalus": [
     "Animalia",
     "Mammalia",
@@ -450,6 +455,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Cantor": [
+    "Sidera",
+    "Astrozoa",
+    "Fictiliformes",
+    "Cantoridae"
+  ],
   "Capra": [
     "Animalia",
     "Mammalia",
@@ -473,6 +484,12 @@
     "Insecta",
     "Phasmatodea",
     "Lonchodidae"
+  ],
+  "Carbunculus": [
+    "Sidera",
+    "Astrozoa",
+    "Pendentiformes",
+    "Carbunculidae"
   ],
   "Carcharodon": [
     "Animalia",
@@ -786,6 +803,12 @@
     "Lepidoptera",
     "Tortricidae"
   ],
+  "Cymbopogon": [
+    "Plantae",
+    "Liliopsida",
+    "Poales",
+    "Poaceae"
+  ],
   "Cyprinodon": [
     "Animalia",
     "Actinopterygii",
@@ -833,6 +856,12 @@
     "Actinopterygii",
     "Tetraodontiformes",
     "Diodontidae"
+  ],
+  "Dioscorea": [
+    "Plantae",
+    "Liliopsida",
+    "Dioscoreales",
+    "Dioscoreaceae"
   ],
   "Diospyros": [
     "Plantae",
@@ -1098,6 +1127,12 @@
     "Malpighiales",
     "Clusiaceae"
   ],
+  "Gargulus": [
+    "Machinae",
+    "Golemata",
+    "Golemiformes",
+    "Gargulidae"
+  ],
   "Gelatinosus": [
     "Protozoa",
     "Myxogastria",
@@ -1212,6 +1247,12 @@
     "Accipitriformes",
     "Accipitridae"
   ],
+  "Habitor": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Camelidae"
+  ],
   "Hadrurus": [
     "Animalia",
     "Arachnida",
@@ -1313,6 +1354,12 @@
     "Reptilia",
     "Squamata",
     "Iguanidae"
+  ],
+  "Incola": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Vicanidae"
   ],
   "Ipomoea": [
     "Plantae",
@@ -1416,6 +1463,12 @@
     "Draconiformes",
     "Draconidae"
   ],
+  "Limax": [
+    "Animalia",
+    "Gastropoda",
+    "Stylommatophora",
+    "Limacidae"
+  ],
   "Linum": [
     "Plantae",
     "Magnoliopsida",
@@ -1439,6 +1492,12 @@
     "Mammalia",
     "Cingulata",
     "Dasypodidae"
+  ],
+  "Lithogenes": [
+    "Elementa",
+    "Lithozoa",
+    "Lapidiformes",
+    "Lithogenidae"
   ],
   "Lithoxylon": [
     "Plantae",
@@ -1811,6 +1870,12 @@
     "Magnoliopsida",
     "Nymphaeales",
     "Nymphaeaceae"
+  ],
+  "Oblitus": [
+    "Necrota",
+    "Revenantia",
+    "Ambulatores",
+    "Oblitidae"
   ],
   "Obsessor": [
     "Animae",
@@ -2220,6 +2285,12 @@
     "Myrtales",
     "Lythraceae"
   ],
+  "Putridus": [
+    "Necrota",
+    "Revenantia",
+    "Ambulatores",
+    "Putridae"
+  ],
   "Pygocentrus": [
     "Animalia",
     "Actinopterygii",
@@ -2333,6 +2404,12 @@
     "Magnoliopsida",
     "Rosales",
     "Rosaceae"
+  ],
+  "Rosor": [
+    "Animalia",
+    "Mammalia",
+    "Rodentia",
+    "Muridae"
   ],
   "Rothschildia": [
     "Animalia",
@@ -2579,6 +2656,12 @@
     "Artificia",
     "Magnetiformes",
     "Teletoridae"
+  ],
+  "Tenebrana": [
+    "Animalia",
+    "Amphibia",
+    "Anura",
+    "Ranidae"
   ],
   "Tenebrolepis": [
     "Animalia",
@@ -2874,6 +2957,12 @@
     "Fontiformes",
     "Fontidae"
   ],
+  "Zingiber": [
+    "Plantae",
+    "Liliopsida",
+    "Zingiberales",
+    "Zingiberaceae"
+  ],
   "Zingiberanthropus": [
     "Dulcia",
     "Saccharozoa",
@@ -2885,65 +2974,5 @@
     "Liliopsida",
     "Alismatales",
     "Zosteraceae"
-  ],
-  "Bruta": [
-    "Animalia",
-    "Mammalia",
-    "Artiodactyla",
-    "Suidae"
-  ],
-  "Gargulus": [
-    "Machinae",
-    "Golemata",
-    "Golemiformes",
-    "Gargulidae"
-  ],
-  "Habitor": [
-    "Animalia",
-    "Mammalia",
-    "Artiodactyla",
-    "Camelidae"
-  ],
-  "Incola": [
-    "Animalia",
-    "Mammalia",
-    "Primates",
-    "Vicanidae"
-  ],
-  "Limax": [
-    "Animalia",
-    "Gastropoda",
-    "Stylommatophora",
-    "Limacidae"
-  ],
-  "Lithogenes": [
-    "Elementa",
-    "Lithozoa",
-    "Lapidiformes",
-    "Lithogenidae"
-  ],
-  "Oblitus": [
-    "Necrota",
-    "Revenantia",
-    "Ambulatores",
-    "Oblitidae"
-  ],
-  "Putridus": [
-    "Necrota",
-    "Revenantia",
-    "Ambulatores",
-    "Putridae"
-  ],
-  "Rosor": [
-    "Animalia",
-    "Mammalia",
-    "Rodentia",
-    "Muridae"
-  ],
-  "Tenebrana": [
-    "Animalia",
-    "Amphibia",
-    "Anura",
-    "Ranidae"
   ]
 }

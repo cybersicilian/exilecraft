@@ -1,0 +1,19 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:earth_essence"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:anvil"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "arsomega:glyph_flatten"
+  },
+  "type": "ars_nouveau:glyph"
+}

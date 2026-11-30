@@ -69,7 +69,7 @@ public final class SettlementData extends SavedData {
     }
 
     private final Map<UUID, Town> towns = new LinkedHashMap<>();
-    /** Refusals are retained for the player's eventual Core Ledger page (#51). */
+    /** Outstanding service refusals, shown on the Core Ledger's Leads spread. */
     public record Refusal(UUID town, UUID person, String reason, String detail) { }
     private static final int MAX_REFUSALS_PER_PLAYER = 64;
     private final Map<UUID, List<Refusal>> refusals = new HashMap<>();
@@ -128,10 +128,19 @@ public final class SettlementData extends SavedData {
     public void recordRefusal(UUID player, UUID town, UUID person, String reason, String detail) {
         List<Refusal> entries = refusals.computeIfAbsent(player, ignored -> new ArrayList<>());
         Refusal entry = new Refusal(town, person, reason, detail);
-        entries.remove(entry);
+        entries.removeIf(old -> old.town().equals(town) && old.person().equals(person));
         entries.add(entry);
         if (entries.size() > MAX_REFUSALS_PER_PLAYER) entries.remove(0);
         setDirty();
+    }
+
+    /** Remove a person's old objective after they agree to serve this player. */
+    public void clearRefusal(UUID player, UUID town, UUID person) {
+        List<Refusal> entries = refusals.get(player);
+        if (entries != null && entries.removeIf(old -> old.town().equals(town) && old.person().equals(person))) {
+            if (entries.isEmpty()) refusals.remove(player);
+            setDirty();
+        }
     }
 
     public Optional<Town> townAt(ServerLevel level, BlockPos pos) {
@@ -151,6 +160,7 @@ public final class SettlementData extends SavedData {
         Town t = new Town(s, level.dimension().location().toString(), center.immutable());
         towns.put(s.id, t);
         setDirty();
+        TrophyWard.mountHanging(level, t); // trophies already hanging ward the new town (#367)
         return t;
     }
 

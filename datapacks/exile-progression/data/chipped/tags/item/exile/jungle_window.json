@@ -1,16 +1,49 @@
 {
   "replace": true,
   "values": [
-    "hearth_and_timber:jungle_window",
-    "hearth_and_timber:jungle_window_casing",
-    "mcwwindows:jungle_four_window",
-    "mcwwindows:jungle_plank_four_window",
-    "mcwwindows:jungle_plank_window",
-    "mcwwindows:jungle_plank_window2",
-    "mcwwindows:jungle_window",
-    "mcwwindows:jungle_window2",
-    "mcwwindows:stripped_jungle_log_four_window",
-    "mcwwindows:stripped_jungle_log_window",
-    "mcwwindows:stripped_jungle_log_window2"
+    {
+      "id": "hearth_and_timber:jungle_window",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:jungle_window_casing",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:jungle_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:jungle_plank_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:jungle_plank_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:jungle_plank_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:jungle_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:jungle_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_jungle_log_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_jungle_log_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_jungle_log_window2",
+      "required": false
+    }
   ]
 }

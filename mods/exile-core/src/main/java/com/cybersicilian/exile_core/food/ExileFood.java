@@ -97,6 +97,7 @@ public final class ExileFood {
             e.addListener(KitchenRecipes.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.food.kitchen.Handwork.INSTANCE);
             e.addListener(Beverages.INSTANCE);
+            e.addListener(FoodEffectStrip.INSTANCE);
         });
         game.addListener((RegisterCommandsEvent e) -> FoodCommand.register(e.getDispatcher()));
     }

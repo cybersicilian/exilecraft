@@ -91,8 +91,9 @@ CUT_RITUALS = {"goety:enchant": ("Apothic Enchanting (gear family)", "Enchanting
                "goety:teleport": ("Immersive Portals and the maps (#485)", "Teleport to a waystone")}
 CUT_TYPES = {"goety:brewing": "Exile Core alchemy and the brewing family", "goety:cauldron": "Exile Core alchemy and the brewing family",
              "goety:cauldron_sus": "Exile Core alchemy and the brewing family"}
-# Goety 3.2.3 still names 1.20 `forge:` tags, which NeoForge 21.1 leaves empty: every kept recipe is rewritten to
-# the pack's `#c:` tags (rule 7). Paths not listed keep their name under `c:`.
+# Goety 3.2.3's 1.21 tree (recipe/, the only one 1.21 loads) names `c:` tags by their 1.20 Forge paths (c:obsidian,
+# c:tools/tridents), and its dead 1.20 tree (recipes/) names `forge:` ones; NeoForge 21.1 leaves both empty. Every kept
+# recipe is rewritten to the pack's `#c:` tags (rule 7). Paths not listed keep their name under `c:`.
 FORGE_TO_C = {"cobblestone": "cobblestones", "cobblestone/mossy": "cobblestones/mossy", "glass": "glass_blocks",
               "gunpowder": "gunpowders", "ingots/brick": "bricks/normal", "leather": "leathers", "netherrack": "netherracks",
               "obsidian": "obsidians", "raw_meat": "foods/raw_meat", "sand": "sands", "sandstone": "sandstone/blocks",
@@ -109,7 +110,8 @@ SUBSTITUTE = {"goety:soul_absorber": "minecraft:echo_shard",  # #645: the sculk 
               "minecraft:shield": "#c:ingots/iron", "minecraft:leather_helmet": "#c:leathers",
               "minecraft:redstone_lamp": "minecraft:glowstone", "goety:alarming_charm": "minecraft:echo_shard",
               "minecraft:iron_sword": "#c:ingots/iron", "minecraft:stone_sword": "#c:cobblestones", "minecraft:bow": "#c:strings",
-              "minecraft:piston": "create:mechanical_piston", "goety:dark_scythe": "goety:pale_steel_ingot",
+              "minecraft:piston": "create:mechanical_piston", "minecraft:dispenser": "create:deployer",
+              "minecraft:crossbow": "#c:strings","goety:dark_scythe": "goety:pale_steel_ingot",
               "goety:necro_staff": "goety:cursed_ingot", "goety:abyss_staff": "goety:cursed_ingot",
               "goety:nether_staff": "goety:cursed_ingot", "goety:necro_cape": "goety:occult_fabric",
               "goety:necro_crown": "goety:soul_emerald", "goety:crone_hat": "goety:occult_fabric",
@@ -372,7 +374,14 @@ OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 
 
 def ing_key(v):
-    return v.get("item") or v.get("items") or "#" + v.get("tag", "")
+    i = v.get("item") or v.get("items")
+    return tuple(i) if isinstance(i, list) else i or "#" + v.get("tag", "")
+
+
+def ing_names(v):
+    """Every item or #tag an ingredient can be, for the place rule."""
+    k = ing_key(v)
+    return set(k) if isinstance(k, tuple) else {k}
 
 
 def apparatus(rid, r):
@@ -386,7 +395,7 @@ def apparatus(rid, r):
             keys = [ing_key(x) for x in peds]
             peds[max(range(len(peds)), key=lambda n: (keys.count(keys[n]), n))] = add
     marks = PLACE.get(r["craftType"])
-    if marks and not marks & {ing_key(x) for x in peds + [r["activation_item"]]}:
+    if marks and not marks & set().union(*(ing_names(x) for x in peds + [r["activation_item"]])):
         sys.exit(f"{rid}: a {r['craftType']} ritual names nothing from its place; give it one in PLACE_ADD")
     assert len(peds) <= 8, rid
     res = r["result"]
@@ -467,9 +476,13 @@ def retag(r, cut_ids):
             else:
                 snbt = re.sub(r'"(\w+)":', r"\1:", v["nbt"]).replace(" ", "")
                 return {"type": "neoforge:components", "items": v["item"], "components": {"minecraft:custom_data": snbt}}
+        brewed = (v.get("components") or {}).get("minecraft:potion_contents", {}).get("potion")
+        if v.get("type") == "neoforge:components" and v.get("items") == ["minecraft:potion"] and brewed in POTION_REAGENT:
+            changed = True  # the 1.21 tree's form of the same potion ingredient
+            return {"item": POTION_REAGENT[brewed]}
         t, i = v.get("tag"), v.get("item") or v.get("id")
-        if isinstance(t, str) and t.startswith("forge:"):
-            path = t[6:]
+        ns, _, path = t.partition(":") if isinstance(t, str) else ("", "", "")
+        if ns == "forge" or (ns == "c" and (path in FORGE_TO_ITEM or path in FORGE_TO_C)):
             changed = True
             if path in FORGE_TO_ITEM:
                 return {"item": FORGE_TO_ITEM[path]}

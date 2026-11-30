@@ -45,6 +45,8 @@ public final class ReliefHooks implements TownEvents.Listener {
     public static void init() {
         WeatherEvents.listen(ReliefHooks::heard);
         TownEvents.register(INSTANCE);
+        com.cybersicilian.exile_commons.town.Migration.ties =
+                (a, b) -> Towns.server().map(s -> TownTies.get(s).standing(a, b)).orElse(0);
     }
 
     static Optional<Disaster> disaster(WeatherEvents.Kind kind) {
@@ -108,7 +110,7 @@ public final class ReliefHooks implements TownEvents.Listener {
     /**
      * A relief ask closes, met (from the notice board) or lapsed: every giver is thanked by the share they brought;
      * met relief is remembered by name and travels down the roads; lapsed relief that got little leaves the town
-     * feeling left to it.
+     * feeling left to it and lowers its standing with each road neighbour.
      */
     public static void closed(MinecraftServer server, SettlementData.Town town, Ask ask, boolean met) {
         Settlement s = town.settlement;
@@ -134,6 +136,8 @@ public final class ReliefHooks implements TownEvents.Listener {
         } else if (ReliefRules.abandoned(ask.delivered, ask.amount)) {
             for (Folk f : folk.ofTown(s.id)) f.remember(new Memory("relief_unmet", -4, day, 8, null, ask.relief), day);
             s.community = Math.max(0, s.community - ReliefRules.COMMUNITY_HIT);
+            TownTies ties = TownTies.get(server); // the road neighbours let it down
+            for (SettlementData.Town n : neighbours(server, town)) ties.lower(s.id, n.settlement.id, ReliefRules.LAPSE_STANDING);
             Towns.chronicle(server, town, "relief_lapsed", Map.of("town", s.name, "disaster", ask.relief, "what", what),
                     List.of(), false);
         }

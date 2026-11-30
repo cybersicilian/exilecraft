@@ -44,6 +44,39 @@ public final class SpellcraftGameTest {
         helper.succeed();
     }
 
+    /** #551: a sharp hit draws blood (not from a skeleton), and a coated blade's oil smears on. */
+    @GameTest(template = "empty")
+    public static void woundsBleedAndOilSmears(GameTestHelper helper) {
+        var p = SpellcraftTestKit.caster(helper, "spellcraft-wounds");
+        var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 2, 1);
+        var skeleton = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.SKELETON, 2, 2, 2);
+        zombie.hurt(helper.getLevel().damageSources().playerAttack(p), 4);
+        skeleton.hurt(helper.getLevel().damageSources().playerAttack(p), 4);
+        helper.assertTrue(Stains.on(zombie).contains(com.cybersicilian.exile.rules.spellcraft.Stain.BLOODY), "a wounded zombie bleeds");
+        helper.assertFalse(Stains.on(skeleton).contains(com.cybersicilian.exile.rules.spellcraft.Stain.BLOODY), "a skeleton is bloodless");
+        com.cybersicilian.exile_core.alchemy.AlchemyEffects.coatingHit(skeleton,
+                new com.cybersicilian.exile_core.alchemy.AlchemyComponents.Coating("none", 1, 1, 1));
+        helper.assertTrue(Stains.on(skeleton).contains(com.cybersicilian.exile.rules.spellcraft.Stain.OILED), "a coated blade oils its target");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ironsHealSkipsACursedTargetAndBloodIsCheap(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsSpellcraftChecks.healSkipsACursedTargetAndBloodIsCheap(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void ironsSpentScrollRefillsFromLiquidResonance(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, "create_enchantment_industry")) {
+            com.cybersicilian.exile_core.compat.irons.IronsDeckChecks.aSpentScrollRefillsFromLiquidResonance(helper);
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void ironsFireScrollWontBindBeforeItsAct(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsSpellcraftChecks.aFireScrollWontBindBeforeItsAct(helper);
+    }
+
     @GameTest(template = "empty")
     public static void ironsDualCastSpendsTwiceForOneLevelMore(GameTestHelper helper) {
         if (!skipped(helper, IRONS)) IronsSpellcraftChecks.dualCastSpendsTwiceForOneLevelMore(helper);

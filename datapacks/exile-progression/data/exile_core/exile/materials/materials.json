@@ -239,10 +239,18 @@
     {
       "id": "emerald",
       "name": "Emerald",
-      "mineral": "",
-      "act": "none",
+      "mineral": "Beryl, Be₃Al₂Si₆O₁₈ coloured by chromium",
+      "act": "2",
+      "frees": "Be, Al, Si, O",
+      "notes": "A gem, never money: the Tinkers emerald modifier and reinforcement, the emerald block, and gemcutting. Mountains only"
+    },
+    {
+      "id": "wet_stone",
+      "name": "Wet stone",
+      "mineral": "Wet ground",
+      "act": "0",
       "frees": "",
-      "notes": "Not placed; emerald trading is gone"
+      "notes": "Exile Legends wet ground; exposed wet stone becomes a seep."
     }
   ],
   "materials": [

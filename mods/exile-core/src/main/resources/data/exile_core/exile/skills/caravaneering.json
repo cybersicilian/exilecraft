@@ -1,0 +1,79 @@
+{
+  "skill": "caravaneering",
+  "area": "odd",
+  "discovered": "New skill: Caravaneering. You walked beside a cart for nine miles. Heroic, in its way.",
+  "trained_by": "a townsfolk caravan reaching its destination while you travelled with it (the caravan's arrival, with you within 16 blocks for at least a minute of the road).",
+  "stations": "None",
+  "root": {
+    "name": "Caravaneering",
+    "text": "Free: names Caravaneering as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "caravaneering.damage_carts_guard",
+      "at99": 0.3,
+      "text": "less damage to carts you guard"
+    },
+    {
+      "stat": "caravaneering.caravan_speed_travel",
+      "at99": 0.2,
+      "text": "caravan speed while you travel with it"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Road Sense: see a caravan's route and its next stop on your map"
+    },
+    {
+      "level": 45,
+      "text": "Circle the Wagons: when the caravan is attacked, its carts pull into a ring and the drivers take cover inside"
+    },
+    {
+      "level": 70,
+      "text": "Outrider: ride ahead and mark trouble, and the caravan waits until you wave it on"
+    },
+    {
+      "level": 99,
+      "text": "Caravan Master: once a season, a caravan you've escorted sets out on a route you choose"
+    }
+  ],
+  "branches": [
+    {
+      "id": "wagon_road",
+      "name": "Wagon Road",
+      "nodes": [
+        {
+          "id": "load_check",
+          "name": "Load Check",
+          "text": "see what a caravan carries and which town wants it",
+          "level": 15
+        },
+        {
+          "id": "spare_wheel",
+          "name": "Spare Wheel",
+          "text": "a cart broken down on the road rolls again when you reach it",
+          "level": 30
+        },
+        {
+          "id": "fair_share",
+          "name": "Fair Share",
+          "text": "the town a caravan of yours arrives at sells to you at the caravan's prices",
+          "level": 50
+        },
+        {
+          "id": "ambush_sense",
+          "name": "Ambush Sense",
+          "text": "you know a raider camp lies ahead on the road a minute before you reach it",
+          "level": 70
+        },
+        {
+          "id": "partner",
+          "name": "Partner",
+          "text": "a caravan you've escorted three times takes you on, and a share of its trade comes to you each season",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

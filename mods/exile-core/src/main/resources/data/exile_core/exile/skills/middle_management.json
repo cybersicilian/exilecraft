@@ -1,0 +1,79 @@
+{
+  "skill": "middle_management",
+  "area": "odd",
+  "discovered": "New skill: Middle Management. You don't make anything. You make other people make things.",
+  "trained_by": "paying a hired worker's daily wage, and each day a worker you hired keeps their station running (station hiring, #690). Work still trains the worker's own skill.",
+  "stations": "None",
+  "root": {
+    "name": "Middle Management",
+    "text": "Free: names Middle Management as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "middle_management.wages",
+      "at99": 0.2,
+      "text": "lower wages"
+    },
+    {
+      "stat": "middle_management.workers_quit",
+      "at99": 0.5,
+      "text": "workers quit less"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Org Chart: see every worker you've hired, their station, and whether they're working"
+    },
+    {
+      "level": 45,
+      "text": "Performance Review: talk to a worker to learn what's slowing them (no input, full output, tired)"
+    },
+    {
+      "level": 70,
+      "text": "Overtime: once a week, ask a worker to work through the night"
+    },
+    {
+      "level": 99,
+      "text": "Promotion: a worker who has served you a season becomes a foreman and restocks their station from your crates"
+    }
+  ],
+  "branches": [
+    {
+      "id": "synergy",
+      "name": "Synergy",
+      "nodes": [
+        {
+          "id": "pep_rally",
+          "name": "Pep Rally",
+          "text": "a speech lifts every worker's mood in earshot",
+          "level": 15
+        },
+        {
+          "id": "team_building",
+          "name": "Team Building",
+          "text": "two workers at neighbouring stations share one crate",
+          "level": 30
+        },
+        {
+          "id": "casual_friday",
+          "name": "Casual Friday",
+          "text": "once a week, workers take half pay and are happier for it",
+          "level": 50
+        },
+        {
+          "id": "restructuring",
+          "name": "Restructuring",
+          "text": "move a worker to another station without them quitting",
+          "level": 70
+        },
+        {
+          "id": "hostile_takeover",
+          "name": "Hostile Takeover",
+          "text": "hire a worker away from another town without its grudge",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

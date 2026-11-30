@@ -1,0 +1,79 @@
+{
+  "skill": "hosting",
+  "area": "odd",
+  "discovered": "New skill: Hosting. You made too much food. On purpose.",
+  "trained_by": "a friend eating or sleeping in your home while you're online (once per guest per five minutes). Freeloading is the guest's side of the same visit.",
+  "stations": "None",
+  "root": {
+    "name": "Hosting",
+    "text": "Free: names Hosting as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "hosting.calories_guests_eating",
+      "at99": 0.3,
+      "text": "calories for guests eating your food"
+    },
+    {
+      "stat": "hosting.food_home_turns",
+      "at99": 0.3,
+      "text": "food in your home turns slower"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Keep It Warm: a dish set out in your home doesn't turn while guests are there"
+    },
+    {
+      "level": 45,
+      "text": "House Rules: guests can't break blocks or open chests you've marked"
+    },
+    {
+      "level": 70,
+      "text": "Carve the Bird: a whole roast cut at your table feeds everyone in the room"
+    },
+    {
+      "level": 99,
+      "text": "Friendsgiving: once a week, a feast in your home with three or more guests lets everyone keep its best table effect until they next sleep"
+    }
+  ],
+  "branches": [
+    {
+      "id": "host",
+      "name": "Host",
+      "nodes": [
+        {
+          "id": "welcome_mat",
+          "name": "Welcome Mat",
+          "text": "townsfolk who visit your home leave liking you more",
+          "level": 15
+        },
+        {
+          "id": "doorbell",
+          "name": "Doorbell",
+          "text": "you know when anyone walks into your home, wherever you are",
+          "level": 30
+        },
+        {
+          "id": "dinner_party",
+          "name": "Dinner Party",
+          "text": "invite up to four townsfolk by name and they walk over at dusk",
+          "level": 50
+        },
+        {
+          "id": "next_day_stew",
+          "name": "Next-Day Stew",
+          "text": "food left after a meal at your table becomes a pot of stew by morning",
+          "level": 70
+        },
+        {
+          "id": "regulars",
+          "name": "Regulars",
+          "text": "a guest who has eaten at your table three times fights beside you once",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

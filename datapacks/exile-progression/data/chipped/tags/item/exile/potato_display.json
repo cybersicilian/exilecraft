@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:potato_barrel",
-    "dustydecorations:potato_wicker_basket",
-    "farmersdelight:potato_crate"
+    {
+      "id": "dustydecorations:potato_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:potato_wicker_basket",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:potato_crate",
+      "required": false
+    }
   ]
 }

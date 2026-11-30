@@ -25,6 +25,11 @@ public final class BeeRooms {
 
     private BeeRooms() {}
 
+    /** Registers {@link BeeRoomGameTest}; called by ExileCompat only when Complicated Bees is loaded. */
+    public static void tests(net.neoforged.bus.api.IEventBus modBus) {
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(BeeRoomGameTest.class));
+    }
+
     /** The bee temperature of the room at {@code pos}, or null to keep the mod's own. */
     public static Object temperature(Level level, BlockPos pos) {
         RoomClimate.Reading r = reading(level, pos);

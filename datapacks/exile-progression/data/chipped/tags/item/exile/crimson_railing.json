@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:crimson_banister",
-    "mcwstairs:crimson_railing"
+    {
+      "id": "dustydecorations:crimson_banister",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:crimson_railing",
+      "required": false
+    }
   ]
 }

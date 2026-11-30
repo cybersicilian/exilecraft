@@ -67,6 +67,15 @@ class SpellcraftRulesTest {
 
     // ------------------------------------------------------------------ stains
 
+    @Test
+    void bloodAndHolyReadersAskTheTable() {
+        Reactions.Hit blood = new Reactions.Hit.Words(School.BLOOD), holy = new Reactions.Hit.Words(School.HOLY);
+        assertTrue(Reactions.carries(Reactions.DEFAULT, Set.of(Stain.BLOODY), blood, Reactions.Effect.CHEAP_BLOOD));
+        assertFalse(Reactions.carries(Reactions.DEFAULT, Set.of(), blood, Reactions.Effect.CHEAP_BLOOD));
+        assertTrue(Reactions.carries(Reactions.DEFAULT, Set.of(Stain.CURSED), holy, Reactions.Effect.NO_HOLY_HEAL));
+        assertFalse(Reactions.carries(Reactions.DEFAULT, Set.of(Stain.CURSED), blood, Reactions.Effect.NO_HOLY_HEAL));
+    }
+
     static Reactions.Outcome hit(Set<Stain> on, School s, float dmg) {
         return Reactions.resolve(Reactions.DEFAULT, on, new Reactions.Hit.Words(s), dmg, false);
     }

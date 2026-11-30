@@ -1,0 +1,24 @@
+{
+  "part": "lock",
+  "house": true,
+  "made": {
+    "forging": "exile_tinkers:parts/gun_lock_harrow"
+  },
+  "effects": [
+    {
+      "when": "running",
+      "stat": "fire_rate",
+      "multiply": 1.5
+    },
+    {
+      "when": "running",
+      "stat": "reload",
+      "multiply": 0.7
+    },
+    {
+      "when": "always",
+      "stat": "spread",
+      "multiply": 1.25
+    }
+  ]
+}

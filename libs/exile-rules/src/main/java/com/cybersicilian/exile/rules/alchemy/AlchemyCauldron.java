@@ -165,6 +165,7 @@ public final class AlchemyCauldron {
                 spoil();
                 return StirOutcome.SLUDGE;
             }
+            resetHeatOutside(p);
             prev = p;
         }
         marker = start.rotate(degrees);
@@ -213,7 +214,8 @@ public final class AlchemyCauldron {
         double mult = brewer.catchMultiplier();
         Optional<BrewKind> kind = kind();
         for (AlchemyMap.Node n : map.nodesByDistance(marker)) {
-            if (n.pos().distance(marker) > n.catchRadius() * mult) break;
+            // Nodes are sorted by centre distance, not by their independently sized catch radii.
+            if (n.pos().distance(marker) > n.catchRadius() * mult) continue;
             if (kind.isPresent() && kind.get() != n.kind()) continue;
             if (n.element() != null && !elements.contains(n.element())) continue;
             if (brewed(n.id())) continue;
@@ -260,7 +262,16 @@ public final class AlchemyCauldron {
             return StirOutcome.SLUDGE;
         }
         marker = end;
+        resetHeatOutside(marker);
         return edge ? StirOutcome.AT_EDGE : StirOutcome.MOVED;
+    }
+
+    private void resetHeatOutside(Vec2 position) {
+        if (heatingNode != null && map.node(heatingNode)
+                .filter(n -> n.pos().distance(position) <= n.catchRadius() * brewer.catchMultiplier()).isEmpty()) {
+            heatingNode = null;
+            heatProgress = 0;
+        }
     }
 
     /** Share of a to b at which the segment leaves the circle of radius r (a inside it). */

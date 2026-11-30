@@ -1,0 +1,79 @@
+{
+  "skill": "running_away",
+  "area": "odd",
+  "discovered": "New skill: Running Away! Bravery is a stat for other people.",
+  "trained_by": "a hostile losing track of you while you're under half health.",
+  "stations": "None",
+  "root": {
+    "name": "Running Away",
+    "text": "Free: names Running Away as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "running_away.sprint_speed_hurt",
+      "at99": 0.2,
+      "text": "sprint speed while hurt and hunted"
+    },
+    {
+      "stat": "running_away.stamina_spent_fleeing",
+      "at99": 0.3,
+      "text": "less stamina spent fleeing"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Hear Them Coming: whatever is chasing you sounds louder, from its direction"
+    },
+    {
+      "level": 45,
+      "text": "Slam: a door or gate you sprint through shuts behind you"
+    },
+    {
+      "level": 70,
+      "text": "Out of Sight: break line of sight for three seconds and your pursuers forget you"
+    },
+    {
+      "level": 99,
+      "text": "Exit Stage Left: once a fight, under a quarter health, your sprint leaves a smoke cloud foes can't see through"
+    }
+  ],
+  "branches": [
+    {
+      "id": "coward",
+      "name": "Coward",
+      "nodes": [
+        {
+          "id": "distraction",
+          "name": "Distraction",
+          "text": "throw any item and a mob chasing you stops to sniff it",
+          "level": 15
+        },
+        {
+          "id": "play_dead",
+          "name": "Play Dead",
+          "text": "lie still and animals and undead lose interest",
+          "level": 30
+        },
+        {
+          "id": "scream",
+          "name": "Scream",
+          "text": "a shriek that calls guards, golems and allies to you",
+          "level": 50
+        },
+        {
+          "id": "not_the_fastest",
+          "name": "Not the Fastest",
+          "text": "pass an ally and whatever chases you picks them instead",
+          "level": 70
+        },
+        {
+          "id": "live_to_run_again",
+          "name": "Live to Run Again",
+          "text": "once a day, the hit that would down you while you flee misses",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

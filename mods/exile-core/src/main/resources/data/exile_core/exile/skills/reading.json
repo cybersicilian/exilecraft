@@ -1,0 +1,79 @@
+{
+  "skill": "reading",
+  "area": "odd",
+  "discovered": "New skill: Reading. Look at you, all literate.",
+  "trained_by": "opening a book you've never read: Scholar books, lore books, written books from structures (book open).",
+  "stations": "None",
+  "root": {
+    "name": "Reading",
+    "text": "Free: names Reading as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "reading.lore_found_books",
+      "at99": 0.3,
+      "text": "lore found in books"
+    },
+    {
+      "stat": "reading.ink_paper_used",
+      "at99": 0.3,
+      "text": "less ink and paper used writing"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Speed Reading: use a book without opening it and its contents go straight to the Ledger"
+    },
+    {
+      "level": 45,
+      "text": "Margin Notes: write in a book's margins, and friends who read it see your notes"
+    },
+    {
+      "level": 70,
+      "text": "Between the Lines: a lore book shows you one hidden line that points to a place"
+    },
+    {
+      "level": 99,
+      "text": "Library Card: any bookshelf tells you at a glance which books it holds"
+    }
+  ],
+  "branches": [
+    {
+      "id": "bookworm",
+      "name": "Bookworm",
+      "nodes": [
+        {
+          "id": "bookmark",
+          "name": "Bookmark",
+          "text": "mark a page and the book opens there",
+          "level": 15
+        },
+        {
+          "id": "read_aloud",
+          "name": "Read Aloud",
+          "text": "read a book to friends or townsfolk, and they learn from it what you did",
+          "level": 30
+        },
+        {
+          "id": "photographic_memory",
+          "name": "Photographic Memory",
+          "text": "a book you've read once can be looked up in the Ledger without carrying it",
+          "level": 50
+        },
+        {
+          "id": "forbidden_text",
+          "name": "Forbidden Text",
+          "text": "read a dark tome aloud at a foe and it's stunned for a moment",
+          "level": 70
+        },
+        {
+          "id": "first_edition",
+          "name": "First Edition",
+          "text": "a book you've read three times sells to a scholar for triple",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

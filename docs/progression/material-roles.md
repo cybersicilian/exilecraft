@@ -68,7 +68,7 @@ Status key:
 | Bronze | 3 | Never corrodes: rain, acid and toxins don't wear it | gear | ok (and C2) |
 | Verdigris alloy | 3 | Grows back durability in sunlight | gear | C3 |
 | Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
-| Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541); the emerald reinforcement cast | gear | ok (#541) |
+| Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
@@ -107,7 +107,7 @@ Status key:
 | Gravitite (Aether) | 6 | Uplift: a full hit throws the target about three blocks up, less by knockback resistance; Galebrass's Ballast inverted (exile_tinkers:gravitite, #633). Vehicle lift stays levitite's | gear | ok |
 | Echo shard | 6 | Hushed: kills and footsteps make no vibration (sculk, the Warden and listeners don't hear them) | gear | ok (#541) |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
-| Emerald | 0-6 | The emerald reinforcement only. Trades and loot are gone | gear | open (C9) |
+| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
 | Certus quartz | 7 | Stores Resonance charge | magic | ok |
 | Nickel | 7 | Magnetic coils, and through them every Oritech motor | machine | ok |
@@ -249,7 +249,9 @@ Engine bronze is an aluminium bronze.
 - Amethyst bronze: settled by the amethyst broadhead (#541, approved in #540): crystal shards stay in a foe and the
   next hit bursts them.
 - Diamond: proposed adamant's ingredient plus the gem-cutting abrasive, or narrowed to adamant alone.
-- Emerald: cut it, with the reinforcement cast from amethyst bronze alone, or give it one verb.
+- Emerald: settled by Ian, 2026-11-29. Its Tinkers verb is the emerald modifier and the emerald reinforcement (cast
+  from molten emerald again), and it is also a building block and a gem. It is never money. The reinforcement no
+  longer needs amethyst bronze, which keeps its broadhead verb (#541).
 - Mercury: give it one alchemy verb.
 - Ender slime: one ender verb, chosen with the bosses family (Enderite's is Displace, #541). A third ender metal,
   Legendary Monsters' Enderitium, was cut for platinum rather than given a verb (bosses family, 2026-11-29).

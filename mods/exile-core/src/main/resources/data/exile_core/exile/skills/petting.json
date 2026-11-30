@@ -1,0 +1,79 @@
+{
+  "skill": "petting",
+  "area": "odd",
+  "discovered": "New skill: Petting. This is the most important skill in the game. We are not joking.",
+  "trained_by": "petting an animal (sneak-use, empty hand), once per animal per day (entity interact). Husbandry still trains on breeding and keeping.",
+  "stations": "None",
+  "root": {
+    "name": "Petting",
+    "text": "Free: names Petting as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "petting.taming_chance",
+      "at99": 0.3,
+      "text": "taming chance"
+    },
+    {
+      "stat": "petting.tamed_animals_pet",
+      "at99": 0.3,
+      "text": "tamed animals you pet take less damage"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Friendly: wild animals you've petted don't flee you"
+    },
+    {
+      "level": 45,
+      "text": "Good Boy: a petted wolf, cat or fox follows you for a day"
+    },
+    {
+      "level": 70,
+      "text": "Calm: petting an angry neutral (wolf, llama, panda, golem) calms it"
+    },
+    {
+      "level": 99,
+      "text": "Pet Anything: once a day, pet a hostile mob and it stops fighting for ten seconds, confused"
+    }
+  ],
+  "branches": [
+    {
+      "id": "animal_friend",
+      "name": "Animal Friend",
+      "nodes": [
+        {
+          "id": "scritches",
+          "name": "Scritches",
+          "text": "a petted animal heals a little, and purrs or wags",
+          "level": 15
+        },
+        {
+          "id": "trick",
+          "name": "Trick",
+          "text": "a pet you pet often learns sit, fetch or heel",
+          "level": 30
+        },
+        {
+          "id": "pack_leader",
+          "name": "Pack Leader",
+          "text": "wolves you've petted join your fights",
+          "level": 50
+        },
+        {
+          "id": "emotional_support",
+          "name": "Emotional Support",
+          "text": "a petted animal beside you clears fear and tiredness",
+          "level": 70
+        },
+        {
+          "id": "beast_talk",
+          "name": "Beast Talk",
+          "text": "hear one line of what an animal is thinking; sometimes useful, usually about food",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

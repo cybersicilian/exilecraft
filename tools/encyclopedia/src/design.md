@@ -59,7 +59,7 @@ The pack today, one job per row, with the single choice that stays:
 | Maps | Minimaps, JourneyMap, Xaero's | The drawn map in the Ledger | No minimap mods |
 | Quests and guides | FTB Quests, Patchouli books, mod wikis in game | The Ledger | Mod guide books are folded into the Ledger |
 | Chunk loading | Mekanism, FTB Chunks, Create addons | Towns and Outpost Deeds | All other chunk loaders are cut |
-| Money | Emeralds, Numismatics | Four coins | Others are cut |
+| Money | Emerald trades, Numismatics | Four coins | Others are cut; the emerald stays as a gem |
 | Signals | Redstone, Create links, logic mods | Terraria-style wiring on a redstone carrier; Create links as wireless wiring | Redstone dust and its parts are removed |
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
 
@@ -385,7 +385,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Mending, Bottle o' Enchanting, the grindstone's XP | Tinkers repair and Smithing perks | Mending leaves the enchantment pool. |
 | Create: Enchantment Industry's liquid XP | Liquid Resonance | Same machines; the fluid comes from Resonance machines, not from mobs. |
 | Vanilla tools, weapons and armor | Tinkers gear with Apotheosis on top | As the plan's gear rule says. |
-| Emeralds and emerald trading | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics leaves the roster. |
+| Emerald trading (the emerald stays as a gem) | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics leaves the roster. |
 | Chests holding blocks | Stockpiles and storehouses for blocks; chests for everything else | See "Storage" below. |
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |
@@ -592,6 +592,8 @@ Crops, wild plants and animals are driven by a climate system and by the soil, a
 **Climate.** Every place has a temperature and a rainfall, read from four things: its biome, its altitude, the season, and local pollution. Seasons come from [Serene Seasons](https://www.curseforge.com/minecraft/mc-mods/serene-seasons) (NeoForge 1.21.1, 10.1.0.3), which already shifts temperature, snow, foliage colour and seasonal crops. Exile Core adds a climate layer on top: rainfall by biome and season, altitude cooling, and air pollution that slowly warms and dries a region (Eco's greenhouse effect, kept local). The Ledger shows the climate where you stand, and the survey map shows it for land you've surveyed.
 
 **Crops have climate ranges.** Each crop has a temperature and rainfall range and growing seasons, in one JSON table. Inside its range it grows at full speed; outside, it grows slowly or not at all. Greenhouses (glass rooms the room scanner recognizes, with heating from Create or Oritech) stretch the season, and the space tier's sealed greenhouses ignore climate entirely.
+
+**Pace.** The world runs on slower clocks than vanilla (Ian, 29 Nov 2026: "a more casual pace"): crops keep a third of their growth ticks, Dynamic Trees grows at a third of its default, a sub-season lasts 14 days and seasons wait while the server is empty, and to match, calories burn at half rate and food keeps three times longer. Bone meal and the work you do yourself keep their price; only time is slowed. Factors and where they live: `docs/pacing.md`.
 
 **Soil.** Each farmland block holds three nutrients, as in Eco: nitrogen, phosphorus and potassium. Each crop uses its own mix, so planting the same crop again drains the same nutrient, and rotating crops keeps a field healthy. Nutrients come back from:
 

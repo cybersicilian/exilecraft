@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:warped_shelf",
-    "dustydecorations:warped_large_shelf",
-    "handcrafted:warped_shelf"
+    {
+      "id": "candlelight:warped_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:warped_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:warped_shelf",
+      "required": false
+    }
   ]
 }

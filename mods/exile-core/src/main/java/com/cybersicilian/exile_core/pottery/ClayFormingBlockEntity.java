@@ -142,6 +142,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
         int left = form.ballsLeftOver();
         // Construction XP, through Core's one award path; a bigger piece is more work
         ExileXp.award(player, Skill.CONSTRUCTION, 2.0 + pattern.voxels() / 24.0);
+        com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.FORM_CLAY, result, 0);
         level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         Block.popResource(level, worldPosition, out);
         if (left > 0) Block.popResource(level, worldPosition, new ItemStack(Items.CLAY_BALL, left));

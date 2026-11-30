@@ -1,7 +1,10 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:yellow_cushion",
+    {
+      "id": "dustydecorations:yellow_cushion",
+      "required": false
+    },
     "minecraft:yellow_wool"
   ]
 }

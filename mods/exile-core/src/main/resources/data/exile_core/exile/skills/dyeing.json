@@ -1,0 +1,79 @@
+{
+  "skill": "dyeing",
+  "area": "odd",
+  "discovered": "New skill: Dyeing. Your hands are blue. They will be blue for some time.",
+  "trained_by": "dyeing cloth, wool, leather, glass and banners (any recipe made with a dye, or the loom). Tailoring still trains on making the cloth.",
+  "stations": "None",
+  "root": {
+    "name": "Dyeing",
+    "text": "Free: names Dyeing as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "dyeing.dye_used",
+      "at99": 0.3,
+      "text": "less dye used"
+    },
+    {
+      "stat": "dyeing.dyed_cloth_sells",
+      "at99": 0.3,
+      "text": "dyed cloth sells for more"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Colour Match: see the exact dye mix behind any colour you look at"
+    },
+    {
+      "level": 45,
+      "text": "Over-dye: dye something already dyed a new colour without bleaching it first"
+    },
+    {
+      "level": 70,
+      "text": "Mordant: cloth set with a mordant takes a second colour as a pattern"
+    },
+    {
+      "level": 99,
+      "text": "Signature Colour: name a colour of your own mixing, and the Ledger keeps it for everyone in the world"
+    }
+  ],
+  "branches": [
+    {
+      "id": "dye_works",
+      "name": "Dye Works",
+      "nodes": [
+        {
+          "id": "wash_out",
+          "name": "Wash Out",
+          "text": "wash anything dyed back to its base colour in a cauldron",
+          "level": 15
+        },
+        {
+          "id": "dip",
+          "name": "Dip",
+          "text": "dye a whole stack at once",
+          "level": 30
+        },
+        {
+          "id": "banner_mark",
+          "name": "Banner Mark",
+          "text": "a banner you design flies as your group's mark, and allies see it on their maps",
+          "level": 50
+        },
+        {
+          "id": "camouflage",
+          "name": "Camouflage",
+          "text": "cloth dyed to a biome's colours hides you a little there",
+          "level": 70
+        },
+        {
+          "id": "colourfast",
+          "name": "Colourfast",
+          "text": "gear you dye keeps its colour through every repair and reforge",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -10,10 +10,6 @@
       "required": false
     },
     {
-      "id": "oceansdelight:tentacles",
-      "required": false
-    },
-    {
       "id": "spawn:angler_fish",
       "required": false
     }

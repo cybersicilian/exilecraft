@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin;
 
+import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.food.Vessels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -32,6 +33,6 @@ abstract class KegFermentingMixin extends BlockEntity {
     private void exile$fermented(CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ() || level == null || level.isClientSide() || lastRecipeID == null) return;
         level.getRecipeManager().byKey(lastRecipeID).ifPresent(holder ->
-                Vessels.batchDone(this, holder.value().getResultItem(level.registryAccess())));
+                Vessels.batchDone(this, holder.value().getResultItem(level.registryAccess()), NicheMakes.FERMENT));
     }
 }

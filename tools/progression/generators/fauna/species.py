@@ -117,7 +117,7 @@ SPECIES = [
     (C, "sea_bunny", "Sea Bunny", 0, "creature", "keep", "Spawns: oceans", "Slime (a bottle of it)"),
     (C, "dumbo_octopus", "Dumbo Octopus", 1, "creature", "keep", "Spawns: temperate and warm oceans",
      "Gives a drowning player an air bubble"),
-    (C, "snail", "Snail (Critters)", "-", "creature", "cut", "Never spawns", "Naturalist's snail stays"),
+    (C, "snail", "Snail (Critters)", "-", "creature", "cut", "Never spawns", "Spawn's snail stays (#657)"),
     # --- Hybrid Birds: poultry and the coast's birds ------------------------------------------------------------
     (H, "duck", "Duck", 0, "creature", "cut", "Spawn removed",
      "Duckling owns the duck (Ian, 2026-11-29, #614); fauna.csv and duckling/.../one_duck.json carry it"),

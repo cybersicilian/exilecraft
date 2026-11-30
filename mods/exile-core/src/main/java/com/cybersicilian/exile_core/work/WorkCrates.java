@@ -2,12 +2,14 @@ package com.cybersicilian.exile_core.work;
 
 import com.cybersicilian.exile_core.worktop.Worktop;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
@@ -53,6 +55,41 @@ public final class WorkCrates {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Every Work Crate within {@code range} blocks of {@code center} (a box), from loaded chunks only, nearest first:
+     * what a hauler looks over for out crates to empty and sampled in crates to stock.
+     */
+    public static List<WorkCrateBlockEntity> near(ServerLevel level, BlockPos center, int range) {
+        List<WorkCrateBlockEntity> out = new ArrayList<>();
+        for (int cx = (center.getX() - range) >> 4; cx <= (center.getX() + range) >> 4; cx++) {
+            for (int cz = (center.getZ() - range) >> 4; cz <= (center.getZ() + range) >> 4; cz++) {
+                if (!level.hasChunk(cx, cz)) continue;
+                for (BlockEntity be : level.getChunk(cx, cz).getBlockEntities().values()) {
+                    BlockPos p = be.getBlockPos();
+                    if (be instanceof WorkCrateBlockEntity crate && Math.abs(p.getX() - center.getX()) <= range
+                            && Math.abs(p.getY() - center.getY()) <= range && Math.abs(p.getZ() - center.getZ()) <= range) {
+                        out.add(crate);
+                    }
+                }
+            }
+        }
+        out.sort(Comparator.comparingDouble(c -> c.getBlockPos().distSqr(center)));
+        return out;
+    }
+
+    /**
+     * What a station is asked to make: the lid sample of its first sampled <i>out</i> crate, or empty. A crafting
+     * station makes the recipe that turns it out (docs/station-work.md, #693).
+     */
+    public static ItemStack order(ServerLevel level, BlockPos station) {
+        for (WorkCrateBlockEntity crate : around(level, station)) {
+            if (crate.mark() != WorkMark.OUT) continue;
+            ItemStack s = sample(level, crate.getBlockPos());
+            if (!s.isEmpty()) return s;
+        }
+        return ItemStack.EMPTY;
     }
 
     /** The sample set on a crate's lid, or empty. */

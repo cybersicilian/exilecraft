@@ -12,6 +12,9 @@
     },
     "exile_tinkers:bark_strip": {
       "chance": 0.3
+    },
+    "#dynamictrees:seeds": {
+      "chance": 0.3
     }
   }
 }

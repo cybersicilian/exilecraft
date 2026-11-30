@@ -43,13 +43,8 @@ ${mod_name}, made in Modlab.
     ordering="AFTER"
     side="BOTH"
 
-# Exile Core renames Paragliders' Zelda names (assets/paraglider/lang). Loading after it puts our lang above its own.
-[[dependencies.${mod_id}]]
-    modId="paraglider"
-    type="optional"
-    versionRange="[21.1,)"
-    ordering="AFTER"
-    side="BOTH"
+# No ordering against Paragliders: ParCool loads before it and Core before ParCool, so "after Paragliders" was a cycle
+# that stopped the pack at load. Core's renames of its Zelda names are a top pack instead (compat/TopPacks).
 
 # ParCool posts its stamina-type event from its constructor, so Exile Core must be constructed first (compat/movement).
 [[dependencies.${mod_id}]]

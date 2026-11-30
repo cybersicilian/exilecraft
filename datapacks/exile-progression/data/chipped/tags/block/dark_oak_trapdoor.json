@@ -24,21 +24,66 @@
     "chipped:warted_dark_oak_trapdoor",
     "chipped:windowed_dark_oak_trapdoor",
     "chipped:woven_dark_oak_trapdoor",
-    "mcwtrpdoors:dark_oak_bamboo_trapdoor",
-    "mcwtrpdoors:dark_oak_bark_trapdoor",
-    "mcwtrpdoors:dark_oak_barn_trapdoor",
-    "mcwtrpdoors:dark_oak_barrel_trapdoor",
-    "mcwtrpdoors:dark_oak_beach_trapdoor",
-    "mcwtrpdoors:dark_oak_blossom_trapdoor",
-    "mcwtrpdoors:dark_oak_cottage_trapdoor",
-    "mcwtrpdoors:dark_oak_four_panel_trapdoor",
-    "mcwtrpdoors:dark_oak_glass_trapdoor",
-    "mcwtrpdoors:dark_oak_mystic_trapdoor",
-    "mcwtrpdoors:dark_oak_paper_trapdoor",
-    "mcwtrpdoors:dark_oak_ranch_trapdoor",
-    "mcwtrpdoors:dark_oak_swamp_trapdoor",
-    "mcwtrpdoors:dark_oak_tropical_trapdoor",
-    "mcwtrpdoors:dark_oak_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:dark_oak_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:dark_oak_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:dark_oak_trapdoor"
   ]
 }

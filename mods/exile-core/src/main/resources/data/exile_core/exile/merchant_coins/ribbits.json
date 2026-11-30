@@ -1,0 +1,7 @@
+{
+  "_comment": "The Ribbits' amethyst shards are money only on a Ribbit (#591): elsewhere amethyst is a material, so this file names its merchant. 25 copper a shard, a quarter of an emerald's silver coin. Enchanted vanilla gear for amethyst is a cut item, so those offers go. MerchantCoins (#640).",
+  "merchants": ["ribbits:ribbit"],
+  "currency": {
+    "minecraft:amethyst_shard": 25
+  }
+}

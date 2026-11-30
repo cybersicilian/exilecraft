@@ -1,0 +1,43 @@
+{
+  "fish": "tide:brook_trout",
+  "bucket": "tide:brook_trout_bucket",
+  "strength": 0.35,
+  "speed": 0.8,
+  "size": {
+    "record_high_cm": 80.0,
+    "typical_high_cm": 50.0,
+    "typical_low_cm": 30.0
+  },
+  "display_data": {
+    "entity": "tide:brook_trout",
+    "x": -0.05,
+    "y": -0.08
+  },
+  "parent": "tide:brook_trout",
+  "show_in_journal": false,
+  "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
+    {
+      "type": "tide:freshwater"
+    },
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "type": "tide:above",
+      "y": 63
+    },
+    {
+      "type": "tide:block_nearby",
+      "blocks": "exile_wilderness:fishing/crater_lake",
+      "radius": 12
+    }
+  ],
+  "selection_weight": 20
+}

@@ -29,32 +29,32 @@ public final class RoleGameTest {
     }
 
     @SuppressWarnings("unchecked")
-    private static EntityType<TownspersonEntity> townsperson() {
+    static EntityType<TownspersonEntity> townsperson() {
         return (EntityType<TownspersonEntity>) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("exile_commons:townsperson"));
     }
 
-    private static void floor(GameTestHelper h) {
+    static void floor(GameTestHelper h) {
         for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) h.setBlock(x, 0, z, Blocks.STONE);
     }
 
-    private static void town(GameTestHelper h, String name) {
+    static void town(GameTestHelper h, String name) {
         SettlementData.get(h.getLevel().getServer()).found(h.getLevel(), h.absolutePos(new BlockPos(6, 1, 6)), name);
     }
 
-    private static TownspersonEntity person(GameTestHelper h, BlockPos at, String job) {
+    static TownspersonEntity person(GameTestHelper h, BlockPos at, String job) {
         TownspersonEntity t = h.spawn(townsperson(), at);
         t.setOutfit(job);
         return t;
     }
 
-    private static BarrelBlockEntity barrel(GameTestHelper h, BlockPos at, ItemStack stock) {
+    static BarrelBlockEntity barrel(GameTestHelper h, BlockPos at, ItemStack stock) {
         h.setBlock(at, Blocks.BARREL);
         BarrelBlockEntity b = (BarrelBlockEntity) h.getBlockEntity(at);
         if (!stock.isEmpty()) b.setItem(0, stock);
         return b;
     }
 
-    private static int count(BarrelBlockEntity b, net.minecraft.world.item.Item item) {
+    static int count(BarrelBlockEntity b, net.minecraft.world.item.Item item) {
         int n = 0;
         for (int i = 0; i < b.getContainerSize(); i++) if (b.getItem(i).is(item)) n += b.getItem(i).getCount();
         return n;
@@ -158,7 +158,13 @@ public final class RoleGameTest {
         wheat.setNoPickUpDelay();
         h.getLevel().addFreshEntity(wheat);
         h.succeedWhen(() -> {
-            if (count(stores, Items.WHEAT) != 5) h.fail("the wheat should be in the stores at home");
+            if (count(stores, Items.WHEAT) != 5) h.fail("the wheat should be in the stores at home (#784): farmer "
+                    + Roles.role(farmer) + "/" + Roles.task(farmer) + " at " + h.relativePos(farmer.blockPosition())
+                    + (farmer.isSleeping() ? " asleep" : "") + ", restricted to " + h.relativePos(farmer.getRestrictCenter())
+                    + " r" + (int) farmer.getRestrictRadius() + ", holding " + farmer.getMainHandItem() + ", stores "
+                    + count(stores, Items.WHEAT) + ", wheat " + (wheat.isAlive() ? "on the ground at "
+                    + h.relativePos(wheat.blockPosition()) + (wheat.onGround() ? "" : " (falling)") : "picked up")
+                    + ", day time " + h.getLevel().getDayTime());
         });
     }
 

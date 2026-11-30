@@ -8,6 +8,7 @@ import com.google.gson.JsonObject;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -33,8 +34,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * a cost or result in an old currency ({@code exile/merchant_coins}: copper per item, emeralds by default) becomes
  * the coins it is worth, and an offer whose goods are a cut item ({@code c:hidden_from_recipe_viewers}) is dropped.
  * With no coin items in the pack (no Exile Commons) the offers stay as they are. Mods reuse it with data only: a
- * merchant mod's currency gets a rate, its entity is covered by default (Duckling's quackling, Ribbits #591,
- * Stoneborn #617).
+ * merchant mod's currency gets a rate, its entity is covered by default (Duckling's quackling, Stoneborn #617). A file
+ * that lists {@code merchants} (entity ids) scopes its currencies to them, for an item that is money only there: the
+ * Ribbits' amethyst shards (#591), a material everywhere else.
  */
 public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     public static final MerchantCoins INSTANCE = new MerchantCoins();
@@ -46,6 +48,7 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     static final int MAX_COINS = 100;
 
     private volatile Map<Item, Long> rates = Map.of();
+    private volatile Map<EntityType<?>, Map<Item, Long>> scoped = Map.of();
 
     private MerchantCoins() { super(new Gson(), "exile/merchant_coins"); }
 
@@ -54,35 +57,63 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
         game.addListener((PlayerInteractEvent.EntityInteract e) -> {
             if (e.getLevel().isClientSide() || !(e.getTarget() instanceof Merchant m)) return;
             if (e.getTarget().getType().is(KEEPS_OWN_TRADES)) return;
-            convert(m.getOffers());
+            convert(m.getOffers(), e.getTarget().getType());
         });
     }
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         Map<Item, Long> out = new HashMap<>();
+        Map<EntityType<?>, Map<Item, Long>> byMerchant = new HashMap<>();
         files.forEach((file, json) -> {
-            JsonObject currency = GsonHelper.getAsJsonObject(json.getAsJsonObject(), "currency", new JsonObject());
-            for (var e : currency.entrySet()) {
+            JsonObject o = json.getAsJsonObject();
+            Map<Item, Long> these = new HashMap<>();
+            for (var e : GsonHelper.getAsJsonObject(o, "currency", new JsonObject()).entrySet()) {
                 ResourceLocation id = ResourceLocation.tryParse(e.getKey());
                 if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) continue;
-                out.put(BuiltInRegistries.ITEM.get(id), e.getValue().getAsLong());
+                these.put(BuiltInRegistries.ITEM.get(id), e.getValue().getAsLong());
+            }
+            if (!o.has("merchants")) {
+                out.putAll(these);
+                return;
+            }
+            for (JsonElement m : GsonHelper.getAsJsonArray(o, "merchants")) {
+                ResourceLocation id = ResourceLocation.tryParse(m.getAsString());
+                if (id != null && BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
+                    byMerchant.computeIfAbsent(BuiltInRegistries.ENTITY_TYPE.get(id), k -> new HashMap<>()).putAll(these);
+                }
             }
         });
         rates = Map.copyOf(out);
-        ExileCore.LOGGER.info("Exile Core: {} merchant currencies become coins", rates.size());
+        Map<EntityType<?>, Map<Item, Long>> frozen = new HashMap<>();
+        byMerchant.forEach((type, own) -> {
+            Map<Item, Long> all = new HashMap<>(out);
+            all.putAll(own);
+            frozen.put(type, Map.copyOf(all));
+        });
+        scoped = Map.copyOf(frozen);
+        ExileCore.LOGGER.info("Exile Core: {} merchant currencies become coins, {} merchants with their own", rates.size(), scoped.size());
     }
 
     /** Copper one of {@code item} is worth as an old currency, or 0 when it isn't one. */
     public static long rate(Item item) { return INSTANCE.rates.getOrDefault(item, 0L); }
 
+    /** The currencies a merchant of {@code type} trades in: everyone's, and its own when a file names it. */
+    static Map<Item, Long> ratesFor(@Nullable EntityType<?> type) {
+        return type == null ? INSTANCE.rates : INSTANCE.scoped.getOrDefault(type, INSTANCE.rates);
+    }
+
+    /** As {@link #convert(MerchantOffers, EntityType)} for a merchant with no currency of its own. */
+    public static int convert(MerchantOffers offers) { return convert(offers, null); }
+
     /** Rewrites the offers in place; returns how many changed or went. Stock, uses, XP and demand are kept. */
-    public static int convert(MerchantOffers offers) {
-        if (Purse.coin(Purse.Kind.COPPER, 1).isEmpty() || INSTANCE.rates.isEmpty()) return 0;
+    public static int convert(MerchantOffers offers, @Nullable EntityType<?> merchant) {
+        Map<Item, Long> rates = ratesFor(merchant);
+        if (Purse.coin(Purse.Kind.COPPER, 1).isEmpty() || rates.isEmpty()) return 0;
         int changed = 0;
         for (int i = offers.size() - 1; i >= 0; i--) {
             MerchantOffer o = offers.get(i);
-            MerchantOffer to = rewrite(o);
+            MerchantOffer to = rewrite(o, rates);
             if (to == o) continue;
             changed++;
             if (to == null) offers.remove(i);
@@ -92,11 +123,12 @@ public final class MerchantCoins extends SimpleJsonResourceReloadListener {
     }
 
     /** The offer in coins, the same offer when nothing in it is an old currency, or null to drop it. */
-    static MerchantOffer rewrite(MerchantOffer o) {
+    static MerchantOffer rewrite(MerchantOffer o, Map<Item, Long> rates) {
         ItemCost a = o.getItemCostA();
         Optional<ItemCost> b = o.getItemCostB();
         ItemStack result = o.getResult();
-        long aRate = rate(a.item().value()), bRate = b.map(c -> rate(c.item().value())).orElse(0L), rRate = rate(result.getItem());
+        long aRate = rates.getOrDefault(a.item().value(), 0L), rRate = rates.getOrDefault(result.getItem(), 0L);
+        long bRate = b.map(c -> rates.getOrDefault(c.item().value(), 0L)).orElse(0L);
         if (aRate == 0 && bRate == 0 && rRate == 0) return o;
         // the goods on the other side: a cut item has no place in the pack, so the offer goes
         if ((aRate == 0 && cut(a.itemStack())) || (b.isPresent() && bRate == 0 && cut(b.get().itemStack()))

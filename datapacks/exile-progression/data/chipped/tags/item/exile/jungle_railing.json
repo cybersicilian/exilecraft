@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:jungle_banister",
-    "hearth_and_timber:jungle_railing",
-    "mcwstairs:jungle_railing"
+    {
+      "id": "dustydecorations:jungle_banister",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:jungle_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:jungle_railing",
+      "required": false
+    }
   ]
 }

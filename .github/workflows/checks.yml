@@ -1,6 +1,5 @@
 # Source audits that need no Minecraft: fast, run on every push and pull request (tools/pack-audit/README.md).
-# Not here yet: tools/pack-audit/check.py (exits 1 by design while #90/#31 gaps remain) and keeps_state.py
-# (3 block entities still fail it).
+# Not here yet: tools/pack-audit/check.py (exits 1 by design while #90/#31 gaps remain).
 name: Checks
 
 on:

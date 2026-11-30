@@ -211,6 +211,7 @@ DEDUPE = {
     "naturalist:caterpillar": "Bok's butterflies' caterpillars",
     "naturalist:rat": "exile_legends:rat (the settlement pest)",
     "naturalist:crab": "friendsandfoes:crab (claws extend reach)",
+    "naturalist:turkey": "hybrid_birds:turkey (the live bird; Autumnity's roast is the dish, #657)",
 }
 
 # Item calls: (glob or id, change, act, gate, replaced_by, notes). Later rows win.
@@ -346,6 +347,7 @@ _DISH = lambda kcal, c, p, f, v: (kcal, c, p, f, v, "cooked", "cooked", 0)
 FOODS = {
     "naturalist": {
         "venison": _RAW_MEAT(260, 10, 2), "cooked_venison": _COOKED(360, 13, 4),
+        "morsel": (60, 0, 2, 1, 0, "raw", "raw_meat", 0.2),
         "duck": _RAW_MEAT(240, 8, 6, 0.3), "cooked_duck": _COOKED(360, 11, 9),
         "drumstick": _RAW_MEAT(220, 9, 3, 0.3), "cooked_drumstick": _COOKED(320, 12, 4),
         "bushmeat": _RAW_MEAT(240, 9, 4, 0.3), "cooked_bushmeat": _COOKED(340, 12, 5),

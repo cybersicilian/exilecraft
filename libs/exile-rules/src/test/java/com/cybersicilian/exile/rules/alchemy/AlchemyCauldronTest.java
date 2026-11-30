@@ -102,6 +102,28 @@ class AlchemyCauldronTest {
     }
 
     @Test
+    void fartherNodeWithLargerRadiusCanCatchMarker() {
+        AlchemyMap map = new AlchemyMap("wide", "water", 10, 10, List.of(
+                new AlchemyMap.Node("small", BrewKind.DRAUGHT, new Vec2(1, 0), 0.5, null, 1),
+                new AlchemyMap.Node("wide", BrewKind.DRAUGHT, new Vec2(2, 0), 3, null, 1)), List.of(), List.of());
+        AlchemyCauldron c = new AlchemyCauldron(map, CFG, AlchemySkill.Brewer.of(1));
+        assertEquals("wide", c.catching().orElseThrow().id());
+    }
+
+    @Test
+    void leavingAndReturningToNodeLosesHeatEvenWithoutPumpingOutside() {
+        AlchemyCauldron c = fresh(1);
+        c.add(NORTH5, 1);
+        stirAll(c);
+        c.heat();
+        c.ladle();
+        c.ladle();
+        c.add(new AlchemyIngredient("return", List.of(new Vec2(0, 2)), null), 1);
+        stirAll(c);
+        assertEquals(1, c.heat().progress());
+    }
+
+    @Test
     void strengthFallsWithDistance() {
         AlchemyCauldron c = fresh(1);
         c.add(NORTH5, 1);
