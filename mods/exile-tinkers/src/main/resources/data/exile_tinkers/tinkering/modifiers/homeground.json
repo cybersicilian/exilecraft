@@ -1,0 +1,24 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "each_level": 3.0,
+      "percent": false,
+      "target": {
+        "type": "mantle:tag",
+        "tag": "exile_tinkers:undergarden_natives"
+      }
+    },
+    {
+      "type": "tconstruct:conditional_mining_speed",
+      "blocks": {
+        "type": "mantle:tag",
+        "tag": "undergarden:base_stone_undergarden"
+      },
+      "each_level": 4.0,
+      "percent": false,
+      "require_effective": true
+    }
+  ]
+}

@@ -79,8 +79,8 @@ Status key:
 | Ironwood (Twilight) | 4 | None given | gear | open (C9) |
 | Steeleaf (Twilight) | 4 | None given (Twilight's own steeleaf gives fortune and looting) | gear | C4 |
 | Chromatic compound | 4 | The step into refined radiance and shadow steel | machine | ok |
-| Froststeel (Undergarden) | 4 | Chills on hit: Chilly, a slow (its own tools' behaviour) | gear | open (#616) |
-| Utherium (Undergarden) | 4 | Bites the rot: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | open (#616) |
+| Froststeel (Undergarden) | 4 | Shatter: half again the damage on a frozen target (Tinkers' Freezing sets the frost; froststeel breaks it) | gear | ok (#616) |
+| Utherium (Undergarden) | 4 | Rotbane: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | ok (#616) |
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
 | Regalium (Undergarden) | 4 | The Stoneborn's barter crystal | world | open (#617) |
@@ -96,7 +96,7 @@ Status key:
 | Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634); Ian kept it (C11) | magic | ok |
 | Icestone (Aether) | 5 | Freezes the fluids beside it, water to ice and lava to obsidian, which no ice does; also a room_cold source (#634) | world | ok |
 
-| Forgotten metal (Undergarden) | 5 | The Undergarden's core; a Tinkers trait that reads the bosses tag | gear | open (#616) |
+| Forgotten metal (Undergarden) | 5 | Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did | gear | ok (#616) |
 | Zanite (Aether) | 5 | Plunge: a hit made while falling deals more by the distance fallen and ends the fall (#633) | gear | ok |
 | Ambrosium (Aether) | 5 | Alchemy's healing salt: mending and regeneration bases (#634) | alchemy | ok, to check against the Alchemy roster |
 | Golden amber (Aether) | 5 | Seals: an amber-sealed jar or crock stops spoilage (#634) | world | ok |

@@ -207,5 +207,20 @@
   "modifier.exile_tinkers.lead_lined.description": "Shields Resonance: Arcana machines you work sicken you a tenth as fast.",
   "modifier.exile_tinkers.lightning_rod": "Lightning Rod",
   "modifier.exile_tinkers.lightning_rod.flavor": "Let it find the copper first",
-  "modifier.exile_tinkers.lightning_rod.description": "In a thunderstorm, a strike your metal gear draws lands on the rod and does no harm."
+  "modifier.exile_tinkers.lightning_rod.description": "In a thunderstorm, a strike your metal gear draws lands on the rod and does no harm.",
+  "material.exile_tinkers.froststeel": "Froststeel",
+  "material.exile_tinkers.froststeel.flavor": "Cold enough to crack ice",
+  "material.exile_tinkers.utherium": "Utherium",
+  "material.exile_tinkers.utherium.flavor": "Rot recoils from it",
+  "material.exile_tinkers.forgotten": "Forgotten Metal",
+  "material.exile_tinkers.forgotten.flavor": "It remembers the deep",
+  "modifier.exile_tinkers.shatter": "Shatter",
+  "modifier.exile_tinkers.shatter.flavor": "What is frozen breaks",
+  "modifier.exile_tinkers.shatter.description": "Half again the damage against a target with frost on it.",
+  "modifier.exile_tinkers.rotbane": "Rotbane",
+  "modifier.exile_tinkers.rotbane.flavor": "Clean metal for foul flesh",
+  "modifier.exile_tinkers.rotbane.description": "Extra damage against the Undergarden's rotspawn.",
+  "modifier.exile_tinkers.homeground": "Homeground",
+  "modifier.exile_tinkers.homeground.flavor": "It knows the way down",
+  "modifier.exile_tinkers.homeground.description": "Extra damage against the Undergarden's creatures, and faster through its stone."
 }

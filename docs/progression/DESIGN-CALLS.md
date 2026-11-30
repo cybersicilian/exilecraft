@@ -1890,3 +1890,10 @@ Defaults applied, Ian to confirm.
 3. **Thunderstrike's rune (#849).** The Cumulonimbus drops 1-2 air runes on a player kill; the rune is kept (Act 3).
 4. **CGS's gunpowder (#850).** Its charcoal dust, its gunpowder-from-dust and its magma-block sulfur crushing are off
    with the dust and sulfur they make; gunpowder stays chemistry's (`tfmg:mixing/gunpowder`, docs/guns-and-brewing.md).
+5. **The Undergarden's metals (#616).** Froststeel's verb is **Shatter** (half again the damage on a target with frost
+   on it), not Chill, which was Tinkers' Freezing: Freezing sets the frost and froststeel breaks it. Utherium keeps
+   **Rotbane** (+3 damage to rotspawn) and forgotten metal gets **Homeground** (+3 damage to the Undergarden's
+   creatures outside `c:bosses`, +4 mining speed in its stone), which is what the forgotten tools did. Froststeel and
+   forgotten metal are forged (Act 4 cold-quenched, Act 5 hot-worked at a seething blaze); utherium is a crystal like
+   zanite. Cloggrum stays a building metal (undergarden call 2). The Forgotten's pickaxe and broad axe have
+   forgotten-metal heads. Options: froststeel as an ice cutter (ice drops whole), or Chill kept and Freezing hidden.

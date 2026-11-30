@@ -46,6 +46,12 @@ METALS = {
                       treatment="hot_work"),
     "hepatizon": dict(tag="c:ingots/hepatizon", material="tconstruct:hepatizon", work_temp=1500, anvil=2,
                       treatment="hot_work"),
+    # The Undergarden's metals (#616): froststeel takes a cold quench like steel; forgotten metal is Act 5, worked
+    # at a seething blaze like cobalt.
+    "froststeel": dict(tag="c:ingots/froststeel", material="exile_tinkers:froststeel", work_temp=900, anvil=2,
+                       treatment="quench", quench_in=["exile_tinkers:water", "exile_tinkers:brine"]),
+    "forgotten": dict(tag="c:ingots/forgotten_metal", material="exile_tinkers:forgotten", work_temp=1500, anvil=2,
+                      treatment="hot_work"),
 }
 # Materials-tab metals with no row, and why (#305).
 NO_ROW = {
