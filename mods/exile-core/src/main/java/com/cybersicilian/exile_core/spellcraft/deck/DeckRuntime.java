@@ -1,0 +1,247 @@
+package com.cybersicilian.exile_core.spellcraft.deck;
+
+import com.cybersicilian.exile.rules.spellcraft.Card;
+import com.cybersicilian.exile.rules.spellcraft.Casting;
+import com.cybersicilian.exile.rules.spellcraft.Circles;
+import com.cybersicilian.exile.rules.spellcraft.Deck;
+import com.cybersicilian.exile.rules.spellcraft.DeckCard;
+import com.cybersicilian.exile.rules.spellcraft.Shot;
+import com.cybersicilian.exile.rules.spellcraft.Vessel;
+import com.cybersicilian.exile_core.spellcraft.CircleGate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+/**
+ * The deck runtime (docs/progression/spellcraft.md, Cards and decks; #552): reads the cards laid along a wand, lets
+ * {@link Deck} decide what one cast sends out, checks its circle against Channeling, spends found cards' charges, and
+ * walks the {@link Shot} tree, handing each payload to its mod's {@link CardSource} with the right {@link Origin}.
+ * Projectiles a payload spawns are caught as they join the level, moved to the origin, and followed by {@link Follows}
+ * for Trigger, Timer and Expiry. Mod-agnostic: Iron's and Ars plug in through {@link #source}.
+ */
+public final class DeckRuntime {
+    private DeckRuntime() {}
+
+    private static final List<CardSource> SOURCES = new CopyOnWriteArrayList<>();
+    /** How wide a fan spreads, in degrees, from its first card to its last. */
+    private static final float FAN_DEGREES = 30;
+
+    /** The test wand: six slots, one card per cast, a short delay, a full burn and no school (Building order 3). */
+    public static final Vessel.Stats TEST_WAND = new Vessel.Stats(new Vessel.Crystal(6, 1, Optional.empty()),
+            new Vessel.Shaft(8, 0), new Vessel.Binding(20, 1f), false, false);
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(DeckRuntime::joined);
+        Follows.init();
+    }
+
+    /** A mod's payload cards (compat/irons, compat/ars). */
+    public static void source(CardSource s) { SOURCES.add(s); }
+
+    // ------------------------------------------------------------------ reading cards
+
+    /** What the rules see of a stack: a deck card, a mod's payload card, or nothing. */
+    public static Optional<Card> card(ItemStack s) {
+        DeckCard kind = s.get(DeckItems.KIND.get());
+        if (kind != null) return Optional.of(kind);
+        for (CardSource src : SOURCES) {
+            Optional<Card.Payload> p = src.read(s);
+            if (p.isPresent()) return Optional.of(p.get());
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<CardSource> sourceOf(ItemStack s) {
+        for (CardSource src : SOURCES) if (src.read(s).isPresent()) return Optional.of(src);
+        return Optional.empty();
+    }
+
+    /** A wand's cards as laid, each payload tied back to its stack (by identity: two equal cards stay two). */
+    record Laid(List<Card> cards, Map<Card.Payload, ItemStack> stacks, List<ItemStack> all) {
+        static Laid of(List<ItemStack> stacks) {
+            List<Card> cards = new ArrayList<>();
+            Map<Card.Payload, ItemStack> by = new IdentityHashMap<>();
+            for (ItemStack s : stacks) card(s).ifPresent(c -> {
+                cards.add(c);
+                if (c instanceof Card.Payload p) by.put(p, s);
+            });
+            return new Laid(cards, by, stacks);
+        }
+    }
+
+    /** The cards on a wand, in order. */
+    public static List<ItemStack> cards(ItemStack wand) {
+        List<ItemStack> out = new ArrayList<>();
+        wand.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItemsCopy().forEach(out::add);
+        return out;
+    }
+
+    /** Lays {@code cards} on {@code wand}, in order, replacing what was there. */
+    public static void store(ItemStack wand, List<ItemStack> cards) {
+        wand.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(cards));
+    }
+
+    // ------------------------------------------------------------------ one cast
+
+    /** What a use of the wand did. */
+    public enum Outcome { CAST, EMPTY, BEYOND }
+
+    /** The outcome, how many payloads went off now (follow-ups go off later), and whether the wand now recharges. */
+    public record Played(Outcome outcome, int fired, boolean recharge) {}
+
+    /** One use of {@code wand} by {@code p}: draws, gates, pays charges, fires, and moves the deck on. */
+    public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats) {
+        List<ItemStack> stacks = cards(wand);
+        Laid laid = Laid.of(stacks);
+        DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
+        Deck.Cast cast = Vessel.deck(stats, laid.cards(), Optional.empty(), st.seed()).at(st.cursor(), st.cycle()).cast();
+        Deck after = cast.after();
+        wand.set(DeckItems.STATE.get(), new DeckItems.State(after.cursor(), after.cycle(), st.seed()));
+        if (cast.shot().isEmpty()) return new Played(Outcome.EMPTY, 0, cast.recharge());
+        Shot shot = cast.shot().get();
+        if (!CircleGate.mayCast(p, Circles.ofShot(shot))) {
+            wand.set(DeckItems.STATE.get(), st);
+            return new Played(Outcome.BEYOND, 0, false);
+        }
+        Set<Card.Payload> spent = spendCharges(p, laid, shot);
+        store(wand, stacks);
+        int fired = walk(new Cast(p, laid, spent), shot, Origin.caster(p), 1f).size();
+        return new Played(Outcome.CAST, fired, cast.recharge());
+    }
+
+    /** One cast in flight: who, the cards, and the found cards that had no charge left. */
+    record Cast(ServerPlayer caster, Laid laid, Set<Card.Payload> spent) {}
+
+    /** Takes a charge from every found card in the shot; returns the ones that had none left (they fizzle). */
+    private static Set<Card.Payload> spendCharges(ServerPlayer p, Laid laid, Shot shot) {
+        Set<Card.Payload> spent = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Card.Payload c : shot.payloads()) {
+            ItemStack s = laid.stacks().get(c);
+            if (s == null || sourceOf(s).map(src -> !src.found(s)).orElse(true)) continue;
+            Casting.Charges ch = s.getOrDefault(DeckItems.CHARGES.get(), Casting.foundCharges(c.circle()));
+            if (ch.spent()) {
+                spent.add(c);
+                p.displayClientMessage(Component.translatable("exile_core.spellcraft.card_spent", s.getHoverName()), true);
+            } else {
+                s.set(DeckItems.CHARGES.get(), ch.use());
+            }
+        }
+        return spent;
+    }
+
+    // ------------------------------------------------------------------ walking a shot
+
+    /** Sends {@code shot} out from {@code from}; returns every projectile it spawned now. */
+    static List<Projectile> walk(Cast c, Shot shot, Origin from, float strength) {
+        List<Projectile> out = new ArrayList<>();
+        switch (shot) {
+            case Shot.Leaf l -> {
+                ItemStack s = c.laid().stacks().get(l.card());
+                if (s != null && !c.spent().contains(l.card())) out.addAll(fire(c.caster(), s, from, strength));
+            }
+            case Shot.Together t -> t.shots().forEach(x -> out.addAll(walk(c, x, from, strength)));
+            case Shot.Fanned f -> {
+                List<Shot> parts = f.shot() instanceof Shot.Together t ? t.shots() : List.of(f.shot());
+                for (int i = 0; i < parts.size(); i++) {
+                    float deg = parts.size() == 1 ? 0 : -FAN_DEGREES / 2 + FAN_DEGREES * i / (parts.size() - 1);
+                    out.addAll(walk(c, parts.get(i), from.aimed(from.dir().yRot((float) Math.toRadians(deg))), strength));
+                }
+            }
+            case Shot.Divided d -> {
+                for (int i = 0; i < d.times(); i++) out.addAll(walk(c, d.shot(), from, strength / d.times()));
+            }
+            case Shot.Follow f -> {
+                List<Projectile> carried = walk(c, f.carrier(), from, strength);
+                out.addAll(carried);
+                Follows.track(c, carried.isEmpty() ? null : carried.get(0), f.when(), f.then(), from, strength);
+            }
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ firing one card
+
+    /** Projectiles that join the level while a card is being fired. Server thread only. */
+    private static List<Projectile> catching;
+    private static ServerPlayer catchingFor;
+    /** A divided cast's strength, for its spells' damage: on projectiles it spawned, and while it is being fired. */
+    private static final Map<Entity, Float> STRENGTH = new WeakHashMap<>();
+    private static float firing = 1f;
+
+    private static List<Projectile> fire(ServerPlayer p, ItemStack card, Origin from, float strength) {
+        Optional<CardSource> src = sourceOf(card);
+        if (src.isEmpty()) return List.of();
+        List<Projectile> caught = new ArrayList<>();
+        List<Projectile> outerCatch = catching;
+        ServerPlayer outerFor = catchingFor;
+        float outerStrength = firing;
+        catching = caught;
+        catchingFor = p;
+        firing = strength;
+        try {
+            src.get().fire(p, card, from);
+        } finally {
+            catching = outerCatch;
+            catchingFor = outerFor;
+            firing = outerStrength;
+        }
+        if (!from.atCaster()) relocate(caught, Origin.caster(p), from);
+        if (strength != 1f) caught.forEach(pr -> STRENGTH.put(pr, strength));
+        return caught;
+    }
+
+    private static void joined(EntityJoinLevelEvent e) {
+        if (catching == null || e.loadedFromDisk() || !(e.getEntity() instanceof Projectile pr)) return;
+        Entity owner = pr.getOwner();
+        if (owner == null || owner == catchingFor) catching.add(pr);
+    }
+
+    /**
+     * Moves projectiles cast from the caster's eyes to {@code to}, turning their flight from the caster's look onto
+     * {@code to}'s heading and keeping each one's offset and spread.
+     */
+    private static void relocate(List<Projectile> caught, Origin from, Origin to) {
+        Quaternionf turn = new Quaternionf().rotationTo(from.dir().toVector3f(), to.dir().toVector3f());
+        for (Projectile pr : caught) {
+            Vec3 offset = turned(turn, pr.position().subtract(from.pos()));
+            Vec3 v = turned(turn, pr.getDeltaMovement());
+            pr.setPos(to.pos().add(offset));
+            pr.setDeltaMovement(v);
+            double h = v.horizontalDistance();
+            pr.setYRot((float) Math.toDegrees(Math.atan2(v.x, v.z)));
+            pr.setXRot((float) Math.toDegrees(Math.atan2(v.y, h)));
+        }
+    }
+
+    private static Vec3 turned(Quaternionf q, Vec3 v) {
+        Vector3f f = q.transform(v.toVector3f());
+        return new Vec3(f.x, f.y, f.z);
+    }
+
+    /**
+     * The strength a spell's damage goes out at: a third for each of a Divide's three casts, 1 otherwise. Damage
+     * adapters pass the hit's direct entity (the projectile, or the caster for an instant spell).
+     */
+    public static float strength(Entity direct) {
+        Float s = direct == null ? null : STRENGTH.get(direct);
+        return s != null ? s : firing;
+    }
+}

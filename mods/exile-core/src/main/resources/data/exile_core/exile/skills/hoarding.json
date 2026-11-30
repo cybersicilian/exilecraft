@@ -1,0 +1,79 @@
+{
+  "skill": "hoarding",
+  "area": "odd",
+  "discovered": "New skill: Hoarding. You're not hoarding. You're collecting. Says you.",
+  "trained_by": "a stockpile of one item in your home reaching a size you've never had before (the stockpile count, read when the room scan runs).",
+  "stations": "None",
+  "root": {
+    "name": "Hoarding",
+    "text": "Free: names Hoarding as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "hoarding.carry_weight_heading",
+      "at99": 0.3,
+      "text": "carry weight while heading home"
+    },
+    {
+      "stat": "hoarding.coin_sell_hoard",
+      "at99": 0.2,
+      "text": "coin when you sell from a hoard"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Count It: the Ledger shows your biggest pile of each item"
+    },
+    {
+      "level": 45,
+      "text": "Mine, All Mine: nobody takes from a pile in your home, raider or friend, without your say"
+    },
+    {
+      "level": 70,
+      "text": "Treasure Bed: a heap of coin or gold blocks counts as a bed"
+    },
+    {
+      "level": 99,
+      "text": "Hoard Sense: anywhere, you know how much of an item you have at home"
+    }
+  ],
+  "branches": [
+    {
+      "id": "dragon",
+      "name": "Dragon",
+      "nodes": [
+        {
+          "id": "just_in_case",
+          "name": "Just in Case",
+          "text": "once a day, pull one item you've stockpiled at home out of your bag, wherever you are",
+          "level": 15
+        },
+        {
+          "id": "bulk_lot",
+          "name": "Bulk Lot",
+          "text": "a pile of a thousand of one thing sells to a merchant as one lot",
+          "level": 30
+        },
+        {
+          "id": "guard_dog",
+          "name": "Guard Dog",
+          "text": "a tamed animal that sleeps by your hoard bites whoever takes from it",
+          "level": 50
+        },
+        {
+          "id": "jealous",
+          "name": "Jealous",
+          "text": "you know when anyone takes from your hoard, and who",
+          "level": 70
+        },
+        {
+          "id": "hoard_glare",
+          "name": "Hoard Glare",
+          "text": "hostiles that see your hoard go for it, so it works as bait",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

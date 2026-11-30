@@ -1,0 +1,8 @@
+{
+  "defaultServerMode": "ENABLED",
+  "tintColor": 4861468,
+  "tintStrength": 0.35,
+  "enableScreenshotBlur": true,
+  "updateWorldIcon": true,
+  "saveScreenshotsByUsername": true
+}

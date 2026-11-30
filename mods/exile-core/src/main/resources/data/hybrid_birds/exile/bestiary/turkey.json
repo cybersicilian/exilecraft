@@ -1,0 +1,19 @@
+{
+  "entity": "hybrid_birds:turkey",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    "minecraft:dark_forest",
+    "minecraft:forest",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:taiga"
+  ],
+  "drops": "hybrid_birds:entities/turkey",
+  "lore": "exile_core.bestiary.hybrid_birds.turkey.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.turkey.behaviour"
+}

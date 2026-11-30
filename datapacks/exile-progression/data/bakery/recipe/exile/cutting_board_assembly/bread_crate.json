@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "bakery:tray"
+    },
+    {
+      "tag": "bakery:bread"
+    },
+    {
+      "item": "bakery:baguette"
+    },
+    {
+      "item": "bakery:bun"
+    },
+    {
+      "item": "bakery:braided_bread"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "bakery:bread_crate"
+  }
+}

@@ -10,6 +10,7 @@
     "kind": "holding"
   },
   "skin": "exile_frontier:textures/entity/resident/mender.png",
+  "slim": true,
   "room": "bedroom",
   "dialogue": {
     "greet": [
@@ -21,5 +22,16 @@
   "goods": [
     "flasks",
     "produce"
-  ]
+  ],
+  "likes": [
+    "cleric",
+    "#c:is_plains"
+  ],
+  "dislikes": [
+    "weaponsmith"
+  ],
+  "verb": {
+    "id": "exile_commons:mend",
+    "copper": 2
+  }
 }

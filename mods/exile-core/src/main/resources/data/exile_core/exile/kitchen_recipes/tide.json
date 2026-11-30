@@ -1,0 +1,54 @@
+{
+  "tide:small_cooked_fish": {
+    "ingredients": [
+      {
+        "tag": "tide:cookable/small_cooked_fish",
+        "count": 1
+      }
+    ],
+    "needs": [
+      "fire"
+    ],
+    "seconds": 4,
+    "calories": 10
+  },
+  "tide:cooked_fish": {
+    "ingredients": [
+      {
+        "tag": "tide:cookable/cooked_fish",
+        "count": 1
+      }
+    ],
+    "needs": [
+      "fire"
+    ],
+    "seconds": 6,
+    "calories": 10
+  },
+  "tide:large_cooked_fish": {
+    "ingredients": [
+      {
+        "tag": "tide:cookable/large_cooked_fish",
+        "count": 1
+      }
+    ],
+    "needs": [
+      "fire"
+    ],
+    "seconds": 10,
+    "calories": 10
+  },
+  "tide:grilled_tuna": {
+    "ingredients": [
+      {
+        "tag": "tide:cookable/grilled_tuna",
+        "count": 1
+      }
+    ],
+    "needs": [
+      "fire"
+    ],
+    "seconds": 10,
+    "calories": 10
+  }
+}

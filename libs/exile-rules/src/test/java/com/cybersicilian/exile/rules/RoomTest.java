@@ -53,6 +53,18 @@ class RoomTest {
     }
 
     @Test
+    void decoratedBoundaryScoresOnceAndStillEncloses() {
+        Box box = room(List.of(BED));
+        Pos wall = new Pos(0, 2, 3);
+        box.furniture.put(wall, new FurnitureSpec("carving", "carving", 3, "any", 1));
+        RoomScan.Room room = RoomScan.scan(box, new Pos(1, 1, 3), 4096);
+        assertTrue(room.enclosed());
+        assertEquals(1, room.furniture().stream().filter(p -> p.pos().equals(wall)).count());
+        assertTrue(HomeScore.houseRoomScore(room, 0) > HomeScore.houseRoomScore(
+                RoomScan.scan(room(List.of(BED)), new Pos(1, 1, 3), 4096), 0));
+    }
+
+    @Test
     void roomOpenToTheSkyIsNotEnclosed() {
         Box box = new Box(4, 3, 4);
         box.openRoof = true;
@@ -95,6 +107,26 @@ class RoomTest {
         assertEquals(30.0, HomeScore.homeScore(List.of(10.0, 20.0, 5.0, 1.0)), 1e-9 + 7.5);
         assertEquals(6.0, XpMultiplier.of(2.0, 3.0, cfg));
         assertEquals(0.5, XpMultiplier.of(0.5, 1.0, cfg));
+    }
+
+    @Test
+    void scannedHomeAndMealsIncreaseSkillXp() {
+        RulesConfig cfg = RulesConfig.DEFAULTS;
+        RoomScan.Room room = RoomScan.scan(room(List.of(BED, TABLE, LAMP)), new Pos(1, 1, 3), 4096);
+        double home = HomeScore.homeMultiplier(HomeScore.houseScore(List.of(
+                new HomeScore.HouseRoom("bedroom", HomeScore.houseRoomScore(room, 0), true))), cfg);
+        Stomach stomach = new Stomach(cfg);
+        stomach.eat(new Food("stew", 900, new Nutrients(12, 18, 12, 15),
+                Spoilage.FoodGroup.COOKED.shelf(), FoodTier.COMPLEX), 1);
+        double meals = stomach.mealsMultiplier();
+        long withoutHome = XpMultiplier.award(100, XpMultiplier.of(meals, 1, cfg), true);
+        long withHome = XpMultiplier.award(100, XpMultiplier.of(meals, home, cfg), true);
+        Progress progress = new Progress();
+        progress.addXp(Skill.MINING, withHome);
+        assertTrue(home > 1);
+        assertTrue(withHome > withoutHome);
+        assertEquals(withHome, progress.xp(Skill.MINING));
+        assertEquals(0, XpMultiplier.award(100, XpMultiplier.of(meals, home, cfg), false));
     }
 
     private static Box room(List<FurnitureSpec> pieces) {

@@ -1,0 +1,16 @@
+{
+  "entity": "naturalist:ostrich",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_savanna",
+    "#minecraft:is_savanna"
+  ],
+  "drops": "naturalist:entities/ostrich",
+  "lore": "exile_core.bestiary.naturalist.ostrich.lore",
+  "behaviour": "exile_core.bestiary.naturalist.ostrich.behaviour",
+  "weaknesses": [
+    "ranged"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "minecraft:hoglin",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "minecraft:crimson_forest",
+    "minecraft:bastion_remnant"
+  ],
+  "drops": "minecraft:entities/hoglin",
+  "lore": "exile_core.bestiary.minecraft.hoglin.lore",
+  "behaviour": "exile_core.bestiary.minecraft.hoglin.behaviour"
+}

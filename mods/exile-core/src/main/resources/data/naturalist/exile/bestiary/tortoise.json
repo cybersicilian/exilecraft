@@ -1,0 +1,21 @@
+{
+  "entity": "naturalist:tortoise",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle",
+    "#c:is_desert",
+    "#c:is_swamp",
+    "#minecraft:is_jungle",
+    "minecraft:desert",
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/tortoise",
+  "lore": "exile_core.bestiary.naturalist.tortoise.lore",
+  "behaviour": "exile_core.bestiary.naturalist.tortoise.behaviour",
+  "weaknesses": [
+    "cold"
+  ]
+}

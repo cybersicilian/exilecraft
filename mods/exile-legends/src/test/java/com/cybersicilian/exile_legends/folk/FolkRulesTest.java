@@ -10,6 +10,7 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -43,6 +44,25 @@ class FolkRulesTest {
             assertFalse(f.likes.room().isEmpty());
             if (f.has("tinkerer")) assertEquals("c:ingots/copper", f.likes.material());
             assertTrue(f.name.contains(" "));
+        }
+    }
+
+    /** #454: a specialist's name follows the sex their own skin is drawn as, not the UUID's look. */
+    @Test
+    void specialistsAreNamedForTheirSkin() {
+        TraitBook book = new TraitBook(List.of(), List.of(), List.of(), List.of(), List.of("Ash"),
+                List.of("Mara", "Wren"), List.of("Tobin", "Hal"), List.of("Reed"));
+        Random r = new Random(11);
+        for (int i = 0; i < 200; i++) {
+            UUID id = UUID.randomUUID();
+            assertTrue(FolkRules.drawnFemale(id, Optional.of(true)));
+            assertFalse(FolkRules.drawnFemale(id, Optional.of(false)));
+            assertEquals(com.cybersicilian.exile_commons.look.Looks.female(id), FolkRules.drawnFemale(id, Optional.empty()),
+                    "no own skin: the layered look decides");
+            String woman = FolkRules.create(id, UUID.randomUUID(), book, r, true).name;
+            String man = FolkRules.create(id, UUID.randomUUID(), book, r, false).name;
+            assertTrue(woman.startsWith("Mara ") || woman.startsWith("Wren "), woman);
+            assertTrue(man.startsWith("Tobin ") || man.startsWith("Hal "), man);
         }
     }
 

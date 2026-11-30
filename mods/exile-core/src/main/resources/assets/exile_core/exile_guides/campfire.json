@@ -1,0 +1,26 @@
+{
+  "category": "exile_core:fire_lighting",
+  "subjects": [
+    "minecraft:campfire",
+    "minecraft:soul_campfire"
+  ],
+  "steps": [
+    {
+      "items": [
+        "minecraft:campfire"
+      ]
+    },
+    {
+      "items": [
+        "exile_core:bow_drill"
+      ]
+    },
+    {
+      "items": [
+        "minecraft:stick",
+        "#minecraft:logs_that_burn"
+      ]
+    },
+    {}
+  ]
+}

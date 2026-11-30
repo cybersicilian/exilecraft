@@ -40,12 +40,14 @@ public final class StockpileEvents {
             }
             return;
         }
-        if (!player.isShiftKeyDown() && !level.isClientSide() && level instanceof ServerLevel sl
-                && stack.getItem() instanceof BlockItem bi && !(bi.getBlock() instanceof EntityBlock)) {
-            if (pile(player, sl, e.getPos(), stack, bi.getBlock())) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-            }
+        if (player.isShiftKeyDown() || !(stack.getItem() instanceof BlockItem bi) || bi.getBlock() instanceof EntityBlock) return;
+        boolean piled = level instanceof ServerLevel sl ? pile(player, sl, e.getPos(), stack, bi.getBlock())
+                // the client's guess from the posts it has loaded (#269): no ghost placement while the server piles
+                : StockpileMirror.inStockpile(level, e.getPos())
+                        && StockpileMirror.piles(level, e.getPos(), stack, bi.getBlock(), StockpileSizeTable.INSTANCE.perCell());
+        if (piled) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
         }
     }
 
@@ -68,13 +70,11 @@ public final class StockpileEvents {
         StockpileData data = StockpileData.get(level);
         Stockpiles.Area area = data.containing(pos);
         if (area == null) return false;
-        int per = StockpileSizeTable.INSTANCE.perCell();
-        BlockState here = level.getBlockState(pos);
-        if (here.is(StockpileRegistry.PILE.get())) {
-            if (!(level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile) || pile.item() != stack.getItem() || pile.count() >= per) return false;
+        int per = data.perCell(area);   // a storehouse's interior has its own density (#16)
+        if (!StockpileMirror.piles(level, pos, stack, block, per)) return false;
+        if (level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile) {
             pile.add(1);
         } else {
-            if (per < 2 || !here.is(block) || here.hasBlockEntity() || StockpileService.units(here) != 1) return false;
             level.setBlock(pos, StockpileRegistry.PILE.get().defaultBlockState(), Block.UPDATE_ALL);
             if (!(level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile)) return false;
             pile.set(stack.getItem(), 2);
@@ -85,7 +85,4 @@ public final class StockpileEvents {
         StockpileWatcher.schedule(level, StockpileData.block(area.stakeA()));
         return true;
     }
-
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { Ropes.forget(e.getEntity().getUUID()); }
 }

@@ -16,6 +16,7 @@ import java.util.function.Predicate;
  */
 public final class HintBook {
     private final Map<String, List<Hint>> byTrigger = new LinkedHashMap<>();
+    private final Map<String, Hint> byId = new LinkedHashMap<>();
     private final int size;
 
     public HintBook(Collection<Hint> hints) {
@@ -25,6 +26,7 @@ public final class HintBook {
         for (Hint h : hints) {
             if (replaced.contains(h.id())) continue;
             byTrigger.computeIfAbsent(h.trigger(), k -> new ArrayList<>()).add(h);
+            byId.put(h.id(), h);
             n++;
         }
         Comparator<Hint> order = Comparator.comparingInt(Hint::order).thenComparing(Hint::id);
@@ -33,6 +35,9 @@ public final class HintBook {
     }
 
     public static HintBook empty() { return new HintBook(List.of()); }
+
+    /** The hint with this id, or null (unknown, or replaced by another mod's line). */
+    public Hint byId(String id) { return byId.get(id); }
 
     public int size() { return size; }
 

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "exile_core:raw_hides"
+    },
+    {
+      "tag": "exile_core:bark_strips"
+    },
+    {
+      "tag": "exile_core:bark_strips"
+    }
+  ],
+  "result": {
+    "id": "exile_core:barked_hide",
+    "count": 1
+  }
+}

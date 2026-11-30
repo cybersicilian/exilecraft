@@ -1,0 +1,13 @@
+{
+  "entity": "naturalist:deer",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:cherry_grove"
+  ],
+  "drops": "naturalist:entities/deer",
+  "lore": "exile_core.bestiary.naturalist.deer.lore",
+  "behaviour": "exile_core.bestiary.naturalist.deer.behaviour"
+}

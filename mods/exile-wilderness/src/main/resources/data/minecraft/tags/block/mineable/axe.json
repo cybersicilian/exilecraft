@@ -14,6 +14,9 @@
     "exile_wilderness:redwood_sign",
     "exile_wilderness:redwood_wall_sign",
     "exile_wilderness:redwood_hanging_sign",
-    "exile_wilderness:redwood_wall_hanging_sign"
+    "exile_wilderness:redwood_wall_hanging_sign",
+    "exile_wilderness:coppice_stool",
+    "exile_wilderness:wattle_fence",
+    "exile_wilderness:wattle_fence_gate"
   ]
 }

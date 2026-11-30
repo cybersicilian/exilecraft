@@ -1,0 +1,19 @@
+{
+  "entity": "aquamirae:scuttler",
+  "kind": "monster",
+  "act": 3,
+  "level": 24,
+  "habitat": [
+    "minecraft:deep_frozen_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "drops": "aquamirae:entities/scuttler",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_frontier.bestiary.aquamirae.scuttler.lore",
+  "behaviour": "exile_frontier.bestiary.aquamirae.scuttler.behaviour"
+}

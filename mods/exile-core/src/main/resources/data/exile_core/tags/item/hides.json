@@ -2,6 +2,7 @@
   "values": [
     "minecraft:leather",
     "minecraft:rabbit_hide",
+    "exile_core:raw_hide",
     {
       "id": "exile_tinkers:rawhide_strip",
       "required": false

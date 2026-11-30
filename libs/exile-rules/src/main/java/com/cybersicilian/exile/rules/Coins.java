@@ -1,10 +1,10 @@
 package com.cybersicilian.exile.rules;
 
-/** Terraria-style coins: 100 copper = 1 silver, 100 silver = 1 gold, 100 gold = 1 platinum. */
+/** Terraria-style coins: 100 copper = 1 silver, 100 silver = 1 gold, 100 gold = 1 diamond chip (the top coin; Ian 2026-11-29: diamond chips, not platinum). */
 public final class Coins {
-    public record Purse(long platinum, int gold, int silver, int copper) {
+    public record Purse(long diamond, int gold, int silver, int copper) {
         public long totalCopper() {
-            return ((platinum * 100 + gold) * 100 + silver) * 100 + copper;
+            return ((diamond * 100 + gold) * 100 + silver) * 100 + copper;
         }
     }
 
@@ -25,6 +25,6 @@ public final class Coins {
         if (act <= 1) return "copper";
         if (act <= 4) return "silver";
         if (act <= 7) return "gold";
-        return "platinum";
+        return "diamond";
     }
 }

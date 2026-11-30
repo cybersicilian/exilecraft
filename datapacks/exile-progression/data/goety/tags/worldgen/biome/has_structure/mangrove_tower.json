@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:mangrove_swamp",
+    {
+      "id": "terralith:orchid_swamp",
+      "required": false
+    }
+  ]
+}

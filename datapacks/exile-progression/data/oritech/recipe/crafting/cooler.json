@@ -1,0 +1,43 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "b": {
+      "item": "minecraft:cauldron"
+    },
+    "c": {
+      "item": "oritech:motor"
+    },
+    "f": {
+      "tag": "c:ingots/iron"
+    },
+    "s": {
+      "item": "minecraft:ice"
+    }
+  },
+  "pattern": [
+    "fffff",
+    "fPcPf",
+    "sCbCs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:cooler_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

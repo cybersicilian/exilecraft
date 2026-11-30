@@ -1,0 +1,23 @@
+{
+  "key": {
+    "e": {
+      "tag": "c:ender_pearls"
+    },
+    "g": {
+      "tag": "c:dyed/magenta"
+    },
+    "v": {
+      "item": "goety:void_bucket"
+    }
+  },
+  "pattern": [
+    " e ",
+    "gvg",
+    " e "
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:void_barrel"
+  },
+  "type": "minecraft:crafting_shaped"
+}

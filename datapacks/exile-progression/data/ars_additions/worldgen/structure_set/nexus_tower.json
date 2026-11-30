@@ -1,0 +1,16 @@
+{
+  "_comment": "Ars Additions' structures are cut (#865, DESIGN-CALLS 'Mod verdicts, wave 3 mods-a'); frequency 0 keeps the set valid.",
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 72147935,
+    "separation": 20,
+    "spacing": 80,
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "ars_additions:nexus_tower",
+      "weight": 1
+    }
+  ]
+}

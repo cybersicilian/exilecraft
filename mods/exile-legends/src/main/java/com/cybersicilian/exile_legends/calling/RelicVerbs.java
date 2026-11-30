@@ -1,13 +1,12 @@
 package com.cybersicilian.exile_legends.calling;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.world.ChronicleData;
-import com.cybersicilian.exile_legends.world.ChronicleTemplates;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -89,6 +88,14 @@ public final class RelicVerbs {
         }
     }
 
+    /** The server is stopping: take every bearer's light down before the chunks are saved with it (#173). */
+    public static void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        for (Map.Entry<UUID, Placed> e : List.copyOf(LIGHTS.entrySet())) {
+            clear(event.getServer().getLevel(e.getValue().dimension()), e.getValue(), e.getKey());
+        }
+        LIGHTS.clear();
+    }
+
     // --- waymark and remembrance ---
 
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
@@ -118,7 +125,7 @@ public final class RelicVerbs {
             }
         }
         if (target == null) {
-            p.sendSystemMessage(Component.translatable("message.exile_legends.relic.waymark.none").withStyle(ChatFormatting.GRAY));
+            Cue.no(p);
             return;
         }
         double dx = target.x() + 0.5 - p.getX(), dz = target.z() + 0.5 - p.getZ();
@@ -129,18 +136,13 @@ public final class RelicVerbs {
                     p.getZ() + dz * f, 1, 0, 0, 0, 0);
         }
         level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1F, 1.4F);
-        p.sendSystemMessage(Component.translatable("message.exile_legends.relic.waymark",
-                (int) Math.round(d), ChronicleTemplates.INSTANCE.render(target)).withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
     private static void remember(ServerPlayer p, Relic r) {
         String line = r.depicts().isEmpty() ? Component.translatable("message.exile_legends.relic.remembrance.blank").getString()
                 : r.depicts();
-        Component said = Component.translatable("message.exile_legends.relic.remembrance", r.name(), line)
-                .withStyle(ChatFormatting.LIGHT_PURPLE);
-        for (ServerPlayer o : p.serverLevel().players()) {
-            if (o.distanceToSqr(p) <= 16 * 16) o.sendSystemMessage(said);
-        }
+        // the holder speaks the relic's memory aloud, for everyone near
+        Cue.say(p, Component.translatable("message.exile_legends.relic.remembrance", r.name(), line));
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1F, 0.8F);
     }
 

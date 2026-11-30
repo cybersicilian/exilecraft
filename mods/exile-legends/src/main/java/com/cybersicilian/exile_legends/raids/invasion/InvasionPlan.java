@@ -1,0 +1,83 @@
+package com.cybersicilian.exile_legends.raids.invasion;
+
+/**
+ * The invasion's rules with no Minecraft types: when it begins, when the next wave comes, how big a wave is, which
+ * side it comes from, how it ends, and which blocks a breacher may break.
+ */
+public final class InvasionPlan {
+    /** A wave that hasn't been cut down this far comes anyway after this long (two minutes). */
+    public static final long WAVE_TICKS = 2400;
+    /** The next wave comes once the one on the field is down to this share of its points. */
+    public static final double WAVE_BREAK = 0.3;
+    /** Each extra player watching adds this share to every group, up to {@link #MAX_SCALE}. */
+    public static final double PER_PLAYER = 0.5;
+    public static final double MAX_SCALE = 3.0;
+    /** Breachers break blocks no tougher than planks and doors (3.0); stone (6.0) holds. */
+    public static final float BREACH_RESISTANCE = 3.0F;
+    /** Each wave comes from this far round the town from the last (135 degrees), so one wall isn't enough. */
+    public static final double SIDE_STEP = Math.PI * 3 / 4;
+    /** Town safety won on victory and lost on defeat (0 to 100). */
+    public static final double SAFETY_WON = 10, SAFETY_LOST = 15;
+    /** A heralded invasion that couldn't begin (nobody near the town) is dropped after this many days. */
+    public static final int HERALD_LAPSE_DAYS = 3;
+
+    public enum Step { NONE, NEXT_WAVE, WON, LOST, FADED }
+
+    private InvasionPlan() {
+    }
+
+    /** A heralded invasion begins on the first night after the day it was heralded. */
+    public static boolean begins(long heraldDay, long day, boolean night) {
+        return night && day > heraldDay;
+    }
+
+    /**
+     * One check of an invasion under way.
+     *
+     * @param wavesSent      waves spawned so far
+     * @param waveCount      waves in the definition
+     * @param fieldPoints    points still alive in the last wave sent
+     * @param fieldTotal     points that wave was sent with
+     * @param ticksSinceWave since the last wave was sent
+     * @param alive          invaders still alive (any wave)
+     * @param killedPoints   points killed so far
+     * @param sentPoints     points sent so far
+     * @param day            today
+     * @param startDay       the day it began
+     */
+    public static Step step(int wavesSent, int waveCount, int fieldPoints, int fieldTotal, long ticksSinceWave,
+                            int alive, int killedPoints, int sentPoints, long day, long startDay) {
+        if (day >= startDay + 2 && alive > 0) return Step.LOST;
+        if (wavesSent < waveCount) {
+            boolean broken = fieldPoints <= fieldTotal * WAVE_BREAK;
+            return wavesSent == 0 || broken || ticksSinceWave >= WAVE_TICKS ? Step.NEXT_WAVE : Step.NONE;
+        }
+        if (alive > 0) return Step.NONE;
+        // Everyone sent is dead or gone: a victory if the defenders did the killing, else it melted away.
+        return sentPoints > 0 && killedPoints * 2 >= sentPoints ? Step.WON : Step.FADED;
+    }
+
+    /** How many of a group come, with {@code players} watching. */
+    public static int count(int base, int players) {
+        double scale = Math.min(MAX_SCALE, 1 + PER_PLAYER * Math.max(0, players - 1));
+        return (int) Math.ceil(base * scale);
+    }
+
+    /** The angle (radians, 0 = east) wave {@code wave} comes from, given where the first came from. */
+    public static double side(int wave, double first) {
+        double a = (first + wave * SIDE_STEP) % (Math.PI * 2);
+        return a < 0 ? a + Math.PI * 2 : a;
+    }
+
+    /** Whether a breacher may break a block: not unbreakable, and no tougher than planks. */
+    public static boolean breakable(float hardness, float blastResistance) {
+        return hardness >= 0 && blastResistance <= BREACH_RESISTANCE;
+    }
+
+    /** Eight-point compass word for an angle (0 = east, clockwise in Minecraft's x/z). */
+    public static String compass(double angle) {
+        String[] words = {"east", "southeast", "south", "southwest", "west", "northwest", "north", "northeast"};
+        int i = (int) Math.round(angle / (Math.PI / 4)) & 7;
+        return words[i];
+    }
+}

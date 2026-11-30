@@ -16,7 +16,6 @@
     "pantographsandwires",
     "powergrid",
     "createcasing",
-    "creatingspace",
     "rocketnautics",
     "celestech",
     "garnished",
@@ -89,9 +88,15 @@
     "oritech:biosteel_dust"
   ],
   "ignored_recipe_types": [
-    "cucumber:shaped_tag"
+    "cucumber:shaped_tag",
+    "botania:marimorphosis",
+    "botania:pure_daisy"
   ],
-  "ignored_recipe_ids": [],
+  "ignored_recipe_ids": [
+    "tconstruct:tools/materials/composite/copper_oxidized",
+    "tconstruct:tools/materials/composite/iron_oxidized",
+    "tconstruct:tools/materials/composite/slimewood_composite"
+  ],
   "recipe_viewer_hiding": true,
   "loot_unification": true,
   "ignored_loot_tables": []

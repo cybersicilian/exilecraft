@@ -1,0 +1,15 @@
+{
+  "entity": "alexsmobs:warped_toad",
+  "kind": "creature",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:warped_forest"
+  ],
+  "drops": "alexsmobs:entities/warped_toad",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.warped_toad.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.warped_toad.behaviour"
+}

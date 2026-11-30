@@ -1,0 +1,7 @@
+{
+  "tag": "c:ingots/bellbronze",
+  "material": "exile_tinkers:bellbronze",
+  "work_temp": 700,
+  "anvil": 1,
+  "treatment": "hot_work"
+}

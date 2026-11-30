@@ -1,0 +1,337 @@
+{
+  "accdelight:saurian_cutlet": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  },
+  "accdelight:cooked_saurian_cutlet": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "accdelight:irradiated_cut": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.5
+  },
+  "accdelight:cooked_irradiated_cut": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "accdelight:abyssal_fillet": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.2
+  },
+  "accdelight:cooked_abyssal_fillet": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "accdelight:gloom_cut": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  },
+  "accdelight:cooked_gloom_cut": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "accdelight:vesper_strips": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  },
+  "accdelight:cooked_vesper_strips": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "accdelight:radgill_fillet": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.2
+  },
+  "accdelight:cooked_radgill_fillet": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "accdelight:trilocaris_meat": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.2
+  },
+  "accdelight:cooked_trilocaris_meat": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "accdelight:grub_meat": {
+    "calories": 90,
+    "carbs": 1,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "accdelight:roasted_grub_meat": {
+    "calories": 150,
+    "carbs": 1,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "accdelight:grub_skewer": {
+    "calories": 300,
+    "carbs": 2,
+    "protein": 10,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "accdelight:bone_marrow": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 3,
+    "fat": 12,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "accdelight:radgill_jerky": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 14,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "jerky"
+  },
+  "accdelight:candied_nut_brittle": {
+    "calories": 350,
+    "carbs": 16,
+    "protein": 3,
+    "fat": 6,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "accdelight:caramel_apple_slices": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "accdelight:pewen_nut_loaf": {
+    "calories": 550,
+    "carbs": 18,
+    "protein": 4,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "accdelight:pewen_porridge": {
+    "calories": 500,
+    "carbs": 16,
+    "protein": 3,
+    "fat": 3,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "accdelight:primordial_stew": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 16,
+    "fat": 8,
+    "vitamins": 12,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "accdelight:saurian_roast": {
+    "calories": 1200,
+    "carbs": 10,
+    "protein": 18,
+    "fat": 14,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
+  },
+  "accdelight:tremor_roast": {
+    "calories": 1100,
+    "carbs": 6,
+    "protein": 18,
+    "fat": 10,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
+  },
+  "accdelight:trilocaris_boil": {
+    "calories": 650,
+    "carbs": 6,
+    "protein": 10,
+    "fat": 3,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "accdelight:magnetic_marrow_stew": {
+    "calories": 1000,
+    "carbs": 4,
+    "protein": 16,
+    "fat": 12,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "steady_hands"
+  },
+  "accdelight:peppermint_parfait": {
+    "calories": 450,
+    "carbs": 20,
+    "protein": 2,
+    "fat": 3,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "accdelight:mussel_soup": {
+    "calories": 550,
+    "carbs": 4,
+    "protein": 9,
+    "fat": 3,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "accdelight:abyssal_chowder": {
+    "calories": 950,
+    "carbs": 10,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
+  },
+  "accdelight:deepsight_broth": {
+    "calories": 900,
+    "carbs": 4,
+    "protein": 14,
+    "fat": 6,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose"
+  },
+  "accdelight:hullbreaker_platter": {
+    "calories": 1100,
+    "carbs": 4,
+    "protein": 18,
+    "fat": 10,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
+  },
+  "accdelight:gloom_confit": {
+    "calories": 1200,
+    "carbs": 2,
+    "protein": 20,
+    "fat": 16,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose"
+  },
+  "accdelight:irradiated_goulash": {
+    "calories": 1000,
+    "carbs": 6,
+    "protein": 16,
+    "fat": 8,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly",
+    "poison": 0.3
+  }
+}

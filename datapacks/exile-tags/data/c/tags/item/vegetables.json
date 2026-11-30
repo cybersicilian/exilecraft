@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:vegetables/almond",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/cashew",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/cassava",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/cave_carrot",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/chestnut",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/hazelnut",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/macadamia",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/peanut",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/pecan",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/pistachio",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/walnut",
+      "required": false
+    }
+  ]
+}

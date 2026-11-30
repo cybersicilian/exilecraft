@@ -1,0 +1,13 @@
+name = "Universal Enchantment Info (JEI/REI/EMI/RRV)"
+filename = "uei-1.6.0-neoforge+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/c39iXKSf/versions/X9Od6Ryg/uei-1.6.0-neoforge%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "b1bafe0d8fc0c6059d0e2cc27cd9eff5c6500ccd042929a86ee800c43991670d55d5bd06ad6e1839aac23e091cc04922587c07ccea4bff388e1038239d7ff567"
+
+[update]
+[update.modrinth]
+mod-id = "c39iXKSf"
+version = "X9Od6Ryg"

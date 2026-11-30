@@ -1,0 +1,12 @@
+{
+  "entity": "minecraft:squid",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_ocean",
+    "#minecraft:is_river"
+  ],
+  "drops": "minecraft:entities/squid",
+  "lore": "exile_core.bestiary.minecraft.squid.lore",
+  "behaviour": "exile_core.bestiary.minecraft.squid.behaviour"
+}

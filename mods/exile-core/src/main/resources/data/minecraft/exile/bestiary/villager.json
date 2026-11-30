@@ -1,0 +1,10 @@
+{
+  "entity": "minecraft:villager",
+  "kind": "townsfolk",
+  "act": 0,
+  "habitat": [
+    "#minecraft:village"
+  ],
+  "lore": "exile_core.bestiary.minecraft.villager.lore",
+  "behaviour": "exile_core.bestiary.minecraft.villager.behaviour"
+}

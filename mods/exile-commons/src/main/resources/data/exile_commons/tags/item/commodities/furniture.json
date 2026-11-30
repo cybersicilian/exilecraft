@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "handcrafted:oak_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_bench",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_cupboard",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_drawer",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_nightstand",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_couch",
+      "required": false
+    },
+    {
+      "id": "mcwfurnitures:oak_wardrobe",
+      "required": false
+    }
+  ]
+}

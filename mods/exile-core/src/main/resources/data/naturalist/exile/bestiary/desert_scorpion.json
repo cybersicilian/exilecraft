@@ -1,0 +1,17 @@
+{
+  "entity": "naturalist:desert_scorpion",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert",
+    "#minecraft:is_badlands",
+    "minecraft:desert"
+  ],
+  "drops": "naturalist:entities/desert_scorpion",
+  "lore": "exile_core.bestiary.naturalist.desert_scorpion.lore",
+  "behaviour": "exile_core.bestiary.naturalist.desert_scorpion.behaviour",
+  "weaknesses": [
+    "blunt"
+  ]
+}

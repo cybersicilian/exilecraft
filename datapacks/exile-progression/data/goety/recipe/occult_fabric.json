@@ -1,0 +1,20 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:strings"
+    },
+    {
+      "tag": "c:strings"
+    },
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  ],
+  "result": {
+    "id": "goety:occult_fabric"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

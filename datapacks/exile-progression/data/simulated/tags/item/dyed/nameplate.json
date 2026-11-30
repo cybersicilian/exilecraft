@@ -1,20 +1,65 @@
 {
   "replace": false,
   "values": [
-    "simulated:orange_nameplate",
-    "simulated:magenta_nameplate",
-    "simulated:light_blue_nameplate",
-    "simulated:yellow_nameplate",
-    "simulated:lime_nameplate",
-    "simulated:pink_nameplate",
-    "simulated:gray_nameplate",
-    "simulated:light_gray_nameplate",
-    "simulated:cyan_nameplate",
-    "simulated:purple_nameplate",
-    "simulated:blue_nameplate",
-    "simulated:brown_nameplate",
-    "simulated:green_nameplate",
-    "simulated:red_nameplate",
-    "simulated:black_nameplate"
+    {
+      "id": "simulated:orange_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:magenta_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:light_blue_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:yellow_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:lime_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:pink_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:gray_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:light_gray_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:cyan_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:purple_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:blue_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:brown_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:green_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:red_nameplate",
+      "required": false
+    },
+    {
+      "id": "simulated:black_nameplate",
+      "required": false
+    }
   ]
 }

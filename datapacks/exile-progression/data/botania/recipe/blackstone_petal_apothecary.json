@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:blackstone"
+    },
+    "P": {
+      "tag": "botania:petals"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "pattern": [
+    "CPC",
+    " R ",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:blackstone_petal_apothecary"
+  },
+  "type": "minecraft:crafting_shaped"
+}

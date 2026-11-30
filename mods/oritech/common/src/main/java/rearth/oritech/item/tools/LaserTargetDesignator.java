@@ -1,5 +1,6 @@
 package rearth.oritech.item.tools;
 
+import rearth.oritech.util.Cues;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
@@ -45,14 +46,14 @@ public class LaserTargetDesignator extends Item {
             
             if (laserEntity.hunterAddons > 0) {
                 laserEntity.cycleHunterTargetMode();
-                context.getPlayer().sendSystemMessage(Component.translatable("message.oritech.target_designator.hunter_target", Component.translatable(laserEntity.hunterTargetMode.message)));
+                Cues.stepped(context.getPlayer(), laserEntity.hunterTargetMode.ordinal());
                 return InteractionResult.SUCCESS;
             } else if (context.getItemInHand().has(ComponentContent.TARGET_POSITION.get())) {
                 var target = context.getItemInHand().get(ComponentContent.TARGET_POSITION.get());
 
                 var success = laserEntity.setTargetFromDesignator(target);
                 if (success)
-                    context.getPlayer().sendSystemMessage(Component.translatable("message.oritech.target_designator.position_saved"));
+                    Cues.done(context.getLevel(), context.getClickedPos());
                 return success ? InteractionResult.SUCCESS : InteractionResult.FAIL;
             }
         } else if (targetBlockState.getBlock().equals(BlockContent.DRONE_PORT_BLOCK)
@@ -62,9 +63,9 @@ public class LaserTargetDesignator extends Item {
             
             var success = dronePortEntity.setTargetFromDesignator(target);
             if (success) {
-                context.getPlayer().sendSystemMessage(Component.translatable("message.oritech.target_designator.position_saved"));
+                Cues.done(context.getLevel(), context.getClickedPos());
             } else {
-                context.getPlayer().sendSystemMessage(Component.translatable("message.oritech.target_designator.position_invalid"));
+                Cues.no(context.getPlayer(), context.getClickedPos());
             }
             return success ? InteractionResult.SUCCESS : InteractionResult.FAIL;
         } else if (context.getLevel().getBlockEntity(targetPos) instanceof PowerPoleEntity powerPole && context.getItemInHand().has(ComponentContent.TARGET_POSITION.get())) {
@@ -79,7 +80,7 @@ public class LaserTargetDesignator extends Item {
             Oritech.LOGGER.debug(targetBlockState.toString());
             
             context.getItemInHand().set(ComponentContent.TARGET_POSITION.get(), context.getClickedPos());
-            context.getPlayer().sendSystemMessage(Component.translatable("message.oritech.target_designator.position_stored"));
+            Cues.done(context.getLevel(), context.getClickedPos());
             
             return InteractionResult.SUCCESS;
         }

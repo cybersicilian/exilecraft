@@ -1,21 +1,69 @@
 {
   "replace": false,
   "values": [
-    "simulated:white_handle",
-    "simulated:orange_handle",
-    "simulated:magenta_handle",
-    "simulated:light_blue_handle",
-    "simulated:yellow_handle",
-    "simulated:lime_handle",
-    "simulated:pink_handle",
-    "simulated:gray_handle",
-    "simulated:light_gray_handle",
-    "simulated:cyan_handle",
-    "simulated:purple_handle",
-    "simulated:blue_handle",
-    "simulated:brown_handle",
-    "simulated:green_handle",
-    "simulated:red_handle",
-    "simulated:black_handle"
+    {
+      "id": "simulated:white_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:orange_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:magenta_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:light_blue_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:yellow_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:lime_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:pink_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:gray_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:light_gray_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:cyan_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:purple_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:blue_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:brown_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:green_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:red_handle",
+      "required": false
+    },
+    {
+      "id": "simulated:black_handle",
+      "required": false
+    }
   ]
 }

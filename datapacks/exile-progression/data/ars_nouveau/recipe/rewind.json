@@ -1,0 +1,25 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:manipulation_essence"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "tag": "irons_spellbooks:eldritch_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:rewind"
+  },
+  "type": "ars_nouveau:glyph"
+}

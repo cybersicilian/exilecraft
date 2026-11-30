@@ -7,7 +7,7 @@ quark,quark:*_ladder,Variant ladders,block,0,Sticks of the wood at the carpentry
 quark,quark:*_post,Wooden posts,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 quark,quark:stripped_*_post,Stripped posts,block,0,Stripped logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 quark,quark:*_hedge,Hedges,block,0,Leaves and a log at the workbench,exile:workbench,construction,1,keep,none,,
-quark,quark:*_leaf_carpet,Leaf carpets,block,0,Leaves at the workbench,exile:workbench,construction,1,keep,none,,
+quark,quark:*_leaf_carpet,Leaf carpets,block,-,Cut,,,,cut,config,immersive_weathering:*_leaf_pile,"Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off"
 quark,quark:hollow_*,Hollow logs,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Twilight Forest also has hollow logs for vanilla woods: one per wood, requested of the twilight family"
 quark,quark:*_furnace,Variant furnaces,block,0,Same gate as the vanilla furnace (vanilla family),exile:masonry_table,construction,1,keep,none,,"Deepslate and blackstone furnaces, smokers and blast furnaces: siblings of the vanilla furnace"
 quark,quark:*_stool,Stools,block,0,Wool and a wooden slab at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Seat furniture; Handcrafted has no stools
@@ -169,7 +169,7 @@ quark,quark:obsidian_pressure_plate,Obsidian pressure plate,block,4,Obsidian,exi
 quark,quark:iron_button,Iron button,block,1,Iron and a wooden button,exile:workbench,engineering,5,hook,core-hook,wiring (#22),
 quark,quark:gold_button,Gold button,block,2,Gold and a wooden button,exile:workbench,engineering,10,hook,core-hook,wiring (#22),
 quark,quark:gravisand,Gravisand,block,1,Sand and an ender pearl,exile:workbench,engineering,5,hook,core-hook,wiring (#22),Falls when powered
-quark,quark:weather_sensor,Weather sensor,block,1,Redstone sensor,exile:workbench,engineering,5,hook,core-hook,wiring (#22),
+quark,quark:weather_sensor,Weather sensor,block,1,Redstone sensor,exile:workbench,engineering,5,hide,none,wiring (#22),No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 quark,quark:*_chest,Variant chests,block,-,Cut,,,,cut,config,minecraft:chest,"Variant Chests off; chests hold items, stockpiles hold blocks (#16)"
 quark,quark:trapped_*,Variant trapped chests,block,-,Cut,,,,cut,config,minecraft:trapped_chest,
 quark,quark:lootr_*,Lootr variant chests,block,-,Cut,,,,cut,config,lootr:lootr_chest,Replace Worldgen Chests off; Lootr's own chest keeps per-player loot
@@ -259,9 +259,8 @@ supplementaries,supplementaries:*,Supplementaries decor (default),block,0,Its re
 supplementaries,supplementaries:awning*,Awnings,block,0,Flax and sticks at the loom,exile:loom,tailoring,1,keep,none,,
 supplementaries,supplementaries:bunting*,Buntings,block,0,Flax or wool at the loom,exile:loom,tailoring,1,keep,none,,
 supplementaries,supplementaries:flag*,Flags,block,0,Wool and a stick at the loom,exile:loom,tailoring,1,keep,none,,
-supplementaries,supplementaries:ominous_flag,Ominous flag,block,0,Raid banner on a pole,exile:loom,tailoring,1,keep,none,,
+supplementaries,supplementaries:ominous_flag,Ominous flag,block,0,Raid banner on a pole,exile:loom,tailoring,1,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:rope*,Rope (the one rope),block,0,Flax or string at the loom,exile:loom,tailoring,1,keep,none,,The one rope (Quark's off). Farmer's Delight's rope is a second: food family asked to merge it (#c:ropes)
-supplementaries,supplementaries:rope_*chandelier,Rope chandeliers,block,1,Rope and lights,exile:workbench,construction,5,keep,none,,
 supplementaries,supplementaries:*_tomatoes,Rope and stick tomatoes,block,0,Farmer's Delight tomatoes on rope or a stick,,,,keep,none,,Compat crop block
 supplementaries,supplementaries:flax*,Flax,item,0,Wild flax; planted on farmland,,,,keep,none,,"Crop: fibre for rope, string, awnings, doormats. RightClickHarvest and Farming XP via #minecraft:crops (#101)"
 supplementaries,supplementaries:wild_flax,Wild flax,block,0,Grows wild (worldgen kept),,,,keep,none,,
@@ -287,12 +286,14 @@ supplementaries,supplementaries:flower_box,Flower box,block,0,Dirt and wooden sl
 supplementaries,supplementaries:fire_pit,Fire pit,block,0,Copper and coal,exile:forge,smithing,1,keep,none,,A Fire-heat source (Act 0)
 supplementaries,supplementaries:urn,Urn,block,0,Found in caves; crafted from terracotta,,,,loot,datapack,,"Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)"
 supplementaries,supplementaries:candle_holder*,Candle holders,block,1,Iron and a candle at the forge,exile:forge,smithing,5,keep,none,,
-supplementaries,supplementaries:candelabra,Candelabra,block,2,Gold and candles,exile:forge,smithing,10,keep,none,,
+supplementaries,supplementaries:candelabra,Candelabra,block,2,Gold and candles,exile:forge,smithing,10,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:*sconce*,Sconces,block,0,An iron nugget and a torch at the forge,exile:forge,smithing,1,keep,none,,
 supplementaries,supplementaries:*soul*,Soul sconces and lights,block,4,Soul torches (Nether),exile:forge,smithing,22,keep,none,,
 supplementaries,supplementaries:*ender*,Ender sconces and lights,block,8,Ender (End),exile:forge,smithing,55,keep,none,,
 supplementaries,supplementaries:*nether_brass*,Nether brass sconces,block,4,Nether,exile:forge,smithing,22,keep,none,,
 supplementaries,supplementaries:*copper*,Copper sconces (weathering and waxed),block,0,Copper at the forge,exile:forge,smithing,1,keep,none,,
+supplementaries,supplementaries:candle_holder*,Candle holders,block,1,Not offered: Macaw's candle holders do this job,,,,hide,datapack,mcwlights:iron_candle_holder,"#594: Ian, 2026-11-29, picked Macaw's candle holders (iron, copper, gold; single to triple and wall); recipes off. After the soul and ender rows so it wins"
+supplementaries,supplementaries:rope_*chandelier,Rope chandeliers,block,1,Not offered: Macaw's chandeliers do this job,,,,hide,datapack,mcwlights:iron_chandelier,"#594: Ian, 2026-11-29, picked Macaw's candle holders and chandeliers; recipes off"
 supplementaries,supplementaries:iron_gate,Iron gate,block,1,Iron at the forge,exile:forge,smithing,5,keep,none,,
 supplementaries,supplementaries:gold_*,"Gold doors, gates and lanterns",block,2,Gold at the forge,exile:forge,smithing,10,keep,none,,
 supplementaries,supplementaries:gold_bars,Supplementaries gold bars,block,-,Cut: one gold bars,,,,cut,config,quark:gold_bars,
@@ -479,3 +480,4 @@ quark,quark:red_framed_glass,Stained framed glass,block,1,Merged into Create: Fr
 quark,quark:red_framed_glass_pane,Stained framed glass pane,block,1,Merged into Create: Framed,exile:masonry_table,construction,5,merge,config,createframed:red_stained_framed_glass_pane,"""Framed Glass"" module off"
 quark,quark:black_framed_glass,Stained framed glass,block,1,Merged into Create: Framed,exile:masonry_table,construction,5,merge,config,createframed:black_stained_framed_glass,"""Framed Glass"" module off; Create: Framed has all 16 colours"
 quark,quark:black_framed_glass_pane,Stained framed glass pane,block,1,Merged into Create: Framed,exile:masonry_table,construction,5,merge,config,createframed:black_stained_framed_glass_pane,"""Framed Glass"" module off"
+quark,mechanic:quark_double_door_opening,Double door opening,mechanic,-,Off,,,,cut,config,Double Doors (double-doors),"Rule 1: Double Doors opens pairs of doors, gates and trapdoors, Macaw's included"

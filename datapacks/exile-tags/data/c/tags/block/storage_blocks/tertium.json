@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalagriculture:tertium_block",
+      "required": false
+    }
+  ]
+}

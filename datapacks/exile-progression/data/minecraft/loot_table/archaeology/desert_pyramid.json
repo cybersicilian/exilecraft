@@ -1,6 +1,119 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 3. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 2, frontier/hardlands/outlands Act 3).",
+  "random_sequence": "minecraft:archaeology/desert_pyramid",
+  "type": "minecraft:archaeology",
   "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
+        },
+        {
+          "name": "minecraft:gunpowder",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "exile_commons:silver_coin",
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:archer_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:miner_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:prize_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:skull_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true
+        },
+        {
+          "name": "minecraft:tnt",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:gunpowder",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "exile_commons:silver_coin",
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
     {
       "bonus_rolls": 0.0,
       "entries": [
@@ -43,9 +156,18 @@
           ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier",
+            "hardlands",
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
     }
-  ],
-  "random_sequence": "minecraft:archaeology/desert_pyramid",
-  "type": "minecraft:archaeology"
+  ]
 }

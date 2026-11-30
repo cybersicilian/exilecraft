@@ -1,0 +1,45 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "tag": "create:valve_handles"
+    },
+    "Z": {
+      "item": "create:blaze_burner"
+    }
+  },
+  "pattern": [
+    "V  I",
+    "BZPB",
+    "SBBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createbigcannons:cannon_welder"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 
@@ -48,8 +50,16 @@ import java.util.UUID;
  * setup commands, then stops; each stop runs its commands, waits for chunks to load and render, and takes a
  * screenshot with the HUD hidden. A "survey" block expands into stops on rings around (0, 0).
  *
+ * A tour may set "hud": true to keep the HUD; a stop may set "settle": false to shoot right after its last wait.
+ * "@key <mapping name>" presses a key binding; "@close" closes any open screen.
+ *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
- * "@biome <id>" flies to the nearest biome of that id. A stop may give "phases" instead of "commands".
+ * "@biome <id>" flies to the nearest biome of that id; "@emi category|recipe <id>" opens an EMI recipe page
+ * (LensEmi) and "@close" closes it. A stop may give "phases" instead of "commands". "@use" right-clicks the block or
+ * entity under the crosshair (else the nearest entity), "@use <dx> <dy> <dz>" right-clicks a block near the player,
+ * "@cursor <x> <y>" moves the mouse, "@key <name>" presses a key binding by its mapping name (key.exile_core.ledger)
+ * or else that key in the open screen (tab, period), and "@drag <x1> <y1> <x2> <y2>" drags the left button across
+ * it, for shooting screens.
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -72,10 +82,20 @@ final class LensClient {
     /** One step of a stop: commands, then a wait (0 = the tour's default). */
     record Phase(List<String> commands, int waitTicks) {}
 
-    /** A stop: its phases run in order, then a screenshot named after it (no name = no shot). */
-    record Stop(String name, List<Phase> phases) {
+    /**
+     * A stop: its phases run in order, then a screenshot named after it (no name = no shot). {@code settle} false
+     * shoots as soon as the last wait ends instead of waiting for the terrain to hold still (for short-lived
+     * effects such as a cue that is gone in two seconds).
+     */
+    record Stop(String name, List<Phase> phases, boolean settle) {
+        Stop(String name, List<Phase> phases) { this(name, phases, true); }
+
         static Stop of(String name, List<String> commands, int waitTicks) {
-            return new Stop(name, List.of(new Phase(commands, waitTicks)));
+            return of(name, commands, waitTicks, true);
+        }
+
+        static Stop of(String name, List<String> commands, int waitTicks, boolean settle) {
+            return new Stop(name, List.of(new Phase(commands, waitTicks)), settle);
         }
     }
 
@@ -101,6 +121,8 @@ final class LensClient {
             if (!autoWorldRequested && (mc.screen instanceof TitleScreen || mc.screen instanceof AccessibilityOnboardingScreen)) {
                 autoWorldRequested = true;
                 mc.options.onboardAccessibility = false;
+                // An unattended run's window is rarely in front; pausing on lost focus would freeze the world mid-tour.
+                mc.options.pauseOnLostFocus = false;
                 mc.options.save();
                 createWorld(mc);
                 return;
@@ -114,6 +136,10 @@ final class LensClient {
         if (tourName == null || mc.player == null) {
             return;
         }
+        // Another window taking focus pauses a client (and freezes the tour behind the game menu): a tour never pauses.
+        if (mc.screen instanceof PauseScreen) {
+            mc.setScreen(null);
+        }
         if (waitTicks > 0) {
             waitTicks--;
             return;
@@ -125,7 +151,7 @@ final class LensClient {
         if (current != null) {
             // Don't shoot a half-built horizon: wait until the rendered section count holds still for 2 seconds
             // (fresh terrain on the full stack can take far longer than a fixed wait), up to a minute.
-            if (current.name() != null && !settled(mc)) {
+            if (current.name() != null && current.settle() && !settled(mc)) {
                 return;
             }
             shoot(current.name());
@@ -140,6 +166,7 @@ final class LensClient {
         runPhase(mc);
     }
 
+    private boolean pausedOnLostFocus = true;
     private int lastSections = -1;
     private int stableTicks;
     private int settleTicks;
@@ -218,24 +245,28 @@ final class LensClient {
             for (JsonElement e : tour.getAsJsonArray("stops")) {
                 JsonObject s = e.getAsJsonObject();
                 String stopName = s.get("name").getAsString();
+                List<Phase> phases;
                 if (s.has("phases")) {
-                    List<Phase> phases = new ArrayList<>();
+                    phases = new ArrayList<>();
                     for (JsonElement pe : s.getAsJsonArray("phases")) {
                         JsonObject po = pe.getAsJsonObject();
                         phases.add(new Phase(strings(po.getAsJsonArray("commands")),
                                 po.has("wait_ticks") ? po.get("wait_ticks").getAsInt() : 0));
                     }
-                    stops.add(new Stop(stopName, phases));
                 } else {
-                    stops.add(Stop.of(stopName, strings(s.getAsJsonArray("commands")),
+                    phases = List.of(new Phase(strings(s.getAsJsonArray("commands")),
                             s.has("wait_ticks") ? s.get("wait_ticks").getAsInt() : 0));
                 }
+                stops.add(new Stop(stopName, phases, !s.has("settle") || s.get("settle").getAsBoolean()));
             }
         }
         if (tour.has("survey")) {
             addSurvey(tour.getAsJsonObject("survey"));
         }
-        mc.options.hideGui = true;
+        // "hud": true keeps the HUD and in-world overlays (cues hide with the HUD) in the shots.
+        mc.options.hideGui = !(tour.has("hud") && tour.get("hud").getAsBoolean());
+        pausedOnLostFocus = mc.options.pauseOnLostFocus;
+        mc.options.pauseOnLostFocus = false;
         mc.player.getAbilities().flying = true;
         mc.player.onUpdateAbilities();
         ExileLens.LOGGER.info("Exile Lens: tour {} with {} stops", name, stops.size() - 1);
@@ -258,7 +289,7 @@ final class LensClient {
                 // (Spreading straight into ungenerated chunks silently failed and left the camera where it was.)
                 stops.add(new Stop("survey-r" + radius + "-" + i, List.of(
                         new Phase(List.of("tp @s " + x + " 250 " + z), 160),
-                        new Phase(List.of("@ground " + lift + " " + yaw + " " + pitch), 0))));
+                        new Phase(List.of("@ground " + lift + " " + yaw + " " + pitch), 0)), true));
             }
             ring++;
         }
@@ -270,6 +301,7 @@ final class LensClient {
             return;
         }
         String file = "lens-" + (tourName == null ? "manual" : tourName) + "-" + String.format("%02d", shotIndex++) + "-" + stopName + ".png";
+        ExileLens.LOGGER.info("Exile Lens: grabbing {} at game time {}", file, mc.level.getGameTime());
         Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), msg -> ExileLens.LOGGER.info("Exile Lens: {}", msg.getString()));
         String biome = mc.level.getBiome(mc.player.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("?");
         report.add(String.format("%s\t%d %d %d\t%s\trd %d", file, mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), biome,
@@ -287,6 +319,7 @@ final class LensClient {
         ExileLens.LOGGER.info("Exile Lens: tour {} done, {} shots, report {}", tourName, report.size(), out);
         tourName = null;
         mc.options.hideGui = false;
+        mc.options.pauseOnLostFocus = pausedOnLostFocus;
         if (!autoTour.isEmpty()) {
             // Give the last screenshot's writer thread a moment, then quit so an unattended run ends.
             Util.backgroundExecutor().execute(() -> {
@@ -307,11 +340,69 @@ final class LensClient {
             toGround(mc, Integer.parseInt(a[0]), Float.parseFloat(a[1]), Float.parseFloat(a[2]));
             return;
         }
+        if (c.startsWith("@key ")) {
+            // "@key <mapping>": press a key binding by its name (key.exile_core.ledger), as if its key were hit.
+            // Anything else is a key in the open screen, named as in key.keyboard.* (tab, period, escape).
+            String name = c.substring("@key ".length()).trim();
+            boolean binding = false;
+            for (net.minecraft.client.KeyMapping k : mc.options.keyMappings) {
+                if (k.getName().equals(name)) {
+                    net.minecraft.client.KeyMapping.click(k.getKey());
+                    binding = true;
+                }
+            }
+            if (!binding) key(mc, name);
+            return;
+        }
+        if (c.startsWith("@close")) {
+            mc.setScreen(null);
+            return;
+        }
         if (c.startsWith("@biome ")) {
             gotoBiome(mc, c.substring("@biome ".length()).trim());
             return;
         }
+        if (c.equals("@use")) {
+            use(mc);
+            return;
+        }
+        if (c.startsWith("@drag ")) {
+            String[] a = c.substring("@drag ".length()).trim().split("\\s+");
+            drag(mc, Double.parseDouble(a[0]), Double.parseDouble(a[1]), Double.parseDouble(a[2]), Double.parseDouble(a[3]));
+            return;
+        }
+        if (c.startsWith("@cursor ")) {
+            String[] a = c.substring("@cursor ".length()).trim().split("\\s+");
+            cursor(mc, Double.parseDouble(a[0]), Double.parseDouble(a[1]));
+            return;
+        }
+        if (c.startsWith("@emi ")) {
+            // "@emi category <id>" / "@emi recipe <id>": a recipe page instead of a view (LensEmi)
+            String[] a = c.substring("@emi ".length()).trim().split("\\s+");
+            if (a.length == 2 && ModList.get().isLoaded("emi")) LensEmi.open(a[0], a[1]);
+            else ExileLens.LOGGER.warn("Exile Lens: can't run '{}' (EMI missing or bad step)", c);
+            return;
+        }
+        if (c.startsWith("@use ")) {
+            use(mc, c.substring("@use ".length()).trim().split("\\s+"));
+            return;
+        }
         mc.player.connection.sendCommand(c);
+    }
+
+    /**
+     * "@use <dx> <dy> <dz>": use (right-click) the block that far from the player's feet with the main hand, as the
+     * player would, so a tour can open doors, gates and hatches. The player must be within reach of it.
+     */
+    private static void use(Minecraft mc, String[] a) {
+        if (mc.gameMode == null || mc.player == null || a.length < 3) {
+            return;
+        }
+        BlockPos pos = mc.player.blockPosition().offset(Integer.parseInt(a[0]), Integer.parseInt(a[1]),
+                Integer.parseInt(a[2]));
+        mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                        net.minecraft.core.Direction.UP, pos, false));
     }
 
     /**
@@ -335,6 +426,94 @@ final class LensClient {
             int y = level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING, x & 15, z & 15) + 1;
             p.teleportTo(level, x + 0.5, y + lift, z + 0.5, yaw, pitch);
         });
+    }
+
+    /**
+     * "@use": right-click what the crosshair is on, as the player would: a block (a command post, a chest) or an
+     * entity; with neither, the nearest entity within 6 blocks (a villager's trades, a horse's inventory). Needs
+     * creative or survival, not spectator.
+     */
+    private static void use(Minecraft mc) {
+        if (mc.player == null || mc.level == null || mc.gameMode == null) {
+            return;
+        }
+        if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult block
+                && block.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, block);
+            return;
+        }
+        net.minecraft.world.entity.Entity target = null;
+        if (mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit) {
+            target = hit.getEntity();
+        } else {
+            double best = Double.MAX_VALUE;
+            for (net.minecraft.world.entity.Entity e : mc.level.getEntities(mc.player, mc.player.getBoundingBox().inflate(6))) {
+                double d = e.distanceToSqr(mc.player);
+                if (d < best) {
+                    best = d;
+                    target = e;
+                }
+            }
+        }
+        if (target == null) {
+            ExileLens.LOGGER.warn("Exile Lens: @use found nothing within 6 blocks");
+            return;
+        }
+        mc.gameMode.interact(mc.player, target, net.minecraft.world.InteractionHand.MAIN_HAND);
+    }
+
+    /** "@key <name>": press and release a key in the open screen; names as in key.keyboard.* (tab, period, h). */
+    private static void key(Minecraft mc, String name) {
+        if (mc.screen == null) {
+            ExileLens.LOGGER.warn("Exile Lens: @key {} with no screen open", name);
+            return;
+        }
+        int code = com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard." + name).getValue();
+        var screen = mc.screen; // the press may close it (escape)
+        screen.keyPressed(code, 0, 0);
+        screen.keyReleased(code, 0, 0);
+    }
+
+    /** "@drag <x1> <y1> <x2> <y2>": a left-button drag across the open screen, in @cursor's GUI coordinates. */
+    private static void drag(Minecraft mc, double x1, double y1, double x2, double y2) {
+        if (mc.screen == null) {
+            return;
+        }
+        double[] o = origin(mc);
+        double ax = o[0] + x1, ay = o[1] + y1, bx = o[0] + x2, by = o[1] + y2;
+        mc.screen.mouseClicked(ax, ay, 0);
+        mc.screen.mouseDragged(bx, by, 0, bx - ax, by - ay);
+        mc.screen.mouseReleased(bx, by, 0);
+    }
+
+    /** @cursor's origin: the open container window's top-left corner, else the screen's centre. */
+    private static double[] origin(Minecraft mc) {
+        var window = mc.getWindow();
+        if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) {
+            return new double[] {s.getGuiLeft(), s.getGuiTop()};
+        }
+        return new double[] {window.getGuiScaledWidth() / 2.0, window.getGuiScaledHeight() / 2.0};
+    }
+
+    /**
+     * "@cursor <x> <y>": move the mouse to GUI pixels from the open container window's top-left corner (or from
+     * the screen's centre when none is open), so a shot catches hover states and tooltips.
+     */
+    private static void cursor(Minecraft mc, double x, double y) {
+        var window = mc.getWindow();
+        double[] o = origin(mc);
+        // GLFW cursor positions are window coordinates, which are not framebuffer pixels on a Retina screen.
+        double px = (o[0] + x) * window.getScreenWidth() / window.getGuiScaledWidth();
+        double py = (o[1] + y) * window.getScreenHeight() / window.getGuiScaledHeight();
+        org.lwjgl.glfw.GLFW.glfwSetCursorPos(window.getWindow(), px, py);
+        // An unfocused window gets no cursor callback, so hand the move to the mouse handler directly (dev names).
+        try {
+            var onMove = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onMove", long.class, double.class, double.class);
+            onMove.setAccessible(true);
+            onMove.invoke(mc.mouseHandler, window.getWindow(), px, py);
+        } catch (ReflectiveOperationException e) {
+            ExileLens.LOGGER.warn("Exile Lens: @cursor couldn't reach MouseHandler.onMove: {}", e.toString());
+        }
     }
 
     /**

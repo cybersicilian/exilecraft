@@ -39,6 +39,15 @@ public final class StockpileSizeTable extends SimpleJsonResourceReloadListener {
     /** Cordage a rope of {@code length} blocks takes: one per {@code rope_blocks_per_cordage} blocks, rounded up. */
     public int cordageFor(double length) { return Math.max(1, (int) Math.ceil(length / ropeBlocksPerCordage - 1.0e-9)); }
 
+    /** Every size step, by Construction level (for the recipe viewer). */
+    public List<Stockpiles.Size> sizes() { return sizes; }
+
+    /** Blocks of rope one cordage strings. */
+    public int ropeBlocksPerCordage() { return ropeBlocksPerCordage; }
+
+    /** Loads the files directly (a remote client's copy, from {@code viewer/ViewerTables}). */
+    public void load(Map<ResourceLocation, JsonElement> files) { apply(files, null, null); }
+
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         List<Stockpiles.Size> out = new ArrayList<>();

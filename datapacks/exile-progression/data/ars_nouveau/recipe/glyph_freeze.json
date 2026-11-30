@@ -1,0 +1,22 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:water_essence"
+    },
+    {
+      "item": "minecraft:snow_block"
+    },
+    {
+      "item": "minecraft:snow_block"
+    },
+    {
+      "tag": "irons_spellbooks:ice_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_freeze"
+  },
+  "type": "ars_nouveau:glyph"
+}

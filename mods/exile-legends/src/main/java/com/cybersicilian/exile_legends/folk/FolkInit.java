@@ -56,6 +56,7 @@ public final class FolkInit {
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(FolkTraits.INSTANCE));
         game.addListener(FolkHooks::onInteract);
+        game.addListener(FolkHooks::onJoin);
         game.addListener(FolkHooks::onDeath);
         game.addListener(FolkInit::commands);
     }

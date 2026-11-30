@@ -1,0 +1,300 @@
+{
+ "ubesdelight:garlic": {
+  "calories": 60,
+  "carbs": 3,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 8,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "ubesdelight:ginger": {
+  "calories": 60,
+  "carbs": 3,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 8,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "ubesdelight:lemongrass": {
+  "calories": 60,
+  "carbs": 3,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 8,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "ubesdelight:ube": {
+  "calories": 60,
+  "carbs": 3,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 8,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "ubesdelight:chicken_inasal": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "ubesdelight:tocino": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "ubesdelight:lumpia": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "ubesdelight:arroz_caldo": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:bangsilog": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:bulalo": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:chicken_inasal_rice": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:kinilaw": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:mechado": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:sinangag": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:sisig": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:tosilog": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:halo_halo": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "ubesdelight:pandesal": {
+  "calories": 300,
+  "carbs": 14,
+  "protein": 3,
+  "fat": 2,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "ubesdelight:pandesal_ube": {
+  "calories": 300,
+  "carbs": 14,
+  "protein": 3,
+  "fat": 2,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "ubesdelight:ensaymada": {
+  "calories": 300,
+  "carbs": 14,
+  "protein": 3,
+  "fat": 2,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "ubesdelight:ensaymada_ube": {
+  "calories": 300,
+  "carbs": 14,
+  "protein": 3,
+  "fat": 2,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "ubesdelight:hopia_munggo": {
+  "calories": 300,
+  "carbs": 14,
+  "protein": 3,
+  "fat": 2,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "ubesdelight:hopia_ube": {
+  "calories": 300,
+  "carbs": 14,
+  "protein": 3,
+  "fat": 2,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "ubesdelight:cookie_ginger": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:cookie_ube": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:polvorone": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:polvorone_cc": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:polvorone_pinipig": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:polvorone_ube": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:leche_flan": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:ube_cake_slice": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:milk_tea_ube": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "ubesdelight:poisonous_ube": {
+  "calories": 60,
+  "carbs": 3,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 8,
+  "tier": "raw",
+  "group": "fruit",
+  "poison": 0.6
+ }
+}

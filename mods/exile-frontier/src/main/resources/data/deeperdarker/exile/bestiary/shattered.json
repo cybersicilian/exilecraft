@@ -1,0 +1,15 @@
+{
+  "entity": "deeperdarker:shattered",
+  "kind": "monster",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "deeperdarker:otherside"
+  ],
+  "drops": "deeperdarker:entities/shattered",
+  "weaknesses": [
+    "piercing"
+  ],
+  "lore": "exile_frontier.bestiary.deeperdarker.shattered.lore",
+  "behaviour": "exile_frontier.bestiary.deeperdarker.shattered.behaviour"
+}

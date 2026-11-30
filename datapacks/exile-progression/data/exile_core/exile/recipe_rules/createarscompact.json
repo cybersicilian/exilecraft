@@ -1,0 +1,39 @@
+{
+  "remove": [
+    "ars_technica:runic_spanner",
+    "createages:magia_machine",
+    "createarscompact:abjuration_essence",
+    "createarscompact:air_essence",
+    "createarscompact:bastion_pod",
+    "createarscompact:bombegranate_pod",
+    "createarscompact:brass_whisk",
+    "createarscompact:conjuration_essence",
+    "createarscompact:earth_essence",
+    "createarscompact:fire_essence",
+    "createarscompact:frostaya_pod",
+    "createarscompact:manipulation_essence",
+    "createarscompact:mendosteen_pod",
+    "createarscompact:source_gem_amethyst_shard",
+    "createarscompact:source_gem_lapis_amethyst_block",
+    "createarscompact:source_gem_lapis_lazuli",
+    "createarscompact:source_gem_lapis_lazuli_block",
+    "createarscompact:source_mechanical_drill",
+    "createarscompact:source_mechanical_mixer",
+    "createarscompact:source_mechanical_press",
+    "createarscompact:source_mechanical_saw",
+    "createarscompact:source_tank",
+    "createarscompact:source_tank_from_jar",
+    "createarscompact:water_essence",
+    "starbunclemania:fluid_jar",
+    "starbunclemania:star_bucket",
+    "starbunclemania:star_saddle"
+  ],
+  "remove_outputs": [
+    "createarscompact:brass_whisk",
+    "createarscompact:source_mechanical_drill",
+    "createarscompact:source_mechanical_mixer",
+    "createarscompact:source_mechanical_press",
+    "createarscompact:source_mechanical_saw",
+    "createarscompact:source_tank"
+  ]
+}

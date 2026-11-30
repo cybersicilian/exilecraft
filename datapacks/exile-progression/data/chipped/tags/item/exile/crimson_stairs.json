@@ -1,0 +1,26 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwstairs:crimson_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:crimson_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:crimson_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:crimson_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:crimson_terrace_stairs",
+      "required": false
+    },
+    "minecraft:crimson_stairs"
+  ]
+}

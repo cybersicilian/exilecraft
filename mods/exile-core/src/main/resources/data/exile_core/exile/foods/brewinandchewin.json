@@ -1,0 +1,390 @@
+{
+  "brewinandchewin:beer": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:vodka": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "brewinandchewin:mead": {
+    "calories": 250,
+    "carbs": 14,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:rice_wine": {
+    "calories": 200,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:egg_grog": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 4,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:strongroot_ale": {
+    "calories": 300,
+    "carbs": 12,
+    "protein": 3,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:saccharine_rum": {
+    "calories": 250,
+    "carbs": 14,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "brewinandchewin:pale_jane": {
+    "calories": 250,
+    "carbs": 12,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:salty_folly": {
+    "calories": 150,
+    "carbs": 2,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "brewinandchewin:bloody_mary": {
+    "calories": 200,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:dread_nog": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 4,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:glittering_grenadine": {
+    "calories": 200,
+    "carbs": 12,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:red_rum": {
+    "calories": 250,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "brewinandchewin:steel_toe_stout": {
+    "calories": 350,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:withering_dross": {
+    "calories": 200,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "brewinandchewin:kombucha": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:kimchi": {
+    "calories": 250,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 12,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:jerky": {
+    "calories": 250,
+    "carbs": 0,
+    "protein": 14,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "preserved"
+  },
+  "brewinandchewin:pickled_pickles": {
+    "calories": 150,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:kippers": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:cocoa_fudge": {
+    "calories": 400,
+    "carbs": 16,
+    "protein": 2,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:sweet_berry_jam": {
+    "calories": 300,
+    "carbs": 18,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:glow_berry_marmalade": {
+    "calories": 300,
+    "carbs": 18,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:apple_jelly": {
+    "calories": 300,
+    "carbs": 18,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:unripe_flaxen_cheese_wheel": {
+    "calories": 1200,
+    "carbs": 4,
+    "protein": 24,
+    "fat": 32,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "cooked"
+  },
+  "brewinandchewin:flaxen_cheese_wheel": {
+    "calories": 1200,
+    "carbs": 4,
+    "protein": 24,
+    "fat": 32,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:flaxen_cheese_wedge": {
+    "calories": 300,
+    "carbs": 1,
+    "protein": 6,
+    "fat": 8,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:unripe_scarlet_cheese_wheel": {
+    "calories": 1200,
+    "carbs": 4,
+    "protein": 24,
+    "fat": 32,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "cooked"
+  },
+  "brewinandchewin:scarlet_cheese_wheel": {
+    "calories": 1200,
+    "carbs": 4,
+    "protein": 24,
+    "fat": 32,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:scarlet_cheese_wedge": {
+    "calories": 300,
+    "carbs": 1,
+    "protein": 6,
+    "fat": 8,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "brewinandchewin:pizza": {
+    "calories": 2400,
+    "carbs": 40,
+    "protein": 24,
+    "fat": 24,
+    "vitamins": 16,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "steady_hands"
+  },
+  "brewinandchewin:pizza_slice": {
+    "calories": 600,
+    "carbs": 10,
+    "protein": 6,
+    "fat": 6,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "steady_hands",
+    "variety": "pizza_slice"
+  },
+  "brewinandchewin:quiche": {
+    "calories": 2000,
+    "carbs": 24,
+    "protein": 32,
+    "fat": 32,
+    "vitamins": 12,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "sure_foot"
+  },
+  "brewinandchewin:quiche_slice": {
+    "calories": 500,
+    "carbs": 6,
+    "protein": 8,
+    "fat": 8,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "sure_foot",
+    "variety": "quiche_slice"
+  },
+  "brewinandchewin:ham_and_cheese_sandwich": {
+    "calories": 700,
+    "carbs": 14,
+    "protein": 12,
+    "fat": 10,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "brewinandchewin:vegetable_omelet": {
+    "calories": 500,
+    "carbs": 4,
+    "protein": 10,
+    "fat": 8,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "brewinandchewin:cheesy_pasta": {
+    "calories": 900,
+    "carbs": 18,
+    "protein": 12,
+    "fat": 10,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
+  },
+  "brewinandchewin:creamy_onion_soup": {
+    "calories": 550,
+    "carbs": 10,
+    "protein": 6,
+    "fat": 6,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "brewinandchewin:scarlet_pierogi": {
+    "calories": 800,
+    "carbs": 14,
+    "protein": 8,
+    "fat": 8,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "brewinandchewin:horror_lasagna": {
+    "calories": 1100,
+    "carbs": 16,
+    "protein": 14,
+    "fat": 12,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose"
+  },
+  "brewinandchewin:fiery_fondue": {
+    "calories": 900,
+    "carbs": 12,
+    "protein": 12,
+    "fat": 12,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "brewinandchewin:fiery_fondue_pot": {
+    "calories": 3600,
+    "carbs": 48,
+    "protein": 48,
+    "fat": 48,
+    "vitamins": 24,
+    "tier": "complex",
+    "group": "cooked"
+  }
+}

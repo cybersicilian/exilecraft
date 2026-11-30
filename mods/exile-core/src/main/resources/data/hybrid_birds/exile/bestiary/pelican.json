@@ -1,0 +1,14 @@
+{
+  "entity": "hybrid_birds:pelican",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_beach",
+    "minecraft:lukewarm_ocean",
+    "minecraft:ocean",
+    "minecraft:warm_ocean"
+  ],
+  "drops": "hybrid_birds:entities/pelican",
+  "lore": "exile_core.bestiary.hybrid_birds.pelican.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.pelican.behaviour"
+}

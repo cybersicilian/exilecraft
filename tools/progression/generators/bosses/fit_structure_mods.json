@@ -1,0 +1,20 @@
+{
+ "written": [
+  "datapacks/exile-progression/data/ribbits/loot_table/chests/fisherman_main.json",
+  "datapacks/exile-progression/data/ribbits/loot_table/chests/fisherman_storage.json",
+  "datapacks/exile-progression/data/ribbits/loot_table/chests/gardener.json",
+  "datapacks/exile-progression/data/ribbits/loot_table/chests/merchant.json",
+  "datapacks/exile-progression/data/ribbits/loot_table/chests/nitwit.json",
+  "datapacks/exile-progression/data/ribbits/loot_table/chests/sorcerer.json",
+  "datapacks/exile-progression/data/tlc/loot_table/chests/biblio.json",
+  "datapacks/exile-progression/data/tlc/loot_table/chests/dungeon.json",
+  "datapacks/exile-progression/data/tlc/loot_table/chests/food.json",
+  "datapacks/exile-progression/data/tlc/loot_table/chests/hided.json",
+  "datapacks/exile-progression/data/tlc/loot_table/chests/house.json",
+  "datapacks/exile-progression/data/tlc/loot_table/chests/lab.json",
+  "datapacks/exile-progression/data/tlc/loot_table/chests/throne.json",
+  "datapacks/exile-progression/data/tlc/loot_table/chests/treasure.json",
+  "datapacks/exile-progression/data/tlc/tags/worldgen/biome/has_structure/structure_lost_castle_biomes.json",
+  "datapacks/exile-progression/data/tlc/worldgen/structure_set/structure_lost_castle_set.json"
+ ]
+}

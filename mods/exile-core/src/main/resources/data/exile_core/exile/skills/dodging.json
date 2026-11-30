@@ -1,0 +1,79 @@
+{
+  "skill": "dodging",
+  "area": "odd",
+  "discovered": "New skill: Dodging. Being missed. Professionally.",
+  "trained_by": "an arrow, bolt or bullet missing you by less than a block, or a melee swing that misses you in reach (projectile impact near you; a swing that hits nothing).",
+  "stations": "None",
+  "root": {
+    "name": "Dodging",
+    "text": "Free: names Dodging as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "dodging.dodge_window",
+      "at99": 0.2,
+      "text": "dodge window"
+    },
+    {
+      "stat": "dodging.stamina_dodge",
+      "at99": 0.3,
+      "text": "less stamina per dodge"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Near Miss: arrows that miss you drop where they land, ready to pick up"
+    },
+    {
+      "level": 45,
+      "text": "Duck: crouch as a shot comes and it flies over you"
+    },
+    {
+      "level": 70,
+      "text": "Side Step: step aside after a foe's wind-up and its swing misses"
+    },
+    {
+      "level": 99,
+      "text": "Untouchable: the first hit of every fight misses you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "slippery",
+      "name": "Slippery",
+      "nodes": [
+        {
+          "id": "taunt",
+          "name": "Taunt",
+          "text": "a foe that misses you twice running staggers itself",
+          "level": 15
+        },
+        {
+          "id": "matador",
+          "name": "Matador",
+          "text": "step aside from a charging mob and it slams into whatever is behind you",
+          "level": 30
+        },
+        {
+          "id": "friendly_fire",
+          "name": "Friendly Fire",
+          "text": "a shot that misses you can hit the foe behind you",
+          "level": 50
+        },
+        {
+          "id": "dance_partner",
+          "name": "Dance Partner",
+          "text": "dodge a swing and you end up behind the foe",
+          "level": 70
+        },
+        {
+          "id": "bullet_time",
+          "name": "Bullet Time",
+          "text": "once a fight, everything slows for two seconds",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

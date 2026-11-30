@@ -1,0 +1,19 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:lead"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_pull"
+  },
+  "type": "ars_nouveau:glyph"
+}

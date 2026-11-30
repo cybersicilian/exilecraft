@@ -1,5 +1,6 @@
 package rearth.oritech.block.entity.reactor;
 
+import rearth.oritech.util.Cues;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import io.netty.buffer.Unpooled;
 import org.jetbrains.annotations.NotNull;
@@ -406,7 +407,7 @@ public class ReactorControllerBlockEntity extends NetworkedBlockEntity implement
         
         if (cornerA == worldPosition || cornerB == worldPosition || cornerA == cornerB || onSameAxis(cornerA, cornerB)) {
             if (player != null)
-                player.sendSystemMessage(Component.translatable("message.oritech.reactor_edge_invalid"));
+                Cues.no(player, worldPosition);
             return;
         }
         
@@ -444,7 +445,7 @@ public class ReactorControllerBlockEntity extends NetworkedBlockEntity implement
         
         if (!wallsValid) {
             if (player != null)
-                player.sendSystemMessage(Component.translatable("message.oritech.reactor_wall_invalid"));
+                Cues.no(player, worldPosition);
             return;
         }
         
@@ -497,7 +498,7 @@ public class ReactorControllerBlockEntity extends NetworkedBlockEntity implement
         
         if (!interiorStackedRight) {
             if (player != null)
-                player.sendSystemMessage(Component.translatable("message.oritech.reactor_interior_issues"));
+                Cues.no(player, worldPosition);
             return;
         }
         

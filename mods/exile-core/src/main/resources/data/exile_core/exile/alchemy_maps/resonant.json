@@ -129,6 +129,78 @@
       "xp": 9
     },
     {
+      "id": "purging_draught",
+      "kind": "draught",
+      "x": -5.77,
+      "y": 5.28,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "vigil_draught",
+      "kind": "draught",
+      "x": 6.75,
+      "y": -4.68,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "springheel_draught",
+      "kind": "draught",
+      "x": 3.06,
+      "y": -5.58,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "goatstep_draught",
+      "kind": "draught",
+      "x": -0.09,
+      "y": -6.75,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "surefoot_draught",
+      "kind": "draught",
+      "x": 5.13,
+      "y": -6.07,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "stillwing_draught",
+      "kind": "draught",
+      "x": -8.97,
+      "y": -0.51,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "dowsing_draught",
+      "kind": "draught",
+      "x": 2.07,
+      "y": -7.49,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "weatherglass_draught",
+      "kind": "draught",
+      "x": 4.12,
+      "y": -7.98,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "quench",
+      "kind": "draught",
+      "x": 0.47,
+      "y": -8.94,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
       "id": "life_flask_2",
       "kind": "flask",
       "x": 2.22,
@@ -385,6 +457,222 @@
       "xp": 12
     },
     {
+      "id": "ruddle",
+      "kind": "draught",
+      "x": -7.2,
+      "y": -7.2,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "clearbreath_draught",
+      "kind": "draught",
+      "x": -6.72,
+      "y": 3.15,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "earthing_draught",
+      "kind": "draught",
+      "x": -7.55,
+      "y": 1.08,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "prowlers_draught",
+      "kind": "draught",
+      "x": 9.36,
+      "y": 4.14,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "moonstep_draught",
+      "kind": "draught",
+      "x": 4.25,
+      "y": 9.99,
+      "radius": 0.9,
+      "xp": 18
+    },
+    {
+      "id": "shrinking_draught",
+      "kind": "draught",
+      "x": -2.21,
+      "y": 10.38,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "growing_draught",
+      "kind": "draught",
+      "x": 7.92,
+      "y": 6.77,
+      "radius": 0.9,
+      "xp": 21
+    },
+    {
+      "id": "lodestar_draught",
+      "kind": "draught",
+      "x": 0.03,
+      "y": 11.08,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "mothlight_draught",
+      "kind": "draught",
+      "x": -6.92,
+      "y": 7.08,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "bats_draught",
+      "kind": "draught",
+      "x": -4.9,
+      "y": -7.75,
+      "radius": 0.9,
+      "xp": 18
+    },
+    {
+      "id": "empath_draught",
+      "kind": "draught",
+      "x": -7.95,
+      "y": 4.9,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "starwatch_draught",
+      "kind": "draught",
+      "x": 10.14,
+      "y": 0.3,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "bloodhound_draught",
+      "kind": "draught",
+      "x": 9.42,
+      "y": -1.78,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "coaxing_draught",
+      "kind": "draught",
+      "x": -5.18,
+      "y": 9.25,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "silvertongue_draught",
+      "kind": "draught",
+      "x": -8.86,
+      "y": 2.78,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "scholars_draught",
+      "kind": "draught",
+      "x": 10.83,
+      "y": 2.55,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "stainwash_draught",
+      "kind": "draught",
+      "x": -4.28,
+      "y": 11.18,
+      "radius": 0.9,
+      "xp": 18
+    },
+    {
+      "id": "quickhand",
+      "kind": "flask",
+      "x": 9.14,
+      "y": -3.98,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "lunge",
+      "kind": "flask",
+      "x": -9.06,
+      "y": 6.69,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "bulwark",
+      "kind": "flask",
+      "x": -1.6,
+      "y": -9.77,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "draw",
+      "kind": "flask",
+      "x": 10.0,
+      "y": 6.19,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "second_wind",
+      "kind": "flask",
+      "x": 8.56,
+      "y": 9.01,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "adrenal",
+      "kind": "flask",
+      "x": 7.3,
+      "y": -6.72,
+      "radius": 0.9,
+      "xp": 18
+    },
+    {
+      "id": "bloodrage",
+      "kind": "flask",
+      "x": 6.26,
+      "y": -8.66,
+      "radius": 0.9,
+      "xp": 21
+    },
+    {
+      "id": "bark",
+      "kind": "flask",
+      "x": 2.6,
+      "y": -9.54,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "ward",
+      "kind": "flask",
+      "x": -7.72,
+      "y": -5.08,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "focus",
+      "kind": "flask",
+      "x": -7.49,
+      "y": 9.16,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
       "id": "life_flask_4",
       "kind": "flask",
       "x": 0.18,
@@ -455,6 +743,114 @@
       "radius": 1.2,
       "xp": 36,
       "element": "nullium"
+    },
+    {
+      "id": "rainmaker",
+      "kind": "draught",
+      "x": 16.89,
+      "y": 12.9,
+      "radius": 1.2,
+      "xp": 30,
+      "element": "fulgurium"
+    },
+    {
+      "id": "stormproof_draught",
+      "kind": "draught",
+      "x": 17.93,
+      "y": 10.13,
+      "radius": 1.2,
+      "xp": 33,
+      "element": "fulgurium"
+    },
+    {
+      "id": "clearsight_draught",
+      "kind": "draught",
+      "x": -15.43,
+      "y": 9.0,
+      "radius": 1.2,
+      "xp": 30,
+      "element": "prismium"
+    },
+    {
+      "id": "mirage_draught",
+      "kind": "draught",
+      "x": -17.42,
+      "y": 8.33,
+      "radius": 1.2,
+      "xp": 30,
+      "element": "prismium"
+    },
+    {
+      "id": "kindle_draught",
+      "kind": "draught",
+      "x": -15.99,
+      "y": -10.35,
+      "radius": 1.2,
+      "xp": 30,
+      "element": "pyrrhium"
+    },
+    {
+      "id": "ashen",
+      "kind": "flask",
+      "x": -18.69,
+      "y": -9.75,
+      "radius": 1.2,
+      "xp": 33,
+      "element": "pyrrhium"
+    },
+    {
+      "id": "starfire",
+      "kind": "flask",
+      "x": -17.63,
+      "y": -11.69,
+      "radius": 1.2,
+      "xp": 33,
+      "element": "pyrrhium"
+    },
+    {
+      "id": "recoil",
+      "kind": "flask",
+      "x": 16.55,
+      "y": -10.5,
+      "radius": 1.2,
+      "xp": 33,
+      "element": "tensium"
+    },
+    {
+      "id": "stride_draught",
+      "kind": "draught",
+      "x": 18.24,
+      "y": -9.19,
+      "radius": 1.2,
+      "xp": 30,
+      "element": "tensium"
+    },
+    {
+      "id": "anchor_draught",
+      "kind": "draught",
+      "x": 1.21,
+      "y": -21.31,
+      "radius": 1.2,
+      "xp": 30,
+      "element": "nullium"
+    },
+    {
+      "id": "attune_draught",
+      "kind": "draught",
+      "x": -1.72,
+      "y": 20.05,
+      "radius": 1.2,
+      "xp": 30,
+      "element": "resonium"
+    },
+    {
+      "id": "overflow",
+      "kind": "flask",
+      "x": 2.25,
+      "y": 20.62,
+      "radius": 1.2,
+      "xp": 33,
+      "element": "resonium"
     }
   ],
   "curdles": [

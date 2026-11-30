@@ -58,6 +58,8 @@ public final class PotteryRegistry {
     public static final TagKey<Item> LOOSE_ITEMS = itemTag("storage/loose_items");
     public static final TagKey<Block> CRUCIBLE_HEAT = blockTag("pottery/crucible_heat_sources");
     public static final TagKey<Block> CHARCOAL_LOGS = blockTag("pottery/charcoal_pit_logs");
+    /** What a built kiln's chamber is walled with (the hatch counts as wall). */
+    public static final TagKey<Block> KILN_WALLS = blockTag("kiln_walls");
 
     // --- data component ---
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Molten>> MOLTEN =
@@ -87,6 +89,11 @@ public final class PotteryRegistry {
     public static final DeferredBlock<MouldBlock> BLADE_MOULD = BLOCKS.registerBlock("blade_mould", MouldBlock::new, fired().noLootTable());
     public static final DeferredBlock<MouldBlock> INGOT_MOULD = BLOCKS.registerBlock("ingot_mould", MouldBlock::new, fired().noLootTable());
 
+    /** The built kiln's door (Act 1, iron hinges): docs/progression/vanilla-rework.md, section 1. */
+    public static final DeferredBlock<KilnHatchBlock> KILN_HATCH = BLOCKS.registerBlock("kiln_hatch",
+            KilnHatchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f)
+                    .sound(SoundType.METAL).lightLevel(s -> s.getValue(KilnHatchBlock.LIT) ? 10 : 0));
+
     private static BlockBehaviour.Properties fired() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.8f)
                 .sound(SoundType.DECORATED_POT).noOcclusion();
@@ -103,6 +110,8 @@ public final class PotteryRegistry {
             () -> BlockEntityType.Builder.of(CrucibleBlockEntity::new, CRUCIBLE.get()).build(null));
     public static final Supplier<BlockEntityType<PotteryStorageBlockEntity>> STORAGE_BE = BLOCK_ENTITIES.register("pottery_storage",
             () -> BlockEntityType.Builder.of(PotteryStorageBlockEntity::new, CROCK.get(), STORAGE_JAR.get()).build(null));
+    public static final Supplier<BlockEntityType<KilnHatchBlockEntity>> KILN_HATCH_BE = BLOCK_ENTITIES.register("kiln_hatch",
+            () -> BlockEntityType.Builder.of(KilnHatchBlockEntity::new, KILN_HATCH.get()).build(null));
     public static final Supplier<BlockEntityType<MouldBlockEntity>> MOULD_BE = BLOCK_ENTITIES.register("mould",
             () -> BlockEntityType.Builder.of(MouldBlockEntity::new,
                     PICK_HEAD_MOULD.get(), AXE_HEAD_MOULD.get(), BLADE_MOULD.get(), INGOT_MOULD.get()).build(null));
@@ -140,6 +149,7 @@ public final class PotteryRegistry {
     public static final DeferredItem<BlockItem> BLADE_MOULD_ITEM = ITEMS.registerSimpleBlockItem(BLADE_MOULD);
     public static final DeferredItem<BlockItem> INGOT_MOULD_ITEM = ITEMS.registerSimpleBlockItem(INGOT_MOULD);
     public static final DeferredItem<BlockItem> CHARCOAL_PILE_ITEM = ITEMS.registerSimpleBlockItem(CHARCOAL_PILE);
+    public static final DeferredItem<BlockItem> KILN_HATCH_ITEM = ITEMS.registerSimpleBlockItem(KILN_HATCH);
 
     private static TagKey<Item> itemTag(String path) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path));
@@ -156,14 +166,17 @@ public final class PotteryRegistry {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener(PotteryRegistry::creativeTabs);
-        modBus.addListener((RegisterCapabilitiesEvent e) ->
-                e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BE.get(), (be, side) -> be.items()));
+        modBus.addListener((RegisterCapabilitiesEvent e) -> {
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BE.get(), (be, side) -> be.items());
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, KILN_HATCH_BE.get(), (be, side) -> be.handler());
+        });
         NeoForge.EVENT_BUS.register(new PotteryEvents());
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(PotteryTables.FORMS_LISTENER);
             e.addListener(PotteryTables.FIRING_LISTENER);
             e.addListener(PotteryTables.MELTING_LISTENER);
             e.addListener(PotteryTables.CASTING_LISTENER);
+            e.addListener(KilnRecipes.LISTENER);
         });
         if (FMLEnvironment.dist == Dist.CLIENT) PotteryClient.init(modBus);
     }
@@ -176,6 +189,7 @@ public final class PotteryRegistry {
             e.accept(CHARCOAL_PILE_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             e.accept(CRUCIBLE_ITEM);
+            e.accept(KILN_HATCH_ITEM);
             e.accept(CROCK_ITEM);
             e.accept(STORAGE_JAR_ITEM);
             e.accept(PICK_HEAD_MOULD_ITEM);

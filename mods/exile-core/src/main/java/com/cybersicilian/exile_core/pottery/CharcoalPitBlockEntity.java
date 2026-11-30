@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -81,11 +84,11 @@ public class CharcoalPitBlockEntity extends BlockEntity {
         if (!level.getBlockState(fire).canBeReplaced()) return false;
         Set<BlockPos> pile = pile(level, topLog);
         if (pile == null) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.charcoal.too_big", MAX_LOGS), true);
+            Cue.no(player, topLog);
             return false;
         }
         if (!sealed(level, pile, fire)) {
-            if (pile.size() >= 2) player.displayClientMessage(Component.translatable("exile_core.pottery.charcoal.open"), true);
+            if (pile.size() >= 2) Cue.no(player, topLog);   // air gets in: the open faces smoke on the pile itself
             return false;
         }
         level.setBlock(fire, PotteryRegistry.CHARCOAL_PIT.get().defaultBlockState(), Block.UPDATE_ALL);
@@ -95,13 +98,11 @@ public class CharcoalPitBlockEntity extends BlockEntity {
             pit.setChanged();
         }
         level.playSound(null, fire, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
-        player.displayClientMessage(Component.translatable("exile_core.pottery.charcoal.lit", pile.size()), true);
         return true;
     }
 
     public void status(ServerPlayer player) {
-        int pct = Math.round(100f * (TICKS - left) / TICKS);
-        player.displayClientMessage(Component.translatable("exile_core.pottery.charcoal.status", logs.size(), pct), true);
+        Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, (TICKS - left) / (double) TICKS, new ItemStack(Items.CHARCOAL));
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CharcoalPitBlockEntity pit) {

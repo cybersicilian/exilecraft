@@ -56,7 +56,17 @@ public final class CallingRules {
     public record TraitEntry(String id, List<String> bases) {
     }
 
+    /** A maker grieving a failed calling: this much off their mood (Commons' modifiers cap at 25)... */
+    public static final double GRIEF = -20;
+    /** ...for this many town days after the failure (#172). */
+    public static final int GRIEF_DAYS = 5;
+
     private CallingRules() {
+    }
+
+    /** The mood offset for someone grieving until settlement day {@code until} (null: not grieving), on {@code day}. */
+    public static double griefOffset(Long until, long day) {
+        return until != null && day < until ? GRIEF : 0;
     }
 
     /**

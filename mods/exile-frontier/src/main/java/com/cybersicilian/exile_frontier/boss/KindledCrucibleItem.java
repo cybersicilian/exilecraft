@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
@@ -40,16 +41,16 @@ public class KindledCrucibleItem extends Item {
             return InteractionResultHolder.success(stack);
         }
         if (server.dimension() != Level.NETHER) {
-            player.displayClientMessage(Component.translatable("exile_frontier.kindled_crucible.nether"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         BlockPos landing = FoundryData.get(server.getServer()).netherLanding();
         if (landing != null && !player.blockPosition().closerThan(landing, LANDING_REACH)) {
-            player.displayClientMessage(Component.translatable("exile_frontier.kindled_crucible.landing"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         if (!server.getEntitiesOfClass(SlagRegentEntity.class, player.getBoundingBox().inflate(128.0)).isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_frontier.kindled_crucible.already"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         SlagRegentEntity regent = FrontierRegistries.SLAG_REGENT.get().create(server);
@@ -116,5 +117,18 @@ public class KindledCrucibleItem extends Item {
             }
         }
         return true;
+    }
+
+    /** It won't wake here: it gutters in your hands. When it is the place that's wrong, the lore line on the item says where. */
+    private static void fizzle(Player player, boolean wantsRod) {
+        if (!(player instanceof net.minecraft.server.level.ServerPlayer sp)) return;
+        sp.playNotifySound(net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 0.8f);
+        if (wantsRod) Cue.want(sp, Cue.hands(sp), new ItemStack(net.minecraft.world.item.Items.LIGHTNING_ROD));
+        else Cue.no(sp);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+        lines.add(Component.translatable("item.exile_frontier.kindled_crucible.lore").withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
     }
 }

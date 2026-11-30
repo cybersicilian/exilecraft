@@ -192,9 +192,8 @@ Materials
 
      Ore             Mineral                       Act        Frees                 Notes
 
-     Platinum        Sperrylite PtAs₂, in the      8          Pt, As                The platinum coin,
-                     End                                                            catalysts, duratium.
-                                                                                    Moves into the ore
+     Platinum        Sperrylite PtAs₂, in the      8          Pt, As                Catalysts, duratium.
+                     End                                                            Moves into the ore
                                                                                     data pack
 
      Emerald                                       none                             Not placed; emerald
@@ -405,8 +404,7 @@ Materials
     Biosteel      Fe with           7     Hot       Oritech          Bio machine
                   biopolymer                        foundry          parts only
 
-    Platinum      Pt                8     Blazing   Oritech          Catalysts, the    Soft
-                                                                     platinum coin
+    Platinum      Pt                8     Blazing   Oritech          Catalysts         Soft
 
 
 

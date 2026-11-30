@@ -1,0 +1,34 @@
+{
+  "_comment": "Pack weave (docs/progression/families/weathering.md): dustydecorations:corrugated_metal_pressure_plate weathers into dustydecorations:rusted_corrugated_metal_pressure_plate.",
+  "growth_chance": 0.05,
+  "target_self": true,
+  "owners": [
+    "dustydecorations:corrugated_metal_pressure_plate"
+  ],
+  "replacing_target": {
+    "predicate_type": "minecraft:always_true"
+  },
+  "position_predicates": [
+    {
+      "type": "pos_random",
+      "rarity": 1
+    }
+  ],
+  "growth_for_face": [
+    {
+      "growth": [
+        {
+          "data": {
+            "block": {
+              "Name": "dustydecorations:rusted_corrugated_metal_pressure_plate"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "tick_sources": [
+    "rain"
+  ]
+}

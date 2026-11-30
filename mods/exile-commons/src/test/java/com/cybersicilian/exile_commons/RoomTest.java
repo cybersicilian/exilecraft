@@ -33,6 +33,36 @@ class RoomTest {
     }
 
     @Test
+    void aRoomOfTrophiesIsAMuseum() {
+        RoomTypeRules.Verdict hall = RoomTypeRules.classify(room(Map.of("trophy", 3, "lamp", 1), Set.of()));
+        assertEquals(RoomType.MUSEUM, hall.best());
+        assertTrue(hall.confident());
+        assertEquals(RoomType.MUSEUM, RoomTypeRules.classify(room(Map.of("fossil", 1, "fish_mount", 1), Set.of())).best());
+        assertNotEquals(RoomType.MUSEUM, RoomTypeRules.classify(room(Map.of("bed", 1, "trophy", 1), Set.of())).best());
+    }
+
+    @Test
+    void commandPostRoomIsTypedByItsPost() {
+        RoomTypeRules.Verdict post = RoomTypeRules.classify(room(Map.of("command_post", 1, "seat", 1), Set.of()));
+        assertEquals(RoomType.COMMAND_POST, post.best());
+        assertTrue(post.confident());
+        assertNotEquals(RoomType.COMMAND_POST, RoomTypeRules.classify(room(Map.of("desk", 2), Set.of())).best());
+    }
+
+    @Test
+    void aMarketHallIsABigRoomWithATradingPost() {
+        RoomSummary hall = new RoomSummary(144, Map.of("trading_post", 1, "counter", 2), Map.of("market_hall", 1),
+                Map.of("stone_bricks", 200), Set.of(), 12, 2, 1, 0);
+        assertEquals(RoomType.MARKET_HALL, RoomTypeRules.classify(hall).best());
+        RoomSummary stall = new RoomSummary(RoomTypeRules.MARKET_HALL_MIN_VOLUME - 1, Map.of("trading_post", 1, "counter", 2),
+                Map.of("market_hall", 1), Map.of("stone_bricks", 200), Set.of(), 12, 2, 1, 0);
+        assertNotEquals(RoomType.MARKET_HALL, RoomTypeRules.classify(stall).best(), "too small to be a hall");
+        RoomSummary shop = new RoomSummary(144, Map.of("counter", 3, "display", 2), Map.of(), Map.of("stone_bricks", 200),
+                Set.of("exile_commons:market_stall"), 12, 2, 1, 0);
+        assertEquals(RoomType.SHOP, RoomTypeRules.classify(shop).best(), "no Trading Post, no hall");
+    }
+
+    @Test
     void townHallRequiresLedgerFixture() {
         assertNotEquals(RoomType.TOWN_HALL, RoomTypeRules.classify(
                 room(Map.of("meeting_table", 3, "banner", 4), Set.of())).best());
@@ -89,6 +119,27 @@ class RoomTest {
         assertEquals("The Copper Kettle", judged.name());
         assertEquals(1, calls.get(), "an unchanged room never asks again");
         assertEquals(1, rj.usedToday());
+    }
+
+    @Test
+    void aDisputeReachesTheJudgeEvenForAClearRoomAndSaysSo() {
+        AtomicInteger calls = new AtomicInteger();
+        java.util.List<String> asked = new java.util.ArrayList<>();
+        JudgeService judge = (q, s, schema) -> {
+            calls.incrementAndGet();
+            asked.add(s);
+            return CompletableFuture.completedFuture(Optional.of(Map.of("type", "clinic")));
+        };
+        RoomJudge rj = new RoomJudge(judge, () -> 1_000_000L, Integer.MAX_VALUE);
+        RoomSummary bedroom = room(Map.of("bed", 1, "storage", 1), Set.of());
+        assertEquals(RoomJudge.Source.RULES, rj.type(bedroom, 0).source());
+        assertEquals(0, calls.get(), "a clear room never asks");
+        assertTrue(rj.contest(bedroom));
+        assertTrue(asked.get(0).contains("\"disputed\":true"), "a dispute is a different question, so no cached reply");
+        RoomJudge.Typed after = rj.type(bedroom, 0);
+        assertEquals(RoomJudge.Source.JUDGE, after.source());
+        assertEquals(RoomType.CLINIC, after.type());
+        assertFalse(rj.contest(bedroom), "once per room change");
     }
 
     @Test

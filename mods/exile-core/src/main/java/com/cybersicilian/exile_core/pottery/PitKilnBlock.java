@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.pottery;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.work.Worker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -79,6 +80,18 @@ public class PitKilnBlock extends BaseEntityBlock {
     }
 
     /** Lined: every side and the floor is sturdy and won't burn. */
+    /** The neighbours that keep the kiln from being lined (open, flammable or not solid), for pointing them out. */
+    public static java.util.List<BlockPos> gaps(Level level, BlockPos pos) {
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        for (Direction d : Direction.values()) {
+            if (d == Direction.UP) continue;
+            BlockPos n = pos.relative(d);
+            BlockState s = level.getBlockState(n);
+            if (!s.isFaceSturdy(level, n, d.getOpposite()) || s.isFlammable(level, n, d.getOpposite())) out.add(n);
+        }
+        return out;
+    }
+
     public static boolean lined(Level level, BlockPos pos) {
         for (Direction d : Direction.values()) {
             if (d == Direction.UP) continue;
@@ -97,28 +110,22 @@ public class PitKilnBlock extends BaseEntityBlock {
         // Fuel is energy: anything that burns goes in (FuelTable.burnable agrees on both sides: synced burn times
         // and tags); an igniter lights a ready kiln; a firable piece is set in before any fuel.
         boolean ignite = stage == FUELLED && stack.is(PotteryRegistry.IGNITERS);
-        boolean piece = !ignite && stage == PIECES && !kiln.filled() && stack.is(PotteryRegistry.FIRABLE)
+        boolean piece = !ignite && stage == PIECES && !kiln.filled() && KilnRecipes.firable(level, stack, false)
                 && !FuelTable.burnable(stack);
         boolean fuel = !ignite && !piece && stage <= FUELLED && FuelTable.burnable(stack);
         if (!ignite && !piece && !fuel) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
-        ServerPlayer sp = (ServerPlayer) player;
-        if (ignite) {
-            if (kiln.light(sp)) {
-                if (stack.isDamageableItem()) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-                else if (!stack.is(net.minecraft.world.item.Items.TORCH) && !player.getAbilities().instabuild) stack.shrink(1);
-            }
-            return ItemInteractionResult.SUCCESS;
-        }
-        if (piece) kiln.addPiece(sp, stack);
-        else kiln.addFuel(sp, stack);
+        // The same calls a townsperson working the pit makes (Workable.Station; docs/station-work.md).
+        Worker who = Worker.of((ServerPlayer) player);
+        if (ignite) kiln.ignite(who, stack);
+        else kiln.offer(who, stack);
         return ItemInteractionResult.SUCCESS;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln && player instanceof ServerPlayer sp) kiln.handUse(sp);
+        if (level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln && player instanceof ServerPlayer sp) kiln.handUse(Worker.of(sp));
         return InteractionResult.CONSUME;
     }
 

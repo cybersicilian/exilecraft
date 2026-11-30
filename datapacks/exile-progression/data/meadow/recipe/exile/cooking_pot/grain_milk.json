@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "experience": 0.0,
+  "ingredients": [
+    {
+      "tag": "c:wheat"
+    },
+    {
+      "tag": "c:wheat"
+    },
+    {
+      "tag": "c:wheat"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "meadow:wooden_grain_milk_bucket"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:maned_wolf",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_savanna"
+  ],
+  "drops": "alexsmobs:entities/maned_wolf",
+  "lore": "exile_core.bestiary.alexsmobs.maned_wolf.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.maned_wolf.behaviour"
+}

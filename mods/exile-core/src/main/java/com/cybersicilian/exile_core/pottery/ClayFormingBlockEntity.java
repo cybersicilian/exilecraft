@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.pottery.ClayForm;
@@ -75,7 +76,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
     public void cycle(ServerPlayer player, boolean back) {
         List<PotteryTables.Form> forms = PotteryTables.forms();
         if (forms.isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.no_forms"), true);
+            Cue.no(player, worldPosition);
             return;
         }
         int i = -1;
@@ -83,8 +84,8 @@ public class ClayFormingBlockEntity extends BlockEntity {
         int next = Math.floorMod(i + (back ? -1 : 1), forms.size());
         choose(forms.get(next));
         changed();
-        player.displayClientMessage(Component.translatable("exile_core.pottery.form",
-                resultName(), next + 1, forms.size(), pattern.balls(ClayForm.VOXELS_PER_BALL)), true);
+        // a ghost of the piece this form makes rises over the clay; the outline on the board shows its shape
+        if (result != null) Cue.show(player, worldPosition, new ItemStack(BuiltInRegistries.ITEM.get(result)));
     }
 
     private Component resultName() {
@@ -94,7 +95,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
     /** Lays a voxel at column (x, z), banking a clay ball from {@code held} when the bank is empty. */
     public void add(ServerPlayer player, ItemStack held, int x, int z) {
         if (pattern == null) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.no_forms"), true);
+            Cue.no(player, worldPosition);
             return;
         }
         int y = form.workingLayer(pattern);
@@ -145,7 +146,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
         Block.popResource(level, worldPosition, out);
         if (left > 0) Block.popResource(level, worldPosition, new ItemStack(Items.CLAY_BALL, left));
         level.playSound(null, worldPosition, SoundEvents.MUD_BRICKS_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
-        player.displayClientMessage(Component.translatable("exile_core.pottery.formed", out.getHoverName()), true);
+        if (level instanceof ServerLevel server) Cue.done(server, worldPosition);
     }
 
     private void changed() {

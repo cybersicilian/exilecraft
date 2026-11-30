@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/gilded_blackstone"
+    "all": "exile_frontier:block/ascent_gate"
   }
 }

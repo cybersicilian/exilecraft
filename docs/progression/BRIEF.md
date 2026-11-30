@@ -5,9 +5,9 @@ The brief each family auditor got (29 Nov 2026). Re-run a family by giving an ag
 You are one of 15 parallel auditors folding every mod in the Friendsgiving 2027 Minecraft pack (NeoForge 1.21.1) into one cohesive progression. Ian's ask: "Go through ALL the content in all the mods we're adding, and reconfigure everything to work into our cohesive progression plan." Cohesion, congruence and progression all at once.
 
 Repository: /home/user/friendsgiving-mc-27 (branch claude/project-thread-l955m0). Other auditors work in the SAME working tree at the same time, so:
-- Write ONLY inside your partition: docs/progression/ledger/<FAMILY>.csv, docs/progression/families/<FAMILY>.md, datapacks/exile-progression/data/<namespace>/... for YOUR mods' namespaces only, pack/config/<file> and pack/defaultconfigs/<file> for YOUR mods' config files only, and Exile Core per-mod data files for your mods (mods/exile-core/src/main/resources/data/exile_core/exile/{skill_xp,furniture,machine_xp,foods}/<mod>.json). If a file you need already exists, read it first and extend it (e.g. pack/defaultconfigs/create-server.toml has world generation's fluid keys: keep them).
+- Write ONLY inside your partition: docs/progression/ledger/<FAMILY>.csv, docs/progression/families/<FAMILY>.md, datapacks/exile-progression/data/<namespace>/... for YOUR mods' namespaces only, pack/config/<file> for YOUR mods' config files only, and Exile Core per-mod data files for your mods (mods/exile-core/src/main/resources/data/exile_core/exile/{skill_xp,furniture,machine_xp,foods}/<mod>.json). If a file you need already exists, read it first and extend it (e.g. pack/config/create-server.toml has world generation's fluid keys: keep them).
 - Do NOT run git commit, git checkout, git stash or anything that changes git state. Do not edit docs/progression/README.md, tools/progression/build.py or other families' files: put requests in your notes.
-- tools/progression/build.py also rewrites shared generated files (hidden tag, coverage.md, cuts.md); that is fine, they are regenerated at the end.
+- tools/progression/build.py --write also rewrites shared generated files (hidden tag, coverage.md, cuts.md); that is fine, they are regenerated at the end.
 
 Read first, in this order:
 1. docs/progression/README.md: the ledger columns, change words, acts, skills, stations, the rules, the mechanisms and the decisions since the doc copy. Follow it exactly.
@@ -17,7 +17,7 @@ Read first, in this order:
 5. The open GitHub issues if useful: gh api "repos/cybersicilian/friendsgiving-mc-27/issues?state=open&per_page=100" --jq '.[]|"\(.number) \(.title)"' (and /issues/N for one). Read only; do not comment or create issues.
 
 What to do, for EVERY item, block, mob, structure, loot table, recipe family and mechanic of your mods:
-- Place it on an act (0-11) and a gate (station, skill and level, act material). Use globs for big decorative or colour sets, single rows for anything with its own place on the ladder. Mobs, bosses, structures, dimensions and notable mechanics get rows too (mob:<id>, structure:<id>, mechanic:<name>).
+- Place it on an act (0-10) and a gate (station, skill and level, act material). Use globs for big decorative or colour sets, single rows for anything with its own place on the ladder. Mobs, bosses, structures, dimensions and notable mechanics get rows too (mob:<id>, structure:<id>, mechanic:<name>).
 - Rewrite recipes that should change so they use pack materials (c: tags only, e.g. {"tag":"c:ingots/brass"}) at the right act, in 1.21.1 format (results are {"id":..., "count":...}). Gate a recipe to its act by its inputs (an act material) and record the station/skill/level in the ledger; Exile Core enforces stations and levels later.
 - Remove or hide what duplicates something else, so each job is done exactly one way at each act; every cut or merge row has replaced_by. Remove a recipe with a same-path file {"neoforge:conditions":[{"type":"neoforge:false"}]}. Cut gear (tools, weapons, armor) per rule 6. Don't cut what has no working replacement yet: use `hook` (rule 9).
 - Retag for congruency (siblings share tags, fuel, compost, food, ore and tool behaviour).

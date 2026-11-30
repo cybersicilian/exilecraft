@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "amcdelight:fish_fillet",
+      "required": false
+    },
+    {
+      "id": "amcdelight:catfish_slice",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cosmic_cod_slice",
+      "required": false
+    },
+    {
+      "id": "accdelight:abyssal_fillet",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:tentacles",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:cut_tentacles",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:guardian_tail",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:elder_guardian_slice",
+      "required": false
+    }
+  ]
+}

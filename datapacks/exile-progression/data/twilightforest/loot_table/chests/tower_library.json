@@ -1,127 +1,119 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Twilight Forest, Act 4.",
+  "type": "minecraft:chest",
+  "random_sequence": "twilightforest:chests/tower_library",
   "pools": [
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 56.0,
-                "min": 24.0,
-                "type": "minecraft:uniform"
+                "min": 24.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:paper",
-          "type": "minecraft:item"
+          "name": "minecraft:paper"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 12.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:book",
-          "type": "minecraft:item"
+          "name": "minecraft:book"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ink_sac",
-          "type": "minecraft:item"
+          "name": "minecraft:ink_sac"
         },
         {
-          "functions": [
-            {
-              "function": "minecraft:enchant_with_levels",
-              "levels": {
-                "max": 10.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
-              },
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
-          "name": "minecraft:book",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:book"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 12.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "twilightforest:canopy_bookshelf",
-          "type": "minecraft:item"
+          "name": "twilightforest:canopy_bookshelf"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 12.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:bookshelf",
-          "type": "minecraft:item"
+          "name": "minecraft:bookshelf"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 2.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:writable_book",
-          "type": "minecraft:item"
+          "name": "minecraft:writable_book"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 10.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:ladder",
-          "type": "minecraft:item"
+          "name": "minecraft:ladder"
         }
       ],
       "rolls": 3.0
@@ -134,51 +126,95 @@
           "weight": 3
         },
         {
-          "name": "twilightforest:crown_splinter",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item"
+          "type": "minecraft:empty",
+          "weight": 2
         },
         {
+          "type": "minecraft:item",
+          "name": "twilightforest:crown_splinter"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:writable_book",
-          "type": "minecraft:item",
           "weight": 2
         },
         {
-          "functions": [
-            {
-              "function": "minecraft:enchant_with_levels",
-              "levels": {
-                "max": 30.0,
-                "min": 20.0,
-                "type": "minecraft:uniform"
-              },
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
-          "name": "minecraft:book",
           "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 2
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "enchantments": {
-                "twilightforest:renewal": 1.0
-              },
-              "function": "minecraft:set_enchantments"
-            }
-          ],
-          "name": "minecraft:book",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:book"
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 15,
+                "max": 40
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
     }
-  ],
-  "random_sequence": "twilightforest:chests/tower_library",
-  "type": "minecraft:chest"
+  ]
 }

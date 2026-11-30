@@ -74,7 +74,8 @@ public final class GarbageGameTest {
         ServerPlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
         player.getInventory().clearContent();
         ItemStack stew = new ItemStack(Items.MUSHROOM_STEW);
-        NeoForge.EVENT_BUS.post(new LivingEntityUseItemEvent.Finish(player, stew.copy(), 0, stew.finishUsingItem(helper.getLevel(), player)));
+        ItemStack eaten = stew.copy();   // as LivingEntity.completeUsingItem: the event sees the stack before it was used up
+        NeoForge.EVENT_BUS.post(new LivingEntityUseItemEvent.Finish(player, eaten, 0, stew.finishUsingItem(helper.getLevel(), player)));
         int garbage = player.getInventory().countItem(GarbageRegistry.GARBAGE_ITEM.get());
         player.getInventory().clearContent();
         if (garbage < 1) {

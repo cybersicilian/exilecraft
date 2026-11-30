@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.keep;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.carry.Carrying;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -27,7 +28,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * How {@link KeepsState} blocks keep their state on the item, for every mod of the pack at once:
+ * How {@link KeepsState} blocks (and other mods' types named in {@link KeepsStateTable}) keep their state on the
+ * item, for every mod of the pack at once:
  * <ul>
  *   <li>Survival: a global loot modifier ({@code exile_core:keep_state}) writes the state onto the block's own item
  *   in whatever its loot table drops, so loot tables need nothing extra.</li>
@@ -50,13 +52,15 @@ public final class KeptState {
     public static void init(IEventBus modBus) {
         LOOT_MODIFIERS.register(modBus);
         NeoForge.EVENT_BUS.addListener(KeptState::onBreak);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(KeepsStateTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener(KeptState::onTooltip);
     }
 
     /** The state that travels: everything saved except the spilled keys, or null when it matches a fresh block. */
     @Nullable
     public static CompoundTag kept(BlockEntity be, HolderLookup.Provider registries) {
-        if (!(be instanceof KeepsState keeps)) return null;
+        KeepsState keeps = KeepsStateTable.of(be);
+        if (keeps == null) return null;
         CompoundTag tag = strip(be.saveCustomOnly(registries), keeps);
         BlockEntity fresh = be.getType().create(be.getBlockPos(), be.getBlockState());
         boolean componentsChanged = !be.collectComponents().isEmpty();
@@ -88,9 +92,11 @@ public final class KeptState {
 
     private static void onBreak(BlockEvent.BreakEvent event) {
         if (!event.getPlayer().isCreative() || !(event.getLevel() instanceof ServerLevel level)) return;
+        if (Carrying.moving(event.getPlayer())) return; // lifted whole, nothing drops
         BlockPos pos = event.getPos();
         BlockEntity be = level.getBlockEntity(pos);
-        if (!(be instanceof KeepsState keeps) || keeps.dropsItselfInCode()) return;
+        KeepsState keeps = be == null ? null : KeepsStateTable.of(be);
+        if (keeps == null || keeps.dropsItselfInCode()) return;
         ItemStack stack = stackFor(be, level.registryAccess());
         if (stack.isEmpty()) return;
         ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
@@ -117,7 +123,8 @@ public final class KeptState {
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
             BlockEntity be = context.getParamOrNull(LootContextParams.BLOCK_ENTITY);
-            if (!(be instanceof KeepsState keeps) || keeps.dropsItselfInCode()) return loot;
+            KeepsState keeps = be == null ? null : KeepsStateTable.of(be);
+            if (keeps == null || keeps.dropsItselfInCode()) return loot;
             Item own = be.getBlockState().getBlock().asItem();
             for (ItemStack stack : loot) {
                 if (stack.is(own) && stack.getCount() == 1) {

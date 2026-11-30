@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "exile_core:block/arrow_turret"
+    },
+    "powered=true": {
+      "model": "exile_core:block/arrow_turret"
+    }
+  }
+}

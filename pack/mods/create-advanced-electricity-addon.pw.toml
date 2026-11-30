@@ -3,9 +3,9 @@ filename = "create_advanced_electricity-neoforge-1.21.1_1.0.10.jar"
 side = "both"
 
 [download]
+url = "https://mediafilez.forgecdn.net/files/9482/843/create_advanced_electricity-neoforge-1.21.1_1.0.10.jar"
 hash-format = "sha1"
 hash = "f070e37243957340f058b9a8d48232c63422ee9c"
-mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]

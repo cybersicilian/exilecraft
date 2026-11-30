@@ -14,6 +14,11 @@
     "#c:ores/quartz": { "xp": 20, "calories": 5 },
     "minecraft:ancient_debris": { "xp": 120, "calories": 8 },
     "#minecraft:logs": { "skill": "logging", "xp": 4, "calories": 3 },
-    "#minecraft:crops": { "skill": "farming", "xp": 3, "calories": 1 }
+    "#minecraft:crops": { "skill": "farming", "xp": 3, "calories": 1 },
+    "minecraft:sweet_berry_bush": { "skill": "foraging", "xp": 2, "calories": 1 },
+    "minecraft:brown_mushroom": { "skill": "foraging", "xp": 2, "calories": 1 },
+    "minecraft:red_mushroom": { "skill": "foraging", "xp": 2, "calories": 1 },
+    "minecraft:cave_vines": { "skill": "foraging", "xp": 2, "calories": 1, "use": { "berries": "true" } },
+    "minecraft:cave_vines_plant": { "skill": "foraging", "xp": 2, "calories": 1, "use": { "berries": "true" } }
   }
 }

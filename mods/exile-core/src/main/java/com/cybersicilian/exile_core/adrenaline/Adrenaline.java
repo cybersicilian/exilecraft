@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.adrenaline;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -21,7 +22,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -104,7 +104,7 @@ public final class Adrenaline {
         boolean full = level >= 1.0F;
         if (sent == null || Math.abs(sent - level) >= 0.02F || (full && sent < 1.0F) || (!on && sent != -1.0F)) {
             SENT.put(id, on ? level : -1.0F);
-            PacketDistributor.sendToPlayer(player, new Sync(level, on));
+            ToClient.send(player, new Sync(level, on));
         }
     }
 
@@ -127,7 +127,7 @@ public final class Adrenaline {
         player.hurtMarked = true;
         player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 1.0F, 1.2F);
         SENT.put(id, 0.0F);
-        PacketDistributor.sendToPlayer(player, new Sync(0.0F, true));
+        ToClient.send(player, new Sync(0.0F, true));
     }
 
     static void incoming(LivingIncomingDamageEvent event) {

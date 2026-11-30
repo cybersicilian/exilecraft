@@ -1,0 +1,18 @@
+{
+  "entity": "deeperdarker:shriek_worm",
+  "kind": "monster",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "deeperdarker:otherside"
+  ],
+  "drops": "deeperdarker:entities/shriek_worm",
+  "weaknesses": [
+    "ranged"
+  ],
+  "resistances": [
+    "blunt"
+  ],
+  "lore": "exile_frontier.bestiary.deeperdarker.shriek_worm.lore",
+  "behaviour": "exile_frontier.bestiary.deeperdarker.shriek_worm.behaviour"
+}

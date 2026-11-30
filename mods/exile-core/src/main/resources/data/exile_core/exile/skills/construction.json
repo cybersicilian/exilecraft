@@ -1,7 +1,7 @@
 {
   "skill": "construction",
   "area": "make",
-  "trained_by": "Building and furnishing rooms (first placement of each piece), repairing breaches in buildings",
+  "trained_by": "Building and furnishing rooms (first placement of each piece), repairing breaches in buildings, carrying a block whole 8 blocks or more",
   "stations": "Carpentry, masonry",
   "root": {
     "name": "Construction",
@@ -22,15 +22,19 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "crude furniture"
+      "text": "crude furniture; lift light blocks (an empty crate, barrel or pot) and carry them whole"
     },
     {
       "level": 20,
-      "text": "ring 4"
+      "text": "ring 4; lift a full chest or a skill station"
     },
     {
       "level": 30,
       "text": "the room scanner shows each piece's value"
+    },
+    {
+      "level": 40,
+      "text": "lift a machine"
     },
     {
       "level": 45,
@@ -53,8 +57,11 @@
         {
           "id": "joinery",
           "name": "Joinery",
-          "text": "furniture without nails, which can be lifted and moved whole",
-          "level": 15
+          "text": "furniture without nails, which can be lifted and moved whole; your own crafting grid grows to 2x2",
+          "level": 15,
+          "grants": {
+            "hand_grid.ring": 1
+          }
         },
         {
           "id": "mouldings",
@@ -71,8 +78,11 @@
         {
           "id": "fine_work",
           "name": "Fine Work",
-          "text": "furniture keeps its value when moved",
-          "level": 70
+          "text": "furniture keeps its value when moved; your own crafting grid grows to 3x3",
+          "level": 70,
+          "grants": {
+            "hand_grid.ring": 1
+          }
         },
         {
           "id": "master_builder",

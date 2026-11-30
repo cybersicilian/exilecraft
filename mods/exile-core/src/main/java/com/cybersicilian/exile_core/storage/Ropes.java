@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stockpiles;
@@ -8,10 +10,8 @@ import com.cybersicilian.exile_core.hints.ExileHints;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -27,8 +27,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Roping stick posts into stockpiles (Ian, 29 Nov 2026). Use cordage on a post to tie a rope to it, then on the next
@@ -39,11 +42,14 @@ import net.neoforged.neoforge.common.Tags;
  * refused with a reason; general quadrilaterals are not supported (the stockpile volume is a box).
  *
  * <p>Cutting a rope (shears or a blade on a post) or breaking a post drops the rope's cordage and dissolves any
- * stockpile it bounded; the blocks stay. The rope a player is holding (tied to one post, not yet strung) is kept in
- * memory per player, and is simply forgotten on a restart.
+ * stockpile it bounded; the blocks stay. The rope a player is holding (tied to one post, not yet strung) stays with
+ * the player ({@link #HOLDING}) through a logout or a restart, until it is strung, untied, or its post is gone.
  */
 public final class Ropes {
-    private static final Map<UUID, GlobalPos> HOLDING = new ConcurrentHashMap<>();
+    /** Where the rope a player holds is tied: a player attachment, so it survives a logout and a restart (#269). */
+    static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
+    private static final Supplier<AttachmentType<GlobalPos>> HOLDING = ATTACHMENTS.register("held_rope",
+            () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO)).serialize(GlobalPos.CODEC).build());
     private static final int TELL_RADIUS = 16;
 
     private Ropes() {}
@@ -57,8 +63,6 @@ public final class Ropes {
         return StockpileSizeTable.INSTANCE.sizeFor(ExileXp.of(player).level(Skill.CONSTRUCTION));
     }
 
-    static void forget(UUID player) { HOLDING.remove(player); }
-
     @Nullable
     private static StickPostBlockEntity post(Level level, BlockPos pos) {
         return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof StickPostBlockEntity p ? p : null;
@@ -71,39 +75,39 @@ public final class Ropes {
         if (here == null) return;
         Stockpiles.Size size = sizeFor(player);
         int reach = size.maxSide() + 1;
-        GlobalPos held = HOLDING.get(player.getUUID());
+        GlobalPos held = player.getExistingDataOrNull(HOLDING);
         StickPostBlockEntity from = held != null && held.dimension().equals(level.dimension()) ? post(level, held.pos()) : null;
 
         if (from == null) {
             if (here.ropes().size() >= StickPostBlockEntity.MAX_ROPES) {
-                say(player, Component.translatable("exile_core.stockpile.rope.full"));
+                Cue.no(player, pos);
                 return;
             }
-            HOLDING.put(player.getUUID(), GlobalPos.of(level.dimension(), pos.immutable()));
-            say(player, Component.translatable("exile_core.stockpile.rope.tied", reach));
+            player.setData(HOLDING, GlobalPos.of(level.dimension(), pos.immutable()));
+            level.playSound(null, pos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.6f, 1.3f);   // knotted on, paying out
             return;
         }
         BlockPos a = from.getBlockPos();
         if (a.equals(pos)) {
-            HOLDING.remove(player.getUUID());
-            say(player, Component.translatable("exile_core.stockpile.rope.untied"));
+            player.removeData(HOLDING);
+            level.playSound(null, pos, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 0.6f, 1.3f);
             return;
         }
         int dx = Math.abs(a.getX() - pos.getX()), dz = Math.abs(a.getZ() - pos.getZ());
         if (a.getY() != pos.getY()) {
-            say(player, Component.translatable("exile_core.stockpile.rope.not_level"));
+            Cue.no(player, pos);
             return;
         }
         if (dx > reach || dz > reach) {
-            say(player, Component.translatable("exile_core.stockpile.rope.too_far", reach));
+            Cue.no(player, pos);   // the rope won't reach (Construction lets it run longer)
             return;
         }
         if (from.ropeTo(pos) != null) {
-            say(player, Component.translatable("exile_core.stockpile.rope.already"));
+            Cue.no(player, pos);
             return;
         }
         if (from.ropes().size() >= StickPostBlockEntity.MAX_ROPES || here.ropes().size() >= StickPostBlockEntity.MAX_ROPES) {
-            say(player, Component.translatable("exile_core.stockpile.rope.full"));
+            Cue.no(player, pos);
             return;
         }
         int cost = StockpileSizeTable.INSTANCE.cordageFor(Math.sqrt((double) dx * dx + (double) dz * dz));
@@ -111,7 +115,7 @@ public final class Ropes {
         if (!player.getAbilities().instabuild) {
             int have = count(player.getInventory());
             if (have < cost) {
-                say(player, Component.translatable("exile_core.stockpile.rope.need", cost, have));
+                Cue.want(player, pos, Cue.of(StockpileRegistry.CORDAGE));
                 return;
             }
             used = consume(player, hand, cost);
@@ -122,11 +126,10 @@ public final class Ropes {
 
         List<BlockPos> loop = loop(level, a, pos);
         if (loop == null) {
-            HOLDING.put(player.getUUID(), GlobalPos.of(level.dimension(), pos.immutable()));
-            say(player, Component.translatable("exile_core.stockpile.rope.strung", cost));
+            player.setData(HOLDING, GlobalPos.of(level.dimension(), pos.immutable()));
             return;
         }
-        HOLDING.remove(player.getUUID());
+        player.removeData(HOLDING);
         close(player, level, loop, size);
     }
 
@@ -186,7 +189,7 @@ public final class Ropes {
     /** A loop has closed: make it a stockpile if it is four posts at the corners of a rectangle that fits. */
     private static void close(ServerPlayer player, ServerLevel level, List<BlockPos> loop, Stockpiles.Size size) {
         if (loop.size() != 4) {
-            say(player, Component.translatable("exile_core.stockpile.not_four", loop.size()));
+            refuse(player, loop);
             return;
         }
         Set<Integer> xs = new HashSet<>(), zs = new HashSet<>();
@@ -196,12 +199,12 @@ public final class Ropes {
             zs.add(p.getZ());
             // Each side runs along one axis: exactly one of x and z changes.
             if ((p.getX() != q.getX()) == (p.getZ() != q.getZ())) {
-                say(player, Component.translatable("exile_core.stockpile.not_rectangle"));
+                refuse(player, loop);
                 return;
             }
         }
         if (xs.size() != 2 || zs.size() != 2) {
-            say(player, Component.translatable("exile_core.stockpile.not_rectangle"));
+            refuse(player, loop);
             return;
         }
         int x0 = xs.stream().min(Integer::compare).orElseThrow(), x1 = xs.stream().max(Integer::compare).orElseThrow();
@@ -209,24 +212,23 @@ public final class Ropes {
         int y = loop.get(0).getY();
         int w = x1 - x0 - 1, d = z1 - z0 - 1;
         if (w < 1 || d < 1) {
-            say(player, Component.translatable("exile_core.stockpile.too_small"));
+            refuse(player, loop);
             return;
         }
         if (w > size.maxSide() || d > size.maxSide()) {
-            say(player, Component.translatable("exile_core.stockpile.too_big", size.maxSide(), size.maxSide()));
+            refuse(player, loop);
             return;
         }
         StockpileData data = StockpileData.get(level);
         Stockpiles.Area area = Stockpiles.Area.inside(new Pos(x0, y, z0), new Pos(x1, y, z1), size.maxHeight());
         if (!data.touching(new BlockPos(area.minX(), y, area.minZ()), new BlockPos(area.maxX(), area.topY(), area.maxZ())).isEmpty()) {
-            say(player, Component.translatable("exile_core.stockpile.overlaps"));
+            refuse(player, loop);
             return;
         }
         data.add(area, size.maxHeight());
         Stockpiles.Area live = StockpileWatcher.recompute(level, area);
         level.playSound(null, new BlockPos(x0, y, z0), SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1f, 0.8f);
-        say(player, Component.translatable("exile_core.stockpile.marked", w, d, live.height(),
-                live.capacity() * StockpileSizeTable.INSTANCE.perCell()));
+        Cue.done(level, new BlockPos(x0, y, z0));   // the floor and the tally slate appear on the corner post
         ExileHints.fire(player, "stockpile", "exile_core:stockpile");
     }
 
@@ -244,7 +246,6 @@ public final class Ropes {
             refund(level, pos, r);
         }
         level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1f, 1f);
-        say(player, Component.translatable("exile_core.stockpile.rope.cut"));
     }
 
     /** A post is going: its ropes come down with it, and any stockpile it cornered is gone. */
@@ -281,11 +282,13 @@ public final class Ropes {
         StickPostBlockEntity o = post(level, owner);
         if (o != null) o.clearStockpile();
         double cx = (a.minX() + a.maxX() + 1) / 2.0, cz = (a.minZ() + a.maxZ() + 1) / 2.0;
-        Component msg = Component.translatable("exile_core.stockpile.dissolved");
-        for (ServerPlayer p : level.players()) {
-            if (p.distanceToSqr(cx, a.y(), cz) <= TELL_RADIUS * TELL_RADIUS) p.displayClientMessage(msg, true);
-        }
+        // the cordon drops: everyone near hears the rope go slack
+        level.playSound(null, cx, a.y(), cz, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 1f, 0.8f);
     }
 
-    private static void say(ServerPlayer player, Component msg) { player.displayClientMessage(msg, true); }
+    /** A loop that won't make a stockpile: dust puffs at each of its posts, and the knock. */
+    private static void refuse(ServerPlayer player, List<BlockPos> loop) {
+        for (BlockPos p : loop) Cue.mark(player, p);
+        if (!loop.isEmpty()) Cue.no(player, loop.get(loop.size() - 1));
+    }
 }

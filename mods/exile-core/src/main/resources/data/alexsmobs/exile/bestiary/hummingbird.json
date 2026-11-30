@@ -1,0 +1,16 @@
+{
+  "entity": "alexsmobs:hummingbird",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:flower_forest",
+    "#minecraft:is_forest"
+  ],
+  "drops": "alexsmobs:entities/hummingbird",
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.hummingbird.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.hummingbird.behaviour"
+}

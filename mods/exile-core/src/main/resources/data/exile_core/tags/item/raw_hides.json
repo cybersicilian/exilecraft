@@ -1,0 +1,17 @@
+{
+  "values": [
+    "exile_core:raw_hide",
+    {
+      "id": "naturalist:hide",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:kangaroo_hide",
+      "required": false
+    },
+    {
+      "id": "species:frozen_meat",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "entity": "undergarden:muncher",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "undergarden:undergarden"
+  ],
+  "drops": "undergarden:entities/muncher",
+  "lore": "exile_core.bestiary.undergarden.muncher.lore",
+  "behaviour": "exile_core.bestiary.undergarden.muncher.behaviour"
+}

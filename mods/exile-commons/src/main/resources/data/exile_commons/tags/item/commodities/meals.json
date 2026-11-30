@@ -8,6 +8,14 @@
     "minecraft:cooked_mutton",
     "minecraft:cooked_rabbit",
     "minecraft:cooked_cod",
-    "minecraft:cooked_salmon"
+    "minecraft:cooked_salmon",
+    {
+      "id": "#culturaldelights:commodities/meals",
+      "required": false
+    },
+    {
+      "id": "autumnity:pumpkin_bread",
+      "required": false
+    }
   ]
 }

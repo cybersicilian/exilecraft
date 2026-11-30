@@ -12,6 +12,9 @@
     "C": {
       "item": "createaddition:capacitor"
     },
+    "G": {
+      "tag": "c:ingots/graphite"
+    },
     "R": {
       "tag": "c:rods/iron"
     },
@@ -20,7 +23,7 @@
     }
   },
   "pattern": [
-    "  A  ",
+    " GAG ",
     " BSB ",
     "BSRSB",
     " BCB "

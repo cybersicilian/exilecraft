@@ -1,0 +1,15 @@
+{
+  "entity": "creeperoverhaul:bamboo_creeper",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "drops": "creeperoverhaul:entities/bamboo_creeper",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.bamboo_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.bamboo_creeper.behaviour"
+}

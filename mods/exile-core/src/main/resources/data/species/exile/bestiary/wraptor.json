@@ -1,0 +1,19 @@
+{
+  "entity": "species:wraptor",
+  "kind": "creature",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:warped_forest",
+    "species:wraptor_coop"
+  ],
+  "drops": "species:entities/wraptor",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.species.wraptor.lore",
+  "behaviour": "exile_core.bestiary.species.wraptor.behaviour"
+}

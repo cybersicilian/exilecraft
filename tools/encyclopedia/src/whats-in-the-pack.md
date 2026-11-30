@@ -21,7 +21,7 @@ Cohesion tests every mod must pass:
 1. It has a place on the spine: it gates something, or something gates it.
 2. Its materials and power trade with the other pillars, so no pillar is a dead end.
 3. It shows up in the quest book with a reason to engage.
-4. It doesn't duplicate a job another pillar already owns (one storage system, one main ore set, one power currency).
+4. It doesn't duplicate a job another pillar already owns (one storage system, one main ore set, one power currency). Its content can still come in, reworked into that pillar's system (Design tab, one-mod rule 7).
 
 ### Design principle: tech is physical, and it makes things better
 
@@ -177,7 +177,7 @@ A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful 
 
 Exile Core replaces the quest book as the spine. It's a NeoForge 1.21.1 mod we write, scaffolded through Modlab's `neoforge-mod` template. It owns four systems, and each one has a deliberate hook into tech:
 
-1. **Character level and talent tree.** XP comes from kills, bosses and map clears. Talent points unlock nodes, and some nodes are tech keystones: faster Create kinetics near the player, an extra AE2 channel per terminal, Oritech addon slots.
+1. **Skills, character level and perks.** Every skill feeds one character level, as in Skyrim, with no cap (Ian, 29 Nov 2026). Each level gives a perk point for any skill's constellation and an attribute pick, and every tenth level a feat. The tech hooks are perks, such as Engineering's Hand Crank, Overclock and Factory Mind; the separate talent tree is gone. The Skills and perks tab has the detail and wins on skills.
 2. **Gear affixes and rarity, through Apotheosis.** Apotheosis rolls tiered affixes and sockets onto Tinkers gear, and Exile Core ties affix tier to map tier. A Tinkers build you make yourself can be socketed and rerolled until it's as strong as one that dropped. Rerolling and adding affixes uses currency.
 3. **Currency and essences.** These are the ARPG's crafting orbs. They drop in the early game, then can be made by tech: Create mixing and pressing turns essences into currency, and AE2 can autocraft the common ones. That's the main loop that ties combat to factories.
 4. **Map tiers and the map device.** The endgame is tiered instanced maps, like CtE2. Each map device tier is built from tech parts (Create components first, then AE2 processors, then Oritech alloys). Each map tier drops exotic materials that the next tech tier needs.
@@ -194,7 +194,7 @@ The bridges we write or configure:
 
 How you eat and where you live set how fast you learn (Ian, 28 Nov 2026). The idea is lifted from Eco's food and housing and from RuneScape's skilling, built as our own systems in Exile Core. Ian's earlier mceco project brought Eco into Minecraft, and its designs are the first place to reuse from.
 
-**Skills, RuneScape style.** Alongside the combat level, Exile Core tracks gathering and making skills, each levelled by doing it:
+**Skills, RuneScape style.** Alongside the Fight skills, Exile Core tracks gathering and making skills, each levelled by doing it:
 
 | Skill | Levelled by | What its levels unlock |
 | --- | --- | --- |
@@ -278,12 +278,13 @@ Tinkers already smelts and casts. Ian wants a third, hands-on step, shaping, and
 
 1. **Smelt.** The smeltery melts and alloys. The alloy and how pure the melt is set the material, and impurities show up later as flaws.
 2. **Cast.** Casting gives a rough blank, not a finished part. The cast you use sets the family (blade, axe head, plate), and a two-metal pour gives a pattern-welded blank.
-3. **Heat and shape.** Heat the blank at a hearth, then work it on the anvil. Hammer moves (draw, bend, upset, punch, fold) move a work bar toward a target, in the style of the TerraFirmaCraft anvil. Your hits pick the profile and set quality:
-   - **Profile:** for a blade, straight, curved, leaf or broad; fullers and serration; for armor, the plate shape. Each profile is its own part variant with its own texture and stat lean (a curved blade is faster, a broad one heavier).
-   - **Quality:** five grades, Rough to Masterwork, from how efficiently you reached the target. Quality is a stat multiplier, and through the Apotheosis bridge it raises the number of affix and socket slots.
+3. **Heat and shape.** Heat the metal at a hearth (better heat buys more working time), lay it on an anvil and choose the part. The part's own 16x16 sprite is chalked across the anvil's face, with the lump of metal at its root, and you draw the metal out over it with a hammer. Each blow lands on the sprite pixel you hit:
+   - **Drawing out:** a blow inside the chalk line where there is no metal yet pushes metal from the lump onto the edge nearest the blow, so the part grows toward where you strike. It is done when no pixel is left to reach or the lump is spent; every pixel never reached is a hole in the part.
+   - **Marks:** a blow on a full pixel thins it, and a second one tears it through; a blow just over the line throws a burr, which costs metal; below working heat a blow cracks the pixel, unless the metal can be cold-worked (copper, bronze), when it work-hardens instead. Thinning and holes stay on the part and on the finished tool, pixel for pixel.
+   - **Quality:** five grades, Rough to Masterwork, from the fewest blows the part needed over the blows you struck, capped by the marks (thinning or a burr at most Fine, one hole Plain, more Rough) and by the anvil (a stone block caps at Plain). Quality is a stat multiplier, and through the Apotheosis bridge it raises the number of affix and socket slots.
    - **Folding** two metals gives a visible Damascus pattern on the texture and a small trait.
 4. **Quench and temper.** Quench in water, oil or a Create-made quench fluid. How long you wait before quenching leaves temper colors on the steel (straw, bronze, blue) and trades hardness against toughness.
-5. **Assemble** at the Tinker Station as usual. The finished tool shows every choice: material color, profile, fold pattern, temper tint and a maker's mark.
+5. **Assemble** at the Tinker Station as usual. The finished tool shows every choice: material color, the marks of its forging, fold pattern, temper tint and a maker's mark.
 
 The tech link: Create can press blanks into shape at a fixed quality. Heat and Create-made forge oil raise that quality, but Masterwork stays hand-made unless a late-tier machine unlocks it. As in TFC Forge, you have to forge a pattern by hand once before you can automate it.
 
@@ -380,7 +381,7 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Gear (conflicts) | Stuff & Additions (tools), Protection Pixel (armor), Goggles (helmets) | The gear rule says no non-Tinkers gear: their tools and armor become Tinkers modifiers or parts, and the goggle function becomes a Tinkers helmet modifier |
 | Building and decor | Deco, Design n' Decor, Framed, Copycats+, Bits 'n' Bobs, Interiors, Wooden Sails, Harmonics, Let The Adventure Begin (structures) | Fine as they are. Let The Adventure Begin's structure loot goes into the Exile Core loot tables |
 | Food | Garnished, Confectionery, Cafe | Fine; they feed the flask recipes |
-| Economy | Numismatics | Cut. Copper, silver, gold and platinum coins replace it as trade money, and orbs stay crafting currency |
+| Economy | Numismatics | Cut. Copper, silver and gold coins and diamond chips replace it as trade money, and orbs stay crafting currency |
 
 Not on 1.21.1, so they're out unless we port them: Destroy (1.20.1), Northstar (1.20.1), Interactive (1.20.1), Steam 'n' Rails official (1.20.1), Dynamic Village (1.20.1), Blazing Hot (1.20.1). Destroy's kinetic parts are on 1.21.1 as Petrol's Parts.
 
@@ -407,6 +408,21 @@ How we'd make it fit:
 
 With a private fork, these changes go into CelesTech's own code instead of being worked around: asteroid loot tables, implants writing Exile Core stats, its gear removed, and its machines merged into the shared ore chain. Risk: the upstream alpha will keep changing, so the fork tracks it and we rebase on each release we want. Oritech stays the fallback late tier.
 
+### One space spine: Ad Astra against CelesTech, Creating Space and Cosmonautics (#333)
+
+Checked on Modrinth on 2026-11-29. There is one space spine, so one mod leads each job and the rest are routes into it or stay out.
+
+| | Ad Astra | CelesTech | Creating Space | Create Cosmonautics |
+| --- | --- | --- | --- | --- |
+| NeoForge 1.21.1 | Yes, 1.16.26 (2026-09-13), stable; needs Resourceful Lib, Resourceful Config, Botarium | Yes, only that; 0.1.10 alpha | Yes, 1.7.23 (2026-10-21) | Yes, only that; 26.08.307 beta |
+| License | Terrarium Licence: pack use only, no modified copies | All Rights Reserved; private fork, never published | MIT | GPL-3.0-or-later |
+| Content | Four rocket tiers, a rover, space suits, oxygen distribution, fuel refining, its own generators, cables and machines, three metals (desh, ostrum, calorite), about 250 building blocks, five bodies (Moon, Mars, Venus, Mercury, Glacio) | Star power, uncrewed asteroid missions, implants, drones, the Stellar Cannon | Rockets built as Create contraptions, three planets | Crewed rockets on Sable physics, titanium, orbit and the Moon |
+| Fit with Oritech FE | Botarium speaks FE, but its generators, cables and processing machines make Oritech's outputs a second way (rule 1) | FE; its crusher and arc furnace are already cut back to Oritech's chain | Create rotation only, no FE | Create kinetics; the weave hands CelesTech's titanium into its hull alloy |
+| Acts 8-9 ladder | A whole second ladder: its metals collide with ours (rule 11), its space suits are gear outside Tinkers (rule 6) | Already placed: Act 8 star power, Act 9 space tier | Would duplicate Cosmonautics' rockets | Already placed: Act 9 rockets |
+| Server cost | About ten more dimensions (each body and its orbit), each generated and ticked | No new dimension | Three planets and their orbits | Sable steps once per tick; one Moon |
+
+**Recommendation: Ad Astra stays out.** It would be the most finished space mod in the pack, but every job it does is already someone's: Cosmonautics flies the crew to orbit and the Moon, CelesTech owns star power and the late machines, Oritech owns ore processing and power, and Tinkers owns suits. Taking it would mean cutting most of it back to its planets, and its licence forbids the fork that would need. Nothing else changes: the late-tech call (Cosmonautics for crewed flight, CelesTech for the rest, Creating Space cut) stands. If the Moon alone ever feels thin, Ad Astra's planets are the one piece worth asking its authors about.
+
 ## Frontier track: Terraria-style bosses, biomes and town folk
 
 This track brings Terraria's kind of play into the pack: summonable progression bosses, biomes you notice the moment you walk in, and town folk who move into houses you build (Ian, 28 Nov 2026). It starts at Terraria 1.1.2 scale, a handful of early bosses, and grows toward Calamity and Thorium scale over later waves.
@@ -431,7 +447,7 @@ This is the detailed roster behind the spine's ladder; the spine diagram stays t
 | 3 | The Mossback Engine (ours) | Verdigris Wilds shrine, by repairing its heart with Create parts | Gearwork Heart | First electricity (Crafts and Additions) |
 | 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the only way into the Nether |
 | 5 | Mowzie's overworld bosses | Their own structures | Their cores (spine thread) | Per the spine |
-| 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart | Echo resonators: enchanting and Ars tier |
+| 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart (Deeper and Darker's Heart of the Deep, renamed; it also lights the Otherside portal) | Echo resonators: enchanting and Ars tier; the Otherside, the Warden's realm (#328) |
 | 7 | The Wither, reworked | Nether fortress altar | Nether Star | AE2 and Oritech power |
 | 8 | The Ender Dragon, reworked | The End | Seal Shard | Hardmode: the Second Starfall begins |
 | 9 | Second wave (later): three war engines of the old artificer order: the Siege Loom, the Cannon Walker and the Drill Abbot | Woken by the Second Starfall, each called at its buried hangar | One core each: Loom Core, Walker Core, Abbot Core | Late tech, the CelesTech space tier |
@@ -514,7 +530,7 @@ The first nine residents:
 | Resident | Arrives when | Offers |
 | --- | --- | --- |
 | Wayfinder | The first valid room exists | Advice: shows the next Ledger step and opens its recipes in the recipe viewer |
-| Peddler | A player carries any coin (copper, silver, gold or platinum) | Torches, rope, basic Create parts, Tinkers patterns |
+| Peddler | A player carries any coin (copper, silver, gold or a diamond chip) | Torches, rope, basic Create parts, Tinkers patterns |
 | Mender | Any player owns a flask | Heals for coins, refills flasks, clears debuffs |
 | Tinker-Smith | A Tinkers smeltery is built | Casts, patterns and repairs; buys spare materials |
 | Sapper | A player holds an explosive | Mining charges and Create Big Cannons ammo |
@@ -660,7 +676,7 @@ The weaker town sets the best link a pair can have. Carts, boats and trains on t
 5. Found a town with a Charter block from the Ledger. Villagers migrate in when it has rooms, food and jobs; town folk follow by Frontier's rules.
 6. Defend it. Raids and Dissonance hit Safety, and a lost fight costs stock and people.
 
-**Money stays bounded.** Trade money is four coins: copper, silver, gold and platinum, with 100 of each worth one of the next (Ian, 28 Nov 2026). They replace Numismatics, ride in a coin purse or a chest, and merge and split on their own. Orbs stay crafting currency that villages don't buy. Each act has a top coin: copper in Acts 0 to 1, silver in 2 to 4, gold in 5 to 7, platinum from Act 8. Coins enter when a settlement buys from a player and as mob, boss and dungeon drops (mobs killed with no player nearby drop none, so farms don't mint coins), and leave through purchases, wages, rent, repairs and rerolls, so the supply can't run away. Coins that build up in a treasury are what lets a town buy more, so a well-run town is a richer customer.
+**Money stays bounded.** Trade money is four coins: copper, silver and gold coins and the diamond chip, with 100 of each worth one of the next (Ian, 28 Nov 2026). They replace Numismatics, ride in a coin purse or a chest, and merge and split on their own. Orbs stay crafting currency that villages don't buy. Each act has a top coin: copper in Acts 0 to 1, silver in 2 to 4, gold in 5 to 7, platinum from Act 8. Coins enter when a settlement buys from a player and as mob, boss and dungeon drops (mobs killed with no player nearby drop none, so farms don't mint coins), and leave through purchases, wages, rent, repairs and rerolls, so the supply can't run away. Coins that build up in a treasury are what lets a town buy more, so a well-run town is a richer customer.
 
 **Chunk loading is paid for by the economy.** Away from players, chunks stay loaded only because a settlement keeps them (Ian, 28 Nov 2026). There are no standalone chunk loaders in the pack. Settlements themselves never need loading, because their ledger simulates while unloaded; loading is for your machines and farms.
 

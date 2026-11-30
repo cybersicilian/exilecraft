@@ -1,0 +1,19 @@
+{
+  "entity": "aquamirae:anglerfish",
+  "kind": "monster",
+  "act": 4,
+  "level": 32,
+  "habitat": [
+    "minecraft:deep_frozen_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "drops": "aquamirae:entities/anglerfish",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_frontier.bestiary.aquamirae.anglerfish.lore",
+  "behaviour": "exile_frontier.bestiary.aquamirae.anglerfish.behaviour"
+}

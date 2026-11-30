@@ -1,0 +1,16 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): every structure in it is cut; frequency 0 keeps the set valid.",
+  "structures": [
+    {
+      "structure": "nova_structures:mangrove_witch_hut",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "spacing": 32,
+    "separation": 8,
+    "salt": 594,
+    "type": "minecraft:random_spread",
+    "frequency": 0.0
+  }
+}

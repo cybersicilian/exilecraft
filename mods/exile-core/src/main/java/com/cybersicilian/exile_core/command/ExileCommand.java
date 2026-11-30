@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.api.PollutionAccess;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.world.RoomSummaries;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
@@ -19,7 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * {@code /exile stats} and {@code /exile scanroom}: the first slice's way to see the rules working before the
- * skill book and HUD exist (#5).
+ * skill book and HUD exist (#5). {@code /exile hop} (operators and portals only) lands a portal arrival on the rim.
  */
 public final class ExileCommand {
     private ExileCommand() {}
@@ -52,7 +53,6 @@ public final class ExileCommand {
                     double score = HomeScore.roomScore(room, 0);
                     RoomSummary summary = RoomSummaries.of(player.level(), room);
                     PlayerData data = ExileXp.of(player);
-                    if (score > 0) data.recordRoom(at.asLong(), score);
                     java.util.List<String> problems = HomeScore.problems(room);
                     String verdict = score > 0 ? String.format("Room scores %.1f", score)
                             : problems.isEmpty() ? "Not a home room yet: it needs a bed or a seat"
@@ -62,9 +62,25 @@ public final class ExileCommand {
                             "Volume %d, floor %d, doors %d, windows %d, light %d, furniture %s, work %s",
                             summary.volume(), room.floorArea(), summary.doors(), summary.windows(),
                             summary.light(), summary.furniture(), summary.workBlocks())), false);
+                    com.cybersicilian.exile.rules.RoomClimate.Effects fx = summary.climate();
+                    com.cybersicilian.exile.rules.RoomClimate.Reading now = com.cybersicilian.exile.rules.RoomClimate.read(
+                            fx, RoomClimates.outdoor(player.level(), at), RoomClimates.sunNow(player.level()));
+                    ctx.getSource().sendSuccess(() -> Component.literal(String.format(
+                            "Climate %.1f °C %s, humidity %.2f %s, food keeps as %s (heat %d, cold %d, water %d,"
+                                    + " sky glass %d, cover %d, insulation %.2f)",
+                            now.tempC(), now.warmth().id(), now.humidity(), now.wetness().id(),
+                            now.storage().name().toLowerCase(), fx.heat(), fx.cold(), fx.water(), fx.skyGlass(),
+                            fx.cover(), fx.insulation())), false);
+                    com.cybersicilian.exile.rules.CleanRoom.Verdict clean = com.cybersicilian.exile.rules.CleanRoom.judge(
+                            summary, com.cybersicilian.exile_core.world.CleanRooms.INSTANCE.spec());
+                    ctx.getSource().sendSuccess(() -> Component.literal(String.format(
+                            "Clean room: %s (filters %d of %d, clean surfaces %.0f%%)",
+                            clean.failed().map(t -> "fails " + t.id()).orElse("clean"), clean.filters(),
+                            clean.filtersNeeded(), clean.share() * 100)), false);
                     ctx.getSource().sendSuccess(() -> Component.literal(String.format(
                             "Home x%.2f, total XP multiplier x%.2f", data.homeMultiplier(), data.multiplier())), false);
                     return 1;
-                })));
+                }))
+                .then(com.cybersicilian.exile_core.compat.portals.PortalHop.command()));
     }
 }

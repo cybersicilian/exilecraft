@@ -1,0 +1,18 @@
+{
+  "entity": "endermanoverhaul:end_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:end_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/end_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.end_enderman.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.end_enderman.behaviour"
+}

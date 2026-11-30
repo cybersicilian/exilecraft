@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:vex",
+  "kind": "monster",
+  "act": 2,
+  "habitat": [
+    "minecraft:mansion",
+    "#minecraft:village"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.minecraft.vex.lore",
+  "behaviour": "exile_core.bestiary.minecraft.vex.behaviour"
+}

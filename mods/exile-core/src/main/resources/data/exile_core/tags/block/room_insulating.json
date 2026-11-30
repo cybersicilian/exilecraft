@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:wool",
+    "#minecraft:dirt",
+    "#minecraft:terracotta",
+    "minecraft:hay_block",
+    "minecraft:mud_bricks",
+    "minecraft:packed_mud"
+  ]
+}

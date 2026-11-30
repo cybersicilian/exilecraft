@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Stockpiles;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,7 +14,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The corner post's view of its stockpile (empty hand on a corner post), and taking from it: a kind with one on top
@@ -28,8 +29,8 @@ public final class StockpileView {
     static void use(ServerPlayer player, ServerLevel level, BlockPos pos) {
         Stockpiles.Area area = StockpileData.get(level).byCorner(pos);
         if (area == null) {
-            Stockpiles.Size size = Ropes.sizeFor(player);
-            player.displayClientMessage(Component.translatable("exile_core.stockpile.post", size.maxSide(), size.maxSide(), size.maxHeight()), true);
+            // a bare post: a ghost of cordage says what it is for (rope four posts into a rectangle)
+            Cue.show(player, pos, Cue.of(StockpileRegistry.CORDAGE));
             return;
         }
         sendView(player, level, pos, area);
@@ -39,8 +40,8 @@ public final class StockpileView {
         List<StockpilePayloads.Entry> entries = StockpileService.INSTANCE.view(level, area);
         int used = 0;
         for (StockpilePayloads.Entry e : entries) used += e.count();
-        PacketDistributor.sendToPlayer(player, new StockpilePayloads.View(post, used,
-                area.capacity() * StockpileSizeTable.INSTANCE.perCell(), area.height(), StockpileData.get(level).cap(area), entries));
+        ToClient.send(player, new StockpilePayloads.View(post, used,
+                area.capacity() * StockpileData.get(level).perCell(area), area.height(), StockpileData.get(level).cap(area), entries));
     }
 
     static void take(ServerPlayer player, StockpilePayloads.Take msg) {
@@ -53,7 +54,7 @@ public final class StockpileView {
         if (item == Items.AIR) return;
         ItemStack got = StockpileService.INSTANCE.takeFromTop(level, area, item, msg.stack() ? new ItemStack(item).getMaxStackSize() : 1);
         if (got.isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_core.stockpile.buried", new ItemStack(item).getHoverName()), true);
+            Cue.no(player, pos);   // none of it on top: it is buried under other piles
         } else {
             if (!player.getInventory().add(got) && !got.isEmpty()) player.drop(got, false);
             InventoryLock.evict(player);

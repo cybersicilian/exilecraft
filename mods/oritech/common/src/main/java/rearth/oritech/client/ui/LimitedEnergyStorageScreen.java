@@ -1,5 +1,6 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.util.EnergyUnits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import rearth.oritech.api.networking.NetworkManager;
@@ -37,7 +38,7 @@ public class LimitedEnergyStorageScreen extends EnergyStorageScreen<LimitedEnerg
                        .withTextColor(LabelWidget.DARK_TEXT)
                        .withLogarithmicScale(true)
                        .withSnapValues(createNiceRateSteps(max))
-                       .withValueFormatter(value -> Component.translatable("tooltip.oritech.rf_rate", TooltipHelper.getEnergyText(value)));
+                       .withValueFormatter(value -> Component.translatable("tooltip.oritech.rf_rate", EnergyUnits.watts((double) value)));
         
         addComponent(slider);
     }

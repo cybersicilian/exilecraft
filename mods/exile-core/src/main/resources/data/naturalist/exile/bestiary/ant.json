@@ -1,0 +1,17 @@
+{
+  "entity": "naturalist:ant",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_plains",
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna"
+  ],
+  "drops": "naturalist:entities/ant",
+  "lore": "exile_core.bestiary.naturalist.ant.lore",
+  "behaviour": "exile_core.bestiary.naturalist.ant.behaviour",
+  "weaknesses": [
+    "blunt"
+  ]
+}

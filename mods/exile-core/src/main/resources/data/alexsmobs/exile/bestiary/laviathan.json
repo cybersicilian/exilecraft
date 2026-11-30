@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:laviathan",
+  "kind": "creature",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "alexsmobs:entities/laviathan",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.laviathan.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.laviathan.behaviour"
+}

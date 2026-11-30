@@ -1,27 +1,43 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "misc",
-  "pattern": [
-    " S ",
-    "GAG",
-    " N "
-  ],
   "key": {
     "A": {
       "item": "create:andesite_casing"
     },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
     "G": {
       "tag": "c:glass_blocks"
     },
-    "S": {
-      "item": "create:shaft"
-    },
     "N": {
       "tag": "c:ingots/nickel"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "create:shaft"
     }
   },
+  "pattern": [
+    "  S  ",
+    "GPAPG",
+    "FNNNF"
+  ],
   "result": {
-    "id": "create_mechanical_extruder:mechanical_extruder",
-    "count": 1
-  }
+    "count": 1,
+    "id": "create_mechanical_extruder:mechanical_extruder"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_mechanical_extruder"
+    }
+  ]
 }

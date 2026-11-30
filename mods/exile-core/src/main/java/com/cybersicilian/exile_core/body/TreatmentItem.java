@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.Treatments.Treatment;
 import java.util.Optional;
@@ -57,11 +58,12 @@ public final class TreatmentItem extends Item {
     private void apply(ItemStack stack, ServerPlayer healer, ServerPlayer patient) {
         Optional<BodyPart> part = ExileBody.treatNeediest(patient, treatment);
         if (part.isEmpty()) {
-            healer.displayClientMessage(Component.translatable("exile_core.body.nothing_to_treat"), true);
+            Cue.no(healer, patient.position().add(0, 1, 0));
             return;
         }
         stack.consume(1, healer);
-        Component what = Component.translatable("exile_core.body.treatment." + treatment.name().toLowerCase(java.util.Locale.ROOT));
-        healer.displayClientMessage(Component.translatable("exile_core.body.treated", what, ExileBody.name(part.get())), true);
+        // the wrap goes on: a soft cloth sound; the part shows bandaged or splinted on the patient's body figure
+        patient.level().playSound(null, patient.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(),
+                net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.2f);
     }
 }

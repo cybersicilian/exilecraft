@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:gumbeeper",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "alexscaves:candy_cavity"
+  ],
+  "drops": "alexscaves:entities/gumbeeper",
+  "lore": "exile_core.bestiary.alexscaves.gumbeeper.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.gumbeeper.behaviour"
+}

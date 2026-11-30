@@ -1,0 +1,10 @@
+{
+  "entity": "crittersandcompanions:otter",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_river"
+  ],
+  "lore": "exile_core.bestiary.crittersandcompanions.otter.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.otter.behaviour"
+}

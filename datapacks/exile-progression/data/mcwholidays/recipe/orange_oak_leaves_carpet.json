@@ -1,0 +1,16 @@
+{
+  "group": "carpetleaves",
+  "key": {
+    "P": {
+      "item": "chipped:orange_oak_leaves"
+    }
+  },
+  "pattern": [
+    "PPP"
+  ],
+  "result": {
+    "count": 9,
+    "id": "mcwholidays:orange_oak_leaves_carpet"
+  },
+  "type": "minecraft:crafting_shaped"
+}

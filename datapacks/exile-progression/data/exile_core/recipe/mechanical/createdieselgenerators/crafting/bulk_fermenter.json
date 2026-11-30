@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/bronze"
+    },
+    "B": {
+      "tag": "c:barrels/wooden"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "W": {
+      "item": "create:whisk"
+    }
+  },
+  "pattern": [
+    "AAAA",
+    "PBWP",
+    "AAAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createdieselgenerators:bulk_fermenter"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    }
+  ]
+}

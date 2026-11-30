@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:ingots/steel"
+    },
+    "i": {
+      "tag": "c:ingots/nickel"
+    },
+    "s": {
+      "item": "createaddition:copper_spool"
+    }
+  },
+  "pattern": [
+    "iii",
+    "csc",
+    "iii"
+  ],
+  "result": {
+    "count": 4,
+    "id": "oritech:magnetic_coil"
+  },
+  "type": "minecraft:crafting_shaped"
+}

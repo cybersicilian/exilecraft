@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -8,7 +9,9 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -18,6 +21,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The hands-on side of crafting: the inventory's grid shrinks to its top-left cell, the crafting stump is worked
@@ -26,8 +30,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * item use, so sneak-using a cell with coins in hand reaches the stump.
  */
 public final class CraftingEvents {
-    /** Menu slots 2 to 4 of the player's inventory menu: the 2x2 grid minus its top-left cell (slot 1). */
-    private static final int FIRST_LOCKED = 2, LAST_LOCKED = 4;
 
     @SubscribeEvent
     public void onUse(PlayerInteractEvent.RightClickBlock event) {
@@ -41,7 +43,7 @@ public final class CraftingEvents {
         if (state.is(Blocks.CRAFTING_TABLE)) {
             if (sneak && !held.isEmpty()) return; // placing a block against it
             claim(event);
-            if (!level.isClientSide) player.displayClientMessage(Component.translatable("exile_core.crafting.table_shut"), true);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);   // the old table is shut; the stump is the bench
             return;
         }
         if (!(state.getBlock() instanceof CraftingStumpBlock)) return;
@@ -57,6 +59,8 @@ public final class CraftingEvents {
                 else stump.showCost(sp, r, c);
             } else if (held.isEmpty()) {
                 stump.take(sp, r, c);
+            } else if (com.cybersicilian.exile_core.food.kitchen.Handwork.work(sp, stump, held, r, c)) {
+                // a hand tool worked the ingredient on this cell (rolling pin, mortar and pestle)
             } else {
                 stump.place(sp, held, r, c, sneak);
             }
@@ -81,10 +85,26 @@ public final class CraftingEvents {
         if (event.getEntity() instanceof Player player) lockHandGrid(player.inventoryMenu);
     }
 
-    static void lockHandGrid(InventoryMenu menu) {
-        for (int i = FIRST_LOCKED; i <= LAST_LOCKED; i++) {
+    /**
+     * Other menus that carry their own copy of the hand grid (Curios' inventory-with-accessories, which the pack opens
+     * in place of the vanilla inventory) get the same one cell, checked every tick on both sides because such a menu
+     * can rebuild its slots (a Curios page turn).
+     */
+    @SubscribeEvent
+    public void onTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.containerMenu != player.inventoryMenu) lockHandGrid(player.containerMenu);
+    }
+
+    /**
+     * Locks every cell but the first of each 2x2 crafting grid in {@code menu}: the hand grid, wherever a menu shows
+     * it. Bigger grids (tables, stations) are left alone.
+     */
+    static void lockHandGrid(AbstractContainerMenu menu) {
+        for (int i = 0; i < menu.slots.size(); i++) {
             Slot old = menu.slots.get(i);
-            if (old instanceof LockedSlot) continue;
+            if (old instanceof LockedSlot || old instanceof ResultSlot || old.getContainerSlot() == 0) continue;
+            if (!(old.container instanceof CraftingContainer grid) || grid.getWidth() != 2 || grid.getHeight() != 2) continue;
             LockedSlot locked = new LockedSlot(old.container, old.getContainerSlot(), old.x, old.y);
             locked.index = old.index;
             menu.slots.set(i, locked);

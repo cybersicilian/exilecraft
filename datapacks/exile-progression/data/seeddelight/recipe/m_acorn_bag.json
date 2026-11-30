@@ -1,0 +1,37 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "seeddelight:acorn_bag"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

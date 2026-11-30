@@ -13,8 +13,10 @@ import terrablender.api.RegionType;
 import terrablender.api.Regions;
 
 /**
- * Only loaded when TerraBlender is installed. One overworld region where the redwood grove takes the place of old
- * growth spruce taiga: cool, wet, inland, the climate redwoods want.
+ * Only loaded when TerraBlender is installed. One overworld region where our biomes take vanilla ones' climate slots:
+ * the redwood grove for old growth taiga (cool, wet, inland); the Sedgemere for swamp (low, wet ground by water); the
+ * Chalk Downs for sunflower plains (open, rolling grassland); the Hazel Coppice for dark forest (temperate woodland).
+ * The ring layer then keeps each to its ring (rings/overworld.json).
  */
 public final class TerraBlenderCompat {
     private TerraBlenderCompat() {
@@ -34,6 +36,9 @@ public final class TerraBlenderCompat {
             addModifiedVanillaOverworldBiomes(mapper, builder -> {
                 builder.replaceBiome(Biomes.OLD_GROWTH_SPRUCE_TAIGA, WildBiomes.REDWOOD_GROVE);
                 builder.replaceBiome(Biomes.OLD_GROWTH_PINE_TAIGA, WildBiomes.REDWOOD_GROVE);
+                builder.replaceBiome(Biomes.SWAMP, WildBiomes.SEDGEMERE);
+                builder.replaceBiome(Biomes.SUNFLOWER_PLAINS, WildBiomes.CHALK_DOWNS);
+                builder.replaceBiome(Biomes.DARK_FOREST, WildBiomes.HAZEL_COPPICE);
             });
         }
     }

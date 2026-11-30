@@ -1,0 +1,15 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    {
+      "id": "terralith:tropical_jungle",
+      "required": false
+    },
+    {
+      "id": "terralith:rocky_jungle",
+      "required": false
+    }
+  ]
+}

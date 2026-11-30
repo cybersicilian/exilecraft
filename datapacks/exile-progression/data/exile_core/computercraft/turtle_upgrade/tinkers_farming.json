@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "computercraft:tool",
+  "adjective": {
+    "translate": "upgrade.minecraft.diamond_hoe.adjective"
+  },
+  "item": {
+    "tag": "exile_core:turtle_tools/farming"
+  },
+  "damageMultiplier": 1.0,
+  "allowEnchantments": true,
+  "consumeDurability": "always",
+  "breakable": "computercraft:turtle_hoe_harvestable"
+}

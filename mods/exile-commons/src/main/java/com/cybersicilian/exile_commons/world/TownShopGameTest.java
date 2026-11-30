@@ -1,0 +1,210 @@
+package com.cybersicilian.exile_commons.world;
+
+import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.town.Relationship;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile.rules.body.Sicknesses;
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.shop.Shop;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.MerchantMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Townspeople keep shop (TownShop): a herder sells meat from the town's stock and buys grain with its treasury, at
+ * the market's prices in coins; each trade moves the market by exactly what changed hands; a hostile customer finds
+ * the shop sold out; the jobless and guards keep none. Fuzs' Trading Post in a Market Hall is tested in Exile
+ * Compat ({@code TradingPostGameTest}).
+ */
+@GameTestHolder(ExileCommons.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class TownShopGameTest {
+    private static final BlockPos AT = new BlockPos(1, 2, 1);
+    private static final GameProfile CUSTOMER =
+            new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-00000000500c"), "town_shop_test");
+    private static final GameProfile GRIMY =
+            new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-00000000500d"), "town_shop_grimy");
+    private static final long TREASURY = 5_000;
+
+    private TownShopGameTest() {}
+
+    /** A town with a herder in it, meat in stock and no grain, and the herder standing at {@code AT}. */
+    public record Shop1(SettlementData.Town town, Townsperson person, TownspersonEntity entity) {
+        public Market market() { return town.settlement.market; }
+    }
+
+    /** Also the fixture of other mods' shop tests (Exile Tinkers' toolsmith). */
+    public static Shop1 shop(GameTestHelper helper, String profession) {
+        ServerLevel level = helper.getLevel();
+        SettlementData.Town town = SettlementData.get(level.getServer()).found(level, helper.absolutePos(AT), "Shop Test");
+        Townsperson person = new Townsperson(UUID.randomUUID(), null);
+        person.profession = profession;
+        town.settlement.people.add(person);
+        Market market = town.settlement.market;
+        market.addTreasury(TREASURY - market.treasury());
+        market.setStock("meat", 40);
+        market.setStock("grain", 0);
+        TownspersonEntity e = CommonsRegistries.TOWNSPERSON.get().create(level);
+        e.setUUID(person.id);
+        e.setOutfit(profession);
+        Vec3 p = Vec3.atBottomCenterOf(helper.absolutePos(AT));
+        e.moveTo(p.x, p.y, p.z, 0F, 0F);
+        e.setNoAi(true);
+        level.addFreshEntity(e);
+        return new Shop1(town, person, e);
+    }
+
+    public static ServerPlayer customer(GameTestHelper helper, long purse) {
+        ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), CUSTOMER);
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        p.getInventory().clearContent();
+        p.setData(Purse.COPPER, purse);
+        Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(AT.east(2)));
+        p.moveTo(at.x, at.y, at.z);
+        return p;
+    }
+
+    private static int find(MerchantOffers offers, Item result, Item cost) {
+        for (int i = 0; i < offers.size(); i++) {
+            MerchantOffer o = offers.get(i);
+            if (result != null && o.getResult().is(result)) return i;
+            if (cost != null && o.getCostA().is(cost)) return i;
+        }
+        return -1;
+    }
+
+    private static Item goods(String commodity) {
+        return TownShop.goods(commodity).orElseThrow(() -> new IllegalStateException("no item for " + commodity));
+    }
+
+    @GameTest(template = "empty")
+    public static void aHerderSellsMeatAndBuysGrainAtTheMarketsPrices(GameTestHelper helper) {
+        Shop1 s = shop(helper, "herder");
+        Item meat = goods("meat"), grain = goods("grain");
+        ServerPlayer p = customer(helper, 10_000);
+        MerchantOffers offers = s.entity().getOffers();
+        int sells = find(offers, meat, null), buys = find(offers, null, grain);
+        if (offers.size() != 2 || sells < 0 || buys < 0) {
+            helper.fail("A herder should sell meat and buy grain, offered " + offers.size() + ": " + offers);
+            return;
+        }
+        s.entity().setTradingPlayer(p);
+        p.containerMenu = new MerchantMenu(1, p.getInventory(), s.entity());
+
+        int meatUnits = offers.get(sells).getResult().getCount();
+        long purse = Purse.balance(p);
+        if (Shop.trade(p, sells, false) != 1) {
+            helper.fail("Buying meat from the herder didn't go through");
+            return;
+        }
+        long paid = purse - Purse.balance(p);
+        if (p.getInventory().countItem(meat) != meatUnits || s.market().stock("meat") != 40 - meatUnits
+                || s.market().treasury() != TREASURY + paid || paid <= 0) {
+            helper.fail("Buying " + meatUnits + " meat for " + paid + "c left stock " + s.market().stock("meat")
+                    + " and treasury " + s.market().treasury());
+            return;
+        }
+
+        int grainUnits = offers.get(buys).getCostA().getCount();
+        p.getInventory().add(new ItemStack(grain, grainUnits));
+        long before = Purse.balance(p) + coinsIn(p);
+        if (Shop.trade(p, buys, false) != 1) {
+            helper.fail("Selling grain to the herder didn't go through");
+            return;
+        }
+        long got = Purse.balance(p) + coinsIn(p) - before;
+        if (s.market().stock("grain") != grainUnits || s.market().treasury() != TREASURY + paid - got || got <= 0) {
+            helper.fail("Selling " + grainUnits + " grain for " + got + "c left stock " + s.market().stock("grain")
+                    + " and treasury " + s.market().treasury());
+            return;
+        }
+        if (s.person().relationship(p.getUUID()) <= 0) helper.fail("Trading didn't count with the herder");
+        else helper.succeed();
+        s.entity().setTradingPlayer(null);
+    }
+
+    @GameTest(template = "empty")
+    public static void aHostileCustomerFindsTheShopSoldOut(GameTestHelper helper) {
+        Shop1 s = shop(helper, "herder");
+        ServerPlayer p = customer(helper, 10_000);
+        for (int i = 0; i < 5; i++) s.person().feel(p.getUUID(), Relationship.Event.HARMED);
+        MerchantOffers offers = s.entity().getOffers();
+        s.entity().setTradingPlayer(p);
+        boolean soldOut = !offers.isEmpty() && offers.stream().allMatch(MerchantOffer::isOutOfStock);
+        s.entity().setTradingPlayer(null);
+        if (!soldOut) helper.fail("A hostile customer should see only sold-out offers");
+        else helper.succeed();
+    }
+
+    /** Hygiene (#909): a grimy customer pays more for the same meat; grimy and sick, the herder won't serve them. */
+    @GameTest(template = "empty")
+    public static void aGrimyCustomerPaysMoreAndAGrimySickOneIsTurnedAway(GameTestHelper helper) {
+        Shop1 s = shop(helper, "herder");
+        Item meat = goods("meat");
+        ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), GRIMY);
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        PlayerData d = ExileXp.of(p);
+        Sicknesses ill = ExileBody.data(p).sicknesses();
+        try {
+            d.setGrimy(false);
+            ill.cure(Sickness.Cure.RESTORATIVE_FLASK);
+            long clean = meatPrice(s, p, meat);
+            d.setGrimy(true);
+            long grimy = meatPrice(s, p, meat);
+            ill.sicken(Sickness.FOOD_POISONING, ExileBody.cfg());
+            s.entity().setTradingPlayer(p);
+            boolean refused = s.entity().getOffers().stream().allMatch(MerchantOffer::isOutOfStock);
+            s.entity().setTradingPlayer(null);
+            if (clean <= 0 || grimy <= clean) helper.fail("Grimy meat should cost more: " + clean + "c clean, " + grimy + "c grimy");
+            else if (!refused) helper.fail("A grimy, sick customer should find the shop shut to them");
+            else helper.succeed();
+        } finally {
+            d.setGrimy(false);
+            ill.cure(Sickness.Cure.RESTORATIVE_FLASK);
+        }
+    }
+
+    /** What the herder asks this customer for a lot of meat, in copper. */
+    private static long meatPrice(Shop1 s, ServerPlayer p, Item meat) {
+        s.entity().setTradingPlayer(p);
+        MerchantOffers offers = s.entity().getOffers();
+        int i = find(offers, meat, null);
+        long copper = i < 0 ? -1 : Purse.value(offers.get(i).getCostA()) * offers.get(i).getCostA().getCount()
+                + Purse.value(offers.get(i).getCostB()) * offers.get(i).getCostB().getCount();
+        s.entity().setTradingPlayer(null);
+        return copper;
+    }
+
+    @GameTest(template = "empty")
+    public static void theJoblessAndGuardsKeepNoShop(GameTestHelper helper) {
+        if (!shop(helper, null).entity().getOffers().isEmpty()) helper.fail("The jobless keep no shop");
+        else if (!shop(helper, "guard").entity().getOffers().isEmpty()) helper.fail("Guards keep no shop");
+        else helper.succeed();
+    }
+
+    public static long coinsIn(ServerPlayer p) {
+        long v = 0;
+        for (ItemStack st : p.getInventory().items) v += Purse.value(st) * st.getCount();
+        return v;
+    }
+}

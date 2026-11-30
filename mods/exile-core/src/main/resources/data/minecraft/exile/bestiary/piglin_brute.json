@@ -1,0 +1,10 @@
+{
+  "entity": "minecraft:piglin_brute",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "minecraft:bastion_remnant"
+  ],
+  "lore": "exile_core.bestiary.minecraft.piglin_brute.lore",
+  "behaviour": "exile_core.bestiary.minecraft.piglin_brute.behaviour"
+}

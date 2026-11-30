@@ -1,0 +1,24 @@
+{
+  "_comment": "Fauna family: one spawn per animal two mods share (tools/progression/generators/fauna).",
+  "type": "neoforge:remove_spawns",
+  "biomes": "#minecraft:is_overworld",
+  "entity_types": [
+    "alexsmobs:seal",
+    "alexsmobs:tiger",
+    "naturalist:anglerfish",
+    "naturalist:ant",
+    "naturalist:blobfish",
+    "naturalist:butterfly",
+    "naturalist:caterpillar",
+    "naturalist:catfish",
+    "naturalist:clam",
+    "naturalist:crab",
+    "naturalist:elephant",
+    "naturalist:komodo_dragon",
+    "naturalist:rat",
+    "naturalist:rhino",
+    "naturalist:snail",
+    "naturalist:turkey",
+    "spawn:coastal_crab"
+  ]
+}

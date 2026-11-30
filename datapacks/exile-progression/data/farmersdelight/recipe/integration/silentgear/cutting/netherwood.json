@@ -1,0 +1,27 @@
+{
+  "ingredients": [
+    {
+      "item": "silentgear:netherwood_log"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "silentgear",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "result": [
+    {
+      "item": "silentgear:stripped_netherwood_log"
+    },
+    {
+      "item": "exile_tinkers:bark_strip"
+    }
+  ],
+  "sound": "minecraft:item.axe.strip",
+  "tool": {
+    "action": "axe_strip",
+    "type": "farmersdelight:tool_action"
+  },
+  "type": "farmersdelight:cutting"
+}

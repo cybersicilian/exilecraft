@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "goety:ectoplasm"
+    }
+  ],
+  "reagent": {
+    "tag": "goety:haunted_logs"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:haunted_jug"
+  },
+  "sourceCost": 10
+}

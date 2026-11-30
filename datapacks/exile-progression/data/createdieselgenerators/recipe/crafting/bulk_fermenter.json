@@ -1,18 +1,37 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "A": {
       "tag": "c:plates/bronze"
     },
     "B": {
       "tag": "c:barrels/wooden"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "W": {
+      "item": "create:whisk"
     }
   },
   "pattern": [
-    "ABA"
+    "AAAA",
+    "PBWP",
+    "AAAA"
   ],
   "result": {
-    "id": "createdieselgenerators:bulk_fermenter",
-    "count": 1
-  }
+    "count": 1,
+    "id": "createdieselgenerators:bulk_fermenter"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    }
+  ]
 }

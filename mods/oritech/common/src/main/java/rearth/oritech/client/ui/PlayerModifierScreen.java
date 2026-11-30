@@ -1,5 +1,7 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.util.EnergyUnits;
+import rearth.oritech.util.Cues;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -302,7 +304,7 @@ public class PlayerModifierScreen extends OritechWidgetScreen<PlayerModifierScre
         
         if (operation == PlayerAugments.AugmentApplicatorOperation.RESEARCH) {
             tooltip.add(Component.translatable("oritech.text.augment_research_time", recipe.getTime() / 20));
-            tooltip.add(Component.translatable("oritech.text.energy_cost", TooltipHelper.getEnergyText(recipe.getRfCost())));
+            tooltip.add(Component.translatable("oritech.text.energy_cost", EnergyUnits.joules(recipe.getRfCost())));
         }
         
         if (!missingRequirements.isEmpty()) {
@@ -343,7 +345,6 @@ public class PlayerModifierScreen extends OritechWidgetScreen<PlayerModifierScre
             }
         }
         
-        this.menu.player.sendSystemMessage(Component.translatable("text.oritech.loaded_augments", loadedAugmentsCount));
         this.onClose();
     }
     
@@ -427,7 +428,7 @@ public class PlayerModifierScreen extends OritechWidgetScreen<PlayerModifierScre
             cursorY = addWrappedLabel(dialogChildren, panelX + 12, cursorY, contentWidth,
               Component.translatable("oritech.text.augment_research_time", recipe.getTime() / 20), LabelWidget.Alignment.LEFT);
             cursorY = addWrappedLabel(dialogChildren, panelX + 12, cursorY, contentWidth,
-              Component.translatable("oritech.text.energy_cost", TooltipHelper.getEnergyText(recipe.getRfCost())), LabelWidget.Alignment.LEFT);
+              Component.translatable("oritech.text.energy_cost", EnergyUnits.joules(recipe.getRfCost())), LabelWidget.Alignment.LEFT);
         }
         
         if (operation != PlayerAugments.AugmentApplicatorOperation.REMOVE) {

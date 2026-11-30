@@ -1,4 +1,5 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
     "A": {
@@ -12,16 +13,27 @@
     },
     "R": {
       "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "item": "celestech:basic_circuit"
     }
   },
   "pattern": [
     " A ",
+    " A ",
+    "SCS",
     "ICI",
-    "IRI"
+    "IRI",
+    "III"
   ],
   "result": {
     "count": 1,
     "id": "celestech:tracking_antenna"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ]
 }

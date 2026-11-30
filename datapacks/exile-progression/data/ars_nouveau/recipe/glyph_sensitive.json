@@ -1,0 +1,19 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:scaffolding"
+    },
+    {
+      "item": "minecraft:poppy"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_sensitive"
+  },
+  "type": "ars_nouveau:glyph"
+}

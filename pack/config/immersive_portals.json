@@ -1,10 +1,11 @@
 {
   "netherPortalMode": "vanilla",
-  "endPortalMode": "vanilla",
+  "endPortalMode": "normal",
   "lightVanillaNetherPortalWhenCrouching": false,
   "enableMirrorCreation": false,
   "enableDatapackPortalGen": false,
   "portalWandUsableOnSurvivalMode": false,
   "checkModInfoFromInternet": false,
-  "enableUpdateNotification": false
+  "enableUpdateNotification": false,
+  "initialScreenShown": true
 }

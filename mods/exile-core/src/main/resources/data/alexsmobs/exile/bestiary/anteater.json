@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:anteater",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "drops": "alexsmobs:entities/anteater",
+  "lore": "exile_core.bestiary.alexsmobs.anteater.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.anteater.behaviour"
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.memorial;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
@@ -63,6 +64,9 @@ public class MemorialBlock extends BaseEntityBlock {
     }
 
     private final boolean plaque;
+
+    /** A plaque hangs flat on a wall; a stone stands on its own. */
+    public boolean plaque() { return plaque; }
 
     public MemorialBlock(boolean plaque, Properties properties) {
         super(properties);
@@ -145,10 +149,9 @@ public class MemorialBlock extends BaseEntityBlock {
         if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof MemorialBlockEntity be)) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide) {
-            player.displayClientMessage(be.carved()
-                    ? Component.translatable("block.exile_legends.memorial.reads", be.text(), be.carver())
-                    : Component.translatable("block.exile_legends.memorial.blank"), false);
+        // the words are carved on its face (read by looking); a blank stone asks for a carving chisel
+        if (!be.carved() && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            Cue.want(sp, pos, new net.minecraft.world.item.ItemStack(MemorialInit.CARVING_CHISEL.get()));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

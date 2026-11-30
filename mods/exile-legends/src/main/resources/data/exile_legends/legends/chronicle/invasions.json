@@ -1,0 +1,7 @@
+{
+  "invasion_heralded": "drums were heard to the {toward} of {town}: {invasion} was gathering.",
+  "invasion_begun": "{invasion} came against {town} by night.",
+  "invasion_won": "{town} broke {invasion}.",
+  "invasion_lost": "{invasion} held the field at {town} for two dawns, and left when it pleased.",
+  "invasion_faded": "{invasion} melted away from {town} before it was fought."
+}

@@ -1,0 +1,13 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:item_frame"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "toomanyglyphs:glyph_filter_item"
+  },
+  "type": "ars_nouveau:glyph"
+}

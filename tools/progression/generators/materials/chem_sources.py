@@ -1,5 +1,6 @@
 import json, glob, os, re, csv, sys
-IDX="/home/user/content-index"; REPO="/home/user/friendsgiving-mc-27"; DP=REPO+"/datapacks/exile-progression/data"
+# CONTENT_INDEX: a full content index (tools/progression/index_pack.sh); the repo is the one this file is in
+IDX=os.environ.get("CONTENT_INDEX","/home/user/content-index"); REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../..")); DP=REPO+"/datapacks/exile-progression/data"
 recs={}; tags={}
 def walk(d):
     recs.update(d.get('recipes',{}))
@@ -17,6 +18,7 @@ for p in glob.glob(DP+'/*/recipe/**/*.json',recursive=True):
     o=json.load(open(p))
     if any(isinstance(c,dict) and c.get('type')=='neoforge:false' for c in o.get('neoforge:conditions',[])): recs.pop(rid,None)
     else: recs[rid]=o
+sys.path.insert(0, os.path.join(REPO, "tools/progression")); import recipe_rules; recipe_rules.load().drop(recs)
 def ok(r):
     for c in r.get('neoforge:conditions',[]) or []:
         if isinstance(c,dict) and c.get('type') in ('neoforge:false','neoforge:mod_loaded'): return False

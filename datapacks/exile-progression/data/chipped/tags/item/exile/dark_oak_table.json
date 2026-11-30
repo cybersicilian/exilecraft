@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:dark_oak_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:dark_oak_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:dark_oak_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_dark_oak",
+      "required": false
+    }
+  ]
+}

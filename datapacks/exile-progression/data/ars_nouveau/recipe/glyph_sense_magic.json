@@ -1,0 +1,22 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:abjuration_essence"
+    },
+    {
+      "item": "ars_nouveau:dowsing_rod"
+    },
+    {
+      "item": "minecraft:spyglass"
+    },
+    {
+      "tag": "irons_spellbooks:eldritch_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_sense_magic"
+  },
+  "type": "ars_nouveau:glyph"
+}

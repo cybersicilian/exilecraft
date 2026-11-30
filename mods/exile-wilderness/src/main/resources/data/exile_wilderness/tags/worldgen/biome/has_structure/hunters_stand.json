@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    {
+      "id": "#c:is_birch_forest",
+      "required": false
+    }
+  ]
+}

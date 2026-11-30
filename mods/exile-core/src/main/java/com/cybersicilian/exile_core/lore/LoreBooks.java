@@ -1,0 +1,150 @@
+package com.cybersicilian.exile_core.lore;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.bestiary.Bestiary;
+import com.cybersicilian.exile_core.cue.Words;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.ledger.Ledger;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Supplier;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/** Data-pack books and each player's durable, first-read library. */
+public final class LoreBooks {
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
+    public static final Supplier<Item> BOOK = ITEMS.register("lore_book", () -> new BookItem(new Item.Properties().stacksTo(1)));
+    public static final Supplier<AttachmentType<Library>> LIBRARY = ATTACHMENTS.register("library", () -> AttachmentType.serializable(Library::new).copyOnDeath().build());
+    private static final Map<ResourceLocation, Definition> DEFINITIONS = new LinkedHashMap<>();
+    private static final Set<String> KINDS = Set.of("journal", "letter", "field_notes", "treatise");
+    private LoreBooks() {}
+
+    public record Definition(ResourceLocation id, String kind, String title, String author, int act, List<String> text, Skill skill, ResourceLocation entity) {}
+
+    public static void init(IEventBus bus) {
+        ITEMS.register(bus);
+        ATTACHMENTS.register(bus);
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new Table()));
+    }
+
+    private static final class Table extends SimpleJsonResourceReloadListener {
+        Table() { super(new Gson(), "exile/books"); }
+        @Override protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+            Map<ResourceLocation, Definition> next = new LinkedHashMap<>();
+            files.forEach((id, json) -> {
+                try {
+                    JsonObject o = json.getAsJsonObject();
+                    String kind = o.get("kind").getAsString();
+                    if (!KINDS.contains(kind)) throw new IllegalArgumentException("unknown kind " + kind);
+                    Skill skill = kind.equals("treatise") ? Skill.require(o.get("skill").getAsString()) : null;
+                    ResourceLocation entity = o.has("entity") ? ResourceLocation.parse(o.get("entity").getAsString()) : null;
+                    List<String> text = new ArrayList<>();
+                    o.getAsJsonArray("text").forEach(page -> text.add(page.getAsString()));
+                    if (text.isEmpty() || text.size() > 60) throw new IllegalArgumentException("expected 1-60 pages");
+                    next.put(id, new Definition(id, kind, o.get("title").getAsString(), o.get("author").getAsString(), o.get("act").getAsInt(), List.copyOf(text), skill, entity));
+                } catch (RuntimeException ex) { ExileCore.LOGGER.error("Bad lore book {}: {}", id, ex.toString()); }
+            });
+            DEFINITIONS.clear(); DEFINITIONS.putAll(next);
+        }
+    }
+
+    public static final class Library implements INBTSerializable<CompoundTag> {
+        private CompoundTag entries = new CompoundTag();
+        public boolean has(String id) { return entries.contains(id); }
+        public boolean record(String id, ServerPlayer player) {
+            if (has(id)) return false;
+            CompoundTag at = new CompoundTag();
+            at.putString("dimension", player.level().dimension().location().toString());
+            at.putInt("x", player.blockPosition().getX()); at.putInt("y", player.blockPosition().getY()); at.putInt("z", player.blockPosition().getZ());
+            entries.put(id, at); return true;
+        }
+        @Override public CompoundTag serializeNBT(HolderLookup.Provider provider) { return entries.copy(); }
+        @Override public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) { entries = tag.copy(); }
+    }
+
+    /** Reading a physical copy records the first location and applies its reward once. */
+    public static boolean read(ServerPlayer player, String id) {
+        ResourceLocation key = ResourceLocation.tryParse(id);
+        Definition def = key == null ? null : DEFINITIONS.get(key);
+        if (def == null) return false;
+        Library library = player.getData(LIBRARY);
+        if (library.record(key.toString(), player)) {
+            if (def.skill() != null) ExileXp.grantLevel(player, def.skill());
+            if (def.kind().equals("field_notes") && def.entity() != null) Bestiary.study(player, def.entity(), 1);
+            Ledger.noted(player);
+        }
+        show(player, def);
+        return true;
+    }
+
+    /** Reopening is restricted to books this player has actually read. */
+    public static boolean open(ServerPlayer player, String id) {
+        ResourceLocation key = ResourceLocation.tryParse(id);
+        Definition def = key == null ? null : DEFINITIONS.get(key);
+        if (def == null || !player.getData(LIBRARY).has(key.toString())) return false;
+        show(player, def); return true;
+    }
+    private static void show(ServerPlayer player, Definition def) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal(def.title())); lines.add(Component.literal("by " + def.author()));
+        for (String page : def.text()) lines.add(Component.literal(page));
+        Words.read(player, lines);
+    }
+    public static ListTag writeLibrary(ServerPlayer player) {
+        ListTag result = new ListTag();
+        Library library = player.getData(LIBRARY);
+        for (String id : library.entries.getAllKeys()) {
+            ResourceLocation key = ResourceLocation.tryParse(id);
+            Definition def = key == null ? null : DEFINITIONS.get(key);
+            if (def == null) continue;
+            CompoundTag row = library.entries.getCompound(id).copy();
+            row.putString("id", id); row.putString("kind", def.kind()); row.putString("title", def.title()); row.putString("author", def.author()); row.putInt("act", def.act());
+            ListTag pages = new ListTag(); for (String page : def.text()) pages.add(StringTag.valueOf(page)); row.put("text", pages);
+            result.add(row);
+        }
+        return result;
+    }
+    private static final class BookItem extends Item {
+        BookItem(Properties properties) { super(properties); }
+        @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (player instanceof ServerPlayer server) {
+                CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+                if (!read(server, data.copyTag().getString("book"))) return InteractionResultHolder.fail(stack);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        }
+    }
+}

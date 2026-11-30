@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:gunpowder"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PIP",
+    "IBI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:incendiary_tip_modifier"
+  }
+}

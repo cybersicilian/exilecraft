@@ -1,0 +1,19 @@
+{
+  "entity": "alexsmobs:crimson_mosquito",
+  "kind": "monster",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:crimson_forest"
+  ],
+  "drops": "alexsmobs:entities/crimson_mosquito",
+  "weaknesses": [
+    "blunt",
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.crimson_mosquito.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.crimson_mosquito.behaviour"
+}

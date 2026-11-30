@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:enchanting_table",
+    { "id": "apothic_enchanting:apothic_enchanting_table", "required": false },
+    { "id": "apotheosis:augmenting_table", "required": false },
+    { "id": "apotheosis:gem_cutting_table", "required": false },
+    { "id": "irons_spellbooks:inscription_table", "required": false },
+    { "id": "irons_spellbooks:scroll_forge", "required": false }
+  ]
+}

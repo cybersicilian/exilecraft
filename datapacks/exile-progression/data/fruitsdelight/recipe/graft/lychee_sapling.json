@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:lychee_leaves"
+    },
+    {
+      "item": "dynamictrees:jungle_seed"
+    },
+    {
+      "item": "farmersdelight:straw"
+    }
+  ],
+  "result": {
+    "id": "fruitsdelight:lychee_sapling",
+    "count": 1
+  }
+}

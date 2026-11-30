@@ -1,0 +1,8 @@
+{
+  "_comment": "Tinkers tools that do Immersive Weathering's shears verbs: shear moss and ivy (compat/WeatheringTools, #649)",
+  "replace": false,
+  "values": [
+    "tconstruct:kama",
+    "tconstruct:scythe"
+  ]
+}

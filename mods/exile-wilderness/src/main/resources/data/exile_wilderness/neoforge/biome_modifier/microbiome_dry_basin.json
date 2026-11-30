@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/dry_basin",
+  "features": "exile_wilderness:dry_basin",
+  "step": "local_modifications"
+}

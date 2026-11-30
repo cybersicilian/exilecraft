@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_confectionery:gingerbread_man",
+      "required": false
+    }
+  ]
+}

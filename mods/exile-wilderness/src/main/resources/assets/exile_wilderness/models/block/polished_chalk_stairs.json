@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "exile_wilderness:block/polished_chalk",
+    "top": "exile_wilderness:block/polished_chalk",
+    "side": "exile_wilderness:block/polished_chalk"
+  }
+}

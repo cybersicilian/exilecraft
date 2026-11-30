@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "goety:ice_spike_focus"
+    },
+    {
+      "tag": "c:gems/diamond"
+    },
+    {
+      "item": "minecraft:powder_snow_bucket"
+    }
+  ],
+  "reagent": {
+    "item": "goety:arrow_rain_focus"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:blizzard_focus"
+  },
+  "sourceCost": 10
+}

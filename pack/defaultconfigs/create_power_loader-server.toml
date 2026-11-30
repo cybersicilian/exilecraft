@@ -1,9 +1,0 @@
-# Friendsgiving 2027 (create-core, #72): only the keys the pack changes.
-# Chunks are kept loaded by Exile Commons' towns and Outpost Deeds. The andesite (stationary) loader's recipe is
-# removed by datapacks/exile-progression; the brass loader stays only for trains and moving contraptions.
-[andesite]
-	enableStatic = false
-[brass]
-	# No stationary loading, on the ground or on a train station.
-	enableStatic = false
-	enableStation = false

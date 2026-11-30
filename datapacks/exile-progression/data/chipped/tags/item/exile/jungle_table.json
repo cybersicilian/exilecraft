@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:jungle_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:jungle_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:jungle_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_jungle",
+      "required": false
+    }
+  ]
+}

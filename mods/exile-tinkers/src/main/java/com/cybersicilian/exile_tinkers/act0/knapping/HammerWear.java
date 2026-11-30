@@ -60,8 +60,6 @@ public final class HammerWear {
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, worn.copyWithCount(1)),
                 player.getX(), player.getEyeY() - 0.4, player.getZ(), 10, 0.15, 0.1, 0.15, 0.06);
         level.playSound(null, player.blockPosition(), SoundEvents.STONE_BREAK, SoundSource.PLAYERS, 0.9F, 1.3F);
-        player.displayClientMessage(Component.translatable("exile_tinkers.knapping.hammer_broke", worn.getHoverName()),
-                true);
         worn.shrink(1);
     }
 }

@@ -25,7 +25,8 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 
 /**
  * Where a landmark type stands: a few guaranteed copies inside its ring (between inner_radius and outer_radius,
- * spread round the ring, each nudged toward a preferred biome), then, past 5,000 blocks, sparse copies on widening
+ * spread round the ring, each nudged toward a preferred biome), then, past guaranteed_within (the world border,
+ * 10,000 blocks), sparse copies on widening
  * circles. Copies of one type are never closer than min_spacing, and that spacing grows by spacing_growth on each
  * outer circle, so the far world thins out instead of repeating.
  *
@@ -41,7 +42,7 @@ public final class LandmarkPlacement extends StructurePlacement {
                 Codec.INT.fieldOf("inner_radius").forGetter(Params::innerRadius),
                 Codec.INT.fieldOf("outer_radius").forGetter(Params::outerRadius),
                 Codec.INT.optionalFieldOf("count", 2).forGetter(Params::count),
-                Codec.INT.optionalFieldOf("guaranteed_within", 5000).forGetter(Params::guaranteedWithin),
+                Codec.INT.optionalFieldOf("guaranteed_within", 10000).forGetter(Params::guaranteedWithin),
                 Codec.INT.optionalFieldOf("min_spacing", 3500).forGetter(Params::minSpacing),
                 Codec.FLOAT.optionalFieldOf("spacing_growth", 0.2f).forGetter(Params::spacingGrowth),
                 RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("preferred_biomes").forGetter(Params::preferred)

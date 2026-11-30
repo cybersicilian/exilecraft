@@ -1,0 +1,15 @@
+{
+  "entity": "deeperdarker:sculk_snapper",
+  "kind": "monster",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "deeperdarker:otherside"
+  ],
+  "drops": "deeperdarker:entities/sculk_snapper",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_frontier.bestiary.deeperdarker.sculk_snapper.lore",
+  "behaviour": "exile_frontier.bestiary.deeperdarker.sculk_snapper.behaviour"
+}

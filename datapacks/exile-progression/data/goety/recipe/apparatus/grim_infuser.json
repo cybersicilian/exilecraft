@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "goety:crypt_stone"
+    },
+    {
+      "tag": "goety:crypt_stone"
+    },
+    {
+      "tag": "goety:crypt_stone"
+    },
+    {
+      "tag": "goety:crypt_stone"
+    }
+  ],
+  "reagent": {
+    "item": "goety:cursed_infuser"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:grim_infuser"
+  },
+  "sourceCost": 10
+}

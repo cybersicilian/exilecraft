@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "terramity:polished_igneostone"
+  },
+  "result": {
+    "id": "terramity:igneostone_tile_stairs",
+    "count": 1
+  }
+}

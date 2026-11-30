@@ -1,0 +1,15 @@
+{
+  "entity": "exile_commons:townsperson",
+  "default": "civilian",
+  "by_profession": {
+    "builder": "mender",
+    "mechanic": "mender",
+    "farmer": "hauler",
+    "herder": "hauler",
+    "fisher": "hauler",
+    "miner": "hauler",
+    "smith": "guard",
+    "scribe": "medic",
+    "cook": "civilian"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "herbalbrews:potted_hibiscus": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "herbalbrews:potted_lavender": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "herbalbrews:potted_wild_rooibos": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "herbalbrews:potted_wild_yerba_mate": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "herbalbrews:tea_leaf_crate": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "herbalbrews:wild_yerba_mate_plant": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "herbalbrews:yerba_mate_plant": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "herbalbrews:yerba_mate_tea_block": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}

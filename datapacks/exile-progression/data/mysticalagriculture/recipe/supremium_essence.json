@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    "X": {
+      "item": "minecraft:dragon_breath"
+    }
+  },
+  "result": {
+    "id": "mysticalagriculture:supremium_essence"
+  }
+}

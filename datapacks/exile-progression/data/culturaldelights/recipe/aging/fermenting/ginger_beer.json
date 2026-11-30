@@ -1,0 +1,32 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 250,
+    "ingredient": {
+      "tag": "#c:water"
+    },
+    "unit": "millibuckets"
+  },
+  "experience": 0.0,
+  "ingredients": [
+    {
+      "tag": "c:crops/ginger"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    [],
+    []
+  ],
+  "result": {
+    "amount": 250,
+    "id": "exile_core:ginger_beer"
+  },
+  "unit": "millibuckets",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ]
+}

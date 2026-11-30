@@ -1,6 +1,10 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "L": {
+      "item": "ae2:logic_processor"
+    },
     "a": {
       "item": "ae2:smooth_sky_stone_block"
     },
@@ -15,13 +19,20 @@
     }
   },
   "pattern": [
-    "aba",
-    "bcb",
-    "ada"
+    "aabaa",
+    "a c a",
+    "bLdLb",
+    "a c a",
+    "aabaa"
   ],
   "result": {
     "count": 1,
     "id": "ae2:controller"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
 }

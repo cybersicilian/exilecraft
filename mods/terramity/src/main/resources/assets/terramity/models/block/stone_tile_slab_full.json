@@ -1,0 +1,10 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "particle": "terramity:block/stone_tiles",
+    "bottom": "terramity:block/stone_tiles",
+    "top": "terramity:block/stone_tiles",
+    "side": "terramity:block/stone_tiles"
+  },
+  "render_type": "solid"
+}

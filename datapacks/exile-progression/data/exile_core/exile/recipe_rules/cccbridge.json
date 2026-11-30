@@ -1,0 +1,7 @@
+{
+  "remove_outputs": [
+    "cccbridge:redrouter_block",
+    "cccbridge:scroller_block",
+    "cccbridge:source_block"
+  ]
+}

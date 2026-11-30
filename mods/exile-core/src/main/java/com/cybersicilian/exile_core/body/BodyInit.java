@@ -41,7 +41,8 @@ public final class BodyInit {
 
     private BodyInit() {}
 
-    public static void init(IEventBus modBus) {
+    public static void init(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        ExileBody.SETTINGS.register(container, modBus);
         ATTACHMENTS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
@@ -59,6 +60,8 @@ public final class BodyInit {
             ExileCore.LOGGER.warn("Exile Core body: First Aid is not loaded; limbs are off, sickness still works");
         }
         NeoForge.EVENT_BUS.register(new BodyEvents());
+        NeoForge.EVENT_BUS.register(new SicknessSources());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(ExposureTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> BodyCommand.register(e.getDispatcher()));
         if (FMLEnvironment.dist == Dist.CLIENT) BodyClient.init(modBus);
     }

@@ -1,0 +1,20 @@
+{
+  "key": {
+    "g": {
+      "tag": "c:gunpowders"
+    },
+    "s": {
+      "tag": "c:stones"
+    }
+  },
+  "pattern": [
+    "sgs",
+    "gsg",
+    "sgs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:creeper_totem"
+  },
+  "type": "minecraft:crafting_shaped"
+}

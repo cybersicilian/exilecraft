@@ -1,0 +1,49 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "ae2:glass_cable"
+    },
+    "K": {
+      "item": "ae2:quartz_vibrant_glass"
+    },
+    "L": {
+      "item": "ae2:logic_processor"
+    },
+    "M": {
+      "item": "extendedae:machine_frame"
+    },
+    "P": {
+      "item": "extendedae:concurrent_processor"
+    },
+    "T": {
+      "item": "ae2:crafting_terminal"
+    }
+  },
+  "pattern": [
+    "CKPTKC",
+    "CL ML ",
+    "CCCCCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extendedae:crystal_assembler"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "category": "exile_core:pit_kiln",
+  "steps": [
+    {
+      "items": [
+        "minecraft:dirt",
+        "minecraft:cobblestone",
+        "minecraft:clay"
+      ]
+    },
+    {
+      "items": [
+        "#exile_core:pottery/firable"
+      ]
+    },
+    {
+      "items": [
+        "#exile_core:pottery/kiln_kindling"
+      ]
+    },
+    {
+      "items": [
+        "#exile_core:pottery/igniters"
+      ]
+    },
+    {}
+  ]
+}

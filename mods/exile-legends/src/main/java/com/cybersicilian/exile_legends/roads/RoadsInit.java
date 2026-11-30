@@ -38,6 +38,7 @@ public final class RoadsInit {
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoadGoods.INSTANCE));
         game.addListener(RoadsManager::onServerTick);
         game.addListener(RoadsManager::onJoin);
+        game.addListener(MerchantCircuits::onJoin);
     }
 
     static EntityType<TravelerEntity> walkerType(Traveler.Role role) {

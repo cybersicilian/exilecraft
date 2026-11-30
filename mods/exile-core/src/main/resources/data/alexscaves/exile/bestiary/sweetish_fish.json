@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:sweetish_fish",
+  "kind": "creature",
+  "act": 5,
+  "habitat": [
+    "alexscaves:candy_cavity"
+  ],
+  "drops": "alexscaves:entities/sweetish_fish",
+  "lore": "exile_core.bestiary.alexscaves.sweetish_fish.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.sweetish_fish.behaviour"
+}

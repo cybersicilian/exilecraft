@@ -1,0 +1,7 @@
+{
+  "tag": "c:ingots/iron",
+  "material": "tconstruct:iron",
+  "work_temp": 900,
+  "anvil": 1,
+  "treatment": "hot_work"
+}

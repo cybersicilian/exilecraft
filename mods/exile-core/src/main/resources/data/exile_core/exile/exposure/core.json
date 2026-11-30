@@ -1,0 +1,20 @@
+{
+  "_comment": "Sickness exposure (Design tab: Sickness; format in body/ExposureTable.java). A sickness sets in at 1.0 and exposure fades at exposure_decay_per_second (config/exile_core-body.toml) when not topped up.",
+  "sources": [
+    {
+      "_comment": "Smoky air beside generators and furnaces: about 18 minutes beside one sets lung sickness in.",
+      "sickness": "lung_sickness", "trigger": "near", "blocks": "#exile_core:exposure/smoke", "radius": 6,
+      "amount": 0.0015, "protected_by": "#exile_core:respirators", "protection": 0.9
+    },
+    {
+      "_comment": "Mining dust: about 700 stone or ore blocks broken out of the sky at a steady pace.",
+      "sickness": "lung_sickness", "trigger": "breaking", "blocks": "#exile_core:exposure/dust", "underground": true,
+      "amount": 0.002, "protected_by": "#exile_core:respirators", "protection": 0.9
+    },
+    {
+      "_comment": "Working Arcana machines without shielding: twenty uses.",
+      "sickness": "resonance_sickness", "trigger": "using", "blocks": "#exile_core:exposure/arcana_machines",
+      "amount": 0.05, "protected_by": "#exile_core:resonance_shielding", "protection": 0.9
+    }
+  ]
+}

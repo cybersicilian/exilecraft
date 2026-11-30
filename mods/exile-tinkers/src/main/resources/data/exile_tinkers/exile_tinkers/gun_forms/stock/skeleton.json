@@ -1,0 +1,18 @@
+{
+  "part": "stock",
+  "made": {
+    "carving": "exile_tinkers:gun_stock_skeleton"
+  },
+  "effects": [
+    {
+      "when": "always",
+      "stat": "reload",
+      "multiply": 0.75
+    },
+    {
+      "when": "always",
+      "stat": "recoil",
+      "multiply": 1.3
+    }
+  ]
+}

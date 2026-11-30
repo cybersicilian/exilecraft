@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:dusts/copper_carbonate",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/niter",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/potassium_hydroxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/potassium_nitrate",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/resonium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/saltpeter",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/tin_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/uranium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/wood",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "entity": "twilightforest:mosquito_swarm",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "twilightforest:swamp"
+  ],
+  "lore": "exile_core.bestiary.twilightforest.mosquito_swarm.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.mosquito_swarm.behaviour"
+}

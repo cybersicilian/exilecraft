@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_fence_gate"
+    "exile_wilderness:redwood_fence_gate",
+    "exile_wilderness:wattle_fence_gate"
   ]
 }

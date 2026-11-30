@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:prudentium_essence"
+    },
+    "X": {
+      "tag": "c:gems/fluix"
+    }
+  },
+  "result": {
+    "id": "mysticalagriculture:tertium_essence"
+  }
+}

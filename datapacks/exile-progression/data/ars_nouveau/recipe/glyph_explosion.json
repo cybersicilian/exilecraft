@@ -1,0 +1,28 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:fire_essence"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "tag": "irons_spellbooks:fire_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_explosion"
+  },
+  "type": "ars_nouveau:glyph"
+}

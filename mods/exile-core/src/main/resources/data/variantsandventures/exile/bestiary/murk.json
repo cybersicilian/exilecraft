@@ -1,0 +1,16 @@
+{
+  "entity": "variantsandventures:murk",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_ocean"
+  ],
+  "drops": "variantsandventures:entities/murk",
+  "weaknesses": [
+    "blunt",
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.variantsandventures.murk.lore",
+  "behaviour": "exile_core.bestiary.variantsandventures.murk.behaviour"
+}

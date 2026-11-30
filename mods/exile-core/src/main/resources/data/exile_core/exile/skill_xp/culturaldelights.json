@@ -1,0 +1,45 @@
+{
+  "skill": "farming",
+  "entries": {
+    "culturaldelights:cucumbers": {
+      "xp": 3,
+      "calories": 2
+    },
+    "culturaldelights:eggplants": {
+      "xp": 3,
+      "calories": 2
+    },
+    "culturaldelights:beans": {
+      "xp": 3,
+      "calories": 2
+    },
+    "culturaldelights:rope_beans": {
+      "xp": 3,
+      "calories": 2
+    },
+    "culturaldelights:stick_beans": {
+      "xp": 3,
+      "calories": 2
+    },
+    "culturaldelights:wild_cucumbers": {
+      "xp": 2,
+      "calories": 1
+    },
+    "culturaldelights:wild_eggplants": {
+      "xp": 2,
+      "calories": 1
+    },
+    "culturaldelights:wild_beans": {
+      "xp": 2,
+      "calories": 1
+    },
+    "culturaldelights:mint": {
+      "xp": 1,
+      "calories": 1
+    },
+    "culturaldelights:agave": {
+      "xp": 1,
+      "calories": 1
+    }
+  }
+}

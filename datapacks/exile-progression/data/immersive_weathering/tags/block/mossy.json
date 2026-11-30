@@ -1,0 +1,1189 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:mossy_holystone",
+      "required": false
+    },
+    {
+      "id": "aether:mossy_holystone_slab",
+      "required": false
+    },
+    {
+      "id": "aether:mossy_holystone_stairs",
+      "required": false
+    },
+    {
+      "id": "aether:mossy_holystone_wall",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:mossy_alpine_gneiss_brick_slab",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:mossy_alpine_gneiss_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:mossy_alpine_gneiss_brick_wall",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:mossy_layered_alpine_gneiss_brick_slab",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:mossy_layered_alpine_gneiss_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:mossy_layered_alpine_gneiss_brick_wall",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:mossy_holystone_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_chiseled_laterit",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_chiseled_marlstone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_chiseled_slate",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_chiseled_travertin",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_cragstone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_cragstone_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_cragstone_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_cragstone_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_laterit",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_laterit_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_laterit_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_laterit_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_marlstone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_slate",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_slate_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_slate_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_slate_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_travertin",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_travertin_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_travertin_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_cobbled_travertin_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_laterit_brick_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_laterit_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_laterit_brick_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_laterit_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_laterit_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_laterit_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_laterit_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_marlstone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_slate",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_slate_brick_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_slate_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_slate_brick_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_slate_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_slate_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_slate_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_slate_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_travertin",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_travertin_brick_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_travertin_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_travertin_brick_wall",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_travertin_bricks",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_travertin_slab",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_travertin_stairs",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mossy_travertin_wall",
+      "required": false
+    },
+    {
+      "id": "botania:mossy_dreamwood_planks",
+      "required": false
+    },
+    {
+      "id": "botania:mossy_livingrock_brick_slab",
+      "required": false
+    },
+    {
+      "id": "botania:mossy_livingrock_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "botania:mossy_livingrock_brick_wall",
+      "required": false
+    },
+    {
+      "id": "botania:mossy_livingrock_bricks",
+      "required": false
+    },
+    {
+      "id": "botania:mossy_livingwood_planks",
+      "required": false
+    },
+    {
+      "id": "chipped:mossy_cobblestone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:mossy_cobblestone_mini_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:mossy_cobblestone_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:mossy_cobblestone_pillar_top",
+      "required": false
+    },
+    {
+      "id": "chipped:mossy_cobblestone_scales",
+      "required": false
+    },
+    {
+      "id": "chipped:mossy_dried_kelp_block",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_blue_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_blue_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_blue_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_blue_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_dean_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_dean_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_dean_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_dean_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_dusk_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_dusk_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_dusk_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_dusk_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_pearl_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_pearl_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_pearl_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_pearl_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_scarlet_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_scarlet_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_scarlet_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_scarlet_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_umber_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_umber_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_umber_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_umber_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_verdant_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_verdant_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_verdant_brick_wall",
+      "required": false
+    },
+    {
+      "id": "createdeco:mossy_verdant_bricks",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mossy_forge_bricks",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:mossy_foundry_bricks",
+      "required": false
+    },
+    {
+      "id": "goety:mossy_cobbled_siltstone",
+      "required": false
+    },
+    {
+      "id": "goety:mossy_crag_pavement",
+      "required": false
+    },
+    {
+      "id": "goety:mossy_crag_tiles",
+      "required": false
+    },
+    {
+      "id": "goety:mossy_cragrocks",
+      "required": false
+    },
+    {
+      "id": "goety:mossy_cragrocks_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:mossy_splitstone",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:mossy_splitstone_path",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:mossy_splitstone_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:mossy_splitstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwbridges:mossy_cobblestone_bridge",
+      "required": false
+    },
+    {
+      "id": "mcwbridges:mossy_cobblestone_bridge_pier",
+      "required": false
+    },
+    {
+      "id": "mcwbridges:mossy_cobblestone_bridge_stair",
+      "required": false
+    },
+    {
+      "id": "mcwbridges:mossy_stone_brick_bridge",
+      "required": false
+    },
+    {
+      "id": "mcwbridges:mossy_stone_bridge_pier",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_windmill_weave_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_cobblestone_balcony",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_cobblestone_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_cobblestone_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_cobblestone_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_cobblestone_platform",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_cobblestone_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_cobblestone_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_cobblestone_terrace_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_stone_brick_balcony",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_stone_brick_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_stone_brick_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_stone_brick_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_stone_brick_platform",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_stone_brick_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_stone_brick_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mossy_stone_brick_terrace_stairs",
+      "required": false
+    },
+    {
+      "id": "meadow:mossy_cobbled_limestone",
+      "required": false
+    },
+    {
+      "id": "meadow:mossy_cobbled_limestone_slab",
+      "required": false
+    },
+    {
+      "id": "meadow:mossy_cobbled_limestone_stairs",
+      "required": false
+    },
+    {
+      "id": "meadow:mossy_cobbled_limestone_wall",
+      "required": false
+    },
+    {
+      "id": "meadow:mossy_limestone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "meadow:mossy_limestone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "meadow:mossy_limestone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "meadow:mossy_limestone_bricks",
+      "required": false
+    },
+    {
+      "id": "quark:mossy_cobblestone_bricks",
+      "required": false
+    },
+    {
+      "id": "quark:mossy_cobblestone_bricks_slab",
+      "required": false
+    },
+    {
+      "id": "quark:mossy_cobblestone_bricks_stairs",
+      "required": false
+    },
+    {
+      "id": "quark:mossy_cobblestone_bricks_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "quark:mossy_cobblestone_bricks_wall",
+      "required": false
+    },
+    {
+      "id": "quark:mossy_cobblestone_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "quark:mossy_stone_brick_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_andesite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_andesite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_andesite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_basalt_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_basalt_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_basalt_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_basalt_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_calcite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_calcite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_calcite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_andesite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_andesite_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_andesite_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_andesite_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_basalt",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_basalt_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_basalt_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_basalt_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_blackstone",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_blackstone_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_blackstone_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_blackstone_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_calcite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_calcite_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_calcite_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_calcite_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_dark_prismarine",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_dark_prismarine_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_dark_prismarine_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_dark_prismarine_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_deepslate",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_diorite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_diorite_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_diorite_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_diorite_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_end_stone",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_end_stone_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_end_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_end_stone_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_granite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_granite_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_granite_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_granite_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_netherrack",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_netherrack_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_netherrack_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_netherrack_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_prismarine",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_prismarine_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_prismarine_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_prismarine_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_purpur",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_purpur_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_purpur_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_purpur_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_quartz",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_quartz_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_quartz_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_quartz_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_red_sandstone",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_red_sandstone_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_red_sandstone_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_red_sandstone_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_sandstone",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_sandstone_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_sandstone_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_sandstone_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_tuff",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_tuff_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_tuff_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_tuff_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_dark_prismarine_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_dark_prismarine_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_dark_prismarine_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_dark_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_deepslate_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_diorite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_diorite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_diorite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_end_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_granite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_granite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_granite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_granite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_netherrack_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_netherrack_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_netherrack_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_prismarine_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_prismarine_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_prismarine_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_purpur_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_purpur_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_purpur_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_purpur_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_quartz_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_red_sandstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_red_sandstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_red_sandstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_sandstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_sandstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_sandstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_tuff_bricks",
+      "required": false
+    },
+    {
+      "id": "terramity:mossy_dungeon_block",
+      "required": false
+    },
+    {
+      "id": "terramity:mossy_dungeon_bricks",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_castle_brick",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_castle_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_etched_nagastone",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_mazestone",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_nagastone_pillar",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_nagastone_stairs_left",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_nagastone_stairs_right",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_towerwood",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mossy_underbrick",
+      "required": false
+    }
+  ]
+}

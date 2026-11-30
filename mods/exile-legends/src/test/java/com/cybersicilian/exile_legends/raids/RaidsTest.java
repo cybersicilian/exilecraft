@@ -17,6 +17,16 @@ class RaidsTest {
     }
 
     @Test
+    void smokeDrawsRaiders() {
+        ThreatPressure.TownThreat clean = town(0, 4);
+        ThreatPressure.TownThreat smoky = new ThreatPressure.TownThreat(clean.id(), "T", 0, 4, 50, 1);
+        assertEquals(0, ThreatPressure.POLLUTION.pressure(clean), 1e-9);
+        double base = RaidDirector.pressure(clean);
+        assertTrue(base + ThreatPressure.POLLUTION.pressure(smoky) >= RaidDirector.THRESHOLD,
+                "a heavily polluted hamlet draws a band");
+    }
+
+    @Test
     void biggerTownsDrawMorePressure() {
         assertTrue(RaidDirector.pressure(town(0, 4)) < RaidDirector.THRESHOLD, "hamlets are left alone");
         assertTrue(RaidDirector.pressure(town(1, 10)) >= RaidDirector.THRESHOLD);

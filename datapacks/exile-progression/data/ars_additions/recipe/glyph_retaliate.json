@@ -1,0 +1,16 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "tag": "c:ingots/netherite"
+    },
+    {
+      "item": "minecraft:enchanted_book"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_additions:glyph_retaliate"
+  },
+  "type": "ars_nouveau:glyph"
+}

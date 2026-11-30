@@ -1,0 +1,487 @@
+package com.cybersicilian.exile_core.pottery;
+
+import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.FACING;
+import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.LIT;
+
+import com.cybersicilian.exile.rules.FireRules;
+import com.cybersicilian.exile.rules.pottery.Chamber;
+import com.cybersicilian.exile.rules.pottery.KilnRules;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.fire.FuelTable;
+import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Worker;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/**
+ * A built kiln (docs/progression/vanilla-rework.md, section 1): the hatch in the wall of a closed chamber of kiln
+ * walls. The chamber is any hollow box up to {@link KilnRules#MAX_INNER} a side; a bigger one holds more pieces and
+ * fires each for less fuel ({@link KilnRules}). Loading is the pit kiln's: pieces, then fuel energy to the firing's
+ * need with at least one kindling, then an igniter. The walls keep rain off; a wall broken mid-firing lets the heat
+ * out and the fire dies (the fuel is spent, the pieces wait). An empty hand takes fired pieces out.
+ */
+@KeepsState.Exempt("A worksite: breaking the hatch drops the pieces and, unlit, the fuel.")
+public class KilnHatchBlockEntity extends BlockEntity implements Workable.Station {
+    private final List<ItemStack> pieces = new ArrayList<>();
+    private final List<ItemStack> fuel = new ArrayList<>();
+    private int energy, kindling, burnLeft, burnTotal;
+    private boolean fired;
+    /** The chamber when last scanned (synced so the renderer can lay pieces on its floor). */
+    @Nullable private Chamber.Box box;
+    private final IItemHandler handler = new Handler();
+
+    public KilnHatchBlockEntity(BlockPos pos, BlockState state) {
+        super(PotteryRegistry.KILN_HATCH_BE.get(), pos, state);
+    }
+
+    public List<ItemStack> pieces() { return pieces; }
+    @Nullable public Chamber.Box box() { return box; }
+    public boolean lit() { return getBlockState().getValue(LIT); }
+    public boolean fired() { return fired; }
+    public IItemHandler handler() { return handler; }
+    int energy() { return energy; }
+    int kindling() { return kindling; }
+    public float progress() { return burnTotal <= 0 ? 0f : 1f - (float) burnLeft / burnTotal; }
+
+    private int count() {
+        int n = 0;
+        for (ItemStack s : pieces) n += s.getCount();
+        return n;
+    }
+
+    // --- the chamber ------------------------------------------------------------------------------------------
+
+    /** Scans the chamber behind the hatch and keeps the box (or none) for the renderer and capacity. */
+    Chamber.Scan scan() {
+        Chamber.Scan s = level == null ? null : KilnHatchBlock.scan(level, worldPosition, getBlockState().getValue(FACING));
+        Chamber.Box was = box;
+        box = s != null && s.formed() ? s.box() : null;
+        if (!java.util.Objects.equals(was, box)) changed();
+        return s;
+    }
+
+    private int volume() { return box == null ? 0 : box.volume(); }
+
+    /** The fuel this firing needs: the hungriest piece's pit need, scaled by the chamber. */
+    int need() {
+        int base = 0;
+        for (ItemStack s : pieces) {
+            PotteryTables.Firing f = KilnRecipes.firing(level, s, true);
+            if (f != null) base = Math.max(base, f.energy() > 0 ? f.energy() : FuelTable.kilnDefaultEnergy());
+        }
+        return KilnRules.need(base > 0 ? base : FuelTable.kilnDefaultEnergy(), Math.max(1, volume()));
+    }
+
+    // --- loading: the player's clicks and a worker's actions both come here (docs/station-work.md) --------------
+
+    public boolean addPiece(ServerPlayer player, ItemStack stack) { return addPiece(Worker.of(player), stack); }
+
+    public boolean addPiece(Worker who, ItemStack stack) {
+        if (lit() || fired || energy > 0 || kindling > 0) {
+            return say(who, fired ? "exile_core.kiln.take_first" : "exile_core.kiln.already_fuelled");
+        }
+        Chamber.Scan s = scan();
+        if (s == null || !s.formed()) return say(who, problem(s));
+        if (KilnRecipes.firing(level, stack, true) == null) {
+            return say(who, KilnRecipes.refusal(level, stack, true));
+        }
+        int room = KilnRules.capacity(volume()) - count();
+        if (room <= 0) return say(who, "exile_core.kiln.full");
+        int n = Math.min(room, stack.getCount()); // one use sets the whole held stack in (fewer clicks)
+        merge(pieces, stack.copyWithCount(n));
+        if (who.spends()) stack.shrink(n);
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
+        changed();
+        double fill = count() / (double) KilnRules.capacity(volume());
+        ItemStack[] shown = pieces.toArray(ItemStack[]::new);
+        who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FILL, fill, shown));
+        return true;
+    }
+
+    public boolean addFuel(ServerPlayer player, ItemStack stack) { return addFuel(Worker.of(player), stack); }
+
+    /** Packs as much of {@code stack} as the firing still takes; true if any went in. */
+    public boolean addFuel(Worker who, ItemStack stack) {
+        if (lit() || fired) return false;
+        if (pieces.isEmpty()) {
+            say(who, "exile_core.pottery.kiln.no_pieces");
+            return false;
+        }
+        int need = need(), min = FuelTable.kilnMinKindling();
+        int took = 0;
+        // One use packs as much of the held stack as the firing still takes (a big kiln wants a lot of fuel).
+        while (!stack.isEmpty()) {
+            if (!takesFuel(stack, need, min)) break;
+            boolean isKindling = FuelTable.kindling(stack);
+            energy = FireRules.add(energy, FuelTable.energy(stack), need);
+            if (isKindling) kindling++;
+            boolean bucket = stack.hasCraftingRemainingItem();
+            if (!bucket) merge(fuel, stack.copyWithCount(1));
+            FuelTable.consume(who, stack);
+            took++;
+            if (bucket || !who.spends() && took >= 64) break;
+        }
+        if (took == 0) {
+            say(who, FireRules.kilnReady(energy, need, kindling, min) ? "exile_core.pottery.kiln.packed"
+                    : FuelTable.energy(stack) <= 0 && !FuelTable.kindling(stack) ? "exile_core.pottery.kiln.wont_burn"
+                    : "exile_core.pottery.kiln.needs_kindling");
+            return false;
+        }
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
+        changed();
+        status(who);
+        return true;
+    }
+
+    private boolean takesFuel(ItemStack stack, int need, int min) {
+        return FuelTable.burnable(stack)
+                && (FireRules.accepts(energy, FuelTable.energy(stack), need) || FuelTable.kindling(stack) && kindling < min);
+    }
+
+    public boolean light(ServerPlayer player) { return light(Worker.of(player)); }
+
+    public boolean light(Worker who) {
+        Chamber.Scan s = scan();
+        if (s == null || !s.formed()) return say(who, problem(s));
+        if (!FireRules.kilnReady(energy, need(), kindling, FuelTable.kilnMinKindling())) {
+            status(who);
+            return false;
+        }
+        int ticks = 0;
+        for (ItemStack p : pieces) {
+            PotteryTables.Firing f = KilnRecipes.firing(level, p, true);
+            if (f != null) ticks = Math.max(ticks, f.ticks());
+        }
+        burnTotal = KilnRules.ticks(ticks > 0 ? ticks : PitKilnBlockEntity.DEFAULT_TICKS);
+        burnLeft = burnTotal;
+        setLit(true);
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
+        say(who, "exile_core.pottery.kiln.lit");
+        return true;
+    }
+
+    /** Lights it with {@code igniter}, which is worn or spent if it caught (a torch is neither). */
+    public boolean ignite(Worker who, ItemStack igniter) {
+        if (lit() || !light(who)) return false;
+        if (!igniter.is(Items.TORCH)) who.use(igniter);
+        return true;
+    }
+
+    /** One stack of fired pieces out, or empty. */
+    public ItemStack takeFired() {
+        if (!fired || pieces.isEmpty()) return ItemStack.EMPTY;
+        ItemStack s = pieces.remove(pieces.size() - 1);
+        if (pieces.isEmpty()) fired = false;
+        changed();
+        return s;
+    }
+
+    public void handUse(ServerPlayer player) { handUse(Worker.of(player)); }
+
+    /** An empty hand: fired pieces out (sneak: all of them), else the status or what is wrong with the chamber. */
+    public void handUse(Worker who) {
+        if (fired && !pieces.isEmpty()) {
+            int stacks = who.bulk() ? pieces.size() : 1;
+            for (int i = 0; i < stacks; i++) who.receive(takeFired());
+            return;
+        }
+        if (lit()) {
+            float done = progress();
+            ItemStack[] shown = pieces.toArray(ItemStack[]::new);
+            who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, done, shown));
+            return;
+        }
+        Chamber.Scan s = scan();
+        if (s == null || !s.formed()) {
+            say(who, problem(s));
+            if (s != null && level instanceof net.minecraft.server.level.ServerLevel sl) {
+                who.cue(p -> sl.sendParticles(p, net.minecraft.core.particles.ParticleTypes.SMOKE, true,
+                        s.x() + 0.5, s.y() + 0.5, s.z() + 0.5, 8, 0.2, 0.2, 0.2, 0.01));
+            }
+            return;
+        }
+        if (pieces.isEmpty()) who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FILL, 0));
+        else status(who);
+    }
+
+    // --- the station's verbs for workers (Workable.Station) ----------------------------------------------------
+
+    @Override
+    public Step next() {
+        if (fired && !pieces.isEmpty()) return new Step.Take(pieces.get(pieces.size() - 1).copy());
+        if (lit()) return new Step.Wait(burnLeft);
+        Chamber.Scan s = scan();
+        if (s == null || !s.formed()) {
+            return new Step.Blocked(s == null ? List.of() : List.of(new BlockPos(s.x(), s.y(), s.z())));
+        }
+        int need = need(), min = FuelTable.kilnMinKindling();
+        Step fuelOrLight = FireRules.kilnReady(energy, need, kindling, min)
+                ? new Step.Stroke(st -> st.is(PotteryRegistry.IGNITERS), List.of(Cue.of(PotteryRegistry.IGNITERS)))
+                : Step.Load.of("fuel", st -> takesFuel(st, need, min),
+                        kindling < min && energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(Items.CHARCOAL)});
+        boolean loading = energy == 0 && kindling == 0 && count() < KilnRules.capacity(volume());
+        if (!loading) return fuelOrLight;
+        Step.Load pieceStep = Step.Load.of("piece", st -> KilnRecipes.firing(level, st, true) != null, Cue.of(PotteryRegistry.FIRABLE));
+        return pieces.isEmpty() ? pieceStep : pieceStep.orElse(fuelOrLight);
+    }
+
+    /** Pieces while it is still being loaded, else fuel: the same choice the hatch makes for a held item. */
+    @Override
+    public boolean offer(Worker who, ItemStack held) {
+        boolean piece = energy == 0 && kindling == 0 && KilnRecipes.firing(level, held, true) != null;
+        if (!piece && FuelTable.burnable(held) && !pieces.isEmpty() && !fired) return addFuel(who, held);
+        return addPiece(who, held); // a piece, or a refusal the hatch shows
+    }
+
+    @Override
+    public boolean stroke(Worker who, ItemStack tool) {
+        return tool.is(PotteryRegistry.IGNITERS) && ignite(who, tool);
+    }
+
+    @Override
+    public ItemStack take(Worker who) {
+        return takeFired();
+    }
+
+    private void status(Worker who) {
+        int need = need(), min = FuelTable.kilnMinKindling();
+        if (kindling < min) who.cue(p -> Cue.want(p, worldPosition, Items.STICK));
+        else {
+            double share = energy / (double) Math.max(1, need);
+            who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FUEL, share));
+        }
+    }
+
+    private static String problem(@Nullable Chamber.Scan s) {
+        if (s == null || s.problem() == null) return "exile_core.kiln.problem.no_inside";
+        return "exile_core.kiln.problem." + s.problem().name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    private boolean say(Worker who, String key) {
+        if (key.equals("exile_core.pottery.kiln.lit")) {
+            ItemStack[] shown = pieces.toArray(ItemStack[]::new);
+            who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.PROGRESS, 0, shown));
+        } else if (key.equals("exile_core.pottery.kiln.needs_kindling")) {
+            who.cue(p -> Cue.want(p, worldPosition, Items.STICK));
+        } else {
+            who.cue(p -> Cue.no(p, worldPosition));
+        }
+        return false;
+    }
+
+    // --- burning ----------------------------------------------------------------------------------------------
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, KilnHatchBlockEntity kiln) {
+        if (!state.getValue(LIT)) return;
+        if (level.getGameTime() % 100 == 0) {
+            Chamber.Scan s = kiln.scan();
+            if (s == null || !s.formed()) {
+                kiln.goOut();
+                return;
+            }
+        }
+        if (--kiln.burnLeft <= 0) kiln.fire();
+        else if (level.getGameTime() % 200 == 0) kiln.setChanged();
+    }
+
+    /** The heat got out: the fuel is spent and the pieces stay unfired. */
+    private void goOut() {
+        clearFuel();
+        burnLeft = 0;
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1f, 1f);
+        setLit(false);
+    }
+
+    /** Ends the firing now (the tick does it when the burn runs out; package-private for the GameTest). */
+    void fire() {
+        List<ItemStack> out = new ArrayList<>();
+        for (ItemStack s : pieces) {
+            PotteryTables.Firing f = KilnRecipes.firing(level, s, true);
+            if (f == null) out.add(s);
+            else merge(out, new ItemStack(BuiltInRegistries.ITEM.get(f.result()), f.count() * s.getCount()));
+        }
+        pieces.clear();
+        for (ItemStack s : out) splitInto(pieces, s);
+        clearFuel();
+        burnLeft = 0;
+        fired = true;
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
+        setLit(false);
+    }
+
+    private void clearFuel() {
+        fuel.clear();
+        energy = 0;
+        kindling = 0;
+    }
+
+    private void setLit(boolean lit) {
+        if (level != null) level.setBlock(worldPosition, getBlockState().setValue(LIT, lit), Block.UPDATE_ALL);
+        changed();
+    }
+
+    void dropAll() {
+        if (level == null) return;
+        for (ItemStack s : pieces) Block.popResource(level, worldPosition, s.copy());
+        if (!lit()) for (ItemStack s : fuel) Block.popResource(level, worldPosition, s.copy());
+        pieces.clear();
+        clearFuel();
+    }
+
+    /** Adds into the first stack of the same item with room, else as a new stack. */
+    private static void merge(List<ItemStack> into, ItemStack add) {
+        for (ItemStack s : into) {
+            if (ItemStack.isSameItemSameComponents(s, add) && s.getCount() < s.getMaxStackSize()) {
+                int move = Math.min(add.getCount(), s.getMaxStackSize() - s.getCount());
+                s.grow(move);
+                add.shrink(move);
+                if (add.isEmpty()) return;
+            }
+        }
+        if (!add.isEmpty()) splitInto(into, add);
+    }
+
+    private static void splitInto(List<ItemStack> into, ItemStack s) {
+        while (s.getCount() > s.getMaxStackSize()) into.add(s.split(s.getMaxStackSize()));
+        if (!s.isEmpty()) into.add(s);
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    /** The renderer draws across the chamber, so the culling box is the chamber's. */
+    public AABB renderBox() {
+        if (box == null) return new AABB(worldPosition);
+        return new AABB(box.minX(), box.minY(), box.minZ(), box.maxX() + 1, box.maxY() + 1, box.maxZ() + 1).minmax(new AABB(worldPosition));
+    }
+
+    // --- automation: funnels load pieces and fuel and take fired pieces -------------------------------------
+
+    private final class Handler implements IItemHandler {
+        @Override public int getSlots() { return 1 + pieces.size(); }
+
+        @Override public ItemStack getStackInSlot(int slot) {
+            return slot == 0 || slot > pieces.size() ? ItemStack.EMPTY : pieces.get(slot - 1);
+        }
+
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (slot != 0 || stack.isEmpty() || lit() || fired || level == null) return stack;
+            if (FuelTable.burnable(stack) && !pieces.isEmpty()) {
+                int e = FuelTable.energy(stack), need = need();
+                boolean takes = FireRules.accepts(energy, e, need) || (FuelTable.kindling(stack) && kindling < FuelTable.kilnMinKindling());
+                if (!takes || stack.hasCraftingRemainingItem()) return stack;
+                if (!simulate) {
+                    energy = FireRules.add(energy, e, need);
+                    if (FuelTable.kindling(stack)) kindling++;
+                    merge(fuel, stack.copyWithCount(1));
+                    changed();
+                }
+                return stack.copyWithCount(stack.getCount() - 1);
+            }
+            if (energy > 0 || kindling > 0 || KilnRecipes.firing(level, stack, true) == null) return stack;
+            if (box == null) scan();
+            int room = KilnRules.capacity(volume()) - count();
+            int n = Math.min(room, stack.getCount());
+            if (n <= 0) return stack;
+            if (!simulate) {
+                merge(pieces, stack.copyWithCount(n));
+                changed();
+            }
+            return stack.copyWithCount(stack.getCount() - n);
+        }
+
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (!fired || slot == 0 || slot > pieces.size() || amount <= 0) return ItemStack.EMPTY;
+            ItemStack s = pieces.get(slot - 1);
+            ItemStack out = s.copyWithCount(Math.min(amount, s.getCount()));
+            if (!simulate) {
+                s.shrink(out.getCount());
+                if (s.isEmpty()) pieces.remove(slot - 1);
+                if (pieces.isEmpty()) fired = false;
+                changed();
+            }
+            return out;
+        }
+
+        @Override public int getSlotLimit(int slot) { return 64; }
+
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return slot == 0; }
+    }
+
+    // --- saving -----------------------------------------------------------------------------------------------
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("pieces", saveList(pieces, registries));
+        tag.put("fuel", saveList(fuel, registries));
+        tag.putInt("energy", energy);
+        tag.putInt("kindling", kindling);
+        tag.putInt("burn_left", burnLeft);
+        tag.putInt("burn_total", burnTotal);
+        tag.putBoolean("fired", fired);
+        if (box != null) {
+            tag.putIntArray("box", new int[] {box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()});
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        loadList(tag.getList("pieces", Tag.TAG_COMPOUND), pieces, registries);
+        loadList(tag.getList("fuel", Tag.TAG_COMPOUND), fuel, registries);
+        energy = tag.getInt("energy");
+        kindling = tag.getInt("kindling");
+        burnLeft = tag.getInt("burn_left");
+        burnTotal = tag.getInt("burn_total");
+        fired = tag.getBoolean("fired");
+        int[] b = tag.getIntArray("box");
+        box = b.length == 6 ? new Chamber.Box(b[0], b[1], b[2], b[3], b[4], b[5]) : null;
+    }
+
+    private static ListTag saveList(List<ItemStack> list, HolderLookup.Provider registries) {
+        ListTag out = new ListTag();
+        for (ItemStack s : list) if (!s.isEmpty()) out.add(s.save(registries));
+        return out;
+    }
+
+    private static void loadList(ListTag in, List<ItemStack> into, HolderLookup.Provider registries) {
+        into.clear();
+        for (int i = 0; i < in.size(); i++) ItemStack.parse(registries, in.getCompound(i)).ifPresent(into::add);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+}

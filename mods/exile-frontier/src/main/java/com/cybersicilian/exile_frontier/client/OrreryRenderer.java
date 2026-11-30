@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Placeholder look until the boss art lands, built the same way as {@link BellRingRenderer}: the Gale Orrery is a
+ * Placeholder look until the boss art lands, built the way the Tolling Ring's first placeholder was (item models in a turning ring): the Gale Orrery is a
  * big clock face inside three tilted rings of copper, each spinning its own way, and each planet is one spinning
  * item (a heart of the sea or a magma cream).
  */

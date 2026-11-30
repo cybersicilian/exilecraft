@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "exile_core:block/arrow_turret_side",
+    "top": "exile_core:block/arrow_turret_top",
+    "bottom": "minecraft:block/oak_planks"
+  }
+}

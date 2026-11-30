@@ -22,3 +22,4 @@ bin/
 
 # pack install and boot test (jars, server)
 pack-run/
+__pycache__/

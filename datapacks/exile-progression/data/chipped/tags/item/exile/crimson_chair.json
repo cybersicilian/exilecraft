@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:crimson_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:crimson_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_crimson",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_crimson",
+      "required": false
+    }
+  ]
+}

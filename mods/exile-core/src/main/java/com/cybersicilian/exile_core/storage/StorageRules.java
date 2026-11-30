@@ -62,7 +62,9 @@ public final class StorageRules {
     public static boolean slotRefuses(Slot slot, ItemStack stack) {
         Container c = slot.container;
         if (c instanceof Inventory inv) return InventoryLock.isLocked(inv.player, slot.getContainerSlot());
-        if (c instanceof StorageBoxBlockEntity box && slot.getContainerSlot() >= box.openSlots()) return true;
+        if (c instanceof StorageBoxBlockEntity box) return !box.canPlaceItem(slot.getContainerSlot(), stack);
+        // A Work Crate takes blocks too, but only while it stands against a station (docs/station-work.md).
+        if (c instanceof com.cybersicilian.exile_core.work.WorkCrateBlockEntity crate) return !crate.canPlaceItem(slot.getContainerSlot(), stack);
         if (!StorageConfig.itemsOnly() || !isPlaceable(stack)) return false;
         // A double chest delegates canPlaceItem to its halves, which the chest hook answers.
         if (c instanceof CompoundContainer) return !c.canPlaceItem(slot.getContainerSlot(), stack);

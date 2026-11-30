@@ -1,0 +1,10 @@
+{
+  "_doc": "A builder's commission (#459): Exile Commons commission/Commission.java reads it.",
+  "by": "exile_frontier:builder",
+  "title": "exile_frontier.commission.bright_workshop",
+  "room": "workshop",
+  "min_score": 8,
+  "windows": 3,
+  "light": 12,
+  "reward": "minecraft:guster_banner_pattern"
+}

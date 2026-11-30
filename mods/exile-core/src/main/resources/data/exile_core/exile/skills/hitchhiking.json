@@ -1,0 +1,79 @@
+{
+  "skill": "hitchhiking",
+  "area": "odd",
+  "discovered": "New skill: Hitchhiking. You've got places to be and no way to get there.",
+  "trained_by": "distance ridden as a passenger in a boat, cart, ship or train, or on a mount someone else steers (the vanilla stat while you aren't the driver, on the stamina tick).",
+  "stations": "None",
+  "root": {
+    "name": "Hitchhiking",
+    "text": "Free: names Hitchhiking as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "hitchhiking.passenger_damage_crashes",
+      "at99": 0.5,
+      "text": "less passenger damage in crashes"
+    },
+    {
+      "stat": "hitchhiking.stamina_regained_as",
+      "at99": 0.3,
+      "text": "stamina regained as a passenger"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Thumb: signal a passing vehicle and its driver sees you on their screen"
+    },
+    {
+      "level": 45,
+      "text": "Hop On: board a moving boat, cart or train without it stopping"
+    },
+    {
+      "level": 70,
+      "text": "Tuck and Roll: jump off a moving vehicle at any speed unhurt"
+    },
+    {
+      "level": 99,
+      "text": "Stowaway: board a townsfolk caravan or a train and it carries you to where it's going"
+    }
+  ],
+  "branches": [
+    {
+      "id": "free_rider",
+      "name": "Free Rider",
+      "nodes": [
+        {
+          "id": "backseat",
+          "name": "Backseat",
+          "text": "as a passenger, nudge the steering once",
+          "level": 15
+        },
+        {
+          "id": "nap_in_transit",
+          "name": "Nap in Transit",
+          "text": "a ride counts as rest",
+          "level": 30
+        },
+        {
+          "id": "lookout",
+          "name": "Lookout",
+          "text": "from a passenger seat, see hostiles ahead on the route",
+          "level": 50
+        },
+        {
+          "id": "are_we_there_yet",
+          "name": "Are We There Yet",
+          "text": "ask and the vehicle's destination marks your map",
+          "level": 70
+        },
+        {
+          "id": "roof_rider",
+          "name": "Roof Rider",
+          "text": "ride on top of a train or ship as if in a seat",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

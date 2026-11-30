@@ -1,0 +1,14 @@
+{
+  "_comment": "Fauna family: limpets carry only Act 0-1 ores (coal, amethyst). Off twice over: the NeoForge condition, and weight 0 in case this reload listener ignores conditions.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "id": "species:uranium",
+  "item": "alexscaves:uranium",
+  "block": "alexscaves:radrock_uranium_ore",
+  "maxCount": 8,
+  "location": "alexscaves:toxic_caves",
+  "spawnWeight": 0
+}

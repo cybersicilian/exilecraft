@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:void_worm",
+  "kind": "boss",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "alexsmobs:entities/void_worm",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.void_worm.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.void_worm.behaviour"
+}

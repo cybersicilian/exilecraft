@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import net.minecraft.core.BlockPos;
@@ -46,8 +47,8 @@ public final class CampfireFuelEvents {
         CampfireFuel f = CampfireFuel.of(campfire);
         int energy = FuelTable.energy(held), max = FuelTable.campfireMaxEnergy();
         if (!FireRules.accepts(f.exile$fuel(), energy, max)) {
-            sp.displayClientMessage(Component.translatable(energy <= 0
-                    ? "exile_core.campfire.wont_burn" : "exile_core.campfire.full"), true);
+            if (energy <= 0) Cue.no(sp, pos);
+            else Cue.glance(sp, pos, Cue.Gauge.FUEL, 1.0);   // already heaped full
             return;
         }
         f.exile$setFuel(FireRules.add(f.exile$fuel(), energy, max));
@@ -58,25 +59,12 @@ public final class CampfireFuelEvents {
         status(sp, state, campfire);
     }
 
-    /** The stage, then the fuel: "Low embers: about 40 s left. Feed it" (lit) or "Doused: about 2 min of fuel laid" (cold). */
+    /**
+     * A look at the fire. The burn stage is the fire itself (its model, light, flames and smoke); the fuel dial
+     * shows how much is laid or left against a full heap. No text.
+     */
     private static void status(ServerPlayer player, BlockState state, CampfireBlockEntity campfire) {
         int fuel = CampfireFuel.of(campfire).exile$fuel();
-        boolean lit = state.getValue(CampfireBlock.LIT);
-        int seconds = FireRules.secondsLeft(fuel, FuelTable.campfireTicksPerUnit());
-        String key;
-        Object amount;
-        if (fuel <= 0) {
-            key = lit ? "exile_core.campfire.fuel_dying" : "exile_core.campfire.fuel_none";
-            amount = 0;
-        } else if (seconds < 60) {
-            key = lit ? "exile_core.campfire.fuel_seconds" : "exile_core.campfire.laid_seconds";
-            amount = seconds;
-        } else {
-            key = lit ? "exile_core.campfire.fuel_minutes" : "exile_core.campfire.laid_minutes";
-            amount = Math.round(seconds / 60f);
-        }
-        Component stage = CampfireStage.name(CampfireStage.current(state, fuel));
-        player.displayClientMessage(Component.translatable("exile_core.campfire.status", stage,
-                Component.translatable(key, amount)), true);
+        Cue.glance(player, campfire.getBlockPos(), Cue.Gauge.FUEL, fuel / (double) Math.max(1, FuelTable.campfireMaxEnergy()));
     }
 }

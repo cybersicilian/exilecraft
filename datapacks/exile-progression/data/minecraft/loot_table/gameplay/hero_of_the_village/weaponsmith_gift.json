@@ -5,15 +5,15 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "tconstruct:small_axe_head_cast",
+          "name": "tconstruct:small_axe_head_sand_cast",
           "type": "minecraft:item"
         },
         {
-          "name": "tconstruct:small_axe_head_cast",
+          "name": "tconstruct:small_axe_head_sand_cast",
           "type": "minecraft:item"
         },
         {
-          "name": "tconstruct:small_axe_head_cast",
+          "name": "tconstruct:small_axe_head_sand_cast",
           "type": "minecraft:item"
         }
       ],

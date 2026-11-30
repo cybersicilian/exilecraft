@@ -1,0 +1,3 @@
+{
+  "horseman:copper_horn": { "perk": "farming.training", "on": "entity", "sneaking": true }
+}

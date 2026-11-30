@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:jerboa",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "drops": "alexsmobs:entities/jerboa",
+  "lore": "exile_core.bestiary.alexsmobs.jerboa.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.jerboa.behaviour"
+}

@@ -1,0 +1,17 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): every structure in this set is cut (explorify:mausoleum); frequency 0 keeps the set valid.",
+  "placement": {
+    "frequency": 0.0,
+    "salt": 535694654,
+    "separation": 16,
+    "spacing": 48,
+    "spread_type": "linear",
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "explorify:mausoleum",
+      "weight": 1
+    }
+  ]
+}

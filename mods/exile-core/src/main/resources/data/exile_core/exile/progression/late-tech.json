@@ -625,7 +625,9 @@
     {
       "id": "celestech:holotablet",
       "act": 8,
-      "change": "hide"
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55
     },
     {
       "id": "celestech:hyperadvanced_neural_visor",
@@ -663,7 +665,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:implant_table_2",
@@ -1942,7 +1944,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:materia_estelar_enana_amarilla",
@@ -2270,7 +2272,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:penrose_engine",
@@ -2294,7 +2296,8 @@
       "act": 9,
       "change": "gate",
       "skill": "engineering",
-      "level": 65
+      "level": 65,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:plasma_conduit",
@@ -2410,7 +2413,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:rocket_part",
@@ -2438,7 +2441,8 @@
       "act": 9,
       "change": "gate",
       "skill": "engineering",
-      "level": 65
+      "level": 65,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:security_core",
@@ -2713,10 +2717,10 @@
     {
       "id": "celestech:structure_assembler",
       "act": 8,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:structure_loader",
@@ -2724,7 +2728,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:superconductor",
@@ -2871,7 +2875,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "celestech:rocket_shipyard"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "celestech:unfired_ceramic_crucible",
@@ -2922,1037 +2926,12 @@
       "level": 65
     },
     {
-      "id": "creatingspace:3d_items",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:advanced_spacesuit_boots",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:advanced_spacesuit_fabric",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:advanced_spacesuit_helmet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:advanced_spacesuit_leggings",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:aerospike_plug",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:air_liquefier",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:aluminum_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:aluminum_ingot",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:aluminum_nugget",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:aluminum_sheet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:andesite_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:andesite_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:andesite_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:andesite_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:andesite_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:andesite_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:andesite_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:basic_spacesuit_boots",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:basic_spacesuit_fabric",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:basic_spacesuit_helmet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:basic_spacesuit_leggings",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:bell_nozzle",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:big_engine_structure",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:big_rocket_engine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:brass_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:brass_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:brass_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:brass_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:brass_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:brass_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:brass_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:budding_nickel_sulfate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:catalyst_carrier",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:clamps",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:cobalt_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:cobalt_ingot",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:cobalt_nugget",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:cobalt_sheet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:combustion_chamber",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_coil",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_oxygen_backtank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_oxygen_backtank_placeable",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copper_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_ingot",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_nugget",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_sheet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:copronickel_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:crushed_cobalt_ore",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:cryogenic_tank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:deepslate_nickel_ore",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:design_blueprint",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:engine_blueprint",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:engine_structure",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:exhaust_pack",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:flight_recorder",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:flow_meter",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:ghost_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_ingot",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_nugget",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_sheet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:hastelloy_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_advanced_spacesuit_fabric",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_aerospike_plug",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_andesite_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_andesite_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_andesite_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_basic_spacesuit_fabric",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_bell_nozzle",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_brass_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_brass_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_brass_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_combustion_chamber",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_copper_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_copper_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_copper_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_copronickel_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_copronickel_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_copronickel_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_exhaust_pack",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_hastelloy_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_hastelloy_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_hastelloy_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_inconel_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_inconel_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_inconel_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_iron_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_iron_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_iron_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_monel_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_monel_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_monel_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_power_pack",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_reinforced_copper_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_reinforced_copper_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_reinforced_copper_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:incomplete_rocket_engine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_ingot",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_nugget",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_sheet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:inconel_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:iron_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:iron_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:iron_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:iron_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:iron_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:iron_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:iron_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:large_nickel_sulfate_bud",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:liquid_co2_bucket",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:liquid_hydrogen_bucket",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:liquid_methane_bucket",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:liquid_oxygen_bucket",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:mars_regolith",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:mars_stone",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:mars_surface_regolith",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:mechanical_electrolyzer",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:medium_nickel_sulfate_bud",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_ingot",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_nugget",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_sheet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:monel_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:moon_aluminum_ore",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:moon_cobalt_ore",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:moon_nickel_ore",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:moon_regolith",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:moon_stone",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:moon_stone_brick",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:moon_surface_regolith",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:netherite_oxygen_backtank",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:netherite_oxygen_backtank_placeable",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_ingot",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_nugget",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_ore",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_sheet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_sulfate_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_sulfate_catalyst",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_sulfate_cluster",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:nickel_sulfate_shard",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:oxygen_sealer",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:polished_moon_stone",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:power_pack",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:raw_aluminum",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:raw_aluminum_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:raw_cobalt",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:raw_cobalt_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:raw_nickel",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:raw_nickel_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_blisk",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_engine_wall",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_ingot",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_injector",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_injector_grid",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_nugget",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_rib",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_sheet",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_turbine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:reinforced_copper_turbine_shaft",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:rocket_casing",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:rocket_controls",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:rocket_engine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:rocket_engineer_table",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:room_pressuriser",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:small_engine_structure",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:small_nickel_sulfate_bud",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:small_rocket_engine",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:space_food",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "creatingspace:sturdy_propeller",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "oritech:accelerator_controller",
       "act": 8,
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:accelerator_motor",
@@ -4042,7 +3021,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:augment_application_block",
@@ -4085,14 +3064,16 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:bio_generator_block",
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:biomass",
@@ -4316,7 +3297,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:deepslate_nickel_ore",
@@ -4464,24 +3445,18 @@
     },
     {
       "id": "oritech:energy_pipe",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:energy_pipe_connection",
-      "act": 7,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:energy_pipe_duct_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:exo_boots",
@@ -4584,16 +3559,13 @@
     },
     {
       "id": "oritech:framed_energy_pipe",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:framed_energy_pipe_connection",
-      "act": 7,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:framed_fluid_pipe",
@@ -4791,7 +3763,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:laser_arm_block",
@@ -4846,7 +3819,7 @@
     {
       "id": "oritech:machine_core_1",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -4854,7 +3827,7 @@
     {
       "id": "oritech:machine_core_2",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -4862,7 +3835,7 @@
     {
       "id": "oritech:machine_core_3",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -5039,10 +4012,10 @@
     {
       "id": "oritech:magnetic_coil",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "oritech:assembler"
     },
     {
       "id": "oritech:metal_beam_block",
@@ -5063,10 +4036,10 @@
     {
       "id": "oritech:motor",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "oritech:assembler"
     },
     {
       "id": "oritech:netherite_paint",
@@ -5176,7 +4149,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:pipe_booster_block",
@@ -5285,10 +4258,10 @@
     {
       "id": "oritech:processing_unit",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "oritech:assembler"
     },
     {
       "id": "oritech:prometheum_ingot",
@@ -5428,7 +4401,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:reactor_double_rod",
@@ -5645,7 +4618,8 @@
       "act": 8,
       "change": "gate",
       "skill": "engineering",
-      "level": 55
+      "level": 55,
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "oritech:silicon",
@@ -5961,7 +4935,7 @@
     {
       "id": "oritech:still_molten_fluxite",
       "act": 7,
-      "change": "keep",
+      "change": "hide",
       "skill": "engineering",
       "level": 46,
       "station": "oritech:refinery_block"
@@ -6081,7 +5055,7 @@
     {
       "id": "oritech:strange_matter",
       "act": 8,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 55
     },
@@ -6489,7 +5463,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "create:mechanical_crafter"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "rocketnautics:music_disc_space",
@@ -6557,7 +5531,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "create:mechanical_crafter"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "rocketnautics:thruster_mount",
@@ -6623,7 +5597,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "create:mechanical_crafter"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "rocketnautics:titanium_nugget",

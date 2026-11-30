@@ -17,6 +17,8 @@ public final class RoadsData extends SavedData {
     private static final String NAME = "exile_legends_roads";
 
     public final List<Traveler> travelers = new ArrayList<>();
+    /** The travelling merchants who work the roads, on a leg or at a stay. */
+    public final List<Merchant> merchants = new ArrayList<>();
     /** Town to the day it last sent refugees. */
     public final Map<UUID, Long> lastRefugees = new HashMap<>();
     public long lastDay = -1;
@@ -48,6 +50,7 @@ public final class RoadsData extends SavedData {
             c.putLong("purse", t.purse);
             c.putLong("landmark", t.landmarkEntry);
             c.putString("status", t.status.name());
+            if (t.merchant != null) c.putUUID("merchant", t.merchant);
             CompoundTag cargo = new CompoundTag();
             t.cargo.forEach(cargo::putInt);
             c.put("cargo", cargo);
@@ -64,6 +67,9 @@ public final class RoadsData extends SavedData {
             list.add(c);
         }
         tag.put("travelers", list);
+        ListTag merchants = new ListTag();
+        for (Merchant m : this.merchants) merchants.add(saveMerchant(m));
+        tag.put("merchants", merchants);
         CompoundTag refugees = new CompoundTag();
         lastRefugees.forEach((k, v) -> refugees.putLong(k.toString(), v));
         tag.put("lastRefugees", refugees);
@@ -97,11 +103,49 @@ public final class RoadsData extends SavedData {
             CompoundTag company = c.getCompound("company");
             for (String k : company.getAllKeys()) t.company.put(UUID.fromString(k), company.getInt(k));
             for (Tag f : c.getList("folk", Tag.TAG_COMPOUND)) t.folk.add(((CompoundTag) f).getUUID("u"));
+            if (c.hasUUID("merchant")) t.merchant = c.getUUID("merchant");
             d.travelers.add(t);
         }
+        for (Tag m : tag.getList("merchants", Tag.TAG_COMPOUND)) d.merchants.add(loadMerchant((CompoundTag) m));
         CompoundTag refugees = tag.getCompound("lastRefugees");
         for (String k : refugees.getAllKeys()) d.lastRefugees.put(UUID.fromString(k), refugees.getLong(k));
         d.lastDay = tag.contains("lastDay") ? tag.getLong("lastDay") : -1;
         return d;
+    }
+
+    private static CompoundTag saveMerchant(Merchant m) {
+        CompoundTag c = new CompoundTag();
+        c.putUUID("id", m.id);
+        c.putString("name", m.name);
+        c.putString("dim", m.dimension);
+        c.putLong("purse", m.purse);
+        c.putUUID("town", m.town);
+        c.putString("townName", m.townName);
+        if (m.leg != null) c.putUUID("leg", m.leg);
+        c.putDouble("stayUntil", m.stayUntil);
+        c.putInt("trips", m.trips);
+        ListTag recent = new ListTag();
+        for (UUID u : m.recent) {
+            CompoundTag r = new CompoundTag();
+            r.putUUID("u", u);
+            recent.add(r);
+        }
+        c.put("recent", recent);
+        CompoundTag regard = new CompoundTag();
+        m.regard.forEach((k, v) -> regard.putInt(k.toString(), v));
+        c.put("regard", regard);
+        return c;
+    }
+
+    private static Merchant loadMerchant(CompoundTag c) {
+        Merchant m = new Merchant(c.getUUID("id"), c.getString("name"), c.getString("dim"), c.getUUID("town"),
+                c.getString("townName"), c.getLong("purse"));
+        m.leg = c.hasUUID("leg") ? c.getUUID("leg") : null;
+        m.stayUntil = c.getDouble("stayUntil");
+        m.trips = c.getInt("trips");
+        for (Tag r : c.getList("recent", Tag.TAG_COMPOUND)) m.recent.addLast(((CompoundTag) r).getUUID("u"));
+        CompoundTag regard = c.getCompound("regard");
+        for (String k : regard.getAllKeys()) m.regard.put(UUID.fromString(k), regard.getInt(k));
+        return m;
     }
 }

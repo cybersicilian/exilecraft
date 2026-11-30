@@ -1,0 +1,26 @@
+{
+  "_comment": "Act 0 thinning (docs/progression/vanilla-rework.md section 6, #415): an iron nugget fastens the cloth to its pole, until the exile loom weaves banners (#20).",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banner",
+  "key": {
+    "#": {
+      "item": "minecraft:white_wool"
+    },
+    "|": {
+      "item": "minecraft:stick"
+    },
+    "n": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "n| "
+  ],
+  "result": {
+    "id": "minecraft:white_banner",
+    "count": 1
+  }
+}

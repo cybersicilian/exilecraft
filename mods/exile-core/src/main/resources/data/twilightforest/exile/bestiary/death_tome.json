@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:death_tome",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "twilightforest:lich_tower"
+  ],
+  "drops": "twilightforest:entities/death_tome",
+  "lore": "exile_core.bestiary.twilightforest.death_tome.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.death_tome.behaviour"
+}

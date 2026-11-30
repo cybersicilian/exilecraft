@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_commons.look.Wearer;
 import java.util.EnumSet;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,18 +31,24 @@ import net.minecraft.world.entity.ai.goal.TradeWithPlayerGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * The walker a {@link Traveler} becomes when a player is near: a peddler (trades from its cargo), a refugee group or
  * a pilgrim group. It walks the line to the record's destination; {@link RoadsManager} keeps the record in step,
- * removes the walker when nobody is near, and settles arrivals and robberies. Looks like a wandering trader for now.
+ * removes the walker when nobody is near, and settles arrivals and robberies. Drawn by Commons' folk renderer: the
+ * look comes from the merchant's (or the traveler's) id, the outfit from the role, and a merchant carries a pack.
  */
-public class TravelerEntity extends AbstractVillager {
+public class TravelerEntity extends AbstractVillager implements Wearer {
     private static final EntityDataAccessor<String> ROLE =
             SynchedEntityData.defineId(TravelerEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Optional<UUID>> LOOK =
+            SynchedEntityData.defineId(TravelerEntity.class, EntityDataSerializers.OPTIONAL_UUID);
 
     @Nullable
     private UUID travelerId;
@@ -64,6 +71,7 @@ public class TravelerEntity extends AbstractVillager {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ROLE, Traveler.Role.PEDDLER.name());
+        builder.define(LOOK, Optional.empty());
     }
 
     @Override
@@ -77,12 +85,18 @@ public class TravelerEntity extends AbstractVillager {
         goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 6.0F));
     }
 
-    /** Makes this walker the given traveler. */
-    public void bind(Traveler t) {
+    /** Makes this walker the given traveler; a merchant's walker looks like them and bears their name. */
+    public void bind(Traveler t, @Nullable Merchant merchant) {
         travelerId = t.id;
         entityData.set(ROLE, t.role.name());
+        entityData.set(LOOK, Optional.of(merchant != null ? merchant.id : t.id));
         goalX = t.toX;
         goalZ = t.toZ;
+        if (merchant != null) {
+            setCustomName(Component.translatable("entity.exile_legends.merchant.named", merchant.name));
+            setCustomNameVisible(false);
+            return;
+        }
         String key = switch (t.role) {
             case PEDDLER -> "entity.exile_legends.peddler.named";
             case REFUGEE -> "entity.exile_legends.refugees.named";
@@ -105,10 +119,39 @@ public class TravelerEntity extends AbstractVillager {
     }
 
     @Override
+    public UUID lookSeed() {
+        return entityData.get(LOOK).orElse(getUUID());
+    }
+
+    @Override
+    public String outfit() {
+        return switch (role()) {
+            case PEDDLER -> "merchant";
+            case REFUGEE -> "refugee";
+            case PILGRIM -> "pilgrim";
+        };
+    }
+
+    @Override
+    public ItemStack backItem() {
+        return switch (role()) {
+            case PEDDLER -> PACK;
+            case REFUGEE -> BUNDLE;
+            case PILGRIM -> ItemStack.EMPTY;
+        };
+    }
+
+    private static final ItemStack PACK = new ItemStack(Items.BARREL);
+    private static final ItemStack BUNDLE = new ItemStack(Items.BUNDLE);
+
+    @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive() || isTrading()) return super.mobInteract(player, hand);
         if (!level().isClientSide && level() instanceof ServerLevel server) {
             RoadsManager.talk(server, this, player);
+            // Offers are made fresh for each customer: the pack has changed, and goodwill sets their prices.
+            offers = new MerchantOffers();
+            RoadsManager.fillOffers(server, this, offers, player);
             if (role() == Traveler.Role.PEDDLER && !getOffers().isEmpty()) {
                 setTradingPlayer(player);
                 openTradingScreen(player, getDisplayName(), 1);
@@ -119,13 +162,13 @@ public class TravelerEntity extends AbstractVillager {
 
     @Override
     protected void updateTrades() {
-        if (level() instanceof ServerLevel server) RoadsManager.fillOffers(server, this, getOffers());
+        if (level() instanceof ServerLevel server) RoadsManager.fillOffers(server, this, getOffers(), getTradingPlayer());
     }
 
     @Override
     protected void rewardTradeXp(MerchantOffer offer) {
         // No vanilla XP in this pack; the sale comes out of the record's cargo.
-        if (level() instanceof ServerLevel server) RoadsManager.sold(server, this, offer);
+        if (level() instanceof ServerLevel server) RoadsManager.sold(server, this, offer, getTradingPlayer());
     }
 
     public boolean showProgressBar() {
@@ -191,6 +234,7 @@ public class TravelerEntity extends AbstractVillager {
         super.addAdditionalSaveData(tag);
         if (travelerId != null) tag.putUUID("Traveler", travelerId);
         tag.putString("Role", entityData.get(ROLE));
+        entityData.get(LOOK).ifPresent(u -> tag.putUUID("Look", u));
         tag.putDouble("GoalX", goalX);
         tag.putDouble("GoalZ", goalZ);
     }
@@ -200,6 +244,7 @@ public class TravelerEntity extends AbstractVillager {
         super.readAdditionalSaveData(tag);
         travelerId = tag.hasUUID("Traveler") ? tag.getUUID("Traveler") : null;
         entityData.set(ROLE, tag.getString("Role"));
+        if (tag.hasUUID("Look")) entityData.set(LOOK, Optional.of(tag.getUUID("Look")));
         goalX = tag.getDouble("GoalX");
         goalZ = tag.getDouble("GoalZ");
     }

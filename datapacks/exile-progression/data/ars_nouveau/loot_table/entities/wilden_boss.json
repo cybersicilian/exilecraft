@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:entity",
+  "random_sequence": "ars_nouveau:entities/wilden_boss",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 6,
+                "max": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:music_disc_aria_biblio"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:music_disc_firel_the_wild_hunt"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:music_disc_thistle_the_sound_of_glass"
+        }
+      ]
+    }
+  ]
+}

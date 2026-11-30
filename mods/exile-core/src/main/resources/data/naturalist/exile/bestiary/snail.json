@@ -1,0 +1,26 @@
+{
+  "entity": "naturalist:snail",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#c:is_mushroom",
+    "#c:is_plains",
+    "#c:is_swamp",
+    "#c:is_underground",
+    "#minecraft:is_hill",
+    "#minecraft:is_mountain",
+    "#minecraft:is_river",
+    "#minecraft:is_savanna",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:mangrove_swamp",
+    "minecraft:mushroom_fields",
+    "minecraft:plains",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/snail",
+  "lore": "exile_core.bestiary.naturalist.snail.lore",
+  "behaviour": "exile_core.bestiary.naturalist.snail.behaviour"
+}
