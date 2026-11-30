@@ -14,6 +14,9 @@ import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile.rules.body.Hygiene;
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.body.Grime;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,15 +61,19 @@ public final class TownShop {
     private TownShop() {
     }
 
-    /** What a townsperson has for sale and wants to buy right now; empty for the jobless, guards and strangers. */
-    public static Stall open(ServerLevel level, UUID person) {
+    /**
+     * What a townsperson has for sale and wants to buy right now, priced for {@code customer} (null: nobody in
+     * particular); empty for the jobless, guards and strangers.
+     */
+    public static Stall open(ServerLevel level, UUID person, @Nullable Player customer) {
         Stall stall = Stall.empty(level.getGameTime());
+        double markup = markup(customer);
         Optional<SettlementData.Town> town = townOf(level, person);
         if (town.isEmpty()) return stall;
         Settlement s = town.get().settlement;
         Townsperson p = s.person(person).orElse(null);
         if (p == null) return stall;
-        if (p.isSpecialist()) specialistShop(level, town.get(), p, stall);
+        if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job == null) return stall;
         // Vanilla merchant offers settle after goods have moved and cannot reserve stockpile capacity.
@@ -75,15 +82,39 @@ public final class TownShop {
     }
 
     /**
+     * The stall {@code open} prices for {@code customer}, put into the offers list already handed out (a trade screen
+     * or a Trading Post may hold it), so a customer who walks up grimy is charged as one.
+     */
+    public static Stall reopen(ServerLevel level, UUID person, @Nullable Stall held, Player customer) {
+        Stall fresh = open(level, person, customer);
+        if (held == null) return fresh;
+        held.offers().clear();
+        held.offers().addAll(fresh.offers());
+        return new Stall(held.offers(), fresh.lots(), fresh.wares(), fresh.builtAt());
+    }
+
+    /** What townsfolk charge this customer over the market's price: more while grimy (Hygiene, #909). */
+    static double markup(@Nullable Player customer) {
+        return customer == null ? 1.0 : Hygiene.priceFactor(Grime.grimy(customer));
+    }
+
+    /** Townsfolk turn away a customer who is grimy and sick (Hygiene, #909). */
+    public static boolean shunned(Player customer) {
+        boolean sick = !ExileBody.data(customer).sicknesses().active().isEmpty();
+        return Hygiene.refusesService(Grime.grimy(customer), sick);
+    }
+
+    /**
      * A specialist's own shop, Terraria style: the town goods they deal in (from its stock), then their wares, each
      * opened by its progression flag, restocked at dawn and priced by the seller's mood.
      */
-    private static void specialistShop(ServerLevel level, SettlementData.Town town, Townsperson p, Stall stall) {
+    private static void specialistShop(ServerLevel level, SettlementData.Town town, Townsperson p, Stall stall,
+                                       double markup) {
         ResourceLocation id = ResourceLocation.tryParse(p.specialist);
         ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
         if (def == null) return;
         Settlement s = town.settlement;
-        def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS));
+        def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS, markup));
         town.rollWares(s.day);
         List<ResidentDefinition.Ware> wares = def.wares();
         for (int i = 0; i < wares.size(); i++) {
@@ -94,7 +125,7 @@ public final class TownShop {
             String key = p.specialist + "#" + i;
             int left = ware.perDay() - town.waresSold.getOrDefault(key, 0);
             if (goods.isEmpty() || left <= 0) continue;
-            long copper = ShopLots.warePrice(ware.copper(), Market.priceLevel(), Mood.priceFactor(p.needs.mood()));
+            long copper = ShopLots.warePrice(ware.copper(), Market.priceLevel(), Mood.priceFactor(p.needs.mood()) * markup);
             List<ShopLots.Coin> coins = ShopLots.cost(copper);
             Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
             MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second, goods, 0, left, 0, 0F);
@@ -127,13 +158,13 @@ public final class TownShop {
         SettlementData.get(level.getServer()).setDirty();
     }
 
-    private static void offer(Stall stall, Settlement s, String commodity, ShopLots.Side side) {
+    private static void offer(Stall stall, Settlement s, String commodity, ShopLots.Side side, double markup) {
         Commodity c = DailyTick.goods.get(commodity).orElse(null);
         Item item = c == null ? null : goods(commodity).orElse(null);
         if (item == null || c.minTier().ordinal() > s.tier.ordinal()) return;
         int stack = item.getDefaultMaxStackSize();
         Optional<ShopLots.Lot> lot = side == ShopLots.Side.SELLS
-                ? ShopLots.sells(s.market, c, s.target(c), stack)
+                ? ShopLots.sells(s.market, c, s.target(c), stack, markup)
                 : ShopLots.buys(s.market, c, s.target(c), stack);
         lot.ifPresent(l -> {
             MerchantOffer o = offerFor(l, item);
