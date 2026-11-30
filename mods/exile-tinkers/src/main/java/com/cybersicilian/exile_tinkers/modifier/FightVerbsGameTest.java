@@ -165,7 +165,7 @@ public final class FightVerbsGameTest {
         helper.succeed();
     }
 
-    static ItemStack build(GameTestHelper helper, String item, String... materials) {
+    public static ItemStack build(GameTestHelper helper, String item, String... materials) {
         ResourceLocation id = ResourceLocation.parse(item);
         helper.assertTrue(BuiltInRegistries.ITEM.get(id) instanceof IModifiable, item + " is a Tinkers tool");
         return ToolBuildHandler.buildItemFromMaterials((IModifiable) BuiltInRegistries.ITEM.get(id), new MaterialNBT(

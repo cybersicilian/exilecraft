@@ -38,3 +38,11 @@ forged hot at 1500 °C on the steel anvil like cobalt. It is also the Act 8 head
 numbers are starting values. This replaces `DESIGN-CALLS.md` "Fight verbs built" item 4 ("Enderite waits for its
 ore"), and the `gear.csv` row `mechanic:exile_tinkers:displace` should become keep/fork, station
 `exile_tinkers:steel_anvil`, built in #1073; both files were held by another session at landing.
+
+## The Act 8 mining tier (#929, #860)
+Enderite is the tier-8 head (`exile_tinkers:tier_8_heads`, Ian, 30 Nov). Blocks in `exile_tinkers:needs_tier_8_tool`
+drop and mine at speed only for a tool with an Enderite head (`compat/TierEight`, a harvest check;
+`TierEightGameTest`). Defaults for the tag: platinum, ilmenite, spodumene and Alex's Caves radrock uranium (Ian's
+list), plus titanium, deepslate uranium and the uranium crystal, which sit at the same act. Every entry is optional, so
+a missing mod is skipped. The `gear.csv` row `mechanic:tconstruct:mining_tier_8` should become keep/fork with this
+description; the file was held by another session at landing.
