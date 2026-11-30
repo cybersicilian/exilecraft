@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.FoodTable;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -24,10 +25,17 @@ public final class Cooking {
     /** The cook's Cooking level: it sets both the kitchen ring and the quality. Nothing boosts it. */
     public static int baseLevel(ServerPlayer cook) { return ExileXp.of(cook).level(Skill.COOKING); }
 
-    /** Rolls a grade for this cook. A signature dish (the Hearth perk) joins when the perk verbs land. */
+    /**
+     * Rolls a grade for this cook; the flat grades come from the Cooking skill file's {@code cooking.quality} (#744).
+     * A signature dish (the Hearth perk) joins when the perk verbs land.
+     */
     public static int rollGrade(ServerPlayer cook) {
-        return Cuisine.rollGrade(baseLevel(cook), false, cook.getRandom().nextDouble(), cook.getRandom().nextDouble(), ExileFood.CFG);
+        return Cuisine.rollGrade(baseLevel(cook), false, ExileSkills.bonus(cook, QUALITY),
+                cook.getRandom().nextDouble(), cook.getRandom().nextDouble(), ExileFood.CFG);
     }
+
+    /** The Cooking skill file's flat bonus that adds quality grades. */
+    public static final String QUALITY = "cooking.quality";
 
     /**
      * The hook for every cooking station, including the Create mixer and press: {@code output} has just been made.
