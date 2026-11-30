@@ -12,7 +12,7 @@
   "parent": "exile_frontier:first_spark/root",
   "display": {
     "icon": {
-      "id": "createaddition:alternator"
+      "id": "createaddition:capacitor"
     },
     "title": {
       "translate": "exile_frontier.adv.first_spark.spark"
@@ -29,7 +29,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "createaddition:alternator",
+        "match": "createaddition:capacitor",
         "count": 1
       }
     },
@@ -38,13 +38,6 @@
       "conditions": {
         "trigger": "place",
         "match": "immersiveengineering:connector_lv",
-        "count": 1
-      }
-    },
-    "c2": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "createaddition:electric_motor",
         "count": 1
       }
     },
@@ -64,9 +57,6 @@
     ],
     [
       "c1"
-    ],
-    [
-      "c2"
     ],
     [
       "after"

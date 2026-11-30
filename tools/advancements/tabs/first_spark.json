@@ -12,22 +12,18 @@
         "exile_frontier:shards_and_steam/steam"
       ],
       "frame": "goal",
-      "icon": "createaddition:alternator",
+      "icon": "createaddition:capacitor",
       "title": "First Spark",
-      "description": "A coil of copper spun inside a ring of bronze makes the hair on my arm stand up. Turned fast enough by a shaft, it might push something down a wire.",
+      "description": "Copper and zinc plates with paper between them hold a bite of lightning. Strung on a wire, it might push something down the line.",
       "criteria": [
         {
           "kind": "have",
-          "match": "createaddition:alternator"
+          "match": "createaddition:capacitor"
         },
         {
           "kind": "hint",
           "trigger": "place",
           "match": "immersiveengineering:connector_lv"
-        },
-        {
-          "kind": "have",
-          "match": "createaddition:electric_motor"
         }
       ],
       "flags": [
