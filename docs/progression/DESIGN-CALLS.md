@@ -2607,7 +2607,14 @@ records the principle; `pacing.json` holds the moves; `tools/progression/pacing.
    observers, pulse timing, Create Connected's dashboard, inventory bridge, silo, kinetic battery and clutches) to
    Act 2; exotic gearing (planetary, differential, coaxial, worm, ring, magnet, industrial gears) to Act 2. About 400
    rows; Act 2 went from 417 to 573, Act 3 from 876 to 973. Each move's reason is in `pacing.json`.
-4. **Open:** Acts 6 and 7 are valleys and Act 9 a crowd (#1084); machine-cooked dishes have no soft gate yet, so fine
+4. **The second moves (#1084):** Create Connected's fan catalysts (dyeing, freezing, coating, haunting) to Act 2, a
+   refinement of fan processing beside the factory readouts; Goety's frost, deep, adept-nether and necroturgy
+   apparatus foci to Act 6, the eldritch act that had bosses and little to make; Iron's epic ink, the diamond spell
+   book and the concentration amulet to Act 6 with them; CelesTech's grade-3 implants and chips (Engineering 65) to
+   Act 10, the top grades waiting for the Reaches. Keys stay soft. After: Act 2 621 rows, Act 6 270, Act 9 554, Act
+   10 166; no act 1-9 reports a valley or a crowd. Act 10 (the endgame, 25 levels wide) still reads thin per level;
+   that is its span, not a hole.
+5. **Open:** machine-cooked dishes have no soft gate yet, so fine
    dining's move is mostly its placement (#1085); wild hostiles crowd Acts 0-1 and need ring placement, not level
    bands (#1087); the in-world check is #1086.
 

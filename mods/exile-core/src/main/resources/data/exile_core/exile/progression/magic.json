@@ -768,10 +768,10 @@
     },
     {
       "id": "irons_spellbooks:concentration_amulet",
-      "act": 5,
+      "act": 6,
       "change": "recipe",
       "skill": "arcana",
-      "level": 30,
+      "level": 38,
       "station": "exile:arcana_bench"
     },
     {
@@ -909,10 +909,10 @@
     },
     {
       "id": "irons_spellbooks:diamond_spell_book",
-      "act": 5,
+      "act": 6,
       "change": "hook",
       "skill": "tailoring",
-      "level": 30,
+      "level": 38,
       "station": "exile:loom"
     },
     {
@@ -1012,10 +1012,10 @@
     },
     {
       "id": "irons_spellbooks:epic_ink",
-      "act": 5,
+      "act": 6,
       "change": "recipe",
       "skill": "arcana",
-      "level": 30,
+      "level": 38,
       "station": "create:mechanical_mixer"
     },
     {

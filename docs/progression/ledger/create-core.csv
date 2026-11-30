@@ -369,13 +369,13 @@ create,recipe:create:filling/glowstone,,recipe,-,Not offered: see replaced_by,,,
 create,recipe:create:filling/redstone,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,Redstone ore (exile-ores),second redstone source
 create,recipe:create:filling/gunpowder,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,"Chemistry gunpowder (KNO3, C, S)",second gunpowder source
 create_connected,create_connected:andesite_encased_cross_connector,Andesite Encased Cross Connector,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:black_fan_dyeing_catalyst,Black Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:blue_fan_dyeing_catalyst,Blue Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:black_fan_dyeing_catalyst,Black Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:blue_fan_dyeing_catalyst,Blue Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:brake,Brake,item,4,Engineering 22; its recipe's materials (Act 4),exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:brass_chute,Brass Chute,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:brass_encased_cross_connector,Brass Encased Cross Connector,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:brass_gearbox,Brass Gearbox,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
-create_connected,create_connected:brown_fan_dyeing_catalyst,Brown Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:brown_fan_dyeing_catalyst,Brown Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:centrifugal_clutch,Centrifugal Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:charged_kinetic_battery,Charged Kinetic Battery,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:control_chip,Control Chip,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
@@ -393,50 +393,50 @@ create_connected,create_connected:copycat_wall,Copycat Wall,item,1,Engineering 5
 create_connected,create_connected:crank_wheel,Crank Wheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:creative_fluid_vessel,Creative Fluid Vessel,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:cross_connector,Cross Connector,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
-create_connected,create_connected:cyan_fan_dyeing_catalyst,Cyan Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:cyan_fan_dyeing_catalyst,Cyan Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:dashboard,Dashboard,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
-create_connected,create_connected:dye_depot_amber_fan_dyeing_catalyst,Amber Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_aqua_fan_dyeing_catalyst,Aqua Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_beige_fan_dyeing_catalyst,Beige Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_coral_fan_dyeing_catalyst,Coral Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_forest_fan_dyeing_catalyst,Forest Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_ginger_fan_dyeing_catalyst,Ginger Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_indigo_fan_dyeing_catalyst,Indigo Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_maroon_fan_dyeing_catalyst,Maroon Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_mint_fan_dyeing_catalyst,Mint Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_navy_fan_dyeing_catalyst,Navy Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_olive_fan_dyeing_catalyst,Olive Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_rose_fan_dyeing_catalyst,Rose Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_slate_fan_dyeing_catalyst,Slate Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_tan_fan_dyeing_catalyst,Tan Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_teal_fan_dyeing_catalyst,Teal Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:dye_depot_verdant_fan_dyeing_catalyst,Verdant Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:empty_fan_catalyst,Empty Fan Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:dye_depot_amber_fan_dyeing_catalyst,Amber Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_aqua_fan_dyeing_catalyst,Aqua Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_beige_fan_dyeing_catalyst,Beige Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_coral_fan_dyeing_catalyst,Coral Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_forest_fan_dyeing_catalyst,Forest Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_ginger_fan_dyeing_catalyst,Ginger Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_indigo_fan_dyeing_catalyst,Indigo Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_maroon_fan_dyeing_catalyst,Maroon Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_mint_fan_dyeing_catalyst,Mint Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_navy_fan_dyeing_catalyst,Navy Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_olive_fan_dyeing_catalyst,Olive Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_rose_fan_dyeing_catalyst,Rose Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_slate_fan_dyeing_catalyst,Slate Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_tan_fan_dyeing_catalyst,Tan Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_teal_fan_dyeing_catalyst,Teal Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:dye_depot_verdant_fan_dyeing_catalyst,Verdant Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:empty_fan_catalyst,Empty Fan Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:encased_chain_cogwheel,Encased Chain Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
-create_connected,create_connected:fan_blasting_catalyst,Fan Blasting Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_chocolate_coating_catalyst,Fan Chocolate Coating Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_ending_catalyst_dragon_head,Fan Ending Catalyst with Dragon Head,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_ending_catalyst_dragons_breath,Fan Ending Catalyst with Dragon's Breath,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:fan_blasting_catalyst,Fan Blasting Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_chocolate_coating_catalyst,Fan Chocolate Coating Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_ending_catalyst_dragon_head,Fan Ending Catalyst with Dragon Head,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_ending_catalyst_dragons_breath,Fan Ending Catalyst with Dragon's Breath,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fan_enriched_catalyst,Fan Enriched Catalyst,item,4,Engineering 22; its recipe's materials (Act 4),exile:engineering_bench,engineering,22,keep,none,,
-create_connected,create_connected:fan_exploding_catalyst,Fan Exploding Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_freezing_catalyst,Fan Freezing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_glooming_catalyst,Fan Glooming Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:fan_exploding_catalyst,Fan Exploding Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_freezing_catalyst,Fan Freezing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_glooming_catalyst,Fan Glooming Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fan_haunting_catalyst,Fan Haunting Catalyst,item,4,Engineering 22; its recipe's materials (Act 4),exile:engineering_bench,engineering,22,keep,none,,
-create_connected,create_connected:fan_honey_coating_catalyst,Fan Honey Coating Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_purifying_catalyst,Fan Purifying Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:fan_honey_coating_catalyst,Fan Honey Coating Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_purifying_catalyst,Fan Purifying Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fan_resonance_catalyst,Fan Resonance Catalyst,item,3,Engineering 15; its recipe's materials (Act 3),exile:engineering_bench,engineering,15,keep,none,,
-create_connected,create_connected:fan_sanding_catalyst,Fan Sanding Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:fan_sanding_catalyst,Fan Sanding Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fan_sculking_catalyst,Fan Sculking Catalyst,item,6,Engineering 38; its recipe's materials (Act 6),exile:engineering_bench,engineering,38,keep,none,,
 create_connected,create_connected:fan_seething_catalyst,Fan Seething Catalyst,item,4,Engineering 22; its recipe's materials (Act 4),exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:fan_smoking_catalyst,Fan Smoking Catalyst,item,4,Engineering 22; its recipe's materials (Act 4),exile:engineering_bench,engineering,22,keep,none,,
-create_connected,create_connected:fan_soul_stripping_catalyst,Fan Soul Stripping Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_splashing_catalyst,Fan Washing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_transmutation_catalyst,Fan Transmutation Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:fan_withering_catalyst,Fan Withering Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:fan_soul_stripping_catalyst,Fan Soul Stripping Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_splashing_catalyst,Fan Washing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_transmutation_catalyst,Fan Transmutation Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:fan_withering_catalyst,Fan Withering Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fluid_vessel,Fluid Vessel,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 create_connected,create_connected:freewheel_clutch,Freewheel Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
-create_connected,create_connected:gray_fan_dyeing_catalyst,Gray Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:green_fan_dyeing_catalyst,Green Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:gray_fan_dyeing_catalyst,Gray Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:green_fan_dyeing_catalyst,Green Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:incomplete_control_chip,Incomplete Control Chip,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:inventory_access_port,Inventory Access Port,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:inventory_bridge,Inventory Bridge,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
@@ -453,9 +453,9 @@ create_connected,create_connected:kinetic_battery_level_5,,item,2,Engineering 10
 create_connected,create_connected:kinetic_bridge,Kinetic Bridge,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:kinetic_bridge_destination,Kinetic Bridge,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:large_crank_wheel,Large Crank Wheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:light_blue_fan_dyeing_catalyst,Light Blue Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:light_gray_fan_dyeing_catalyst,Light Gray Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:lime_fan_dyeing_catalyst,Lime Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:light_blue_fan_dyeing_catalyst,Light Blue Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:light_gray_fan_dyeing_catalyst,Light Gray Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:lime_fan_dyeing_catalyst,Lime Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:linked_acacia_button,Linked Acacia Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:linked_analog_lever,Linked Analog Lever,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:linked_bamboo_button,Linked Bamboo Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:engineering_bench,engineering,22,keep,none,,
@@ -473,15 +473,15 @@ create_connected,create_connected:linked_stone_button,Linked Stone Button,item,4
 create_connected,create_connected:linked_throttle_lever,Linked Throttle Lever,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:linked_transmitter,Linked Transmitter,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:linked_warped_button,Linked Warped Button,item,4,"Engineering 22; a redstone link (Act 4), like Create's own (#432)",exile:engineering_bench,engineering,22,keep,none,,
-create_connected,create_connected:magenta_fan_dyeing_catalyst,Magenta Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:magenta_fan_dyeing_catalyst,Magenta Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:music_disc_elevator,Music Disc,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:music_disc_interlude,Music Disc,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:orange_fan_dyeing_catalyst,Orange Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:orange_fan_dyeing_catalyst,Orange Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:overstress_clutch,Overstress Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:parallel_gearbox,Parallel Gearbox,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
-create_connected,create_connected:pink_fan_dyeing_catalyst,Pink Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:purple_fan_dyeing_catalyst,Purple Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:red_fan_dyeing_catalyst,Red Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:pink_fan_dyeing_catalyst,Pink Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:purple_fan_dyeing_catalyst,Purple Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
+create_connected,create_connected:red_fan_dyeing_catalyst,Red Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:redstone_link_wildcard,Redstone Link Wildcard,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:sequenced_pulse_generator,Sequenced Pulse Generator,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
 create_connected,create_connected:shear_pin,Shear Pin,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
@@ -489,12 +489,12 @@ create_connected,create_connected:six_way_gearbox,6-way Gearbox,item,0,Engineeri
 create_connected,create_connected:vertical_brass_gearbox,Vertical Brass Gearbox,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
 create_connected,create_connected:vertical_parallel_gearbox,Vertical Parallel Gearbox,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 create_connected,create_connected:vertical_six_way_gearbox,Vertical 6-way Gearbox,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
-create_connected,create_connected:white_fan_dyeing_catalyst,White Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:white_fan_dyeing_catalyst,White Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:wrapped_copycat_fence,Wrapped Copycat Fence,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:wrapped_copycat_fence_gate,Wrapped Copycat Fence Gate,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:wrapped_copycat_stairs,Wrapped Copycat Stairs,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:wrapped_copycat_wall,Wrapped Copycat Wall,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:yellow_fan_dyeing_catalyst,Yellow Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:yellow_fan_dyeing_catalyst,Yellow Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:*copycat*,Copycat set,item,-,Not offered: see replaced_by,,,,cut,config,Copycats+ working copycats (copycats:copycat_cogwheel...) and FramedBlocks shapes,feature_categories.copycats = false; placed ones migrate to Copycats+
 create_connected,create_connected:*linked_*,,item,4,"Engineering 22; Linked buttons, levers, transmitter: wireless wiring, Act 4 like redstone links",exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:redstone_link_wildcard,,item,4,Engineering 22; Wildcard link,exile:engineering_bench,engineering,22,keep,none,,
@@ -504,7 +504,7 @@ create_connected,create_connected:incomplete_control_chip,,item,2,Engineering 10
 create_connected,create_connected:brake,,item,4,Engineering 22; Obsidian,exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:fan_haunting_catalyst,,item,4,Engineering 22; Soul fire,exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:fan_seething_catalyst,,item,4,Engineering 22; Blaze cake,exile:engineering_bench,engineering,22,keep,none,,
-create_connected,create_connected:fan_smoking_catalyst,,item,1,Engineering 5; Fire,exile:engineering_bench,engineering,5,keep,none,,
+create_connected,create_connected:fan_smoking_catalyst,,item,2,Engineering 10; Fire,exile:engineering_bench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:fan_sculking_catalyst,,item,6,Engineering 38; Sculk catalyst (Deep Dark),exile:engineering_bench,engineering,38,keep,none,,
 create_connected,create_connected:fan_ending_catalyst_*,,item,8,Engineering 55; Dragon head or breath (the End),exile:engineering_bench,engineering,55,keep,none,,
 create_connected,create_connected:fan_withering_catalyst,,item,7,Engineering 46; Wither rose,exile:engineering_bench,engineering,46,keep,none,,

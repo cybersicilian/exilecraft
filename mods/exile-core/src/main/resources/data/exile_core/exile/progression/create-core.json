@@ -6549,10 +6549,10 @@
     },
     {
       "id": "create_connected:empty_fan_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6565,18 +6565,18 @@
     },
     {
       "id": "create_connected:fan_blasting_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:fan_chocolate_coating_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6605,26 +6605,26 @@
     },
     {
       "id": "create_connected:fan_exploding_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:fan_freezing_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:fan_glooming_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6637,18 +6637,18 @@
     },
     {
       "id": "create_connected:fan_honey_coating_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:fan_purifying_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6661,10 +6661,10 @@
     },
     {
       "id": "create_connected:fan_sanding_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6685,34 +6685,34 @@
     },
     {
       "id": "create_connected:fan_smoking_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:fan_soul_stripping_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:fan_splashing_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:fan_transmutation_catalyst",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {

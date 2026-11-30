@@ -112,6 +112,42 @@
         {"family": "create-core", "item": "^gnkinetics:(planetary_gear.*|ring_gear.*|worm_gear|magnet_gear|large_magnet_gear|industrial_gear|large_industrial_gear|shaftless_(large_)?industrial_gear)$", "from": [1]}
       ],
       "keys": {"skill": "engineering", "from_rows": true}
+    },
+    {
+      "id": "fan-catalysts",
+      "to": 2,
+      "why": "Create Connected's fan catalysts change what a fan does (dyeing, freezing, coating, haunting): a refinement of bulk fan processing once the first fans run, beside Act 2's factory readouts (#1084).",
+      "rows": [
+        {"family": "create-core", "item": "^create_connected:.*fan_.*catalyst.*$", "from": [1]}
+      ],
+      "keys": {"skill": "engineering", "from_rows": true}
+    },
+    {
+      "id": "frost-and-deep-foci",
+      "to": 6,
+      "why": "Goety's frost, deep, nether and necroturgy foci are the dark arts' second tier: Act 6 is the eldritch act (the Warden, the Snow Queen, the Alpha Yeti), and it had bosses but little to make (#1084).",
+      "rows": [
+        {"family": "goety", "mod": "^goety$", "from": [5], "gate": "\\((frost|deep|adept_nether|necroturgy)\\)"}
+      ],
+      "keys": {"skill": "channeling", "from_rows": true}
+    },
+    {
+      "id": "epic-ink",
+      "to": 6,
+      "why": "Iron's epic ink and what it writes (the diamond spell book, the concentration amulet) are the eldritch school's inks, Act 6 by magic-by-act.md (#1084).",
+      "rows": [
+        {"family": "magic", "item": "^irons_spellbooks:(epic_ink|diamond_spell_book|concentration_amulet)$", "from": [5]}
+      ],
+      "keys": {"skill": "arcana", "from_rows": true}
+    },
+    {
+      "id": "grade-three-implants",
+      "to": 10,
+      "why": "CelesTech's grade-3 implants and chips are the best grades of what Act 9 opens: they wait for the Reaches, so Act 9 is not a crowd and the last act has things to make (#1084).",
+      "rows": [
+        {"family": "late-tech", "mod": "^celestech$", "item": "_3$", "from": [9], "gate": "^Engineering 65$"}
+      ],
+      "keys": {"skill": "engineering", "from_rows": true}
     }
   ]
 }
