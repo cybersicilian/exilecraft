@@ -4,6 +4,8 @@ import io.github.stainlessstasis.manifold.Manifold;
 import io.github.stainlessstasis.manifold.factory_component.FactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
+import io.github.stainlessstasis.manifold.factory_component.Steppable;
+import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
@@ -14,7 +16,7 @@ import java.util.Deque;
 import java.util.List;
 
 
-public class Consumer implements Port, FactoryComponent {
+public class Consumer implements Port, FactoryComponent, Steppable {
     private final int capacity;
     private final int processTime;
     private Direction inputDirection;
@@ -22,6 +24,7 @@ public class Consumer implements Port, FactoryComponent {
     private @Nullable Payload processing = null;
     private long processStartTick = -1;
     private int consumedCount = 0;
+    private int measuredWindow = 0;
 
     public Consumer(int capacity, int processTime) {
         this.capacity = capacity;
@@ -30,7 +33,12 @@ public class Consumer implements Port, FactoryComponent {
 
     @Override
     public boolean canAccept(Payload payload) {
-        return buffer.size() < capacity;
+        return buffer.size() < capacity + ClockSettings.perWindow(measuredWindow, processTime + 1L);
+    }
+
+    @Override
+    public void setMeasuredWindow(int ticks) {
+        this.measuredWindow = ticks;
     }
 
     @Override
@@ -40,13 +48,27 @@ public class Consumer implements Port, FactoryComponent {
     }
 
     public void tick(long currentTick) {
-        if (processing == null && !buffer.isEmpty()) {
-            processing = buffer.poll();
-            processStartTick = currentTick;
-        }
-        if (processing != null && currentTick - processStartTick >= processTime) {
+        step(currentTick, 1);
+    }
+
+    /**
+     * Runs the ticks {@code currentTick - dt + 1 .. currentTick} as the per-tick consumer would: each tick an idle
+     * consumer takes the next buffered item, and an item finishes {@code processTime} ticks after it started.
+     */
+    @Override
+    public void step(long currentTick, int dt) {
+        long tick = currentTick - dt + 1;
+        while (tick <= currentTick) {
+            if (processing == null) {
+                if (buffer.isEmpty()) return;
+                processing = buffer.poll();
+                processStartTick = tick;
+            }
+            long done = Math.max(processStartTick + processTime, tick);
+            if (done > currentTick) return;
             consumedCount++;
             processing = null;
+            tick = done + 1;
         }
     }
 

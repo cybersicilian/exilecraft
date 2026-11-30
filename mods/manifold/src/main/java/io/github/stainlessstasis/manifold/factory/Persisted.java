@@ -140,15 +140,20 @@ final class Persisted {
         ).apply(i, Splitter::new));
     }
 
+    /** {@code backlog}: items queued behind each input's front item while the merger was measured (#1143). */
     record Merger(GlobalPos pos, int nextInputIndex, Map<Direction, Integer> inputFaces,
-                  Map<Integer, ResourceLocation> bufferedItemIds, Optional<GlobalPos> outputPos) {
+                  Map<Integer, ResourceLocation> bufferedItemIds, Optional<GlobalPos> outputPos,
+                  Map<Integer, List<ResourceLocation>> backlog) {
+        private static final Codec<Integer> INDEX = Codec.STRING.xmap(Integer::parseInt, String::valueOf);
         static final Codec<Merger> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Merger::pos),
                 Codec.INT.fieldOf("nextInputIndex").forGetter(Merger::nextInputIndex),
                 Codec.unboundedMap(Direction.CODEC, Codec.INT).fieldOf("inputFaces").forGetter(Merger::inputFaces),
-                Codec.unboundedMap(Codec.STRING.xmap(Integer::parseInt, String::valueOf), ResourceLocation.CODEC)
+                Codec.unboundedMap(INDEX, ResourceLocation.CODEC)
                         .optionalFieldOf("bufferedItemIds", Map.of()).forGetter(Merger::bufferedItemIds),
-                GlobalPos.CODEC.optionalFieldOf("outputPos").forGetter(Merger::outputPos)
+                GlobalPos.CODEC.optionalFieldOf("outputPos").forGetter(Merger::outputPos),
+                Codec.unboundedMap(INDEX, ResourceLocation.CODEC.listOf())
+                        .optionalFieldOf("backlog", Map.of()).forGetter(Merger::backlog)
         ).apply(i, Merger::new));
     }
 

@@ -41,6 +41,12 @@ public class LanePort implements Port {
     }
 
     @Override
+    public void acceptAged(Payload payload, double overflowAmount, int ageTicks) {
+        BeltLane lane = resolve();
+        if (lane != null) lane.acceptAged(payload, overflowAmount, ageTicks);
+    }
+
+    @Override
     public boolean equals(Object obj) {
         return obj instanceof LanePort other && pos.equals(other.pos);
     }

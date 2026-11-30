@@ -12,6 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @EventBusSubscriber(modid = Manifold.MODID)
@@ -27,6 +28,17 @@ public class ManifoldEventHandlers {
                 network.tickAll(overworld, overworld.getGameTime());
             }
         }
+    }
+
+    // The factory clock re-sorts components into live and measured when chunks come and go (#1143).
+    @SubscribeEvent
+    static void onChunkLoad(ChunkEvent.Load event) {
+        if (!event.getLevel().isClientSide()) FactoryNetwork.onChunkLoadedOrUnloaded();
+    }
+
+    @SubscribeEvent
+    static void onChunkUnload(ChunkEvent.Unload event) {
+        if (!event.getLevel().isClientSide()) FactoryNetwork.onChunkLoadedOrUnloaded();
     }
 
     @SubscribeEvent

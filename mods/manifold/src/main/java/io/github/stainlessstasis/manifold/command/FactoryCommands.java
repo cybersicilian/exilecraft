@@ -5,6 +5,8 @@ import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.factory_component.machine.Machine;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
+import io.github.stainlessstasis.manifold.rules.ClockSettings;
+import io.github.stainlessstasis.manifold.rules.ClockStats;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -34,6 +36,10 @@ public final class FactoryCommands {
     private static final double DEBUG_REACH = 5.0;
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("manifold")
+                .requires(GAMEMASTER)
+                .then(Commands.literal("stats").executes(FactoryCommands::reportStats)));
+
         dispatcher.register(Commands.literal("factory")
                 .then(Commands.literal("count")
                         .then(Commands.literal("belts")
@@ -242,6 +248,25 @@ public final class FactoryCommands {
                         Total: %d""")
                         .formatted(belts, producers, consumers, machines, containers, total)), false);
         return total;
+    }
+
+    /** The two clocks' cost (docs/simulation-engine.md, "Performance"). */
+    private static int reportStats(CommandContext<CommandSourceStack> ctx) {
+        FactoryNetwork network = FactoryNetwork.get(ctx.getSource().getLevel());
+        ClockSettings settings = network.getClock().settings();
+        ClockStats.Report r = network.getClock().stats().report();
+        ctx.getSource().sendSuccess(() -> Component.literal(("""
+
+                Manifold engine: %d live, %d measured (step %d ticks, budget %.2f ms, catch-up %d steps)
+                Engine per tick: mean %.3f ms, max %.3f ms (last %d ticks)
+                Measured clock per tick: mean %.3f ms, max %.3f ms
+                Measured steps: %d done, %d deferred (last %d ticks)
+                Dilation: %.1f%% of measured time dropped (last %d ticks), %d ticks in all; largest backlog %d ticks""")
+                .formatted(r.live(), r.measured(), settings.stepTicks(), settings.budgetNanos() / 1e6,
+                        settings.maxCatchUpSteps(), r.meanEngineMs(), r.maxEngineMs(), r.ticks(), r.meanMeasuredMs(),
+                        r.maxMeasuredMs(), r.steps(), r.deferred(), r.ticks(), r.dilation() * 100, r.ticks(),
+                        r.totalDroppedTicks(), r.largestBacklog())), false);
+        return r.live() + r.measured();
     }
 
     private static int setFrozen(CommandContext<CommandSourceStack> ctx, boolean frozen) {

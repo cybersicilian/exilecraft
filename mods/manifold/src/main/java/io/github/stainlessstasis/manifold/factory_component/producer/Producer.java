@@ -5,6 +5,7 @@ import io.github.stainlessstasis.manifold.util.Scheduler;
 import io.github.stainlessstasis.manifold.factory_power.PowerConsumingFactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
+import io.github.stainlessstasis.manifold.factory_component.Steppable;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -12,7 +13,7 @@ import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class Producer implements PowerConsumingFactoryComponent {
+public class Producer implements PowerConsumingFactoryComponent, Steppable {
     public static final ResourceLocation DEFAULT_ITEM_TYPE = ItemUtils.idOf(Items.RAW_IRON);
     public static final long DEFAULT_INTERVAL_TICKS = 1;
 
@@ -99,16 +100,23 @@ public class Producer implements PowerConsumingFactoryComponent {
     }
 
     public void tick(long currentTick) {
-        if (bufferedCount == 0) return;
+        step(currentTick, 1);
+    }
 
+    /** Hands buffered items to the output, one per tick of {@code dt}; production itself runs on the scheduler. */
+    @Override
+    public void step(long currentTick, int dt) {
         boolean wasFull = isBufferFull();
-        Payload payload = new Payload(itemId, 1);
-        if (!output.canAccept(payload)) return;
+        int handed = 0;
+        while (handed < dt && bufferedCount > 0) {
+            Payload payload = new Payload(itemId, 1);
+            if (!output.canAccept(payload)) break;
+            output.acceptAged(payload, 0, Port.handOverAge(dt, handed));
+            bufferedCount--;
+            handed++;
+        }
 
-        output.accept(payload);
-        bufferedCount--;
-
-        if (wasFull && active && powered) {
+        if (handed > 0 && wasFull && active && powered) {
             scheduleNextProduction(currentTick + interval);
         }
     }

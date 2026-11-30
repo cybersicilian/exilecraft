@@ -16,6 +16,7 @@ import io.github.stainlessstasis.manifold.factory_power.network.PowerGrid;
 import io.github.stainlessstasis.manifold.network.clientbound.BeltSyncPacket;
 import io.github.stainlessstasis.manifold.network.clientbound.PowerGridSyncPacket;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
+import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import io.github.stainlessstasis.manifold.util.FactoryUtils;
 import io.github.stainlessstasis.manifold.util.Scheduler;
@@ -38,6 +39,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public class FactoryNetwork extends SavedData {
@@ -101,10 +103,9 @@ public class FactoryNetwork extends SavedData {
     private final Map<GlobalPos, GlobalPos> mergerOutputPos = new HashMap<>();
 
     private final Map<ResourceKey<Level>, Map<ChunkPos, List<BeltSyncPacket.Entry>>> pendingBeltSyncsByDimension = new HashMap<>();
-    private List<TickTarget> tickOrder = null; // cached; null means needs rebuild
-    private interface TickTarget {
-        void tick(long currentTick);
-    }
+    private boolean tickOrderDirty = true;
+    private final FactoryClock<List<GlobalPos>> clock = new FactoryClock<>(ClockSettings.DEFAULT, System::nanoTime);
+    private final LoadedChunks loadedChunks = new LoadedChunks();
 
     private volatile boolean frozen = false;
     public boolean isFrozen() {
@@ -412,15 +413,24 @@ public class FactoryNetwork extends SavedData {
     @Override
     public void setDirty(boolean dirty) {
         super.setDirty(dirty);
-        tickOrder = null;
+        tickOrderDirty = true;
+    }
+
+    /** Set when any chunk loads or unloads; the clock asks its anchors again on the next tick. */
+    private static volatile boolean chunksChanged = true;
+
+    public static void onChunkLoadedOrUnloaded() {
+        chunksChanged = true;
     }
 
     public void tickAll(ServerLevel level, long currentTick) {
-        powerGrid.tick();
-        scheduler.tick(currentTick);
-
-        if (tickOrder == null) tickOrder = computeTickOrder();
-        for (TickTarget target : tickOrder) target.tick(currentTick);
+        clock.setSettings(ManifoldConfig.clockSettings());
+        if (chunksChanged) {
+            chunksChanged = false;
+            clock.invalidateLoaded();
+        }
+        loadedChunks.reset(level.getServer());
+        tickEngine(currentTick, loadedChunks::isLoaded);
 
         for (var chunkMap : pendingBeltSyncsByDimension.values())
             for (var list : chunkMap.values()) list.clear();
@@ -496,7 +506,32 @@ public class FactoryNetwork extends SavedData {
 
     }
 
-    private List<TickTarget> computeTickOrder() {
+    /**
+     * One engine tick without the client sync: power, the scheduler, then both clocks (docs/simulation-engine.md,
+     * "Performance"). A component is live while any position it occupies is {@code loaded}, measured otherwise.
+     */
+    public void tickEngine(long currentTick, Predicate<GlobalPos> loaded) {
+        long start = System.nanoTime();
+        powerGrid.tick();
+        scheduler.tick(currentTick);
+
+        if (tickOrderDirty) {
+            clock.setOrder(computeTickOrder());
+            tickOrderDirty = false;
+        }
+        clock.tick(currentTick, anchors -> {
+            for (GlobalPos pos : anchors) if (loaded.test(pos)) return true;
+            return false;
+        });
+        clock.stats().recordEngine(System.nanoTime() - start);
+    }
+
+    public FactoryClock<List<GlobalPos>> getClock() {
+        return clock;
+    }
+
+    /** Downstream first, so a component's outputs have moved before it hands them items; one phase per line. */
+    private List<FactoryClock.Entry<List<GlobalPos>>> computeTickOrder() {
         Set<Object> visited = new HashSet<>();
         List<Object> order = new ArrayList<>();
 
@@ -513,28 +548,80 @@ public class FactoryNetwork extends SavedData {
             if (!visited.contains(start)) visitIterative(start, order, visited);
         }
 
-        List<TickTarget> resolved = new ArrayList<>(order.size());
+        Map<Object, Integer> phases = linePhases(allNodes);
+        Map<Object, FactoryClock.Entry<List<GlobalPos>>> entries = new LinkedHashMap<>();
+        Map<Object, List<GlobalPos>> laneAnchors = new HashMap<>();
         for (Object node : order) {
+            int phase = phases.getOrDefault(node, 0);
             if (node instanceof UUID laneId) {
                 BeltLane lane = laneManager.getLane(laneId);
-                if (lane != null) resolved.add(lane::tick);
+                if (lane == null) continue;
+                List<GlobalPos> anchors = new ArrayList<>(3);
+                anchors.add(lane.headBlock());
+                if (lane.size() > 1) anchors.add(lane.tailBlock());
+                laneAnchors.put(node, anchors);
+                entries.put(node, new FactoryClock.Entry<>(lane, anchors, phase));
                 continue;
             }
             GlobalPos pos = (GlobalPos) node;
-            Producer producer = producers.get(pos);
-            if (producer != null) { resolved.add(producer::tick); continue; }
-            Splitter splitter = splitters.get(pos);
-            if (splitter != null) continue; // splitters don't tick
-            Merger merger = mergers.get(pos);
-            if (merger != null) { resolved.add(merger::tick); continue; }
-            Machine machine = machines.get(pos);
-            if (machine != null) { resolved.add(machine::tick); continue; }
-            Container container = containers.get(pos);
-            if (container != null) { resolved.add(container::tick); continue; }
-            Consumer consumer = consumers.get(pos);
-            if (consumer != null) resolved.add(consumer::tick);
+            Steppable target = steppableAt(pos);
+            if (target != null) entries.put(node, new FactoryClock.Entry<>(target, List.of(pos), phase));
         }
-        return resolved;
+        for (var entry : entries.entrySet()) {
+            Object feeder = entry.getKey();
+            for (Object out : outputsOf(feeder)) {
+                FactoryClock.Entry<List<GlobalPos>> receiver = entries.get(out);
+                if (receiver == null) continue;
+                receiver.addFeeder(entry.getValue());
+                // A lane is also live while whatever feeds it is loaded, so a live feeder never fills a still lane.
+                List<GlobalPos> anchors = laneAnchors.get(out);
+                if (anchors != null) {
+                    anchors.add(feeder instanceof GlobalPos pos ? pos : ((BeltLane) entry.getValue().target()).tailBlock());
+                }
+            }
+        }
+        return new ArrayList<>(entries.values());
+    }
+
+    private @Nullable Steppable steppableAt(GlobalPos pos) {
+        if (splitters.containsKey(pos)) return null; // splitters pass items straight through
+        Producer producer = producers.get(pos);
+        if (producer != null) return producer;
+        Merger merger = mergers.get(pos);
+        if (merger != null) return merger;
+        Machine machine = machines.get(pos);
+        if (machine != null) return machine;
+        Container container = containers.get(pos);
+        if (container != null) return container;
+        return consumers.get(pos);
+    }
+
+    /** Numbers the connected lines (union-find over output links); a line's components share a measured phase. */
+    private Map<Object, Integer> linePhases(Set<Object> nodes) {
+        Map<Object, Object> parent = new HashMap<>();
+        for (Object node : nodes) {
+            for (Object out : outputsOf(node)) {
+                Object a = findRoot(parent, node), b = findRoot(parent, out);
+                if (!a.equals(b)) parent.put(a, b);
+            }
+        }
+        Map<Object, Integer> rootPhase = new HashMap<>();
+        Map<Object, Integer> phases = new HashMap<>(nodes.size());
+        for (Object node : nodes) {
+            phases.put(node, rootPhase.computeIfAbsent(findRoot(parent, node), unused -> rootPhase.size()));
+        }
+        return phases;
+    }
+
+    private static Object findRoot(Map<Object, Object> parent, Object node) {
+        Object root = node;
+        for (Object up = parent.get(root); up != null; up = parent.get(root)) root = up;
+        for (Object at = node; !at.equals(root); ) { // path compression
+            Object up = parent.get(at);
+            parent.put(at, root);
+            at = up;
+        }
+        return root;
     }
 
     private @Nullable Object resolveNode(GlobalPos pos) {
@@ -561,15 +648,10 @@ public class FactoryNetwork extends SavedData {
         }
 
         GlobalPos pos = (GlobalPos) node;
-        if (producers.containsKey(pos)) {
-            GlobalPos out = producerOutputPos.get(pos);
-            return out != null ? List.of(out) : List.of();
-        }
-
-        if (containers.containsKey(pos)) {
-            GlobalPos out = containerOutputPos.get(pos);
-            return out != null ? List.of(out) : List.of();
-        }
+        // #1143: resolved like the others (upstream returned the raw position, which the DFS could not follow into
+        // a lane, so producers and containers ticked before the lanes they feed).
+        if (producers.containsKey(pos)) return resolvedOutput(producerOutputPos.get(pos));
+        if (containers.containsKey(pos)) return resolvedOutput(containerOutputPos.get(pos));
 
         if (machines.containsKey(pos)) {
             List<GlobalPos> outs = machineOutputPos.get(pos);
@@ -609,6 +691,11 @@ public class FactoryNetwork extends SavedData {
         }
 
         return List.of();
+    }
+
+    private List<Object> resolvedOutput(@Nullable GlobalPos out) {
+        Object resolved = out != null ? resolveNode(out) : null;
+        return resolved != null ? List.of(resolved) : List.of();
     }
 
     private void visitIterative(Object start, List<Object> order, Set<Object> visited) {
@@ -744,14 +831,17 @@ public class FactoryNetwork extends SavedData {
         for (Map.Entry<GlobalPos, Merger> entry : mergers.entrySet()) {
             GlobalPos pos = entry.getKey();
             Merger merger = entry.getValue();
-            ResourceLocation[] itemIds = merger.getBufferedItemIds();
+            List<List<ResourceLocation>> queues = merger.getAllBufferedItemIds();
             Map<Integer, ResourceLocation> bufferedItemIds = new HashMap<>();
-            for (int i = 0; i < itemIds.length; i++) {
-                if (itemIds[i] != null) bufferedItemIds.put(i, itemIds[i]);
+            Map<Integer, List<ResourceLocation>> backlog = new HashMap<>();
+            for (int i = 0; i < queues.size(); i++) {
+                List<ResourceLocation> queue = queues.get(i);
+                if (!queue.isEmpty()) bufferedItemIds.put(i, queue.getFirst());
+                if (queue.size() > 1) backlog.put(i, List.copyOf(queue.subList(1, queue.size())));
             }
             persistedMergers.add(new Persisted.Merger(
                     pos, merger.getNextInputIndex(), merger.getInputFaceAssignments(), bufferedItemIds,
-                    Optional.ofNullable(mergerOutputPos.get(pos)))
+                    Optional.ofNullable(mergerOutputPos.get(pos)), backlog)
             );
         }
 
@@ -876,12 +966,15 @@ public class FactoryNetwork extends SavedData {
         }
 
         for (Persisted.Merger mergerData : snapshot.mergers()) {
-            ResourceLocation[] itemIds = new ResourceLocation[Merger.MAX_INPUTS];
-            for (Map.Entry<Integer, ResourceLocation> entry : mergerData.bufferedItemIds().entrySet()) {
-                int index = entry.getKey();
-                if (index >= 0 && index < itemIds.length) itemIds[index] = entry.getValue();
+            List<List<ResourceLocation>> queues = new ArrayList<>(Merger.MAX_INPUTS);
+            for (int i = 0; i < Merger.MAX_INPUTS; i++) {
+                List<ResourceLocation> queue = new ArrayList<>();
+                ResourceLocation front = mergerData.bufferedItemIds().get(i);
+                if (front != null) queue.add(front);
+                queue.addAll(mergerData.backlog().getOrDefault(i, List.of()));
+                queues.add(queue);
             }
-            Merger merger = Merger.restore(mergerData.nextInputIndex(), mergerData.inputFaces(), itemIds);
+            Merger merger = Merger.restore(mergerData.nextInputIndex(), mergerData.inputFaces(), queues);
             network.mergers.put(mergerData.pos(), merger);
             mergerData.outputPos().ifPresent(outPos -> network.mergerOutputPos.put(mergerData.pos(), outPos));
         }

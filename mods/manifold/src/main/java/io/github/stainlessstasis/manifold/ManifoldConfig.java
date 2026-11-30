@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.manifold;
 
+import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class ManifoldConfig {
@@ -13,5 +14,25 @@ public class ManifoldConfig {
             .comment("Whether power-consuming factory components need to be connected to a satisfied power network to operate")
             .define("powerRequired", true);
 
+    // The measured clock (docs/simulation-engine.md, "Performance"; #1143).
+    public static final ModConfigSpec.IntValue MEASURED_STEP_TICKS = BUILDER
+            .comment("Ticks a factory component in an unloaded chunk covers per step")
+            .defineInRange("measuredStepTicks", ClockSettings.DEFAULT.stepTicks(), 1, 200);
+
+    public static final ModConfigSpec.DoubleValue MEASURED_BUDGET_MS = BUILDER
+            .comment("Milliseconds of each server tick the measured clock may spend; the rest of its steps wait a tick")
+            .defineInRange("measuredBudgetMs", ClockSettings.DEFAULT.budgetNanos() / 1e6, 0.0, 50.0);
+
+    public static final ModConfigSpec.IntValue MAX_CATCH_UP_STEPS = BUILDER
+            .comment("The most steps one late measured step may cover; time owed beyond it is dropped (time dilation)")
+            .defineInRange("maxCatchUpSteps", ClockSettings.DEFAULT.maxCatchUpSteps(), 1, 100);
+
     static final ModConfigSpec SPEC = BUILDER.build();
+
+    /** The measured clock's settings, or the defaults before the config has loaded (JUnit, early ticks). */
+    public static ClockSettings clockSettings() {
+        if (!SPEC.isLoaded()) return ClockSettings.DEFAULT;
+        return new ClockSettings(MEASURED_STEP_TICKS.get(), Math.round(MEASURED_BUDGET_MS.get() * 1e6),
+                MAX_CATCH_UP_STEPS.get());
+    }
 }

@@ -4,6 +4,8 @@ import io.github.stainlessstasis.manifold.util.Scheduler;
 import io.github.stainlessstasis.manifold.factory_power.PowerConsumingFactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
+import io.github.stainlessstasis.manifold.factory_component.Steppable;
+import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
 import net.minecraft.core.Direction;
@@ -12,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-public class Machine implements PowerConsumingFactoryComponent {
+public class Machine implements PowerConsumingFactoryComponent, Steppable {
     private MachineRecipe recipe;
     private final Scheduler scheduler;
     private final int bufferMultiplier; // how many recipe batches worth of input/output each slot can hold at once
@@ -30,6 +32,7 @@ public class Machine implements PowerConsumingFactoryComponent {
 
     private boolean powered = true;
     private long pausedRemainingTicks = -1; // -1 = not paused
+    private int measuredWindow = 0; // ticks between steps while measured, 0 while live
 
     public Machine(MachineRecipe recipe, Scheduler scheduler, List<Port> initialOutputPorts) {
         this(recipe, scheduler, initialOutputPorts, 8);
@@ -122,13 +125,29 @@ public class Machine implements PowerConsumingFactoryComponent {
     public int outputSlotCount() { return recipe.outputCount(); }
 
     public void tick(long currentTick) {
-        tryFlushOutputs();
+        step(currentTick, 1);
+    }
+
+    /** Flushes outputs as {@code dt} ticks would; crafting itself runs on the scheduler at its exact ticks. */
+    @Override
+    public void step(long currentTick, int dt) {
+        tryFlushOutputs(dt);
         if (stalled && tryDepositOutputs()) {
             stalled = false;
             crafting = false;
-            tryFlushOutputs();
+            tryFlushOutputs(dt);
             tryStartCrafting();
         }
+    }
+
+    @Override
+    public void setMeasuredWindow(int ticks) {
+        this.measuredWindow = Math.max(ticks, 0);
+    }
+
+    /** Batches a measured machine's buffers hold beyond {@link #bufferMultiplier}: one window of crafting. */
+    private int stretchBatches() {
+        return ClockSettings.perWindow(measuredWindow, recipe.durationTicks());
     }
 
     public void setPowered(boolean powered) {
@@ -192,14 +211,14 @@ public class Machine implements PowerConsumingFactoryComponent {
             return;
         }
         crafting = false;
-        tryFlushOutputs();
+        tryFlushOutputs(1);
         tryStartCrafting();
     }
 
     private boolean tryDepositOutputs() {
         for (int i = 0; i < recipe.outputCount(); i++) {
             RecipeIngredient out = recipe.outputs().get(i);
-            if (outputCounts[i] + out.amount() > getOutputCapacity(i)) return false;
+            if (outputCounts[i] + out.amount() > out.amount() * (bufferMultiplier + stretchBatches())) return false;
         }
         for (int i = 0; i < recipe.outputCount(); i++) {
             outputCounts[i] += recipe.outputs().get(i).amount();
@@ -207,15 +226,16 @@ public class Machine implements PowerConsumingFactoryComponent {
         return true;
     }
 
-    private void tryFlushOutputs() {
+    /** Pushes buffered outputs while the ports take them; the kth item of a {@code dt}-tick step is that much older. */
+    private void tryFlushOutputs(int dt) {
         boolean freedSpace = false;
         for (int i = 0; i < outputPorts.size(); i++) {
             Port port = outputPorts.get(i);
             ResourceLocation itemId = recipe.outputs().get(i).itemId();
-            while (outputCounts[i] > 0) {
+            for (int handed = 0; outputCounts[i] > 0; handed++) {
                 Payload single = new Payload(itemId, 1);
                 if (!port.canAccept(single)) break;
-                port.accept(single);
+                port.acceptAged(single, 0, Port.handOverAge(dt, handed));
                 outputCounts[i]--;
                 freedSpace = true;
             }
@@ -358,7 +378,7 @@ public class Machine implements PowerConsumingFactoryComponent {
         public boolean canAccept(Payload payload) {
             RecipeIngredient ingredient = recipe.inputs().get(index);
             return payload.itemId().equals(ingredient.itemId())
-                    && inputCounts[index] < ingredient.amount() * bufferMultiplier;
+                    && inputCounts[index] < ingredient.amount() * (bufferMultiplier + stretchBatches());
         }
 
         @Override
