@@ -306,11 +306,11 @@ hash = "ceb617ce488650fa38414a104d069c8d3e7c14538e8d4a56efc69184400b3eb1"
 
 [[files]]
 file = "config/everycomp-entries.toml"
-hash = "d9e0a32532be66f126c7a9ba9d0004bf763072aa9d094d892486462c55610c01"
+hash = "fd43cf23fafdb7ea39351651f31e91ae989fb0f7418a88ba32383716fb163f3d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "f4fb1c7383451603f4565004d31219998961ad7f65137323ff83496b810f6406"
+hash = "1518950e7732f94d2f5390719411d74916071cbec99a0690fd3a416778e16f89"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -1394,16 +1394,6 @@ metafile = true
 [[files]]
 file = "mods/diagonal-fences.pw.toml"
 hash = "632743d54d410c8b78fb92c94d8f3bb6a7a3faed45171f91e554877f94f82163"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-walls.pw.toml"
-hash = "bbc15c019fd260bbb9058b14a8e03232a55df77608d9aca466d051007d62abd2"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-windows.pw.toml"
-hash = "218dcd780f0251a15f78b097206ea22a519d57b974b39e2fdd43dce91ac07133"
 metafile = true
 
 [[files]]
