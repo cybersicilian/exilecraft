@@ -615,10 +615,13 @@ have been loaded in a game yet.
    single-item infuser. Options: (a) cut it and run its four recipes in a mana pool, with a rogdorium block (purifying)
    or a utherium block (corrupting) as the catalyst; (b) keep it as an Undergarden-only machine with a menu. Applied:
    (a). It is in-world, it reuses the pool, and it keeps rogdorium's job.
-5. **Regalium is the Stoneborn's currency.** They sell discs, seeds and blisterbombs for it, and buy iron, gold and
-   diamonds for it, in code. That is a second barter currency beside the coins, and its diamond trade is above Act 4.
-   Applied: kept as a `hook` row until #617 moves the trades to coins and Act 4 goods. Regalium's role is the
-   Stoneborn's barter crystal until then.
+5. **Regalium is the Stoneborn's currency.** They sell discs, seeds, shard torches and blisterbombs for it, and buy
+   iron, gold, diamonds, utherium blocks and two discs with it, in code (11 offers, checked in the jar, #617).
+   Applied (#617): kept as their barter crystal, its one verb, so the trades use an Act 4 material and no cut item;
+   it is not money, and no market buys it, so selling metals to a Stoneborn never makes coins. Buying diamonds (Act 6)
+   is a sink, not a source, so it stays. The other way: give `undergarden:regalium_crystal` a rate in
+   `exile/merchant_coins/` (Exile Core's MerchantCoins then prices every Stoneborn offer in coins), and regalium needs a
+   new job or becomes a market gem.
 6. **Spawn gear is Tinkers builds, through Tinkers' own mob equipment.** Ian asked (2026-11-29) for the Forgotten's and
    Denizens' gear to become Tinkers equivalents. Tinkers already does this job: `tinkering/mob_equipment` runs on
    `FinalizeSpawnEvent`, after the mob's own `finalizeSpawn`, and replaces each slot whose item matches with a built
