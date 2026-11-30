@@ -2955,7 +2955,7 @@ appear with their transforms." Design and trees in [forms.md](forms.md). Default
 6. **Silver oil bites werewolves and vampires** as it bites the undead (rule 11: silver's verb is the bane).
 7. **Form skills sit in the Odd area** for now; a Forms spread in the Ledger is a follow-up.
 
-## Many roads to every problem (rule 13, 30 Nov 2026)
+## Many roads to every problem (a principle, 30 Nov 2026)
 
 Ian: "For each 'problem' - especially at later tiers - you should consider having multiple orthogonal ways to approach
 solving that problem for players, and ideally facilitate emergent and creative gameplay." Calls made with it:
@@ -2966,15 +2966,22 @@ solving that problem for players, and ideally facilitate emergent and creative g
    different lens with its own verb (a brew, ritual, farm, trade or salvage beside a machine), even at the same act.
    Rule 1 still cuts same-lens, same-verb duplicates (two crushers, two copper-wire recipes), stat-only copies and
    mods repeating another's verb. Earlier rule-1 cuts with a cross-lens replacement are reviewed under #1137.
-2. **Thresholds.** Two lenses from Act 4, three from Act 7; Acts 0 to 3 stay simple. A problem short of lenses passes
-   only with a `gap` naming its issue (the matrix's convention).
+2. **Thresholds are aims.** Two lenses from Act 4, three from Act 7; Acts 0 to 3 stay simple. Since the principle
+   ruling (call 6) a problem short of the aim is a note in `problems.md`, not a failure; a `gap` still names the issue
+   that owns the fix.
 3. **Lenses** are the twelve in `check_problems.py`. Melee and ranged are one lens (fight); magic and summoning are their
    own, as their systems are.
-4. **Emergence by condition.** Gates, hazards and boss levers test a property, not an item (README rule 13). First
+4. **Emergence by condition.** Gates, hazards and boss levers test a property, not an item (README § Principles). First
    applications: boss levers (#1130), Reach gates take their quantity from any source (#1131).
 5. **First audit (14 problems, Acts 4 to 10).** Most already have three or four roads, thanks largely to the alchemy
    roster (ember-hide, thistledown, moonstep, iodine, stormproof). Single-road today: the Moon (rocket only, #1132)
    and the Reach gates (their own power line only, #1131). The boss levers are single-object in their plans (#1130).
+6. **A principle, not a rule; methods feel distinct** (Ian, 2026-11-30: "The multiple solutions thing should be a
+   principle, not a rule, and methods should feel distinct"). Rule 13 left the numbered rules for README § Principles,
+   "Many roads, each distinct". Its thresholds are aims (call 2); its exception to rule 1 stands, now worded as roads
+   that feel distinct. A road counts when the player does something different (a verb, a place, a risk, a rhythm or a
+   skill); roads differing only in item, mod or number are one road. Each road in `problems.json` carries a `verb`,
+   and `check_problems.py` reports roads sharing a lens and verb; it fails only on malformed entries.
 
 
 ## Content with no purpose (purpose audit, 30 Nov 2026)

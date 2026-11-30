@@ -13,7 +13,7 @@ to NeoForge 1.21.1 and widened from Satiscraftory's own blocks to the whole pack
 | --- | --- |
 | How the engine is built | **GPLv3, ported from Manifold's code.** `mods/manifold` and `mods/satiscraftory` are GPLv3. Code that links the engine is GPLv3 too, so the adapters live in `mods/manifold`, and Exile Core's public `api` package is offered under MIT so GPL code may call it (Exile Core itself stays All Rights Reserved) |
 | Unloaded factories | **Run at measured rates.** Nothing loads chunks. The engine advances unloaded factories itself; factory halls follow the same rule (this replaces "the room sleeps when the building does", `docs/factory-buildings.md`) |
-| Belts | **Create's belts for Acts 0-6, lane belts from Act 7.** Under rule 13 they are two roads: Create's belt is physical (you see, grab and carry items, it moves contraptions); the lane belt is simulated (two lanes, a measured rate, runs unloaded) |
+| Belts | **Create's belts for Acts 0-6, lane belts from Act 7.** They are two roads that feel distinct (README § Principles): Create's belt is physical (you see, grab and carry items, it moves contraptions); the lane belt is simulated (two lanes, a measured rate, runs unloaded) |
 | Satiscraftory | **Port and fold in**: keep its verbs, move its power, nodes and items onto the pack's |
 | MineTorio | **Audit it and merge in what we lack, as systems** (`docs/progression/families/factory-sim.md`) |
 | Resource Nodes | **Throughput depletes with mining, and Act 7 technology restores it**; purity stays |

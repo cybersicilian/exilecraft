@@ -12,8 +12,8 @@ to accommodate all of this". The engine is `docs/simulation-engine.md`; this pag
 | Resource Nodes | `jd_resource_nodes` | fork of 1.1.1 (NeoForge 1.21.1) | Apache-2.0 | `mods/resource-nodes` |
 | MineTorio | `minetorio` | 1.21.1-0.1.0-beta.112 (CurseForge 1771001, file 9862268) | All Rights Reserved, closed | `pack/mods/minetorio.pw.toml` |
 
-Ledger: `ledger/factory-sim.csv`. Rule 13 (many roads, README) is what lets these stand beside Create: each kept
-piece names its lens and verb.
+Ledger: `ledger/factory-sim.csv`. The many-roads principle (README § Principles) is what lets these stand beside
+Create: each kept piece names its lens and its verb, and must play differently from the road it sits beside.
 
 ## Resource Nodes: depleting throughput, purity, Act 7 remediation
 
@@ -73,7 +73,7 @@ ingredients, count, time, unlocks), so the engine reads the same format.
 | **Withered leaves** | Exile Core's air withers leaves into MineTorio's withered leaf blocks (its own tree-killing off) | 3 |
 | **Production and pollution stats** | Reimplemented from engine rates as the Ledger planner (#22) | 1 |
 
-**Cut: the pack already has a road from the same lens with the same verb (rule 1 as rule 13 leaves it)**
+**Cut: the pack already has a road from the same lens with the same verb (rule 1: same lens, same verb)**
 
 | MineTorio | The pack's road |
 | --- | --- |

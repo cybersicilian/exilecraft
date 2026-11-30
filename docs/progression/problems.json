@@ -1,5 +1,5 @@
 {
-  "_comment": "The problem register (README rule 13): each later-tier problem and its roads. Checked by tools/progression/check_problems.py, which writes problems.md. Schema at the top of that script.",
+  "_comment": "The problem register (README § Principles, \"Many roads, each distinct\"): each later-tier problem and its roads. Checked by tools/progression/check_problems.py, which writes problems.md. Schema at the top of that script.",
   "problems": [
     {
       "id": "nether-heat",
@@ -7,10 +7,10 @@
       "problem": "Survive the Nether: its heat and the lava sea between you and anything worth having.",
       "test": "fire and lava contact; the distance over lava",
       "roads": [
-        {"lens": "alchemy", "how": "Ember-hide draught: four minutes of fire resistance from cinderbloom and steam-toad oil.", "by": ["exile_core:alchemy"], "status": "built"},
-        {"lens": "move", "how": "Fly over it: a hot-air balloon craft or the hover pack.", "by": ["aeronautics:balloons", "create_jetpack:jetpack"], "status": "built"},
-        {"lens": "build", "how": "Bridge and wall it: obsidian and blast-proof facades.", "by": ["enderio:facades", "minecraft:nether"], "status": "built"},
-        {"lens": "gear", "how": "Fire protection on Tinkers armour.", "by": ["tconstruct:modifiers"], "status": "built"}
+        {"lens": "alchemy", "how": "Ember-hide draught: four minutes of fire resistance from cinderbloom and steam-toad oil.", "verb": "drink a timed shield", "by": ["exile_core:alchemy"], "status": "built"},
+        {"lens": "move", "how": "Fly over it: a hot-air balloon craft or the hover pack.", "verb": "fly over it", "by": ["aeronautics:balloons", "create_jetpack:jetpack"], "status": "built"},
+        {"lens": "build", "how": "Bridge and wall it: obsidian and blast-proof facades.", "verb": "bridge and wall it", "by": ["enderio:facades", "minecraft:nether"], "status": "built"},
+        {"lens": "gear", "how": "Fire protection on Tinkers armour.", "verb": "wear protection", "by": ["tconstruct:modifiers"], "status": "built"}
       ]
     },
     {
@@ -19,10 +19,10 @@
       "problem": "Keep your footing on the sky islands, where falling off is the hazard.",
       "test": "fall distance and the void below",
       "roads": [
-        {"lens": "alchemy", "how": "Thistledown draught: five minutes of slow falling.", "by": ["exile_core:alchemy"], "status": "built"},
-        {"lens": "gear", "how": "Zanite tools cling to a wall mid-fall.", "by": ["tconstruct:tools", "aether:materials"], "status": "built"},
-        {"lens": "husbandry", "how": "Raise and ride a moa, which glides down from any height.", "by": ["aether:husbandry"], "status": "built"},
-        {"lens": "build", "how": "Bridge the islands in skyroot and holystone.", "by": ["aether:blocks"], "status": "built"}
+        {"lens": "alchemy", "how": "Thistledown draught: five minutes of slow falling.", "verb": "drink to fall slowly", "by": ["exile_core:alchemy"], "status": "built"},
+        {"lens": "gear", "how": "Zanite tools cling to a wall mid-fall.", "verb": "cling to a wall", "by": ["tconstruct:tools", "aether:materials"], "status": "built"},
+        {"lens": "husbandry", "how": "Raise and ride a moa, which glides down from any height.", "verb": "raise and ride a gliding mount", "by": ["aether:husbandry"], "status": "built"},
+        {"lens": "build", "how": "Bridge the islands in skyroot and holystone.", "verb": "bridge the gap", "by": ["aether:blocks"], "status": "built"}
       ]
     },
     {
@@ -31,10 +31,10 @@
       "problem": "Break the Slag Regent (choke its flues) and the Gale Orrery (find the lee).",
       "test": "each boss's lever, as a condition: a flue with no open air; the wind ray to you blocked",
       "roads": [
-        {"lens": "fight", "how": "Melee and ranged Tinkers builds and guns, pulling the lever by hand.", "by": ["exile_frontier:bosses", "tconstruct:tools"], "status": "built"},
-        {"lens": "magic", "how": "Spells from range while the group works the lever.", "by": ["irons_spellbooks:spells"], "status": "built"},
-        {"lens": "summon", "how": "Goety's servants hold the boss's attention or man a damper wheel.", "by": ["goety:necromancy"], "status": "designed", "issue": "#1130"},
-        {"lens": "tech", "how": "A Create contraption or redstone on the dampers, a sail or wall for a lee, a cannon hauled into the arena.", "by": ["create:contraptions", "createbigcannons:artillery"], "status": "designed", "issue": "#1130"}
+        {"lens": "fight", "how": "Melee and ranged Tinkers builds and guns, pulling the lever by hand.", "verb": "fight while working the lever", "by": ["exile_frontier:bosses", "tconstruct:tools"], "status": "built"},
+        {"lens": "magic", "how": "Spells from range while the group works the lever.", "verb": "cast from range while others work it", "by": ["irons_spellbooks:spells"], "status": "built"},
+        {"lens": "summon", "how": "Goety's servants hold the boss's attention or man a damper wheel.", "verb": "command servants to hold or crank", "by": ["goety:necromancy"], "status": "designed", "issue": "#1130"},
+        {"lens": "tech", "how": "A Create contraption or redstone on the dampers, a sail or wall for a lee, a cannon hauled into the arena.", "verb": "rig the dampers with machines", "by": ["create:contraptions", "createbigcannons:artillery"], "status": "designed", "issue": "#1130"}
       ]
     },
     {
@@ -43,10 +43,10 @@
       "problem": "Get through the Deep Dark and past the Warden.",
       "test": "the vibrations you make; the Warden's health",
       "roads": [
-        {"lens": "stealth", "how": "Sneak, walk on wool, and wall a camp in soundproof glass.", "by": ["deeperdarker:otherside"], "status": "built"},
-        {"lens": "gear", "how": "An echo shard on tool or armour (Hushed): kills and footsteps send no vibration.", "by": ["tconstruct:modifiers"], "status": "designed", "issue": "#1073"},
-        {"lens": "tech", "how": "The sculk radar shows sensors and the Warden on a display board; a brass speaker draws it off.", "by": ["create_things_and_misc:sculk_gadgets"], "status": "built"},
-        {"lens": "fight", "how": "Kill it.", "by": ["minecraft:bosses"], "status": "built"}
+        {"lens": "stealth", "how": "Sneak, walk on wool, and wall a camp in soundproof glass.", "verb": "move unheard", "by": ["deeperdarker:otherside"], "status": "built"},
+        {"lens": "gear", "how": "An echo shard on tool or armour (Hushed): kills and footsteps send no vibration.", "verb": "wear silence", "by": ["tconstruct:modifiers"], "status": "designed", "issue": "#1073"},
+        {"lens": "tech", "how": "The sculk radar shows sensors and the Warden on a display board; a brass speaker draws it off.", "verb": "watch and lure it with machines", "by": ["create_things_and_misc:sculk_gadgets"], "status": "built"},
+        {"lens": "fight", "how": "Kill it.", "verb": "kill it", "by": ["minecraft:bosses"], "status": "built"}
       ]
     },
     {
@@ -55,10 +55,10 @@
       "problem": "Beat the Wither's phased fight at the fortress altar.",
       "test": "its health through each phase",
       "roads": [
-        {"lens": "fight", "how": "Melee and ranged, Withering-proof gear.", "by": ["witherreincarnated:wither_fight", "tconstruct:tools"], "status": "built"},
-        {"lens": "magic", "how": "Spells and wards.", "by": ["irons_spellbooks:spells", "irons_spellbooks:wards"], "status": "built"},
-        {"lens": "summon", "how": "A raised host of Goety's servants.", "by": ["goety:necromancy"], "status": "built"},
-        {"lens": "tech", "how": "Artillery set up before the summon.", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#1130"}
+        {"lens": "fight", "how": "Melee and ranged, Withering-proof gear.", "verb": "trade blows in warded gear", "by": ["witherreincarnated:wither_fight", "tconstruct:tools"], "status": "built"},
+        {"lens": "magic", "how": "Spells and wards.", "verb": "cast and ward", "by": ["irons_spellbooks:spells", "irons_spellbooks:wards"], "status": "built"},
+        {"lens": "summon", "how": "A raised host of Goety's servants.", "verb": "command a raised host", "by": ["goety:necromancy"], "status": "built"},
+        {"lens": "tech", "how": "Artillery set up before the summon.", "verb": "emplace artillery first", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#1130"}
       ]
     },
     {
@@ -67,11 +67,11 @@
       "problem": "Keep a base supplied once the veins it was built on run dry.",
       "test": "materials gained per day without new ore",
       "roads": [
-        {"lens": "husbandry", "how": "Essence seeds grow materials as crops.", "by": ["mysticalagriculture:resource_crops"], "status": "built"},
-        {"lens": "tech", "how": "Crush the cobblestone generator's output in a Create line.", "by": ["create:processing"], "status": "built"},
-        {"lens": "people", "how": "Buy ore and ingots from towns with coin.", "by": ["exile_commons:market"], "status": "built"}
+        {"lens": "husbandry", "how": "Essence seeds grow materials as crops.", "verb": "grow it", "by": ["mysticalagriculture:resource_crops"], "status": "built"},
+        {"lens": "tech", "how": "Crush the cobblestone generator's output in a Create line.", "verb": "automate crushing", "by": ["create:processing"], "status": "built"},
+        {"lens": "people", "how": "Buy ore and ingots from towns with coin.", "verb": "buy it", "by": ["exile_commons:market"], "status": "built"}
       ],
-      "notes": "Three roads to the same items from three lenses: rule 13 overrides rule 1, so all stand."
+      "notes": "Three roads to the same items from three lenses: different lenses and verbs, so all stand (the many-roads principle)."
     },
     {
       "id": "end-void",
@@ -79,11 +79,11 @@
       "problem": "Cross the End's void between its broken islands.",
       "test": "the gaps over the void",
       "roads": [
-        {"lens": "move", "how": "A levitite airship holds its altitude without fuel.", "by": ["aeronautics:airships"], "status": "built"},
-        {"lens": "magic", "how": "The ender school's blink.", "by": ["irons_spellbooks:spells"], "status": "built"},
-        {"lens": "alchemy", "how": "Moonstep draught: lower gravity, longer jumps.", "by": ["exile_core:alchemy"], "status": "built"},
-        {"lens": "gear", "how": "An Enderite lunge ends behind its target, across a gap.", "by": ["tconstruct:tools"], "status": "designed", "issue": "#1073"},
-        {"lens": "build", "how": "Bridge it.", "by": ["minecraft:end"], "status": "built"}
+        {"lens": "move", "how": "A levitite airship holds its altitude without fuel.", "verb": "fly a ship", "by": ["aeronautics:airships"], "status": "built"},
+        {"lens": "magic", "how": "The ender school's blink.", "verb": "blink across", "by": ["irons_spellbooks:spells"], "status": "built"},
+        {"lens": "alchemy", "how": "Moonstep draught: lower gravity, longer jumps.", "verb": "leap in low gravity", "by": ["exile_core:alchemy"], "status": "built"},
+        {"lens": "gear", "how": "An Enderite lunge ends behind its target, across a gap.", "verb": "lunge across", "by": ["tconstruct:tools"], "status": "designed", "issue": "#1073"},
+        {"lens": "build", "how": "Bridge it.", "verb": "bridge it", "by": ["minecraft:end"], "status": "built"}
       ]
     },
     {
@@ -92,9 +92,9 @@
       "problem": "Beat the Ender Dragon on its perch.",
       "test": "its crystals and its health",
       "roads": [
-        {"lens": "fight", "how": "Bows and guns for the crystals, melee on the perch.", "by": ["minecraft:bosses", "tconstruct:tools"], "status": "built"},
-        {"lens": "magic", "how": "Spells from range.", "by": ["irons_spellbooks:spells"], "status": "built"},
-        {"lens": "tech", "how": "The harpoon-and-winch rework, and artillery on the islands.", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#562"}
+        {"lens": "fight", "how": "Bows and guns for the crystals, melee on the perch.", "verb": "shoot the crystals, fight the perch", "by": ["minecraft:bosses", "tconstruct:tools"], "status": "built"},
+        {"lens": "magic", "how": "Spells from range.", "verb": "cast from range", "by": ["irons_spellbooks:spells"], "status": "built"},
+        {"lens": "tech", "how": "The harpoon-and-winch rework, and artillery on the islands.", "verb": "winch it down and shell it", "by": ["createbigcannons:artillery"], "status": "designed", "issue": "#562"}
       ]
     },
     {
@@ -103,9 +103,9 @@
       "problem": "Work beside a fission reactor.",
       "test": "radiation dose (the exposure table)",
       "roads": [
-        {"lens": "build", "how": "Lead lining and leaded concrete between you and the fuel ports.", "by": ["oritech:reactor", "immersiveengineering:steelworks"], "status": "wired", "issue": "#938"},
-        {"lens": "alchemy", "how": "Iodine draught purges the dose you carry.", "by": ["exile_core:alchemy"], "status": "built"},
-        {"lens": "knowledge", "how": "A Geiger counter shows where the dose is, so you work where it isn't.", "by": ["exile_core:body"], "status": "designed", "issue": "#1033"}
+        {"lens": "build", "how": "Lead lining and leaded concrete between you and the fuel ports.", "verb": "shield the space", "by": ["oritech:reactor", "immersiveengineering:steelworks"], "status": "wired", "issue": "#938"},
+        {"lens": "alchemy", "how": "Iodine draught purges the dose you carry.", "verb": "purge the dose", "by": ["exile_core:alchemy"], "status": "built"},
+        {"lens": "knowledge", "how": "A Geiger counter shows where the dose is, so you work where it isn't.", "verb": "map the dose and avoid it", "by": ["exile_core:body"], "status": "designed", "issue": "#1033"}
       ]
     },
     {
@@ -114,9 +114,9 @@
       "problem": "Breathe on the Moon and in orbit.",
       "test": "air",
       "roads": [
-        {"lens": "tech", "how": "The hermetic seal implant.", "by": ["celestech:implants"], "status": "wired", "issue": "#942"},
-        {"lens": "gear", "how": "A vacuum suit.", "by": ["rocketnautics:vacuum_gear"], "status": "wired", "issue": "#942"},
-        {"lens": "build", "how": "An airlocked room the scanner judges sealed counts as a home.", "by": ["exile_core:home"], "status": "designed", "issue": "#1075"}
+        {"lens": "tech", "how": "The hermetic seal implant.", "verb": "fit an implant", "by": ["celestech:implants"], "status": "wired", "issue": "#942"},
+        {"lens": "gear", "how": "A vacuum suit.", "verb": "wear a suit", "by": ["rocketnautics:vacuum_gear"], "status": "wired", "issue": "#942"},
+        {"lens": "build", "how": "An airlocked room the scanner judges sealed counts as a home.", "verb": "seal a room", "by": ["exile_core:home"], "status": "designed", "issue": "#1075"}
       ]
     },
     {
@@ -125,8 +125,8 @@
       "problem": "Reach the Moon.",
       "test": "standing in the Moon dimension",
       "roads": [
-        {"lens": "tech", "how": "A crewed rocket with a titanium-alloy hull.", "by": ["rocketnautics:rockets"], "status": "built"},
-        {"lens": "magic", "how": "After a landing, an Iron's portal frame bound to a lodestone carried up by rocket.", "by": ["irons_spellbooks:portals"], "status": "designed", "issue": "#1132"}
+        {"lens": "tech", "how": "A crewed rocket with a titanium-alloy hull.", "verb": "launch a rocket", "by": ["rocketnautics:rockets"], "status": "built"},
+        {"lens": "magic", "how": "After a landing, an Iron's portal frame bound to a lodestone carried up by rocket.", "verb": "bind a portal", "by": ["irons_spellbooks:portals"], "status": "designed", "issue": "#1132"}
       ],
       "gap": "#1132"
     },
@@ -136,9 +136,9 @@
       "problem": "Break the Second Starfall's war engines: the Siege Loom, the Cannon Walker and the Drill Abbot.",
       "test": "each engine's lever, as a condition: the card's holes filled; inside the guns' minimum range; the bore baited into stone",
       "roads": [
-        {"lens": "fight", "how": "Work the lever by hand under fire.", "by": ["exile_frontier:bosses"], "status": "designed", "issue": "#563"},
-        {"lens": "summon", "how": "CelesTech's combat drones.", "by": ["celestech:drones"], "status": "designed", "issue": "#563"},
-        {"lens": "tech", "how": "A deployer plugs the card; a tunnel or a flier gets under the guns.", "by": ["create:contraptions"], "status": "designed", "issue": "#1130"}
+        {"lens": "fight", "how": "Work the lever by hand under fire.", "verb": "work the lever under fire", "by": ["exile_frontier:bosses"], "status": "designed", "issue": "#563"},
+        {"lens": "summon", "how": "CelesTech's combat drones.", "verb": "send drones", "by": ["celestech:drones"], "status": "designed", "issue": "#563"},
+        {"lens": "tech", "how": "A deployer plugs the card; a tunnel or a flier gets under the guns.", "verb": "plug it by machine or get under the guns", "by": ["create:contraptions"], "status": "designed", "issue": "#1130"}
       ]
     },
     {
@@ -147,9 +147,9 @@
       "problem": "Weather a Reach: gusts, radiant heat, arcing current or glare.",
       "test": "each Reach's one quantity: wind force, radiant heat, current, glare",
       "roads": [
-        {"lens": "gear", "how": "Gear you already make: heavy armour against gusts, the copper rod that draws strikes.", "by": ["exile_frontier:reaches"], "status": "designed", "issue": "#1076"},
-        {"lens": "build", "how": "Windbreaks, heat shields, grounded cages and shade.", "by": ["exile_frontier:reaches"], "status": "designed", "issue": "#1076"},
-        {"lens": "alchemy", "how": "Stormproof draught: lightning can't hurt you (the Conduit Reach's current).", "by": ["exile_core:alchemy"], "status": "built"}
+        {"lens": "gear", "how": "Gear you already make: heavy armour against gusts, the copper rod that draws strikes.", "verb": "wear the right gear", "by": ["exile_frontier:reaches"], "status": "designed", "issue": "#1076"},
+        {"lens": "build", "how": "Windbreaks, heat shields, grounded cages and shade.", "verb": "build shelter", "by": ["exile_frontier:reaches"], "status": "designed", "issue": "#1076"},
+        {"lens": "alchemy", "how": "Stormproof draught: lightning can't hurt you (the Conduit Reach's current).", "verb": "drink immunity", "by": ["exile_core:alchemy"], "status": "built"}
       ]
     },
     {
@@ -158,8 +158,8 @@
       "problem": "Open a Reach: deliver its tech gate's quantity.",
       "test": "a quantity delivered: rotation (Great Flywheel), heat (Mega Foundry), current (Discharge Tower), light (Prism Array)",
       "roads": [
-        {"lens": "tech", "how": "The gate's own power line.", "by": ["exile_frontier:reach_gates"], "status": "designed", "issue": "#448"},
-        {"lens": "magic", "how": "The Sorcerer Blaze Burner's Source engine heats the Mega Foundry; Resonance charges the Discharge Tower.", "by": ["exile_frontier:reach_gates", "ars_nouveau:source"], "status": "designed", "issue": "#1131"}
+        {"lens": "tech", "how": "The gate's own power line.", "verb": "run power to it", "by": ["exile_frontier:reach_gates"], "status": "designed", "issue": "#448"},
+        {"lens": "magic", "how": "The Sorcerer Blaze Burner's Source engine heats the Mega Foundry; Resonance charges the Discharge Tower.", "verb": "power it with magic", "by": ["exile_frontier:reach_gates", "ars_nouveau:source"], "status": "designed", "issue": "#1131"}
       ],
       "gap": "#1131"
     }
