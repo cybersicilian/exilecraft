@@ -14,6 +14,7 @@
     "pack.TransferLockedRowsMixin",
     "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin",
+    "celestech.ImplantTableCleanRoomMixin",
     "goety.SoulEnergyMixin",
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
