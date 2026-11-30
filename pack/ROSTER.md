@@ -465,7 +465,6 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | FastSuite | `fastsuite` | 1.21.1-6.0.7 | ARR | Both sides. Cached recipe lookups for crafters, furnaces and Create; pays off on the server's MSPT (#324). Needs Placebo, already in |
 | Noisium | `noisium` | 2.3.0+mc1.21-1.21.1 | LGPL-3.0-only | **On trial.** Both sides (singleplayer generates terrain too). Faster noise generation for Chunky pre-generation. Its seed check against Tectonic, Lithostitched and Distant Horizons is #345; no real world is pre-generated until it passes (#324) |
 | Better Beds | `better-beds` | 1.4.0 | MIT | **On trial.** Client only. Beds draw as baked models, not block entities, which helps towns full of homes. Bedspreads draws on the bed block entity, so check the two together if Bedspreads comes in (#324) |
-| Krypton Reno | `krypton-fnp` | 0.2.28.1-1.21.1 | LGPL-3.0-only | Both sides. NeoForge port of Krypton (the original is Fabric only): leaner networking stack, less bandwidth and CPU per player (Ian, 2026-11-29) |
 | Clumps | `clumps` | 19.0.0.1 | MIT | Both sides. Experience orbs merge into one, so mob farms and Create crushers don't flood the server with orb entities (Ian, 2026-11-29) |
 | BetterF3 | `betterf3` | 11.0.3 | MIT | Client only. A sorted, coloured, configurable F3 screen. Needs Cloth Config, already in (Ian, 2026-11-29) |
 
@@ -627,6 +626,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Create: Infinite Railways (asked for 2026-11-30, left out for now): it needs Railways Untold, above, which the pack keeps out, and it builds the network from spawn, linking vanilla villages, on a new world. Whether it becomes the old order's derelict lines (DESIGN-CALLS rails call 3) is Ian's call (docs/progression/design-calls-mod-links-1130.md).
 - Grappling Hook Mod (asked for 2026-11-29, left out): ParCool's grappling hook owns grappling at Agility 60, and Create SA's whisk already merged into it (cuts.md). One mod per job (docs/progression/design-calls-mod-wave-1129f.md).
 - Fast Item Frames (#881; cut 2026-11-30): it turns a placed item frame into a block, which breaks Botania's item-frame filters (hopperhock, corporea funnels and the like) and Botania warns at every launch. Botania's mechanics outrank a cheaper-to-draw frame; More Culling already culls frames, and vanilla's frames stay.
+- Krypton Reno (`krypton-fnp`; cut 2026-11-30): its server mixin redirects the same `getCipher` call in `ServerLoginPacketListenerImpl` that e4mc redirects. Krypton wins, e4mc's required redirect fails ("Critical injection failure"), and every singleplayer world disconnects with "failed to connect", leaving the world locked. Its config cannot turn that mixin off. e4mc is how the group hosts, so it stays; Krypton's bandwidth savings don't matter for four players.
 
 ## Set aside
 
