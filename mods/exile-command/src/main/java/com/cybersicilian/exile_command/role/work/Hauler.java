@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -62,7 +61,7 @@ public final class Hauler extends Work {
             CLAIMED.remove(target.getUUID());
             target.discard();
             target = null;
-            mob.setItemSlot(EquipmentSlot.MAINHAND, carried.copyWithCount(1));
+            hold(carried.copyWithCount(1));
             return true;
         }
         BlockPos drop = dropOff();
@@ -70,7 +69,6 @@ public final class Hauler extends Work {
         ItemStack rest = CoreStores.put(mob.level(), drop, STORES, carried);
         if (!rest.isEmpty()) setDown(rest);
         carried = ItemStack.EMPTY;
-        mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         return false;
     }
 
@@ -96,7 +94,6 @@ public final class Hauler extends Work {
         target = null;
         if (!carried.isEmpty()) setDown(carried);
         carried = ItemStack.EMPTY;
-        mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
     }
 
     @Override

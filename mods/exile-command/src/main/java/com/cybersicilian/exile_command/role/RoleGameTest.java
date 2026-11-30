@@ -95,6 +95,29 @@ public final class RoleGameTest {
         });
     }
 
+    /**
+     * Grass a mob tore up is filled with dirt from the stores (grass needs silk touch), and the mender gets back what
+     * it was holding before (#466).
+     */
+    @GameTest(template = "field", timeoutTicks = 400)
+    public static void aMenderFillsGrassWithDirtAndKeepsWhatItHeld(GameTestHelper h) {
+        floor(h);
+        town(h, "Sodbury");
+        BlockPos sod = new BlockPos(9, 0, 9);
+        h.setBlock(sod, Blocks.GRASS_BLOCK);
+        BarrelBlockEntity stores = barrel(h, new BlockPos(1, 1, 1), new ItemStack(Items.DIRT, 1));
+        Zombie z = h.spawn(EntityType.ZOMBIE, new BlockPos(10, 1, 10));
+        h.getLevel().destroyBlock(h.absolutePos(sod), false, z);
+        z.discard();
+        TownspersonEntity mender = person(h, new BlockPos(3, 1, 3), "builder");
+        mender.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.TORCH));
+        h.succeedWhen(() -> {
+            h.assertBlockPresent(Blocks.DIRT, sod);
+            if (count(stores, Items.DIRT) != 0) h.fail("the dirt should have come from the stores");
+            if (!mender.getMainHandItem().is(Items.TORCH)) h.fail("the mender should hold its torch again, not " + mender.getMainHandItem());
+        });
+    }
+
     @GameTest(template = "field")
     public static void explosionsInTownAreRecorded(GameTestHelper h) {
         floor(h);

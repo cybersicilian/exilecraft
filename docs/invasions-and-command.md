@@ -112,6 +112,15 @@ leaves, crops, snow and fire (`#exile_command:not_mended`). A mender with nothin
 waits, and the post says what the stores lack. So a town that keeps stone in its stockpiles repairs its own walls
 after a raid.
 
+**Fidelity rules (#466, 2026-11-29).** Ground that only silk touch keeps whole (grass, podzol, mycelium, rooted
+dirt: `#exile_command:mended_with_dirt`) is mended with dirt, which greens again by itself. A unit's work hands
+back whatever it was holding before. A gap a mender gave up on (a minute without reaching it) is left for five
+minutes, so the next gap gets its turn. The post's town line counts units under orders or fighting as neither idle
+nor working. Decided against for now: endermen lifting blocks are not losses (they are the Gleaning's thieves, and
+what they carry drops when they die); fire burning blocks out should be a loss and waits on a hook (no NeoForge
+event fires for it). Still open: menders walking to the store before carrying the block, and the panel counting
+the same stores the menders use (both need Core's stores to say where an item lies).
+
 ### Out of combat, and the RTS conveniences
 
 In peacetime the post is where the town is run from:
