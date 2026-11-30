@@ -425,6 +425,157 @@
       "requires_mod": "quark"
     }
   ],
+  "nodes": [
+    {
+      "name": "coal",
+      "act": 0,
+      "ring": "wake",
+      "blocks": [
+        "minecraft:coal_ore",
+        "minecraft:deepslate_coal_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "copper",
+      "act": 0,
+      "ring": "wake",
+      "blocks": [
+        "minecraft:copper_ore",
+        "minecraft:deepslate_copper_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "iron",
+      "act": 1,
+      "ring": "settling",
+      "blocks": [
+        "minecraft:iron_ore",
+        "minecraft:deepslate_iron_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "zinc",
+      "act": 1,
+      "ring": "settling",
+      "blocks": [
+        "create:zinc_ore",
+        "create:deepslate_zinc_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": "create"
+    },
+    {
+      "name": "redstone",
+      "act": 1,
+      "ring": "settling",
+      "blocks": [
+        "minecraft:redstone_ore",
+        "minecraft:deepslate_redstone_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "tin",
+      "act": 1,
+      "ring": "settling",
+      "blocks": [
+        "exile_wilderness:cassiterite_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": "exile_wilderness"
+    },
+    {
+      "name": "gold",
+      "act": 2,
+      "ring": "settling",
+      "blocks": [
+        "minecraft:gold_ore",
+        "minecraft:deepslate_gold_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "lapis",
+      "act": 3,
+      "ring": "frontier",
+      "blocks": [
+        "minecraft:lapis_ore",
+        "minecraft:deepslate_lapis_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "diamond",
+      "act": 6,
+      "ring": "hardlands",
+      "blocks": [
+        "minecraft:deepslate_diamond_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "nickel",
+      "act": 7,
+      "ring": "outlands",
+      "blocks": [
+        "oritech:nickel_ore",
+        "oritech:deepslate_nickel_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": "oritech"
+    },
+    {
+      "name": "lead",
+      "act": 2,
+      "ring": "settling",
+      "blocks": [
+        "tfmg:lead_ore",
+        "tfmg:deepslate_lead_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": "tfmg"
+    },
+    {
+      "name": "nether_quartz",
+      "act": 4,
+      "ring": "the_nether",
+      "blocks": [
+        "minecraft:nether_quartz_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "nether_gold",
+      "act": 4,
+      "ring": "the_nether",
+      "blocks": [
+        "minecraft:nether_gold_ore"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    },
+    {
+      "name": "ancient_debris",
+      "act": 5,
+      "ring": "the_nether",
+      "blocks": [
+        "minecraft:ancient_debris"
+      ],
+      "rarity": 256,
+      "requires_mod": null
+    }
+  ],
   "removed_vanilla_features": [
     "minecraft:ore_coal_upper",
     "minecraft:ore_coal_lower",

@@ -20,10 +20,16 @@ Create: each kept piece names its lens and its verb, and must play differently f
 Ian: throughput "should deplete" and "can be remediated with Act 7+ technology"; purity stays.
 
 - **Where.** Pack ores become nodes (Resource Nodes' custom node definitions, `pack/config/jd_resource_nodes.json`:
-  tin, zinc, nickel and lead; copper, iron and coal are built in): each act ring's own ores, a node every few hundred
-  blocks (placement per ring is #1221; until then upstream's 1-in-1000 ore replacement), purity weights impure 60,
-  normal 30, pure 10. The mod's own vanilla-ore nodes are off
-  where a pack ore replaces them (emerald nodes off: emeralds are a gem only).
+  tin, zinc, nickel and lead; copper, iron and coal are built in), purity weights impure 60, normal 30, pure 10
+  (emerald nodes off: emeralds are a gem only). *Built 2026-11-30 (#1221), unrun:* each act ring's own ores, a node of
+  each ore every 250-odd blocks. `datapacks/exile-ores` (from `gen_ores.py`, `ore_table.json` key `nodes`) has one
+  placed feature per ore, `exile_ores:node_<ore>`: in one chunk in 256 the fork's `jd_resource_nodes:ore_node` turns one
+  block of that ore in the chunk into its node, held by `exile_wilderness:ring` to the ring of the ore's act and the
+  rings beyond (coal, copper: the Wake; iron, zinc, redstone, tin, gold, lead: the Settling; lapis: the Frontier;
+  diamond: the Hardlands; nickel: the Outlands), so no node of a later ring's ore forms nearer spawn. Nether quartz,
+  gold and debris nodes cover the Nether, which is its own act. Upstream's 1-in-1000 replacement everywhere is off
+  (`ore_replacement_enabled: false`). Ores without a node (echo, cobalt, titanium, spodumene, uranium, platinum,
+  enderite) stay plain ores.
 - **Depletion (the fork's one rule, `NodeStrain`).** A node has a reserve set by purity (impure 64 harvests, normal
   160, pure 400; each harvest yields 1, 2 or 4 as the mod does). Each harvest adds strain, and the refill time
   stretches with strain (`base × (1 + strain / reserve × 3)`); at the full reserve the node is **spent**: it stays

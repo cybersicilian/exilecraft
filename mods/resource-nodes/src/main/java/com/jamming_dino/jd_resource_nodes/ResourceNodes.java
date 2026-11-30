@@ -9,6 +9,7 @@ import com.jamming_dino.jd_resource_nodes.pressurizer.NodePressurizerBlock;
 import com.jamming_dino.jd_resource_nodes.pressurizer.NodePressurizerBlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.jamming_dino.jd_resource_nodes.world.OreNodeFeature;
 import com.jamming_dino.jd_resource_nodes.world.OreToNodeFeature;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
@@ -52,6 +53,8 @@ public class ResourceNodes {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
     public static final DeferredHolder<Feature<?>, OreToNodeFeature> ORE_TO_NODE = FEATURES.register("ore_to_node", OreToNodeFeature::new);
+    // Friendsgiving fork (FORK.md, change 7): one node from the listed ores per placement; data places it (per ring).
+    public static final DeferredHolder<Feature<?>, OreNodeFeature> ORE_NODE = FEATURES.register("ore_node", OreNodeFeature::new);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
 
