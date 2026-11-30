@@ -73,6 +73,9 @@ dependencies {
     // Exile Core: the field rules Genomics plugs into (CropTraits), climate bands and the skills API.
     compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    // Complicated Bees 3.6.2, in the dev run only with -PwithBees (runs BeeLoupeGameTest, #804); -PwithBees=<jar> takes a
+    // local jar. Reached by name (BeeGenes), so no compileOnly.
+    if (project.hasProperty('withBees')) localRuntime(project.withBees ? files(project.withBees) : 'maven.modrinth:uhqEKIQS:mgIcHfld')
 }
 
 

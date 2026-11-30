@@ -102,11 +102,11 @@ complicated_bees,complicated_bees:royal_upgrade,Royal upgrade,item,3,"Basic upgr
 complicated_bees,complicated_bees:twisted_upgrade,Twisted upgrade,item,4,"Shroomlight, soul fire base",,farming,22,keep,none,,
 complicated_bees,complicated_bees:withered_upgrade,Withered upgrade,item,7,A Nether Star,,farming,46,keep,none,,
 complicated_bees,complicated_bees:endenic_upgrade,Endenic upgrade,item,8,"Dragon's breath, end stone",,farming,55,keep,none,,
-complicated_bees,complicated_bees:analyzer,Analyzer,item,1,"Brass, glass, redstone",exile:engineering_bench,farming,5,hook,core-hook,"Breeder's Loupe (Exile Core/the bee fork, #54): genes on the tooltip, no honey cost",Recipe moved to Act 1 brass; stays until the loupe lands
+complicated_bees,complicated_bees:analyzer,Analyzer,item,-,"Brass, glass, redstone",,,,cut,datapack,"exile_genomics:breeders_loupe (genes on the tooltip and a full reading, no honey cost; #804)","The loupe reads Complicated Bees' genes (BeeGenes); #complicated_bees:analyzer_fuel is emptied"
 complicated_bees,complicated_bees:meter,Meter,item,-,"Iron, glass, redstone",,,,cut,datapack,"The Ledger's climate readout (Home spread: where you stand, with the bee bands; #807)","One climate source: Core's room and outdoor reading, which bees already feel (#751)"
 complicated_bees,complicated_bees:microscope,Microscope,block,2,"Silver, brass, glass",,farming,10,hook,core-hook,The Ledger's Breeding page (#54): mutations learned once both parents are seen,Research grants +20% to a mutation; fits 'bad luck has a floor'
 complicated_bees,complicated_bees:apid_library,Apid Library,block,2,"Silver, glass, propolis, wax",,farming,10,hook,core-hook,The Ledger's Breeding page (#54),Species and mutation book in a block
-complicated_bees,complicated_bees:autolyzer,Autolyzer,block,3,Bronze and an analyzer,,farming,15,hook,core-hook,Breeder's Loupe (#54): no analysis step to automate,
+complicated_bees,complicated_bees:autolyzer,Autolyzer,block,-,Bronze and an analyzer,,,,cut,datapack,"exile_genomics:breeders_loupe (#804): no analysis step to automate",
 complicated_bees,complicated_bees:bee_sorter,Bee Sorter,block,3,"Bronze, brass, honeyed planks",exile:engineering_bench,engineering,15,recipe,datapack,,Sorts bees by gene: nothing in Create filters by allele
 complicated_bees,complicated_bees:bee_staff,Bee Staff,item,4,"Blaze rods, royal jelly",,farming,22,keep,none,,Function unverified in the jar; if it is a weapon the gear family cuts it (rule 6)
 complicated_bees,complicated_bees:mellarium_*,Mellarium (the alveary),block,3,A climate-controlled multiblock; parts in bronze,exile:carpentry_bench,farming,15,recipe,datapack,,"The alveary of the design (first multiblocks, Act 3); recipes moved to pack tags"

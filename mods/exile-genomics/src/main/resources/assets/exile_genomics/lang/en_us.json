@@ -17,5 +17,7 @@
   "exile_genomics.allele.growth.sluggish": "Sluggish",
   "exile_genomics.allele.hardiness.tender": "Tender",
   "exile_genomics.allele.hardiness.frost_hardy": "Frost-hardy",
-  "exile_genomics.allele.hardiness.drought_hardy": "Drought-hardy"
+  "exile_genomics.allele.hardiness.drought_hardy": "Drought-hardy",
+  "exile_genomics.true_bred_bee": "True-bred: its young come out the same",
+  "exile_genomics.not_true_bred_bee": "Not true-bred: its young will vary"
 }

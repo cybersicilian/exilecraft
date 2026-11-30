@@ -22,7 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The Breeder's Loupe (#54, Act 1, from the sketching kit): reads genes with no analyzer and no cost. Carried anywhere
  * in the inventory, it shows what a seed shows on the seed's tooltip. Used on a planted crop, or with seed in the
- * other hand, it reads the whole genome as far as the player's Farming allows ({@link GenomeText}).
+ * other hand, it reads the whole genome as far as the player's Farming allows ({@link GenomeText}); a Complicated Bees
+ * bee in the other hand reads the same way ({@link BeeGenes}, #804).
  */
 public final class BreedersLoupe extends Item {
     public BreedersLoupe(Properties properties) {
@@ -44,6 +45,11 @@ public final class BreedersLoupe extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack loupe = player.getItemInHand(hand);
         ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+        if (BeeGenes.isBee(other)) {   // a Complicated Bees bee (#804)
+            if (player instanceof ServerPlayer p) BeeGenes.lines(other, ExileSkills.level(p, Skill.FARMING))
+                    .ifPresent(lines -> tell(p, other.getHoverName(), lines));
+            return InteractionResultHolder.sidedSuccess(loupe, level.isClientSide);
+        }
         Optional<Genome> g = CropGenetics.seedGenome(other);
         if (g.isEmpty()) return InteractionResultHolder.pass(loupe);
         if (player instanceof ServerPlayer p)
@@ -52,7 +58,10 @@ public final class BreedersLoupe extends Item {
     }
 
     static void tell(ServerPlayer p, GeneSet set, Genome genome, Component what) {
-        List<Component> lines = GenomeText.lines(set, genome, ExileSkills.level(p, Skill.FARMING));
+        tell(p, what, GenomeText.lines(set, genome, ExileSkills.level(p, Skill.FARMING)));
+    }
+
+    static void tell(ServerPlayer p, Component what, List<Component> lines) {
         p.sendSystemMessage(Component.translatable("exile_genomics.loupe.reading", what));
         for (Component c : lines) p.sendSystemMessage(Component.literal("  ").append(c));
     }

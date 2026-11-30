@@ -59,5 +59,9 @@ public final class ExileGenomics {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BREEDERS_LOUPE);
         });
         CropEvents.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("complicated_bees")) {   // the loupe reads bees (#804)
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile_genomics.gametest.BeeLoupeGameTest.class));
+        }
     }
 }

@@ -6147,11 +6147,8 @@
     },
     {
       "id": "complicated_bees:analyzer",
-      "act": 1,
-      "change": "hook",
-      "skill": "farming",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "complicated_bees:apiarist_boots",
@@ -6195,10 +6192,8 @@
     },
     {
       "id": "complicated_bees:autolyzer",
-      "act": 3,
-      "change": "hook",
-      "skill": "farming",
-      "level": 15
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "complicated_bees:basic_upgrade",

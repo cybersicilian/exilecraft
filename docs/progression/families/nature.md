@@ -22,7 +22,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
 | 0 | Dynamic trees everywhere, whole-tree felling (Logging XP from Core), seeds, mega seeds, dynamic mushrooms and cacti; seasons and crop fertility; wild bee nests (princesses and drones), the scoop; the calendar |
 | 1 | The Breeder's Loupe reads bees (Exile Genomics, #804; the analyzer is cut); the Ledger's climate readout in place of the meter (#807); season sensor (brass); cocoa and arid trees |
 | 2 | Apiary (silver, glass; Royal Comb later), frames, combs pressed on the Create press into beeswax, honey, propolis, royal jelly, silk; queens; wax decor; honey bread and porkchop; microscope and Apid Library (hooks); tree tonics on the cauldron map (burgeoning, gigas, depletion, harvest; #809) |
-| 3 | Mellarium, the alveary (bronze; energy cell on first electricity), mutator, temperature and humidity units, bee sorter, autolyzer (hook), ambrosia |
+| 3 | Mellarium, the alveary (bronze; energy cell on first electricity), mutator, temperature and humidity units, bee sorter, ambrosia |
 | 4 | Nether trees and bees (infernal line), hot, twisting and deadly frames, twisted upgrade, steel frame housing, temporal simulator |
 | 5 | Large frame housing (cobalt) |
 | 7 | Withered upgrade (Nether Star); gene lab in the Oritech fork (hook) |
@@ -68,6 +68,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
 | Gyrofuge panel | (with the gyrofuge) |
 | Meter | The Ledger's climate readout (Home spread, #807) |
 | Dendro agents and their brewing-stand recipes | Tree tonics on the cauldron map (#809) |
+| Analyzer and autolyzer | The Breeder's Loupe (Exile Genomics, #804) |
 
 Hidden, not cut: tree branches, roots and technical blocks (never items in play), the Woodland Staff (creative only),
 Serene Seasons' tab icon, and the honeyed wood decor set (no log or tree to complete it, and the jar has no recipes for
@@ -92,6 +93,10 @@ sets for the woods below. **Gaps (no species exists):**
    at 60), with no honey cost. Why: design "you can see the genes". Where: the Complicated Bees fork and Exile Core
    (#54). Done when the analyzer, autolyzer and `#complicated_bees:analyzer_fuel` are cut and the loupe is the only way
    to read genes.
+   **Done 2026-11-30:** Exile Genomics' `BeeGenes` reads Complicated Bees' genome by name. With the loupe in your
+   inventory a bee's tooltip shows its genes in place of the mod's "not analyzed" line; the loupe used with a bee in the
+   other hand gives the full reading (carried genes at Farming 30, true-bred at 60). The analyzer and autolyzer are cut
+   (recipes gone, hidden, no outputs) and `#complicated_bees:analyzer_fuel` is emptied. Test: `BeeLoupeGameTest`.
 2. **Ledger Breeding page replaces the microscope and Apid Library**
    What: per-gene odds before breeding, mutations learned once both parents are seen, silhouettes, the pity floor.
    Why: design "you see the odds", "mutations are learned". Where: Exile Core Ledger (#54, #38). Done when both blocks
@@ -187,7 +192,7 @@ whole systems.
 | Line | Verdict |
 | --- | --- |
 | Lookalike: `complicated_bees:bee_nest` / `minecraft:bee_nest` | Kept: different job for now. The vanilla nest is the Act 0 wild honey source (honeycomb, honey bottles, vanilla bees); the Complicated Bees nest yields princesses and drones with genes. They become one when vanilla bees join the genome (hook 8) |
-| Chain: analyzer -> autolyzer | Kept: the autolyzer is its own machine (automation of analysis). Both go together when the Breeder's Loupe lands (hook 1) |
+| Chain: analyzer -> autolyzer | **Cut** (#804): the Breeder's Loupe reads genes with no machine and no honey, so there is no analysis left to automate |
 | Chain: pearl shard -> ender pearl | **Folded.** Pressing a mysterious comb gives `minecraft:ender_pearl` at a quarter of the old shard chance; `pearl_shard` and `shard_to_pearl` cut |
 | Chain: woven mesh -> silky upgrade | **Folded.** With apiarist armor cut, the mesh's only use was the silky upgrade, which now takes silk wisps; `woven_mesh` cut |
 | Chain: calendar -> season sensor | Kept: the calendar is an item in its own right (hung in an item frame, the in-world season surface) |

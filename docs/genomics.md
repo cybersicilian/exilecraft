@@ -18,7 +18,7 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
   - `CropEvents`: planting records the seed's genome, growth follows the growth stat, and the hardiness traits are
     installed into Exile Core's `ExileServices.cropTraits()` (Core's `FieldWater` asks them for frost and dry fields).
   - `CropHarvest`: a global loot modifier, so breaking a crop, RightClickHarvest and Create's harvesters all agree.
-  - `BreedersLoupe` and `client/LoupeTooltip`: reading genes.
+  - `BreedersLoupe`, `client/LoupeTooltip` and `BeeGenes` (Complicated Bees, by name): reading genes.
   - `gametest/CropGenomicsGameTest`: the hooks in a real level.
 - **Art**: `tools/textures/genomics_items.py` draws the loupe.
 
@@ -49,6 +49,9 @@ call this 'Exile Genomics'." The one genome from the design document's "Bees and
 - **Reading genes.** With a Breeder's Loupe anywhere in your inventory, a seed's tooltip shows what it shows. Use the
   loupe on a planted crop, or with seed in your other hand, for a full reading: carried alleles and vigor at Farming
   30, and whether it breeds true at Farming 60.
+- **Bees too (#804).** The loupe reads Complicated Bees' genome the same way (`BeeGenes`, reached by name): species
+  first, then each gene in the mod's own words, carried genes at Farming 30, true-bred at 60. The analyzer and
+  autolyzer are cut. Bees keep their own genome until #810 joins them to this one.
 - **Farming XP.** The first harvest of each new true-bred line that isn't wild.
 - **Not for resource crops.** Mystical Agriculture's and Agradditions' crops carry no genes (`exclude_namespaces`),
   so genes never multiply ore essence. Torchflowers carry none (`#exile_genomics:no_genes`).

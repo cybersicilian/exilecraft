@@ -25,6 +25,8 @@ remove+=[k.split(":")[1] for k in recipes if k.startswith(CB+":mutation/metallic
 for r in remove:
     assert CB+":"+r in recipes, r
     w(f"{CB}/recipe/{r}.json",OFF)
+# #804: the Breeder's Loupe reads genes with no analyzer and no honey, so the analyzer's fuel tag is emptied
+w(f"{CB}/tags/item/analyzer_fuel.json",{"replace":True,"values":[]})
 # first-join Patchouli book
 w(f"{CB}/loot_table/grant_book_on_first.json",{"type":"minecraft:advancement_reward","pools":[]})
 # ---- comb pressing on Create (same chances as the old centrifuge; ore combs give wax and honey only)
@@ -60,10 +62,8 @@ def swap(name,key_now,key_r9,tag,pattern):
     w(f"{CB}/recipe/{name}_r9.json",{"neoforge:conditions":[{"type":"neoforge:not","value":empty}],"type":"minecraft:crafting_shaped","category":"misc","pattern":pattern,"key":key_r9,"result":res})
 AP={"P":T("minecraft:planks"),"I":T("c:ingots/silver"),"C":T("complicated_bees:comb")}
 swap("apiary",{**AP,"G":T("c:glass_panes")},{**AP,"G":T("c:gems/shardglass")},"c:gems/shardglass",["PGP","ICI","PPP"])
-shaped("analyzer",[" G ","IRI"," S "],{"G":T("c:glass_panes"),"I":T("c:ingots/brass"),"R":T("c:dusts/redstone"),"S":T("c:rods/wooden")},"complicated_bees:analyzer")
 shaped("microscope",[" GI"," GI","SSS"],{"G":T("c:glass_panes"),"I":T("c:ingots/brass"),"S":T("c:ingots/silver")},"complicated_bees:microscope")
 shaped("apid_library",["IGI","PWP","III"],{"I":T("c:ingots/silver"),"G":T("c:glass_panes"),"P":I("complicated_bees:propolis"),"W":I("complicated_bees:wax_block")},"complicated_bees:apid_library")
-shaped("autolyzer",["III","IAI","WWW"],{"I":T("c:ingots/bronze"),"A":I("complicated_bees:analyzer"),"W":I("minecraft:smooth_stone")},"complicated_bees:autolyzer")
 shaped("bee_sorter",["WIW","PCP","WDW"],{"W":I("complicated_bees:honeyed_planks"),"I":T("c:ingots/bronze"),"P":I("complicated_bees:propolis"),"C":T("c:plates/brass"),"D":T("c:plates/bronze")},"complicated_bees:bee_sorter")
 shaped("silky_upgrade",["PRP","RBR","PRP"],{"P":I("complicated_bees:propolis"),"R":I("complicated_bees:silk_wisp"),"B":I("complicated_bees:basic_upgrade")},"complicated_bees:silky_upgrade")
 shaped("soothing_frame",["OOO","OXO","OOO"],{"O":I("complicated_bees:waxed_stick"),"X":I("complicated_bees:royal_jelly")},"complicated_bees:soothing_frame")

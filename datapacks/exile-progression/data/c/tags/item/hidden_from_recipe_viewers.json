@@ -12562,6 +12562,10 @@
       "required": false
     },
     {
+      "id": "complicated_bees:analyzer",
+      "required": false
+    },
+    {
       "id": "complicated_bees:apiarist_boots",
       "required": false
     },
@@ -12579,6 +12583,10 @@
     },
     {
       "id": "complicated_bees:apiarist_leggings",
+      "required": false
+    },
+    {
+      "id": "complicated_bees:autolyzer",
       "required": false
     },
     {
