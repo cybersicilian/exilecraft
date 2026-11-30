@@ -27,7 +27,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -244,13 +243,13 @@ public final class NearbyStorage {
             }
         }
         // Pack animals light up where they stand.
-        for (AbstractChestedHorse animal : PackAnimals.near(level, min, max)) {
+        for (PackAnimals.MobileStorage storage : PackAnimals.mobileStorage(level, min, max)) {
             if (out.size() >= MAX_FOUND) break;
-            IItemHandler h = PackAnimals.packs(animal);
+            IItemHandler h = storage.handler();
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack st = h.getStackInSlot(i);
                 if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
-                    if (seen.add(animal.blockPosition())) out.add(animal.blockPosition());
+                    if (seen.add(storage.entity().blockPosition())) out.add(storage.entity().blockPosition());
                     break;
                 }
             }
