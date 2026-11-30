@@ -24,4 +24,5 @@ includeBuild 'mods/exile-lens'      // dev only: camera tours for judging world 
 includeBuild 'mods/exile-scp'       // Exile: SCP, anomalous specimens from the echo worlds (docs/exile-scp.md)
 includeBuild 'mods/exile-command'   // the Command Post: a tactical view to direct townspeople (docs/invasions-and-command.md)
 includeBuild 'mods/terramity'       // Terramity (Aurukel), a trimmed port with permission (#668)
+includeBuild 'mods/clay-soldiers'  // Clay Soldiers Reborn (MIT), ported to NeoForge 1.21.1; summoners' warband
 includeBuild 'mods/exile-genomics'  // Exile Genomics: the one genome for everything you breed, crops first (#54)

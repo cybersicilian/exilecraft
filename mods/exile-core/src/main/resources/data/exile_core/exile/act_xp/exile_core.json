@@ -6,5 +6,6 @@
   "exile_core:mend": { "skill": "warding", "xp": 4, "per_level": 2 },
   "exile_core:horn": { "skill": "performance", "xp": 3, "per_level": 3 },
   "exile_core:charge": { "skill": "siegecraft", "xp": 4 },
-  "exile_core:enchant": { "skill": "enchanting", "xp": 3, "per_level": 2 }
+  "exile_core:enchant": { "skill": "enchanting", "xp": 3, "per_level": 2 },
+  "exile_core:minion_kill": { "skill": "summoning", "xp": 4 }
 }

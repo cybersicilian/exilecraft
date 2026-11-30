@@ -3,10 +3,13 @@ package com.cybersicilian.exile_core.event;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.Shearable;
 import net.minecraft.world.entity.animal.Animal;
@@ -40,11 +43,15 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
  *   <li>{@code exile_core:charge}: a charge you lit going off (Siegecraft).</li>
  *   <li>{@code exile_core:enchant}: enchanting at a table (Enchanting); level is the levels spent. Fired from
  *       {@code mixin.EnchantActMixin}.</li>
+ *   <li>{@code exile_core:minion_kill}: a hostile killed by a minion you own, any mob in {@code #exile_core:minions}
+ *       (a clay soldier, a construct) that is an {@link OwnableEntity} (Summoning). A wolf or a cat is no minion.</li>
  * </ul>
  */
 public final class SkillActs {
     public static final ResourceLocation HUNT = act("hunt"), BREED = act("breed"), SHEAR = act("shear"),
-            MEND = act("mend"), HORN = act("horn"), CHARGE = act("charge"), ENCHANT = act("enchant");
+            MEND = act("mend"), HORN = act("horn"), CHARGE = act("charge"), ENCHANT = act("enchant"),
+            MINION_KILL = act("minion_kill");
+    public static final TagKey<EntityType<?>> MINIONS = TagKey.create(Registries.ENTITY_TYPE, act("minions"));
     static final double HORN_RANGE = 16;
     static final int HORN_MAX_FOES = 4;
 
@@ -60,6 +67,16 @@ public final class SkillActs {
         if (e.isCanceled() || !(e.getEntity() instanceof Animal animal) || !real(e.getSource().getEntity())) return;
         if (animal instanceof OwnableEntity pet && pet.getOwnerUUID() != null) return;   // a pet is no game
         ActXpTable.award((ServerPlayer) e.getSource().getEntity(), HUNT, type(animal), 0);
+    }
+
+    /** A hostile your minion killed pays you, wherever you are; the subject is the minion's type. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onMinionKill(LivingDeathEvent e) {
+        if (e.isCanceled() || !(e.getEntity() instanceof Enemy)) return;
+        Entity killer = e.getSource().getEntity();
+        if (killer == null || !killer.getType().is(MINIONS) || !(killer instanceof OwnableEntity minion)) return;
+        if (minion.getOwner() instanceof ServerPlayer owner && real(owner))
+            ActXpTable.award(owner, MINION_KILL, type(killer), 0);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

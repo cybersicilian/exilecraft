@@ -1,0 +1,6 @@
+{
+  "remove_outputs": [
+    "clay:disruptor/obsidian",
+    "clay:disruptor/terracotta"
+  ]
+}

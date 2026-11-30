@@ -136,7 +136,7 @@ These mods add no system, so they need no audit row. Each must pass the fps budg
 | Create: Central Kitchen, Create Slice & Dice | Our own kitchen does the job; the ledger already hides Slice & Dice |
 | Immersive Paintings | Exposure's prints fill frames, and Immersive Paintings would let anyone upload any image |
 | Born in Chaos | Its look doesn't fit the style guide |
-| No NeoForge 1.21.1 build | Falling Leaves, Map Atlases, Presence Footsteps, Realistic Torches, Create: Vintage Improvements, Create: Propulsion, Alex's Caves, Visuality, Wares, Tinkers' Levelling Addon, Beautify. Fresh Animations is a resource pack, so check its modpack terms separately |
+| No NeoForge 1.21.1 build | Falling Leaves, Map Atlases, Presence Footsteps, Realistic Torches, Create: Vintage Improvements, Alex's Caves, Visuality, Wares, Tinkers' Levelling Addon, Beautify. Fresh Animations is a resource pack, so check its modpack terms separately |
 
 ## Part 3: ideas from Minecraft mods
 
