@@ -12,8 +12,8 @@ chemlib,chemlib:radon,,item,8,collected from uranium's decay at Act 8 (Alex's Ca
 chemlib,chemlib:technetium,,item,9,made only in a reactor: CelesTech's technetium rod (Act 9),,,,hide,datapack,celestech:technetium_rod,"Isolation act decided (#371): synthetic, the rod is its one form"
 chemlib,chemlib:beryllium,,item,9,reduced from emerald (beryl) at Act 9 beside aluminium,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): held by emerald; isolated at Act 9; no item of its own
 chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:lithium_dust,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium_ingot,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_dust,,item,8,"Crushed from spodumene (Act 8, Create crushing wheels or CelesTech)",,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_ingot,,item,8,"Smelted from lithium dust (spodumene, Act 8)",,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_nugget,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
@@ -427,12 +427,12 @@ tfmg,tfmg:nickel_ore,,block,7,Act 7 nickel,,,,merge,config,oritech:nickel_ore,ni
 tfmg,tfmg:deepslate_nickel_ore,,block,7,Act 7 nickel,,,,merge,config,oritech:deepslate_nickel_ore,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
 tfmg,tfmg:raw_nickel,,block,7,Act 7 nickel,,,,merge,config,oritech:raw_nickel,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
 tfmg,tfmg:raw_nickel_block,,block,7,Act 7 nickel,,,,merge,config,oritech:raw_nickel_block,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
-tfmg,tfmg:lithium_ore,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:deepslate_lithium_ore,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:raw_lithium,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:raw_lithium_block,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:crushed_raw_lithium,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:sulfur,Sulfur,block,1,"sulfur deposit, Act 1 pick",,mining,5,keep,config,,the Act 1 sulfur source until roasting sulfide ores frees sulfur (Core #86); world gen may absorb it
+tfmg,tfmg:lithium_ore,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:deepslate_lithium_ore,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:raw_lithium,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:raw_lithium_block,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:crushed_raw_lithium,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:sulfur,Sulfur,block,1,"sulfur deposit, Act 1 pick",,mining,5,keep,config,,"The Act 1 sulfur source (fumaroles add sulphur from Act 5). Roasting sulfide ores frees sulfur once the Oritech roast line exists (#795, which also catches its SO2 for acid); world gen may absorb the deposit then (#947)"
 tfmg,tfmg:bauxite*,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
 tfmg,tfmg:cut_bauxite,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
 tfmg,tfmg:cut_bauxite_brick_slab,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
@@ -1007,8 +1007,8 @@ chemlib,chemlib:hydrogen_bucket,,item,3,no recipe makes it in this pack,,,,hide,
 chemlib,chemlib:helium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:helium_bucket,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:lithium_dust,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium_ingot,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_dust,,item,8,"Crushed from spodumene (Act 8, Create crushing wheels or CelesTech)",,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_ingot,,item,8,"Smelted from lithium dust (spodumene, Act 8)",,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_nugget,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
@@ -1422,12 +1422,12 @@ tfmg,tfmg:nickel_ore,,block,7,Act 7 nickel,,,,merge,config,oritech:nickel_ore,ni
 tfmg,tfmg:deepslate_nickel_ore,,block,7,Act 7 nickel,,,,merge,config,oritech:deepslate_nickel_ore,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
 tfmg,tfmg:raw_nickel,,block,7,Act 7 nickel,,,,merge,config,oritech:raw_nickel,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
 tfmg,tfmg:raw_nickel_block,,block,7,Act 7 nickel,,,,merge,config,oritech:raw_nickel_block,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
-tfmg,tfmg:lithium_ore,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:deepslate_lithium_ore,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:raw_lithium,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:raw_lithium_block,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:crushed_raw_lithium,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
-tfmg,tfmg:sulfur,Sulfur,block,1,"sulfur deposit, Act 1 pick",,mining,5,keep,config,,the Act 1 sulfur source until roasting sulfide ores frees sulfur (Core #86); world gen may absorb it
+tfmg,tfmg:lithium_ore,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:deepslate_lithium_ore,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:raw_lithium,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:raw_lithium_block,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:crushed_raw_lithium,,block,-,lithium ore,,,,cut,config,celestech:spodumene (crushed to chemlib:lithium_dust),"lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946"
+tfmg,tfmg:sulfur,Sulfur,block,1,"sulfur deposit, Act 1 pick",,mining,5,keep,config,,"The Act 1 sulfur source (fumaroles add sulphur from Act 5). Roasting sulfide ores frees sulfur once the Oritech roast line exists (#795, which also catches its SO2 for acid); world gen may absorb the deposit then (#947)"
 tfmg,tfmg:bauxite*,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
 tfmg,tfmg:cut_bauxite,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
 tfmg,tfmg:cut_bauxite_brick_slab,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off

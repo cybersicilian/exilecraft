@@ -2710,7 +2710,7 @@
     },
     {
       "id": "chemlib:lithium_dust",
-      "act": 3,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -2725,7 +2725,7 @@
     },
     {
       "id": "chemlib:lithium_ingot",
-      "act": 3,
+      "act": 8,
       "change": "keep"
     },
     {

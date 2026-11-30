@@ -73,7 +73,7 @@ it, in recipes, loot and world generation, and hides the copies in the recipe vi
 | Nickel, platinum, uranium | ore, raw, raw block | oritech | priority_overrides |
 | Cobalt | ore, raw, raw block | tconstruct | priority_overrides |
 | Titanium | ore, raw | rocketnautics | priority (before celestech) |
-| Lithium | ingot | chemlib; made from brine (hook), no ore | TFMG and Celestech ores off or unreached |
+| Lithium | ingot | chemlib; crushed from CelesTech spodumene (Act 8, exile-ores); brine is #946 | TFMG ore off; CelesTech dust and ingot merged |
 | Steel | ingot, nugget, block, plate, dust | alloyed | priority_overrides; biosteel removed from the tag and ignored |
 | Bronze | ingot, nugget, block, sheet | alloyed | priority |
 | Cast iron | ingot, nugget, block, sheet | tfmg | priority; Create Deco industrial iron folds in (tag substitution) |
@@ -214,7 +214,7 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
 - Asphalt → `createdieselgenerators:asphalt_block`.
 - Synthetic leather and string → vanilla leather and string.
 - Bauxite, galena and lignite → ChemLib aluminium (Act 9), lead ore, vanilla coal.
-- Lithium ore → brine.
+- Lithium ore → spodumene (Act 8); brine (#946) waits on a call.
 - Merged into ChemLib: TFMG lead, nickel, aluminium and lithium ingots, nuggets, blocks and sheets.
 - Steel and steel decor → Alloyed.
 - Constantan → electrum.
@@ -306,10 +306,16 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
    - What: an evaporation step from brine or salt water to `chemlib:lithium_dust`.
    - Where: a Core or Create recipe; late-tech's evaporation tower if it has one.
    - Done when: lithium has one source.
+   - State (30 Nov 2026, #946): lithium has one source, CelesTech spodumene (exile-ores, Act 8) crushed to lithium
+     dust; no brine exists in the pack. A brine route would be a second recipe for the same output (rule 1), so it
+     waits on Ian's call: brine replaces spodumene, comes earlier as its own act's route, or is dropped.
 8. **Sulfur from roasting.**
    - What: roasting sulfide ores (pyrite `iron_disulfide`, galena `lead_sulfide`, `zinc_sulfide`) gives sulfur dioxide
      and then sulfur. It replaces TFMG's sulfur deposits once world generation drops them.
    - Done when: roasting has one recipe per sulfide.
+   - State (30 Nov 2026, #947): no roasting machine exists yet (#266 closed on yields; the Oritech roast step was never
+     added). The roast line, its SO2 and the sulfur it frees are tracked in #795. Until then sulfur comes from TFMG's
+     deposit (Act 1) and fumaroles (Act 5); the sulfide dusts stay hidden with no source.
 
 9. **Register Resonium, Starglass and Shardglass (R9).**
    - What: Core registers `exile_core:resonium_salts`, `exile_core:starglass` and `exile_core:shardglass`.
