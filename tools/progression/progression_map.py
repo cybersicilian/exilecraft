@@ -37,7 +37,8 @@ INFRA = {
 
 def clean(cell: str) -> str:
     cell = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", cell)
-    return cell.replace("**", "").replace("&#91;", "[").strip()
+    cell = re.sub(r"\*([^*]+)\*", r"\1", cell.replace("**", ""))
+    return cell.replace("&#91;", "[").strip()
 
 
 def md_table(path: Path, header_start: str) -> list[dict[str, str]]:

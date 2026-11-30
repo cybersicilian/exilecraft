@@ -166,7 +166,7 @@
    "model": "Bronze bell chandelier, 6 blocks, multipart bells"
   },
   {
-   "rung": "1b *side*",
+   "rung": "1b side",
    "act": 1,
    "side": true,
    "boss": "The Ooze Regent",
@@ -184,7 +184,7 @@
    "model": "Ink-violet crystal spider, 5 blocks, multipart"
   },
   {
-   "rung": "2 *side*",
+   "rung": "2 side",
    "act": 2,
    "side": true,
    "boss": "The Thrummother",
@@ -256,7 +256,7 @@
    "model": "Vanilla dragon plus an enamel Seal harness"
   },
   {
-   "rung": "9 *side*",
+   "rung": "9 side",
    "act": 9,
    "side": true,
    "boss": "The Gleam Consort",
@@ -367,6 +367,7 @@
  "combat": [
   {
    "act": 0,
+   "label": "0 Landfall",
    "Melee (and Sentinel)": "◇ Knapped flint dagger, sword, hand axe; ✚ Quarterstaff; Better Combat swing patterns. Sentinel: ◇ travelers' shield",
    "Ranged (and Trapper, Rogue)": "✚ Sling; ◇ shuriken, javelin (Throwing); ✓ arrow rack",
    "Magic (and Healer)": "none, by design (Hedge mage: three lightning scrolls, magic-by-act 7)",
@@ -374,6 +375,7 @@
   },
   {
    "act": 1,
+   "label": "1 Tolling Ring",
    "Melee (and Sentinel)": "◇ heavy tools (broad axe, cleaver, scythe, sledge, battlesign); ✚ Mace; ✓ hammer smash; ✓ Bellbronze rings; trophy ◇ Tolling hammer head. Sentinel: ◇ plate armour and shield",
    "Ranged (and Trapper, Rogue)": "◇ longbow; ◇ flintlock and arquebus (guns); ✚ Throwing knife (Rogue); ✚ Fletcher's satchel; ✓ arrow turret",
    "Magic (and Healer)": "◇ Spark wand, Gale staff; ◇ Grounding band; ✓ scrolls",
@@ -381,6 +383,7 @@
   },
   {
    "act": 2,
+   "label": "2 Splinter Matriarch",
    "Melee (and Sentinel)": "◇ silver (undead bane), lead (knockback heads); ✚ Weighted pommel. Sentinel: ◇ Shardglass armour",
    "Ranged (and Trapper, Rogue)": "◇ crossbow; ◇ lead-cored guns; ✚ Chakram (Rogue); ✚ Knife bandolier (Rogue)",
    "Magic (and Healer)": "◇ Frost needle, Rainleaf staff, Field tome, Focus lens. Healer: ◇ Starmoss wand (moved here, magic-by-act 3)",
@@ -388,6 +391,7 @@
   },
   {
    "act": 3,
+   "label": "3 Mossback Engine",
    "Melee (and Sentinel)": "◇ war pick, swasher; ◇ verdigris regrows in sunlight. Sentinel: trophy ✚ Mossback boss; ✚ Challenge gorget",
    "Ranged (and Trapper, Rogue)": "✚ Amethyst broadhead; ◇ clockwork rifle; ◇ CBC fire control (base)",
    "Magic (and Healer)": "◇ Stormwire rod, Quarry staff; ◇ Siphon locket, Resonance coil",
@@ -395,6 +399,7 @@
   },
   {
    "act": 4,
+   "label": "4 Foundry Keeper",
    "Melee (and Sentinel)": "◇ steel: quench, temper and fold (forging step); ◇ Scorchsteel. Sentinel: ✚ Obsidian-faced shield; ◇ slimesuit",
    "Ranged (and Trapper, Rogue)": "trophy ✚ Keeper's mould (Rogue); ◇ Create: Gunsmithing guns",
    "Magic (and Healer)": "◇ Cinder wand, Ember brazier",
@@ -402,6 +407,7 @@
   },
   {
    "act": 5,
+   "label": "5 Overworld bosses",
    "Melee (and Sentinel)": "◇ cobalt, manyullyn, knightmetal; ◇ Cinderite (cuts Foundry stone); trophy ✚ Slag maw; ◇ Mowzie's Earthrend modifier (design call 2). Sentinel: ◇ hepatizon",
    "Ranged (and Trapper, Rogue)": "trophy ✚ Gale limb",
    "Magic (and Healer)": "◇ Grave lantern, Grimoire, Spellguard charm; ◇ Mowzie's Sol Visage and ice crystal modifiers (design call 2); ◇ Neo Vitae",
@@ -409,6 +415,7 @@
   },
   {
    "act": 6,
+   "label": "6 The Warden",
    "Melee (and Sentinel)": "✚ Hushed (echo shard trait)",
    "Ranged (and Trapper, Rogue)": "✚ Lure arrow (Trapper)",
    "Magic (and Healer)": "◇ Lodestone staff, Mirror pendant",
@@ -416,6 +423,7 @@
   },
   {
    "act": 7,
+   "label": "7 The Wither",
    "Melee (and Sentinel)": "◇ Starsteel spends Resonance",
    "Ranged (and Trapper, Rogue)": "✚ Wireless resupply",
    "Magic (and Healer)": "◇ legendary ink, Starcharm; trophy ✚ Starheart focus (Healer)",
@@ -423,6 +431,7 @@
   },
   {
    "act": 8,
+   "label": "8 Ender Dragon",
    "Melee (and Sentinel)": "✚ Displace (Enderite trait), on a lunge",
    "Ranged (and Trapper, Rogue)": "✚ Displace on an arrow",
    "Magic (and Healer)": "◇ Void staff, Codex",
@@ -430,6 +439,7 @@
   },
   {
    "act": 9,
+   "label": "9 Second wave",
    "Melee (and Sentinel)": "trophy ✚ Abbot's bore. Sentinel: trophy ✚ Loomed pavise",
    "Ranged (and Trapper, Rogue)": "trophy ✚ Walker's breech",
    "Magic (and Healer)": "◇ mana implants (magic-by-act 8)",
@@ -437,6 +447,7 @@
   },
   {
    "act": 10,
+   "label": "10 The four Reaches",
    "Melee (and Sentinel)": "◇ Tensium (a stored strike). Sentinel: trophy ✚ Escapement plate",
    "Ranged (and Trapper, Rogue)": "◇ Fulgurium (energy weapons); trophy ✚ Tyrant's coil",
    "Magic (and Healer)": "◇ Reach foci, Hollow seal. Healer: trophy ✚ Choir prism",
@@ -444,6 +455,7 @@
   },
   {
    "act": 10,
+   "label": "10 Dark Realm, Afterlight",
    "Melee (and Sentinel)": "✚ Starforge transfer (all four, below)",
    "Ranged (and Trapper, Rogue)": "same",
    "Magic (and Healer)": "trophy ✚ Echo focus (the Echoes)",
@@ -453,6 +465,7 @@
  "magic": [
   {
    "act": 0,
+   "label": "0 Landfall",
    "School opens": "none",
    "Foci (Magic tab)": "none",
    "Tome and ink": "none",
@@ -462,6 +475,7 @@
   },
   {
    "act": 1,
+   "label": "1 Tolling Ring",
    "School opens": "evocation, lightning",
    "Foci (Magic tab)": "Spark wand (lightning), Gale staff (evocation)",
    "Tome and ink": "Common ink",
@@ -471,6 +485,7 @@
   },
   {
    "act": 2,
+   "label": "2 Splinter Matriarch",
    "School opens": "ice, nature, holy",
    "Foci (Magic tab)": "Frost needle (ice), Rainleaf staff",
    "Tome and ink": "Field tome (3 pages); uncommon ink (silver)",
@@ -480,6 +495,7 @@
   },
   {
    "act": 3,
+   "label": "3 Mossback Engine",
    "School opens": "none",
    "Foci (Magic tab)": "Stormwire rod (lightning), Quarry staff (nature)",
    "Tome and ink": "Rare ink (lapis)",
@@ -489,6 +505,7 @@
   },
   {
    "act": 4,
+   "label": "4 Foundry Keeper",
    "School opens": "fire",
    "Foci (Magic tab)": "Cinder wand, Ember brazier (fire)",
    "Tome and ink": "none",
@@ -498,6 +515,7 @@
   },
   {
    "act": 5,
+   "label": "5 Overworld bosses",
    "School opens": "blood",
    "Foci (Magic tab)": "Grave lantern (blood)",
    "Tome and ink": "Grimoire (6 pages); epic ink (cobalt)",
@@ -507,6 +525,7 @@
   },
   {
    "act": 6,
+   "label": "6 The Warden",
    "School opens": "eldritch",
    "Foci (Magic tab)": "Lodestone staff (eldritch)",
    "Tome and ink": "none",
@@ -516,6 +535,7 @@
   },
   {
    "act": 7,
+   "label": "7 The Wither",
    "School opens": "none",
    "Foci (Magic tab)": "Starmoss wand (holy)",
    "Tome and ink": "Legendary ink (certus)",
@@ -525,6 +545,7 @@
   },
   {
    "act": 8,
+   "label": "8 Ender Dragon",
    "School opens": "ender",
    "Foci (Magic tab)": "Void staff (ender)",
    "Tome and ink": "Codex (9 pages)",
@@ -534,6 +555,7 @@
   },
   {
    "act": 9,
+   "label": "9 Second wave",
    "School opens": "none",
    "Foci (Magic tab)": "none",
    "Tome and ink": "none",
@@ -543,6 +565,7 @@
   },
   {
    "act": 10,
+   "label": "10 The four Reaches",
    "School opens": "none",
    "Foci (Magic tab)": "Reach foci, one per Reach",
    "Tome and ink": "none",
@@ -551,7 +574,8 @@
    "Built today": "Each Reach's school isn't named (see 10)"
   },
   {
-   "act": 11,
+   "act": 10,
+   "label": "11 Dark Realm",
    "School opens": "none",
    "Foci (Magic tab)": "none",
    "Tome and ink": "none",
@@ -23114,15 +23138,15 @@
    "byChange": {
     "keep": 9978,
     "loot": 519,
-    "cut": 5727,
+    "cut": 5729,
     "hide": 2195,
-    "hook": 769,
+    "hook": 749,
     "retag": 49,
-    "recipe": 1378,
+    "recipe": 1439,
     "config": 81,
-    "gate": 1054,
+    "gate": 993,
     "merge": 863,
-    "worldgen": 156
+    "worldgen": 174
    },
    "byActChange": {
     "1": {
@@ -23130,7 +23154,7 @@
      "hook": 100,
      "hide": 444,
      "loot": 51,
-     "recipe": 353,
+     "recipe": 401,
      "worldgen": 28,
      "retag": 13,
      "config": 8,
@@ -23151,11 +23175,11 @@
     },
     "4": {
      "loot": 141,
-     "recipe": 158,
+     "recipe": 171,
      "keep": 1056,
      "worldgen": 13,
      "hook": 29,
-     "gate": 182,
+     "gate": 121,
      "hide": 68,
      "config": 19,
      "merge": 86,
@@ -23179,15 +23203,15 @@
      "gate": 215,
      "keep": 455,
      "hide": 148,
-     "worldgen": 23,
+     "worldgen": 37,
      "config": 6,
      "merge": 98,
-     "hook": 53,
+     "hook": 39,
      "retag": 2,
      "cut": 2
     },
     "cut": {
-     "cut": 5718
+     "cut": 5720
     },
     "0": {
      "hide": 920,
@@ -23219,12 +23243,12 @@
      "loot": 34,
      "recipe": 89,
      "hide": 147,
-     "worldgen": 2,
+     "worldgen": 6,
      "gate": 38,
      "config": 1,
      "cut": 1,
      "merge": 122,
-     "hook": 36,
+     "hook": 32,
      "retag": 4
     },
     "3": {
@@ -23247,7 +23271,7 @@
      "keep": 160,
      "gate": 241,
      "merge": 29,
-     "hook": 357
+     "hook": 355
     },
     "10": {
      "gate": 38,
@@ -23342,9 +23366,9 @@
     "decor": {
      "0": 1208,
      "2": 25,
-     "4": 284,
+     "4": 297,
      "5": 28,
-     "1": 725,
+     "1": 773,
      "3": 32,
      "6": 1,
      "8": 16
@@ -23429,7 +23453,7 @@
      "5": 6,
      "9": 38,
      "0": 25,
-     "4": 110,
+     "4": 49,
      "3": 59,
      "6": 21,
      "1": 21,
@@ -23440,7 +23464,7 @@
     "late-tech": {
      "7": 231,
      "8": 337,
-     "9": 607,
+     "9": 605,
      "0": 4
     },
     "letsdo": {

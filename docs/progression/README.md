@@ -9,6 +9,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `cuts.md`: every cut and merge, one line each, with what replaces it (generated).
 - `design-calls.md`: the calls that need Ian, each with the default we applied (collected from the families).
 - `families/<family>.md`: each family's notes: what was checked, what the data pack and configs change, open issues.
+- `map/`: the progression map, one page showing acts, bosses, classes, magic, materials, the matrix's subsystems and links, the weave and a ledger search. `python3 tools/progression/progression_map.py` regenerates its data from the files here (`--check` fails when stale); serve the folder (`progression-map` in `.claude/launch.json`) to view it. Published: https://claude.ai/artifact/PmKgtEUTLQWFDaAyuYXzqU
 - `combat-classes.md`: the four combat archetypes (Melee, Ranged, Magic, Summoning) and what each gets at every act; `magic-by-act.md` is magic's side of it.
 - `skills-30.md`: the 30-skill core layout that replaces the 21 skills below; the table under "Skills (21)" is stale until #547. The 30 are not a cap: more skills, uneven areas and odd-shaped constellations are fine (DESIGN-CALLS.md § skills: asymmetry is fine).
 
