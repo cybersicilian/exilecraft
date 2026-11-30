@@ -22,6 +22,8 @@ jobs:
         run: python3 tools/pack-audit/action_bar.py
       - name: No duplicate keys in our lang files (#536)
         run: python3 tools/pack-audit/lang_keys.py
+      - name: Every alchemy effect and ingredient has its name (#1111)
+        run: python3 tools/pack-audit/alchemy_lang.py
       - name: Every block entity keeps its state on the item or says why (#664)
         run: python3 tools/pack-audit/keeps_state.py
       - name: One mod per job (the redundancy audit, #31)

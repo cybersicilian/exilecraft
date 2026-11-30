@@ -1,5 +1,9 @@
 """Generates Exile Core's alchemy data tables (maps, ingredients, effects, finishes) and lang keys.
 
+Run from mods/exile-core: `python3 tools/gen_alchemy.py src/main/resources` (names merge into en_us.json; pass a
+second path to write them to a separate file instead). tools/pack-audit/alchemy_lang.py fails on a roster entry
+with no name.
+
 Node positions come from their key ingredients' paths (chemistry is the map): a node sits where its two key
 ingredients, fully ground and stirred out, take the marker. Overlaps are nudged apart.
 """
@@ -466,8 +470,38 @@ lang["exile_core.alchemy.effect.sludge"] = "Sludge"
 lang["exile_core.alchemy.effect.sludge.desc"] = "One random effect, good or bad"
 for i, (_, _, _, name) in ING.items():
     lang["exile_core.alchemy.ingredient." + i] = name
-with open(os.path.join(sys.argv[2]), "w") as f:
-    json.dump(lang, f, indent=2)
+
+
+def merge_lang(path, keys):
+    """Writes keys into the lang file at path: existing keys change in place, new ones go after the last key of their
+    family (effect or ingredient), so the file's order holds and nothing else in it moves (#1111)."""
+    with open(path, encoding="utf-8") as f:
+        cur = json.load(f)
+    fresh = {k: v for k, v in keys.items() if k not in cur}
+    cur.update({k: v for k, v in keys.items() if k in cur})
+    family = lambda k: k.removesuffix(".desc").rpartition(".")[0]  # noqa: E731
+    anchors = {}
+    for k in cur:
+        anchors[family(k)] = k
+    after = {}
+    for k, v in fresh.items():
+        after.setdefault(anchors.get(family(k)), []).append((k, v))
+    out = {}
+    for k, v in cur.items():
+        out[k] = v
+        out.update(after.pop(k, []))
+    for rest in after.values():
+        out.update(rest)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+
+
+# argv[2]: a separate lang file to write; omitted, the keys merge into the mod's en_us.json
+if len(sys.argv) > 2:
+    with open(sys.argv[2], "w") as f:
+        json.dump(lang, f, indent=2)
+else:
+    merge_lang(os.path.join(OUT, "assets/exile_core/lang/en_us.json"), lang)
 
 print(len(E), "effects;", len(ING), "ingredients;", len(water), "water,", len(tinct), "tincture,", len(reson), "resonant,", len(coat_ids), "oil,",
       ", ".join(f"{len(v)} {b}" for b, v in extra_ids.items()), "nodes")
