@@ -156,12 +156,12 @@
     },
     {
       "id": "ars_additions:handy_haversack_filled",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:handy_haversack_open",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -370,167 +370,167 @@
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_00",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_01",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_02",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_03",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_04",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_05",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_06",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_07",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_08",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_09",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_10",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_11",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_12",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_13",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_14",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_15",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_16",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_17",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_18",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_19",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_20",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_21",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_22",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_23",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_24",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_25",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_26",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_27",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_28",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_29",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_30",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_31",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
       "id": "ars_additions:wayfinder/wayfinder_blank",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4139,7 +4139,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_air_focus_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4149,7 +4149,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_cheap_damage_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4159,7 +4159,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_earth_focus_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4169,7 +4169,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_fire_focus_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4179,7 +4179,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_knockback_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4189,7 +4189,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_scritchance_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4199,7 +4199,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_scritdamage_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4209,7 +4209,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_shaper_focus_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4219,7 +4219,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_sharp_paper_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4229,7 +4229,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_slow_power_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4239,7 +4239,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_summon_focus_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4249,7 +4249,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_water_focus_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {
@@ -4259,7 +4259,7 @@
     },
     {
       "id": "not_enough_glyphs:thread_wild_magic_icon",
-      "act": -1,
+      "act": 0,
       "change": "hide"
     },
     {

@@ -197,7 +197,9 @@ def fit_not_enough_glyphs(d, idx):
         if p in NEG_CUT:
             rows.append(cut_row(NEG, i, name, "item", *NEG_CUT[p]))
         elif p.startswith("thread_"):
-            rows.append(row(NEG, i, name, "item", "-", "Cut", change="hide" if p.endswith("_icon") else "cut",
+            icon = p.endswith("_icon")
+            rows.append(row(NEG, i, name, "item", 0 if icon else "-", "Not obtainable: a model item" if icon else "Cut",
+                            change="hide" if icon else "cut",
                             mech="datapack", rb="" if p.endswith("_icon") else "Tinkers armor and modifiers (gear family)",
                             notes="a thread icon" if p.endswith("_icon") else "armour perks for Ars' robes, cut as "
                             "Ars' own threads are"))
@@ -300,7 +302,8 @@ def fit_ars_additions(d, idx):
                             "exile:masonry_table", "construction", LEVEL[3], notes="Keep: the wall, button, door and "
                             "trapdoor Ars' sourcestone family lacks (rule 3)"))
         elif p.startswith(("handy_haversack_", "wayfinder/")):
-            rows.append(row(AA, i, name, kind, "-", "Cut", change="hide", notes="a model state of a cut item"))
+            rows.append(row(AA, i, name, kind, 0, "Not obtainable: a model item", change="hide",
+                            notes="a model state of a cut item"))
         else:
             rows.append(cut_row(AA, i, name, kind, *aa_cut(p)))
     ret = json.loads(json.dumps(d["recipes"][f"{AA}:glyph_retaliate"]))
