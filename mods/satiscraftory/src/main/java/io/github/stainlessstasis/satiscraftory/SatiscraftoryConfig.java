@@ -17,9 +17,10 @@ public class SatiscraftoryConfig {
     }
 
     public static final ModConfigSpec.BooleanValue GENERATE_RESOURCE_NODES = BUILDER
-            .comment("Whether Resource Nodes should generate in newly generated chunks. " +
+            .comment("Whether Satiscraftory's own resource nodes (and the iron node near spawn) generate in new chunks. " +
+                    "Off in Friendsgiving 2027: miners mine Resource Nodes' nodes, one node system (#1141). " +
                     "Does not affect already generated nodes/chunks. MUST RESTART WORLD TO TAKE EFFECT!")
-            .define("generateResourceNodes", true);
+            .define("generateResourceNodes", false);
 
     public static final ModConfigSpec.IntValue RESOURCE_SCANNER_RANGE = BUILDER
             .comment("Maximum range, in blocks, at which the Resource Scanner can detect nodes within. " +

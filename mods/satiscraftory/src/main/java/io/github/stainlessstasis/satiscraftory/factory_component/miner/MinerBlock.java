@@ -7,11 +7,11 @@ import io.github.stainlessstasis.manifold.multiblock.Multiblock;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockShape;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.registry.block.MultiblockUnfilledSets;
-import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeBlockEntity;
+import com.jamming_dino.jd_resource_nodes.api.NodeStrainAccess;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
-import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockTags;
 import io.github.stainlessstasis.manifold.util.MessageUtil;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -46,8 +46,7 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
 
     @Override
     protected boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
-        boolean occupied = level.getBlockEntity(pos) instanceof ResourceNodeBlockEntity nodeBE && nodeBE.isOccupied();
-        return !occupied && findNearbyResourceNode(level, pos) != null;
+        return findNearbyResourceNode(level, pos, null) != null;
     }
 
     @Override
@@ -55,13 +54,14 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
         Level level = context.getLevel();
         BlockPos anchor = context.getClickedPos();
 
-        BlockPos nodePos = findNearbyResourceNode(level, anchor);
-        if (nodePos == null) {
+        if (findNearbyResourceNode(level, anchor, null) == null) {
             MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".invalid_placement_for_miner");
             return null;
         }
 
-        if (level.getBlockEntity(nodePos) instanceof ResourceNodeBlockEntity nodeBE && nodeBE.isOccupied()) {
+        // #1141: one miner per Resource Nodes node; the links are server state, so the client defers to the server.
+        if (level instanceof ServerLevel serverLevel
+                && findNearbyResourceNode(level, anchor, MinerNodeLinks.get(serverLevel)) == null) {
             MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".node_already_occupied");
             return null;
         }
@@ -74,15 +74,28 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
         return new MinerBlockEntity(SCBlockEntities.MINER.get(), pos, state);
     }
 
-    public static @Nullable BlockPos findNearbyResourceNode(LevelReader level, BlockPos pos) {
+    /**
+     * The nearest Resource Nodes node within {@link #NODE_SEARCH_RADIUS} (#1141: one node system; Satiscraftory's own
+     * nodes no longer count). With {@code links}, only a node no other miner mines.
+     */
+    public static @Nullable BlockPos findNearbyResourceNode(LevelReader level, BlockPos pos, @Nullable MinerNodeLinks links) {
         BlockPos min = pos.offset(-NODE_SEARCH_RADIUS, -NODE_SEARCH_RADIUS, -NODE_SEARCH_RADIUS);
         BlockPos max = pos.offset(NODE_SEARCH_RADIUS, NODE_SEARCH_RADIUS, NODE_SEARCH_RADIUS);
+        BlockPos nearest = null;
         for (BlockPos candidate : BlockPos.betweenClosed(min, max)) {
-            if (level.getBlockState(candidate).is(SCBlockTags.RESOURCE_NODES)) {
-                return candidate.immutable();
-            }
+            if (!NodeStrainAccess.isNodeBlock(level.getBlockState(candidate))) continue;
+            if (nearest != null && candidate.distSqr(pos) >= nearest.distSqr(pos)) continue;
+            if (links != null && level instanceof ServerLevel serverLevel
+                    && links.isTaken(GlobalPos.of(serverLevel.dimension(), candidate), GlobalPos.of(serverLevel.dimension(), pos))) continue;
+            nearest = candidate.immutable();
         }
-        return null;
+        return nearest;
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        MinerNodeLinks.get(level).remove(GlobalPos.of(level.dimension(), pos));
     }
 
     @Override

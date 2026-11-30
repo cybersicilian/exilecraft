@@ -1,6 +1,3 @@
 {
-  "type": "satiscraftory:resource_node_add_features",
-  "biomes": "#minecraft:is_overworld",
-  "features": "satiscraftory:copper_node",
-  "step": "top_layer_modification"
+  "type": "neoforge:none"
 }

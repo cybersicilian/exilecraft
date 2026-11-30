@@ -1,6 +1,7 @@
 package io.github.stainlessstasis.satiscraftory.world;
 
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
+import io.github.stainlessstasis.satiscraftory.SatiscraftoryConfig;
 import io.github.stainlessstasis.satiscraftory.registry.world.SCResourceNodes;
 import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeFeature;
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,7 @@ public class SpawnGuaranteeHandler {
 
     @SubscribeEvent
     public static void onServerStart(ServerStartedEvent event) {
+        if (!SatiscraftoryConfig.GENERATE_RESOURCE_NODES.getAsBoolean()) return; // #1141: one node system
         ServerLevel overworld = event.getServer().overworld();
         SpawnGuaranteeData data = SpawnGuaranteeData.get(overworld);
         if (data.isIronGuaranteed()) return;

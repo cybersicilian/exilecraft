@@ -1,6 +1,8 @@
 package io.github.stainlessstasis.satiscraftory.registry.world;
 
+import com.jamming_dino.jd_resource_nodes.block.ResourceNodeBlock;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
@@ -40,13 +42,16 @@ public class SCResourceNodes {
         return TYPES.stream().filter(resourceNodeType -> resourceNodeType.getNodeId().equals(nodeId)).findFirst().orElse(null);
     }
 
+    /** Drill particles: a Resource Nodes node block id gives its ore's particles (#1141); old ids keep theirs. */
     public static ParticleOptions particleFor(ResourceLocation resourceNodeId) {
         ResourceNodeType type = TYPES.stream()
                 .filter(resourceNodeType -> resourceNodeType.getNodeId().equals(resourceNodeId))
                 .findFirst()
                 .orElse(null);
 
-        Block block = type != null ? type.getResourceBlock() : Blocks.STONE;
+        Block block = type != null ? type.getResourceBlock()
+                : BuiltInRegistries.BLOCK.get(resourceNodeId) instanceof ResourceNodeBlock node && node.getReadyBlock() != null
+                        ? node.getReadyBlock() : Blocks.STONE;
         return new BlockParticleOption(ParticleTypes.BLOCK, block.defaultBlockState());
     }
 }

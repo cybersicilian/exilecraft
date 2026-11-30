@@ -35,3 +35,10 @@ Build massive, world-spanning factories to harvest and process infinitely renewa
     versionRange="[${manifold_version},)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jd_resource_nodes"
+    type="required"
+    versionRange="[${resource_nodes_version},)"
+    ordering="AFTER"
+    side="BOTH"

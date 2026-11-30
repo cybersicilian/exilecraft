@@ -2,7 +2,6 @@ package io.github.stainlessstasis.satiscraftory.factory_component.miner;
 
 import io.github.stainlessstasis.manifold.animation.AnimationPhase;
 import io.github.stainlessstasis.manifold.animation.AnimationPhaseTransition;
-import io.github.stainlessstasis.manifold.factory_component.producer.ProducerBlock;
 import io.github.stainlessstasis.manifold.factory_component.producer.ProducerBlockEntity;
 import io.github.stainlessstasis.manifold.factory_component.producer.Producer;
 import io.github.stainlessstasis.manifold.factory_power.CableAnchorProvider;
@@ -14,7 +13,9 @@ import io.github.stainlessstasis.satiscraftory.menu.miner.MinerContainerData;
 import io.github.stainlessstasis.satiscraftory.menu.miner.MinerMenu;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import io.github.stainlessstasis.satiscraftory.registry.SCSounds;
-import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeBlockEntity;
+import com.jamming_dino.jd_resource_nodes.api.NodeStrainAccess;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -55,6 +56,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
     private static final int SLOT_X = (int) (PLAYER_INV_X * 1.5);
     private static final int SLOT_Y = PLAYER_INV_Y / 2 - 10;
     private static final int BUFFER_FULL_THRESHOLD_TICKS = 100;
+    private static final int SETTLE_INTERVAL_TICKS = 20;
 
     private @Nullable BlockPos linkedNodePos = null;
     private @Nullable ResourceLocation resourceNodeId = null;
@@ -99,48 +101,70 @@ public class MinerBlockEntity extends ProducerBlockEntity
     }
 
     @Override
-    public void setRemoved() {
-        super.setRemoved();
-        if (level instanceof ServerLevel serverLevel) {
-            unlinkFromResourceNode(serverLevel);
-        }
-    }
-
-    @Override
     public List<BlockPos> getMultiblockFillerPositions() {
         Direction facing = getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
         return MinerBlock.MULTIBLOCK_SHAPE.absoluteFillerPositions(getBlockPos(), facing);
     }
 
+    /**
+     * Links this miner to the nearest free Resource Nodes node, or to the one it already mines (#1141), and gives its
+     * producer the node's meter. A miner with no node stands idle.
+     */
     private void linkToResourceNode(ServerLevel level) {
-        BlockPos nodePos = MinerBlock.findNearbyResourceNode(level, getBlockPos());
-        if (nodePos == null) return;
-        if (!(level.getBlockEntity(nodePos) instanceof ResourceNodeBlockEntity nodeBE)) return;
-        if (!nodeBE.tryAssignMiner(getBlockPos())) return;
-
-        linkedNodePos = nodePos.immutable();
-        resourceNodeId = nodeBE.getNodeTypeId();
-        syncToClients();
         Producer producer = getFactoryComponent();
         if (producer == null) return;
-
-        producer.setItemId(nodeBE.getResourceType());
-        long baseInterval = getBlockState().getBlock() instanceof ProducerBlock producerBlock
-                ? producerBlock.getIntervalTicks()
-                : Producer.DEFAULT_INTERVAL_TICKS;
-        float multiplier = nodeBE.getPurity().getProductionRateMultiplier();
-        long effectiveInterval = Math.max(1, Math.round(baseInterval / multiplier));
-        producer.setInterval(effectiveInterval);
+        GlobalPos self = GlobalPos.of(level.dimension(), getBlockPos());
+        MinerNodeLinks links = MinerNodeLinks.get(level);
+        MinerNodeLinks.Link link = links.get(self);
+        if (link == null) {
+            BlockPos nodePos = MinerBlock.findNearbyResourceNode(level, getBlockPos(), links);
+            NodeStrainAccess.NodeView view = nodePos == null ? null : NodeStrainAccess.view(level, nodePos).orElse(null);
+            if (view == null) {
+                producer.setActive(false);
+                return;
+            }
+            link = new MinerNodeLinks.Link(nodePos, view.item(), view.purity(), view.strain(), 0);
+            links.put(self, link);
+        }
+        linkedNodePos = link.node;
+        if (level.isLoaded(link.node)) {
+            resourceNodeId = BuiltInRegistries.BLOCK.getKey(level.getBlockState(link.node).getBlock());
+        }
+        NodeHarvestMeter.attach(links, self, producer);
+        syncToClients();
     }
 
-    public void unlinkFromResourceNode(ServerLevel level) {
-        if (linkedNodePos == null) return;
-        if (level.getBlockEntity(linkedNodePos) instanceof ResourceNodeBlockEntity nodeBE) {
-            nodeBE.unassignMiner(getBlockPos());
+    /**
+     * Settles the strain this miner owes its node and takes the node's real strain back (a pressurizer may have
+     * relieved it, a player may have mined it), while both are loaded. A node that is gone idles the miner.
+     */
+    void settle(ServerLevel level) {
+        Producer producer = getFactoryComponent();
+        if (producer == null) return;
+        GlobalPos self = GlobalPos.of(level.dimension(), getBlockPos());
+        MinerNodeLinks links = MinerNodeLinks.get(level);
+        MinerNodeLinks.Link link = links.get(self);
+        if (link == null) {
+            linkToResourceNode(level);
+            return;
         }
-        linkedNodePos = null;
-        resourceNodeId = null;
-        syncToClients();
+        if (!level.isLoaded(link.node)) return;
+        NodeStrainAccess.NodeView view = NodeStrainAccess.view(level, link.node).orElse(null);
+        if (view == null) {
+            links.remove(self);
+            linkedNodePos = null;
+            resourceNodeId = null;
+            producer.setActive(false);
+            syncToClients();
+            return;
+        }
+        NodeStrainAccess.addStrain(level, link.node, link.owed);
+        link.owed = 0;
+        link.item = view.item();
+        link.purity = view.purity();
+        link.strain = NodeStrainAccess.strain(level, link.node).orElse(link.strain);
+        links.setDirty();
+        NodeHarvestMeter.pace(producer, link);
     }
 
     public @Nullable BlockPos getLinkedNodePos() {
@@ -224,6 +248,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
         }
 
         miner.tickPowerIndicator(level);
+        if (Math.floorMod(level.getGameTime() + pos.asLong(), SETTLE_INTERVAL_TICKS) == 0) miner.settle(level);
     }
 
     @Override
