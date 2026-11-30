@@ -3055,6 +3055,28 @@ Defaults taken in #1136 (blocks, mobs and structures; map groups 6 to 9):
 - **Ian's call (30 Nov): scenery is world dressing** (#1193). The 182 structures with no chest, spawner or job stay as
   they are; the audit lists them and judges nothing.
 
+### How #1133 split the 19 drops (30 Nov 2026)
+
+Defaults taken by the rule "one verb each", recorded in each item's ledger row:
+
+- **Alchemy, where the verb is a brew.** Alex's Mobs registers its own mob effects; the drops that brewed them in vanilla
+  stands now key the same effect on Core's cauldron, data-only: cockroach wing (and ootheca, folded into one Cockroach
+  ingredient) to Bug Pheromones, dropbear claw to Clinging, bone serpent tooth to Lava Vision, blood sac to Soulsteal (Leech
+  flask), tarantula hawk wing to Debilitating Sting (Sting oil), bear dust to Fear (Dread curse, gravewater). Warped muscle
+  keys Strength (Brawn flask), withering dust a thrown Wither curse, gazelle horn a Pronking draught (safe fall distance;
+  its AM speed potion would have been a second Hare's draught), the Enderman tooth a Blink draught (the one new Java verb,
+  `AlchemyInstants.blink`).
+- **Roads, where a brew for the verb exists.** Crab claw (reach), barnacle tooth (the sea), penguin feather (cold) and the
+  Lich's exanimate essence (Arcana) are ingredients with paths of their own toward the brews that already do the job
+  (rule 13), not new brews.
+- **Tinkers, where the verb is a weapon's.** The Naga fang gives Tinkers' own Venom modifier (its venombone home was cut);
+  two shark teeth give the new Serrated modifier (Exsanguination, a bleed). `shark_tooth` merges into the serrated tooth;
+  sharks still shed it in code, so `#exile_tinkers:shark_teeth` holds both.
+- **Code, where the mod already gives it a job.** The leafcutter pupa founds an anthill with a queen
+  (`ItemLeafcutterPupa.useOn`); its ledger row starts `verb:`, the audit's mark for a job that lives in code (#1136).
+- New brews go to the tincture map (Act 2) when the water map has no room, and brews added to an extra base later
+  (`alchemy_more.LATE`) take free spots around its shipped nodes instead of nudging them.
+
 ## Accessory slots: only the pack's kinds (30 Nov 2026)
 
 1. **Ian's call:** a player has 3 to 6 generic accessory slots, the coin purse, 1 to 3 arrow slots, 1 to 3 bullet slots

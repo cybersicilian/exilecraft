@@ -95,6 +95,22 @@
       "y": -1.24,
       "radius": 1.0,
       "xp": 21
+    },
+    {
+      "id": "dread_curse",
+      "kind": "draught",
+      "x": -7.35,
+      "y": -0.77,
+      "radius": 1.0,
+      "xp": 21
+    },
+    {
+      "id": "wither_curse",
+      "kind": "draught",
+      "x": -5.69,
+      "y": -8.65,
+      "radius": 1.0,
+      "xp": 21
     }
   ],
   "curdles": [

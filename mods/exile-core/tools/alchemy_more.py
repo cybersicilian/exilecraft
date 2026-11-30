@@ -31,9 +31,30 @@ INGREDIENTS = {
     "phantom_membrane": (["minecraft:phantom_membrane"], [(-2, 0.5), (0.5, 0.5)], None, "Phantom membrane"),
     "silver_dust": (["#c:dusts/silver", "#c:nuggets/silver"], [(0, 1.5), (1, -0.5)], None, "Silver dust"),
     "spider_silk": (["minecraft:string", "minecraft:cobweb"], [(-1, 0), (0, -0.5)], None, "Spider silk"),
+    # -- mob drops whose own gear or vanilla potion the pack cut (#1133, purpose audit group 1). Each is a real drop, not
+    # a placeholder, with a path of its own; most key one brew whose verb is the drop's (several are the very Alex's Mobs
+    # effects their potions gave), the rest are roads to brews that already exist (rule 13).
+    "cockroach": (["alexsmobs:cockroach_wing", "alexsmobs:cockroach_ootheca"], [(1, 1), (-0.5, 1)], None, "Cockroach"),
+    "dropbear_claw": (["alexsmobs:dropbear_claw"], [(-1, 2.5)], None, "Dropbear claw"),
+    "gazelle_horn": (["alexsmobs:gazelle_horn"], [(2.5, 1), (0, 1)], None, "Gazelle horn"),
+    "tarantula_hawk_wing": (["alexsmobs:tarantula_hawk_wing"], [(0.5, -1.5), (1, -0.5)], None, "Tarantula hawk wing"),
+    "mosquito_blood": (["alexsmobs:blood_sac"], [(-1, -1.5), (-1, 0.5)], None, "Mosquito blood"),
+    "warped_muscle": (["alexsmobs:warped_muscle"], [(-2, 0), (0, -1.5)], None, "Warped muscle"),
+    "bone_serpent_tooth": (["alexsmobs:bone_serpent_tooth"], [(-2, -1), (-1, 0)], None, "Bone serpent tooth"),
+    "bear_dust": (["alexsmobs:bear_dust"], [(0, 1), (-1, 1)], None, "Bear dust"),
+    "withering_dust": (["enderzoology:withering_dust"], [(0, -2), (-1.5, -0.5)], None, "Withering dust"),
+    "enderman_tooth": (["endermanoverhaul:enderman_tooth"], [(0, -1.5), (1.5, -1.5)], None, "Enderman tooth"),
+    # roads only: each reaches brews that exist, on a path no other ingredient takes
+    "crab_claw": (["friendsandfoes:crab_claw"], [(1.5, 0), (0, 1)], None, "Crab claw"),  # reach: Lunge, Mason's
+    "barnacle_tooth": (["friendsandfoes:barnacle_tooth"], [(-1.5, 2), (0.5, 0.5)], None, "Barnacle tooth"),  # the sea: Kelp, Diver's
+    "penguin_feather": (["friendsandfoes:penguin_feather"], [(-1, 1), (-1, 1), (0.5, 0)], None, "Penguin feather"),  # cold: Hearthblood
+    "exanimate_essence": (["twilightforest:exanimate_essence"], [(-1, 2), (-1, 2), (0, 1)], None, "Exanimate essence"),  # Arcana
 }
 
 D, F, C = "draught", "flask", "coating"
+# Brews added after their base's map shipped: on the extra bases they take free spots around the shipped nodes instead
+# of nudging them (gen_alchemy.py), so a player's learned map stays put.
+LATE = {"dread_curse", "wither_curse"}
 
 
 def att(id_, amount, op="add_value"):
@@ -81,7 +102,8 @@ def add(eff, ing):
     eff("dowsing_draught", D, 1, ["rainleaf", "copperleaf"], "Dowsing draught",
         "Groundwater and springs show through the ground within 32 blocks", seconds=300, custom=True)
     eff("weatherglass_draught", D, 1, ["rainleaf", "starmoss"], "Weatherglass draught",
-        "The sky to come shows around you: drips before rain, a far rumble before a storm, glints of sun before it clears", seconds=180, custom=True)
+        "The sky to come shows around you: drips before rain, a far rumble before a storm, glints of sun before it clears",
+        seconds=180, custom=True)
     eff("lodestar_draught", D, 2, ["magnetite_dust", "sunwort"], "Lodestar draught",
         "Your bed and the place you last died show as stars on the horizon", seconds=480, custom=True)
     eff("mothlight_draught", D, 2, ["glow_berries", "honey"], "Mothlight draught",
@@ -250,3 +272,25 @@ def add(eff, ing):
         instant="turn_vampire", **G)
     eff("dawn_draught", D, 5, ["sunwort", "silver_dust"], "Dawn draught", "Lifts vampirism: your heart beats again",
         instant="cure_vampirism")
+
+    # -- mob drops whose gear or vanilla potion was cut (#1133). Alex's Mobs' own effects come back through the cauldron.
+    eff("pheromone_draught", D, 2, ["cockroach", "meadowsweet"], "Pheromone draught",
+        "Bugs and spiders take you for one of their own and leave you be", seconds=300, mob_effect="alexsmobs:bug_pheromones")
+    eff("pronking_draught", D, 2, ["gazelle_horn", "rabbit_foot"], "Pronking draught", "Fall up to twelve blocks and land unhurt",
+        seconds=300, attribute=att("minecraft:generic.safe_fall_distance", 9.0))
+    eff("clinging_draught", D, 2, ["dropbear_claw", "cogvine"], "Clinging draught",
+        "Walk on ceilings, upside down, and drop on what passes below", seconds=180, mob_effect="alexsmobs:clinging")
+    eff("blink_draught", D, 3, ["enderman_tooth", "rabbit_foot"], "Blink draught",
+        "Steps you up to eight blocks the way you look, as an Enderman does", instant="blink")
+    eff("lavasight_draught", D, 4, ["bone_serpent_tooth", "blind_cave_fish_eye"], "Lavasight draught",
+        "See clearly through lava", seconds=300, mob_effect="alexsmobs:lava_vision")
+    eff("leech", F, 3, ["mosquito_blood", "raw_meat"], "Leech flask", "Your hits heal you", mob_effect="alexsmobs:soulsteal", **flask)
+    eff("brawn", F, 4, ["warped_muscle", "ember_pepper"], "Brawn flask", "Hit harder (Strength)", mob_effect="minecraft:strength",
+        **flask)
+    eff("dread_curse", D, 5, ["bear_dust", "gravebell"], "Dread curse", "Thrown: struck creatures freeze in fear",
+        seconds=8, mob_effect="alexsmobs:fear", **G)
+    eff("wither_curse", D, 5, ["withering_dust", "gravebell"], "Wither curse", "Thrown: struck creatures wither",
+        seconds=8, mob_effect="minecraft:wither", **G)
+    eff("sting_oil", C, 2, ["tarantula_hawk_wing", "scorpion_venom"], "Sting oil",
+        "Hits paralyse bugs and spiders; one that dies of it hatches a tarantula hawk", hits=20,
+        on_hit=dict(mob_effect="alexsmobs:debilitating_sting", seconds=6))

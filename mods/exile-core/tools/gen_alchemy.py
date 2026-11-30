@@ -326,11 +326,13 @@ def fits(i, p, others, curdles, min_sep=2.1):
     return all(math.hypot(p[0] - q[0], p[1] - q[1]) >= min_sep for q in others)
 
 
-def place_new(ids, curdles):
-    """Later waves: each new node takes the free spot nearest where its ingredients lead, around the pinned wave 1."""
-    placed = [pos[i] for i in ids if i in WAVE1]
+def place_new(ids, curdles, pinned=None):
+    """Later waves: each new node takes the free spot nearest where its ingredients lead, around the pinned ones (wave 1
+    by default)."""
+    pinned = WAVE1 if pinned is None else pinned
+    placed = [pos[i] for i in ids if i in pinned]
     for i in ids:
-        if i in WAVE1:
+        if i in pinned:
             continue
         x0, y0 = pos[i]
         best = None
@@ -358,7 +360,10 @@ place_new(inner_ids, CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["res
 place_new(coat_ids, CURDLES["oil"])
 extra_ids = {b: [i for i in E if map_of(i) == b] for b in BASES}
 for b, ids in extra_ids.items():
-    relax(ids, BASES[b]["curdles"])
+    # the base's first roster settles alone; brews added later (alchemy_more.LATE) take free spots around it, pinned
+    first = [i for i in ids if i not in alchemy_more.LATE]
+    relax(first, BASES[b]["curdles"])
+    place_new(ids, BASES[b]["curdles"], pinned=set(first))
 
 # far nodes must sit in their own sector
 for i, e in E.items():

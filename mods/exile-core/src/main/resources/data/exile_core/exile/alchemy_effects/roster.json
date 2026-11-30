@@ -1638,6 +1638,114 @@
         "silver_dust"
       ]
     },
+    "pheromone_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "alexsmobs:bug_pheromones",
+      "act": 2,
+      "ingredients": [
+        "cockroach",
+        "meadowsweet"
+      ]
+    },
+    "pronking_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "attribute": {
+        "id": "minecraft:generic.safe_fall_distance",
+        "amount": 9.0,
+        "operation": "add_value"
+      },
+      "act": 2,
+      "ingredients": [
+        "gazelle_horn",
+        "rabbit_foot"
+      ]
+    },
+    "clinging_draught": {
+      "kind": "draught",
+      "seconds": 180,
+      "mob_effect": "alexsmobs:clinging",
+      "act": 2,
+      "ingredients": [
+        "dropbear_claw",
+        "cogvine"
+      ]
+    },
+    "blink_draught": {
+      "kind": "draught",
+      "instant": "blink",
+      "act": 3,
+      "ingredients": [
+        "enderman_tooth",
+        "rabbit_foot"
+      ]
+    },
+    "lavasight_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "alexsmobs:lava_vision",
+      "act": 4,
+      "ingredients": [
+        "bone_serpent_tooth",
+        "blind_cave_fish_eye"
+      ]
+    },
+    "leech": {
+      "kind": "flask",
+      "mob_effect": "alexsmobs:soulsteal",
+      "seconds": 20,
+      "charges": 3,
+      "act": 3,
+      "ingredients": [
+        "mosquito_blood",
+        "raw_meat"
+      ]
+    },
+    "brawn": {
+      "kind": "flask",
+      "mob_effect": "minecraft:strength",
+      "seconds": 20,
+      "charges": 3,
+      "act": 4,
+      "ingredients": [
+        "warped_muscle",
+        "ember_pepper"
+      ]
+    },
+    "dread_curse": {
+      "kind": "draught",
+      "seconds": 8,
+      "mob_effect": "alexsmobs:fear",
+      "act": 5,
+      "ingredients": [
+        "bear_dust",
+        "gravebell"
+      ]
+    },
+    "wither_curse": {
+      "kind": "draught",
+      "seconds": 8,
+      "mob_effect": "minecraft:wither",
+      "act": 5,
+      "ingredients": [
+        "withering_dust",
+        "gravebell"
+      ]
+    },
+    "sting_oil": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "mob_effect": "alexsmobs:debilitating_sting",
+        "seconds": 6
+      },
+      "act": 2,
+      "ingredients": [
+        "tarantula_hawk_wing",
+        "scorpion_venom"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

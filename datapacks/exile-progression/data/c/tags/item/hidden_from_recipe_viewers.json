@@ -2914,6 +2914,10 @@
       "required": false
     },
     {
+      "id": "alexsmobs:shark_tooth",
+      "required": false
+    },
+    {
       "id": "alexsmobs:shark_tooth_arrow",
       "required": false
     },

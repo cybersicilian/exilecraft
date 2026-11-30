@@ -136,6 +136,14 @@
       "y": 3.11,
       "radius": 1.0,
       "xp": 15
+    },
+    {
+      "id": "sting_oil",
+      "kind": "coating",
+      "x": 3.2,
+      "y": -4.5,
+      "radius": 1.0,
+      "xp": 12
     }
   ],
   "curdles": [

@@ -17,6 +17,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -32,10 +33,13 @@ import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
@@ -57,6 +61,8 @@ final class AlchemyInstants {
     private static final double MIRAGE_RANGE = 16;
     /** Ruddle: three random draughts and three banes, each for this long. */
     private static final int RUDDLE_PICKS = 3, BANE_TICKS = 20 * 30;
+    /** Blink: how far the step reaches, in blocks. */
+    static final double BLINK_RANGE = 8;
 
     /** Animals under a tonic that lasts (broody, bellwether): the game tick it ends. */
     private static final Map<Animal, Long> BROODY = new WeakHashMap<>(), BELLWETHERS = new WeakHashMap<>();
@@ -112,6 +118,9 @@ final class AlchemyInstants {
                 return TreeTonics.around(level, player.blockPosition(), (int) Math.ceil(r), action, player) > 0;
             }
             case "mirage" -> mirage(player);
+            case "blink" -> {
+                return blink(player);
+            }
             case "ruddle" -> ruddle(player);
             case "broody", "molt" -> {
                 for (Animal a : level.getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r))) creature(a, action, grade);
@@ -189,6 +198,30 @@ final class AlchemyInstants {
         for (Mob m : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(MIRAGE_RANGE), m -> m instanceof Enemy)) {
             if (m.getTarget() == player || m.getTarget() == null) m.setTarget(d);
         }
+    }
+
+    /**
+     * Blink (#1133, the Enderman tooth): the drinker steps up to {@link #BLINK_RANGE} blocks the way they look, stopping
+     * short of anything solid, onto the first spot (or one of the two above it) their body fits. False when nothing fits.
+     */
+    private static boolean blink(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        Vec3 eye = player.getEyePosition(), look = player.getLookAngle();
+        BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(BLINK_RANGE)), ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, player));
+        Vec3 end = hit.getLocation().subtract(look.scale(0.5));
+        for (int up = 0; up <= 2; up++) {
+            Vec3 feet = new Vec3(end.x, end.y - player.getEyeHeight() + up, end.z);
+            if (!level.noCollision(player, player.getBoundingBox().move(feet.subtract(player.position())))) continue;
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
+            player.stopRiding();
+            // moved on the server, then synced to the client (a fake player's connection drops the sync, not the move)
+            player.moveTo(feet.x, feet.y, feet.z, player.getYRot(), player.getXRot());
+            player.connection.teleport(feet.x, feet.y, feet.z, player.getYRot(), player.getXRot());
+            player.resetFallDistance();
+            return true;
+        }
+        return false;
     }
 
     /** Three random draughts at once, outside tolerance, and three banes (sickness, blindness, a weak arm). */

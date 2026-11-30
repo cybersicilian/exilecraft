@@ -94,6 +94,21 @@ public final class AlchemyVerbsGameTest {
         h.succeed();
     }
 
+    /** The fauna-drop brews (#1133): blink steps the drinker the way they look; a thrown wither curse withers. */
+    @GameTest(template = "empty")
+    public static void blinkStepsAndTheWitherCurseWithers(GameTestHelper h) {
+        ServerPlayer p = SpellcraftTestKit.caster(h, "alchemy-blink");
+        p.setYRot(0);   // facing south, +z
+        p.setXRot(0);
+        double z = p.getZ();
+        h.assertTrue(AlchemyInstants.run(p, "blink", 1), "blink found a spot to step to");
+        h.assertTrue(p.getZ() - z > 2, "blink stepped the drinker forward: " + (p.getZ() - z));
+        Sheep sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, 1, 2, 1);
+        AlchemyEffects.applyOne(sheep, AlchemyTables.effect("wither_curse"), 1, AlchemyFinish.stats(List.of(), false), false, true);
+        h.assertTrue(sheep.hasEffect(MobEffects.WITHER), "a wither curse withers what it strikes");
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void thrownTonicsWorkOnCreatures(GameTestHelper h) {
         Sheep sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, 1, 2, 1);

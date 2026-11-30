@@ -751,6 +751,62 @@
       "y": 11.11,
       "radius": 0.9,
       "xp": 21
+    },
+    {
+      "id": "pheromone_draught",
+      "kind": "draught",
+      "x": -6.51,
+      "y": 11.12,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "pronking_draught",
+      "kind": "draught",
+      "x": 11.55,
+      "y": 4.59,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "clinging_draught",
+      "kind": "draught",
+      "x": -9.72,
+      "y": 8.74,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "blink_draught",
+      "kind": "draught",
+      "x": 9.4,
+      "y": -6.09,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "lavasight_draught",
+      "kind": "draught",
+      "x": -9.26,
+      "y": -6.59,
+      "radius": 0.9,
+      "xp": 18
+    },
+    {
+      "id": "leech",
+      "kind": "flask",
+      "x": -11.28,
+      "y": -0.82,
+      "radius": 0.9,
+      "xp": 15
+    },
+    {
+      "id": "brawn",
+      "kind": "flask",
+      "x": 3.03,
+      "y": -11.75,
+      "radius": 0.9,
+      "xp": 18
     }
   ],
   "curdles": [

@@ -37,6 +37,9 @@ Since #1136 the audit also covers blocks, mobs and structures (groups 7 to 9 bel
 
 ### 1. Mob drops whose use we cut: give them to alchemy (19 items)
 
+**Done (#1133, 30 Nov):** all 19 have a job and a ledger row naming it; the split and its reasons are in
+[DESIGN-CALLS.md](DESIGN-CALLS.md) § "How #1133 split the 19 drops". The table below is the proposal as audited.
+
 Their own mod used them for gear or vanilla potions, both cut (rule 6; brewing became Exile Core flasks). Core's
 alchemy roster (`exile_core/exile/alchemy_ingredients/roster.json`, 66 ingredients) still runs on vanilla placeholders
 "until the flora, fauna and chemistry threads add the real species and reagents", and the pack wants many brews. Each
