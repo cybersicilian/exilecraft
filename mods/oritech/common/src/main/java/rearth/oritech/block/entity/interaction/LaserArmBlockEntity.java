@@ -44,6 +44,10 @@ import org.jetbrains.annotations.Nullable;
 import rearth.oritech.init.OritechConfig;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.energy.EnergyApi;
+import rearth.oritech.api.laser.LaserBeams;
+import rearth.oritech.block.entity.laser.LaserMirrorBlockEntity;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import rearth.oritech.api.energy.containers.DynamicEnergyStorage;
 import rearth.oritech.api.item.ItemApi;
 import rearth.oritech.api.item.containers.SimpleInventoryStorage;
@@ -143,6 +147,8 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
     private ArrayDeque<BlockPos> pendingArea;
     private final ArrayDeque<LivingEntity> pendingLivingTargets = new ArrayDeque<>();
     private int targetBlockEnergyNeeded = OritechConfig.laserArmConfig.blockBreakEnergyBase.get();
+    /** Where the beam ended last time it fired, past any mirrors (pack change 13). */
+    private BlockPos beamEnd = BlockPos.ZERO;
     
     // needed only on client
     public Vec3 lastRenderPosition;
@@ -171,7 +177,26 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
     }
     
     private void fireAtBlocks(Level world, BlockPos pos, BlockState state, LaserArmBlockEntity blockEntity) {
-        var targetBlockPos = currentTarget;
+        // pack change 13 (#1104): follow the beam through any mirrors, light them, and burn what stands in it
+        var path = LaserBeams.trace(world, currentTarget, range, OritechConfig.laserArmConfig.maxMirrorHops.get());
+        var time = world.getGameTime();
+        for (var bounce : path.bounces())
+            if (world.getBlockEntity(bounce.mirror()) instanceof LaserMirrorBlockEntity mirror) mirror.light(time, bounce.next());
+        if (time % 10 == 0) burnCrossing(world, path);
+        
+        var targetBlockPos = path.target();
+        if (targetBlockPos == null) {   // the beam leaves into open air: it still shines, and still costs
+            energyStorage.amount -= energyRequiredToFire();
+            lastFiredAt = time;
+            return;
+        }
+        if (!targetBlockPos.equals(beamEnd)) {   // a mirror turned or a block moved: start cutting the new end afresh
+            beamEnd = targetBlockPos;
+            if (!path.bounces().isEmpty()) {
+                progress = 0;
+                targetBlockEnergyNeeded = breakEnergy(world.getBlockState(targetBlockPos));
+            }
+        }
         var targetBlockState = world.getBlockState(targetBlockPos);
         var targetBlock = targetBlockState.getBlock();
         var targetBlockEntity = world.getBlockEntity(targetBlockPos);
@@ -204,6 +229,23 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
             loadNextLivingTarget();
         }
         
+    }
+    
+    /** Pack change 13: every living thing a beam segment crosses burns, as the hunter laser burns its prey. */
+    private void burnCrossing(Level world, LaserBeams.Path path) {
+        var damage = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.LIGHTNING_BOLT), getLaserPlayerEntity());
+        var from = laserHead;
+        var to = Vec3.atCenterOf(currentTarget);
+        LaserBeams.crossing(world, from, to, entity -> entity.hurt(damage, getDamageTick()));
+        for (var bounce : path.bounces()) {
+            if (bounce.next() == null) continue;
+            LaserBeams.crossing(world, Vec3.atCenterOf(bounce.mirror()), Vec3.atCenterOf(bounce.next()), entity -> entity.hurt(damage, getDamageTick()));
+        }
+    }
+    
+    private int breakEnergy(BlockState target) {
+        var needed = (int) (OritechConfig.laserArmConfig.blockBreakEnergyBase.get() * Math.pow(Math.max(0, target.getBlock().defaultDestroyTime()), OritechConfig.blockBreakHardnessExponentialFactor.get()) * addonData.efficiency());
+        return target.is(TagContent.LASER_FAST_BREAKING) ? needed / 8 : needed;
     }
     
     public void setRedstonePowered(boolean redstonePowered) {
@@ -538,10 +580,7 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
             return false;
         }
         
-        this.targetBlockEnergyNeeded = (int) (OritechConfig.laserArmConfig.blockBreakEnergyBase.get() * Math.pow(blockHardness, OritechConfig.blockBreakHardnessExponentialFactor.get()) * addonData.efficiency());
-        
-        if (targetState.is(TagContent.LASER_FAST_BREAKING))
-            targetBlockEnergyNeeded /= 8;
+        this.targetBlockEnergyNeeded = breakEnergy(targetState);
         
         this.currentTarget = targetPos;
         
@@ -837,10 +876,10 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         return block.equals(BlockContent.UNSTABLE_CONTAINER);
     }
     
+    /** Pack change 13: a beam feeds only laser blocks (and passes on through mirrors); anything else, it cuts. */
     public boolean isTargetingEnergyContainer() {
-        var storageCandidate = EnergyApi.BLOCK.find(level, currentTarget, null);
-        var block = level.getBlockState(currentTarget).getBlock();
-        return storageCandidate != null || isTargetingAtomicForge(block) || isTargetingDeepdrill(block) || isTargetingCatalyst(block) || isTargetingUnstableContainer(block);
+        var state = level.getBlockState(currentTarget);
+        return state.is(TagContent.LASER_POWERED) || LaserBeams.isMirror(state);
     }
     
     public boolean isTargetingBuddingAmethyst() {

@@ -1260,5 +1260,9 @@
   "tag.item.oritech.recyclable.small_copper_dust": "Recyclable Small Copper Dust",
   "tag.item.oritech.recyclable.small_gold_dust": "Recyclable Small Gold Dust",
   "tag.item.oritech.recyclable.small_iron_dust": "Recyclable Small Iron Dust",
-  "tag.item.oritech.recyclable.string": "Recyclable String"
+  "tag.item.oritech.recyclable.string": "Recyclable String",
+  "block.oritech.laser_mirror": "Laser Mirror",
+  "block.oritech.laser_receiver": "Laser Receiver",
+  "tooltip.oritech.laser_mirror": "A beam that strikes it leaves by its silvered face. Turn it with a wrench.",
+  "tooltip.oritech.laser_receiver": "Takes a beam on any face and gives three quarters of it to the wires beside it."
 }

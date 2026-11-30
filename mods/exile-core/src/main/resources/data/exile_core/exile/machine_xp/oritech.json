@@ -223,5 +223,11 @@
   },
   "oritech:reactor_redstone_port": {
     "build": 3
+  },
+  "oritech:laser_mirror": {
+    "build": 4
+  },
+  "oritech:laser_receiver": {
+    "build": 8
   }
 }

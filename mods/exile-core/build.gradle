@@ -58,6 +58,7 @@ neoForge {
                 withCelestech: ['celestech'],
                 withLetsDo: ['herbalbrews', 'vinery', 'foundation', 'architectury'],
                 withChemLib: ['chemlib'],
+                withAe2: ['ae2', 'guideme'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -128,6 +129,16 @@ dependencies {
     // and FsApiMixin's (program authors, #1000), which names its types; only CC-gated classes do (compat/computercraft).
     compileOnly 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
     if (project.hasProperty('withCC')) localRuntime 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
+    // Applied Energistics 2 19.2.20 (project XxWD5pD3, version 7Ac6mXbf; LGPL-3.0), as pinned in pack/mods/. Soft: only
+    // compat/ae2 and the mixin/compat/ae2 mixins (laser-powered quantum link and spatial IO, #1104) name its classes,
+    // behind ModList.isLoaded("ae2") and CompatMixinPlugin.
+    compileOnly 'maven.modrinth:XxWD5pD3:7Ac6mXbf'
+    // In the dev run only with -PwithAe2 (runs Ae2BeamGameTest, #1104), with GuideME 21.1.22 (project Ck4E7v7R, version
+    // QeYKsstN), which AE2 requires. Opt-in like Ender IO: without the pack's data pack its recipes skew the congruency audit.
+    if (project.hasProperty('withAe2')) {
+        localRuntime 'maven.modrinth:XxWD5pD3:7Ac6mXbf'
+        localRuntime 'maven.modrinth:Ck4E7v7R:QeYKsstN'
+    }
     // Pack-pinned Farmer's Delight 1.3.4 (Modrinth R2OftAxM, version XTVZDOol), optional: CookingPotMealMixin's target (#497).
     if (project.hasProperty('withFarmersDelight')) localRuntime 'maven.modrinth:R2OftAxM:XTVZDOol'
     // Pack-pinned Let's Do HerbalBrews 1.1.4 (Eh11TaTm/kGYbyn9P) and Vinery 1.5.6 (1DWmBJVA/NmoLFrhq) with Foundation

@@ -17,8 +17,8 @@ triggers, gates and actuators) stays Exile Core's own plan in #22; Ender IO's re
 
 Wires connect to any block that holds FE (Crafts & Additions, the Oritech fork, AE2's energy acceptor and,
 once built, Exile Core's power cells). They replace Oritech's energy pipe, which is cut (#407): its charger and reactor
-energy port take any colour of wire, and Oritech's superconductor stays the Act 8 cable until a design call rules
-(`docs/progression/DESIGN-CALLS.md`, late-tech 9). Right-clicking a connection with the wrench opens Ender IO's energy screen (insert, extract, redstone
+energy port take any colour of wire. Oritech's superconductor is a crafting part only (late-tech call 9, Ian
+2026-11-30): power travels past Act 7 as a laser beam, its own grid (`docs/progression/design-calls-laser-power.md`). Right-clicking a connection with the wrench opens Ender IO's energy screen (insert, extract, redstone
 control, priority). Energy text reads in J and W (`libs/exile-rules` `units/EnergyUnits`, 1 FE = 100 J,
 1 FE/t = 2000 W).
 

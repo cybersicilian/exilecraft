@@ -27,6 +27,7 @@ import rearth.oritech.block.blocks.augmenter.AugmentResearchStationBlock;
 import rearth.oritech.block.blocks.decorative.*;
 import rearth.oritech.block.blocks.generators.*;
 import rearth.oritech.block.blocks.interaction.*;
+import rearth.oritech.block.blocks.laser.*;
 import rearth.oritech.block.blocks.pipes.energy.*;
 import rearth.oritech.block.blocks.pipes.fluid.FluidPipeBlock;
 import rearth.oritech.block.blocks.pipes.fluid.FluidPipeConnectionBlock;
@@ -167,6 +168,9 @@ public class BlockContent implements ArchitecturyBlockRegistryContainer {
     public static final Block POWERED_FURNACE_BLOCK = new PoweredFurnaceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0));
     @UseGeoBlockItem(scale = 0.5f)
     public static final Block LASER_ARM_BLOCK = new LaserArmBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion());
+    // pack change 13 (#1104): the laser grid's mirror and step-down receiver
+    public static final Block LASER_MIRROR = new LaserMirrorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().strength(3.0f, 6.0f));
+    public static final Block LASER_RECEIVER = new LaserReceiverBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).lightLevel(state -> 3));
     @UseGeoBlockItem(scale = 0.25f)
     public static final Block DEEP_DRILL_BLOCK = new DeepDrillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion());
     @UseGeoBlockItem(scale = 0.3f)
@@ -466,7 +470,11 @@ public class BlockContent implements ArchitecturyBlockRegistryContainer {
         }
         var rarity = getItemRarity(field);
         
-        if (field.isAnnotationPresent(UseGeoBlockItem.class)) {
+        if (value == SUPERCONDUCTOR) {
+            // pack change 13 (#1104, late-tech call 9): a crafting part only; the late carrier is the laser beam, so the
+            // item no longer places the cable
+            Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(namespace, identifier), new Item(new Item.Properties().rarity(rarity)));
+        } else if (field.isAnnotationPresent(UseGeoBlockItem.class)) {
             Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(namespace, identifier), getGeoBlockItem(value, identifier, field.getAnnotation(UseGeoBlockItem.class).scale(), rarity));
         } else if (FluidApi.ITEM != null && (value instanceof SmallFluidTank)) {
             var item = value.equals(BlockContent.SMALL_TANK_BLOCK) ? SMALL_TANK_ITEM : CREATIVE_TANK_ITEM;

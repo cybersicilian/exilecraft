@@ -101,3 +101,17 @@ changes what data cannot:
    the basic generator's fuel (`Ghosts.fuel()`, the pack's solid fuel), the bio generator's and reactor fuel port's
    recipe inputs, the absorber port's coolant tag, the fertilizer's fertilizer tag, the catalyst's enchanted book, and
    the small tank's empty and full bucket. A rule, not `getNoItemIcon` sprites, so fuel looks the same in every screen.
+13. **Laser power, the third grid (#1104, `docs/progression/design-calls-laser-power.md`).** The Enderic Laser powers
+   only blocks in `#oritech:laser_powered` (the atomic forge, bedrock extractor, arcane catalyst, Schrödinger's safe,
+   the accelerator's motors and the new receiver; Exile Core adds AE2's quantum link and spatial IO port and the
+   Stellar Cannon). Anything else it hits, energy store or not, it cuts, so a beam is never a wireless wire. Two new
+   blocks: the **Laser Mirror** (`block/blocks/laser`, `#oritech:laser_mirrors`) sends a beam on out of its FACING
+   side to the first block it can't pass (glass passes), up to `maxMirrorHops` bounces, and draws that segment
+   (`LaserMirrorRenderer`); the **Laser Receiver** takes a beam on its side-less store, keeps `receiverPercent` (75%)
+   of it, and pushes it out to wires on every side, which can never push back. The path logic is `api/laser/LaserBeams`;
+   a beam burns any living thing crossing one of its segments, at the hunter laser's damage. The accelerator's motors
+   hand their store only to a side-less query, so only a beam fills them. Other mods' laser blocks with no store of
+   their own register a sink in `api/laser/BeamSinks` (JDK and Minecraft types only, so Exile Core does it by
+   reflection). Numbers mirror exile-rules `units/LaserPower`. Textures: `tools/textures/laser_grid.py`. The tags and
+   loot tables are written by hand into `common/src/main/generated` and also added to `BlockTagGenerator`, so a
+   datagen run keeps them. Not yet: an in-world look (#632's boot).

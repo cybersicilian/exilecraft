@@ -11,11 +11,14 @@ import net.neoforged.bus.api.IEventBus;
  * <p>TODO(first runs): AE2 has no event for an inscriber or charger finishing a recipe. A mixin on the inscriber's and
  * charger's finish step should call {@link MachineBuilding#firstRun}; the molecular assembler is automation and
  * should stay silent. See docs/wiring.md.
+ *
+ * <p>Laser power (#1104): the quantum link and spatial IO run only on a beam ({@code compat/ae2/Ae2Beams}).
  */
 final class Ae2Compat {
     private Ae2Compat() {}
 
     static void init(IEventBus game) {
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
+        com.cybersicilian.exile_core.compat.ae2.Ae2Beams.init(game);
     }
 }

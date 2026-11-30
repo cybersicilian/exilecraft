@@ -163,6 +163,8 @@
     "oritech:deepslate_platinum_ore",
     "oritech:deepslate_uranium_ore",
     "oritech:uranium_crystal",
-    "oritech:endstone_platinum_ore"
+    "oritech:endstone_platinum_ore",
+    "oritech:laser_mirror",
+    "oritech:laser_receiver"
   ]
 }

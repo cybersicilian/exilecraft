@@ -397,6 +397,9 @@ public class OritechConfig {
         public final ModConfigSpec.IntValue blockBreakEnergyBase;
         public final ModConfigSpec.DoubleValue damageTickBase;
         public final ModConfigSpec.IntValue range;
+        public final ModConfigSpec.IntValue maxMirrorHops;
+        public final ModConfigSpec.IntValue receiverPercent;
+        public final ModConfigSpec.LongValue receiverCapacity;
         
         LaserArmConfig(ModConfigSpec.Builder b) {
             b.push("laserArmConfig");
@@ -406,6 +409,10 @@ public class OritechConfig {
             blockBreakEnergyBase = b.comment("Base RF cost to break a block").defineInRange("blockBreakEnergyBase", 1024, 0, Integer.MAX_VALUE);
             damageTickBase = b.comment("Base damage per tick to entities").defineInRange("damageTickBase", 2.0, 0.0, 1000.0);
             range = b.comment("Maximum targeting range in blocks").defineInRange("range", 128, 1, Integer.MAX_VALUE);
+            // Pack change 13 (#1104): same numbers as exile-rules units/LaserPower; kept here so the fork builds alone.
+            maxMirrorHops = b.comment("Laser mirrors one beam may bounce off").defineInRange("maxMirrorHops", 8, 0, 64);
+            receiverPercent = b.comment("Share of a beam's energy a laser receiver puts back on wires").defineInRange("receiverPercent", 75, 0, 100);
+            receiverCapacity = b.comment("Energy a laser receiver holds").defineInRange("receiverCapacity", 100_000L, 1L, Long.MAX_VALUE);
             b.pop();
         }
     }

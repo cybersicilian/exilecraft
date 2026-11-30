@@ -38,6 +38,13 @@ neoForge {
             }
         }
 
+        // pack change 13 (#1104): the laser grid's GameTests (neoforge/src/main/java/.../neoforge/test). Launch through the
+        // game slot: ./gradlew -I ../../tools/game-slot/game-slot.init.gradle :neoforge:runGameTestServer
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+
         exportClient {
             client()
             systemProperty 'wiki_exporter.enabled', 'true'
