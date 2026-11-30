@@ -1,9 +1,14 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.scene.Scenes;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
@@ -15,6 +20,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * {@link CryopodBlockEntity}.
  */
 public final class CryoWake {
+    /** The first wake's scene: {@code data/exile_frontier/exile/scenes/wake.json}. */
+    static final ResourceLocation WAKE_SCENE = ResourceLocation.fromNamespaceAndPath("exile_frontier", "wake");
+
     private CryoWake() {
     }
 
@@ -63,7 +71,14 @@ public final class CryoWake {
         if (be == null) {
             return;
         }
-        be.wake(player, cryo.nextIteration(player.getUUID()));
+        int iteration = cryo.nextIteration(player.getUUID());
+        be.wake(player, iteration);
+        if (iteration == 1) {
+            // The first wake is a scene (W1, docs/score-and-scenes.md): out of the pod and down the row of eleven.
+            BlockPos at = be.getBlockPos();
+            Scenes.play(WAKE_SCENE, Scenes.Anchor.at(new Vec3(at.getX() + 0.5, at.getY() + 0.07, at.getZ() + 0.5),
+                    be.facing().toYRot()), List.of(player), null);
+        }
     }
 
     /**

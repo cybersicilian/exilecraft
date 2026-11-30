@@ -21,7 +21,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * Electric Age" (lang {@code exile_core.act.<n>.age}) and the act's name in the lower bar, a low bell, then all of it slides out. It waits while a kill cam plays.
  */
 public final class ActCardClient {
-    static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "act_card");
+    public static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "act_card");
     private static final int TICKS = 120, FADE_TICKS = 15;
 
     private static int act = -1, age, queued = -1, current;

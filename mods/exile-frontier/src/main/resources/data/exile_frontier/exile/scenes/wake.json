@@ -1,0 +1,24 @@
+{
+  "_doc": "W1 The Wake (docs/score-and-scenes.md), on a player's first login, anchored at their pod facing out of its door. It opens in the player's own eyes in the dark pod (the pod's blindness, a fade from black, frost on the glass that clears as the cycle vents), then after the door unseals (tick 46) the camera leaves the pod, looks along the hall's walls of pods, and turns back to the player standing in their open pod. Its music cue (F02, exile_core:music.f02) goes into cues once the track is registered.",
+  "length": 300,
+  "letterbox": {"in": 20, "out": 25},
+  "clip": false,
+  "seen": 0,
+  "track": [
+    {"t": 0,   "eye": true},
+    {"t": 56,  "pos": [0, 1.75, 0.45], "look": [0, 1.55, 8], "cut": true},
+    {"t": 110, "pos": [0.3, 2.6, 3.0],  "look": [0, 1.6, 9]},
+    {"t": 170, "pos": [-1.5, 3.4, 5.0], "look": [6, 1.8, 6], "fov": 1.08},
+    {"t": 230, "pos": [1.5, 3.4, 5.5],  "look": [-6, 1.8, 7], "fov": 1.08},
+    {"t": 272, "pos": [0, 2.5, 2.6],    "look": [0, 1.1, 0]},
+    {"t": 300, "pos": [0, 2.1, 1.7],    "look": [0, 1.3, 0]}
+  ],
+  "black": [
+    {"t": 0,  "from": 1, "to": 1, "length": 0},
+    {"t": 10, "from": 1, "to": 0, "length": 30}
+  ],
+  "frost": [
+    {"t": 0,  "from": 1, "to": 1, "length": 0},
+    {"t": 22, "from": 1, "to": 0, "length": 40}
+  ]
+}

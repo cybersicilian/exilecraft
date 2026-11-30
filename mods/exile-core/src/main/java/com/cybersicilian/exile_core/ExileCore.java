@@ -70,6 +70,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
+        com.cybersicilian.exile_core.scene.Scenes.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(modBus, container);
         com.cybersicilian.exile_core.stamina.Stamina.init(modBus);
         com.cybersicilian.exile_core.food.SureFoot.init(modBus);

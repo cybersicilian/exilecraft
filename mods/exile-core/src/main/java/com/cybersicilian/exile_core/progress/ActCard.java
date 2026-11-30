@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.progress;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
+import com.cybersicilian.exile_core.scene.Scenes;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -47,11 +48,21 @@ public final class ActCard {
         });
     }
 
-    /** Shows the card for {@code act} to the player and tells the listeners; acts past 10 have no card. */
+    /**
+     * Opens {@code act} for the player: its vista (#1257; the scene {@code exile_core:act_vista_<n>}, else
+     * {@code exile_core:act_vista}) plays when it is safe to take their view, and the card shows with it, or alone
+     * if the vista can't play. The listeners hear at once. Acts past 10 have no card.
+     */
     public static void reached(ServerPlayer player, int act) {
         if (act < 1 || act > 10) return;
-        ToClient.send(player, new Card(act, true));
         for (BiConsumer<ServerPlayer, Integer> l : LISTENERS) l.accept(player, act);
+        ResourceLocation own = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "act_vista_" + act);
+        ResourceLocation vista = Scenes.exists(own) ? own : ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "act_vista");
+        if (!Scenes.exists(vista)) {
+            ToClient.send(player, new Card(act, true));
+            return;
+        }
+        Scenes.playWhenSafe(player, vista, Scenes.Anchor::of, (p, played) -> ToClient.send(p, new Card(act, true)));
     }
 
     /** Called on the server thread with each act a player reaches. */

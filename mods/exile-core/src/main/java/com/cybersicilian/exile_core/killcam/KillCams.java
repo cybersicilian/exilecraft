@@ -212,6 +212,9 @@ public final class KillCams {
         return player.isFallFlying() || player.fallDistance >= 3.0F;
     }
 
+    /** True while a mob near the player is hunting them: the fight isn't over, so nothing may take their view. */
+    public static boolean hunted(ServerPlayer player) { return inDanger(player, null); }
+
     static boolean inDanger(ServerPlayer player, LivingEntity victim) {
         return !player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(DANGER_RANGE),
                 m -> m != victim && m.isAlive() && m.getTarget() == player).isEmpty();

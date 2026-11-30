@@ -1,0 +1,13 @@
+{
+  "_doc": "The act vista (docs/score-and-scenes.md, V): rise from over the player's shoulder to the sky, hold on it while the act card shows, ease back down. An act can have its own as act_vista_<n>.json, with its sky beat and its music.",
+  "length": 200,
+  "letterbox": {"in": 15, "out": 20},
+  "needs_sky": true,
+  "track": [
+    {"t": 0,   "pos": [0.35, 2.1, -1.6], "look": [0, 1.7, 6]},
+    {"t": 70,  "pos": [0.6, 5.5, -4.0],  "look": [0, 9, 12]},
+    {"t": 130, "pos": [0, 12, -7],       "look": [0, 45, 30], "fov": 1.05},
+    {"t": 172, "pos": [0, 12.6, -7.6],   "look": [0, 46, 32], "fov": 1.05},
+    {"t": 200, "pos": [0.35, 2.1, -1.6], "look": [0, 1.7, 6]}
+  ]
+}

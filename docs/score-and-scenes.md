@@ -117,7 +117,7 @@ The seven bespoke scenes:
 
 | ID | Scene | Who | Length | What the camera does | Music |
 |---|---|---|---|---|---|
-| W1 | The Wake | the player, first login only | 25 s | Black. Hiss. First person through frosted glass as it clears. The door unseals. The camera drifts out of the pod and back along the row: eleven pods, some long open and empty. It settles behind the player's shoulder and hands over. | F02 |
+| W1 | The Wake | the player, first login only | 15 s | Black. Hiss. First person through frosted glass as it clears. The door unseals. The camera drifts out of the pod and back along the row: eleven pods, some long open and empty. It turns back to the player standing in their open pod and hands over. | F02 |
 | S1 | Eleven Names | the reader | 15 s | A slow push-in on the Archive's open ledger; the page turns to the eleven names, the reader's own last, with its Iteration count. The page then opens in the player's hands (`Cue.read`). | F10 |
 | S2 | The Seal Breaks | everyone at the fight | 20 s | The Dragon's fall shot, then the Seal Shard cracks in close-up; the camera tilts up as the End's sky splits along the seal's mark and the first meteor drops through. | F07 |
 | S3 | The Engine Wakes | everyone in the hangar | 12 s | Dust falls from the hangar roof; lamps come on in a row; the war engine's eye lights. Leads straight into its reveal. | the boss's intro bars |
@@ -220,16 +220,21 @@ timeline for each scene.
 
 Seconds from the scene's start; *b* means a downbeat of the scene's track.
 
-**W1 The Wake** (25 s, the player, first login)
+**W1 The Wake** (15 s, the player, first login; built: `data/exile_frontier/exile/scenes/wake.json`)
+
+It rides the pod's own wake cycle (vent at 1.1 s, door unseals at 2.3 s, done at 3.5 s; `CryopodBlockEntity`), so
+the pod's sounds and blindness are the scene's first beats.
 
 | t | Camera | Sound | Music |
 |---|---|---|---|
-| 0 | black | room tone only | F02 fades in over 3 s |
-| 1 | first person inside the pod, through the glass; the freeze overlay (vanilla's powder-snow frost) full | the pod's own hiss | |
-| 4-7 | the frost clears from the edges in | ice ticks on the glass | the handbell's three notes on *b* |
-| 8 | the door unseals | two latch clunks, the seal's sigh | |
-| 10-20 | dolly out of the pod and slowly down the row: eleven pods, the open ones dark and long empty | a lamp buzzes and flickers by an empty pod | F02's theme |
-| 20-25 | swing round to behind the player's shoulder; the letterbox opens; control returns at 25 | | F02 plays on to its end, then 2 min of silence |
+| 0 | the player's own eyes, inside the pod; black, the frost full; the letterbox closes over 1 s | room tone, then the pod's vent hiss at 1.1 | F02 fades in over 3 s |
+| 0.5-2 | black fades out; the pod's blindness still dims it | | |
+| 1.1-3 | the frost clears from the edges in | ice ticks on the glass | the handbell's three notes on *b* |
+| 2.3 | the door unseals | the latches and the seal's sigh (the pod's) | |
+| 2.8 | cut: just outside the open door at eye height, looking down the hall | | |
+| 2.8-5.5 | dolly forward and up out of the pod's alcove | | |
+| 5.5-11.5 | look left along the wall of pods, then right along the other: eleven pods, the open ones dark and long empty; FOV a touch wider | a lamp buzzes and flickers by an empty pod | F02's theme |
+| 11.5-15 | turn back and settle on the player standing in their open pod; the letterbox opens over 1.25 s; control returns at 15 with a cut to first person | | F02 plays on to its end, then 2 min of silence |
 
 **V act vista** (10 s, template; the arrival vista is the same anchored at the portal)
 
@@ -301,7 +306,7 @@ same pieces serve any scripted moment and any music, and other mods drive them t
 | Piece | Where | What | Grows from |
 |---|---|---|---|
 | Camera track math | `libs/exile-rules` (`scene/`), no Minecraft types, JUnit tests | keyframes relative to an anchor and facing; Catmull-Rom positions, eased look and FOV; cuts, fades and letterbox curves | the kill cam's orbit and ease |
-| Scene player | `exile_core/scene/`; client `scene/client/` | a scene is data (`data/<ns>/exile_scenes/<id>.json`): length, audience (self, radius, arena), anchor (player, position, entity), shots, and a timeline of cues (sound, music, entity event, fade, `Cue.say`). Server sends `ScenePlay` with the start tick; clients play it; skips; seen-before record; Ledger replay | `KillCamClient`, `KillCamCameraMixin`: the mixin asks one camera director, which consults the kill cam and the scene player |
+| Scene player | `exile_core/scene/`; client `scene/client/` | a scene is data (`data/<ns>/exile/scenes/<id>.json`): length, audience (self, radius, arena), anchor (player, position, entity), shots, and a timeline of cues (sound, music, entity event, fade, `Cue.say`). Server sends `ScenePlay` with the start tick; clients play it; skips; seen-before record; Ledger replay | `KillCamClient`, `KillCamCameraMixin`: the mixin asks one camera director, which consults the kill cam and the scene player |
 | Scene holds | `exile_core/scene/` | for a group scene: damage immunity for the audience, no new targets on them, and a callback when it ends so a boss can resume | the kill cam's `inDanger` |
 | Music director | `exile_core/music/client/` | layers, crossfades, gaps and breath, bar-synced sections from cue sheets, ducking; `SelectMusicEvent` takes over from vanilla | vanilla's `MusicManager` delays |
 | Music requests | `exile_core/music/` | server to client: push or pop a layer (`Boss`, `Event`, `Place`) with a track and section; ground music is read client-side from the biome and dimension | |
@@ -311,6 +316,30 @@ same pieces serve any scripted moment and any music, and other mods drive them t
 | Tools | `tools/music/cut.py` | cue sheet to OGG sections, loudness | |
 
 What stays specific to this pack: the scene JSON files, the cue sheets, the track files and the act and boss data.
+
+### Scene files (built, #1255)
+
+`data/<ns>/exile/scenes/<id>.json`, read by `exile_core/scene/SceneSpec`; the math is `exile/rules/scene` in
+`libs/exile-rules`. Times are ticks (or beats, with `"clock": "beats"` and `bpm`). Positions are blocks in the
+anchor's frame: x right, y up, z forward along the anchor's facing.
+
+| Field | Meaning |
+|---|---|
+| `length` | ticks |
+| `letterbox` | `{"in": ticks, "out": ticks}`, or `false` for none |
+| `skippable` | default true; hold Sneak for 1 s to skip your own view |
+| `clip` | default true: the camera stops short of blocks between it and the anchor's eye |
+| `needs_sky` | wait (up to a minute) until the player can see the sky before playing |
+| `seen` | ticks a player sees once they've seen it whole (0 = nothing; omit = always whole) |
+| `track` | keys `{"t", "pos", "look", "fov"}`; `"eye": true` is the player's own view; `"cut": true` jumps instead of travelling; each run between cuts eases in and out at its ends |
+| `black`, `frost` | ramps `{"t", "from", "to", "length"}`, 0 to 1 |
+| `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "length"}` |
+
+Calls: `Scenes.play(id, anchor, players, onEnd)` plays now (the audience can't be hurt or newly targeted while it
+runs); `Scenes.playWhenSafe(player, id, anchorFn, started)` waits for a safe moment (on the ground, nothing open,
+nothing hunting them). `/exile scene play|forget|list` (operators) films and tunes them. Built so far: W1 (Frontier's
+`CryoWake`, first wake only) and the act vista template `exile_core:act_vista` (any act; `act_vista_<n>` overrides
+one act), which `ActCard` plays before its card.
 
 ## Calls applied (defaults; Ian to confirm)
 

@@ -81,10 +81,14 @@ public final class KillCamClient {
 
     public static boolean active() { return cam != null; }
 
+    /** Ends the cam at once (a scene is taking the view). */
+    public static void stop() { cam = null; }
+
     static void receive(Shot shot) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if ((!KillCamConfig.enabled() && !shot.preview()) || player == null || mc.level == null) return;
+        if (com.cybersicilian.exile_core.scene.client.SceneClient.active()) return;   // a scene has the view
         if (cam != null) {
             if (shot.score() > cam.shot().score()) cam = new Cam(shot, cam.anchor(), cam.radius(), cam.startAngle(),
                     cam.start(), cam.ticks(), cam.held(), cam.level());
