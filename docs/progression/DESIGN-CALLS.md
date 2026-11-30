@@ -1684,6 +1684,22 @@ is in `docs/invasions-and-command.md` § "Settled by default".
 4. **Building view later:** the post's roster grows a stockpiles-and-rooms tab once #27 reads them from the world.
    Applied: not built now.
 
+## command post: from Villager Recruits (Ian, 2026-11-30)
+
+Ian named Villager Recruits as the RTS mode's inspiration. Full text in `docs/invasions-and-command.md` § "From
+Villager Recruits". Built in #1048 (orders) and #1049 (squads).
+
+1. **Orders stay town only** (Ian). There is no warband in the field and no first-person orders; the post's rule stands.
+2. **Taken** (Ian): volley and shield wall orders, and squads with upkeep. **Not taken** (Ian): classes set by what a
+   unit is handed, and sieges won by holding ground.
+3. **Squads belong to the town, not the player.** Every commander of the town sees and orders the same squads,
+   because the server is co-op. Applied by default.
+4. **Upkeep is enlisting.** Only squad members eat and draw the station workers' daily coin wage (soldier's rate);
+   townspeople outside a squad, golems and tamed mobs cost nothing. Three unfed or unpaid days and the soldier leaves
+   the squad. Applied by default; the rate is a config value.
+5. **Volley arrows are paid as `Combat`'s shots are today**, not drawn from the stores. Applied by default; revisit if
+   arrows ever become a town supply.
+
 ## world generation: the rings (#106)
 
 1. **Act per ring, confirmed against the ledger.** Wake 0, Settling 1 to 2, Frontier 3 to 4, Hardlands 5 to 6,
