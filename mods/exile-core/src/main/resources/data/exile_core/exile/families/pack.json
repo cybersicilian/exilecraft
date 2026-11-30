@@ -345,10 +345,3471 @@
           "members": {}
         },
         "date_palm": {
-          "members": {}
+          "required": [
+            "log",
+            "stripped_log",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "leaves",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "spawn:date_log"
+            },
+            "stripped_log": {
+              "item": "spawn:stripped_date_log"
+            },
+            "planks": {
+              "item": "spawn:date_planks"
+            },
+            "stairs": {
+              "item": "spawn:date_stairs"
+            },
+            "slab": {
+              "item": "spawn:date_slab"
+            },
+            "fence": {
+              "item": "spawn:date_fence"
+            },
+            "gate": {
+              "item": "spawn:date_fence_gate"
+            },
+            "door": {
+              "item": "spawn:date_door"
+            },
+            "trapdoor": {
+              "item": "spawn:date_trapdoor"
+            },
+            "sign": {
+              "item": "spawn:date_sign"
+            },
+            "hanging_sign": {
+              "item": "spawn:date_hanging_sign"
+            },
+            "button": {
+              "item": "spawn:date_button"
+            },
+            "pressure_plate": {
+              "item": "spawn:date_pressure_plate"
+            },
+            "leaves": {
+              "item": "spawn:date_leaves"
+            },
+            "crafting_stump": {
+              "item": "exile_core:date_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:date_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/spawn/date_drying_rack"
+            }
+          }
         },
         "mango": {
           "members": {}
+        },
+        "aether_skyroot": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "aether:skyroot_log"
+            },
+            "stripped_log": {
+              "item": "aether:stripped_skyroot_log"
+            },
+            "wood": {
+              "item": "aether:skyroot_wood"
+            },
+            "stripped_wood": {
+              "item": "aether:stripped_skyroot_wood"
+            },
+            "planks": {
+              "item": "aether:skyroot_planks"
+            },
+            "stairs": {
+              "item": "aether:skyroot_stairs"
+            },
+            "slab": {
+              "item": "aether:skyroot_slab"
+            },
+            "fence": {
+              "item": "aether:skyroot_fence"
+            },
+            "gate": {
+              "item": "aether:skyroot_fence_gate"
+            },
+            "door": {
+              "item": "aether:skyroot_door"
+            },
+            "trapdoor": {
+              "item": "aether:skyroot_trapdoor"
+            },
+            "sign": {
+              "item": "aether:skyroot_sign"
+            },
+            "hanging_sign": {
+              "item": "aether:skyroot_hanging_sign"
+            },
+            "button": {
+              "item": "aether:skyroot_button"
+            },
+            "pressure_plate": {
+              "item": "aether:skyroot_pressure_plate"
+            },
+            "boat": {
+              "item": "aether:skyroot_boat"
+            },
+            "chest_boat": {
+              "item": "aether:skyroot_chest_boat"
+            },
+            "leaves": {
+              "item": "aether:skyroot_leaves"
+            },
+            "sapling": {
+              "item": "aether:skyroot_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:aether_skyroot_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:aether_skyroot_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/aether/skyroot_drying_rack"
+            }
+          }
+        },
+        "pewen": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "alexscaves:pewen_log"
+            },
+            "stripped_log": {
+              "item": "alexscaves:stripped_pewen_log"
+            },
+            "wood": {
+              "item": "alexscaves:pewen_wood"
+            },
+            "stripped_wood": {
+              "item": "alexscaves:stripped_pewen_wood"
+            },
+            "planks": {
+              "item": "alexscaves:pewen_planks"
+            },
+            "stairs": {
+              "item": "alexscaves:pewen_stairs"
+            },
+            "slab": {
+              "item": "alexscaves:pewen_slab"
+            },
+            "fence": {
+              "item": "alexscaves:pewen_fence"
+            },
+            "gate": {
+              "item": "alexscaves:pewen_fence_gate"
+            },
+            "door": {
+              "item": "alexscaves:pewen_door"
+            },
+            "trapdoor": {
+              "item": "alexscaves:pewen_trapdoor"
+            },
+            "sign": {
+              "item": "alexscaves:pewen_sign"
+            },
+            "hanging_sign": {
+              "item": "alexscaves:pewen_hanging_sign"
+            },
+            "button": {
+              "item": "alexscaves:pewen_button"
+            },
+            "pressure_plate": {
+              "item": "alexscaves:pewen_pressure_plate"
+            },
+            "boat": {
+              "item": "alexscaves:pewen_boat"
+            },
+            "chest_boat": {
+              "item": "alexscaves:pewen_chest_boat"
+            },
+            "sapling": {
+              "item": "alexscaves:pewen_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:pewen_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:pewen_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/alexscaves/pewen_drying_rack"
+            }
+          }
+        },
+        "thornwood": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "alexscaves:thornwood_log"
+            },
+            "stripped_log": {
+              "item": "alexscaves:stripped_thornwood_log"
+            },
+            "wood": {
+              "item": "alexscaves:thornwood_wood"
+            },
+            "stripped_wood": {
+              "item": "alexscaves:stripped_thornwood_wood"
+            },
+            "planks": {
+              "item": "alexscaves:thornwood_planks"
+            },
+            "stairs": {
+              "item": "alexscaves:thornwood_stairs"
+            },
+            "slab": {
+              "item": "alexscaves:thornwood_slab"
+            },
+            "fence": {
+              "item": "alexscaves:thornwood_fence"
+            },
+            "gate": {
+              "item": "alexscaves:thornwood_fence_gate"
+            },
+            "door": {
+              "item": "alexscaves:thornwood_door"
+            },
+            "trapdoor": {
+              "item": "alexscaves:thornwood_trapdoor"
+            },
+            "sign": {
+              "item": "alexscaves:thornwood_sign"
+            },
+            "hanging_sign": {
+              "item": "alexscaves:thornwood_hanging_sign"
+            },
+            "button": {
+              "item": "alexscaves:thornwood_button"
+            },
+            "pressure_plate": {
+              "item": "alexscaves:thornwood_pressure_plate"
+            },
+            "boat": {
+              "item": "alexscaves:thornwood_boat"
+            },
+            "chest_boat": {
+              "item": "alexscaves:thornwood_chest_boat"
+            },
+            "sapling": {
+              "item": "alexscaves:thornwood_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:thornwood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:thornwood_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/alexscaves/thornwood_drying_rack"
+            }
+          }
+        },
+        "arolla_pine": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "button",
+            "pressure_plate",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "alpinewhispers:arolla_pine_log"
+            },
+            "stripped_log": {
+              "item": "alpinewhispers:stripped_arolla_pine_log"
+            },
+            "wood": {
+              "item": "alpinewhispers:arolla_pine_wood"
+            },
+            "stripped_wood": {
+              "item": "alpinewhispers:stripped_arolla_pine_wood"
+            },
+            "planks": {
+              "item": "alpinewhispers:arolla_pine_planks"
+            },
+            "stairs": {
+              "item": "alpinewhispers:arolla_pine_stairs"
+            },
+            "slab": {
+              "item": "alpinewhispers:arolla_pine_slab"
+            },
+            "fence": {
+              "item": "alpinewhispers:arolla_pine_fence"
+            },
+            "gate": {
+              "item": "alpinewhispers:arolla_pine_fence_gate"
+            },
+            "door": {
+              "item": "alpinewhispers:arolla_pine_door"
+            },
+            "trapdoor": {
+              "item": "alpinewhispers:arolla_pine_trapdoor"
+            },
+            "button": {
+              "item": "alpinewhispers:arolla_pine_button"
+            },
+            "pressure_plate": {
+              "item": "alpinewhispers:arolla_pine_pressure_plate"
+            },
+            "leaves": {
+              "item": "alpinewhispers:arolla_pine_leaves"
+            },
+            "sapling": {
+              "item": "alpinewhispers:arolla_pine_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:arolla_pine_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:arolla_pine_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/alpinewhispers/arolla_pine_drying_rack"
+            }
+          }
+        },
+        "palm": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "beachparty:palm_log"
+            },
+            "stripped_log": {
+              "item": "beachparty:stripped_palm_log"
+            },
+            "wood": {
+              "item": "beachparty:palm_wood"
+            },
+            "stripped_wood": {
+              "item": "beachparty:stripped_palm_wood"
+            },
+            "planks": {
+              "item": "beachparty:palm_planks"
+            },
+            "stairs": {
+              "item": "beachparty:palm_stairs"
+            },
+            "slab": {
+              "item": "beachparty:palm_slab"
+            },
+            "fence": {
+              "item": "beachparty:palm_fence"
+            },
+            "gate": {
+              "item": "beachparty:palm_fence_gate"
+            },
+            "door": {
+              "item": "beachparty:palm_door"
+            },
+            "trapdoor": {
+              "item": "beachparty:palm_trapdoor"
+            },
+            "sign": {
+              "item": "beachparty:palm_sign"
+            },
+            "hanging_sign": {
+              "item": "beachparty:palm_hanging_sign"
+            },
+            "button": {
+              "item": "beachparty:palm_button"
+            },
+            "pressure_plate": {
+              "item": "beachparty:palm_pressure_plate"
+            },
+            "boat": {
+              "item": "beachparty:palm_boat"
+            },
+            "chest_boat": {
+              "item": "beachparty:palm_chest_boat"
+            },
+            "leaves": {
+              "item": "beachparty:palm_leaves"
+            },
+            "crafting_stump": {
+              "item": "exile_core:palm_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:palm_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/beachparty/palm_drying_rack"
+            }
+          }
+        },
+        "aspen": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:aspen_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_aspen_log"
+            },
+            "wood": {
+              "item": "bloomingnature:aspen_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_aspen_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:aspen_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:aspen_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:aspen_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:aspen_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:aspen_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:aspen_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:aspen_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:aspen_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:aspen_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:aspen_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:aspen_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:aspen_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:aspen_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:aspen_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:aspen_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:aspen_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:aspen_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/aspen_drying_rack"
+            }
+          }
+        },
+        "baobab": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:baobab_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_baobab_log"
+            },
+            "wood": {
+              "item": "bloomingnature:baobab_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_baobab_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:baobab_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:baobab_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:baobab_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:baobab_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:baobab_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:baobab_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:baobab_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:baobab_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:baobab_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:baobab_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:baobab_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:baobab_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:baobab_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:baobab_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:baobab_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:baobab_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:baobab_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/baobab_drying_rack"
+            }
+          }
+        },
+        "cactus": {
+          "required": [
+            "log",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crate"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:cactus_log"
+            },
+            "planks": {
+              "item": "bloomingnature:cactus_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:cactus_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:cactus_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:cactus_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:cactus_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:cactus_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:cactus_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:cactus_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:cactus_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:cactus_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:cactus_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:cactus_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:cactus_chest_boat"
+            },
+            "crate": {
+              "item": "exile_core:cactus_crate"
+            }
+          }
+        },
+        "chestnut": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:chestnut_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_chestnut_log"
+            },
+            "wood": {
+              "item": "bloomingnature:chestnut_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_chestnut_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:chestnut_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:chestnut_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:chestnut_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:chestnut_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:chestnut_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:chestnut_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:chestnut_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:chestnut_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:chestnut_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:chestnut_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:chestnut_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:chestnut_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:chestnut_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:chestnut_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:chestnut_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:chestnut_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:chestnut_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/chestnut_drying_rack"
+            }
+          }
+        },
+        "cypress": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:cypress_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_cypress_log"
+            },
+            "wood": {
+              "item": "bloomingnature:cypress_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_cypress_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:cypress_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:cypress_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:cypress_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:cypress_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:cypress_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:cypress_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:cypress_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:cypress_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:cypress_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:cypress_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:cypress_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:cypress_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:cypress_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:cypress_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:cypress_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:cypress_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:cypress_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/cypress_drying_rack"
+            }
+          }
+        },
+        "ebony": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:ebony_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_ebony_log"
+            },
+            "wood": {
+              "item": "bloomingnature:ebony_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_ebony_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:ebony_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:ebony_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:ebony_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:ebony_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:ebony_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:ebony_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:ebony_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:ebony_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:ebony_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:ebony_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:ebony_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:ebony_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:ebony_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:ebony_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:ebony_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:ebony_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:ebony_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/ebony_drying_rack"
+            }
+          }
+        },
+        "fan_palm": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:fan_palm_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_fan_palm_log"
+            },
+            "wood": {
+              "item": "bloomingnature:fan_palm_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_fan_palm_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:fan_palm_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:fan_palm_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:fan_palm_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:fan_palm_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:fan_palm_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:fan_palm_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:fan_palm_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:fan_palm_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:fan_palm_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:fan_palm_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:fan_palm_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:fan_palm_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:fan_palm_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:fan_palm_leaves"
+            },
+            "crafting_stump": {
+              "item": "exile_core:fan_palm_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:fan_palm_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/fan_palm_drying_rack"
+            }
+          }
+        },
+        "fir": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:fir_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_fir_log"
+            },
+            "wood": {
+              "item": "bloomingnature:fir_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_fir_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:fir_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:fir_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:fir_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:fir_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:fir_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:fir_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:fir_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:fir_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:fir_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:fir_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:fir_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:fir_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:fir_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:fir_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:fir_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:fir_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:fir_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/fir_drying_rack"
+            }
+          }
+        },
+        "larch": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:larch_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_larch_log"
+            },
+            "wood": {
+              "item": "bloomingnature:larch_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_larch_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:larch_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:larch_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:larch_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:larch_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:larch_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:larch_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:larch_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:larch_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:larch_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:larch_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:larch_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:larch_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:larch_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:larch_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:larch_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:larch_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:larch_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/larch_drying_rack"
+            }
+          }
+        },
+        "swamp_cypress": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:swamp_cypress_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_swamp_cypress_log"
+            },
+            "wood": {
+              "item": "bloomingnature:swamp_cypress_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_swamp_cypress_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:swamp_cypress_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:swamp_cypress_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:swamp_cypress_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:swamp_cypress_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:swamp_cypress_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:swamp_cypress_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:swamp_cypress_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:swamp_cypress_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:swamp_cypress_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:swamp_cypress_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:swamp_cypress_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:swamp_cypress_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:swamp_cypress_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:swamp_cypress_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:swamp_cypress_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:swamp_cypress_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:swamp_cypress_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/swamp_cypress_drying_rack"
+            }
+          }
+        },
+        "swamp_oak": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "bloomingnature:swamp_oak_log"
+            },
+            "stripped_log": {
+              "item": "bloomingnature:stripped_swamp_oak_log"
+            },
+            "wood": {
+              "item": "bloomingnature:swamp_oak_wood"
+            },
+            "stripped_wood": {
+              "item": "bloomingnature:stripped_swamp_oak_wood"
+            },
+            "planks": {
+              "item": "bloomingnature:swamp_oak_planks"
+            },
+            "stairs": {
+              "item": "bloomingnature:swamp_oak_stairs"
+            },
+            "slab": {
+              "item": "bloomingnature:swamp_oak_slab"
+            },
+            "fence": {
+              "item": "bloomingnature:swamp_oak_fence"
+            },
+            "gate": {
+              "item": "bloomingnature:swamp_oak_fence_gate"
+            },
+            "door": {
+              "item": "bloomingnature:swamp_oak_door"
+            },
+            "trapdoor": {
+              "item": "bloomingnature:swamp_oak_trapdoor"
+            },
+            "sign": {
+              "item": "bloomingnature:swamp_oak_sign"
+            },
+            "hanging_sign": {
+              "item": "bloomingnature:swamp_oak_hanging_sign"
+            },
+            "button": {
+              "item": "bloomingnature:swamp_oak_button"
+            },
+            "pressure_plate": {
+              "item": "bloomingnature:swamp_oak_pressure_plate"
+            },
+            "boat": {
+              "item": "bloomingnature:swamp_oak_boat"
+            },
+            "chest_boat": {
+              "item": "bloomingnature:swamp_oak_chest_boat"
+            },
+            "leaves": {
+              "item": "bloomingnature:swamp_oak_leaves"
+            },
+            "sapling": {
+              "item": "bloomingnature:swamp_oak_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:swamp_oak_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:swamp_oak_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/bloomingnature/swamp_oak_drying_rack"
+            }
+          }
+        },
+        "dreamwood": {
+          "required": [
+            "log",
+            "stripped_log",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "botania:dreamwood_log"
+            },
+            "stripped_log": {
+              "item": "botania:stripped_dreamwood_log"
+            },
+            "planks": {
+              "item": "botania:dreamwood_planks"
+            },
+            "stairs": {
+              "item": "botania:dreamwood_stairs"
+            },
+            "slab": {
+              "item": "botania:dreamwood_slab"
+            },
+            "fence": {
+              "item": "botania:dreamwood_fence"
+            },
+            "gate": {
+              "item": "botania:dreamwood_fence_gate"
+            },
+            "door": {
+              "item": "botania:dreamwood_door"
+            },
+            "trapdoor": {
+              "item": "botania:dreamwood_trapdoor"
+            },
+            "sign": {
+              "item": "botania:dreamwood_sign"
+            },
+            "hanging_sign": {
+              "item": "botania:dreamwood_hanging_sign"
+            },
+            "button": {
+              "item": "botania:dreamwood_button"
+            },
+            "pressure_plate": {
+              "item": "botania:dreamwood_pressure_plate"
+            },
+            "crafting_stump": {
+              "item": "exile_core:dreamwood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:dreamwood_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/botania/dreamwood_drying_rack"
+            }
+          }
+        },
+        "livingwood": {
+          "required": [
+            "log",
+            "stripped_log",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "botania:livingwood_log"
+            },
+            "stripped_log": {
+              "item": "botania:stripped_livingwood_log"
+            },
+            "planks": {
+              "item": "botania:livingwood_planks"
+            },
+            "stairs": {
+              "item": "botania:livingwood_stairs"
+            },
+            "slab": {
+              "item": "botania:livingwood_slab"
+            },
+            "fence": {
+              "item": "botania:livingwood_fence"
+            },
+            "gate": {
+              "item": "botania:livingwood_fence_gate"
+            },
+            "door": {
+              "item": "botania:livingwood_door"
+            },
+            "trapdoor": {
+              "item": "botania:livingwood_trapdoor"
+            },
+            "sign": {
+              "item": "botania:livingwood_sign"
+            },
+            "hanging_sign": {
+              "item": "botania:livingwood_hanging_sign"
+            },
+            "button": {
+              "item": "botania:livingwood_button"
+            },
+            "pressure_plate": {
+              "item": "botania:livingwood_pressure_plate"
+            },
+            "crafting_stump": {
+              "item": "exile_core:livingwood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:livingwood_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/botania/livingwood_drying_rack"
+            }
+          }
+        },
+        "echo": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "deeperdarker:echo_log"
+            },
+            "stripped_log": {
+              "item": "deeperdarker:stripped_echo_log"
+            },
+            "wood": {
+              "item": "deeperdarker:echo_wood"
+            },
+            "stripped_wood": {
+              "item": "deeperdarker:stripped_echo_wood"
+            },
+            "planks": {
+              "item": "deeperdarker:echo_planks"
+            },
+            "stairs": {
+              "item": "deeperdarker:echo_stairs"
+            },
+            "slab": {
+              "item": "deeperdarker:echo_slab"
+            },
+            "fence": {
+              "item": "deeperdarker:echo_fence"
+            },
+            "gate": {
+              "item": "deeperdarker:echo_fence_gate"
+            },
+            "door": {
+              "item": "deeperdarker:echo_door"
+            },
+            "trapdoor": {
+              "item": "deeperdarker:echo_trapdoor"
+            },
+            "sign": {
+              "item": "deeperdarker:echo_sign"
+            },
+            "hanging_sign": {
+              "item": "deeperdarker:echo_hanging_sign"
+            },
+            "button": {
+              "item": "deeperdarker:echo_button"
+            },
+            "pressure_plate": {
+              "item": "deeperdarker:echo_pressure_plate"
+            },
+            "boat": {
+              "item": "deeperdarker:echo_boat"
+            },
+            "chest_boat": {
+              "item": "deeperdarker:echo_chest_boat"
+            },
+            "leaves": {
+              "item": "deeperdarker:echo_leaves"
+            },
+            "sapling": {
+              "item": "deeperdarker:echo_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:echo_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:echo_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/deeperdarker/echo_drying_rack"
+            }
+          }
+        },
+        "cinnamon": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "expandeddelight:cinnamon_log"
+            },
+            "stripped_log": {
+              "item": "expandeddelight:stripped_cinnamon_log"
+            },
+            "wood": {
+              "item": "expandeddelight:cinnamon_wood"
+            },
+            "stripped_wood": {
+              "item": "expandeddelight:stripped_cinnamon_wood"
+            },
+            "planks": {
+              "item": "expandeddelight:cinnamon_planks"
+            },
+            "stairs": {
+              "item": "expandeddelight:cinnamon_stairs"
+            },
+            "slab": {
+              "item": "expandeddelight:cinnamon_slab"
+            },
+            "fence": {
+              "item": "expandeddelight:cinnamon_fence"
+            },
+            "gate": {
+              "item": "expandeddelight:cinnamon_fence_gate"
+            },
+            "door": {
+              "item": "expandeddelight:cinnamon_door"
+            },
+            "trapdoor": {
+              "item": "expandeddelight:cinnamon_trapdoor"
+            },
+            "sign": {
+              "item": "expandeddelight:cinnamon_sign"
+            },
+            "hanging_sign": {
+              "item": "expandeddelight:cinnamon_hanging_sign"
+            },
+            "button": {
+              "item": "expandeddelight:cinnamon_button"
+            },
+            "pressure_plate": {
+              "item": "expandeddelight:cinnamon_pressure_plate"
+            },
+            "boat": {
+              "item": "expandeddelight:cinnamon_boat"
+            },
+            "chest_boat": {
+              "item": "expandeddelight:cinnamon_chest_boat"
+            },
+            "leaves": {
+              "item": "expandeddelight:cinnamon_leaves"
+            },
+            "sapling": {
+              "item": "expandeddelight:cinnamon_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:cinnamon_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:cinnamon_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/expandeddelight/cinnamon_drying_rack"
+            }
+          }
+        },
+        "nut": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "garnished:nut_log"
+            },
+            "stripped_log": {
+              "item": "garnished:stripped_nut_log"
+            },
+            "wood": {
+              "item": "garnished:nut_wood"
+            },
+            "stripped_wood": {
+              "item": "garnished:stripped_nut_wood"
+            },
+            "planks": {
+              "item": "garnished:nut_planks"
+            },
+            "stairs": {
+              "item": "garnished:nut_stairs"
+            },
+            "slab": {
+              "item": "garnished:nut_slab"
+            },
+            "fence": {
+              "item": "garnished:nut_fence"
+            },
+            "gate": {
+              "item": "garnished:nut_fence_gate"
+            },
+            "door": {
+              "item": "garnished:nut_door"
+            },
+            "trapdoor": {
+              "item": "garnished:nut_trapdoor"
+            },
+            "sign": {
+              "item": "garnished:nut_sign"
+            },
+            "hanging_sign": {
+              "item": "garnished:nut_hanging_sign"
+            },
+            "button": {
+              "item": "garnished:nut_button"
+            },
+            "pressure_plate": {
+              "item": "garnished:nut_pressure_plate"
+            },
+            "boat": {
+              "item": "garnished:nut_boat"
+            },
+            "chest_boat": {
+              "item": "garnished:nut_chest_boat"
+            },
+            "leaves": {
+              "item": "garnished:nut_leaves"
+            },
+            "sapling": {
+              "item": "garnished:nut_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:nut_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:nut_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/garnished/nut_drying_rack"
+            }
+          }
+        },
+        "sepia": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "garnished:sepia_stem"
+            },
+            "stripped_log": {
+              "item": "garnished:stripped_sepia_stem"
+            },
+            "wood": {
+              "item": "garnished:sepia_hyphae"
+            },
+            "stripped_wood": {
+              "item": "garnished:stripped_sepia_hyphae"
+            },
+            "planks": {
+              "item": "garnished:sepia_planks"
+            },
+            "stairs": {
+              "item": "garnished:sepia_stairs"
+            },
+            "slab": {
+              "item": "garnished:sepia_slab"
+            },
+            "fence": {
+              "item": "garnished:sepia_fence"
+            },
+            "gate": {
+              "item": "garnished:sepia_fence_gate"
+            },
+            "door": {
+              "item": "garnished:sepia_door"
+            },
+            "trapdoor": {
+              "item": "garnished:sepia_trapdoor"
+            },
+            "sign": {
+              "item": "garnished:sepia_sign"
+            },
+            "hanging_sign": {
+              "item": "garnished:sepia_hanging_sign"
+            },
+            "button": {
+              "item": "garnished:sepia_button"
+            },
+            "pressure_plate": {
+              "item": "garnished:sepia_pressure_plate"
+            },
+            "crafting_stump": {
+              "item": "exile_core:sepia_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:sepia_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/garnished/sepia_drying_rack"
+            }
+          }
+        },
+        "chorus": {
+          "required": [
+            "log",
+            "wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "goety:chorus_log"
+            },
+            "wood": {
+              "item": "goety:chorus_wood"
+            },
+            "planks": {
+              "item": "goety:chorus_planks"
+            },
+            "stairs": {
+              "item": "goety:chorus_stairs"
+            },
+            "slab": {
+              "item": "goety:chorus_slab"
+            },
+            "fence": {
+              "item": "goety:chorus_fence"
+            },
+            "gate": {
+              "item": "goety:chorus_fence_gate"
+            },
+            "door": {
+              "item": "goety:chorus_door"
+            },
+            "trapdoor": {
+              "item": "goety:chorus_trapdoor"
+            },
+            "sign": {
+              "item": "goety:chorus_sign"
+            },
+            "hanging_sign": {
+              "item": "goety:chorus_hanging_sign"
+            },
+            "button": {
+              "item": "goety:chorus_button"
+            },
+            "pressure_plate": {
+              "item": "goety:chorus_pressure_plate"
+            },
+            "boat": {
+              "item": "goety:chorus_boat"
+            },
+            "chest_boat": {
+              "item": "goety:chorus_chest_boat"
+            },
+            "leaves": {
+              "item": "goety:chorus_leaves"
+            },
+            "sapling": {
+              "item": "goety:chorus_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:chorus_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:chorus_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/goety/chorus_drying_rack"
+            }
+          }
+        },
+        "corrupt_chorus": {
+          "required": [
+            "log",
+            "wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "goety:corrupt_chorus_log"
+            },
+            "wood": {
+              "item": "goety:corrupt_chorus_wood"
+            },
+            "planks": {
+              "item": "goety:corrupt_chorus_planks"
+            },
+            "stairs": {
+              "item": "goety:corrupt_chorus_stairs"
+            },
+            "slab": {
+              "item": "goety:corrupt_chorus_slab"
+            },
+            "fence": {
+              "item": "goety:corrupt_chorus_fence"
+            },
+            "gate": {
+              "item": "goety:corrupt_chorus_fence_gate"
+            },
+            "door": {
+              "item": "goety:corrupt_chorus_door"
+            },
+            "trapdoor": {
+              "item": "goety:corrupt_chorus_trapdoor"
+            },
+            "sign": {
+              "item": "goety:corrupt_chorus_sign"
+            },
+            "hanging_sign": {
+              "item": "goety:corrupt_chorus_hanging_sign"
+            },
+            "button": {
+              "item": "goety:corrupt_chorus_button"
+            },
+            "pressure_plate": {
+              "item": "goety:corrupt_chorus_pressure_plate"
+            },
+            "boat": {
+              "item": "goety:corrupt_chorus_boat"
+            },
+            "chest_boat": {
+              "item": "goety:corrupt_chorus_chest_boat"
+            },
+            "crafting_stump": {
+              "item": "exile_core:corrupt_chorus_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:corrupt_chorus_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/goety/corrupt_chorus_drying_rack"
+            }
+          }
+        },
+        "haunted": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "goety:haunted_log"
+            },
+            "stripped_log": {
+              "item": "goety:stripped_haunted_log"
+            },
+            "wood": {
+              "item": "goety:haunted_wood"
+            },
+            "stripped_wood": {
+              "item": "goety:stripped_haunted_wood"
+            },
+            "planks": {
+              "item": "goety:haunted_planks"
+            },
+            "stairs": {
+              "item": "goety:haunted_stairs"
+            },
+            "slab": {
+              "item": "goety:haunted_slab"
+            },
+            "fence": {
+              "item": "goety:haunted_fence"
+            },
+            "gate": {
+              "item": "goety:haunted_fence_gate"
+            },
+            "door": {
+              "item": "goety:haunted_door"
+            },
+            "trapdoor": {
+              "item": "goety:haunted_trapdoor"
+            },
+            "sign": {
+              "item": "goety:haunted_sign"
+            },
+            "hanging_sign": {
+              "item": "goety:haunted_hanging_sign"
+            },
+            "button": {
+              "item": "goety:haunted_button"
+            },
+            "pressure_plate": {
+              "item": "goety:haunted_pressure_plate"
+            },
+            "boat": {
+              "item": "goety:haunted_boat"
+            },
+            "chest_boat": {
+              "item": "goety:haunted_chest_boat"
+            },
+            "sapling": {
+              "item": "goety:haunted_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:haunted_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:haunted_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/goety/haunted_drying_rack"
+            }
+          }
+        },
+        "marsh": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "goety:marsh_log"
+            },
+            "stripped_log": {
+              "item": "goety:stripped_marsh_log"
+            },
+            "wood": {
+              "item": "goety:marsh_wood"
+            },
+            "stripped_wood": {
+              "item": "goety:stripped_marsh_wood"
+            },
+            "planks": {
+              "item": "goety:marsh_planks"
+            },
+            "stairs": {
+              "item": "goety:marsh_stairs"
+            },
+            "slab": {
+              "item": "goety:marsh_slab"
+            },
+            "fence": {
+              "item": "goety:marsh_fence"
+            },
+            "gate": {
+              "item": "goety:marsh_fence_gate"
+            },
+            "door": {
+              "item": "goety:marsh_door"
+            },
+            "trapdoor": {
+              "item": "goety:marsh_trapdoor"
+            },
+            "sign": {
+              "item": "goety:marsh_sign"
+            },
+            "hanging_sign": {
+              "item": "goety:marsh_hanging_sign"
+            },
+            "button": {
+              "item": "goety:marsh_button"
+            },
+            "pressure_plate": {
+              "item": "goety:marsh_pressure_plate"
+            },
+            "boat": {
+              "item": "goety:marsh_boat"
+            },
+            "chest_boat": {
+              "item": "goety:marsh_chest_boat"
+            },
+            "leaves": {
+              "item": "goety:marsh_leaves"
+            },
+            "sapling": {
+              "item": "goety:marsh_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:marsh_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:marsh_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/goety/marsh_drying_rack"
+            }
+          }
+        },
+        "goety_pine": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "goety:pine_log"
+            },
+            "stripped_log": {
+              "item": "goety:stripped_pine_log"
+            },
+            "wood": {
+              "item": "goety:pine_wood"
+            },
+            "stripped_wood": {
+              "item": "goety:stripped_pine_wood"
+            },
+            "planks": {
+              "item": "goety:pine_planks"
+            },
+            "stairs": {
+              "item": "goety:pine_stairs"
+            },
+            "slab": {
+              "item": "goety:pine_slab"
+            },
+            "fence": {
+              "item": "goety:pine_fence"
+            },
+            "gate": {
+              "item": "goety:pine_fence_gate"
+            },
+            "door": {
+              "item": "goety:pine_door"
+            },
+            "trapdoor": {
+              "item": "goety:pine_trapdoor"
+            },
+            "sign": {
+              "item": "goety:pine_sign"
+            },
+            "hanging_sign": {
+              "item": "goety:pine_hanging_sign"
+            },
+            "button": {
+              "item": "goety:pine_button"
+            },
+            "pressure_plate": {
+              "item": "goety:pine_pressure_plate"
+            },
+            "boat": {
+              "item": "goety:pine_boat"
+            },
+            "chest_boat": {
+              "item": "goety:pine_chest_boat"
+            },
+            "leaves": {
+              "item": "goety:pine_leaves"
+            },
+            "sapling": {
+              "item": "goety:pine_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:goety_pine_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:goety_pine_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/goety/pine_drying_rack"
+            }
+          }
+        },
+        "goety_rotten": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "goety:rotten_log"
+            },
+            "stripped_log": {
+              "item": "goety:stripped_rotten_log"
+            },
+            "wood": {
+              "item": "goety:rotten_wood"
+            },
+            "stripped_wood": {
+              "item": "goety:stripped_rotten_wood"
+            },
+            "planks": {
+              "item": "goety:rotten_planks"
+            },
+            "stairs": {
+              "item": "goety:rotten_stairs"
+            },
+            "slab": {
+              "item": "goety:rotten_slab"
+            },
+            "fence": {
+              "item": "goety:rotten_fence"
+            },
+            "gate": {
+              "item": "goety:rotten_fence_gate"
+            },
+            "door": {
+              "item": "goety:rotten_door"
+            },
+            "trapdoor": {
+              "item": "goety:rotten_trapdoor"
+            },
+            "sign": {
+              "item": "goety:rotten_sign"
+            },
+            "hanging_sign": {
+              "item": "goety:rotten_hanging_sign"
+            },
+            "button": {
+              "item": "goety:rotten_button"
+            },
+            "pressure_plate": {
+              "item": "goety:rotten_pressure_plate"
+            },
+            "boat": {
+              "item": "goety:rotten_boat"
+            },
+            "chest_boat": {
+              "item": "goety:rotten_chest_boat"
+            },
+            "leaves": {
+              "item": "goety:rotten_leaves"
+            },
+            "sapling": {
+              "item": "goety:rotten_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:goety_rotten_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:goety_rotten_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/goety/rotten_drying_rack"
+            }
+          }
+        },
+        "windswept": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "goety:windswept_log"
+            },
+            "stripped_log": {
+              "item": "goety:stripped_windswept_log"
+            },
+            "wood": {
+              "item": "goety:windswept_wood"
+            },
+            "stripped_wood": {
+              "item": "goety:stripped_windswept_wood"
+            },
+            "planks": {
+              "item": "goety:windswept_planks"
+            },
+            "stairs": {
+              "item": "goety:windswept_stairs"
+            },
+            "slab": {
+              "item": "goety:windswept_slab"
+            },
+            "fence": {
+              "item": "goety:windswept_fence"
+            },
+            "gate": {
+              "item": "goety:windswept_fence_gate"
+            },
+            "door": {
+              "item": "goety:windswept_door"
+            },
+            "trapdoor": {
+              "item": "goety:windswept_trapdoor"
+            },
+            "sign": {
+              "item": "goety:windswept_sign"
+            },
+            "hanging_sign": {
+              "item": "goety:windswept_hanging_sign"
+            },
+            "button": {
+              "item": "goety:windswept_button"
+            },
+            "pressure_plate": {
+              "item": "goety:windswept_pressure_plate"
+            },
+            "boat": {
+              "item": "goety:windswept_boat"
+            },
+            "chest_boat": {
+              "item": "goety:windswept_chest_boat"
+            },
+            "leaves": {
+              "item": "goety:windswept_leaves"
+            },
+            "sapling": {
+              "item": "goety:windswept_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:windswept_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:windswept_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/goety/windswept_drying_rack"
+            }
+          }
+        },
+        "meadow_pine": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "meadow:pine_log"
+            },
+            "stripped_log": {
+              "item": "meadow:stripped_pine_log"
+            },
+            "wood": {
+              "item": "meadow:pine_wood"
+            },
+            "stripped_wood": {
+              "item": "meadow:stripped_pine_wood"
+            },
+            "planks": {
+              "item": "meadow:pine_planks"
+            },
+            "stairs": {
+              "item": "meadow:pine_stairs"
+            },
+            "slab": {
+              "item": "meadow:pine_slab"
+            },
+            "fence": {
+              "item": "meadow:pine_fence"
+            },
+            "gate": {
+              "item": "meadow:pine_fence_gate"
+            },
+            "door": {
+              "item": "meadow:pine_door"
+            },
+            "trapdoor": {
+              "item": "meadow:pine_trapdoor"
+            },
+            "sign": {
+              "item": "meadow:pine_sign"
+            },
+            "hanging_sign": {
+              "item": "meadow:pine_hanging_sign"
+            },
+            "button": {
+              "item": "meadow:pine_button"
+            },
+            "pressure_plate": {
+              "item": "meadow:pine_pressure_plate"
+            },
+            "boat": {
+              "item": "meadow:pine_boat"
+            },
+            "chest_boat": {
+              "item": "meadow:pine_chest_boat"
+            },
+            "leaves": {
+              "item": "meadow:pine_leaves"
+            },
+            "sapling": {
+              "item": "meadow:pine_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:meadow_pine_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:meadow_pine_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/meadow/pine_drying_rack"
+            }
+          }
+        },
+        "ancient": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "leaves",
+            "sapling",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "quark:ancient_log"
+            },
+            "stripped_log": {
+              "item": "quark:stripped_ancient_log"
+            },
+            "wood": {
+              "item": "quark:ancient_wood"
+            },
+            "stripped_wood": {
+              "item": "quark:stripped_ancient_wood"
+            },
+            "planks": {
+              "item": "quark:ancient_planks"
+            },
+            "fence": {
+              "item": "quark:ancient_fence"
+            },
+            "gate": {
+              "item": "quark:ancient_fence_gate"
+            },
+            "door": {
+              "item": "quark:ancient_door"
+            },
+            "trapdoor": {
+              "item": "quark:ancient_trapdoor"
+            },
+            "sign": {
+              "item": "quark:ancient_sign"
+            },
+            "hanging_sign": {
+              "item": "quark:ancient_hanging_sign"
+            },
+            "button": {
+              "item": "quark:ancient_button"
+            },
+            "pressure_plate": {
+              "item": "quark:ancient_pressure_plate"
+            },
+            "boat": {
+              "item": "quark:ancient_boat"
+            },
+            "chest_boat": {
+              "item": "quark:ancient_chest_boat"
+            },
+            "leaves": {
+              "item": "quark:ancient_leaves"
+            },
+            "sapling": {
+              "item": "quark:ancient_sapling"
+            },
+            "crafting_stump": {
+              "item": "exile_core:ancient_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:ancient_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/quark/ancient_drying_rack"
+            }
+          }
+        },
+        "azalea": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "quark:azalea_log"
+            },
+            "stripped_log": {
+              "item": "quark:stripped_azalea_log"
+            },
+            "wood": {
+              "item": "quark:azalea_wood"
+            },
+            "stripped_wood": {
+              "item": "quark:stripped_azalea_wood"
+            },
+            "planks": {
+              "item": "quark:azalea_planks"
+            },
+            "fence": {
+              "item": "quark:azalea_fence"
+            },
+            "gate": {
+              "item": "quark:azalea_fence_gate"
+            },
+            "door": {
+              "item": "quark:azalea_door"
+            },
+            "trapdoor": {
+              "item": "quark:azalea_trapdoor"
+            },
+            "sign": {
+              "item": "quark:azalea_sign"
+            },
+            "hanging_sign": {
+              "item": "quark:azalea_hanging_sign"
+            },
+            "button": {
+              "item": "quark:azalea_button"
+            },
+            "pressure_plate": {
+              "item": "quark:azalea_pressure_plate"
+            },
+            "boat": {
+              "item": "quark:azalea_boat"
+            },
+            "chest_boat": {
+              "item": "quark:azalea_chest_boat"
+            },
+            "crafting_stump": {
+              "item": "exile_core:azalea_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:azalea_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/quark/azalea_drying_rack"
+            }
+          }
+        },
+        "blossom": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "quark:blossom_log"
+            },
+            "stripped_log": {
+              "item": "quark:stripped_blossom_log"
+            },
+            "wood": {
+              "item": "quark:blossom_wood"
+            },
+            "stripped_wood": {
+              "item": "quark:stripped_blossom_wood"
+            },
+            "planks": {
+              "item": "quark:blossom_planks"
+            },
+            "fence": {
+              "item": "quark:blossom_fence"
+            },
+            "gate": {
+              "item": "quark:blossom_fence_gate"
+            },
+            "door": {
+              "item": "quark:blossom_door"
+            },
+            "trapdoor": {
+              "item": "quark:blossom_trapdoor"
+            },
+            "sign": {
+              "item": "quark:blossom_sign"
+            },
+            "hanging_sign": {
+              "item": "quark:blossom_hanging_sign"
+            },
+            "button": {
+              "item": "quark:blossom_button"
+            },
+            "pressure_plate": {
+              "item": "quark:blossom_pressure_plate"
+            },
+            "boat": {
+              "item": "quark:blossom_boat"
+            },
+            "chest_boat": {
+              "item": "quark:blossom_chest_boat"
+            },
+            "crafting_stump": {
+              "item": "exile_core:blossom_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:blossom_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/quark/blossom_drying_rack"
+            }
+          }
+        },
+        "spawn_rotten": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "stairs",
+            "slab",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "boat",
+            "chest_boat",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "spawn:rotten_log"
+            },
+            "stripped_log": {
+              "item": "spawn:stripped_rotten_log"
+            },
+            "wood": {
+              "item": "spawn:rotten_wood"
+            },
+            "stripped_wood": {
+              "item": "spawn:stripped_rotten_wood"
+            },
+            "planks": {
+              "item": "spawn:rotten_planks"
+            },
+            "stairs": {
+              "item": "spawn:rotten_stairs"
+            },
+            "slab": {
+              "item": "spawn:rotten_slab"
+            },
+            "fence": {
+              "item": "spawn:rotten_fence"
+            },
+            "gate": {
+              "item": "spawn:rotten_fence_gate"
+            },
+            "door": {
+              "item": "spawn:rotten_door"
+            },
+            "trapdoor": {
+              "item": "spawn:rotten_trapdoor"
+            },
+            "sign": {
+              "item": "spawn:rotten_sign"
+            },
+            "hanging_sign": {
+              "item": "spawn:rotten_hanging_sign"
+            },
+            "button": {
+              "item": "spawn:rotten_button"
+            },
+            "pressure_plate": {
+              "item": "spawn:rotten_pressure_plate"
+            },
+            "boat": {
+              "item": "spawn:rotten_boat"
+            },
+            "chest_boat": {
+              "item": "spawn:rotten_chest_boat"
+            },
+            "crafting_stump": {
+              "item": "exile_core:spawn_rotten_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:spawn_rotten_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/spawn/rotten_drying_rack"
+            }
+          }
+        },
+        "bloodshroom": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "tconstruct:bloodshroom_log"
+            },
+            "stripped_log": {
+              "item": "tconstruct:stripped_bloodshroom_log"
+            },
+            "wood": {
+              "item": "tconstruct:bloodshroom_wood"
+            },
+            "stripped_wood": {
+              "item": "tconstruct:stripped_bloodshroom_wood"
+            },
+            "planks": {
+              "item": "tconstruct:bloodshroom_planks"
+            },
+            "fence": {
+              "item": "tconstruct:bloodshroom_fence"
+            },
+            "gate": {
+              "item": "tconstruct:bloodshroom_fence_gate"
+            },
+            "door": {
+              "item": "tconstruct:bloodshroom_door"
+            },
+            "trapdoor": {
+              "item": "tconstruct:bloodshroom_trapdoor"
+            },
+            "sign": {
+              "item": "tconstruct:bloodshroom_sign"
+            },
+            "hanging_sign": {
+              "item": "tconstruct:bloodshroom_hanging_sign"
+            },
+            "button": {
+              "item": "tconstruct:bloodshroom_button"
+            },
+            "pressure_plate": {
+              "item": "tconstruct:bloodshroom_pressure_plate"
+            },
+            "crafting_stump": {
+              "item": "exile_core:bloodshroom_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:bloodshroom_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/tconstruct/bloodshroom_drying_rack"
+            }
+          }
+        },
+        "enderbark": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "tconstruct:enderbark_log"
+            },
+            "stripped_log": {
+              "item": "tconstruct:stripped_enderbark_log"
+            },
+            "wood": {
+              "item": "tconstruct:enderbark_wood"
+            },
+            "stripped_wood": {
+              "item": "tconstruct:stripped_enderbark_wood"
+            },
+            "planks": {
+              "item": "tconstruct:enderbark_planks"
+            },
+            "fence": {
+              "item": "tconstruct:enderbark_fence"
+            },
+            "gate": {
+              "item": "tconstruct:enderbark_fence_gate"
+            },
+            "door": {
+              "item": "tconstruct:enderbark_door"
+            },
+            "trapdoor": {
+              "item": "tconstruct:enderbark_trapdoor"
+            },
+            "sign": {
+              "item": "tconstruct:enderbark_sign"
+            },
+            "hanging_sign": {
+              "item": "tconstruct:enderbark_hanging_sign"
+            },
+            "button": {
+              "item": "tconstruct:enderbark_button"
+            },
+            "pressure_plate": {
+              "item": "tconstruct:enderbark_pressure_plate"
+            },
+            "crafting_stump": {
+              "item": "exile_core:enderbark_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:enderbark_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/tconstruct/enderbark_drying_rack"
+            }
+          }
+        },
+        "greenheart": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "tconstruct:greenheart_log"
+            },
+            "stripped_log": {
+              "item": "tconstruct:stripped_greenheart_log"
+            },
+            "wood": {
+              "item": "tconstruct:greenheart_wood"
+            },
+            "stripped_wood": {
+              "item": "tconstruct:stripped_greenheart_wood"
+            },
+            "planks": {
+              "item": "tconstruct:greenheart_planks"
+            },
+            "fence": {
+              "item": "tconstruct:greenheart_fence"
+            },
+            "gate": {
+              "item": "tconstruct:greenheart_fence_gate"
+            },
+            "door": {
+              "item": "tconstruct:greenheart_door"
+            },
+            "trapdoor": {
+              "item": "tconstruct:greenheart_trapdoor"
+            },
+            "sign": {
+              "item": "tconstruct:greenheart_sign"
+            },
+            "hanging_sign": {
+              "item": "tconstruct:greenheart_hanging_sign"
+            },
+            "button": {
+              "item": "tconstruct:greenheart_button"
+            },
+            "pressure_plate": {
+              "item": "tconstruct:greenheart_pressure_plate"
+            },
+            "crafting_stump": {
+              "item": "exile_core:greenheart_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:greenheart_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/tconstruct/greenheart_drying_rack"
+            }
+          }
+        },
+        "tconstruct_skyroot": {
+          "required": [
+            "log",
+            "stripped_log",
+            "wood",
+            "stripped_wood",
+            "planks",
+            "fence",
+            "gate",
+            "door",
+            "trapdoor",
+            "sign",
+            "hanging_sign",
+            "button",
+            "pressure_plate",
+            "crafting_stump",
+            "crate",
+            "drying_rack"
+          ],
+          "members": {
+            "log": {
+              "item": "tconstruct:skyroot_log"
+            },
+            "stripped_log": {
+              "item": "tconstruct:stripped_skyroot_log"
+            },
+            "wood": {
+              "item": "tconstruct:skyroot_wood"
+            },
+            "stripped_wood": {
+              "item": "tconstruct:stripped_skyroot_wood"
+            },
+            "planks": {
+              "item": "tconstruct:skyroot_planks"
+            },
+            "fence": {
+              "item": "tconstruct:skyroot_fence"
+            },
+            "gate": {
+              "item": "tconstruct:skyroot_fence_gate"
+            },
+            "door": {
+              "item": "tconstruct:skyroot_door"
+            },
+            "trapdoor": {
+              "item": "tconstruct:skyroot_trapdoor"
+            },
+            "sign": {
+              "item": "tconstruct:skyroot_sign"
+            },
+            "hanging_sign": {
+              "item": "tconstruct:skyroot_hanging_sign"
+            },
+            "button": {
+              "item": "tconstruct:skyroot_button"
+            },
+            "pressure_plate": {
+              "item": "tconstruct:skyroot_pressure_plate"
+            },
+            "crafting_stump": {
+              "item": "exile_core:tconstruct_skyroot_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:tconstruct_skyroot_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/tconstruct/skyroot_drying_rack"
+            }
+          }
         }
       }
     },

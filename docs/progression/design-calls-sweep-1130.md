@@ -226,3 +226,31 @@ Defaults taken:
    longer stands in for gravebell, and sculk bloom with starmoss no longer brews anything.
 3. **No new effect type was needed:** both are custom verbs in the existing alchemy code (`MotionVerbs`,
    `SenseVerbs`).
+
+## A crafting stump per pack wood (#1024)
+
+The stump now comes from a crafting mat laid on a log, but it is still one block per wood, and a mat on a log with no
+stump did nothing: a hole in every biome whose trees are a mod's. So each pack wood gets its stump
+(`mods/exile-core/tools/gen_crafting_stumps.py`, which now writes all fifty):
+
+1. **38 woods**: the crates' 39 less Blooming Nature's cactus, whose "log" is an item with no block to lay a mat on.
+   Same ids as the crates (`aether_skyroot_crafting_stump`, "Skyroot Crafting Stump (The Aether)").
+2. **The source is the mat, gated by data, not a recipe.** Which logs make which stump is the block tag
+   `exile_core:stump_logs/<wood>`: vanilla woods name their log tag, a pack wood names its log, wood and stripped
+   blocks as optional entries, so with its mod absent the tag is empty and nothing makes the stump. `CraftingMatItem`
+   reads these tags (its hard-coded map is gone); pack woods are asked first, so a mod log also in a vanilla tag keeps
+   its own stump.
+3. **Art: the wood's own log textures**, as the vanilla stumps wear vanilla's (the stump is a log section, not our
+   design like the crate), read from each log's model in its jar. Redwood's stump now wears redwood's log, not mangrove's.
+4. **Ledger**: a row per stump at its log's act; the twelve core stumps' gates now say "a crafting mat laid on a log".
+
+## Redwood's crate and the pack woods in the wood family (#1253)
+
+1. **Redwood's crate is drawn by `gen_crates.py`** from redwood's planks in our source, as the 39 pack crates are
+   from theirs; its recipe and loot stay hand-written.
+2. **A family variant may carry its own `required` list**, which replaces the family's (`tools/pack-audit/check.py`;
+   it may name only the family's members). `mods/exile-core/tools/gen_wood_family.py` writes one variant per pack wood
+   listing what it has: its mod's members found in the content index by the usual names, the crate, and (with a log
+   block) the stump and Every Compat's drying rack. So a pack wood without a boat is not a gap, and one that lists a
+   member the game lacks still is. Spawn's date fills the manifest's empty `date_palm` placeholder. The member tags
+   (logs_that_burn and so on) are left off the pack woods: their mods' tags are not ours to promise.

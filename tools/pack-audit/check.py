@@ -36,11 +36,16 @@ def family_gaps(data):
             gaps.append(f'{family}: no variants inventoried')
         for variant, value in spec.get('variants', {}).items():
             members = value.get('members', {})
-            for member in required:
-                if not isinstance(members.get(member), dict) or not members[member].get('item'):
+            # A variant's own `required` (a pack wood that has only some of the family's members) replaces the family's;
+            # it may name only the family's members.
+            own = value.get('required', required)
+            for member in own:
+                if member not in required:
+                    gaps.append(f'{family}/{variant}: required {member} is not a {family} member')
+                elif not isinstance(members.get(member), dict) or not members[member].get('item'):
                     gaps.append(f'{family}/{variant}: unlisted {member}')
             for member in members:
-                if member not in required:
+                if member not in own:
                     gaps.append(f'{family}/{variant}: unexpected {member}')
     return gaps
 
