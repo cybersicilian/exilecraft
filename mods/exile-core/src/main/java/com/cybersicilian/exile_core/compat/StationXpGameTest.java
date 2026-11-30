@@ -63,6 +63,7 @@ public final class StationXpGameTest {
     @GameTest(template = "empty")
     public static void bloodAltarTrainsItsTender(GameTestHelper helper) {
         if (ModList.get().isLoaded(ExileCompat.VITAE)) AltarActChecks.placeAltar(helper);
-        arcana(helper, ExileCompat.VITAE, 2, AltarActChecks::craft);
+        // A lambda, not AltarActChecks::craft: a method reference links Neo Vitae's classes before the isLoaded check.
+        arcana(helper, ExileCompat.VITAE, 2, (h, p) -> AltarActChecks.craft(h, p));
     }
 }
