@@ -10,7 +10,7 @@ import io.github.stainlessstasis.manifold.network.clientbound.PowerGridSyncPacke
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 import java.awt.Color;
 
@@ -28,7 +28,9 @@ public class CableRenderer {
     public static final Color CABLE_COLOR = new Color(0x36, 0x45, 0x4F);
 
     @SubscribeEvent
-    public static void renderCables(SubmitCustomGeometryEvent event) {
+    public static void renderCables(RenderLevelStageEvent event) {
+        // 1.21.1 port: a render stage stands in for 26.1's SubmitCustomGeometryEvent.
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         Level level = minecraft.level;
@@ -41,15 +43,15 @@ public class CableRenderer {
 
         if (edges.isEmpty() && !hasPreview) return;
 
-        Vec3 cameraPos = minecraft.gameRenderer.getMainCamera().position();
+        Vec3 cameraPos = minecraft.gameRenderer.getMainCamera().getPosition();
         MultiBufferSource.BufferSource bufferSource = minecraft.renderBuffers().bufferSource();
 
         for (PowerGridSyncPacket.Entry edge : edges) {
             Vec3 anchorA = CableGeometry.resolveAnchor(level, edge.posA());
             Vec3 anchorB = CableGeometry.resolveAnchor(level, edge.posB());
-            VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderTypes.leash());
+            VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.leash());
             CableGeometry.render(vertexConsumer, event.getPoseStack(), level, cameraPos, anchorA, anchorB, CABLE_COLOR);
-            bufferSource.endBatch(RenderTypes.leash());
+            bufferSource.endBatch(RenderType.leash());
         }
 
         if (hasPreview) {
@@ -58,7 +60,7 @@ public class CableRenderer {
     }
 
     private static void renderPreview(
-            MultiBufferSource.BufferSource bufferSource, SubmitCustomGeometryEvent event, Minecraft minecraft,
+            MultiBufferSource.BufferSource bufferSource, RenderLevelStageEvent event, Minecraft minecraft,
             Level level, LocalPlayer player, Vec3 cameraPos, BlockPos chainStart
     ) {
         if (!(minecraft.hitResult instanceof BlockHitResult blockHitResult) || blockHitResult.getType() != HitResult.Type.BLOCK) {
@@ -80,8 +82,8 @@ public class CableRenderer {
         Vec3 anchorA = CableGeometry.resolveAnchor(level, chainStart);
         Vec3 anchorB = CableGeometry.resolveAnchor(level, resolvedTargetPos);
 
-        VertexConsumer builder = bufferSource.getBuffer(RenderTypes.leash());
+        VertexConsumer builder = bufferSource.getBuffer(RenderType.leash());
         CableGeometry.render(builder, event.getPoseStack(), level, cameraPos, anchorA, anchorB, previewColor);
-        bufferSource.endBatch(RenderTypes.leash());
+        bufferSource.endBatch(RenderType.leash());
     }
 }

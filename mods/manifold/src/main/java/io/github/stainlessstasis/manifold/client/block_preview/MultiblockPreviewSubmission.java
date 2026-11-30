@@ -6,7 +6,7 @@ import io.github.stainlessstasis.manifold.client.multiblock.MultiblockRenderer;
 import io.github.stainlessstasis.manifold.multiblock.Multiblock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import io.github.stainlessstasis.manifold.port.client.GeometryCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -21,7 +21,7 @@ public final class MultiblockPreviewSubmission {
     private MultiblockPreviewSubmission() {}
 
     public static void submit(
-            PoseStack poseStack, SubmitNodeCollector collector, Level level,
+            PoseStack poseStack, GeometryCollector collector, Level level,
             Multiblock<?> previewer, BlockState previewState,
             BlockPos origin, Direction facing, Color tint
     ) {
@@ -32,8 +32,8 @@ public final class MultiblockPreviewSubmission {
         MultiblockRenderer<?, ?> renderer = MultiblockPreviewRegistry.get(blockEntity.getType());
         if (renderer == null) return;
 
-        int light = LevelRenderer.getLightCoords(level, origin);
-        Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().position();
+        int light = LevelRenderer.getLightColor(level, origin);
+        Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
 
         poseStack.pushPose();
         poseStack.translate(origin.getX() - camPos.x, origin.getY() - camPos.y, origin.getZ() - camPos.z);

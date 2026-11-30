@@ -49,7 +49,7 @@ public final class CableGeometry {
         float offsetZ = deltaX * offsetFactor;
 
         Vec3 midpoint = startPos.lerp(endPos, 0.5);
-        int lightCoords = LevelRenderer.getLightCoords(level, BlockPos.containing(midpoint));
+        int lightCoords = LevelRenderer.getLightColor(level, BlockPos.containing(midpoint));
 
         for (int step = 0; step <= SEGMENTS; step++) {
             addVertexPair(builder, pose, deltaX, deltaY, deltaZ, CABLE_WIDTH, offsetX, offsetZ, step, false, lightCoords, red, green, blue, alpha);

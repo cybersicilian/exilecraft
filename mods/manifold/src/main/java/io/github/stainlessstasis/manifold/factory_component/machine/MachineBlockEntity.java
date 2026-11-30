@@ -15,7 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,17 +25,18 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
-import org.jspecify.annotations.NonNull;
+import io.github.stainlessstasis.manifold.port.MenuDataProvider;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_X;
 import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_Y;
 
-public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine> implements MenuProvider, IMenuProviderExtension {
-    private static final Identifier DEFAULT_RECIPE_ID = Manifold.id("basic_processing");
-    private Identifier pendingRecipeId; // for the presetrecipe command
+public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine> implements MenuDataProvider {
+    private static final ResourceLocation DEFAULT_RECIPE_ID = Manifold.id("basic_processing");
+    private ResourceLocation pendingRecipeId; // for the presetrecipe command
     private static final double DEMAND_MW = 4d;
 
     private static final int[] INPUT_X = {21};
@@ -85,7 +86,7 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
         tryApplyPendingRecipe();
     }
 
-    public void setPendingRecipe(Identifier recipeId) {
+    public void setPendingRecipe(ResourceLocation recipeId) {
         this.pendingRecipeId = recipeId;
         tryApplyPendingRecipe();
     }
@@ -93,7 +94,7 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
     private void tryApplyPendingRecipe() {
         if (pendingRecipeId == null || machine == null) return;
 
-        Identifier recipeId = pendingRecipeId;
+        ResourceLocation recipeId = pendingRecipeId;
         pendingRecipeId = null;
 
         MachineRecipe recipe = ManifoldMachineRecipes.get(recipeId);
@@ -122,7 +123,7 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
     }
 
     @Override
-    public void writeClientSideData(@NonNull AbstractContainerMenu menu, @NonNull RegistryFriendlyByteBuf buf) {
+    public void writeClientSideData(@Nullable AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buf) {
         buf.writeBlockPos(getBlockPos());
         writeRecipe(buf, machine.getRecipe());
 
@@ -139,8 +140,8 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
     }
 
     private static void writeRecipe(RegistryFriendlyByteBuf buf, MachineRecipe recipe) {
-        buf.writeIdentifier(recipe.id());
-        buf.writeIdentifier(recipe.machineType());
+        buf.writeResourceLocation(recipe.id());
+        buf.writeResourceLocation(recipe.machineType());
         writeIngredients(buf, recipe.inputs());
         writeIngredients(buf, recipe.outputs());
         buf.writeVarLong(recipe.durationTicks());
@@ -149,13 +150,13 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
     private static void writeIngredients(RegistryFriendlyByteBuf buf, List<RecipeIngredient> ingredients) {
         buf.writeVarInt(ingredients.size());
         for (RecipeIngredient ingredient : ingredients) {
-            buf.writeIdentifier(ingredient.itemId());
+            buf.writeResourceLocation(ingredient.itemId());
             buf.writeVarInt(ingredient.amount());
         }
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, @NonNull Inventory playerInventory, @NonNull Player player) {
+    public AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
         if (!(level instanceof ServerLevel serverLevel)) return null;
         return new MachineMenu(
                 containerId, playerInventory, machine, getPowerDemand(),
@@ -167,7 +168,7 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
     }
 
     @Override
-    public @NonNull Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.translatable("block.manifold.machine");
     }
 

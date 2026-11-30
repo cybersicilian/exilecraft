@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.UseOnContext;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,7 +24,7 @@ public class CableCutterItem extends PowerLinkItem {
     }
 
     @Override
-    public @NonNull InteractionResult useOn(UseOnContext context) {
+    public @NotNull InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         if (!(player instanceof ServerPlayer) || !(context.getLevel() instanceof ServerLevel serverLevel)) {
             return InteractionResult.PASS;
@@ -38,13 +38,13 @@ public class CableCutterItem extends PowerLinkItem {
 
         if (player.isCrouching()) {
             selectionByPlayer.remove(player.getUUID());
-            player.sendOverlayMessage(Component.literal("Cut selection cleared"));
-            return InteractionResult.SUCCESS_SERVER;
+            player.displayClientMessage(Component.literal("Cut selection cleared"), true);
+            return InteractionResult.SUCCESS;
         }
 
         PowerGrid powerGrid = FactoryNetwork.get(serverLevel).getPowerGrid();
         if (!powerGrid.getNodes().contains(resolvedGlobalPos)) {
-            player.sendOverlayMessage(Component.literal("That's not connected to the power grid"));
+            player.displayClientMessage(Component.literal("That's not connected to the power grid"), true);
             return InteractionResult.FAIL;
         }
 
@@ -52,27 +52,27 @@ public class CableCutterItem extends PowerLinkItem {
 
         if (selectionStart == null) {
             selectionByPlayer.put(player.getUUID(), resolvedGlobalPos);
-            player.sendOverlayMessage(Component.literal(
+            player.displayClientMessage(Component.literal(
                     "Selected " + resolvedBlockPos.toShortString() + " - click the other end of a cable to cut it")
-            );
-            return InteractionResult.SUCCESS_SERVER;
+            , true);
+            return InteractionResult.SUCCESS;
         }
 
         if (selectionStart.equals(resolvedGlobalPos)) {
-            player.sendOverlayMessage(Component.literal("Select a different block to cut a connection"));
-            return InteractionResult.SUCCESS_SERVER;
+            player.displayClientMessage(Component.literal("Select a different block to cut a connection"), true);
+            return InteractionResult.SUCCESS;
         }
 
         if (!powerGrid.hasEdge(selectionStart, resolvedGlobalPos)) {
-            player.sendOverlayMessage(Component.literal("Those blocks aren't directly connected"));
+            player.displayClientMessage(Component.literal("Those blocks aren't directly connected"), true);
             selectionByPlayer.put(player.getUUID(), resolvedGlobalPos);
             return InteractionResult.FAIL;
         }
 
         powerGrid.removeEdge(selectionStart, resolvedGlobalPos);
         selectionByPlayer.remove(player.getUUID());
-        player.sendOverlayMessage(Component.literal(
-                "Cut cable " + selectionStart.pos().toShortString() + " -> " + resolvedBlockPos.toShortString()));
-        return InteractionResult.SUCCESS_SERVER;
+        player.displayClientMessage(Component.literal(
+                "Cut cable " + selectionStart.pos().toShortString() + " -> " + resolvedBlockPos.toShortString()), true);
+        return InteractionResult.SUCCESS;
     }
 }

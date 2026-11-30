@@ -12,11 +12,11 @@ import io.github.stainlessstasis.manifold.registry.ManifoldBlocks;
 import io.github.stainlessstasis.manifold.registry.ManifoldMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -80,8 +80,8 @@ public class MachineMenu extends AbstractFactoryMenu implements ProgressBar {
     }
 
     private static MachineRecipe readRecipe(RegistryFriendlyByteBuf buf) {
-        Identifier id = buf.readIdentifier();
-        Identifier machineType = buf.readIdentifier();
+        ResourceLocation id = buf.readResourceLocation();
+        ResourceLocation machineType = buf.readResourceLocation();
         List<RecipeIngredient> inputs = readIngredients(buf);
         List<RecipeIngredient> outputs = readIngredients(buf);
         long duration = buf.readVarLong();
@@ -92,7 +92,7 @@ public class MachineMenu extends AbstractFactoryMenu implements ProgressBar {
         int count = buf.readVarInt();
         List<RecipeIngredient> list = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
-            list.add(new RecipeIngredient(buf.readIdentifier(), buf.readVarInt()));
+            list.add(new RecipeIngredient(buf.readResourceLocation(), buf.readVarInt()));
         }
         return list;
     }
@@ -132,7 +132,7 @@ public class MachineMenu extends AbstractFactoryMenu implements ProgressBar {
     }
 
     @Override
-    public boolean stillValid(@NonNull Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return AbstractContainerMenu.stillValid(access, player, ManifoldBlocks.MACHINE.get());
     }
 

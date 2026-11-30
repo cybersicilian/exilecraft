@@ -13,13 +13,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.permissions.Permissions;
 
 import java.util.List;
 import java.util.function.Predicate;
 
 public final class PowerDebugCommands {
-    private static final Predicate<CommandSourceStack> GAMEMASTER = source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+    private static final Predicate<CommandSourceStack> GAMEMASTER = source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
 
     private PowerDebugCommands() {}
 

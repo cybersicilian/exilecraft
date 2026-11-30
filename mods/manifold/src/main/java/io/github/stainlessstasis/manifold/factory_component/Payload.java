@@ -1,20 +1,20 @@
 package io.github.stainlessstasis.manifold.factory_component;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
 /**
  * Representation of "a thing moving through the factory."
  */
-public record Payload(Identifier itemId, int count, @Nullable Map<String, Object> extraData) {
-    public Payload(Identifier itemId) {
+public record Payload(ResourceLocation itemId, int count, @Nullable Map<String, Object> extraData) {
+    public Payload(ResourceLocation itemId) {
         this(itemId, 1, null);
     }
 
-    public Payload(Identifier itemId, int count) {
+    public Payload(ResourceLocation itemId, int count) {
         this(itemId, count, null);
     }
 
@@ -27,7 +27,7 @@ public record Payload(Identifier itemId, int count, @Nullable Map<String, Object
     }
 
     @Override
-    public @NonNull String toString() {
+    public @NotNull String toString() {
         return "Payload(" + itemId + (count != 1 ? " x" + count : "") + ")";
     }
 }

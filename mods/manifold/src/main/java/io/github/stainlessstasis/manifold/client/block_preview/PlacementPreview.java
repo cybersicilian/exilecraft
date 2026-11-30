@@ -23,7 +23,8 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import io.github.stainlessstasis.manifold.port.client.SubmitCustomGeometryEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 import java.awt.*;
 
@@ -31,8 +32,11 @@ import java.awt.*;
 public class PlacementPreview {
     public static final Color VALID_COLOR = new Color(0x8000FFFF, true);
     public static final Color INVALID_COLOR = new Color(0x80FF0000, true);
-
     @SubscribeEvent
+    public static void onRenderStage(RenderLevelStageEvent event) {
+        SubmitCustomGeometryEvent.dispatch(event, PlacementPreview::renderPreview);
+    }
+
     public static void renderPreview(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;

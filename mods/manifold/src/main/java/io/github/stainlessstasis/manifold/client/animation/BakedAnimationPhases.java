@@ -2,14 +2,14 @@ package io.github.stainlessstasis.manifold.client.animation;
 
 import io.github.stainlessstasis.manifold.animation.PhasedAnimationStates;
 import net.minecraft.client.animation.AnimationDefinition;
-import net.minecraft.client.animation.KeyframeAnimation;
+import io.github.stainlessstasis.manifold.port.client.BakedAnimation;
 import net.minecraft.client.model.geom.ModelPart;
 
 public class BakedAnimationPhases {
-    private final KeyframeAnimation idle;
-    private final KeyframeAnimation startup;
-    private final KeyframeAnimation loop;
-    private final KeyframeAnimation cooldown;
+    private final BakedAnimation idle;
+    private final BakedAnimation startup;
+    private final BakedAnimation loop;
+    private final BakedAnimation cooldown;
 
     public BakedAnimationPhases(
             ModelPart root,
@@ -18,10 +18,10 @@ public class BakedAnimationPhases {
             AnimationDefinition loopDefinition,
             AnimationDefinition cooldownDefinition
     ) {
-        this.idle = idleDefinition.bake(root);
-        this.startup = startupDefinition.bake(root);
-        this.loop = loopDefinition.bake(root);
-        this.cooldown = cooldownDefinition.bake(root);
+        this.idle = BakedAnimation.bake(idleDefinition, root);
+        this.startup = BakedAnimation.bake(startupDefinition, root);
+        this.loop = BakedAnimation.bake(loopDefinition, root);
+        this.cooldown = BakedAnimation.bake(cooldownDefinition, root);
     }
 
     public void apply(PhasedAnimationStates states, float ageInTicks) {

@@ -6,7 +6,7 @@ import net.minecraft.world.level.Level;
 import java.util.function.Predicate;
 
 public final class PlacementPreviewChecker {
-    private static Predicate<Context> predicate = _ -> true;
+    private static Predicate<Context> predicate = unused -> true;
 
     private PlacementPreviewChecker() {}
 

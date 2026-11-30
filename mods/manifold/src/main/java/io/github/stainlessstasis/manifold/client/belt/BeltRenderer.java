@@ -7,18 +7,15 @@ import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlock;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.stainlessstasis.manifold.port.client.GeometryCollector;
 import io.github.stainlessstasis.manifold.util.BeltConstants;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.item.ItemModelResolver;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -26,40 +23,50 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
-public class BeltRenderer implements BlockEntityRenderer<BeltBlockEntity, BeltRenderState> {
+/**
+ * 1.21.1 port (FORK.md): 26.1 splits a block entity renderer into extractRenderState and submit; 1.21.1 has one
+ * render call, so render() runs upstream's extract into a per-entity {@link BeltRenderState} and then its submit.
+ * Items are drawn with the ItemRenderer instead of 26.1's ItemStackRenderState. Flywheel visuals replace this (#1147).
+ */
+public class BeltRenderer implements BlockEntityRenderer<BeltBlockEntity> {
     private static final float Z_FIGHTING_ADJUSTMENT = 0.001f;
 
-    private final ItemModelResolver itemModelResolver;
-    private final SpriteGetter sprites;
+    private final ItemRenderer itemRenderer;
+    // One render state per belt (26.1 keeps it per render pass); weak so unloaded belts drop theirs.
+    private final Map<BeltBlockEntity, BeltRenderState> renderStates = new WeakHashMap<>();
     private final Vector3f scratchP0 = new Vector3f();
     private final Vector3f scratchP1 = new Vector3f();
     private final Vector3f scratchP2 = new Vector3f();
     private final Vector3f scratchP3 = new Vector3f();
 
     public BeltRenderer(BlockEntityRendererProvider.Context context) {
-        this.itemModelResolver = context.itemModelResolver();
-        this.sprites = context.sprites();
+        this.itemRenderer = context.getItemRenderer();
     }
 
     @Override
-    public @NonNull BeltRenderState createRenderState() {
-        return new BeltRenderState();
-    }
-
-    @Override
-    public void extractRenderState(
-            @NonNull BeltBlockEntity blockEntity, @NonNull BeltRenderState renderState, float partialTick,
-            @NonNull Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
+    public void render(
+            @NotNull BeltBlockEntity blockEntity, float partialTick, @NotNull PoseStack poseStack,
+            @NotNull MultiBufferSource bufferSource, int packedLight, int packedOverlay
     ) {
-        BlockEntityRenderState.extractBase(blockEntity, renderState, crumblingOverlay);
+        BeltRenderState renderState = renderStates.computeIfAbsent(blockEntity, unused -> new BeltRenderState());
+        renderState.lightCoords = packedLight;
+        Vec3 cameraPosition = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        extractRenderState(blockEntity, renderState, partialTick, cameraPosition);
+        submit(renderState, poseStack, new GeometryCollector(bufferSource), blockEntity.getLevel());
+    }
+
+    private void extractRenderState(
+            BeltBlockEntity blockEntity, BeltRenderState renderState, float partialTick, Vec3 cameraPosition
+    ) {
 
         BlockState ownState = blockEntity.getBlockState();
         renderState.shape = ownState.getValue(BeltBlock.SHAPE);
@@ -186,26 +193,23 @@ public class BeltRenderer implements BlockEntityRenderer<BeltBlockEntity, BeltRe
         itemRenderData.itemId = snapshot.itemId();
 
         ItemStack itemStack = PayloadItems.toItemStack(snapshot.itemId(), 1);
-        if (itemStack != null) {
-            itemModelResolver.updateForTopItem(itemRenderData.itemStackRenderState, itemStack, ItemDisplayContext.FIXED, blockEntity.getLevel(), null, 0);
-        }
+        itemRenderData.itemStack = itemStack != null ? itemStack : ItemStack.EMPTY;
         return itemRenderData;
     }
 
-    @Override
-    public void submit(
-            @NonNull BeltRenderState renderState, @NonNull PoseStack poseStack, @NonNull SubmitNodeCollector collector, @NonNull CameraRenderState cameraRenderState
+    private void submit(
+            BeltRenderState renderState, PoseStack poseStack, GeometryCollector collector, @Nullable Level level
     ) {
         submitBeltStrip(renderState, poseStack, collector);
 
         for (BeltRenderState.BeltItemRenderData item : renderState.items) {
-            submitItem(renderState, item, poseStack, collector);
+            submitItem(renderState, item, poseStack, collector, level);
         }
     }
 
     private void submitItem(
             BeltRenderState renderState, BeltRenderState.BeltItemRenderData itemRenderData,
-            PoseStack poseStack, SubmitNodeCollector collector
+            PoseStack poseStack, GeometryCollector collector, @Nullable Level level
     ) {
         Vec3 offset = BeltGeometry.localOffsetAt(renderState.shape, renderState.reversed, itemRenderData.localT);
         offset = offset.add(0, 0.05, 0);
@@ -225,13 +229,16 @@ public class BeltRenderer implements BlockEntityRenderer<BeltBlockEntity, BeltRe
         poseStack.mulPose(Axis.XP.rotationDegrees(90f));
         poseStack.scale(BeltConstants.SCALE, BeltConstants.SCALE, BeltConstants.SCALE);
 
-        itemRenderData.itemStackRenderState.submit(poseStack, collector, renderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        if (!itemRenderData.itemStack.isEmpty()) {
+            itemRenderer.renderStatic(itemRenderData.itemStack, ItemDisplayContext.FIXED, renderState.lightCoords,
+                    OverlayTexture.NO_OVERLAY, poseStack, collector.buffers(), level, 0);
+        }
         poseStack.popPose();
     }
 
-    private void submitBeltStrip(BeltRenderState renderState, PoseStack poseStack, SubmitNodeCollector collector) {
+    private void submitBeltStrip(BeltRenderState renderState, PoseStack poseStack, GeometryCollector collector) {
         TextureAtlasSprite sprite = BeltRenderUtils.spriteFor(renderState.shape);
-        RenderType renderType = RenderTypes.entityCutout(sprite.atlasLocation());
+        RenderType renderType = RenderType.entityCutout(sprite.atlasLocation());
         List<BeltGeometry.BeltStripQuad> quads = BeltGeometry.stripQuadsFor(renderState.shape, renderState.cornerSegments);
 
         boolean flip = BeltRenderUtils.needsMirror(renderState.shape, renderState.reversed);

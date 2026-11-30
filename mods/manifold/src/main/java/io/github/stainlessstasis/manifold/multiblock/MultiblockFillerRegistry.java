@@ -2,7 +2,7 @@ package io.github.stainlessstasis.manifold.multiblock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -14,7 +14,7 @@ public final class MultiblockFillerRegistry {
     private MultiblockFillerRegistry() {}
 
     public static void register(Level level, BlockPos fillerPos, BlockPos controllerPos) {
-        BY_LEVEL.computeIfAbsent(level, _ -> new ConcurrentHashMap<>())
+        BY_LEVEL.computeIfAbsent(level, unused -> new ConcurrentHashMap<>())
                 .put(fillerPos.immutable(), controllerPos.immutable());
     }
 

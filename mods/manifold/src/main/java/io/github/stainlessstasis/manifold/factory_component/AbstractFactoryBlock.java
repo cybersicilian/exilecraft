@@ -16,9 +16,8 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.redstone.Orientation;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class AbstractFactoryBlock extends BaseEntityBlock {
     protected AbstractFactoryBlock(Properties properties) {
@@ -26,12 +25,12 @@ public abstract class AbstractFactoryBlock extends BaseEntityBlock {
     }
 
     @Override
-    public @NonNull RenderShape getRenderShape(@NonNull BlockState state) {
+    public @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected void onPlace(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull BlockState oldState, boolean movedByPiston) {
+    protected void onPlace(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (!oldState.is(state.getBlock()) && level instanceof ServerLevel serverLevel) {
             FactoryLinking.relinkSelfAndNeighbors(serverLevel, pos);
@@ -40,7 +39,7 @@ public abstract class AbstractFactoryBlock extends BaseEntityBlock {
 
     @Override
     public void setPlacedBy(
-            @NonNull Level level, @NonNull BlockPos pos, @NonNull BlockState state, @Nullable LivingEntity placer, @NonNull ItemStack stack
+            @NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @Nullable LivingEntity placer, @NotNull ItemStack stack
     ) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level.isClientSide()) return;
@@ -51,8 +50,8 @@ public abstract class AbstractFactoryBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void neighborChanged(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Block block, @Nullable Orientation orientation, boolean movedByPiston) {
-        super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+    protected void neighborChanged(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Block block, @NotNull BlockPos fromPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, block, fromPos, movedByPiston);
         if (level instanceof ServerLevel serverLevel) {
             notifyNeighborChanged(level.getBlockEntity(pos), serverLevel);
         }
@@ -60,9 +59,15 @@ public abstract class AbstractFactoryBlock extends BaseEntityBlock {
 
     protected abstract void notifyNeighborChanged(BlockEntity blockEntity, ServerLevel level);
 
+    // 1.21.1 port: 26.1 calls affectNeighborsAfterRemoval itself; here onRemove calls it, guarded so a state change is not a removal.
     @Override
-    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, boolean movedByPiston) {
-        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+    protected void onRemove(@NotNull BlockState state, @NotNull Level anyLevel, @NotNull BlockPos pos, @NotNull BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, anyLevel, pos, newState, movedByPiston);
+        if (state.is(newState.getBlock()) || !(anyLevel instanceof ServerLevel level)) return;
+        affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+    }
+
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
 
         if (this instanceof Multiblock<?> multiblock) {
             multiblock.demolishMultiblockFillers(level, pos, DirectionalOffset.facingOf(state));

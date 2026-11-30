@@ -4,7 +4,7 @@ import com.mojang.math.Constants;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +27,7 @@ public class BeltLane implements Port {
         public double getPosition() { return position; }
     }
 
-    public record ItemSnapshot(long id, double position, Identifier itemId) {}
+    public record ItemSnapshot(long id, double position, ResourceLocation itemId) {}
 
     private final UUID id;
     private boolean ticking = false;
@@ -326,7 +326,7 @@ public class BeltLane implements Port {
         return snapshots;
     }
 
-    public void restoreItem(Identifier itemId, double position, long id) {
+    public void restoreItem(ResourceLocation itemId, double position, long id) {
         long resolvedId = (id >= 0) ? id : nextItemId;
         items.add(new BeltItem(resolvedId, new Payload(itemId), position));
         if (resolvedId >= nextItemId) nextItemId = resolvedId + 1;

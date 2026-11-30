@@ -4,8 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Constants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import io.github.stainlessstasis.manifold.port.client.GeometryCollector;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
@@ -14,12 +14,12 @@ import java.awt.Color;
 public final class BoxOutlineRenderer {
     private BoxOutlineRenderer() {}
 
-    public static void render(PoseStack poseStack, SubmitNodeCollector collector, BlockPos min, BlockPos max, Color color) {
+    public static void render(PoseStack poseStack, GeometryCollector collector, BlockPos min, BlockPos max, Color color) {
         float sizeX = max.getX() - min.getX() + 1;
         float sizeY = max.getY() - min.getY() + 1;
         float sizeZ = max.getZ() - min.getZ() + 1;
 
-        Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().position();
+        Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         float ox = (float) (min.getX() - camPos.x);
         float oy = (float) (min.getY() - camPos.y);
         float oz = (float) (min.getZ() - camPos.z);
@@ -31,7 +31,7 @@ public final class BoxOutlineRenderer {
 
         poseStack.pushPose();
         poseStack.translate(ox, oy, oz);
-        collector.submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, buffer) ->
+        collector.submitCustomGeometry(poseStack, RenderType.lines(), (pose, buffer) ->
                 emitBoxOutline(pose, buffer, 0, 0, 0, sizeX, sizeY, sizeZ, r, g, b, a)
         );
         poseStack.popPose();
@@ -78,7 +78,7 @@ public final class BoxOutlineRenderer {
             dz /= length;
         }
 
-        buffer.addVertex(pose, x0, y0, z0).setColor(r, g, b, a).setNormal(pose, dx, dy, dz).setLineWidth(2);
-        buffer.addVertex(pose, x1, y1, z1).setColor(r, g, b, a).setNormal(pose, dx, dy, dz).setLineWidth(2);
+        buffer.addVertex(pose, x0, y0, z0).setColor(r, g, b, a).setNormal(pose, dx, dy, dz);
+        buffer.addVertex(pose, x1, y1, z1).setColor(r, g, b, a).setNormal(pose, dx, dy, dz);
     }
 }

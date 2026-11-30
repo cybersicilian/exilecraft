@@ -372,7 +372,7 @@ public class PowerGrid {
         Map<GlobalPos, List<GlobalPos>> groups = new HashMap<>();
         for (GlobalPos pos : nodes) {
             GlobalPos root = find(pos);
-            groups.computeIfAbsent(root, _ -> new ArrayList<>()).add(pos);
+            groups.computeIfAbsent(root, unused -> new ArrayList<>()).add(pos);
         }
 
         List<PowerNetwork> result = new ArrayList<>(groups.size());

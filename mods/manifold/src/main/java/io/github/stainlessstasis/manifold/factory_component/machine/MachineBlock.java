@@ -8,7 +8,7 @@ import io.github.stainlessstasis.manifold.registry.ManifoldBlockEntities;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class MachineBlock extends AbstractDirectionalFactoryBlock {
     private static final VoxelShape VISUAL_SHAPE = Shapes.box(-0.125, 0.0, -0.125, 1.125, 1.25, 1.125);
@@ -37,12 +37,12 @@ public class MachineBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
     @Override
-    protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hitResult) {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
@@ -56,19 +56,19 @@ public class MachineBlock extends AbstractDirectionalFactoryBlock {
             return InteractionResult.PASS;
         }
 
-        player.openMenu(machineBE);
+        io.github.stainlessstasis.manifold.port.MenuDataProvider.open(player, machineBE);
         return InteractionResult.CONSUME;
     }
 
     @Override
-    public void setPlacedBy(@NonNull Level level, @NonNull BlockPos pos, @NonNull BlockState state,
-                               @org.jetbrains.annotations.Nullable LivingEntity placer, @NonNull ItemStack stack) {
+    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,
+                               @org.jetbrains.annotations.Nullable LivingEntity placer, @NotNull ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
 
         if (!(level instanceof ServerLevel)) return;
         if (!(placer instanceof ServerPlayer player)) return;
 
-        Identifier presetRecipeId = PlacementRecipePresets.get(player.getUUID());
+        ResourceLocation presetRecipeId = PlacementRecipePresets.get(player.getUUID());
         if (presetRecipeId == null) return;
 
         if (!(level.getBlockEntity(pos) instanceof MachineBlockEntity machineBE)) return;
@@ -76,7 +76,7 @@ public class MachineBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new MachineBlockEntity(ManifoldBlockEntities.MACHINE.get(), pos, state);
     }
 
@@ -86,7 +86,7 @@ public class MachineBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, boolean movedByPiston) {
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         FactoryNetwork network = FactoryNetwork.get(level);
         GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
@@ -95,12 +95,12 @@ public class MachineBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    protected @NonNull VoxelShape getShape(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull CollisionContext context) {
+    protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return VISUAL_SHAPE;
     }
 
     @Override
-    protected @NonNull VoxelShape getCollisionShape(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull CollisionContext context) {
+    protected @NotNull VoxelShape getCollisionShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return COLLISION_SHAPE;
     }
 }

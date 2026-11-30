@@ -2,12 +2,11 @@ package io.github.stainlessstasis.manifold.client.radial_menu;
 
 import io.github.stainlessstasis.manifold.client.util.GuiRenderUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.apache.commons.lang3.StringUtils;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -51,7 +50,7 @@ public class RadialMenuScreen<T> extends Screen {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, width, height, BACKDROP_COLOR);
 
         hoveredIndex = resolveHoveredIndex(mouseX, mouseY);
@@ -68,7 +67,7 @@ public class RadialMenuScreen<T> extends Screen {
         }
     }
 
-    private void renderWedges(GuiGraphicsExtractor graphics) {
+    private void renderWedges(GuiGraphics graphics) {
         int count = options.size();
         if (count == 0) return;
 
@@ -96,24 +95,24 @@ public class RadialMenuScreen<T> extends Screen {
         }
     }
 
-    private void drawSpoke(GuiGraphicsExtractor graphics, double angleDeg, int color, int halfThickness) {
-        graphics.pose().pushMatrix();
-        graphics.pose().translate(centerX, centerY);
-        graphics.pose().rotate((float) Math.toRadians(angleDeg));
+    private void drawSpoke(GuiGraphics graphics, double angleDeg, int color, int halfThickness) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(centerX, centerY, 0);
+        graphics.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees((float) angleDeg));
 
         graphics.fill(-halfThickness, -RING_OUTER_RADIUS, halfThickness, -RING_INNER_RADIUS, color);
 
-        graphics.pose().popMatrix();
+        graphics.pose().popPose();
     }
 
-    private void renderIcon(GuiGraphicsExtractor graphics, int index) {
+    private void renderIcon(GuiGraphics graphics, int index) {
         RadialMenuOption<T> option = options.get(index);
         double rad = Math.toRadians(index * (360d / options.size()));
 
         int iconX = Math.round(centerX + (float) (Math.sin(rad) * ICON_RADIUS)) - ICON_SIZE / 2;
         int iconY = Math.round(centerY - (float) (Math.cos(rad) * ICON_RADIUS)) - ICON_SIZE / 2;
 
-        graphics.item(option.icon(), iconX, iconY);
+        graphics.renderItem(option.icon(), iconX, iconY);
     }
 
     /**
@@ -158,8 +157,8 @@ public class RadialMenuScreen<T> extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == GLFW_MOUSE_BUTTON_LEFT && hoveredIndex >= 0 && hoveredIndex < options.size()) {
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == GLFW_MOUSE_BUTTON_LEFT && hoveredIndex >= 0 && hoveredIndex < options.size()) {
             T selected = options.get(hoveredIndex).value();
             onClose();
             onSelect.accept(selected);

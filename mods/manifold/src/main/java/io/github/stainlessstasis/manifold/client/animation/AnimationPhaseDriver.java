@@ -46,7 +46,7 @@ public class AnimationPhaseDriver {
     private AnimationPhase tickStartup(
             PhasedAnimationStates states, long gameTime, float ageInTicks, AnimationPhaseTransition transition
     ) {
-        long elapsedMs = states.startup.getTimeInMillis(ageInTicks);
+        long elapsedMs = PhasedAnimationStates.timeInMillis(states.startup, ageInTicks);
         if (elapsedMs < startupLengthMs) {
             return AnimationPhase.STARTUP;
         }
@@ -73,7 +73,7 @@ public class AnimationPhaseDriver {
     private AnimationPhase tickCooldown(
             PhasedAnimationStates states, long gameTime, float ageInTicks, AnimationPhaseTransition transition
     ) {
-        long elapsedMs = states.cooldown.getTimeInMillis(ageInTicks);
+        long elapsedMs = PhasedAnimationStates.timeInMillis(states.cooldown, ageInTicks);
         if (elapsedMs < cooldownLengthMs) {
             return AnimationPhase.COOLDOWN;
         }

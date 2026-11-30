@@ -4,8 +4,8 @@ import io.github.stainlessstasis.manifold.factory_component.FactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
-import org.jspecify.annotations.Nullable;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -19,7 +19,7 @@ public class Merger implements FactoryComponent {
     /** The index of which input the merger is accepting from. Mergers merge payloads as round-robin */
     private int nextInputIndex = 0;
 
-    public static Merger restore(int nextInputIndex, Map<Direction, Integer> inputFaces, Identifier[] bufferedItemIds) {
+    public static Merger restore(int nextInputIndex, Map<Direction, Integer> inputFaces, ResourceLocation[] bufferedItemIds) {
         Merger merger = new Merger();
         merger.nextInputIndex = nextInputIndex;
         for (var entry : inputFaces.entrySet()) merger.assignInputFace(entry.getKey(), entry.getValue());
@@ -55,8 +55,8 @@ public class Merger implements FactoryComponent {
     @Override
     public int outputSlotCount() { return 1; }
 
-    public Identifier[] getBufferedItemIds() {
-        Identifier[] result = new Identifier[MAX_INPUTS];
+    public ResourceLocation[] getBufferedItemIds() {
+        ResourceLocation[] result = new ResourceLocation[MAX_INPUTS];
         for (int i = 0; i < MAX_INPUTS; i++) result[i] = (buffer[i] != null) ? buffer[i].itemId() : null;
         return result;
     }

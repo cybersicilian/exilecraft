@@ -5,11 +5,11 @@ import io.github.stainlessstasis.manifold.factory_component.generator.Generator;
 import io.github.stainlessstasis.manifold.recipe.ManifoldGeneratorFuels;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class GeneratorFuelSlot extends Slot {
     private final Generator generator;
@@ -20,8 +20,8 @@ public class GeneratorFuelSlot extends Slot {
     }
 
     @Override
-    public @NonNull ItemStack safeInsert(@NonNull ItemStack stack, int amount) {
-        Identifier stackItemId = ItemUtils.idOf(stack.getItem());
+    public @NotNull ItemStack safeInsert(@NotNull ItemStack stack, int amount) {
+        ResourceLocation stackItemId = ItemUtils.idOf(stack.getItem());
         if (!ManifoldGeneratorFuels.isValidFuel(generator.getGeneratorType(), stackItemId)) return stack;
 
         int toInsert = Math.min(amount, stack.getCount());
@@ -37,30 +37,30 @@ public class GeneratorFuelSlot extends Slot {
     }
 
     @Override
-    public @NonNull ItemStack getItem() {
-        Identifier itemId = generator.getHeldItemId();
+    public @NotNull ItemStack getItem() {
+        ResourceLocation itemId = generator.getHeldItemId();
         int count = generator.getHeldCount();
         if (itemId == null || count <= 0) return ItemStack.EMPTY;
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(itemId), count);
+        return new ItemStack(BuiltInRegistries.ITEM.get(itemId), count);
     }
 
     @Override
-    public boolean mayPlace(@NonNull ItemStack stack) {
-        Identifier stackItemId = ItemUtils.idOf(stack.getItem());
+    public boolean mayPlace(@NotNull ItemStack stack) {
+        ResourceLocation stackItemId = ItemUtils.idOf(stack.getItem());
         return ManifoldGeneratorFuels.isValidFuel(generator.getGeneratorType(), stackItemId);
     }
 
     @Override
-    public @NonNull ItemStack remove(int amount) {
-        Identifier itemId = generator.getHeldItemId();
+    public @NotNull ItemStack remove(int amount) {
+        ResourceLocation itemId = generator.getHeldItemId();
         int taken = generator.tryExtractHeld(amount);
         if (taken <= 0 || itemId == null) return ItemStack.EMPTY;
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(itemId), taken);
+        return new ItemStack(BuiltInRegistries.ITEM.get(itemId), taken);
     }
 
     @Override
-    public void set(@NonNull ItemStack stack) {
-        Identifier itemId = stack.isEmpty() ? null : ItemUtils.idOf(stack.getItem());
+    public void set(@NotNull ItemStack stack) {
+        ResourceLocation itemId = stack.isEmpty() ? null : ItemUtils.idOf(stack.getItem());
         generator.setHeldClientSide(itemId, stack.getCount());
     }
 

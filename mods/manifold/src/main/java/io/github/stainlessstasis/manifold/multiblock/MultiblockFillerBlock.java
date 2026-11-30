@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class MultiblockFillerBlock extends BaseEntityBlock {
     public static final MapCodec<MultiblockFillerBlock> CODEC = simpleCodec(MultiblockFillerBlock::new);
@@ -26,24 +26,24 @@ public class MultiblockFillerBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
     @Override
-    public @NonNull RenderShape getRenderShape(@NonNull BlockState state) {
+    public @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
         return RenderShape.INVISIBLE;
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new MultiblockFillerBlockEntity(ManifoldBlockEntities.MULTIBLOCK_FILLER.get(), pos, state);
     }
 
     @Override
-    protected @NonNull InteractionResult useWithoutItem(
-            @NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos,
-            @NonNull Player player, @NonNull BlockHitResult hitResult
+    protected @NotNull InteractionResult useWithoutItem(
+            @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+            @NotNull Player player, @NotNull BlockHitResult hitResult
     ) {
         BlockPos controllerPos = controllerPosAt(level, pos);
         if (controllerPos == null) return InteractionResult.PASS;
@@ -55,9 +55,11 @@ public class MultiblockFillerBlock extends BaseEntityBlock {
         return controllerState.useWithoutItem(level, player, redirected);
     }
 
+    // 1.21.1 port: onRemove in place of 26.1's affectNeighborsAfterRemoval.
     @Override
-    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, boolean movedByPiston) {
-        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+    protected void onRemove(@NotNull BlockState state, @NotNull Level anyLevel, @NotNull BlockPos pos, @NotNull BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, anyLevel, pos, newState, movedByPiston);
+        if (state.is(newState.getBlock()) || !(anyLevel instanceof ServerLevel level)) return;
 
         if (MultiblockDemolition.isInProgress(level)) return;
         BlockPos controllerPos = MultiblockFillerRegistry.controllerPosAt(level, pos);
@@ -74,17 +76,17 @@ public class MultiblockFillerBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected float getShadeBrightness(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos) {
+    protected float getShadeBrightness(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
         return 1f;
     }
 
     @Override
-    protected boolean propagatesSkylightDown(@NonNull BlockState state) {
+    protected boolean propagatesSkylightDown(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
         return true;
     }
 
     @Override
-    protected @NonNull VoxelShape getOcclusionShape(@NonNull BlockState state) {
+    protected @NotNull VoxelShape getOcclusionShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
         return Shapes.empty();
     }
 }

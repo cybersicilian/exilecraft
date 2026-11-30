@@ -1,10 +1,10 @@
 package io.github.stainlessstasis.manifold.client.factory_component_screen;
 
 import io.github.stainlessstasis.manifold.menu.generator.GeneratorMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import static io.github.stainlessstasis.manifold.menu.GuiColors.*;
 
@@ -23,7 +23,7 @@ public class GeneratorScreen extends FactoryScreen<GeneratorMenu> {
     }
 
     @Override
-    protected void drawHeader(@NonNull GuiGraphicsExtractor graphics, int x, int y) {
+    protected void drawHeader(@NotNull GuiGraphics graphics, int x, int y) {
         int headerX = x + (imageWidth - HEADER_WIDTH) / 2;
         int headerY = y + HEADER_Y;
         drawHeaderFrame(graphics, headerX, headerY, HEADER_WIDTH, HEADER_HEIGHT);
@@ -60,7 +60,7 @@ public class GeneratorScreen extends FactoryScreen<GeneratorMenu> {
     }
 
     @Override
-    protected void drawFactorySlots(@NonNull GuiGraphicsExtractor graphics, int x, int y) {
+    protected void drawFactorySlots(@NotNull GuiGraphics graphics, int x, int y) {
         var slot = menu.slots.getFirst();
         int slotX = x + slot.x - 1;
         int slotY = y + slot.y - 1;

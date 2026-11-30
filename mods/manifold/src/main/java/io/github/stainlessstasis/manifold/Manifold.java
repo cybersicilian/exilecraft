@@ -2,7 +2,7 @@ package io.github.stainlessstasis.manifold;
 
 import io.github.stainlessstasis.manifold.network.ManifoldNetworkSetup;
 import io.github.stainlessstasis.manifold.registry.ManifoldRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -27,7 +27,7 @@ public class Manifold {
 
     private void commonSetup(FMLCommonSetupEvent event) {}
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MODID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 }

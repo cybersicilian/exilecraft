@@ -6,17 +6,17 @@ import io.github.stainlessstasis.manifold.factory_power.PowerConsumingFactoryCom
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class Producer implements PowerConsumingFactoryComponent {
-    public static final Identifier DEFAULT_ITEM_TYPE = ItemUtils.idOf(Items.RAW_IRON);
+    public static final ResourceLocation DEFAULT_ITEM_TYPE = ItemUtils.idOf(Items.RAW_IRON);
     public static final long DEFAULT_INTERVAL_TICKS = 1;
 
-    private Identifier itemId;
+    private ResourceLocation itemId;
     private long interval;
     private Port output;
     private final Scheduler scheduler;
@@ -29,7 +29,7 @@ public class Producer implements PowerConsumingFactoryComponent {
     private boolean powered = true;
     private long pausedRemainingTicks = -1; // -1 = not paused
 
-    private Producer(Identifier itemId, long interval, Port output, Scheduler scheduler, boolean active, int bufferedCount) {
+    private Producer(ResourceLocation itemId, long interval, Port output, Scheduler scheduler, boolean active, int bufferedCount) {
         if (output == null) throw new IllegalArgumentException("Producer needs an output Port");
         this.itemId = itemId;
         this.interval = interval;
@@ -39,7 +39,7 @@ public class Producer implements PowerConsumingFactoryComponent {
         this.bufferedCount = bufferedCount;
     }
 
-    public Producer(Identifier itemId, long interval, Port output, Scheduler scheduler) {
+    public Producer(ResourceLocation itemId, long interval, Port output, Scheduler scheduler) {
         this(itemId, interval, output, scheduler, true, 0);
         scheduleNextProduction(scheduler.getCurrentTick() + interval);
     }
@@ -49,7 +49,7 @@ public class Producer implements PowerConsumingFactoryComponent {
     }
 
     public static Producer restore(
-            Identifier itemId, long interval, Port output,
+            ResourceLocation itemId, long interval, Port output,
             Scheduler scheduler, boolean active, int bufferedCount, long nextProductionTick,
             boolean powered, long pausedRemainingTicks
     ) {
@@ -62,7 +62,7 @@ public class Producer implements PowerConsumingFactoryComponent {
         return producer;
     }
 
-    public void setOutput(@NonNull Port output) {
+    public void setOutput(@NotNull Port output) {
         this.output = output;
     }
 
@@ -201,13 +201,13 @@ public class Producer implements PowerConsumingFactoryComponent {
         this.bufferedCount = amount;
     }
 
-    public void setItemId(Identifier itemId) {
+    public void setItemId(ResourceLocation itemId) {
         this.itemId = itemId;
     }
     public void setItemId(Item item) {
         this.itemId = ItemUtils.idOf(item);
     }
-    public Identifier getItemId() {
+    public ResourceLocation getItemId() {
         return itemId;
     }
 

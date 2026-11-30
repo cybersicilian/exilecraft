@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class ProducerBlock extends AbstractDirectionalFactoryBlock {
     public static final MapCodec<ProducerBlock> CODEC = RecordCodecBuilder.mapCodec(instance ->
@@ -40,7 +40,7 @@ public class ProducerBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
@@ -49,7 +49,7 @@ public class ProducerBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new ProducerBlockEntity(ManifoldBlockEntities.PRODUCER.get(), pos, state);
     }
 
@@ -59,15 +59,15 @@ public class ProducerBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, boolean movedByPiston) {
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         FactoryNetwork.get(level).removeProducer(GlobalPos.of(level.dimension(), pos));
     }
 
     @Override
-    protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hitResult) {
         //noinspection DataFlowIssue - gamemode is nullable but should not be null here
-        if (!(level instanceof ServerLevel serverLevel) || !player.gameMode().isCreative()) return InteractionResult.PASS;
+        if (!(level instanceof ServerLevel serverLevel) || !player.isCreative()) return InteractionResult.PASS;
 
         GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
         Producer producer = FactoryNetwork.get(serverLevel).getProducer(globalPos);
@@ -85,12 +85,12 @@ public class ProducerBlock extends AbstractDirectionalFactoryBlock {
             } else {
                 producer.setInterval(producer.getInterval() + 1);
             }
-            player.sendOverlayMessage(Component.literal("Set producer interval to "+producer.getInterval()));
-            return InteractionResult.SUCCESS_SERVER;
+            player.displayClientMessage(Component.literal("Set producer interval to "+producer.getInterval()), true);
+            return InteractionResult.SUCCESS;
         } else {
             Item item = heldItem.getItem();
             producer.setItemId(item);
-            player.sendOverlayMessage(Component.literal("Set producer item to "+ ItemUtils.idOf(item)));
+            player.displayClientMessage(Component.literal("Set producer item to "+ ItemUtils.idOf(item)), true);
         }
 
         return InteractionResult.PASS;

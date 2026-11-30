@@ -5,11 +5,11 @@ import net.minecraft.core.Direction;
 
 public final class FactoryUtils {
     public static Direction getOutputDirection(BlockPos pos, BlockPos outputPos) {
+        // 1.21.1 port: getNearest has no fallback argument here; a zero vector already gives NORTH.
         return Direction.getNearest(
-                outputPos.getX() - pos.getX(),
-                0,
-                outputPos.getZ() - pos.getZ(),
-                Direction.NORTH // fallback
+                (float) (outputPos.getX() - pos.getX()),
+                0f,
+                (float) (outputPos.getZ() - pos.getZ())
         );
     }
 }

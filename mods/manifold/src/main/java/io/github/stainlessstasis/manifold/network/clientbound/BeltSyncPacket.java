@@ -8,10 +8,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -23,7 +23,7 @@ public record BeltSyncPacket(List<Entry> entries) implements CustomPacketPayload
         static final StreamCodec<ByteBuf, ItemSnapshotWire> ITEM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_LONG, w -> w.id,
                 ByteBufCodecs.DOUBLE, w -> w.position,
-                Identifier.STREAM_CODEC, w -> w.itemId,
+                ResourceLocation.STREAM_CODEC, w -> w.itemId,
                 ItemSnapshotWire::new
         );
 
@@ -39,7 +39,7 @@ public record BeltSyncPacket(List<Entry> entries) implements CustomPacketPayload
                 Entry::new
         );
 
-        record ItemSnapshotWire(long id, double position, Identifier itemId) {}
+        record ItemSnapshotWire(long id, double position, ResourceLocation itemId) {}
     }
 
     public static final Type<BeltSyncPacket> TYPE = new Type<>(Manifold.id("belt_sync"));
@@ -50,7 +50,7 @@ public record BeltSyncPacket(List<Entry> entries) implements CustomPacketPayload
     );
 
     @Override
-    public @NonNull Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 

@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class PowerProducerBlock extends AbstractDirectionalFactoryBlock {
     public static final double DEFAULT_SUPPLY_RATE = 20d;
@@ -36,7 +36,7 @@ public class PowerProducerBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
@@ -45,7 +45,7 @@ public class PowerProducerBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new PowerProducerBlockEntity(pos, state);
     }
 
@@ -53,7 +53,7 @@ public class PowerProducerBlock extends AbstractDirectionalFactoryBlock {
     protected void notifyNeighborChanged(BlockEntity blockEntity, ServerLevel level) {}
 
     @Override
-    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, boolean movedByPiston) {
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         FactoryNetwork network = FactoryNetwork.get(level);
         GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
@@ -62,10 +62,10 @@ public class PowerProducerBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NonNull Level level, @NonNull BlockState blockState, @NonNull BlockEntityType<T> type) {
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState blockState, @NotNull BlockEntityType<T> type) {
         if (!(level instanceof ServerLevel serverLevel)) return null;
         return type == ManifoldBlockEntities.POWER_PRODUCER.get()
-                ? (_, pos, state, be) -> PowerProducerBlockEntity.serverTick(serverLevel, pos, state, (PowerProducerBlockEntity) be)
+                ? (unused, pos, state, be) -> PowerProducerBlockEntity.serverTick(serverLevel, pos, state, (PowerProducerBlockEntity) be)
                 : null;
     }
 }

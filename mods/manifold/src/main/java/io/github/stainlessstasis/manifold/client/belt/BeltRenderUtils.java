@@ -7,25 +7,21 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.sprite.AtlasManager;
-import net.minecraft.client.resources.model.sprite.SpriteId;
-import net.minecraft.data.AtlasIds;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.joml.Vector3f;
 
 import static com.mojang.math.Constants.EPSILON;
 
 public final class BeltRenderUtils {
-    private static final Identifier STRAIGHT_TEX = Identifier.fromNamespaceAndPath("manifold", "block/belt/belt_straight");
-    private static final Identifier CURVED_TEX = Identifier.fromNamespaceAndPath("manifold", "block/belt/belt_curved");
-    private static final Identifier ASCENDING_TEX = Identifier.fromNamespaceAndPath("manifold", "block/belt/belt_ascending");
+    private static final ResourceLocation STRAIGHT_TEX = ResourceLocation.fromNamespaceAndPath("manifold", "block/belt/belt_straight");
+    private static final ResourceLocation CURVED_TEX = ResourceLocation.fromNamespaceAndPath("manifold", "block/belt/belt_curved");
+    private static final ResourceLocation ASCENDING_TEX = ResourceLocation.fromNamespaceAndPath("manifold", "block/belt/belt_ascending");
 
     private BeltRenderUtils() {}
 
     public static TextureAtlasSprite spriteFor(BeltShape shape) {
-        Identifier tex = shape.isCorner() ? CURVED_TEX : (shape.isAscending() ? ASCENDING_TEX : STRAIGHT_TEX);
-        SpriteId spriteId = new SpriteId(TextureAtlas.LOCATION_BLOCKS, tex);
-        return Minecraft.getInstance().getAtlasManager().get(spriteId);
+        ResourceLocation tex = shape.isCorner() ? CURVED_TEX : (shape.isAscending() ? ASCENDING_TEX : STRAIGHT_TEX);
+        return Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(tex);
     }
 
     public static boolean needsMirror(BeltShape shape, boolean reversed) {

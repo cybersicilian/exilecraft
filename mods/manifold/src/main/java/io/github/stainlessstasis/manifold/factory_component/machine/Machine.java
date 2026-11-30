@@ -7,8 +7,8 @@ import io.github.stainlessstasis.manifold.factory_component.Port;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
-import org.jspecify.annotations.Nullable;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -211,7 +211,7 @@ public class Machine implements PowerConsumingFactoryComponent {
         boolean freedSpace = false;
         for (int i = 0; i < outputPorts.size(); i++) {
             Port port = outputPorts.get(i);
-            Identifier itemId = recipe.outputs().get(i).itemId();
+            ResourceLocation itemId = recipe.outputs().get(i).itemId();
             while (outputCounts[i] > 0) {
                 Payload single = new Payload(itemId, 1);
                 if (!port.canAccept(single)) break;
@@ -290,12 +290,12 @@ public class Machine implements PowerConsumingFactoryComponent {
         outputCounts[index] = amount;
     }
 
-    public Map<Identifier, Integer> setRecipeWithRefund(MachineRecipe newRecipe, List<Port> newOutputPorts) {
+    public Map<ResourceLocation, Integer> setRecipeWithRefund(MachineRecipe newRecipe, List<Port> newOutputPorts) {
         if (newOutputPorts.size() != newRecipe.outputCount()) {
             throw new IllegalArgumentException("Expected " + newRecipe.outputCount() + " output ports, got " + newOutputPorts.size());
         }
 
-        Map<Identifier, Integer> refund = new HashMap<>();
+        Map<ResourceLocation, Integer> refund = new HashMap<>();
 
         for (int i = 0; i < inputCounts.length; i++) {
             int amount = inputCounts[i];

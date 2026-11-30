@@ -6,7 +6,7 @@ import io.github.stainlessstasis.manifold.factory_power.network.PowerGrid;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.*;
 
@@ -18,11 +18,11 @@ final class Persisted {
             arr -> Arrays.stream(arr).boxed().toList()
     );
 
-    record BeltItem(long id, double position, Identifier itemId) {
+    record BeltItem(long id, double position, ResourceLocation itemId) {
         static final Codec<BeltItem> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.LONG.optionalFieldOf("id", -1L).forGetter(BeltItem::id),
                 Codec.DOUBLE.fieldOf("position").forGetter(BeltItem::position),
-                Identifier.CODEC.fieldOf("itemId").forGetter(BeltItem::itemId)
+                ResourceLocation.CODEC.fieldOf("itemId").forGetter(BeltItem::itemId)
         ).apply(i, BeltItem::new));
     }
 
@@ -37,12 +37,12 @@ final class Persisted {
         ).apply(i, BeltLane::new));
     }
 
-    record Producer(GlobalPos pos, Identifier itemType, long interval, Optional<GlobalPos> outputPos,
+    record Producer(GlobalPos pos, ResourceLocation itemType, long interval, Optional<GlobalPos> outputPos,
                     boolean active, int bufferedCount, long nextProductionTick,
                     boolean powered, long pausedRemainingTicks) {
         static final Codec<Producer> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Producer::pos),
-                Identifier.CODEC.fieldOf("itemType").forGetter(Producer::itemType),
+                ResourceLocation.CODEC.fieldOf("itemType").forGetter(Producer::itemType),
                 Codec.LONG.fieldOf("interval").forGetter(Producer::interval),
                 GlobalPos.CODEC.optionalFieldOf("outputPos").forGetter(Producer::outputPos),
                 Codec.BOOL.fieldOf("active").forGetter(Producer::active),
@@ -53,26 +53,26 @@ final class Persisted {
         ).apply(i, Producer::new));
     }
 
-    record Consumer(GlobalPos pos, int capacity, int processTime, List<Identifier> bufferedItemIds,
-                    Optional<Identifier> processingItemId, long processStartTick, int consumedCount) {
+    record Consumer(GlobalPos pos, int capacity, int processTime, List<ResourceLocation> bufferedItemIds,
+                    Optional<ResourceLocation> processingItemId, long processStartTick, int consumedCount) {
         static final Codec<Consumer> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Consumer::pos),
                 Codec.INT.fieldOf("capacity").forGetter(Consumer::capacity),
                 Codec.INT.fieldOf("processTime").forGetter(Consumer::processTime),
-                Identifier.CODEC.listOf().fieldOf("bufferedItemIds").forGetter(Consumer::bufferedItemIds),
-                Identifier.CODEC.optionalFieldOf("processingItemId").forGetter(Consumer::processingItemId),
+                ResourceLocation.CODEC.listOf().fieldOf("bufferedItemIds").forGetter(Consumer::bufferedItemIds),
+                ResourceLocation.CODEC.optionalFieldOf("processingItemId").forGetter(Consumer::processingItemId),
                 Codec.LONG.fieldOf("processStartTick").forGetter(Consumer::processStartTick),
                 Codec.INT.fieldOf("consumedCount").forGetter(Consumer::consumedCount)
         ).apply(i, Consumer::new));
     }
 
-    record Machine(GlobalPos pos, Identifier recipeId, int bufferMultiplier, boolean crafting, boolean stalled,
+    record Machine(GlobalPos pos, ResourceLocation recipeId, int bufferMultiplier, boolean crafting, boolean stalled,
                    long craftCompletionTick, int[] inputCounts, int[] outputCounts,
                    Map<Direction, Integer> inputFaces, Map<Direction, Integer> outputFaces,
                    Map<Integer, GlobalPos> outputPos, boolean powered, long pausedRemainingTicks) {
         static final Codec<Machine> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Machine::pos),
-                Identifier.CODEC.fieldOf("recipeId").forGetter(Machine::recipeId),
+                ResourceLocation.CODEC.fieldOf("recipeId").forGetter(Machine::recipeId),
                 Codec.INT.fieldOf("bufferMultiplier").forGetter(Machine::bufferMultiplier),
                 Codec.BOOL.fieldOf("crafting").forGetter(Machine::crafting),
                 Codec.BOOL.optionalFieldOf("stalled", false).forGetter(Machine::stalled),
@@ -88,18 +88,18 @@ final class Persisted {
         ).apply(i, Machine::new));
     }
 
-    record Generator(GlobalPos pos, Identifier generatorType, double powerRate,
-                     Optional<Identifier> heldItemId, int heldCount, boolean burning, long burnEndTick,
-                     Optional<Identifier> burningItemId, long burnDurationTicks) {
+    record Generator(GlobalPos pos, ResourceLocation generatorType, double powerRate,
+                     Optional<ResourceLocation> heldItemId, int heldCount, boolean burning, long burnEndTick,
+                     Optional<ResourceLocation> burningItemId, long burnDurationTicks) {
         static final Codec<Generator> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Generator::pos),
-                Identifier.CODEC.fieldOf("generatorType").forGetter(Generator::generatorType),
+                ResourceLocation.CODEC.fieldOf("generatorType").forGetter(Generator::generatorType),
                 Codec.DOUBLE.fieldOf("powerRate").forGetter(Generator::powerRate),
-                Identifier.CODEC.optionalFieldOf("heldItemId").forGetter(Generator::heldItemId),
+                ResourceLocation.CODEC.optionalFieldOf("heldItemId").forGetter(Generator::heldItemId),
                 Codec.INT.optionalFieldOf("heldCount", 0).forGetter(Generator::heldCount),
                 Codec.BOOL.optionalFieldOf("burning", false).forGetter(Generator::burning),
                 Codec.LONG.optionalFieldOf("burnEndTick", -1L).forGetter(Generator::burnEndTick),
-                Identifier.CODEC.optionalFieldOf("burningItemId").forGetter(Generator::burningItemId),
+                ResourceLocation.CODEC.optionalFieldOf("burningItemId").forGetter(Generator::burningItemId),
                 Codec.LONG.optionalFieldOf("burnDurationTicks", -1L).forGetter(Generator::burnDurationTicks)
         ).apply(i, Generator::new));
     }
@@ -112,9 +112,9 @@ final class Persisted {
         ).apply(i, PowerProducer::new));
     }
 
-    record ContainerSlot(Optional<Identifier> itemId, int count) {
+    record ContainerSlot(Optional<ResourceLocation> itemId, int count) {
         static final Codec<ContainerSlot> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Identifier.CODEC.optionalFieldOf("itemId").forGetter(ContainerSlot::itemId),
+                ResourceLocation.CODEC.optionalFieldOf("itemId").forGetter(ContainerSlot::itemId),
                 Codec.INT.fieldOf("count").forGetter(ContainerSlot::count)
         ).apply(i, ContainerSlot::new));
 
@@ -141,12 +141,12 @@ final class Persisted {
     }
 
     record Merger(GlobalPos pos, int nextInputIndex, Map<Direction, Integer> inputFaces,
-                  Map<Integer, Identifier> bufferedItemIds, Optional<GlobalPos> outputPos) {
+                  Map<Integer, ResourceLocation> bufferedItemIds, Optional<GlobalPos> outputPos) {
         static final Codec<Merger> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Merger::pos),
                 Codec.INT.fieldOf("nextInputIndex").forGetter(Merger::nextInputIndex),
                 Codec.unboundedMap(Direction.CODEC, Codec.INT).fieldOf("inputFaces").forGetter(Merger::inputFaces),
-                Codec.unboundedMap(Codec.STRING.xmap(Integer::parseInt, String::valueOf), Identifier.CODEC)
+                Codec.unboundedMap(Codec.STRING.xmap(Integer::parseInt, String::valueOf), ResourceLocation.CODEC)
                         .optionalFieldOf("bufferedItemIds", Map.of()).forGetter(Merger::bufferedItemIds),
                 GlobalPos.CODEC.optionalFieldOf("outputPos").forGetter(Merger::outputPos)
         ).apply(i, Merger::new));

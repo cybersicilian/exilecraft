@@ -3,30 +3,30 @@ package io.github.stainlessstasis.manifold.recipe;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import io.github.stainlessstasis.manifold.Manifold;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.stream.Stream;
 
-public class ManifoldGeneratorFuels extends SimplePreparableReloadListener<Map<Identifier, GeneratorFuel>> {
+public class ManifoldGeneratorFuels extends SimplePreparableReloadListener<Map<ResourceLocation, GeneratorFuel>> {
     public static final String PATH = "generator_fuels";
-    private static Map<Identifier, GeneratorFuel> FUELS = Map.of();
-    private static Map<Identifier, Map<Identifier, GeneratorFuel>> ITEM_FUELS_BY_TYPE = Map.of();
-    private static Map<Identifier, List<GeneratorFuel>> TAG_FUELS_BY_TYPE = Map.of();
+    private static Map<ResourceLocation, GeneratorFuel> FUELS = Map.of();
+    private static Map<ResourceLocation, Map<ResourceLocation, GeneratorFuel>> ITEM_FUELS_BY_TYPE = Map.of();
+    private static Map<ResourceLocation, List<GeneratorFuel>> TAG_FUELS_BY_TYPE = Map.of();
 
     @Override
-    protected @NonNull Map<Identifier, GeneratorFuel> prepare(ResourceManager resourceManager, @NonNull ProfilerFiller profiler) {
-        Map<Identifier, GeneratorFuel> loaded = new HashMap<>();
+    protected @NotNull Map<ResourceLocation, GeneratorFuel> prepare(ResourceManager resourceManager, @NotNull ProfilerFiller profiler) {
+        Map<ResourceLocation, GeneratorFuel> loaded = new HashMap<>();
 
         resourceManager.listResources(PATH, path -> path.getPath().endsWith(".json"))
                 .forEach((fileLocation, resource) -> {
-                    Identifier fuelId = trimToFuelId(fileLocation);
+                    ResourceLocation fuelId = trimToFuelId(fileLocation);
                     try (var reader = resource.openAsReader()) {
                         JsonElement json = GsonHelper.parse(reader);
                         GeneratorFuel fuel = GeneratorFuel.Data.CODEC.parse(JsonOps.INSTANCE, json)
@@ -42,25 +42,25 @@ public class ManifoldGeneratorFuels extends SimplePreparableReloadListener<Map<I
     }
 
     @Override
-    protected void apply(@NonNull Map<Identifier, GeneratorFuel> loaded, @NonNull ResourceManager resourceManager, @NonNull ProfilerFiller profiler) {
+    protected void apply(@NotNull Map<ResourceLocation, GeneratorFuel> loaded, @NotNull ResourceManager resourceManager, @NotNull ProfilerFiller profiler) {
         FUELS = Map.copyOf(loaded);
 
-        Map<Identifier, Map<Identifier, GeneratorFuel>> itemsByType = new HashMap<>();
-        Map<Identifier, List<GeneratorFuel>> tagsByType = new HashMap<>();
+        Map<ResourceLocation, Map<ResourceLocation, GeneratorFuel>> itemsByType = new HashMap<>();
+        Map<ResourceLocation, List<GeneratorFuel>> tagsByType = new HashMap<>();
 
         for (GeneratorFuel fuel : FUELS.values()) {
             if (fuel.itemId().isPresent()) {
-                itemsByType.computeIfAbsent(fuel.generatorType(), _ -> new HashMap<>()).put(fuel.itemId().get(), fuel);
+                itemsByType.computeIfAbsent(fuel.generatorType(), unused -> new HashMap<>()).put(fuel.itemId().get(), fuel);
             } else {
-                tagsByType.computeIfAbsent(fuel.generatorType(), _ -> new ArrayList<>()).add(fuel);
+                tagsByType.computeIfAbsent(fuel.generatorType(), unused -> new ArrayList<>()).add(fuel);
             }
         }
 
-        Map<Identifier, Map<Identifier, GeneratorFuel>> immutableItemsByType = new HashMap<>();
+        Map<ResourceLocation, Map<ResourceLocation, GeneratorFuel>> immutableItemsByType = new HashMap<>();
         for (var entry : itemsByType.entrySet()) immutableItemsByType.put(entry.getKey(), Map.copyOf(entry.getValue()));
         ITEM_FUELS_BY_TYPE = Map.copyOf(immutableItemsByType);
 
-        Map<Identifier, List<GeneratorFuel>> immutableTagsByType = new HashMap<>();
+        Map<ResourceLocation, List<GeneratorFuel>> immutableTagsByType = new HashMap<>();
         for (var entry : tagsByType.entrySet()) immutableTagsByType.put(entry.getKey(), List.copyOf(entry.getValue()));
         TAG_FUELS_BY_TYPE = Map.copyOf(immutableTagsByType);
 
@@ -72,14 +72,14 @@ public class ManifoldGeneratorFuels extends SimplePreparableReloadListener<Map<I
         Manifold.LOGGER.info("ManifoldGeneratorFuels loaded {} fuels across {} generator type(s)", FUELS.size(), generatorTypeCount);
     }
 
-    private static Identifier trimToFuelId(Identifier fileLocation) {
+    private static ResourceLocation trimToFuelId(ResourceLocation fileLocation) {
         String path = fileLocation.getPath();
         String trimmed = path.substring(PATH.length() + 1, path.length() - ".json".length());
-        return Identifier.fromNamespaceAndPath(fileLocation.getNamespace(), trimmed);
+        return ResourceLocation.fromNamespaceAndPath(fileLocation.getNamespace(), trimmed);
     }
 
-    public static @Nullable GeneratorFuel get(Identifier generatorType, Identifier itemId) {
-        Map<Identifier, GeneratorFuel> matches = ITEM_FUELS_BY_TYPE.get(generatorType);
+    public static @Nullable GeneratorFuel get(ResourceLocation generatorType, ResourceLocation itemId) {
+        Map<ResourceLocation, GeneratorFuel> matches = ITEM_FUELS_BY_TYPE.get(generatorType);
         if (matches != null) {
             GeneratorFuel fuel = matches.get(itemId);
             if (fuel != null) return fuel;
@@ -95,11 +95,11 @@ public class ManifoldGeneratorFuels extends SimplePreparableReloadListener<Map<I
         return null;
     }
 
-    public static boolean isValidFuel(Identifier generatorType, Identifier itemId) {
+    public static boolean isValidFuel(ResourceLocation generatorType, ResourceLocation itemId) {
         return get(generatorType, itemId) != null;
     }
 
-    public static Map<Identifier, GeneratorFuel> allFuels() {
+    public static Map<ResourceLocation, GeneratorFuel> allFuels() {
         return FUELS;
     }
 }

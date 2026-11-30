@@ -20,39 +20,39 @@ public class ManifoldBlocks {
 
     public static final DeferredBlock<ProducerBlock> PRODUCER = BLOCKS.registerBlock("producer",
             properties -> new ProducerBlock(properties, 1L),
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<PowerProducerBlock> POWER_PRODUCER = BLOCKS.registerBlock("power_producer",
             properties -> new PowerProducerBlock(properties, 20d),
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<ConsumerBlock> CONSUMER = BLOCKS.registerBlock("consumer",
             ConsumerBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<MachineBlock> MACHINE = BLOCKS.registerBlock("machine",
             MachineBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<ContainerBlock> CONTAINER = BLOCKS.registerBlock("container",
             ContainerBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<SplitterBlock> SPLITTER = BLOCKS.registerBlock("splitter",
             SplitterBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<MergerBlock> MERGER = BLOCKS.registerBlock("merger",
             MergerBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<MultiblockFillerBlock> MULTIBLOCK_FILLER = BLOCKS.registerBlock(
             "multiblock_filler",
             MultiblockFillerBlock::new,
-            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).
                     strength(2f)
                     .noOcclusion()
-                    .isViewBlocking((_, _, _) -> false)
+                    .isViewBlocking((unused1, unused2, unused3) -> false)
                     .noLootTable()
     );
 }

@@ -20,7 +20,7 @@ import java.util.List;
 public abstract class PowerConduitBlockEntity extends BlockEntity implements MultiblockControllerAccess, CableAnchorProvider, PowerLinkable {
     public PowerConduitBlockEntity(BlockEntityType<?> type, BlockPos worldPosition, BlockState state) {
         super(type, worldPosition, state);
-        this.cableAnchorPos = new Vec3(getBlockPos()).add(getCableOffset(state, getLocalCableAnchorOffset()));
+        this.cableAnchorPos = Vec3.atLowerCornerOf(getBlockPos()).add(getCableOffset(state, getLocalCableAnchorOffset()));
     }
 
     protected abstract MultiblockShape getConduitShape();

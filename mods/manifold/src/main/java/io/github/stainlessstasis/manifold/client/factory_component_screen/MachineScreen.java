@@ -7,13 +7,12 @@ import io.github.stainlessstasis.manifold.menu.machine.MachineMenu;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import static io.github.stainlessstasis.manifold.menu.GuiColors.*;
 
@@ -40,13 +39,13 @@ public class MachineScreen extends FactoryScreen<MachineMenu> {
     }
 
     @Override
-    protected void drawHeader(@NonNull GuiGraphicsExtractor graphics, int x, int y) {
+    protected void drawHeader(@NotNull GuiGraphics graphics, int x, int y) {
         int headerX = x + (imageWidth - HEADER_WIDTH) / 2;
         int headerY = y + HEADER_Y;
         drawHeaderFrame(graphics, headerX, headerY, HEADER_WIDTH, HEADER_HEIGHT);
 
         RecipeIngredient mainOutput = menu.getMachine().getRecipe().mainOutput();
-        ItemStack iconStack = new ItemStack(BuiltInRegistries.ITEM.getValue(mainOutput.itemId()));
+        ItemStack iconStack = new ItemStack(BuiltInRegistries.ITEM.get(mainOutput.itemId()));
         drawScaledItem(
                 graphics, iconStack,
                 headerX + HEADER_WIDTH / 2f,
@@ -92,7 +91,7 @@ public class MachineScreen extends FactoryScreen<MachineMenu> {
         }
     }
 
-    private void drawRecipeButton(GuiGraphicsExtractor graphics) {
+    private void drawRecipeButton(GuiGraphics graphics) {
         int bg = recipeButtonHovered ? ACCENT_COLOR_DARK : HEADER_BG_COLOR;
         graphics.fill(recipeButtonX, recipeButtonY, recipeButtonX + RECIPE_BUTTON_SIZE, recipeButtonY + RECIPE_BUTTON_SIZE, bg);
         GuiRenderUtils.border(graphics, recipeButtonX, recipeButtonY, RECIPE_BUTTON_SIZE, RECIPE_BUTTON_SIZE, BORDER_COLOR);
@@ -106,7 +105,7 @@ public class MachineScreen extends FactoryScreen<MachineMenu> {
         }
     }
 
-    private void drawRecipeButtonTooltip(GuiGraphicsExtractor graphics) {
+    private void drawRecipeButtonTooltip(GuiGraphics graphics) {
         Component text = Component.translatable(Manifold.MODID+".recipe_menu.change_recipe");
         int textWidth = font.width(text);
         int boxX = recipeButtonX - textWidth - 6;
@@ -119,7 +118,7 @@ public class MachineScreen extends FactoryScreen<MachineMenu> {
     }
 
     @Override
-    protected void drawFactorySlots(@NonNull GuiGraphicsExtractor graphics, int x, int y) {
+    protected void drawFactorySlots(@NotNull GuiGraphics graphics, int x, int y) {
         var machine = menu.getMachine();
         var recipe = machine.getRecipe();
         double craftsPerMinute = 1200d / recipe.durationTicks();
@@ -139,7 +138,7 @@ public class MachineScreen extends FactoryScreen<MachineMenu> {
                     : recipe.outputs().get(ingredientIndex);
 
             if (!slot.hasItem()) {
-                ItemStack ghostStack = new ItemStack(BuiltInRegistries.ITEM.getValue(ingredient.itemId()));
+                ItemStack ghostStack = new ItemStack(BuiltInRegistries.ITEM.get(ingredient.itemId()));
                 drawGhostItem(graphics, ghostStack, slotX, slotY);
             }
 
@@ -162,13 +161,13 @@ public class MachineScreen extends FactoryScreen<MachineMenu> {
     }
 
     @Override
-    public boolean mouseClicked(@NonNull MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && ScreenUtils.isInside(event.x(), event.y(), recipeButtonX, recipeButtonY, RECIPE_BUTTON_SIZE, RECIPE_BUTTON_SIZE)) {
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && ScreenUtils.isInside(mouseX, mouseY, recipeButtonX, recipeButtonY, RECIPE_BUTTON_SIZE, RECIPE_BUTTON_SIZE)) {
             MachineRecipe recipe = menu.getMachine().getRecipe();
             Minecraft.getInstance().setScreen(new RecipeSelectScreen(menu.getBlockPos(), recipe.machineType(), recipe.id(), this));
             return true;
         }
-        return super.mouseClicked(event, doubleClick);
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override

@@ -6,17 +6,17 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
-public record RecipeIngredient(Identifier itemId, int amount) {
+public record RecipeIngredient(ResourceLocation itemId, int amount) {
     public static final Codec<RecipeIngredient> CODEC = RecordCodecBuilder.create(i -> i.group(
-            Identifier.CODEC.fieldOf("itemId").forGetter(RecipeIngredient::itemId),
+            ResourceLocation.CODEC.fieldOf("itemId").forGetter(RecipeIngredient::itemId),
             Codec.INT.fieldOf("amount").forGetter(RecipeIngredient::amount)
     ).apply(i, RecipeIngredient::new));
 
     public static final StreamCodec<ByteBuf, RecipeIngredient> STREAM_CODEC = StreamCodec.composite(
-            Identifier.STREAM_CODEC, RecipeIngredient::itemId,
+            ResourceLocation.STREAM_CODEC, RecipeIngredient::itemId,
             ByteBufCodecs.INT, RecipeIngredient::amount,
             RecipeIngredient::new
     );

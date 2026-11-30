@@ -6,12 +6,11 @@ import io.github.stainlessstasis.manifold.client.block_preview.BlockEntityPrevie
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlock;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltShape;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import io.github.stainlessstasis.manifold.port.client.GeometryCollector;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -28,19 +27,19 @@ public final class BeltPreviewRenderer implements BlockEntityPreviewRegistry.Ren
     private static final int PREVIEW_SEGMENTS = 4;
 
     @Override
-    public void submitPreview(PoseStack poseStack, SubmitNodeCollector collector, Level level,
+    public void submitPreview(PoseStack poseStack, GeometryCollector collector, Level level,
                               BlockState previewState, BlockPos origin, int argbTint) {
         BeltShape shape = previewState.getValue(BeltBlock.SHAPE);
         boolean reversed = previewState.getValue(BeltBlock.REVERSED);
 
         TextureAtlasSprite sprite = BeltRenderUtils.spriteFor(shape);
-        RenderType renderType = RenderTypes.entityTranslucent(sprite.atlasLocation());
+        RenderType renderType = RenderType.entityTranslucent(sprite.atlasLocation());
         List<BeltGeometry.BeltStripQuad> quads = BeltGeometry.stripQuadsFor(shape, PREVIEW_SEGMENTS);
         boolean flip = BeltRenderUtils.needsMirror(shape, reversed);
         int count = quads.size();
-        int light = LightCoordsUtil.FULL_BRIGHT;
+        int light = LightTexture.FULL_BRIGHT;
 
-        Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().position();
+        Vec3 camPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         poseStack.pushPose();
         poseStack.translate(origin.getX() - camPos.x, origin.getY() - camPos.y, origin.getZ() - camPos.z);
 

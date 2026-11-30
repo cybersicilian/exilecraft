@@ -5,7 +5,7 @@ import io.github.stainlessstasis.manifold.factory_component.FactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -78,14 +78,14 @@ public class Consumer implements Port, FactoryComponent {
         return inputDirection == null || direction == inputDirection;
     }
 
-    public List<Identifier> getBufferedItemIds() {
-        List<Identifier> ids = new ArrayList<>();
+    public List<ResourceLocation> getBufferedItemIds() {
+        List<ResourceLocation> ids = new ArrayList<>();
         for (Payload payload : buffer) ids.add(payload.itemId());
         return ids;
     }
 
-    /** Identifier of the item currently mid-process, or null if nothing is processing. */
-    public @Nullable Identifier getProcessingItemId() {
+    /** ResourceLocation of the item currently mid-process, or null if nothing is processing. */
+    public @Nullable ResourceLocation getProcessingItemId() {
         return processing != null ? processing.itemId() : null;
     }
 
@@ -94,10 +94,10 @@ public class Consumer implements Port, FactoryComponent {
     }
 
     public static Consumer restore(
-            int capacity, int processTime, List<Identifier> bufferedItemIds, Identifier processingItemId, long processStartTick, int consumedCount)
+            int capacity, int processTime, List<ResourceLocation> bufferedItemIds, ResourceLocation processingItemId, long processStartTick, int consumedCount)
     {
         Consumer consumer = new Consumer(capacity, processTime);
-        for (Identifier itemId : bufferedItemIds) consumer.buffer.add(new Payload(itemId));
+        for (ResourceLocation itemId : bufferedItemIds) consumer.buffer.add(new Payload(itemId));
         if (processingItemId != null) {
             consumer.processing = new Payload(processingItemId);
             consumer.processStartTick = processStartTick;

@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class ContainerBlockEntity extends FactoryBlockEntity<Container> implements net.minecraft.world.Container, MenuProvider {
     public static final int SLOT_COUNT = 27;
@@ -70,7 +70,7 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
     }
 
     @Override
-    public @NonNull ItemStack getItem(int slot) {
+    public @NotNull ItemStack getItem(int slot) {
         Payload payload = container.getSlot(slot);
         if (payload == null) return ItemStack.EMPTY;
         ItemStack stack = PayloadItems.toItemStack(payload);
@@ -78,7 +78,7 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
     }
 
     @Override
-    public @NonNull ItemStack removeItem(int slot, int amount) {
+    public @NotNull ItemStack removeItem(int slot, int amount) {
         Payload payload = container.getSlot(slot);
         if (payload == null || amount <= 0) return ItemStack.EMPTY;
 
@@ -91,7 +91,7 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
     }
 
     @Override
-    public @NonNull ItemStack removeItemNoUpdate(int slot) {
+    public @NotNull ItemStack removeItemNoUpdate(int slot) {
         Payload payload = container.getSlot(slot);
         container.setSlot(slot, null);
         setChanged();
@@ -121,18 +121,18 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
     }
 
     @Override
-    public boolean stillValid(@NonNull Player player) {
+    public boolean stillValid(@NotNull Player player) {
         if (level == null || level.getBlockEntity(getBlockPos()) != this) return false;
         return player.distanceToSqr(getBlockPos().getX() + 0.5, getBlockPos().getY() + 0.5, getBlockPos().getZ() + 0.5) <= 64;
     }
 
     @Override
-    public @NonNull Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.translatable(getBlockState().getBlock().getDescriptionId());
     }
 
     @Override
-    public @Nullable AbstractContainerMenu createMenu(int containerId, @NonNull Inventory playerInventory, @NonNull Player player) {
+    public @Nullable AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
         return new ContainerMenu(containerId, playerInventory, this);
     }
 

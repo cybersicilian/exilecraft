@@ -12,7 +12,7 @@ public class ManifoldBlockEntityType<T extends BlockEntity> extends BlockEntityT
     private final Predicate<Block> validator;
 
     public ManifoldBlockEntityType(BlockEntitySupplier<T> factory, Predicate<Block> validator) {
-        super(factory, Set.of());
+        super(factory, Set.of(), null);
         this.validator = validator;
     }
 

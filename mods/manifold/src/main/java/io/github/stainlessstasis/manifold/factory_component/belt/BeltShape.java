@@ -2,7 +2,7 @@ package io.github.stainlessstasis.manifold.factory_component.belt;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
 
@@ -49,7 +49,7 @@ public enum BeltShape implements StringRepresentable {
     }
 
     @Override
-    public @NonNull String getSerializedName() {
+    public @NotNull String getSerializedName() {
         return name().toLowerCase(Locale.ROOT);
     }
 }

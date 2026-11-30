@@ -9,7 +9,7 @@ import io.github.stainlessstasis.manifold.item.power_link.PowerLinkItem;
 import io.github.stainlessstasis.manifold.registry.ManifoldBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class GeneratorBlock extends AbstractDirectionalFactoryBlock {
     private static final VoxelShape VISUAL_SHAPE = Shapes.box(-0.125, 0.0, -0.125, 1.125, 1.25, 1.125);
@@ -33,28 +33,28 @@ public class GeneratorBlock extends AbstractDirectionalFactoryBlock {
 
     public static final MapCodec<GeneratorBlock> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    Identifier.CODEC.fieldOf("generator_type").forGetter(GeneratorBlock::getGeneratorType),
+                    ResourceLocation.CODEC.fieldOf("generator_type").forGetter(GeneratorBlock::getGeneratorType),
                     Codec.DOUBLE.fieldOf("power_rate").forGetter(GeneratorBlock::getPowerRate),
                     propertiesCodec()
             ).apply(instance, (generatorType, powerRate, properties) ->
                     new GeneratorBlock(properties, generatorType, powerRate))
     );
 
-    private final Identifier generatorType;
+    private final ResourceLocation generatorType;
     private final double powerRate;
 
-    public GeneratorBlock(Properties properties, Identifier generatorType, double powerRate) {
+    public GeneratorBlock(Properties properties, ResourceLocation generatorType, double powerRate) {
         super(properties);
         this.generatorType = generatorType;
         this.powerRate = powerRate;
     }
 
     @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
-    public Identifier getGeneratorType() {
+    public ResourceLocation getGeneratorType() {
         return generatorType;
     }
 
@@ -63,12 +63,12 @@ public class GeneratorBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new GeneratorBlockEntity(ManifoldBlockEntities.GENERATOR.get(), pos, state);
     }
 
     @Override
-    protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hitResult) {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
@@ -82,7 +82,7 @@ public class GeneratorBlock extends AbstractDirectionalFactoryBlock {
             return InteractionResult.PASS;
         }
 
-        player.openMenu(generatorBE);
+        io.github.stainlessstasis.manifold.port.MenuDataProvider.open(player, generatorBE);
         return InteractionResult.CONSUME;
     }
 
@@ -90,7 +90,7 @@ public class GeneratorBlock extends AbstractDirectionalFactoryBlock {
     protected void notifyNeighborChanged(BlockEntity blockEntity, ServerLevel level) {}
 
     @Override
-    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, boolean movedByPiston) {
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         FactoryNetwork network = FactoryNetwork.get(level);
         GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
@@ -99,20 +99,20 @@ public class GeneratorBlock extends AbstractDirectionalFactoryBlock {
     }
 
     @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NonNull Level level, @NonNull BlockState blockState, @NonNull BlockEntityType<T> type) {
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState blockState, @NotNull BlockEntityType<T> type) {
         if (!(level instanceof ServerLevel serverLevel)) return null;
         return type == ManifoldBlockEntities.GENERATOR.get()
-                ? (_, pos, state, be) -> GeneratorBlockEntity.serverTick(serverLevel, pos, state, (GeneratorBlockEntity) be)
+                ? (unused, pos, state, be) -> GeneratorBlockEntity.serverTick(serverLevel, pos, state, (GeneratorBlockEntity) be)
                 : null;
     }
 
     @Override
-    protected @NonNull VoxelShape getShape(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull CollisionContext context) {
+    protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return VISUAL_SHAPE;
     }
 
     @Override
-    protected @NonNull VoxelShape getCollisionShape(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull CollisionContext context) {
+    protected @NotNull VoxelShape getCollisionShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return COLLISION_SHAPE;
     }
 }

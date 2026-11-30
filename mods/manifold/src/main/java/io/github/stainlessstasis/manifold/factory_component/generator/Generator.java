@@ -8,35 +8,35 @@ import io.github.stainlessstasis.manifold.recipe.GeneratorFuel;
 import io.github.stainlessstasis.manifold.recipe.ManifoldGeneratorFuels;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 public class Generator implements Port, PowerProducingFactoryComponent {
     private static final int MAX_CAPACITY = 64;
 
-    private final Identifier generatorType;
+    private final ResourceLocation generatorType;
     private final double powerRate;
     private final Scheduler scheduler;
 
     private Direction inputDirection;
-    private @Nullable Identifier heldItemId;
-    private @Nullable Identifier burningItemId;
+    private @Nullable ResourceLocation heldItemId;
+    private @Nullable ResourceLocation burningItemId;
     private int heldCount;
     private boolean burning;
     private long burnEndTick = -1;
     private long burnDurationTicks = -1;
     private Scheduler.@Nullable ScheduledTask burnTask;
 
-    public Generator(Identifier generatorType, double powerRate, Scheduler scheduler) {
+    public Generator(ResourceLocation generatorType, double powerRate, Scheduler scheduler) {
         this.generatorType = generatorType;
         this.powerRate = powerRate;
         this.scheduler = scheduler;
     }
 
     public static Generator restore(
-            Identifier generatorType, double powerRate, Scheduler scheduler,
-            @Nullable Identifier heldItemId, int heldCount, boolean burning, long burnEndTick,
-            @Nullable Identifier burningItemId, long burnDurationTicks
+            ResourceLocation generatorType, double powerRate, Scheduler scheduler,
+            @Nullable ResourceLocation heldItemId, int heldCount, boolean burning, long burnEndTick,
+            @Nullable ResourceLocation burningItemId, long burnDurationTicks
     ) {
         Generator generator = new Generator(generatorType, powerRate, scheduler);
         generator.heldItemId = heldItemId;
@@ -86,7 +86,7 @@ public class Generator implements Port, PowerProducingFactoryComponent {
         return taken;
     }
 
-    public void setHeldClientSide(@Nullable Identifier itemId, int amount) {
+    public void setHeldClientSide(@Nullable ResourceLocation itemId, int amount) {
         this.heldItemId = itemId;
         this.heldCount = amount;
     }
@@ -138,7 +138,7 @@ public class Generator implements Port, PowerProducingFactoryComponent {
         return 0;
     }
 
-    public Identifier getGeneratorType() {
+    public ResourceLocation getGeneratorType() {
         return generatorType;
     }
 
@@ -146,11 +146,11 @@ public class Generator implements Port, PowerProducingFactoryComponent {
         return powerRate;
     }
 
-    private static int capacityFor(Identifier itemId) {
+    private static int capacityFor(ResourceLocation itemId) {
         return Math.min(MAX_CAPACITY, ItemUtils.maxStackSizeFor(itemId));
     }
 
-    public int getRoomFor(Identifier itemId) {
+    public int getRoomFor(ResourceLocation itemId) {
         if (heldItemId != null && !heldItemId.equals(itemId)) return 0;
         return capacityFor(itemId) - heldCount;
     }
@@ -159,7 +159,7 @@ public class Generator implements Port, PowerProducingFactoryComponent {
         return heldItemId != null ? capacityFor(heldItemId) : MAX_CAPACITY;
     }
 
-    public @Nullable Identifier getHeldItemId() {
+    public @Nullable ResourceLocation getHeldItemId() {
         return heldItemId;
     }
 
@@ -175,7 +175,7 @@ public class Generator implements Port, PowerProducingFactoryComponent {
         return burnEndTick;
     }
 
-    public @Nullable Identifier getBurningItemId() {
+    public @Nullable ResourceLocation getBurningItemId() {
         return burningItemId;
     }
 

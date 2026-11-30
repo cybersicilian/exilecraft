@@ -2,15 +2,15 @@ package io.github.stainlessstasis.manifold.recipe;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public record MachineRecipe(
-        Identifier id,
-        Identifier machineType,
+        ResourceLocation id,
+        ResourceLocation machineType,
         List<RecipeIngredient> inputs,
         List<RecipeIngredient> outputs,
         long durationTicks
@@ -38,28 +38,28 @@ public record MachineRecipe(
         return outputs.subList(1, outputs.size());
     }
 
-    public record Data(Identifier machineType, List<RecipeIngredient> inputs,
+    public record Data(ResourceLocation machineType, List<RecipeIngredient> inputs,
                        List<RecipeIngredient> outputs, long durationTicks) {
         public static final Codec<Data> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Identifier.CODEC.fieldOf("machineType").forGetter(Data::machineType),
+                ResourceLocation.CODEC.fieldOf("machineType").forGetter(Data::machineType),
                 RecipeIngredient.CODEC.listOf().fieldOf("inputs").forGetter(Data::inputs),
                 RecipeIngredient.CODEC.listOf().fieldOf("outputs").forGetter(Data::outputs),
                 Codec.LONG.fieldOf("durationTicks").forGetter(Data::durationTicks)
         ).apply(i, Data::new));
 
-        public MachineRecipe withId(Identifier id) {
+        public MachineRecipe withId(ResourceLocation id) {
             return new MachineRecipe(id, machineType, inputs, outputs, durationTicks);
         }
 
-        public static Builder builder(Identifier machineType) { return new Builder(machineType); }
+        public static Builder builder(ResourceLocation machineType) { return new Builder(machineType); }
 
         public static final class Builder {
-            private final Identifier machineType;
+            private final ResourceLocation machineType;
             private final List<RecipeIngredient> inputs = new ArrayList<>();
             private final List<RecipeIngredient> outputs = new ArrayList<>();
             private long duration = 100L;
 
-            private Builder(Identifier machineType) { this.machineType = machineType; }
+            private Builder(ResourceLocation machineType) { this.machineType = machineType; }
 
             public Builder input(ItemLike item, int amount) { inputs.add(RecipeIngredient.of(item, amount)); return this; }
             public Builder output(ItemLike item, int amount) { outputs.add(RecipeIngredient.of(item, amount)); return this; }

@@ -9,7 +9,7 @@ import io.github.stainlessstasis.manifold.multiblock.Multiblock;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockShape;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import io.github.stainlessstasis.manifold.port.client.GeometryCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,8 +17,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import org.jspecify.annotations.Nullable;
+import io.github.stainlessstasis.manifold.port.client.SubmitCustomGeometryEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import org.jetbrains.annotations.Nullable;
 
 import java.awt.Color;
 
@@ -52,9 +53,12 @@ public final class MultiblockDevPreview {
     public static boolean isActive() {
         return anchorPos != null && activePreviewer != null;
     }
+    @SubscribeEvent
+    public static void onRenderStage(RenderLevelStageEvent event) {
+        SubmitCustomGeometryEvent.dispatch(event, MultiblockDevPreview::renderPreview);
+    }
 
     @SuppressWarnings("DataFlowIssue") // isActive() already ensures anchor is not null
-    @SubscribeEvent
     public static void renderPreview(SubmitCustomGeometryEvent event) {
         if (!isActive()) return;
 
@@ -79,7 +83,7 @@ public final class MultiblockDevPreview {
 
     private static final Color WIREFRAME_COLOR = new Color(0, 255, 255, 255);
 
-    private static void renderBoundsWireframe(PoseStack poseStack, SubmitNodeCollector collector, MultiblockShape shape, BlockPos anchor) {
+    private static void renderBoundsWireframe(PoseStack poseStack, GeometryCollector collector, MultiblockShape shape, BlockPos anchor) {
         BlockPos min = anchor.offset(shape.canonicalMin());
         BlockPos max = anchor.offset(shape.canonicalMax());
         BoxOutlineRenderer.render(poseStack, collector, min, max, WIREFRAME_COLOR);

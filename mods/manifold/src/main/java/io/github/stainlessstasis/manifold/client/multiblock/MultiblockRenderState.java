@@ -1,7 +1,7 @@
 package io.github.stainlessstasis.manifold.client.multiblock;
 
 import io.github.stainlessstasis.manifold.factory_power.PowerIndicatorState;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import io.github.stainlessstasis.manifold.port.client.BlockEntityRenderState;
 import net.minecraft.core.Direction;
 
 public class MultiblockRenderState extends BlockEntityRenderState {

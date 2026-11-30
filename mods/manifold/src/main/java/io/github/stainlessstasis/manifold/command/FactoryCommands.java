@@ -10,15 +10,14 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
@@ -31,7 +30,7 @@ import java.util.function.ToIntFunction;
 
 public final class FactoryCommands {
     private static final Predicate<CommandSourceStack> GAMEMASTER =
-            source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+            source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
     private static final double DEBUG_REACH = 5.0;
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -74,8 +73,8 @@ public final class FactoryCommands {
 
                 .then(Commands.literal("setrecipe")
                         .requires(GAMEMASTER)
-                        .then(Commands.argument("recipe", IdentifierArgument.id())
-                                .suggests((_, builder) -> SharedSuggestionProvider.suggestResource(
+                        .then(Commands.argument("recipe", ResourceLocationArgument.id())
+                                .suggests((unused, builder) -> SharedSuggestionProvider.suggestResource(
                                         ManifoldMachineRecipes.allRecipes().keySet(), builder))
                                 .executes(ctx -> setRecipe(ctx, null, false))
                                 .then(Commands.literal("force")
@@ -90,8 +89,8 @@ public final class FactoryCommands {
 
                 .then(Commands.literal("presetrecipe")
                         .requires(GAMEMASTER)
-                        .then(Commands.argument("recipe", IdentifierArgument.id())
-                                .suggests((_, builder) -> SharedSuggestionProvider.suggestResource(
+                        .then(Commands.argument("recipe", ResourceLocationArgument.id())
+                                .suggests((unused, builder) -> SharedSuggestionProvider.suggestResource(
                                         ManifoldMachineRecipes.allRecipes().keySet(), builder))
                                 .executes(FactoryCommands::presetRecipe))
                         .then(Commands.literal("clear")
@@ -103,7 +102,7 @@ public final class FactoryCommands {
     private static int setRecipe(CommandContext<CommandSourceStack> ctx, BlockPos explicitPos, boolean force) {
         CommandSourceStack source = ctx.getSource();
         ServerLevel level = source.getLevel();
-        Identifier recipeId = IdentifierArgument.getId(ctx, "recipe");
+        ResourceLocation recipeId = ResourceLocationArgument.getId(ctx, "recipe");
 
         MachineRecipe recipe = ManifoldMachineRecipes.get(recipeId);
         if (recipe == null) {
@@ -152,7 +151,7 @@ public final class FactoryCommands {
             return 0;
         }
 
-        Identifier recipeId = IdentifierArgument.getId(ctx, "recipe");
+        ResourceLocation recipeId = ResourceLocationArgument.getId(ctx, "recipe");
         MachineRecipe recipe = ManifoldMachineRecipes.get(recipeId);
         if (recipe == null) {
             source.sendFailure(Component.literal("No such recipe: " + recipeId));

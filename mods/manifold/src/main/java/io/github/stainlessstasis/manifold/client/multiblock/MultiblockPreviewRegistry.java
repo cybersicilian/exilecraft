@@ -1,7 +1,7 @@
 package io.github.stainlessstasis.manifold.client.multiblock;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;

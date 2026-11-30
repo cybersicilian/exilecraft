@@ -15,10 +15,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import io.github.stainlessstasis.manifold.port.ValueInput;
+import io.github.stainlessstasis.manifold.port.ValueOutput;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class PowerableFactoryBlockEntity<T extends PowerableFactoryComponent> extends FactoryBlockEntity<T> {
     private PowerIndicatorState powerIndicatorState = PowerIndicatorState.NO_CONNECTION;
@@ -52,18 +52,20 @@ public abstract class PowerableFactoryBlockEntity<T extends PowerableFactoryComp
     }
 
     @Override
-    protected void saveAdditional(@NonNull ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+        super.saveAdditional(tag, registries);
+        ValueOutput output = new ValueOutput(tag, registries);
         output.putString("PowerIndicatorState", powerIndicatorState.name());
     }
 
     @Override
-    protected void loadAdditional(@NonNull ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+        super.loadAdditional(tag, registries);
+        ValueInput input = new ValueInput(tag, registries);
         String stateName = input.getStringOr("PowerIndicatorState", PowerIndicatorState.NO_CONNECTION.name());
         try {
             powerIndicatorState = PowerIndicatorState.valueOf(stateName);
-        } catch (IllegalArgumentException _) {
+        } catch (IllegalArgumentException ignored) {
             powerIndicatorState = PowerIndicatorState.NO_CONNECTION;
         }
     }
@@ -74,7 +76,7 @@ public abstract class PowerableFactoryBlockEntity<T extends PowerableFactoryComp
     }
 
     @Override
-    public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries) {
+    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
         return saveWithoutMetadata(registries);
     }
 }

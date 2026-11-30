@@ -35,8 +35,8 @@ public final class FactoryClientCommands {
 
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
-                int chunkX = center.x() + dx;
-                int chunkZ = center.z() + dz;
+                int chunkX = center.x + dx;
+                int chunkZ = center.z + dz;
                 if (!level.hasChunk(chunkX, chunkZ)) continue;
 
                 LevelChunk chunk = level.getChunk(chunkX, chunkZ);

@@ -27,3 +27,4 @@ includeBuild 'mods/terramity'       // Terramity (Aurukel), a trimmed port with 
 includeBuild 'mods/clay-soldiers'  // Clay Soldiers Reborn (MIT), ported to NeoForge 1.21.1; summoners' warband
 includeBuild 'mods/exile-genomics'  // Exile Genomics: the one genome for everything you breed, crops first (#54)
 includeBuild 'mods/resource-nodes'  // Resource Nodes (Apache-2.0) fork: depleting nodes and the node pressurizer (#1142)
+includeBuild 'mods/manifold'       // Manifold, the factory simulation engine (Satiscraftory's engine, MIT), ported to 1.21.1 (#1140)

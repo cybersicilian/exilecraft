@@ -9,7 +9,7 @@ import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -37,9 +37,9 @@ public class ManifoldEventHandlers {
     }
 
     @SubscribeEvent
-    static void onAddReloadListeners(AddServerReloadListenersEvent event) {
-        event.addListener(Manifold.id(ManifoldMachineRecipes.PATH), new ManifoldMachineRecipes());
-        event.addListener(Manifold.id(ManifoldGeneratorFuels.PATH), new ManifoldGeneratorFuels());
+    static void onAddReloadListeners(AddReloadListenerEvent event) {
+        event.addListener(new ManifoldMachineRecipes());
+        event.addListener(new ManifoldGeneratorFuels());
     }
 
     @SubscribeEvent

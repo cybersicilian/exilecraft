@@ -19,13 +19,14 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
-import org.jspecify.annotations.NonNull;
+import io.github.stainlessstasis.manifold.port.MenuDataProvider;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_X;
 import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_Y;
 
-public class GeneratorBlockEntity extends PowerProducingFactoryBlockEntity<Generator> implements MenuProvider, IMenuProviderExtension {
+public class GeneratorBlockEntity extends PowerProducingFactoryBlockEntity<Generator> implements MenuDataProvider {
     private static final int SLOT_X = (int) (PLAYER_INV_X * 1.5);
     private static final int SLOT_Y = PLAYER_INV_Y/2 - 10;
 
@@ -69,8 +70,8 @@ public class GeneratorBlockEntity extends PowerProducingFactoryBlockEntity<Gener
     }
 
     @Override
-    public void writeClientSideData(@NonNull AbstractContainerMenu menu, @NonNull RegistryFriendlyByteBuf buf) {
-        buf.writeIdentifier(generator.getGeneratorType());
+    public void writeClientSideData(@Nullable AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buf) {
+        buf.writeResourceLocation(generator.getGeneratorType());
         buf.writeDouble(generator.getPowerRate());
         buf.writeVarInt(SLOT_X);
         buf.writeVarInt(SLOT_Y);
@@ -79,7 +80,7 @@ public class GeneratorBlockEntity extends PowerProducingFactoryBlockEntity<Gener
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, @NonNull Inventory playerInventory, @NonNull Player player) {
+    public AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
         if (!(level instanceof ServerLevel serverLevel)) return null;
         return new GeneratorMenu(
                 containerId, playerInventory, generator, generator.getPowerRate(),
@@ -90,7 +91,7 @@ public class GeneratorBlockEntity extends PowerProducingFactoryBlockEntity<Gener
     }
 
     @Override
-    public @NonNull Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return getBlockState().getBlock().getName();
     }
 

@@ -22,7 +22,10 @@ import io.github.stainlessstasis.manifold.util.Scheduler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -31,7 +34,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
@@ -49,11 +51,28 @@ public class FactoryNetwork extends SavedData {
         return network;
     }
 
-    public static final SavedDataType<FactoryNetwork> TYPE = new SavedDataType<>(
-            Manifold.id("factory_network"),
-            FactoryNetwork::create,
-            Persisted.Snapshot.CODEC.xmap(FactoryNetwork::fromSnapshot, FactoryNetwork::toSnapshot)
-    );
+    // 1.21.1 port: 26.1's SavedDataType (id + codec) is a SavedData.Factory and a file name here; the codec is
+    // upstream's, stored under one "network" key.
+    public static final String DATA_NAME = Manifold.MODID + "_factory_network";
+    private static final com.mojang.serialization.Codec<FactoryNetwork> CODEC =
+            Persisted.Snapshot.CODEC.xmap(FactoryNetwork::fromSnapshot, FactoryNetwork::toSnapshot);
+    public static final SavedData.Factory<FactoryNetwork> FACTORY =
+            new SavedData.Factory<>(FactoryNetwork::create, FactoryNetwork::load, null);
+
+    private static FactoryNetwork load(CompoundTag tag, HolderLookup.Provider registries) {
+        if (!tag.contains("network")) return create();
+        return CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("network"))
+                .resultOrPartial(error -> Manifold.LOGGER.error("Could not load the factory network: {}", error))
+                .orElseGet(FactoryNetwork::create);
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this)
+                .resultOrPartial(error -> Manifold.LOGGER.error("Could not save the factory network: {}", error))
+                .ifPresent(encoded -> tag.put("network", encoded));
+        return tag;
+    }
 
     public static final Port NO_OP_PORT = new Port() {
         @Override public boolean canAccept(Payload payload) { return false; }
@@ -101,7 +120,7 @@ public class FactoryNetwork extends SavedData {
      */
     public static FactoryNetwork get(ServerLevel level) {
         ServerLevel overworld = level.getServer().overworld();
-        return overworld.getDataStorage().computeIfAbsent(TYPE);
+        return overworld.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
     }
 
     public Scheduler getScheduler() {
@@ -117,7 +136,7 @@ public class FactoryNetwork extends SavedData {
     }
 
     private <T> T getOrCreate(Map<GlobalPos, T> registry, GlobalPos pos, Supplier<T> factory) {
-        return registry.computeIfAbsent(pos, _ -> {
+        return registry.computeIfAbsent(pos, unused -> {
             setDirty();
             return factory.get();
         });
@@ -277,7 +296,7 @@ public class FactoryNetwork extends SavedData {
         if (component == null || port == null) return;
 
         component.setOutputPort(slotIndex, port);
-        List<GlobalPos> slots = outputPosMap.computeIfAbsent(pos, _ -> new ArrayList<>(component.outputSlotCount()));
+        List<GlobalPos> slots = outputPosMap.computeIfAbsent(pos, unused -> new ArrayList<>(component.outputSlotCount()));
         while (slots.size() <= slotIndex) slots.add(null);
         slots.set(slotIndex, outputPos);
         setDirty();
@@ -418,7 +437,7 @@ public class FactoryNetwork extends SavedData {
             }
 
             BlockPos pos = headPos.pos();
-            ChunkPos chunkPos = ChunkPos.containing(pos);
+            ChunkPos chunkPos = new ChunkPos(pos);
 
             if (laneLevel.getChunkSource().chunkMap.getPlayers(chunkPos, false).isEmpty()) {
                 lane.markSynced(currentTick);
@@ -434,8 +453,8 @@ public class FactoryNetwork extends SavedData {
             );
 
             pendingBeltSyncsByDimension
-                    .computeIfAbsent(dim, _ -> new HashMap<>())
-                    .computeIfAbsent(chunkPos, _ -> new ArrayList<>())
+                    .computeIfAbsent(dim, unused -> new HashMap<>())
+                    .computeIfAbsent(chunkPos, unused -> new ArrayList<>())
                     .add(entry);
 
             lane.markSynced(currentTick);
@@ -725,8 +744,8 @@ public class FactoryNetwork extends SavedData {
         for (Map.Entry<GlobalPos, Merger> entry : mergers.entrySet()) {
             GlobalPos pos = entry.getKey();
             Merger merger = entry.getValue();
-            Identifier[] itemIds = merger.getBufferedItemIds();
-            Map<Integer, Identifier> bufferedItemIds = new HashMap<>();
+            ResourceLocation[] itemIds = merger.getBufferedItemIds();
+            Map<Integer, ResourceLocation> bufferedItemIds = new HashMap<>();
             for (int i = 0; i < itemIds.length; i++) {
                 if (itemIds[i] != null) bufferedItemIds.put(i, itemIds[i]);
             }
@@ -857,8 +876,8 @@ public class FactoryNetwork extends SavedData {
         }
 
         for (Persisted.Merger mergerData : snapshot.mergers()) {
-            Identifier[] itemIds = new Identifier[Merger.MAX_INPUTS];
-            for (Map.Entry<Integer, Identifier> entry : mergerData.bufferedItemIds().entrySet()) {
+            ResourceLocation[] itemIds = new ResourceLocation[Merger.MAX_INPUTS];
+            for (Map.Entry<Integer, ResourceLocation> entry : mergerData.bufferedItemIds().entrySet()) {
                 int index = entry.getKey();
                 if (index >= 0 && index < itemIds.length) itemIds[index] = entry.getValue();
             }
@@ -998,7 +1017,7 @@ public class FactoryNetwork extends SavedData {
     private static boolean isChunkLoaded(MinecraftServer server, GlobalPos pos) {
         ServerLevel level = server.getLevel(pos.dimension());
         if (level == null) return false;
-        ChunkPos chunkPos = ChunkPos.containing(pos.pos());
-        return level.getChunkSource().hasChunk(chunkPos.x(), chunkPos.z());
+        ChunkPos chunkPos = new ChunkPos(pos.pos());
+        return level.getChunkSource().hasChunk(chunkPos.x, chunkPos.z);
     }
 }

@@ -1,7 +1,7 @@
 package io.github.stainlessstasis.manifold.client.factory_power;
 
 import net.minecraft.core.BlockPos;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Clientside mirror of the player's in-progress power link chain

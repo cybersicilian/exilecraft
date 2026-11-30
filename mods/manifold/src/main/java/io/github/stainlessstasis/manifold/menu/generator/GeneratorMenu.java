@@ -7,13 +7,13 @@ import io.github.stainlessstasis.manifold.menu.ProgressBar;
 import io.github.stainlessstasis.manifold.menu.SingleSlotMenu;
 import io.github.stainlessstasis.manifold.registry.ManifoldMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class GeneratorMenu extends SingleSlotMenu implements ProgressBar {
     public static final int DATA_PROGRESS = 0;
@@ -40,7 +40,7 @@ public class GeneratorMenu extends SingleSlotMenu implements ProgressBar {
     }
 
     public static GeneratorMenu fromNetwork(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
-        Identifier generatorType = buf.readIdentifier();
+        ResourceLocation generatorType = buf.readResourceLocation();
         double powerRateMw = buf.readDouble();
 
         int slotX = buf.readVarInt();
@@ -69,7 +69,7 @@ public class GeneratorMenu extends SingleSlotMenu implements ProgressBar {
     }
 
     @Override
-    public boolean stillValid(@NonNull Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return super.stillValid(player) && access.evaluate(
                 (level, pos) -> level.getBlockEntity(pos) instanceof GeneratorBlockEntity,
                 true

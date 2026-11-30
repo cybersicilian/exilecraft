@@ -10,27 +10,27 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public record SelectRecipePacket(BlockPos machinePos, Identifier recipeId) implements CustomPacketPayload {
+public record SelectRecipePacket(BlockPos machinePos, ResourceLocation recipeId) implements CustomPacketPayload {
     public static final Type<SelectRecipePacket> TYPE = new Type<>(Manifold.id("select_recipe"));
     private static final double MAX_REACH_SQ = 8d * 8d;
 
     public static final StreamCodec<ByteBuf, SelectRecipePacket> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, SelectRecipePacket::machinePos,
-            Identifier.STREAM_CODEC, SelectRecipePacket::recipeId,
+            ResourceLocation.STREAM_CODEC, SelectRecipePacket::recipeId,
             SelectRecipePacket::new
     );
 
     @Override
-    public @NonNull Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 
@@ -52,13 +52,13 @@ public record SelectRecipePacket(BlockPos machinePos, Identifier recipeId) imple
             if (recipe.id().equals(machine.getRecipe().id())) return;
             if (!recipe.machineType().equals(machine.getRecipe().machineType())) return;
 
-            Map<Identifier, Integer> refund = machine.setRecipeWithRefund(recipe, machine.getOutputPorts());
-            for (Map.Entry<Identifier, Integer> entry : refund.entrySet()) {
+            Map<ResourceLocation, Integer> refund = machine.setRecipeWithRefund(recipe, machine.getOutputPorts());
+            for (Map.Entry<ResourceLocation, Integer> entry : refund.entrySet()) {
                 ItemUtils.giveOrDrop(player, entry.getKey(), entry.getValue());
             }
 
             // input/output count may have changed - force a fresh menu so slots resync
-            player.openMenu(machineBE);
+            io.github.stainlessstasis.manifold.port.MenuDataProvider.open(player, machineBE);
         });
     }
 }

@@ -7,17 +7,16 @@ import io.github.stainlessstasis.manifold.network.serverbound.SelectRecipePacket
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -33,7 +32,7 @@ public class RecipeSelectScreen extends Screen {
     private static final int DETAIL_PANEL_WIDTH = 170;
 
     private final BlockPos machinePos;
-    private final Identifier currentRecipeId;
+    private final ResourceLocation currentRecipeId;
     private final @Nullable Screen parentScreen;
     private final List<MachineRecipe> recipes;
 
@@ -42,7 +41,7 @@ public class RecipeSelectScreen extends Screen {
     private int scrollOffset = 0;
     private @Nullable MachineRecipe hoveredRecipe = null;
 
-    public RecipeSelectScreen(BlockPos machinePos, Identifier machineType, Identifier currentRecipeId, @Nullable Screen parentScreen) {
+    public RecipeSelectScreen(BlockPos machinePos, ResourceLocation machineType, ResourceLocation currentRecipeId, @Nullable Screen parentScreen) {
         super(Component.translatable(Manifold.MODID+".recipe_menu.title"));
         this.machinePos = machinePos;
         this.currentRecipeId = currentRecipeId;
@@ -65,7 +64,7 @@ public class RecipeSelectScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, this.width, this.height, 0xB0000000);
         graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, OVERLAY_BG);
         GuiRenderUtils.centeredText(graphics, this.font, this.title, gridX + gridWidth / 2, panelY + 7, HEADER_TEXT_COLOR);
@@ -73,11 +72,10 @@ public class RecipeSelectScreen extends Screen {
         renderGrid(graphics, mouseX, mouseY);
         MachineRecipe detail = hoveredRecipe != null ? hoveredRecipe : ManifoldMachineRecipes.get(currentRecipeId);
         renderDetailPanel(graphics, detail);
-
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        // 1.21.1 port: no super call; Screen.renderBackground would blur over the panel just drawn.
     }
 
-    private void renderGrid(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void renderGrid(GuiGraphics graphics, int mouseX, int mouseY) {
         hoveredRecipe = null;
         graphics.enableScissor(gridX, gridY, gridX + gridWidth, gridY + gridHeight);
 
@@ -97,8 +95,8 @@ public class RecipeSelectScreen extends Screen {
 
             graphics.fill(cellX, cellY, cellX + CELL_SIZE, cellY + CELL_SIZE, isHovered ? GRID_CELL_BG_HOVER : GRID_CELL_BG);
 
-            ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.getValue(recipe.mainOutput().itemId()));
-            graphics.item(icon, cellX + (CELL_SIZE - 16) / 2, cellY + (CELL_SIZE - 16) / 2);
+            ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.get(recipe.mainOutput().itemId()));
+            graphics.renderItem(icon, cellX + (CELL_SIZE - 16) / 2, cellY + (CELL_SIZE - 16) / 2);
 
             if (isSelected) GuiRenderUtils.border(graphics, cellX, cellY, CELL_SIZE, CELL_SIZE, ACCENT_COLOR);
         }
@@ -106,7 +104,7 @@ public class RecipeSelectScreen extends Screen {
         graphics.disableScissor();
     }
 
-    private void renderDetailPanel(GuiGraphicsExtractor graphics, @Nullable MachineRecipe recipe) {
+    private void renderDetailPanel(GuiGraphics graphics, @Nullable MachineRecipe recipe) {
         int px = gridX + gridWidth + 8;
         int py = panelY + TITLE_HEIGHT + 8;
         int pw = DETAIL_PANEL_WIDTH - 8;
@@ -118,7 +116,7 @@ public class RecipeSelectScreen extends Screen {
         int centerX = px + pw / 2;
         int y = py + 8;
 
-        ItemStack mainIcon = new ItemStack(BuiltInRegistries.ITEM.getValue(recipe.mainOutput().itemId()));
+        ItemStack mainIcon = new ItemStack(BuiltInRegistries.ITEM.get(recipe.mainOutput().itemId()));
         GuiRenderUtils.scaledItem(graphics, mainIcon, centerX, y + 16, 2f);
         y += 40;
 
@@ -135,15 +133,15 @@ public class RecipeSelectScreen extends Screen {
         renderIngredientList(graphics, Component.translatable(Manifold.MODID+".recipe_menu.outputs"), recipe.outputs(), px + 6, y, craftsPerMinute);
     }
 
-    private int renderIngredientList(GuiGraphicsExtractor graphics, Component label, List<RecipeIngredient> ingredients, int x, int y, double craftsPerMinute) {
+    private int renderIngredientList(GuiGraphics graphics, Component label, List<RecipeIngredient> ingredients, int x, int y, double craftsPerMinute) {
         if (ingredients.isEmpty()) return y;
 
         GuiRenderUtils.text(graphics, this.font, label, x, y, TEXT_COLOR_DIM);
         y += 11;
 
         for (RecipeIngredient ingredient : ingredients) {
-            ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.getValue(ingredient.itemId()));
-            graphics.item(stack, x, y);
+            ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ingredient.itemId()));
+            graphics.renderItem(stack, x, y);
 
             double perMinute = ingredient.amount() * craftsPerMinute;
             Component rateText = Component.translatable(
@@ -157,15 +155,15 @@ public class RecipeSelectScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(@NonNull MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && hoveredRecipe != null) {
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && hoveredRecipe != null) {
             if (!hoveredRecipe.id().equals(currentRecipeId)) {
-                ClientPacketDistributor.sendToServer(new SelectRecipePacket(machinePos, hoveredRecipe.id()));
+                PacketDistributor.sendToServer(new SelectRecipePacket(machinePos, hoveredRecipe.id()));
             }
             this.onClose();
             return true;
         }
-        return super.mouseClicked(event, doubleClick);
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override

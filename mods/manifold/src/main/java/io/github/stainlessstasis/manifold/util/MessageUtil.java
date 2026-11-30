@@ -7,16 +7,16 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 
 public class MessageUtil {
     public static void warnPlayer(Player player, String translationKey, Object... args) {
-        player.sendOverlayMessage(
+        player.displayClientMessage(
                 Component.translatable(translationKey, args).withStyle(ChatFormatting.RED)
-        );
+        , true);
     }
 
     public static void warnPlayer(BlockPlaceContext context, String translationKey, Object... args) {
         if (!context.getLevel().isClientSide() && context.getPlayer() != null) {
-            context.getPlayer().sendOverlayMessage(
+            context.getPlayer().displayClientMessage(
                     Component.translatable(translationKey, args).withStyle(ChatFormatting.RED)
-            );
+            , true);
         }
     }
 }

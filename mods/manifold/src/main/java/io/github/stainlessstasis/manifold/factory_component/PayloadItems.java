@@ -3,7 +3,7 @@ package io.github.stainlessstasis.manifold.factory_component;
 import io.github.stainlessstasis.manifold.Manifold;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 public final class PayloadItems {
     private PayloadItems() {}
 
-    public static @Nullable ItemStack toItemStack(Identifier itemId, int count) {
+    public static @Nullable ItemStack toItemStack(ResourceLocation itemId, int count) {
         var optional = BuiltInRegistries.ITEM.getOptional(itemId);
         if (optional.isEmpty()) {
             Manifold.LOGGER.error("Could not convert Payload with ID: {} to an ItemStack; null.", itemId);

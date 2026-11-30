@@ -1,16 +1,16 @@
 package io.github.stainlessstasis.manifold.client.model;
 
 import io.github.stainlessstasis.manifold.client.multiblock.MultiblockRenderState;
-import net.minecraft.client.model.Model;
+import io.github.stainlessstasis.manifold.port.client.StatefulModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 import java.util.function.Function;
 
-public abstract class PoweredFactoryModel<S extends MultiblockRenderState> extends Model<S> implements HorizontallyCenteredModel {
-    protected PoweredFactoryModel(ModelPart root, Function<Identifier, RenderType> renderType) {
+public abstract class PoweredFactoryModel<S extends MultiblockRenderState> extends StatefulModel<S> implements HorizontallyCenteredModel {
+    protected PoweredFactoryModel(ModelPart root, Function<ResourceLocation, RenderType> renderType) {
         super(root, renderType);
     }
 

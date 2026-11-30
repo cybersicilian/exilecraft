@@ -30,7 +30,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class BeltBlock extends AbstractFactoryBlock implements Laneable {
     public static final EnumProperty<BeltShape> SHAPE = EnumProperty.create("shape", BeltShape.class);
@@ -52,7 +52,7 @@ public class BeltBlock extends AbstractFactoryBlock implements Laneable {
     }
 
     @Override
-    protected @NonNull MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
@@ -71,7 +71,7 @@ public class BeltBlock extends AbstractFactoryBlock implements Laneable {
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new BeltBlockEntity(ManifoldBlockEntities.BELT.get(), pos, state);
     }
 
@@ -79,16 +79,16 @@ public class BeltBlock extends AbstractFactoryBlock implements Laneable {
      * Click to flip which end is input vs output
      */
     @Override
-    protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hitResult) {
         //noinspection DataFlowIssue - gamemode is nullable but should not be null here
-        if (player.gameMode().isSurvival()) {
+        if ((!player.isCreative() && !player.isSpectator())) {
             return InteractionResult.PASS;
         }
 
         if (level instanceof ServerLevel serverLevel) {
             boolean reversed = state.getValue(REVERSED);
             serverLevel.setBlock(pos, state.setValue(REVERSED, !reversed), Block.UPDATE_ALL);
-            player.sendOverlayMessage(Component.literal(state.getValue(SHAPE) + " "+!reversed));
+            player.displayClientMessage(Component.literal(state.getValue(SHAPE) + " "+!reversed), true);
             if (serverLevel.getBlockEntity(pos) instanceof BeltBlockEntity beltBE) {
                 beltBE.relink(FactoryNetwork.get(serverLevel));
             }
@@ -103,16 +103,16 @@ public class BeltBlock extends AbstractFactoryBlock implements Laneable {
     }
 
     @Override
-    protected void affectNeighborsAfterRemoval(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, boolean movedByPiston) {
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         FactoryNetwork network = FactoryNetwork.get(level);
         network.detachBeltBlock(level, GlobalPos.of(level.dimension(), pos), FactoryNetwork.NO_OP_PORT);
     }
 
     @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NonNull Level level, @NonNull BlockState blockState, @NonNull BlockEntityType<T> type) {
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState blockState, @NotNull BlockEntityType<T> type) {
         if (level.isClientSide()) {
-            return (_, _, _, be) -> {
+            return (unused1, unused2, unused3, be) -> {
                 if (be instanceof BeltBlockEntity beltBE) {
                     beltBE.clientTick(getSpeed());
                 }
@@ -123,7 +123,7 @@ public class BeltBlock extends AbstractFactoryBlock implements Laneable {
     }
 
     @Override
-    protected @NonNull VoxelShape getShape(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull CollisionContext context) {
+    protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return BeltShapes.get(state.getValue(SHAPE));
     }
 

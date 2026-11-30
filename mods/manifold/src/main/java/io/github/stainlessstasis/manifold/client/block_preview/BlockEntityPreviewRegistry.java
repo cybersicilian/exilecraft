@@ -1,7 +1,7 @@
 package io.github.stainlessstasis.manifold.client.block_preview;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import io.github.stainlessstasis.manifold.port.client.GeometryCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,7 +16,7 @@ public final class BlockEntityPreviewRegistry {
 
     @FunctionalInterface
     public interface Renderer {
-        void submitPreview(PoseStack poseStack, SubmitNodeCollector collector, Level level, BlockState previewState, BlockPos origin, int argbTint);
+        void submitPreview(PoseStack poseStack, GeometryCollector collector, Level level, BlockState previewState, BlockPos origin, int argbTint);
     }
 
     private static final Map<BlockEntityType<?>, Renderer> RENDERERS = new HashMap<>();

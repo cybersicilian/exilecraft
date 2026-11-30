@@ -44,7 +44,7 @@ public final class MultiblockPlacement {
         for (BlockPos pos : shape.absoluteAllPositions(origin, facing)) {
             BlockState blockState = level.getBlockState(pos);
             if (!blockState.canBeReplaced()) return false;
-            if (!level.getWorldBorder().isWithinBounds(pos) || pos.getY() < level.getMinY() || pos.getY() >= level.getMaxY()) return false;
+            if (!level.getWorldBorder().isWithinBounds(pos) || pos.getY() < level.getMinBuildHeight() || pos.getY() >= level.getMaxBuildHeight()) return false;
             if (!level.isUnobstructed(null, Shapes.block().move(pos.getX(), pos.getY(), pos.getZ()))) return false;
             if (!footprintIsClear(level, shape, origin, facing)) return false;
         }
