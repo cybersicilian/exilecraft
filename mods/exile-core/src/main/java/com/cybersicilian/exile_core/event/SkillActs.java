@@ -13,12 +13,16 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.Shearable;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.InstrumentItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -26,6 +30,7 @@ import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 /**
@@ -43,6 +48,8 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
  *   <li>{@code exile_core:charge}: a charge you lit going off (Siegecraft).</li>
  *   <li>{@code exile_core:enchant}: enchanting at a table (Enchanting); level is the levels spent. Fired from
  *       {@code mixin.EnchantActMixin}.</li>
+ *   <li>{@code exile_core:milk}: milking a cow or goat with a bucket, at most every 10 s (Husbandry, #915).</li>
+ *   <li>{@code exile_core:mount_trophy}: mounting a hunt trophy, the first of each species (Hunting, #915).</li>
  *   <li>{@code exile_core:minion_kill}: a hostile killed by a minion you own, any mob in {@code #exile_core:minions}
  *       (a clay soldier, a construct) that is an {@link OwnableEntity} (Summoning). A wolf or a cat is no minion.</li>
  * </ul>
@@ -50,7 +57,9 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 public final class SkillActs {
     public static final ResourceLocation HUNT = act("hunt"), BREED = act("breed"), SHEAR = act("shear"),
             MEND = act("mend"), HORN = act("horn"), CHARGE = act("charge"), ENCHANT = act("enchant"),
-            MINION_KILL = act("minion_kill");
+            MINION_KILL = act("minion_kill"), MILK = act("milk"), MOUNT_TROPHY = act("mount_trophy");
+    /** Milking pays at most this often (ticks): a cow gives milk without end. */
+    static final long MILK_GAP = 200;
     public static final TagKey<EntityType<?>> MINIONS = TagKey.create(Registries.ENTITY_TYPE, act("minions"));
     static final double HORN_RANGE = 16;
     static final int HORN_MAX_FOES = 4;
@@ -91,6 +100,23 @@ public final class SkillActs {
         if (e.isCanceled() || e.getLevel().isClientSide() || !real(e.getEntity())) return;
         if (!e.getItemStack().is(Items.SHEARS) || !(e.getTarget() instanceof Shearable s) || !s.readyForShearing()) return;
         ActXpTable.award((ServerPlayer) e.getEntity(), SHEAR, type(e.getTarget()), 0);
+    }
+
+    /** A bucket on a grown cow or goat: checked before the milking happens, paid for it. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onMilk(PlayerInteractEvent.EntityInteract e) {
+        if (e.isCanceled() || e.getLevel().isClientSide() || !real(e.getEntity()) || !e.getItemStack().is(Items.BUCKET)) return;
+        if (!(e.getTarget() instanceof Cow || e.getTarget() instanceof Goat) || ((Animal) e.getTarget()).isBaby()) return;
+        if (NicheActs.rationed(e.getEntity(), "milk", MILK_GAP)) ActXpTable.award((ServerPlayer) e.getEntity(), MILK, type(e.getTarget()), 0);
+    }
+
+    /** A hunt trophy (head or banner) set up as a block: the first of each species pays. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onMount(BlockEvent.EntityPlaceEvent e) {
+        if (e.isCanceled() || !real(e.getEntity()) || !(e.getLevel() instanceof Level level)) return;
+        HuntTrophies.mountedAt(level, e.getPos()).ifPresent(species -> {
+            if (NicheMakes.firstTime(e.getEntity(), "trophies", species.toString())) ActXpTable.award((ServerPlayer) e.getEntity(), MOUNT_TROPHY, species, 0);
+        });
     }
 
     /** A helpful effect you gave someone else: a splash or lingering potion, a spell, a beacon you don't stand in. */

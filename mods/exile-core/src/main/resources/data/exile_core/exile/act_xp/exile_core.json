@@ -3,6 +3,8 @@
   "exile_core:hunt": { "skill": "hunting", "xp": 6 },
   "exile_core:breed": { "skill": "husbandry", "xp": 8 },
   "exile_core:shear": { "skill": "husbandry", "xp": 3 },
+  "exile_core:milk": { "skill": "husbandry", "xp": 2 },
+  "exile_core:mount_trophy": { "skill": "hunting", "xp": 15 },
   "exile_core:mend": { "skill": "warding", "xp": 4, "per_level": 2 },
   "exile_core:horn": { "skill": "performance", "xp": 3, "per_level": 3 },
   "exile_core:charge": { "skill": "siegecraft", "xp": 4 },

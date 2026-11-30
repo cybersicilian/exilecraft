@@ -2,6 +2,7 @@
   "skill": "farming",
   "entries": {
     "wildernature:hazelnut_bush": {
+      "skill": "foraging",
       "xp": 3,
       "calories": 2
     }

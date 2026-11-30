@@ -27,6 +27,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.common.NeoForge;
@@ -48,7 +49,8 @@ public final class IronsSpellcraft {
 
     /** Act XP rows (exile/act_xp/irons_spellbooks.json): a cast (Channeling, or a summon spell's Summoning), an inscription. */
     static final ResourceLocation CAST = ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "cast"),
-            INSCRIBE = ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "inscribe");
+            INSCRIBE = ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "inscribe"),
+            HEAL_ALLY = ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "heal_ally");
 
     public static void init() {
         Spellcraft.body(new Body());
@@ -95,6 +97,10 @@ public final class IronsSpellcraft {
     /** A heal from a spell: the target's stains may forbid it (a Cursed target takes no holy heal). */
     static void onHeal(SpellHealEvent e) {
         school(e.getSchoolType()).ifPresent(s -> StainReaders.holyHeal(e.getTargetEntity(), s));
+        // Warding (#915): healing another player pays the caster, more per heart mended (up to ten).
+        if (e.getEntity() instanceof ServerPlayer p && e.getTargetEntity() instanceof Player ally && ally != p) {
+            ActXpTable.award(p, HEAL_ALLY, null, Math.min(10, (int) (e.getHealAmount() / 2)));
+        }
     }
 
     /** The creature a caster's spell is aimed at: Iron's targeted cast data, else what the caster looks at. */

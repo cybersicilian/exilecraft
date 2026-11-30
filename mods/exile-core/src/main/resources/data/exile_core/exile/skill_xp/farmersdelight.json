@@ -2,6 +2,7 @@
   "skill": "farming",
   "entries": {
     "#farmersdelight:wild_crops": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     },

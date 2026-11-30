@@ -2,6 +2,7 @@
   "skill": "farming",
   "entries": {
     "bloomingnature:dry_bush": {
+      "skill": "foraging",
       "xp": 3,
       "calories": 2
     },
@@ -10,10 +11,12 @@
       "calories": 2
     },
     "bloomingnature:wild_sunflower": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     },
     "bloomingnature:wild_vines": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     }

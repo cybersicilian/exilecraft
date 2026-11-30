@@ -6,6 +6,7 @@
       "calories": 2
     },
     "brewery:wild_hops": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     }

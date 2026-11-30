@@ -2,10 +2,12 @@
   "skill": "farming",
   "entries": {
     "herbalbrews:wild_rooibos_plant": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     },
     "herbalbrews:wild_yerba_mate_plant": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     }

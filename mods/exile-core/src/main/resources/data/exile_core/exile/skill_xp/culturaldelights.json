@@ -22,14 +22,17 @@
       "calories": 2
     },
     "culturaldelights:wild_cucumbers": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     },
     "culturaldelights:wild_eggplants": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     },
     "culturaldelights:wild_beans": {
+      "skill": "foraging",
       "xp": 2,
       "calories": 1
     },
