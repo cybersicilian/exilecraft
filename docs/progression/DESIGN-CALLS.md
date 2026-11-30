@@ -631,8 +631,10 @@ the doc and #556.
    [perk-trees-30.md](perk-trees-30.md) § Design-rule pass, which lists every swap.
 2. **Grand Library raises no cap** (rule 2). Options: (a) +1 enchantment level above the table's cap; (b) choose one
    offer from your Catalogue. Applied: (b).
-3. **Orchardist runs on Dynamic Trees fruit.** The pack has no grafting or fruit-tree mod. Options: (a) add one; (b) five
-   nodes on Dynamic Trees apples and cocoa; (c) cut the branch. Applied: (b), the lean option.
+3. **Orchardist runs on Fruits Delight's fruit trees.** The pack had no grafting or fruit-tree mod. Options: (a) add one;
+   (b) five nodes on Dynamic Trees apples and cocoa; (c) cut the branch. (b) was applied first; **decided (Ian, 29 Nov
+   2026): (a), "fruit trees / grafting are a want".** Fruits Delight is added and the branch is rewritten on it; see
+   "fruit trees and grafting" below.
 4. **The butterfly net is a level 1 Foraging tool**, not a level 15 unlock, because it's already Act 0 at level 1. Its
    skill XP moves from Farming to Foraging in #548.
 
@@ -714,6 +716,33 @@ Defaults set:
     Management, Hugging, Freeloading and Coaching. That makes 31 niche skills beside the 30 core. Building them is #894.
     Two hooks are new: a "made by" mark on dishes and beds (Freeloading), and sneak-use with an empty hand split by
     target (animal pets, player hugs, block licks) through `exile_keys`.
+
+## fruit trees and grafting (Fruits Delight, 2026-11-29)
+
+Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progression/generators/food/fit_fruits_delight.py`.
+
+1. **The mod: Fruits Delight** (NeoForge 1.21.1, LGPL). It plugs into what the pack has: Farmer's Delight's kitchen,
+   Serene Seasons (each tree sets fruit in one season) and Terralith biomes. Twelve trees, three bushes, hamimelon and
+   pineapple. Pam's HarvestCraft 2 Trees was the other candidate: 50 trees, all rights reserved, its own food line
+   beside Farmer's Delight (rule 1). No mod on Modrinth does grafting, so grafting is ours.
+2. **Grafting is the way to a fruit tree.** Leaves drop no sapling. A sapling is grafted at the workbench: the scion (the
+   tree's leaves, taken with shears or Silk Touch), a Dynamic Trees seed of the tree's own wood (the rootstock: oak,
+   birch, spruce or jungle) and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
+   Chest finds and the sniffer's durian stay as rare finds. Verb: graft.
+3. **Grafting opens at Act 2, Farming 10**, not the design doc's 45: on the act table 45 is Act 7, which would keep
+   orchards out of most of the game. Wild fruit is picked from Act 0, and the Orchardist branch's early nodes work on wild
+   trees. `docs/handoff/design-doc/04-skills-and-perks.md` moved to match.
+4. **Fruit trees are the one tree Dynamic Trees doesn't grow.** Dynamic Trees still owns forests and felling;
+   `replaceVanillaSaplings` only catches vanilla saplings, so a grafted sapling grows Fruits Delight's small static tree
+   on a vanilla log. Kept: an orchard is planted and tended, not a forest.
+5. **Its apple tree is cut** (rule 1): Dynamic Trees' apple oak is the apple tree. Its sapling, pot and leaves are hidden
+   and its worldgen is off. Its apple jam and jelly stay.
+6. **The durian helmet is cut** (no non-Tinkers armour). Cutting a durian gives flesh and shell, no sapling.
+7. **Create Cafe's teas come back** for durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple. Their
+   fruit tags (`c:fruits/<fruit>`, `c:foods/<fruit>`) now hold Fruits Delight's fruit. Its blueberries join
+   `c:foods/blueberry` beside Twilight Forest's and Create Stats'.
+8. **Orchardist branch** (`perk-trees-30.md`): Tree Sense, Shake the Tree, Smudge Pots, Topworking, Twin Graft. Windbreak
+   is cut (no storm strips fruit), and so is Heritage Tree (grafting already grows true).
 
 ## acts 5-9 kits (#533)
 
