@@ -217,14 +217,14 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass, createhorsepower |
 | `immersive-engineering` | immersiveengineering; Acts 3 to 6: overhead wire, coke oven, blast furnace (the one steel), core samples and the excavator; the rest cut (DESIGN-CALLS § Immersive Engineering, #329) |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
-| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, astikorcartsredux, horseman|
+| `vehicles` | aeronautics, sable, aero_player_tilt, aero_cam_sync, createtranscontinental, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, astikorcartsredux, horseman|
 | `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, culturaldelights, accdelight, amcdelight, oceansdelight |
 | `brewing` | brewinandchewin, vinery; the keg ferments every drink and cheese (Act 1), Vinery's barrel makes and ages wine only, vineyards by biome (`docs/guns-and-brewing.md`, #572) |
 | `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint, butterflies|
 
 | `weathering` | immersive_weathering; moss, cracks and rust carried to every fitting block family in the pack (`families/weathering.md`) |
 | `storage` | ae2, ae2wtlib, megacells, extendedae, schematicenergistics, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph, trashslot |
-| `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
+| `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, parcoolxsable, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme |
 | `ars` | ars_nouveau, nuggets, infiniverse, ars_creo, createarscompact, not_enough_glyphs, ars_additions; one of the Resonant Art's four mods (`magic-roots.md`) |

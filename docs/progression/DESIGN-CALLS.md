@@ -2511,3 +2511,25 @@ Draft numbers under rule 10; tune in playtest (#672).
 7. **Guide books** (Alex's Caves cave book, Book of Lore) are kept out of structure chests, like cut items.
 8. **Surface ore samples (#792, #793, #777):** the sample block lives in Exile Core; Wilderness's feature places it (Wilderness can't depend on exile-tinkers).
 9. **Blooming Nature trees (#581):** aspen, baobab, cypress and larch are switched off as static trees and come in as Dynamic Trees species through our addon (#812), per Ian's DT call.
+
+## Ship and rail mods (30 Nov 2026)
+
+Ian's links: Create: Transcontinental, Aeronautics Player Tilt, ParcoolXSable. One call per mod; each names its verb.
+In-world checks: #1055.
+
+1. **Create: Transcontinental: keep.** Verb: the world comes with railway lines (no other mod lays track in the
+   world; Steam 'n' Rails and the train addons make what runs on it). The lines are walkable from Act 0 and ridden
+   once trains open at Act 5, so they tease the train act rather than open it. Its track breaks into `create:track`,
+   which costs a cobalt nugget to make: that is finite salvage found in the world (rule: finite early), it saves a
+   line's nuggets but can't open trains without the cobalt casing. Default `bondLength` 512 kept for now; it and the
+   mod's minor version must be settled before the group's world is made, since either change breaks lines across
+   old and new chunks. Risks to watch at the boot: v1.0.0's structure avoidance near the Foundry and towns, and
+   chunk-gen cost.
+2. **Aeronautics Player Tilt: keep, with Camera Sync as its other half.** Verb: you lean with a banking deck (body and
+   hitbox; mobs and items too). Camera Sync turns the view and aim with the deck; Player Tilt requires it, so the two
+   are one job (riding a tilting deck) and Camera Sync is excluded in the matrix as a no-content client half. It
+   matches what Create: Train Perspective already does on trains.
+3. **ParcoolXSable: keep.** Verb: parkour on a moving ship. A compat fix, not a new system: Sable keeps a ship's
+   blocks far off the map, so ParCool saw hulls as air; this answers ParCool's checks against the ship. Every move
+   should keep its Agility level and stamina cost (ParCool decides what you may do; this only fixes what it sees).
+   Built for ParCool 4.0.0.2; we run 4.0.2.0, and the boot (#1055) checks its hooks still match.

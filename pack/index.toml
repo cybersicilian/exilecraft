@@ -599,6 +599,16 @@ hash = "e5a4c0315e40bab4b2ba410dd5d2dd8b7662eaea525c1b2e6bebfa35fe3e71c7"
 metafile = true
 
 [[files]]
+file = "mods/aero-player-tilt.pw.toml"
+hash = "ad3d44999f584145af3bcf2de4203d9e321034b5a49dc6c0c378a32ecdb70c53"
+metafile = true
+
+[[files]]
+file = "mods/aero_cam_sync.pw.toml"
+hash = "05d7fc1975485e44ed23c67f33d4f691523da2bacef29464f04433154929e6f8"
+metafile = true
+
+[[files]]
 file = "mods/aether-enhanced-extinguishing.pw.toml"
 hash = "3ab0e784d15c52edda001697336bc3d7bceb1d016c89b166c77b10f6fb689737"
 metafile = true
@@ -1256,6 +1266,11 @@ metafile = true
 [[files]]
 file = "mods/create-train-perspective.pw.toml"
 hash = "5ad3b96c8dc48db10264f815291c9da51ca4b649f0591df3b5e9f6652925cfce"
+metafile = true
+
+[[files]]
+file = "mods/create-transcontinental.pw.toml"
+hash = "607ae25240feec6fe72c583f11d23879a24573dada59c31cb8202f8fc678c9b6"
 metafile = true
 
 [[files]]
@@ -2296,6 +2311,11 @@ metafile = true
 [[files]]
 file = "mods/parcool.pw.toml"
 hash = "8877dd7cdcf5937785bad93aa6c35c575be2372ff82bb9322288328ed696fb90"
+metafile = true
+
+[[files]]
+file = "mods/parcoolxsable.pw.toml"
+hash = "9f2121f992035b2bc15591118fb1714e95411349dfac5c3d0167dc0f74ae60c5"
 metafile = true
 
 [[files]]
