@@ -133,14 +133,15 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
     gate. If B could replace A everywhere and only the numbers changed, merge one into the other or give it a verb. The role table
     and the open collisions are in [material-roles.md](material-roles.md); a family that adds or cuts a material
     updates it.
-12. **Bosses gate; everything between them flexes** (Ian, 2026-11-30: "I don't want hard progression gates to be so
-    blatant ... bosses should progress things, but I'd like there to be tangible flexibility"). Only a boss rung (an
-    act's opening, a dimension, a boss drop) may lock content. Between rungs, an act is a *recommendation* paid for in
-    cost, not a wall: a skill level asked by a recipe is soft (Exile Core `ReachRules`: below it a grid craft may
+12. **Smooth the climb; flex by default** (Ian, 2026-11-30: "I'd like there to be tangible flexibility", then "hard
+    locks are ok, but we need to smooth it out"). The goal is a smooth curve: every act holds a fair share of new
+    things to make and do, no act is a valley, and Acts 0-1 aren't a wall of everything. Bosses progress things (an
+    act's opening, a dimension, a boss drop). A hard lock is fine where it fits, but the default between boss rungs is
+    a cost, not a wall: a skill level asked by a recipe is soft (Exile Core `ReachRules`: below it a grid craft may
     botch, losing the set but keeping the XP, at most 60%), a weapon above your skill swings slower (`WieldRules`),
     and later content sits further out in the rings, rarer early, or needs a material that is easier later. A
-    `recipe_skills` rule is `"hard": true` only for a boss rung's own key. Content is spread over the acts by the
-    pacing overlay (`pacing.json`, below), so no act is a valley and Acts 0-1 aren't a wall of everything.
+    `recipe_skills` rule is `"hard": true` where a lock is the point. Content is spread over the acts by the pacing
+    overlay (`pacing.json`, below), which also moves rows the ledger placed before their own materials.
 
 ## How changes are made (mechanisms)
 
@@ -168,7 +169,9 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   marks valleys and crowds; `pacing.json` holds the moves that spread early content later (each with its reason and
   soft keys), and `apply` (run by `regen.sh` before `build.py`, since family generators may write rows back) moves
   the ledger rows and matrix subsystems and writes the keys to `exile_core/exile/recipe_skills/pacing/`. `check`
-  fails when apply would change anything. Move content by adding a move, never by editing a generated row's act.
+  fails when apply would change anything. Move content by adding a move, never by editing a generated row's act. An
+  `audit` move sends rows to their material act (`tools/progression/act_audit.py`: the ledger placed them before their
+  own ingredients); `recipe_edits` swap a move's recipe ingredients as data-pack overrides (tier I implants).
 - **Food, flora and fauna** (#58): `python3 tools/progression/check_foods.py` checks every food-table row
   (`exile_core/exile/foods/`) has calories, the four nutrients, a tier and a group with a shelf life, and every kitchen
   dish has a row. `--index DIR --species` checks that each flora species (`exile/taxonomy/flora/`, the flora table:

@@ -32,6 +32,9 @@
     },
     {
       "tag": "c:gems/prismarine"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

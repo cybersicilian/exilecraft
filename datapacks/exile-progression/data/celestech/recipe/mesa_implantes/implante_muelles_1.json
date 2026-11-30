@@ -1,0 +1,26 @@
+{
+  "energia": 40,
+  "entradas": [
+    {
+      "count": 4,
+      "tag": "c:ingots/steel"
+    },
+    {
+      "count": 2,
+      "tag": "c:plates/steel"
+    },
+    {
+      "count": 1,
+      "item": "celestech:basic_circuit"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_muelles_1"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:implant_table"
+}

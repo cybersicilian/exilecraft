@@ -34,7 +34,7 @@
       "tag": "c:feathers"
     },
     {
-      "tag": "c:dusts/glowstone"
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

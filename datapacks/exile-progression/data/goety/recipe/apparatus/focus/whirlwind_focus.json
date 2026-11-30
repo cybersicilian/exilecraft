@@ -26,6 +26,9 @@
     },
     {
       "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

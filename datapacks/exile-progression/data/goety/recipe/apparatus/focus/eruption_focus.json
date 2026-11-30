@@ -26,6 +26,9 @@
     },
     {
       "tag": "c:stones"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

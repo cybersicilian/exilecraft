@@ -360,10 +360,10 @@
     },
     {
       "id": "alpinewhispers:garland",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -392,10 +392,10 @@
     },
     {
       "id": "alpinewhispers:icicles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -541,10 +541,10 @@
     },
     {
       "id": "alpinewhispers:star_topper",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -573,10 +573,10 @@
     },
     {
       "id": "alpinewhispers:tree_baubles",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -594,10 +594,10 @@
     },
     {
       "id": "alpinewhispers:winter_magic_music_disc",
-      "act": 0,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1822,10 +1822,10 @@
     },
     {
       "id": "beachparty:palm_torch_item",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1891,10 +1891,10 @@
     },
     {
       "id": "beachparty:radio",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -2054,10 +2054,10 @@
     },
     {
       "id": "beachparty:tall_palm_torch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -6335,18 +6335,18 @@
     },
     {
       "id": "brewery:fried_chicken",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 15,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "brewery:gingerbread",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 15,
       "station": "exile:carpentry_bench"
     },
     {
@@ -6419,10 +6419,10 @@
     },
     {
       "id": "brewery:pork_knuckle",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -6435,10 +6435,10 @@
     },
     {
       "id": "brewery:pretzel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -6640,10 +6640,10 @@
     },
     {
       "id": "camping:mosquito_repellent",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -6947,42 +6947,42 @@
     },
     {
       "id": "candlelight:bamboo_kitchen_sink",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:bamboo_stove",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:basalt_counter",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:basalt_kitchen_sink",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:basalt_stove",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -7133,10 +7133,10 @@
     },
     {
       "id": "candlelight:chefs_pants",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -7181,10 +7181,10 @@
     },
     {
       "id": "candlelight:chocolate_box",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -7298,26 +7298,26 @@
     },
     {
       "id": "candlelight:end_counter",
-      "act": 1,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:end_kitchen_sink",
-      "act": 1,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:end_stove",
-      "act": 1,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -7394,10 +7394,10 @@
     },
     {
       "id": "candlelight:gold_ring",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "cooking",
-      "level": 30,
+      "level": 38,
       "station": "exile:kitchen"
     },
     {
@@ -7578,10 +7578,10 @@
     },
     {
       "id": "candlelight:napkin",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -7746,26 +7746,26 @@
     },
     {
       "id": "candlelight:red_nether_bricks_counter",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:red_nether_bricks_kitchen_sink",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:red_nether_bricks_stove",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -8010,10 +8010,10 @@
     },
     {
       "id": "candlelight:typewriter_gold",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -8191,10 +8191,10 @@
     },
     {
       "id": "farm_and_charm:barley_soup",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8246,17 +8246,17 @@
     },
     {
       "id": "farm_and_charm:cattlegrid",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "farm_and_charm:chicken_coop",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "farm_and_charm:chicken_feed",
@@ -8267,10 +8267,10 @@
     },
     {
       "id": "farm_and_charm:chicken_fence",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "farm_and_charm:chicken_nest",
@@ -8369,18 +8369,18 @@
     },
     {
       "id": "farm_and_charm:corn_grits",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "farm_and_charm:crafting_bowl",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8427,10 +8427,10 @@
     },
     {
       "id": "farm_and_charm:farmers_bread",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8616,10 +8616,10 @@
     },
     {
       "id": "farm_and_charm:nettle_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8782,10 +8782,10 @@
     },
     {
       "id": "farm_and_charm:ribwort_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -8943,10 +8943,10 @@
     },
     {
       "id": "farm_and_charm:strawberry_tea",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -9177,33 +9177,33 @@
     },
     {
       "id": "farm_and_charm:yeast",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "farming",
-      "level": 1
+      "level": 5
     },
     {
       "id": "furniture:acacia_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:acacia_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:acacia_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9224,10 +9224,10 @@
     },
     {
       "id": "furniture:arolla_pine_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9240,18 +9240,18 @@
     },
     {
       "id": "furniture:arolla_pine_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:arolla_pine_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9280,10 +9280,10 @@
     },
     {
       "id": "furniture:aspen_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9312,18 +9312,18 @@
     },
     {
       "id": "furniture:aspen_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:aspen_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9360,10 +9360,10 @@
     },
     {
       "id": "furniture:baobab_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9392,18 +9392,18 @@
     },
     {
       "id": "furniture:baobab_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:baobab_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9432,26 +9432,26 @@
     },
     {
       "id": "furniture:birch_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:birch_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:birch_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9488,10 +9488,10 @@
     },
     {
       "id": "furniture:cactus_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9520,18 +9520,18 @@
     },
     {
       "id": "furniture:cactus_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:cactus_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9560,34 +9560,34 @@
     },
     {
       "id": "furniture:cash_register",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:cherry_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:cherry_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:cherry_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9608,10 +9608,10 @@
     },
     {
       "id": "furniture:chestnut_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9640,18 +9640,18 @@
     },
     {
       "id": "furniture:chestnut_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:chestnut_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9728,10 +9728,10 @@
     },
     {
       "id": "furniture:cypress_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9760,18 +9760,18 @@
     },
     {
       "id": "furniture:cypress_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:cypress_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9792,106 +9792,106 @@
     },
     {
       "id": "furniture:dark_cherry_bench",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_cabinet",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_desk",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_desk_chair",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_dresser",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_shutter",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_cherry_wardrobe",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_oak_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_oak_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:dark_oak_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9920,10 +9920,10 @@
     },
     {
       "id": "furniture:ebony_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -9952,18 +9952,18 @@
     },
     {
       "id": "furniture:ebony_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:ebony_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10008,10 +10008,10 @@
     },
     {
       "id": "furniture:fan_palm_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10040,18 +10040,18 @@
     },
     {
       "id": "furniture:fan_palm_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:fan_palm_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10088,10 +10088,10 @@
     },
     {
       "id": "furniture:fir_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10120,18 +10120,18 @@
     },
     {
       "id": "furniture:fir_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:fir_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10152,10 +10152,10 @@
     },
     {
       "id": "furniture:gramophone",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10168,26 +10168,26 @@
     },
     {
       "id": "furniture:jungle_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:jungle_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:jungle_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10408,10 +10408,10 @@
     },
     {
       "id": "furniture:larch_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10440,18 +10440,18 @@
     },
     {
       "id": "furniture:larch_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:larch_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10480,50 +10480,50 @@
     },
     {
       "id": "furniture:mangrove_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:mangrove_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:mangrove_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:oak_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:oak_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:oak_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10544,10 +10544,10 @@
     },
     {
       "id": "furniture:palm_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10576,18 +10576,18 @@
     },
     {
       "id": "furniture:palm_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:palm_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10608,10 +10608,10 @@
     },
     {
       "id": "furniture:pells",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10632,10 +10632,10 @@
     },
     {
       "id": "furniture:pine_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10648,18 +10648,18 @@
     },
     {
       "id": "furniture:pine_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:pine_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -10672,10 +10672,10 @@
     },
     {
       "id": "furniture:plated_street_lantern_item",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11016,26 +11016,26 @@
     },
     {
       "id": "furniture:spruce_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:spruce_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:spruce_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11080,10 +11080,10 @@
     },
     {
       "id": "furniture:street_lantern_item",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11120,10 +11120,10 @@
     },
     {
       "id": "furniture:swamp_cypress_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11152,18 +11152,18 @@
     },
     {
       "id": "furniture:swamp_cypress_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:swamp_cypress_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11200,10 +11200,10 @@
     },
     {
       "id": "furniture:swamp_oak_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11232,18 +11232,18 @@
     },
     {
       "id": "furniture:swamp_oak_grandfather_clock",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "furniture:swamp_oak_mirror",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11264,10 +11264,10 @@
     },
     {
       "id": "furniture:telescope",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11304,66 +11304,66 @@
     },
     {
       "id": "hearth_and_timber:acacia_beam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:acacia_board",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:acacia_pillar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:acacia_shingle_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:acacia_shingle_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:acacia_shingles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:acacia_support",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:acacia_window_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11744,66 +11744,66 @@
     },
     {
       "id": "hearth_and_timber:cherry_beam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:cherry_board",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:cherry_pillar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:cherry_shingle_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:cherry_shingle_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:cherry_shingles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:cherry_support",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:cherry_window_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -11992,138 +11992,138 @@
     },
     {
       "id": "hearth_and_timber:dark_cherry_beam",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_cherry_board",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_cherry_pillar",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_cherry_railing",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_cherry_shingle_slab",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_cherry_shingle_stairs",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_cherry_shingles",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_cherry_support",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_cherry_window_casing",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_oak_beam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_oak_board",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_oak_pillar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_oak_shingle_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_oak_shingle_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_oak_shingles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_oak_support",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:dark_oak_window_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -12408,66 +12408,66 @@
     },
     {
       "id": "hearth_and_timber:jungle_beam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:jungle_board",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:jungle_pillar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:jungle_shingle_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:jungle_shingle_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:jungle_shingles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:jungle_support",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:jungle_window_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -12576,66 +12576,66 @@
     },
     {
       "id": "hearth_and_timber:mangrove_beam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:mangrove_board",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:mangrove_pillar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:mangrove_shingle_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:mangrove_shingle_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:mangrove_shingles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:mangrove_support",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:mangrove_window_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -13144,66 +13144,66 @@
     },
     {
       "id": "hearth_and_timber:spruce_beam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:spruce_board",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:spruce_pillar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:spruce_shingle_slab",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:spruce_shingle_stairs",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:spruce_shingles",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:spruce_support",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "hearth_and_timber:spruce_window_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -13557,10 +13557,10 @@
     },
     {
       "id": "herbalbrews:coffee",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -13780,10 +13780,10 @@
     },
     {
       "id": "herbalbrews:milk_coffee",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -14067,10 +14067,10 @@
     },
     {
       "id": "lilis_lucky_lures:fish_trophy_frame",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -14572,10 +14572,10 @@
     },
     {
       "id": "lilis_pottery:kiln",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -15155,18 +15155,18 @@
     },
     {
       "id": "meadow:artisan_glass_window",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "meadow:artisan_glass_window_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -15234,10 +15234,10 @@
     },
     {
       "id": "meadow:cheese_roll",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -15260,18 +15260,18 @@
     },
     {
       "id": "meadow:cheese_tart",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "meadow:cheese_tart_slice",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -15281,18 +15281,18 @@
     },
     {
       "id": "meadow:cheesecake",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "meadow:cheesecake_slice",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -15713,18 +15713,18 @@
     },
     {
       "id": "meadow:ornate_glass_window",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "meadow:ornate_glass_window_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -16246,10 +16246,10 @@
     },
     {
       "id": "meadow:sausage_with_cheese",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -16462,10 +16462,10 @@
     },
     {
       "id": "meadow:wooden_amethyst_milk_bucket",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {

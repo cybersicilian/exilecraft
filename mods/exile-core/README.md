@@ -276,7 +276,7 @@ plus any one-ingredient recipe nothing names. The vanilla crafting table no long
 
 A few recipes belong to a skill, not their station: `data/<ns>/exile/recipe_skills/*.json` (`RecipeSkills`) names
 recipes (ids or globs) with a skill, a level and optionally XP per craft. The level is soft (`ReachRules` in
-`libs/exile-rules`; only bosses hard-gate, progression README rule 12): below it each craft may botch, spending the set
+`libs/exile-rules`; soft by default, progression README rule 12): below it each craft may botch, spending the set
 for nothing but the XP, 6% a level short up to 60%, for players and station workers alike; `"hard": true` refuses it
 below the level instead, with a line saying what it needs. Recipes a rule names train its skill instead of the
 station's (its `xp`, or the station's per-ingredient XP). Opt-in, recipe by recipe: the ledger's skill and level

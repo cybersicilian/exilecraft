@@ -1,0 +1,38 @@
+{
+  "energia": 80,
+  "entradas": [
+    {
+      "count": 1,
+      "item": "oritech:duratium_ingot"
+    },
+    {
+      "count": 2,
+      "tag": "c:plates/titanium"
+    },
+    {
+      "count": 2,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 1,
+      "item": "oritech:silicon_wafer"
+    },
+    {
+      "count": 1,
+      "item": "celestech:battery_cell_1"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/lithium"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_pulmones_1"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:implant_table"
+}

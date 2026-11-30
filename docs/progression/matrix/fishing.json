@@ -7,7 +7,7 @@
         "tanks": {
           "name": "Fish tanks",
           "pillar": "settle",
-          "act": 4,
+          "act": 2,
           "role": "A living tank: water or lava, decor, and fish that breed when fed and lay eggs to open for sea things. The terrarium's next size after the jar.",
           "takes": [
             {

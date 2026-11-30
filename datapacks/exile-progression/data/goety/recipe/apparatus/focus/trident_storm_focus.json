@@ -29,6 +29,9 @@
     },
     {
       "item": "minecraft:nautilus_shell"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

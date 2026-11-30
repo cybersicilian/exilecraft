@@ -244,10 +244,10 @@
     },
     {
       "id": "goety:barricade_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -461,10 +461,10 @@
     },
     {
       "id": "goety:blossoming_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -705,10 +705,10 @@
     },
     {
       "id": "goety:carrion_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -2957,10 +2957,10 @@
     },
     {
       "id": "goety:entangling_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -2970,10 +2970,10 @@
     },
     {
       "id": "goety:eruption_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -3445,10 +3445,10 @@
     },
     {
       "id": "goety:grapple_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -4480,10 +4480,10 @@
     },
     {
       "id": "goety:leaping_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -5488,10 +5488,10 @@
     },
     {
       "id": "goety:overgrowth_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -7565,10 +7565,10 @@
     },
     {
       "id": "goety:slimy_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -8773,10 +8773,10 @@
     },
     {
       "id": "goety:temblor_clap_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "channeling",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {
@@ -9522,10 +9522,10 @@
     },
     {
       "id": "goety:whispering_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 38,
       "station": "ars_nouveau:enchanting_apparatus"
     },
     {

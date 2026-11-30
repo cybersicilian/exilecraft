@@ -29,6 +29,9 @@
     },
     {
       "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

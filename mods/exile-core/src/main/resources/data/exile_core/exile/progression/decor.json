@@ -520,10 +520,10 @@
     },
     {
       "id": "bits_n_bobs:headlamp",
-      "act": 1,
+      "act": 4,
       "change": "gate",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
@@ -656,10 +656,10 @@
     },
     {
       "id": "bits_n_bobs:lightbulb",
-      "act": 1,
+      "act": 4,
       "change": "gate",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
@@ -99974,10 +99974,10 @@
     },
     {
       "id": "dndesires:fluid_gauge",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:engineering_bench"
     },
     {
@@ -101563,10 +101563,10 @@
     },
     {
       "id": "dustydecorations:hanging_sausages",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -102117,10 +102117,10 @@
     },
     {
       "id": "dustydecorations:packed_mud_quoin",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -102189,10 +102189,10 @@
     },
     {
       "id": "dustydecorations:pink_petals_wicker_basket",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -102381,10 +102381,10 @@
     },
     {
       "id": "dustydecorations:red_sandstone_quoin",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:masonry_table"
     },
     {
@@ -102595,10 +102595,10 @@
     },
     {
       "id": "dustydecorations:sea_pickle_barrel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -103771,10 +103771,10 @@
     },
     {
       "id": "framedblocks:framed_bouncy_cube",
-      "act": 0,
+      "act": 1,
       "change": "gate",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -107478,10 +107478,10 @@
     },
     {
       "id": "handcrafted:fancy_painting",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
@@ -107590,10 +107590,10 @@
     },
     {
       "id": "handcrafted:hammer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "exile:workbench"
     },
     {
@@ -112757,10 +112757,10 @@
     },
     {
       "id": "mcwdoors:oak_bamboo_door",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {
@@ -119944,10 +119944,10 @@
     },
     {
       "id": "mcwholidays:orn_blue_garland",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -119960,10 +119960,10 @@
     },
     {
       "id": "mcwholidays:orn_golden_garland",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -119976,10 +119976,10 @@
     },
     {
       "id": "mcwholidays:orn_red_garland",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -119992,10 +119992,10 @@
     },
     {
       "id": "mcwholidays:orn_silver_garland",
-      "act": 0,
+      "act": 4,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -132272,10 +132272,10 @@
     },
     {
       "id": "mcwtrpdoors:oak_bamboo_trapdoor",
-      "act": 0,
+      "act": 1,
       "change": "recipe",
       "skill": "construction",
-      "level": 1,
+      "level": 5,
       "station": "chipped:carpenters_table"
     },
     {

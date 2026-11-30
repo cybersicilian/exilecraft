@@ -99,13 +99,15 @@
             {"from": "chemlib:elements", "via": "fluid", "what": "ChemLib hydrogen for the six star-core condensers"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"}
           ]},
-        "implants": {"name": "Implants", "pillar": "survive", "act": 9,
+        "implants": {"name": "Implants", "pillar": "survive", "act": 8,
           "role": "The one implant system: augments fitted at the implant table, including the hermetic seal that is the pack's one way to breathe in vacuum; the fork makes them Exile Core stats in body parts (hook 5).",
           "leaf": "Worn in the body; nothing is made from an implant.",
           "takes": [
             {"from": "chemlib:elements", "via": "part", "what": "iridium plates in the upper implant tables", "items": ["chemlib:iridium_plate", "celestech:implant_table_4"]},
-            {"from": "celestech:stellar", "via": "part", "what": "star matter in every implant"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"}
+            {"from": "oritech:atomic", "via": "part", "what": "overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1)"},
+            {"from": "oritech:reactor", "via": "part", "what": "uranium pellets in tier I"},
+            {"from": "celestech:stellar", "via": "part", "what": "star matter in tiers II-III (Acts 9-10)", "optional": true},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"}
           ]},
         "drones": {"name": "Combat drones", "pillar": "fight", "act": 9,
           "role": "Summoned combat drones launched from a drone hangar: Summoning's Act 9 tool.",

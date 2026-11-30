@@ -1190,7 +1190,7 @@
     },
     {
       "id": "crabbersdelight:nautilus_shell_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -1294,13 +1294,13 @@
     },
     {
       "id": "crabbersdelight:scute_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "station": "exile:workbench"
     },
     {
       "id": "crabbersdelight:sea_pickle_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -1322,7 +1322,7 @@
     },
     {
       "id": "crabbersdelight:seashells",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -5094,10 +5094,10 @@
     },
     {
       "id": "expandeddelight:asparagus_and_bacon_cheesy",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -5117,10 +5117,10 @@
     },
     {
       "id": "expandeddelight:asparagus_frittata",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -6759,7 +6759,7 @@
     },
     {
       "id": "farmersdelight:bamboo_basket",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -7410,10 +7410,10 @@
     },
     {
       "id": "farmersdelight:horse_feed",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -7587,10 +7587,10 @@
     },
     {
       "id": "farmersdelight:melon_popsicle",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "minecraft:campfire"
     },
     {
@@ -7645,10 +7645,10 @@
     },
     {
       "id": "farmersdelight:nether_salad",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -10778,10 +10778,10 @@
     },
     {
       "id": "garnished:anniversary_cake",
-      "act": 3,
+      "act": 6,
       "change": "keep",
       "skill": "cooking",
-      "level": 20,
+      "level": 38,
       "station": "exile:kitchen"
     },
     {
@@ -10947,10 +10947,10 @@
     },
     {
       "id": "garnished:blazing_delight",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 27,
+      "level": 30,
       "station": "exile:kitchen"
     },
     {
@@ -11364,10 +11364,10 @@
     },
     {
       "id": "garnished:champion_omelette",
-      "act": 3,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 20,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -11809,10 +11809,10 @@
     },
     {
       "id": "garnished:cinder_roll",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 27,
+      "level": 30,
       "station": "exile:kitchen"
     },
     {
@@ -13089,10 +13089,10 @@
     },
     {
       "id": "garnished:frosted_dessert",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 20,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -13171,10 +13171,10 @@
     },
     {
       "id": "garnished:ghandercken",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 27,
+      "level": 30,
       "station": "exile:kitchen"
     },
     {
@@ -13396,7 +13396,7 @@
     },
     {
       "id": "garnished:hardened_wrap",
-      "act": 3,
+      "act": 4,
       "change": "keep"
     },
     {
@@ -13537,10 +13537,10 @@
     },
     {
       "id": "garnished:illuminating_cocktail",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -14850,10 +14850,10 @@
     },
     {
       "id": "garnished:peanut_cinder_sandwich",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -16139,10 +16139,10 @@
     },
     {
       "id": "garnished:rosy_cocktail",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -18305,10 +18305,10 @@
     },
     {
       "id": "garnished:vermilion_stew",
-      "act": 3,
+      "act": 4,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 22,
       "station": "exile:kitchen"
     },
     {
@@ -18333,10 +18333,10 @@
     },
     {
       "id": "garnished:void_stroganoff",
-      "act": 4,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 27,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -19553,10 +19553,10 @@
     },
     {
       "id": "goetydelight:ominous_ramune",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 38,
       "station": "goety:dark_altar"
     },
     {
@@ -19763,10 +19763,10 @@
     },
     {
       "id": "goetydelight:royal_cake_block",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 55,
       "station": "goety:dark_altar"
     },
     {
@@ -20081,7 +20081,7 @@
     },
     {
       "id": "incubation:turtle_egg_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "station": "exile:workbench"
     },
@@ -20150,10 +20150,10 @@
     },
     {
       "id": "kaleidoscope_cookery:baozi_plate",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -20166,10 +20166,10 @@
     },
     {
       "id": "kaleidoscope_cookery:barley_tea_bag",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -20206,10 +20206,10 @@
     },
     {
       "id": "kaleidoscope_cookery:biluochun_tea_bag",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -20286,10 +20286,10 @@
     },
     {
       "id": "kaleidoscope_cookery:butter_tea_bag",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -20501,10 +20501,10 @@
     },
     {
       "id": "kaleidoscope_cookery:cold_cut_ham_slices",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -21125,10 +21125,10 @@
     },
     {
       "id": "kaleidoscope_cookery:qingtuan_plate",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -21318,10 +21318,10 @@
     },
     {
       "id": "kaleidoscope_cookery:sakura_fubuki_tea_bag",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -21387,10 +21387,10 @@
     },
     {
       "id": "kaleidoscope_cookery:shengjian_mantou_plate",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -21472,10 +21472,10 @@
     },
     {
       "id": "kaleidoscope_cookery:sticky_candy_plate",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -21488,10 +21488,10 @@
     },
     {
       "id": "kaleidoscope_cookery:sticky_rice_cake_plate",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -21683,10 +21683,10 @@
     },
     {
       "id": "kaleidoscope_cookery:tieguanyin_tea_bag",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -21796,10 +21796,10 @@
     },
     {
       "id": "kaleidoscope_cookery:zongzi_plate",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -23128,10 +23128,10 @@
     },
     {
       "id": "rusticdelight:fried_dumplings",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {

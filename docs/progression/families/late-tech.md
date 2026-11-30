@@ -23,8 +23,8 @@ Cosmonautics 26.08.307). Our fork is Oritech 1.2.15 (`mods/oritech`); the index 
 | Act | Gate | What opens |
 | --- | --- | --- |
 | 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, plastic (FE runs on the Act 3 energy wires; Oritech's energy pipe is cut, #407) and carbon fibre |
-| 8 | Platinum (End only now), uranium, Engineering 55 | Oritech: flux gate and superconductor, large storage, solar, bio generator, reactor (radiation), particle accelerator, atomic forge, duratium, deep drill. CelesTech's entry: structure assembler, arc furnace (titanium from ilmenite under argon, invar, lithium), fabricator tiers I-II, PEM electrolyzer, cryogenizer, rocket shipyard and uncrewed asteroid missions |
-| 9 | Star matter, titanium alloy, Engineering 65 | CelesTech's stellar tier (star radar, Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implants, combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
+| 8 | Platinum (End only now), uranium, Engineering 55 | Oritech: flux gate and superconductor, large storage, solar, bio generator, reactor (radiation), particle accelerator, atomic forge, duratium, deep drill. CelesTech's entry: structure assembler, arc furnace (titanium from ilmenite under argon, invar, lithium), fabricator tiers I-II, PEM electrolyzer, cryogenizer, rocket shipyard and uncrewed asteroid missions; tier I implants at the implant table, made of Oritech's Act 8 parts (pacing move `implants-tier-1`) |
+| 9 | Star matter, titanium alloy, Engineering 65 | CelesTech's stellar tier (star radar, Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implant tier II (tier III at Act 10), combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
 
 ## The space spine (design call 1, default applied)
 

@@ -23,6 +23,9 @@
     },
     {
       "tag": "c:feathers"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

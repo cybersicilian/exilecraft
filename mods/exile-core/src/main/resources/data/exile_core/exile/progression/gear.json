@@ -1472,12 +1472,12 @@
     },
     {
       "id": "exile_core:acacia_crafting_stump",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "exile_core:acacia_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -1542,12 +1542,12 @@
     },
     {
       "id": "exile_core:cherry_crafting_stump",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "exile_core:cherry_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -1582,12 +1582,12 @@
     },
     {
       "id": "exile_core:dark_oak_crafting_stump",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "exile_core:dark_oak_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -1617,7 +1617,7 @@
     },
     {
       "id": "exile_core:jungle_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -1637,12 +1637,12 @@
     },
     {
       "id": "exile_core:mangrove_crafting_stump",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "exile_core:mangrove_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -1727,12 +1727,12 @@
     },
     {
       "id": "exile_core:spruce_crafting_stump",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "exile_core:spruce_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {

@@ -93,20 +93,20 @@ exile_tinkers,exile_tinkers:rawhide_strip,Rawhide Strip,item,0,"Adult hoofed ani
 exile_tinkers,mechanic:exile_tinkers:act0_first_hour,Act 0 first hour,mechanic,0,start,,,,keep,none,,"Walkthrough in docs/act0-first-hour.md: grass fibre and sticks, cordage, flint knife (no binding), stump and Tinker Station, first bound tool, bark, rawhide; the first_steps hints chain each step to the next"
 exile_core,exile_core:oak_crafting_stump,Oak Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
 exile_core,exile_core:oak_crate,Oak Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
-exile_core,exile_core:spruce_crafting_stump,Spruce Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
-exile_core,exile_core:spruce_crate,Spruce Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:spruce_crafting_stump,Spruce Crafting Stump,block,1,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion); paced: material-acts
+exile_core,exile_core:spruce_crate,Spruce Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion); paced: material-acts
 exile_core,exile_core:birch_crafting_stump,Birch Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
 exile_core,exile_core:birch_crate,Birch Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
 exile_core,exile_core:jungle_crafting_stump,Jungle Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
-exile_core,exile_core:jungle_crate,Jungle Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
-exile_core,exile_core:acacia_crafting_stump,Acacia Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
-exile_core,exile_core:acacia_crate,Acacia Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
-exile_core,exile_core:dark_oak_crafting_stump,Dark Oak Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
-exile_core,exile_core:dark_oak_crate,Dark Oak Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
-exile_core,exile_core:mangrove_crafting_stump,Mangrove Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
-exile_core,exile_core:mangrove_crate,Mangrove Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
-exile_core,exile_core:cherry_crafting_stump,Cherry Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
-exile_core,exile_core:cherry_crate,Cherry Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:jungle_crate,Jungle Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion); paced: material-acts
+exile_core,exile_core:acacia_crafting_stump,Acacia Crafting Stump,block,1,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion); paced: material-acts
+exile_core,exile_core:acacia_crate,Acacia Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion); paced: material-acts
+exile_core,exile_core:dark_oak_crafting_stump,Dark Oak Crafting Stump,block,1,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion); paced: material-acts
+exile_core,exile_core:dark_oak_crate,Dark Oak Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion); paced: material-acts
+exile_core,exile_core:mangrove_crafting_stump,Mangrove Crafting Stump,block,1,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion); paced: material-acts
+exile_core,exile_core:mangrove_crate,Mangrove Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion); paced: material-acts
+exile_core,exile_core:cherry_crafting_stump,Cherry Crafting Stump,block,1,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion); paced: material-acts
+exile_core,exile_core:cherry_crate,Cherry Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion); paced: material-acts
 exile_core,exile_core:redwood_crafting_stump,Redwood Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
 exile_core,exile_core:bamboo_crafting_stump,Bamboo Crafting Stump,block,1,"A block of bamboo, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
 exile_core,exile_core:bamboo_crate,Bamboo Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)

@@ -23,6 +23,9 @@
     },
     {
       "tag": "c:eggs"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

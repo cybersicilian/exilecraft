@@ -3,15 +3,15 @@
   "entries": [
     {
       "id": "betterfishtanks:aquarist_table",
-      "act": 4,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 22,
+      "level": 10,
       "station": "exile:carpentry_bench"
     },
     {
       "id": "betterfishtanks:common_fish_egg",
-      "act": 4,
+      "act": 2,
       "change": "config"
     },
     {
@@ -21,74 +21,74 @@
     },
     {
       "id": "betterfishtanks:driedkelp_container",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:driedkelp_container_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:epic_fish_egg",
-      "act": 4,
+      "act": 2,
       "change": "config"
     },
     {
       "id": "betterfishtanks:exotic_fish_egg",
-      "act": 4,
+      "act": 2,
       "change": "config"
     },
     {
       "id": "betterfishtanks:fish_bag_empty",
-      "act": 4,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 22,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
       "id": "betterfishtanks:fish_bag_full",
-      "act": 4,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 22,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
       "id": "betterfishtanks:fish_bag_item",
-      "act": 4,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 22,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
       "id": "betterfishtanks:fish_tank_block",
-      "act": 4,
+      "act": 2,
       "change": "gate",
       "skill": "fishing",
-      "level": 22,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
       "id": "betterfishtanks:flakes_container",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:flakes_container_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:glass_container",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:guide_book",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -98,122 +98,122 @@
     },
     {
       "id": "betterfishtanks:legendary_fish_egg",
-      "act": 4,
+      "act": 2,
       "change": "config"
     },
     {
       "id": "betterfishtanks:medium_branch_acacia_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_bamboo_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_birch_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_cherry_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_dark_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_jungle_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_mangrove_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_spruce_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_acacia_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_bamboo_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_birch_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_cherry_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_dark_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_jungle_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_mangrove_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:medium_branch_stripped_spruce_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:minishrimp_container",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:minishrimp_container_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:pellet_mix",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:pellets_container",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:pellets_container_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -223,7 +223,7 @@
     },
     {
       "id": "betterfishtanks:rare_fish_egg",
-      "act": 4,
+      "act": 2,
       "change": "config"
     },
     {
@@ -235,187 +235,187 @@
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_acacia_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_bamboo_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_birch_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_cherry_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_dark_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_jungle_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_mangrove_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:shipwreck_stripped_spruce_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_acacia_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_bamboo_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_birch_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_cherry_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_dark_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_jungle_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_mangrove_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_spruce_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_acacia_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_bamboo_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_birch_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_cherry_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_dark_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_jungle_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_mangrove_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_branch_stripped_spruce_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_stone_andesite",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_stone_calcite",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_stone_deepslate",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_stone_diorite",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_stone_dripstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_stone_granite",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_stone_stone",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:small_stone_tuff",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_andesite_amethyst_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_andesite_diamond_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -425,22 +425,22 @@
     },
     {
       "id": "betterfishtanks:structure_cave_andesite_lapis_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_andesite_redstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_calcite_amethyst_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_calcite_diamond_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -450,22 +450,22 @@
     },
     {
       "id": "betterfishtanks:structure_cave_calcite_lapis_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_calcite_redstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_deepslate_amethyst_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_deepslate_diamond_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -475,22 +475,22 @@
     },
     {
       "id": "betterfishtanks:structure_cave_deepslate_lapis_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_deepslate_redstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_diorite_amethyst_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_diorite_diamond_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -500,22 +500,22 @@
     },
     {
       "id": "betterfishtanks:structure_cave_diorite_lapis_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_diorite_redstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_dripstone_block_amethyst_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_dripstone_block_diamond_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -525,22 +525,22 @@
     },
     {
       "id": "betterfishtanks:structure_cave_dripstone_block_lapis_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_dripstone_block_redstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_granite_amethyst_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_granite_diamond_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -550,22 +550,22 @@
     },
     {
       "id": "betterfishtanks:structure_cave_granite_lapis_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_granite_redstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_stone_amethyst_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_stone_diamond_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -575,22 +575,22 @@
     },
     {
       "id": "betterfishtanks:structure_cave_stone_lapis_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_stone_redstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_tuff_amethyst_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_tuff_diamond_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -600,152 +600,152 @@
     },
     {
       "id": "betterfishtanks:structure_cave_tuff_lapis_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:structure_cave_tuff_redstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_acacia_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_bamboo_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_birch_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_cherry_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_dark_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_jungle_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_mangrove_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_spruce_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_acacia_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_bamboo_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_birch_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_cherry_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_dark_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_jungle_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_mangrove_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_oak_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_branch_stripped_spruce_log",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_stone_andesite",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_stone_calcite",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_stone_deepslate",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_stone_diorite",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_stone_dripstone_block",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_stone_granite",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_stone_stone",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tiny_stone_tuff",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tower_mossy_stone_bricks",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
       "id": "betterfishtanks:tower_stone_bricks",
-      "act": 4,
+      "act": 2,
       "change": "keep"
     },
     {
@@ -755,7 +755,7 @@
     },
     {
       "id": "betterfishtanks:uncommon_fish_egg",
-      "act": 4,
+      "act": 2,
       "change": "config"
     },
     {

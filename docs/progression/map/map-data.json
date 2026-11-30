@@ -4744,7 +4744,7 @@
     {
      "to": "celestech:implants",
      "via": "gate",
-     "what": "Engineering 65"
+     "what": "Engineering 55"
     },
     {
      "to": "celestech:drones",
@@ -15139,6 +15139,62 @@
    ]
   },
   {
+   "id": "betterfishtanks:tanks",
+   "family": "fishing",
+   "mod": "betterfishtanks",
+   "modName": "Better Fishtanks",
+   "name": "Fish tanks",
+   "pillar": "settle",
+   "act": 2,
+   "role": "A living tank: water or lava, decor, and fish that breed when fed and lay eggs to open for sea things. The terrarium's next size after the jar.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "tide:fishing",
+     "via": "host",
+     "what": "Tide's fish live in a tank; mini shrimp become a Tide catch",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "alexsmobs:creatures",
+     "via": "host",
+     "what": "small sea creatures go in a tank",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "naturalist:animals",
+     "via": "host",
+     "what": "small sea creatures go in a tank",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "crittersandcompanions:animals",
+     "via": "host",
+     "what": "koi and the dumbo octopus",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Fishing 22",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the workbench and the carpentry bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "complicated_bees:apiary",
    "family": "nature",
    "mod": "complicated_bees",
@@ -18877,62 +18933,6 @@
      "what": "the simple key and Mine Entrance Key are built on the apparatus"
     }
    ]
-  },
-  {
-   "id": "betterfishtanks:tanks",
-   "family": "fishing",
-   "mod": "betterfishtanks",
-   "modName": "Better Fishtanks",
-   "name": "Fish tanks",
-   "pillar": "settle",
-   "act": 4,
-   "role": "A living tank: water or lava, decor, and fish that breed when fed and lay eggs to open for sea things. The terrarium's next size after the jar.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "tide:fishing",
-     "via": "host",
-     "what": "Tide's fish live in a tank; mini shrimp become a Tide catch",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "alexsmobs:creatures",
-     "via": "host",
-     "what": "small sea creatures go in a tank",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "naturalist:animals",
-     "via": "host",
-     "what": "small sea creatures go in a tank",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "crittersandcompanions:animals",
-     "via": "host",
-     "what": "koi and the dumbo octopus",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Fishing 22",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "the workbench and the carpentry bench",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
   },
   {
    "id": "betterfortresses:fortresses",
@@ -22875,6 +22875,61 @@
    ]
   },
   {
+   "id": "celestech:implants",
+   "family": "late-tech",
+   "mod": "celestech",
+   "modName": "CelesTech",
+   "name": "Implants",
+   "pillar": "survive",
+   "act": 8,
+   "role": "The one implant system: augments fitted at the implant table, including the hermetic seal that is the pack's one way to breathe in vacuum; the fork makes them Exile Core stats in body parts (hook 5).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "chemlib:elements",
+     "via": "part",
+     "what": "iridium plates in the upper implant tables",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:atomic",
+     "via": "part",
+     "what": "overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:reactor",
+     "via": "part",
+     "what": "uranium pellets in tier I",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "celestech:stellar",
+     "via": "part",
+     "what": "star matter in tiers II-III (Acts 9-10)",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 55",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "rocketnautics:vacuum_gear",
+     "via": "hook",
+     "what": "the hermetic-seal implant is the one way to breathe in vacuum (fork)"
+    }
+   ]
+  },
+  {
    "id": "celestech:refining",
    "family": "late-tech",
    "mod": "celestech",
@@ -23303,6 +23358,11 @@
      "what": "duratium and an overcharged crystal in the drill"
     },
     {
+     "to": "celestech:implants",
+     "via": "part",
+     "what": "overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1)"
+    },
+    {
      "to": "ae2:spatial",
      "via": "part",
      "what": "prometheum in the quantum ring, spatial IO port and wireless receiver"
@@ -23395,6 +23455,11 @@
      "to": "celestech:space",
      "via": "power",
      "what": "fission FE at the scale the Act 8 shipyard and arc furnace draw (any FE source works)"
+    },
+    {
+     "to": "celestech:implants",
+     "via": "part",
+     "what": "uranium pellets in tier I"
     }
    ]
   },
@@ -23579,47 +23644,6 @@
    "feeds": []
   },
   {
-   "id": "celestech:implants",
-   "family": "late-tech",
-   "mod": "celestech",
-   "modName": "CelesTech",
-   "name": "Implants",
-   "pillar": "survive",
-   "act": 9,
-   "role": "The one implant system: augments fitted at the implant table, including the hermetic seal that is the pack's one way to breathe in vacuum; the fork makes them Exile Core stats in body parts (hook 5).",
-   "gap": "",
-   "takes": [
-    {
-     "from": "chemlib:elements",
-     "via": "part",
-     "what": "iridium plates in the upper implant tables",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "celestech:stellar",
-     "via": "part",
-     "what": "star matter in every implant",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 65",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "rocketnautics:vacuum_gear",
-     "via": "hook",
-     "what": "the hermetic-seal implant is the one way to breathe in vacuum (fork)"
-    }
-   ]
-  },
-  {
    "id": "celestech:stellar",
    "family": "late-tech",
    "mod": "celestech",
@@ -23673,7 +23697,7 @@
     {
      "to": "celestech:implants",
      "via": "part",
-     "what": "star matter in every implant"
+     "what": "star matter in tiers II-III (Acts 9-10)"
     },
     {
      "to": "celestech:drones",
@@ -24346,70 +24370,70 @@
  "stats": {
   "matrix": {
    "subsystems": 457,
-   "links": 1365,
+   "links": 1367,
    "mods": 234
   },
   "ledger": {
-   "rows": 22848,
+   "rows": 22849,
    "byChange": {
-    "keep": 9997,
+    "keep": 10010,
     "loot": 520,
-    "cut": 5745,
-    "hide": 2217,
-    "hook": 742,
+    "cut": 5748,
+    "hide": 2221,
+    "hook": 713,
     "retag": 49,
-    "recipe": 1445,
+    "recipe": 1446,
     "config": 82,
-    "gate": 1005,
-    "merge": 872,
+    "gate": 1013,
+    "merge": 873,
     "worldgen": 174
    },
    "byActChange": {
     "1": {
-     "keep": 1907,
-     "hook": 91,
+     "keep": 1903,
+     "hook": 87,
      "hide": 442,
-     "recipe": 398,
+     "recipe": 401,
      "loot": 50,
      "worldgen": 28,
      "retag": 13,
-     "merge": 203,
-     "gate": 79,
+     "merge": 204,
+     "gate": 78,
      "config": 4,
      "cut": 1
     },
     "2": {
      "loot": 47,
-     "keep": 551,
+     "keep": 828,
      "recipe": 58,
-     "hook": 42,
+     "hook": 35,
      "hide": 37,
      "worldgen": 13,
-     "config": 7,
+     "config": 13,
      "merge": 53,
-     "gate": 36
+     "gate": 47
     },
     "4": {
      "loot": 141,
-     "recipe": 171,
-     "keep": 1067,
+     "recipe": 179,
+     "keep": 967,
      "worldgen": 13,
-     "hook": 29,
-     "gate": 121,
+     "hook": 28,
+     "gate": 120,
      "hide": 68,
-     "config": 19,
+     "config": 13,
      "merge": 86,
      "retag": 1
     },
     "5": {
      "loot": 84,
-     "keep": 515,
+     "keep": 496,
      "hide": 149,
      "retag": 3,
      "recipe": 49,
      "config": 13,
-     "gate": 84,
-     "hook": 50,
+     "gate": 85,
+     "hook": 32,
      "worldgen": 20,
      "merge": 20
     },
@@ -24417,41 +24441,41 @@
      "loot": 24,
      "recipe": 49,
      "gate": 219,
-     "keep": 455,
+     "keep": 463,
      "hide": 148,
      "worldgen": 37,
      "config": 6,
      "merge": 105,
-     "hook": 39,
+     "hook": 130,
      "retag": 2,
      "cut": 2
     },
     "cut": {
-     "cut": 5736
+     "cut": 5739
     },
     "0": {
-     "hide": 944,
+     "hide": 948,
      "hook": 66,
-     "keep": 3809,
+     "keep": 3604,
      "merge": 191,
      "loot": 74,
      "config": 24,
-     "recipe": 415,
+     "recipe": 409,
      "cut": 4,
-     "gate": 8,
+     "gate": 7,
      "retag": 14,
      "worldgen": 36
     },
     "6": {
-     "keep": 238,
+     "keep": 277,
      "retag": 1,
      "loot": 28,
-     "recipe": 21,
+     "recipe": 23,
      "worldgen": 6,
      "hide": 3,
      "gate": 22,
      "merge": 1,
-     "hook": 13,
+     "hook": 14,
      "config": 1
     },
     "7": {
@@ -24468,10 +24492,10 @@
      "retag": 4
     },
     "3": {
-     "keep": 909,
+     "keep": 926,
      "hook": 25,
-     "recipe": 152,
-     "gate": 113,
+     "recipe": 146,
+     "gate": 112,
      "hide": 220,
      "loot": 38,
      "worldgen": 15,
@@ -24487,11 +24511,12 @@
      "keep": 158,
      "gate": 245,
      "merge": 31,
-     "hook": 355
+     "hook": 152
     },
     "10": {
      "gate": 38,
      "hide": 2,
+     "hook": 112,
      "recipe": 16
     }
    },
@@ -24559,32 +24584,33 @@
      "4": 13
     },
     "create-core": {
-     "0": 241,
-     "1": 337,
-     "2": 101,
-     "4": 91,
-     "5": 27,
-     "3": 11,
+     "0": 235,
+     "1": 277,
+     "2": 152,
+     "4": 101,
+     "5": 29,
+     "3": 13,
      "7": 13,
-     "8": 6,
-     "6": 6
+     "8": 8,
+     "6": 5
     },
     "create-power": {
-     "3": 50,
-     "1": 58,
-     "2": 3,
+     "3": 46,
+     "5": 3,
+     "1": 54,
+     "2": 4,
      "0": 3,
      "6": 1,
-     "4": 15,
+     "4": 19,
      "7": 14,
      "8": 1
     },
     "decor": {
-     "0": 1205,
-     "2": 24,
-     "4": 297,
+     "0": 1190,
+     "2": 25,
+     "4": 303,
      "5": 28,
-     "1": 765,
+     "1": 773,
      "3": 31,
      "6": 1,
      "8": 16
@@ -24616,18 +24642,19 @@
      "8": 15,
      "5": 34,
      "1": 10,
-     "4": 140,
+     "4": 5,
      "3": 4,
-     "7": 1
+     "7": 1,
+     "2": 135
     },
     "food": {
-     "1": 509,
-     "3": 509,
-     "0": 383,
-     "4": 83,
-     "8": 61,
-     "6": 14,
-     "2": 188,
+     "1": 499,
+     "3": 510,
+     "0": 376,
+     "4": 86,
+     "8": 64,
+     "2": 195,
+     "6": 16,
      "5": 53
     },
     "frameworks": {
@@ -24639,8 +24666,8 @@
      "8": 3
     },
     "gear": {
-     "1": 132,
-     "0": 231,
+     "1": 143,
+     "0": 220,
      "4": 79,
      "8": 32,
      "3": 48,
@@ -24652,10 +24679,10 @@
      "10": 2
     },
     "goety": {
-     "5": 228,
+     "5": 191,
      "8": 17,
      "3": 5,
-     "6": 20,
+     "6": 57,
      "7": 8,
      "9": 1
     },
@@ -24681,28 +24708,30 @@
     },
     "late-tech": {
      "7": 231,
-     "8": 337,
-     "9": 605,
-     "0": 4
+     "8": 428,
+     "9": 402,
+     "0": 4,
+     "10": 112
     },
     "letsdo": {
-     "0": 1830,
-     "1": 236,
-     "3": 53,
-     "5": 1,
-     "4": 3,
-     "2": 45
+     "0": 1661,
+     "1": 287,
+     "4": 15,
+     "3": 64,
+     "2": 137,
+     "8": 3,
+     "6": 1
     },
     "magic": {
      "1": 60,
      "2": 40,
      "8": 11,
-     "5": 54,
+     "5": 51,
      "0": 7,
+     "6": 7,
      "3": 9,
      "7": 3,
-     "4": 13,
-     "6": 4
+     "4": 13
     },
     "materials": {
      "0": 74,
@@ -24718,7 +24747,7 @@
     "nature": {
      "0": 147,
      "4": 25,
-     "1": 55,
+     "1": 57,
      "2": 54,
      "8": 253,
      "3": 20,
@@ -24773,7 +24802,7 @@
     },
     "vanilla": {
      "0": 357,
-     "1": 241,
+     "1": 238,
      "4": 76,
      "3": 39,
      "2": 39,

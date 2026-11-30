@@ -1,5 +1,5 @@
 {
-  "_note": "The pacing overlay (Ian, 2026-11-30: 'spread out existing content to make progression smoother', and 'I don't want hard progression gates to be so blatant ... bosses should progress things, but I'd like there to be tangible flexibility'). Each move takes ledger rows that crowd an early act and places them later; the family generators may write those rows back at their old act, and tools/progression/pacing.py apply (run by regen.sh) moves them again. Keys are soft: below the level a craft may botch (Exile Core ReachRules), never refuse. Selectors: family and from are required; mod, kind, item and gate are regexes (search), not_item excludes. 'recipes' are explicit grid recipes to soft-gate; 'from_rows' also soft-gates every grid recipe the index shows making a moved row. 'subsystems' are matrix subsystems (mod:subsystem) whose first act moves too. Level defaults to the act's skill level in README.md § Acts. Report: python3 tools/progression/pacing.py report.",
+  "_note": "The pacing overlay (Ian, 2026-11-30: 'spread out existing content to make progression smoother', and 'I don't want hard progression gates to be so blatant ... bosses should progress things, but I'd like there to be tangible flexibility'). Each move takes ledger rows that crowd an early act and places them later; the family generators may write those rows back at their old act, and tools/progression/pacing.py apply (run by regen.sh) moves them again. Keys are soft: below the level a craft may botch (Exile Core ReachRules), never refuse. Selectors: family and from are required (from is optional in an audit move); mod, kind, item and gate are regexes (search), not_item excludes, and 'set' overwrites columns (gate, notes) on the rows it moves. An 'audit' move sends its rows to their material act (act_audit.py); 'recipe_edits' rewrite recipes' ingredients as data-pack overrides (see pacing.py). 'recipes' are explicit grid recipes to soft-gate; 'from_rows' also soft-gates every grid recipe the index shows making a moved row. 'subsystems' are matrix subsystems (mod:subsystem) whose first act moves too. Level defaults to the act's skill level in README.md § Acts. Report: python3 tools/progression/pacing.py report.",
   "moves": [
     {
       "id": "wok",
@@ -148,6 +148,45 @@
         {"family": "late-tech", "mod": "^celestech$", "item": "_3$", "from": [9], "gate": "^Engineering 65$"}
       ],
       "keys": {"skill": "engineering", "from_rows": true}
+    },
+    {
+      "id": "fish-tanks",
+      "to": 2,
+      "why": "Keeping live fish is a collecting verb for the first settled home (Ian loves the critter terrariums): the tank is the terrarium's next size after the jar, and its parts are planks, glass and iron. Act 4 left it behind the Nether for no material reason.",
+      "rows": [
+        {"family": "fishing", "mod": "^betterfishtanks$", "from": [4]}
+      ],
+      "keys": {"skill": "fishing", "recipes": ["betterfishtanks:*"]},
+      "subsystems": ["betterfishtanks:tanks"]
+    },
+    {
+      "id": "implants-tier-1",
+      "to": 8,
+      "why": "Act 9 held a third of the late game (CelesTech alone 473 rows). Tier I implants are rebuilt from Oritech's Act 8 parts (its superconductor, overcharged crystal, platinum gem, silicon wafer, duratium, uranium) so the one implant system opens with the End and the implant table, which is already Act 8; tier II stays Act 9 on star matter and tier III is Act 10 (grade-three-implants).",
+      "rows": [
+        {"family": "late-tech", "mod": "^celestech$", "item": "^celestech:implante_.*_1$", "not_item": "bolsillo", "from": [9],
+         "set": {"gate": "Engineering 55; the implant table and Oritech's Act 8 parts",
+                 "notes": "The one implant system. Fork: write Exile Core stats, sit in a body part, weaken with a hurt limb. Tier I is made of Oritech's Act 8 parts (pacing move implants-tier-1), so implants open at Act 8; tier II takes star matter (Act 9) and tier III waits for Act 10."}},
+        {"family": "late-tech", "item": "^mechanic:celestech:implants(_need_a_clean_room)?$", "from": [9]}
+      ],
+      "recipe_edits": [
+        {"type": "celestech:implant_table", "result": "^celestech:implante_.*_1$",
+         "substitute": {"celestech:superconductor": "oritech:superconductor", "celestech:plasma_conduit": "oritech:overcharged_crystal",
+                        "celestech:starlight_crystal": "oritech:overcharged_crystal", "celestech:stellar_diamond": "oritech:platinum_gem",
+                        "celestech:moissanite_lens": "oritech:silicon_wafer", "celestech:solar_alloy": "oritech:duratium_ingot",
+                        "celestech:iridium_alloy": "oritech:duratium_ingot", "celestech:neutronium": "oritech:duratium_ingot",
+                        "celestech:technetium_rod": "oritech:uranium_pellet"}}
+      ],
+      "subsystems": ["celestech:implants"]
+    },
+    {
+      "id": "material-acts",
+      "audit": true,
+      "why": "Rows the ledger placed before their own materials (a clock needs redstone and a clock, an End counter End stone): the game already holds them back, so the ledger now says so and the curve counts them where they open. Only families whose rows are crafted and nothing else; world, loot and boss items are left to review (#1093).",
+      "rows": [
+        {"family": "letsdo"}, {"family": "food"}, {"family": "decor"}, {"family": "create-core"},
+        {"family": "create-power"}, {"family": "gear", "mod": "^exile_core$"}
+      ]
     }
   ]
 }

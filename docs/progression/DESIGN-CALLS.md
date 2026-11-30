@@ -398,7 +398,8 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
 3. **One Stellar Cannon.** CelesTech already ships a Stellar Cannon that breaks stars for matter. Make it ours (the fork
    adds firing the four keys) or build ours and rename CelesTech's. **Applied: one cannon, CelesTech's.**
 4. **When implants start.** With Oritech's augments cut, nothing fills the design's Act 7 implants, and CelesTech's
-   tier I recipes need stellar parts (Act 9). Keep Act 9, or rewrite tier I to Act 8 materials. **Applied: Act 9.**
+   tier I recipes need stellar parts (Act 9). Keep Act 9, or rewrite tier I to Act 8 materials. **Applied: Act 9;
+   then (30 Nov 2026, pacing) the other option: tier I is rewritten to Oritech's Act 8 parts and opens at Act 8.**
 5. **Breathing in vacuum.** CelesTech's hermetic seal implant or a Tinkers respirator helmet. **Applied: the implant**
    (Tinkers' respirator stays for toxins).
 6. **Two endless-ore systems.** Oritech's deep drill (its recipe needs duratium, so Act 8) and Create: Ore Excavation
@@ -2595,12 +2596,14 @@ In-world checks: #1055.
 
 Ian: "spread out existing content to make progression smoother", then "I don't want *hard* progression gates to be so
 blatant - like, yes, bosses should progress things, but I'd like there to be tangible flexibility". README rule 12
-records the principle; `pacing.json` holds the moves; `tools/progression/pacing.py report` measures it.
+records the principle; `pacing.json` holds the moves; `tools/progression/pacing.py report` measures it. Then: "Eh,
+hard locks are ok, but we need to smooth it out": soft stays the default, hard locks are allowed where they fit, and
+the measure of success is the curve.
 
-1. **Only bosses hard-gate.** Skill levels asked by recipes are soft: below the level a grid craft may botch (the set
+1. **Soft by default.** Skill levels asked by recipes are soft: below the level a grid craft may botch (the set
    is spent, the XP is still paid), 6% per level short, capped at 60%, so a novice lands two crafts in five and an
-   early wok costs about 2.5 woks of iron. Station workers botch the same way. `"hard": true` stays for a boss rung's
-   own key. Alternatives weighed: a refusal (what was there: the blatant wall), extra ingredients per level short
+   early wok costs about 2.5 woks of iron. Station workers botch the same way. `"hard": true` is there where a lock is the
+   point. Alternatives weighed: a refusal (what was there: the blatant wall), extra ingredients per level short
    (the grid can't show a hidden surcharge), a slower craft (grid crafts are instant). Default applied: botch.
 2. **Grafting is soft too.** `fruitsdelight:graft/*` (Farming 10, #696) had the only hard level lock outside bosses;
    it now botches below 10 like the rest. Set `"hard": true` in `recipe_skills/fruitsdelight.json` to undo.
@@ -2620,9 +2623,29 @@ records the principle; `pacing.json` holds the moves; `tools/progression/pacing.
    Act 10, the top grades waiting for the Reaches. Keys stay soft. After: Act 2 621 rows, Act 6 270, Act 9 554, Act
    10 166; no act 1-9 reports a valley or a crowd. Act 10 (the endgame, 25 levels wide) still reads thin per level;
    that is its span, not a hole.
-5. **Open:** machine-cooked dishes have no soft gate yet, so fine
-   dining's move is mostly its placement (#1085); wild hostiles crowd Acts 0-1 and need ring placement, not level
-   bands (#1087); the in-world check is #1086.
+5. **Smooth the curve; hard locks allowed** (Ian, the same day). Soft gates stay the default; a hard lock is fine
+   where it fits. Rule 12 is restated around the curve (every act a fair share, no valley, no early wall).
+6. **Goety's elemental schools to Act 6, in the generator.** Frost, overgrown, deep, geoturgy and adept Nether open at
+   Act 6 (`CRAFT_ACT` in `gen_goety.py`, so the generator writes them there and item 4's move no longer needs to), and
+   every Act 6 school's apparatus recipe takes an echo shard (44 recipes; where all eight pedestals were full, the
+   shard takes the most repeated ingredient's place): a hard key, since the Warden's ancient cities are Act 6's whole
+   theme. Necroturgy foci stay at Act 6 by item 4's move; the necroturgy rituals, magic, forge and divination stay Act 5.
+7. **Fish tanks to Act 2.** Better Fishtanks (131 rows) moves from Act 4 to Act 2 with a soft Fishing 10 on all its
+   grid recipes: keeping live fish is a collecting verb for the first settled home, and its parts are planks, glass
+   and iron. Alternative weighed: Act 3 (with the storehouses). Default applied: Act 2, the thinner act.
+8. **Implants tier I to Act 8** (late-tech call 4 flipped). The 44 tier I recipes swap CelesTech's star parts for
+   Oritech's Act 8 ones: superconductor for superconductor, plasma conduit and starlight crystal for overcharged
+   crystal, stellar diamond for platinum gem, moissanite lens for silicon wafer, solar alloy, iridium alloy and
+   neutronium for duratium, technetium rod for uranium pellet. So implants climb a tier an act: I at 8, II at 9, III at
+   10 (item 4). The hermetic seal (breathing in vacuum) comes with tier I, a step before crewed space.
+9. **Rows the ledger placed before their materials.** `tools/progression/act_audit.py` finds them (a row's material
+   act is its cheapest recipe's latest ingredient); the `material-acts` move sends 303 of them in the crafted-only
+   families (Let's Do, food, decor, Create, Exile Core's stumps and crates) to that act. The rest (world, loot and boss
+   items, where an odd recipe misleads the audit) are left for review in #1093.
+10. **After both batches:** rows per act 1429, 1312, 757, 980, 801, 603, 283, 405, 651, 463, 166; no valley or crowd
+    in Acts 1-9. Act 6 is still the thinnest per level (35 a level against 75 and 45 beside it): #1092.
+11. **Open:** machine-cooked dishes have no soft gate yet, so fine dining's move is mostly its placement (#1085); wild
+    hostiles crowd Acts 0-1 and need ring placement, not level bands (#1087); the in-world check is #1086.
 
 ## Create: Harmonics cut (30 Nov 2026)
 

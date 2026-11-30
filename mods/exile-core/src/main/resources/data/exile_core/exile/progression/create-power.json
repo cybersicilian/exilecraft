@@ -1914,18 +1914,18 @@
     },
     {
       "id": "createaddition:alternator",
-      "act": 3,
+      "act": 5,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 30,
       "station": "create:mechanical_crafter"
     },
     {
       "id": "createaddition:barbed_wire",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
@@ -2031,10 +2031,10 @@
     },
     {
       "id": "createaddition:copper_spool",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 15,
       "station": "exile:engineering_bench"
     },
     {
@@ -2078,10 +2078,10 @@
     },
     {
       "id": "createaddition:electric_motor",
-      "act": 3,
+      "act": 5,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 30,
       "station": "create:mechanical_crafter"
     },
     {
@@ -2262,10 +2262,10 @@
     },
     {
       "id": "createaddition:servo_motor",
-      "act": 3,
+      "act": 5,
       "change": "gate",
       "skill": "engineering",
-      "level": 15,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
@@ -2275,10 +2275,10 @@
     },
     {
       "id": "createaddition:spool",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 15,
       "station": "exile:engineering_bench"
     },
     {
@@ -2391,10 +2391,10 @@
     },
     {
       "id": "createdieselgenerators:basin_lid",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:workbench"
     },
     {
@@ -3571,10 +3571,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:exit_sign",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
@@ -3764,10 +3764,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:light_switch",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
@@ -4172,10 +4172,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:utility_pole_top",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
@@ -4198,10 +4198,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:wall_socket",
-      "act": 3,
+      "act": 4,
       "change": "recipe",
       "skill": "engineering",
-      "level": 15,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {

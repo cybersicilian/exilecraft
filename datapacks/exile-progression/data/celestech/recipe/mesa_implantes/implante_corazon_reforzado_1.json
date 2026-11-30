@@ -1,0 +1,26 @@
+{
+  "energia": 80,
+  "entradas": [
+    {
+      "count": 4,
+      "tag": "c:ingots/lithium"
+    },
+    {
+      "count": 2,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 1,
+      "item": "celestech:battery_cell_1"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_corazon_reforzado_1"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:implant_table"
+}

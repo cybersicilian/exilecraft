@@ -1,0 +1,38 @@
+{
+  "energia": 40,
+  "entradas": [
+    {
+      "count": 2,
+      "tag": "c:plates/steel"
+    },
+    {
+      "count": 1,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 1,
+      "item": "celestech:copper_coil"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/lithium"
+    },
+    {
+      "count": 1,
+      "item": "celestech:containment_crystal"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_amortiguadores_1"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:implant_table"
+}

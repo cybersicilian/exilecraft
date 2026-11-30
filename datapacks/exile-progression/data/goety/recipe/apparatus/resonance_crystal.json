@@ -20,6 +20,9 @@
     },
     {
       "item": "goety:wind_core"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

@@ -1,0 +1,34 @@
+{
+  "energia": 80,
+  "entradas": [
+    {
+      "count": 1,
+      "item": "oritech:duratium_ingot"
+    },
+    {
+      "count": 2,
+      "tag": "c:plates/titanium"
+    },
+    {
+      "count": 2,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 1,
+      "item": "oritech:silicon_wafer"
+    },
+    {
+      "count": 2,
+      "item": "celestech:copper_coil"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_reflejos_1"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:implant_table"
+}

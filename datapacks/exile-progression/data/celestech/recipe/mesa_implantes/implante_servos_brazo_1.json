@@ -1,0 +1,26 @@
+{
+  "energia": 40,
+  "entradas": [
+    {
+      "count": 2,
+      "item": "celestech:copper_coil"
+    },
+    {
+      "count": 4,
+      "tag": "c:ingots/steel"
+    },
+    {
+      "count": 1,
+      "item": "celestech:basic_circuit"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_servos_brazo_1"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:implant_table"
+}

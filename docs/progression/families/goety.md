@@ -16,6 +16,11 @@ servant form. Iron's Raise Dead (a blood scroll from the Lich, Act 4) stays as t
 fight, while Goety binds for good. This is Summoning's dark branch. Constructs and sentries stay Summoning's tech
 branch (combat-classes.md).
 
+The schools open in two steps (pacing, 30 Nov 2026): the necroturgy rituals, magic, forge and divination at Act 5
+(necroturgy's apparatus foci at Act 6, pacing move `frost-and-deep-foci`); the elemental
+schools (frost, overgrown, deep, geoturgy, adept Nether) at Act 6, where every apparatus recipe of an Act 6 school (sky and
+animation too) takes an echo shard from the Warden's ancient cities (`CRAFT_ACT` and `ACT_KEY` in `gen_goety.py`).
+
 - **Kept:** the Dark Wand (Goety's one caster), the Focus Bag, all 127 foci, and the dark altar and its pedestals
   (summoning, binding and converting; crafting is Ars' apparatus, below).
   The 25 foci in `SUMMON_FOCI` raise, call or command servants and train Summoning. The other 102 are Goety's spells

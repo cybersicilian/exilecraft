@@ -200,10 +200,10 @@
     },
     {
       "id": "create:bar_of_chocolate",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5
+      "level": 15
     },
     {
       "id": "create:basin",
@@ -460,10 +460,10 @@
     },
     {
       "id": "create:brass_funnel",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -524,10 +524,10 @@
     },
     {
       "id": "create:brass_tunnel",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -988,10 +988,10 @@
     },
     {
       "id": "create:clockwork_bearing",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -1020,10 +1020,10 @@
     },
     {
       "id": "create:contraption_controls",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -2458,10 +2458,10 @@
     },
     {
       "id": "create:electron_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -3513,10 +3513,10 @@
     },
     {
       "id": "create:mechanical_crafter",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -4449,10 +4449,10 @@
     },
     {
       "id": "create:polished_rose_quartz",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
@@ -4759,10 +4759,10 @@
     },
     {
       "id": "create:red_sand_paper",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:engineering_bench"
     },
     {
@@ -4857,26 +4857,26 @@
     },
     {
       "id": "create:rose_quartz",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:rose_quartz_block",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
       "id": "create:rose_quartz_lamp",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
@@ -5001,7 +5001,7 @@
     },
     {
       "id": "create:shadow_steel",
-      "act": 7,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -5491,10 +5491,10 @@
     },
     {
       "id": "create:smart_chute",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -5595,10 +5595,10 @@
     },
     {
       "id": "create:stockpile_switch",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6557,10 +6557,10 @@
     },
     {
       "id": "create_connected:encased_chain_cogwheel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:engineering_bench"
     },
     {
@@ -6621,10 +6621,10 @@
     },
     {
       "id": "create_connected:fan_glooming_catalyst",
-      "act": 2,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 10,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {
@@ -6645,10 +6645,10 @@
     },
     {
       "id": "create_connected:fan_purifying_catalyst",
-      "act": 2,
+      "act": 7,
       "change": "keep",
       "skill": "engineering",
-      "level": 10,
+      "level": 46,
       "station": "exile:engineering_bench"
     },
     {
@@ -6725,10 +6725,10 @@
     },
     {
       "id": "create_connected:fluid_vessel",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:engineering_bench"
     },
     {
@@ -6775,18 +6775,18 @@
     },
     {
       "id": "create_connected:inverted_clutch",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:inverted_gearshift",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 5,
       "station": "exile:engineering_bench"
     },
     {
@@ -9029,10 +9029,10 @@
     },
     {
       "id": "create_things_and_misc:neon_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -16019,10 +16019,10 @@
     },
     {
       "id": "petrolpark:shared/redstone_programmer",
-      "act": 2,
+      "act": 4,
       "change": "hook",
       "skill": "engineering",
-      "level": 10,
+      "level": 22,
       "station": "exile:engineering_bench"
     },
     {

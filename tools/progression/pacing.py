@@ -16,10 +16,21 @@ apply   Applies docs/progression/pacing.json: every selected ledger row moves to
         longer matches its from-acts. regen.sh runs it before build.py, so family generators can't undo it.
 check   Exits 1 when apply would change anything (a generator wrote rows back, or a key file is stale).
 
+Two more kinds of move need --index (without it they are skipped):
+  "audit": true      its rows (selected as usual; "from" may be left out) go to their *material act* from act_audit.py:
+                     the act of their recipes' latest ingredient, when the ledger placed them earlier. Apply repeats
+                     until nothing moves, since a moved row can hold back what is made from it.
+  "recipe_edits"     [{"type": recipe type, "result": regex on result ids, "substitute": {item: item}}]: the matching
+                     recipes (jars under our data packs) are written as data-pack overrides with those ingredients
+                     swapped (results untouched, repeated entries merged). Idempotent: a substitute never maps again.
+
 Only changed CSV lines and matrix "act" values are rewritten, so the files keep their formatting.
 """
 import csv, glob, io, json, os, re, sys
 from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import act_audit, recipe_rules  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DOC = os.path.join(ROOT, "docs/progression")
@@ -65,7 +76,7 @@ def unparse(header, row):
 def selects(sel, fam, row):
     if sel["family"] != fam or row.get("change") in HIDDEN or not row.get("act", "").isdigit():
         return False
-    if int(row["act"]) not in sel["from"]:
+    if "from" in sel and int(row["act"]) not in sel["from"]:
         return False
     for col, key in (("mod", "mod"), ("kind", "kind"), ("item", "item"), ("gate", "gate")):
         if key in sel and not re.search(sel[key], row.get(col, "")):
@@ -73,9 +84,9 @@ def selects(sel, fam, row):
     return not ("not_item" in sel and re.search(sel["not_item"], row.get("item", "")))
 
 
-def repace(row, move, levels):
-    """The row moved to the move's act, its level and gate text following."""
-    old_act, to = int(row["act"]), move["to"]
+def repace(row, move, levels, to=None):
+    """The row moved to the move's act (or `to`), its level and gate text following."""
+    old_act, to = int(row["act"]), move["to"] if to is None else to
     old_level = row.get("level") or str(levels[old_act])
     new = dict(row, act=str(to))
     if row.get("level"):
@@ -127,12 +138,93 @@ def set_subsystem_act(text, ref, act):
     return new if got == act else None
 
 
+RESULT_KEYS = {"result", "results", "output", "outputs", "salidas"}
+
+
+def substituted(node, subs, key=None):
+    """The recipe JSON with ingredient items swapped (results left alone) and repeated {item, count} entries merged."""
+    if isinstance(node, dict):
+        out = {k: v if k in RESULT_KEYS and key is None else substituted(v, subs, k) for k, v in node.items()}
+        if isinstance(out.get("item"), str) and out["item"] in subs:
+            out["item"] = subs[out["item"]]
+        return out
+    if isinstance(node, list):
+        merged = []
+        for x in (substituted(v, subs, key) for v in node):
+            same = next((m for m in merged if isinstance(x, dict) and set(x) <= {"item", "count"} and isinstance(m, dict)
+                         and set(m) <= {"item", "count"} and "item" in x and m.get("item") == x["item"]), None)
+            if same is not None and "count" in x and "count" in same:  # counted entries only: pedestals stay apart
+                same["count"] += x["count"]
+            else:
+                merged.append(x)
+        return merged
+    return node
+
+
+def result_ids(r):
+    """Every id under a recipe's result keys (CelesTech's `salidas` too, where recipe_rules looks only at the usual)."""
+    found = set(recipe_rules.result_ids(r))
+    def walk(n):
+        if isinstance(n, dict):
+            found.update(v for k, v in n.items() if k in ("id", "item") and isinstance(v, str))
+            for v in n.values():
+                walk(v)
+        elif isinstance(n, list):
+            for v in n:
+                walk(v)
+    walk([v for k, v in r.items() if k in RESULT_KEYS])
+    return found
+
+
+def recipe_edits(mv, recipes):
+    """path -> text for a move's recipe_edits, over {id: (json, existing override path or None)}."""
+    out = {}
+    for ed in mv.get("recipe_edits", []):
+        subs = ed["substitute"]
+        if set(subs) & set(subs.values()):
+            sys.exit(f"pacing: move {mv['id']}: a substitute maps again ({set(subs) & set(subs.values())})")
+        hits = 0
+        for rid, (r, path) in sorted(recipes.items()):
+            if r.get("type") != ed["type"] or not any(re.search(ed["result"], x) for x in result_ids(r)):
+                continue
+            hits += 1
+            new = substituted(r, subs)
+            ns, rel = rid.split(":", 1)
+            path = path or os.path.join(DATAPACKS, "exile-progression/data", ns, "recipe", rel + ".json")
+            text = json.dumps(new, indent=2) + "\n"
+            if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
+                out[path] = text
+        if not hits:
+            sys.exit(f"pacing: move {mv['id']}: no {ed['type']} recipe makes {ed['result']}")
+    return out
+
+
+def all_recipes(index):
+    """id -> (recipe JSON, its data-pack override path or None): the jars' recipes under ours, removals dropped."""
+    recipes = {}
+    for f in glob.glob(os.path.join(index, "*.json")):
+        recipes.update({k: (v, None) for k, v in (json.load(open(f, encoding="utf-8")).get("recipes") or {}).items()
+                        if isinstance(v, dict)})
+    for f in glob.glob(os.path.join(DATAPACKS, "*/data/*/recipe/**/*.json"), recursive=True):
+        ns, rel = re.search(r"/data/([^/]+)/recipe/(.+)\.json$", f).groups()
+        try:
+            recipes[f"{ns}:{rel}"] = (json.load(open(f, encoding="utf-8")), f)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            pass
+    plain = {k: v for k, (v, _) in recipes.items()}
+    recipe_rules.load().drop(plain)
+    return {k: v for k, v in recipes.items() if k in plain and not recipe_rules.is_removal(v[0])}
+
+
 def plan(index=None):
     """path -> new text for everything apply would change, and a summary per move."""
     moves = json.load(open(MOVES, encoding="utf-8"))["moves"]
     levels = act_levels()
     out, summary, ledger = {}, [], ledger_lines()
     makes = grid_recipes(index) if any(m.get("keys", {}).get("from_rows") for m in moves) else {}
+    audited = {}
+    if index and any(m.get("audit") for m in moves):
+        audited = {(f, it): need for f, _, it, _, need, _ in act_audit.audit(index)}
     moved_items = defaultdict(set)
     for fam, (header, lines) in ledger.items():
         changed = False
@@ -141,16 +233,28 @@ def plan(index=None):
             if not row:
                 continue
             for mv in moves:
-                if any(selects(sel, fam, row) for sel in mv["rows"]):
-                    row = repace(row, mv, levels)
+                sel = next((sel for sel in mv["rows"] if selects(sel, fam, row)), None)
+                if sel is not None:
+                    if mv.get("audit"):
+                        if (fam, row["item"]) not in audited:
+                            continue
+                        row = repace(row, mv, levels, audited[(fam, row["item"])])
+                    else:
+                        row = repace(row, mv, levels)
+                    row.update(sel.get("set", {}))  # a selector's "set" rewrites columns its moved rows outgrew
+                    if f"paced: {mv['id']}" not in row.get("notes", ""):
+                        row["notes"] = (row["notes"] + "; " if row.get("notes") else "") + f"paced: {mv['id']}"
                     lines[i], changed = unparse(header, row), True
                     break
             for mv in moves:  # rows already at the move's act and tagged count as moved (for keys)
-                if row.get("act") == str(mv["to"]) and f"paced: {mv['id']}" in row.get("notes", ""):
+                if (mv.get("audit") or row.get("act") == str(mv["to"])) and f"paced: {mv['id']}" in row.get("notes", ""):
                     moved_items[mv["id"]].add(row["item"])
         if changed:
             out[os.path.join(LEDGER, fam + ".csv")] = "\n".join(lines)
+    pool = all_recipes(index) if index and any(m.get("recipe_edits") for m in moves) else {}
     for mv in moves:
+        if pool:
+            out.update(recipe_edits(mv, pool))
         for ref in mv.get("subsystems", []):
             for f in sorted(glob.glob(os.path.join(MATRIX, "*.json"))):
                 text = out.get(f) or open(f, encoding="utf-8").read()
@@ -177,9 +281,9 @@ def plan(index=None):
             text = json.dumps(body, indent=2) + "\n"
             if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
                 out[path] = text
-            summary.append((mv["id"], mv["to"], len(moved_items[mv["id"]]), len(recipes)))
+            summary.append((mv["id"], mv.get("to", "own"), len(moved_items[mv["id"]]), len(recipes)))
         else:
-            summary.append((mv["id"], mv["to"], len(moved_items[mv["id"]]), 0))
+            summary.append((mv["id"], mv.get("to", "own"), len(moved_items[mv["id"]]), 0))
     return out, summary
 
 
@@ -212,19 +316,22 @@ def main(argv):
     index = argv[argv.index("--index") + 1] if "--index" in argv else None
     if cmd == "report":
         return report("--all" in argv)
-    out, summary = plan(index)
+    if cmd not in ("check", "apply"):
+        sys.exit(__doc__)
+    for _ in range(8):  # apply repeats: an audit move can hold back what is made from the rows it moved
+        out, summary = plan(index)
+        if cmd == "check" or not out:
+            break
+        for path, text in out.items():
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, "w", encoding="utf-8", newline="").write(text)
+            print(f"wrote {os.path.relpath(path, ROOT)}")
     for mid, to, rows, keys in summary:
         print(f"  {mid:<24} -> Act {to}: {rows} rows, {keys} soft keys")
     if cmd == "check":
         for path in sorted(out):
             print(f"stale: {os.path.relpath(path, ROOT)}")
         return 1 if out else 0
-    if cmd != "apply":
-        sys.exit(__doc__)
-    for path, text in out.items():
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, "w", encoding="utf-8", newline="").write(text)
-        print(f"wrote {os.path.relpath(path, ROOT)}")
     return 0
 
 

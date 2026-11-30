@@ -26,6 +26,9 @@
     },
     {
       "item": "minecraft:cod"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

@@ -135,9 +135,9 @@ farmersdelight,farmersdelight:rice_bale,Rice Bale,block,0,Nine rice panicles,,,,
 farmersdelight,farmersdelight:rice_bag,Bag of Rice,block,0,Nine rice,,,,keep,none,,
 farmersdelight,farmersdelight:tree_bark,Tree Bark,block,0,Stripping logs with a dagger or axe,,,,merge,datapack,exile_tinkers:bark_strip,"One bark item (#652): the cutting board strips logs into the bark strip, and organic compost, paper and Pale Jane take #exile_core:bark_strips (tools/progression/merge_item.py)"
 farmersdelight,farmersdelight:wooden_basket,Basket,block,0,Planks,,,,keep,none,,
-farmersdelight,farmersdelight:bamboo_basket,Bamboo Basket,block,0,Bamboo,,,,keep,none,,
+farmersdelight,farmersdelight:bamboo_basket,Bamboo Basket,block,1,Bamboo,,,,keep,none,,paced: material-acts
 farmersdelight,farmersdelight:rope,Rope,item,0,Merged into Supplementaries rope (ruling R4),,,,merge,datapack,supplementaries:rope,"One rope. FD rope recipes removed; rope fence, gate and safety net take #c:ropes; chest loot gives Supplementaries rope; broken tomato vines leave Supplementaries rope (defaultTomatoVineRope)"
-farmersdelight,farmersdelight:horse_feed,Horse Feed,item,1,"Hay, apples, carrots at the kitchen",exile:kitchen,cooking,5,keep,none,,Animal feed; food row 'never' so people get nothing from it
+farmersdelight,farmersdelight:horse_feed,Horse Feed,item,2,"Hay, apples, carrots at the kitchen",exile:kitchen,cooking,10,keep,none,,Animal feed; food row 'never' so people get nothing from it; paced: material-acts
 farmersdelight,farmersdelight:dog_food,Dog Food,item,1,Kitchen scraps; tames and heals wolves,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier raw"
 farmersdelight,farmersdelight:rotten_tomato,Rotten Tomato,item,0,Overripe tomato; throwable,,,,keep,none,,Compost input and a throwable
 farmersdelight,farmersdelight:debug_pumpkin_pie,,item,1,Debug item,,,,hide,none,,Not obtainable
@@ -238,7 +238,7 @@ garnished,garnished:numbing_parchment_block,Block of Numbing Parchment,block,3,C
 garnished,garnished:numbing_parchment_carpet,Numbing Clothe,block,3,Create processing,,,,keep,none,,
 garnished,garnished:antique_swathe,Antique Swath,item,3,Create processing,,,,keep,none,,
 garnished,garnished:boarded_pulp,Boarded Pulp,item,3,Create processing,,,,keep,none,,
-garnished,garnished:hardened_wrap,Silica Hardened Wrap,item,3,Create processing,,,,keep,none,,
+garnished,garnished:hardened_wrap,Silica Hardened Wrap,item,4,Create processing,,,,keep,none,,paced: material-acts
 garnished,garnished:coral_wrapping,Coral Wrapping,item,3,Create processing,,,,keep,none,,"Food row: 30 kcal, tier raw"
 garnished,garnished:garnish,Liquid Garnish,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
 garnished,garnished:garnish_compound,Garnish Compound,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
@@ -410,7 +410,7 @@ farmersdelight,farmersdelight:cooked_salmon_slice,Cooked Salmon Slice,item,0,One
 farmersdelight,farmersdelight:cooked_mutton_chops,Cooked Mutton Chops,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 190 kcal, tier campfire"
 farmersdelight,farmersdelight:beef_patty,Beef Patty,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 200 kcal, tier campfire"
 farmersdelight,farmersdelight:smoked_ham,Smoked Ham,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 800 kcal, tier campfire"
-farmersdelight,farmersdelight:melon_popsicle,Melon Popsicle,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 80 kcal, tier campfire"
+farmersdelight,farmersdelight:melon_popsicle,Melon Popsicle,item,1,One ingredient over fire or smoke,minecraft:campfire,cooking,5,keep,none,,"Food row: 80 kcal, tier campfire; paced: material-acts"
 farmersdelight,farmersdelight:tomato_sauce,Tomato Sauce,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked"
 farmersdelight,farmersdelight:bone_broth,Bone Broth,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
 farmersdelight,farmersdelight:cooked_rice,Cooked Rice,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
@@ -420,7 +420,7 @@ farmersdelight,farmersdelight:hot_cocoa,Hot Cocoa,item,1,One technique at a kitc
 farmersdelight,farmersdelight:glow_berry_custard,Glow Berry Custard,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 350 kcal, tier cooked"
 farmersdelight,farmersdelight:fruit_salad,Fruit Salad,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
 farmersdelight,farmersdelight:mixed_salad,Mixed Salad,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 250 kcal, tier cooked"
-farmersdelight,farmersdelight:nether_salad,Nether Salad,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
+farmersdelight,farmersdelight:nether_salad,Nether Salad,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 200 kcal, tier cooked; paced: material-acts"
 farmersdelight,farmersdelight:onion_soup,Onion Soup,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 500 kcal, tier cooked"
 farmersdelight,farmersdelight:pumpkin_soup,Pumpkin Soup,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 550 kcal, tier cooked"
 farmersdelight,farmersdelight:baked_cod_stew,Baked Cod Stew,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 650 kcal, tier cooked"
@@ -519,7 +519,7 @@ garnished,garnished:fishy_surprise,Fishy Surprise,item,3,One technique at a kitc
 garnished,garnished:muesli,Muesli,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 500 kcal, tier cooked"
 garnished,garnished:nut_nacho,Nut Nacho,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked"
 garnished,garnished:cashew_cookie,Cashew Cookie,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 220 kcal, tier cooked, variety cookie"
-garnished,garnished:peanut_cinder_sandwich,Peanut Oil and Cinder Sandwich,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 650 kcal, tier cooked"
+garnished,garnished:peanut_cinder_sandwich,Peanut Oil and Cinder Sandwich,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 650 kcal, tier cooked; paced: material-acts"
 garnished,garnished:yam_o_glow_puffs,Yam-O-Glow Puffs,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 300 kcal, tier cooked"
 garnished,garnished:coal_truffle,Coal Truffle,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
 garnished,garnished:sturdy_waffle,Sturdy Waffle,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 450 kcal, tier cooked"
@@ -535,14 +535,14 @@ garnished,garnished:mud_pie,Mud Pie,item,0,"Forage, hunt or cut",,farming,1,keep
 garnished,garnished:putrid_stew,Putrid Stew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
 garnished,garnished:incendiary_stew,Incendiary Stew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 100 kcal, tier cooked"
 garnished,garnished:overgrown_brew,Overgrown Brew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 350 kcal, tier cooked"
-garnished,garnished:illuminating_cocktail,Illuminating Cocktail,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked"
-garnished,garnished:rosy_cocktail,Rosy Cocktail,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
+garnished,garnished:illuminating_cocktail,Illuminating Cocktail,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 200 kcal, tier cooked; paced: material-acts"
+garnished,garnished:rosy_cocktail,Rosy Cocktail,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 250 kcal, tier cooked; paced: material-acts"
 garnished,garnished:sinopia_rock_sweet,Sinopia Rock Sweet,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked"
 garnished,garnished:merry_treat,Merry Treat,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
 garnished,garnished:nutty_melody,Nutty Melody,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 500 kcal, tier cooked"
 garnished,garnished:dusty_regale,Dusty Regale,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 400 kcal, tier cooked"
 garnished,garnished:stew_of_the_damned,Stew of the Damned,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 300 kcal, tier cooked"
-garnished,garnished:vermilion_stew,Vermilion Stew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 450 kcal, tier cooked"
+garnished,garnished:vermilion_stew,Vermilion Stew,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 450 kcal, tier cooked; paced: material-acts"
 garnished,garnished:vast_brew,Vast Brew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 500 kcal, tier cooked"
 garnished,garnished:murky_jelly,Murky Jelly,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
 garnished,garnished:glow_ink_roll,Glow Ink Roll,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 600 kcal, tier cooked"
@@ -552,7 +552,7 @@ garnished,garnished:pecan_pie,Pecan Pie,item,3,Assembled from an intermediate,ex
 garnished,garnished:pecan_pie_slice,Slice of Pecan Pie,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 900 kcal, tier complex, table effect keen_nose, variety pie_slice"
 garnished,garnished:brownie_walnuts,Brownie with Walnuts,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 3200 kcal, tier complex, table effect steady_hands"
 garnished,garnished:brownie_walnuts_piece,Piece of Brownie with Walnuts,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 800 kcal, tier complex, table effect steady_hands, variety brownie"
-garnished,garnished:anniversary_cake,Anniversary Cake,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 4800 kcal, tier complex, table effect sure_foot"
+garnished,garnished:anniversary_cake,Anniversary Cake,item,6,Assembled from an intermediate,exile:kitchen,cooking,38,keep,none,,"Food row: 4800 kcal, tier complex, table effect sure_foot; paced: material-acts"
 garnished,garnished:anniversary_cake_slice,Slice of Anniversary Cake,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 600 kcal, tier complex, table effect sure_foot, variety cake_slice"
 garnished,garnished:cackling_pie,Cackling Pie,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1200 kcal, tier complex, table effect keen_nose"
 garnished,garnished:nut_nacho_bowl,Bowl of Nut Nachos,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose"
@@ -560,12 +560,12 @@ garnished,garnished:garnished_meal,Garnished Meal,item,3,Assembled from an inter
 garnished,garnished:shining_dish,Shining Dish,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1100 kcal, tier complex, table effect keen_nose"
 garnished,garnished:porkchop_and_graze,Porkchop & Graze,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1100 kcal, tier complex, table effect sure_foot"
 garnished,garnished:cashew_sorbet_delight,Cashew Sorbet Delight,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 900 kcal, tier complex, table effect warm_belly"
-garnished,garnished:frosted_dessert,Frosted Dessert,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 800 kcal, tier complex, table effect warm_belly"
+garnished,garnished:frosted_dessert,Frosted Dessert,item,4,Assembled from an intermediate,exile:kitchen,cooking,22,keep,none,,"Food row: 800 kcal, tier complex, table effect warm_belly; paced: material-acts"
 garnished,garnished:nopalito_wrap,Nopalito Wrap,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1000 kcal, tier complex, table effect sure_foot"
 garnished,garnished:bristled_tortilla,Bristled Tortilla,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
 garnished,garnished:bewildered_pastry,Bewildered Pastry,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1000 kcal, tier complex, table effect taut_line"
 garnished,garnished:galvanic_haunting,Galvanic Haunting,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 900 kcal, tier complex, table effect taut_line"
-garnished,garnished:champion_omelette,Champion's Omelette,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1400 kcal, tier complex, table effect steady_hands"
+garnished,garnished:champion_omelette,Champion's Omelette,item,8,Assembled from an intermediate,exile:kitchen,cooking,55,keep,none,,"Food row: 1400 kcal, tier complex, table effect steady_hands; paced: material-acts"
 garnished,garnished:venerable_delicacy_red,Red Venerable Delicacy,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 900 kcal, tier complex, table effect sure_foot, variety venerable_delicacy"
 garnished,garnished:crimson_tusk,Crimson Tusk,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 450 kcal, tier cooked"
 garnished,garnished:soul_khana,Soul Khana,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 600 kcal, tier cooked"
@@ -587,16 +587,16 @@ garnished,garnished:phantom_beef_patty,Phantom Patty,item,4,One technique at a k
 garnished,garnished:sepia_fungus,Sepia Fungus,item,4,"Forage, hunt or cut",,farming,22,keep,none,,"Food row: 60 kcal, tier raw"
 garnished,garnished:soul_roots,Soul Roots,item,4,"Forage, hunt or cut",,farming,22,keep,none,,"Food row: 30 kcal, tier raw"
 garnished,garnished:phantom_burger,Phantom Burger,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1100 kcal, tier complex, table effect sure_foot"
-garnished,garnished:blazing_delight,Blazing Delight,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly"
+garnished,garnished:blazing_delight,Blazing Delight,item,5,Assembled from an intermediate,exile:kitchen,cooking,30,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly; paced: material-acts"
 garnished,garnished:grim_stew,Grim Stew,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1100 kcal, tier complex, table effect warm_belly"
-garnished,garnished:ghandercken,Ghandercken,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly"
-garnished,garnished:cinder_roll,Cinder Shroom Roll,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 900 kcal, tier complex, table effect warm_belly"
+garnished,garnished:ghandercken,Ghandercken,item,5,Assembled from an intermediate,exile:kitchen,cooking,30,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly; paced: material-acts"
+garnished,garnished:cinder_roll,Cinder Shroom Roll,item,5,Assembled from an intermediate,exile:kitchen,cooking,30,keep,none,,"Food row: 900 kcal, tier complex, table effect warm_belly; paced: material-acts"
 garnished,garnished:tophet_brew,Tophet Brew,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect warm_belly"
 garnished,garnished:weeping_tangle,Weeping Tangle,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose, variety tangle"
 garnished,garnished:wrapped_crimson_tangle,Wrapped Crimson Tangle,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose, variety tangle"
 garnished,garnished:wrapped_sepia_tangle,Wrapped Sepia Tangle,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose, variety tangle"
 garnished,garnished:wrapped_warped_tangle,Wrapped Warped Tangle,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose, variety tangle"
-garnished,garnished:void_stroganoff,Void Stroganoff,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly"
+garnished,garnished:void_stroganoff,Void Stroganoff,item,8,Assembled from an intermediate,exile:kitchen,cooking,55,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly; paced: material-acts"
 garnished,garnished:gloomy_gathering,Gloomy Gathering,item,6,Assembled from an intermediate,exile:kitchen,cooking,43,keep,none,,"Food row: 1200 kcal, tier complex, table effect keen_nose"
 garnished,garnished:aching_tenebrous_clump,Aching Tenebrous Clump,item,6,Assembled from an intermediate,exile:kitchen,cooking,43,keep,none,,"Food row: 1300 kcal, tier complex, table effect keen_nose"
 garnished,garnished:nopalito_wrap_supreme,Nopalito Wrap Supreme,item,6,Assembled from an intermediate,exile:kitchen,cooking,43,keep,none,,"Food row: 1400 kcal, tier complex, table effect sure_foot"
@@ -1060,10 +1060,10 @@ crabbersdelight,crabbersdelight:crab_barrel,Crab Barrel,block,-,Cut with the cra
 crabbersdelight,crabbersdelight:*squid_barrel,Squid and Glow Squid Barrels,block,-,Cut with the tentacles,,,,cut,datapack,stockpiles (no tentacle item to store),Recipes removed
 crabbersdelight,crabbersdelight:lanternfish_barrel,Lanternfish Barrel,block,0,"Needs Sully's Mod, not in the pack",,,,hide,none,,Its recipes are conditional on sullysmod
 crabbersdelight,crabbersdelight:coconut_crate,Coconut Crate,block,0,Nine coconuts,exile:workbench,,,keep,none,,Storage block
-crabbersdelight,crabbersdelight:sea_pickle_crate,Sea Pickle Crate,block,0,Nine sea pickles,exile:workbench,,,keep,none,,Storage block
-crabbersdelight,crabbersdelight:nautilus_shell_block,Nautilus Shell Block,block,0,Nine nautilus shells,exile:workbench,,,keep,none,,Storage and decor block
-crabbersdelight,crabbersdelight:scute_block,Scute Block,block,0,Nine turtle scutes,exile:workbench,,,keep,none,,Storage and decor block
-crabbersdelight,crabbersdelight:seashells,Seashells,block,0,"On beaches and warm ocean floors; or coral fragments, a clam and a nautilus shell",exile:workbench,,,keep,none,,Decor. Let's Do Beachparty also scatters seashells on beaches: see design calls
+crabbersdelight,crabbersdelight:sea_pickle_crate,Sea Pickle Crate,block,1,Nine sea pickles,exile:workbench,,,keep,none,,Storage block; paced: material-acts
+crabbersdelight,crabbersdelight:nautilus_shell_block,Nautilus Shell Block,block,1,Nine nautilus shells,exile:workbench,,,keep,none,,Storage and decor block; paced: material-acts
+crabbersdelight,crabbersdelight:scute_block,Scute Block,block,1,Nine turtle scutes,exile:workbench,,,keep,none,,Storage and decor block; paced: material-acts
+crabbersdelight,crabbersdelight:seashells,Seashells,block,1,"On beaches and warm ocean floors; or coral fragments, a clam and a nautilus shell",exile:workbench,,,keep,none,,Decor. Let's Do Beachparty also scatters seashells on beaches: see design calls; paced: material-acts
 crabbersdelight,crabbersdelight:coral_fragments,Coral Fragments,item,0,Coral on the cutting board with a pickaxe,farmersdelight:cutting_board,cooking,1,keep,none,,"For coral crunch, seashells and Crabber's coral regrowth (two fragments and a dye make a coral; minecraft namespace recipes). No longer a trap catch"
 crabbersdelight,crabbersdelight:life_preserver,Life Preserver,block,0,Wool and rope at the workbench,exile:workbench,,,recipe,datapack,,"Takes #c:ropes (Supplementaries' rope). A float, placed as decor or worn to stay afloat; not armour. Gear family: say if it moves to the Curios accessory group (#143)"
 crabbersdelight,crabbersdelight:pearl,Pearl,item,-,Cut: one pearl,,,,cut,datapack,crittersandcompanions:pearl,"Its only source, the clam's cutting chance, is removed; otters open river clams for pearls. Its armour-trim material stays registered with no way to get it"
@@ -1075,14 +1075,14 @@ kaleidoscope_cookery,kaleidoscope_cookery:apple_skewer,Apple Skewer,item,1,"Act 
 kaleidoscope_cookery,kaleidoscope_cookery:bamboo_tray,Bamboo Tray,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,kept: dry tea leaves; paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:bamboo_tube_rice,Bamboo Tube Rice,item,3,"Act 3 kitchen, Cooking 15 (steamer)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:baozi,Baozi,item,3,"Act 3 kitchen, Cooking 15 (steamer)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:baozi_plate,Plate of Baozi,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:baozi_plate,Plate of Baozi,item,3,"Act 3 kitchen, Cooking 15 (crafting_shapeless)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:barley_tea,Wheat Aroma Oolong Tea,item,3,"Act 3 kitchen, Cooking 15 (teapot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:barley_tea_bag,Wheat Aroma Oolong Tea Bag,item,1,"Act 1 kitchen, Cooking 5 (crafting_shaped)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:barley_tea_bag,Wheat Aroma Oolong Tea Bag,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:beef_meatball_soup,Beef Meatball Soup,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:beef_noodle,Beef Noodle,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:berry_platter,Berry Platter,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:biluochun,Biluochun,item,3,"Act 3 kitchen, Cooking 15 (teapot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:biluochun_tea_bag,Biluochun Tea Bag,item,1,"Act 1 kitchen, Cooking 5 (crafting_shaped)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:biluochun_tea_bag,Biluochun Tea Bag,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:blaze_lamb_chop,Blaze Lamb Chop,item,4,"Act 4 kitchen, Cooking 22 (flex_pot)",exile:kitchen,cooking,22,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:borscht,Borscht,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:braised_beef,Braised Beef,item,2,"Act 2 kitchen, Cooking 10 (flex_pot)",exile:kitchen,cooking,10,keep,none,,paced: wok
@@ -1092,7 +1092,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:braised_pork_ribs,Braised Pork Ribs,it
 kaleidoscope_cookery,kaleidoscope_cookery:brown_mushroom_pot_soup,Brown Mushroom Pot Soup,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:buddha_jumps_over_the_wall,Buddha Jumps Over the Wall,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:butter_tea,Butter Tea,item,3,"Act 3 kitchen, Cooking 15 (teapot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:butter_tea_bag,Butter Tea Bag,item,1,"Act 1 kitchen, Cooking 5 (crafting_shaped)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:butter_tea_bag,Butter Tea Bag,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:candied_apple_skewer,Candied Apple Skewer,item,3,"Act 3 kitchen, Cooking 15 (stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:candied_apple_skewer_side,Candied Apple Skewer,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,placed dish or block state
 kaleidoscope_cookery,kaleidoscope_cookery:candied_apple_skewer_upright,Candied Apple Skewer,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,placed dish or block state
@@ -1120,7 +1120,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:chorus_fried_egg,Chorus Fried Egg,item
 kaleidoscope_cookery,kaleidoscope_cookery:chorus_fruit_platter,Chorus Fruit Platter,item,8,"Act 8 kitchen, Cooking 55 (crafting_shapeless)",exile:kitchen,cooking,55,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:chorus_fruit_skewer,Chorus Fruit Skewer,item,8,"Act 8 kitchen, Cooking 55 (crafting_shaped)",exile:kitchen,cooking,55,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:clay_pot_milk_tea,Clay Pot Milk Tea,item,3,"Act 3 kitchen, Cooking 15 (stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:cold_cut_ham_slices,Cold Cut Ham Slices,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:cold_cut_ham_slices,Cold Cut Ham Slices,item,2,"Act 2 kitchen, Cooking 10 (crafting_shapeless)",exile:kitchen,cooking,10,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:cold_cut_ham_slices_block,,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:cold_roasted_meat,Cold Roasted Meat,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:cold_style_sashimi,Frost Style Sashimi,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
@@ -1204,7 +1204,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:pot_has_oil,,item,1,"Act 1 kitchen, Co
 kaleidoscope_cookery,kaleidoscope_cookery:pot_no_oil,,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:pufferfish_soup,Pufferfish Soup,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:qingtuan,Qingtuan,item,3,"Act 3 kitchen, Cooking 15 (steamer)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:qingtuan_plate,Plate of Qingtuan,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:qingtuan_plate,Plate of Qingtuan,item,3,"Act 3 kitchen, Cooking 15 (crafting_shapeless)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:raw_bamboo_tube_rice,Raw Bamboo Tube Rice,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:raw_cow_offal,Raw Cow Offal,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:raw_cut_small_meats,Raw Meat Cuts,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
@@ -1230,7 +1230,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:rice,Rice Seed,item,0,Merged into farm
 kaleidoscope_cookery,kaleidoscope_cookery:rice_crop,Rice,block,0,Its seed is merged,,,,hide,datapack,,the crop of a merged seed; only a village crop processor places it
 kaleidoscope_cookery,kaleidoscope_cookery:rice_panicle,Rice Panicle,item,0,Merged into farmersdelight:rice_panicle,,,,merge,datapack,farmersdelight:rice_panicle,recipes off; recipes that took it take the pack's item (#590)
 kaleidoscope_cookery,kaleidoscope_cookery:sakura_fubuki,Sakura Fubuki,item,3,"Act 3 kitchen, Cooking 15 (teapot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:sakura_fubuki_tea_bag,Sakura Fubuki Tea Bag,item,1,"Act 1 kitchen, Cooking 5 (crafting_shaped)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:sakura_fubuki_tea_bag,Sakura Fubuki Tea Bag,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:samsa,Samsa,item,2,"Act 2 kitchen, Cooking 10 (campfire_cooking)",exile:kitchen,cooking,10,keep,none,,paced: wok
 kaleidoscope_cookery,kaleidoscope_cookery:sashimi,Sashimi,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:scarecrow,Scarecrow,item,-,Cut,,,,cut,datapack,farm_and_charm:scarecrow,one scarecrow
@@ -1239,7 +1239,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:scramble_egg_with_tomatoes_rice_bowl,S
 kaleidoscope_cookery,kaleidoscope_cookery:seafood_miso_soup,Seafood Miso Soup,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:shawarma_spit,Shawarma Spit,item,1,"Act 1 kitchen, Cooking 5 (crafting_shaped)",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:shengjian_mantou,Shengjian Mantou,item,3,"Act 3 kitchen, Cooking 15 (stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:shengjian_mantou_plate,Plate of Shengjian Mantou,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:shengjian_mantou_plate,Plate of Shengjian Mantou,item,3,"Act 3 kitchen, Cooking 15 (crafting_shapeless)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:sickle,Sickle,item,-,Cut,,,,cut,datapack,tconstruct:kama,rule 6
 kaleidoscope_cookery,kaleidoscope_cookery:slime_ball_meal,Slime Ball Meal,item,2,"Act 2 kitchen, Cooking 10 (flex_pot)",exile:kitchen,cooking,10,keep,none,,paced: wok
 kaleidoscope_cookery,kaleidoscope_cookery:spicy_blood_stew,Spicy Blood Stew,item,4,"Act 4 kitchen, Cooking 22 (flex_stockpot)",exile:kitchen,cooking,22,keep,none,,
@@ -1250,9 +1250,9 @@ kaleidoscope_cookery,kaleidoscope_cookery:steamer,Steamer,item,3,"Act 3 kitchen,
 kaleidoscope_cookery,kaleidoscope_cookery:steamer_has_items,,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:steamer_no_items,,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:sticky_candy,Sticky Candy,item,2,"Act 2 kitchen, Cooking 10 (flex_pot)",exile:kitchen,cooking,10,keep,none,,paced: wok
-kaleidoscope_cookery,kaleidoscope_cookery:sticky_candy_plate,Plate of Sticky Candy,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:sticky_candy_plate,Plate of Sticky Candy,item,2,"Act 2 kitchen, Cooking 10 (crafting_shapeless)",exile:kitchen,cooking,10,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:sticky_rice_cake,Sticky Rice Cake,item,2,"Act 2 kitchen, Cooking 10 (pot)",exile:kitchen,cooking,10,keep,none,,paced: wok
-kaleidoscope_cookery,kaleidoscope_cookery:sticky_rice_cake_plate,Plate of Sticky Rice Cakes,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:sticky_rice_cake_plate,Plate of Sticky Rice Cakes,item,2,"Act 2 kitchen, Cooking 10 (crafting_shapeless)",exile:kitchen,cooking,10,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:stir_fried_pork_with_peppers,Stir-fried Pork with Peppers,item,2,"Act 2 kitchen, Cooking 10 (flex_pot)",exile:kitchen,cooking,10,keep,none,,paced: wok
 kaleidoscope_cookery,kaleidoscope_cookery:stir_fried_pork_with_peppers_rice_bowl,Stir-fried Pork with Peppers on Rice,item,2,"Act 2 kitchen, Cooking 10 (rice_bowl)",exile:kitchen,cooking,10,keep,none,,paced: wok
 kaleidoscope_cookery,kaleidoscope_cookery:stockpot,Stockpot,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,"kept: simmer soups, rice dishes and candied skewers under a lid; paced: stockpot"
@@ -1278,7 +1278,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:tea_tree,,block,1,"Act 1 kitchen, Cook
 kaleidoscope_cookery,kaleidoscope_cookery:teapot,Teapot,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:teapot_3d,,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 kaleidoscope_cookery,kaleidoscope_cookery:tieguanyin,Tieguanyin,item,3,"Act 3 kitchen, Cooking 15 (teapot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:tieguanyin_tea_bag,Tieguanyin Tea Bag,item,1,"Act 1 kitchen, Cooking 5 (crafting_shaped)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:tieguanyin_tea_bag,Tieguanyin Tea Bag,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 kaleidoscope_cookery,kaleidoscope_cookery:tomato,Tomato,item,0,Merged into farmersdelight:tomato,,,,merge,datapack,farmersdelight:tomato,recipes off; recipes that took it take the pack's item (#590)
 kaleidoscope_cookery,kaleidoscope_cookery:tomato_crop,Tomato,block,0,Its seed is merged,,,,hide,datapack,,the crop of a merged seed; only a village crop processor places it
 kaleidoscope_cookery,kaleidoscope_cookery:tomato_platter,Tomato Platter,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
@@ -1294,13 +1294,13 @@ kaleidoscope_cookery,kaleidoscope_cookery:watermelon_platter,Watermelon Platter,
 kaleidoscope_cookery,kaleidoscope_cookery:wild_mushroom_rabbit_soup,Wild Mushroom Rabbit Soup,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:wild_rice,Wild Rice Seed,item,0,Merged into farmersdelight:wild_rice,,,,merge,datapack,farmersdelight:wild_rice,recipes off; recipes that took it take the pack's item (#590)
 kaleidoscope_cookery,kaleidoscope_cookery:zongzi,Cooked Zongzi,item,3,"Act 3 kitchen, Cooking 15 (stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
-kaleidoscope_cookery,kaleidoscope_cookery:zongzi_plate,Plate of Zongzi,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
+kaleidoscope_cookery,kaleidoscope_cookery:zongzi_plate,Plate of Zongzi,item,3,"Act 3 kitchen, Cooking 15 (crafting_shapeless)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
 expandeddelight,expandeddelight:apple_juice,Apple Juice,item,2,"Act 2 kitchen, Cooking 10 (juicing)",exile:kitchen,cooking,10,keep,none,,paced: juicer-and-casks
 expandeddelight,expandeddelight:asparagus,Asparagus,item,0,Wild patches; planted on farmland,,farming,1,keep,none,,climate band #21; herbarium row (tools/bestiary/flora.csv) #590
-expandeddelight,expandeddelight:asparagus_and_bacon_cheesy,Cheesy Asparagus and Bacon,item,1,"Act 1 kitchen, Cooking 5 (cooking)",exile:kitchen,cooking,5,keep,none,,
+expandeddelight,expandeddelight:asparagus_and_bacon_cheesy,Cheesy Asparagus and Bacon,item,2,"Act 2 kitchen, Cooking 10 (cooking)",exile:kitchen,cooking,10,keep,none,,paced: material-acts
 expandeddelight,expandeddelight:asparagus_crate,Asparagus Crate,item,1,"Act 1 kitchen, Cooking 5 (crafting_shapeless)",exile:kitchen,cooking,5,keep,none,,
 expandeddelight,expandeddelight:asparagus_crop,Asparagus,block,0,Wild patches; planted on farmland,,farming,1,keep,none,,climate band #21; herbarium row (tools/bestiary/flora.csv) #590
-expandeddelight,expandeddelight:asparagus_frittata,Asparagus Frittata,item,1,"Act 1 kitchen, Cooking 5 (cooking)",exile:kitchen,cooking,5,keep,none,,
+expandeddelight,expandeddelight:asparagus_frittata,Asparagus Frittata,item,2,"Act 2 kitchen, Cooking 10 (cooking)",exile:kitchen,cooking,10,keep,none,,paced: material-acts
 expandeddelight,expandeddelight:asparagus_mushroom_pasta,Asparagus Mushroom Pasta,item,1,"Act 1 kitchen, Cooking 5 (cooking)",exile:kitchen,cooking,5,keep,none,,
 expandeddelight,expandeddelight:asparagus_seeds,Asparagus Seeds,item,0,Wild patches; planted on farmland,,farming,1,keep,none,,climate band #21; herbarium row (tools/bestiary/flora.csv) #590
 expandeddelight,expandeddelight:asparagus_soup,Asparagus Soup,item,1,"Act 1 kitchen, Cooking 5 (cooking)",exile:kitchen,cooking,5,keep,none,,
@@ -1475,7 +1475,7 @@ incubation,incubation:hay_chicken_nest,Hay Chicken Nest,block,0,Filled by a bird
 incubation,incubation:hay_duck_nest,Hay Duck Nest,block,0,Filled by a bird laying into an empty nest,,,,keep,none,,block state of a nest (#599)
 incubation,incubation:hay_nest,Hay Nest,item,0,Act 0 workbench,exile:workbench,farming,1,keep,none,,kept: the nesting verb: birds lay into it (#599)
 incubation,incubation:hay_turkey_nest,Hay Turkey Nest,block,0,Filled by a bird laying into an empty nest,,,,keep,none,,block state of a nest (#599)
-incubation,incubation:turtle_egg_crate,Crate of Turtle Eggs,item,0,Nine of its crop at the workbench,exile:workbench,,,keep,none,,storage block of its crop
+incubation,incubation:turtle_egg_crate,Crate of Turtle Eggs,item,1,Nine of its crop at the workbench,exile:workbench,,,keep,none,,storage block of its crop; paced: material-acts
 incubation,incubation:twig_chicken_nest,Twig Chicken Nest,block,0,Filled by a bird laying into an empty nest,,,,keep,none,,block state of a nest (#599)
 incubation,incubation:twig_duck_nest,Twig Duck Nest,block,0,Filled by a bird laying into an empty nest,,,,keep,none,,block state of a nest (#599)
 incubation,incubation:twig_nest,Twig Nest,item,1,Act 1 workbench,exile:workbench,farming,5,keep,none,,"kept: the nesting verb, wild (#599)"
@@ -1559,14 +1559,14 @@ goetydelight,goetydelight:menu,Menu(wip),item,5,Creative only,,,,hide,none,,inte
 goetydelight,goetydelight:nether_marble,Nether Marble,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
 goetydelight,goetydelight:night_stove,Night Stove,item,-,Cut,,,,cut,datapack,farmersdelight:stove,a second stove; pots sit on any #farmersdelight:heat_sources
 goetydelight,goetydelight:not_anything,Not Anything,item,5,Creative only,,,,hide,none,,internal or a spawn egg
-goetydelight,goetydelight:ominous_ramune,Ominous Ramune,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
+goetydelight,goetydelight:ominous_ramune,Ominous Ramune,item,6,A dark altar ritual,goety:dark_altar,summoning,38,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927); paced: material-acts"
 goetydelight,goetydelight:pointed_dripmarble,Pointed Dripmarble,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
 goetydelight,goetydelight:polarice,polaRice,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: a sacrifice, and the apparatus takes no living mob (#646)"
 goetydelight,goetydelight:raki,Raki,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
 goetydelight,goetydelight:restaurant,Restaurant(wip),item,5,Creative only,,,,hide,none,,internal or a spawn egg
 goetydelight,goetydelight:rich_soil_focus,Rich Soil Focus,item,5,A dark altar ritual (farming),goety:dark_altar,channeling,30,keep,none,,Goety spell: a focus in the Dark Wand that works soil and crops. Trains Channeling (hook #99)
 goetydelight,goetydelight:roast_laowang_block,Roast Pig Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: a sacrifice, and the apparatus takes no living mob (#646)"
-goetydelight,goetydelight:royal_cake_block,Royal Cake,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: more ingredients than the apparatus's eight pedestals (#927)"
+goetydelight,goetydelight:royal_cake_block,Royal Cake,item,8,A dark altar ritual,goety:dark_altar,summoning,55,keep,none,,"A necromancer's feast, cooked at the dark altar: more ingredients than the apparatus's eight pedestals (#927); paced: material-acts"
 goetydelight,goetydelight:shade_stove,Shade Stove,item,-,Cut,,,,cut,datapack,farmersdelight:stove,a second stove
 goetydelight,goetydelight:shawarma,Shawarma,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
 goetydelight,goetydelight:silt_marble_heavy,,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
@@ -1802,7 +1802,7 @@ rusticdelight,rusticdelight:sweet_salad,Sweet Salad,item,1,"By hand: greens, a v
 rusticdelight,rusticdelight:fried_chicken,Fried Chicken,item,1,"Cooking pot: raw chicken, onion, batter and oil",exile:kitchen,cooking,5,keep,none,,"Food row: 600 kcal, tier cooked"
 rusticdelight,rusticdelight:fried_fish,Fried Fish,item,1,"Cooking pot: raw fish, batter and oil",exile:kitchen,cooking,5,keep,none,,"Food row: 450 kcal, tier cooked"
 rusticdelight,rusticdelight:fried_dough,Fried Dough,item,1,Cooking pot: dough and oil,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
-rusticdelight,rusticdelight:fried_dumplings,Fried Dumplings,item,1,Cooking pot: dumplings and oil,exile:kitchen,cooking,5,keep,none,,"Food row: 480 kcal, tier cooked"
+rusticdelight,rusticdelight:fried_dumplings,Fried Dumplings,item,2,Cooking pot: dumplings and oil,exile:kitchen,cooking,10,keep,none,,"Food row: 480 kcal, tier cooked; paced: material-acts"
 rusticdelight,rusticdelight:fried_mushrooms,Fried Mushrooms,item,1,"Cooking pot: both mushrooms, onion and oil",exile:kitchen,cooking,5,keep,none,,"Food row: 250 kcal, tier cooked"
 rusticdelight,rusticdelight:fruit_beignet,Fruit Beignet,item,1,"Cooking pot: dough, fruit, sugar and oil",exile:kitchen,cooking,5,keep,none,,"Food row: 330 kcal, tier cooked"
 rusticdelight,rusticdelight:spring_rolls,Spring Rolls,item,1,"Cooking pot: dough, greens, a filling and oil (two)",exile:kitchen,cooking,5,keep,none,,"Food row: 220 kcal, tier cooked"

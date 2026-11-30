@@ -1,0 +1,38 @@
+{
+  "energia": 1000,
+  "entradas": [
+    {
+      "count": 1,
+      "item": "oritech:duratium_ingot"
+    },
+    {
+      "count": 2,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 2,
+      "item": "oritech:overcharged_crystal"
+    },
+    {
+      "count": 2,
+      "item": "oritech:platinum_gem"
+    },
+    {
+      "count": 1,
+      "item": "celestech:copper_coil"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_calibrador_veta_1"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:implant_table"
+}

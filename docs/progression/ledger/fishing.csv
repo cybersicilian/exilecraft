@@ -191,153 +191,153 @@ crabbersdelight,loot:crabbersdelight:inject_fishing_loot,Crabber's fishing loot,
 crabbersdelight,mechanic:crabbersdelight:fishing_spots,Fishing spots,mechanic,0,Off,,,,config,config,,Spots plus a luck penalty (4.0) for fishing outside them would overrule Tide's catch rules: outsideSpotLuckPenaltyEnabled=false and spawnAttemptInterval=2147483647 (spots never spawn) in crabbersdelight-common.toml
 crabbersdelight,mechanic:crabbersdelight:fish_size,Fish size,mechanic,0,Off,,,,config,config,,Random size tiers scaling hunger and cutting yields; Tide owns the catch: fishSizeEnabled=false
 crabbersdelight,mechanic:crabbersdelight:villager_trades,Fisherman and wandering trader deals,mechanic,0,Off,,,,config,config,,"Emerald and pearl trades (rule 8): fishermanBuyCDItems=false, wanderingTraderDealsPearls=false"
-betterfishtanks,betterfishtanks:aquarist_table,Aquarist's Table,item,4,"Planks, sticks and a crafting table at the carpentry bench, Fishing 22",exile:carpentry_bench,fishing,22,gate,datapack,,"Makes tank decor and fish food, and opens fish eggs. Its aquarist villager is a Commons fisher (exile_commons workplaces)"
-betterfishtanks,betterfishtanks:common_fish_egg,Common Fish Egg,item,4,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea)"
+betterfishtanks,betterfishtanks:aquarist_table,Aquarist's Table,item,2,"Planks, sticks and a crafting table at the carpentry bench, Fishing 10",exile:carpentry_bench,fishing,10,gate,datapack,,"Makes tank decor and fish food, and opens fish eggs. Its aquarist villager is a Commons fisher (exile_commons workplaces); paced: fish-tanks"
+betterfishtanks,betterfishtanks:common_fish_egg,Common Fish Egg,item,2,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea); paced: fish-tanks"
 betterfishtanks,betterfishtanks:cooked_minishrimp,Cooked Mini Shrimp,item,0,"Raw mini shrimp, cooked",,,,keep,none,,Fish food; c:shrimp
-betterfishtanks,betterfishtanks:driedkelp_container,Container of dried Kelp,item,4,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank
-betterfishtanks,betterfishtanks:driedkelp_container_block,Container of dried Kelp,block,4,"Its container, placed",,,,keep,none,,Fish food on a shelf
-betterfishtanks,betterfishtanks:epic_fish_egg,Epic Fish Egg,item,4,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea)"
-betterfishtanks,betterfishtanks:exotic_fish_egg,Exotic Fish Egg,item,4,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea)"
-betterfishtanks,betterfishtanks:fish_bag_empty,,item,4,"String and dried kelp at the workbench, Fishing 22",exile:workbench,fishing,22,gate,datapack,,Carries a live fish or water critter to a tank (betterfishtanks:catchable_fish takes Tide's fish and the pack's water critters)
-betterfishtanks,betterfishtanks:fish_bag_full,,item,4,"String and dried kelp at the workbench, Fishing 22",exile:workbench,fishing,22,gate,datapack,,Carries a live fish or water critter to a tank (betterfishtanks:catchable_fish takes Tide's fish and the pack's water critters)
-betterfishtanks,betterfishtanks:fish_bag_item,Fish Bag,item,4,"String and dried kelp at the workbench, Fishing 22",exile:workbench,fishing,22,gate,datapack,,Carries a live fish or water critter to a tank (betterfishtanks:catchable_fish takes Tide's fish and the pack's water critters)
-betterfishtanks,betterfishtanks:fish_tank_block,Fish Tank,item,4,"Glass panes and an iron ingot at the workbench, Fishing 22",exile:workbench,fishing,22,gate,datapack,,"Keep. Verb: keep live fish: water or lava, fish breed when fed and lay eggs. The jar's next size (Supplementaries' jar holds one critter as a display)"
-betterfishtanks,betterfishtanks:flakes_container,Container of Flakes,item,4,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank
-betterfishtanks,betterfishtanks:flakes_container_block,Container of Flakes,block,4,"Its container, placed",,,,keep,none,,Fish food on a shelf
-betterfishtanks,betterfishtanks:glass_container,Empty Glass Container,item,4,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank
-betterfishtanks,betterfishtanks:guide_book,Aquarist's Guide,item,4,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank
+betterfishtanks,betterfishtanks:driedkelp_container,Container of dried Kelp,item,2,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank; paced: fish-tanks
+betterfishtanks,betterfishtanks:driedkelp_container_block,Container of dried Kelp,block,2,"Its container, placed",,,,keep,none,,Fish food on a shelf; paced: fish-tanks
+betterfishtanks,betterfishtanks:epic_fish_egg,Epic Fish Egg,item,2,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea); paced: fish-tanks"
+betterfishtanks,betterfishtanks:exotic_fish_egg,Exotic Fish Egg,item,2,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea); paced: fish-tanks"
+betterfishtanks,betterfishtanks:fish_bag_empty,,item,2,"String and dried kelp at the workbench, Fishing 10",exile:workbench,fishing,10,gate,datapack,,Carries a live fish or water critter to a tank (betterfishtanks:catchable_fish takes Tide's fish and the pack's water critters); paced: fish-tanks
+betterfishtanks,betterfishtanks:fish_bag_full,,item,2,"String and dried kelp at the workbench, Fishing 10",exile:workbench,fishing,10,gate,datapack,,Carries a live fish or water critter to a tank (betterfishtanks:catchable_fish takes Tide's fish and the pack's water critters); paced: fish-tanks
+betterfishtanks,betterfishtanks:fish_bag_item,Fish Bag,item,2,"String and dried kelp at the workbench, Fishing 10",exile:workbench,fishing,10,gate,datapack,,Carries a live fish or water critter to a tank (betterfishtanks:catchable_fish takes Tide's fish and the pack's water critters); paced: fish-tanks
+betterfishtanks,betterfishtanks:fish_tank_block,Fish Tank,item,2,"Glass panes and an iron ingot at the workbench, Fishing 10",exile:workbench,fishing,10,gate,datapack,,"Keep. Verb: keep live fish: water or lava, fish breed when fed and lay eggs. The jar's next size (Supplementaries' jar holds one critter as a display); paced: fish-tanks"
+betterfishtanks,betterfishtanks:flakes_container,Container of Flakes,item,2,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank; paced: fish-tanks
+betterfishtanks,betterfishtanks:flakes_container_block,Container of Flakes,block,2,"Its container, placed",,,,keep,none,,Fish food on a shelf; paced: fish-tanks
+betterfishtanks,betterfishtanks:glass_container,Empty Glass Container,item,2,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank; paced: fish-tanks
+betterfishtanks,betterfishtanks:guide_book,Aquarist's Guide,item,2,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank; paced: fish-tanks
 betterfishtanks,betterfishtanks:icon,,block,0,"Not obtainable: a model block (tab icon, a tank's lava, a decor base)",,,,hide,datapack,,
-betterfishtanks,betterfishtanks:legendary_fish_egg,Legendary Fish Egg,item,4,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea)"
-betterfishtanks,betterfishtanks:medium_branch_acacia_log,Medium Branch (Acacia),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_bamboo_block,Medium Branch (Bamboo),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_birch_log,Medium Branch (Birch),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_cherry_log,Medium Branch (Cherry),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_dark_oak_log,Medium Branch (Dark Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_jungle_log,Medium Branch (Jungle),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_mangrove_log,Medium Branch (Mangrove),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_oak_log,Medium Branch (Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_spruce_log,Medium Branch (Spruce),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_acacia_log,Medium Stripped Branch (Acacia),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_bamboo_block,Medium Stripped Branch (Bamboo),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_birch_log,Medium Stripped Branch (Birch),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_cherry_log,Medium Stripped Branch (Cherry),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_dark_oak_log,Medium Stripped Branch (Dark Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_jungle_log,Medium Stripped Branch (Jungle),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_mangrove_log,Medium Stripped Branch (Mangrove),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_oak_log,Medium Stripped Branch (Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:medium_branch_stripped_spruce_log,Medium Stripped Branch (Spruce),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:minishrimp_container,Container of mini Shrimp,item,4,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank
-betterfishtanks,betterfishtanks:minishrimp_container_block,Container of mini Shrimp,block,4,"Its container, placed",,,,keep,none,,Fish food on a shelf
-betterfishtanks,betterfishtanks:pellet_mix,Pellet Mix,item,4,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank
-betterfishtanks,betterfishtanks:pellets_container,Container of Pellets,item,4,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank
-betterfishtanks,betterfishtanks:pellets_container_block,Container of Pellets,block,4,"Its container, placed",,,,keep,none,,Fish food on a shelf
+betterfishtanks,betterfishtanks:legendary_fish_egg,Legendary Fish Egg,item,2,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea); paced: fish-tanks"
+betterfishtanks,betterfishtanks:medium_branch_acacia_log,Medium Branch (Acacia),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_bamboo_block,Medium Branch (Bamboo),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_birch_log,Medium Branch (Birch),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_cherry_log,Medium Branch (Cherry),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_dark_oak_log,Medium Branch (Dark Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_jungle_log,Medium Branch (Jungle),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_mangrove_log,Medium Branch (Mangrove),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_oak_log,Medium Branch (Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_spruce_log,Medium Branch (Spruce),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_acacia_log,Medium Stripped Branch (Acacia),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_bamboo_block,Medium Stripped Branch (Bamboo),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_birch_log,Medium Stripped Branch (Birch),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_cherry_log,Medium Stripped Branch (Cherry),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_dark_oak_log,Medium Stripped Branch (Dark Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_jungle_log,Medium Stripped Branch (Jungle),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_mangrove_log,Medium Stripped Branch (Mangrove),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_oak_log,Medium Stripped Branch (Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:medium_branch_stripped_spruce_log,Medium Stripped Branch (Spruce),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:minishrimp_container,Container of mini Shrimp,item,2,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank; paced: fish-tanks
+betterfishtanks,betterfishtanks:minishrimp_container_block,Container of mini Shrimp,block,2,"Its container, placed",,,,keep,none,,Fish food on a shelf; paced: fish-tanks
+betterfishtanks,betterfishtanks:pellet_mix,Pellet Mix,item,2,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank; paced: fish-tanks
+betterfishtanks,betterfishtanks:pellets_container,Container of Pellets,item,2,"Its own recipe (wheat and fish, glass and a slab, or kelp, flakes, pellets and shrimp in a glass container)",,,,keep,none,,Fish food and its manual; useful only beside a tank; paced: fish-tanks
+betterfishtanks,betterfishtanks:pellets_container_block,Container of Pellets,block,2,"Its container, placed",,,,keep,none,,Fish food on a shelf; paced: fish-tanks
 betterfishtanks,betterfishtanks:random_fish_bag,Random Fish Bag,item,0,"Not obtainable: the aquarist's trade, and aquarists are Commons fishers",,,,hide,datapack,,rule 8: no emerald trades
-betterfishtanks,betterfishtanks:rare_fish_egg,Rare Fish Egg,item,4,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea)"
+betterfishtanks,betterfishtanks:rare_fish_egg,Rare Fish Egg,item,2,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea); paced: fish-tanks"
 betterfishtanks,betterfishtanks:raw_minishrimp,Raw Mini Shrimp,item,0,A Tide catch in any overworld water (Tide makes fish data for it from the vanilla fish table it joins),,fishing,1,keep,none,,Fish food; c:shrimp
-betterfishtanks,betterfishtanks:shipwreck_stripped_acacia_log,Shipwreck (Stripped Acacia),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:shipwreck_stripped_bamboo_block,Shipwreck (Stripped Bamboo),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:shipwreck_stripped_birch_log,Shipwreck (Stripped Birch),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:shipwreck_stripped_cherry_log,Shipwreck (Stripped Cherry),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:shipwreck_stripped_dark_oak_log,Shipwreck (Stripped Dark Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:shipwreck_stripped_jungle_log,Shipwreck (Stripped Jungle),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:shipwreck_stripped_mangrove_log,Shipwreck (Stripped Mangrove),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:shipwreck_stripped_oak_log,Shipwreck (Stripped Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:shipwreck_stripped_spruce_log,Shipwreck (Stripped Spruce),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_acacia_log,Small Branch (Acacia),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_bamboo_block,Small Branch (Bamboo),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_birch_log,Small Branch (Birch),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_cherry_log,Small Branch (Cherry),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_dark_oak_log,Small Branch (Dark Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_jungle_log,Small Branch (Jungle),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_mangrove_log,Small Branch (Mangrove),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_oak_log,Small Branch (Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_spruce_log,Small Branch (Spruce),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_acacia_log,Small Stripped Branch (Acacia),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_bamboo_block,Small Stripped Branch (Bamboo),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_birch_log,Small Stripped Branch (Birch),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_cherry_log,Small Stripped Branch (Cherry),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_dark_oak_log,Small Stripped Branch (Dark Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_jungle_log,Small Stripped Branch (Jungle),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_mangrove_log,Small Stripped Branch (Mangrove),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_oak_log,Small Stripped Branch (Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_branch_stripped_spruce_log,Small Stripped Branch (Spruce),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_stone_andesite,Small Stone (Andesite),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_stone_calcite,Small Stone (Calcite),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_stone_deepslate,Small Stone (Deepslate),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_stone_diorite,Small Stone (Diorite),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_stone_dripstone_block,Small Stone (Dripstone),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_stone_granite,Small Stone (Granite),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_stone_stone,Small Stone (Stone),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:small_stone_tuff,Small Stone (Tuff),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_andesite_amethyst_block,"Cave Structure (Andesite, Amethyst)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_andesite_diamond_block,"Cave Structure (Andesite, Diamond)",item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:shipwreck_stripped_acacia_log,Shipwreck (Stripped Acacia),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:shipwreck_stripped_bamboo_block,Shipwreck (Stripped Bamboo),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:shipwreck_stripped_birch_log,Shipwreck (Stripped Birch),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:shipwreck_stripped_cherry_log,Shipwreck (Stripped Cherry),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:shipwreck_stripped_dark_oak_log,Shipwreck (Stripped Dark Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:shipwreck_stripped_jungle_log,Shipwreck (Stripped Jungle),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:shipwreck_stripped_mangrove_log,Shipwreck (Stripped Mangrove),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:shipwreck_stripped_oak_log,Shipwreck (Stripped Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:shipwreck_stripped_spruce_log,Shipwreck (Stripped Spruce),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_acacia_log,Small Branch (Acacia),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_bamboo_block,Small Branch (Bamboo),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_birch_log,Small Branch (Birch),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_cherry_log,Small Branch (Cherry),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_dark_oak_log,Small Branch (Dark Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_jungle_log,Small Branch (Jungle),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_mangrove_log,Small Branch (Mangrove),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_oak_log,Small Branch (Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_spruce_log,Small Branch (Spruce),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_acacia_log,Small Stripped Branch (Acacia),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_bamboo_block,Small Stripped Branch (Bamboo),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_birch_log,Small Stripped Branch (Birch),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_cherry_log,Small Stripped Branch (Cherry),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_dark_oak_log,Small Stripped Branch (Dark Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_jungle_log,Small Stripped Branch (Jungle),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_mangrove_log,Small Stripped Branch (Mangrove),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_oak_log,Small Stripped Branch (Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_branch_stripped_spruce_log,Small Stripped Branch (Spruce),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_stone_andesite,Small Stone (Andesite),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_stone_calcite,Small Stone (Calcite),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_stone_deepslate,Small Stone (Deepslate),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_stone_diorite,Small Stone (Diorite),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_stone_dripstone_block,Small Stone (Dripstone),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_stone_granite,Small Stone (Granite),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_stone_stone,Small Stone (Stone),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:small_stone_tuff,Small Stone (Tuff),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_andesite_amethyst_block,"Cave Structure (Andesite, Amethyst)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_andesite_diamond_block,"Cave Structure (Andesite, Diamond)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:structure_cave_andesite_emerald_block,"Cave Structure (Andesite, Emerald)",item,-,Cut,,,,cut,datapack,"the diamond, lapis, redstone and amethyst caves",Emerald blocks are not in the pack (rule 8)
-betterfishtanks,betterfishtanks:structure_cave_andesite_lapis_block,"Cave Structure (Andesite, Lapis)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_andesite_redstone_block,"Cave Structure (Andesite, Redstone)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_calcite_amethyst_block,"Cave Structure (Calcite, Amethyst)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_calcite_diamond_block,"Cave Structure (Calcite, Diamond)",item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:structure_cave_andesite_lapis_block,"Cave Structure (Andesite, Lapis)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_andesite_redstone_block,"Cave Structure (Andesite, Redstone)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_calcite_amethyst_block,"Cave Structure (Calcite, Amethyst)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_calcite_diamond_block,"Cave Structure (Calcite, Diamond)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:structure_cave_calcite_emerald_block,"Cave Structure (Calcite, Emerald)",item,-,Cut,,,,cut,datapack,"the diamond, lapis, redstone and amethyst caves",Emerald blocks are not in the pack (rule 8)
-betterfishtanks,betterfishtanks:structure_cave_calcite_lapis_block,"Cave Structure (Calcite, Lapis)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_calcite_redstone_block,"Cave Structure (Calcite, Redstone)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_deepslate_amethyst_block,"Cave Structure (Deepslate, Amethyst)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_deepslate_diamond_block,"Cave Structure (Deepslate, Diamond)",item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:structure_cave_calcite_lapis_block,"Cave Structure (Calcite, Lapis)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_calcite_redstone_block,"Cave Structure (Calcite, Redstone)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_deepslate_amethyst_block,"Cave Structure (Deepslate, Amethyst)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_deepslate_diamond_block,"Cave Structure (Deepslate, Diamond)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:structure_cave_deepslate_emerald_block,"Cave Structure (Deepslate, Emerald)",item,-,Cut,,,,cut,datapack,"the diamond, lapis, redstone and amethyst caves",Emerald blocks are not in the pack (rule 8)
-betterfishtanks,betterfishtanks:structure_cave_deepslate_lapis_block,"Cave Structure (Deepslate, Lapis)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_deepslate_redstone_block,"Cave Structure (Deepslate, Redstone)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_diorite_amethyst_block,"Cave Structure (Diorite, Amethyst)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_diorite_diamond_block,"Cave Structure (Diorite, Diamond)",item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:structure_cave_deepslate_lapis_block,"Cave Structure (Deepslate, Lapis)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_deepslate_redstone_block,"Cave Structure (Deepslate, Redstone)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_diorite_amethyst_block,"Cave Structure (Diorite, Amethyst)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_diorite_diamond_block,"Cave Structure (Diorite, Diamond)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:structure_cave_diorite_emerald_block,"Cave Structure (Diorite, Emerald)",item,-,Cut,,,,cut,datapack,"the diamond, lapis, redstone and amethyst caves",Emerald blocks are not in the pack (rule 8)
-betterfishtanks,betterfishtanks:structure_cave_diorite_lapis_block,"Cave Structure (Diorite, Lapis)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_diorite_redstone_block,"Cave Structure (Diorite, Redstone)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_dripstone_block_amethyst_block,"Cave Structure (Dripstone, Amethyst)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_dripstone_block_diamond_block,"Cave Structure (Dripstone, Diamond)",item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:structure_cave_diorite_lapis_block,"Cave Structure (Diorite, Lapis)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_diorite_redstone_block,"Cave Structure (Diorite, Redstone)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_dripstone_block_amethyst_block,"Cave Structure (Dripstone, Amethyst)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_dripstone_block_diamond_block,"Cave Structure (Dripstone, Diamond)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:structure_cave_dripstone_block_emerald_block,"Cave Structure (Dripstone, Emerald)",item,-,Cut,,,,cut,datapack,"the diamond, lapis, redstone and amethyst caves",Emerald blocks are not in the pack (rule 8)
-betterfishtanks,betterfishtanks:structure_cave_dripstone_block_lapis_block,"Cave Structure (Dripstone, Lapis)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_dripstone_block_redstone_block,"Cave Structure (Dripstone, Redstone)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_granite_amethyst_block,"Cave Structure (Granite, Amethyst)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_granite_diamond_block,"Cave Structure (Granite, Diamond)",item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:structure_cave_dripstone_block_lapis_block,"Cave Structure (Dripstone, Lapis)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_dripstone_block_redstone_block,"Cave Structure (Dripstone, Redstone)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_granite_amethyst_block,"Cave Structure (Granite, Amethyst)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_granite_diamond_block,"Cave Structure (Granite, Diamond)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:structure_cave_granite_emerald_block,"Cave Structure (Granite, Emerald)",item,-,Cut,,,,cut,datapack,"the diamond, lapis, redstone and amethyst caves",Emerald blocks are not in the pack (rule 8)
-betterfishtanks,betterfishtanks:structure_cave_granite_lapis_block,"Cave Structure (Granite, Lapis)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_granite_redstone_block,"Cave Structure (Granite, Redstone)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_stone_amethyst_block,"Cave Structure (Stone, Amethyst)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_stone_diamond_block,"Cave Structure (Stone, Diamond)",item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:structure_cave_granite_lapis_block,"Cave Structure (Granite, Lapis)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_granite_redstone_block,"Cave Structure (Granite, Redstone)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_stone_amethyst_block,"Cave Structure (Stone, Amethyst)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_stone_diamond_block,"Cave Structure (Stone, Diamond)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:structure_cave_stone_emerald_block,"Cave Structure (Stone, Emerald)",item,-,Cut,,,,cut,datapack,"the diamond, lapis, redstone and amethyst caves",Emerald blocks are not in the pack (rule 8)
-betterfishtanks,betterfishtanks:structure_cave_stone_lapis_block,"Cave Structure (Stone, Lapis)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_stone_redstone_block,"Cave Structure (Stone, Redstone)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_tuff_amethyst_block,"Cave Structure (Tuff, Amethyst)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_tuff_diamond_block,"Cave Structure (Tuff, Diamond)",item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:structure_cave_stone_lapis_block,"Cave Structure (Stone, Lapis)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_stone_redstone_block,"Cave Structure (Stone, Redstone)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_tuff_amethyst_block,"Cave Structure (Tuff, Amethyst)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_tuff_diamond_block,"Cave Structure (Tuff, Diamond)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:structure_cave_tuff_emerald_block,"Cave Structure (Tuff, Emerald)",item,-,Cut,,,,cut,datapack,"the diamond, lapis, redstone and amethyst caves",Emerald blocks are not in the pack (rule 8)
-betterfishtanks,betterfishtanks:structure_cave_tuff_lapis_block,"Cave Structure (Tuff, Lapis)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:structure_cave_tuff_redstone_block,"Cave Structure (Tuff, Redstone)",item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_acacia_log,Tiny Branch (Acacia),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_bamboo_block,Tiny Branch (Bamboo),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_birch_log,Tiny Branch (Birch),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_cherry_log,Tiny Branch (Cherry),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_dark_oak_log,Tiny Branch (Dark Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_jungle_log,Tiny Branch (Jungle),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_mangrove_log,Tiny Branch (Mangrove),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_oak_log,Tiny Branch (Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_spruce_log,Tiny Branch (Spruce),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_acacia_log,Tiny Stripped Branch (Acacia),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_bamboo_block,Tiny Stripped Branch (Bamboo),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_birch_log,Tiny Stripped Branch (Birch),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_cherry_log,Tiny Stripped Branch (Cherry),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_dark_oak_log,Tiny Stripped Branch (Dark Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_jungle_log,Tiny Stripped Branch (Jungle),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_mangrove_log,Tiny Stripped Branch (Mangrove),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_oak_log,Tiny Stripped Branch (Oak),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_branch_stripped_spruce_log,Tiny Stripped Branch (Spruce),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_stone_andesite,Tiny Stone (Andesite),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_stone_calcite,Tiny Stone (Calcite),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_stone_deepslate,Tiny Stone (Deepslate),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_stone_diorite,Tiny Stone (Diorite),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_stone_dripstone_block,Tiny Stone (Dripstone),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_stone_granite,Tiny Stone (Granite),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_stone_stone,Tiny Stone (Stone),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tiny_stone_tuff,Tiny Stone (Tuff),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tower_mossy_stone_bricks,Tower (Mossy Stone Bricks),item,4,At the aquarist table,,,,keep,none,,Tank decor
-betterfishtanks,betterfishtanks:tower_stone_bricks,Tower (Stone Bricks),item,4,At the aquarist table,,,,keep,none,,Tank decor
+betterfishtanks,betterfishtanks:structure_cave_tuff_lapis_block,"Cave Structure (Tuff, Lapis)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:structure_cave_tuff_redstone_block,"Cave Structure (Tuff, Redstone)",item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_acacia_log,Tiny Branch (Acacia),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_bamboo_block,Tiny Branch (Bamboo),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_birch_log,Tiny Branch (Birch),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_cherry_log,Tiny Branch (Cherry),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_dark_oak_log,Tiny Branch (Dark Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_jungle_log,Tiny Branch (Jungle),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_mangrove_log,Tiny Branch (Mangrove),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_oak_log,Tiny Branch (Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_spruce_log,Tiny Branch (Spruce),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_acacia_log,Tiny Stripped Branch (Acacia),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_bamboo_block,Tiny Stripped Branch (Bamboo),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_birch_log,Tiny Stripped Branch (Birch),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_cherry_log,Tiny Stripped Branch (Cherry),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_dark_oak_log,Tiny Stripped Branch (Dark Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_jungle_log,Tiny Stripped Branch (Jungle),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_mangrove_log,Tiny Stripped Branch (Mangrove),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_oak_log,Tiny Stripped Branch (Oak),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_branch_stripped_spruce_log,Tiny Stripped Branch (Spruce),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_stone_andesite,Tiny Stone (Andesite),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_stone_calcite,Tiny Stone (Calcite),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_stone_deepslate,Tiny Stone (Deepslate),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_stone_diorite,Tiny Stone (Diorite),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_stone_dripstone_block,Tiny Stone (Dripstone),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_stone_granite,Tiny Stone (Granite),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_stone_stone,Tiny Stone (Stone),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tiny_stone_tuff,Tiny Stone (Tuff),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tower_mossy_stone_bricks,Tower (Mossy Stone Bricks),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
+betterfishtanks,betterfishtanks:tower_stone_bricks,Tower (Stone Bricks),item,2,At the aquarist table,,,,keep,none,,Tank decor; paced: fish-tanks
 betterfishtanks,betterfishtanks:translucent_lava_block,Translucent Lava,block,0,"Not obtainable: a model block (tab icon, a tank's lava, a decor base)",,,,hide,datapack,,
-betterfishtanks,betterfishtanks:uncommon_fish_egg,Uncommon Fish Egg,item,4,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea)"
+betterfishtanks,betterfishtanks:uncommon_fish_egg,Uncommon Fish Egg,item,2,Laid by fed fish in a tank,,,,config,config,,"Opened at the aquarist table for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or hearts of the sea); paced: fish-tanks"
 betterfishtanks,structure:betterfishtanks:aquarist_house_plains,Aquarist house,structure,0,Plains villages,,,,keep,none,,Its table and tanks are the find; its aquarist is a Commons fisher
 mint_lib,mint_lib:template_spawn_egg,Template Spawn Egg,item,0,Not obtainable: a library's template,,,,hide,datapack,,MINT Lib is Better Fishtanks' library

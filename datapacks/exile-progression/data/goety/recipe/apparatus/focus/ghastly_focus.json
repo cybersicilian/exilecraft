@@ -26,6 +26,9 @@
     },
     {
       "tag": "minecraft:soul_fire_base_blocks"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

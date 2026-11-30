@@ -25,10 +25,10 @@ import net.minecraft.util.profiling.ProfilerFiller;
 /**
  * Recipes that belong to a skill rather than to their station, from {@code data/<ns>/exile/recipe_skills/*.json}:
  * <pre>{ "skill": "farming", "level": 10, "xp": 4, "recipes": ["fruitsdelight:graft/*"] }</pre>
- * A rule's {@code level} is soft by default ({@link ReachRules}, Ian 2026-11-30: only bosses hard-gate): below it the
+ * A rule's {@code level} is soft by default ({@link ReachRules}, README rule 12: soft by default): below it the
  * recipe still crafts, but each craft may botch, spending the ingredients for nothing but the XP, likelier the
- * further short. {@code "hard": true} refuses it below the level instead (with a line saying what it needs); keep that
- * for a boss rung's own key. A named recipe trains that skill in place of the station's, with {@code xp} per craft or,
+ * further short. {@code "hard": true} refuses it below the level instead (with a line saying what it needs); use it
+ * where a lock is the point. A named recipe trains that skill in place of the station's, with {@code xp} per craft or,
  * without one, the station's per-ingredient XP. Recipes are ids or globs ({@link IdPatterns}). Opt-in: the ledger's skill and level columns
  * are not read here, only the recipes a file names ({@code tools/progression/pacing.py} writes the pacing keys'
  * file). The first rule naming a recipe wins.

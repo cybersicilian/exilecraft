@@ -26,6 +26,9 @@
     },
     {
       "item": "goety:corpse_blossom"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

@@ -47,10 +47,12 @@ SUMMON_FOCI = {
     "command": "orders your servants", "call": "calls your servants to you", "order": "sets your servants' stance",
     "empty": "the blank focus every focus is made from",
 }
-# Act per ritual craftType (where the altar must stand); necroturgy and the overworld types open at Act 5.
-CRAFT_ACT = {"adept_nether": 5, "expert_nether": 7, "end": 8, "sky": 6, "storm": 6, "animation": 6, "sabbath": 7,
-             "deep": 5, "frost": 5, "geoturgy": 5, "overgrown": 5, "necroturgy": 5, "magic": 5, "forge": 5,
+# Act per ritual craftType (where the altar must stand); necroturgy, magic, forge and divination open at Act 5, the
+# elemental schools at Act 6 with the Warden's echo on a pedestal (pacing, 30 Nov 2026: Act 6 was a valley).
+CRAFT_ACT = {"adept_nether": 6, "expert_nether": 7, "end": 8, "sky": 6, "storm": 6, "animation": 6, "sabbath": 7,
+             "deep": 6, "frost": 6, "geoturgy": 6, "overgrown": 6, "necroturgy": 5, "magic": 5, "forge": 5,
              "divination": 5}
+ACT_KEY = {6: "minecraft:echo_shard"}  # every apparatus recipe of an act's school carries the act's key
 
 # --- what goes ------------------------------------------------------------------------------------------------
 ARMOR = re.compile(r"_(helmet|chestplate|leggings|boots|helm|crown|robe|hat|turban|cape|sash)(_\w+)?$")
@@ -387,13 +389,15 @@ def ing_names(v):
 def apparatus(rid, r):
     """The enchanting apparatus recipe for a kept crafting ritual (#646)."""
     peds = copy.deepcopy(r["ingredients"])
-    if rid in PLACE_ADD:  # a ninth pedestal is refused: the place item takes the most repeated one's slot
-        add = {"item": PLACE_ADD[rid]}
-        if len(peds) < 8:
-            peds.append(add)
-        else:
-            keys = [ing_key(x) for x in peds]
-            peds[max(range(len(peds)), key=lambda n: (keys.count(keys[n]), n))] = add
+    key = ACT_KEY.get(CRAFT_ACT.get(r["craftType"], 5))
+    for item in (PLACE_ADD.get(rid), key):
+        if item and item not in set().union(*(ing_names(x) for x in peds + [r["activation_item"]])):
+            add = {"item": item}  # a ninth pedestal is refused: the added item takes the most repeated one's slot
+            if len(peds) < 8:
+                peds.append(add)
+            else:
+                keys = [ing_key(x) for x in peds]
+                peds[max(range(len(peds)), key=lambda n: (keys.count(keys[n]), n))] = add
     marks = PLACE.get(r["craftType"])
     if marks and not marks & set().union(*(ing_names(x) for x in peds + [r["activation_item"]])):
         sys.exit(f"{rid}: a {r['craftType']} ritual names nothing from its place; give it one in PLACE_ADD")

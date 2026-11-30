@@ -24,6 +24,9 @@
     },
     {
       "item": "bosses_of_mass_destruction:void_thorn"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

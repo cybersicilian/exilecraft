@@ -1,0 +1,38 @@
+{
+  "energia": 400,
+  "entradas": [
+    {
+      "count": 1,
+      "item": "oritech:duratium_ingot"
+    },
+    {
+      "count": 1,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 1,
+      "item": "oritech:platinum_gem"
+    },
+    {
+      "count": 1,
+      "item": "oritech:overcharged_crystal"
+    },
+    {
+      "count": 1,
+      "item": "celestech:containment_crystal"
+    },
+    {
+      "count": 1,
+      "tag": "c:plates/steel"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_camuflaje_optico_1"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:implant_table"
+}

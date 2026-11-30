@@ -17,6 +17,9 @@
     },
     {
       "tag": "c:gems/diamond"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {

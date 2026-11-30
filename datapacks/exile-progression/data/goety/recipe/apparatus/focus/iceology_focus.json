@@ -29,6 +29,9 @@
     },
     {
       "item": "minecraft:powder_snow_bucket"
+    },
+    {
+      "item": "minecraft:echo_shard"
     }
   ],
   "reagent": {
