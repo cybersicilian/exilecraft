@@ -1,0 +1,90 @@
+{
+  "pillar": "settle",
+  "acts": {
+    "0": {
+      "verb": "Make a home: an enclosed, lit, furnished room scores as a home, and the fields, trees and hives around it are yours to tend, fed with bone meal.",
+      "materials": ["bone"],
+      "gate": "start",
+      "by": ["exile_core:home", "minecraft:farming", "dynamictrees:trees", "camping:camp"],
+      "status": "built"
+    },
+    "1": {
+      "verb": "Found a town: towns grow from the rooms you build, named residents move in, and hired townsfolk work your hand stations for a wage.",
+      "materials": [],
+      "gate": "The Tolling Ring",
+      "by": ["exile_commons:towns", "exile_frontier:residents", "exile_core:station_work", "exile_legends:calling"],
+      "status": "built"
+    },
+    "2": {
+      "verb": "Hold an outpost: a deed keeps a far claim's chunks loaded for as long as the town pays its upkeep.",
+      "materials": [],
+      "gate": "Splinter Matriarch; a town to pay the upkeep",
+      "by": ["exile_commons:keeping"],
+      "status": "built",
+      "notes": "Travellers start walking between linked towns at the same act (exile_legends:roads)."
+    },
+    "3": {
+      "verb": "Set the climate yourself: the bronze mellarium's temperature, humidity and mutation units let a breeder dial what a hive needs instead of finding it.",
+      "materials": ["bronze"],
+      "gate": "Mossback Engine; bronze",
+      "by": ["complicated_bees:mellarium"],
+      "status": "built"
+    },
+    "4": {
+      "verb": "Trade with a people below: the Stoneborn barter with travellers who keep the peace, in regalium, the Undergarden's only market.",
+      "materials": ["regalium"],
+      "gate": "Foundry Keeper; the Undergarden",
+      "by": ["undergarden:stoneborn"],
+      "status": "built",
+      "notes": "A living fish tank, the terrarium's next size, opens at the same act (betterfishtanks:tanks)."
+    },
+    "5": {
+      "verb": "Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads.",
+      "materials": [],
+      "gate": "Create trains (Act 5); a city-tier town with a train station",
+      "by": ["exile_commons:towns", "create:trains"],
+      "status": "wired",
+      "issue": "#29",
+      "notes": "Commons has the TRAIN link and rail migration; reporting the train_station feature from the world is owed."
+    },
+    "6": {
+      "verb": "Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets.",
+      "materials": [],
+      "gate": "The Warden",
+      "by": ["exile_frontier:residents", "deeperdarker:otherside"],
+      "status": "designed",
+      "issue": "#1074"
+    },
+    "7": {
+      "verb": "Grow ore on farmland: essence seeds raise materials as crops, the first renewable source a farm can be.",
+      "materials": [],
+      "gate": "The Wither (first infinite sources)",
+      "by": ["mysticalagriculture:resource_crops"],
+      "status": "built"
+    },
+    "8": {
+      "verb": "Live aboard: End-stone lift holds an airship's altitude without fuel, so a home and its stores travel with you.",
+      "materials": [],
+      "gate": "The Ender Dragon; End stone",
+      "by": ["aeronautics:airships"],
+      "status": "built"
+    },
+    "9": {
+      "verb": "Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum.",
+      "materials": [],
+      "gate": "Second wave; the Moon",
+      "by": ["rocketnautics:space", "exile_core:home"],
+      "status": "designed",
+      "issue": "#1075",
+      "notes": "The Magnum ward torch (keeps natural spawns off a whole base) is the act's other Settle piece."
+    },
+    "10": {
+      "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",
+      "materials": [],
+      "gate": "Each Reach's citadel",
+      "by": ["exile_frontier:residents", "exile_frontier:reaches"],
+      "status": "designed",
+      "issue": "#1074"
+    }
+  }
+}
