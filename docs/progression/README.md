@@ -158,10 +158,17 @@ check for falling short of one.
 **Many roads, each distinct** (Ian, 2026-11-30: "For each 'problem' - especially at later tiers - you should consider
 having multiple orthogonal ways to approach solving that problem for players, and ideally facilitate emergent and
 creative gameplay", then "The multiple solutions thing should be a principle, not a rule, and methods should feel
-distinct"). A problem is an obstacle or goal the player faces: a hazard to survive, a place to reach, a boss to beat, a
-gate to open, a material to get or a job to get done. Aim for roads from two lenses from Act 4 and three from Act 7:
-fight, magic, summon, alchemy, tech, build, move, gear, stealth, husbandry, people, knowledge.
+distinct" and "Solutions to problems shouldn't be specific either, but allow creativity in their approach"). A problem is
+an obstacle or goal the player faces: a hazard to survive, a place to reach, a boss to beat, a gate to open, a material
+to get or a job to get done. Aim for roads from two lenses from Act 4 and three from Act 7: fight, magic, summon,
+alchemy, tech, build, move, gear, stealth, husbandry, people, knowledge.
 
+- **Open problems, not prescribed answers.** Design the problem, not its solution. A problem is defined by the
+  condition it tests, and anything that meets the condition solves it: the pack never asks for one item, one machine
+  or one sequence when a property would do. The roads a designer lists are examples that show the problem is
+  answerable from several lenses, not the answers the game expects; a player who finds another way has used the
+  problem as intended. Don't add a system's special case to block an unplanned answer: if an answer is too cheap,
+  raise its honest cost (time, risk, upkeep) instead.
 - **Methods feel distinct.** A road counts when the player does something different on it: a different verb, a
   different place to be, a different risk, rhythm or skill. Two roads that differ only in which item, mod or number is
   involved are one road (and rule 1 cuts the copy). Each road in the register says what the player does (`verb`).
@@ -174,7 +181,8 @@ fight, magic, summon, alchemy, tech, build, move, gear, stealth, husbandry, peop
 - **Roads differ in cost, not worth.** One may be slower, riskier or dearer; none is a trap, and none makes the others
   pointless.
 
-The register is [problems.json](problems.json), one entry per problem with its test and roads.
+The register is [problems.json](problems.json), one entry per problem with its test (the condition, which is the
+problem) and its known roads (examples, never the full list).
 `tools/progression/check_problems.py` checks its form and writes [problems.md](problems.md), which reports problems
 short of the aim and roads that may not feel distinct (same lens or same verb); it fails only on a malformed entry.
 A family that adds a later-tier hazard, boss, place or gate adds its row.

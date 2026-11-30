@@ -2982,6 +2982,10 @@ solving that problem for players, and ideally facilitate emergent and creative g
    that feel distinct. A road counts when the player does something different (a verb, a place, a risk, a rhythm or a
    skill); roads differing only in item, mod or number are one road. Each road in `problems.json` carries a `verb`,
    and `check_problems.py` reports roads sharing a lens and verb; it fails only on malformed entries.
+7. **Open problems, not prescribed answers** (Ian, 2026-11-30: "Solutions to problems shouldn't be specific either,
+   but allow creativity in their approach"). A problem is its test, a condition any system can meet; the register's
+   roads are known examples, not the answers. Gates, hazards and boss levers never ask for one item, machine or
+   sequence where a property would do, and an unplanned answer that is too cheap gets an honest cost, not a block.
 
 
 ## Content with no purpose (purpose audit, 30 Nov 2026)
