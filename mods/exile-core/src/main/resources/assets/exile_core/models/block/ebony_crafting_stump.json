@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "bloomingnature:block/ebony_log_side",
+    "end": "bloomingnature:block/ebony_log_top"
+  }
+}

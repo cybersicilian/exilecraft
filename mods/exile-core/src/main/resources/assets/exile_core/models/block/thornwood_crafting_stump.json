@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "alexscaves:block/thornwood/thornwood_log",
+    "end": "alexscaves:block/thornwood/thornwood_log_top"
+  }
+}

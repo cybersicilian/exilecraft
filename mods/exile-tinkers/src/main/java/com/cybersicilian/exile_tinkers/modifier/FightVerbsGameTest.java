@@ -9,7 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -19,8 +21,10 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SculkSensorBlock;
+import net.minecraft.world.level.block.entity.SculkSensorBlockEntity;
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -75,10 +79,10 @@ public final class FightVerbsGameTest {
         });
     }
 
-    @GameTest(template = "empty", batch = "exile_tinkers_hushed_quiet", timeoutTicks = 120)
+    @GameTest(template = "empty", batch = "exile_tinkers_hushed_quiet", timeoutTicks = 300)
     public static void aHushedKillSendsNoVibration(GameTestHelper helper) {
-        BlockPos sensor = sculkKill(helper, true);
-        helper.startSequence()
+        BlockPos sensor = new BlockPos(3, 1, 0);
+        sculkKill(helper, true, sensor)
                 .thenExecuteAfter(50, () -> {
                     helper.assertTrue(!awake(helper, sensor), "the sensor never woke");
                     // Then a plain death cry at the same spot, to show the sensor was listening all along.
@@ -89,10 +93,12 @@ public final class FightVerbsGameTest {
                 .thenSucceed();
     }
 
-    @GameTest(template = "empty", batch = "exile_tinkers_hushed_heard", timeoutTicks = 80, attempts = 3, requiredSuccesses = 1)
+    @GameTest(template = "empty", batch = "exile_tinkers_hushed_heard", timeoutTicks = 300)
     public static void anUnhushedKillIsHeard(GameTestHelper helper) {
-        BlockPos sensor = sculkKill(helper, false);
-        helper.succeedWhen(() -> helper.assertTrue(awake(helper, sensor), "the sensor hears the kill"));
+        BlockPos sensor = new BlockPos(3, 1, 0);
+        sculkKill(helper, false, sensor)
+                .thenWaitUntil(() -> helper.assertTrue(awake(helper, sensor), "the sensor hears the kill"))
+                .thenSucceed();
     }
 
     private static boolean awake(GameTestHelper helper, BlockPos sensor) {
@@ -100,12 +106,34 @@ public final class FightVerbsGameTest {
                 && SculkSensorBlock.getPhase(helper.getBlockState(sensor)) != SculkSensorPhase.INACTIVE;
     }
 
-    /** A still silverfish on a stone strip; a sensor is set beside it once it has settled, then a player kills it. */
-    private static BlockPos sculkKill(GameTestHelper helper, boolean hushed) {
+    /**
+     * Whether the sensor can take a vibration now. Vanilla's sculk sensor holds a vibration until the 3x3 chunks
+     * round it tick ({@code requiresAdjacentChunksToBeTicking}); a GameTest forces only its own chunks, and in a run's
+     * first batch on a loaded machine the neighbours can take longer than the test's timeout to load (#1149).
+     */
+    private static boolean listening(GameTestHelper helper, BlockPos sensor) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(sensor);
+        if (!(level.getBlockEntity(at) instanceof SculkSensorBlockEntity)) return false;
+        ChunkPos c = new ChunkPos(at);
+        for (int x = c.x - 1; x <= c.x + 1; x++) {
+            for (int z = c.z - 1; z <= c.z + 1; z++) {
+                if (!level.shouldTickBlocksAt(ChunkPos.asLong(x, z)) || level.getChunkSource().getChunkNow(x, z) == null) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * A still silverfish on a stone strip; a sensor is set beside it once it has settled and, once the sensor is
+     * listening, a player kills it. The sequence goes on from the kill.
+     */
+    private static GameTestSequence sculkKill(GameTestHelper helper, boolean hushed, BlockPos sensor) {
         for (int x = 0; x < 4; x++) {
             helper.setBlock(new BlockPos(x, 0, 0), Blocks.STONE);
         }
-        BlockPos sensor = new BlockPos(3, 1, 0);
         Silverfish silverfish = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, new BlockPos(0, 1, 0));
         silverfish.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
         silverfish.skipDropExperience();
@@ -114,15 +142,19 @@ public final class FightVerbsGameTest {
             ToolStack.from(blade).addModifier(Hushed.HUSHED, 1);
             helper.assertTrue(Hushed.hushed(blade), "the blade is hushed");
         }
-        helper.runAfterDelay(10, () -> helper.setBlock(sensor, Blocks.SCULK_SENSOR));
-        helper.runAfterDelay(14, () -> {
-            ServerPlayer killer = FakePlayerFactory.get(helper.getLevel(), HUNTER);
-            killer.setItemInHand(InteractionHand.MAIN_HAND, blade);
-            silverfish.hurt(killer.damageSources().playerAttack(killer), 100.0F);
-            killer.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-            helper.assertTrue(silverfish.isDeadOrDying(), "the silverfish dies");
-        });
-        return sensor;
+        long placedAt = helper.getTick() + 10;
+        return helper.startSequence()
+                .thenExecuteAfter(10, () -> helper.setBlock(sensor, Blocks.SCULK_SENSOR))
+                .thenWaitUntil(() -> helper.assertTrue(listening(helper, sensor), "the sensor's chunks tick"))
+                .thenExecuteAfter(4, () -> {
+                    ExileTinkers.LOGGER.info("Sculk sensor listening {} ticks after it was set (hushed: {})",
+                            helper.getTick() - placedAt - 4, hushed);
+                    ServerPlayer killer = FakePlayerFactory.get(helper.getLevel(), HUNTER);
+                    killer.setItemInHand(InteractionHand.MAIN_HAND, blade);
+                    silverfish.hurt(killer.damageSources().playerAttack(killer), 100.0F);
+                    killer.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    helper.assertTrue(silverfish.isDeadOrDying(), "the silverfish dies");
+                });
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)

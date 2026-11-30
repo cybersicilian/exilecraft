@@ -1,9 +1,10 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,13 +34,6 @@ import net.minecraft.world.level.block.state.BlockState;
  * hands-on verbs on a tree: peel it, lay the mat.
  */
 public final class CraftingMatItem extends Item {
-    /** Each stump wood's log block tag; woods not named here use {@code minecraft:<wood>_logs}. */
-    private static final Map<String, String> LOG_TAGS = Map.of(
-            "crimson", "minecraft:crimson_stems",
-            "warped", "minecraft:warped_stems",
-            "bamboo", "minecraft:bamboo_blocks",
-            "redwood", "exile_wilderness:redwood_logs");
-
     public CraftingMatItem(Properties props) { super(props); }
 
     @Override
@@ -55,12 +49,13 @@ public final class CraftingMatItem extends Item {
         return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
     }
 
-    /** The stump wood a log is, or empty for anything else (a plank, a stump, a log of a wood with no stump). */
+    /**
+     * The stump wood a log is, or empty for anything else (a plank, a stump, a log of a wood with no stump). The pack
+     * woods' tags name their blocks and are asked first, so a mod log that also sits in a vanilla wood's tag keeps its own.
+     */
     public static Optional<String> woodOf(BlockState state) {
-        for (String wood : CraftingRegistry.WOODS) {
-            if (state.is(logs(wood))) return Optional.of(wood);
-        }
-        return Optional.empty();
+        return Stream.concat(PackWoodStumps.IDS.stream(), CraftingRegistry.WOODS.stream())
+                .filter(wood -> state.is(logs(wood))).findFirst();
     }
 
     /**
@@ -83,7 +78,8 @@ public final class CraftingMatItem extends Item {
         lines.add(Component.translatable("item.exile_core.crafting_mat.tip").withStyle(ChatFormatting.GRAY));
     }
 
-    private static TagKey<Block> logs(String wood) {
-        return TagKey.create(Registries.BLOCK, ResourceLocation.parse(LOG_TAGS.getOrDefault(wood, "minecraft:" + wood + "_logs")));
+    /** {@code exile_core:stump_logs/<wood>}: the logs a mat turns into that wood's stump (gen_crafting_stumps.py). */
+    public static TagKey<Block> logs(String wood) {
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stump_logs/" + wood));
     }
 }

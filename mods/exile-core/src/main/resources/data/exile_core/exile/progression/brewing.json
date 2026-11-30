@@ -382,6 +382,17 @@
       "station": "brewinandchewin:keg"
     },
     {
+      "id": "exile_core:brine",
+      "act": 1,
+      "change": "keep",
+      "station": "create:mechanical_mixer"
+    },
+    {
+      "id": "exile_core:brine_bucket",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:coating",
       "act": 1,
       "change": "keep"

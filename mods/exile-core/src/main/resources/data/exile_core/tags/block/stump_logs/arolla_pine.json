@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alpinewhispers:arolla_pine_log",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:arolla_pine_wood",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:stripped_arolla_pine_log",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:stripped_arolla_pine_wood",
+      "required": false
+    }
+  ]
+}

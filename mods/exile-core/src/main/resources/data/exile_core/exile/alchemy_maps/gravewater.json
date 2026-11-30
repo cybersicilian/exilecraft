@@ -11,32 +11,32 @@
     {
       "id": "mire_curse",
       "kind": "draught",
-      "x": -2.99,
-      "y": 0.7,
+      "x": -2.56,
+      "y": 0.49,
       "radius": 1.0,
       "xp": 21
     },
     {
       "id": "gloom_curse",
       "kind": "draught",
-      "x": -6.54,
-      "y": -6.64,
+      "x": -6.51,
+      "y": -6.61,
       "radius": 1.0,
       "xp": 21
     },
     {
       "id": "ooze_curse",
       "kind": "draught",
-      "x": -5.37,
-      "y": 0.22,
+      "x": -5.19,
+      "y": 0.4,
       "radius": 1.0,
       "xp": 21
     },
     {
       "id": "web_curse",
       "kind": "draught",
-      "x": -5.31,
-      "y": -4.93,
+      "x": -5.28,
+      "y": -4.88,
       "radius": 1.0,
       "xp": 21
     },
@@ -51,7 +51,7 @@
     {
       "id": "gust_curse",
       "kind": "draught",
-      "x": -1.81,
+      "x": -1.77,
       "y": -1.77,
       "radius": 1.0,
       "xp": 21
@@ -59,7 +59,7 @@
     {
       "id": "levity_curse",
       "kind": "draught",
-      "x": -6.21,
+      "x": -6.22,
       "y": -2.54,
       "radius": 1.0,
       "xp": 24
@@ -67,47 +67,47 @@
     {
       "id": "binding_curse",
       "kind": "draught",
-      "x": -3.0,
-      "y": -5.26,
+      "x": -3.01,
+      "y": -5.24,
       "radius": 1.0,
       "xp": 24
     },
     {
       "id": "lichs_draught",
       "kind": "draught",
-      "x": -3.91,
-      "y": -3.35,
+      "x": -3.89,
+      "y": -3.31,
       "radius": 1.0,
       "xp": 24
     },
     {
       "id": "soulsight_draught",
       "kind": "draught",
-      "x": -0.95,
-      "y": 0.16,
+      "x": 5.95,
+      "y": 1.7,
       "radius": 1.0,
       "xp": 21
     },
     {
       "id": "sanguine_draught",
       "kind": "draught",
-      "x": -3.85,
-      "y": -1.24,
+      "x": -3.82,
+      "y": -1.2,
       "radius": 1.0,
       "xp": 21
     },
     {
       "id": "dread_curse",
       "kind": "draught",
-      "x": -7.35,
-      "y": -0.77,
+      "x": -7.18,
+      "y": -0.54,
       "radius": 1.0,
       "xp": 21
     },
     {
       "id": "wither_curse",
       "kind": "draught",
-      "x": -5.69,
+      "x": -5.95,
       "y": -8.65,
       "radius": 1.0,
       "xp": 21

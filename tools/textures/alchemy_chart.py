@@ -88,6 +88,7 @@ GLYPHS: dict[str, str] = {
     "mirage_draught": ".#...#./###.###/.#...#./#.#.#.#/......./.......",      # a figure and its double
     "kindle_draught": "...#.../..##.../.####../.#####./##.####/.#####.",      # a flame
     "stride_draught": "##...../##...../....##./....##./##...../##.....",      # long strides
+    "sidestep_draught": "##...##/.#...#./.#####./#######/.#####./#.#.#.#",   # a crab, walking sideways
     "anchor_draught": "...#.../..#.#../...#.../#######/#..#..#/.#####.",      # an anchor
     "attune_draught": ".#...#./.#...#./.#...#./..###../...#.../...#...",      # a tuning fork
     # flasks

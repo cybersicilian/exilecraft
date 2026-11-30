@@ -31,11 +31,13 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *       the draught, a second's rest and stamina, then throws the drinker that way.</li>
  *   <li>tailwind: boats go faster ({@code client/MotionClient} pushes the boat the drinker steers) and so do
  *       paragliders ({@code compat/movement/GliderGusts} reads {@link #tailwind}).</li>
+ *   <li>sidestep: the drinker strafes half again as fast ({@code client/MotionClient} pushes them sideways while a
+ *       left or right key is held on the ground; #972, the crab shell's verb).</li>
  * </ul>
  * The client learns which brews its player has through {@link Brews}, sent when the set changes.
  */
 public final class MotionVerbs {
-    public static final String STRIDE = "stride_draught", TAILWIND = "tailwind_draught";
+    public static final String STRIDE = "stride_draught", TAILWIND = "tailwind_draught", SIDESTEP = "sidestep_draught";
     /** A dash: stamina spent, horizontal speed, lift, and the rest before the next. */
     static final float DASH_STAMINA = 15;
     static final double DASH_SPEED = 1.1, DASH_LIFT = 0.2;

@@ -18,6 +18,7 @@ public final class Alchemy {
 
     public static void init(IEventBus modBus) {
         AlchemyRegistry.register(modBus);
+        Brine.init(modBus);
         modBus.addListener(Alchemy::creativeTabs);
         NeoForge.EVENT_BUS.register(new AlchemyEvents());
         NeoForge.EVENT_BUS.register(new FlaskVerbs());
@@ -48,6 +49,7 @@ public final class Alchemy {
             e.accept(AlchemyRegistry.BELLOWS);
             e.accept(AlchemyRegistry.MORTAR);
             e.accept(AlchemyRegistry.RECIPE_CARD);
+            e.accept(Brine.BUCKET);
         } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             e.accept(AlchemyRegistry.FLASK_BODY);
             e.accept(AlchemyRegistry.SEA_SALT);

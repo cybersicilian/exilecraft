@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloomingnature:swamp_oak_log",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:swamp_oak_wood",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stripped_swamp_oak_log",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stripped_swamp_oak_wood",
+      "required": false
+    }
+  ]
+}

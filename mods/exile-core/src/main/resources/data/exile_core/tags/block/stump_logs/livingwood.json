@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "botania:livingwood_log",
+      "required": false
+    },
+    {
+      "id": "botania:stripped_livingwood_log",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goety:windswept_log",
+      "required": false
+    },
+    {
+      "id": "goety:windswept_wood",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_windswept_log",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_windswept_wood",
+      "required": false
+    }
+  ]
+}

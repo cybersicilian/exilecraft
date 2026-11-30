@@ -11,6 +11,15 @@ class AuditTests(unittest.TestCase):
         data['families']['wood']['variants']['x']['members']['plank'] = {'item': 'x:plank'}
         self.assertEqual(family_gaps(data), [])
 
+    def test_variant_required_replaces_the_familys(self):
+        data = {'version': 1, 'families': {'wood': {'required': ['log', 'plank', 'boat'], 'variants': {
+            'pack': {'required': ['plank'], 'members': {'plank': {'item': 'p:plank'}}}}}}}
+        self.assertEqual(family_gaps(data), [])  # a pack wood without a log or boat is not a gap
+        data['families']['wood']['variants']['pack']['members']['log'] = {'item': 'p:log'}
+        self.assertEqual(family_gaps(data), ['wood/pack: unexpected log'])
+        data['families']['wood']['variants']['pack'] = {'required': ['plank', 'raft'], 'members': {'plank': {'item': 'p:plank'}}}
+        self.assertEqual(family_gaps(data), ['wood/pack: required raft is not a wood member'])
+
     def test_local_nested_tag_detects_missing_member(self):
         data = {'families': {'wood': {'variants': {'redwood': {'members': {
             'log': {'item': 'exile_wilderness:redwood_log', 'tags': ['minecraft:logs_that_burn']}}}}}}}

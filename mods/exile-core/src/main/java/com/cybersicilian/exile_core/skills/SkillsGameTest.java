@@ -44,8 +44,9 @@ public final class SkillsGameTest {
         for (Skill s : Skill.core()) {
             var def = SkillTable.def(s).orElse(null);
             if (def == null) { helper.fail("no table for " + s.id()); return; }
-            if (def.constellation().nodes().size() != 16) {
-                helper.fail(s.id() + " has " + def.constellation().nodes().size() + " nodes, not a root and 15");
+            int nodes = def.constellation().nodes().size(); // a root and three branches of up to five (#1154)
+            if (nodes < 2 || nodes > 16) {
+                helper.fail(s.id() + " has " + nodes + " nodes, not a root and one to fifteen");
                 return;
             }
         }

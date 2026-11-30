@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    },
+    {
+      "tag": "c:dusts/salt"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:brine",
+      "amount": 1000
+    }
+  ]
+}

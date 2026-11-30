@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "aether:block/natural/skyroot_log",
+    "end": "aether:block/natural/skyroot_log_top"
+  }
+}

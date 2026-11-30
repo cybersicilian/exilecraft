@@ -11,10 +11,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MerchantMenu;
@@ -37,7 +39,8 @@ import org.joml.Vector3f;
  *       rain (more as it nears), a far rumble too before a storm, glints of sun before the rain clears.</li>
  *   <li>starwatch: fallen stars within 96 blocks rise as pillars of light.</li>
  *   <li>clearsight: invisible creatures within 32 blocks shimmer where they stand.</li>
- *   <li>soulsight: the undead within 32 blocks trail soul fire, and the place you last died smokes with it.</li>
+ *   <li>soulsight (the soul bead's verb, #972): hostile creatures within 32 blocks glow through walls, as Echolocation
+ *       lights what it hears (the glow is the one sign here others see too), and the place you last died smokes.</li>
  *   <li>silvertongue: a tenth off a merchant's prices per grade, up to half: villagers here, townsfolk through
  *       {@link #priceFactor} (Exile Commons' shops).</li>
  * </ul>
@@ -49,6 +52,8 @@ public final class SenseVerbs {
     static final double STAR_RANGE = 96, SIGHT_RANGE = 32, DEATH_RANGE = 64, SILVER_PER_GRADE = 0.1, SILVER_MAX = 0.5;
     private static final Vector3f WATER = new Vector3f(0.25f, 0.45f, 1f);
     private static final double TRADE_REACH = 8;
+    /** How long a seen creature glows: a little over one check, so it stays lit while the draught lasts. */
+    static final int SOUL_GLOW_TICKS = 30;
 
     /** What a silvertongue drinker pays of a merchant's price: 1 without the draught. */
     public static double priceFactor(Player p) {
@@ -99,8 +104,10 @@ public final class SenseVerbs {
         }
     }
 
-    private static void soulsight(ServerPlayer p) {
-        for (LivingEntity l : near(p, SIGHT_RANGE, l -> l.getType().is(EntityTypeTags.UNDEAD))) show(p, ParticleTypes.SOUL_FIRE_FLAME, l.position().add(0, l.getBbHeight(), 0), 2);
+    static void soulsight(ServerPlayer p) {
+        for (LivingEntity l : near(p, SIGHT_RANGE, l -> l instanceof Enemy)) {
+            l.addEffect(new MobEffectInstance(MobEffects.GLOWING, SOUL_GLOW_TICKS, 0, true, false, false));
+        }
         Optional<GlobalPos> death = p.getLastDeathLocation();
         death.filter(g -> g.dimension() == p.level().dimension() && g.pos().closerToCenterThan(p.position(), DEATH_RANGE))
                 .ifPresent(g -> show(p, ParticleTypes.SOUL, Vec3.atCenterOf(g.pos()), 6));

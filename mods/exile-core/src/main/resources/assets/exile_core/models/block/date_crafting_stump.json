@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "spawn:block/date_log",
+    "end": "spawn:block/date_log_top"
+  }
+}

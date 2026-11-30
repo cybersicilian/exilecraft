@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "goety:block/chorus_log",
+    "end": "goety:block/chorus_log_top"
+  }
+}

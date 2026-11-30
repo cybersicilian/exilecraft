@@ -1,12 +1,14 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.ExileCompat;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -14,28 +16,63 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** #1082: a base's bucket fills an empty cauldron with its map, and the bucket comes back. */
+/** #1082, #1246: a base's bucket fills an empty cauldron with its map, and the bucket comes back; brine is a real fluid. */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class AlchemyBaseFillGameTest {
     private AlchemyBaseFillGameTest() {}
 
     @GameTest(template = "empty")
-    public static void aMilkBucketFillsTheMilkMap(GameTestHelper h) {
+    public static void aMilkBucketFillsTheMilkMap(GameTestHelper h) { fills(h, new ItemStack(Items.MILK_BUCKET), "milk"); }
+
+    /** #1246: Core's brine bucket fills the brine map. */
+    @GameTest(template = "empty")
+    public static void aBrineBucketFillsTheBrineMap(GameTestHelper h) { fills(h, new ItemStack(Brine.BUCKET.get()), "brine"); }
+
+    /** #1246: brine moves like any fluid: its bucket empties into a tank as 1000 mB, and a bucket fills back from it. */
+    @GameTest(template = "empty")
+    public static void brineGoesInAndOutOfABucket(GameTestHelper h) {
+        IFluidHandlerItem bucket = new ItemStack(Brine.BUCKET.get()).getCapability(Capabilities.FluidHandler.ITEM);
+        h.assertTrue(bucket != null, "the brine bucket has a fluid handler");
+        FluidStack out = bucket.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
+        h.assertTrue(out.getFluid() == Brine.SOURCE.get() && out.getAmount() == FluidType.BUCKET_VOLUME, "a bucket holds 1000 mB of brine, got " + out);
+        ItemStack back = FluidUtil.getFilledBucket(new FluidStack(Brine.SOURCE.get(), FluidType.BUCKET_VOLUME));
+        h.assertTrue(back.is(Brine.BUCKET.get()), "1000 mB of brine fills a bucket of brine, got " + back);
+        h.succeed();
+    }
+
+    /** #1246: with Create loaded, the mixer stirs water and salt into brine (the recipe loads under its condition). */
+    @GameTest(template = "empty")
+    public static void theMixerMakesBrine(GameTestHelper h) {
+        if (ModList.get().isLoaded(ExileCompat.CREATE)) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "mixing/brine");
+            h.assertTrue(h.getLevel().getRecipeManager().byKey(id).isPresent(), "the brine mixing recipe is loaded");
+        }
+        h.succeed();
+    }
+
+    private static void fills(GameTestHelper h, ItemStack bucket, String map) {
         BlockPos rel = new BlockPos(1, 2, 1), at = h.absolutePos(rel);
         h.setBlock(rel, AlchemyRegistry.CAULDRON.get());
         ServerPlayer p = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.nameUUIDFromBytes("exile_base_fill".getBytes()), "exile_base_fill"));
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);   // creative keeps the bucket full
         p.getInventory().clearContent();
-        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.MILK_BUCKET));
+        p.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         h.getLevel().getBlockState(at).useItemOn(p.getMainHandItem(), h.getLevel(), p, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
         AlchemistCauldronBlockEntity be = (AlchemistCauldronBlockEntity) h.getLevel().getBlockEntity(at);
-        h.assertTrue(be != null && "milk".equals(be.mapId()), "milk fills the milk map, got " + (be == null ? null : be.mapId()));
+        h.assertTrue(be != null && map.equals(be.mapId()), bucket + " fills the " + map + " map, got " + (be == null ? null : be.mapId()));
         h.assertTrue(p.getMainHandItem().is(Items.BUCKET), "the empty bucket comes back, the hand holds " + p.getMainHandItem());
         h.succeed();
     }

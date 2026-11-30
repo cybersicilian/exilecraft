@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloomingnature:fan_palm_log",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:fan_palm_wood",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stripped_fan_palm_log",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stripped_fan_palm_wood",
+      "required": false
+    }
+  ]
+}

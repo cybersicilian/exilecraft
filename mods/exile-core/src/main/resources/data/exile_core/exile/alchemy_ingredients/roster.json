@@ -90,8 +90,7 @@
     },
     "gravebell": {
       "items": [
-        "minecraft:wither_rose",
-        "quark:soul_bead"
+        "minecraft:wither_rose"
       ],
       "path": [
         [
@@ -530,8 +529,7 @@
     },
     "armadillo_scute": {
       "items": [
-        "minecraft:armadillo_scute",
-        "quark:crab_shell"
+        "minecraft:armadillo_scute"
       ],
       "path": [
         [
@@ -880,6 +878,36 @@
         [
           0,
           -0.5
+        ]
+      ]
+    },
+    "crab_shell": {
+      "items": [
+        "quark:crab_shell"
+      ],
+      "path": [
+        [
+          3,
+          1
+        ],
+        [
+          1.5,
+          1
+        ]
+      ]
+    },
+    "soul_bead": {
+      "items": [
+        "quark:soul_bead"
+      ],
+      "path": [
+        [
+          3,
+          1
+        ],
+        [
+          2.5,
+          2
         ]
       ]
     },

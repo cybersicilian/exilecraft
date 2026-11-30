@@ -15,6 +15,8 @@ Writes, under mods/exile-core/src/main/resources: textures/block/crate/<id>_{sid
 item models, loot table, recipe (two planks over a plank and cordage, behind neoforge:item_exists on the planks), the
 block tag exile_core:pack_wood_crates (which the storage tags include), lang names in en_us.json; and the Java list
 storage/PackWoodCrates.java that StorageRegistry registers from. Ledger rows: --ledger prints them (act = the planks').
+Redwood's crate (OWN: a core wood whose planks are in our source, not a jar) gets its textures and model here too; its
+recipe and loot stay hand-written.
 """
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ import re
 import sys
 
 import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -47,6 +50,8 @@ REGISTRY = os.path.join(ROOT, "mods/exile-core/src/main/java/com/cybersicilian/e
 PROGRESSION = os.path.join(D, "exile/progression")
 TAG = "pack_wood_crates"
 GONE = {"cut", "merge", "hide"}
+# Core woods whose planks are ours, not in a pack jar: their crates are drawn here too, from the planks in source (#1253).
+OWN = {"redwood": os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/assets/exile_wilderness/textures/block/redwood_planks.png")}
 
 # --- the design: 16x16 stamps; a character names a shade of the wood's ramp (0 darkest .. 6 lightest) ---
 KEY = {  # char -> (shade, noisy)
@@ -189,13 +194,23 @@ def write_json(path: str, obj) -> None:
         f.write(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
+def draw_crate(cid: str, img) -> None:
+    """The crate's side and top textures, drawn in the ramp of a planks texture, and its block model."""
+    ramp, seed = ramp_of(img), sum(map(ord, cid))
+    for face, art in (("side", SIDE), ("top", TOP)):
+        out = os.path.join(A, "textures/block/crate", f"{cid}_{face}.png")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "wb") as f:
+            f.write(draw(art, ramp, seed + (0 if face == "side" else 101)))
+    write_json(os.path.join(A, "models/block", cid + "_crate.json"), {"parent": "minecraft:block/cube_bottom_top", "textures": {
+        "side": f"exile_core:block/crate/{cid}_side", "top": f"exile_core:block/crate/{cid}_top",
+        "bottom": f"exile_core:block/crate/{cid}_top"}})
+
+
 def write_files(c: dict) -> None:
     cid = c["id"] + "_crate"
     rid = "exile_core:" + cid
     write_json(os.path.join(A, "blockstates", cid + ".json"), {"variants": {"": {"model": f"exile_core:block/{cid}"}}})
-    write_json(os.path.join(A, "models/block", cid + ".json"), {"parent": "minecraft:block/cube_bottom_top", "textures": {
-        "side": f"exile_core:block/crate/{c['id']}_side", "top": f"exile_core:block/crate/{c['id']}_top",
-        "bottom": f"exile_core:block/crate/{c['id']}_top"}})
     write_json(os.path.join(A, "models/item", cid + ".json"), {"parent": f"exile_core:block/{cid}"})
     write_json(os.path.join(D, "loot_table/blocks", cid + ".json"), {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": rid}],
@@ -264,18 +279,14 @@ def main() -> int:
     for old in glob.glob(os.path.join(A, "textures/block/crate/*.png")):
         os.remove(old)
     missing = []
+    for wood, planks in OWN.items():
+        draw_crate(wood, Image.open(planks))
     for c in cs:
         img = planks_texture(assets, c["planks"])
         if img is None:
             missing.append(c["planks"])
             continue
-        ramp = ramp_of(img)
-        seed = sum(map(ord, c["id"]))
-        for face, art in (("side", SIDE), ("top", TOP)):
-            out = os.path.join(A, "textures/block/crate", f"{c['id']}_{face}.png")
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            with open(out, "wb") as f:
-                f.write(draw(art, ramp, seed + (0 if face == "side" else 101)))
+        draw_crate(c["id"], img)
         write_files(c)
     if missing:
         print("no planks texture found for:", ", ".join(missing), file=sys.stderr)

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goety:pine_log",
+      "required": false
+    },
+    {
+      "id": "goety:pine_wood",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_pine_log",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_pine_wood",
+      "required": false
+    }
+  ]
+}

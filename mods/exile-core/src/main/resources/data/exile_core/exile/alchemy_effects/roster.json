@@ -1155,6 +1155,16 @@
         "kelp"
       ]
     },
+    "sidestep_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "crab_shell",
+        "kelp"
+      ]
+    },
     "divers_draught": {
       "kind": "draught",
       "seconds": 300,
@@ -1302,12 +1312,12 @@
     },
     "soulsight_draught": {
       "kind": "draught",
-      "seconds": 300,
+      "seconds": 60,
       "custom": true,
       "act": 5,
       "ingredients": [
-        "sculk_bloom",
-        "starmoss"
+        "soul_bead",
+        "sculk_bloom"
       ]
     },
     "rime_oil": {
