@@ -2,6 +2,25 @@
   "family": "decor",
   "about": "Building blocks and furniture. Each mod brings one verb: Handcrafted furnishes, Macaw's fills the pieces Handcrafted lacks, Chipped varies a block's look, Chisels & Bits carves it, FramedBlocks shapes a frame that copies any look, Copycats+ puts a look on a working Create part, Every Compat completes every wood, and the Create addons dress Create's metals and parts. Most are sinks: they end in rooms (exile_core:home counts them through exile/furniture/<mod>.json).",
   "mods": {
+    "fairylights": {
+      "name": "Fairy Lighting",
+      "subsystems": {
+        "strings": {
+          "name": "Light strings, bunting and garlands",
+          "pillar": "build",
+          "act": 1,
+          "role": "Lights, pennants, letters and garlands strung between two points: festival halls, the Harvest Moon feast and a town's streets dressed by hand.",
+          "takes": [
+            {
+              "from": "minecraft:workshop",
+              "via": "gate",
+              "what": "iron, string, paper, dyes and glowstone in the grid"
+            }
+          ],
+          "leaf": "a look: decor hung in the world"
+        }
+      }
+    },
     "chalk": {
       "name": "Chalk",
       "subsystems": {

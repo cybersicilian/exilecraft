@@ -1575,6 +1575,11 @@ hash = "1c516c3cdedc1a2b6bdd4d7ab12469142d5ee9dadc03e815be3f2a04b95f7135"
 metafile = true
 
 [[files]]
+file = "mods/fairy-lighting.pw.toml"
+hash = "4c86768e520a76a87d8d365bb9aa5ed91a389853d2ebb8a59fd53cfc3012d006"
+metafile = true
+
+[[files]]
 file = "mods/fancymenu.pw.toml"
 hash = "e645b7354a3ceb1cb1e32bebc98374308efb5f700ab3f6438d055e875e23acc8"
 metafile = true

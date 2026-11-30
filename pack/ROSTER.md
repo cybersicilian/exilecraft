@@ -277,6 +277,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| Fairy Lighting | `fairy-lighting` | 8.0.16 | MIT | Both sides (#878). Festival decor: light strings, pennant and letter bunting, garlands and tinsel strung between two fasteners, for festival halls and the Harvest Moon feast. Act 1 (iron, gold nuggets, string; glowstone only makes a light twinkle). Its lanterns place as lamps too, looks beside Macaw's lamps; its creative-only ladder hidden. Check long strings' fps cost at #672. Ledger: decor |
 | Chalk | `chalk-mod` | 2.0.4 | MIT | Both sides (#877). Marks, arrows and symbols on any block face, glowing with glow ink: notes friends leave each other (idea 11). Act 0: one stick from calcite or the Wake's chalk stone in the grid (our recipe), dyed by any dye; the chalk box carries eight. Create-cardboard box recipe off; coloured 1.x sticks hidden. Ledger: decor |
 | Supplementaries | `supplementaries` | 1.21.1-4.1.4 | LicenseRef-Supplementaries-Team-License | Sacks, safes, cannon, slingshot, globe and redstone cut by config |
 | Bedspreads | `bedspreads` | 7.0.0+1.21.1 | LGPL-3.0-or-later | Both sides (Ian's list, 2026-11-29). A banner's pattern laid over a bed in the grid, taken back by crafting the bed alone |

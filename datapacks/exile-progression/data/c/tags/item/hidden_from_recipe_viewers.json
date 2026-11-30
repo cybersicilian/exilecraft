@@ -28450,6 +28450,14 @@
       "required": false
     },
     {
+      "id": "fairylights:fastener",
+      "required": false
+    },
+    {
+      "id": "fairylights:ladder",
+      "required": false
+    },
+    {
       "id": "farm_and_charm:bacon",
       "required": false
     },

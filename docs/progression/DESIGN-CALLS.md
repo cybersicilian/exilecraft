@@ -2377,3 +2377,9 @@ update). One call per mod; each names the mod's one verb.
    the one stick by component, so the sixteen coloured 1.x sticks and mark blocks are hidden (kept only so old worlds
    load). Its chest loot (a few sticks in villages and dungeons) stays: an Act 0 item. Supplementaries' blackboard
    is a different job (a drawn picture on one block), so both stay.
+8. **Fairy Lighting (#878): keep, Act 1.** Verb: decor strung between two points (lights, bunting, letters,
+   garlands). No other mod hangs a line between two blocks, so nothing merges. Each light and pennant is a look on
+   the one string and is dyed in the grid. Its oil, candle and incandescent lanterns also place as lamps: those are
+   looks of the lamp job Macaw's owns (decor 4-6), kept because they are the string's own lights. The ladder has no
+   recipe (a creative reach helper) and is hidden. Act 1 from its iron and gold nuggets; glowstone is only the
+   optional twinkle (Act 4), checked in its recipe code (`FLCraftingRecipes`: glowstone is an auxiliary ingredient).

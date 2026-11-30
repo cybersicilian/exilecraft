@@ -103533,6 +103533,264 @@
       "change": "keep"
     },
     {
+      "id": "fairylights:black_string",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:candle_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:candle_lantern_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:fairy_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:fastener",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "fairylights:flower_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:garland",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:ghost_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:hanging_lights",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:heart_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:icicle_lights",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:incandescent_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:jack_o_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:ladder",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "fairylights:letter_bunting",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:meteor_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:moon_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:oil_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:oil_lantern_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:orb_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:paper_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:pennant_bunting",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:skull_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:snowflake_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:spearhead_pennant",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:spider_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:square_pennant",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:star_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:swallowtail_pennant",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:tinsel",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:triangle_pennant",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:white_string",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:witch_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
       "id": "framedblocks:error",
       "act": 0,
       "change": "hide"

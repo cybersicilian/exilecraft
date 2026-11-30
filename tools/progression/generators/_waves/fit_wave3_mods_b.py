@@ -85,7 +85,7 @@ FL_STRINGS = {"hanging_lights": "Hanging lights: a string between two fasteners 
 
 @fit(FL, "fairylights")
 def fit_fairy_lighting(d):
-    gate = "Iron and string in the grid (Act 1); the plain fairy light also takes glowstone (Act 4)"
+    gate = "Iron, gold nuggets, string, paper and dyes in the grid (Act 1); glowstone makes a light twinkle (Act 4)"
     rows = [row(FL, f"{FL}:*", "Fairy Lighting lights and pennants", "item", 1, gate, STUMP, "construction", 5,
                 notes="Keep: the pieces a string carries. Each light or pennant is a look on the one string; the "
                 "lanterns place as lamps too, as looks of Macaw's lamps (decor 4-6). Dyed in the grid")]
