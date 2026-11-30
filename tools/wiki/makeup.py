@@ -9,9 +9,12 @@ in passes until nothing changes:
    Strong seeds win over recipes: an iron ingot is iron, whatever it was smelted from.
 2. Recipes: an unseeded item gets the elements of its main recipe's inputs, in order of how much of each goes
    in. The main recipe is the one its own mod defines, then a crafting-grid one, then the one with fewest
-   inputs. Only a recipe's first output is made by it (the rest are byproducts). Recipes whose type breaks
-   things down (crushing, recycling) are not used this way.
-3. Breakdown: an item with no makeup yet gets the elements of what breaking it down returns.
+   inputs; when its inputs are not known yet (an ingot made back from its block, a part from its cable form), the
+   next recipe in that order is used, so storage cycles don't leave both sides unsolved (#1099). Only a recipe's
+   first output is made by it (the rest are byproducts). Recipes whose type breaks things down (crushing,
+   recycling) are not used this way.
+3. Breakdown: an item with no makeup yet gets the elements of what breaking it down returns, or else of what was
+   broken down to give it (crushed ilmenite dust is ilmenite, #1099).
 4. Tags: an item still without one is matched against its tags' names (c:ingots/iron reads as "ingots iron").
 5. Shape seeds: weak rules (a door is wood, a gear is iron) fill what is left.
 """
@@ -67,9 +70,9 @@ class Solver:
               names: dict[str, str] | None = None) -> dict[str, list[str]]:
         names = names or {}
         want = set(ids)
-        make: dict[str, list[Slot]] = {}    # id -> inputs of its main recipe
-        rank: dict[str, tuple] = {}
+        make: dict[str, list[tuple[tuple, list[Slot]]]] = {}  # id -> (rank, inputs) of each recipe, best first
         broken: dict[str, list[Slot]] = {}  # id -> outputs of breaking it down
+        broken_from: dict[str, list[Slot]] = {}  # id -> inputs of a breakdown that gives it first
         for r in recipes:
             ins, outs = r.get("in", []), r.get("out", [])
             want.update(o for sl in ins + outs for o in sl.get("o", [])[:1])
@@ -77,13 +80,16 @@ class Solver:
                 for s in ins:
                     for o in s.get("o", [])[:1]:
                         broken.setdefault(o, outs)
+                for o in (outs[0].get("o", [])[:1] if outs else []):
+                    broken_from.setdefault(o, ins)
                 continue
             for o in (outs[0].get("o", [])[:1] if outs else []):
                 ty = r.get("ty", "")
                 key = (r.get("id", "").split(":")[0] != o.split(":")[0], 0 if ty == "minecraft:crafting_shaped" else 1 if ty.startswith("minecraft:") else 2,
                        len(ins), sum(float(x.get("n", 1)) for x in ins))
-                if o not in rank or key < rank[o]:
-                    make[o], rank[o] = ins, key
+                make.setdefault(o, []).append((key, ins))
+        for cands in make.values():
+            cands.sort(key=lambda c: c[0])
         want |= set(make)
         out: dict[str, list[str]] = {}
         for i in want:
@@ -107,16 +113,17 @@ class Solver:
         from_recipe: set[str] = set()  # recipe-made makeups are redone as their inputs fill in; seeds are not
         for _ in range(40):  # passes 2-5 until nothing changes
             changed = False
-            for i, ins in make.items():
+            for i, cands in make.items():
                 if i in out and i not in from_recipe:
                     continue
-                el = merge(*(of(s) for s in sorted(ins, key=lambda s: -float(s.get("n", 1)))))
+                el = next((e for _, ins in cands if (e := merge(*(of(s) for s in sorted(ins, key=lambda s: -float(s.get("n", 1))))))), [])
                 if el and el != out.get(i):
                     out[i] = el
                     from_recipe.add(i)
                     changed = True
             for i in want - set(out):
-                el = merge(*(of(s) for s in broken.get(i, []))) or fallback(i)
+                el = (merge(*(of(s) for s in broken.get(i, []))) or merge(*(of(s) for s in broken_from.get(i, [])))
+                      or fallback(i))
                 if el:
                     out[i] = el
                     changed = True
@@ -144,6 +151,15 @@ if __name__ == "__main__":  # self-check on a tiny world
     assert m["x:widget"] == ["Fe"], m                # from what crushing it returns
     assert m["x:oak_door"] == ["C", "H", "O"], m     # a shape seed
     assert "minecraft:redstone" not in m, m          # 'stone' must not match inside 'redstone'
+    cyc: list[Recipe] = [  # an ingot made back from its block, the block from ingots, the ingot first by infusion (#1099)
+        {"id": "x:a", "ty": "minecraft:crafting_shapeless", "in": [{"o": ["x:gild_block"]}], "out": [{"o": ["x:gild_ingot"], "n": 9}]},
+        {"id": "x:b", "ty": "minecraft:crafting_shaped", "in": [{"o": ["x:gild_ingot"], "n": 9}], "out": [{"o": ["x:gild_block"]}]},
+        {"id": "x:c", "ty": "x:infusion", "in": [{"o": ["minecraft:iron_ingot"]}], "out": [{"o": ["x:gild_ingot"]}]},
+    ]
+    m = s.solve(["x:gild_ingot", "x:gild_block"], cyc, lambda i: [])
+    assert m["x:gild_ingot"] == ["Fe"] and m["x:gild_block"] == ["Fe"], m
+    m = s.solve(["x:iron_dust"], [{"ty": "create:crushing", "in": [{"o": ["x:iron_ore"]}], "out": [{"o": ["x:grit"]}]}], lambda i: [])
+    assert m["x:grit"] == ["Fe"], m  # what crushing iron ore gives is iron
     m = s.solve(["minecraft:piston"], rec, lambda i: [])
     assert m["minecraft:piston"] == ["C", "H", "O", "Si", "Fe"], m  # a fixed makeup lists each element once (#1070)
     print("ok:", len(m), "makeups")

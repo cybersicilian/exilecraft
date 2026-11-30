@@ -883,11 +883,6 @@
       "weak": true
     },
     {
-      "re": "bearing|propeller|burner|arm|frogport|packager|repackager|ejector|extruder|accumulator|fermenter|physics assembler|handcar|mechanism",
-      "el": "Fe Cu Zn",
-      "weak": true
-    },
-    {
       "re": "cannon|deployer|reset kit|container|electrolyzer|console|structure|sputnik|projector",
       "el": "Fe Al Cu",
       "weak": true
