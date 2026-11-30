@@ -105,7 +105,9 @@ ticks, which Core's warmth already reads.
   without a `randomTicks` flag.
 - Tool verbs check vanilla classes (`AxeItem`, `ShearsItem`, `PickaxeItem`). Tinkers tools are not those, so shearing
   moss, cracking with a pickaxe and scraping rust with an axe do nothing until the hook; steel wool still scrapes.
-- Moonlight skips Dynamic Trees' namespace, so DT's own leaves shed no piles.
+- Moonlight skips Dynamic Trees' namespaces, so DT leaves borrow their primitive leaves' pile through Core's
+  `LeafPileTwinMixin` (#651; pairs in `exile/leaf_piles/dynamictrees.json`, from `gen_dt_leaf_piles.py`: rerun it after
+  adding a Dynamic Trees addon).
 - Foundry and forge bricks (Exile Frontier) now crack and moss. Builders may notice, and the Descent drop GameTest
   should be run once.
 
@@ -114,7 +116,7 @@ ticks, which Core's warmth already reads.
 1. ~~Copy block properties in `target_self` growths; mortar mends woven blocks~~ (#648, done).
 2. Tinkers tools do IW's axe, shears and pickaxe verbs.
 3. ~~IW's rain and snow ticks read Exile Core's Sky~~ (#650, done; frosty windows of heated rooms stay optional, item 6).
-4. Dynamic Trees leaves shed IW leaf piles.
+4. ~~Dynamic Trees leaves shed IW leaf piles~~ (#651, done; Woodworks left the pack, so IW's piles are the one fallen-leaf block, #608).
 5. IW soils in Core's soil model (#21).
 6. Frost on the windows of heated rooms (optional).
 7. Hide IW's runtime bark and leaf ids from EMI once the index sees them.

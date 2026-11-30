@@ -23,7 +23,8 @@
     "weathering.IcicleRainMixin",
     "weathering.IceRainMixin",
     "weathering.ThinIceRainMixin",
-    "weathering.SandstormRainMixin"
+    "weathering.SandstormRainMixin",
+    "weathering.LeafPileTwinMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
