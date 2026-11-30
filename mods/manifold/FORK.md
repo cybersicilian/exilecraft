@@ -24,14 +24,19 @@ root composite (`settings.gradle`), or on its own:
     ./gradlew -p mods/manifold build                # compiles, runs the JUnit tests, writes dist/manifold.jar
     ./gradlew -p mods/manifold test                 # JUnit only (inside a bootstrapped game: MDG unitTest)
     ./gradlew -p mods/manifold runGameTestServer    # GameTests; goes through the game slot (AGENTS.md)
+    ./gradlew -p mods/manifold runGameTestServer -PwithCreate   # with Create in the run, for AdapterGameTests
 
 Tests: `src/test/java` (`BeltLaneTest`, `SplitterTest`, `PowerGridTest`, `FactoryClockTest`, `MeasuredClockTest`,
-`PowerUnitsTest`, `MachineKindTest`, `PollutionAccumulatorTest`, `TransferBudgetTest`; upstream has none for the
-core) and two GameTest classes:
+`PowerUnitsTest`, `MachineKindTest`, `PollutionAccumulatorTest`, `TransferBudgetTest`, and for adapters
+`RateMeterTest`, `LineReplayTest`, `EdgeGroupingTest`, `AdapterTest`; upstream has none for the core) and three
+GameTest classes:
 `gametest/ManifoldGameTests` (a producer feeds a machine through a 16-block lane far outside any loaded chunk, across
 a chunk border, and the machine's output reaches a consumer; no chunk gets loaded) and `gametest/EdgeGameTests` (FE
 into the grid interface powers a machine; items put into a container through its item handler ride a lane to a
-consumer). The pollution bridge's GameTest is exile-compat's (`ManifoldAirGameTest`, `-PwithManifold`).
+consumer) and `gametest/AdapterGameTests` (a Create press line keeps producing at its loaded rate with Create's
+blocks gone; needs `-PwithCreate`, else it passes as skipped). The pollution bridge's GameTest is exile-compat's
+(`ManifoldAirGameTest`, `-PwithManifold`). The adapter tests (JUnit and GameTest) were written and compiled on
+2026-11-30 but not yet run (Ian paused test runs that day).
 
 ## What the port changed
 
@@ -126,9 +131,10 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   `PowerGrid.Storage` node: when a network's supply falls short the grid draws on its stores, and a surplus fills
   them; FE pushed in is what the grid draws, FE in the store is what neighbours pull out, both at 2,000 W per FE/t.
   Storage never adds demand, so it cannot unpower a network or make machines flicker (the plan was a producer or a
-  consumer re-registered each tick, which lags a tick and does). It joins the grid on load and leaves on unload: the
-  FE side only runs loaded (an unloaded FE edge is #1144's adapter work). No GUI; the model is a placeholder (the
-  producer's), and like every Manifold block it has no loot table yet.
+  consumer re-registered each tick, which lags a tick and does). The store belongs to the
+  network (`ForeignLines.energyBuffer`, saved under `adapters`; a block entity saved before that seeds it once from
+  its own `StoredFe`), so it stays on the grid while its chunk is unloaded and leaves only when the block is broken.
+  No GUI; the model is a placeholder (the producer's), and like every Manifold block it has no loot table yet.
 - **Item edge.** The container exposes `Capabilities.ItemHandler.BLOCK` (`container/ContainerItemHandler`): hoppers,
   Create funnels and AE2 insert into it and extract from it. Each way moves one item a tick, as the container's own
   output does, from a `rules/TransferBudget` refilled by game time (a burst of 20), so the rate holds for any caller
@@ -146,7 +152,38 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   clock steps. The network gives each machine, producer and generator a `PollutionMeter` that gathers its kind's rate
   (`rules/PollutionAccumulator`) and emits once a second's worth has run. A producer's kind is saved with it.
   exile-compat installs the sink into Exile Core's air (`exile-compat/.../manifold/ManifoldAir`).
-- Not started: adapters for other mods' machines (#1144).
+- **Adapters (#1144)**, package `adapter`. Other mods' machines join through the edges above, with no per-mod code
+  and no Create API (capabilities only):
+  - *Counting, loaded.* `ContainerItemHandler` and `GridEnergyBuffer` report every real (non-simulated) crossing to an
+    `EdgeFlows` listener; `ForeignLines` keeps a `ForeignEdge` per edge a foreign machine has used, with a
+    `rules/RateMeter` per flow (item or FE, in or out): a moving mean over the last minute in one-second buckets.
+    Nothing polls a foreign machine.
+  - *Freezing.* Once a step (and when chunks change) each edge asks whether block entities run at it
+    (`ServerLevel.shouldTickBlocksAt`, not `hasChunk`: a border chunk is loaded but runs no machines). When they stop,
+    the meters freeze into the edge's record (rates per tick); when they run again the meters start afresh, and the
+    next stop replaces the record unless that watch was under 5 seconds (`ForeignEdge.MIN_OBSERVED_TICKS`). A watch
+    shorter than a minute uses what it saw. Records are saved with the network (`AdapterData`, optional
+    `adapters` key; older saves load without it); a save also keeps a running edge's meters if they have 5 seconds.
+  - *Grouping.* Edges in one dimension within `adapterLineRadius` blocks (default 8, on every axis) of each other,
+    chained, serve one line (`rules/EdgeGrouping`). Zero clicks. Failure modes: a line whose edges sit further apart
+    splits into a half that only takes (a sink: not replayed) and a half whose items come from nothing (not
+    replayed), so it stops while unloaded rather than duplicate; two separate foreign lines within the radius merge
+    and share one input limit (one running dry slows the other), and a hopper draining an engine container into a
+    chest beside a line becomes part of it (its items vanish while replayed, as they would have left loaded).
+  - *Replay.* Each group is an `AdaptedLine` (a `Steppable` on the factory clock, anchored on its edges, after the
+    engine's components, in its first edge's phase). While the mod runs at any of its edges it does nothing; once it
+    runs at none, `rules/LineReplay` replays the records against the edges' containers (`Container.countOf/take/
+    roomFor/put`) and FE stores: input-limited (half the inputs, half the outputs; a full output backs it up), item
+    fractions carried between steps, FE exact. A line replays only if it gives the engine something and, when that
+    is items, takes something (items or FE): a hopper emptying a chest into a container would otherwise replay
+    forever. A line giving only FE (a generator behind a grid interface) replays.
+  - *Not simulated.* Create kinetics, stress and contraptions; the foreign block entities themselves (never loaded,
+    never called). A record never refreshed (the line broken while loaded, then the chunk left within 5 seconds)
+    replays until its inputs run dry. Fluids have no engine edge yet, so a fluid-fed line does not adapt.
+  - *Pollution.* The foreign line's own pollution is unknown, so an adapted line emits nothing extra; the engine's
+    own components keep emitting theirs.
+  - `/manifold stats` adds a line: adapted lines, foreign edges, how many are replaying. `ForeignLines.simulateUnload`
+    marks edges stopped for GameTests and debugging.
 - Flywheel: compiled against (Flywheel 1.0.6 from Create 6.0.10's jar-in-jar, `extractCreateLibraries` in
   `build.gradle`, as `mods/exile-compat`); no visuals yet (#1147).
 

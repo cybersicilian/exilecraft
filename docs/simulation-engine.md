@@ -50,6 +50,26 @@ biomass burner and tier unlocks (about 7,900 lines).
    while loaded, the mod runs it and the engine samples what moves through its item, fluid and energy capabilities;
    while unloaded, the engine runs it as a measured component at those sampled rates. A Create line therefore keeps
    producing unloaded at the rate it showed, without its contraptions moving. Create kinetics stay Create's.
+   *Built 2026-11-30 (#1144; `mods/manifold/FORK.md`, "Adapters"; tests written, not yet run):* one mechanism for
+   every mod, through capabilities only, no per-mod code and no Create API.
+   - **Loaded, counted, never polled.** The engine counts what really crosses its own edges as it happens: items in
+     and out of a container's item handler, FE in and out of a grid interface. Each flow is a moving mean over the
+     last minute; a watch shorter than a minute uses what it saw.
+   - **Unloaded, replayed.** When an edge's chunk stops running block entities (a border chunk counts as stopped:
+     it is loaded but runs no machines), its rates freeze into a record, saved with the network. The foreign mod's
+     code never runs. Edges within 8 blocks of each other (`adapterLineRadius`, chained, no clicks) serve one line;
+     once the mod runs at none of them, the line is one adapted component on the measured clock that takes from the
+     engine what it was measured taking and gives back what it was measured giving, input-limited (half the inputs,
+     half the outputs), drawing or supplying its measured FE through the grid interface's store, which now stays on
+     the grid unloaded. It stops when its inputs run dry. When the chunk runs again the mod takes over and the record
+     refreshes at the next unload (a visit under 5 seconds keeps the old record).
+   - **What replays.** A line must give the engine something, and items only in exchange for something (items or
+     FE): a sink, or a hopper emptying a chest into a container, does not replay (no duplication). An FE generator
+     behind a grid interface does.
+   - **Limits.** Grouping by distance can merge two lines (they then share one input limit) or split a long one
+     (each half fails the rule above, so it stops rather than duplicates). Fluids have no engine edge yet. Create
+     stress, RPM and contraptions are not simulated. The foreign line's own pollution is unknown, so an adapted line
+     emits none; the engine's components still emit theirs.
 6. **Pollution through Exile Core.** Every component's pollution per minute goes into Exile Core's air model
    (`PollutionService.addAir`), live or measured, so a distant factory still draws raids. *Built 2026-11-30:*
    Manifold emits through its own sink (`ManifoldPollution`), counted from finished work so any clock step gives the
@@ -105,6 +125,10 @@ Built 2026-11-30 (#1143). Ian's worry was cost: tech mods are not built to run u
 - **Config** (`manifold-common.toml`): `measuredStepTicks` (20), `measuredBudgetMs` (2.0), `maxCatchUpSteps` (5).
 - **`/manifold stats`** (operators): live and measured counts, engine and measured-clock ms per tick (mean and max over
   the last 100 ticks), measured steps done and deferred, dilation, and the largest backlog.
+- **Adapted lines (#1144)** are components on the same clock and budget. Counting costs one map lookup per real
+  crossing at an edge (never a poll); whether a foreign mod runs is asked once a step per edge; grouping is pairwise
+  over the edges other mods use, only when that set changes. `AdapterTest` asks 100 adapted lines to fit the 2 ms
+  budget with nothing dropped (written, not yet run). `/manifold stats` counts adapted lines and how many replay.
 
 Measured on the dev Mac (JUnit, `MeasuredClockTest`, other agents' builds running): 1,000 measured components (250
 lines of producer, lane, machine, consumer) cost 0.013 ms of measured clock per tick on average (max 0.015 ms), 0.026 ms
@@ -140,6 +164,8 @@ Each phase is an issue under the epic #1139; done means the check in the issue p
 4. **Two clocks**: the measured step and the live-versus-measured test (#1143). *Built 2026-11-30, see
    "Performance".*
 5. **Adapters**: Create first (the mechanical press and crafter), then Oritech, IE, Crafts & Additions (#1144).
+   *Built 2026-11-30 for any mod behind the container and grid interface edges (item 5 above); the JUnit tests, the
+   100-line budget test and the Create press GameTest are written and compile, not yet run.*
 6. **Pollution and research** on the engine; MineTorio's kept systems (#1145).
 7. **Flywheel visuals** for lanes, items on lanes, nodes and miners (#1147). *Compile wiring done (Flywheel from
    Create's jar-in-jar, as `exile-compat` does); no visuals yet.*
