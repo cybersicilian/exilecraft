@@ -3,17 +3,21 @@
 
     python3 tools/progression/generators/bosses/legendary_monsters.py
 
-Writes every file under datapacks/exile-progression/data/legendary_monsters/ (and removes files there it no longer
-writes, so the folder is wholly this script's): boss and mob loot, chest loot, recipe removals and rewrites, the
+Writes every file under datapacks/exile-progression/data/legendary_monsters/ but the structures' chests, which are
+structure_loot.py's (#726, #988), and removes files there it no longer writes: boss and mob loot, recipe removals and rewrites, the
 structure biome tags that put each structure in its act ring, the Enderitium ore removal and the Warped Fungussus
-spacing. Needs no content index: every table is written out here. Afterwards run tools/progression/fixup_datapack.py
+spacing. Needs no content index: every table is written out here. Afterwards run
+`tools/progression/recipe_rules.py fold --ns legendary_monsters` (its recipe removals become the rule file), tools/progression/fixup_datapack.py
 and datapacks/tools/check_datapacks.py. Ledger rows: docs/progression/ledger/bosses.csv (edited directly). Notes:
 docs/progression/families/bosses.md, section "Legendary Monsters". Config: pack/config/legendary_monsters-common.toml.
 """
 import json
 import os
+import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
+sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
+from structure_tables import is_structure_table, report, skip  # noqa: E402  (chests are structure_loot.py's, #988)
 OUT = os.path.join(ROOT, "datapacks/exile-progression/data/legendary_monsters")
 NS = "legendary_monsters:"
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
@@ -284,6 +288,9 @@ def main():
     files = {}
     for part in (mob_tables(), chest_tables(), recipes(), world()):
         files.update(part)
+    # structure_loot.py grades the structures' chests by ring (#726): CHESTS stays as the family's notes, unwritten (#988)
+    for rel in [r for r in files if r.startswith("loot_table/") and skip(NS + r[len("loot_table/"):-len(".json")], files[r])]:
+        del files[rel]
     wrote = 0
     for rel, obj in sorted(files.items()):
         path = os.path.join(OUT, rel)
@@ -298,12 +305,14 @@ def main():
     for d, _, fs in os.walk(OUT):
         for f in fs:
             rel = os.path.relpath(os.path.join(d, f), OUT)
-            if rel not in files:
+            owned_elsewhere = rel.startswith("loot_table/") and is_structure_table(rel[len("loot_table/"):], {})
+            if rel not in files and not owned_elsewhere:
                 os.remove(os.path.join(d, f))
                 stale.append(rel)
     print("legendary_monsters: %d files (%d written, %d stale removed): %d loot tables, %d recipes off, %d rewritten, "
           "%d biome tags" % (len(files), wrote, len(stale), sum(k.startswith("loot_table/") for k in files),
                              len(REMOVE), len(EYES) + 1, len(BIOMES)))
+    report("legendary_monsters")
 
 
 if __name__ == "__main__":
