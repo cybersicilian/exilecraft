@@ -59,7 +59,12 @@
     "RecipeManagerRulesMixin",
     "KegHandUseMixin",
     "BeeRoomTemperatureMixin",
-    "BeeRoomHumidityMixin"
+    "BeeRoomHumidityMixin",
+    "CuttingBoardWorkMixin",
+    "FarmersItemDropMixin",
+    "BakingMatWorkMixin",
+    "CheeseFormWorkMixin",
+    "CheeseFormTakeMixin"
   ],
   "client": [
     "ActionBarMixin",
