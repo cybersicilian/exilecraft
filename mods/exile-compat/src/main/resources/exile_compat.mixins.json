@@ -23,7 +23,9 @@
     "undergarden.DenizenSpearGoalMixin",
     "undergarden.DenizenThrowMixin",
     "moremobvariants.ServerPayloadsMixin",
-    "ntgl.ConfigListingMixin"
+    "ntgl.ConfigListingMixin",
+    "cctweaked.StartupTabsMixin",
+    "cctweaked.ItemGroupsMixin"
   ],
   "client": [
     "SableStandupPortalMixin",

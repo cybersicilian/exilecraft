@@ -121,6 +121,9 @@ dependencies {
         localRuntime 'maven.modrinth:8pcjMDgj:iAzPpBdI'
         localRuntime 'maven.modrinth:QAGBst4M:kmN5PWk9'
     }
+    // CC: Tweaked 1.122.0 (Modrinth gu7yAYhd, version 2jhB1Ii4: the file pack/mods/cc-tweaked.pw.toml pins), in the dev run
+    // only with -PwithCC (runs TabsOnDemandGameTest, #968). The two mixins name its classes by string: no compile dependency.
+    if (project.hasProperty('withCC')) localRuntime 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
     // In the dev run only with -PwithNumismatics (runs NumismaticsGameTest), so the Sable patches' runs stay as they were.
     if (project.hasProperty('withNumismatics')) {
         localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"

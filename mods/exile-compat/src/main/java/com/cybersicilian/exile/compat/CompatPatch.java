@@ -54,7 +54,13 @@ public enum CompatPatch {
      * Weather2's windblown leaves take their colours from {@code weather2.LeafPalette}: the CoroUtil method it calls is
      * missing from the last CoroUtil for 1.21.1, so no leaf particle appeared and its thread spammed the log (#1096).
      */
-    WEATHER2_LEAF_COLOURS("LeafColorMixin", null, Mods.WEATHER2, Mods.COROUTIL);
+    WEATHER2_LEAF_COLOURS("LeafColorMixin", null, Mods.WEATHER2, Mods.COROUTIL),
+    /**
+     * CC: Tweaked builds every creative tab when the first computer asks for an item's groups, not at server start,
+     * where it held the server thread for up to a minute and more on every start and world load
+     * ({@code cctweaked.TabsOnDemand}, #968).
+     */
+    CC_TABS_ON_DEMAND(Set.of("StartupTabsMixin", "ItemGroupsMixin"), null, Mods.CC_TWEAKED);
 
     private final Set<String> mixins;
     private final Optional<String> replaces;
@@ -99,6 +105,7 @@ public enum CompatPatch {
         public static final String NTGL = "ntgl";
         public static final String WEATHER2 = "weather2";
         public static final String COROUTIL = "coroutil";
+        public static final String CC_TWEAKED = "computercraft";
 
         private Mods() {
         }
