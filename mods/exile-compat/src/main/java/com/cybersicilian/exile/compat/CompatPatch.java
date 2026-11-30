@@ -84,7 +84,17 @@ public enum CompatPatch {
      * Create: Advanced Electricity's camera texture sampler off: it baked every block's model on the render thread after
      * each join and kept them all (#1047); its camera falls back to map colours.
      */
-    ELECTRICITY_NO_TEXTURE_SAMPLER("BlockTextureSamplerMixin", null, Mods.ADVANCED_ELECTRICITY);
+    ELECTRICITY_NO_TEXTURE_SAMPLER("BlockTextureSamplerMixin", null, Mods.ADVANCED_ELECTRICITY),
+    /**
+     * Blocks and items the ledger cuts in a kept mod are never registered, for each mod listed as enabled in
+     * {@code config/exile_compat/unload.json} ({@code unload.CutIds}, #1106). Needs no other mod.
+     */
+    UNLOAD_CUT_IDS("RegisterEventUnloadMixin", null),
+    /**
+     * Mystical Agriculture's cut crops are taken out of its crop map before it registers their blocks, essences and
+     * seeds ({@code unload.CutCropsPlugin}, #1231). No mixin: MA calls the plugin.
+     */
+    MYSTICAL_CUT_CROPS(Set.of(), Set.of(), Mods.MYSTICAL_AGRICULTURE);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -134,6 +144,7 @@ public enum CompatPatch {
         public static final String GNKINETICS = "gnkinetics";
         public static final String IRIS = "iris";
         public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";
+        public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
 
         private Mods() {
         }

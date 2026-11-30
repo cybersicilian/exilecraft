@@ -24,7 +24,8 @@
     "cctweaked.StartupTabsMixin",
     "cctweaked.ItemGroupsMixin",
     "accessories.PlayerSlotsMixin",
-    "iris.ResourceLocationPathMixin"
+    "iris.ResourceLocationPathMixin",
+    "unload.RegisterEventUnloadMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",

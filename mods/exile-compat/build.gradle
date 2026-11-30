@@ -107,6 +107,9 @@ dependencies {
     // Accessories 1.1.0-beta.54 (project jtmvUHXj, version dy9BbDEy: the file pack/mods/accessories.pw.toml pins), only
     // compiled against: accessories.PoolKinds asks its slot kinds what an item is made for.
     compileOnly 'maven.modrinth:jtmvUHXj:dy9BbDEy'
+    // Mystical Agriculture 8.0.29 (project C95ReXie, version 4Wc9oVPI; MIT), the file pack/mods pins: only compiled
+    // against, for its plugin API (unload.CutCropsPlugin, #1231).
+    compileOnly 'maven.modrinth:C95ReXie:4Wc9oVPI'
     compileOnly "maven.modrinth:numismatics:${numismatics_version}"
     compileOnly "maven.modrinth:create:${create_version}"
     createJar "maven.modrinth:create:${create_version}"
