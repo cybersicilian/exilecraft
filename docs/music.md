@@ -1,13 +1,15 @@
 # Music: the track list and Suno prompts
 
 Draft, 2026-11-30. This is every piece of music the pack needs, where each one plays, and a prompt to make it in Suno.
-Nothing in the pack plays custom music yet; how it gets wired in is at the end ("Wiring").
+Nothing in the pack plays custom music yet; how it gets wired in is at the end ("Wiring"). When each track plays,
+how they hand over to each other, and the cutscenes they score are in [score-and-scenes.md](score-and-scenes.md).
 
 The design follows the story (`docs/inspiration/2026-11-29-story-acts-0-10.md`): the order **rang the stars down with
 bells**, and the Hollow Star **drew back**. So the score has one sound for each:
 
 - **The Toll** (the order, Resonance, the player): a slow four-note falling bell figure, D5, A4, G4, D4. It is the
-  title theme's first notes and comes back in every act, played on that act's instrument.
+  title theme's first notes and comes back in every act, played on that act's instrument. **In Act 0 it is only three
+  notes**: the fourth never comes until the first boss falls (F04). In Act 10 each Reach carries one of the four notes.
 - **The Draw** (the Hollow Star, the Dissonance): a bell played backwards, a swell that inhales and stops dead. It is
   the only sound the Hollow Star makes in the music, and it gets more frequent act by act.
 
@@ -40,14 +42,99 @@ carry the energy.
   structure even with no words.
 - Make two or more takes, keep the best, and extend it if it ends early. Pick takes that **end cleanly**, without a
   fade, so loops can be cut.
-- For the Toll to carry across the score, make **F01 Title** first, then use Suno's cover on it to seed the tracks that
-  quote the motif (marked **Toll** in the tables). That keeps the melody where a text prompt alone will drift.
+- **Append the group's house tail** (next section) to every Style, word for word.
 - Default Shape for an ambient track: `[Intro] [Theme] [Breakdown] [Theme] [Outro]`. For a boss:
-  `[Intro: tell] [Phase 1] [Build] [Phase 2] [Break] [Phase 3] [End: hard stop]`.
+  `[Intro: tell] [Phase 1] [Build] [Phase 2] [Break] [Phase 3] [End: hard stop]`. For an ambient bed:
+  `[Intro] [Drift] [Drift] [Outro]`.
+
+## Keeping it consistent
+
+Ninety-five tracks made over weeks, maybe by more than one person, have to sound like one score. These rules are how.
+
+**1. This file is the source of truth.** Change a prompt here first, then regenerate. A prompt tweaked only in Suno is
+lost the next time someone regenerates, and the score drifts.
+
+**2. The house tails.** Every Style ends with its group's tail, so every track shares a recording sound:
+
+| Tail | Groups | Append to Style |
+|---|---|---|
+| **Score** | F, O, U, S, D, and T01-T03 | `, cohesive game soundtrack, warm natural recording, close-miked acoustic instruments, soft room reverb, wide gentle dynamics, no modern pop production, no sound effects` |
+| **Fight** | B, and T04-T07 | `, cohesive game soundtrack, live orchestral recording, punchy but natural, no modern pop production, no risers, no sound effects` |
+| **Bed** | A | `, cohesive game soundtrack, ambient bed, no melody, no percussion, very slow evolution, very quiet, seamless, no sound effects` |
+
+And every Exclude ends with `, EDM, dubstep, trap, pop vocals, lo-fi hip hop, sound effects`.
+
+**3. No sound effects in the music.** The world makes its own (Ambient Sounds, the pack's cues, each boss's sound
+events). A bird or a thunderclap baked into a track doubles the real one and gives away the loop. Suggest a sound with
+an instrument instead: a flute trill for birdsong, timpani for thunder, a harp for running water.
+
+**4. Anchors first.** Five tracks set the sound for the rest. Make them first, in this order, and have Ian approve each
+before its group goes on:
+
+| Anchor | Sets | Judge against it |
+|---|---|---|
+| F01 Eleven Pods | the Toll's melody and the score's recording sound | everything |
+| O01 Landfall | the overworld's sound and pace | O, U, S, A |
+| U02 The Dissonance | the Draw | every track marked Draw |
+| B01 The Tolling Ring | the fight sound | B, T04-T07 |
+| T03 Hymn of the Hollowed | the sung voice | F05, B22 |
+
+Judge every new take by playing it straight after its anchor and its neighbours (the other tracks of its ring or act).
+If it doesn't sit beside them, it is the wrong take, however good it is alone.
+
+**5. The Toll.** Make every track marked Toll with Suno's cover from the approved F01, with the track's own Style, so
+the melody carries; a text prompt alone drifts. The Toll is always stated in D. Act 0's tracks keep it to three notes.
+
+**6. One model.** Make the whole score on one Suno model version and write it in the log. If the model changes
+partway, finish the current group on the old one, or remake that group's anchor on the new one first and judge
+everything after against it.
+
+**7. Voices.** When a sung take is approved, save it as a Persona (where the plan has them) and make the other tracks
+with that singer from it.
+
+**8. Reject a take when** any of these is true:
+- a voice sings where none should, or a choir garbles into fake words;
+- a ground track or bed has drums, or a bed has a melody;
+- it has a sound effect (rule 3);
+- it has modern pop sheen, risers, drops, sidechain pumping;
+- Suno's artefacts are audible: warbling sustained notes, smeared attacks, a metallic shimmer on cymbals, a sudden
+  change of mix halfway;
+- a looping track fades out instead of ending, or its tempo drifts;
+- it sounds like a melody someone would recognise;
+- it fails rule 4.
+
+**9. Log every kept take.** The cue sheet beside the file (`assets/<mod>/exile_music/<id>.json`) records where it
+came from as well as how to cut it:
+
+```json
+{"id": "o02", "title": "Rushlight", "suno": "<song link>", "model": "<version>", "take": 2,
+ "date": "2026-12-03", "style_sha": "<first 8 of sha1 of the Style line as written here>",
+ "bpm": 66, "beats_per_bar": 4, "sections": [{"name": "loop", "start": 0.0, "end": 148.4}]}
+```
+
+`tools/music/cut.py` warns when a Style here no longer matches its `style_sha`: that track is stale and wants a new
+take.
+
+**10. Mastering, the same for all.** Download the lossless file where the plan allows. `tools/music/cut.py` does the
+rest identically for every track:
+- integrated loudness matched to vanilla's music (measured once, written in the script); beds 10 LU below it; stings
+  at music level; true peak at most -1 dBTP;
+- 48 kHz stereo OGG Vorbis, quality 5;
+- loops closed with a two-beat crossfade at the loop point, ends cut on the beat with no fade.
+
+**11. Names.** Files are `<id>_<slug>.ogg` in lower case (`o02_rushlight.ogg`; sections add `_phase2`); the sound
+event is `exile_core:music.<id>`.
+
+**12. Adding a track.** Give it a group and the next ID, its act's instruments (the table above), its motif (Toll,
+Draw or none), its house tail, and a line in the track list. If it marks a moment, add it to the moment map in
+[score-and-scenes.md](score-and-scenes.md).
+
+**13. Rights.** Make the tracks on a paid Suno plan, so the group owns what it makes under Suno's terms (check the
+terms current when you start). The pack is private, but the tracks are still the group's.
 
 ## The track list
 
-75 tracks in seven groups. **Pri** is when it is needed: **1** for the first sessions (Acts 0 to 2), **2** for Acts 3 to
+95 tracks in eight groups. **Pri** is when it is needed: **1** for the first sessions (Acts 0 to 2), **2** for Acts 3 to
 6, **3** for Acts 7 to 10. Length is the target for one take. *Disc* means it is also a biome music disc (#1181): the
 recorder takes it in its biome.
 
@@ -55,12 +142,16 @@ recorder takes it in its biome.
 
 | ID | Title | Plays | Pri | Length | Notes |
 |---|---|---|---|---|---|
-| F01 | Eleven Pods | Title screen | 1 | 3:00 | Toll, first statement |
-| F02 | The Wake Hall | First wake; inside the Wake Hall | 1 | 2:30 | Toll |
-| F03 | Iteration | Sting on respawn at the pod | 1 | 0:15 | Toll, one bar |
-| F04 | A Rung Falls | Sting when a boss falls, under the Pod Log entry | 1 | 0:25 | Toll, major |
+| F01 | Eleven Pods | Title screen | 1 | 3:00 | Toll, three notes |
+| F02 | The Wake Hall | Scene W1 (first wake); inside the Wake Hall | 1 | 2:30 | Toll, three notes |
+| F03 | Iteration | Sting on respawn at the pod | 1 | 0:15 | Toll, three notes, unresolved |
+| F04 | A Rung Falls | Sting when a boss falls, under the Pod Log entry | 1 | 0:25 | Toll completed, major |
 | F05 | The Sky Fills With Stars | Ending, when the Hollow Star falls; credits | 3 | 3:30 | *Sung*. Toll |
 | F06 | Afterlight | The emptied Realm before the Echoes | 3 | 3:00 | Toll, Draw |
+| F07 | The Seal Breaks | Scene S2: the Dragon falls, the End's sky splits | 3 | 0:45 | Draw, huge |
+| F08 | The Cannon | Scene S4: the four keys, the beam, into the Dark Realm | 3 | 1:00 | Toll, all four notes |
+| F09 | The Twelfth Pod | Scene S6: the Archon wakes | 3 | 0:40 | Toll as a march, slow |
+| F10 | Eleven Names | Scene S1: the Archive's ledger | 2 | 0:40 | Toll |
 
 ### O: Overworld, by ring and biome
 
@@ -68,7 +159,7 @@ One general track per ring for vanilla and Terralith biomes in it, and one for e
 
 | ID | Title | Plays | Pri | Length | Notes |
 |---|---|---|---|---|---|
-| O01 | Landfall | The Wake ring (Act 0), general | 1 | 3:00 | Toll |
+| O01 | Landfall | The Wake ring (Act 0), general | 1 | 3:00 | Toll, three notes |
 | O02 | Rushlight | Sedgemere | 1 | 2:30 | Disc |
 | O03 | White Downs | Chalk Downs | 1 | 2:30 | Disc |
 | O04 | Withies | Hazel Coppice | 1 | 2:30 | Disc |
@@ -92,7 +183,7 @@ One general track per ring for vanilla and Terralith biomes in it, and one for e
 
 | ID | Title | Plays | Pri | Length | Notes |
 |---|---|---|---|---|---|
-| U01 | Copper Sings | Caves above Y 0 | 1 | 2:30 | Toll |
+| U01 | Copper Sings | Caves above Y 0 | 1 | 2:30 | Toll, three notes |
 | U02 | The Dissonance | Dissonance biomes and chiming spires | 1 | 3:00 | Draw |
 | U03 | The Deep | Below Y 0 (The Deep, #1170) | 2 | 3:00 | |
 | U04 | Hushwood | The Hushwood, the Deep Dark, Ancient Cities | 2 | 3:00 | Near silence |
@@ -130,10 +221,10 @@ One general track per ring for vanilla and Terralith biomes in it, and one for e
 | D05 | The Otherside | The Otherside | 2 | 3:00 | Near silence |
 | D06 | The Lock | The End | 3 | 3:00 | Draw |
 | D07 | Mare and Highlands | Orbit and the Moon | 3 | 3:30 | |
-| D08 | The Gearward | The motion Reach | 3 | 3:00 | Toll |
-| D09 | The Kiln | The heat Reach | 3 | 3:00 | Toll |
-| D10 | The Stormwire | The current Reach | 3 | 3:00 | Toll |
-| D11 | The Prism | The light Reach | 3 | 3:00 | Toll |
+| D08 | The Gearward | The motion Reach | 3 | 3:00 | Toll, its one note |
+| D09 | The Kiln | The heat Reach | 3 | 3:00 | Toll, its one note |
+| D10 | The Stormwire | The current Reach | 3 | 3:00 | Toll, its one note |
+| D11 | The Prism | The light Reach | 3 | 3:00 | Toll, its one note |
 | D12 | The Dark Realm | The Dark Realm | 3 | 3:00 | Draw only |
 
 ### B: Bosses
@@ -167,26 +258,52 @@ needs nothing new.
 | B21 | The Echoes | Afterlight | 3 | 3:30 | The Toll remembered, out of order |
 | B22 | The Archon | Afterlight | 3 | 4:00 | The title theme as a march, sung |
 
+### A: Ambient beds
+
+A bed is a quiet, melody-free texture that fills the long gaps between pieces, so the world is never quite empty and
+never busy. It sits under the music (the director's lowest layer): it fades out over 8 s when a piece starts and back
+in after it. Beds are in the key of their ring's general track, have no percussion and no tune, and sit 10 LU below
+the music. The story's silences (the first night, the night after the Warden, the Dark Realm) silence the beds too.
+
+| ID | Title | Plays | Pri | Length |
+|---|---|---|---|---|
+| A01 | First Light | The Wake ring, day | 1 | 4:00+ |
+| A02 | Cold Camp | The Wake ring, night | 1 | 4:00+ |
+| A03 | Fields Over | The Settling, day | 1 | 4:00+ |
+| A04 | Lamplit | The Settling, night | 1 | 4:00+ |
+| A05 | Wide Country | The Frontier, day | 2 | 4:00+ |
+| A06 | Wire and Stars | The Frontier, night | 2 | 4:00+ |
+| A07 | Frost Light | The Hardlands, day | 2 | 4:00+ |
+| A08 | Long Winter | The Hardlands, night | 2 | 4:00+ |
+| A09 | Smog Horizon | The Outlands, day | 3 | 4:00+ |
+| A10 | Heavy Sky | The Outlands, night | 3 | 4:00+ |
+| A11 | Hearth | Inside a home the room scanner counts | 1 | 4:00+ |
+| A12 | Grey Day | Any ring while it rains (replaces the ring's bed) | 1 | 4:00+ |
+| A13 | Under | Caves and mines above the Deep | 1 | 4:00+ |
+| A14 | Ember Bed | The Nether | 2 | 4:00+ |
+| A15 | Void Bed | The End | 3 | 4:00+ |
+| A16 | Stillness | Orbit and the Moon | 3 | 4:00+ |
+
 ## The prompts
 
 ### F: Frame
 
 **F01 Eleven Pods** (title)
-- Style: `instrumental, cinematic folk ambient, 70 bpm, D minor, felt piano and hammered dulcimer, a slow four-note falling bell motif (D, A, G, D) on a distant tower bell, warm cello drone, sparse and patient, wonder and loss, long reverb, starlit night, strings swell once then fall back to a lone bell`
+- Style: `instrumental, cinematic folk ambient, 70 bpm, D minor, felt piano and hammered dulcimer, a slow falling bell motif of three notes (D, A, G) on a distant tower bell that never resolves, the cello reaching for the missing fourth note, sparse and patient, wonder and loss, long reverb, starlit night, strings swell once then fall back to a lone bell`
 - Exclude: `vocals, drums, EDM, trap, rock`
-- Shape: `[Intro: one distant bell, four notes] [Theme: dulcimer takes the motif] [Swell: strings] [Bridge: a bell swell played backwards, cut short] [Outro: lone bell]`
+- Shape: `[Intro: one distant bell, three notes] [Theme: dulcimer takes the motif] [Swell: strings] [Bridge: a bell swell played backwards, cut short] [Outro: lone bell]`
 
 **F02 The Wake Hall**
-- Style: `instrumental, ambient, 60 bpm, D minor, cold glass pads, soft hum of old machinery, felt piano playing a four-note falling bell motif slowly, low whistle answers, sense of waking alone in a sealed hall, hopeful at the end`
+- Style: `instrumental, ambient, 60 bpm, D minor, cold glass pads, soft hum of old machinery, felt piano playing a three-note falling bell motif slowly that never resolves, low whistle answers, sense of waking alone in a sealed hall, hopeful at the end`
 - Exclude: `vocals, drums, EDM`
 
 **F03 Iteration** (sting)
-- Style: `instrumental, short sting, 15 seconds, a cryopod hiss, then a single handbell plays a four-note falling motif, felt piano chord, D minor resolving to D major, quiet`
+- Style: `instrumental, short sting, 15 seconds, a soft noise swell, then a single handbell plays three falling notes and stops short, felt piano chord left unresolved, D minor, quiet`
 - Exclude: `vocals, drums, long intro`
 - Shape: `[Intro] [End]`
 
 **F04 A Rung Falls** (sting)
-- Style: `instrumental, triumphant short sting, 25 seconds, tower bells peal a four-note falling motif in D major, horns answer, timpani roll, warm and earned, ends on a held chord`
+- Style: `instrumental, triumphant short sting, 25 seconds, tower bells peal a four-note falling motif in D major, the last note finally arriving, horns answer, timpani roll, warm and earned, ends on a held chord`
 - Exclude: `vocals, EDM, fade out`
 - Shape: `[Intro] [Fanfare] [End]`
 
@@ -230,18 +347,36 @@ needs nothing new.
 - Style: `instrumental, ambient orchestral, 56 bpm, D major, high sustained strings, wordless choir far away, a four-note falling bell motif played softly then answered by the same bell played backwards, an empty place after a battle, uncertain peace`
 - Exclude: `drums, EDM, vocals with words`
 
+**F07 The Seal Breaks** (scene S2)
+- Style: `instrumental, cinematic orchestral, 60 bpm building to 120, E minor, a sharp glass-bell strike, low brass and wordless female voice rising, bell swells played backwards growing enormous, the sky splitting open, awe and fear, ends on one meteor-like impact`
+- Exclude: `EDM, dubstep, words`
+- Shape: `[Intro: a glass-bell strike] [Rise] [Climax: the sky splits] [End: impact, hard stop]`
+
+**F08 The Cannon** (scene S4)
+- Style: `instrumental, cinematic orchestral with choir and synths, 90 bpm, D minor to D major, four bells each struck once in turn, a vast machine charging, rising strings and choir, a beam fired into the sky, triumphant then swallowed by silence`
+- Exclude: `EDM drops, dubstep, words`
+- Shape: `[Intro: four bells, one by one] [Charge] [Fire] [Ascent] [End: white silence]`
+
+**F09 The Twelfth Pod** (scene S6)
+- Style: `instrumental, cinematic, 66 bpm, D minor, a cold shimmer, a slow processional march on low brass and timpani built from a four-note falling bell motif, a single choir chord as he stands, grand and unsettling`
+- Exclude: `EDM, words`
+
+**F10 Eleven Names** (scene S1)
+- Style: `instrumental, intimate cinematic, 60 bpm, D minor, felt piano and solo cello, eleven soft bell strikes, the four-note falling motif played once very quietly, recognition and grief`
+- Exclude: `drums, EDM, words`
+
 ### O: Overworld
 
 **O01 Landfall** (the Wake ring)
-- Style: `instrumental, pastoral folk ambient, 72 bpm, G major, solo hammered dulcimer, nylon guitar, low whistle, light frame drum, birdsong room, a four-note falling motif on a small handbell now and then, open sky, the first morning, making do`
+- Style: `instrumental, pastoral folk ambient, 72 bpm, G major, solo hammered dulcimer, nylon guitar, low whistle, light frame drum, high flute trills like birdsong, three falling notes on a small handbell now and then with the fourth left unplayed, open sky, the first morning, making do`
 - Exclude: `vocals, electric guitar, synth, EDM`
 
 **O02 Rushlight** (Sedgemere)
-- Style: `instrumental, gentle folk ambient, 66 bpm, F major, nylon guitar and soft low whistle, water lapping, slow river, reeds in wind, frogs at dusk, calm and green`
+- Style: `instrumental, gentle folk ambient, 66 bpm, F major, nylon guitar and soft low whistle, rippling harp like a slow river, calm and green at dusk`
 - Exclude: `vocals, drums, synth`
 
 **O03 White Downs** (Chalk Downs)
-- Style: `instrumental, pastoral, 80 bpm, D mixolydian, hammered dulcimer, fiddle drone, sheep bells far off, wide rolling hills, short grass and white chalk, bright and dry, a knapper's tapping as percussion`
+- Style: `instrumental, pastoral, 80 bpm, D mixolydian, hammered dulcimer, fiddle drone, small pastoral bells far off, wide rolling hills, short grass and white chalk, bright and dry, a knapper's tapping as percussion`
 - Exclude: `vocals, synth, EDM`
 
 **O04 Withies** (Hazel Coppice)
@@ -253,15 +388,15 @@ needs nothing new.
 - Exclude: `vocals, synth, EDM, rock`
 
 **O06 Peat Smoke** (Blackmoss Fen)
-- Style: `instrumental, dark folk ambient, 60 bpm, E minor, bowed psaltery and low whistle, drone of bog water, slow smoke, distant crows, black pools and white bog cotton, melancholy but safe`
+- Style: `instrumental, dark folk ambient, 60 bpm, E minor, bowed psaltery and low whistle, low reed drone, slow smoke, black pools and white bog cotton, melancholy but safe`
 - Exclude: `vocals, drums, synth`
 
 **O07 Heather Honey** (Heathmoor)
-- Style: `instrumental, upland folk, 84 bpm, G mixolydian, fiddle and euphonium, humming bees, wind over moor, purple heather, granite tors, a hiker's steady pace, warm`
+- Style: `instrumental, upland folk, 84 bpm, G mixolydian, fiddle and euphonium, low strings humming like bees, breathy flute, purple heather, granite tors, a hiker's steady pace, warm`
 - Exclude: `vocals, synth, EDM`
 
 **O08 Fogwood** (Fogwood)
-- Style: `instrumental, misty ambient folk, 58 bpm, D dorian, felt piano and nylon guitar heavily reverbed, soft foghorn far away, dripping moss, ferns, close grey air, mysterious and gentle`
+- Style: `instrumental, misty ambient folk, 58 bpm, D dorian, felt piano and nylon guitar heavily reverbed, a low horn far away, soft plucked harp drips, ferns, close grey air, mysterious and gentle`
 - Exclude: `vocals, drums, EDM`
 
 **O09 The Frontier** (the Frontier ring)
@@ -273,15 +408,15 @@ needs nothing new.
 - Exclude: `vocals, EDM`
 
 **O11 Saltcrust** (Saltcrust Flats)
-- Style: `instrumental, minimal ambient, 62 bpm, A lydian, glass harmonica and soft synth pad, shimmer over white glare, crunching footsteps as rhythm, empty and bright, heat haze`
+- Style: `instrumental, minimal ambient, 62 bpm, A lydian, glass harmonica and soft synth pad, shimmer over white glare, a soft brushed rhythm, empty and bright, heat haze`
 - Exclude: `vocals, drums, EDM`
 
 **O12 Sinkwater** (Sinkwater Karst)
-- Style: `instrumental, jungle ambient, 78 bpm, F lydian, marimba and kalimba, water drips into deep pools, light hand percussion, turquoise water, birdcalls, curious and lush`
+- Style: `instrumental, jungle ambient, 78 bpm, F lydian, marimba and kalimba, plucked drips into deep pools, light hand percussion, turquoise water, flute calls, curious and lush`
 - Exclude: `vocals, EDM, trap`
 
 **O13 Stormglass** (Stormglass Erg)
-- Style: `instrumental, desert storm ambient, 88 bpm, C# minor, oud-like plucked strings over an analogue synth drone, rumbling thunder, sudden electric crackles, wind over dunes, tense and grand`
+- Style: `instrumental, desert storm ambient, 88 bpm, C# minor, oud-like plucked strings over an analogue synth drone, timpani rolls like thunder, sudden synth crackles, breathy synth wind over dunes, tense and grand`
 - Exclude: `vocals, EDM drops`
 
 **O14 The Hardlands** (the Hardlands ring)
@@ -289,7 +424,7 @@ needs nothing new.
 - Exclude: `vocals, EDM, synth leads`
 
 **O15 Steam Over Snow** (Smokewater Hollows)
-- Style: `instrumental, winter ambient, 60 bpm, E major, celesta and felt piano, warm pad like steam rising, bubbling springs, snow falling, a warm place in deep cold, comforting`
+- Style: `instrumental, winter ambient, 60 bpm, E major, celesta and felt piano, warm pad like steam rising, bubbling celesta, slow descending chimes like snow, a warm place in deep cold, comforting`
 - Exclude: `vocals, drums`
 
 **O16 Tusk Steppe** (Tusk Steppe)
@@ -301,7 +436,7 @@ needs nothing new.
 - Exclude: `vocals, EDM drops`
 
 **O18 Stonewood** (Stonewood Barrens)
-- Style: `instrumental, sparse desert ambient, 64 bpm, F# minor, kalimba and glass chimes, low synth drone, dry wind through petrified trees, opal glints, a forest turned to stone, still and eerie`
+- Style: `instrumental, sparse desert ambient, 64 bpm, F# minor, kalimba and glass chimes, low synth drone, breathy flute through hollow stone, opal glints, a forest turned to stone, still and eerie`
 - Exclude: `vocals, drums`
 
 **O19 Starfall Night**
@@ -311,7 +446,7 @@ needs nothing new.
 ### U: Underground
 
 **U01 Copper Sings** (caves)
-- Style: `instrumental, cave ambient, 58 bpm, A minor, struck copper pipes and metal bowls, water drips, deep reverb, a four-note falling motif on a ringing copper pipe, curiosity in the dark`
+- Style: `instrumental, cave ambient, 58 bpm, A minor, struck copper pipes and metal bowls, plucked drips on metal, deep reverb, three falling notes on a ringing copper pipe that stop short, curiosity in the dark`
 - Exclude: `vocals, EDM`
 
 **U02 The Dissonance**
@@ -319,11 +454,11 @@ needs nothing new.
 - Exclude: `vocals, drums, EDM`
 
 **U03 The Deep**
-- Style: `instrumental, deep underground ambient, 50 bpm, C minor, sub bass pressure, slow breaths, a canary chirp far away, slow metallic groans, darkness and weight, a heartbeat at the end`
+- Style: `instrumental, deep underground ambient, 50 bpm, C minor, sub bass pressure, slow breath-like swells, a high piccolo note far away, slow metallic groans, darkness and weight, a heartbeat at the end`
 - Exclude: `vocals, EDM`
 
 **U04 Hushwood** (and the Deep Dark)
-- Style: `instrumental, near-silent ambient, 40 bpm, very sparse, long silences, one soft sub drone, a single bell far away every thirty seconds, faint clicks, the sense that something is listening`
+- Style: `instrumental, near-silent ambient, 40 bpm, very sparse, long silences, one soft sub drone, a single bell far away every thirty seconds, faint woodblock clicks, the sense that something is listening`
 - Exclude: `vocals, drums, melody, EDM`
 
 **U05 Starwake**
@@ -333,7 +468,7 @@ needs nothing new.
 ### T: Towns, events and nights
 
 **T01 The Commons** (town by day)
-- Style: `instrumental, cozy village folk, 96 bpm, G major, accordion and fiddle, nylon guitar, hand claps, a town bell, market chatter feel, friends and neighbours, warm and busy`
+- Style: `instrumental, cozy village folk, 96 bpm, G major, accordion and fiddle, nylon guitar, hand claps, a town bell, bustling, friends and neighbours, warm and busy`
 - Exclude: `vocals, EDM, rock`
 
 **T02 Harvest Moon Jig** (festivals)
@@ -383,7 +518,7 @@ needs nothing new.
 - Exclude: `vocals, EDM drops`
 
 **T07 Wreckers**
-- Style: `instrumental, pirate folk action, 128 bpm, E minor, fiddle and accordion, heavy stomps, ratchets and chains, lanterns on a stormy coast, raiders after the cargo`
+- Style: `instrumental, pirate folk action, 128 bpm, E minor, fiddle and accordion, heavy stomps, ratchets and anvil, lanterns on a stormy coast, raiders after the cargo`
 - Exclude: `vocals, EDM`
 
 ### S: Structures
@@ -407,7 +542,7 @@ needs nothing new.
 ### D: Dimensions and the Reaches
 
 **D01 Forges Kept Hot** (the Nether)
-- Style: `instrumental, dark industrial orchestral, 84 bpm, C phrygian, anvils and forge hammers in rhythm, low brass, male choir humming, lava rumble, forges kept hot for masters who never came back, oppressive heat`
+- Style: `instrumental, dark industrial orchestral, 84 bpm, C phrygian, anvils and forge hammers in rhythm, low brass, male choir humming, low rumbling timpani, forges kept hot for masters who never came back, oppressive heat`
 - Exclude: `vocals with words, EDM drops`
 
 **D02 Undergarden**
@@ -431,23 +566,23 @@ needs nothing new.
 - Exclude: `drums, EDM`
 
 **D07 Mare and Highlands** (orbit and the Moon)
-- Style: `instrumental, space ambient, 70 bpm, D major, analogue space synths, slow arpeggio, soft brass chord, breathing in a suit, vacuum silence between phrases, Earth hanging in the sky, lonely and huge`
+- Style: `instrumental, space ambient, 70 bpm, D major, analogue space synths, slow arpeggio, soft brass chord, slow breath-like synth swells, vacuum silence between phrases, Earth hanging in the sky, lonely and huge`
 - Exclude: `vocals, EDM drops`
 
 **D08 The Gearward** (motion)
-- Style: `instrumental, clockwork orchestral, 108 bpm, B minor, ticking escapements, pizzicato strings, tubular bells play a four-note falling motif out of time, gears turning in vast halls, a world that fell too fast`
+- Style: `instrumental, clockwork orchestral, 108 bpm, B minor, ticking escapements, pizzicato strings, one deep tubular bell note held and returning out of time, gears turning in vast halls, a world that fell too fast`
 - Exclude: `vocals, EDM`
 
 **D09 The Kiln** (heat)
-- Style: `instrumental, molten orchestral, 76 bpm, C minor, glass harmonica over roaring low brass, singing hot glass, choir humming, a sea of melted glass, a four-note falling bell motif on glass bells`
+- Style: `instrumental, molten orchestral, 76 bpm, C minor, glass harmonica over roaring low brass, singing hot glass, choir humming, a sea of melted glass, one glass bell note held and returning`
 - Exclude: `vocals with words, EDM`
 
 **D10 The Stormwire** (current)
-- Style: `instrumental, electric orchestral, 116 bpm, F# minor, crackling synth arpeggios, plucked strings, hum of power lines, thunder, a four-note falling bell motif on an electric organ, restless current`
+- Style: `instrumental, electric orchestral, 116 bpm, F# minor, crackling synth arpeggios, plucked strings, a buzzing synth hum, timpani like thunder, one electric organ note held and returning, restless current`
 - Exclude: `vocals, EDM drops`
 
 **D11 The Prism** (light)
-- Style: `instrumental, crystalline ambient, 72 bpm, E major, glass bells, celesta, shimmering choir without words, light split into colours, a four-note falling motif inverted and rising, beautiful and cold`
+- Style: `instrumental, crystalline ambient, 72 bpm, E major, glass bells, celesta, shimmering choir without words, light split into colours, one high glass bell note held and returning, beautiful and cold`
 - Exclude: `drums, EDM`
 
 **D12 The Dark Realm**
@@ -486,7 +621,7 @@ needs nothing new.
 - Exclude: `vocals with words, dubstep`
 
 **B08 The Gale Orrery**
-- Style: `instrumental, sweeping boss battle, 3/4 waltz at 150 bpm, G minor, howling wind, whirling strings, brass armillary chimes, harp runs, timpani, gusts that push the whole orchestra, then a sheltered quiet moment`
+- Style: `instrumental, sweeping boss battle, 3/4 waltz at 150 bpm, G minor, howling strings like wind, whirling strings, brass armillary chimes, harp runs, timpani, gusts that push the whole orchestra, then a sheltered quiet moment`
 - Exclude: `vocals, EDM`
 
 **B09 The Warden**
@@ -548,21 +683,73 @@ needs nothing new.
 - Exclude: `EDM, rock, pop`
 - Lyrics: `[Intro: bell] [March: choir "ah"] [Build] [Choir: "oh"] [Climax: full] [Outro: single bell]`
 
+### A: Ambient beds
+
+Every bed takes the **Bed** tail, Exclude `vocals, drums, melody, percussion` plus the common Exclude, and the bed
+Shape. Extend a take until it passes four minutes; the cutter closes the loop.
+
+**A01 First Light** (Wake, day)
+- Style: `instrumental, G major, slow evolving pad of bowed dulcimer harmonics and soft whistle breath tones, warm, open, early morning`
+
+**A02 Cold Camp** (Wake, night)
+- Style: `instrumental, D minor, low cello drone with faint handbell harmonics far off, sparse, cold, starry`
+
+**A03 Fields Over** (Settling, day)
+- Style: `instrumental, Bb major, soft horn chord swells, the hum of a distant tower bell left ringing, warm, homely`
+
+**A04 Lamplit** (Settling, night)
+- Style: `instrumental, F major, warm reed-organ pad and a euphonium pedal tone, quiet houses, safe`
+
+**A05 Wide Country** (Frontier, day)
+- Style: `instrumental, E minor, warm analogue synth pad and bowed vibraphone, big open air`
+
+**A06 Wire and Stars** (Frontier, night)
+- Style: `instrumental, B minor, glassy synth pad over a very low electrical hum, cool and wide`
+
+**A07 Frost Light** (Hardlands, day)
+- Style: `instrumental, C minor, low string drone and cold glass harmonics, bright, hard, still`
+
+**A08 Long Winter** (Hardlands, night)
+- Style: `instrumental, C minor, sub drone and slow distant low brass swells, endurance`
+
+**A09 Smog Horizon** (Outlands, day)
+- Style: `instrumental, B minor, slightly detuned organ pad, slow hazy swells, heavy air`
+
+**A10 Heavy Sky** (Outlands, night)
+- Style: `instrumental, F# minor, granular pad, now and then a bell swell played backwards that stops dead, unease`
+
+**A11 Hearth** (a home)
+- Style: `instrumental, D major, warm felt piano chord tones left to ring and a soft low pad, tape warmth, comfort, shelter`
+
+**A12 Grey Day** (rain)
+- Style: `instrumental, A minor, soft muted piano chord tones and cello harmonics, grey, gentle, patient`
+
+**A13 Under** (caves)
+- Style: `instrumental, A minor, deep sub drone with slow metallic resonances like struck copper ringing out, dark, close`
+
+**A14 Ember Bed** (Nether)
+- Style: `instrumental, C phrygian, low male choir hum held as a pad, heat-shimmer synth, oppressive`
+
+**A15 Void Bed** (End)
+- Style: `instrumental, E minor, granular void pad, breath-like synth swells, vast and empty`
+
+**A16 Stillness** (orbit and the Moon)
+- Style: `instrumental, D major, slow analogue space pad, very still, Earth far away`
+
 ## Wiring
 
-Nothing plays custom music yet, and no music mod is in the pack. The plan, tracked in the issue linked from
-`HANDOFF.md`:
+Nothing plays custom music yet, and no music mod is in the pack. Exile Core's music director plays all of it
+([score-and-scenes.md](score-and-scenes.md) "The music director"); the issues are linked from `HANDOFF.md`.
 
-- **Files.** Each track as stereo OGG Vorbis, under the owning mod's `assets/<mod>/sounds/music/`, with
-  `"stream": true` in `sounds.json`. Normalise to the loudness of vanilla's music (measure one vanilla track and match
-  it) so ours doesn't jump out.
-- **Biomes (O, U).** Our biomes are data from `tools/gen_wake.py` and its siblings; 1.21.1's biome `effects.music`
-  takes one sound event with a delay range. Vanilla and Terralith biomes get their ring's general track through a
-  small client hook in Exile Wilderness that reads the ring layout.
-- **Dimensions (D).** By the dimension's biomes the same way; for other mods' dimensions, the same client hook.
-- **Towns, events, structures (T, S).** Exile Core's AREA trigger (#1169) and the event code pick the situational
-  music; the client hook plays it.
-- **Bosses (B).** A `music` field on the FrontierBoss primitive (`docs/bosses/README.md`), played to everyone in the
-  arena and replacing the current track; the vanilla reworks (Warden, Wither, Dragon) get it through the same mixins.
-- **Stings (F03, F04).** The pod respawn and `Resonance.bossFell`.
+- **Files.** Each track as cut by `tools/music/cut.py` (rules 9 to 11 above), under the owning mod's
+  `assets/<mod>/sounds/music/`, with `"stream": true` in `sounds.json`, and its cue sheet in
+  `assets/<mod>/exile_music/`.
+- **Ground and beds (O, U, D, A).** Our biomes name their track in `effects.music`, written by `tools/gen_wake.py` and
+  its siblings. For vanilla, Terralith and other mods' biomes and dimensions the director reads the ring layout and
+  the dimension. Beds follow the ring and the time of day.
+- **Towns, events, structures (T, S, A11).** Exile Core's AREA trigger (#1169), the room scanner's home and the event
+  code push a Place or Event layer.
+- **Bosses (B).** The FrontierBoss primitive's `music` field; its synced PHASE picks the section. The vanilla reworks
+  (Warden, Wither, Dragon) push it through their mixins.
+- **Stings and scene cues (F).** The pod respawn, `Resonance.bossFell`, and each scene's timeline.
 - **Discs (#1181).** Each *Disc* track becomes a biome music disc: the recorder takes it in its biome.

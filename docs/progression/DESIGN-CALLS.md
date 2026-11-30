@@ -3499,6 +3499,29 @@ Ian chose "Rebuild wires, drop it": the four wire colours and the facades are Ex
 6. **Not checked in a client yet.** GameTests prove the colours, the flow, the rate and the facades; the look (strands,
    facade tint, reveal) waits for a client check, #1252.
 
+## Score and scenes (#1245, #1255-#1257, 30 Nov 2026)
+
+Ian: "choreograph the soundtracks and make sure we have cinematic cutscenes ... an emotional experience", then "we
+also need ambient music and instructions on how to preserve consistency". Design in `docs/score-and-scenes.md`,
+tracks in `docs/music.md`. Defaults taken; Ian can overrule any:
+
+1. **Few, short scenes at the story's hinges only**: the Wake, act and arrival vistas, a reveal and a fall per boss,
+   seven story scenes and the credits. Never while anyone can be hurt; group scenes hold the fight.
+2. **Anyone can skip their own view, always** (hold Sneak); a seen scene plays short. Fewer clicks, and no one waits.
+3. **Only names in the letterbox; speech is a world bubble.** Keeps `docs/feedback.md`'s rule; the kill cam and act
+   card are the precedent.
+4. **The Toll grows up**: three notes in Act 0, completed by the first boss's fall, one note per Reach, whole again at
+   the end; the Draw is silenced when the Hollow Star falls.
+5. **Silence is scored**: the first night, the breath after each fall, the night after the Warden.
+6. **Ambient beds** (16, music.md group A) fill the gaps under the music, melody- and percussion-free, 10 LU below.
+7. **Consistency by anchors, house tails, a take log and one mastering chain** (music.md "Keeping it consistent");
+   no sound effects in music, since the world and Ambient Sounds make them.
+8. **Tells beat the score**: music dips under every boss tell; everything tuned in the world rings in the Toll's notes.
+9. **The credits tell the group's story first** (Iterations, first finds, last blows), then the makers and the mods.
+10. **No Suno connector**: Suno has no public API, and the third-party MCP servers drive it with the user's session
+    cookie, which agents won't install or handle. Generation goes through PixelLab's music tool or by hand in Suno
+    (Ian's call, below).
+
 ## Progression on advancements; Leads and other advancements gone (30 Nov 2026)
 
 Ian: "Let's ditch the quest book and all advancements, and then use the advancement system to rework the entire

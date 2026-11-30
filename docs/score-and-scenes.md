@@ -1,0 +1,330 @@
+# Score and scenes: the soundtrack, the cutscenes, and how they flow
+
+Draft, 2026-11-30 (Ian: "choreograph the soundtracks and make sure we have cinematic cutscenes to make it all flow
+together into an emotional experience"). The tracks and their Suno prompts are in [music.md](music.md); the story they
+serve is `docs/inspiration/2026-11-29-story-acts-0-10.md`. This document says **when** each piece plays, **what the
+camera does** at the moments that matter, and **what we build** to do both. Defaults are applied where the choice is
+ours; Ian's open choices are at the end.
+
+## The shape of it
+
+The campaign is a long game played by a group over weeks, so the emotion comes from three things repeated with
+discipline, not from many cutscenes:
+
+1. **A motif that grows up.** The Toll (the order's four-note falling bell figure) starts unfinished and is only
+   completed at the very end. The Draw (a bell played backwards: the Hollow Star) creeps in and is silenced at the end.
+   Players hear the story's progress before they read it.
+2. **Silence as a beat.** After every big moment the music stops for a while. The loudest moment in the pack is the
+   quiet night after the Warden falls.
+3. **Short scenes at the hinges.** The camera only takes over at the story's hinges (waking, a new act, a boss
+   appearing and falling, the cannon, the ending), for seconds, never while anyone can be hurt, and always skippable.
+
+## The arc, act by act
+
+**Heat** is the music's energy where you live in that act, 1 (a lone instrument, long gaps) to 5 (full and frequent).
+The act-opening vista's shot comes from the story's "The sky" column.
+
+| Act | What it should feel like | Heat | The Toll | The Draw | Silence | The act's opening vista |
+|---|---|---|---|---|---|---|
+| 0 Landfall | alone, cold, curious; small wins | 1 | **three notes only; the fourth never comes** | none | long gaps (4-8 min) | (the Wake instead) sparse stars, dark gaps, the Hollow Star small |
+| 1 Tolling Ring | a home; bells across fields | 2 | completed for the first time when the Ring falls, then whole | none | 3-6 min | the first Starfall night: shards streak over the pod roof |
+| 2 Matriarch | beauty turning sour | 2 | whole, on glass | **first heard** in the Dissonance only | 3-6 min | the Hollow Star's glow pointing at the Dissonance |
+| 3 Mossback | machines that stopped mid-task | 3 | on vibraphone, ticking | rare | 3-5 min | unchanged sky; the camera finds a stalled works instead |
+| 4 Foundry Keeper | weight, being chosen | 3 | low brass | rare | 3-5 min | the order's constellations, shaped like machine signs |
+| 5 Heat and Storm | the war plan; scale | 4 | full orchestra | occasional | 2-4 min | the Hollow Star larger, through the Orrery's gimbal |
+| 6 Warden | listening; holding still | 1 | one far bell only | occasional | **longest**: 6-10 min; the night after the Warden, none | the sky quiet (no starfall, no music) |
+| 7 Wither | doubt; the Hollowed have a point | 4 | traded with the Hymn's melody | frequent | 2-4 min | the Hollow Star visibly larger over smog |
+| 8 Dragon | the sky opening | 4 | high, wordless voice | frequent, louder | 2-4 min | the Second Starfall: meteors and the Starwake rising |
+| 9 Second wave | war engines waking; resolve | 5 | brass fanfare | frequent | 2-3 min | the four Reach stars as faint rings round the Hollow Star |
+| 10 Reaches | four worlds, one note each | 5 | **one note per Reach**, carried by its instrument | in every Reach as it goes sour | 2-3 min | each Reach's own sky; the overworld darker per key |
+| 10 Dark Realm | the void; nothing speaks | 5 at the fight, else 1 | only in the Hollow Star fight, all four notes together | everywhere, then **silenced for good** | none but the drone | (the Cannon scene) |
+| Afterlight | was it right? | 2 | the Archon's march (the Toll as a triumph) against the group's | none | long | the stars holding their places |
+
+Two consequences for the tracks (already in [music.md](music.md)'s prompts): Act 0's tracks quote only the first
+three notes, and F04 (the boss-fall sting) is the first place a player hears all four.
+
+## The moment map
+
+Everything that happens from the first login to Afterlight, in order. **Scene** names the cutscene (catalogue
+below); **Music** the cue; **After** what the score does next.
+
+| # | Moment | Scene | Music | After |
+|---|---|---|---|---|
+| 1 | The title screen | none (panorama of the Wake Hall) | F01 Eleven Pods | |
+| 2 | First login | **W1 The Wake** | F02 The Wake Hall (three notes) | 2 min of silence, then O01 Landfall |
+| 3 | Any later death and respawn at the pod | none (the pod's own hiss and frost) | F03 Iteration | 60 s silence |
+| 4 | First night outside | none | none: the first night is silent | ground music resumes at dawn |
+| 5 | Act 1 opens (the chapter's leads close) | **V1 act vista** | O05's opening bars | ground music resumes after its gap |
+| 6 | The Tuning Fork at night: the Ring wakes | **R1 reveal** | B01 intro, then its phases | |
+| 7 | The Ring's Last Hour (twelve strokes) | none (it is a fight; the strokes and the star streaks are the spectacle) | B01's last section | |
+| 8 | The Ring falls | **F1 fall** (kill cam's boss shot, longer) | hard stop on the blow, 2 s, then F04: **the Toll completes** | 90 s breath, no music |
+| 9 | Each Starfall night after | none | O19 Starfall Night replaces the ground track | |
+| 10 | First step into the Dissonance | none | U02 crossfades in: the Draw's first appearance | |
+| 11 | Acts 2-5, each act | **V2-V5** | the ring's opening bars | |
+| 12 | Each rung's boss | **R reveal, F fall** | its theme; F04 | 90 s breath |
+| 13 | First entry to the Nether, Twilight, Aether, Undergarden | **A arrival vista** | the dimension's opening bars | |
+| 14 | The Archive: the Wake Hall ledger with eleven names | **S1 Eleven Names** | F10 Eleven Names | 2 min silence |
+| 15 | The Warden falls | **F fall** | F04, then **no music until dawn**; the sky has no stars that night | |
+| 16 | The Wither falls | **F fall** with the freed star rising from its cage | F04 | 90 s breath |
+| 17 | The Ender Dragon falls | **S2 The Seal Breaks** | F07 The Seal Breaks | Act 8's vista when the player next sees the overworld sky |
+| 18 | A hangar's war engine wakes (three times) | **S3 The Engine Wakes** | the hangar's boss intro bars | |
+| 19 | First arrival in each Reach | **A arrival vista** | the Reach track's opening; its Toll note prominent | |
+| 20 | Each Reach key taken | **F fall** | F04 with that Reach's note held | the overworld sky one step darker |
+| 21 | The four keys in the Stellar Cannon | **S4 The Cannon** | F08 The Cannon | the Dark Realm |
+| 22 | The Dark Realm | none | D12 drone only | |
+| 23 | The Hollow Star wakes | **R reveal** | B20 intro | |
+| 24 | The Opening (the front face falls) | **G glance**, only if nothing can hit anyone in it; else none | B20 section change on the bar | |
+| 25 | The Hollow Star falls | **S5 The Sky Fills With Stars** | the Draw stops; F05 begins | **Credits** |
+| 26 | The twelfth pod opens | **S6 The Twelfth Pod** | F09 The Twelfth Pod | F06 Afterlight |
+| 27 | The Echoes, then the Archon | **R reveal, F fall** each | B21, B22 | F05's last chorus over the stars |
+| 28 | The Recurrence (boss rush) | short reveals only (3 s) | each theme's intro jumps straight to phase 1 | |
+
+## The cutscenes
+
+### The rules every scene follows
+
+- **Never while anyone can be hurt.** A personal scene waits until no mob is hunting the player (the kill cam's
+  `KillCams.inDanger` test), the player is on the ground and no screen is open; if that takes over 60 s it is dropped
+  and stays replayable from the Ledger. A group scene freezes its fight: the boss is untargetable and still, attacks
+  are paused, and everyone in it takes no damage until it ends.
+- **Short.** Vista 8-12 s, reveal 6-10 s, fall 6-12 s, glance at most 3 s, story scene at most 30 s (the ending 60 s,
+  before the credits).
+- **Skippable, one input.** Holding Sneak for a second skips your own view; the letterbox closes. In a group scene
+  the others keep watching and the fight still waits for the scene's end, so a skip never costs anyone. A scene you
+  have seen plays its short form after that (a reveal is 3 s; a vista is skipped).
+- **No narration text.** The letterbox may carry a name (an act, a boss, a place), as the kill cam and act card
+  already do. Anyone who speaks speaks in the world: a `Cue.say` bubble. Nothing else is written on screen.
+- **The world keeps running** for a personal scene (as the kill cam's does). Your body stays where it is and is drawn
+  in shot.
+- **Music is part of the scene.** Every scene names its cue, and the music director starts it on the scene's first
+  frame.
+- **Replay from the Ledger.** The Library tab lists the scenes you have seen; one click replays one where you stand.
+
+### The catalogue
+
+Five kinds; three are templates filled with data, so they cost per instance only a JSON file.
+
+| Kind | Who sees it | Template or bespoke | Instances |
+|---|---|---|---|
+| **V** act vista | the player who reached the act | template: rise from the player, tilt to the sky (or a landmark), name in the letterbox | 10 (Acts 1-10) |
+| **A** arrival vista | the player arriving | template: the same rise, anchored at the portal exit | 12 (dimensions and Reaches) |
+| **R** reveal | everyone in the arena | template: low orbit onto the boss as it wakes, its name in the letterbox; the boss's own intro animation plays | 22 (every boss) |
+| **F** fall | everyone in the arena | template: the kill cam's boss shot made longer, plus an optional release beat (a star rising, a seal cracking) | 22 |
+| **G** glance | everyone in the arena | template: a 2-3 s pull-back to show an arena change, only inside an `ArenaScene` step where no attack can land | per boss plan; at most one per fight |
+| **W, S** story | as listed | bespoke | 7 |
+
+The seven bespoke scenes:
+
+| ID | Scene | Who | Length | What the camera does | Music |
+|---|---|---|---|---|---|
+| W1 | The Wake | the player, first login only | 25 s | Black. Hiss. First person through frosted glass as it clears. The door unseals. The camera drifts out of the pod and back along the row: eleven pods, some long open and empty. It settles behind the player's shoulder and hands over. | F02 |
+| S1 | Eleven Names | the reader | 15 s | A slow push-in on the Archive's open ledger; the page turns to the eleven names, the reader's own last, with its Iteration count. The page then opens in the player's hands (`Cue.read`). | F10 |
+| S2 | The Seal Breaks | everyone at the fight | 20 s | The Dragon's fall shot, then the Seal Shard cracks in close-up; the camera tilts up as the End's sky splits along the seal's mark and the first meteor drops through. | F07 |
+| S3 | The Engine Wakes | everyone in the hangar | 12 s | Dust falls from the hangar roof; lamps come on in a row; the war engine's eye lights. Leads straight into its reveal. | the boss's intro bars |
+| S4 | The Cannon | everyone at the Cannon | 30 s | The four chargers light one at a time, each with its Reach's note; the barrel swings; the beam goes up and the camera rides it into the sky until the Hollow Star fills the frame; white; the Dark Realm. | F08 |
+| S5 | The Sky Fills With Stars | everyone in the Realm | 60 s | The Star's shell breaks; its hoard streams up and out. Cut (by fade) to each player back at their pod in the Wake Hall at night, the roof open; the camera rises through it and the sky fills with stars, one bell at a time. Credits follow. | F05 |
+| S6 | The Twelfth Pod | everyone in the emptied Realm | 20 s | Frost on a pod no one has seen; the Archon's hand on the glass; he stands. He speaks one line (a `Cue.say` bubble). | F09 |
+
+**Credits (after S5).** A scrolling page, like vanilla's end credits, in the pack's parchment style. It is the
+group's story before the makers': each player's name with their Iterations (deaths), places they found first,
+and the rungs where they landed the last blow, all read from records the pack already keeps (Cryo data, the
+Discoveries record, the bosses' first-kill records). Then the pack's makers, then every mod and its authors. F05
+plays to its end.
+
+## The music director
+
+Exile Core owns all music once the pack's tracks exist, through NeoForge's `SelectMusicEvent` (it returns no vanilla
+music while the director is playing).
+
+**Layers, top wins:** Scene, Boss, Event (raids, challenge nights), Place (towns, structures, homes, special areas),
+Ground (biome, ring, dimension), Bed (the ambient beds, [music.md](music.md) group A), Silence. A bed is the only layer
+that plays *under* another: it holds the gaps between ground pieces, fading out over 8 s when any music starts and
+back in after it ends.
+
+| Change | How |
+|---|---|
+| Ground to ground (walking between biomes) | a ground track is never cut off; the next one waits for the gap |
+| Into Place or Event | 3-4 s crossfade |
+| Into Boss | the boss's intro starts on the reveal's first frame; whatever was playing fades in 1 s |
+| Boss phase change | jumps to the next section at the next bar line (one bar at most), crossfading one beat |
+| A boss falls | hard stop on the killing blow, 2 s of nothing, F04 |
+| Out of Event or Place | 4 s fade, then the breath |
+| Death | 2 s fade out; F03 at the wake |
+
+**Gaps.** Ground music plays with silence between pieces, as vanilla's does, at the act's gap from the arc table.
+Place, Event and Boss music loop while they last.
+
+**Breath.** After a boss falls, an event ends or a story scene closes, no ground music for 90 s (60 s after a death).
+The bed comes back first, so the breath is quiet but never dead air.
+
+**Ducking.** Music drops about 6 dB while a `Cue.say` bubble speaks near you, while the Pod Log plays, and (later)
+while someone talks in Simple Voice Chat near you.
+
+**Sections.** A looping track is cut into section files by a cue sheet: `intro`, `loop` (or `phase1` to `phase3`
+for a boss), `end`. The sheet sits beside the track at `assets/<mod>/exile_music/<track>.json`: bpm, beats per bar
+and each section's start and end. `tools/music/cut.py` cuts the Suno export into OGG sections from the sheet and
+normalises them to vanilla's music loudness. The boss's synced PHASE picks the section.
+
+**Silence rules from the story.** The night after the Warden falls has no music and no bed. The Dark Realm has only
+D12. The first night in the pack is silent, beds included.
+
+**Consistency.** How the tracks are made to sound like one score (house tails, anchors, the take log, one mastering
+chain) is [music.md](music.md) "Keeping it consistent".
+
+## Choreography notes
+
+How music, sound effects, the camera and the world line up, moment to moment. The general rules come first, then a
+timeline for each scene.
+
+### Sound effects and the mix
+
+- **Loudest first: what keeps you alive, then who is talking.** A boss's tell is never covered: the director dips the
+  music 4 dB for the length of every tell the AttackDirector schedules, since the fairness rule (every tell has a
+  sound) means nothing if the score buries it. Speech (`Cue.say` murmurs, the Pod Log) comes next, then the cue kit's
+  feedback, then world sounds, then music, then beds, then Ambient Sounds' nature.
+- **Music sits under world sound in a fight.** Boss tracks are mixed (rule 10 in [music.md](music.md)) at music
+  level, which Minecraft already plays under effects.
+- **The world rings in the score's notes.** Everything tuned that the player hears in the world (bells, the Tuning
+  Fork, the Ring's tolls, the Choir's glass bells, chiming spires) is pitched to the Toll's notes (D, A, G), so a
+  bell in the world never fights the bell in the music. A boss's own sound events are pitched to its theme's key.
+- **The Draw is one sound in two places.** A single sound event, `exile_core:draw` (a bell played backwards that stops
+  dead), is used by the music and by the world: the Dissonance spreading, a Starfall in Act 8 and after, the Hollow
+  Star's pull. Players learn it once.
+- **No nature in the music, no music in nature.** Ambient Sounds makes birds, wind and water; our tracks and beds
+  never do (music.md rule 3). Check Ambient Sounds' default volume against the beds at the first listen-through and set
+  it in the pack's default options so neither drowns the other.
+- **Sound Physics Remastered** gives world sounds their room. Music, beds and stings are not positional, so they are
+  untouched; a scene's foley that should feel in the room (the pod's door, a page) is played at its block.
+- **One slider.** Music, beds and stings are all in the Music category; scene foley stays in its natural category
+  (blocks, hostile, neutral). The letterbox's slide is silent.
+- **Voices.** Simple Voice Chat's voices are positional and stay above music; the director's ducking for them comes
+  later (#1256).
+
+### Cueing
+
+- **Impacts land on the beat.** A scene that carries a track is timed in beats (`"clock": "beats"`, from the cue
+  sheet's bpm), so its cuts, its name card and its big sound land on downbeats. Scenes without a track are timed in
+  ticks.
+- **The inhale.** Before every reveal there are 2 s with the ground music faded and world sounds dipped 6 dB, then
+  the boss's first sound alone. Silence before the hit is what makes the hit.
+- **The hard stop.** A boss's music stops on the frame of the killing blow, never fades: the silence is the
+  punctuation. F04 comes in 2 s later.
+- **One sting at a time.** Stings and scenes queue; nothing overlaps. A fall is followed by at least 20 s before an act
+  vista (the act card already waits for the kill cam; scenes generalise that queue).
+- **Hand-overs wait for the bar.** Phase changes, layer pushes inside a fight, and a scene's music all start on the
+  next bar line of what is playing (one bar at most), never mid-phrase.
+- **Short forms.** A scene seen before keeps its music cue but not its camera: the boss's intro still plays its
+  inhale and first sound, then goes straight to phase 1.
+
+### Scene timelines
+
+Seconds from the scene's start; *b* means a downbeat of the scene's track.
+
+**W1 The Wake** (25 s, the player, first login)
+
+| t | Camera | Sound | Music |
+|---|---|---|---|
+| 0 | black | room tone only | F02 fades in over 3 s |
+| 1 | first person inside the pod, through the glass; the freeze overlay (vanilla's powder-snow frost) full | the pod's own hiss | |
+| 4-7 | the frost clears from the edges in | ice ticks on the glass | the handbell's three notes on *b* |
+| 8 | the door unseals | two latch clunks, the seal's sigh | |
+| 10-20 | dolly out of the pod and slowly down the row: eleven pods, the open ones dark and long empty | a lamp buzzes and flickers by an empty pod | F02's theme |
+| 20-25 | swing round to behind the player's shoulder; the letterbox opens; control returns at 25 | | F02 plays on to its end, then 2 min of silence |
+
+**V act vista** (10 s, template; the arrival vista is the same anchored at the portal)
+
+| t | Camera | Sound | Music |
+|---|---|---|---|
+| 0-0.75 | the letterbox closes in | world sounds dip 3 dB | the ring's or dimension's opening section starts on *b* |
+| 0-6 | rise from behind the shoulder to about 12 blocks up, tilting to the act's sky target | | |
+| *b* of bar 3 | | | the act card's name fades in in the letterbox |
+| 6-9 | hold on the sky; the act's sky beat happens at 7 (a shard streaks, the Hollow Star swells, the stars go out) | the beat's own sound, if any | |
+| 9-10 | ease back down to the player; the letterbox opens | world sounds back | the section plays on as ground music |
+
+**R reveal** (6-10 s, template, everyone in the arena)
+
+| t | Camera | Sound | Music |
+|---|---|---|---|
+| -2 to 0 | (the inhale; players still have control, but no attack can start) | world sounds dip 6 dB; the summon's own sound | ground fades out over 1 s |
+| 0 | letterbox closes; a low orbit from behind the group toward the boss | | the boss's intro section on *b* |
+| 0-4 | the boss's intro animation (its model's wake event) | the boss's signature sound on the 2nd *b* (the Ring's first toll, the Warden's heartbeat) | |
+| 3rd *b* | | | the boss's name in the letterbox |
+| end | hard cut back to each player's own view on a *b*; the letterbox opens | world sounds back | phase 1 starts on that *b*; the fight's first tick |
+
+**F fall** (6-12 s, template, everyone in the arena)
+
+| t | Camera | Sound | Music |
+|---|---|---|---|
+| 0 | the kill cam's boss shot: slow orbit, letterbox | the boss's death sound pitched down a little; world sounds dip 6 dB | hard stop on the blow |
+| 0-2 | | nothing but the death and the boss's falling parts | silence |
+| 2 | | | F04 (with the Reach's note held, at a Reach) |
+| 2-8 | the release beat, if the boss has one: the Wither's star rising out of its cage; the Ring's tenor bell dropping and cracking; a Reach key lifting from its keeper | its own sound | |
+| end | back to the player; letterbox opens | | F04 ends; 30 s of silence, then the bed; ground music after 90 s |
+
+**S1 Eleven Names** (15 s, the reader): 0 a push-in on the ledger, page-turn foley at the lectern, F10 starts on *b*;
+5 eleven soft bell strikes in F10 line up with the eleven names as the camera tracks down them; 11 the reader's own
+name, with its Iteration count, holds on a *b*; 15 the page opens in the player's hands (`Cue.read`). Two minutes of
+silence follow.
+
+**S2 The Seal Breaks** (20 s, everyone at the fight): 0-6 the Dragon's fall shot, F07 starts on its glass strike; 6 a
+close-up on the Seal Shard: a crack, then a second; 10 tilt up as the End's sky splits along the seal's mark, the Draw
+in the music swelling; 16 the first meteor drops through, its impact on F07's last hit; 20 letterbox opens, silence.
+
+**S3 The Engine Wakes** (12 s, everyone in the hangar): 0 dust falls from the roof, a deep groan of metal; 3 the lamps
+come on in a row, one clunk per lamp on each *b* of the boss's intro; 9 the engine's eye lights; 12 straight into its
+reveal, skipping the reveal's inhale.
+
+**S4 The Cannon** (30 s, everyone at the Cannon): 0 the camera faces the chargers; 0-8 the four chargers light one at
+a time, each on a *b*, each with its Reach's bell (F08's four strikes are the same notes); 8-14 the barrel swings, a
+rising hum; 14 the shot, white flash, the Cannon's blast sound, F08 at its peak; 14-26 the camera rides the beam up
+until the Hollow Star fills the frame; 26-30 white, F08 swallowed by silence; the group arrives in the Dark Realm with
+only D12.
+
+**S5 The Sky Fills With Stars** (60 s, everyone in the Realm): 0 the Star's shell breaks (the boss's last sound), the
+music hard-stops, then 3 s of nothing; 3 the hoard streams up and out, and the Draw is heard one last time, reversed
+back into a struck bell; 8 fade to each player at their own pod, the Wake Hall's roof open to the night; F05 begins;
+8-50 the camera rises through the roof as the stars come back one at a time, a soft bell for each on the beat; 50
+the whole sky, F05's last chorus; 60 the credits roll over F05's end.
+
+**S6 The Twelfth Pod** (20 s, everyone in the emptied Realm): 0 frost forming on a pod no one has seen, F09 in on *b*;
+6 a hand on the inside of the glass; 10 the seal hisses, the door opens; 14 the Archon stands on F09's choir chord;
+17 his one line as a `Cue.say` bubble (voiced, if Ian chooses a voice); 20 letterbox opens; F06 follows.
+
+**G glance** (at most 3 s): the boss plan names the shot; it starts on the *b* of the section change the set piece
+already makes, and has no sound of its own.
+
+## What we build
+
+All of it is general: nothing in the scene player or director knows about bosses, acts or this pack's story, so the
+same pieces serve any scripted moment and any music, and other mods drive them through data and two small calls.
+
+| Piece | Where | What | Grows from |
+|---|---|---|---|
+| Camera track math | `libs/exile-rules` (`scene/`), no Minecraft types, JUnit tests | keyframes relative to an anchor and facing; Catmull-Rom positions, eased look and FOV; cuts, fades and letterbox curves | the kill cam's orbit and ease |
+| Scene player | `exile_core/scene/`; client `scene/client/` | a scene is data (`data/<ns>/exile_scenes/<id>.json`): length, audience (self, radius, arena), anchor (player, position, entity), shots, and a timeline of cues (sound, music, entity event, fade, `Cue.say`). Server sends `ScenePlay` with the start tick; clients play it; skips; seen-before record; Ledger replay | `KillCamClient`, `KillCamCameraMixin`: the mixin asks one camera director, which consults the kill cam and the scene player |
+| Scene holds | `exile_core/scene/` | for a group scene: damage immunity for the audience, no new targets on them, and a callback when it ends so a boss can resume | the kill cam's `inDanger` |
+| Music director | `exile_core/music/client/` | layers, crossfades, gaps and breath, bar-synced sections from cue sheets, ducking; `SelectMusicEvent` takes over from vanilla | vanilla's `MusicManager` delays |
+| Music requests | `exile_core/music/` | server to client: push or pop a layer (`Boss`, `Event`, `Place`) with a track and section; ground music is read client-side from the biome and dimension | |
+| Boss hooks | Exile Frontier `FrontierBoss` | `music`, `intro` scene and `fall` scene fields; the reveal runs before the fight's first tick; the fall replaces the kill cam's boss shot | the boss primitives (`docs/bosses/README.md`) |
+| Act and arrival vistas | Exile Core `ActCard`; Exile Wilderness for arrivals | the act card plays the act's vista with its card in the letterbox | `ActCardClient` |
+| Credits | Exile Core client | the scrolling page, from the records above | vanilla's `WinScreen` |
+| Tools | `tools/music/cut.py` | cue sheet to OGG sections, loudness | |
+
+What stays specific to this pack: the scene JSON files, the cue sheets, the track files and the act and boss data.
+
+## Calls applied (defaults; Ian to confirm)
+
+1. Scenes are few and short, at the story's hinges only (above), never while anyone can be hurt.
+2. Anyone can skip their own view of any scene, always; a seen scene plays short after.
+3. Group scenes play for everyone in the arena together, and the fight waits for them.
+4. The only words on screen are names in the letterbox; speech is a world bubble.
+5. Act 0 never hears the whole Toll; the first boss to fall completes it.
+6. The night after the Warden falls is silent.
+7. The credits tell the group's own story first.
+
+## Ian's open choices
+
+- **Voices.** Should the Archon (Pod Log entries, the Twelfth Pod) be heard as well as read, and by whom: a friend
+  records him, an AI voice, or no voice?
+- **The Wake for late joiners.** Everyone gets W1 on their first login (default), or the group's first wake is
+  played together on launch night.
