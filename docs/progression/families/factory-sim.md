@@ -26,6 +26,9 @@ Ian: throughput "should deplete" and "can be remediated with Act 7+ technology";
   160, pure 400; each harvest yields 1, 2 or 4 as the mod does). Each harvest adds strain, and the refill time
   stretches with strain (`base × (1 + strain / reserve × 3)`); at the full reserve the node is **spent**: it stays
   its base block and stops refilling. So an early node is a rich vein that slows, then ends (rule 5, finite early).
+- **Remediation is a condition: strain.** Anything that delivers strain relief through the node's API answers it
+  (README § Principles, open problems); the pressurizer is the first known road, and a ritual, a fertilizer or a
+  contraption can be another.
 - **Remediation, Act 7.** The **node pressurizer** (Satisfactory's resource well pressurizer; Engineering 46, an
   Oritech motor and a Crafts & Additions capacitor, the weave) sits beside a node or spent node and burns power to
   take strain off: at its rated draw a node holds steady at its pure rate, so a node becomes infinite only by
