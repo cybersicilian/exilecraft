@@ -119,6 +119,23 @@ class AlchemyRulesTest {
         assertEquals(AlchemyFinish.SEALED, AlchemyFinish.byId("sealed").orElseThrow());
     }
 
+    @Test
+    void giltSharesADraughtAndHalvesItsDose() {
+        AlchemyFinish.Stats gilded = AlchemyFinish.stats(List.of(AlchemyFinish.GILDED), false);
+        assertTrue(gilded.shared());
+        assertEquals(AlchemyFinish.SHARED_DURATION, gilded.durationMult(), 1e-9);
+        assertTrue(gilded.countsTolerance());
+        assertEquals(false, AlchemyFinish.Stats.NONE.shared());
+        assertEquals(AlchemyFinish.Check.OK, AlchemyFinish.canAdd(List.of(), AlchemyFinish.GILDED, BrewKind.DRAUGHT, false, 3));
+        assertEquals(AlchemyFinish.Check.WRONG_KIND, AlchemyFinish.canAdd(List.of(), AlchemyFinish.GILDED, BrewKind.FLASK, false, 3));
+        assertEquals(AlchemyFinish.Check.SHARED,
+                AlchemyFinish.canAdd(List.of(AlchemyFinish.SPLASH), AlchemyFinish.GILDED, BrewKind.DRAUGHT, false, 3));
+        assertEquals(AlchemyFinish.Check.SHARED,
+                AlchemyFinish.canAdd(List.of(AlchemyFinish.GILDED), AlchemyFinish.LINGERING, BrewKind.DRAUGHT, false, 3));
+        assertEquals(AlchemyFinish.Check.OK,
+                AlchemyFinish.canAdd(List.of(AlchemyFinish.GILDED), AlchemyFinish.SEALED, BrewKind.DRAUGHT, false, 3));
+    }
+
     static final AlchemyMap RES = new AlchemyMap("resonant", "resonant", 16, 24,
             List.of(new AlchemyMap.Node("tensile", BrewKind.DRAUGHT, new Vec2(0, 20), 1, "tensium", 30)),
             List.of(),

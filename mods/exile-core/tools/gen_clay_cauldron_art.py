@@ -8,19 +8,20 @@ the whole pot, and each element samples the rows of its own height, so the bands
 """
 import json
 import os
-import random
 import sys
 
+import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "textures"))
+from pixel_style import N, Canvas, clumps  # noqa: E402
 
 R = sys.argv[1]
 A = os.path.join(R, "assets/exile_core")
-rng = random.Random(1129)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "textures",
+                       "palette.json")) as fh:
+    RAMPS = json.load(fh)["ramps"]  # fired_clay is the crock's and storage jar's ramp; soot is ink
 
-# fired clay, the palette of fired_clay.png and the crock
-CLAY = [(150, 74, 40), (178, 92, 52), (204, 120, 74), (222, 146, 98)]
-SOOT = [(38, 30, 28), (58, 44, 38), (84, 58, 44)]
-GLAZE = [(52, 40, 34), (70, 52, 42), (92, 66, 50)]
 # unfired clay, the palette of the unfired_* sprites
 RAW = [(71, 67, 63), (102, 97, 90), (138, 132, 123), (168, 162, 152)]
 
@@ -29,52 +30,50 @@ def px(img, x, y, c):
     img.putpixel((x, y), c + (255,) if len(c) == 3 else c)
 
 
-def mottle(img, x0, y0, x1, y1, pal, weights):
-    for y in range(y0, y1):
-        for x in range(x0, x1):
-            px(img, x, y, rng.choices(pal, weights)[0])
-
-
 def side():
-    """Elevation, top row first: rows 2-4 rim, 4-6 neck, 6-15 belly, 15-16 foot (block heights 13.5..0)."""
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    mottle(img, 0, 0, 16, 16, CLAY, [1, 8, 3, 0])
-    for x in range(16):
-        px(img, x, 2, CLAY[3])            # the rim's lit lip
-        px(img, x, 3, CLAY[2])
-        px(img, x, 4, CLAY[0])            # shadow under the rim
-        px(img, x, 5, CLAY[1])
-        px(img, x, 6, CLAY[2])            # the shoulder catches the light
-        px(img, x, 7, CLAY[2] if x % 5 else CLAY[3])
-        px(img, x, 9, CLAY[0] if x % 3 != 1 else CLAY[1])  # an incised band, fingernail marks
-        px(img, x, 10, CLAY[2] if x % 3 != 1 else CLAY[1])  # its lit lower lip
-        for y in (12, 13):                # soot climbing up from the campfire
-            if rng.random() < (0.35 if y == 12 else 0.7):
-                px(img, x, y, rng.choice(SOOT[1:]))
-        px(img, x, 14, rng.choice(SOOT))
-        px(img, x, 15, SOOT[0])
-    return img
+    """Elevation, top row first: rows 2-4 rim, 4-6 neck, 6-15 belly, 15-16 foot (block heights 13.5..0).
+    Each row has a base shade of the crock's ramp, varied by one step in clumps; soot climbs from the fire."""
+    c = Canvas("fired_clay", 3)
+    base = [4, 4, 5, 4, 1, 2, 4, 4, 3, 1, 4, 3, 3, 3, 3, 3]
+    noise = clumps(1129, [-1, 0, 1], [1, 4, 1])
+    for y, b in enumerate(base):
+        c.idx[y] = np.clip(b + noise[y], max(b - 1, 1), min(b + 1, 5))
+    nail = np.arange(N) % 3 == 1                 # the incised band: fingernail marks
+    c.idx[9, nail], c.idx[10, nail] = 2, 3
+    c.idx[2] = np.where(noise[2] < 0, 4, 5)      # the rim's lit lip
+    soot = clumps(1130, [0, 1], [1, 1], grain=1)
+    for y, share in ((12, 0.3), (13, 0.65)):
+        m = clumps(1131 + y, [0, 1], [1 - share, share])[y] == 1
+        c.mat[y, m], c.idx[y, m] = "ink", 2
+    c.mat[14], c.idx[14] = "ink", 1 + soot[14]
+    c.mat[15], c.idx[15] = "ink", soot[15]
+    return c.render(RAMPS)
 
 
 def rim_top():
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    mottle(img, 0, 0, 16, 16, CLAY, [1, 4, 5, 2])
-    for i in range(16):                   # the outer edge darker, the inner edge lit
-        for a, b in ((i, 0), (i, 15), (0, i), (15, i)):
-            px(img, a, b, CLAY[1])
-    return img
+    """The flared rim's top (rings 2..4 and 12..14): lit on its outer top-left lip, shaded bottom-right."""
+    c = Canvas("fired_clay", 4)
+    c.idx[:] = clumps(1140, [3, 4, 5], [2, 4, 0.6])
+    c.idx[2, 2:14], c.idx[2:14, 2] = 5, 5
+    c.idx[13, 2:14], c.idx[2:14, 13] = 3, 3
+    return c.render(RAMPS)
 
 
 def inner():
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    mottle(img, 0, 0, 16, 16, GLAZE, [3, 4, 1])
-    return img
+    """Glazed, smoke-darkened inside (also the toilet bowl): dark clay with two glints of glaze."""
+    c = Canvas("fired_clay", 1)
+    c.idx[:] = clumps(1150, [0, 1, 2], [2, 3, 1.5], grain=2)
+    c.idx[4, 3:5], c.idx[10, 9:12] = 3, 3
+    return c.render(RAMPS)
 
 
 def bottom():
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    mottle(img, 0, 0, 16, 16, SOOT, [4, 3, 1])
-    return img
+    """The sooted underside: ink and burnt clay in clumps."""
+    c = Canvas("ink", 1)
+    f = clumps(1160, [0, 1, 2, 3], [2, 3, 2, 1])
+    c.idx[:] = np.minimum(f, 2)
+    c.mat[f == 3], c.idx[f == 3] = "fired_clay", 1
+    return c.render(RAMPS)
 
 
 def unfired_item():
@@ -102,6 +101,9 @@ def unfired_item():
 def save(img, rel):
     path = os.path.join(A, "textures", rel + ".png")
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path) and np.array_equal(np.asarray(Image.open(path).convert("RGBA")),
+                                               np.asarray(img.convert("RGBA"))):
+        return  # unchanged pixels: leave the file's bytes alone
     img.save(path)
 
 

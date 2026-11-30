@@ -9,7 +9,7 @@ irons_spellbooks,mechanic:imbue_weapons,Imbuing spells into weapons (arcane anvi
 irons_spellbooks,mechanic:upgrade_orbs,"Item upgrades (+school power, +mana, +cooldown)",mechanic,-,removed,,,,cut,datapack,Channeling flat bonus and verb accessories (Magic tab),Pure numbers (rule 2)
 irons_spellbooks,mechanic:scroll_merging,Merging scrolls to raise level,mechanic,-,removed,,,,cut,config,Higher ink in the Create mixer,scrollMerging = false
 irons_spellbooks,mechanic:cauldron_potion_brewing,Vanilla potions in the alchemist cauldron,mechanic,-,removed,,,,cut,config,"exile_core:cauldron (cauldron map, #63)",allowCauldronBrewing = false
-irons_spellbooks,mechanic:scroll_recycling,Scroll recycling in the alchemist cauldron,mechanic,1,Act 1,,,,hook,core-hook,exile_core:cauldron or the Create mixer (#63),Iron's cauldron is hidden (Ian 29 Nov: one cauldron); recycling into the cauldron is #216
+irons_spellbooks,mechanic:scroll_recycling,Scroll recycling in the alchemist cauldron,mechanic,1,Act 1,,,,hook,core-hook,exile_core:cauldron (plain water washes a scroll to its rarity's ink),"Iron's cauldron is hidden (Ian 29 Nov: one cauldron); the wash keeps Iron's scrollRecycleChance (#216, compat/irons/ScrollWash)"
 irons_spellbooks,mechanic:wandering_trader_trades,Wandering trader scroll and ink trades,mechanic,-,removed,,,,cut,config,Exile Commons Scribe trades in coins (#26),additionalWanderingTraderTrades = false; emeralds (rule 8)
 irons_spellbooks,mechanic:spell_griefing,Spells break terrain,mechanic,-,removed,,,,cut,config,Grounding band accessory (Magic tab),spellGriefing = false
 irons_spellbooks,mechanic:ice_spider_patrols,Ice spider patrols in snowfall,mechanic,2,snowy biomes (Act 2 ring),,,,keep,none,,
@@ -20,7 +20,7 @@ irons_spellbooks,irons_spellbooks:inscription_table,Inscription Table,block,1,br
 irons_spellbooks,irons_spellbooks:inscription_table_placeholder,Inscription table (technical),block,1,-,,,,hide,datapack,,multiblock half
 irons_spellbooks,irons_spellbooks:scroll_forge,Scroll Forge,block,1,brass sheet and glass lens; Arcana 5,exile:arcana_bench,arcana,5,recipe,datapack,,Writes pages (scrolls): ink + paper + school reagent. Crying obsidian (Act 4) out
 irons_spellbooks,irons_spellbooks:arcane_anvil,Arcane Anvil,block,-,removed,,,,cut,datapack,tconstruct:modifier_worktable (combining) and the inscription table (spells),"Upgrades, imbuing and merging are numbers or foci"
-irons_spellbooks,irons_spellbooks:alchemist_cauldron,Alchemist Cauldron,block,1,Not offered: the pack has one cauldron,,,,hide,datapack,exile_core:cauldron,"Ian 29 Nov: one cauldron, no duplicates. Recipe off; ink is the Create mixer's, elixirs stay loot, scroll recycling waits on #216"
+irons_spellbooks,irons_spellbooks:alchemist_cauldron,Alchemist Cauldron,block,1,Not offered: the pack has one cauldron,,,,hide,datapack,exile_core:cauldron,"Ian 29 Nov: one cauldron, no duplicates. Recipe off; ink is the Create mixer's, elixirs stay loot, scroll recycling is a plain-water wash in exile_core:cauldron (#216)"
 irons_spellbooks,irons_spellbooks:blood_cauldron,Blood Cauldron,block,5,catacombs; blood school,,,,hook,core-hook,exile_core:cauldron (#63),Fills blood vials from mobs killed beside it; blood focus Act 5
 irons_spellbooks,irons_spellbooks:pedestal,Pedestal,block,0,merged,,,,merge,datapack,supplementaries:pedestal,"Wave 3: same display pedestal from stone bricks; recipe off, the block drops Supplementaries' pedestal"
 irons_spellbooks,irons_spellbooks:iron_spell_book,Ironbound Tome (Field tome stand-in),item,2,"silver, leather, arcane cloth; Tailoring 10",exile:loom,tailoring,10,hook,datapack,"Exile Tinkers tomes (Field tome / Grimoire / Codex, Magic tab, #89)",Recipe rewritten to silver; the Act 2 tome
@@ -54,7 +54,7 @@ irons_spellbooks,irons_spellbooks:scroll_ice,scroll school model,item,1,-,,,,hid
 irons_spellbooks,irons_spellbooks:scroll_lightning,scroll school model,item,1,-,,,,hide,datapack,,model id
 irons_spellbooks,irons_spellbooks:scroll_nature,scroll school model,item,1,-,,,,hide,datapack,,model id
 irons_spellbooks,irons_spellbooks:example_regular_scroll,example scroll model,item,1,-,,,,hide,datapack,,model id
-irons_spellbooks,irons_spellbooks:scroll_pouch,Scroll pouch (loot table name),loot,3,loot,,,,keep,none,,lang string
+irons_spellbooks,irons_spellbooks:scroll_pouch,Scroll pouch (loot table name),loot,3,loot,,,,hide,none,,"lang string; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:common_ink,Common Ink,item,1,Create mixer (none): ink sac + redstone + water; Arcana 5,create:mechanical_mixer,arcana,5,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:uncommon_ink,Uncommon Ink,item,2,Create mixer (heated): common ink + silver; Arcana 10,create:mechanical_mixer,arcana,10,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:rare_ink,Rare Ink,item,3,Create mixer (heated): uncommon ink + lapis; Arcana 15,create:mechanical_mixer,arcana,15,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
@@ -169,7 +169,7 @@ irons_spellbooks,irons_spellbooks:silver_ring,Silver Ring,item,-,removed,,,,cut,
 irons_spellbooks,irons_spellbooks:emerald_stoneplate_ring,Emerald Stoneplate Ring,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
 irons_spellbooks,irons_spellbooks:conjurers_talisman,Conjurer's Talisman,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
 irons_spellbooks,irons_spellbooks:greater_conjurers_talisman,Greater Conjurer's Talisman,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
-irons_spellbooks,irons_spellbooks:concentration_amulet,Amulet of Concentration,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:concentration_amulet,Spellguard Charm (Amulet of Concentration),item,5,"silver, chains and epic ink; Arcana 30",exile:arcana_bench,arcana,30,recipe,datapack,,"The Spellguard charm (#550): a hit never breaks a held spell (Exile Core Concentrating, #exile_core:spellguard) and long casts are not interrupted (Iron's own). Renamed in Core's one_resonance pack"
 irons_spellbooks,irons_spellbooks:heavy_chain_necklace,Heavy Chain,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
 irons_spellbooks,irons_spellbooks:ring,ring model,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
 irons_spellbooks,irons_spellbooks:evasion_elixir,Evasion Elixir,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
@@ -228,27 +228,27 @@ irons_spellbooks,irons_spellbooks:cloth,model,item,1,-,,,,hide,datapack,,model i
 irons_spellbooks,irons_spellbooks:fire_cloth,model,item,1,-,,,,hide,datapack,,model id
 irons_spellbooks,irons_spellbooks:chronicle_open,model,item,2,-,,,,hide,datapack,,model id
 irons_spellbooks,irons_spellbooks:template_spell_book_model*,model,item,1,-,,,,hide,datapack,,model id
-irons_spellbooks,irons_spellbooks:alchemical_trade_route,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:ancient_battleground_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:antiquated_compass,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:antiquated_compass_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:arcane_salvage_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:archevoker_log,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:citadel_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:crypt_skull,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:eldritch_manuscript_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:enchanted_ward_amulet_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:evoker_fort_battle_plans,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:failed_arctic_voyage_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:alchemical_trade_route,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:ancient_battleground_map,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:antiquated_compass,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:antiquated_compass_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:arcane_salvage_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:archevoker_log,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:citadel_map,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:crypt_skull,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:eldritch_manuscript_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:enchanted_ward_amulet_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:evoker_fort_battle_plans,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:failed_arctic_voyage_map,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:furled_map_descriptor_framing,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:handwritten_invoice,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:ice_spider_den_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:illusioner_spell_book,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:shriving_stone_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:spell_slot_upgrade_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:handwritten_invoice,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:ice_spider_den_map,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:illusioner_spell_book,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:shriving_stone_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:spell_slot_upgrade_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:tarnished_crown,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:translated_archevoker_log,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:wayward_compass_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:translated_archevoker_log,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:wayward_compass_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:*_spawn_egg,Iron's spawn eggs,item,0,creative,,,,hide,datapack,,creative only
 irons_spellbooks,mob:irons_spellbooks:dead_king,The Dead King,boss,5,"Catacombs throne room (overworld hills, forests, taiga, plains; spacing 72); re-summoned with the phylactery",,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5; core/trophy owed (bosses family)"
 irons_spellbooks,mob:irons_spellbooks:fire_boss,"Echo of Tyros, First Flamebearer",boss,5,"Citadel in the Nether (bastion biomes), called with the Cinderous Soulcaller",,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 5; core/trophy owed (bosses family)"

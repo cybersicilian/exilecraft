@@ -460,8 +460,7 @@
       "act": 4,
       "change": "recipe",
       "skill": "smithing",
-      "level": 22,
-      "station": "create:mechanical_mixer"
+      "level": 22
     },
     {
       "id": "alloyed:steel_knife",
@@ -985,7 +984,7 @@
     },
     {
       "id": "chemlib:argon",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -1135,7 +1134,7 @@
     },
     {
       "id": "chemlib:beryllium",
-      "act": 0,
+      "act": 9,
       "change": "hide"
     },
     {
@@ -1705,7 +1704,7 @@
     },
     {
       "id": "chemlib:chromium",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -1851,7 +1850,8 @@
     {
       "id": "chemlib:copper_carbonate_dust",
       "act": 3,
-      "change": "hide"
+      "change": "recipe",
+      "station": "create:crushing_wheel"
     },
     {
       "id": "chemlib:copper_chloride",
@@ -2810,7 +2810,7 @@
     },
     {
       "id": "chemlib:magnesium",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
@@ -3090,7 +3090,7 @@
     },
     {
       "id": "chemlib:neon",
-      "act": 0,
+      "act": 7,
       "change": "hide"
     },
     {
@@ -3720,7 +3720,7 @@
     },
     {
       "id": "chemlib:radon",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -4325,7 +4325,7 @@
     },
     {
       "id": "chemlib:technetium",
-      "act": 0,
+      "act": 9,
       "change": "hide"
     },
     {
@@ -5006,21 +5006,6 @@
       "change": "cut"
     },
     {
-      "id": "createbb:ephedra",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createbb:ephedra_crop_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createbb:ephedra_seeds",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createbb:hydrogen",
       "act": -1,
       "change": "cut"
@@ -5651,41 +5636,6 @@
       "change": "cut"
     },
     {
-      "id": "createmadlab:ergot_extract_solution",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_extract_solution_bucket",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_fungus",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_infested_wheat",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_paper",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_powder",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergotamine_tartrate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createmadlab:ethanol",
       "act": -1,
       "change": "cut"
@@ -5912,16 +5862,6 @@
     },
     {
       "id": "createmadlab:phenethylamine_bucket",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:purified_ergot_solution",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:purified_ergot_solution_bucket",
       "act": -1,
       "change": "cut"
     },
@@ -6671,7 +6611,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "create:mechanical_crafter"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "createoreexcavation:drilling_machine",
@@ -7148,7 +7088,7 @@
     {
       "id": "tfmg:brass_bars",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 5
     },
@@ -7172,7 +7112,7 @@
     {
       "id": "tfmg:brass_ladder",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 5
     },
@@ -7600,7 +7540,7 @@
     {
       "id": "tfmg:copper_bars",
       "act": 0,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 1
     },
@@ -7634,7 +7574,7 @@
     {
       "id": "tfmg:copper_ladder",
       "act": 0,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 1
     },
@@ -10540,7 +10480,7 @@
     {
       "id": "tfmg:zinc_bars",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 5
     },
@@ -10569,7 +10509,7 @@
     {
       "id": "tfmg:zinc_ladder",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 5
     },

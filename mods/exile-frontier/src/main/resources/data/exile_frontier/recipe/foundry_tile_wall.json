@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_frontier:foundry_tiles"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:foundry_tile_wall",
+    "count": 6
+  }
+}

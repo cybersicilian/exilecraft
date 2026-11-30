@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_savanna"
   ],
-  "drops": "alexsmobs:entities/elephant"
+  "drops": "alexsmobs:entities/elephant",
+  "lore": "exile_core.bestiary.alexsmobs.elephant.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.elephant.behaviour"
 }

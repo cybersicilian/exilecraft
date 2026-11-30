@@ -9,5 +9,7 @@
   "drops": "friendsandfoes:entities/penguin",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.friendsandfoes.penguin.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.penguin.behaviour"
 }

@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:caramel_cube",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "alexscaves:candy_cavity"
+  ],
+  "drops": "alexscaves:entities/caramel_cube",
+  "lore": "exile_core.bestiary.alexscaves.caramel_cube.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.caramel_cube.behaviour"
+}

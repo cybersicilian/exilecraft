@@ -3,6 +3,214 @@
   "replace": false,
   "values": [
     {
+      "id": "alexscaves:burrowing_arrow",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cloak_of_darkness",
+      "required": false
+    },
+    {
+      "id": "alexscaves:desolate_dagger",
+      "required": false
+    },
+    {
+      "id": "alexscaves:diving_boots",
+      "required": false
+    },
+    {
+      "id": "alexscaves:diving_chestplate",
+      "required": false
+    },
+    {
+      "id": "alexscaves:diving_helmet",
+      "required": false
+    },
+    {
+      "id": "alexscaves:diving_leggings",
+      "required": false
+    },
+    {
+      "id": "alexscaves:dreadbow",
+      "required": false
+    },
+    {
+      "id": "alexscaves:dreadbow_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:dreadbow_pulling_0_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:dreadbow_pulling_1_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:dreadbow_pulling_2_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:extinction_spear",
+      "required": false
+    },
+    {
+      "id": "alexscaves:extinction_spear_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:extinction_spear_throwing",
+      "required": false
+    },
+    {
+      "id": "alexscaves:frostmint_spear",
+      "required": false
+    },
+    {
+      "id": "alexscaves:frostmint_spear_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:frostmint_spear_throwing",
+      "required": false
+    },
+    {
+      "id": "alexscaves:galena_gauntlet",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gingerbread_boots",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gingerbread_chestplate",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gingerbread_helmet",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gingerbread_leggings",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hazmat_boots",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hazmat_chestplate",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hazmat_leggings",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hazmat_mask",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hood_of_darkness",
+      "required": false
+    },
+    {
+      "id": "alexscaves:limestone_spear",
+      "required": false
+    },
+    {
+      "id": "alexscaves:limestone_spear_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:limestone_spear_throwing",
+      "required": false
+    },
+    {
+      "id": "alexscaves:magic_conch",
+      "required": false
+    },
+    {
+      "id": "alexscaves:ortholance",
+      "required": false
+    },
+    {
+      "id": "alexscaves:ortholance_charging",
+      "required": false
+    },
+    {
+      "id": "alexscaves:ortholance_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:polarity_armor_trim_smithing_template",
+      "required": false
+    },
+    {
+      "id": "alexscaves:primitive_club",
+      "required": false
+    },
+    {
+      "id": "alexscaves:primitive_club_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:primordial_helmet",
+      "required": false
+    },
+    {
+      "id": "alexscaves:primordial_pants",
+      "required": false
+    },
+    {
+      "id": "alexscaves:primordial_tunic",
+      "required": false
+    },
+    {
+      "id": "alexscaves:rainbounce_boots",
+      "required": false
+    },
+    {
+      "id": "alexscaves:raygun",
+      "required": false
+    },
+    {
+      "id": "alexscaves:resistor_shield",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sea_staff",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sea_staff_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:seeking_arrow",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sharpened_candy_cane",
+      "required": false
+    },
+    {
+      "id": "alexscaves:shot_gum",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sugar_staff",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sugar_staff_inventory",
+      "required": false
+    },
+    {
+      "id": "alexscaves:tooting_magic_conch",
+      "required": false
+    },
+    {
       "id": "aquamirae:abyssal_boots",
       "required": false
     },
@@ -676,6 +884,10 @@
     },
     {
       "id": "deeperdarker:yellow_sculk_transmitter_linked",
+      "required": false
+    },
+    {
+      "id": "#exile_frontier:cut_from_drops/undergarden",
       "required": false
     }
   ]

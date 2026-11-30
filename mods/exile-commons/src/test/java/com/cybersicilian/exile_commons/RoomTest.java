@@ -33,11 +33,33 @@ class RoomTest {
     }
 
     @Test
+    void aRoomOfTrophiesIsAMuseum() {
+        RoomTypeRules.Verdict hall = RoomTypeRules.classify(room(Map.of("trophy", 3, "lamp", 1), Set.of()));
+        assertEquals(RoomType.MUSEUM, hall.best());
+        assertTrue(hall.confident());
+        assertEquals(RoomType.MUSEUM, RoomTypeRules.classify(room(Map.of("fossil", 1, "fish_mount", 1), Set.of())).best());
+        assertNotEquals(RoomType.MUSEUM, RoomTypeRules.classify(room(Map.of("bed", 1, "trophy", 1), Set.of())).best());
+    }
+
+    @Test
     void commandPostRoomIsTypedByItsPost() {
         RoomTypeRules.Verdict post = RoomTypeRules.classify(room(Map.of("command_post", 1, "seat", 1), Set.of()));
         assertEquals(RoomType.COMMAND_POST, post.best());
         assertTrue(post.confident());
         assertNotEquals(RoomType.COMMAND_POST, RoomTypeRules.classify(room(Map.of("desk", 2), Set.of())).best());
+    }
+
+    @Test
+    void aMarketHallIsABigRoomWithATradingPost() {
+        RoomSummary hall = new RoomSummary(144, Map.of("trading_post", 1, "counter", 2), Map.of("market_hall", 1),
+                Map.of("stone_bricks", 200), Set.of(), 12, 2, 1, 0);
+        assertEquals(RoomType.MARKET_HALL, RoomTypeRules.classify(hall).best());
+        RoomSummary stall = new RoomSummary(RoomTypeRules.MARKET_HALL_MIN_VOLUME - 1, Map.of("trading_post", 1, "counter", 2),
+                Map.of("market_hall", 1), Map.of("stone_bricks", 200), Set.of(), 12, 2, 1, 0);
+        assertNotEquals(RoomType.MARKET_HALL, RoomTypeRules.classify(stall).best(), "too small to be a hall");
+        RoomSummary shop = new RoomSummary(144, Map.of("counter", 3, "display", 2), Map.of(), Map.of("stone_bricks", 200),
+                Set.of("exile_commons:market_stall"), 12, 2, 1, 0);
+        assertEquals(RoomType.SHOP, RoomTypeRules.classify(shop).best(), "no Trading Post, no hall");
     }
 
     @Test

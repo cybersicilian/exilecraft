@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_desert"
   ],
-  "drops": "alexsmobs:entities/rain_frog"
+  "drops": "alexsmobs:entities/rain_frog",
+  "lore": "exile_core.bestiary.alexsmobs.rain_frog.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.rain_frog.behaviour"
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "mcwlights:block/tavern_lantern_hanging",
+  "textures": {
+    "particle": "exile_compat:block/snuffed/mcwlights/tavern_lantern",
+    "lantern": "exile_compat:block/snuffed/mcwlights/tavern_lantern"
+  }
+}

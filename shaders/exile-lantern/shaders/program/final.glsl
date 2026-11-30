@@ -74,9 +74,9 @@ void main() {
     float lamp = float(eyeBrightnessSmooth.x) / 240.0;
     float exposure = mix(2.1, 1.0, sky);
     exposure = mix(exposure, exposure * 1.45, sky * ds.night * (1.0 - lamp * 0.5));
-#if DIMENSION == DIM_NETHER || DIMENSION == DIM_KILN
+#if defined WORLD_HOT
     exposure = 1.25;
-#elif DIMENSION == DIM_END || DIMENSION == DIM_DARK
+#elif defined WORLD_VOID
     exposure = 1.5;
 #endif
     c *= exposure * EXPOSURE;

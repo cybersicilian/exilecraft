@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage.nearby.client;
 
+import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.storage.nearby.NearbyStorage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -45,6 +46,13 @@ public final class NearbyPanel {
     static final int W = 104, CELL = 18, COLS = 5, ROWS = 6;
     static final int PAPER = 0xFFEADCB8, EDGE = 0xFFC8B488, SHADE = 0xFFD9C79E, INK = 0xFF3A2A1A, FADED = 0xFF8C785A;
     static final int BRASS = 0xFFB8913E, BRASS_DARK = 0xFF7A5A22, PIN = 0xFF7A2A1A;
+    /** The kit's sprites (tools/gui/ledger_sprites.py); the fills above stand in when a pack lacks them. */
+    static final ResourceLocation SHEET = sprite("sheet"), SLOT = sprite("slot"), SLOT_HOVER = sprite("slot_hover"),
+            BUTTON = sprite("button"), BUTTON_HOVER = sprite("button_hover");
+
+    private static ResourceLocation sprite(String name) {
+        return ResourceLocation.fromNamespaceAndPath("exile_core", "nearby/" + name);
+    }
     static final long LINGER_MS = 8000, REFRESH_TICKS = 40;
 
     static Map<ResourceLocation, Long> contents = Map.of();
@@ -53,6 +61,8 @@ public final class NearbyPanel {
     static long foundUntil;
     static EditBox search;
     static String lastQuery = "";
+    /** The reach the server last reported; the stump's Act 0 reach until then. */
+    static int reach = 4;
     static int scroll;
     static long ticks;
 
@@ -61,6 +71,7 @@ public final class NearbyPanel {
     public static void init() {
         NearbyStorage.onContents = c -> {
             contents = c.items();
+            reach = c.reach();
             refilter();
         };
         NearbyStorage.onFound = f -> {
@@ -147,10 +158,14 @@ public final class NearbyPanel {
         g.pose().pushPose();
         g.pose().translate(0, 0, 100);
         g.fill(x + 1, y + 1, x + W + 1, y + h + 1, 0x40000000);   // shadow
-        g.fill(x, y, x + W, y + h, EDGE);
-        g.fill(x + 1, y + 1, x + W - 1, y + h - 1, PAPER);
+        if (Bezel.hasSprite(SHEET)) {
+            g.blitSprite(SHEET, x, y, W, h);
+        } else {
+            g.fill(x, y, x + W, y + h, EDGE);
+            g.fill(x + 1, y + 1, x + W - 1, y + h - 1, PAPER);
+        }
         g.fill(x + W / 2 - 2, y + 2, x + W / 2 + 2, y + 6, PIN);    // pinned to the window
-        g.drawString(font, Component.translatable("exile_core.nearby.title", NearbyStorage.REACH), x + 6, y + 7, INK, false);
+        g.drawString(font, Component.translatable("exile_core.nearby.title", reach), x + 6, y + 7, INK, false);
         g.fill(x + 5, y + 16, x + W - 5, y + 29, SHADE);
         g.fill(x + 5, y + 28, x + W - 5, y + 29, EDGE);
         g.pose().popPose();
@@ -179,7 +194,9 @@ public final class NearbyPanel {
             int cx = gx + (i % COLS) * CELL, cy = gy + (i / COLS) * CELL;
             ItemStack st = shown.get(idx);
             boolean over = e.getMouseX() >= cx && e.getMouseX() < cx + CELL && e.getMouseY() >= cy && e.getMouseY() < cy + CELL;
-            g.fill(cx, cy, cx + CELL - 1, cy + CELL - 1, over ? EDGE : SHADE);
+            ResourceLocation tile = over ? SLOT_HOVER : SLOT;
+            if (Bezel.hasSprite(tile)) g.blitSprite(tile, cx, cy, CELL - 1, CELL - 1);
+            else g.fill(cx, cy, cx + CELL - 1, cy + CELL - 1, over ? EDGE : SHADE);
             g.renderItem(st, cx + 1, cy + 1);
             String n = compact(contents.getOrDefault(BuiltInRegistries.ITEM.getKey(st.getItem()), 0L));
             g.pose().pushPose();
@@ -200,8 +217,13 @@ public final class NearbyPanel {
         // The brass button: stack to nearby.
         int bx = x + 6, by = y + h - 18, bw = W - 12;
         boolean overButton = e.getMouseX() >= bx && e.getMouseX() < bx + bw && e.getMouseY() >= by && e.getMouseY() < by + 13;
-        g.fill(bx, by, bx + bw, by + 13, BRASS_DARK);
-        g.fill(bx + 1, by + 1, bx + bw - 1, by + 12, overButton ? 0xFFD0A850 : BRASS);
+        ResourceLocation btn = overButton ? BUTTON_HOVER : BUTTON;
+        if (Bezel.hasSprite(btn)) {
+            g.blitSprite(btn, bx, by, bw, 13);
+        } else {
+            g.fill(bx, by, bx + bw, by + 13, BRASS_DARK);
+            g.fill(bx + 1, by + 1, bx + bw - 1, by + 12, overButton ? 0xFFD0A850 : BRASS);
+        }
         Component label = Component.translatable("exile_core.nearby.stack");
         g.drawString(font, label, bx + (bw - font.width(label)) / 2, by + 3, 0xFF2A1A0A, false);
         g.pose().popPose();

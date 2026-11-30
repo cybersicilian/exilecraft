@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Writes Exile Core's skills, backgrounds and feats tables from the design tab's markdown export.
 
+SUPERSEDED for skills and backgrounds (#548): the 30-skill tables come from gen_skills_30.py, and the tab's export no
+longer has the headings this reads. Kept for its feats table and as the record of how the 21 files were first made.
+
 Reads tools/encyclopedia/src/skills-and-perks.md (the Skills and perks tab) and writes, under
 mods/exile-core/src/main/resources/data/exile_core/exile/:
 

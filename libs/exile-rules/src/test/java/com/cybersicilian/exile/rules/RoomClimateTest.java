@@ -107,4 +107,24 @@ class RoomClimateTest {
         assertEquals(Warmth.WARM, Warmth.of(12));
         assertEquals(Warmth.HOT, Warmth.of(26));
     }
+
+    @Test
+    void biomeTemperatureInvertsCelsius() {
+        for (float t : new float[] {0.15f, 0.8f, 1.2f, -0.5f}) {
+            assertEquals(t, RoomClimate.biomeTemperatureOf(RoomClimate.celsiusOfBiome(t)), 1e-4);
+        }
+        // A heated cellar in the snow (18 °C) reads as plains-warm to a bee, not as the snowy biome outside.
+        assertTrue(RoomClimate.biomeTemperatureOf(18) > 0.8f);
+        assertEquals(RoomClimate.biomeTemperatureOf(40), RoomClimate.biomeTemperatureOf(90), 1e-6);
+    }
+
+    @Test
+    void aWarmGlassRoomIsAGreenhouseWhereTheSnowOutsideStopsCrops() {
+        Reading outside = RoomClimate.read(Effects.NONE, SNOWY, 1.0);
+        assertFalse(outside.cropsGrow(), "frost stops crops in the open: " + outside.tempC());
+        Effects glasshouse = new Effects(true, 48, 16, 1, 0, 0, 8, 16, 0, 0.0);
+        Reading inside = RoomClimate.read(glasshouse, SNOWY, 1.0);
+        assertTrue(inside.cropsGrow(), "a heated glass room in the snow grows them: " + inside.tempC());
+        assertTrue(RoomClimate.read(Effects.NONE, PLAINS, 0.0).cropsGrow(), "plains at night are not frost");
+    }
 }

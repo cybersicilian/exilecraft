@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.desert_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.desert_creeper.behaviour"
 }

@@ -47,6 +47,14 @@ public final class Sicknesses {
         return cured;
     }
 
+    /** Clean air: every exposure but those in {@code kept} (still being topped up) fades by the config's rate. */
+    public void airOut(double seconds, BodyConfig cfg, Set<Sickness> kept) {
+        double fade = seconds * cfg.exposureDecayPerSecond();
+        if (fade <= 0) return;
+        exposure.replaceAll((s, e) -> kept.contains(s) ? e : e - fade);
+        exposure.values().removeIf(e -> e <= 0);
+    }
+
     /** Time passes: sicknesses wear off. Returns those that ended. */
     public Set<Sickness> tick(double seconds) {
         Set<Sickness> ended = EnumSet.noneOf(Sickness.class);

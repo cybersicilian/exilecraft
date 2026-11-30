@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "f": {
+      "tag": "brewinandchewin:foods/cheese_wedge"
+    },
+    "p": {
+      "tag": "brewinandchewin:foods/pizza_topping"
+    },
+    "t": {
+      "item": "farmersdelight:tomato_sauce"
+    },
+    "w": {
+      "tag": "c:crops/wheat"
+    }
+  },
+  "pattern": [
+    " f ",
+    "ptp",
+    "www"
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewinandchewin:pizza"
+  }
+}

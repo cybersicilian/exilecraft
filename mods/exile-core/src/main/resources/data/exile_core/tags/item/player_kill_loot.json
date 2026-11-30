@@ -4,7 +4,7 @@
     { "id": "#exile_core:coins/copper", "required": false },
     { "id": "#exile_core:coins/silver", "required": false },
     { "id": "#exile_core:coins/gold", "required": false },
-    { "id": "#exile_core:coins/platinum", "required": false },
+    { "id": "#exile_core:coins/diamond", "required": false },
     "minecraft:enchanted_book",
     "minecraft:experience_bottle",
     { "id": "#minecraft:creeper_drop_music_discs", "required": false }

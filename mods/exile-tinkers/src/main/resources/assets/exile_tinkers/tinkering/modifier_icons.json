@@ -4,6 +4,10 @@
     "tconstruct:gui/modifiers/plus"
   ],
   "exile_tinkers:tolling": "tconstruct:gui/modifiers/glowing",
+  "exile_tinkers:thunderstrike": "tconstruct:gui/modifiers/melee/channeling",
+  "exile_tinkers:manaborne": "tconstruct:gui/modifiers/unbreakable",
+  "exile_tinkers:terra_beam": "tconstruct:gui/modifiers/melee/piercing",
+  "exile_tinkers:pixie_kin": "tconstruct:gui/modifiers/luck",
   "exile_tinkers:socket": [
     "apotheosis:items/sigil_of_socketing",
     "tconstruct:gui/modifiers/book"
@@ -11,5 +15,7 @@
   "exile_tinkers:rarity_uncommon": "tconstruct:gui/modifiers/gilded",
   "exile_tinkers:rarity_rare": "tconstruct:gui/modifiers/gilded",
   "exile_tinkers:rarity_epic": "tconstruct:gui/modifiers/gilded",
-  "exile_tinkers:rarity_mythic": "tconstruct:gui/modifiers/gilded"
+  "exile_tinkers:rarity_mythic": "tconstruct:gui/modifiers/gilded",
+  "exile_tinkers:cling": "tconstruct:gui/modifiers/armor/long_fall",
+  "exile_tinkers:uplift": "tconstruct:gui/modifiers/melee/knockback"
 }

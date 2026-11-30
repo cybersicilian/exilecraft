@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.endergrade.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.endergrade.behaviour"
 }

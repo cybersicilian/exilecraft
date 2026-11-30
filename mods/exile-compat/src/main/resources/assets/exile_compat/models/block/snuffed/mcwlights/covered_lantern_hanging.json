@@ -1,0 +1,7 @@
+{
+  "parent": "mcwlights:block/covered_lantern_hanging",
+  "textures": {
+    "particle": "exile_compat:block/snuffed/mcwlights/covered_lantern",
+    "lantern": "exile_compat:block/snuffed/mcwlights/covered_lantern"
+  }
+}

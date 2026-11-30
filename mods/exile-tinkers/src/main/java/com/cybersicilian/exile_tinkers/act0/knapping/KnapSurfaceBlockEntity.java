@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import java.util.ArrayList;

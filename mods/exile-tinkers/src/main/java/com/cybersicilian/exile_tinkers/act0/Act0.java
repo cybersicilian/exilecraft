@@ -60,6 +60,8 @@ public final class Act0 {
     /** Stones that can be laid on the ground to knap, hard or soft; {@link KnapTable} decides which hold an edge. */
     public static final TagKey<Item> KNAPPING_STONES =
             TagKey.create(Registries.ITEM, ExileTinkers.id("knapping_stones"));
+    /** The knapping stones that crumble (KnapTable's {@code knappable: false}), for the client, which lacks the table. */
+    public static final TagKey<Item> SOFT_STONES = TagKey.create(Registries.ITEM, ExileTinkers.id("soft_knapping_stones"));
     /** What strikes the chips off: any stone. */
     public static final TagKey<Item> HAMMERSTONES = TagKey.create(Registries.ITEM, ExileTinkers.id("hammerstones"));
     /** Stock that can be laid down to whittle (sticks) or carve (bone), with a knife in the other hand. */

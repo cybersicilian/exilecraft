@@ -12,7 +12,9 @@ public enum ResonanceUnit {
     LIQUID(1),
     BOTANIA_MANA(100),
     ARS_SOURCE(1),
-    VITAE_LP(1);
+    VITAE_LP(1),
+    /** Goety's soul energy (#645): a focus's or ritual's soul cost, 1 soul = 1 R, a balance number. */
+    GOETY_SOUL(1);
 
     /** How many of this unit make 1 R (1 mB). */
     public final int perMb;
@@ -24,6 +26,12 @@ public enum ResonanceUnit {
     /** Whole mB in {@code amount} of this unit, rounded down; never negative, capped at {@code Integer.MAX_VALUE}. */
     public int wholeMb(long amount) {
         return (int) Math.min(Integer.MAX_VALUE, Math.max(0, amount) / perMb);
+    }
+
+    /** Whole mB a spender pays for {@code amount} of this unit, rounded up so a cost is never free. */
+    public int costMb(long amount) {
+        if (amount <= 0) return 0;
+        return (int) Math.min(Integer.MAX_VALUE, (amount + perMb - 1) / perMb);
     }
 
     /** This unit's amount in {@code mb} of Liquid Resonance. */

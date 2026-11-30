@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:mangosteen_leaves"
+    },
+    {
+      "item": "dynamictrees:oak_seed"
+    },
+    {
+      "item": "farmersdelight:straw"
+    }
+  ],
+  "result": {
+    "id": "fruitsdelight:mangosteen_sapling",
+    "count": 1
+  }
+}

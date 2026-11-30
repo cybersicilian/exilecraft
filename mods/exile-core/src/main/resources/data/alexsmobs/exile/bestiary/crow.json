@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/crow",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.crow.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.crow.behaviour"
 }

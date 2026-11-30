@@ -29,6 +29,8 @@ public final class StockpileData extends SavedData {
     private final Map<Long, Stockpiles.Area> byStake = new HashMap<>();
     /** The height cap per stockpile, keyed by its first stake. */
     private final Map<Long, Integer> caps = new HashMap<>();
+    /** Stockpiles a multiblock owns (a storehouse), keyed by its controller: how many of one block a cell holds. */
+    private final Map<Long, Integer> fixedPerCell = new HashMap<>();
 
     public static StockpileData get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
@@ -47,6 +49,25 @@ public final class StockpileData extends SavedData {
 
     /** How high this stockpile may grow when nothing is overhead. */
     public int cap(Stockpiles.Area a) { return caps.getOrDefault(key(a), a.height()); }
+
+    /** How many of one block a cell of this stockpile holds: a storehouse's own density, else the table's {@code per_cell}. */
+    public int perCell(Stockpiles.Area a) { return fixedPerCell.getOrDefault(key(a), StockpileSizeTable.INSTANCE.perCell()); }
+
+    /** Whether a multiblock (not posts and rope) owns this stockpile; its footprint is saved as it is. */
+    public boolean isFixed(Stockpiles.Area a) { return fixedPerCell.containsKey(key(a)); }
+
+    /**
+     * Registers (or re-registers) the stockpile a formed multiblock makes of its floor. {@code controller} stands in for
+     * both stakes: it owns the stockpile and is outside its footprint. {@code cap} is the most layers it may hold.
+     */
+    public Stockpiles.Area addFixed(BlockPos controller, int minX, int minZ, int maxX, int maxZ, int y, int cap, int perCell) {
+        removeByStake(controller);
+        Pos c = pos(controller);
+        Stockpiles.Area area = new Stockpiles.Area(minX, minZ, maxX, maxZ, y, Math.max(1, cap), c, c);
+        add(area, cap);
+        fixedPerCell.put(key(area), Math.max(1, perCell));
+        return area;
+    }
 
     @Nullable
     public Stockpiles.Area byStake(BlockPos stake) { return byStake.get(stake.asLong()); }
@@ -88,6 +109,7 @@ public final class StockpileData extends SavedData {
         byStake.remove(block(a.stakeA()).asLong());
         byStake.remove(block(a.stakeB()).asLong());
         caps.remove(key(a));
+        fixedPerCell.remove(key(a));
         setDirty();
         return a;
     }
@@ -134,6 +156,10 @@ public final class StockpileData extends SavedData {
             t.putInt("h", a.height());
             t.putInt("cap", cap(a));
             if (a.stakesOutside()) t.putBoolean("outside", true);
+            if (isFixed(a)) {
+                t.putIntArray("fp", new int[] {a.minX(), a.minZ(), a.maxX(), a.maxZ(), a.y()});
+                t.putInt("per", perCell(a));
+            }
             list.add(t);
         }
         tag.put("stockpiles", list);
@@ -147,6 +173,14 @@ public final class StockpileData extends SavedData {
             CompoundTag t = list.getCompound(i);
             int h = Math.max(1, t.getInt("h"));
             Pos sa = pos(BlockPos.of(t.getLong("a"))), sb = pos(BlockPos.of(t.getLong("b")));
+            int[] fp = t.getIntArray("fp");
+            if (fp.length == 5) {   // a storehouse: its footprint was fixed by the structure, not by two posts
+                BlockPos controller = BlockPos.of(t.getLong("a"));
+                d.addFixed(controller, fp[0], fp[1], fp[2], fp[3], fp[4], t.contains("cap") ? t.getInt("cap") : h, t.getInt("per"));
+                Stockpiles.Area saved = d.byStake(controller);
+                if (saved != null && h != saved.height()) d.replace(saved, saved.withHeight(h));
+                continue;
+            }
             // Stockpiles marked before stakes went outside keep their old form (stakes in the footprint).
             d.add(t.getBoolean("outside") ? Stockpiles.Area.inside(sa, sb, h) : Stockpiles.Area.between(sa, sb, h),
                     t.contains("cap") ? t.getInt("cap") : h);

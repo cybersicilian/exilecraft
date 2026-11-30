@@ -9,7 +9,8 @@
           "role": "The one item per element and compound: the ingot, nugget, plate and dust that Almost Unified folds every other mod's copy into, and the reagents (salt, lye, saltpeter, cassiterite) that alchemy, food and gunpowder read by formula.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "sand milled for cassiterite (the interim tin), ores smelted to the canonical ingots"},
-            {"from": "create:processing", "via": "gate", "what": "the millstone and mixer recipes that make tin oxide, salt (from water) and lye (from ash)"}
+            {"from": "create:processing", "via": "gate", "what": "the millstone and mixer recipes that make tin oxide, salt (from water) and lye (from ash)"},
+            {"from": "exile_frontier:biomes", "via": "place", "what": "verdigris (copper carbonate dust) crushed from the Verdigris Wilds' patina boulders"}
           ]}
       }
     },

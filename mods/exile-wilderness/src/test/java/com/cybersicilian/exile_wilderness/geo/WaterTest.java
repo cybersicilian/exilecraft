@@ -80,4 +80,20 @@ class WaterTest {
         assertTrue(sawRegion);
         assertNull(g.landmarkTitle("cold_camp", 300, 60, "Ashwick", 0), "unlisted kinds keep their own names");
     }
+
+    @Test
+    void adoptedStructuresTakeTheirLabelAndRegion() {
+        Geography g = GeoFixtures.geography(GeoFixtures.riverland());
+        Region r = g.regionAt(500, 500);
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (long h = 0; h < 60; h++) {
+            String t = g.landmarkTitle("adopted", 500, 500,
+                    java.util.Map.of("own", "Stronghold of Aurex", "label", "Stronghold", "name", "Aurex"), h);
+            assertNotNull(t);
+            assertFalse(t.contains("{"), t);
+            seen.add(t);
+        }
+        assertTrue(seen.contains("Stronghold of Aurex"), seen.toString());
+        assertTrue(seen.contains("Stronghold " + r.kind().on + " " + r.name()), seen.toString());
+    }
 }

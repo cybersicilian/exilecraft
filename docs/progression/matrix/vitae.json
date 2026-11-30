@@ -25,8 +25,7 @@
             {"from": "irons_spellbooks:spells", "via": "gate", "what": "#irons_spellbooks:blood_focus (and ice_focus for the frost sigil) in every sigil recipe"}
           ]},
         "demon_realm": {"name": "The Demon Realm and the Mines", "pillar": "explore", "act": 7,
-          "role": "The blood school's dungeon dimension: the Antechamber and Endless Realm (Act 7, opened by the two kept dungeon rituals) and the Mines with the Foreman (Act 8, the Mine Entrance Key); demons drop raw demonite, chests pay gold and platinum coins.",
-          "gap": "#430",
+          "role": "The blood school's dungeon dimension: the Antechamber and Endless Realm (Act 7, opened by the two kept dungeon rituals) and the Mines with the Foreman (Act 8, the Mine Entrance Key); a loot dungeon: chests pay gold coins and diamond chips (demonite and the hellforged ingot are cut, #430).",
           "takes": [
             {"from": "neovitae:blood", "via": "gate", "what": "the master ritual stone needs a tier 3 orb and the scribe tools come off the altar"},
             {"from": "ae2:network", "via": "gate", "what": "certus quartz in the master ritual stone and the simple key"},

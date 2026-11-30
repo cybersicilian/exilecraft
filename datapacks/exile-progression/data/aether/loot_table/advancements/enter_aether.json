@@ -1,0 +1,22 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "aether:config_enabled",
+          "config": "[Gameplay, Gives starting loot on entry]"
+        }
+      ],
+      "entries": [
+        {
+          "name": "aether:book_of_lore",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "aether:advancements/enter_aether",
+  "type": "minecraft:advancement_reward"
+}

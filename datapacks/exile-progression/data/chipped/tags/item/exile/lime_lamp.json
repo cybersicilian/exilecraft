@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:lamp_lime",
+      "required": false
+    },
+    {
+      "id": "mcwlights:lime_lamp",
+      "required": false
+    },
+    {
+      "id": "mcwlights:lime_paper_lamp",
+      "required": false
+    }
+  ]
+}

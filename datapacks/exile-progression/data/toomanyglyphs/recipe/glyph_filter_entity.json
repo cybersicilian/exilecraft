@@ -1,0 +1,13 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "toomanyglyphs:glyph_filter_entity"
+  },
+  "type": "ars_nouveau:glyph"
+}

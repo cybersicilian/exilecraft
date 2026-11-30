@@ -1,0 +1,20 @@
+{
+  "_comment": "Bosses family, world generation #40: switched off, the two castles are a medieval castle style, a second architecture beside the survivor and Artificer looks (docs/worldgen.md, the When Dungeons Arise reasoning). frequency 0 keeps the set valid.",
+  "structures": [
+    {
+      "structure": "create_ltab:thecastle",
+      "weight": 10
+    },
+    {
+      "structure": "create_ltab:kings_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 774649767,
+    "spacing": 64,
+    "separation": 16,
+    "frequency": 0.0
+  }
+}

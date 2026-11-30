@@ -8,11 +8,11 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Perk constellations (Skills and perks tab, third draft). Each skill has one of 16 stars: a free root node, which
- * names the skill as one you're working at and opens its three branches, and three branches of five nodes at skill
- * 15, 30, 50, 70 and 90 (the 90s are capstones, all three takeable). Each branch node costs one point and needs the
- * node before it in its branch; a branch's first node needs the root. Every perk is a verb: something new you can
- * do. Perks never unlock a recipe or a station's grid ring. One exception (Ian, 2026-11-29): a few nodes grant room,
+ * Perk constellations (Skills and perks tab, third draft), now hidden from the player (Ian, 2026-11-29): they are
+ * the eligibility rules behind the level-up {@link Draft}, never drawn as a tree. Each skill has a root (the skill
+ * itself, never dealt) and three branches of five nodes at skill 15, 30, 50, 70 and 90 (the 90s are capstones). A
+ * node is eligible once the skill reaches its level and the node before it in its branch is taken; a branch's first
+ * node needs only the level. Every perk is a verb: something new you can do. Perks never unlock a recipe or a station's grid ring. One exception (Ian, 2026-11-29): a few nodes grant room,
  * listed as {@code "grants"} in the skills table: Tailoring's pockets open your own inventory rows
  * ({@link Inventory#openRows}) and Construction's carpentry opens rings of your own crafting grid
  * ({@link CraftGrid#handRing}). The node list comes from Exile Core's skills table; these are the rules over it.
@@ -20,9 +20,6 @@ import java.util.Set;
 public final class Perks {
     /** The skill level each of a branch's five nodes needs, in order. */
     public static final int[] BRANCH_LEVELS = {15, 30, 50, 70, 90};
-    /** Buying off a background's flaw costs this many perk points. */
-    public static final int FLAW_BUYOFF_POINTS = 3;
-
     private Perks() {}
 
     /**
@@ -36,7 +33,7 @@ public final class Perks {
                        boolean capstone) {
         public boolean isRoot() { return branch == null; }
 
-        /** Perk points it costs: the root is free, every branch node costs one. */
+        /** Picks it costs: the root is never dealt, every branch node is one of a draft's picks. */
         public int cost() { return isRoot() ? 0 : 1; }
     }
 
@@ -68,7 +65,7 @@ public final class Perks {
             return out;
         }
 
-        /** Perk points the whole constellation can absorb (its branch nodes; the root is free). */
+        /** Picks the whole constellation can absorb (its branch nodes). */
         public int totalCost() { return nodes.stream().mapToInt(Node::cost).sum(); }
 
         /** The free root node, "<skill>.root". */
@@ -101,19 +98,14 @@ public final class Perks {
 
     public static String rootId(Skill skill) { return skill.id() + ".root"; }
 
-    public enum TakeResult { OK, NO_POINTS, SKILL_TOO_LOW, NEEDS_PREVIOUS, MAXED, UNKNOWN }
+    public static boolean isRootId(String id) { return id.endsWith(".root"); }
 
     /**
-     * Whether {@code node} can be taken now.
-     *
-     * @param skillLevel the skill's level
-     * @param taken      the node ids already taken
+     * Whether {@code node} may be dealt in a draft: a branch node not yet taken, the skill at its level, and the node
+     * before it taken (the root counts as taken: it is the skill itself).
      */
-    public static TakeResult check(Node node, int skillLevel, Set<String> taken, int freePoints) {
-        if (taken.contains(node.id())) return TakeResult.MAXED;
-        if (node.requires() != null && !taken.contains(node.requires())) return TakeResult.NEEDS_PREVIOUS;
-        if (skillLevel < node.level()) return TakeResult.SKILL_TOO_LOW;
-        if (freePoints < node.cost()) return TakeResult.NO_POINTS;
-        return TakeResult.OK;
+    public static boolean eligible(Node node, int skillLevel, Set<String> taken) {
+        if (node.isRoot() || taken.contains(node.id()) || skillLevel < node.level()) return false;
+        return node.requires() == null || isRootId(node.requires()) || taken.contains(node.requires());
     }
 }

@@ -1,0 +1,17 @@
+{
+  "entity": "spawn:ant",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_plains",
+    "#c:is_savanna",
+    "#minecraft:is_forest",
+    "spawn:ant_gardens"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.spawn.ant.lore",
+  "behaviour": "exile_core.bestiary.spawn.ant.behaviour"
+}

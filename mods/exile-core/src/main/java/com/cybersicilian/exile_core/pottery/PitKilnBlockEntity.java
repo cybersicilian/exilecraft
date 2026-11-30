@@ -5,6 +5,9 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Worker;
 import static com.cybersicilian.exile_core.pottery.PitKilnBlock.BURNING;
 import static com.cybersicilian.exile_core.pottery.PitKilnBlock.FIRED;
 import static com.cybersicilian.exile_core.pottery.PitKilnBlock.FUELLED;
@@ -54,7 +57,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * load: each item's energy is summed and the stage is re-read the next time a player touches it.
  */
 @KeepsState.Exempt("A worksite built in place from fuel and pieces; breaking it returns them, there is no kiln item.")
-public class PitKilnBlockEntity extends BlockEntity {
+public class PitKilnBlockEntity extends BlockEntity implements Workable.Station {
     public static final int SLOTS = 4;
     /** Most of a day, when the pieces don't say. */
     public static final int DEFAULT_TICKS = 16000;
@@ -110,57 +113,65 @@ public class PitKilnBlockEntity extends BlockEntity {
         if (want != stage()) setStage(want, false);
     }
 
+    public boolean addPiece(ServerPlayer player, ItemStack stack) { return addPiece(Worker.of(player), stack); }
+
     /** Sets one piece in (the server checks the firing table; the item tag is only the client's hint). */
-    public boolean addPiece(ServerPlayer player, ItemStack stack) {
+    public boolean addPiece(Worker who, ItemStack stack) {
         if (stage() != PIECES || filled()) return false;
         if (KilnRecipes.firing(level, stack, false) == null) {
-            Cue.no(player, worldPosition);
+            who.cue(p -> Cue.no(p, worldPosition));
             return false;
         }
         for (int i = 0; i < SLOTS; i++) {
             if (pieces.get(i).isEmpty()) {
                 pieces.set(i, stack.copyWithCount(1));
-                if (!player.getAbilities().instabuild) stack.shrink(1);
+                if (who.spends()) stack.shrink(1);
                 changed();
                 return true;
             }
         }
-        Cue.no(player, worldPosition);
+        who.cue(p -> Cue.no(p, worldPosition));
         return false;
     }
 
+    public boolean addFuel(ServerPlayer player, ItemStack stack) { return addFuel(Worker.of(player), stack); }
+
     /**
      * Packs one burnable item in: its energy is added up to what the firing needs (the last piece may overshoot and
-     * the excess is lost), and kindling counts toward the catch. A ready kiln takes nothing more.
+     * the excess is lost), and kindling counts toward the catch. A ready kiln takes nothing more. True if it went in.
      */
-    public void addFuel(ServerPlayer player, ItemStack stack) {
-        if (stage() >= BURNING) return;
+    public boolean addFuel(Worker who, ItemStack stack) {
+        if (stage() >= BURNING) return false;
         if (isEmpty()) {
-            Cue.want(player, worldPosition, Cue.of(PotteryRegistry.FIRABLE));   // pieces go in first
-            return;
+            who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.FIRABLE)));   // pieces go in first
+            return false;
         }
         int need = need(), min = FuelTable.kilnMinKindling();
         boolean isKindling = FuelTable.kindling(stack);
         int e = FuelTable.energy(stack);
-        boolean takesEnergy = FireRules.accepts(energy, e, need);
-        boolean takesKindling = isKindling && kindling < min;
-        if (!takesEnergy && !takesKindling) {
-            if (e <= 0 && !isKindling) Cue.no(player, worldPosition);
-            else if (FireRules.kilnReady(energy, need, kindling, min)) glance(player);   // packed: the dial reads full
-            else Cue.want(player, worldPosition, Cue.of(PotteryRegistry.KINDLING));
-            return;
+        if (!takesFuel(stack, need, min)) {
+            if (e <= 0 && !isKindling) who.cue(p -> Cue.no(p, worldPosition));
+            else if (FireRules.kilnReady(energy, need, kindling, min)) glance(who);   // packed: the dial reads full
+            else who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
+            return false;
         }
         energy = FireRules.add(energy, e, need);
         if (isKindling) kindling++;
         if (!stack.hasCraftingRemainingItem()) remember(stack.copyWithCount(1)); // a lava bucket isn't handed back
-        FuelTable.consume(player, stack);
+        FuelTable.consume(who, stack);
         if (level != null) {
             level.playSound(null, worldPosition, isKindling ? SoundEvents.GRASS_PLACE : SoundEvents.WOOD_PLACE,
                     SoundSource.BLOCKS, 0.7f, 1f);
         }
         restage();
         changed();
-        glance(player);
+        glance(who);
+        return true;
+    }
+
+    private boolean takesFuel(ItemStack stack, int need, int min) {
+        return FuelTable.burnable(stack)
+                && (FireRules.accepts(energy, FuelTable.energy(stack), need) || FuelTable.kindling(stack) && kindling < min);
     }
 
     private void remember(ItemStack one) {
@@ -178,27 +189,33 @@ public class PitKilnBlockEntity extends BlockEntity {
      * and once the fuel is in but it still won't catch, a ghost of kindling asks for it. The stage model already
      * shows the pile growing.
      */
-    private void glance(ServerPlayer player) {
+    private void glance(Worker who) {
         int need = need(), min = FuelTable.kilnMinKindling();
         if (energy >= need && kindling < min) {
-            Cue.want(player, worldPosition, Cue.of(PotteryRegistry.KINDLING));
+            who.cue(p -> Cue.want(p, worldPosition, Cue.of(PotteryRegistry.KINDLING)));
             return;
         }
-        Cue.glance(player, worldPosition, Cue.Gauge.FUEL, need <= 0 ? 1 : energy / (double) need);
+        double share = need <= 0 ? 1 : energy / (double) need;
+        who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.FUEL, share));
     }
 
-    public boolean light(ServerPlayer player) {
+    public boolean light(ServerPlayer player) { return light(Worker.of(player)); }
+
+    public boolean light(Worker who) {
         restage();
         if (level == null || stage() != FUELLED) return false;
         if (!PitKilnBlock.lined(level, worldPosition)) {
             // the open sides puff dust, so you can see where the lining is missing
-            for (BlockPos gap : PitKilnBlock.gaps(level, worldPosition)) Cue.mark(player, gap);
-            Cue.no(player, worldPosition);
+            List<BlockPos> gaps = PitKilnBlock.gaps(level, worldPosition);
+            who.cue(p -> {
+                for (BlockPos gap : gaps) Cue.mark(p, gap);
+                Cue.no(p, worldPosition);
+            });
             return false;
         }
         if (Sky.wetFromSky(level, worldPosition)) {
             level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
-            Cue.no(player, worldPosition);   // the spark hisses out in the rain
+            who.cue(p -> Cue.no(p, worldPosition));   // the spark hisses out in the rain
             return false;
         }
         int ticks = 0;
@@ -213,33 +230,106 @@ public class PitKilnBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** Lights it with {@code igniter}, which is worn or spent if it caught (a torch is neither). */
+    public boolean ignite(Worker who, ItemStack igniter) {
+        if (!light(who)) return false;
+        if (!igniter.is(net.minecraft.world.item.Items.TORCH)) who.use(igniter);
+        return true;
+    }
+
     private boolean isEmpty() {
         for (ItemStack s : pieces) if (!s.isEmpty()) return false;
         return true;
     }
 
-    /** An empty hand: take a piece back (before any fuel goes in) or a fired piece out; otherwise the status. */
-    public void handUse(ServerPlayer player) {
+    /**
+     * The last piece out, while pieces can still be taken back (before any fuel) or once fired; empty otherwise.
+     * Taking the last one leaves the pit bare (ash, after a firing).
+     */
+    public ItemStack takePiece() {
         restage();
         int stage = stage();
-        if ((stage == PIECES && !filled()) || stage == FIRED) {
-            for (int i = SLOTS - 1; i >= 0; i--) {
-                ItemStack s = pieces.get(i);
-                if (s.isEmpty()) continue;
-                pieces.set(i, ItemStack.EMPTY);
-                if (!player.getInventory().add(s)) player.drop(s, false);
-                if (isEmpty() && level != null) {
-                    BlockState after = Blocks.AIR.defaultBlockState();
-                    if (stage == FIRED && BuiltInRegistries.BLOCK.containsKey(ASH)) after = BuiltInRegistries.BLOCK.get(ASH).defaultBlockState();
-                    level.setBlock(worldPosition, after, Block.UPDATE_ALL);
-                } else {
-                    changed();
-                }
-                return;
+        if (!((stage == PIECES && !filled()) || stage == FIRED)) return ItemStack.EMPTY;
+        for (int i = SLOTS - 1; i >= 0; i--) {
+            ItemStack s = pieces.get(i);
+            if (s.isEmpty()) continue;
+            pieces.set(i, ItemStack.EMPTY);
+            if (isEmpty() && level != null) {
+                BlockState after = Blocks.AIR.defaultBlockState();
+                if (stage == FIRED && BuiltInRegistries.BLOCK.containsKey(ASH)) after = BuiltInRegistries.BLOCK.get(ASH).defaultBlockState();
+                level.setBlock(worldPosition, after, Block.UPDATE_ALL);
+            } else {
+                changed();
             }
+            return s;
         }
-        if (stage >= BURNING) Cue.glance(player, worldPosition, Cue.Gauge.HEAT, progress());
-        else glance(player);
+        return ItemStack.EMPTY;
+    }
+
+    public void handUse(ServerPlayer player) { handUse(Worker.of(player)); }
+
+    /** An empty hand: take a piece back (before any fuel goes in) or a fired piece out; otherwise the status. */
+    public void handUse(Worker who) {
+        ItemStack s = takePiece();
+        if (!s.isEmpty()) {
+            who.receive(s);
+            return;
+        }
+        if (stage() >= BURNING) {
+            float done = progress();
+            who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.HEAT, done));
+        } else {
+            glance(who);
+        }
+    }
+
+    // --- the station's verbs for workers (Workable.Station) ----------------------------------------------------
+
+    @Override
+    public Step next() {
+        int stage = stage();
+        if (stage == FIRED) {
+            for (int i = SLOTS - 1; i >= 0; i--) if (!pieces.get(i).isEmpty()) return new Step.Take(pieces.get(i).copy());
+        }
+        if (stage >= BURNING) return new Step.Wait(burnLeft);
+        restage();
+        int need = need(), min = FuelTable.kilnMinKindling();
+        Step.Load piece = Step.Load.of("piece",
+                st -> !FuelTable.burnable(st) && KilnRecipes.firing(level, st, false) != null, Cue.of(PotteryRegistry.FIRABLE));
+        if (isEmpty()) return piece;
+        boolean room = false;
+        for (ItemStack s : pieces) room |= s.isEmpty();
+        Step fuelOrLight = FireRules.kilnReady(energy, need, kindling, min) ? lightStep()
+                : Step.Load.of("fuel", st -> takesFuel(st, need, min),
+                        energy >= need ? Cue.of(PotteryRegistry.KINDLING) : new ItemStack[] {new ItemStack(net.minecraft.world.item.Items.STICK)});
+        return stage() == PIECES && !filled() && room ? piece.orElse(fuelOrLight) : fuelOrLight;
+    }
+
+    private Step lightStep() {
+        if (level == null) return new Step.Blocked(List.of());
+        if (!PitKilnBlock.lined(level, worldPosition)) return new Step.Blocked(PitKilnBlock.gaps(level, worldPosition));
+        if (Sky.wetFromSky(level, worldPosition)) return new Step.Blocked(List.of(worldPosition));
+        return new Step.Stroke(st -> st.is(PotteryRegistry.IGNITERS), List.of(Cue.of(PotteryRegistry.IGNITERS)));
+    }
+
+    /** A piece while the pit takes pieces, else fuel: the same choice the pit makes for a held item. */
+    @Override
+    public boolean offer(Worker who, ItemStack held) {
+        boolean piece = stage() == PIECES && !filled() && KilnRecipes.firing(level, held, false) != null
+                && !FuelTable.burnable(held);
+        if (piece) return addPiece(who, held);
+        return stage() <= FUELLED && FuelTable.burnable(held) && addFuel(who, held);
+    }
+
+    @Override
+    public boolean stroke(Worker who, ItemStack tool) {
+        return tool.is(PotteryRegistry.IGNITERS) && stage() == FUELLED && ignite(who, tool);
+    }
+
+    /** Only fired pieces: a worker never takes back what it set in. */
+    @Override
+    public ItemStack take(Worker who) {
+        return stage() == FIRED ? takePiece() : ItemStack.EMPTY;
     }
 
     /** Breaking the kiln: the pieces always come back (unfired if it was still burning); the fuel only unlit. */
@@ -292,7 +382,8 @@ public class PitKilnBlockEntity extends BlockEntity {
         }
     }
 
-    private void fire() {
+    /** Ends the firing now (the tick does it when the burn runs out; package-private for the GameTest). */
+    void fire() {
         for (int i = 0; i < SLOTS; i++) {
             ItemStack s = pieces.get(i);
             PotteryTables.Firing f = KilnRecipes.firing(level, s, false);

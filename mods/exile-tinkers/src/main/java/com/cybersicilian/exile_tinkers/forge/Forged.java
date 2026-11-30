@@ -32,11 +32,12 @@ public record Forged(ForgeQuality quality, Optional<Temper> temper, String smith
         return new Forged(quality, Optional.empty(), maker, material, craft);
     }
 
-    private static final Codec<ForgeQuality> QUALITY = Codec.STRING.xmap(
+    /** A grade by its id ({@code "fine"}), for any component that records one. */
+    public static final Codec<ForgeQuality> QUALITY = Codec.STRING.xmap(
             id -> ForgeQuality.byId(id).orElse(ForgeQuality.PLAIN), ForgeQuality::id);
     private static final Codec<Temper> TEMPER = Codec.STRING.xmap(
             id -> Temper.byId(id).orElse(Temper.SOFT), Temper::id);
-    private static final StreamCodec<ByteBuf, ForgeQuality> QUALITY_STREAM =
+    public static final StreamCodec<ByteBuf, ForgeQuality> QUALITY_STREAM =
             ByteBufCodecs.VAR_INT.map(i -> ForgeQuality.values()[i], ForgeQuality::ordinal);
     private static final StreamCodec<ByteBuf, Temper> TEMPER_STREAM =
             ByteBufCodecs.VAR_INT.map(i -> Temper.values()[i], Temper::ordinal);

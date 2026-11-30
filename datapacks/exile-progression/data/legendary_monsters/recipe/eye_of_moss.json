@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "MEM",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:moss_block"
+    },
+    "M": {
+      "tag": "c:ingots/bronze"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "result": {
+    "id": "legendary_monsters:eye_of_moss",
+    "count": 1
+  }
+}

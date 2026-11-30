@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:birch_chair",
+      "required": false
+    },
+    {
+      "id": "furniture:birch_desk_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:birch_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_birch",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_birch",
+      "required": false
+    }
+  ]
+}

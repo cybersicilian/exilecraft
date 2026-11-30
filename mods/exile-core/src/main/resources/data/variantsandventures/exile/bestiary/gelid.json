@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.variantsandventures.gelid.lore",
+  "behaviour": "exile_core.bestiary.variantsandventures.gelid.behaviour"
 }

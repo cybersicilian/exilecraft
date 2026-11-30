@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "r": {
+      "tag": "exile_core:cordage"
+    },
+    "s": {
+      "item": "minecraft:chest"
+    },
+    "p": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "w": {
+      "item": "astikorcartsredux:wheel"
+    }
+  },
+  "pattern": [
+    "rs ",
+    "ppp",
+    "w w"
+  ],
+  "result": {
+    "count": 1,
+    "id": "astikorcartsredux:dark_oak_hand_cart"
+  }
+}

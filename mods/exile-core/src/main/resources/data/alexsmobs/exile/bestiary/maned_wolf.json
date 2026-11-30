@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_savanna"
   ],
-  "drops": "alexsmobs:entities/maned_wolf"
+  "drops": "alexsmobs:entities/maned_wolf",
+  "lore": "exile_core.bestiary.alexsmobs.maned_wolf.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.maned_wolf.behaviour"
 }

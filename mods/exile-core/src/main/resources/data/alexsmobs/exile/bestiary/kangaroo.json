@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_savanna"
   ],
-  "drops": "alexsmobs:entities/kangaroo"
+  "drops": "alexsmobs:entities/kangaroo",
+  "lore": "exile_core.bestiary.alexsmobs.kangaroo.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.kangaroo.behaviour"
 }

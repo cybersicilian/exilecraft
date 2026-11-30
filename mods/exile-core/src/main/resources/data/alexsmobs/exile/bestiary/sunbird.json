@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/sunbird",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.sunbird.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.sunbird.behaviour"
 }

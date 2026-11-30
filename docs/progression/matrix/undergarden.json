@@ -1,0 +1,38 @@
+{
+  "family": "undergarden",
+  "mods": {
+    "undergarden": {
+      "name": "The Undergarden",
+      "subsystems": {
+        "dimension": {"name": "The Undergarden", "pillar": "explore", "act": 4,
+          "role": "The deep layer below the deep mine (Act 4): a cavern dimension of mushroom bogs, smog spires and underground seas, entered through a deepslate-brick portal lit with a steel Catalyst; its rot is the hazard its utherium answers.",
+          "takes": [
+            {"from": "tfmg:industry", "via": "material", "what": "#c:ingots/steel in the Catalyst (Act 4)"},
+            {"from": "minecraft:terrain", "via": "place", "what": "deepslate masonry for the portal frame, mined below the deep mine"}
+          ]},
+        "catacombs": {"name": "The catacombs and the Forgotten", "pillar": "fight", "act": 5,
+          "role": "The Undergarden's Act 5 dungeon: the Forgotten, mimic pots and the Forgotten Guardian (mini-boss), who drops the forgotten ingot, the layer's core.",
+          "gap": "#616",
+          "takes": [
+            {"from": "undergarden:dimension", "via": "place", "what": "catacombs and forgotten vestiges in the Undergarden"},
+            {"from": "tconstruct:tools", "via": "material", "what": "the Forgotten spawn with steel-on-bone Tinkers weapons and steel plate armour (Tinkers mob equipment)"}
+          ]},
+        "metals": {"name": "Froststeel, utherium, rogdorium and regalium", "pillar": "make", "act": 4,
+          "role": "The layer's own materials, each with one job: froststeel chills, utherium bites the rot (and corrupts as a catalyst), rogdorium is the purifying catalyst under a mana pool, regalium is the Stoneborn's barter crystal.",
+          "gap": "#616",
+          "takes": [
+            {"from": "undergarden:dimension", "via": "drop", "what": "ores in depthrock, shiverstone and dreadrock"},
+            {"from": "botania:infusion", "via": "gate", "what": "utherium is a utheric cluster infused in a mana pool over a rogdorium block"}
+          ]},
+        "stoneborn": {"name": "The Stoneborn", "pillar": "settle", "act": 4,
+          "role": "A stone people who trade with travellers who keep the peace, the Undergarden's only market.",
+          "gap": "#617",
+          "takes": [
+            {"from": "undergarden:dimension", "via": "place", "what": "Stoneborn in its forests and fields"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+  }
+}

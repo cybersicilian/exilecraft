@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_legends.calling;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.gear.Wares;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -311,7 +313,7 @@ public final class CallingManager {
                 "depicts", r == null || r.depicts().isEmpty() ? "nothing anyone remembers" : r.depicts()), people, true);
     }
 
-    /** The relic: a base item from the trait's list, named, with the scene it depicts and its verb in its lore. */
+    /** The relic: a base item from the trait's list (made whole by Core's Wares), named, with the scene it depicts and its verb in its lore. */
     static ItemStack makeRelic(MinecraftServer server, Calling c, String place) {
         List<RelicForge.Scene> scenes = new ArrayList<>();
         List<Chronicle.Entry> recent = ChronicleData.get(server).chronicle.page(e -> e.day() >= 0, 0, 100);
@@ -322,7 +324,7 @@ public final class CallingManager {
         ResourceLocation baseId = ResourceLocation.tryParse(plan.base());
         Item base = baseId == null ? Items.COMPASS : BuiltInRegistries.ITEM.get(baseId);
         if (base == Items.AIR) base = Items.COMPASS;
-        ItemStack stack = new ItemStack(base);
+        ItemStack stack = Wares.make(base, 1);   // a Tinkers tool base comes with real materials (Exile Tinkers)
         Relic relic = new Relic(plan.name(), c.makerName, plan.depicts(), plan.entryId(), plan.trait(),
                 ChronicleData.day(server));
         stack.set(CallingInit.RELIC.get(), relic);
@@ -336,6 +338,28 @@ public final class CallingManager {
         stack.set(DataComponents.LORE, new ItemLore(lore));
         stack.set(DataComponents.MAX_STACK_SIZE, 1);
         return stack;
+    }
+
+    /** Commons' absence rule (#172): a townsperson answering an open calling is at their station, not their job. */
+    static boolean away(Settlement s, Townsperson p) {
+        return server().map(server -> CallingData.get(server).openFor(p.id).filter(c -> !c.player).isPresent()).orElse(false);
+    }
+
+    /** Commons' mood modifier: a maker grieving a failed calling. */
+    static double moodOffset(Settlement s, Townsperson p) {
+        return server().map(server -> {
+            CallingData d = CallingData.get(server);
+            Long until = d.griefUntil.get(p.id);
+            if (until != null && s.day >= until) {
+                d.griefUntil.remove(p.id);
+                d.setDirty();
+            }
+            return CallingRules.griefOffset(until, s.day);
+        }).orElse(0.0);
+    }
+
+    private static Optional<MinecraftServer> server() {
+        return Optional.ofNullable(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer());
     }
 
     private static void fail(MinecraftServer server, SettlementData towns, Calling c) {
@@ -356,15 +380,13 @@ public final class CallingManager {
         if (town.isEmpty()) return;
         Settlement s = town.get().settlement;
         if (CallingRules.leavesOnFailure(RNG)) {
-            s.remove(c.maker); // Commons' leave: the bedroom frees up
+            s.remove(c.maker).ifPresent(p -> TownEvents.left(s, p, "calling_failed")); // the bedroom frees up
             ChronicleData.record(level, "calling_failed_left", at, Map.of("who", c.makerName, "town", s.name),
                     List.of(c.maker), true);
         } else {
-            // A strong bad mood: Commons' needs are public; work and community fall to the floor and recover by day.
-            s.person(c.maker).ifPresent(p -> {
-                p.needs.work = 0;
-                p.needs.community = 10;
-            });
+            // A strong bad mood, through Commons' shared mood modifiers (#172): see moodOffset.
+            CallingData.get(server).griefUntil.put(c.maker, s.day + CallingRules.GRIEF_DAYS);
+            CallingData.get(server).setDirty();
             ChronicleData.record(level, "calling_failed_grief", at, Map.of("who", c.makerName, "town", s.name),
                     List.of(c.maker), false);
         }

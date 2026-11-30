@@ -14,7 +14,7 @@ The pack's own Iris shader pack, written for Friendsgiving 2027 rather than take
 | Wind | Leaves, plants and crops sway, in the shadow pass too. | `lib/wind.glsl` |
 | Water | Verdigris depth colour by distance through the water, refraction, rippled normals, Fresnel sky reflections, screen-space reflections from Hearth, a sun glint. | `lib/water.glsl`, `program/composite.glsl` |
 | Sky | Our own gradient, the broken starfield with dark gaps where stars fell, and the Hollow Star: a fixed dark disc with an inward-curling starglass corona, visible day and night. Vanilla's sun and moon stay, tinted. | `lib/stars.glsl`, `program/gbuffers_sky.glsl` |
-| Places | Six rings round the Sunken Foundry (Wake, Settling, Frontier, Hardlands, Outlands, Beyond; radii from `docs/worldgen.md`) each with its own fog, sky, grade and sunbeam strength, blended over 180 blocks; biome weights (swamp, dry, cold, forest, jungle, mushroom) on top. Inside the Foundry the air turns soot-red. The Nether is soot above and molten below, with heat haze that comes in gusts over lava and fire (see below); the End and the Dark Realm are near-black void with the Hollow Star; each Reach has its own air. | `lib/atmosphere.glsl`, `dimension.properties` |
+| Places | Six rings round the Sunken Foundry (Wake, Settling, Frontier, Hardlands, Outlands, Beyond; radii from `docs/worldgen.md`) each with its own fog, sky, grade and sunbeam strength, blended over 180 blocks; biome weights (swamp, dry, cold, forest, jungle, mushroom) on top. Inside the Foundry the air turns soot-red. The Nether is soot above and molten below, with heat haze that comes in gusts over lava and fire (see below); the End and the Dark Realm are near-black void with the Hollow Star; each Reach has its own air. The other mods' worlds have their own too: the Aether's thin cold-gold air over the clouds, the Twilight Forest's violet dusk with moss-green mist, the Otherside's sculk-teal soot under its stone sky, and the airless Moon and deep space (Cosmonautics), with no fog and stars by day. Any other world (pocket dimensions, AE2 spatial storage, Ars jars) gets the plain overworld air without the rings or the Foundry. | `lib/atmosphere.glsl`, `dimension.properties` |
 | Resonance and the Foundry | Resonance glows (cryopods, Keeper seal, gates) breathe together on one 11 s cycle, only on their blue-white texels. Foundry stone keeps a banked ember in its mortar. | `lib/lighting.glsl` |
 | Grade | Mip bloom, eye-adapted exposure, filmic curve, umber shadows and parchment highlights per place, warm vignette like a page edge, a fixed paper grain, dither. | `program/final.glsl` |
 
@@ -30,7 +30,7 @@ Pick one in Video Settings > Shader Packs > Exile Lantern > Profile.
 | Starglass | screenshots | 4096, 160 blocks, 16 taps | 32 parallax steps | 24-step sunbeams |
 
 Mac notes: everything is GLSL 4.10 compatibility, which Iris turns into the core profile macOS allows; no compute
-shaders, SSBOs or image writes. The Nether, End, Kiln and Dark Realm have no shadow pass at all.
+shaders, SSBOs or image writes. The Nether, End, Kiln, Dark Realm and Otherside have no shadow pass at all.
 
 ## Heat haze
 
@@ -45,6 +45,13 @@ of the view (Ian, 2026-11-29: the old always-on haze read as "screen shake... to
 - **How much:** fine ripples, at most about 2 px at 1080p at full heat with the slider at 1.0, and none within 2 blocks of the camera.
   **Heat Haze Strength** (World screen, 0.25 to 2.0) scales it; the **Heat Haze** toggle turns it off.
 
+## Distant Horizons
+
+`dh_terrain` and `dh_water` (`program/gbuffers_dh.glsl`) draw DH's far land with the shared lighting, no maps or
+shadows. Composite reads `dhDepthTex0/1` where the near world is empty and fogs far land with the same `fogFor()`;
+`fogFar()` pushes the fog's closing edge out to DH's render distance. Everything is behind Iris's `DISTANT_HORIZONS`
+macro, so the pack is unchanged without DH. Not yet compiled by Iris; fps cost not measured (#232).
+
 ## Keys
 
 The pack moves the shader keys off the letters: **F8** toggles shaders, **F7** opens the shader pack picker,
@@ -56,6 +63,17 @@ The pack moves the shader keys off the letters: **F8** toggles shaders, **F7** o
 python3 shaders/build.py validate   # compile and link every program, every world, every tier (glslangValidator)
 python3 shaders/build.py all        # validate, write the zip, refresh pack/index.toml
 ```
+
+```
+python3 shaders/block_ids.py        # re-sort every modded block into the material ids (after adding mods)
+```
+
+`block_ids.py` reads the jars `pack/tools/boot-test.sh` installed in `pack-run/` and the Exile mods' resources, and
+writes `exile-lantern/block.mods.properties` (checked in, so building needs no jars). A block's group comes from its
+data: a `lit` state (it glows only when lit), a `half` state (tall plants), its model's parent (leaves, cross, crop)
+and the pickaxe-mineable tag (only stone and metal get a sheen), with the name to tell a lantern from a crate.
+`build.py` appends it to `block.properties` in the zip; an id the hand-written `block.properties` names always keeps
+its hand id, so put a correction there. Run it after a wave of mods, then `build.py all`.
 
 Every command first runs a lint for Iris rules glslangValidator can't see: a boolean option must be tested with
 `#ifdef`/`#ifndef` somewhere (Iris ignores `#if defined` when listing toggles), and a custom uniform must read
@@ -79,5 +97,10 @@ tinted by the albedo, used for brass, bronze and coins; B porosity 0-64 or subsu
 
 ## Dimension ids
 
-`dimension.properties` maps the Reaches and the Dark Realm to `exile_frontier:gearward`, `kiln`, `stormwire`,
-`prism` and `dark_realm`. Those dimensions are not registered yet; when they are, fix the ids there.
+`dimension.properties` maps each world to a folder, and `lib/common.glsl` sorts the folders into classes (`HAS_SKY`
+and `HAS_SUN`, `WORLD_HOT`, `WORLD_VOID`), so a new world is one `DIM_` id, one line in `build.py`'s `WORLDS`, one
+place in `currentPlace()` and one line here. The overworld alone is `world0`; `*` goes to `elsewhere`. The Aether
+(`aether:the_aether`), Twilight Forest (`twilightforest:twilight_forest`), Otherside (`deeperdarker:otherside`) and
+Cosmonautics' `rocketnautics:moon` and `deep_space` ids come from their jars. Creating Space's planets are cut, so
+they fall to `elsewhere`. The Reaches and the Dark Realm are mapped to `exile_frontier:gearward`, `kiln`, `stormwire`,
+`prism` and `dark_realm`; those dimensions are not registered yet, so when they are, fix the ids there.

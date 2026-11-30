@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "terramity:reinforced_blackstone"
+  },
+  "result": {
+    "id": "terramity:chiseled_reinforced_blackstone",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "_comment": "Vanilla's single entry (#618): Trek adds minecraft:stronghold_big; YUNG's Better Strongholds does the stronghold's job.",
+  "structures": [
+    {
+      "structure": "minecraft:stronghold",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 32,
+    "spread": 3,
+    "count": 128,
+    "preferred_biomes": "#minecraft:stronghold_biased_to",
+    "salt": 0
+  }
+}

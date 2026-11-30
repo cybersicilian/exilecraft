@@ -1,7 +1,7 @@
 {
   "skill": "arcana",
   "area": "make",
-  "trained_by": "Running Resonance machines, enchanting, inscribing spell pages, tuning focus crystals",
+  "trained_by": "Running Resonance machines, growing focus crystals, inscribing spell pages and writing spellcraft circles",
   "stations": "Arcana bench, inscription table",
   "root": {
     "name": "Arcana",
@@ -14,9 +14,9 @@
       "text": "Resonance machine output"
     },
     {
-      "stat": "arcana.enchant_cost",
+      "stat": "arcana.crystal_growth",
       "at99": 0.3,
-      "text": "less Resonance per enchantment"
+      "text": "crystal growth speed"
     }
   ],
   "unlocks": [
@@ -34,11 +34,11 @@
     },
     {
       "level": 45,
-      "text": "ring 5; Apothic enchanting's higher tiers"
+      "text": "ring 5"
     },
     {
       "level": 60,
-      "text": "read an item's hidden enchantment affinities"
+      "text": "read a found wand's deck without unravelling it"
     },
     {
       "level": 70,
@@ -50,42 +50,6 @@
     }
   ],
   "branches": [
-    {
-      "id": "enchanter",
-      "name": "Enchanter",
-      "nodes": [
-        {
-          "id": "eterna_sense",
-          "name": "Eterna Sense",
-          "text": "see enchanting stats in the world",
-          "level": 15
-        },
-        {
-          "id": "bridgework",
-          "name": "Bridgework",
-          "text": "choose which modifier an enchantment becomes",
-          "level": 30
-        },
-        {
-          "id": "socketwright",
-          "name": "Socketwright",
-          "text": "add one gem socket to an item, once",
-          "level": 50
-        },
-        {
-          "id": "arcane_mending",
-          "name": "Arcane Mending",
-          "text": "enchanted gear repairs itself slowly",
-          "level": 70
-        },
-        {
-          "id": "runesmith",
-          "name": "Runesmith",
-          "text": "inscribe a rune that fuses two enchantments into a new effect",
-          "level": 90
-        }
-      ]
-    },
     {
       "id": "scribe",
       "name": "Scribe",
@@ -154,6 +118,42 @@
           "id": "resonant_soul",
           "name": "Resonant Soul",
           "text": "standing near your Resonance machines restores mana",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "crystalwright",
+      "name": "Crystalwright",
+      "nodes": [
+        {
+          "id": "seed_shard",
+          "name": "Seed Shard",
+          "text": "grow a new crystal from a chip of one you own",
+          "level": 15
+        },
+        {
+          "id": "second_fusion",
+          "name": "Second Fusion",
+          "text": "a crystal you grow takes two fused cards",
+          "level": 30
+        },
+        {
+          "id": "twinned_growth",
+          "name": "Twinned Growth",
+          "text": "grow two crystals in one Resonance cycle",
+          "level": 50
+        },
+        {
+          "id": "flaw_reading",
+          "name": "Flaw Reading",
+          "text": "see a crystal's slots, draw and flaws before it finishes growing",
+          "level": 70
+        },
+        {
+          "id": "bichrome",
+          "name": "Bichrome",
+          "text": "grow a crystal of two schools; its casts bank marks in both",
           "level": 90
         }
       ]

@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
-import com.cybersicilian.exile_frontier.compat.SeeThroughPortals;
+import com.cybersicilian.exile_core.compat.portals.SeeThroughPortals;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -106,14 +107,24 @@ public final class DescentDropGameTest {
         List<Entity> portals = overworld.getEntities((Entity) null, new AABB(gate).inflate(2),
                 e -> !(e instanceof LivingEntity));
         helper.assertTrue(!portals.isEmpty(), "no portal entity over the hole");
+        // Immersive Portals holds an entity up at a portal whose far side isn't loaded; in a world the player looking
+        // in loads it, here nobody does, so load the shaft's top as they would.
+        ChunkPos shaftTop = new ChunkPos(DescentDrop.column(landing));
+        nether.setChunkForced(shaftTop.x, shaftTop.z, true);
         Pig pig = EntityType.PIG.create(overworld);
         pig.moveTo(gate.getX() + 0.5, gate.getY() + 1.5, gate.getZ() + 0.5);
         overworld.addFreshEntity(pig);
         // Game tests land at random far coordinates whose chunks are often never promoted to entity ticking; tick
-        // the pig by hand there so it falls through the floor as it would in a world.
+        // the pig by hand there so it falls through the floor as it would in a world, and the portal too: Immersive
+        // Portals carries ordinary entities across from the portal's own tick (ServerPortalTickEvent).
         helper.onEachTick(() -> {
             if (!pig.isRemoved() && !overworld.isPositionEntityTicking(pig.blockPosition())) {
                 pig.tick();
+            }
+            for (Entity portal : portals) {
+                if (!portal.isRemoved() && !overworld.isPositionEntityTicking(portal.blockPosition())) {
+                    portal.tick();
+                }
             }
         });
         helper.succeedWhen(() -> {
@@ -121,6 +132,7 @@ public final class DescentDropGameTest {
                     "pig not carried through: at " + pig.position() + ", removed " + pig.getRemovalReason()
                             + ", entity ticking " + overworld.isPositionEntityTicking(pig.blockPosition()));
             portals.forEach(Entity::discard);
+            nether.setChunkForced(shaftTop.x, shaftTop.z, false);
             town.setDescentOpen(false);
         });
     }

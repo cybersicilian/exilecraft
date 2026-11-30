@@ -1,4 +1,8 @@
-"""Writes alchemy assets and data (models, blockstates, tags, loot, recipes, lang) into exile-core resources."""
+"""Writes alchemy assets and data (models, blockstates, tags, loot, recipes, lang) into exile-core resources.
+
+Safe to rerun: item models match tools/textures/core_items.py's sprites, the bench's block model is left to the art
+thread's, tags are merged and lang keys only added when missing (#587).
+"""
 import json
 import os
 import sys
@@ -15,35 +19,29 @@ def w(path, obj):
         f.write("\n")
 
 
+def tag(path, values):
+    """Adds values to a tag file other generators also write, keeping what is there."""
+    full = os.path.join(R, path)
+    old = json.load(open(full))["values"] if os.path.exists(full) else []
+    w(path, {"replace": False, "values": old + [v for v in values if v not in old]})
+
+
 A = "assets/exile_core"
 D = "data/exile_core"
 
 # blocks
-# the cauldron's blockstate, models and textures are the art thread's (stations v4); the clay cauldron's come from
-# gen_clay_cauldron_art.py
+# the bench's and cauldron's block models and textures are the art thread's (stations v4; the bench's tool atlas is
+# hand art on palette.json's ramps); the clay cauldron's come from gen_clay_cauldron_art.py
 w(f"{A}/blockstates/alchemy_bench.json", {"variants": {"": {"model": "exile_core:block/alchemy_bench"}}})
-w(f"{A}/models/block/alchemy_bench.json", {"parent": "minecraft:block/fletching_table"})
 w(f"{A}/models/item/alchemy_bench.json", {"parent": "exile_core:block/alchemy_bench"})
 
-# items (placeholder textures reuse vanilla)
-flat = {
-    "paddle": "minecraft:item/wooden_shovel",
-    "ladle": "minecraft:item/bowl",
-    "bellows": "minecraft:item/leather",
-    "mortar_and_pestle": "minecraft:item/flower_pot",
-    "recipe_card": "minecraft:item/paper",
-    "flask_body": "minecraft:item/glass_bottle",
-    "sea_salt": "minecraft:item/sugar",
-    "rock_salt": "minecraft:item/clay_ball",
-    "saltpeter": "minecraft:item/gunpowder",
-    "alum": "minecraft:item/quartz",
-}
-for k, tex in flat.items():
-    w(f"{A}/models/item/{k}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
-for k, tex in {"flask": "minecraft:item/experience_bottle", "draught": "minecraft:item/potion",
-               "coating": "minecraft:item/lingering_potion"}.items():
-    w(f"{A}/models/item/{k}.json", {"parent": "minecraft:item/generated",
-                                    "textures": {"layer0": tex, "layer1": "minecraft:item/potion_overlay"}})
+# items: the sprites are tools/textures/core_items.py's; a brew puts its tinted liquid in layer0 under the vessel
+for k in ("paddle", "ladle", "bellows", "mortar_and_pestle", "recipe_card", "flask_body", "sea_salt", "rock_salt",
+          "saltpeter", "alum"):
+    w(f"{A}/models/item/{k}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"exile_core:item/{k}"}})
+for k, liquid in {"flask": "flask_liquid_3", "draught": "draught_liquid", "coating": "coating_liquid"}.items():
+    w(f"{A}/models/item/{k}.json", {"parent": "minecraft:item/generated", "textures": {
+        "layer0": f"exile_core:item/{liquid}", "layer1": f"exile_core:item/{k}_vessel"}})
 
 # loot and mining
 for b in ("cauldron", "alchemy_bench"):
@@ -51,8 +49,8 @@ for b in ("cauldron", "alchemy_bench"):
         "type": "minecraft:block",
         "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"exile_core:{b}"}],
                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-w("data/minecraft/tags/block/mineable/pickaxe.json", {"replace": False, "values": ["exile_core:cauldron"]})
-w("data/minecraft/tags/block/mineable/axe.json", {"replace": False, "values": ["exile_core:alchemy_bench"]})
+tag("data/minecraft/tags/block/mineable/pickaxe.json", ["exile_core:cauldron"])
+tag("data/minecraft/tags/block/mineable/axe.json", ["exile_core:alchemy_bench"])
 w(f"{D}/tags/block/alchemy_heat_sources.json", {"replace": False, "values": [
     "#minecraft:campfires", "#minecraft:fire", "minecraft:lava", "minecraft:magma_block"]})
 for base in ("tincture", "oil", "resonant"):
@@ -65,8 +63,9 @@ def shaped(name, pattern, key, result, count=1):
                                   "result": {"id": result, "count": count}})
 
 
-def shapeless(name, items, result, count=1):
-    w(f"{D}/recipe/{name}.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+def shapeless(name, items, result, count=1, conditions=None):
+    w(f"{D}/recipe/{name}.json", {**({"neoforge:conditions": conditions} if conditions else {}),
+                                  "type": "minecraft:crafting_shapeless", "category": "misc",
                                   "ingredients": [({"tag": v[1:]} if v.startswith("#") else {"item": v}) for v in items],
                                   "result": {"id": result, "count": count}})
 
@@ -79,7 +78,9 @@ shaped("bellows", ["PLP", " S "], {"P": "#minecraft:planks", "L": "minecraft:lea
 shapeless("mortar_and_pestle", ["minecraft:bowl", "minecraft:stone", "minecraft:stick"], "exile_core:mortar_and_pestle")
 shaped("flask_body", [" G ", "G G", "GGG"], {"G": "minecraft:glass"}, "exile_core:flask_body", 2)
 # placeholder salts until the chemistry thread (#34) makes the real ones
-shapeless("sea_salt", ["minecraft:water_bucket", "minecraft:sand"], "exile_core:sea_salt", 4)
+# sea salt is retired into ChemLib's (the salt pan makes chemlib:sodium_chloride_dust, #169): crafted only without ChemLib
+shapeless("sea_salt", ["minecraft:water_bucket", "minecraft:sand"], "exile_core:sea_salt", 4,
+          [{"type": "neoforge:not", "value": {"type": "neoforge:mod_loaded", "modid": "chemlib"}}])
 shapeless("rock_salt", ["minecraft:calcite"], "exile_core:rock_salt", 4)
 shapeless("saltpeter", ["minecraft:gunpowder", "minecraft:bone_meal"], "exile_core:saltpeter", 2)
 shapeless("alum", ["minecraft:clay_ball", "minecraft:bone_meal"], "exile_core:alum", 2)
@@ -93,7 +94,7 @@ w("data/minecraft/recipe/brewing_stand.json", {"neoforge:conditions": [{"type": 
 # lang
 lang_path = os.path.join(R, f"{A}/lang/en_us.json")
 lang = json.load(open(lang_path))
-lang.update({
+new = {
     "block.exile_core.cauldron": "Cauldron",
     "block.exile_core.alchemy_bench": "Alchemy bench",
     "item.exile_core.flask": "Flask",
@@ -176,8 +177,10 @@ lang.update({
     "exile_core.alchemy.no_brewing_stand": "Brewing is done in a cauldron",
     "exile_core.alchemy.unknown_map": "No alchemy base called %s",
     "exile_core.alchemy.look_at_cauldron": "Look at a cauldron",
-})
-lang.update(json.load(open(LANG_EXTRA)))
+}
+new.update(json.load(open(LANG_EXTRA)))
+for k, v in new.items():  # the shipped strings have been edited since; only add the missing ones
+    lang.setdefault(k, v)
 with open(lang_path, "w") as f:
     json.dump(lang, f, indent=2, ensure_ascii=False)
     f.write("\n")

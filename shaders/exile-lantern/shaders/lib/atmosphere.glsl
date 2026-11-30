@@ -128,6 +128,21 @@ Place currentPlace() {
     return makePlace(vec3(1.04, 1.02, 0.96), 0.7, 0.3, hex(0xfff9e6), hex(0xa3b0c4), vec3(1.0, 0.98, 1.04), vec3(1.04, 1.02, 0.96), 1.1, 1.4);
 #elif DIMENSION == DIM_DARK
     return makePlace(vec3(0.9), 1.3, 0.0, P_SOOT_MID, P_SOOT, vec3(0.96, 0.95, 1.04), vec3(1.0, 0.98, 1.04), 0.6, 0.0);
+#elif DIMENSION == DIM_AETHER
+    // Above the clouds: thin cold-gold air, the sky deep blue overhead, little fog, long sunbeams.
+    return makePlace(vec3(1.02, 1.0, 0.96), 0.45, 0.0, hex(0xe6e2d2), hex(0x3a6cc0), vec3(0.97, 0.99, 1.04), vec3(1.05, 1.02, 0.94), 1.04, 1.6);
+#elif DIMENSION == DIM_TWILIGHT
+    // The forest's endless dusk: violet overhead, moss-green mist in the trees.
+    return makePlace(vec3(0.82, 0.92, 0.86), 1.5, 1.8, hex(0x8a8fa0), hex(0x2e3156), vec3(0.94, 1.0, 1.04), vec3(1.02, 1.0, 0.94), 0.92, 1.2);
+#elif DIMENSION == DIM_OTHERSIDE
+    // Sculk under a stone sky: verdigris-soot, the one cold teal.
+    return makePlace(vec3(0.8, 0.95, 0.95), 1.6, 0.0, hex(0x1d3a3c), P_SOOT, vec3(0.92, 1.0, 1.02), vec3(0.96, 1.02, 1.02), 0.7, 0.0);
+#elif DIMENSION == DIM_SPACE
+    // No air: no fog, no mist, a hard white sun on grey dust.
+    return makePlace(vec3(1.0), 0.0, 0.0, P_SOOT_MID, P_SOOT, vec3(0.98, 0.98, 1.02), vec3(1.0, 1.0, 1.0), 0.85, 0.0);
+#elif DIMENSION == DIM_ELSEWHERE
+    // Another world with a sky (pocket dimensions, spatial storage): the plain air, no rings, no Foundry.
+    return biomeAdjust(ringPlace(5));
 #else
     float d = length(cameraPosition.xz);
   #ifdef RING_GRADING
@@ -161,7 +176,9 @@ float foundryWeight() {
 // ---------------------------------------------------------------------------------------------
 // Light colours.
 vec3 sunlightColor(DayState s) {
-#if DIMENSION == DIM_OVERWORLD || DIMENSION == DIM_GEARWARD || DIMENSION == DIM_PRISM || DIMENSION == DIM_STORMWIRE
+#if DIMENSION == DIM_SPACE
+    return mix(vec3(1.0, 0.98, 0.95) * 3.0, P_PLATINUM * 0.25, 1.0 - s.day);
+#elif defined HAS_SUN
     vec3 noon = vec3(1.0, 0.92, 0.80) * 2.4;            // parchment-warm white
     vec3 low = mix(P_MOLTEN_LT, P_STARGLASS, 0.35) * 1.5; // copper-gold at the horizon
     vec3 moon = mix(P_PLATINUM, vec3(0.5, 0.56, 0.7), 0.5) * 0.22;
@@ -186,6 +203,10 @@ vec3 ambientColor(DayState s, Place p) {
     return mix(P_MOLTEN_DK, P_MOLTEN, 0.4) * 0.7;
 #elif DIMENSION == DIM_DARK
     return P_SOOT_MID * 0.6;
+#elif DIMENSION == DIM_OTHERSIDE
+    return mix(P_SOOT_MID, P_VERD_DARK, 0.45) * 0.7;
+#elif DIMENSION == DIM_SPACE
+    return P_SOOT_MID * 0.35 + P_PLATINUM * 0.03; // no sky to fill the shadows
 #else
     vec3 day = mix(p.zenith, p.horizon, 0.35) * 0.62;
     vec3 night = vec3(0.07, 0.085, 0.13) * 0.55;
@@ -211,7 +232,7 @@ vec3 skyGradient(vec3 dir, DayState s, Place p) {
 #if DIMENSION == DIM_NETHER
     float h = dir.y * 0.5 + 0.5;
     return mix(P_MOLTEN_DK * 0.9, P_SOOT * 0.6, smoothstep(0.2, 0.8, h));
-#elif DIMENSION == DIM_END || DIMENSION == DIM_DARK
+#elif defined WORLD_VOID || DIMENSION == DIM_SPACE
     return mix(p.horizon, p.zenith, saturate(dir.y)) * 0.5;
 #elif DIMENSION == DIM_KILN
     float h = dir.y * 0.5 + 0.5;
@@ -252,11 +273,11 @@ vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
     float low = 1.0 - smoothstep(31.0, 90.0, worldY);
     col = mix(P_SOOT_MID * 1.2, mix(P_MOLTEN_DK, P_MOLTEN, 0.35) * 1.3, low);
     density = 0.010 + 0.012 * low;
-    float edge = smoothstep(far * 0.45, far * 0.95, dist);
-#elif DIMENSION == DIM_END || DIMENSION == DIM_DARK
+    float edge = smoothstep(fogFar() * 0.45, fogFar() * 0.95, dist);
+#elif defined WORLD_VOID
     col = mix(p.horizon, P_PLATINUM * 0.15, 0.2) * 0.6;
-    density = 0.004;
-    float edge = smoothstep(far * 0.6, far, dist);
+    density = DIMENSION == DIM_OTHERSIDE ? 0.009 : 0.004;
+    float edge = smoothstep(fogFar() * 0.6, fogFar(), dist);
 #else
     col = skyGradient(worldDir, s, p) * p.fogTint;
     density = 0.0018 * p.fogDensity;
@@ -265,7 +286,7 @@ vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
     float mist = p.lowMist * (0.25 + 0.75 * s.morning + 0.4 * s.night) * exp(-max(worldY - 62.0, 0.0) / 14.0);
     density += 0.006 * mist;
     density *= mix(1.0, 0.65, s.day * (1.0 - s.twilight)); // noon air is clearest
-    float edge = smoothstep(far * 0.72, far * 1.0, dist);
+    float edge = smoothstep(fogFar() * 0.72, fogFar() * 1.0, dist);
 #endif
     density *= FOG_DENSITY;
 

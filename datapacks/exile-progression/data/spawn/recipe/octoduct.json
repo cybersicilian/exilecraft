@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "D"
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:sand"
+    },
+    "D": {
+      "item": "create:deployer"
+    }
+  },
+  "result": {
+    "id": "spawn:octoduct"
+  }
+}

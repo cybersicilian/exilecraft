@@ -1,0 +1,8 @@
+{
+  "parent": "block/wall_inventory",
+  "textures": {
+    "wall": "terramity:block/moonstone_bricks",
+    "particle": "terramity:block/moonstone_bricks"
+  },
+  "render_type": "solid"
+}

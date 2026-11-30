@@ -14,5 +14,7 @@
   "resistances": [
     "fire",
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.desert_enderman.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.desert_enderman.behaviour"
 }

@@ -1,0 +1,8 @@
+{
+  "asset_id": "exile_tinkers:inlay_loose/coast",
+  "description": {
+    "translate": "trim_pattern.exile_tinkers.inlay_loose"
+  },
+  "template_item": "minecraft:structure_void",
+  "decal": false
+}

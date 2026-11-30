@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world;
 
+import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.RoomSummary;
@@ -28,6 +29,27 @@ public final class RoomSummaries {
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("exile_core", "work_blocks"));
 
     private RoomSummaries() {}
+
+    /**
+     * The room around {@code pos} (a machine's or a block's place): scanned from the cell itself if open, else from the
+     * first open cell beside it, above first. Null when no cell beside it is open.
+     */
+    public static RoomSummary around(Level level, BlockPos pos) {
+        LevelBlockGrid grid = new LevelBlockGrid(level);
+        BlockPos start = openCellAt(grid, pos);
+        if (start == null) return null;
+        return of(level, RoomScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()), RoomScan.DEFAULT_MAX_VOLUME));
+    }
+
+    private static BlockPos openCellAt(LevelBlockGrid grid, BlockPos pos) {
+        if (grid.kind(pos.getX(), pos.getY(), pos.getZ()) == BlockGrid.Kind.OPEN) return pos;
+        Direction[] order = {Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN};
+        for (Direction d : order) {
+            BlockPos n = pos.relative(d);
+            if (grid.kind(n.getX(), n.getY(), n.getZ()) == BlockGrid.Kind.OPEN) return n;
+        }
+        return null;
+    }
 
     public static RoomSummary of(Level level, RoomScan.Room room) {
         Map<String, Integer> furniture = new HashMap<>();

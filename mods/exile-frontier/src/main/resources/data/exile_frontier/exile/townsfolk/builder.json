@@ -1,0 +1,26 @@
+{
+  "name": "Builder",
+  "order": 50,
+  "skin": "exile_frontier:textures/entity/resident/builder.png",
+  "arrival": {
+    "items": [
+      "exposure:camera"
+    ],
+    "kind": "holding"
+  },
+  "room": "workshop",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.builder.greet.1",
+      "exile_frontier.builder.greet.2",
+      "exile_frontier.builder.greet.3"
+    ]
+  },
+  "likes": [
+    "mason",
+    "toolsmith"
+  ],
+  "dislikes": [
+    "#minecraft:is_ocean"
+  ]
+}

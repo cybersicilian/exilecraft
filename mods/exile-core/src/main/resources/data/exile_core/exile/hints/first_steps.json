@@ -73,7 +73,7 @@
   },
   "first_copper": {
     "trigger": "pickup",
-    "match": "*:*native_copper*",
+    "match": "#c:raw_materials/copper|#exile_core:pottery/native_copper",
     "text": "exile_core.hint.first_copper",
     "delay": 10
   },
@@ -120,5 +120,11 @@
     "trigger": "place",
     "match": "exile_core:clay_cauldron",
     "text": "exile_core.hint.first_clay_cauldron"
+  },
+  "first_brew": {
+    "trigger": "craft",
+    "match": "#exile_core:racks/brews",
+    "text": "exile_core.hint.first_brew",
+    "delay": 10
   }
 }

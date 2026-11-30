@@ -7,7 +7,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "aeronautics:andesite_propeller",
@@ -278,7 +278,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "aeronautics:purple_envelope",
@@ -366,6 +366,509 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "astikorcartsredux:acacia_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:acacia_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:acacia_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:acacia_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:acacia_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:acacia_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:bamboo_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:bamboo_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:bamboo_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:bamboo_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:bamboo_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:bamboo_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:birch_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:birch_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:birch_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:birch_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:birch_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:birch_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:cherry_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:cherry_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:cherry_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:cherry_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:cherry_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:cherry_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:crimson_animal_cart",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:crimson_hand_cart",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:crimson_plow",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:crimson_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:crimson_seed_drill",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:crimson_supply_cart",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:dark_oak_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:dark_oak_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:dark_oak_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:dark_oak_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:dark_oak_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:dark_oak_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:jungle_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:jungle_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:jungle_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:jungle_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:jungle_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:jungle_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:mangrove_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:mangrove_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:mangrove_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:mangrove_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:mangrove_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:mangrove_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:oak_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:oak_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:oak_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:oak_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:oak_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:oak_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:spruce_animal_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:spruce_hand_cart",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:spruce_plow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:spruce_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:spruce_seed_drill",
+      "act": 1,
+      "change": "hook",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:spruce_supply_cart",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:warped_animal_cart",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:warped_hand_cart",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:warped_plow",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:warped_reaper",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "astikorcartsredux:warped_seed_drill",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:warped_supply_cart",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "astikorcartsredux:wheel",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "ballastmod:ballast_stones",
       "act": 3,
       "change": "keep",
@@ -383,11 +886,8 @@
     },
     {
       "id": "bellsandwhistles:andesite_door_step",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bellsandwhistles:andesite_grab_rails",
@@ -415,11 +915,8 @@
     },
     {
       "id": "bellsandwhistles:brass_door_step",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bellsandwhistles:brass_grab_rails",
@@ -447,11 +944,8 @@
     },
     {
       "id": "bellsandwhistles:copper_door_step",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bellsandwhistles:copper_grab_rails",
@@ -535,11 +1029,8 @@
     },
     {
       "id": "bellsandwhistles:metro_window",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bellsandwhistles:ornate_iron_trapdoor",
@@ -831,6 +1322,77 @@
       "id": "create_bb:xl_080_rot",
       "act": 5,
       "change": "keep"
+    },
+    {
+      "id": "create_hypertube:coghweel_hole",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "create_hypertube:hypertube",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_accelerator",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_entrance",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_funnel",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_junction",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:redstone_detector_tube_attachment",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:tube_path",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "create_hypertube:tube_scanner_attachment",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:tube_scanner_unfinished",
+      "act": 3,
+      "change": "hide"
     },
     {
       "id": "create_jetpack:jetpack",
@@ -1303,7 +1865,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "create:mechanical_crafter"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_builder_head",
@@ -1319,7 +1881,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_cast",
@@ -1337,7 +1899,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_drill_bit",
@@ -1361,7 +1923,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_mount",
@@ -1369,7 +1931,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_mount_extension",
@@ -1385,7 +1947,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "create:mechanical_crafter"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cast_iron_autocannon_barrel",
@@ -2116,7 +2678,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "create:mechanical_crafter"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:ram_head",
@@ -2781,269 +3343,173 @@
     },
     {
       "id": "createornithopterglider:ornithopterglider",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_black",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_blue",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_brown",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_cyan",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_damaged",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_gray",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_green",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_light_blue",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_light_gray",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_lime",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_magenta",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_orange",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_pink",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_purple",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_red",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_yellow",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:rope",
-      "act": 0,
-      "change": "merge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_black",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_blue",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_brown",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_cyan",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_gray",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_green",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_light_blue",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_light_gray",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_lime",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_magenta",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_orange",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_pink",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_purple",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_red",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_yellow",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createrailwaysnavigator:advanced_display",
@@ -3132,6 +3598,33 @@
       "skill": "engineering",
       "level": 30,
       "station": "create:mechanical_crafter"
+    },
+    {
+      "id": "exile_core:arrow_turret",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:coin_turret",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fire_control",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "horseman:copper_horn",
+      "act": 0,
+      "change": "gate",
+      "skill": "farming",
+      "level": 70
+    },
+    {
+      "id": "minecraft:redstone",
+      "act": 3,
+      "change": "retag"
     },
     {
       "id": "offroad:borehead_bearing",
@@ -4167,6 +4660,54 @@
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
+    },
+    {
+      "id": "paraglider:anti_vessel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:essence",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:goddess_statue",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "paraglider:heart_container",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "paraglider:horned_statue",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:paraglider",
+      "act": 0,
+      "change": "recipe",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile:loom"
+    },
+    {
+      "id": "paraglider:paraglider_on",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "paraglider:spirit_orb",
+      "act": 1,
+      "change": "loot"
+    },
+    {
+      "id": "paraglider:stamina_vessel",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "railways:benchcart",
@@ -11016,16 +11557,6 @@
       "station": "exile:masonry_table"
     },
     {
-      "id": "railwaysuntold:dead_end",
-      "act": 5,
-      "change": "hide"
-    },
-    {
-      "id": "railwaysuntold:start",
-      "act": 5,
-      "change": "hide"
-    },
-    {
       "id": "simulated:altitude_sensor",
       "act": 3,
       "change": "keep",
@@ -11265,7 +11796,7 @@
     {
       "id": "simulated:docking_connector",
       "act": 5,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 30,
       "station": "create:mechanical_crafter"
@@ -11564,7 +12095,7 @@
       "change": "keep",
       "skill": "exploration",
       "level": 30,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "simulated:optical_sensor",
@@ -11609,7 +12140,7 @@
     {
       "id": "simulated:paired_docking_connector",
       "act": 5,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 30,
       "station": "create:mechanical_crafter"
@@ -11620,7 +12151,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "simulated:pink_handle",

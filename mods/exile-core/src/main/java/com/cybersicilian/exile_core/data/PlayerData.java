@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.RulesConfig;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.Progress;
+import com.cybersicilian.exile.rules.Rest;
 import com.cybersicilian.exile_core.skills.ProgressNbt;
 import com.cybersicilian.exile.rules.XpMultiplier;
 import java.util.ArrayList;
@@ -50,11 +51,53 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
 
     public double homeScore() { return houseScore; }
 
-    public double homeMultiplier() { return HomeScore.homeMultiplier(homeScore(), CFG); }
+    /** The home half as it counts: the house's own only while rested ({@link Rest}, #854). */
+    public double homeMultiplier() { return Rest.homeMultiplier(HomeScore.homeMultiplier(homeScore(), CFG), rested); }
 
-    public double mealsMultiplier() { return stomach.mealsMultiplier(); }
+    /** The morning of the last night slept in your own bed, or a Vigil day ({@link Rest}); saved. */
+    private long lastRestDay = Rest.UNKNOWN;
+    /** Whether the player is rested today; refreshed by house.Sleep, not saved. */
+    private boolean rested = true;
 
-    public double multiplier() { return XpMultiplier.of(mealsMultiplier(), homeMultiplier(), CFG); }
+    public long lastRestDay() { return lastRestDay; }
+
+    public boolean rested() { return rested; }
+
+    /** Rests the player on {@code day} (a night at home, a Vigil draught); returns whether rested changed. */
+    public boolean restOn(long day) {
+        lastRestDay = Rest.restOn(lastRestDay, day);
+        return refreshRest(day);
+    }
+
+    /** Recomputes rested for {@code today}; returns whether it changed. */
+    public boolean refreshRest(long today) {
+        boolean now = Rest.rested(lastRestDay, today);
+        boolean changed = now != rested;
+        rested = now;
+        return changed;
+    }
+
+    /** Grimy from dirty work until washed (body.Grime, #855); saved. */
+    private boolean grimy;
+
+    public boolean grimy() { return grimy; }
+
+    public void setGrimy(boolean value) { grimy = value; }
+
+    /** Bodily needs off (a Goety lich, #669): copied from body.Needs once a second; not saved. */
+    private boolean needsOff;
+
+    public boolean needsOff() { return needsOff; }
+
+    public void setNeedsOff(boolean off) { needsOff = off; }
+
+    /** The meals half; {@link XpMultiplier#NEUTRAL} while bodily needs are off. */
+    public double mealsMultiplier() { return needsOff ? XpMultiplier.NEUTRAL : stomach.mealsMultiplier(); }
+
+    public double multiplier() { return XpMultiplier.of(stomach.mealsMultiplier(), homeMultiplier(), needsOff, CFG); }
+
+    /** Whether skill XP is stopped for want of calories (never while bodily needs are off). */
+    public boolean starvedOfXp() { return calories.empty() && !needsOff; }
 
     public int inventoryRows() { return inventoryRows; }
 
@@ -82,6 +125,8 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         tag.put("stomach", meals);
         tag.putDouble("house_score", houseScore);
         tag.putInt("inv_rows", inventoryRows);
+        if (lastRestDay != Rest.UNKNOWN) tag.putLong("rest_day", lastRestDay);
+        if (grimy) tag.putBoolean("grimy", true);
         return tag;
     }
 
@@ -100,17 +145,21 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         houseScore = tag.getDouble("house_score"); // the old per-room "rooms" list is dropped: homes are claimed at a bed now
         inventoryRows = tag.contains("inv_rows") ? com.cybersicilian.exile.rules.Inventory.clampRows(tag.getInt("inv_rows"))
                 : com.cybersicilian.exile.rules.Inventory.START_ROWS;
+        lastRestDay = tag.contains("rest_day") ? tag.getLong("rest_day") : Rest.UNKNOWN;
+        grimy = tag.getBoolean("grimy");
     }
 
     public List<String> summaryLines() {
         List<String> out = new ArrayList<>();
         out.add(String.format("Calories %.0f / %d", calories.calories(), calories.max()));
-        out.add(String.format("Meals x%.2f  Home x%.2f  =  x%.2f", mealsMultiplier(), homeMultiplier(), multiplier()));
-        out.add(String.format("Character level %d  (%d perk points, %d attribute picks, %d feats free)",
-                progress.characterLevel(), progress.perkPointsFree(), progress.attributePicksFree(), progress.featsFree()));
+        out.add(needsOff ? String.format("Lich: no bodily needs  Home x%.2f  =  x%.2f", homeMultiplier(), multiplier())
+                : String.format("Meals x%.2f  Home x%.2f  =  x%.2f", mealsMultiplier(), homeMultiplier(), multiplier()));
+        out.add(String.format("Character level %d  (%d level-up drafts waiting)", progress.characterLevel(),
+                progress.draftsPending()));
         for (Skill.Area a : Skill.Area.values()) {
             StringBuilder line = new StringBuilder(a.id()).append(":");
             for (Skill s : a.skills()) {
+                if (!progress.discovered(s)) continue;   // a skill is unknown until it first trains
                 line.append(' ').append(s.id()).append(' ').append(level(s));
                 if (progress.legendary(s) > 0) line.append('*');
             }

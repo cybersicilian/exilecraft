@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "exclusion_zone": {
+      "chunk_count": 6,
+      "other_set": "minecraft:nether_complexes"
+    },
+    "salt": 292421824,
+    "separation": 10,
+    "spacing": 28,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "eternalnether:piglin_manor",
+      "weight": 1
+    }
+  ]
+}

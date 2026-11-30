@@ -9,7 +9,7 @@ to add to it.
 | Slot | Holds | Size |
 | --- | --- | --- |
 | Accessory pool (`curio`) | every accessory of every mod: rings, necklaces, belts, charms, hats, gloves, shoes, goggles | 3, growing to 6 |
-| Back (`back`) | one backpack, or wings (the elytra, the Ornithopter glider): fly or carry | 1 |
+| Back (`back`) | one backpack, or wings (the elytra): fly or carry. The Paraglider is held, not worn | 1 |
 | Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
 | Armour (head, chest, legs, feet) | armour only: any `ArmorItem` (Tinkers' armour too) and `#exile_core:worn_as_armor` | 4 |
 
@@ -55,6 +55,10 @@ How the parts keep working: each part of a worn combined accessory is worn as a 
 among worn accessories for its own finds the mirror and runs it. The combined accessory is the truth; whatever happens
 to a mirror (wear, a part used up) is written back to it first (`libs/exile-rules/.../accessory/Mirrors`,
 `compat/CuriosFusedMirrors`). A combination can't be taken apart, as in Terraria.
+
+## Jewelry
+
+Rings, pendants and circlets are accessories the player builds from Tinkers parts on the assembly bench. Their gems are set at the vise, and a jewel can be a part in a combination ([gemcutting-and-jewelry.md](gemcutting-and-jewelry.md), #684).
 
 ## Content
 

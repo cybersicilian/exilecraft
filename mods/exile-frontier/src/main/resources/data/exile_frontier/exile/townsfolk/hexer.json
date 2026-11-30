@@ -1,0 +1,51 @@
+{
+  "name": "Hexer",
+  "order": 70,
+  "arrival": {
+    "kind": "flag",
+    "flag": "killed/goety"
+  },
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.hexer.greet.1",
+      "exile_frontier.hexer.greet.2",
+      "exile_frontier.hexer.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "goety:dark_wand",
+      "count": 1,
+      "copper": 800,
+      "per_day": 1
+    },
+    {
+      "item": "goety:focus_bag",
+      "count": 1,
+      "copper": 400,
+      "per_day": 1
+    },
+    {
+      "item": "goety:barricade_focus",
+      "count": 1,
+      "copper": 900,
+      "per_day": 1
+    },
+    {
+      "item": "goety:biting_focus",
+      "count": 1,
+      "copper": 900,
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "exile_frontier:herbalist",
+    "#c:is_swamp"
+  ],
+  "dislikes": [
+    "exile_frontier:arcanist",
+    "cleric"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "block": [
+        "oritech:basic_generator_block",
+        "oritech:bio_generator_block",
+        "oritech:fuel_generator_block",
+        "oritech:lava_generator_block",
+        "oritech:steam_engine_block",
+        "oritech:powered_furnace_block",
+        "oritech:foundry_block"
+      ]
+    },
+    {
+      "block": [
+        "createdieselgenerators:diesel_engine",
+        "createdieselgenerators:large_diesel_engine",
+        "createdieselgenerators:huge_diesel_engine"
+      ],
+      "properties": {
+        "powered": "true"
+      }
+    }
+  ],
+  "height": 6
+}

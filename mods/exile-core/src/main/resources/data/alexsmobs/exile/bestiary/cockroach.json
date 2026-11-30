@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/cockroach",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.cockroach.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.cockroach.behaviour"
 }

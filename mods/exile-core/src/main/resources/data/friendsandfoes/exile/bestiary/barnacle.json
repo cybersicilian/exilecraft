@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_ocean"
   ],
-  "drops": "friendsandfoes:entities/barnacle"
+  "drops": "friendsandfoes:entities/barnacle",
+  "lore": "exile_core.bestiary.friendsandfoes.barnacle.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.barnacle.behaviour"
 }

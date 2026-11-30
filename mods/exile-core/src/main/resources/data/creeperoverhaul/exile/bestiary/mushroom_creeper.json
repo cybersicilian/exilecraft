@@ -9,5 +9,7 @@
   "drops": "creeperoverhaul:entities/mushroom_creeper",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.mushroom_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.mushroom_creeper.behaviour"
 }

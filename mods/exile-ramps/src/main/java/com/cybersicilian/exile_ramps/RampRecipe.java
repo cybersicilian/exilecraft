@@ -1,10 +1,13 @@
 package com.cybersicilian.exile_ramps;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
@@ -43,6 +46,16 @@ public class RampRecipe extends CustomRecipe {
             count++;
         }
         return count == STAIRS ? first : null;
+    }
+
+    /**
+     * Two of any stairs, for whatever gathers ingredients for a recipe it can't read (a craft-from-nearby rack): the
+     * "of one kind" rule stays {@link #matches}'s, so such a gatherer checks its pick against it.
+     */
+    @Override
+    public NonNullList<Ingredient> getIngredients() {
+        Ingredient stairs = Ingredient.of(ItemTags.STAIRS);
+        return NonNullList.of(Ingredient.EMPTY, stairs, stairs);
     }
 
     @Override

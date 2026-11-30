@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:penguin",
+  "kind": "creature",
+  "act": 6,
+  "habitat": [
+    "twilightforest:glacier"
+  ],
+  "drops": "twilightforest:entities/penguin",
+  "lore": "exile_core.bestiary.twilightforest.penguin.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.penguin.behaviour"
+}

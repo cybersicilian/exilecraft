@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_command.net;
 
 import com.cybersicilian.exile_command.CommandRegistries;
+import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.order.Sight;
+import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.Repairs;
 import com.cybersicilian.exile_command.role.Roles;
@@ -37,20 +39,25 @@ public final class Sync {
     /** Called from {@code Sessions} every 10 ticks while any view is open. */
     public static void tick(MinecraftServer server, Map<UUID, Sessions.Session> open, int tickCount) {
         ALERTED.keySet().retainAll(open.keySet());
+        // The entity query over a post's whole range is most of a sync's cost (#467): one per post, shared by its commanders.
+        Map<Sessions.Session, List<PathfinderMob>> around = new HashMap<>();
+        Map<Sessions.Session, CommandNetwork.Town> towns = new HashMap<>(); // the town line doesn't depend on who asks
         open.forEach((id, s) -> {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
             if (p == null || p.level().dimension() != s.dimension()) return;
             ServerLevel level = p.serverLevel();
             List<UnitState> units = new ArrayList<>();
-            for (PathfinderMob m : inSight(level, p, s)) {
+            List<PathfinderMob> near = around.computeIfAbsent(s, k -> units(level, k)); // sessions are equal by post
+            for (PathfinderMob m : inSight(level, p, s, near)) {
                 if (units.size() >= MAX_UNITS) break;
                 units.add(UnitState.of(m.getId(), Roles.role(m), Roles.task(m), m.getHealth(), m.getMaxHealth(),
-                        m.hasData(CommandRegistries.ORDER) ? Optional.of(m.getData(CommandRegistries.ORDER)) : Optional.empty()));
+                        m.hasData(CommandRegistries.ORDER) ? Optional.of(m.getData(CommandRegistries.ORDER)) : Optional.empty(),
+                        Roles.station(m)));
             }
             PacketDistributor.sendToPlayer(p, new CommandNetwork.Units(units));
             if (tickCount % TOWN_EVERY == 0) {
-                PacketDistributor.sendToPlayer(p, new CommandNetwork.Town(Repairs.pending(level, s.post(), s.range()),
-                        top(Repairs.missing(level, s.post(), s.range()))));
+                PacketDistributor.sendToPlayer(p, towns.computeIfAbsent(s, k -> new CommandNetwork.Town(
+                        Repairs.pending(level, k.post(), k.range()), top(Repairs.missing(level, k.post(), k.range())))));
             }
         });
     }
@@ -63,7 +70,7 @@ public final class Sync {
         Sessions.open().forEach((id, s) -> {
             if (s.dimension() != level.dimension()) return;
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
-            if (p == null || !Sight.commandable(m, p) || !Sight.sees(level, Sight.viewpoint(p, s.post()), s.range(), m)) return;
+            if (p == null || !Sight.commandable(m, p) || !PostRules.lookout(level, p, s.post(), s.range()).sees(level, m)) return;
             Map<Integer, Long> last = ALERTED.computeIfAbsent(id, k -> new HashMap<>());
             Long at = last.get(m.getId());
             if (at != null && now - at < ALERT_TICKS) return;
@@ -72,10 +79,22 @@ public final class Sync {
         });
     }
 
-    static List<PathfinderMob> inSight(ServerLevel level, ServerPlayer p, Sessions.Session s) {
-        Vec3 eye = Sight.viewpoint(p, s.post());
+    /** Every live commandable mob within the post's range box, for anyone. */
+    static List<PathfinderMob> units(ServerLevel level, Sessions.Session s) {
         return level.getEntitiesOfClass(PathfinderMob.class, new AABB(s.post()).inflate(s.range()),
-                e -> Sight.commandable(e, p) && Sight.sees(level, eye, s.range(), e));
+                e -> e.isAlive() && e.getType().is(CommandRegistries.COMMANDABLE));
+    }
+
+    static List<PathfinderMob> inSight(ServerLevel level, ServerPlayer p, Sessions.Session s) {
+        return inSight(level, p, s, units(level, s));
+    }
+
+    /** Of {@code near}, those this commander may order and the post's lookout sees. */
+    static List<PathfinderMob> inSight(ServerLevel level, ServerPlayer p, Sessions.Session s, List<PathfinderMob> near) {
+        Lookout look = PostRules.lookout(level, p, s.post(), s.range());
+        List<PathfinderMob> out = new ArrayList<>();
+        for (PathfinderMob e : near) if (Sight.commandable(e, p) && look.sees(level, e)) out.add(e);
+        return out;
     }
 
     /** The {@link #MAX_LACKING} items lacked most, most first. */

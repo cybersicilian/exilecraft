@@ -17,18 +17,20 @@ from tinkers_sprites import jar, rows
 OUT = sys.argv[1]
 JAR = jar(sys.argv[2] if len(sys.argv) > 2 else None)
 
-# part: (wheel order, media)
+# result: (sprite, wheel order, media). The gun stock is carved to Tinkers' tough handle sprite, its placeholder art,
+# until it has its own (then read that sprite from this mod's textures instead).
 PARTS = {
-    "tool_handle": (20, ["wood", "bone"]),
-    "tool_binding": (21, ["bone"]),
+    "tconstruct:tool_handle": ("tool_handle", 20, ["wood", "bone"]),
+    "tconstruct:tool_binding": ("tool_binding", 21, ["bone"]),
+    "exile_tinkers:gun_stock": ("tough_handle", 22, ["wood", "bone"]),
 }
 
 
 with zipfile.ZipFile(JAR) as z:
-    for part, (order, media) in PARTS.items():
-        path = os.path.join(OUT, f"data/exile_tinkers/exile/knapping/{part}.json")
+    for result, (sprite, order, media) in PARTS.items():
+        path = os.path.join(OUT, f"data/exile_tinkers/exile/knapping/{result.split(':')[1]}.json")
         with open(path, "w") as f:
-            json.dump({"order": order, "result": f"tconstruct:{part}", "media": media, "pattern": rows(z, part)},
+            json.dump({"order": order, "result": result, "media": media, "pattern": rows(z, sprite)},
                       f, indent=2)
             f.write("\n")
         print(path)

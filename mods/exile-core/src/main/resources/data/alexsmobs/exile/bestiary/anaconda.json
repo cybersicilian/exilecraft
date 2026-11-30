@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/anaconda",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.anaconda.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.anaconda.behaviour"
 }

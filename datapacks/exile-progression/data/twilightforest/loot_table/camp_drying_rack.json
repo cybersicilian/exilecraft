@@ -1,0 +1,180 @@
+{
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Twilight Forest, Act 4.",
+  "type": "minecraft:chest",
+  "random_sequence": "twilightforest:camp_drying_rack",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:chicken_jerky",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:mutton_jerky",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:pork_jerky",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:venison_jerky",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:beef_jerky",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:tanned_leather",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:rabbit_jerky",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "minecraft:obsidian",
+                    "functions": [
+                      {
+                        "function": "minecraft:set_count",
+                        "count": {
+                          "type": "minecraft:uniform",
+                          "min": 1,
+                          "max": 2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:tag",
+                    "name": "c:rods/blaze",
+                    "expand": true,
+                    "functions": [
+                      {
+                        "function": "minecraft:set_count",
+                        "count": {
+                          "type": "minecraft:uniform",
+                          "min": 1,
+                          "max": 2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:tag",
+                    "name": "c:nuggets/steel",
+                    "expand": true,
+                    "functions": [
+                      {
+                        "function": "minecraft:set_count",
+                        "count": {
+                          "type": "minecraft:uniform",
+                          "min": 1,
+                          "max": 2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:tag",
+                    "name": "c:ingots/steel",
+                    "expand": true,
+                    "functions": [
+                      {
+                        "function": "minecraft:set_count",
+                        "count": {
+                          "type": "minecraft:uniform",
+                          "min": 1,
+                          "max": 2
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "rolls": 1.0
+              }
+            ]
+          },
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:gelatinous_slime_drop"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 15,
+                "max": 40
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
+    }
+  ]
+}

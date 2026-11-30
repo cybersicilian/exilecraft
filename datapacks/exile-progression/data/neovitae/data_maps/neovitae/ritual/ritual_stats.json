@@ -209,6 +209,11 @@
       "refresh_cost": 30,
       "crystal_level": 2
     },
+    "neovitae:simple_dungeon": {
+      "activation_cost": 0,
+      "crystal_level": 0,
+      "refresh_cost": 0
+    },
     "neovitae:speed": {
       "activation_cost": 2147483647,
       "refresh_cost": 5,
@@ -220,6 +225,11 @@
       "refresh_cost": 10,
       "refresh_time": 1,
       "crystal_level": 2
+    },
+    "neovitae:standard_dungeon": {
+      "activation_cost": 0,
+      "crystal_level": 0,
+      "refresh_cost": 0
     },
     "neovitae:suppression": {
       "activation_cost": 2147483647,

@@ -30,6 +30,7 @@ public final class RoomScan {
         Set<Pos> doors = new HashSet<>();
         Set<Pos> windows = new HashSet<>();
         Set<Pos> lights = new HashSet<>();
+        Set<Pos> scoredWalls = new HashSet<>();
         List<Placed> furniture = new ArrayList<>();
         ArrayDeque<Pos> queue = new ArrayDeque<>();
         if (grid.kind(start.x(), start.y(), start.z()) != BlockGrid.Kind.OPEN) {
@@ -52,7 +53,12 @@ public final class RoomScan {
                     case DOOR -> doors.add(n);
                     case WINDOW -> windows.add(n);
                     case LIGHT -> { lights.add(n); seen.add(n); queue.add(n); }
-                    case WALL -> { }
+                    case WALL -> {
+                        if (scoredWalls.add(n)) {
+                            FurnitureSpec wallFurniture = grid.furniture(n.x(), n.y(), n.z());
+                            if (wallFurniture != null) furniture.add(new Placed(n, wallFurniture));
+                        }
+                    }
                 }
             }
         }

@@ -103,9 +103,10 @@ def cracked_foundry_bricks(seed=11):
     return c, None
 
 
-def foundry_tiles(seed=23):
+def tiles(mat: str, seed: int) -> tuple[Canvas, np.ndarray]:
+    """Cast floor plates, 8 px, each with an inset groove square (shadowed top-left, lit bottom-right)."""
     label, joint = grid(8)
-    c = Canvas("foundry", 1)
+    c = Canvas(mat, 1)
     c.set(~joint, clumps(seed, [3, 4, 5], [2, 6, 2], grain=2))
     per_unit(c, label, seed + 1, choices=(0, 0, -1))
     bevel(c, label, lo=2, hi=6)
@@ -116,14 +117,38 @@ def foundry_tiles(seed=23):
     c.set(((ty == 2) & (tx >= 2) & (tx <= 5)) | ((tx == 2) & (ty >= 2) & (ty <= 5)), 1)
     c.set((ty == 6) & (tx >= 3) & (tx <= 5) | (tx == 6) & (ty >= 3) & (ty <= 6), 5)
     c.set(joint, clumps(seed + 3, [0, 1], [2, 5]))
-    return c, None
+    return c, joint
+
+
+TILE_CRACKS = ([(1, 9), (3, 10), (4, 12), (6, 13), (7, 15)], [(9, 1), (11, 3), (14, 3), (15, 5)])
+
+
+def foundry_tiles(seed=23):
+    return tiles("foundry", seed)[0], None
 
 
 def cracked_foundry_tiles(seed=23):
-    c, _ = foundry_tiles(seed)
-    crack(c, [(1, 9), (3, 10), (4, 12), (6, 13), (7, 15)], groove=1)
-    crack(c, [(9, 1), (11, 3), (14, 3), (15, 5)], groove=1)
+    c, _ = tiles("foundry", seed)
+    for pts in TILE_CRACKS:
+        crack(c, pts, groove=1)
     return c, None
+
+
+SHINGLE_ROWS = [(4, [4, 4, 4, 4], 0), (4, [4, 4, 4, 4], 2)] * 2  # half-lapped slates, each course over the last
+
+
+def shingles(mat: str, seed: int) -> tuple[Canvas, np.ndarray]:
+    """Roof slates in half-lapped courses: each slate's lower corners clipped into the shadow of the course below,
+    its top row lit where it slides under the course above."""
+    c, label, joint = masonry(mat, SHINGLE_ROWS, seed)
+    t, l, b, r = edges(label)
+    c.set((label > 0) & b & (l | r), 1)
+    c.set((label > 0) & b & ~l & ~r, 2)
+    return c, joint
+
+
+def foundry_shingles(seed=27):
+    return shingles("foundry", seed)[0], None
 
 
 def polished_foundry_stone(seed=31):
@@ -178,6 +203,155 @@ def chiseled_forge_stone(seed=31):
     _, hub = carve_cog(c)
     c.set(hub, clumps(seed, [3, 4], [1, 1]), "ember")
     return c, hub
+
+
+# ---------------------------------------------------------------- the rest of each stone family (#297)
+
+def raw_stone(mat: str, seed: int) -> Canvas:
+    """Quarried stone: blotchy faces crossed by two broken, darker strata."""
+    c = Canvas(mat, 4)
+    c.set(np.ones((N, N), bool), clumps(seed, [2, 3, 4, 5], [1, 4, 4, 2]))
+    r = rng(seed + 1)
+    for y0 in (4, 11):
+        y = y0
+        for x in range(N):
+            if r.random() < 0.8:
+                c.idx[y % N, x] = 2
+                c.idx[(y + 1) % N, x] = max(c.idx[(y + 1) % N, x] - 1, 2)
+            if r.random() < 0.2:
+                y += int(r.choice((-1, 1)))
+    return c
+
+
+def cobbles(mat: str, seed: int) -> tuple[Canvas, np.ndarray]:
+    """Rounded broken stones in dark gaps, each lit on its top-left like vanilla cobblestone."""
+    label, gaps = cells(seed, 11)
+    c = Canvas(mat, 1)
+    c.set(~gaps, clumps(seed, [3, 4, 5], [3, 5, 2]))
+    per_unit(c, label, seed + 2)
+    bevel(c, label, top=+2, left=+1, bottom=-1, right=-1, lo=2, hi=6)
+    c.set(gaps, clumps(seed + 3, [0, 1], [1, 2]))
+    return c, gaps
+
+
+def overgrow(c: Canvas, joint: np.ndarray, seed: int, share: float = 0.2) -> np.ndarray:
+    """Moss: broad patches, thicker along joints, lit on their top rows."""
+    patch = clumps(seed, [0, 1], [1 - share, share], grain=2) == 1
+    creep = joint & (clumps(seed + 1, [0, 1], [2, 1]) == 1)
+    moss = patch | creep
+    c.set(moss, clumps(seed + 2, [1, 2, 3], [2, 4, 2]), "moss")
+    c.set(moss & ~np.roll(moss, 1, 0), 4, "moss")
+    c.set(moss & ~np.roll(moss, -1, 0) & ~joint, 0, "moss")
+    return moss
+
+
+def pillar_side(mat: str, seed: int) -> Canvas:
+    """A fluted column: two grooves (their right walls lit), a lit left edge. No end bands, so pillars stack."""
+    c = Canvas(mat, 4)
+    c.set(np.ones((N, N), bool), streaks(seed, 0, [3, 4, 5], [2, 5, 2], run=(3, 8)))
+    c.idx[:, 0], c.idx[:, 1], c.idx[:, N - 1] = 5, 6, 2
+    for x in (4, 11):
+        c.idx[:, x], c.idx[:, x + 1] = 2, 5
+    return c
+
+
+def pillar_top(mat: str, seed: int) -> Canvas:
+    c = polished(mat, seed)
+    sq = rings(7.5, 7.5, p=12)
+    c.set((sq >= 3.5) & (sq < 4.5), 2)
+    c.set((sq >= 4.5) & (sq < 5.5), 5)
+    c.set(sq < 1.5, 3)
+    return c
+
+
+def cut(mat: str, seed: int) -> Canvas:
+    """Create-style cut stone: a smooth dressed face inside a fine inset margin."""
+    c = Canvas(mat, 4)
+    c.set(np.ones((N, N), bool), clumps(seed, [3, 4, 5], [1, 8, 1], grain=2))
+    slab_frame(c)
+    m = rings(7.5, 7.5, p=16)
+    line = (m >= 5.5) & (m < 6.5)
+    y, x = np.mgrid[0:N, 0:N]
+    c.set(line & ((y < 8) & (y <= x) & (x <= 15 - y) | (x < 8) & (x <= y) & (y <= 15 - x)), 2)
+    c.set(line & ((y >= 8) & (15 - y <= x) & (x <= y) | (x >= 8) & (15 - x <= y) & (y <= x)), 5)
+    return c
+
+
+def foundry_stone(seed=71):
+    return raw_stone("foundry", seed), None
+
+
+def cobbled_foundry_stone(seed=72):
+    return cobbles("foundry", seed)[0], None
+
+
+def mossy_foundry_bricks(seed=11):
+    c, _, joint = masonry("foundry", FIREBRICK, seed)
+    overgrow(c, joint, seed + 40)
+    return c, None
+
+
+def foundry_pillar(seed=73):
+    return pillar_side("foundry", seed), None
+
+
+def foundry_pillar_top(seed=74):
+    return pillar_top("foundry", seed), None
+
+
+def cut_foundry_stone(seed=75):
+    return cut("foundry", seed), None
+
+
+def cobbled_forge_stone(seed=72):
+    c, gaps = cobbles("forge", seed + 100)
+    return c, embers(c, gaps, seed, share=0.2)
+
+
+def polished_forge_stone(seed=31):
+    return polished("forge", seed + 100), None
+
+
+def forge_tiles(seed=23):
+    c, joint = tiles("forge", seed + 100)
+    return c, embers(c, joint, seed, share=0.3)
+
+
+def cracked_forge_tiles(seed=23):
+    c, joint = tiles("forge", seed + 100)
+    g = embers(c, joint, seed, share=0.15)
+    cr = np.zeros((N, N), bool)
+    for pts in TILE_CRACKS:
+        cr |= crack(c, pts, groove=1)
+    c.set(cr, clumps(seed + 9, [2, 3, 4], [2, 3, 2]), "ember")
+    return c, g | cr
+
+
+def forge_shingles(seed=27):
+    c, joint = shingles("forge", seed + 100)
+    return c, embers(c, joint, seed, share=0.2)
+
+
+def mossy_forge_bricks(seed=11):
+    """Long cold: no embers, moss creeping in from the joints."""
+    c, _, joint = masonry("forge", FIREBRICK, seed + 100)
+    overgrow(c, joint, seed + 40, share=0.15)
+    return c, None
+
+
+def forge_pillar(seed=73):
+    c = pillar_side("forge", seed + 100)
+    seam = np.zeros((N, N), bool)
+    seam[2:N - 2, 4] = True
+    return c, embers(c, seam, seed, share=0.5)
+
+
+def forge_pillar_top(seed=74):
+    return pillar_top("forge", seed + 100), None
+
+
+def cut_forge_stone(seed=75):
+    return cut("forge", seed + 100), None
 
 
 # ---------------------------------------------------------------- redwood
@@ -550,6 +724,9 @@ DESIGNS = {f.__name__: f for f in (
     foundry_bricks, cracked_foundry_bricks, foundry_tiles, cracked_foundry_tiles, polished_foundry_stone,
     chiseled_foundry_stone, forge_bricks, cracked_forge_bricks, forge_stone, chiseled_forge_stone,
     redwood_log, redwood_log_top, stripped_redwood_log, stripped_redwood_log_top, redwood_heartwood,
+    foundry_stone, cobbled_foundry_stone, mossy_foundry_bricks, foundry_pillar, foundry_pillar_top, cut_foundry_stone,
+    cobbled_forge_stone, polished_forge_stone, forge_tiles, cracked_forge_tiles, mossy_forge_bricks, forge_pillar,
+    forge_pillar_top, cut_forge_stone, foundry_shingles, forge_shingles,
     redwood_heartwood_top, redwood_planks, redwood_door_top, redwood_door_bottom, redwood_trapdoor,
     redwood_leaves, redwood_sapling, kiln_hatch_front, kiln_hatch_front_lit, blast_furnace_front,
     blast_furnace_front_1, blast_furnace_front_2, blast_furnace_front_3)}

@@ -9,8 +9,8 @@ built to the one-mod rules: no second quest book, no expository on-screen text, 
   you mean to do next, written in your own voice.
 - **One chapter per act**: Landfall (Act 0), The Tolling Ring (1), Shards and Steam (2), First Spark (3), the
   Foundry Keeper (4), Heat and Storm (5), The Warden (6), The Wither (7), The Ender Dragon (8) and Above the Sky (9).
-  Acts 2 and 3 hold their verb leads only until the Splinter Matriarch and the Mossback Engine exist; Acts 10 and 11
-  wait on their content (#260, #434). The left page lists the chapter's leads: open ones in ink, the pinned one with a red
+  Acts 2 and 3 hold their verb leads only until the Splinter Matriarch and the Mossback Engine exist; Act 10 (the Reaches and the Dark Realm)
+  waits on its content (#260, #434). The left page lists the chapter's leads: open ones in ink, the pinned one with a red
   ribbon in the margin, closed ones struck through. Small arrows by the heading turn between chapters. A closed
   chapter gets a brass flourish and a closing line.
 - **The right page is one lead**: its title, a few lines of entry, then each step as a small sketch (the item, a
@@ -20,7 +20,8 @@ built to the one-mod rules: no second quest book, no expository on-screen text, 
   stumble on its subject (picking up native copper opens Copper). There are no `???` rows.
 - **Nothing on screen.** A step ticked or a lead written in: a quiet quill scratch and the HUD's quill mark. A lead
   closed: the cartographer's pen, and the quill mark's slip carries a dab of red wax. A chapter closed: a soft
-  resonant chime. The inventory bookmark keeps a quill dot until the Leads page is read.
+  resonant chime, then the next act's title card (#775): letterbox bars like the kill cam's, "Act 1" and the act's name
+  ("The Tolling Ring", lang `exile_core.act.<n>`) in the lower bar, and a low bell. It waits for a kill cam to finish. The inventory bookmark keeps a quill dot until the Leads page is read.
 
 ## What closing a lead gives (verbs, never numbers)
 
@@ -28,8 +29,10 @@ built to the one-mod rules: no second quest book, no expository on-screen text, 
 - It writes its **notes** (first-steps hint ids) into Notes, if they are not there yet.
 - It sets **learned flags** that other systems may read to allow a verb: `ExileLeads.knows(player, "exile_core:fire")`.
   Flags set so far: `exile_core:stump`, `fire`, `stockpile`, `pottery`, `casting`; `exile_frontier:steam`,
-  `electricity`, `resonance`, `me_network`, `hardmode`. Nothing reads them yet; whether any verb
-  waits on one is Ian's call (#261).
+  `electricity`, `resonance`, `me_network`, `hardmode`. **Closing a lead gates no verb** (#261, default
+  applied, Ian to confirm): anyone who learned a verb by doing it some other way keeps it, and running ahead already
+  ticks the steps, so a gate would rarely bite and could only block. The flags stay data for later readers such as
+  town folk dialogue and Notes.
 - Rarely, it **gives** an item (`give`: a key, a page). No lead gives XP or coins.
 
 ## Data
@@ -89,7 +92,7 @@ Code: rules in `libs/exile-rules/.../rules/leads/` (`LeadBook`, `LeadProgress`, 
 `mods/exile-core/.../exile_core/leads/` (`ExileLeads`, `LeadTable`, `LeadEvents`, `LeadsSaved`); the page in
 `ledger/client/LedgerScreen#leads`. Op commands: `/exile leads list|reset|close <id>|forget <id>`.
 
-Open work: playtest #259, chapters for the other acts #260, flags as gates #261, shared town leads #262, the pinned
+Open work: playtest #259, chapters for the other acts #260, shared town leads #262, the pinned
 lead's next step outside the book #263.
 Check the data with `python3 tools/leads/check_leads.py`: chapters, `after`, notes and lang keys, and every item,
 mob and dimension a step names (`tools/leads/ids.py`). An id must have a progression-ledger row or be named in one of

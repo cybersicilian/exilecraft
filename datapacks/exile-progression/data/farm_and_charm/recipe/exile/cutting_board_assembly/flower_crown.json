@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "candlelight:rose"
+    },
+    {
+      "item": "candlelight:rose"
+    },
+    {
+      "item": "candlelight:rose"
+    },
+    {
+      "item": "candlelight:rose"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "candlelight:flower_crown"
+  }
+}

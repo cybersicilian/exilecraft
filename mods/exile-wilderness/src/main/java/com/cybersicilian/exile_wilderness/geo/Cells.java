@@ -18,4 +18,15 @@ public interface Cells {
 
     /** The ring's name ("wake", "settling"), or "beyond" past the last ring. */
     String ringName(int ring);
+
+    /** True when the column at (x, z) lies in the named ring or farther out; an unknown name is never reached. */
+    default boolean atOrBeyond(String ring, int x, int z) {
+        int here = ringOf(cellAt(x, z));
+        for (int k = 0; k <= here; k++) {
+            if (ring.equals(ringName(k))) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

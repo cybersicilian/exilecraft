@@ -26,7 +26,13 @@ def jar(path=None):
 
 def rows(z: zipfile.ZipFile, part: str) -> list:
     """The part's sprite as 16 rows of '#' (opaque) and '.' (clear), top row first."""
-    model = json.loads(z.read(f"assets/tconstruct/models/item/{part}.json"))
+    if ":" in part:  # one of our own parts: its model is in Exile Tinkers' resources, its sprite may be Tinkers'
+        ns, name = part.split(":", 1)
+        here = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources")
+        with open(os.path.join(here, "assets", ns, "models", "item", f"{name}.json")) as f:
+            model = json.load(f)
+    else:
+        model = json.loads(z.read(f"assets/tconstruct/models/item/{part}.json"))
     texture = next(iter(model["textures"].values()))
     ns, path = texture.split(":", 1)
     img = Image.open(io.BytesIO(z.read(f"assets/{ns}/textures/{path}.png"))).convert("RGBA")

@@ -258,3 +258,155 @@ redrawn by `tools/textures/mystical_agriculture.py` (contact sheets in `docs/med
    can't change the tint.
 3. Air, earth, water and fire grist, their compounds and MA's templates are grey textures that MA tints in code with
    its own saturated colours; calming them needs an item and block colour override in Exile Core (checked in #361).
+
+## Weave pass (2026-11-29): Bok's Butterflies, Mystical Agriculture 8.0.29, Weather2, CoroUtil, Enhanced Celestials
+
+Checked against today's jars (the earlier rows were written against older indexes). Every id of these five mods now has
+a row: butterflies 946, mysticalagriculture 804, weather2 15, coroutil 3, enhancedcelestials 5 (build.py coverage 0
+missing for the family). check_holes reports nothing for nature's recipes.
+
+**Bok's Banging Butterflies (#314).** One catch-all row `butterflies:*` first (the per-species item names Bok's keeps
+as lang keys), then the real items by glob, so every species variant shares one row and one behaviour: nets holding a
+species (plain Act 0, fireproof Act 4), caterpillars, eggs, bottled critters (decor 2), scrolls (pinned specimens, Act 1:
+paper and an iron nugget), the 13 flower buds of pollination, spawn eggs and code templates hidden. The fireproof net's
+id was wrong (`fireproof_butterfly_net`, fixed). The microscope needs a spyglass, so it is Act 2 (ledger and furniture
+tier). The feeder scores decor 1 (Act 1, iron). The butterfly golem, which Bok's swaps in for an iron golem, drops silk
+instead of 3-5 iron (no golem iron before Act 7), and the peacemaker lair, which generates under every Overworld
+biome, loses its iron ingots and arrows too. Neither the infested apple nor the peacemaker honey is food (no food
+component), so no food rows. Peacemakers and the golem already have Systema names.
+
+**Mystical Agriculture 8.0.29.** The generator (`tools/progression/generators/nature/mystical_agriculture.py`) was
+extended and re-run; its other outputs did not change (lang identical):
+- 44 crops are hidden with their seeds, grist and crop block, and their infusion, seed and grist recipes are off: 31
+  whose material the pack lacks (Thermal, Mekanism, Powah, Astral Sorcery, Draconic, Extreme Reactors, Refined
+  Storage, PneumaticCraft, Integrated Dynamics, Redstone Arsenal, Immersive Engineering, and empty `c:` gem and rubber
+  tags) and 13 whose material the pack cut or merged (Ender IO's alloys and grains, TFMG constantan, iridium, emerald by
+  rule 8, pig iron merged into cast iron).
+- A crop is never reachable before its material: aluminum seeds, grist and crop are Act 9 (Farming 65); every other
+  kept crop's material is at or before its grade's act (checked).
+- Every crop block (`*_crop`) now has a row with its seeds' act; augments, the gear model ids (bow and crossbow pulling,
+  rod cast), awakened supremium, experience capsules, the static accelerator models, essence model templates and the
+  name templates are covered. Farming XP no longer lists hidden crops.
+
+**Weather2 and CoroUtil.** The placeable sand layer item follows the cut sand layer; pocket sand (a thrown blinding
+item, no recipe), the manual siren and two legacy sensor and siren ids are hidden. CoroUtil's repairing block, gel and
+blank block are code or creative only: hidden.
+
+**Enhanced Celestials.** Mechanic rows for the event engine, the blood, harvest, blue and super moons, and Exile Core's
+three quiet nights (Moth Night, Glow Tide, Aurora; #458). Its 16 `append_loot_tables` (lucky bonus loot: diamonds,
+emeralds, ancient debris, totems, iron and diamond gear) are emptied in the data pack. The blue moons keep their Luck
+but their x2 and x4 vanilla XP and cheaper anvil and enchanting table go back to x1. Blood and harvest moons ship as
+they are (ROSTER). Meteor and space moss ids are lang keys left from older versions; nothing is registered.
+
+**Hooks needed (each can become an issue).**
+1. Net catches as bestiary studies. What: a butterfly or moth caught with Bok's net counts as a study and pays
+   Exploration XP, like a jar or bucket catch (#414). Why: catching is the bug-collecting verb. Where: Core
+   `bestiary/CritterCatch` watches right-click interacts with `#exile_core:critter_catchers`, but Bok's
+   `ButterflyNetItem` catches on a left click (`onLeftClickEntity`), so add an `AttackEntityEvent` watch and the two
+   nets to the tag. Done when: a game test catches a butterfly with the net and its page gains a study.
+2. Hanging specimens score. What: butterfly scrolls (entity `ButterflyScroll`, hung like a painting) count as decor
+   2 in the room scan. Why: pinned specimens are the collection's display piece and the scan reads blocks only.
+   Where: Core `world/RoomSummaries` (or the furniture table, keyed by entity type). Done when: a room with a hung
+   scroll scores above the same room without it.
+
+**Requests to other families.**
+- Exile Core: `data/exile_core/tags/item/critter_catchers.json` gains `butterflies:butterfly_net` and
+  `butterflies:fireproof_butterfly_net` (optional entries), with hook 1.
+- Materials: a shared silk tag (`c:silk`, new) with `butterflies:silk` and `crittersandcompanions:silk`, so moth and
+  spider silk do the same jobs (string, silk lead, grappling hook, Tinkers bowstrings).
+- Materials: `c:rubbers` is empty; if rubber gets that tag, the hidden MA rubber crop can open (Act 7).
+
+**Design calls.**
+1. Pig iron crop: hidden (default), since pig iron is merged into cast iron and the iron crop covers iron; the other
+   choice is a cast iron crop by rewriting its grist recipe to `#c:ingots/cast_iron`.
+2. Two silks: share a tag (default request) or merge one into the other with Almost Unified.
+3. The blue moon: kept with its Luck, its XP and enchanting discounts removed (default); or remove the blue moons.
+
+**In-game checks.** The butterfly golem swap respects Core's NoVillagerGolems and drops silk; Enhanced Celestials loads
+the 16 empty append tables and the two blue moon files without errors; CoroUtil's repairing block never appears after
+an F2+ funnel; no hidden MA crop shows in EMI, and aluminum seeds need aluminum.
+
+## Autumnity (2026-11-29)
+
+Ian added Autumnity (Team Abnormals, 6.0.1, with its library Blueprint) and asked for it woven through all the
+content. Ledger: 53 Autumnity rows and one Blueprint row in `ledger/nature.csv`; every one of its 111 ids is covered.
+Matrix: `autumnity:biomes`, `maple`, `food`, `pumpkins`; Blueprint is under `excluded` (a library).
+
+**What was checked.** Every item, block, recipe (110), loot table, tag, biome modifier, biome and structure in the
+jar; how Blueprint places the biomes; which recipes are conditional on mods the pack lacks (Woodworks, Boatload, Berry
+Good, Caverns and Chasms, Endergetic, Incubation); every other jar's tags and recipes that name Autumnity
+(Supplementaries' `pancake_syrup`, Create's cutting and milling compat, Create: Integrated Farming's turkey roost).
+
+**Where it sits: the Settling ring, Act 1.** Blueprint wraps the overworld's biome source at server start with
+"slices": one slice in six (`autumnity:autumn`, weight 20 against the original's 100) swaps a cold, low-weirdness
+niche of the climate map for maple forest or pumpkin fields and keeps every other column from the map underneath
+(Terralith's). It runs before Exile Wilderness puts the ring layer on at level load, so the rings see Autumnity's
+biomes like any other. Unlisted, they would only be allowed from the Hardlands out; listed in the Settling ring (cool,
+beside taiga and dark forest) with two maple forest anchors, the maple is a short trip from the Wake. That change is in `rings/overworld.json`, which the coordinator applies. Terralith is untouched: Autumnity only
+takes columns inside its own slices.
+
+**Trees.** Dynamic Trees' cancellers only remove `minecraft` tree features in `minecraft` biomes, so Autumnity's own
+maples stay static trees in its biomes. Its three biome modifiers that put static maples into vanilla forests, flower
+forests, windswept forests, dark forests and taiga (Act 0, Dynamic Trees' ground) are off. The maple needs a Dynamic
+Trees species (hook 10). Logging XP and fuel come through `#minecraft:logs` and `#minecraft:planks`.
+
+**Wood completion (rule 3).** Every Compat finds the `autumnity:maple` wood type like any other: Chipped, Macaw's,
+Handcrafted, Farmer's Delight cabinets, Quark posts, hedges, ladders and bookshelves, Create windows, Storage Drawers.
+No config change is needed. Autumnity's own chest, trapped chest, ladder, bookshelves, beehive and boards only have
+Woodworks recipes, so they are hidden (chests are vanilla's; the vanilla beehive is the one skep). The furnace and
+large boats are Boatload's: hidden. Tinkers takes maple planks as plain wood: no material of its own (rule 11).
+Immersive Weathering must not generate maple leaf piles: Autumnity's four are the ones (`woodworks:leaf_piles`).
+
+**Food.** `foods/autumnity.json` rates foul berries, foul soup, syrup and pumpkin bread; `kitchen_recipes/autumnity.json`
+puts syrup, pumpkin bread and foul soup on the Cook's Table; `skill_xp/autumnity.json` pays Farming for ripe foul
+berry bushes. Serene Seasons: maple saplings spring and autumn, foul berries summer and autumn (block and item tags).
+Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map.
+
+**One job each (rule 1).**
+
+| Autumnity | Owner | What happens |
+| --- | --- | --- |
+| Turkey (mob, raw and roast, pieces, eggs) | Hybrid Birds (ROSTER: one mod per animal) | Spawn modifier off, so chickens stay; recipes removed; items cut |
+| Snail, snail goo, snail shell blocks | Spawn (snail, shell; #657) | Spawn modifier off; recipes removed; items cut; the Extension potion (snail goo) goes with it |
+| Snail shell chestplate | Tinkers armor (rule 6) | Cut |
+| Pancake | Supplementaries' pancake, which takes Autumnity's syrup as a topping | Recipe removed |
+| Sugar from sap | Sugar cane | Recipe removed; sap goes to syrup |
+| Maple syrup | Autumnity (no other syrup in the pack: Create Cafe's are coffee flavourings) | Kept |
+| Jack o'lanterns | Chipped's faces are cosmetic; Autumnity's soul (blue light, Act 4) and redstone (signal-lit, Act 1) ones are verbs | Kept; cupric and ender ones need mods we lack: hidden |
+| Giant pumpkin slices | Autumnity (nothing else builds a 2x2x2 pumpkin) | Kept |
+| Maple hut | A second witch's house beside the Hedge House | Kept and adopted as a Settler landmark (coordinator); loot loses snail goo and glowstone (Nether) |
+
+**Hooks (new).**
+
+10. **A Dynamic Trees species for maple.** What: a species and family for `autumnity:maple_log` (four leaf colours,
+    sappy logs), placed in Autumnity's biomes. Why: logical completion; one felling system. Where: the small Dynamic
+    Trees addon of hook 9 (check first whether a DT-Autumnity addon exists for 1.21.1: a port candidate). Done when
+    maple forests grow dynamic maples and the static maple features are off.
+    Checked 29 Nov 2026 (#656): no Dynamic Trees addon for Autumnity exists on Modrinth for any version (CurseForge
+    not checked), so the species is ours to write. Dynamic Trees 1.7.2 reads a `trees/<namespace>/` tree pack
+    from every mod jar, but the branch, sapling and seed blocks of a new family are registered by an addon's
+    `NeoForgeRegistryHandler.setup(modid, modBus)` and need their own models: this is the hook 9 addon (#812), and
+    maple is its first species. Dynamic Trees: Universal Compat (all rights reserved, beta, says it auto-generates
+    species for every modded wood) would cover hooks 9 and 10 at once; not added, a trial is a pack call.
+11. ~~**Foul Taste under Exile Core's calories.**~~ Ruled (#658): its "eat when full" half works (a full reserve
+    still takes a meal's nutrients and variety); the extra hunger is cosmetic, since Core rewrites vanilla's food level
+    from calories every second. No calorie bonus. The autumn crocus is on the Alchemy map as colchicine, a poison
+    (`exile/alchemy_ingredients/autumnity.json`).
+
+**Requests to other families.**
+- **fauna:** Hybrid Birds' turkey should spawn in `#autumnity:is_autumnal` (the Friendsgiving bird in the autumn
+  country), and Naturalist's snail there too if it fits.
+- **fishing:** add `autumnity:maple_forest` and `autumnity:pumpkin_fields` to the temperate fishing region; hide
+  `create_integrated_farming:autumnity_turkey_roost` (its turkey never spawns).
+- **decor / Immersive Weathering:** no Every Compat leaf piles for Autumnity's maple leaves; check on the first boot
+  that Every Compat made maple ladders and bookshelves.
+- **gear:** a "shell" Tinkers modifier (crouch to take less damage) could carry the snail shell chestplate's idea.
+
+**Design calls.**
+4. **Who owns the turkey.** Default applied: Hybrid Birds (the pack's rule). The other way: Autumnity's turkey, whose
+   roast is a placed block eaten slice by slice (a Friendsgiving centrepiece), with Create: Integrated Farming's
+   turkey roost; Hybrid Birds' turkey would then be cut.
+5. **Which ring.** Default applied: Settling (Act 1), by climate. The Wake would put the autumn country at the start,
+   but its niche is the cold band, so most anchors there would be forced.
+6. **Autumnity's snail.** Default applied: cut (Spawn owns the snail since the Spawn pass, #657). The other way: keep it as a second,
+   larger species (*Cepaea nemoralis*, the grove snail) for its sticky goo; its shell blocks would still be cut.

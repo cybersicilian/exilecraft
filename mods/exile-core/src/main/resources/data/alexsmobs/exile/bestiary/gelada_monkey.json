@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_mountain"
   ],
-  "drops": "alexsmobs:entities/gelada_monkey"
+  "drops": "alexsmobs:entities/gelada_monkey",
+  "lore": "exile_core.bestiary.alexsmobs.gelada_monkey.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.gelada_monkey.behaviour"
 }

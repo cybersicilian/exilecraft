@@ -9,5 +9,7 @@
   "drops": "enderzoology:entities/owl",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.enderzoology.owl.lore",
+  "behaviour": "exile_core.bestiary.enderzoology.owl.behaviour"
 }

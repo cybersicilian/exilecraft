@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_snowy"
   ],
-  "drops": "alexsmobs:entities/seal"
+  "drops": "alexsmobs:entities/seal",
+  "lore": "exile_core.bestiary.alexsmobs.seal.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.seal.behaviour"
 }

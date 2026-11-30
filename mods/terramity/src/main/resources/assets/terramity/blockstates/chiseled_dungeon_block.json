@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "terramity:block/chiseled_dungeon_block"
+    }
+  }
+}

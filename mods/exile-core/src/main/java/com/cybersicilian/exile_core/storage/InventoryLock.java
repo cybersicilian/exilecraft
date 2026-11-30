@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile.rules.Inventory;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.Map;
 import java.util.UUID;
@@ -10,7 +11,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Locked inventory rows (design bible: Inventory). The server reads the open row count from the player's perks and
@@ -54,7 +54,7 @@ public final class InventoryLock {
         if (player instanceof FakePlayer) return;
         int rows = rows(player);
         SENT.put(player.getUUID(), rows);
-        PacketDistributor.sendToPlayer(player, new InventoryRowsSync(rows));
+        ToClient.send(player, new InventoryRowsSync(rows));
     }
 
     /** Moves anything sitting in a locked slot into an open one, or drops it at the player's feet. */

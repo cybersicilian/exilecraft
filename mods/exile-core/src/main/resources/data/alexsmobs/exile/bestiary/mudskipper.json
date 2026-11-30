@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/mudskipper",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.mudskipper.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.mudskipper.behaviour"
 }

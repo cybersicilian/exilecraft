@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/emu",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.emu.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.emu.behaviour"
 }

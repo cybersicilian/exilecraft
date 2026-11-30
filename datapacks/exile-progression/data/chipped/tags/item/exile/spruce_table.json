@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:spruce_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:spruce_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:spruce_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_spruce",
+      "required": false
+    }
+  ]
+}

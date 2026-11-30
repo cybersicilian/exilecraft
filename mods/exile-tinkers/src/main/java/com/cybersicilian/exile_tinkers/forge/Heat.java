@@ -37,6 +37,12 @@ public record Heat(float celsius, long since, float retention) {
         return heat == null ? ForgeHeat.AMBIENT : heat.at(gameTime);
     }
 
+    /** How near {@code temp} is to {@code workTemp}, 0 at the air's heat to 1 once hot enough to work: a heat dial. */
+    public static double workShare(double temp, double workTemp) {
+        double span = workTemp - ForgeHeat.AMBIENT;
+        return span <= 0 ? 1.0 : Math.max(0.0, Math.min(1.0, (temp - ForgeHeat.AMBIENT) / span));
+    }
+
     /** Sets a stack's heat, or clears it when the metal has cooled to the touch. */
     public static void set(ItemStack stack, double celsius, long gameTime, double retention) {
         if (celsius < ForgeHeat.COLD) {

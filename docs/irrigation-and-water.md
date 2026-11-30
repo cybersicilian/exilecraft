@@ -92,7 +92,9 @@ A cistern and a Create fluid tank are both fluid handlers, so a pump, a pipe or 
    - Moisture from flowing water whose source is out of reach still counts; the debt waits until a source is in
      reach.
    - `#exile_core:crops/dry` is empty: no dry-band crop is in the pack yet (millet and sorghum are #58's).
-   - Not yet seen in a client; no readout yet (the Ledger's climate line could say "dry: fields need water").
+   - Seen in a dev client 2026-11-29 (Lens tour `irrigation`, comment on #475): the watered row ripens and drinks its
+     water block while the dry row lags at about a third. No readout yet (the Ledger's climate line could say "dry:
+     fields need water").
 2. Capture: cistern, dew cairn, well (with the region aquifer as saved data). Rates in exile-rules `WaterCapture`,
    tested per biome.
 3. Ditch and olla, drawing from the stores in step 2.

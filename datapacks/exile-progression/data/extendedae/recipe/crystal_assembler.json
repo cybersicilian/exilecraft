@@ -1,4 +1,5 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
     "C": {
@@ -13,18 +14,30 @@
     "M": {
       "item": "extendedae:machine_frame"
     },
+    "P": {
+      "item": "extendedae:concurrent_processor"
+    },
     "T": {
       "item": "ae2:crafting_terminal"
     }
   },
   "pattern": [
-    " T ",
-    "LML",
-    "CKC"
+    "CKPTKC",
+    "CL ML ",
+    "CCCCCC"
   ],
   "result": {
     "count": 1,
     "id": "extendedae:crystal_assembler"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ]
 }

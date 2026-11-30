@@ -1,0 +1,75 @@
+package com.cybersicilian.exile_core.storage.client;
+
+import com.cybersicilian.exile_core.alchemy.client.BrewBottles;
+import com.cybersicilian.exile_core.storage.GearRackBlock;
+import com.cybersicilian.exile_core.storage.StorageBoxBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * What a rack holds, drawn where it is kept (#389): a weapon rack's four pieces upright side by side, blade or head
+ * up, against its board; an armour rack's set down its post, head to feet, facing out; a brew shelf's places as rows of
+ * bottles on its two boards, more as they fill; set-down brews one bottle to a corner ({@link BrewBottles}). Other storage
+ * boxes draw nothing here.
+ */
+public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlockEntity> {
+    public GearRackRenderer(BlockEntityRendererProvider.Context ctx) {}
+
+    @Override
+    public void render(StorageBoxBlockEntity box, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        BlockState state = box.getBlockState();
+        if (!(state.getBlock() instanceof GearRackBlock rack)) return;
+        pose.pushPose();
+        pose.translate(0.5, 0, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(-state.getValue(GearRackBlock.FACING).toYRot()));
+        GearRackBlock.Kind kind = rack.kind();
+        int seed = (int) box.getBlockPos().asLong();
+        for (int i = 0; i < kind.places(); i++) {
+            ItemStack stack = box.getItem(i);
+            if (stack.isEmpty()) continue;
+            int col = i % kind.cols, row = i / kind.cols;
+            pose.pushPose();
+            switch (kind) {
+                case WEAPONS -> {
+                    // across the board, left to right as you face it; a sword's icon runs corner to corner, so turn it upright
+                    pose.translate(-0.375 + col * 0.25, 0.55, 0.06);
+                    pose.mulPose(Axis.ZP.rotationDegrees(45));
+                    pose.scale(0.7f, 0.7f, 0.7f);
+                    item(box, stack, pose, buffers, light, seed + i);
+                }
+                case ARMOUR -> {
+                    pose.translate(0, 0.86 - row * 0.24, 0.12);
+                    pose.scale(0.42f, 0.42f, 0.42f);
+                    item(box, stack, pose, buffers, light, seed + i);
+                }
+                case BREWS -> {
+                    // two places across the 14-pixel inside, on the top board (row 0) or the bottom one; the bottles shown grow
+                    // with the count, so a full place (16) stands six
+                    pose.translate(((col + 0.5) / kind.cols - 0.5) * 14 / 16.0, row == 0 ? 8 / 16.0 : 1 / 16.0, -3.5 / 16.0);
+                    int shown = (int) Math.ceil(stack.getCount() * (double) BrewBottles.MOST / kind.perPlace);
+                    BrewBottles.group(stack, shown, 0.5, pose, buffers, light, box.getLevel(), seed + i);
+                }
+                case SET_DOWN -> {
+                    // one to a corner: row 0 is the front, toward the side the group faces
+                    pose.translate(col == 0 ? -0.22 : 0.22, 0, row == 0 ? 0.2 : -0.2);
+                    BrewBottles.bottle(stack, 1.0, pose, buffers, light, box.getLevel(), seed + i);
+                }
+            }
+            pose.popPose();
+        }
+        pose.popPose();
+    }
+
+    private static void item(StorageBoxBlockEntity box, ItemStack stack, PoseStack pose, MultiBufferSource buffers, int light, int seed) {
+        Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY,
+                pose, buffers, box.getLevel(), seed);
+    }
+}

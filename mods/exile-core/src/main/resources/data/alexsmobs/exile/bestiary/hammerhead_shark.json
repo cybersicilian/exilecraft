@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/hammerhead_shark",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.hammerhead_shark.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.hammerhead_shark.behaviour"
 }

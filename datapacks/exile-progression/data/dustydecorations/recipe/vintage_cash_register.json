@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:copper_ingot"
+    },
+    "*": {
+      "item": "minecraft:gold_nugget"
+    },
+    "@": {
+      "tag": "c:ingots/gold"
+    },
+    "I": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "***",
+    "I@R",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dustydecorations:vintage_cash_register"
+  }
+}

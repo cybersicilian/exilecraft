@@ -1,0 +1,7 @@
+{
+  "parent": "chipped:block/iron_torch",
+  "textures": {
+    "particle": "exile_compat:block/snuffed/chipped/torch/iron_torch",
+    "torch": "exile_compat:block/snuffed/chipped/torch/iron_torch"
+  }
+}

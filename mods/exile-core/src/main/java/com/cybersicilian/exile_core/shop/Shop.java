@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.shop;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.purse.Purse;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -16,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -73,6 +73,7 @@ public final class Shop {
                         applyUses(m, msg);
                 })));
         CounterTrade.init(modBus);
+        MerchantCoins.init(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);   // other mods' merchants trade in coins (#640)
     }
 
     /** Makes the trade at {@code index} once, or up to {@link #BATCH} times; returns how many trades were made. */
@@ -116,7 +117,7 @@ public final class Shop {
         MerchantOffers offers = m.getOffers();
         int[] uses = new int[offers.size()];
         for (int i = 0; i < uses.length; i++) uses[i] = offers.get(i).getUses();
-        PacketDistributor.sendToPlayer(player, new Uses(m.containerId, uses, m.getTraderXp()));
+        ToClient.send(player, new Uses(m.containerId, uses, m.getTraderXp()));
     }
 
     /**

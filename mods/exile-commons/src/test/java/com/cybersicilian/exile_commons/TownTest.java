@@ -6,10 +6,12 @@ import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.town.Mood;
+import com.cybersicilian.exile_commons.town.Needs;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.ServiceGate;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +30,54 @@ class TownTest {
             s.people.add(new Townsperson(UUID.randomUUID(), null));
         }
         return s;
+    }
+
+    @Test
+    void eachSpeciesCountsOnceTowardPrestige() {
+        Settlement s = village(0);
+        assertEquals(0, s.prestige());
+        assertTrue(s.exhibit("minecraft:zombie"));
+        assertEquals(1, s.prestige());
+        assertFalse(s.exhibit("minecraft:zombie"), "a second zombie exhibit is no new donation");
+        assertEquals(1, s.prestige());
+        assertTrue(s.exhibit("minecraft:spider"));
+        assertEquals(2, s.prestige());
+    }
+
+    @Test
+    void aTownsGroundIsAColumnNotASphere() {
+        int r = TownGround.RADIUS;
+        assertTrue(TownGround.inColumn(0, 0, r - 1, 0));
+        assertTrue(TownGround.inColumn(10, 10, 10 + 60, 10 + 60));
+        assertFalse(TownGround.inColumn(0, 0, r, 1));
+    }
+
+    @Test
+    void aWeightedNeedMovesMoodMoreThanAnEvenOne() {
+        Needs even = new Needs(), wary = new Needs();
+        wary.weights = new Needs.Weights(1, 1, 1, 2, 1);   // a Wayfinder minds safety
+        assertEquals(even.mood(), wary.mood(), 1e-9);    // all needs at 50: weights change nothing
+        even.safety = wary.safety = 0;
+        assertTrue(wary.mood() < even.mood(), "the danger weighs more on the wary");
+        Needs.weightsOf = id -> "exile_frontier:wayfinder".equals(id) ? wary.weights : Needs.Weights.EVEN;
+        try {
+            assertEquals(wary.weights, new Townsperson(UUID.randomUUID(), "exile_frontier:wayfinder").needs.weights);
+            assertEquals(Needs.Weights.EVEN, new Townsperson(UUID.randomUUID(), null).needs.weights);
+        } finally {
+            Needs.weightsOf = id -> Needs.Weights.EVEN;
+        }
+    }
+
+    @Test
+    void poweredGuardGolemsRaiseSafetyUpToACap() {
+        Settlement s = village(1);
+        assertEquals(50, s.safetyWithGuards(), 1e-9);
+        s.guards = 2;
+        assertEquals(60, s.safetyWithGuards(), 1e-9);
+        s.guards = 40;
+        assertEquals(75, s.safetyWithGuards(), 1e-9);
+        s.safety = 95;
+        assertEquals(100, s.safetyWithGuards(), 1e-9);
     }
 
     @Test

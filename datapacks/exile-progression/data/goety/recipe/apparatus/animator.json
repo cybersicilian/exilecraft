@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "goety:magic_emerald"
+    },
+    {
+      "item": "goety:animation_core"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:storage_blocks/redstone"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "goety:soul_candlestick"
+    },
+    {
+      "item": "minecraft:crying_obsidian"
+    }
+  ],
+  "reagent": {
+    "item": "goety:cursed_cage"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:animator"
+  },
+  "sourceCost": 150
+}

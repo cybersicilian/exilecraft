@@ -68,15 +68,15 @@ Data pack `datapacks/exile-progression/data/ars_nouveau/` (467 files):
   certus.
 - **Other rewrites (17)**: novice book, scribe's table, Source jar, amethyst golem charm (new), enchanting apparatus
   (steel for the diamond), ritual brazier (cobalt), containment jar (certus), warp scroll (ender reagent), six Act 7
-  ritual tablets (certus), the apprentice and archmage book upgrades, the drygmy charm (certus), and Source costs set
-  to 0 on spell writing and warp-scroll copying (no Source reaches a jar yet).
+  ritual tablets (certus), the apprentice and archmage book upgrades, and the drygmy charm (certus). Spell writing
+  (3000) and warp-scroll copying (1000) pay Ars' own Source costs again, since pipes fill jars (#509).
 - **Loot**: the dungeon-loot modifier never fires (its conditions match no table); the Wilden Chimera drops 6-10 gold
   coins and, half the time, one of Ars' three discs.
 - **Worldgen**: starbuncle, gift starbuncle, whirlisprig and alakarkinos spawns set to `neoforge:none`. Archwood,
   sourceberries, drygmy spawns and wilden dens are untouched.
 
 Configs (`pack/config/`): `ars_nouveau-common.toml` (no book at login, Chimera dive bomb doesn't break blocks,
-`drygmyManaCost = 0`, `spawnTomes = false`), `ars_nouveau-server.toml` (`enableWarpPortals = false`),
+`drygmyManaCost = 1000`, Ars' own, #509; `spawnTomes = false`), `ars_nouveau-server.toml` (`enableWarpPortals = false`),
 `ars_nouveau-startup.toml` (`shadyVillagerEnabled = false`), and `ars_nouveau/glyph_<id>.toml` for the 21 cut glyphs
 (`enabled = false`, `starter = false`), so they can't be cast even from an old book or tome. Harm was a starter
 glyph; the novice book now starts with Projectile, Touch, Self and Break.
@@ -114,13 +114,13 @@ glyph; the novice book now starts with Projectile, Touch, Self and Break.
 1. **Ars mana bar becomes Iron's pool** (Resonance Bridge adapter 1)
    What: Ars' mana capability reads and writes Iron's pool. Why: one bar in the body. Where: Exile Core compat,
    `mechanic:ars_mana_bar`. Done when casting an Ars spell lowers Iron's bar and Ars draws no bar of its own.
-2. **Source jars get a Liquid Resonance face** (adapter 2)
+2. **Source jars get a Liquid Resonance face** (adapter 2). **Landed 2026-11-29** (#384, Exile Core `compat/ars/SourceJars`); the costs below are restored (#509).
    What: jars expose Source as Liquid Resonance (1 Source = 1 mB) to Create pipes, pumps, spouts and drains. Why: with
-   sourcelinks, the chamber and relays cut, **nothing fills a jar today**. Until then: apparatus recipes run (the kept
-   ones cost no Source), turrets, the ritual of restoration, sanctuary, gravity, fertility and containment, and
-   anything else that drains Source, don't run. Where: Exile Core compat; `mechanic:source_in_jars`,
-   `bucket_of_source`. Done when a pump fills a jar from a Resonance tank and the sanctuary ritual runs on it; then
-   restore Source costs on spell writing, warp copying and the Drygmy (`drygmyManaCost`).
+   sourcelinks, the chamber and relays cut, pipes are the only way Source reaches a jar. With them, turrets, the
+   rituals of restoration, sanctuary, gravity, fertility and containment, and anything else that drains Source run. Where: Exile Core compat; `mechanic:source_in_jars`,
+   `bucket_of_source`. Done when a pump fills a jar from a Resonance tank and the sanctuary ritual runs on it (the
+   pack-run check is #632). Restored (#509): spell writing 3000, warp copying 1000, `drygmyManaCost` 1000, all Ars'
+   own values at 1 Source = 1 R. The Botania and Neo Vitae apparatus recipes already carry costs (50 to 10,000).
 3. **Glyph price in Resonance**
    What: the scribe's table charges Resonance for a glyph (Ars' 27/55/160 XP points by tier) through XpBridge (#81).
    Why: no vanilla XP; `exp` is 0 now so glyphs can be made at all. Where: Core compat on the scribe's table,
@@ -136,7 +136,7 @@ glyph; the novice book now starts with Projectile, Touch, Self and Break.
 - **botania**: our 9 infusions use the pool with these catalysts under it: white wool, calcite, rooted dirt, magma
   block, packed ice and both of Botania's catalysts, all on a source gem, plus a sourceberry and `#c:dusts/resonium`
   with no catalyst. Please don't add pool recipes on those inputs. **botania and vitae**: recipes you move onto the
-  apparatus should use `sourceCost: 0` until hook 2 lands, or they can't run.
+  apparatus pay Source at 1 Source = 1 R (hook 2 landed, #384).
 - **vanilla**: the Ars jar adds `ars_nouveau:mana_boost`, `mana_regen` and `reactive` to `#minecraft:non_treasure`
   and `#minecraft:tradeable` (enchantment tags); drop them there so no table or trade offers them.
 - **gear**: verbs from cut Ars gear for Tinkers modifiers: reactive (cast a stored spell on hit), the spell bow (an
@@ -161,8 +161,9 @@ glyph; the novice book now starts with Projectile, Touch, Self and Break.
 4. **Essence catalysts.** Picked to read as the element (wool for air, calcite for abjuration, rooted dirt for earth,
    magma for fire, packed ice for water, Botania's two catalysts for conjuration and manipulation). Magma under a pool
    makes fire essence before Act 4, harmless since every fire glyph also needs the fire reagent.
-5. **Sources with nothing to fill them.** Default: kept apparatus recipes and the Drygmy cost no Source; the
-   Source-draining rituals and turrets wait for hook 2. Option: keep one sourcelink as a stand-in until the bridge.
+5. **Sources with nothing to fill them.** Settled by hook 2 (#384): pipes fill jars, so spell writing, warp copying
+   and the Drygmy pay Ars' own costs again (#509), and the Source-draining rituals and turrets run on a pumped jar
+   (confirmed in the pack run, #632).
 6. **Infinite rituals** (animal summon, conjure island, forestation, fertility, containment) moved to Act 7 with
    certus, not cut.
 7. **Two routes to the golem.** The new Act 3 charm recipe, and the ritual of awakening (Act 5) still awakens budding

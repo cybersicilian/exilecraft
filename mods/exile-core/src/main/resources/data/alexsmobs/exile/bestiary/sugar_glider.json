@@ -6,5 +6,7 @@
   "habitat": [
     "#minecraft:is_forest"
   ],
-  "drops": "alexsmobs:entities/sugar_glider"
+  "drops": "alexsmobs:entities/sugar_glider",
+  "lore": "exile_core.bestiary.alexsmobs.sugar_glider.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.sugar_glider.behaviour"
 }

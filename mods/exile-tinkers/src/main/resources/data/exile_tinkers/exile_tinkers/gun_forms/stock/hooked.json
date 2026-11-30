@@ -1,0 +1,18 @@
+{
+  "part": "stock",
+  "made": {
+    "carving": "exile_tinkers:gun_stock_hooked"
+  },
+  "effects": [
+    {
+      "when": "braced",
+      "stat": "damage",
+      "multiply": 1.2
+    },
+    {
+      "when": "braced",
+      "stat": "spread",
+      "multiply": 0.7
+    }
+  ]
+}

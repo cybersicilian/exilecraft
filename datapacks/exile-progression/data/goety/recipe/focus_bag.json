@@ -1,0 +1,22 @@
+{
+  "key": {
+    "b": {
+      "tag": "c:leathers"
+    },
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "g": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "pattern": [
+    "bgb",
+    "beb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:focus_bag"
+  },
+  "type": "minecraft:crafting_shaped"
+}

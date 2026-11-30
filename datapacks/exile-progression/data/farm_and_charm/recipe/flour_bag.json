@@ -1,0 +1,17 @@
+{
+  "key": {
+    "#": {
+      "item": "create:wheat_flour"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farm_and_charm:flour_bag"
+  },
+  "type": "minecraft:crafting_shaped"
+}

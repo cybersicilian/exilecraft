@@ -2,8 +2,8 @@
 
     python3 mods/exile-wilderness/tools/gen_redwood.py
 
-Textures are vanilla stand-ins (mangrove for the red wood, spruce for leaves and sapling) until the art thread's
-redwood set lands; change TEX below and rerun. Worldgen numbers (tree sizes, how often each grows) are in TREES.
+Textures are the shipped redwood art in assets/exile_wilderness/textures (TEX below); rerunning on a clean checkout
+reproduces the shipped files exactly (#472), so change TEX, names or TREES here rather than editing the JSON by hand. Worldgen numbers (tree sizes, how often each grows) are in TREES.
 """
 import json
 import pathlib
@@ -12,28 +12,28 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources"
 NS = "exile_wilderness"
 W = "redwood"
 
-# Stand-in textures until the art thread's redwood batch: (namespace-qualified texture paths).
+# The shipped redwood art (aa2dbee8 replaced the vanilla mangrove/spruce stand-ins): namespace-qualified texture paths.
 TEX = {
-    "log": "minecraft:block/mangrove_log",
-    "log_top": "minecraft:block/mangrove_log_top",
-    "stripped_log": "minecraft:block/stripped_mangrove_log",
-    "stripped_log_top": "minecraft:block/stripped_mangrove_log_top",
-    "planks": "minecraft:block/mangrove_planks",
-    "leaves": "minecraft:block/spruce_leaves",
-    "sapling": "minecraft:block/spruce_sapling",
-    "door_bottom": "minecraft:block/mangrove_door_bottom",
-    "door_top": "minecraft:block/mangrove_door_top",
-    "door_item": "minecraft:item/mangrove_door",
-    "trapdoor": "minecraft:block/mangrove_trapdoor",
-    "heartwood": "minecraft:block/stripped_dark_oak_log",
-    "heartwood_top": "minecraft:block/stripped_dark_oak_log_top",
-    "sign_item": "minecraft:item/mangrove_sign",
-    "hanging_sign_item": "minecraft:item/mangrove_hanging_sign",
-    "boat_item": "minecraft:item/mangrove_boat",
-    "chest_boat_item": "minecraft:item/mangrove_chest_boat",
+    "log": "exile_wilderness:block/redwood_log",
+    "log_top": "exile_wilderness:block/redwood_log_top",
+    "stripped_log": "exile_wilderness:block/stripped_redwood_log",
+    "stripped_log_top": "exile_wilderness:block/stripped_redwood_log_top",
+    "planks": "exile_wilderness:block/redwood_planks",
+    "leaves": "exile_wilderness:block/redwood_leaves",
+    "sapling": "exile_wilderness:block/redwood_sapling",
+    "door_bottom": "exile_wilderness:block/redwood_door_bottom",
+    "door_top": "exile_wilderness:block/redwood_door_top",
+    "door_item": "exile_wilderness:item/redwood_door",
+    "trapdoor": "exile_wilderness:block/redwood_trapdoor",
+    "heartwood": "exile_wilderness:block/redwood_heartwood",
+    "heartwood_top": "exile_wilderness:block/redwood_heartwood_top",
+    "sign_item": "exile_wilderness:item/redwood_sign",
+    "hanging_sign_item": "exile_wilderness:item/redwood_hanging_sign",
+    "boat_item": "exile_wilderness:item/redwood_boat",
+    "chest_boat_item": "exile_wilderness:item/redwood_chest_boat",
 }
 # Entity textures (sign, hanging sign, hanging sign GUI, boat, chest boat) are not models: they are files at fixed
-# paths, so tools/stand_in_textures.py copies vanilla mangrove ones into place until the art batch replaces them.
+# paths; the shipped art is in textures/entity (tools/stand_in_textures.py made the old mangrove stand-ins).
 
 # Worldgen trees: name -> (trunk width, min height, max height, hollow chance, placement)
 TREES = {
@@ -86,8 +86,8 @@ def v(model_name, x=0, y=0, uvlock=False):
 
 
 def pillar(name, side, end):
-    model(name, "minecraft:block/cube_column", {"end": end, "side": side})
-    model(name + "_horizontal", "minecraft:block/cube_column_horizontal", {"end": end, "side": side})
+    model(name, "minecraft:block/cube_column", {"side": side, "end": end})
+    model(name + "_horizontal", "minecraft:block/cube_column_horizontal", {"side": side, "end": end})
     states(name, {"variants": {
         "axis=x": v(name + "_horizontal", x=90, y=90),
         "axis=y": v(name),
@@ -111,19 +111,19 @@ pillar(f"stripped_{W}_log", TEX["stripped_log"], TEX["stripped_log_top"])
 pillar(f"{W}_wood", TEX["log"], TEX["log"])
 pillar(f"stripped_{W}_wood", TEX["stripped_log"], TEX["stripped_log"])
 pillar(f"{W}_heartwood", TEX["heartwood"], TEX["heartwood_top"])
-LANG.update({f"{W}_log": "Redwood log", f"stripped_{W}_log": "Stripped redwood log", f"{W}_wood": "Redwood wood",
-             f"stripped_{W}_wood": "Stripped redwood wood", f"{W}_heartwood": "Redwood heartwood"})
+LANG.update({f"{W}_log": "Redwood Log", f"stripped_{W}_log": "Stripped Redwood Log", f"{W}_wood": "Redwood Wood",
+             f"stripped_{W}_wood": "Stripped Redwood Wood", f"{W}_heartwood": "Redwood Heartwood"})
 
 # Planks
 P = f"{W}_planks"
 model(P, "minecraft:block/cube_all", {"all": TEX["planks"]})
 states(P, {"variants": {"": v(P)}})
 item_from_block(P)
-LANG[P] = "Redwood planks"
+LANG[P] = "Redwood Planks"
 
 # Stairs
 S = f"{W}_stairs"
-st = {"bottom": TEX["planks"], "side": TEX["planks"], "top": TEX["planks"]}
+st = {"bottom": TEX["planks"], "top": TEX["planks"], "side": TEX["planks"]}
 model(S, "minecraft:block/stairs", st)
 model(S + "_inner", "minecraft:block/inner_stairs", st)
 model(S + "_outer", "minecraft:block/outer_stairs", st)
@@ -142,7 +142,7 @@ for facing, r in rot.items():
             variants[f"facing={facing},half={half},shape={shape}"] = v(m, x=x, y=y, uvlock=bool(x or y % 360))
 states(S, {"variants": variants})
 item_from_block(S)
-LANG[S] = "Redwood stairs"
+LANG[S] = "Redwood Stairs"
 
 # Slab
 SL = f"{W}_slab"
@@ -150,7 +150,7 @@ model(SL, "minecraft:block/slab", st)
 model(SL + "_top", "minecraft:block/slab_top", st)
 states(SL, {"variants": {"type=bottom": v(SL), "type=top": v(SL + "_top"), "type=double": v(P)}})
 item_from_block(SL)
-LANG[SL] = "Redwood slab"
+LANG[SL] = "Redwood Slab"
 
 # Fence
 F = f"{W}_fence"
@@ -161,7 +161,7 @@ states(F, {"multipart": [{"apply": v(F + "_post")}] + [
     {"when": {d: "true"}, "apply": v(F + "_side", y=yy, uvlock=True)}
     for d, yy in (("north", 0), ("east", 90), ("south", 180), ("west", 270))]})
 item_from_block(F, F + "_inventory")
-LANG[F] = "Redwood fence"
+LANG[F] = "Redwood Fence"
 
 # Fence gate
 G = f"{W}_fence_gate"
@@ -177,7 +177,7 @@ for facing, r in grot.items():
             variants[f"facing={facing},in_wall={in_wall},open={open_}"] = v(m, y=r, uvlock=True)
 states(G, {"variants": variants})
 item_from_block(G)
-LANG[G] = "Redwood fence gate"
+LANG[G] = "Redwood Fence Gate"
 
 # Door
 D = f"{W}_door"
@@ -196,7 +196,7 @@ for facing, r in rot.items():
                 variants[f"facing={facing},half={half},hinge={hinge},open={open_}"] = v(m, y=y)
 states(D, {"variants": variants})
 item_generated(D, TEX["door_item"])
-LANG[D] = "Redwood door"
+LANG[D] = "Redwood Door"
 
 # Trapdoor
 T = f"{W}_trapdoor"
@@ -215,21 +215,21 @@ for facing, r in trot.items():
             variants[f"facing={facing},half={half},open={open_}"] = vv
 states(T, {"variants": variants})
 item_from_block(T, T + "_bottom")
-LANG[T] = "Redwood trapdoor"
+LANG[T] = "Redwood Trapdoor"
 
 # Leaves (tinted by the biome's foliage colour in code)
 L = f"{W}_leaves"
 model(L, "minecraft:block/leaves", {"all": TEX["leaves"]}, {"render_type": "minecraft:cutout_mipped"})
 states(L, {"variants": {"": v(L)}})
 item_from_block(L)
-LANG[L] = "Redwood leaves"
+LANG[L] = "Redwood Leaves"
 
 # Sapling
 SA = f"{W}_sapling"
 model(SA, "minecraft:block/cross", {"cross": TEX["sapling"]}, {"render_type": "minecraft:cutout"})
 states(SA, {"variants": {"stage=0": v(SA), "stage=1": v(SA)}})
 item_generated(SA, TEX["sapling"])
-LANG[SA] = "Redwood sapling"
+LANG[SA] = "Redwood Sapling"
 
 # Loot tables
 for name in (f"{W}_log", f"stripped_{W}_log", f"{W}_wood", f"stripped_{W}_wood", f"{W}_heartwood", P, S, F, G, T, SA):
@@ -352,7 +352,7 @@ model(PP, "minecraft:block/pressure_plate_up", {"texture": TEX["planks"]})
 model(PP + "_down", "minecraft:block/pressure_plate_down", {"texture": TEX["planks"]})
 states(PP, {"variants": {"powered=false": v(PP), "powered=true": v(PP + "_down")}})
 item_from_block(PP)
-LANG[PP] = "Redwood pressure plate"
+LANG[PP] = "Redwood Pressure Plate"
 
 BU = f"{W}_button"
 model(BU, "minecraft:block/button", {"texture": TEX["planks"]})
@@ -367,7 +367,7 @@ for face, fx in (("floor", 0), ("wall", 90), ("ceiling", 180)):
                                                                      x=fx, y=y, uvlock=face == "wall")
 states(BU, {"variants": bv})
 item_from_block(BU, BU + "_inventory")
-LANG[BU] = "Redwood button"
+LANG[BU] = "Redwood Button"
 
 # Signs: the block models only carry the particle texture; the sign itself is drawn by the vanilla renderer.
 SG, WSG = f"{W}_sign", f"{W}_wall_sign"
@@ -378,7 +378,7 @@ for n, m in ((SG, SG), (WSG, SG), (HS, HS), (WHS, HS)):
     states(n, {"variants": {"": v(m)}})
 item_generated(SG, TEX["sign_item"])
 item_generated(HS, TEX["hanging_sign_item"])
-LANG.update({SG: "Redwood sign", WSG: "Redwood wall sign", HS: "Redwood hanging sign", WHS: "Redwood wall hanging sign"})
+LANG.update({SG: "Redwood Sign", WSG: "Redwood Wall Sign", HS: "Redwood Hanging Sign", WHS: "Redwood Wall Hanging Sign"})
 for n, item in ((SG, SG), (WSG, SG), (HS, HS), (WHS, HS)):
     w(f"data/{NS}/loot_table/blocks/{n}.json", {
         "type": "minecraft:block",
@@ -391,7 +391,7 @@ drop_self(BU)
 BO, CBO = f"{W}_boat", f"{W}_chest_boat"
 item_generated(BO, TEX["boat_item"])
 item_generated(CBO, TEX["chest_boat_item"])
-ITEM_LANG = {BO: "Redwood boat", CBO: "Redwood boat with chest"}
+ITEM_LANG = {BO: "Redwood Boat", CBO: "Redwood Boat with Chest"}
 
 for kind in ("block", "item"):
     tag(kind, "minecraft:wooden_pressure_plates", [f"{NS}:{PP}"])
@@ -422,7 +422,7 @@ w(f"assets/{NS}/lang/en_us.json", {
     **(json.loads(_lang_file.read_text()) if _lang_file.exists() else {}),
     **{f"block.{NS}.{k}": val for k, val in LANG.items()},
     **{f"item.{NS}.{k}": val for k, val in ITEM_LANG.items()},
-    f"biome.{NS}.redwood_grove": "Redwood grove",
+    f"biome.{NS}.redwood_grove": "Redwood Grove",
     f"landmark.{NS}.observatory": "Starfall Observatory",
     f"landmark.{NS}.hedge_hut": "Hedge House",
     f"landmark.{NS}.failed_gate": "Failed Gate",

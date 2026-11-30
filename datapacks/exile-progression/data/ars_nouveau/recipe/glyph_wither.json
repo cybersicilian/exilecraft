@@ -1,7 +1,25 @@
 {
-  "neoforge:conditions": [
+  "exp": 0,
+  "inputs": [
     {
-      "type": "neoforge:false"
+      "item": "ars_nouveau:abjuration_essence"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "tag": "irons_spellbooks:blood_focus"
     }
-  ]
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_wither"
+  },
+  "type": "ars_nouveau:glyph"
 }

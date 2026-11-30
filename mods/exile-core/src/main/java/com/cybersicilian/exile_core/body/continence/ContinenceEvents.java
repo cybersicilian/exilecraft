@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.body.Continence;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.FoodEvents;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +34,6 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Continence in play. Eating, drinking (anything drunk: water, milk, tea, flasks) and time fill the meter. To go,
@@ -55,7 +55,7 @@ public final class ContinenceEvents {
         ItemStack used = event.getItem();
         Food food = FoodStacks.food(used);
         boolean drink = used.getUseAnimation() == UseAnim.DRINK;
-        if (food == null && !drink) return;
+        if ((food == null && !drink) || com.cybersicilian.exile_core.body.Needs.off(p)) return;
         Continence meter = state(p).meter;
         if (food != null) meter.ate(food.calories(), CFG);
         if (drink) meter.drank(CFG);
@@ -66,7 +66,11 @@ public final class ContinenceEvents {
     public void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator()) return;
         if (p.tickCount % 20 != 0) return;
-        state(p).meter.tick(1, CFG);
+        if (com.cybersicilian.exile_core.body.Needs.off(p)) {
+            if (state(p).meter.fill() > 0) state(p).set(0);   // no bodily needs: nothing to pass
+        } else {
+            state(p).meter.tick(1, CFG);
+        }
         if (p.hasEffect(ExileContinence.SOILED) && p.isInWaterRainOrBubble()) {
             p.removeEffect(ExileContinence.SOILED);
             Cue.done(p.serverLevel(), p.blockPosition());
@@ -178,7 +182,7 @@ public final class ContinenceEvents {
         float fill = (float) s.meter.fill();
         if (!(p instanceof FakePlayer) && Math.abs(fill - s.synced) >= 0.01f) {
             s.synced = fill;
-            PacketDistributor.sendToPlayer(p, new ContinenceSync(fill));
+            ToClient.send(p, new ContinenceSync(fill));
         }
     }
 }

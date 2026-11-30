@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_savanna"
   ],
-  "drops": "alexsmobs:entities/gazelle"
+  "drops": "alexsmobs:entities/gazelle",
+  "lore": "exile_core.bestiary.alexsmobs.gazelle.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.gazelle.behaviour"
 }

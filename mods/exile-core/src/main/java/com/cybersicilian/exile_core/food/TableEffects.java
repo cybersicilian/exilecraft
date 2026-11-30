@@ -5,9 +5,11 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Table effects (Skills and perks tab, third draft: dishes carry table effects, never skill boosts). A dish's work
  * verb, such as {@code steady_hands} (no wobble in the forging game), {@code green_thumb} (replant as you harvest),
- * {@code taut_line} (a fishing line that never snaps), {@code warm_belly} (no chill from weather), {@code sure_foot}
+ * {@code taut_line} (a bite never gets away), {@code warm_belly} (no chill from weather), {@code sure_foot}
  * (no slipping on ice or mud) or {@code keen_nose} (smell forage and truffles nearby), is recorded on the diner when
- * eaten. The systems each effect changes read it here; their gameplay hooks are still to come.
+ * eaten. The systems each effect changes read it here: green_thumb in HarvestEvents, warm_belly in WeatherHazards,
+ * keen_nose in {@link KeenNose}, taut_line in {@link TautLine}, steady_hands in Exile Tinkers' assembly, sure_foot
+ * in {@link SureFoot} (synced to the client for ice friction, #827).
  */
 public final class TableEffects {
     public static final String STEADY_HANDS = "steady_hands";

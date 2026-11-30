@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/blobfish",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.blobfish.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.blobfish.behaviour"
 }

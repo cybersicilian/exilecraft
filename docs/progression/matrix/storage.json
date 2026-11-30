@@ -2,6 +2,40 @@
   "family": "storage",
   "about": "The storage ladder after stockpiles: the worn backpack (Act 1), Storage Drawers (Act 3), AE2 and its add-ons (Act 7 to 9).",
   "mods": {
+    "schematicenergistics": {
+      "name": "Schematic Energistics",
+      "subsystems": {
+        "cannon_interface": {
+          "name": "The Cannon Interface: the schematicannon fed by AE2",
+          "pillar": "build",
+          "act": 8,
+          "role": "The schematicannon draws its blocks from the ME network and autocrafts the ones it lacks: late building on the one copy tool (Create's schematics) and the one storage network, with no second builder.",
+          "takes": [
+            {
+              "from": "ae2:network",
+              "via": "part",
+              "what": "an ME interface and an engineering processor in its recipes"
+            },
+            {
+              "from": "create:kinetics",
+              "via": "part",
+              "what": "brass casing, cogwheels and andesite alloy"
+            },
+            {
+              "from": "create:schematics",
+              "via": "host",
+              "what": "it feeds a schematicannon placed beside it"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 55 (Act 8)"
+            }
+          ],
+          "leaf": "a sink: it spends the network's stock on builds"
+        }
+      }
+    },
     "ae2": {
       "name": "Applied Energistics 2",
       "subsystems": {
@@ -39,7 +73,8 @@
           "takes": [
             {"from": "oritech:atomic", "via": "part", "what": "prometheum in the quantum ring, spatial IO port and wireless receiver", "items": ["oritech:prometheum_ingot", "ae2:quantum_ring"]},
             {"from": "ae2:network", "via": "part", "what": "processors, energy cells and dense cable"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"},
+            {"from": "celestech:stellar", "via": "part", "what": "the quantum ring entangles through a CelesTech quantum circuit (weave, #759)", "items": ["celestech:quantum_circuit", "ae2:quantum_ring"]}
           ]}
       }
     },
@@ -113,6 +148,7 @@
     "toms_storage": "Library pulled in by Contraption Terminals; its one block is hidden (a second storage network, #49).",
     "createcontraptionterminals": "No items of its own; its terminal mechanic is inert until retooled onto Exile stockpiles and AE2 (#73).",
     "curios": "Library: the accessory and back slots (the backpack is worn there); no items of its own.",
-    "polymorph": "QoL with no content: picks between recipes that unification leaves in conflict."
+    "polymorph": "QoL with no content: picks between recipes that unification leaves in conflict.",
+    "trashslot": "An inventory-screen slot that deletes items; no items or blocks (the job of the cut Trash Cans)."
   }
 }

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.net;
 import com.cybersicilian.exile_core.cue.Cue;
 
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.logic.Territory;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
@@ -32,10 +33,13 @@ public final class CommandNetwork {
     }
 
     /** Server to client: open the tactical view at this post, seeing this far. */
-    public record OpenView(BlockPos post, int range) implements CustomPacketPayload {
+    public static final StreamCodec<ByteBuf, Territory> TERRITORY = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, Territory::cx, ByteBufCodecs.VAR_INT, Territory::cz, ByteBufCodecs.VAR_INT, Territory::radius, Territory::new);
+
+    public record OpenView(BlockPos post, int range, Territory land) implements CustomPacketPayload {
         public static final Type<OpenView> TYPE = new Type<>(ExileCommand.id("open_view"));
         public static final StreamCodec<ByteBuf, OpenView> CODEC = StreamCodec.composite(
-                BlockPos.STREAM_CODEC, OpenView::post, ByteBufCodecs.VAR_INT, OpenView::range, OpenView::new);
+                BlockPos.STREAM_CODEC, OpenView::post, ByteBufCodecs.VAR_INT, OpenView::range, TERRITORY, OpenView::land, OpenView::new);
 
         @Override
         public Type<OpenView> type() {
@@ -135,7 +139,7 @@ public final class CommandNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("2")
+        event.registrar("3")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))

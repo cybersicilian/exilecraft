@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
-import static com.cybersicilian.exile_core.body.ExileBody.CFG;
+import com.cybersicilian.exile_core.net.ToClient;
 
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
@@ -29,7 +29,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The body's once-a-second update (Design tab: The body; Sickness): Vitality sets part maxima, hits spoil bandages,
@@ -77,10 +76,10 @@ public final class BodyEvents {
             double home = ExileXp.of(player).homeScore();
             BodyHealth body = ExileBody.health(player);
             if (body != null) {
-                double healed = Treatments.bed(body, home, CFG);
+                double healed = Treatments.bed(body, home, ExileBody.cfg());
                 if (healed > 0) ExileBody.backend.heal(player, BodyPart.TORSO, (float) healed);
             }
-            if (Treatments.goodHome(home, CFG)) ExileBody.cure(player, Sickness.Cure.GOOD_HOME_BED);
+            if (Treatments.goodHome(home, ExileBody.cfg())) ExileBody.cure(player, Sickness.Cure.GOOD_HOME_BED);
         }
     }
 
@@ -91,7 +90,7 @@ public final class BodyEvents {
         if (body != null) {
             int picks = ExileBody.vitality(player);
             for (BodyPart p : BodyPart.values()) {
-                int want = BodyHealth.maxHealth(p, picks, CFG);
+                int want = BodyHealth.maxHealth(p, picks, ExileBody.cfg());
                 if (body.max(p) != want) {
                     ExileBody.backend.setMax(player, p, want);
                     body.setMax(p, want);
@@ -105,9 +104,9 @@ public final class BodyEvents {
                     }
                 }
             }
-            if (d.wounds.tick(body, 1, CFG)) ExileBody.sicken(player, Sickness.INFECTION);
+            if (d.wounds.tick(body, 1, ExileBody.cfg())) ExileBody.sicken(player, Sickness.INFECTION);
             double since = (now - d.lastHurtTick) / 20.0;
-            Map<BodyPart, Double> healed = Treatments.rest(body, d.wounds, 1, since, d.penalties.healing(), CFG);
+            Map<BodyPart, Double> healed = Treatments.rest(body, d.wounds, 1, since, d.penalties.healing(), ExileBody.cfg());
             healed.forEach((p, h) -> ExileBody.backend.heal(player, p, h.floatValue()));
             d.previous = body.copy();
         }
@@ -115,8 +114,8 @@ public final class BodyEvents {
             ExileBody.feel(player, false);   // over it: the body figure clears; the Ledger's Body page names what it was
         }
         Set<Sickness> sick = d.sicknesses.active();
-        BodyHealth view = body != null ? body : BodyHealth.full(0, CFG);
-        d.penalties = BodyPenalties.of(view, sick, CFG);
+        BodyHealth view = body != null ? body : BodyHealth.full(0, ExileBody.cfg());
+        d.penalties = BodyPenalties.of(view, sick, ExileBody.cfg());
         apply(player, d.penalties);
         sync(player, d, body);
     }
@@ -163,6 +162,6 @@ public final class BodyEvents {
         BodySync msg = new BodySync(body != null, f, bandaged, splinted, sick, (float) p.visionBlur(), !p.sprint(), p.nausea());
         if (msg.sameAs(d.last)) return;
         d.last = msg;
-        PacketDistributor.sendToPlayer(player, msg);
+        ToClient.send(player, msg);
     }
 }

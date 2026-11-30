@@ -42,7 +42,7 @@ class ClayFormTest {
         f.add(SMALL, 1, 1);
         assertTrue(f.matches(SMALL));
         assertEquals(ClayForm.Add.DONE, f.add(SMALL, 0, 1));
-        assertEquals(0, f.ballsLeftOver(), "10 voxels left in the bank is less than a ball");
+        assertEquals(0, f.ballsLeftOver(), "a six-voxel piece still costs its one ball");
     }
 
     @Test
@@ -79,5 +79,24 @@ class ClayFormTest {
         ClayForm saved = new ClayForm(f.layers(), f.banked());
         assertEquals(f.voxels(), saved.voxels());
         assertEquals(2, saved.ballsBack());
+    }
+
+    @Test
+    void finishedPieceCostsItsVoxelsToTheNearestBall() {
+        ClayPattern crucible = ClayPattern.parse(List.of(
+                List.of("######", "######", "######", "######", "######", "######"),
+                List.of("#####", "#...#", "#...#", "#...#", "#####")));
+        ClayForm f = new ClayForm();
+        for (int i = 0; i < 4; i++) f.addBall();
+        for (int y = 0; y < 2; y++)
+            for (int z = 0; z < 8; z++)
+                for (int x = 0; x < 8; x++) if (crucible.get(x, y, z)) f.add(crucible, x, z);
+        assertTrue(f.matches(crucible));
+        assertEquals(52, f.voxels());
+        assertEquals(3, f.ballsCost(), "52 voxels round to three balls");
+        assertEquals(1, f.ballsLeftOver(), "the fourth ball put in comes back");
+        ClayForm g = new ClayForm();
+        g.addBall();
+        assertEquals(1, g.ballsCost(), "even an empty piece costs a ball");
     }
 }

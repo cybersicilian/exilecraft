@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "exile_frontier:block/cobbled_forge_stone",
+    "top": "exile_frontier:block/cobbled_forge_stone",
+    "side": "exile_frontier:block/cobbled_forge_stone"
+  }
+}

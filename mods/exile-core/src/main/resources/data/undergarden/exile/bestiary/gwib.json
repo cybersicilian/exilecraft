@@ -1,0 +1,15 @@
+{
+  "entity": "undergarden:gwib",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "undergarden:ancient_sea",
+    "undergarden:icy_sea"
+  ],
+  "drops": "undergarden:entities/gwib",
+  "weaknesses": [
+    "piercing"
+  ],
+  "lore": "exile_core.bestiary.undergarden.gwib.lore",
+  "behaviour": "exile_core.bestiary.undergarden.gwib.behaviour"
+}

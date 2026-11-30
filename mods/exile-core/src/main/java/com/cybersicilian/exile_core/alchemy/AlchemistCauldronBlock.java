@@ -5,7 +5,9 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.MapCodec;
+import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -181,6 +183,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                 if (!out.isEmpty()) {
                     if (!player.getAbilities().instabuild) stack.shrink(1);
                     msg = Component.translatable("exile_core.alchemy.bottled", out.getHoverName());
+                    com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "craft", out.copy());   // the first brew: how to keep it
                     give(player, out);
                     level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);
                 } else {
@@ -230,6 +233,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!(item.getOwner() instanceof ServerPlayer player)) return;
         if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be) || !be.hasLiquid()) return;
         ItemStack stack = item.getItem();
+        if (be.plainWater() && washDrop(item, be, level, pos)) return;
         AlchemyTables.Salt salt = AlchemyTables.saltFor(stack);
         AlchemyTables.Ingredient ing = salt == null ? AlchemyTables.ingredientFor(stack) : null;
         if (salt == null && ing == null) return;
@@ -242,6 +246,20 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         } else {
             react(player, pos, msg);
         }
+    }
+
+    /** A dropped item a wash takes (a scroll) goes in one at a time and what it washes to floats back up. */
+    private static boolean washDrop(ItemEntity item, AlchemistCauldronBlockEntity be, Level level, BlockPos pos) {
+        ItemStack stack = item.getItem();
+        ItemStack out = washed(stack.copyWithCount(1), level.getRandom());
+        if (out == null) return false;
+        if (!be.takeDrop(level.getGameTime())) return true;
+        stack.shrink(1);
+        item.setItem(stack);
+        be.drawWater();
+        level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 1.2f);
+        if (!out.isEmpty()) Block.popResource(level, pos.above(), out);
+        return true;
     }
 
     /**
@@ -353,6 +371,8 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         } else if (stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof ShulkerBoxBlock box
                 && box.getColor() != null) {
             out = stack.transmuteCopy(Items.SHULKER_BOX, 1);
+        } else {
+            out = washed(stack, level.getRandom());
         }
         if (out == null) return false;
         boolean bottle = stack.is(Items.GLASS_BOTTLE);
@@ -363,7 +383,27 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         return true;
     }
 
+    /** What plain water washes an item back into beyond the vanilla washes; compat adds its own (Iron's scrolls, #216). */
+    @FunctionalInterface
+    public interface Wash {
+        /** Null when this wash doesn't take the item; an empty stack when it takes the item and gives nothing back. */
+        ItemStack wash(ItemStack in, RandomSource random);
+    }
+
+    private static final List<Wash> WASHES = new CopyOnWriteArrayList<>();
+
+    public static void addWash(Wash wash) { WASHES.add(wash); }
+
+    private static ItemStack washed(ItemStack in, RandomSource random) {
+        for (Wash w : WASHES) {
+            ItemStack out = w.wash(in, random);
+            if (out != null) return out;
+        }
+        return null;
+    }
+
     private static void give(Player player, ItemStack stack) {
+        if (stack.isEmpty()) return;
         if (!player.getInventory().add(stack)) player.drop(stack, false);
     }
 }

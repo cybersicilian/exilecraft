@@ -1,0 +1,107 @@
+"""Part textures for our own Tinkers metals (#144, #766): Bellbronze, Scorchsteel and Botania's three on the pack's ramps.
+
+Run from the repo root: python3 mods/exile-tinkers/tools/gen_material_parts.py [jar] [--check]
+
+Tinkers ships every part of every metal as a pre-recoloured sprite (`<base>_<ns>_<material>.png`); a material
+without them falls back to the grey `metal` sprite tinted one colour, so Bellbronze and Scorchsteel looked like any
+tinted metal in the Tinker Station. This recolours each greyscale base that Tinkers recolours for copper (the same
+set of parts, armour included) through a grey-to-colour palette, as Tinkers' own generator does, and writes the
+palette into the material's render info so Tinkers' `generate_part_textures` command gives the same result.
+
+Palettes come from tools/textures/palette.json: Bellbronze is its `bellbronze` ramp (the Tolling Ring's golden bell
+metal); Scorchsteel is `blackened_iron` with its brightest highlights in `ember`, metal that never quite cools.
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import sys
+import zipfile
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tinkers_sprites import jar as find_jar  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+RES = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/assets")
+with open(os.path.join(ROOT, "tools/textures/palette.json")) as f:
+    R: dict[str, list[str]] = json.load(f)["ramps"]
+
+STOPS = (0, 63, 102, 140, 178, 216, 255)
+PALETTES = {
+    "bellbronze": R["bellbronze"],
+    "scorchsteel": [R["blackened_iron"][i] for i in (0, 1, 2, 3, 4, 5)] + [R["ember"][1]],
+    # Botania's metals (#766) on their own colours: manasteel's blue, terrasteel's green, elementium's pink
+    "manasteel": R["manasteel"],
+    "terrasteel": R["terrasteel"],
+    "elementium": R["elementium"],
+}
+TEMPLATE = "_tconstruct_copper.png"   # the parts Tinkers recolours for a metal
+
+
+def recolour(img: Image.Image, ramp: list[str]) -> Image.Image:
+    a = np.asarray(img.convert("RGBA")).astype(float)
+    grey = a[..., :3].mean(-1)
+    cols = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in ramp], float)
+    out = np.empty_like(a)
+    for ch in range(3):
+        out[..., ch] = np.interp(grey, STOPS, cols[:, ch])
+    out[..., 3] = a[..., 3]
+    return Image.fromarray(np.round(out).astype(np.uint8), "RGBA")
+
+
+def render_info(material: str, ramp: list[str]) -> dict:
+    path = os.path.join(RES, f"exile_tinkers/tinkering/materials/{material}.json")
+    info = json.load(open(path))
+    info["generator"] = {"transformer": {"type": "tconstruct:recolor_sprite", "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {f"{s:03d}": "FF" + h.upper() for s, h in zip(STOPS, ramp)}}}}
+    return info
+
+
+def outputs(jar_path: str) -> dict[str, bytes]:
+    out: dict[str, bytes] = {}
+    with zipfile.ZipFile(jar_path) as z:
+        names = set(z.namelist())
+        for n in sorted(names):
+            if not n.endswith(TEMPLATE):
+                continue
+            base = n[: -len(TEMPLATE)]
+            img = Image.open(io.BytesIO(z.read(base + ".png")))
+            meta = base + ".png.mcmeta"
+            for material, ramp in PALETTES.items():
+                rel = os.path.relpath(f"{base}_exile_tinkers_{material}.png", "assets")
+                buf = io.BytesIO()
+                recolour(img, ramp).save(buf, "PNG")
+                out[rel] = buf.getvalue()
+                if meta in names:
+                    out[rel + ".mcmeta"] = z.read(meta)
+    for material, ramp in PALETTES.items():
+        out[f"exile_tinkers/tinkering/materials/{material}.json"] = (
+            json.dumps(render_info(material, ramp), indent=2) + "\n").encode()
+    return out
+
+
+def main(argv: list[str]) -> int:
+    check = "--check" in argv
+    args = [a for a in argv if not a.startswith("--")]
+    stale = []
+    for rel, data in outputs(find_jar(args[0] if args else None)).items():
+        path = os.path.join(RES, rel)
+        if check:
+            if not os.path.exists(path) or open(path, "rb").read() != data:
+                stale.append(rel)
+            continue
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(data)
+    if stale:
+        print(f"{len(stale)} stale, e.g. {stale[0]}")
+    return 1 if stale else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:spruce_banister",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:spruce_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:spruce_railing",
+      "required": false
+    }
+  ]
+}

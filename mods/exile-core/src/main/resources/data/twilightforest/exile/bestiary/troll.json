@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:troll",
+  "kind": "monster",
+  "act": 7,
+  "habitat": [
+    "twilightforest:troll_cave"
+  ],
+  "drops": "twilightforest:entities/troll",
+  "lore": "exile_core.bestiary.twilightforest.troll.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.troll.behaviour"
+}

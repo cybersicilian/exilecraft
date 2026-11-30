@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/rattlesnake",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.rattlesnake.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.rattlesnake.behaviour"
 }

@@ -67,6 +67,8 @@ public final class WeatherHazards {
         game.addListener(WeatherHazards::onLevelTick);
         game.addListener(WeatherHazards::onPlayerTick);
         game.addListener(WeatherHazards::onJoin);
+        StormSleep.init(game);
+        SkyHooks.init(game);
         game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forget(e.getEntity().getUUID()));
         game.addListener((LevelEvent.Unload e) -> {
             if (e.getLevel() instanceof ServerLevel l) Wildfires.clear(l);
@@ -109,9 +111,10 @@ public final class WeatherHazards {
         if (h == Exposure.Hazard.SCOUR && level.getGameTime() % c.scourTicks() < 20) scour(p, c);
     }
 
-    /** Warm clothing (vanilla's freeze-immune wearables), a Warm Belly dish, or a fire within three blocks. */
+    /** Warm clothing (vanilla's freeze-immune wearables), a Warm Belly dish, a fire within three blocks, or no bodily needs. */
     static boolean warm(ServerPlayer p) {
         if (!p.canFreeze() || TableEffects.has(p, TableEffects.WARM_BELLY)) return true;
+        if (com.cybersicilian.exile_core.body.Needs.off(p)) return true;   // no bodily needs: the cold doesn't bite
         for (BlockPos q : BlockPos.betweenClosed(p.blockPosition().offset(-3, -1, -3), p.blockPosition().offset(3, 2, 3))) {
             if (p.level().getBlockState(q).is(AlchemistCauldronBlock.HEAT_SOURCES)) return true;
         }

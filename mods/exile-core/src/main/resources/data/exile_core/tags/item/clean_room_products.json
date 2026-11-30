@@ -1,0 +1,557 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ae2:logic_processor",
+      "required": false
+    },
+    {
+      "id": "ae2:calculation_processor",
+      "required": false
+    },
+    {
+      "id": "ae2:engineering_processor",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_adrenalina_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_adrenalina_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_adrenalina_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aislante_termico_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aislante_termico_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aislante_termico_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aletas_hidraulicas_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aletas_hidraulicas_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aletas_hidraulicas_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_amortiguadores_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_amortiguadores_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_amortiguadores_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_analizador_tejidos_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_analizador_tejidos_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_analizador_tejidos_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aprendizaje_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aprendizaje_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_aprendizaje_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_armazon_reforzado_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_armazon_reforzado_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_armazon_reforzado_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_biogenerador_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_biogenerador_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_biogenerador_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_blindaje_antiexplosion_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_blindaje_antiexplosion_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_blindaje_antiexplosion_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_bolsillo_implantado_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_bolsillo_implantado_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_bolsillo_implantado_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_brazos_telescopicos_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_brazos_telescopicos_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_brazos_telescopicos_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_calibrador_herramienta_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_calibrador_herramienta_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_calibrador_herramienta_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_calibrador_veta_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_calibrador_veta_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_calibrador_veta_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_camuflaje_optico_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_camuflaje_optico_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_camuflaje_optico_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_corazon_reforzado_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_corazon_reforzado_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_corazon_reforzado_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_descarga_reactiva_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_descarga_reactiva_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_descarga_reactiva_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_filo_termico_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_filo_termico_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_filo_termico_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_golpe_certero_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_golpe_certero_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_golpe_certero_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_gravedad_reducida_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_gravedad_reducida_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_gravedad_reducida_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_hoja_barrida_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_hoja_barrida_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_hoja_barrida_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_impulso_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_impulso_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_impulso_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_induccion_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_induccion_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_induccion_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_intuicion_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_intuicion_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_intuicion_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_manos_magneticas_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_manos_magneticas_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_manos_magneticas_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_metabolismo_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_metabolismo_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_metabolismo_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_muelles_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_muelles_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_muelles_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_musculo_combate_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_musculo_combate_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_musculo_combate_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_nanomedicina_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_nanomedicina_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_nanomedicina_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_nucleo_energetico_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_nucleo_energetico_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_nucleo_energetico_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_percutor_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_percutor_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_percutor_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pisada_felina_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pisada_felina_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pisada_felina_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pisada_firme_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pisada_firme_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pisada_firme_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_placas_subdermicas_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_placas_subdermicas_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_placas_subdermicas_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_procesador_neural_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_procesador_neural_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_procesador_neural_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pulmones_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pulmones_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_pulmones_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_reflejos_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_reflejos_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_reflejos_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_selector_extraccion_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_selector_extraccion_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_selector_extraccion_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sellado_hermetico_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sellado_hermetico_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sellado_hermetico_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_servos_brazo_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_servos_brazo_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_servos_brazo_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_servos_pierna_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_servos_pierna_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_servos_pierna_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sistema_inmune_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sistema_inmune_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sistema_inmune_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sobremarcha_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sobremarcha_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_sobremarcha_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_trepador_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_trepador_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_trepador_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_tunel_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_tunel_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_tunel_3",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_veta_1",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_veta_2",
+      "required": false
+    },
+    {
+      "id": "celestech:implante_veta_3",
+      "required": false
+    }
+  ]
+}

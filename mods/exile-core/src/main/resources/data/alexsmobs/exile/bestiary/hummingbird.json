@@ -10,5 +10,7 @@
   "drops": "alexsmobs:entities/hummingbird",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.hummingbird.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.hummingbird.behaviour"
 }

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "exile_ores:nether_quartz",
+    "exile_ores:nether_gold",
+    "exile_ores:ancient_debris"
+  ],
+  "step": "underground_decoration"
+}

@@ -44,7 +44,10 @@ public final class KnappingEmiPlugin implements EmiPlugin {
         for (KnapTable.Stone stone : KnapTable.stones()) {
             EmiIngredient items = stoneItems(stone);
             if (items.isEmpty()) continue;
-            if (!stone.medium().carved()) hammers.add(items);   // sticks and bones are cut, not struck with
+            if (!stone.medium().carved()) {   // sticks and bones are cut, not struck with
+                hammers.add(items);
+                registry.addRecipe(new Wear(stone, items));
+            }
             if (!stone.knappable()) continue;
             registry.addWorkstation(KNAPPING, items);
             for (KnapTable.Pattern p : KnapTable.patterns()) {
@@ -71,6 +74,41 @@ public final class KnappingEmiPlugin implements EmiPlugin {
         if (stone.tag() != null) parts.add(EmiIngredient.of(stone.tag()));
         parts.removeIf(EmiIngredient::isEmpty);
         return parts.isEmpty() ? EmiStack.EMPTY : parts.size() == 1 ? parts.get(0) : EmiIngredient.of(parts);
+    }
+
+    /**
+     * A stone as a hammerstone (#253): how many strikes it lasts ({@code hammer_uses} on its knapping stone row,
+     * {@link com.cybersicilian.exile_tinkers.act0.knapping.HammerWear}) before it shatters, drawn as a wear bar
+     * scaled against the hardiest stone's.
+     */
+    static final class Wear extends Page {
+        private static final int BAR = 40;
+        private final EmiIngredient stone;
+        private final int uses;
+        private final net.minecraft.network.chat.Component how;
+
+        Wear(KnapTable.Stone row, EmiIngredient stone) {
+            super(KNAPPING, ExileTinkers.id("/hammerstone/" + row.id().getPath().replace("stones/", "")), 118, 30);
+            this.stone = stone;
+            this.uses = row.hammerUses();
+            this.how = tr("knapping.wear", uses);
+            catalysts.add(stone);
+            this.height = Math.max(30, 4 + textHeight(how, 118 - 26) + 2);
+        }
+
+        @Override
+        public boolean supportsRecipeTree() { return false; }
+
+        @Override
+        protected void draw(WidgetHolder w) {
+            int most = KnapTable.stones().stream().mapToInt(KnapTable.Stone::hammerUses).max().orElse(uses);
+            w.addSlot(stone, 4, 4).catalyst(true);
+            w.addDrawable(4, 24, BAR, 3, (g, mx, my, d) -> {
+                g.fill(0, 0, BAR, 3, PAPER_SHADE);
+                g.fill(0, 0, Math.max(1, BAR * uses / Math.max(1, most)), 3, INK);
+            });
+            inkWrapped(w, how, 24, 4, 118 - 26, FADED);
+        }
     }
 
     /** One head from one stone: the pattern drawn on the stone, the hammerstone, the head. */

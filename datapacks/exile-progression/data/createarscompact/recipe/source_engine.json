@@ -1,0 +1,86 @@
+{
+  "ingredient": {
+    "item": "create:precision_mechanism"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 160.0,
+      "id": "createarscompact:source_engine"
+    },
+    {
+      "chance": 8.0,
+      "id": "create:brass_sheet"
+    },
+    {
+      "chance": 7.0,
+      "id": "createarscompact:polished_amethyst"
+    },
+    {
+      "chance": 4.0,
+      "id": "create:cogwheel"
+    },
+    {
+      "chance": 4.0,
+      "id": "create:brass_nugget"
+    },
+    {
+      "chance": 4.0,
+      "id": "create:electron_tube"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "createarscompact:incomplete_source_engine"
+        },
+        {
+          "item": "ars_nouveau:fire_essence"
+        }
+      ],
+      "results": [
+        {
+          "id": "createarscompact:incomplete_source_engine"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "createarscompact:incomplete_source_engine"
+        },
+        {
+          "tag": "c:gems/certus_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "createarscompact:incomplete_source_engine"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "createarscompact:incomplete_source_engine"
+        },
+        {
+          "item": "createarscompact:source_tube"
+        }
+      ],
+      "results": [
+        {
+          "id": "createarscompact:incomplete_source_engine"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "createarscompact:incomplete_source_engine"
+  },
+  "type": "create:sequenced_assembly"
+}

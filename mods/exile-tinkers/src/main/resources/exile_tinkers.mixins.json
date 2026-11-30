@@ -5,7 +5,11 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "LootCategoryMixin",
-    "ToolBuildingRecipeMixin"
+    "ToolBuildingRecipeMixin",
+    "IronsModifierMenuMixin"
+  ],
+  "client": [
+    "client.ArmorLookLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

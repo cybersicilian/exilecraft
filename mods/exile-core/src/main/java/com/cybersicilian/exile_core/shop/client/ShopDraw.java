@@ -111,6 +111,6 @@ final class ShopDraw {
 
     private static long[] units(long copper) {
         Coins.Purse p = Coins.split(copper);
-        return new long[] {p.platinum(), p.gold(), p.silver(), p.copper()};
+        return new long[] {p.diamond(), p.gold(), p.silver(), p.copper()};
     }
 }

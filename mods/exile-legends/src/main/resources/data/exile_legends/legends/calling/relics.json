@@ -1,6 +1,6 @@
 {
   "traits": [
-    {"id": "lightbearer", "bases": ["minecraft:lantern", "minecraft:soul_lantern"]},
+    {"id": "lightbearer", "bases": ["minecraft:lantern", "minecraft:soul_lantern", "tconstruct:pickaxe", "tconstruct:hand_axe"]},
     {"id": "waymark", "bases": ["minecraft:compass", "minecraft:recovery_compass"]},
     {"id": "remembrance", "bases": ["minecraft:clock", "minecraft:goat_horn"]}
   ],

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "bakery:chocolate_truffle"
+    },
+    {
+      "item": "bakery:chocolate_truffle"
+    },
+    {
+      "item": "bakery:chocolate_truffle"
+    },
+    {
+      "item": "bakery:chocolate_truffle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "bakery:chocolate_box"
+  }
+}

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.vanity;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import java.util.ArrayList;
@@ -84,7 +85,7 @@ public final class Vanity {
         NeoForge.EVENT_BUS.addListener(Vanity::onEquip);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.StartTracking e) -> {
             if (e.getTarget() instanceof ServerPlayer target && e.getEntity() instanceof ServerPlayer watcher) {
-                PacketDistributor.sendToPlayer(watcher, VanityPayload.of(target));
+                ToClient.send(watcher, VanityPayload.of(target));
             }
         });
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.vanity.client.VanityClient.init(modBus);

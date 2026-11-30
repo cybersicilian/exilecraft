@@ -97,12 +97,14 @@ Every system takes something from another and gives something back. This table i
 | Ore and worldgen | Nothing: it is the start | Every ore, by act | Ore data pack |
 | Pollution and garbage | Machines, fuel, meals, broken parts | Pressure on crops, homes and village mood; recycling outputs | Exile Core |
 
+**The weave: each tier's signature parts go into the next tier's.** A new tech tier is built from the one before it, never beside it: Oritech's first machine core is a ring of Create casing, AE2's inscriber starts on a Create press, CelesTech's structure assembler runs on an Oritech motor and an AE2 processor. Each tier still starts its ore chain from raw ore, so no step is done two ways (Create's crushed ore does not feed Oritech's fragment forge). The hand-off list is `docs/progression/weave.md`, written and checked by `tools/progression/check_weave.py` from `docs/progression/weave.json`.
+
 ### Gaps this pass found
 
 Each gap has an owner and, where it's code, an issue in the pack repo.
 
 1. **Second-wave keys.** The boss roster's row 9 says the three war engines each have "their own key". Keys now belong to the four Reaches, so the war engines should drop cores instead. Owner: the Terraria-track thread.
-2. **Numismatics.** The plan's Create addon table kept Create: Numismatics as trade money. Coins replace it, so it leaves the roster. Fixed in the plan.
+2. **Numismatics.** The plan's Create addon table kept Create: Numismatics as trade money. Coins replace it, so it leaves the roster. Fixed in the plan. (Its machines came back on the four coins on 29 Nov 2026, #507.)
 3. **XP costs.** Apothic Enchanting, anvils and Create: Enchantment Industry all assume vanilla XP. The bridge in Exile Tinkers converts them to Resonance (pack issue #6).
 4. **Stockpiles.** Both Exile Core and Exile Commons need them. Exile Core owns stockpiles and storehouses so they work without a village, and Exile Commons reads them.
 5. **Pollution, garbage, inventory growth, farm limits and the mob-drop rule.** All are new Exile Core systems, filed as one pack issue.

@@ -1,0 +1,24 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "O": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "T": {
+      "item": "minecraft:ghast_tear"
+    }
+  },
+  "pattern": [
+    "OOOOO",
+    "GGTGG",
+    "OOOOO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:respawn_anchor"
+  }
+}

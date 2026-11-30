@@ -76,6 +76,134 @@
     {
       "id": "createmadlab:ergot_infested_wheat",
       "required": false
+    },
+    {
+      "id": "vinery:red_grape_bush",
+      "required": false
+    },
+    {
+      "id": "vinery:white_grape_bush",
+      "required": false
+    },
+    {
+      "id": "vinery:jungle_grape_bush_red",
+      "required": false
+    },
+    {
+      "id": "vinery:jungle_grape_bush_white",
+      "required": false
+    },
+    {
+      "id": "vinery:savanna_grape_bush_red",
+      "required": false
+    },
+    {
+      "id": "vinery:savanna_grape_bush_white",
+      "required": false
+    },
+    {
+      "id": "vinery:taiga_grape_bush_red",
+      "required": false
+    },
+    {
+      "id": "vinery:taiga_grape_bush_white",
+      "required": false
+    },
+    {
+      "id": "vinery:grapevine_stem",
+      "required": false
+    },
+    {
+      "id": "vinery:oak_lattice",
+      "required": false
+    },
+    {
+      "id": "vinery:spruce_lattice",
+      "required": false
+    },
+    {
+      "id": "vinery:birch_lattice",
+      "required": false
+    },
+    {
+      "id": "vinery:jungle_lattice",
+      "required": false
+    },
+    {
+      "id": "vinery:acacia_lattice",
+      "required": false
+    },
+    {
+      "id": "vinery:dark_oak_lattice",
+      "required": false
+    },
+    {
+      "id": "vinery:mangrove_lattice",
+      "required": false
+    },
+    {
+      "id": "vinery:cherry_lattice",
+      "required": false
+    },
+    {
+      "id": "vinery:bamboo_lattice",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:barley_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:corn_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:strawberry_crop",
+      "required": false
+    },
+    {
+      "id": "brewery:hops_crop",
+      "required": false
+    },
+    {
+      "id": "brewery:hops_crop_body",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:sticky_rice_crop",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:tea_plant",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:rooibos_plant",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:yerba_mate_plant",
+      "required": false
+    },
+    {
+      "id": "wildernature:hazelnut_bush",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berry_bush",
+      "required": false
+    },
+    {
+      "id": "autumnity:tall_foul_berry_bush",
+      "required": false
+    },
+    {
+      "id": "#culturaldelights:seasons/summer_crops",
+      "required": false
     }
   ]
 }

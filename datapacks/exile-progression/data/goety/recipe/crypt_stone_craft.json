@@ -1,0 +1,23 @@
+{
+  "key": {
+    "$": {
+      "item": "goety:shadow_essence"
+    },
+    "O": {
+      "tag": "c:obsidians"
+    },
+    "S": {
+      "tag": "goety:shade_stone"
+    }
+  },
+  "pattern": [
+    "SOS",
+    "O$O",
+    "SOS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:crypt_stone"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_jungle"
   ],
-  "drops": "alexsmobs:entities/tiger"
+  "drops": "alexsmobs:entities/tiger",
+  "lore": "exile_core.bestiary.alexsmobs.tiger.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.tiger.behaviour"
 }

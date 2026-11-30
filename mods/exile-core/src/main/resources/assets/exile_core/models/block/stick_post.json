@@ -1,9 +1,8 @@
 {
-  "_comment": "Art request: a proper stick post (a planted stick, a little bark, a notch for the rope). Placeholder: a thin stripped-oak post.",
   "textures": {
-    "side": "minecraft:block/stripped_oak_log",
-    "top": "minecraft:block/stripped_oak_log_top",
-    "particle": "minecraft:block/stripped_oak_log"
+    "side": "exile_core:block/stick_post",
+    "top": "exile_core:block/stick_post_top",
+    "particle": "exile_core:block/stick_post"
   },
   "elements": [
     {

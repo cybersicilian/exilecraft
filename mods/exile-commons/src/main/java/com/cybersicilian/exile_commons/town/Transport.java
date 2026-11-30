@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.town;
 
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Tier;
 import java.util.Map;
 import java.util.Set;
@@ -96,7 +98,25 @@ public final class Transport {
         }
     }
 
+    /** Paths wind: a link's length is the straight distance times this (until a path finder measures it). */
+    public static final double DETOUR = 1.2;
+
     private Transport() {
+    }
+
+    /**
+     * A new link between towns {@code straight} blocks apart, or null when even the best kind they could have now
+     * wouldn't reach. It starts as a worn trail ({@link Link#built}); {@link #day} builds it up.
+     */
+    public static Link open(UUID a, UUID b, double straight, Ends ends) {
+        Link link = new Link(a, b, (int) Math.round(straight * DETOUR));
+        return link.length <= best(link, ends).range ? link : null;
+    }
+
+    /** One day on a link: plan the best kind the ends now allow, and let town a's builders lay it from its market. */
+    public static double day(Link link, Ends ends, int builders, Market market) {
+        plan(link, ends);
+        return build(link, builders, 1.0, market);
     }
 
     /** The best kind these two towns could have, or the one already built if that's better. */
@@ -157,6 +177,33 @@ public final class Transport {
             link.laid = 0;
         }
         return blocks;
+    }
+
+    /** Move surplus stock toward a town below its target, sharing the link's daily cargo capacity. */
+    public static double trade(Link link, Market a, int populationA, Market b, int populationB,
+                               CommodityRegistry goods) {
+        if (!link.inRange()) return 0;
+        double remaining = link.built.cargoPerDay;
+        double delivered = 0;
+        for (Commodity commodity : goods.all()) {
+            double targetA = Market.target(commodity, populationA, 0);
+            double targetB = Market.target(commodity, populationB, 0);
+            double excessA = a.stock(commodity.id()) - targetA;
+            double excessB = b.stock(commodity.id()) - targetB;
+            Market source = excessA > 0 && excessB < 0 ? a : excessB > 0 && excessA < 0 ? b : null;
+            if (source == null) continue;
+            Market destination = source == a ? b : a;
+            double excess = source == a ? excessA : excessB;
+            double deficit = source == a ? -excessB : -excessA;
+            double sent = Math.min(remaining, Math.min(excess, deficit / (1 - link.built.loss)));
+            double received = sent * (1 - link.built.loss);
+            source.addStock(commodity.id(), -sent);
+            destination.addStock(commodity.id(), received);
+            remaining -= sent;
+            delivered += received;
+            if (remaining <= 0) break;
+        }
+        return delivered;
     }
 
     /** Goods that arrive when {@code units} are sent along a link today: capped by cargo, minus losses. */

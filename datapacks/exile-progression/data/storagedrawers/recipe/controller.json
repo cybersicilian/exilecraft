@@ -1,4 +1,6 @@
 {
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "#": {
       "item": "minecraft:stone"
@@ -9,17 +11,30 @@
     "D": {
       "tag": "c:dusts/resonium"
     },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
     "X": {
       "tag": "storagedrawers:drawers"
     }
   },
   "pattern": [
-    "###",
-    "CXC",
-    "#D#"
+    "####",
+    "CXMC",
+    "#DD#"
   ],
   "result": {
+    "count": 1,
     "id": "storagedrawers:controller"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "storagedrawers"
+    }
+  ]
 }

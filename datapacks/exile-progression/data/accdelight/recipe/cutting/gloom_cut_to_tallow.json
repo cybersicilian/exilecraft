@@ -1,0 +1,19 @@
+{
+  "ingredients": [
+    {
+      "item": "accdelight:gloom_cut"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "naturalist:fat"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "accdelight:knives"
+  },
+  "type": "farmersdelight:cutting"
+}

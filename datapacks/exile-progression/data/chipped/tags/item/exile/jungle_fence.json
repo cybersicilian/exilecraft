@@ -1,0 +1,22 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwfences:jungle_horse_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:jungle_picket_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:jungle_stockade_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:jungle_wired_fence",
+      "required": false
+    },
+    "minecraft:jungle_fence"
+  ]
+}

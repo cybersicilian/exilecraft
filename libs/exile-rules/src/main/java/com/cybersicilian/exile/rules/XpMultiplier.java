@@ -4,13 +4,26 @@ package com.cybersicilian.exile.rules;
 public final class XpMultiplier {
     private XpMultiplier() {}
 
+    /** A half of the multiplier that neither helps nor hurts. */
+    public static final double NEUTRAL = 1.0;
+
     public static double of(double meals, double home, RulesConfig cfg) {
         return Math.max(cfg.multiplierMin(), Math.min(cfg.multiplierMax(), meals * home));
+    }
+
+    /** With bodily needs off (a Goety lich, #669) the meals half is {@link #NEUTRAL}, so the home alone decides. */
+    public static double of(double meals, double home, boolean needsOff, RulesConfig cfg) {
+        return of(needsOff ? NEUTRAL : meals, home, cfg);
     }
 
     /** XP actually awarded for an action, rounded down; zero calories stops skill gain. */
     public static long award(double baseXp, double multiplier, boolean hasCalories) {
         if (!hasCalories || baseXp <= 0) return 0;
         return (long) Math.floor(baseXp * multiplier);
+    }
+
+    /** As {@link #award(double, double, boolean)}, but with bodily needs off calories no longer gate skill gain. */
+    public static long award(double baseXp, double multiplier, boolean hasCalories, boolean needsOff) {
+        return award(baseXp, multiplier, hasCalories || needsOff);
     }
 }

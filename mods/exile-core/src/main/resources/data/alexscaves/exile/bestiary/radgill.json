@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:radgill",
+  "kind": "creature",
+  "act": 8,
+  "habitat": [
+    "alexscaves:toxic_caves"
+  ],
+  "drops": "alexscaves:entities/radgill",
+  "lore": "exile_core.bestiary.alexscaves.radgill.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.radgill.behaviour"
+}

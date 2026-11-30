@@ -226,7 +226,7 @@ details.rg summary { cursor: pointer; color: var(--ink-faint); font-size: .85em;
   .hero h1 { font-size: var(--step-3); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-/* ---- the Chemist's Chart (web/chart.js) */
+/* ---- the Chemist's Chart (chart.py) */
 .starchart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 12px 0; }
 @media (min-width: 1100px) { .starchart { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; } .starchart .ptcard { position: sticky; top: 72px; flex-direction: column; } }
 .stchart { width: 100%; max-width: 900px; height: auto; justify-self: center; overflow: visible; }
@@ -255,3 +255,17 @@ a.mk-el:hover { border-color: var(--brass); }
 .ptcard table { border-collapse: collapse; margin-bottom: 6px; } .ptcard th { text-align: left; padding: 2px 10px 2px 0; color: var(--ink-soft); font-weight: 500; vertical-align: top; white-space: nowrap; }
 .pc-sym { position: relative; flex: none; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--el, #888) 30%, var(--panel)); }
 .pc-sym b { font: 700 30px var(--f-head); } .pc-sym small { position: absolute; top: 3px; left: 5px; font-size: 11px; color: var(--ink-soft); }
+/* ---- static pages: listings are tables, javadoc-style */
+body { margin: 0; }
+.wt.list { width: 100%; }
+.wt.list td { vertical-align: middle; }
+.wt.list .il .slot { width: 28px; height: 28px; }
+.wt.list tr.letter td { background: var(--panel-2); font: 700 var(--step-1) var(--f-display); color: var(--brass-lo); padding: 4px 10px; }
+.wt.list tr[hidden] { display: none; }
+.chance { display: flex; gap: 8px; align-items: center; }
+.ib-icon { margin-top: 8px; }
+.ib-img > .slot img { width: 75%; height: 75%; }
+svg.path { max-width: 260px; width: 100%; background: var(--panel-2); border: 1px solid var(--rule); border-radius: 4px; }
+.mp > .col { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.ladder + .meta { margin: 10px 0 0; }
+.sugg .slot { width: 26px; height: 26px; }

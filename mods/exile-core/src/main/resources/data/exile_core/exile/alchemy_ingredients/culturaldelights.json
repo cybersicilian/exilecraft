@@ -1,0 +1,35 @@
+{
+  "_comment": "Cultural Delights herbs on the Alchemy map: mint is a cooling herb (north, like frostspine), agave a desert succulent (east and down, like cactus).",
+  "ingredients": {
+    "mint": {
+      "items": [
+        "culturaldelights:mint"
+      ],
+      "path": [
+        [
+          0,
+          2.5
+        ],
+        [
+          0.5,
+          -0.5
+        ]
+      ]
+    },
+    "agave": {
+      "items": [
+        "culturaldelights:agave"
+      ],
+      "path": [
+        [
+          1.5,
+          -0.5
+        ],
+        [
+          0,
+          -0.5
+        ]
+      ]
+    }
+  }
+}

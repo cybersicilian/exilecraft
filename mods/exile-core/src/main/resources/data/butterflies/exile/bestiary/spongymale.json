@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:spongymale",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "lore": "exile_core.bestiary.butterflies.spongymale.lore",
+  "behaviour": "exile_core.bestiary.butterflies.spongymale.behaviour"
+}

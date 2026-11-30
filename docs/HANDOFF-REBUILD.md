@@ -129,7 +129,7 @@ Full wording is in `docs/handoff/memory/*.md` and in the root `HANDOFF.md` Decis
 - Storage Drawers come at Act 3, made with Resonium. AE2 cells may hold blocks from Act 7. Sophisticated Backpacks are worn (Curios) and are the inventory-growth path.
 
 **Coins**
-- One coin per metal (copper/silver/gold/platinum and others from Commons).
+- One coin per metal (copper/silver/gold/diamond chip and others from Commons).
 - **Coins can't be made.** No recipe, press, cast, mint or melt. They come only from loot, drops, trade and bounties.
 - Coins live in a player purse that auto-converts.
 - On death you drop half the purse (rounded up) plus your full inventory into a GraveStone grave.

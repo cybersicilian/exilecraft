@@ -1,0 +1,14 @@
+{
+  "entity": "undergarden:rotwalker",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "undergarden:undergarden"
+  ],
+  "drops": "undergarden:entities/rotwalker",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.undergarden.rotwalker.lore",
+  "behaviour": "exile_core.bestiary.undergarden.rotwalker.behaviour"
+}

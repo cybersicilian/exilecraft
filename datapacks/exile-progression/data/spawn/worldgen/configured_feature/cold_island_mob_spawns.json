@@ -1,0 +1,16 @@
+{
+  "_comment": "Fauna family: the coastal crab's spawn is removed (friendsandfoes:crab stays).",
+  "type": "spawn:island_mob_spawns",
+  "config": {
+    "attempts": 3,
+    "radius": 6,
+    "spawns": [
+      {
+        "entity": "spawn:seal",
+        "min": 1,
+        "max": 6,
+        "weight": 10
+      }
+    ]
+  }
+}

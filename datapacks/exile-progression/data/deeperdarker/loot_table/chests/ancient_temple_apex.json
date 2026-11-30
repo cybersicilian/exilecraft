@@ -1,214 +1,217 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Otherside, Act 6.",
+  "type": "minecraft:chest",
+  "random_sequence": "deeperdarker:chests/ancient_temple_apex",
   "pools": [
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 8.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:sculk",
-          "type": "minecraft:item",
           "weight": 41
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "deeperdarker:sculk_bone",
-          "type": "minecraft:item",
           "weight": 40
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 9.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:echo_shard",
-          "type": "minecraft:item",
           "weight": 40
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 13.0,
-                "min": 7.0,
-                "type": "minecraft:uniform"
+                "min": 7.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "deeperdarker:grime_brick",
-          "type": "minecraft:item",
           "weight": 37
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 18.0,
-                "min": 8.0,
-                "type": "minecraft:uniform"
+                "min": 8.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "deeperdarker:grime_ball",
-          "type": "minecraft:item",
           "weight": 34
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 9.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
+                "min": 4.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:tnt",
-          "type": "minecraft:item",
           "weight": 30
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 6.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:flint",
-          "type": "minecraft:item",
           "weight": 30
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 10.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
+                "min": 4.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:iron_ingot",
-          "type": "minecraft:item",
           "weight": 27
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 13.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:quartz",
-          "type": "minecraft:item",
           "weight": 22
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 12.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:redstone",
-          "type": "minecraft:item",
           "weight": 18
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:disc_fragment_5",
-          "type": "minecraft:item",
           "weight": 17
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 19.0,
-                "min": 7.0,
-                "type": "minecraft:uniform"
+                "min": 7.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:lapis_lazuli",
-          "type": "minecraft:item",
           "weight": 17
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 8.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
+                "min": 4.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:diamond",
-          "type": "minecraft:item",
           "weight": 17
         },
         {
@@ -227,67 +230,57 @@
           ]
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "deeperdarker:crystallized_amber",
-          "type": "minecraft:item",
           "weight": 15
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:sculk_sensor",
-          "type": "minecraft:item",
           "weight": 12
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 2.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:sculk_catalyst",
-          "type": "minecraft:item",
           "weight": 12
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:echo_shard",
-          "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "weight": 8
         },
         {
           "type": "minecraft:tag",
@@ -353,19 +346,19 @@
           ]
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 2.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:book",
-          "type": "minecraft:item",
           "weight": 3
         },
         {
@@ -401,33 +394,109 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:gems/diamond",
-          "expand": true
-        },
-        {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "damage": {
+                "type": "minecraft:uniform",
                 "max": 0.9,
-                "min": 0.5,
-                "type": "minecraft:uniform"
+                "min": 0.5
               },
               "function": "minecraft:set_damage"
             }
           ],
-          "name": "deeperdarker:warden_carapace",
-          "type": "minecraft:item"
+          "name": "minecraft:enchanted_golden_apple"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "damage": {
+                "type": "minecraft:uniform",
+                "max": 0.9,
+                "min": 0.5
+              },
+              "function": "minecraft:set_damage"
+            }
+          ],
+          "name": "deeperdarker:warden_carapace"
         }
       ],
       "rolls": {
+        "type": "minecraft:uniform",
         "max": 6.0,
-        "min": 5.0,
-        "type": "minecraft:uniform"
+        "min": 5.0
       }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 25,
+                "max": 70
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ]
     }
-  ],
-  "random_sequence": "deeperdarker:chests/ancient_temple_apex",
-  "type": "minecraft:chest"
+  ]
 }

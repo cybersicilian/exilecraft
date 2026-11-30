@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:gummy_bear",
+  "kind": "creature",
+  "act": 5,
+  "habitat": [
+    "alexscaves:candy_cavity"
+  ],
+  "drops": "alexscaves:entities/gummy_bear",
+  "lore": "exile_core.bestiary.alexscaves.gummy_bear.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.gummy_bear.behaviour"
+}

@@ -1,0 +1,6 @@
+{
+  "container.enchant.level.many": "%s R",
+  "container.enchant.level.one": "1 R",
+  "container.enchant.level.requirement": "Resonance Required: %d R",
+  "container.repair.cost": "Resonance Cost: %1$s R"
+}

@@ -6,13 +6,13 @@
           "functions": [
             {
               "count": {
-                "max": 1,
+                "max": 10,
                 "min": 0
               },
               "function": "set_count"
             }
           ],
-          "name": "minecraft:emerald",
+          "name": "exile_commons:copper_coin",
           "type": "item",
           "weight": 1
         }

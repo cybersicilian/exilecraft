@@ -8,5 +8,7 @@
   ],
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.mantis_shrimp.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.mantis_shrimp.behaviour"
 }

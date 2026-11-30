@@ -6,5 +6,7 @@
   "habitat": [
     "minecraft:mushroom_fields"
   ],
-  "drops": "alexsmobs:entities/bunfungus"
+  "drops": "alexsmobs:entities/bunfungus",
+  "lore": "exile_core.bestiary.alexsmobs.bunfungus.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.bunfungus.behaviour"
 }

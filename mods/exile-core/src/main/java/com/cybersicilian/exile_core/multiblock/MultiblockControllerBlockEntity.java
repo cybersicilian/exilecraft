@@ -1,0 +1,196 @@
+package com.cybersicilian.exile_core.multiblock;
+
+import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile.rules.multiblock.Facing;
+import com.cybersicilian.exile.rules.multiblock.MultiblockMatch;
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile_core.api.FormedMultiblock;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * The reusable half of a multiblock machine (#16): holds whether the structure around it is formed, which way it
+ * faces and its addon counts, re-reads the shape on a slow interval ({@code recheck_ticks} of the definition) and
+ * whenever {@link MultiblockWatcher} reports a block change in reach, and keeps the controller block's {@code formed}
+ * and {@code facing} properties true. A machine subclasses this, names its definition, and overrides the three hooks:
+ * {@link #onFormed}, {@link #onUpdated}, {@link #onUnformed}. The structure itself is data
+ * ({@link MultiblockDefinition}); a controller block extends {@link MultiblockControllerBlock}.
+ */
+@KeepsState.Exempt("A controller is a fixture: what it holds is read back from the structure around it, so nothing travels on its item.")
+public abstract class MultiblockControllerBlockEntity extends BlockEntity implements FormedMultiblock {
+    private final ResourceLocation definitionId;
+    private boolean formed;
+    private int rotation;
+    private Map<String, Integer> addons = Map.of();
+    /** Whether the hooks have run since this block entity loaded (the first good check after a load re-fires onFormed). */
+    private boolean synced;
+    private long nextCheck;
+
+    protected MultiblockControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ResourceLocation definitionId) {
+        super(type, pos, state);
+        this.definitionId = definitionId;
+    }
+
+    // --- hooks -------------------------------------------------------------------------------------------------
+
+    /**
+     * The structure is complete: it just formed, or this is the first check after loading a formed one. May be called
+     * again for the same structure, so keep it idempotent. Use {@link #match()}, {@link #cells} and {@link #definition()}.
+     */
+    protected void onFormed(MultiblockMatch match) {}
+
+    /** The structure is still complete but changed shape or addons (the match is the new one). */
+    protected void onUpdated(MultiblockMatch match) {}
+
+    /** The structure broke, or the controller was removed. Blocks the machine holds in the world stay there. */
+    protected void onUnformed() {}
+
+    // --- state -------------------------------------------------------------------------------------------------
+
+    @Override
+    public BlockPos controllerPos() { return worldPosition; }
+
+    @Override
+    public ResourceLocation definitionId() { return definitionId; }
+
+    public Optional<MultiblockDefinition> definition() { return MultiblockTable.INSTANCE.get(definitionId); }
+
+    @Override
+    public boolean isFormed() { return formed; }
+
+    @Override
+    public Direction facing() { return Direction.valueOf(Facing.ofRotation(rotation).name()); }
+
+    @Override
+    public int addonCount(String kind) { return formed ? addons.getOrDefault(kind, 0) : 0; }
+
+    @Override
+    public Map<String, Integer> addons() { return formed ? addons : Map.of(); }
+
+    /** The last good match as the rotation it was found in; only meaningful while formed. */
+    protected MultiblockMatch match() {
+        return new MultiblockMatch(rotation, Facing.ofRotation(rotation), addons, addons);
+    }
+
+    /** World positions of the cells a pattern key fills in the formed structure (empty if unformed or no such key). */
+    protected List<BlockPos> cells(char key) {
+        List<BlockPos> out = new ArrayList<>();
+        Optional<MultiblockDefinition> def = definition();
+        if (!formed || def.isEmpty()) return out;
+        for (MultiblockPattern.Cell c : def.get().pattern().cellsOf(key, rotation)) out.add(worldPosition.offset(c.dx(), c.dy(), c.dz()));
+        return out;
+    }
+
+    // --- checking ----------------------------------------------------------------------------------------------
+
+    /** Called every tick by the controller block; re-reads the shape when the interval is up. */
+    public void serverTick() {
+        if (level == null || level.getGameTime() < nextCheck) return;
+        recheck();
+    }
+
+    /** Re-reads the shape now. Does nothing when the footprint is not all loaded (it cannot be judged). */
+    public final void recheck() {
+        if (!(level instanceof ServerLevel sl)) return;
+        Optional<MultiblockDefinition> def = definition();
+        if (def.isEmpty() || !MultiblockService.loaded(sl, worldPosition, def.get())) return;
+        nextCheck = sl.getGameTime() + def.get().recheckTicks();
+
+        int first = formed ? rotation : Facing.valueOf(facingOfState().name()).rotation();
+        Optional<MultiblockMatch> m = def.get().pattern().match(MultiblockService.lookup(sl, worldPosition), first);
+        if (m.isEmpty()) {
+            if (formed) {
+                formed = false;
+                addons = Map.of();
+                setBlockState(sl, false, facingOfState());
+                setChanged();
+                onUnformed();
+            }
+            synced = true;
+            return;
+        }
+        MultiblockMatch now = m.get();
+        boolean was = formed, changed = !was || now.rotation() != rotation || !now.addons().equals(addons);
+        formed = true;
+        rotation = now.rotation();
+        addons = new LinkedHashMap<>(now.addons());
+        setBlockState(sl, true, Direction.valueOf(now.facing().name()));
+        if (changed) setChanged();
+        if (!was || !synced) onFormed(now);
+        else if (changed) onUpdated(now);
+        synced = true;
+    }
+
+    /** Block removed: the structure is no longer this controller's. */
+    void dispose() {
+        if (level instanceof ServerLevel sl) MultiblockWatcher.untrack(sl, worldPosition);
+        if (formed) {
+            formed = false;
+            addons = Map.of();
+            onUnformed();
+        }
+    }
+
+    private Direction facingOfState() {
+        BlockState s = getBlockState();
+        return s.hasProperty(MultiblockControllerBlock.FACING) ? s.getValue(MultiblockControllerBlock.FACING) : Direction.SOUTH;
+    }
+
+    /** Sets the {@code formed} and {@code facing} properties without a neighbour update (so a check cannot wake itself). */
+    private void setBlockState(ServerLevel sl, boolean isFormed, Direction facing) {
+        BlockState s = getBlockState();
+        if (!s.hasProperty(MultiblockControllerBlock.FORMED)) return;
+        BlockState next = s.setValue(MultiblockControllerBlock.FORMED, isFormed).setValue(MultiblockControllerBlock.FACING, facing);
+        if (next != s) sl.setBlock(worldPosition, next, Block.UPDATE_CLIENTS);
+    }
+
+    // --- lifecycle and saving ----------------------------------------------------------------------------------
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level instanceof ServerLevel sl) definition().ifPresentOrElse(d -> MultiblockWatcher.track(sl, worldPosition, d.reach()),
+                () -> MultiblockWatcher.track(sl, worldPosition, 8));
+    }
+
+    @Override
+    public void setRemoved() {
+        if (level instanceof ServerLevel sl) MultiblockWatcher.untrack(sl, worldPosition);
+        super.setRemoved();
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putBoolean("formed", formed);
+        tag.putInt("rotation", rotation);
+        CompoundTag a = new CompoundTag();
+        addons.forEach(a::putInt);
+        tag.put("addons", a);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        formed = tag.getBoolean("formed");
+        rotation = Math.floorMod(tag.getInt("rotation"), 4);
+        Map<String, Integer> read = new LinkedHashMap<>();
+        CompoundTag a = tag.getCompound("addons");
+        for (String k : a.getAllKeys()) read.put(k, a.getInt(k));
+        addons = read;
+        synced = false;
+    }
+}

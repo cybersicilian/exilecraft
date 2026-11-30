@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_taiga"
   ],
-  "drops": "friendsandfoes:entities/illusioner"
+  "drops": "friendsandfoes:entities/illusioner",
+  "lore": "exile_core.bestiary.friendsandfoes.illusioner.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.illusioner.behaviour"
 }

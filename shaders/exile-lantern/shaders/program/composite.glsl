@@ -21,6 +21,11 @@ uniform sampler2D colortex2; // translucent normal (oct)
 uniform sampler2D colortex4; // translucent layer, premultiplied
 uniform sampler2D depthtex0; // with translucents
 uniform sampler2D depthtex1; // opaque only
+#ifdef DISTANT_HORIZONS
+uniform sampler2D dhDepthTex0; // Distant Horizons far land and water
+uniform sampler2D dhDepthTex1; // far land only
+uniform mat4 dhProjectionInverse;
+#endif
 
 in vec2 uv;
 
@@ -100,7 +105,7 @@ float sunbeams(vec2 coord, float dither, out vec2 sunUV) {
 // What: pixels on or just above hot surfaces (colortex1.b, from surfaceHeat), plus a faint floor.
 // When: in gusts. A slow noise on time and on world position lets it swell for a few seconds, then calm.
 vec2 heatHaze(vec2 uv) {
-  #if DIMENSION == DIM_NETHER || DIMENSION == DIM_KILN
+  #ifdef WORLD_HOT
     float region = 1.0;
   #else
     float region = foundryWeight();
@@ -160,6 +165,19 @@ void main() {
 
     vec3 view0 = screenToView(vec3(coord, d0));
     vec3 view1 = screenToView(vec3(coord, d1));
+    // Something solid behind / in front: near-world depth, or Distant Horizons land where the near world is empty.
+    bool solid0 = d0 < 1.0, solid1 = d1 < 1.0;
+#ifdef DISTANT_HORIZONS
+    if (!solid1) {
+        float e1 = texture(dhDepthTex1, coord).r;
+        if (e1 < 1.0) { solid1 = true; view1 = projectAndDivide(dhProjectionInverse, vec3(coord, e1) * 2.0 - 1.0); }
+    }
+    if (!solid0) {
+        float e0 = texture(dhDepthTex0, coord).r;
+        if (e0 < 1.0) { solid0 = true; view0 = projectAndDivide(dhProjectionInverse, vec3(coord, e0) * 2.0 - 1.0); }
+        else if (solid1) view0 = view1;
+    }
+#endif
     vec3 dirWorld = normalize(viewToWorld(view0));
     float dist0 = length(view0);
     float dist1 = length(view1);
@@ -185,14 +203,14 @@ void main() {
     }
 
     // Skyless worlds: paint the sky where nothing was drawn.
-#if DIMENSION == DIM_NETHER || DIMENSION == DIM_END || DIMENSION == DIM_KILN || DIMENSION == DIM_DARK
-    if (d1 >= 1.0) base = skyBehind(normalize(viewToWorld(view1)), ds, pl);
+#ifndef HAS_SKY
+    if (!solid1) base = skyBehind(normalize(viewToWorld(view1)), ds, pl);
 #endif
 
     // ---- Fog on the opaque scene ----
     bool skip = code == CODE_HAND || code == CODE_CLOUD;
-    if (!skip && (d1 < 1.0 || isEyeInWater != 0)) {
-        float dist = d1 < 1.0 ? dist1 : far * 1.5;
+    if (!skip && (solid1 || isEyeInWater != 0)) {
+        float dist = solid1 ? dist1 : far * 1.5;
         vec3 wp = viewToWorld(view1) + cameraPosition;
         vec4 fog = fogFor(normalize(viewToWorld(view1)), dist, wp.y, ds, pl);
         base = mix(fog.rgb, base, fog.a);
@@ -207,7 +225,7 @@ void main() {
     vec3 col = base;
     if (d0 < d1 || layer.a > 0.0) {
         vec4 fog0 = vec4(0.0, 0.0, 0.0, 1.0);
-        if (d0 < 1.0) fog0 = fogFor(dirWorld, dist0, (viewToWorld(view0) + cameraPosition).y, ds, pl);
+        if (solid0) fog0 = fogFor(dirWorld, dist0, (viewToWorld(view0) + cameraPosition).y, ds, pl);
         if (isWater) {
             vec3 viewN = octDecode(texture(colortex2, coord).xy);
             vec3 V = normalize(view0);

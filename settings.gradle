@@ -23,3 +23,4 @@ includeBuild 'mods/exile-compat'     // compat patches between third-party mods 
 includeBuild 'mods/exile-lens'      // dev only: camera tours for judging world generation
 includeBuild 'mods/exile-scp'       // Exile: SCP, anomalous specimens from the echo worlds (docs/exile-scp.md)
 includeBuild 'mods/exile-command'   // the Command Post: a tactical view to direct townspeople (docs/invasions-and-command.md)
+includeBuild 'mods/terramity'       // Terramity (Aurukel), a trimmed port with permission (#668)

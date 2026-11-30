@@ -1,0 +1,350 @@
+{
+  "alexscaves:tesla_bulb": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 3
+  },
+  "alexscaves:magnetic_light": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 3
+  },
+  "alexscaves:hologram_projector": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 3
+  },
+  "alexscaves:dinosaur_train": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:spelunkery_table": {
+    "category": "desk",
+    "value": 2,
+    "room": "study",
+    "act": 2
+  },
+  "alexscaves:forsaken_idol": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 6
+  },
+  "alexscaves:siren_light": {
+    "category": "lamp",
+    "value": 1,
+    "room": "workshop",
+    "act": 8
+  },
+  "alexscaves:gingerbarrel": {
+    "category": "storage",
+    "value": 1,
+    "room": "any",
+    "act": 5
+  },
+  "alexscaves:bioluminescent_torch": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "alexscaves:beholder": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 6
+  },
+  "alexscaves:abyssal_altar": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "alexscaves:cave_painting_ambersol": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_dark": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_dino_nuggets": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_enderman": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_footprint": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_footprints": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_friendship": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_grottoceratops": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_grottoceratops_friend": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_hunt": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_3": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_4": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_5": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_6": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_7": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_8": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_mystery_9": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_pewen": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_portal": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_relicheirus": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_relicheirus_slash": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_subterranodon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_subterranodon_ride": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_tree_stars": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_tremorsaurus": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_tremorsaurus_friend": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_trilocaris": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_vallumraptor_chest": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:cave_painting_vallumraptor_friend": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "alexscaves:radon_lamp_black": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_blue": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_brown": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_cyan": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_gray": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_green": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_light_blue": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_light_gray": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_lime": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_magenta": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_orange": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_pink": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_purple": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_red": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_white": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  },
+  "alexscaves:radon_lamp_yellow": {
+    "category": "lamp",
+    "value": 1,
+    "room": "any",
+    "act": 8
+  }
+}

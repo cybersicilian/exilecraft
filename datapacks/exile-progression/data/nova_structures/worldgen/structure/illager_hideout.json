@@ -1,0 +1,20 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): ring floor: the Settling ring and out (Act 2); was #nova_structures:illager_hideout.",
+  "type": "minecraft:jigsaw",
+  "biomes": "#nova_structures:exile_ring/illager_hideout",
+  "step": "underground_structures",
+  "dimension_padding": {
+    "bottom": 3,
+    "top": 300
+  },
+  "spawn_overrides": {},
+  "terrain_adaptation": "encapsulate",
+  "start_pool": "nova_structures:illager_hideout_heart",
+  "liquid_settings": "ignore_waterlogging",
+  "size": 6,
+  "start_height": {
+    "absolute": -32
+  },
+  "max_distance_from_center": 100,
+  "use_expansion_hack": false
+}

@@ -27,7 +27,7 @@ public final class ExileSkills {
         return SkillTable.at99(stat) * progress(p).flatBonusScale(s);
     }
 
-    /** Whether the player has taken a perk node, e.g. "mining.tap_test". */
+    /** Whether the player has taken a perk node, e.g. "mining.tap_test" (kept from a level-up draft). */
     public static boolean has(ServerPlayer p, String nodeId) { return progress(p).has(nodeId); }
 
     /**

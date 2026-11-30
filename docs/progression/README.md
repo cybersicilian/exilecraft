@@ -9,6 +9,8 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `cuts.md`: every cut and merge, one line each, with what replaces it (generated).
 - `design-calls.md`: the calls that need Ian, each with the default we applied (collected from the families).
 - `families/<family>.md`: each family's notes: what was checked, what the data pack and configs change, open issues.
+- `combat-classes.md`: the four combat archetypes (Melee, Ranged, Magic, Summoning) and what each gets at every act; `magic-by-act.md` is magic's side of it.
+- `skills-30.md`: the 30-skill core layout that replaces the 21 skills below; the table under "Skills (21)" is stale until #547. The 30 are not a cap: more skills, uneven areas and odd-shaped constellations are fine (DESIGN-CALLS.md § skills: asymmetry is fine).
 
 The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm), copied in
 `tools/encyclopedia/src/*.md`. Where they disagree with later decisions, the decisions in `HANDOFF.md` and the list under
@@ -22,7 +24,7 @@ The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsV
 | `item` | yes | Full id (`create:brass_ingot`), a glob (`chipped:*_planks`), a tag (`#c:ingots/tin`), `mob:<id>`, `structure:<id>`, `loot:<id>`, `recipe:<id or glob>` or `mechanic:<name>` |
 | `name` | no | English name |
 | `kind` | no | item, block, mob, boss, structure, loot, recipe, mechanic, fluid, dimension, config |
-| `act` | yes | 0 to 11 (the act it first becomes reachable), or `-` for a row that is cut |
+| `act` | yes | 0 to 10 (the act it first becomes reachable), or `-` for a row that is cut |
 | `gate` | yes | Plain words: what stands between the player and it (`Smithing 20 at the Forge, brass from Act 1`) |
 | `station` | no | Where it is made (`create:mechanical_press`, `exile:forge`, `exile:workbench`...); see Stations |
 | `skill` | no | The skill whose level gates it (one of the 21 below) |
@@ -64,13 +66,12 @@ single rows wherever an item has its own place on the ladder.
 | 7 | The Wither | fortress altar | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | Gold | 46 |
 | 8 | The Ender Dragon (Hardmode) | the End | End and asteroid ores, platinum | Platinum | 55 |
 | 9 | Second wave | Second Starfall | space metals, prometheum | Platinum | 65 |
-| 10 | The four Reaches | each Reach's tech gate | Tensium, Pyrrhium, Fulgurium, Prismium | Platinum | 75 |
-| 11 | The Dark Realm | four keys from the Stellar Cannon | Nullium | Platinum | 85 |
+| 10 | The final act: the four Reaches and the Dark Realm | each Reach's tech gate; then the four keys from the Stellar Cannon | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | Platinum | 75 |
 
 Power: Create rotation for Acts 0 to 3, first electricity (Crafts and Additions) at Act 3, one FE network on the Oritech
 fork's cables from Act 7. Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
 Drawers (3), Create logistics (4-5), AE2 (7, blocks in Resonium cells), quantum and dimensional (9). Heat: Fire (0),
-Hot (1, coke), Blazing (4, a blaze), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator is
+Hot (1, coke), Blazing (4, a blaze; Source in a sorcerer burner from 7), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator is
 allowed). The full material table, with acts, is `tools/encyclopedia/src/materials.md`
 (newer copy: `/mnt/project-files/art/design/materials.md`).
 
@@ -108,8 +109,11 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 7. **Pack materials and units.** Recipes use `#c:` tags (Almost Unified picks the one item), never a specific item from
    another mod. One item per element (ChemLib) and per alloy. Energy in J and W, fluids in mB (`#35`); fuels come from
    the one fuel table.
-8. **No vanilla XP, no emeralds.** XP costs become Resonance; emerald trades become the four coins
-   (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `platinum_coin`).
+8. **No vanilla XP; emeralds are a gem, never money** (Ian, 2026-11-29). XP costs become Resonance; emerald trades
+   become the four coins (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`). The emerald itself
+   stays, mined in mountains at Act 2, with three jobs only: the Tinkers emerald modifier and reinforcement, the
+   emerald block and its looks, and a gem for the gem systems. No trade, shop, merchant, price or loot coin pool takes
+   or gives emeralds; a merchant's emerald offer becomes coins (#640).
 9. **Never leave a hole.** Cut only what has a working replacement in the pack today. If the replacement is ours and
    not built yet (stations, wiring, stockpiles, the Ledger), the row is `hook` with `replaced_by` and the issue: the
    thing stays playable until the hook lands, and the ledger says what happens then.
@@ -128,36 +132,53 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 
 - **Data pack** `datapacks/exile-progression/`, pack_format 48. Each mod's files go under `data/<that mod's namespace>/`
   so families never touch the same file.
-  - Remove a recipe: a file at the same path whose whole body is
-    `{"neoforge:conditions": [{"type": "neoforge:false"}]}`.
+  - Remove a recipe: a recipe rule (`data/exile_core/exile/recipe_rules/`, [docs/recipe-rules.md](../recipe-rules.md)). Generators may still write a `neoforge:false` file at the same path; `tools/progression/recipe_rules.py fold` (regen.sh runs it) moves those into `recipe_rules/progression/<namespace>.json`. A rule beats a data pack file at the same id, so restoring a removed recipe takes a `keep`. Tools that read recipes apply rules with `recipe_rules.load().drop(recipes)`.
   - Replace a recipe: a file at the same path with the new recipe (keep the same type when the station stays).
   - Loot: a file at the same `loot_table/` path. Tags: `data/<ns>/tags/...` with `"replace": false` unless replacing.
+  - Missing shared-tag memberships (same-named items, shaped names, parent links, tree parts) are not written by
+    hand: `tools/tags/audit_tags.py` generates them into `datapacks/exile-tags/` (regen.sh runs it).
   - Shared `c:` and `minecraft:` tag files are written only by their owners: `#c:` material tags by the
     processing-and-materials family, `minecraft:` tags by the vanilla family. Others ask in their notes.
 - **Generated from the ledger** (never by hand): the hidden-from-EMI tag `c:hidden_from_recipe_viewers`, the EMI
   index, and Exile Core's act and gate table `data/exile_core/exile/progression/<family>.json`. Run
-  `python3 tools/progression/build.py` (it also validates every row).
-- **After any family generator runs**: `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
+  `python3 tools/progression/build.py --index DIR --write` (it also validates every row; without `--write` it only
+  reports what would change).
+- **After any family generator runs**: `python3 tools/progression/scrub_gear_loot.py` (rebuilds any cut vanilla gear a
+  loot table rolls as its Tinkers replacement, rule 6), then `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
   ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
   `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.
   `tools/progression/consolidate.py` lists look-alikes, dead ends and single-use chains per family.
+- **Food, flora and fauna** (#58): `python3 tools/progression/check_foods.py` checks every food-table row
+  (`exile_core/exile/foods/`) has calories, the four nutrients, a tier and a group with a shelf life, and every kitchen
+  dish has a row. `--index DIR --species` checks that each flora species (`exile/taxonomy/flora/`, the flora table:
+  item to species) feeds at least two systems (meals, kitchen, alchemy, soil, fuel, crafting).
 - **The industry weave** (`weave.json`): the hand-offs between the tech mods (Create, Crafts & Additions, TFMG, Diesel,
   Oritech, AE2, CelesTech, Cosmonautics), each tier's signature parts going into the next tier's. A recipe change to a
   machine in those mods must keep every hand-off: run `python3 tools/progression/check_weave.py --index DIR`, which
   writes `weave.md` (hand-offs, who takes parts from whom, islands) and fails on a broken one.
 - **Config** `pack/config/<file>` for common, client and server configs alike. NeoForge 21.1 reads server configs from `config/` (a world's `serverconfig/` only overrides them), and `defaultconfigs/` only seeds a file that does not exist yet, so a pack value there never reaches an instance that already ran.
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
-- **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,
-  `exile/machine_xp/<mod>.json` (see `docs/wiring.md`). Crafting recipes are assigned to stations in
+- **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/recipe_skills/<mod>.json`, `exile/furniture/<mod>.json`,
+  `exile/machine_xp/<mod>.json` (see `docs/wiring.md`), `exile/perk_uses/<mod>.json` (an item use that needs a perk:
+  `{ "horseman:copper_horn": { "perk": "farming.training", "on": "entity", "sneaking": true } }`, Core `skills/PerkUses`). Crafting recipes are assigned to stations in
   `exile/stations/<station>.json` (by recipe, output tag or mod; see `mods/exile-core/README.md`, Crafting at Act 0).
+  Key tech items take big grids (#700): `exile_core:shaped` patterns up to 6x6, specified per mod in
+  `tools/progression/big_recipes/` and written by `tools/progression/big_recipes.py`. The ring (the larger of a recipe's
+  width and height) picks the station: ring 4 the workbench, ring 5 the engineering bench, ring 6 the grand assembly
+  table. Acts 2-4 use ring 4, Acts 5-7 ring 5, Act 8+ ring 6. Each also loads as Create mechanical crafting. The calls behind
+  it: [design-calls-big-grids.md](design-calls-big-grids.md).
 - **Hooks and forks**: anything data can't do becomes a `hook` row and an item in the family notes for an issue.
 
 ## Content index
 
-`/home/user/content-index/<jar>.json` (regenerate with `tools/progression/index_jars.py OUT JARS...` on the Mac, from
-`~/Documents/Projects/friendsgiving-mc-27-pack/pack-run/client/mods`) lists every jar's mods, items, blocks, en_us names
-(`lang`), recipes (full JSON), loot tables (full JSON), tags, worldgen and nested jars (`jarjar`). The installed default
-configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `server-1.21.1-...-extra.json`.
+`tools/progression/index_pack.sh OUT_DIR [PACK_RUN]` builds the whole pack's index from what `pack/tools/boot-test.sh`
+installed in `pack-run/` (every client and server jar, Minecraft, NeoForge, the Tide fork and our own mods' resource
+roots), warning about any `pack/mods` jar that isn't installed. `tools/progression/regen.sh [--check]` indexes into
+`pack-run/content-index` and regenerates (or checks) every generated progression file from it. Each
+`OUT_DIR/<jar>.json` lists that jar's mods, items, blocks, en_us names (`lang`), recipes (full JSON), loot tables (full
+JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.json`. Pass the folder to the tools as
+`--index DIR`; some older generators still default to `/home/user/content-index`. The installed default configs are in
+`pack-run/server/config/`.
 
 ## Decisions since the doc copy
 
@@ -177,31 +198,49 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
   spawner module are cut; Mending leaves the pool.
 - Farmer's Delight: Comfort and Nourishment cut by config. Supplementaries: sacks, safes, cannon, slingshot, globe and
   redstone blocks cut.
+- Eleven acts, not twelve (Ian, 29 Nov 2026): the four Reaches and the Dark Realm are one final act, Act 10 (level band
+  85-100). Act 11 is gone; its rows (the Fishing 99 legendaries, Nullium) are Act 10. The Hollow Star still ends it.
 
 ## Families
 
 | Family | Mods (namespaces) |
 | --- | --- |
-| `create-core` | create, create_connected, gnkinetics, petrolsparts, petrolpark, createcasing, create_mixed_casing, create_power_loader, create_mobile_packages, frogport_overhaul, create_pattern_schematics, createschematicchecker, smart_bounds, extendedwrenches, create_things_and_misc, create_dragons_plus, createcobblestone, create_ultimate_factory, mechanicals, struts |
-| `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass |
+| `create-core` | create, create_connected, gnkinetics, petrolsparts, petrolpark, createcasing, create_mixed_casing, create_power_loader, create_mobile_packages, frogport_overhaul, create_pattern_schematics, createschematicchecker, smart_bounds, extendedwrenches, create_things_and_misc, create_dragons_plus, createcobblestone, create_ultimate_factory, mechanicals, struts, numismatics |
+| `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass, createhorsepower |
+| `immersive-engineering` | immersiveengineering; Acts 3 to 6: overhead wire, coke oven, blast furnace (the one steel), core samples and the excavator; the rest cut (DESIGN-CALLS § Immersive Engineering, #329) |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
-| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, createornithopterglider, create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd |
-| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest |
-| `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, mysticalagriculture, cucumber, weather2, coroutil |
-| `storage` | ae2, ae2wtlib, megacells, extendedae, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph |
+| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, astikorcartsredux, horseman|
+| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, culturaldelights, accdelight, amcdelight, oceansdelight |
+| `brewing` | brewinandchewin, vinery; the keg ferments every drink and cheese (Act 1), Vinery's barrel makes and ages wine only, vineyards by biome (`docs/guns-and-brewing.md`, #572) |
+| `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint, butterflies|
+
+| `weathering` | immersive_weathering; moss, cracks and rust carried to every fitting block family in the pack (`families/weathering.md`) |
+| `storage` | ae2, ae2wtlib, megacells, extendedae, schematicenergistics, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph, trashslot |
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
-| `late-tech` | oritech, celestech, creatingspace, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
+| `late-tech` | oritech, celestech, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme |
-| `ars` | ars_nouveau, nuggets, infiniverse; one of the Resonant Art's four mods (`magic-roots.md`) |
+| `ars` | ars_nouveau, nuggets, infiniverse, ars_creo, createarscompact, not_enough_glyphs, ars_additions; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `botania` | botania; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `vitae` | neovitae, modonomicon; Neo Vitae stands in for Blood Magic (`magic-roots.md`) |
-| `bosses` | mowziesmobs, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, yungsbridges, yungsextras |
+| `bosses` | mowziesmobs, trek, additionalstructures, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, abridged, yungsextras, tlc, legendary_monsters, yungsbridges, nova_structures, explorify, mvs, moogs_structures, mes, witherreincarnated, mr_dungeons_andtavernsancientcityoverhaul |
 | `twilight` | twilightforest |
+| `aether` | aether, integrated_aether, aether_enhanced_extinguishing; The Aether (Acts 5-7, opened by the Gale Orrery) with Integrated Aether's dungeons and Enhanced Extinguishing (`families/aether.md`) |
+| `depths` | aquamirae, fragmentum, deeperdarker, alexscaves; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
+| `fishing` | tide, create_integrated_farming, betterfishtanks, mint_lib; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
+
 | `depths` | aquamirae, fragmentum, deeperdarker; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
-| `fishing` | tide; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
+| `undergarden` | undergarden; the deep layer below the deep mine (Act 4, its catacombs Act 5), #331 (`families/undergarden.md`) |
+| `fishing` | tide, betterfishtanks, mint_lib; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
-| `decor` | handcrafted, mcwfurnitures, mcwroofs, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs |
-| `accessories` | artifacts; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
+| `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs, decocraft |
+| `accessories` | artifacts, simplehats; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
-| `fauna` | alexsmobs, naturalist, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, hapi, yet_another_config_lib_v3; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
+| `fauna` | alexsmobs, magnumtorch, naturalist, duckling, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, spawn, species, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, ribbits, moremobvariants, hapi, yet_another_config_lib_v3, animal_feeding_trough; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
 | `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |
+| `computers` | computercraft; CC: Tweaked's computers (Act 3), turtles and colour tier (Act 4); tool turtles take Tinkers tools, no crafting turtle (`families/computers.md`, #534) |
+| `warfare` | superbwarfare; Superb Warfare shaped around base defence: fortifications, traps, crewed guns and self-aiming towers, vehicles late (Acts 9-10); its hand guns, perks, ores and gear cut (`docs/warfare.md`) |
+| `goety` | goety; Goety - The Dark Arts as Summoning's necromancy (Acts 5-8): servants, the dark altar, its bosses and structures; its gear, accessories, brewing and elemental foci cut (`families/goety.md`) |
+| `nether` | eternalnether; Eternal Nether (Bygone Nether's continuation): Nether mobs and three structures at Act 4 (`families/nether.md`) |
+| `letsdo` | farm_and_charm, bakery, candlelight, brewery, herbalbrews, smoker, wok_and_bowl, meadow, bloomingnature, alpinewhispers, wildernature, beachparty, camping, lilis_lucky_lures, furniture, hearth_and_timber, lilis_pottery; the Let's Do set (Acts 0-1): farmhouse kitchen, bakery, tea, cheese, two biome mods and their furniture; its pots and boards fold into Farmer's Delight's, its beers into the keg (`families/letsdo.md`, #579-#584) |
+| `guns` | cgs, irons_artifice, ntgl; Create: Gunsmithing, Iron's Artifice and NTGL, the pack's one gun line (`families/guns.md`, #489-#498) |
+| `pastimes` | exposure, immersive_melodies; the camera and film (Exploration) and the Bard's instruments (#576) |

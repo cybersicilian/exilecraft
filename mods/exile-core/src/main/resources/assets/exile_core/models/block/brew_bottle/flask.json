@@ -1,0 +1,254 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "bottle": "exile_core:block/brew_bottle",
+    "particle": "exile_core:block/brew_bottle"
+  },
+  "elements": [
+    {
+      "name": "liquid",
+      "from": [
+        5.2,
+        0.2,
+        5.2
+      ],
+      "to": [
+        10.8,
+        3.6,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            5.6,
+            9.4
+          ],
+          "texture": "#bottle",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            5.6,
+            9.4
+          ],
+          "texture": "#bottle",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            5.6,
+            9.4
+          ],
+          "texture": "#bottle",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            5.6,
+            9.4
+          ],
+          "texture": "#bottle",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            5.6,
+            11.6
+          ],
+          "texture": "#bottle",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "glass",
+      "from": [
+        5.0,
+        0,
+        5.0
+      ],
+      "to": [
+        11.0,
+        5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            10,
+            5
+          ],
+          "texture": "#bottle"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            10,
+            5
+          ],
+          "texture": "#bottle"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            10,
+            5
+          ],
+          "texture": "#bottle"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            10,
+            5
+          ],
+          "texture": "#bottle"
+        },
+        "up": {
+          "uv": [
+            10,
+            0,
+            16,
+            6
+          ],
+          "texture": "#bottle"
+        },
+        "down": {
+          "uv": [
+            10,
+            0,
+            16,
+            6
+          ],
+          "texture": "#bottle"
+        }
+      }
+    },
+    {
+      "name": "neck",
+      "from": [
+        7,
+        5,
+        7
+      ],
+      "to": [
+        9,
+        8,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            12,
+            9
+          ],
+          "texture": "#bottle"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            12,
+            9
+          ],
+          "texture": "#bottle"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            12,
+            9
+          ],
+          "texture": "#bottle"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            12,
+            9
+          ],
+          "texture": "#bottle"
+        }
+      }
+    },
+    {
+      "name": "cork",
+      "from": [
+        6.5,
+        8,
+        6.5
+      ],
+      "to": [
+        9.5,
+        9,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bottle"
+        },
+        "south": {
+          "uv": [
+            12,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bottle"
+        },
+        "east": {
+          "uv": [
+            12,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bottle"
+        },
+        "west": {
+          "uv": [
+            12,
+            9,
+            15,
+            10
+          ],
+          "texture": "#bottle"
+        },
+        "up": {
+          "uv": [
+            12,
+            6,
+            15,
+            9
+          ],
+          "texture": "#bottle"
+        }
+      }
+    }
+  ]
+}

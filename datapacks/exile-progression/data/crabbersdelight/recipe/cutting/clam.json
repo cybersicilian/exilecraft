@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "crabbersdelight:clam"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "crabbersdelight:raw_clam_meat"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  }
+}

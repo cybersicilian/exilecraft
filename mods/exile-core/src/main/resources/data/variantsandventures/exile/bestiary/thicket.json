@@ -9,5 +9,7 @@
   "drops": "variantsandventures:entities/thicket",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.variantsandventures.thicket.lore",
+  "behaviour": "exile_core.bestiary.variantsandventures.thicket.behaviour"
 }

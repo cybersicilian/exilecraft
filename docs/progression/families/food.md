@@ -120,7 +120,7 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
    - Why: spoilage is Core's; these blocks hold food.
    - Where: Core storage aging.
    - Done when: food in a cabinet ages by the cellar rule and a crate of carrots ages like carrots.
-6. Cook's Table drives the cooking pot
+6. Cook's Table drives the cooking pot (now the in-world vessel rule, #704; docs/kitchen-by-hand.md)
    - What: the Cook's Table loads FD's cooking pot in-world (right-click ingredients).
    - Why: skeuomorphic first; the pot's menu is a stopgap.
    - Where: Core kitchen (exile:kitchen).
@@ -251,6 +251,58 @@ Default applied: pot.
 - Checks: `build.py --check --coverage food` 0 errors, 0 uncovered; `check_datapacks.py` OK; `check_holes.py` unchanged
   (the same 7 explained lines: fluid-tag `#c:milk` and the never-loading lavender tea).
 
+## Cultural Delights (29 Nov 2026)
+
+Job: world cuisines (tacos, burritos, curries, rolls, pickles, cocktails) from its own crops. Cook's Collection is
+not in the pack.
+
+- **Crops kept (CD owns them):** cucumber (swamps), beans (dark forests, swamps; vines on a rope or stick), lemon trees
+  and agave (savannas), mint (mountains): Act 1. Eggplant and avocado (jungles): Act 3, with their dishes. Salt
+  deposits in dripstone caves (Act 0); spikes regrow on salt blocks. Season tags under `culturaldelights:seasons/*`.
+- **Merged (one item each, recipes on the kept item's tag):** corn, kernels, crate and wild corn to Farm & Charm (CD's
+  wild corn biome modifier off); butter to `farm_and_charm:butter` (`#c:butter`); cheese to B&C flaxen cheese; beer,
+  vodka, mead, rum, bloody mary to B&C; cider to FD; wine and glow wine to Vinery; marshmallow and the sticks to
+  Confectionery; squid and calamari to Miner's Delight; cinnamon to Expanded Delight's tree; ginger to Ube's Delight;
+  sunflower seeds to Spawn; salt to ChemLib (Almost Unified already covers it). Cooking oil stays as the bottle of
+  Diesel's plant oil (a beverage row).
+- **The vat is cut** (the B&C keg is the one fermenter). CD's own drinks are keg recipes: a cold keg chills (cola, ice
+  cream, margarita, mojito), a warm keg distils (brandy, gin, tequila, whiskey, lemon liqueur on vodka, butterbeer on
+  beer); ginger beer, vinegar, pickles and pickled eggs ferment plain. Tofu moves to the cooking pot. Acid hidden.
+- **Drinks are fluids (#659).** Each of CD's own drinks (cola, ginger beer, lemonade, tequila, gin, brandy, whiskey,
+  lemon liqueur, butterbeer, mojito, margarita) is an Exile Core fluid of the same name (`food/Beverages` FLUIDS): the
+  keg makes 250 mB of it in place of a bottle (no glass bottle in the keg; the margarita now chills on tequila as its
+  base fluid), and the beverage table pours it into a glass bottle at the keg, fills a bottle at a spout and empties
+  one at a drain. Lemonade stays a cooking pot dish that a drain can turn back into fluid.
+- **Removed second routes:** nine tofu stand-ins, milk from beans, raw pasta, the baked eggplant parmesan plate (the
+  feast serves it), the vat's poisonous potato and rotten tomato. CD overrides FD's pie crust to need its butter, so
+  `culturaldelights:pie_crust_alt` now carries FD's own recipe (wheat around a milk) until that override is lifted.
+- **No emeralds:** magic beans take glow berries in place of the emerald. CD's farmer villager emerald trades (code,
+  `VillagerTradesEvent`: an emerald for its crops) become coins through Exile Core's `shop/MerchantCoins` (#640), like
+  every other merchant's; an offer of a cut item is dropped (#660).
+- **No eat effects (#660):** `exile/food_effect_strip/culturaldelights.json` (Exile Core `food/FoodEffectStrip`,
+  `mixin/EatEffectMixin`) skips every effect a CD food would apply when eaten (cheesy, intoxication, speed, FD comfort
+  and nourishment, and its few harmful ones: raw-food poisoning is Core's one mechanism). The mechanism is the food
+  family's hook 1 (#84): one file per mod, with a `keep` list for exempt foods.
+- **The oven** stays as a kitchen oven for its own bakes (muffins, crackers, wafer, rustic loaf, sausages and mash,
+  chips with cheese, the butterscotch pie). Its copies of FD, B&C and Create dishes are other namespaces' files
+  (request to remove them).
+- **Core data:** `foods` (83 rows; complex plates carry table effects; spirits never spoil), `beverages` (cooking oil
+  and the eleven drinks),
+  `skill_xp` (farming), `furniture` (oven, cabinet, counters), `alchemy_ingredients` (mint, agave), `garbage` (bowl
+  and plate dishes). No `kitchen_recipes`: the dishes are made on FD stations, which the Cook's Table drives.
+- **Market:** `culturaldelights:commodities/produce` and `/meals` tags, for exile_commons to include.
+
+Requests: remove CD's 40 oven copies in `farmersdelight`, `brewinandchewin` and `create`; restore FD's pie crust and
+mutton wrap, the vanilla squid loot (ink), the fermented spider eye (CD makes it vat-only: a hole now the vat is cut)
+and the three vanilla stews CD removes; `c:seeds/corn` gets F&C
+kernels; kitchen tags get the oven, cabinet and counters; RCH blacklist gets the bean vines; Serene Seasons tags
+include CD's season tags; nature adds Dynamic Trees species for lemon and avocado; Every Compat completes the three
+woods.
+
+Design calls: **one oven** (CD's or the Let's Do stove; recommend the Let's Do stove if it stays, default: CD's kept
+as the kitchen oven). ~~**Drinks as fluids**~~ done (#659): Core registers the fluids, so the default of bottles is
+retired.
+
 ## Food family gaps (logical completion)
 
 - Fruit: apples have no dried apple, jam or tart; sweet/glow berries no juice, jam or dried; melon no dried or jam;
@@ -283,3 +335,117 @@ Default applied: pot.
   fields follow Create 6's processing output format.
 - Integration: the ender dust merge cycle is resolved for Garnished's crushed ender pearl (storage's direction). Food's milling rewrite to ae2:ender_dust is removed. Carry this into the food generator before re-running it.
 - Integration (wave 3, quark's request): the garnished:dye_blowing/quark/* recipes are off, because Quark's framed glass is merged into Create Framed's.
+
+## Expanded Delight and Kaleidoscope Cookery (29 Nov 2026, #590)
+
+Generator: `tools/progression/generators/food/fit_kitchen_mods.py --index DIR` (re-runnable; it owns these two mods'
+rows in `ledger/food.csv` and lists every data pack file it writes in `fit_kitchen_mods.json`). The calls are in
+`DESIGN-CALLS.md` ("mods added 2026-11-29: Expanded Delight, Kaleidoscope Cookery..."), items 1 to 4.
+
+- **Expanded Delight** (99 items): crops and cinnamon wood at Act 0 (Farming, Logging), rock salt at Act 0 (the first
+  salt, now ChemLib's), and the juicer, casks, jams, cheese and dishes at Act 1 in the kitchen. The sweet roll merges
+  into Create's, the crushing mallet is cut, and its extra FD dough recipe is off.
+- **Kaleidoscope Cookery** (242 items, 663 recipes): its dishes sit at the act of their latest ingredient (Nether
+  dishes Act 4, sculk Act 6, chorus and dragon's breath Act 8, the rest Act 1). There are 15 merges and 16 cuts (the kitchen shelf needs the cut dispenser), 4
+  hidden crop blocks and 269 station recipes off. Its 14 cuts are on FD's cutting board, oil comes from Create milling,
+  the Tinkers dagger is in its kitchen-knife tag, and its furniture stays with the decor looks pass (`ledger/decor.csv`).
+- **Left as shipped, for later passes:** Expanded Delight's peanut beside Garnished's (both are `#c:crops/peanut`;
+  Garnished's own recipes still name its peanut), its cinnamon beside Create Stats' (create-power family: merge into
+  `expandeddelight:cinnamon`), its apple juice beside Vinery's (#580), and its cheese beside Meadow's and Brewin' and
+  Chewin's (DESIGN-CALLS item 4). Kaleidoscope's crops still appear where its village crop processor places them.
+  Food table rows (calories, spoilage) fall back to vanilla nutrition until they are written (#590).
+
+## Kitchen by hand (29 Nov 2026, #703)
+
+Ian: culinary tasks in the world, with stations. Every grid dish (campfire, cooked and complex tier, plus 11 named raw
+prep recipes) is now the Prep Table's (`exile_core:prep_table`), which trains Cooking and stamps the grade. Core's
+mortar and pestle (the alchemy one) grinds wheat to flour on the table (the Act 0 flour, #169); Garnished's stays
+hidden. Ube's baking mat, Farm & Charm's crafting bowl, Meadow's cheese form and the Smoker mod's station join the
+kitchen by tag. Design and the station-per-job table: `docs/kitchen-by-hand.md`; calls: its § Design calls.
+
+## Wave 4: Vinery, Ocean's Delight, Alex's Delights (29 Nov 2026)
+
+Generator: `tools/progression/generators/food/build_food_delights.py --index DIR` with `delights_data.py` (replaces only
+these four mods' ledger rows; the createcafe grape and lavender rows are edited in place). Run it after
+`build_food.py`, which rewrites the same seven Create Cafe recipe files and the ledger. 274 rows; coverage 186/186
+Vinery, 25/25 Ocean's Delight, 52/52 Alex's Mobs Delight, 36/36 Alex's Caves Delight.
+
+**Vinery (#572, Ian's lean plan).** Brewin' and Chewin's keg stays the one fermenter; Vinery's fermentation barrel makes
+and ages wine only (Act 1, planks and iron hoops at the carpentry bench, like the keg). Wine stays a bottle (the age is
+on the bottle) and never spoils; grapes spoil fast (2 fresh, 5 rotten days). Wild grape bushes stay (Act 0, Farming XP
+on ripe bushes); the grapevine pot stomps juice (Act 0).
+- One cider, one mead: the apple press, apple juice and mash are hidden (their mashing and fermenting recipes removed);
+  Vinery's cider and apple wine merge into `farmersdelight:apple_cider`, its mead into `brewinandchewin:mead`. Jellie
+  wine took apple wine; it takes clark wine now.
+- Trees off (Dynamic Trees owns trees): `add_apple_tree` and `add_cherry_tree` biome modifiers are `neoforge:none`.
+  The apple wood and the dark cherry wood sets are cut to vanilla oak and cherry; Vinery's cellar furniture (table, big
+  table, chair, cabinet, drawer, shelf, barrel, beam, floorboard) is kept on vanilla cherry planks. Cherries have no
+  source now: cherry, cherry bag, rotten cherry and the four cherry wines are `hook` until Dynamic Trees cherry leaves
+  drop `vinery:cherry` (nature request).
+- Winemaker off: wandering winemaker and mules off (`spawnChance 0`, `spawnWithMules false`), the winemaker villager's
+  five trade levels emptied (rule 8). Winemaker apron, leggings and boots cut (Tinkers armour); the straw hat is a
+  vanity hook. The Completionist Banner keeps its trophy row; its buff aura is off and the netherite smithing copy
+  (a duplicator) removed. Wine bottles: two glass bottles make two, not four.
+- Wine effects are kept (aging is Vinery's verb and strengthens them), minus Mojang Noir's experience effect (rule 8)
+  and the merged drinks' entries (`pack/config/vinery-common.toml`). Design call below.
+- Furniture: lattices (decor), wine racks (small/mid/big storage, kitchen), wine box, storage pot, the cherry cellar
+  furniture, stackable log and the banner (`exile/furniture/vinery.json`; `check_furniture.py` passes).
+- Unfinished in the mod (no block or recipe): crimson and warped lattices, basket, flower box, big flower pot, big
+  bottle, applesauce, loam: hidden.
+
+**Ocean's Delight (#577).** Squid tentacles (dagger kills, through the mod's Farmer's Delight loot modifiers that read
+`#farmersdelight:tools/knives`), fugu and stuffed fish are Act 0-1; guardian and Elder Guardian dishes are Act 5 (ocean
+monuments; the Elder Guardian is an Act 5 boss). Guardian soup is a complex feast with `taut_line`. Stuffed cod took
+Farmer's Delight rope (merged): it takes `#c:ropes`. No Tide overlap (Tide adds no squid, fugu or guardian food).
+
+**Alex's Mobs and Alex's Caves Continued Delight (#575).** Every dish has a food row; acts follow each source mob's act
+in `fauna.csv`. No input of either mod is cut, so no dish is dead. One fat: `amcdelight:animal_fat` and
+`accdelight:cave_tallow` merge into `naturalist:fat` (the fauna family's lard and blubber); the cuttings that made them
+give it and the confits and jerkies take it. Radgill jerky's sulfur is `#c:dusts/sulfur`, irradiated goulash's uranium
+is `#c:nuggets/uranium` (Act 8, uranium's act; #574's one uranium), magnetic marrow stew's iron nugget
+`#c:nuggets/iron`. Alex's Caves dishes take their cave's act from the depths family (#574, `CAVE` in `delights_data.py`): Primordial 2,
+Magnetic 3, Abyssal 4 (gossamer worm grubs), Candy 5, Forlorn and the Forsaken's pure darkness 6, Toxic 8.
+Configs: dish effects off in both (no food buffs; complex dishes carry table effects), Alex's Mobs Delight's
+`alwaysEdible` off, Alex's Caves Delight's raw-meal sickness off (Core's raw-food poison chance is the one mechanism).
+Their butchery (a raw cut from mobs with no meat drop) stays.
+
+**Food holes fixed.** `createcafe:mixing/lavender_tea_mixing` named `biomesoplenty:lavender` (not in the pack): it
+takes `minecraft:lilac` now, unconditioned, and the Druidcraft and Abundance copies are removed; lavender tea and milk
+tea are no longer hidden. `grape_tea_mixing` takes `#c:grapes` (Vinery) and its three copies are removed; grape tea
+and grape milk tea are no longer hidden. `create:campfire_cooking/bread` makes `exile_core:ash_flatbread`, which is
+real: Exile Core registers it in `food/campfire/CampfireRegistry.java` (`ASH_FLATBREAD`, wired from `ExileFood`); the
+checker flags it only because Exile Core is not in the content index (create-core: no recipe change needed; tooling:
+index Exile Core's registered ids).
+
+Checks: `build.py --check --coverage food` 0 errors, 0 uncovered; `check_furniture.py` 0 violations;
+`check_datapacks.py` OK; `fixup_datapack.py` 0 fixes; `check_holes.py --family food` lists 6 Create Cafe recipes under
+`neoforge:mod_loaded` conditions for mods not in the pack (Atmospheric, Cultural Delights, Neapolitan): they never load.
+
+Design calls (defaults applied):
+1. **Vinery wine effects.** Keep them (aging's payoff; wine exempt from Core's food-effect strip, #84), or strip them like
+   every food and let aging feed Core's quality grade (hook). Default: kept, experience effect removed.
+2. **Dark cherry furniture.** Keep Vinery's cellar furniture on vanilla cherry wood, or cut it with the wood (Handcrafted
+   and Macaw's cover tables and chairs). Default: kept (Ian's plan names cabinets).
+3. **Lavender stand-in.** Lilac for lavender tea, or keep the tea hidden. Default: lilac.
+
+Requests:
+- nature: Dynamic Trees cherry leaves drop `vinery:cherry` (unhooks cherries and four wines); Serene Seasons: the eight
+  grape bushes and seeds into `sereneseasons:summer_crops` and `autumn_crops` (block and item tags).
+- materials (`c:` tags): `#c:foods/grape` and `#c:crops/grape` hold `#c:grapes`; `#c:storage_blocks/grape` the grape
+  bags; `#c:foods/jerky` adds `amcdelight:tendon_jerky` and `accdelight:radgill_jerky`; `#c:foods/raw_fish` and
+  `cooked_fish` the fillets, slices and tentacles; `#c:foods/raw_meat` and `cooked_meat` the cuts; `#c:foods/soup` the
+  bowls; `#c:foods/banana` adds `#c:fruits/banana`.
+- exile_commons: merchants and townsfolk sell Vinery wine for coins.
+- decor: Every Compat entries for `vinery:dark_cherry` off (the wood is cut).
+- brewing: none (Vinery never touches the keg).
+- pack: `pack/config/vinery-common.toml`, `amcdelight.json`, `accdelight.json` are new: `packwiz refresh` for
+  `pack/index.toml`.
+- matrix: `docs/progression/matrix/food.json` lacks subsystems for the four mods (`check_matrix.py` lists them unplaced).
+
+Hooks (issue-ready): Cooking XP for stomping and for the barrel finishing a wine (#497); Core's food-effect strip (#84)
+must exempt wine; Bestiary: no new mobs (the mule and winemaker are cut).
+
+In-game checks (game slot): the barrel recipe and a wine from juice; jellie wine with clark wine; no apple or cherry
+trees in a new world, wild grapes present; winemaker absent, winemaker villager with no trades; Ocean's Delight
+tentacles on a dagger kill; `amcdelight.json`/`accdelight.json` read from `config/` (CodxLib); lavender and grape tea in
+EMI; the dark cherry cabinet crafts from cherry planks.

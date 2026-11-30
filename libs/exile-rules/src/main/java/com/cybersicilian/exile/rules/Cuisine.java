@@ -48,8 +48,13 @@ public final class Cuisine {
      * to +2 at 99, plus one for a signature dish. The cook's own Cooking level only: nothing boosts it.
      */
     public static double expectedGrades(int cookingLevel, boolean signatureDish, FoodConfig cfg) {
+        return expectedGrades(cookingLevel, signatureDish, FlatBonus.at(cfg.gradesAt99(), cookingLevel), cfg);
+    }
+
+    /** As above, with the flat bonus already read ({@code flatGrades}: the skill file's {@code cooking.quality}). */
+    public static double expectedGrades(int cookingLevel, boolean signatureDish, double flatGrades, FoodConfig cfg) {
         double g = cookingLevel >= cfg.gradeLevel() ? 1 : 0;
-        g += FlatBonus.at(cfg.gradesAt99(), cookingLevel);
+        g += flatGrades;
         if (signatureDish) g += 1;
         return g;
     }
@@ -59,8 +64,14 @@ public final class Cuisine {
      * also has a chance to be perfect (the top grade). {@code roll} and {@code perfectRoll} are uniform in [0, 1).
      */
     public static int rollGrade(int cookingLevel, boolean signatureDish, double roll, double perfectRoll, FoodConfig cfg) {
+        return rollGrade(cookingLevel, signatureDish, FlatBonus.at(cfg.gradesAt99(), cookingLevel), roll, perfectRoll, cfg);
+    }
+
+    /** As above, with the flat bonus already read (the skill file's {@code cooking.quality}, so there is one source). */
+    public static int rollGrade(int cookingLevel, boolean signatureDish, double flatGrades, double roll, double perfectRoll,
+                                FoodConfig cfg) {
         if (cookingLevel >= XpCurve.MAX_LEVEL && perfectRoll < cfg.perfectChanceAt99()) return cfg.maxGrade();
-        double g = expectedGrades(cookingLevel, signatureDish, cfg);
+        double g = expectedGrades(cookingLevel, signatureDish, flatGrades, cfg);
         int whole = (int) Math.floor(g);
         if (roll < g - whole) whole++;
         return Math.max(0, Math.min(cfg.maxGrade(), whole));

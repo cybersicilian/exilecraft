@@ -1,0 +1,27 @@
+{
+  "dndesires:chocolate_milkshake": {
+    "fluid": "dndesires:chocolate_milkshake",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "dndesires:glowberry_milkshake": {
+    "fluid": "dndesires:glowberry_milkshake",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "dndesires:pumpkin_milkshake": {
+    "fluid": "dndesires:pumpkin_milkshake",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "dndesires:strawberry_milkshake": {
+    "fluid": "dndesires:strawberry_milkshake",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "dndesires:vanilla_milkshake": {
+    "fluid": "dndesires:vanilla_milkshake",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  }
+}

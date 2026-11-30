@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/shoebill",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.shoebill.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.shoebill.behaviour"
 }

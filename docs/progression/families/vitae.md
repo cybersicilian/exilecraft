@@ -60,7 +60,7 @@ in, coverage is complete and `check_holes` reports zero holes for vitae.
 - **Rewritten**: Ara Vitae (cobalt and `#c:dusts/resonium`), bloodstone brick (certus for the weak blood shard),
   master ritual stone (certus), master orb (certus block), archmage orb (platinum block).
 - **Loot** (36 tables): Demon Realm chests and demons lose every cut item, vanilla tool, weapon and armour, the
-  elytra and XP bottles; emeralds become gold coins (Act 7) or platinum coins (Mines, Act 8); mine entrance keys
+  elytra and XP bottles; emeralds become gold coins (Act 7) or diamond chips (Mines, Act 8); mine entrance keys
   leave the Act 7 chests.
 - **Data maps**: `ritual_stats` makes every ritual except Breaching the Edge and Highway to Hell unpayable
   (activation 2,147,483,647 EV, crystal level 2); `altar_rune_stats` gives the blank rune +0.2 capacity and +0.1
@@ -98,6 +98,8 @@ Config: none. `neovitae-server.toml` only tunes Spiritus, the crafter and ritual
 2. **Resonance Bridge: soul network on the body bar**
    What: sigil and altar-network drains draw from Iron's mana pool; then the six blood orbs are cut. Why: one bar in
    the body. Where: Exile Core compat (#382). Done when a toggled magnetism sigil drains Iron's mana with no orb.
+   Status (#767): sigils pay from the bar (SigilBodyBar, #383); the six orbs and the soul network are cut, orb-tier
+   keys moved to each tier's piece (vitae_gen.py `ORB_KEY`), and the two Demon Realm rituals cost no LP.
 3. **Demon Realm entry on Ars' ritual brazier**
    What: an Ars ritual tablet (or Core block) opens the Antechamber and the Endless Realm; then the ritual stones,
    master ritual stone, scribe tools, diviner, weak crystal and lava crystal are cut. Why: one ritual system; they

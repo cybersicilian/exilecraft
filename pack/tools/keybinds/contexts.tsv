@@ -57,7 +57,7 @@ key.create_stats.vcc4_aux3	IN_GAME	create_stats-1.16.0.jar
 key.createbigcannons.fire_controlled_cannon	unknown	
 key.createbigcannons.pitch_mode	unknown	
 key.creategbd.beam_reactor_toggle	IN_GAME	Create-Guardian-Beam-Defense-1.3.7.1b-1.21.1-neoforge.jar
-key.createornithopterglider.boost_glider	IN_GAME	createornithopterglider-1.2.1-1.21.1.jar
+key.paraglider.paragliderSettings	IN_GAME	Paraglider-neoforge-21.1.5.jar
 key.createrailwaysnavigator.route_overlay_options	UNIVERSAL	createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar
 key.curios.open.desc	UNIVERSAL	curios-neoforge-9.6.1+1.21.1.jar
 key.disable_voice_chat	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar

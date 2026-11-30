@@ -848,7 +848,7 @@ false,
 false
 ],
 "chemlib:copper_carbonate_dust": [
-false,
+true,
 false
 ],
 "chemlib:copper_chloride": [
@@ -1332,7 +1332,7 @@ false,
 false
 ],
 "chemlib:iridium_plate": [
-true,
+false,
 true
 ],
 "chemlib:iron": [
@@ -1828,7 +1828,7 @@ false,
 false
 ],
 "chemlib:neodymium_metal_block": [
-false,
+true,
 false
 ],
 "chemlib:neodymium_nugget": [
@@ -2964,7 +2964,7 @@ false,
 false
 ],
 "chemlib:tin_oxide_dust": [
-true,
+false,
 false
 ],
 "chemlib:tin_plate": [

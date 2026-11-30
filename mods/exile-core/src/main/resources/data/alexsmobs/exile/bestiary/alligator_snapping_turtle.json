@@ -8,5 +8,7 @@
   ],
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.alligator_snapping_turtle.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.alligator_snapping_turtle.behaviour"
 }

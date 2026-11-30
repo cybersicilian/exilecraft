@@ -100,6 +100,7 @@ public final class ExileContinence {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(TOILET_ITEM.get());
         });
         NeoForge.EVENT_BUS.register(new ContinenceEvents());
+        NeoForge.EVENT_BUS.register(new LivestockNightSoil());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
                 Commands.literal("exilecontinence").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("fill", DoubleArgumentType.doubleArg(0, 1)).executes(c -> {

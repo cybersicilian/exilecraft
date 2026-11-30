@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "M": {
+      "item": "computercraft:wired_modem"
+    }
+  },
+  "pattern": [
+    "IRI",
+    "RMR",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "computercraft:redstone_relay"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "goety:void_echo"
+    },
+    {
+      "item": "goety:void_block"
+    }
+  ],
+  "reagent": {
+    "item": "goety:bombardment_focus"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:stellar_focus"
+  },
+  "sourceCost": 10
+}

@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.killcam.KillShot.Blow;
 import com.cybersicilian.exile.rules.killcam.KillShot.Feat;
 import com.cybersicilian.exile.rules.killcam.KillShot.Verdict;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,7 +39,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -114,12 +114,12 @@ public final class KillCams {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, KillCams::blow);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, KillCams::died);
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> PENDING.clear());
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> STREAKS.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forgetStreak(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("exile")
                 .then(Commands.literal("killcam").requires(src -> src.hasPermission(2))
-                        .then(Commands.literal("preview").executes(ctx -> preview(ctx.getSource().getPlayerOrException()))))));
+                        .then(Commands.literal("preview").executes(ctx -> preview(ctx.getSource()))))));
         listen((player, shot) -> {
-            if (!(player instanceof FakePlayer) && player.connection.hasChannel(Shot.TYPE)) PacketDistributor.sendToPlayer(player, shot);
+            ToClient.send(player, shot);
         });
     }
 
@@ -127,15 +127,17 @@ public final class KillCams {
      * {@code /exile killcam preview}: plays the cam on the nearest living thing within 32 blocks as if it were a long
      * shot, ignoring the cooldown, so the cam can be seen and tuned (and filmed by a lens tour) without a real kill.
      */
-    static int preview(ServerPlayer player) {
+    static int preview(net.minecraft.commands.CommandSourceStack source)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
         LivingEntity target = player.serverLevel().getNearestEntity(LivingEntity.class, TargetingConditions.forNonCombat()
                 .ignoreLineOfSight(), player, player.getX(), player.getY(), player.getZ(), player.getBoundingBox().inflate(32));
         if (target == null) {
-            player.sendSystemMessage(Component.translatable("exile_core.killcam.preview.none"));
+            source.sendFailure(Component.translatable("exile_core.killcam.preview.none"));
             return 0;
         }
         int feats = 1 << Feat.LONG_SHOT.ordinal() | 1 << Feat.HEADSHOT.ordinal();
-        PacketDistributor.sendToPlayer(player, new Shot(target.getId(), target.position(), target.getBbHeight(), 99,
+        ToClient.send(player, new Shot(target.getId(), target.position(), target.getBbHeight(), 99,
                 Feat.LONG_SHOT, feats, player.distanceTo(target), 1, target.getDisplayName(), true));
         return 1;
     }
@@ -163,6 +165,9 @@ public final class KillCams {
         if (player instanceof FakePlayer) return;   // a deployer's sword or a turret is no one's spectacle
         shoot(player, event.getEntity(), event.getSource());
     }
+
+    /** Drops a player's kill streak (they logged out; a test starts its player afresh). */
+    static void forgetStreak(UUID player) { STREAKS.remove(player); }
 
     /** Judges a player's kill and tells the listeners when it is a kill shot, which it returns. */
     static Optional<Shot> shoot(ServerPlayer player, LivingEntity victim, DamageSource source) {

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "minecraft:block/water_still",
+    "side": "minecraft:block/iron_block"
+  }
+}

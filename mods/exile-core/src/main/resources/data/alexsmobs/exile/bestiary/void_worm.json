@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.void_worm.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.void_worm.behaviour"
 }

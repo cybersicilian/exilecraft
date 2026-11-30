@@ -1,0 +1,149 @@
+package com.cybersicilian.exile_core.body;
+
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.body.HitLocator;
+import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.body.ExposureTable.Source;
+import com.cybersicilian.exile_core.body.ExposureTable.Trigger;
+import com.cybersicilian.exile_core.food.FoodPoisoningEvent;
+import com.cybersicilian.exile_core.food.StarvingEvent;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Wires the systems that make people sick to the body (Design tab: Sickness; #80 callers): a poisoned meal sets in
+ * food poisoning, starving hurts the torso, and the {@link ExposureTable} sources build lung sickness (smoke, mining
+ * dust) and Resonance sickness (working Arcana machines). Exposure fades in clean air. Infection is the body's own
+ * ({@link BodyEvents}).
+ */
+public final class SicknessSources {
+    /** Worn armour that cuts Resonance exposure; Tinkers lead lining counts through {@link #shielding}. */
+    public static final TagKey<Item> RESONANCE_SHIELDING = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "resonance_shielding"));
+    /** Worn masks that cut lung exposure (smoke, dust, soot). */
+    public static final TagKey<Item> RESPIRATORS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "respirators"));
+
+    @SubscribeEvent
+    public void onFoodPoisoning(FoodPoisoningEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            ExileBody.sicken(player, Sickness.FOOD_POISONING);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onStarving(StarvingEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && ExileBody.present()) {
+            ExileBody.hurt(player, BodyPart.TORSO, event.getDamage(), HitLocator.Kind.STARVATION);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
+        BlockPos pos = event.getPos();
+        for (Source s : ExposureTable.INSTANCE.sources(Trigger.BREAKING)) {
+            if (!event.getState().is(s.blocks())) continue;
+            if (s.underground() && player.level().canSeeSky(pos.above())) continue;
+            expose(player, s);
+        }
+    }
+
+    @SubscribeEvent
+    public void onUse(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isCreative()) return;
+        BlockState state = player.level().getBlockState(event.getPos());
+        for (Source s : ExposureTable.INSTANCE.sources(Trigger.USING)) {
+            if (state.is(s.blocks())) expose(player, s);
+        }
+    }
+
+    @SubscribeEvent
+    public void onTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 10) return;
+        if (!player.isAlive() || player.isCreative() || player.isSpectator()) return;
+        Set<Sickness> topped = EnumSet.noneOf(Sickness.class);
+        for (Source s : near(player)) {
+            expose(player, s);
+            topped.add(s.sickness());
+        }
+        ExileBody.data(player).sicknesses.airOut(1, ExileBody.cfg(), topped);
+    }
+
+    /** The {@code near} sources with a matching block entity in reach (each counts once a second, however many). */
+    static List<Source> near(ServerPlayer player) {
+        List<Source> sources = ExposureTable.INSTANCE.sources(Trigger.NEAR);
+        if (sources.isEmpty()) return sources;
+        ServerLevel level = player.serverLevel();
+        BlockPos at = player.blockPosition();
+        int reach = ExposureTable.INSTANCE.maxRadius();
+        List<Source> found = new java.util.ArrayList<>();
+        int cx = at.getX() >> 4;
+        int cz = at.getZ() >> 4;
+        int span = (reach >> 4) + 1;
+        for (int x = cx - span; x <= cx + span && found.size() < sources.size(); x++) {
+            for (int z = cz - span; z <= cz + span; z++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk == null) continue;
+                for (BlockEntity be : chunk.getBlockEntities().values()) {
+                    for (Source s : sources) {
+                        if (found.contains(s) || !be.getBlockState().is(s.blocks())) continue;
+                        if (be.getBlockPos().distSqr(at) <= (double) s.radius() * s.radius()) found.add(s);
+                    }
+                }
+            }
+        }
+        return found;
+    }
+
+    /** Adds one source's exposure, cut by worn protection. */
+    static void expose(ServerPlayer player, Source s) {
+        double amount = s.amount();
+        if (s.protectedBy() != null && shielded(player, s.protectedBy())) amount *= 1 - s.protection();
+        if (amount > 0) ExileBody.expose(player, s.sickness(), amount);
+    }
+
+    /** Whether the player wears armour of {@code tag}, or protection registered to count as it ({@link #shielding}). */
+    public static boolean shielded(ServerPlayer player, TagKey<Item> tag) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (slot.isArmor() && player.getItemBySlot(slot).is(tag)) return true;
+        }
+        for (Shield shield : SHIELDS) {
+            if (shield.counts().equals(tag) && shield.worn().test(player)) return true;
+        }
+        return false;
+    }
+
+    private record Shield(TagKey<Item> counts, Predicate<ServerPlayer> worn) {}
+
+    private static final List<Shield> SHIELDS = new CopyOnWriteArrayList<>();
+
+    /**
+     * Protection no item tag can see (a Tinkers modifier such as lead lining, #828): while {@code worn} holds, the
+     * player counts as wearing an item of {@code counts}, the tag an exposure source's {@code protected_by} names.
+     */
+    public static void shielding(TagKey<Item> counts, Predicate<ServerPlayer> worn) {
+        SHIELDS.add(new Shield(counts, worn));
+    }
+}

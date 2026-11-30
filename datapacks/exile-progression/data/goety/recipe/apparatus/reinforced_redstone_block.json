@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    },
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    },
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    },
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    }
+  ],
+  "reagent": {
+    "tag": "c:storage_blocks/redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:reinforced_redstone_block"
+  },
+  "sourceCost": 10
+}

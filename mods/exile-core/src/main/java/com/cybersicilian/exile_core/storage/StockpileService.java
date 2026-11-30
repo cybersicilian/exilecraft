@@ -68,7 +68,7 @@ public final class StockpileService implements StockpileAccess {
     }
 
     /** Takes up to {@code want} from the cell (which holds {@code h}); returns how many were taken. */
-    private static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
+    static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
         int t = Math.min(want, h.count());
         if (t <= 0) return 0;
         if (s.is(StockpileRegistry.PILE.get()) && level.getBlockEntity(bp) instanceof StockpilePileBlockEntity p) {
@@ -186,6 +186,12 @@ public final class StockpileService implements StockpileAccess {
         // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
         // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
         for (BlockPos p : blockEntitiesIn(level, min, max)) {
+            // A remote store (a factory building's controller) counts its far storage as stored here.
+            if (level.getBlockEntity(p) instanceof RemoteStore remote) {
+                IItemHandler far = remote.remoteStore();
+                if (far != null) out.add(far);
+                continue;
+            }
             BlockState s = level.getBlockState(p);
             if (!s.is(StorageRules.ITEMS_ONLY)) continue;
             if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) continue;
@@ -272,10 +278,11 @@ public final class StockpileService implements StockpileAccess {
 
         Item item = left.getItem();
         if (item instanceof BlockItem bi && !(bi.getBlock() instanceof EntityBlock)) {
-            int per = StockpileSizeTable.INSTANCE.perCell();
+            StockpileData data = StockpileData.get((ServerLevel) level);
             BlockState place = bi.getBlock().defaultBlockState();
             // Top up what is already there: piles of this block, and single blocks of it (which become piles).
             for (Stockpiles.Area area : areas(level, a, b)) {
+                int per = data.perCell(area);
                 for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
                     if (left.isEmpty() || per < 2) break;
                     BlockPos bp = StockpileData.block(p);

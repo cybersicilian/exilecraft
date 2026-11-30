@@ -205,6 +205,10 @@ for p, n, a, why in [("fireward_ring", "Fireward Ring", 4, "fire ward verb; cind
                      ("expulsion_ring", "Ring of Expulsion", 3, "knock back attackers; wind charge + silver")]:
     r(ISS, i(p), n, "item", a, why, "recipe", station="exile:arcana_bench", skill="arcana", mech="datapack",
       notes="Verb accessory kept; mithril scrap -> silver")
+r(ISS, i("concentration_amulet"), "Spellguard Charm (Amulet of Concentration)", "item", 5, "silver, chains and epic ink; Arcana 30",
+  "recipe", station="exile:arcana_bench", skill="arcana", mech="datapack",
+  notes="The Spellguard charm (#550): a hit never breaks a held spell (Exile Core Concentrating, #exile_core:spellguard) "
+        "and long casts are not interrupted (Iron's own). Renamed in Core's one_resonance pack")
 for p, n, a, why in [("invisibility_ring", "Ring of Invisibility", 3, "loot only"), ("teleportation_amulet", "Amulet of Teleportation", 6, "loot only"),
                      ("enchanted_ward_amulet", "Amulet of Warding", 5, "loot only"), ("amethyst_resonance_charm", "Amethyst Resonance Charm", 2, "amethyst + leather"),
                      ("lurker_ring", "Ring of the Lurker", 5, "loot only"), ("betrayer_signet", "Signet of the Betrayer", 5, "Tyros drop"),
@@ -213,7 +217,7 @@ for p, n, a, why in [("invisibility_ring", "Ring of Invisibility", 3, "loot only
 for p, n in [("affinity_ring*", "Ring of Affinity (+1 level)"), ("mana_ring", "Ring of Mana"), ("cooldown_ring", "Ring of Recovery"),
              ("cast_time_ring", "Ring of Expediency"), ("silver_ring", "Silver Ring"), ("emerald_stoneplate_ring", "Emerald Stoneplate Ring"),
              ("conjurers_talisman", "Conjurer's Talisman"), ("greater_conjurers_talisman", "Greater Conjurer's Talisman"),
-             ("concentration_amulet", "Amulet of Concentration"), ("heavy_chain_necklace", "Heavy Chain"), ("ring", "ring model")]:
+             ("heavy_chain_necklace", "Heavy Chain"), ("ring", "ring model")]:
     cut(ISS, i(p), n, "item", "Channeling flat bonus; Magic tab verb accessories", "+X% mana/cooldown/level/summon damage (rule 2)")
 
 # ======================================================================= consumables

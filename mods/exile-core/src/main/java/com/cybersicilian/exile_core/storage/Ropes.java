@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
@@ -9,10 +10,8 @@ import com.cybersicilian.exile_core.hints.ExileHints;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -28,8 +27,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Roping stick posts into stockpiles (Ian, 29 Nov 2026). Use cordage on a post to tie a rope to it, then on the next
@@ -40,11 +42,14 @@ import net.neoforged.neoforge.common.Tags;
  * refused with a reason; general quadrilaterals are not supported (the stockpile volume is a box).
  *
  * <p>Cutting a rope (shears or a blade on a post) or breaking a post drops the rope's cordage and dissolves any
- * stockpile it bounded; the blocks stay. The rope a player is holding (tied to one post, not yet strung) is kept in
- * memory per player, and is simply forgotten on a restart.
+ * stockpile it bounded; the blocks stay. The rope a player is holding (tied to one post, not yet strung) stays with
+ * the player ({@link #HOLDING}) through a logout or a restart, until it is strung, untied, or its post is gone.
  */
 public final class Ropes {
-    private static final Map<UUID, GlobalPos> HOLDING = new ConcurrentHashMap<>();
+    /** Where the rope a player holds is tied: a player attachment, so it survives a logout and a restart (#269). */
+    static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
+    private static final Supplier<AttachmentType<GlobalPos>> HOLDING = ATTACHMENTS.register("held_rope",
+            () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO)).serialize(GlobalPos.CODEC).build());
     private static final int TELL_RADIUS = 16;
 
     private Ropes() {}
@@ -58,8 +63,6 @@ public final class Ropes {
         return StockpileSizeTable.INSTANCE.sizeFor(ExileXp.of(player).level(Skill.CONSTRUCTION));
     }
 
-    static void forget(UUID player) { HOLDING.remove(player); }
-
     @Nullable
     private static StickPostBlockEntity post(Level level, BlockPos pos) {
         return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof StickPostBlockEntity p ? p : null;
@@ -72,7 +75,7 @@ public final class Ropes {
         if (here == null) return;
         Stockpiles.Size size = sizeFor(player);
         int reach = size.maxSide() + 1;
-        GlobalPos held = HOLDING.get(player.getUUID());
+        GlobalPos held = player.getExistingDataOrNull(HOLDING);
         StickPostBlockEntity from = held != null && held.dimension().equals(level.dimension()) ? post(level, held.pos()) : null;
 
         if (from == null) {
@@ -80,13 +83,13 @@ public final class Ropes {
                 Cue.no(player, pos);
                 return;
             }
-            HOLDING.put(player.getUUID(), GlobalPos.of(level.dimension(), pos.immutable()));
+            player.setData(HOLDING, GlobalPos.of(level.dimension(), pos.immutable()));
             level.playSound(null, pos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.6f, 1.3f);   // knotted on, paying out
             return;
         }
         BlockPos a = from.getBlockPos();
         if (a.equals(pos)) {
-            HOLDING.remove(player.getUUID());
+            player.removeData(HOLDING);
             level.playSound(null, pos, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 0.6f, 1.3f);
             return;
         }
@@ -123,10 +126,10 @@ public final class Ropes {
 
         List<BlockPos> loop = loop(level, a, pos);
         if (loop == null) {
-            HOLDING.put(player.getUUID(), GlobalPos.of(level.dimension(), pos.immutable()));
+            player.setData(HOLDING, GlobalPos.of(level.dimension(), pos.immutable()));
             return;
         }
-        HOLDING.remove(player.getUUID());
+        player.removeData(HOLDING);
         close(player, level, loop, size);
     }
 

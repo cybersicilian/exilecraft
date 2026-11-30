@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:mud_brick_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_windmill_weave_path",
+      "required": false
+    }
+  ]
+}

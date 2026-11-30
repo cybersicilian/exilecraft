@@ -6,5 +6,7 @@
   "habitat": [
     "minecraft:deep_dark"
   ],
-  "drops": "alexsmobs:entities/skreecher"
+  "drops": "alexsmobs:entities/skreecher",
+  "lore": "exile_core.bestiary.alexsmobs.skreecher.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.skreecher.behaviour"
 }

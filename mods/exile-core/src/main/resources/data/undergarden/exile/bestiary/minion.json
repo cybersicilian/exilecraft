@@ -1,0 +1,10 @@
+{
+  "entity": "undergarden:minion",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "undergarden:undergarden"
+  ],
+  "lore": "exile_core.bestiary.undergarden.minion.lore",
+  "behaviour": "exile_core.bestiary.undergarden.minion.behaviour"
+}

@@ -1,0 +1,27 @@
+{
+  "category": "equipment",
+  "key": {
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "V": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "N": {
+      "item": "celestech:basic_circuit"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    }
+  },
+  "pattern": [
+    "CVC",
+    "CNC",
+    "CPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:holotablet"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -2,6 +2,159 @@
   "family": "ars",
   "about": "Ars Nouveau's job in the Resonant Art (magic-roots.md) is composed utility: forms, effects and augments combined in a spell book to shape the world, plus the Source jar, the enchanting apparatus (the one assembly station) and the ritual brazier (the one ritual system). Fighting is Iron's, single-item infusion is Botania's pool.",
   "mods": {
+    "ars_additions": {
+      "name": "Ars Additions",
+      "subsystems": {
+        "ender_jar": {
+          "name": "The Ender Source Jar: one Source pool everywhere",
+          "pillar": "magic",
+          "act": 8,
+          "role": "Every Ender Source Jar opens onto one shared pool, so Source stored at the base is spent anywhere: Ars' Act 8 vessel.",
+          "takes": [
+            {
+              "from": "ars_nouveau:source",
+              "via": "part",
+              "what": "a Source jar is its base"
+            },
+            {
+              "from": "minecraft:end",
+              "via": "material",
+              "what": "ender pearls and popped chorus fruit"
+            }
+          ],
+          "leaf": "a vessel the player draws on: Source, not items"
+        },
+        "retaliate": {
+          "name": "Retaliate: a spell aimed at your attacker",
+          "pillar": "magic",
+          "act": 8,
+          "role": "A tier III glyph that sends the spell to whatever last hurt you.",
+          "takes": [
+            {
+              "from": "ars_nouveau:glyphs",
+              "via": "host",
+              "what": "scribed into the archmage book"
+            }
+          ],
+          "leaf": "a spell the player casts"
+        },
+        "wixie_apparatus": {
+          "name": "Wixie's Enchanting Apparatus: the apparatus automated",
+          "pillar": "magic",
+          "act": 4,
+          "role": "A wixie charm turns an enchanting apparatus into one that crafts its recipes on a signal from linked storage.",
+          "takes": [
+            {
+              "from": "ars_nouveau:apparatus",
+              "via": "host",
+              "what": "the apparatus it automates"
+            },
+            {
+              "from": "ars_nouveau:workers",
+              "via": "host",
+              "what": "the wixie charm"
+            }
+          ],
+          "leaf": "automation of an existing station: it makes nothing new"
+        }
+      }
+    },
+    "not_enough_glyphs": {
+      "name": "Not Enough Glyphs",
+      "subsystems": {
+        "glyphs": {
+          "name": "More glyphs for the same books: filters, propagators, Trail, Feed, Ride, contingencies",
+          "pillar": "magic",
+          "act": 3,
+          "role": "Glyphs scribed into Ars' own books by tier: target filters and propagators from Act 3, the Plane and Trail forms later, and at Act 8 contingencies, a stored spell that fires on its own when its condition happens (a fall, low health, fire, death).",
+          "takes": [
+            {
+              "from": "ars_nouveau:glyphs",
+              "via": "host",
+              "what": "scribed at the scribe's table into the novice, apprentice and archmage books"
+            },
+            {
+              "from": "ars_nouveau:source",
+              "via": "part",
+              "what": "essences in every glyph recipe"
+            },
+            {
+              "from": "minecraft:end",
+              "via": "drop",
+              "what": "dragon's breath gates the contingencies to Act 8"
+            }
+          ],
+          "leaf": "spells the player casts: a verb, not a resource"
+        }
+      }
+    },
+    "createarscompact": {
+      "name": "Create Ars Nouveau",
+      "subsystems": {
+        "sorcerer_burner": {
+          "name": "The Sorcerer Blaze Burner: Source as Create heat",
+          "pillar": "power",
+          "act": 7,
+          "role": "A burner that burns Source from nearby jars instead of fuel: Heated, and Superheated with four source tubes, under basins and boilers. Magic's one way onto the heat ladder.",
+          "takes": [
+            {
+              "from": "ars_nouveau:source",
+              "via": "power",
+              "what": "Source drawn from jars and relays"
+            },
+            {
+              "from": "ars_nouveau:apparatus",
+              "via": "part",
+              "what": "the source tube is made at the enchanting apparatus"
+            },
+            {
+              "from": "create:processing",
+              "via": "part",
+              "what": "a precision mechanism and electron tube in the engine and tubes"
+            },
+            {
+              "from": "ae2:certus",
+              "via": "material",
+              "what": "certus quartz in the source engine (Act 7)"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 46"
+            }
+          ]
+        }
+      }
+    },
+    "ars_creo": {
+      "name": "Ars Creo",
+      "subsystems": {
+        "contraptions": {
+          "name": "Spells on contraptions: turrets, jars and braziers that ride",
+          "pillar": "magic",
+          "act": 3,
+          "role": "Ars' turrets, Source jars and ritual braziers keep working on a moving Create contraption, so a drill rig or a train casts its spells as it goes: magic rooted in Create's machines.",
+          "takes": [
+            {
+              "from": "ars_nouveau:glyphs",
+              "via": "host",
+              "what": "the turrets and the spells inscribed in them"
+            },
+            {
+              "from": "ars_nouveau:source",
+              "via": "power",
+              "what": "Source jars carried on the contraption"
+            },
+            {
+              "from": "create:contraptions",
+              "via": "host",
+              "what": "pistons, bearings, carts and trains that carry them"
+            }
+          ],
+          "leaf": "spells cast in the world: a verb, not a resource"
+        }
+      }
+    },
     "ars_nouveau": {
       "name": "Ars Nouveau",
       "subsystems": {
@@ -18,7 +171,7 @@
             {"from": "create:contraptions", "via": "part", "what": "glyphs are built from Create parts: mechanical piston (Gust), deployer (Place Block), funnel (Toss), content observer (item detector)", "items": ["create:deployer", "ars_nouveau:glyph_place_block"]}
           ]},
         "source": {"name": "Source gems, Source jars and sourcestone", "pillar": "magic", "act": 3,
-          "role": "Ars' vessel for Resonance and its charged gem: the source gem (Resonium infused in the mana pool) is the part every Ars block is built on; jars hold Source but nothing fills them until the Resonance Bridge's fluid face (#384).",
+          "role": "Ars' vessel for Resonance and its charged gem: the source gem (Resonium infused in the mana pool) is the part every Ars block is built on; jars hold Source, and Create pipes fill them through the Resonance Bridge's fluid face (#384).",
           "takes": [
             {"from": "botania:infusion", "via": "gate", "what": "the source gem is #c:dusts/resonium infused in the mana pool (5,000 mana)"},
             {"from": "chemlib:elements", "via": "material", "what": "#c:dusts/resonium (Core salts, amethyst stand-in today)"},

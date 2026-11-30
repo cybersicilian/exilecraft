@@ -56,13 +56,13 @@ public final class ShopValues {
             paid += trades * ShopPrice.payout(o);
             rest -= trades * need;
         }
-        boolean market = false;
+        boolean market = marketUnit > 0;
         if (rest > 0) {
             for (Buyer b : BUYERS) {
                 Optional<Quote> q = b.quote(player, stack.copyWithCount(rest));
                 if (q.isPresent()) {
                     paid += q.get().copper();
-                    market = q.get().market();
+                    market |= q.get().market();
                     break;
                 }
             }

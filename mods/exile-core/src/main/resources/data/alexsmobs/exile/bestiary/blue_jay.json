@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/blue_jay",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.blue_jay.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.blue_jay.behaviour"
 }

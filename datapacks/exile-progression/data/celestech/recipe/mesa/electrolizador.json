@@ -1,11 +1,18 @@
 {
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "C": {
       "tag": "c:ingots/platinum"
     },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
     "H": {
       "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
     },
     "R": {
       "tag": "c:dusts/redstone"
@@ -15,13 +22,22 @@
     }
   },
   "pattern": [
-    "VCV",
-    "VCV",
-    "HRH"
+    "VCVVCV",
+    "VPVVPV",
+    "FHRRHF"
   ],
   "result": {
     "count": 1,
     "id": "celestech:pem_electrolyzer"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

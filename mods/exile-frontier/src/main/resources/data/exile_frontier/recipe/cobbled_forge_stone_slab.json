@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_frontier:cobbled_forge_stone"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:cobbled_forge_stone_slab",
+    "count": 6
+  }
+}

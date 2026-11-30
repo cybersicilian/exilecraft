@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "dustydecorations:pots_and_pans"
+  }
+}

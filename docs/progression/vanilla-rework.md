@@ -30,7 +30,7 @@ The vanilla furnace is cut. A kiln does what it did that is not ore or food.
   less fuel. Walls keep the rain off, and the fire takes half the pit's time. The hatch needs iron hinges, so the
   built kiln is Act 1. Glazes (glazed terracotta) fire only in a built kiln.
 - **Diegetic.** No menu. You load the kiln through the hatch the way you load the pit: a piece with a sneak-use,
-  fuel with a use. The status goes on the action bar, the pieces stand on the chamber floor where you can see them,
+  fuel with a use. The status is a glance dial over the hatch (docs/feedback.md), the pieces stand on the chamber floor where you can see them,
   and the hatch glows while it burns. An empty hand takes out what has been fired. Create funnels can feed the hatch
   and pull from it (an item handler).
 - **Old furnaces.** `minecraft:furnace` (and every block in `#exile_core:retired_furnaces`, Quark's variant furnaces

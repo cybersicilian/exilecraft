@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_deep_ocean"
   ],
-  "drops": "alexsmobs:entities/giant_squid"
+  "drops": "alexsmobs:entities/giant_squid",
+  "lore": "exile_core.bestiary.alexsmobs.giant_squid.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.giant_squid.behaviour"
 }

@@ -6,9 +6,9 @@
     python3 tools/progression/generators/vanilla/bestiary.py --read [JAR]   refresh spawns.json from vanilla's jar
 
 Sources:
-- bestiary.json (next to this file): kind, lore, behaviour, extra habitat and resistances per mob. "from" borrows
-  another mob's spawn biomes (a mule lives where horses and donkeys do); "job": "proposed" marks a pack job that no
-  doc gives yet, for a human to confirm.
+- bestiary.json (next to this file): kind, lore, behaviour, extra habitat, weaknesses, resistances and level (when
+  not act x 10) per mob. "from" borrows another mob's spawn biomes (a mule lives where horses and donkeys do);
+  "job": "proposed" marks a pack job that no doc gives yet, for a human to confirm.
 - docs/progression/ledger/vanilla.csv: the act (the mob and boss rows).
 - spawns.json: what --read took from the vanilla 1.21.1 jar: each mob's biomes (data/minecraft/worldgen/biome/*.json
   spawners), the structures whose spawn_overrides add it, the biome tags used to shorten lists, and which loot tables
@@ -136,7 +136,7 @@ def table() -> Table:
             biomes |= set(spawns["biomes"].get(other, []))
         habitat = group(biomes, spawns["biome_tags"]) + spawns["structures"].get(mob, []) + row.get("habitat", [])
         species.append(Species(mob, row["kind"], act, tuple(dict.fromkeys(habitat)), row["lore"], row["behaviour"],
-                               tuple(row.get("weaknesses", [])), tuple(row.get("resistances", []))))
+                               tuple(row.get("weaknesses", [])), tuple(row.get("resistances", [])), row.get("level")))
     if errors:
         sys.exit("vanilla bestiary: " + "; ".join(errors))
     return Table(species, has_loot(spawns), frozenset({"minecraft"}), "vanilla bestiary")

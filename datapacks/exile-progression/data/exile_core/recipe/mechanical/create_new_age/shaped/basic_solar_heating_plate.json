@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "I": {
+      "tag": "c:ingots/nickel"
+    },
+    "P": {
+      "item": "create_new_age:heat_pipe"
+    }
+  },
+  "pattern": [
+    "GGGGG",
+    "CPCPC",
+    "IFFFI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_new_age:basic_solar_heating_plate"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ]
+}

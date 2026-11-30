@@ -1,6 +1,13 @@
 {
+  "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "M": {
+      "tag": "c:plates/steel"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
     "a": {
       "tag": "c:ingots/steel"
     },
@@ -12,13 +19,22 @@
     }
   },
   "pattern": [
-    "aba",
-    "c a",
-    "aba"
+    "aabaa",
+    "c   a",
+    "aMPMa"
   ],
   "result": {
     "count": 1,
     "id": "ae2:inscriber"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }
