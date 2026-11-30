@@ -15,6 +15,7 @@
     "VineryBarrelMixin",
     "VineryStompMixin",
     "CookingPotMealMixin",
+    "CookingPotHandUseMixin",
     "CuttingBoardWorkMixin",
     "FarmersItemDropMixin",
     "BakingMatWorkMixin",
