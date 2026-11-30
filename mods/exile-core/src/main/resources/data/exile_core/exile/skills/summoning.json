@@ -1,7 +1,7 @@
 {
   "skill": "summoning",
   "area": "fight",
-  "trained_by": "Commanding constructs, whips and sentries in a fight",
+  "trained_by": "Commanding constructs, whips, sentries and a warband of clay soldiers in a fight: a hostile your minion kills pays you",
   "stations": "None",
   "root": {
     "name": "Summoning",
@@ -22,7 +22,7 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "one construct"
+      "text": "one construct, and a warband of four clay soldiers (one more every ten levels)"
     },
     {
       "level": 20,

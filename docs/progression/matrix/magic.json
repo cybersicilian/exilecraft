@@ -2,6 +2,30 @@
   "family": "magic",
   "about": "Iron's Spells is the pack's one combat-magic engine (schools open by act, scrolls written at the Arcana bench); Create: Enchantment Industry is Liquid Resonance and the Create machines that automate Apothic Enchanting and Apotheosis. Ars, Botania and Neo Vitae take Iron's schools as their reagent gates (magic-roots.md).",
   "mods": {
+    "clay": {
+      "name": "Clay Soldiers (Friendsgiving port)",
+      "subsystems": {
+        "warband": {
+          "name": "The warband",
+          "pillar": "fight",
+          "act": 1,
+          "role": "Summoning's swarm: clay soldiers you set down, arm from the ground and send against your foes.",
+          "takes": [
+            {
+              "from": "irons_spellbooks:scribing",
+              "via": "part",
+              "what": "common ink writes the word on the clay"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Summoning sets the warband's size; kills train it"
+            }
+          ],
+          "leaf": "fight: nothing is made from it; the Command Post orders them (exile_command commandable tag)"
+        }
+      }
+    },
     "farmers_spell": {
       "name": "Farmer's Spell 'n Spell Book",
       "subsystems": {

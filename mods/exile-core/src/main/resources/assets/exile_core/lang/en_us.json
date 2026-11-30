@@ -2252,6 +2252,7 @@
   "exile_core.guide.bug_bible.56": "Gazelle: savanna\nGoober: paleontology dig site\nKangaroo: savanna\nKid goat: mountains\nLamb: grassland\nMoobloom: flower forest",
   "exile_core.spellcraft.beyond_cast": "A circle %s spell is beyond you: your Channeling reaches circle %s",
   "exile_core.spellcraft.beyond_write": "A circle %s spell is beyond your pen: your Arcana writes to circle %s",
+  "exile_core.warband.full": "Your warband is full at %s: Summoning lets you field more",
   "exile_core.spellcraft.card_spent": "%s has no charges left",
   "item.exile_core.test_wand": "Test Wand",
   "item.exile_core.test_wand.slots": "Cards: %s of %s",

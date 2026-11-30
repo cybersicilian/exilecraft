@@ -12554,6 +12554,14 @@
       "required": false
     },
     {
+      "id": "clay:disruptor/obsidian",
+      "required": false
+    },
+    {
+      "id": "clay:disruptor/terracotta",
+      "required": false
+    },
+    {
       "id": "complicated_bees:apiarist_boots",
       "required": false
     },
@@ -21579,6 +21587,222 @@
     },
     {
       "id": "createornithopterglider:wing_mesh_yellow",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:advanced_tilt_adapter",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:assembler_stick",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:assembly_gauge",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:auto_glue",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:cable",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:cable_hub",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:cable_relay",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:cable_spool",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:contraption_remover",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:coral",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:coral_bucket",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:coral_generator",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:creative_thruster",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:creative_vector_thruster",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:crushed_raw_platinum",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:deepslate_platinum_ore",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:fluid_lens",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:focus_lens",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:glass_platinum_pipe",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:glued_contraption_cloner",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:glued_contraption_mover",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:hydropump",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:invisibility_lens",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:liquid_burner",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:optical_lens",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:pine_resin",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:platinum_block",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:platinum_fluid_tank",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:platinum_fluid_vessel",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:platinum_ingot",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:platinum_nugget",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:platinum_ore",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:platinum_pipe",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:platinum_sheet",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:propulsion_core/depleted_core",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:propulsion_core/depleted_ring1",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:propulsion_core/depleted_ring2",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:propulsion_core/ring1",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:propulsion_core/ring2",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:raw_platinum",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:raw_platinum_block",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:reaction_wheel",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:redstone_transmission",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:solid_burner",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:stirling_engine",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:super_bucket",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:symmetric_wing",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:tempered_wing",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:tilt_adapter",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:toolgun",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:turpentine",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:turpentine_bucket",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:unfinished_lens",
+      "required": false
+    },
+    {
+      "id": "createpropulsion:wing",
       "required": false
     },
     {

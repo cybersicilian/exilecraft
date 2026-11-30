@@ -2,6 +2,81 @@
   "family": "vehicles",
   "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Create: Transcontinental lays old railway lines across the world from the start, and Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Simulated, Offroad and Aeronautics build physics vehicles on Sable from Act 3, airships at Act 8; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3.",
   "mods": {
+    "createpropulsion": {
+      "name": "Create Propulsion: Simulated",
+      "subsystems": {
+        "thrusters": {
+          "name": "Thrusters",
+          "pillar": "move",
+          "act": 4,
+          "role": "Thrust without rotation on Sable ships: solid fuel (4), throttled liquid fuel and vectoring (5), electric (7), ion vectoring and the vector core (8), fuel-free RCS (9).",
+          "takes": [
+            {
+              "from": "aeronautics:airships",
+              "via": "host",
+              "what": "the assembled ship it pushes"
+            },
+            {
+              "from": "createdieselgenerators:fuels",
+              "via": "fluid",
+              "what": "biodiesel, ethanol and plant oil"
+            },
+            {
+              "from": "oritech:oil",
+              "via": "fluid",
+              "what": "diesel, a richer fuel",
+              "optional": true
+            },
+            {
+              "from": "oritech:power",
+              "via": "power",
+              "what": "J for the ion thrusters",
+              "optional": true
+            },
+            {
+              "from": "rocketnautics:space",
+              "via": "host",
+              "what": "RCS attitude jets in vacuum",
+              "optional": true
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 22 to 65"
+            }
+          ],
+          "leaf": "motion: nothing is made from it"
+        },
+        "wings": {
+          "name": "Copycat wings",
+          "pillar": "move",
+          "act": 4,
+          "role": "Lift from forward speed, in any block's look.",
+          "takes": [
+            {
+              "from": "aeronautics:airships",
+              "via": "host",
+              "what": "the ship they lift"
+            }
+          ],
+          "leaf": "motion: nothing is made from it"
+        },
+        "cockpit": {
+          "name": "Lidar, converter, hush kit",
+          "pillar": "move",
+          "act": 4,
+          "role": "A rangefinder signal, a throttle curve, a quieter thruster.",
+          "takes": [
+            {
+              "from": "create:signals",
+              "via": "hook",
+              "what": "redstone links and analog signals"
+            }
+          ],
+          "leaf": "control: nothing is made from it"
+        }
+      }
+    },
     "aeroworks": {
       "name": "Create: Aeroworks",
       "subsystems": {

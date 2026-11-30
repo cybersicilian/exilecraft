@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:snow_block"
+    },
+    "S": {
+      "item": "irons_spellbooks:common_ink"
+    }
+  },
+  "pattern": [
+    "DSD",
+    "D D"
+  ],
+  "result": {
+    "count": 2,
+    "id": "clay:horse/snowy"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "clay"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}
