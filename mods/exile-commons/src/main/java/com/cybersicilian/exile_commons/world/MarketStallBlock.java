@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.alchemy.SenseVerbs;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.EconomyData;
@@ -97,7 +98,7 @@ public final class MarketStallBlock extends Block {
 
     private static double factor(SettlementData.Town town, TownspersonEntity merchant, Player player) {
         return town.settlement.person(merchant.getUUID()).map(p -> Mood.priceFactor(p.needs.mood())
-                * Relationship.priceFactor(p.relationship(player.getUUID()))).orElse(1.0);
+                * Relationship.priceFactor(p.relationship(player.getUUID()))).orElse(1.0) * SenseVerbs.priceFactor(player);
     }
 
     private static void traded(ServerLevel level, SettlementData.Town town, TownspersonEntity merchant, Player player) {

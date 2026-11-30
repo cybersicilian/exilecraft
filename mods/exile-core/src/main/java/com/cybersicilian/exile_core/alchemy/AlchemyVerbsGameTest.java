@@ -68,6 +68,19 @@ public final class AlchemyVerbsGameTest {
         h.succeed();
     }
 
+    /** The senses wave (#1029): silvertongue cuts a merchant's price by grade; the weatherglass reads the sky. */
+    @GameTest(template = "empty")
+    public static void silvertongueAndWeatherglassRead(GameTestHelper h) {
+        ServerPlayer p = SpellcraftTestKit.caster(h, "alchemy-senses");
+        AlchemyEffects.data(p).clearActive();
+        h.assertTrue(SenseVerbs.priceFactor(p) == 1, "no draught, full price");
+        drink(p, SenseVerbs.SILVERTONGUE);
+        h.assertTrue(SenseVerbs.priceFactor(p) < 1, "silvertongue lowers the price: " + SenseVerbs.priceFactor(p));
+        h.assertTrue(!SenseVerbs.forecast(h.getLevel()).getString().isEmpty(), "the weatherglass reads the sky");
+        AlchemyEffects.data(p).clearActive();
+        h.succeed();
+    }
+
     /** Radiation sickness is the iodine draught's to purge, not the town healer's (#1037). */
     @GameTest(template = "empty")
     public static void theIodineDraughtPurgesRadiationSickness(GameTestHelper h) {

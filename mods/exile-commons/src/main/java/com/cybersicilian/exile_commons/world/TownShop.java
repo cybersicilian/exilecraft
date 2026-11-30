@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.alchemy.SenseVerbs;
 import com.cybersicilian.exile_commons.commission.Commission;
 import com.cybersicilian.exile_commons.commission.CommissionData;
 import com.cybersicilian.exile_commons.commission.Commissions;
@@ -125,9 +126,12 @@ public final class TownShop {
         return new Stall(held.offers(), fresh.lots(), fresh.wares(), fresh.builtAt());
     }
 
-    /** What townsfolk charge this customer over the market's price: more while grimy (Hygiene, #909). */
+    /**
+     * What townsfolk charge this customer over the market's price: more while grimy (Hygiene, #909), less under a
+     * silvertongue draught (Exile Core alchemy, #1029).
+     */
     static double markup(@Nullable Player customer) {
-        return customer == null ? 1.0 : Hygiene.priceFactor(Grime.grimy(customer));
+        return customer == null ? 1.0 : Hygiene.priceFactor(Grime.grimy(customer)) * SenseVerbs.priceFactor(customer);
     }
 
     /** Townsfolk turn away a customer who is grimy and sick (Hygiene, #909). */
