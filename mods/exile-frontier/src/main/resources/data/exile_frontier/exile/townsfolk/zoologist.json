@@ -8,7 +8,7 @@
       "supplementaries:cage"
     ]
   },
-  "room": "bedroom",
+  "room": "museum",
   "dialogue": {
     "greet": [
       "exile_frontier.zoologist.greet.1",

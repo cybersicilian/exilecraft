@@ -67,7 +67,7 @@ data in `mods/exile-frontier/src/main/resources/data/exile_frontier/exile/townsf
 | Herbalist | Dryad | the Tolling Ring falls | 1 | Sells seeds and saplings; reads the town's pollution | in (`exile_commons:read_air`; seeds that grow wild here aren't sold) |
 | Angler | Angler | someone in town holds a fish | 0 | Sells Tide hooks by act; asks for one fish a day | in (`exile_commons:fish_request`) |
 | Arcanist | Wizard | someone in town holds an Iron's scroll (stand-in for the Splinter Matriarch's fall) | 2 | Sells Iron's inks, rarer down the ladder (legendary after the Wither) | in; arrival #724 |
-| Zoologist | Zoologist | someone in town holds a jar or cage (stand-in for a museum room) | 2 | Sells jars and cages for terrariums; buys critters | in (`exile_commons:buy_critters`); museum room #724 |
+| Zoologist | Zoologist | the town has a museum room and someone in town holds a jar or cage | 2 | Sells jars and cages for terrariums; buys critters | in (`exile_commons:buy_critters`), arrives on the museum |
 | Hexer | Witch Doctor | any Goety boss falls (`killed/goety`) | 5 | Sells the dark wand, focus bag and first foci | in |
 
 Ian kept all seven proposed specialists (2026-11-29). Arrival order (`order`): Wayfinder 0, Angler 5, Peddler 10,
