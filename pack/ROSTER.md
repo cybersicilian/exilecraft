@@ -45,6 +45,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 |---|---|---|---|---|
 | Iron's Spells 'n Spellbooks | `irons-spells-n-spellbooks` | 1.21.1-3.16.4 | LicenseRef-All-Rights-Reserved |  |
 | Ars Nouveau | `ars-nouveau` | 1.21.1-5.13.5 | LicenseRef-All-Rights-Reserved | Glyph spellcraft on Iron's schools and a Source workshop, from Act 3 (docs/progression/magic-roots.md, #382) |
+| Ars Creo | `ars-creo` | 5.4.0 | ARR | Ars' turrets, Source jars and ritual braziers keep working on moving Create contraptions (Act 3, the first turret). Its Starbuncle Wheel is cut: Create makes rotation (#862) |
 | Botania | `botania` (maven URL) | 1.21.1-457-SNAPSHOT | Botania License | **Pre-release**: upstream's 1.21.1 beta port, pinned to one snapshot. The working garden, from Act 3 (#382) |
 | Neo Vitae | `neovitae` | 1.21.1-1.1.54 | MIT | Blood Magic's NeoForge 1.21.1 rewrite (Blood Magic itself has no 1.21.1 release). The blood school's deep end, from Act 5 (#382) |
 | Modonomicon | `modonomicon` | 1.21.1-neoforge-1.123.1 | MIT AND CC-BY-4.0 | Library for Neo Vitae's guide book |

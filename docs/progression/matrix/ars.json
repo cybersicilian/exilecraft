@@ -2,6 +2,35 @@
   "family": "ars",
   "about": "Ars Nouveau's job in the Resonant Art (magic-roots.md) is composed utility: forms, effects and augments combined in a spell book to shape the world, plus the Source jar, the enchanting apparatus (the one assembly station) and the ritual brazier (the one ritual system). Fighting is Iron's, single-item infusion is Botania's pool.",
   "mods": {
+    "ars_creo": {
+      "name": "Ars Creo",
+      "subsystems": {
+        "contraptions": {
+          "name": "Spells on contraptions: turrets, jars and braziers that ride",
+          "pillar": "magic",
+          "act": 3,
+          "role": "Ars' turrets, Source jars and ritual braziers keep working on a moving Create contraption, so a drill rig or a train casts its spells as it goes: magic rooted in Create's machines.",
+          "takes": [
+            {
+              "from": "ars_nouveau:glyphs",
+              "via": "host",
+              "what": "the turrets and the spells inscribed in them"
+            },
+            {
+              "from": "ars_nouveau:source",
+              "via": "power",
+              "what": "Source jars carried on the contraption"
+            },
+            {
+              "from": "create:contraptions",
+              "via": "host",
+              "what": "pistons, bearings, carts and trains that carry them"
+            }
+          ],
+          "leaf": "spells cast in the world: a verb, not a resource"
+        }
+      }
+    },
     "ars_nouveau": {
       "name": "Ars Nouveau",
       "subsystems": {
