@@ -313,5 +313,10 @@
   "modifier.exile_tinkers.hushed.description": "On a weapon, its hits and kills send no vibration. On armour, your footsteps and landings send none. Sculk, the Warden and every listener stay deaf to you.",
   "modifier.exile_tinkers.displace": "Displace",
   "modifier.exile_tinkers.displace.flavor": "Space folds around the blow",
-  "modifier.exile_tinkers.displace.description": "A sprinting, fully charged hit ends with you behind the target. An arrow pulls its target toward you instead of pushing it away."
+  "modifier.exile_tinkers.displace.description": "A sprinting, fully charged hit ends with you behind the target. An arrow pulls its target toward you instead of pushing it away.",
+  "material.exile_tinkers.adamant": "Adamant",
+  "material.exile_tinkers.adamant.flavor": "The harder the stone, the harder it bites",
+  "modifier.exile_tinkers.hardbite": "Hardbite",
+  "modifier.exile_tinkers.hardbite.flavor": "Harder stone, deeper bite",
+  "modifier.exile_tinkers.hardbite.description": "Mines faster the more blast-resistant the block: little gain on stone, up to eight times the tool's speed multiplier on obsidian and ancient debris."
 }

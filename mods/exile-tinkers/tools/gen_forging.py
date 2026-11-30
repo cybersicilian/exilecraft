@@ -52,6 +52,9 @@ METALS = {
                        treatment="quench", quench_in=["exile_tinkers:water", "exile_tinkers:brine"]),
     "forgotten": dict(tag="c:ingots/forgotten_metal", material="exile_tinkers:forgotten", work_temp=1500, anvil=2,
                       treatment="hot_work"),
+    # Oritech's adamant (#934), Act 7: hot-worked at a seething blaze on the steel anvil, like cobalt.
+    "adamant": dict(tag="c:ingots/adamant", material="exile_tinkers:adamant", work_temp=1500, anvil=2,
+                    treatment="hot_work"),
 }
 # Materials-tab metals with no row, and why (#305).
 NO_ROW = {
@@ -59,7 +62,8 @@ NO_ROW = {
     "brass": "casts cleanly; not a Tinkers material in the pack",
     "platinum": "Tinkers' platinum has no tool stats (catalysts and coins, not gear)",
     "netherite": "no Tinkers material in this Tinkers build; add a hot-worked row (1500 °C, steel anvil) with one",
-    "verdigris alloy, starsteel, adamant, duratium, engine bronze": "not Tinkers materials yet; rows come with them",
+    "verdigris alloy, starsteel": "no ingot in the pack yet (#934); rows come with them",
+    "duratium, engine bronze, gunmetal, drill carbide": "machine metals, not gear (material roles, #404)",
     "nickel, energite, biosteel, prometheum": "machine metals, not gear",
 }
 # Ingot tags the pack's own metals need (Frontier makes the ingots; Tinkers tags its own).

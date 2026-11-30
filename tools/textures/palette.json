@@ -42,6 +42,7 @@
     "adamant": ["1f3a5b", "2d5783", "3f79a8", "5a9bc9", "7fbce0", "a9d7ef", "d6eefa"],
     "energite": ["3c1340", "5f1d62", "842b84", "a73fa4", "c55fc0", "dd8ad7", "f0bdec"],
     "fluxite": ["26164e", "3a2172", "512f93", "6a43b2", "8763cd", "a78be1", "ccb8f2"],
+    "cast_iron": ["1d1c1e", "2c2a2c", "3e3b3c", "54504f", "6d6866", "8a847f", "aca59d"],
     "cassiterite": ["1c1411", "2e201a", "453024", "5f4230", "7e5a3c", "b08452"],
     "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"],
     "manasteel": ["0f1d3d", "1a3366", "24508f", "2f6db8", "4a90d9", "7ab8ee", "c8e8ff"],

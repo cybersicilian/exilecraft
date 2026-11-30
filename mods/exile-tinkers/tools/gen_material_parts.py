@@ -43,9 +43,15 @@ PALETTES = {
     "froststeel": R["froststeel"],
     "utherium": R["utherium"],
     "forgotten": R["forgotten_metal"],
+    # Oritech's adamant (#934): Hardbite, a mining head only, so no armour sprites
+    "adamant": R["adamant"],
 }
+# Tinkers' own materials the pack recolours in place (#934): pig iron is the pack's cast iron (gear ledger: pig iron
+# merged into #c:ingots/cast_iron), so its parts are cast iron's graphite grey, not Tinkers' pink. These overwrite
+# Tinkers' pre-recoloured sprites under assets/tconstruct, and its render info, so its generator agrees.
+RECOLOURED = {"pig_iron": R["cast_iron"]}
 # materials without armour stats skip Tinkers' armour bases, and their render info names the stats they support
-TOOL_ONLY = {"utherium": ["head", "handle", "binding", "limb"]}
+TOOL_ONLY = {"utherium": ["head", "handle", "binding", "limb"], "adamant": ["head", "handle", "binding"]}
 ARMOUR = ("/tool/armor/", "/plate/", "/travelers/")
 TEMPLATE = "_tconstruct_copper.png"   # the parts Tinkers recolours for a metal
 
@@ -82,6 +88,12 @@ def outputs(jar_path: str) -> dict[str, bytes]:
             base = n[: -len(TEMPLATE)]
             img = Image.open(io.BytesIO(z.read(base + ".png")))
             meta = base + ".png.mcmeta"
+            for material, ramp in RECOLOURED.items():
+                rel = os.path.relpath(f"{base}_tconstruct_{material}.png", "assets")
+                if f"{base}_tconstruct_{material}.png" in names:
+                    buf = io.BytesIO()
+                    recolour(img, ramp).save(buf, "PNG")
+                    out[rel] = buf.getvalue()
             for material, ramp in PALETTES.items():
                 if material in TOOL_ONLY and any(a in base for a in ARMOUR):
                     continue
@@ -91,6 +103,12 @@ def outputs(jar_path: str) -> dict[str, bytes]:
                 out[rel] = buf.getvalue()
                 if meta in names:
                     out[rel + ".mcmeta"] = z.read(meta)
+        for material, ramp in RECOLOURED.items():
+            info = json.loads(z.read(f"assets/tconstruct/tinkering/materials/{material}.json"))
+            info["color"] = "FF" + ramp[5].upper()
+            info["generator"]["transformer"]["color_mapping"]["palette"] = {
+                f"{s:03d}": "FF" + h.upper() for s, h in zip(STOPS, ramp)}
+            out[f"tconstruct/tinkering/materials/{material}.json"] = (json.dumps(info, indent=2) + "\n").encode()
     for material, ramp in PALETTES.items():
         out[f"exile_tinkers/tinkering/materials/{material}.json"] = (
             json.dumps(render_info(material, ramp), indent=2) + "\n").encode()

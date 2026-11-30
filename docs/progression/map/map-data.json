@@ -24374,28 +24374,28 @@
    "mods": 234
   },
   "ledger": {
-   "rows": 22850,
+   "rows": 22855,
    "byChange": {
-    "keep": 10015,
+    "keep": 10024,
     "loot": 520,
-    "cut": 5748,
+    "cut": 5749,
     "hide": 2221,
-    "hook": 709,
+    "hook": 696,
     "retag": 49,
     "recipe": 1446,
-    "config": 82,
-    "gate": 1013,
+    "config": 84,
+    "gate": 1015,
     "merge": 873,
-    "worldgen": 174
+    "worldgen": 178
    },
    "byActChange": {
     "1": {
-     "keep": 1904,
-     "hook": 86,
+     "keep": 1905,
+     "hook": 85,
      "hide": 442,
      "recipe": 401,
      "loot": 50,
-     "worldgen": 28,
+     "worldgen": 29,
      "retag": 13,
      "merge": 204,
      "gate": 78,
@@ -24406,9 +24406,9 @@
      "loot": 47,
      "keep": 828,
      "recipe": 58,
-     "hook": 35,
+     "hook": 34,
      "hide": 37,
-     "worldgen": 13,
+     "worldgen": 14,
      "config": 13,
      "merge": 53,
      "gate": 47
@@ -24441,30 +24441,30 @@
      "loot": 24,
      "recipe": 49,
      "gate": 219,
-     "keep": 463,
+     "keep": 465,
      "hide": 148,
      "worldgen": 37,
-     "config": 6,
+     "config": 7,
      "merge": 105,
-     "hook": 130,
+     "hook": 128,
      "retag": 2,
-     "cut": 2
+     "cut": 3
     },
     "cut": {
      "cut": 5739
     },
     "0": {
      "hide": 948,
-     "hook": 66,
-     "keep": 3604,
+     "hook": 57,
+     "keep": 3610,
      "merge": 191,
      "loot": 74,
-     "config": 24,
+     "config": 25,
      "recipe": 409,
      "cut": 4,
-     "gate": 7,
+     "gate": 9,
      "retag": 14,
-     "worldgen": 36
+     "worldgen": 38
     },
     "6": {
      "keep": 278,
@@ -24659,9 +24659,9 @@
      "9": 1
     },
     "frameworks": {
-     "0": 8,
+     "0": 10,
      "3": 7,
-     "1": 9,
+     "1": 10,
      "7": 6,
      "9": 1,
      "8": 3
@@ -24670,7 +24670,7 @@
      "1": 143,
      "0": 220,
      "4": 79,
-     "8": 32,
+     "8": 33,
      "3": 48,
      "2": 38,
      "5": 34,
@@ -24709,7 +24709,7 @@
     },
     "late-tech": {
      "7": 231,
-     "8": 428,
+     "8": 429,
      "9": 402,
      "0": 4,
      "10": 112

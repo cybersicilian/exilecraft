@@ -2767,3 +2767,13 @@ the measure of success is the curve.
 4. **Enderite waits for its ore.** The Displace modifier is built and tested; the Enderite ore, ingot and Tinkers
    material that carry it are not (no Enderite item exists since Cataclysm left), so the Act 8 cells stay `designed`.
 
+## Remaining mod metals (#934, 30 Nov 2026)
+
+1. **Adamant is a mining head only** (head, handle, binding; no armour, limb or grip): Hardbite adds
+   `min(8, resistance^0.33 - 1.8)` times the tool's speed multiplier, nothing on stone (6), about +8 on obsidian and
+   ancient debris (1200). It is the mirror of Tinkers' Blasting (fast on soft blocks), so the two never overlap.
+   Hot-worked at 1500 °C on the steel anvil, like cobalt. Loaded only with Oritech.
+2. **Cast iron is Tinkers' pig iron, renamed and recoloured** to a graphite grey ramp (`cast_iron` in palette.json);
+   its ingots are already merged into `#c:ingots/cast_iron`. Its trait (Dense) stays.
+3. **Brass stays a machine metal** (material roles: Create's precision tier), not a Tinkers material.
+4. **Verdigris alloy (Sunfed) and starsteel wait for their ingots**: neither has an item in the pack yet.

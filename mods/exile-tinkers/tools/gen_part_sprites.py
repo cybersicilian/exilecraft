@@ -52,6 +52,9 @@ def materials(jar_path: str) -> list[tuple[str, list[str], set[str] | None]]:
         for n in sorted(z.namelist()):
             if n.startswith("assets/tconstruct/tinkering/materials/") and n.endswith(".json"):
                 info = json.loads(z.read(n))
+                ours = os.path.join(RES, n[len("assets/"):])  # a Tinkers material the pack recolours (pig iron)
+                if os.path.exists(ours):
+                    info = json.load(open(ours))
                 ramp = palette(info)
                 if ramp:
                     stats = {s.split(":")[1] for s in info["generator"].get("supported_stats", [])} or None
