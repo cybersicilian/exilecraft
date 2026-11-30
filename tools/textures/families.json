@@ -57,6 +57,7 @@
    {"out": "block/cracked_foundry_bricks", "block": "cracked_foundry_bricks", "draw": "cracked_foundry_bricks", "compare": "block/cracked_stone_bricks", "role": "cracked_bricks"},
    {"out": "block/foundry_tiles", "block": "foundry_tiles", "draw": "foundry_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
    {"out": "block/cracked_foundry_tiles", "block": "cracked_foundry_tiles", "draw": "cracked_foundry_tiles", "compare": "block/cracked_deepslate_tiles"},
+   {"out": "block/foundry_shingles", "block": "foundry_shingles", "draw": "foundry_shingles", "compare": "block/deepslate_tiles", "role": "shingles"},
    {"out": "block/polished_foundry_stone", "block": "polished_foundry_stone", "draw": "polished_foundry_stone", "compare": "block/polished_andesite", "role": "polished", "ctm": true},
    {"out": "block/chiseled_foundry_stone", "block": "chiseled_foundry_stone", "draw": "chiseled_foundry_stone", "compare": "block/chiseled_stone_bricks", "role": "chiseled"},
    {"out": "block/foundry_stone", "block": "foundry_stone", "draw": "foundry_stone", "compare": "block/stone", "role": "raw"},
@@ -75,8 +76,9 @@
    {"out": "block/polished_forge_stone", "block": "polished_forge_stone", "draw": "polished_forge_stone", "compare": "block/polished_blackstone", "role": "polished", "ctm": true},
    {"out": "block/forge_tiles", "block": "forge_tiles", "draw": "forge_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
    {"out": "block/cracked_forge_tiles", "block": "cracked_forge_tiles", "draw": "cracked_forge_tiles", "compare": "block/cracked_deepslate_tiles"},
+   {"out": "block/forge_shingles", "block": "forge_shingles", "draw": "forge_shingles", "compare": "block/deepslate_tiles", "role": "shingles"},
    {"out": "block/mossy_forge_bricks", "block": "mossy_forge_bricks", "draw": "mossy_forge_bricks", "compare": "block/mossy_stone_bricks", "role": "mossy_bricks", "chipped": false},
-   {"out": "block/forge_pillar", "block": "forge_pillar", "draw": "forge_pillar", "compare": "block/purpur_pillar", "role": "pillar", "kind": "pillar", "end": "block/forge_pillar_top"},
+   {"out": "block/forge_pillar", "block": "forge_pillar", "draw": "forge_pillar", "compare": "block/purpur_pillar", "role": "pillar", "kind": "pillar", "end": "block/forge_pillar_top", "glow_model": false},
    {"out": "block/forge_pillar_top", "draw": "forge_pillar_top", "compare": "block/purpur_pillar_top"},
    {"out": "block/cut_forge_stone", "block": "cut_forge_stone", "draw": "cut_forge_stone", "compare": "block/smooth_stone", "role": "create_cut"}
   ]},

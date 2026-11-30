@@ -1,0 +1,180 @@
+{
+  "undergarden:droopvine_item": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 7,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "undergarden:underbeans": {
+    "calories": 120,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "root"
+  },
+  "undergarden:roasted_underbeans": {
+    "calories": 250,
+    "carbs": 10,
+    "protein": 4,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "undergarden:blisterberry": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "undergarden:rotten_blisterberry": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "never",
+    "poison": 0.8
+  },
+  "undergarden:goo_ball": {
+    "calories": 40,
+    "carbs": 2,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "never",
+    "poison": 0.3
+  },
+  "undergarden:gloomgourd_pie": {
+    "calories": 900,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 8,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "undergarden:raw_dweller_meat": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "undergarden:dweller_steak": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "undergarden:raw_gwibling": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "undergarden:cooked_gwibling": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "undergarden:raw_gloomper_leg": {
+    "calories": 250,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "undergarden:gloomper_leg": {
+    "calories": 350,
+    "carbs": 0,
+    "protein": 11,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "undergarden:blood_globule": {
+    "calories": 60,
+    "carbs": 0,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "never",
+    "poison": 0.3
+  },
+  "undergarden:bloody_stew": {
+    "calories": 450,
+    "carbs": 8,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "undergarden:inky_stew": {
+    "calories": 450,
+    "carbs": 8,
+    "protein": 4,
+    "fat": 2,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "undergarden:indigo_stew": {
+    "calories": 450,
+    "carbs": 8,
+    "protein": 4,
+    "fat": 2,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "undergarden:veiled_stew": {
+    "calories": 450,
+    "carbs": 8,
+    "protein": 4,
+    "fat": 2,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "undergarden:slop_bowl": {
+    "calories": 200,
+    "carbs": 6,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked",
+    "poison": 0.2
+  }
+}

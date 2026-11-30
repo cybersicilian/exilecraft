@@ -1712,7 +1712,7 @@
     {
       "id": "crittersandcompanions:grappling_hook",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "crittersandcompanions:iron_dragonfly_armor",
@@ -6265,6 +6265,26 @@
     },
     {
       "id": "variantsandventures:verdant_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:cooked_turkey_meat",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_meat",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_spawn_egg",
       "act": 0,
       "change": "hide"
     }

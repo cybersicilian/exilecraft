@@ -109,8 +109,11 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 7. **Pack materials and units.** Recipes use `#c:` tags (Almost Unified picks the one item), never a specific item from
    another mod. One item per element (ChemLib) and per alloy. Energy in J and W, fluids in mB (`#35`); fuels come from
    the one fuel table.
-8. **No vanilla XP, no emeralds.** XP costs become Resonance; emerald trades become the four coins
-   (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`).
+8. **No vanilla XP; emeralds are a gem, never money** (Ian, 2026-11-29). XP costs become Resonance; emerald trades
+   become the four coins (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`). The emerald itself
+   stays, mined in mountains at Act 2, with three jobs only: the Tinkers emerald modifier and reinforcement, the
+   emerald block and its looks, and a gem for the gem systems. No trade, shop, merchant, price or loot coin pool takes
+   or gives emeralds; a merchant's emerald offer becomes coins (#640).
 9. **Never leave a hole.** Cut only what has a working replacement in the pack today. If the replacement is ours and
    not built yet (stations, wiring, stockpiles, the Ledger), the row is `hook` with `replaced_by` and the issue: the
    thing stays playable until the hook lands, and the ledger says what happens then.
@@ -140,7 +143,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   index, and Exile Core's act and gate table `data/exile_core/exile/progression/<family>.json`. Run
   `python3 tools/progression/build.py --index DIR --write` (it also validates every row; without `--write` it only
   reports what would change).
-- **After any family generator runs**: `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
+- **After any family generator runs**: `python3 tools/progression/scrub_gear_loot.py` (rebuilds any cut vanilla gear a
+  loot table rolls as its Tinkers replacement, rule 6), then `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
   ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
   `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.
   `tools/progression/consolidate.py` lists look-alikes, dead ends and single-use chains per family.
@@ -204,10 +208,12 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `create-core` | create, create_connected, gnkinetics, petrolsparts, petrolpark, createcasing, create_mixed_casing, create_power_loader, create_mobile_packages, frogport_overhaul, create_pattern_schematics, createschematicchecker, smart_bounds, extendedwrenches, create_things_and_misc, create_dragons_plus, createcobblestone, create_ultimate_factory, mechanicals, struts, numismatics |
 | `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass, createhorsepower |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
-| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, createornithopterglider, create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, horseman, astikorcartsredux |
-| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, vinery, oceansdelight, amcdelight, accdelight |
-| `brewing` | brewinandchewin; the keg ferments every drink and cheese (Act 1); Vinery's barrel, which only makes and ages wine, is the food family's (#572) |
-| `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, butterflies |
+| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, astikorcartsredux, horseman|
+| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, culturaldelights, accdelight, amcdelight, oceansdelight |
+| `brewing` | brewinandchewin, vinery; the keg ferments every drink and cheese (Act 1), Vinery's barrel makes and ages wine only, vineyards by biome (`docs/guns-and-brewing.md`, #572) |
+| `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint, butterflies|
+
+| `weathering` | immersive_weathering; moss, cracks and rust carried to every fitting block family in the pack (`families/weathering.md`) |
 | `storage` | ae2, ae2wtlib, megacells, extendedae, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph, trashslot |
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
@@ -220,6 +226,10 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `aether` | aether, integrated_aether, aether_enhanced_extinguishing; The Aether (Acts 5-7, opened by the Gale Orrery) with Integrated Aether's dungeons and Enhanced Extinguishing (`families/aether.md`) |
 | `depths` | aquamirae, fragmentum, deeperdarker, alexscaves; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
 | `fishing` | tide, create_integrated_farming; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
+
+| `depths` | aquamirae, fragmentum, deeperdarker; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
+| `undergarden` | undergarden; the deep layer below the deep mine (Act 4, its catacombs Act 5), #331 (`families/undergarden.md`) |
+| `fishing` | tide; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
 | `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs, decocraft |
 | `accessories` | artifacts, simplehats; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |

@@ -214,7 +214,7 @@ def irons(z, rows):
         row("irons_artifice", "mechanic:modifier_menu", "The gun modifier menu (G)", "mechanic", "-", "none", "cut",
             "core-hook", "exile_tinkers:gunsmith_vise", "packet refused server-side (mixin); key unbound"),
         row("irons_artifice", "mob:irons_artifice:illificer", "Illificer", "mob", 2, "raids and patrols", "loot",
-            "datapack", notes="emeralds drop as copper coins; joins Legends' invasions as a gunner later"),
+            "datapack", notes="emeralds drop as copper coins; the Hollowed Muster's gunner from its second wave (#494)"),
         row("irons_artifice", "mob:irons_artifice:drowned_pirate", "Drowned Pirate", "mob", 1, "oceans", "loot",
             "datapack", notes="emeralds drop as copper coins"),
     ]
@@ -234,6 +234,16 @@ def cgs(z, rows):
         new = swap(body, CGS_INGREDIENTS)
         if new != body:
             write_json(os.path.join(out, "recipe", path), new)
+    # CGS also ships recipes in other namespaces (charcoal crushed to its dust, gunpowder from that dust): any that
+    # makes or needs a cut CGS item is off too; fold turns these files into that namespace's rules (#850).
+    for name in sorted(z.namelist()):
+        m = re.fullmatch(r"data/([a-z0-9_.-]+)/recipe/(.+\.json)", name)
+        if not m or m.group(1) == "cgs":
+            continue
+        body = json.loads(z.read(name))
+        if (outputs(body) | ingredients(body)) & cut:
+            write_json(os.path.join(DP, m.group(1), "recipe", m.group(2)), OFF)
+            removed += 1
     for path in jar_json(z, "data/cgs/neoforge/biome_modifier/"):
         write_json(os.path.join(out, "neoforge/biome_modifier", path), NONE_MODIFIER)
     for path, body in jar_json(z, "data/cgs/weapons/").items():

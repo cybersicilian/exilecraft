@@ -34,7 +34,17 @@ public enum CompatPatch {
      * Fuzs' Trading Post works only in an Exile Commons Market Hall and trades only with the merchants standing in it
      * (Ian, 2026-11-29; {@code tradingpost.MarketHallPost}).
      */
-    TRADING_POST("TradingPostHallMixin", null, Mods.TRADING_POST, Mods.EXILE_COMMONS);
+    TRADING_POST("TradingPostHallMixin", null, Mods.TRADING_POST, Mods.EXILE_COMMONS),
+    /**
+     * The Undergarden's Denizens throw the Tinkers javelin they spawn holding, not only the cut Undergarden spear
+     * ({@code undergarden.DenizenSpears}, #331).
+     */
+    UNDERGARDEN_DENIZEN_SPEARS(Set.of("DenizenSpearGoalMixin", "DenizenThrowMixin"), null, Mods.UNDERGARDEN),
+    /**
+     * More Mob Variants: Renewed registers its payloads with handlers in its client class, which can't load on a
+     * dedicated server; there they're registered with server-side handlers instead (#631).
+     */
+    MORE_MOB_VARIANTS_PAYLOADS("ServerPayloadsMixin", null, Mods.MORE_MOB_VARIANTS);
 
     private final Set<String> mixins;
     private final Optional<String> replaces;
@@ -74,6 +84,8 @@ public enum CompatPatch {
         public static final String EXILE_CORE = "exile_core";
         public static final String EXILE_COMMONS = "exile_commons";
         public static final String TRADING_POST = "tradingpost";
+        public static final String UNDERGARDEN = "undergarden";
+        public static final String MORE_MOB_VARIANTS = "moremobvariants";
 
         private Mods() {
         }

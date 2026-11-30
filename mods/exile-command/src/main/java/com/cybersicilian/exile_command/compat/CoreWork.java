@@ -25,7 +25,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * Station work's one way into Exile Core (docs/station-work.md, #689): whether a block is a station, and one step of
- * a worker's job there through {@link StationWork#step}, from the station's in crates into its out crates. Called
+ * a worker's job there through {@link StationWork#step}, from the station's in crates into its out crates; and the
+ * crates a hauler empties and stocks. Called
  * only once {@link #loaded} says Core is there; nothing here leaks Core's types to the caller.
  */
 public final class CoreWork {
@@ -93,6 +94,44 @@ public final class CoreWork {
             BlockPos at = crate(level, station, WorkMark.OUT).orElse(station);
             who.cue(p -> Cue.no(p, at));
         }
+    }
+
+    /**
+     * A Work Crate as a hauler sees it (#691): an out crate holding something to carry to the stores, or an in crate
+     * with a lid sample and how many of it it holds (a hauler keeps one stack of the sample in it).
+     */
+    public record Crate(BlockPos pos, boolean out, boolean holds, ItemStack sample, int sampleHeld) {
+        /** How many of its sample an in crate is short of a stack; 0 for an out crate or one with no sample. */
+        public int missing() {
+            return out || sample.isEmpty() ? 0 : Math.max(0, sample.getMaxStackSize() - sampleHeld);
+        }
+    }
+
+    /** The Work Crates within {@code range} of {@code center}, nearest first. */
+    public static List<Crate> crates(ServerLevel level, BlockPos center, int range) {
+        List<Crate> out = new java.util.ArrayList<>();
+        for (WorkCrateBlockEntity c : WorkCrates.near(level, center, range)) {
+            ItemStack sample = WorkCrates.sample(level, c.getBlockPos());
+            int held = 0;
+            for (int i = 0; i < c.getContainerSize(); i++) if (!sample.isEmpty() && c.getItem(i).is(sample.getItem())) held += c.getItem(i).getCount();
+            out.add(new Crate(c.getBlockPos(), c.mark() == WorkMark.OUT, !c.isEmpty(), sample, held));
+        }
+        return out;
+    }
+
+    /** Takes the first stack out of a crate (a hauler's armful), past the lid's rules as a worker would. */
+    public static ItemStack takeOut(ServerLevel level, BlockPos crate) {
+        if (!(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c)) return ItemStack.EMPTY;
+        for (int i = 0; i < c.getContainerSize(); i++) {
+            if (!c.getItem(i).isEmpty()) return c.worker().extractItem(i, c.getItem(i).getCount(), false);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /** Puts a stack into a crate; returns what didn't fit (all of it when the crate is gone). */
+    public static ItemStack fill(ServerLevel level, BlockPos crate, ItemStack stack) {
+        if (!(level.getBlockEntity(crate) instanceof WorkCrateBlockEntity c)) return stack;
+        return ItemHandlerHelper.insertItem(c.worker(), stack, false);
     }
 
     private static Worker worker(ServerLevel level, BlockPos station, PathfinderMob mob, Optional<Skill> trade, int tradeLevel) {

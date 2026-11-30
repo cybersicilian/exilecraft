@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_tinkers.gunsmith;
 
-import com.cybersicilian.exile.rules.gunsmithing.GunStats;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 
@@ -13,9 +12,10 @@ public interface GunAdapter {
     boolean handles(ItemStack gun);
 
     /**
-     * The gun was just built (or rebuilt) with these numbers. A mod that reads per-stack numbers from the stack
-     * writes them here; one that asks at fire time (an event) need not.
+     * The gun was just built (or rebuilt). A mod that reads per-stack numbers from the stack writes them here, from
+     * {@link GunBuild#scale()} and the forms' {@link GunBuild#effects()}; one that asks at fire time (an event) need
+     * not.
      */
-    default void built(ItemStack gun, GunStats.Scale scale, HolderLookup.Provider registries) {
+    default void built(ItemStack gun, GunBuild build, HolderLookup.Provider registries) {
     }
 }

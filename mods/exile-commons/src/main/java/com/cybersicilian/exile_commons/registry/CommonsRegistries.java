@@ -52,6 +52,10 @@ public final class CommonsRegistries {
             TownLedgerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
     public static final DeferredItem<BlockItem> TOWN_LEDGER_ITEM = ITEMS.registerSimpleBlockItem(TOWN_LEDGER);
 
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.MarketStallBlock> MARKET_STALL = BLOCKS.registerBlock("market_stall", com.cybersicilian.exile_commons.world.MarketStallBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+    public static final DeferredItem<BlockItem> MARKET_STALL_ITEM = ITEMS.registerSimpleBlockItem(MARKET_STALL);
+
     public static final DeferredBlock<TradePostBlock> TRADE_POST = BLOCKS.registerBlock("trade_post", TradePostBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
     public static final DeferredItem<BlockItem> TRADE_POST_ITEM = ITEMS.registerSimpleBlockItem(TRADE_POST);
@@ -145,6 +149,7 @@ public final class CommonsRegistries {
             event.accept(CHARTER_ITEM.get());
             event.accept(TOWN_LEDGER_ITEM.get());
             event.accept(TRADE_POST_ITEM.get());
+            event.accept(MARKET_STALL_ITEM.get());
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(COIN_DIE.get());
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());

@@ -8,6 +8,9 @@
     "ToolBuildingRecipeMixin",
     "IronsModifierMenuMixin"
   ],
+  "client": [
+    "client.ArmorLookLayerMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

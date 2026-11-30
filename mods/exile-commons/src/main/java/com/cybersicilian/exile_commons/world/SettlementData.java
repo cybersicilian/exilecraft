@@ -46,6 +46,8 @@ public final class SettlementData extends SavedData {
         /** Specialist wares sold today ("exile_frontier:peddler#0" to count), and the settlement day they count for. */
         public final Map<String, Integer> waresSold = new HashMap<>();
         public long waresDay;
+        /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
+        public String village = "";
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -67,7 +69,7 @@ public final class SettlementData extends SavedData {
     }
 
     private final Map<UUID, Town> towns = new LinkedHashMap<>();
-    /** Refusals are retained for the player's eventual Core Ledger page (#51). */
+    /** Outstanding service refusals, shown on the Core Ledger's Leads spread. */
     public record Refusal(UUID town, UUID person, String reason, String detail) { }
     private static final int MAX_REFUSALS_PER_PLAYER = 64;
     private final Map<UUID, List<Refusal>> refusals = new HashMap<>();
@@ -126,10 +128,19 @@ public final class SettlementData extends SavedData {
     public void recordRefusal(UUID player, UUID town, UUID person, String reason, String detail) {
         List<Refusal> entries = refusals.computeIfAbsent(player, ignored -> new ArrayList<>());
         Refusal entry = new Refusal(town, person, reason, detail);
-        entries.remove(entry);
+        entries.removeIf(old -> old.town().equals(town) && old.person().equals(person));
         entries.add(entry);
         if (entries.size() > MAX_REFUSALS_PER_PLAYER) entries.remove(0);
         setDirty();
+    }
+
+    /** Remove a person's old objective after they agree to serve this player. */
+    public void clearRefusal(UUID player, UUID town, UUID person) {
+        List<Refusal> entries = refusals.get(player);
+        if (entries != null && entries.removeIf(old -> old.town().equals(town) && old.person().equals(person))) {
+            if (entries.isEmpty()) refusals.remove(player);
+            setDirty();
+        }
     }
 
     public Optional<Town> townAt(ServerLevel level, BlockPos pos) {
@@ -351,6 +362,7 @@ public final class SettlementData extends SavedData {
         tag.putString("name", s.name);
         tag.putString("dim", t.dimension);
         tag.putLong("center", t.center.asLong());
+        if (!t.village.isEmpty()) tag.putString("village", t.village);
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
         tag.putDouble("safety", s.safety);
@@ -418,6 +430,9 @@ public final class SettlementData extends SavedData {
             trophies.add(tt);
         });
         tag.put("trophies", trophies);
+        ListTag exhibited = new ListTag();
+        s.exhibited.forEach(sp -> exhibited.add(StringTag.valueOf(sp)));
+        tag.put("exhibited", exhibited);
         return tag;
     }
 
@@ -441,6 +456,7 @@ public final class SettlementData extends SavedData {
         }
         for (Tag f : tag.getList("features", Tag.TAG_STRING)) s.features.add(f.getAsString());
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
+        t.village = tag.getString("village");
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");
@@ -478,6 +494,7 @@ public final class SettlementData extends SavedData {
             BlockPos at = BlockPos.of(tt.getLong("pos"));
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
+        for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
         return t;
     }
 

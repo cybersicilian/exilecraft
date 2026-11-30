@@ -234,7 +234,7 @@ variants and stonecut or chiselled forms take their colour from the dyed base bl
 
 **vehicles**
 1. Fan dyeing and splashing for Steam 'n' Rails' 16 locometal sets (`railways:*_locometal*`, the boilers and
-   `*_conductor_cap`), `aeronautics:*_envelope`, `createornithopterglider:ornithopterglider_*` and `wing_mesh_*`, and
+   `*_conductor_cap`), `aeronautics:*_envelope`, and
    `simulated:*_handle`, `*_nameplate` and `*_symmetric_sail`. Simulated's portable engine keeps its grid recipe.
 
 **storage, magic, nature, bosses, twilight, vanilla**: no change. (AE2's colour applicator stays as the functional cable

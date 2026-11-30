@@ -12,12 +12,13 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
  * A catch is a study (#414): a critter taken whole with an item in {@code #exile_core:critter_catchers} (a
- * Supplementaries jar or cage, a water bucket) counts as one study of its page, like a kill or a sketch. The catch
+ * Supplementaries jar or cage, a water bucket, a butterfly net swung at it) counts as one study of its page, like a kill or a sketch. The catch
  * itself is the other mod's: this only notes who used a catcher on what, and after the tick asks whether the creature
  * was taken (discarded, not killed). No mod-specific hooks, so any catching item joins by the tag.
  */
@@ -35,6 +36,12 @@ public final class CritterCatch {
     static void onInteract(PlayerInteractEvent.EntityInteract e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
         if (e.getItemStack().is(CATCHERS) && e.getTarget() instanceof LivingEntity) watch(p, e.getTarget());
+    }
+
+    /** A player swung a catcher at a creature: Bok's butterfly nets catch on a hit, not a use (#626). */
+    static void onAttack(AttackEntityEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        if (p.getMainHandItem().is(CATCHERS) && e.getTarget() instanceof LivingEntity) watch(p, e.getTarget());
     }
 
     /** Notes a possible catch, settled at the end of the server tick. */

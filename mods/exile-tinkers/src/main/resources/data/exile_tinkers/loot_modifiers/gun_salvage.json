@@ -1,0 +1,39 @@
+{
+  "type": "mantle:add_entry",
+  "conditions": [
+    {
+      "condition": "minecraft:killed_by_player"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "#exile_tinkers:gun_salvage"
+      }
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.05
+    }
+  ],
+  "entry": {
+    "type": "minecraft:item",
+    "name": "exile_tinkers:gun_barrel"
+  },
+  "functions": [
+    {
+      "function": "exile_tinkers:salvage",
+      "materials": [
+        "tconstruct:iron",
+        "tconstruct:copper",
+        "tconstruct:bronze",
+        "tconstruct:steel",
+        "tconstruct:wood",
+        "tconstruct:bone",
+        "tconstruct:rose_gold",
+        "tconstruct:cobalt"
+      ],
+      "relic": false
+    }
+  ]
+}

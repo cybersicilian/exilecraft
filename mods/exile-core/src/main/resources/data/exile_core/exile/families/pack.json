@@ -804,6 +804,9 @@
             "pillar": {
               "item": "exile_frontier:foundry_pillar"
             },
+            "shingles": {
+              "item": "exile_frontier:foundry_shingles"
+            },
             "chiseled": {
               "item": "exile_frontier:chiseled_foundry_stone"
             },
@@ -861,6 +864,9 @@
             },
             "pillar": {
               "item": "exile_frontier:forge_pillar"
+            },
+            "shingles": {
+              "item": "exile_frontier:forge_shingles"
             },
             "chiseled": {
               "item": "exile_frontier:chiseled_forge_stone"

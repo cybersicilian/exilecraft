@@ -68,7 +68,7 @@ public final class WieldGameTest {
         Holder<Enchantment> sharp = sharpness(helper);
         ItemStack sword = heldSword(player, sharp);
         Wielding.refresh(player);
-        ExileXp.of(player).progress().addXp(Skill.BLADES, XpCurve.xpForLevel(WieldLevels.required(sword)));
+        ExileXp.of(player).progress().addXp(Skill.WARRIOR, XpCurve.xpForLevel(WieldLevels.required(sword)));
         player.tickCount = 20; // the once-a-second recheck
         Wielding.refresh(player);
         if (player.getAttribute(Attributes.ATTACK_SPEED).getModifier(Wielding.SPEED) != null) {

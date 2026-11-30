@@ -150,7 +150,7 @@ final class RosterPanel {
             Task t = task(e);
             if (t == Task.IDLE) idle++;
             else if (t == Task.SHELTERING) sheltering++;
-            else working++;
+            else if (t != Task.ORDERED && t != Task.FIGHTING) working++; // under orders or in a fight is not work
         }
         g.drawString(font, Component.translatable("roster.exile_command.town", idle, working, sheltering, UnitBook.repairs()), X + PAD, Y + PAD, TEXT);
         if (!UnitBook.lacking().isEmpty()) {

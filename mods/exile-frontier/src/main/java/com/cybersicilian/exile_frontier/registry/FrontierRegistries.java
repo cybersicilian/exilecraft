@@ -137,6 +137,8 @@ public final class FrontierRegistries {
             foundryStone("mossy_foundry_bricks", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
     public static final DeferredBlock<Block> CUT_FOUNDRY_STONE =
             foundryStone("cut_foundry_stone", MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FOUNDRY_SHINGLES =
+            foundryStone("foundry_shingles", MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
     public static final DeferredBlock<Block> FOUNDRY_PILLAR =
             foundryPillar("foundry_pillar", MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
     public static final DeferredBlock<Block> COBBLED_FORGE_STONE =
@@ -151,6 +153,8 @@ public final class FrontierRegistries {
             foundryStone("mossy_forge_bricks", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
     public static final DeferredBlock<Block> CUT_FORGE_STONE =
             foundryStone("cut_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FORGE_SHINGLES =
+            foundryStone("forge_shingles", MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
     public static final DeferredBlock<Block> FORGE_PILLAR =
             foundryPillar("forge_pillar", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
 
@@ -192,6 +196,14 @@ public final class FrontierRegistries {
                     .isRedstoneConductor((state, getter, pos) -> false)
                     .isSuffocating((state, getter, pos) -> false)
                     .isViewBlocking((state, getter, pos) -> false));
+
+    /** The Wake Hall's Resonance panel, where the group sets the world's mode (#183). Part of the hall: unbreakable. */
+    public static final DeferredBlock<Block> RESONANCE_PANEL = BLOCKS.registerBlock("resonance_panel",
+            com.cybersicilian.exile_frontier.boss.ResonancePanelBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.COPPER).lightLevel(s -> 3 + 3 * s.getValue(
+                            com.cybersicilian.exile_frontier.boss.ResonancePanelBlock.MODE).ordinal())
+                    .noLootTable().isValidSpawn((state, getter, pos, type) -> false));
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);

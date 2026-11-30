@@ -33,6 +33,18 @@ class TownTest {
     }
 
     @Test
+    void eachSpeciesCountsOnceTowardPrestige() {
+        Settlement s = village(0);
+        assertEquals(0, s.prestige());
+        assertTrue(s.exhibit("minecraft:zombie"));
+        assertEquals(1, s.prestige());
+        assertFalse(s.exhibit("minecraft:zombie"), "a second zombie exhibit is no new donation");
+        assertEquals(1, s.prestige());
+        assertTrue(s.exhibit("minecraft:spider"));
+        assertEquals(2, s.prestige());
+    }
+
+    @Test
     void aTownsGroundIsAColumnNotASphere() {
         int r = TownGround.RADIUS;
         assertTrue(TownGround.inColumn(0, 0, r - 1, 0));

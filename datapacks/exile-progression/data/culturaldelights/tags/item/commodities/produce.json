@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "culturaldelights:cucumber",
+    "culturaldelights:eggplant",
+    "culturaldelights:white_eggplant",
+    "culturaldelights:avocado",
+    "culturaldelights:lemon",
+    "culturaldelights:bean_pod",
+    "culturaldelights:beans"
+  ]
+}

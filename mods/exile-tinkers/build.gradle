@@ -82,6 +82,11 @@ repositories {
         forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
         filter { includeGroup 'curse.maven' }
     }
+    // BlameJared's maven, for Botania (its 1.21.1 port is published only as snapshots there).
+    exclusiveContent {
+        forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' } }
+        filter { includeGroup 'vazkii.botania' }
+    }
 }
 
 dependencies {
@@ -90,6 +95,9 @@ dependencies {
     compileOnly "curse.maven:neotinkers-1809650:${neotinkers_file}"
     localRuntime "curse.maven:neotinkers-1809650:${neotinkers_file}"
     compileOnly "curse.maven:neomantle-1809664:${neomantle_file}"
+    // Botania 1.21.1-457 (the jar pack/mods/botania.pw.toml pins). Soft: only compat/botania names its classes, behind
+    // ModList.isLoaded("botania"), for its three metals' traits (#766).
+    compileOnly('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false }
     localRuntime "curse.maven:neomantle-1809664:${neomantle_file}"
 
     // Apotheosis 8.9.0 with Placebo 9.9.4 and Apothic Attributes 2.11.0 (Modrinth version ids from pack/mods).
@@ -130,6 +138,13 @@ dependencies {
         localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'
         localRuntime 'maven.modrinth:7KCNsGPM:AmBZCjMo'
     }
+
+    // Immersive Armors 1.7.7+1.21.1 (Modrinth eE2Db4YU, version LSCebAiM: the file pack/mods pins). Optional: only
+    // compat/immersive names its classes, on the client, behind ModList.isLoaded("immersive_armors"), to draw a set's
+    // model as a look on Tinkers armor (look/, docs/gear/immersive-armors.md). -PwithImmersiveArmors puts it on the dev
+    // runtime for a client look check.
+    compileOnly('maven.modrinth:eE2Db4YU:LSCebAiM') { transitive = false }
+    if (project.findProperty('withImmersiveArmors')) localRuntime('maven.modrinth:eE2Db4YU:LSCebAiM') { transitive = false }
 
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
     // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the

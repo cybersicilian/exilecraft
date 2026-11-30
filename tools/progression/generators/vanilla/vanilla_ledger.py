@@ -174,11 +174,7 @@ R("*_amethyst_bud", "Amethyst bud", "block", 2, "Grows on budding amethyst", "",
 R("budding_amethyst", "Budding Amethyst", "block", 2, "Geodes only; can't be moved", "", "mining")
 R("amethyst_cluster", "Amethyst Cluster", "block", 1, "Geodes under every ring; the shard's source, Act 1 for the tuning fork (#470)", "", "mining")
 R("amethyst_shard", "Amethyst Shard", "item", 1, "Amethyst clusters in geodes under every ring (Act 1, the Tolling Ring's tuning fork, #470)", "", "mining")
-R("emerald", "Emerald", "item", "-", "Not in the pack", change="cut", mech="datapack", rep="exile_commons:copper_coin",
-  notes="Money is the four coins (rule 8): recipes off, loot gives coins, ore not placed. Other mods' emerald recipes are their families' to re-ingredient")
-R("emerald_block", "Block of Emerald", "block", "-", "Not in the pack", change="cut", mech="datapack", rep="exile_commons:silver_coin")
-R("emerald_ore", "Emerald Ore", "block", "-", "Not placed (exile-ores)", change="cut", mech="datapack", rep="exile_commons:copper_coin")
-R("deepslate_emerald_ore", "Deepslate Emerald Ore", "block", "-", "Not placed (exile-ores)", change="cut", mech="datapack", rep="exile_commons:copper_coin")
+# Emerald: a gem, never money (Ian, 2026-11-29; README rule 8). The rows are edited in docs/progression/ledger/vanilla.csv.
 
 # ---------------------------------------------------------------- redstone and wiring
 for i, n in [("redstone", "Redstone Dust"), ("redstone_wire", "Redstone Wire"), ("repeater", "Redstone Repeater"),
@@ -588,7 +584,7 @@ R("mechanic:tag_acquirable_job_site", "Job sites", "mechanic", 0, "#minecraft:ac
 # ---------------------------------------------------------------- recipe files
 R("recipe:minecraft:*", "Every other vanilla recipe", "recipe", 0, "Unchanged; each output's row gives its station and act",
   notes="Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's")
-R("recipe:minecraft:emerald*", "Emerald recipes", "recipe", "-", "Removed (6 files)", change="cut", mech="datapack", rep="exile_commons coins")
+# recipe:minecraft:emerald* is kept (emerald block and ore smelting): see vanilla.csv.
 R("recipe:minecraft:dispenser", "Dispenser", "recipe", 1, "String for the bow", ENG, "engineering", change="recipe", mech="datapack")
 R("recipe:minecraft:ender_chest", "Ender chest", "recipe", 8, "Adds a shulker shell", ARC, "arcana", change="recipe", mech="datapack")
 R("recipe:minecraft:jukebox", "Jukebox", "recipe", 2, "Amethyst for the diamond", CARP, "construction", change="recipe", mech="datapack")

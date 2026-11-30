@@ -191,8 +191,8 @@ on dishes and beds, which nothing carries yet.
   Pick Me Up: lift a downed friend and carry them. 99 Group Hug: everyone in one hug shares the best table effect
   among them.
 - **Branch, Embrace:** 15 Bear Hug (hug a foe and hold it for two seconds) · 30 Long Embrace (a long hug heals a
-  limb) · 50 Pep Talk (a hug refills a friend's stamina) · 70 Shoulder to Cry On (a hug clears fear and Resonance
-  hallucinations) · 90 Don't Let Go (hold a friend's hand: if one of you falls, the other catches them).
+  limb) · 50 Pep Talk (a hug refills a friend's stamina) · 70 Shoulder to Cry On (a hug clears fear and quiets a
+  friend's wound pain for a minute) · 90 Don't Let Go (hold a friend's hand: if one of you falls, the other catches them).
 - **Bonus:** +50% healing from hugs; a hugged friend regains stamina 30% faster for a minute.
 
 ### Freeloading

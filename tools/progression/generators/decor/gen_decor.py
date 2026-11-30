@@ -314,9 +314,8 @@ members = {k.split("/", 1)[1]: set(x if isinstance(x, str) else x["id"] for x in
 for g, a, bench, why in BASES:
     row(m, "chipped:" + g, a, f"Variant of {why} at the {bench.replace('_', ' ')}", "keep" if a == 0 else "gate",
         f"chipped:{bench}", "construction", mechanism="none", kind="block")
-row(m, "chipped:*emerald_block*", "-", "Cut: emeralds are gone (rule 8)", "cut",
-    replaced_by="chipped:*amethyst_block* variants (gem-block decor)", kind="block",
-    notes="Unobtainable base; the alchemy bench recipe group drops emerald")
+row(m, "chipped:*emerald_block*", 2, "Variant of the emerald block (Act 2) at the alchemy bench", "gate",
+    "chipped:alchemy_bench", "construction", mechanism="none", kind="block", notes="Emerald's building role")
 row(m, "chipped:*crying_obsidian*", 4, "Variant of crying obsidian (Act 4) at the alchemy bench", "gate",
     "chipped:alchemy_bench", "construction", mechanism="none", kind="block")
 row(m, "chipped:*raw_copper_block*", 0, "Variant of raw copper (Act 0) at the mason table", "keep",
@@ -336,7 +335,7 @@ BASE_ACT = {"amethyst_block": "2", "ancient_debris": "5", "basalt": "4", "blacks
             "warped_planks": "4", "warped_roots": "4", "warped_stem": "4", "warped_trapdoor": "4",
             "stripped_warped_stem": "4", "warped_wart_block": "4", "nether_wart_block": "4", "nether_sprouts": "4",
             "crying_obsidian": "4", "obsidian": "4", "dark_prismarine": "5", "prismarine": "5", "sea_lantern": "5",
-            "sponge": "5", "diamond_block": "6", "emerald_block": "-", "end_stone": "8", "purpur_block": "8",
+            "sponge": "5", "diamond_block": "6", "emerald_block": "2", "end_stone": "8", "purpur_block": "8",
             "glowstone": "4", "redstone_lamp": "4", "gold_block": "2", "raw_gold_block": "2", "iron_block": "1",
             "raw_iron_block": "1", "iron_bars": "1", "lantern": "1", "special_lantern": "1", "soul_lantern": "4",
             "special_soul_lantern": "4", "lapis_block": "3", "lodestone": "5", "magma_block": "4",
@@ -393,12 +392,11 @@ for b, (a, gate, sk, keys) in BENCH.items():
     row(m, f"chipped:{b}", a, gate, "recipe" if keys else "keep", "exile:workbench", sk, kind="block",
         notes="A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/"
         + ("; rewritten to pack materials" if keys else ""))
-# the alchemy bench group loses emerald blocks
+# the alchemy bench group keeps its emerald blocks (2026-11-29: emerald is a building gem)
 v = json.loads(json.dumps(rch["chipped:alchemy_bench"]))
-v["ingredients"] = [x for x in v["ingredients"] if x.get("tag") != "chipped:emerald_block"]
 put("chipped", "recipe", "alchemy_bench", v)
 row(m, "recipe:chipped:alchemy_bench", 2, "Alchemy bench variant group", "recipe", "chipped:alchemy_bench",
-    "alchemy", kind="recipe", notes="Emerald blocks dropped from the group (rule 8)")
+    "alchemy", kind="recipe", notes="Emerald blocks are back in the group (emerald is a building gem, 2026-11-29)")
 for t, bench in [("saw", "carpenters_table"), ("chisel", "mason_table"), ("needles", "loom_table"),
                  ("multimeter", "tinkering_table"), ("watering_can", "botanist_workbench"), ("alchemy_book", "alchemy_bench")]:
     remove_recipe(f"chipped:{t}")
@@ -1057,7 +1055,7 @@ DYE_SETS = [("handcrafted", "{c}_cushion", None), ("handcrafted", "{c}_sheet", N
             ("dndecor", "{c}_large_metal_girder", "dndecor:large_metal_girder"), ("dndecor", "{c}_sheet_metal", None),
             ("dndecor", "{c}_small_deepslate_tiles", "dndecor:small_deepslate_tiles"),
             ("dndecor", "{c}_stone_metal", "dndecor:stone_metal"), ("dndecor", "{c}_velvet_block", None),
-            ("dndesires", "{c}_asphalt", "dndesires:asphalt"),
+            ("dndesires", "{c}_asphalt", "createdieselgenerators:asphalt_block"),  # #861: the plain block is Diesel's
             ("bits_n_bobs", "{c}_large_nixie_tube", "bits_n_bobs:large_nixie_tube"),
             ("bits_n_bobs", "{c}_nixie_board", "bits_n_bobs:nixie_board"), ("createframed", "{c}_package", None)]
 

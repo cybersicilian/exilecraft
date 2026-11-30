@@ -9,6 +9,8 @@ import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.reeve.Ask;
 import com.cybersicilian.exile_legends.reeve.ReeveData;
 import com.cybersicilian.exile_legends.reeve.ReeveHooks;
+import com.cybersicilian.exile_legends.roads.RoadLinks;
+import com.cybersicilian.exile_legends.roads.RoadPlanner;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
@@ -70,5 +72,33 @@ public final class ReliefGameTest {
         if (!struck) h.fail("the flood should be in the Chronicle");
         else if (!chronicled) h.fail("the relief should be in the Chronicle");
         else h.succeed();
+    }
+
+    /** #511: a struck town's neighbour on the road sends grain from its surplus, and the two towns now stand closer. */
+    @GameTest(template = "empty")
+    public static void aNeighbourOnTheRoadSendsAidAndTheTownsRememberIt(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        MinecraftServer server = level.getServer();
+        SettlementData.Town struck = SettlementData.get(server).found(level, h.absolutePos(new BlockPos(1, 2, 1)), "Lowmere");
+        SettlementData.Town friend = SettlementData.get(server).found(level, h.absolutePos(new BlockPos(1, 2, 1)).east(400), "Highmere");
+        struck.settlement.people.add(new Townsperson(UUID.randomUUID(), null));
+        friend.settlement.people.add(new Townsperson(UUID.randomUUID(), null));
+        struck.settlement.market.setStock("grain", 100);
+        friend.settlement.market.setStock("grain", 1000);
+        RoadLinks.Source before = RoadLinks.source;
+        RoadLinks.source = data -> List.of(new RoadPlanner.LinkView(struck.settlement.id, friend.settlement.id, 400, "road", 64));
+        try {
+            if (!ReliefHooks.strike(server, struck, ReliefRules.Disaster.FLOOD, 1)) { h.fail("the flood did not strike"); return; }
+            ReeveData data = ReeveData.get(server);
+            Ask grain = data.relief(struck.settlement.id).stream().filter(a -> a.commodity.equals("grain")).findFirst().orElseThrow();
+            data.asks().removeIf(a -> a.town.equals(struck.settlement.id));
+            if (grain.delivered <= 0) { h.fail("the neighbour sent no grain"); return; }
+            if (grain.delivered > grain.amount * ReliefRules.AID_CAP) { h.fail("aid filled more than half the ask: " + grain.delivered); return; }
+            if (friend.settlement.market.stock("grain") != 1000 - grain.delivered) { h.fail("the aid should come out of the neighbour's stock"); return; }
+            if (TownTies.get(server).standing(struck.settlement.id, friend.settlement.id) <= 0) { h.fail("the towns' standing should rise"); return; }
+            h.succeed();
+        } finally {
+            RoadLinks.source = before;
+        }
     }
 }

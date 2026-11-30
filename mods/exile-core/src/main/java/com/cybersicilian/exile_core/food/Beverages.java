@@ -80,7 +80,8 @@ public final class Beverages extends SimpleJsonResourceReloadListener {
     /** Rows that failed to parse at the last reload. */
     public int errors() { return errors; }
 
-    // ---- The drink fluids Exile Core adds: melon juice and herb tea (hot cocoa is Confectionery's hot chocolate). ----
+    // ---- The drink fluids Exile Core adds: melon juice, herb tea (hot cocoa is Confectionery's hot chocolate), Let's Do
+    //      Brewery's beers and whiskeys, Cultural Delights' drinks. ----
 
     static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, ExileCore.MODID);
     static final DeferredRegister<Fluid> FLUIDS_REG = DeferredRegister.create(BuiltInRegistries.FLUID, ExileCore.MODID);
@@ -101,7 +102,13 @@ public final class Beverages extends SimpleJsonResourceReloadListener {
             drinkFluid("whiskey_carrasconlabel", WHISKEY), drinkFluid("whiskey_highland_hearth", WHISKEY),
             drinkFluid("whiskey_jamesons_malt", WHISKEY), drinkFluid("whiskey_jojannik", WHISKEY),
             drinkFluid("whiskey_lilitusinglemalt", WHISKEY), drinkFluid("whiskey_maggoallan", WHISKEY),
-            drinkFluid("whiskey_smokey_reverie", WHISKEY));
+            drinkFluid("whiskey_smokey_reverie", WHISKEY),
+            // Cultural Delights' own drinks ferment, chill and distil in the keg (#659); its beer, vodka, mead, rum,
+            // wine and cider are merged into other mods' fluids (docs/progression/ledger/food.csv).
+            drinkFluid("cola", 0xE03A1F10), drinkFluid("ginger_beer", 0xE0D8B860), drinkFluid("lemonade", 0xE0F2E88A),
+            drinkFluid("tequila", 0xE0E8DDB0), drinkFluid("gin", 0xE0DDE8EE), drinkFluid("brandy", 0xE0A0441C),
+            drinkFluid("whiskey", WHISKEY), drinkFluid("lemon_liqueur", 0xE0E8E040), drinkFluid("butterbeer", 0xE0C88A3A),
+            drinkFluid("mojito", 0xE0B8E0A0), drinkFluid("margarita", 0xE0D8EAA0));
 
     private static DrinkFluid drinkFluid(String name, int tint) {
         DeferredHolder<FluidType, FluidType> type = TYPES.register(name, () -> new FluidType(FluidType.Properties.create()

@@ -1,0 +1,76 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:turtle",
+    "minecraft:guardian",
+    "minecraft:elder_guardian",
+    "minecraft:cod",
+    "minecraft:pufferfish",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:dolphin",
+    "minecraft:squid",
+    "minecraft:glow_squid",
+    "minecraft:tadpole",
+    {
+      "id": "spawn:angler_fish",
+      "required": false
+    },
+    {
+      "id": "spawn:barracuda",
+      "required": false
+    },
+    {
+      "id": "spawn:blenny",
+      "required": false
+    },
+    {
+      "id": "spawn:bluefish",
+      "required": false
+    },
+    {
+      "id": "spawn:clam",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab",
+      "required": false
+    },
+    {
+      "id": "spawn:flukeshroom",
+      "required": false
+    },
+    {
+      "id": "spawn:herring",
+      "required": false
+    },
+    {
+      "id": "spawn:pilot_fish",
+      "required": false
+    },
+    {
+      "id": "spawn:sea_cow",
+      "required": false
+    },
+    {
+      "id": "spawn:seahorse",
+      "required": false
+    },
+    {
+      "id": "spawn:sunfish",
+      "required": false
+    },
+    {
+      "id": "spawn:tuna",
+      "required": false
+    },
+    {
+      "id": "species:deepfish",
+      "required": false
+    },
+    {
+      "id": "species:tide_monk",
+      "required": false
+    }
+  ]
+}

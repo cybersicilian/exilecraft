@@ -65,7 +65,7 @@ r("mechanic:runic_altar_crafting", "Runic altar crafting", "mechanic", "-", "", 
 r("mechanic:elven_trade", "Alfheim portal and elven trade", "mechanic", "-", "", "cut", rep=APPMOVE,
   notes="Elementium, pixie dust, dragonstone, alfglass, dreamwood, elven quartz on the apparatus with a terrasteel nugget (Act 6)")
 r("mechanic:terra_plate", "Terrestrial agglomeration plate", "mechanic", "-", "", "cut", rep=APPMOVE, notes="Terrasteel on the apparatus, 5000 Source (= 500000 mana)")
-r("mechanic:sparks", "Mana sparks, augments and pool-to-pool links", "mechanic", "-", "", "cut", rep="Mana spreaders (the one wireless carrier); Create pipes once pools get fluid faces (#382)")
+r("mechanic:sparks", "Mana sparks, augments and pool-to-pool links", "mechanic", "-", "", "cut", rep="Mana spreaders (the one wireless carrier) and Create pipes (pools have a Liquid Resonance face, #384)")
 r("mechanic:corporea", "Corporea item network", "mechanic", "-", "", "cut", rep="AE2 (Act 7) and Create logistics (Act 4)", notes="AE2 owns item networks")
 r("mechanic:brewing", "Botanical brewing, vials, flasks, incense", "mechanic", "-", "", "cut", rep="exile_core:cauldron (Exile Core owns alchemy, #63)")
 r("mechanic:mana_enchanter", "Mana enchanter", "mechanic", "-", "", "cut", mech="config", rep="Apothic Enchanting (one enchanting system)",
@@ -77,7 +77,7 @@ r("mechanic:ender_pickpocket", "Hand of Ender opens other players' ender chests"
 r("mechanic:gaia_ritual", "Gaia ritual: beacon, eight gaia pylons, terrasteel", "mechanic", 8, "gaia pylons need platinum (Act 8); the beacon a Nether Star (Act 7)",
   "gate", skill="arcana", notes="Summons the Gaia Guardian")
 r("mechanic:orechid_ore", "Orechid and Orechid Ignem turn stone into ore", "mechanic", 8, "platinum in the flower recipe", "gate",
-  notes="Endless ore waits for Act 8 (rule 7). Emerald ores removed (no emeralds)")
+  notes="Endless ore waits for Act 8 (rule 7). Emerald ore is back in the flower's list")
 r("mechanic:loonium_loot", "Loonium spawns structure mobs carrying that structure's loot", "mechanic", 8, "platinum in the flower recipe",
   "gate", notes="A loot engine: Act 8. Loonium tables and configs kept")
 r("mechanic:conjuration", "Conjuration catalyst doubles items in a pool", "mechanic", 7, "a Nether Star in the catalyst", "gate",
@@ -286,15 +286,17 @@ r("manaweave_cloth", "Manaweave Cloth", "item", 3, "mana string", "keep", statio
 r("mana_pearl", "Mana Pearl", "item", 3, "an ender pearl in a pool", "keep", station=POOL)
 r("mana_quartz", "Mana Quartz", "item", 4, "Nether quartz in a pool", "keep", station=POOL)
 r("manasteel_ingot", "Manasteel Ingot", "item", 4, "steel (Act 4) in a mana pool", "recipe", station=POOL, skill="arcana",
-  notes="Was iron; steel puts it at Act 4. Metal kept as a material (rule 5)")
+  notes="Was iron; steel puts it at Act 4. Metal kept as a material (rule 5). Exile Tinkers material exile_tinkers:manasteel, trait Manaborne: wear paid from carried mana (#766)")
 r("manasteel_nugget", "Manasteel Nugget", "item", 4, "manasteel", "keep")
 r("manasteel_block", "Block of Manasteel", "block", 4, "a steel block in a pool, or nine ingots", "recipe", station=POOL)
 r("mana_diamond", "Mana Diamond", "item", 6, "a diamond (Act 6) in a pool", "keep", station=POOL)
 r("mana_diamond_block", "Block of Mana Diamond", "block", 6, "a diamond block in a pool", "keep", station=POOL)
-r("terrasteel_ingot", "Terrasteel Ingot", "item", 6, "manasteel, mana pearl, mana diamond on the apparatus (5000 Source)", "recipe", station=APP, skill="arcana")
+r("terrasteel_ingot", "Terrasteel Ingot", "item", 6, "manasteel, mana pearl, mana diamond on the apparatus (5000 Source)", "recipe", station=APP, skill="arcana",
+  notes="Exile Tinkers material exile_tinkers:terrasteel, trait Terra Beam: a full swing sends the Terra Blade's beam (#766)")
 r("terrasteel_nugget", "Terrasteel Nugget", "item", 6, "terrasteel", "keep")
 r("terrasteel_block", "Block of Terrasteel", "block", 6, "nine ingots", "keep")
-r("elementium_ingot", "Elementium Ingot", "item", 6, "two manasteel and a terrasteel nugget on the apparatus", "recipe", station=APP, skill="arcana")
+r("elementium_ingot", "Elementium Ingot", "item", 6, "two manasteel and a terrasteel nugget on the apparatus", "recipe", station=APP, skill="arcana",
+  notes="Exile Tinkers material exile_tinkers:elementium, trait Pixie Kin: held, raises Botania's pixie chance (#766)")
 r("elementium_nugget", "Elementium Nugget", "item", 6, "elementium", "keep")
 r("elementium_block", "Block of Elementium", "block", 6, "nine ingots", "keep")
 r("pixie_dust", "Pixie Dust", "item", 6, "a mana pearl and a terrasteel nugget on the apparatus", "recipe", station=APP, skill="arcana")
@@ -493,7 +495,7 @@ r("recipe:botania:mana_infusion/conjuration/*", "Conjuration doubling", "recipe"
   notes="Coal, redstone, quartz, glowstone off")
 r("recipe:botania:pure_daisy/*", "Pure Daisy conversions", "recipe", 3, "the Pure Daisy", "keep", mech="none")
 r("recipe:botania:marimorphosis/*", "Marimorphosis stones", "recipe", 4, "the Marimorphosis", "keep", mech="none")
-r("recipe:botania:orechid/*", "Orechid ores", "recipe", 8, "the Orechid", "gate", notes="Emerald ores off")
+r("recipe:botania:orechid/*", "Orechid ores", "recipe", 8, "the Orechid", "gate", notes="")
 r("recipe:botania:orechid_ignem/*", "Orechid Ignem ores", "recipe", 8, "the Orechid Ignem", "keep", mech="none")
 r("recipe:botania:apparatus/*", "Botania recipes on the enchanting apparatus", "recipe", 4, "Ars enchanting apparatus", "recipe", station=APP,
   skill="arcana", notes="Runes (Act 4, sins Act 6), terrasteel and the elven materials (Act 6); need botania and ars_nouveau loaded")

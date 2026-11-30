@@ -81,6 +81,9 @@ public final class RoomClimate {
 
         public Wetness wetness() { return Wetness.of(humidity); }
 
+        /** Crops grow here unless it is freezing (#750): frost stops them outdoors, and a warm glass room is a greenhouse. */
+        public boolean cropsGrow() { return warmth() != Warmth.FREEZING; }
+
         /** How fast food ages here: a cool room is a cellar, a cold one an icebox, a freezing one a cold room. */
         public Spoilage.Storage storage() {
             return switch (warmth()) {

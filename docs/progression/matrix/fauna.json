@@ -203,6 +203,6 @@
     "resourcefulconfig": "Config library.",
     "hapi": "Library for Hybrid Birds.",
     "yet_another_config_lib_v3": "Config library.",
-    "moremobvariants": "Coats and small traits on vanilla mobs by biome; no items, blocks or entities."
+    "moremobvariants": "Set aside (#631): its common code loads a client class, so the server cannot start. Coats and small traits on vanilla mobs by biome when it returns."
   }
 }

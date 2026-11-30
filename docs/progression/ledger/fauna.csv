@@ -293,7 +293,7 @@ naturalist,mob:naturalist:snake,Snake,mob,0,Found in swamp; level band 1,,,,hook
 naturalist,mob:naturalist:starfish,Starfish,mob,0,Found in beach; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Asterias rubens
 naturalist,mob:naturalist:tiger,Tiger,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Panthera tigris
 naturalist,mob:naturalist:tortoise,Tortoise,mob,1,Found in jungle; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Testudo hermanni
-naturalist,mob:naturalist:turkey,Turkey,mob,0,Found in forest; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Meleagris gallopavo
+naturalist,mob:naturalist:turkey,Turkey,mob,0,Found in forest; level band 1 (spawn removed),,,,worldgen,datapack,"hybrid_birds:turkey (the live bird; Autumnity's roast is the dish, #657)",Duplicate animal; Meleagris gallopavo. Page kept for eggs and kin
 naturalist,mob:naturalist:vulture,Vulture,mob,1,Found in badlands; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Cathartes aura
 naturalist,mob:naturalist:whale,Whale,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Megaptera novaeangliae
 naturalist,mob:naturalist:zebra,Zebra,mob,1,Found in savanna; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Equus quagga
@@ -375,7 +375,7 @@ crittersandcompanions,mob:crittersandcompanions:red_panda,Red Panda,mob,1,Spawns
 crittersandcompanions,mob:crittersandcompanions:shima_enaga,Shima Enaga,mob,0,Spawns: snowy biomes; tamed with seeds,,,,keep,none,,Feathers
 crittersandcompanions,mob:crittersandcompanions:sea_bunny,Sea Bunny,mob,0,Spawns: oceans,,,,keep,none,,Slime (a bottle of it)
 crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: temperate and warm oceans,,,,keep,none,,Gives a drowning player an air bubble
-crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,naturalist:snail,Naturalist's snail stays
+crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,spawn:snail,Spawn's snail stays (#657)
 hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps (spawn removed)",,,,worldgen,datapack,duckling:duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); duckling/neoforge/biome_modifier/one_duck.json, page moved to Duckling's"
 wildernature,mob:wildernature:turkey,Turkey,mob,0,Spawn removed,,,,worldgen,datapack,hybrid_birds:turkey,"one animal, one mod (Ian, 2026-11-29, #657): Hybrid Birds' turkey is the live bird, Autumnity's roast turkey the dish; wildernature/neoforge/biome_modifier/one_turkey.json"
 wildernature,wildernature:turkey_*,Turkey meat and egg,item,0,Never drops (its turkey never spawns),,,,hide,datapack,hybrid_birds:turkey,Hybrid Birds' turkey drops the pack's turkey meat and eggs (#657)
@@ -392,7 +392,7 @@ hybrid_birds,mob:hybrid_birds:pelican,Pelican,mob,0,"Spawns: beaches, temperate 
 hybrid_birds,mob:hybrid_birds:albatross,Albatross,mob,1,Spawns: deep oceans,,,,keep,none,,Ambient over open sea
 crittersandcompanions,recipe:crittersandcompanions:ender_pearl_from_pearl,Ender pearl from pearl,recipe,-,Recipe removed,,,,cut,datapack,minecraft:ender_pearl,Ender pearls come from endermen; a river-pearl route would skip the End's gate
 crittersandcompanions,crittersandcompanions:*_dragonfly_armor,Dragonfly armour,item,0,Workbench: three #c:ingots in a line,,,,gate,datapack,,"Pet armour, not player gear; its tier follows the ingot's act. Netherite by smithing at Act 5"
-crittersandcompanions,crittersandcompanions:grappling_hook,Grappling Hook,item,1,Workbench: silk and #c:ingots/iron,,,,hook,core-hook,exile_core:agility (#19),A traversal tool; Agility should gate its range (gear family call)
+crittersandcompanions,crittersandcompanions:grappling_hook,Grappling Hook,item,1,Workbench: silk and #c:ingots/iron,,,,keep,none,,"A traversal tool. Verb: swing to a ledge. Its reach follows Agility (Core GrappleReachMixin, AgilityRules.grappleReach: half the hook's reach at Agility 1, the hook's at 50, half again more at 99)"
 crittersandcompanions,crittersandcompanions:pearl_necklace_*,Pearl Necklace,item,1,Workbench: pearls,,,,keep,none,,A Curios necklace (its own curios tag); Exile Tinkers' accessory category takes it for affixes (#143)
 crittersandcompanions,crittersandcompanions:silk,Silk,item,1,Jumping spiders,,,,keep,none,,"Spider silk bowstrings (Tinkers), string, silk lead"
 crittersandcompanions,crittersandcompanions:pearl,Pearl,item,0,Otters open fished clams,,,,keep,none,,Trade good; Apotheosis gem base candidate
@@ -538,7 +538,7 @@ species,species:music_disc_fractured,Fractured Music Disc,item,2,A music disc a 
 species,species:painting/the_composition,The Composition,item,0,A painting variant,,,,keep,none,,
 species,species:hopeful_banner,Hopeful Banner,block,1,Libra chests (an illager banner),,,,keep,none,,
 animal_feeding_trough,animal_feeding_trough:feeding_trough,Feeding Trough,block,1,"Wooden slabs at the carpentry bench, Farming 5",exile:carpentry_bench,farming,5,keep,none,,"The pack's one trough (Quark's is cut): fill it, or a hopper fills it, and penned animals walk to it, eat and breed while a player is near. Ian asked for it 2026-11-29"
-animal_feeding_trough,mechanic:animal_feeding_trough:self_feeding,Self-feeding,mechanic,1,Penned animals eat from the trough and fall in love,,,,hook,core-hook,Exile Core regional animal populations (#21),Breeding stays capped by love cooldown and a nearby player until Core's population caps land; it also banks breeding XP orbs (rule 8 check)
+animal_feeding_trough,mechanic:animal_feeding_trough:self_feeding,Self-feeding,mechanic,1,Penned animals eat from the trough and fall in love,,,,keep,none,,"Capped (#626 hook 5): the trough only sets animals in love, so their breeding goes through vanilla's spawnChildFromBreeding and Core's finite-world cap (exile/finite_world breeding.max_same_kind; FiniteWorld.onBreed) refuses it in a crowded pen. It banks no XP: Core's VanillaXpRemoval keeps every orb out of the level, so the trough has none to gather or drop (rule 8, #857; VanillaXpRemovalGameTest)"
 alexsmobs,recipe:alexsmobs:flint_n_steel_dropbear_claw,Flint and steel from a dropbear claw,recipe,-,Removed,,,,cut,datapack,tconstruct:flint_and_brick,Made the cut vanilla flint and steel
 alexsmobs,alexsmobs:chorus_on_a_stick,Chorus on a Stick,item,8,A rod from #c:tools/fishing_rod (Tinkers' rod) and chorus fruit,exile:workbench,construction,55,recipe,datapack,,The vanilla rod is cut (gear)
 alexsmobs,recipe:alexsmobs:frontier_cap*,Frontiersman's cap,recipe,1,"Bear fur, a raccoon tail and tanned leather (#c:leathers)",,,,recipe,datapack,,Was a leather helmet (cut); the cap is vanity only
@@ -562,12 +562,10 @@ species,species:wicked_mask_worn,,item,0,Not an item: a model or icon file only 
 species,species:gem_apple,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:enchanted_gem_apple,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:large_handheld,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
-species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:crankbow_pulling_*,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:crankbow_standby,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:crankbow_template,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:crankbow_small_template,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
-species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:coil_placing,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:coil_not_placing,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:harpoon_cast,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
@@ -683,7 +681,7 @@ species,enchantment:species:quick_crank,,enchantment,-,"Not on any table, trade 
 species,enchantment:species:scattershot,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 species,enchantment:species:sparing,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 magnumtorch,magnumtorch:diamond_magnum_torch,Diamond Magnum Torch,block,9,"Prometheum (non-locality: it acts across the whole area) crowning silver (wards) and gold (the sigil) round a log (Act 9, very late tier: Ian, 2026-11-29); Arcana 65",exile:arcana_bench,arcana,65,recipe,datapack,,"The ward torch (Ian, 2026-11-29): keeps every natural monster spawn out of an ellipsoid 64 blocks across and 32 high, anywhere. Patrols, structure and event spawns still come (pack/config/magnumtorch-server.toml). The hunt trophy (#299) wards one species inside a town; whether both stay is DESIGN-CALLS fauna (#588)"
-magnumtorch,magnumtorch:emerald_magnum_torch,Emerald Magnum Torch,block,-,No emeralds (rule 8); stopping animal spawns works against Husbandry and the wild,,,,cut,datapack,mechanic:trophy_ward,"Its job (keep a species away) is the hunt trophy's ward, species by species (#299)"
+magnumtorch,magnumtorch:emerald_magnum_torch,Emerald Magnum Torch,block,-,Stopping animal spawns works against Husbandry and the wild,,,,cut,datapack,mechanic:trophy_ward,"Its job (keep a species away) is the hunt trophy's ward, species by species (#299)"
 magnumtorch,magnumtorch:amethyst_magnum_torch,Amethyst Magnum Torch,block,-,Stops squid and fish spawning: nothing in the pack needs that,,,,cut,datapack,mechanic:trophy_ward,Aquatic spawns feed Tide and the bestiary; a species that must go is warded by its trophy (#299)
 hybrid_birds,hybrid_birds:duck_egg,Duck Egg (Hybrid Birds),item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:duck_egg,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
 hybrid_birds,hybrid_birds:duck_spawn_egg,Duck Spawn Egg (Hybrid Birds),item,0,Creative only,,,,hide,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
@@ -696,7 +694,6 @@ ribbits,structure:ribbits:ribbit_village,Ribbit village,structure,1,"Swamps (Set
 ribbits,loot:ribbits:*,Ribbit village chests,loot,1,Ribbit villages,,,,loot,datapack,,rewritten by generators/bosses/fit_structure_mods.py: fishing rod out; amethyst and nautilus (later acts) to act-1 materials
 ribbits,mob:ribbits:ribbit,Ribbit,mob,1,Ribbit villages,,,,hook,core-hook,,"Systema: Ranidomus cantor. Trades are hard-coded for amethyst shards, with enchanted gear for amethyst: Exile Commons must turn them into coin trades and drop the gear trades, as VillagerConversion does for villagers (#591)"
 ribbits,ribbits:maraca,Maraca,item,1,Ribbit villages,,,,keep,none,,An instrument: shaken to join the Ribbits' music
-moremobvariants,mechanic:moremobvariants,More Mob Variants,mechanic,0,Vanilla mobs' coats by biome,,,,keep,none,,"Coats and small traits on vanilla mobs (horned sheep in the cold, mossy and sandy skeletons, muddy pigs); no items or entities. Its extra wolf spawns (sparse jungle, savanna plateau, wooded badlands) stand (#592)"
 crabbersdelight,mob:crabbersdelight:crab,Crab,mob,-,"Never spawns: one animal, one mod",,,,cut,datapack,mob:quark:crab,"Quark owns the crab (decisions, 2026-11-29). biome_modifier/add_crab_spawns is neoforge:none; config generateCrabSpawns=false too. Its drops (a whole crab, a claw) go with it"
 crabbersdelight,crabbersdelight:crab_spawn_egg,Crab Spawn Egg,item,0,Creative only,,,,hide,datapack,,
 crabbersdelight,crabbersdelight:crab_bucket,Bucket of Crab,item,0,"Needs a Crabber's crab, which never spawns",,,,hide,datapack,,

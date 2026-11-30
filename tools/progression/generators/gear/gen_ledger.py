@@ -175,7 +175,7 @@ R(T, "tconstruct:silky_cloth", "Silky Cloth", "item", 2, "Cobweb with molten ros
 R(T, "tconstruct:modifier_crystal", "Modifier Crystal", "item", 2, "Extracted at the worktable, or converted from an enchanted book (Tinkers' own enchantment converting)", "keep", "tconstruct:modifier_worktable", "arcana", 10)
 for r, a in [("iron", 1), ("seared", 1), ("slimesteel", 1), ("gold", 2), ("obsidian", 4), ("cobalt", 5)]:
     R(T, f"tconstruct:{r}_reinforcement", f"{r.title()} Reinforcement", "item", a, f"Cast from {r}", "keep", SMELT, "smithing", LV[a])
-R(T, "tconstruct:emerald_reinforcement", "Emerald Reinforcement", "item", 4, "Emeralds are gone: cast from molten amethyst bronze on an obsidian pane", "recipe", FOUNDRY, "smithing", 22, mechanism="datapack")
+R(T, "tconstruct:emerald_reinforcement", "Emerald Reinforcement", "item", 4, "Cast from molten emerald on an obsidian pane", "recipe", FOUNDRY, "smithing", 22, mechanism="datapack", notes="Emerald's Tinkers role")
 
 # --- fluids (acts by metal); fluids of metals that aren't in the pack are hidden
 for f, a in [("molten_copper", 1), ("molten_iron", 1), ("molten_zinc", 1), ("molten_tin", 1), ("molten_brass", 1), ("molten_pig_iron", 1),
@@ -184,13 +184,12 @@ for f, a in [("molten_copper", 1), ("molten_iron", 1), ("molten_zinc", 1), ("mol
              ("molten_steel", 4), ("molten_obsidian", 4), ("molten_quartz", 4), ("blazing_blood", 4), ("molten_cobalt", 5), ("molten_debris", 5),
              ("molten_netherite", 5), ("molten_manyullyn", 5), ("molten_hepatizon", 5), ("molten_queens_slime", 5), ("molten_cinderslime", 5),
              ("molten_knightmetal", 5), ("molten_steeleaf", 5), ("fiery_liquid", 5), ("molten_diamond", 6), ("liquid_soul", 4),
-             ("molten_nickel", 7), ("molten_platinum", 8), ("molten_uranium", 8), ("molten_ender", 8), ("molten_emerald", 1),
+             ("molten_nickel", 7), ("molten_platinum", 8), ("molten_uranium", 8), ("molten_ender", 8), ("molten_emerald", 2),
              ("seared_stone", 1), ("scorched_stone", 4), ("meat_soup", 0), ("beetroot_soup", 0), ("mushroom_stew", 0), ("rabbit_stew", 0),
              ("honey", 0), ("earth_slime", 0), ("sky_slime", 1), ("ichor", 4), ("ender_slime", 8), ("magma", 4), ("venom", 1), ("molten_porcelain", 1)]:
     R(T, f"tconstruct:{f}_[bf]*", f.replace("_", " ").title(), "fluid", a, "Melted in the smeltery" if a < 4 else "Melted in the foundry", "keep")
 R(T, "tconstruct:molten_steeleaf", "Molten Steeleaf", "fluid", 5, "Twilight", "keep")
 R(T, "tconstruct:molten_pig_iron_*", "Molten Pig Iron", "fluid", 1, "Cast iron's melt is c:molten_cast_iron now", "hide", replaced_by="c:molten_cast_iron")
-R(T, "tconstruct:molten_emerald_*", "Molten Emerald", "fluid", 1, "Emeralds are gone", "hide", replaced_by="c:molten_amethyst_bronze")
 for f in ("aluminum", "bendalloy", "cadmium", "chromium", "constantan", "duralumin", "enderium", "invar", "knightslime", "lumium",
           "nicrosil", "osmium", "pewter", "refined_glowstone", "refined_obsidian", "signalum", "soulsteel", "tungsten"):
     R(T, f"tconstruct:molten_{f}_*", f"Molten {f.replace('_', ' ').title()}", "fluid", 9, "A metal the pack doesn't have", "hide", notes="no alloy or ore makes it")
@@ -223,7 +222,7 @@ R(T, "mechanic:tconstruct:alloying", "Smeltery alloying", "mechanic", 4, "Tinker
 R(T, "mechanic:tconstruct:cast_iron", "Cast iron in the smeltery", "mechanic", 1, "90 mB molten iron poured over coal on the casting table gives a cast iron ingot", "recipe", SMELT, "smithing", 5, mechanism="datapack")
 R(T, "recipe:tconstruct:tools/modifiers/*", "Tinkers modifiers", "recipe", 1, "At the modifier worktable or tinker station; each modifier's act is its rarest input (redstone, lapis 1-3; quartz, blaze, obsidian 4; cobalt, netherite 5; diamond, echo 6; ender, dragon 8)", "gate", TS, "smithing", 5)
 R(T, "recipe:tconstruct:tools/modifiers/upgrade/experienced", "Experienced", "recipe", 0, "Vanilla XP is gone", "cut", mechanism="datapack", replaced_by="Resonance (no XP)")
-R(T, "recipe:tconstruct:tools/modifiers/upgrade/emerald", "Emerald modifier", "recipe", 0, "Emeralds are gone", "cut", mechanism="datapack", replaced_by="tconstruct diamond and reinforced modifiers")
+R(T, "recipe:tconstruct:tools/modifiers/upgrade/emerald", "Emerald modifier", "recipe", 2, "An emerald at the tinker station", "gate", "tconstruct:tinker_station", "smithing", 15, notes="Emerald's signature verb (material-roles.md)")
 R(T, "recipe:tconstruct:tools/modifiers/upgrade/netherite", "Netherite modifier", "recipe", 5, "Netherite ingot with the netherite upgrade template from bastions; this is the only netherite upgrade (no smithing table)", "gate", TS, "smithing", 30)
 R(T, "recipe:tconstruct:tools/modifiers/ability/wings", "Wings", "recipe", 8, "An elytra from the End ships on a Tinkers chestplate", "gate", TS, "smithing", 55)
 R(T, "recipe:tconstruct:tools/modifiers/worktable/enchantment_converting/*", "Enchantment converting", "recipe", 3, "Tinkers turns enchanted books into modifiers at the worktable: the book path of the Apotheosis bridge already exists here", "keep", "tconstruct:modifier_worktable", "arcana", 15)

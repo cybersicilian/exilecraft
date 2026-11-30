@@ -1074,6 +1074,14 @@
         "%s Farm Island"
       ],
       "label": "Farm Island"
+    },
+    "autumnity:maple_hut": {
+      "culture": "settler",
+      "titles": [
+        "%s Maple Hut",
+        "The Witch's Cottage of %s"
+      ],
+      "label": "Maple Hut"
     }
   }
 }

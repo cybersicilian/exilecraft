@@ -166,7 +166,7 @@
   },
   "text_components": {
     "end_notification": {
-      "type": "CHAT",
+      "type": "NONE",
       "component": {
         "key": "exile_core.lunar.moth_night.set"
       }
@@ -178,7 +178,7 @@
       }
     },
     "start_notification": {
-      "type": "CHAT",
+      "type": "NONE",
       "component": {
         "key": "exile_core.lunar.moth_night.rise",
         "style": {

@@ -1,0 +1,10 @@
+{
+  "_comment": "Immersive Weathering weeds spread over farmland and choke crops (a farm pest). Pulling one is a small Farming chore. Family notes: docs/progression/families/weathering.md.",
+  "skill": "farming",
+  "entries": {
+    "immersive_weathering:weeds": {
+      "xp": 1,
+      "calories": 1
+    }
+  }
+}

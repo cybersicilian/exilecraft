@@ -1,0 +1,17 @@
+{
+  "entity": "undergarden:rotbelcher",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "undergarden:undergarden"
+  ],
+  "drops": "undergarden:entities/rotbelcher",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.undergarden.rotbelcher.lore",
+  "behaviour": "exile_core.bestiary.undergarden.rotbelcher.behaviour"
+}

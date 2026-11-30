@@ -1,16 +1,13 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.economy.Coins;
-import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import java.util.Comparator;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.BiFunction;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -19,8 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * /commons: look at the town you're standing in, and (ops, until the Charter block and the room scanner land)
- * found towns and set their rooms, bedrooms, features and stock for playtesting.
+ * /commons: inspect the town and economy, with operator commands for founding and stepping towns.
  */
 public final class CommonsCommands {
     private CommonsCommands() {
@@ -41,33 +37,7 @@ public final class CommonsCommands {
                                 }))))
                 .then(Commands.literal("found").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("name", StringArgumentType.greedyString()).executes(CommonsCommands::found)))
-                .then(Commands.literal("step").requires(s -> s.hasPermission(2)).executes(CommonsCommands::step))
-                .then(Commands.literal("set").requires(s -> s.hasPermission(2))
-                        .then(Commands.literal("rooms").then(Commands.argument("type", StringArgumentType.word())
-                                .then(Commands.argument("count", IntegerArgumentType.integer(0)).executes(c -> edit(c, (s, ctx) -> {
-                                    RoomType type = RoomType.byId(StringArgumentType.getString(ctx, "type"));
-                                    if (type == null) {
-                                        return false;
-                                    }
-                                    s.rooms.put(type, IntegerArgumentType.getInteger(ctx, "count"));
-                                    return true;
-                                })))))
-                        .then(Commands.literal("bedrooms").then(Commands.argument("count", IntegerArgumentType.integer(0))
-                                .executes(c -> edit(c, (s, ctx) -> {
-                                    s.freeBedrooms = IntegerArgumentType.getInteger(ctx, "count");
-                                    return true;
-                                }))))
-                        .then(Commands.literal("feature").then(Commands.argument("feature", StringArgumentType.word())
-                                .executes(c -> edit(c, (s, ctx) -> s.features.add(StringArgumentType.getString(ctx, "feature"))))))
-                        .then(Commands.literal("stock").then(Commands.argument("commodity", StringArgumentType.word())
-                                .then(Commands.argument("amount", DoubleArgumentType.doubleArg(0)).executes(c -> edit(c, (s, ctx) -> {
-                                    String id = StringArgumentType.getString(ctx, "commodity");
-                                    if (DailyTick.goods.get(id).isEmpty()) {
-                                        return false;
-                                    }
-                                    s.market.setStock(id, DoubleArgumentType.getDouble(ctx, "amount"));
-                                    return true;
-                                })))))));
+                .then(Commands.literal("step").requires(s -> s.hasPermission(2)).executes(CommonsCommands::step)));
     }
 
     /** The server's money: price level, where it is heading, the census behind it and what forgery has passed. */
@@ -115,22 +85,6 @@ public final class CommonsCommands {
         return 1;
     }
 
-    private static int edit(CommandContext<CommandSourceStack> ctx,
-                            BiFunction<Settlement, CommandContext<CommandSourceStack>, Boolean> change) {
-        Optional<SettlementData.Town> town = here(ctx);
-        if (town.isEmpty()) {
-            ctx.getSource().sendFailure(Component.translatable("message.exile_commons.no_town_here"));
-            return 0;
-        }
-        if (!change.apply(town.get().settlement, ctx)) {
-            ctx.getSource().sendFailure(Component.translatable("command.exile_commons.bad_value"));
-            return 0;
-        }
-        SettlementData.get(ctx.getSource().getServer()).setDirty();
-        ctx.getSource().sendSuccess(() -> Component.translatable("command.exile_commons.updated"), false);
-        return 1;
-    }
-
     private static int info(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack src = ctx.getSource();
         Optional<SettlementData.Town> found = here(ctx);
@@ -143,6 +97,13 @@ public final class CommonsCommands {
         src.sendSuccess(() -> Component.translatable("command.exile_commons.info.head", s.name,
                 s.tier.name().toLowerCase(), s.population(), Math.round(s.averageMood()),
                 Coins.format(s.market.treasury()), s.freeBedrooms), false);
+        StringBuilder rooms = new StringBuilder();
+        s.rooms.entrySet().stream()
+                .filter(e -> e.getValue() > 0)
+                .sorted(Map.Entry.comparingByKey())
+                .forEach(e -> rooms.append(e.getKey().id()).append(' ').append(e.getValue()).append("  "));
+        src.sendSuccess(() -> Component.translatable("command.exile_commons.info.rooms",
+                rooms.toString().strip()), false);
         StringBuilder stock = new StringBuilder();
         s.market.stockView().entrySet().stream()
                 .filter(e -> e.getValue() >= 1)

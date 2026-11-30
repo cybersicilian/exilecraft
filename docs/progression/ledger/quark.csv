@@ -7,7 +7,7 @@ quark,quark:*_ladder,Variant ladders,block,0,Sticks of the wood at the carpentry
 quark,quark:*_post,Wooden posts,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 quark,quark:stripped_*_post,Stripped posts,block,0,Stripped logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 quark,quark:*_hedge,Hedges,block,0,Leaves and a log at the workbench,exile:workbench,construction,1,keep,none,,
-quark,quark:*_leaf_carpet,Leaf carpets,block,0,Leaves at the workbench,exile:workbench,construction,1,keep,none,,
+quark,quark:*_leaf_carpet,Leaf carpets,block,-,Cut,,,,cut,config,immersive_weathering:*_leaf_pile,"Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off"
 quark,quark:hollow_*,Hollow logs,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Twilight Forest also has hollow logs for vanilla woods: one per wood, requested of the twilight family"
 quark,quark:*_furnace,Variant furnaces,block,0,Same gate as the vanilla furnace (vanilla family),exile:masonry_table,construction,1,keep,none,,"Deepslate and blackstone furnaces, smokers and blast furnaces: siblings of the vanilla furnace"
 quark,quark:*_stool,Stools,block,0,Wool and a wooden slab at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Seat furniture; Handcrafted has no stools
@@ -285,6 +285,7 @@ supplementaries,supplementaries:planter*,Planters,block,0,"Dirt, bricks and bone
 supplementaries,supplementaries:flower_box,Flower box,block,0,Dirt and wooden slabs,exile:carpentry_bench,construction,1,keep,none,,
 supplementaries,supplementaries:fire_pit,Fire pit,block,0,Copper and coal,exile:forge,smithing,1,keep,none,,A Fire-heat source (Act 0)
 supplementaries,supplementaries:urn,Urn,block,0,Found in caves; crafted from terracotta,,,,loot,datapack,,"Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)"
+supplementaries,supplementaries:candle_holder*,Candle holders,block,1,Iron and a candle at the forge,exile:forge,smithing,5,keep,none,,
 supplementaries,supplementaries:candelabra,Candelabra,block,2,Gold and candles,exile:forge,smithing,10,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:*sconce*,Sconces,block,0,An iron nugget and a torch at the forge,exile:forge,smithing,1,keep,none,,
 supplementaries,supplementaries:*soul*,Soul sconces and lights,block,4,Soul torches (Nether),exile:forge,smithing,22,keep,none,,

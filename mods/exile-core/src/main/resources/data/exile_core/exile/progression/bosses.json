@@ -63,8 +63,8 @@
     },
     {
       "id": "legendary_monsters:air_rune",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "legendary_monsters:ambusher_spawn_egg",

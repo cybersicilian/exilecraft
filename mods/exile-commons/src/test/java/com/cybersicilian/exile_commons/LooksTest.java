@@ -62,6 +62,20 @@ class LooksTest {
     }
 
     @Test
+    void villageTypesAddTheirAccentAndPlainsVillagesNone() throws Exception {
+        Looks looks = table();
+        UUID id = UUID.randomUUID();
+        assertTrue(looks.pick(id, "farmer", "desert").accent().get().contains("headscarf"));
+        assertTrue(looks.pick(id, "", "snow").accent().get().contains("fur_collar"));
+        assertTrue(looks.pick(id, "smith", "savanna").accent().get().contains("straw_hat"));
+        assertTrue(looks.pick(id, "farmer", "plains").accent().isEmpty());
+        assertTrue(looks.pick(id, "farmer").accent().isEmpty());
+        Looks.Look desert = looks.pick(id, "farmer", "desert"), plain = looks.pick(id, "farmer");
+        assertEquals(plain.outfit(), desert.outfit(), "the accent goes over the trade's outfit, never instead of it");
+        assertEquals(plain.body(), desert.body());
+    }
+
+    @Test
     void tablesMergeSoAnotherModCanAddOutfits() throws Exception {
         Looks more = Looks.parse(JsonParser.parseString(
                 "{\"outfits\": {\"merchant\": [{\"texture\": \"x:a.png\", \"slim\": \"x:a_slim.png\"}]}}").getAsJsonObject());

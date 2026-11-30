@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -31,6 +30,9 @@ public final class Mender extends Work {
     /** An item the stores lacked is not asked for again for 10 seconds. */
     private static final int LACK_RETRY = 200;
     private final java.util.Map<net.minecraft.world.item.Item, Long> lackedAt = new java.util.HashMap<>();
+    /** A gap it gave up on (out of reach for a minute) is left for 5 minutes, so the next-nearest gets its turn. */
+    private static final int GAVE_UP_FOR = 6000;
+    private final java.util.Map<Long, Long> gaveUpAt = new java.util.HashMap<>();
     private DamageLedger.Damage job;
     private ItemStack carried = ItemStack.EMPTY;
     private boolean lacking;
@@ -52,6 +54,11 @@ public final class Mender extends Work {
                 continue;
             }
             if (upperWaitingOnLower(ledger, d)) continue;
+            Long gaveUp = gaveUpAt.get(d.pos().asLong());
+            if (gaveUp != null) {
+                if (level.getGameTime() - gaveUp < GAVE_UP_FOR) continue;
+                gaveUpAt.remove(d.pos().asLong());
+            }
             if (d.cost() != Items.AIR) {
                 Long lacked = lackedAt.get(d.cost());
                 if (lacked != null && level.getGameTime() - lacked < LACK_RETRY) {
@@ -65,7 +72,7 @@ public final class Mender extends Work {
                     continue;
                 }
                 carried = got;
-                mob.setItemSlot(EquipmentSlot.MAINHAND, got.copyWithCount(1));
+                hold(got.copyWithCount(1));
             }
             job = d;
             return true;
@@ -95,12 +102,18 @@ public final class Mender extends Work {
 
     private void place(ServerLevel level, DamageLedger.Damage d) {
         if (level.getBlockState(d.pos()).canBeReplaced()) {
-            level.setBlock(d.pos(), d.state(), 3);
-            SoundType sound = d.state().getSoundType(level, d.pos(), mob);
+            BlockState set = d.mended();
+            level.setBlock(d.pos(), set, 3);
+            SoundType sound = set.getSoundType(level, d.pos(), mob);
             level.playSound(null, d.pos(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
             mob.swing(InteractionHand.MAIN_HAND);
         }
         DamageLedger.get(level).clear(d.pos());
+    }
+
+    @Override
+    public void gaveUp() {
+        if (job != null) gaveUpAt.put(job.pos().asLong(), mob.level().getGameTime());
     }
 
     @Override
@@ -112,7 +125,6 @@ public final class Mender extends Work {
         }
         carried = ItemStack.EMPTY;
         job = null;
-        mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
     }
 
     @Override

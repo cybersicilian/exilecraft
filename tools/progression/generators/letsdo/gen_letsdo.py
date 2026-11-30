@@ -266,13 +266,13 @@ def main(argv):
             eid = ns + ":" + p[2]
             if eid not in R.MOBS and eid not in R.TAXA:
                 continue
-            ch, rep = R.MOBS.get(eid, ("keep", ""))
+            ch, rep, *how = R.MOBS.get(eid, ("keep", ""))  # how: (mechanism, note) when not a config
             note = R.TAXA.get(eid, "")
             rows.append({"mod": ns, "item": "mob:" + eid, "name": d["lang"][k], "kind": "mob", "act": "-" if ch == "cut" else 0,
                          "gate": "Stops spawning: one animal, one mod" if ch == "worldgen" else ("Cut" if ch == "cut" else "Act 0 wilds"),
                          "station": "", "skill": "", "level": "", "change": ch,
-                         "mechanism": "config" if ch != "keep" else "none", "replaced_by": rep,
-                         "notes": (f"Systema: {note}" if note else "")})
+                         "mechanism": how[0] if how else ("config" if ch != "keep" else "none"), "replaced_by": rep,
+                         "notes": "; ".join(x for x in (how[1] if how else "", f"Systema: {note}" if note else "") if x)})
 
     written = []
     if a.dry:
