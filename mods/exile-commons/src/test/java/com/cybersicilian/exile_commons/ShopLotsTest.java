@@ -26,6 +26,17 @@ class ShopLotsTest {
     }
 
     @Test
+    void aMarkupRaisesThePriceButNotTheLot() {
+        Market m = new Market(0);
+        m.setStock("grain", 40);
+        ShopLots.Lot clean = ShopLots.sells(m, GRAIN, 40, 64).orElseThrow();
+        ShopLots.Lot grimy = ShopLots.sells(m, GRAIN, 40, 64, 1.2).orElseThrow();
+        assertEquals(clean.units(), grimy.units());
+        assertEquals(clean.uses(), grimy.uses());
+        assertTrue(grimy.copper() >= Math.round(clean.copper() * 1.2) - 1, clean.copper() + " -> " + grimy.copper());
+    }
+
+    @Test
     void noLotWithoutWholeUnitsInStock() {
         Market m = new Market(0);
         m.setStock("grain", 0.5);

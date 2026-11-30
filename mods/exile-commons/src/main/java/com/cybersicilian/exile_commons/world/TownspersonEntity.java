@@ -264,8 +264,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         return InteractionResult.sidedSuccess(false);
     }
 
-    /** True when this person won't serve the player: hostile, or a service gate of theirs is unmet. */
+    /** True when this person won't serve the player: grimy and sick, hostile, or a service gate of theirs is unmet. */
     private boolean refuses(ServerLevel server, Player player) {
+        if (TownShop.shunned(player)) return true;
         Optional<Townsperson> person = person(server);
         int relationship = person.map(p -> p.relationship(player.getUUID())).orElse(0);
         ResidentDefinition definition = residentId().map(ResidentDefinitions::get).orElse(null);
@@ -302,8 +303,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override public void setTradingPlayer(@Nullable Player player) {
         customer = player;
         if (player == null) stall = null;
-        else if (stall != null && level() instanceof ServerLevel server && refuses(server, player)) {
-            stall.offers().forEach(MerchantOffer::setToOutOfStock); // reached through a Trading Post: refused there too
+        else if (level() instanceof ServerLevel server && !bound) {
+            stall = TownShop.reopen(server, getUUID(), stall, player); // priced for this customer
+            if (refuses(server, player)) stall.offers().forEach(MerchantOffer::setToOutOfStock); // a Trading Post too
         }
     }
 
@@ -311,7 +313,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public MerchantOffers getOffers() {
         if (!(level() instanceof ServerLevel server) || bound) return stall != null ? stall.offers() : new MerchantOffers();
-        if (stall == null || (customer == null && stall.builtAt() != server.getGameTime())) stall = TownShop.open(server, getUUID());
+        if (stall == null || (customer == null && stall.builtAt() != server.getGameTime())) stall = TownShop.open(server, getUUID(), customer);
         return stall.offers();
     }
 

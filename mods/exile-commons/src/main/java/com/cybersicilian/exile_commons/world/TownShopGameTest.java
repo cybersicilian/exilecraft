@@ -5,6 +5,11 @@ import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile.rules.body.Sicknesses;
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.Shop;
 import com.mojang.authlib.GameProfile;
@@ -37,6 +42,8 @@ public final class TownShopGameTest {
     private static final BlockPos AT = new BlockPos(1, 2, 1);
     private static final GameProfile CUSTOMER =
             new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-00000000500c"), "town_shop_test");
+    private static final GameProfile GRIMY =
+            new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-00000000500d"), "town_shop_grimy");
     private static final long TREASURY = 5_000;
 
     private TownShopGameTest() {}
@@ -146,6 +153,45 @@ public final class TownShopGameTest {
         s.entity().setTradingPlayer(null);
         if (!soldOut) helper.fail("A hostile customer should see only sold-out offers");
         else helper.succeed();
+    }
+
+    /** Hygiene (#909): a grimy customer pays more for the same meat; grimy and sick, the herder won't serve them. */
+    @GameTest(template = "empty")
+    public static void aGrimyCustomerPaysMoreAndAGrimySickOneIsTurnedAway(GameTestHelper helper) {
+        Shop1 s = shop(helper, "herder");
+        Item meat = goods("meat");
+        ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), GRIMY);
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        PlayerData d = ExileXp.of(p);
+        Sicknesses ill = ExileBody.data(p).sicknesses();
+        try {
+            d.setGrimy(false);
+            ill.cure(Sickness.Cure.RESTORATIVE_FLASK);
+            long clean = meatPrice(s, p, meat);
+            d.setGrimy(true);
+            long grimy = meatPrice(s, p, meat);
+            ill.sicken(Sickness.FOOD_POISONING, ExileBody.cfg());
+            s.entity().setTradingPlayer(p);
+            boolean refused = s.entity().getOffers().stream().allMatch(MerchantOffer::isOutOfStock);
+            s.entity().setTradingPlayer(null);
+            if (clean <= 0 || grimy <= clean) helper.fail("Grimy meat should cost more: " + clean + "c clean, " + grimy + "c grimy");
+            else if (!refused) helper.fail("A grimy, sick customer should find the shop shut to them");
+            else helper.succeed();
+        } finally {
+            d.setGrimy(false);
+            ill.cure(Sickness.Cure.RESTORATIVE_FLASK);
+        }
+    }
+
+    /** What the herder asks this customer for a lot of meat, in copper. */
+    private static long meatPrice(Shop1 s, ServerPlayer p, Item meat) {
+        s.entity().setTradingPlayer(p);
+        MerchantOffers offers = s.entity().getOffers();
+        int i = find(offers, meat, null);
+        long copper = i < 0 ? -1 : Purse.value(offers.get(i).getCostA()) * offers.get(i).getCostA().getCount()
+                + Purse.value(offers.get(i).getCostB()) * offers.get(i).getCostB().getCount();
+        s.entity().setTradingPlayer(null);
+        return copper;
     }
 
     @GameTest(template = "empty")
