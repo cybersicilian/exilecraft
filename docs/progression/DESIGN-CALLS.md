@@ -2297,3 +2297,21 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
 - **Immersive Machinery (#868):** not with Immersive Aircraft. Add a thematic replacement that fills its Act 6 role without needing Aircraft.
 - **Oh My Meteors (#871):** meteors start when the Ender Dragon dies (the Second Starfall); Exile Core switches them on, and the mod waits for that hook. Its meteor cat stays as a rare critter with a bestiary entry and a Systema name.
 - **Froststeel (#616):** its verb is Shatter (1.5x damage on a frozen target, paired with Tinkers' Freezing).
+
+
+## alchemy wave 2 verbs (#718, wave 3 magic lane, 30 Nov 2026)
+
+Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672).
+
+1. **Bulwark** is "your shield can't be knocked down" (axes and shatter oil don't stop your guard). Shield blocks cost
+   no stamina in the pack, so "blocks cost no stamina" had nothing to waive; this pairs it with shatter oil.
+2. **Numbers:** scholar's draught x1.25 skill XP; bloodrage up to +100% attack speed at the brink; starfire burns 5 s
+   and relights in water; silver oil x1.5 on the undead; sapping oil 5 Resonance per grade; sleep oil's third hit
+   slows a beast to a stop for 30 s; shatter oil downs a shield for 3 s; ashen sets you alight for 8 s at one heart;
+   lodestar's stars sit 24 blocks out, 6 up; bloodhound trails last a minute; hive bees come from 16 blocks and grow
+   a bee-growable crop you pass (15% a second).
+3. **Thrown tonics act on the creature they hit:** broody (a hen lays now, then every one to two minutes for a day),
+   molt (wool, a feather, a scute or a horn), bellwether (its kind follows it for a day), binding curse (no
+   teleporting). Drunk, broody and molt act on animals around you and bellwether on the nearest one.
+4. **Stormproof** stops lightning's harm and fire; "a strike charges your gear" waits for a gear charge to exist.
+5. **Ruddle's banes** are nausea, blindness and weakness for 30 s, beside three random draughts outside tolerance.

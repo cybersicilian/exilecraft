@@ -139,6 +139,17 @@ public final class IronsSpellcraft {
         @Override
         public double power(LivingEntity caster, School school) {
             if (!caster.getAttributes().hasAttribute(AttributeRegistry.SPELL_POWER)) return 1;
+            if (caster instanceof ServerPlayer p && com.cybersicilian.exile_core.alchemy.AlchemyEffects.level(p, ATTUNE) > 0) {
+                double best = 0;   // the attune draught (#718): every school counts as your strongest
+                for (School s : School.values()) best = Math.max(best, schoolPower(caster, s));
+                return best;
+            }
+            return schoolPower(caster, school);
+        }
+
+        private static final String ATTUNE = "attune_draught";
+
+        private static double schoolPower(LivingEntity caster, School school) {
             SchoolType t = type(school);
             return caster.getAttributeValue(AttributeRegistry.SPELL_POWER) * (t == null ? 1 : t.getPowerFor(caster));
         }

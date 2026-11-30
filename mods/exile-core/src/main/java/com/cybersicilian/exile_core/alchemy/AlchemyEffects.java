@@ -120,7 +120,11 @@ public final class AlchemyEffects {
             mobEffect(spec.mobEffect()).ifPresent(h -> target.addEffect(
                     new MobEffectInstance(h, ticks, AlchemyPotency.amplifier(grade, str) + spec.amplifierBonus())));
         }
-        if (player == null) return; // the rest are a player's: attributes, custom effects, instant actions
+        if (player == null) {   // the rest are a player's; a creature takes thrown instants and custom effects itself
+            if (spec.instant() != null) AlchemyInstants.creature(target, spec.instant(), grade);
+            else if (spec.custom() && ticks > 0) DraughtVerbs.mark(target, spec.id(), ticks);
+            return;
+        }
 
         if (spec.attribute() != null && ticks > 0) {
             double amount = AlchemyPotency.magnitude(spec.attribute().amount(), grade, str, CFG);
@@ -239,6 +243,10 @@ public final class AlchemyEffects {
                 player.teleportTo(target, at.getX() + 0.5, at.getY() + 0.6, at.getZ() + 0.5, player.getYRot(), player.getXRot());
             }
             case "scatter" -> {
+                if (level(player, DraughtVerbs.ANCHOR) > 0) {
+                    Cue.no(player);   // anchored: nothing moves you, not even this
+                    return;
+                }
                 Level level = player.level();
                 for (int i = 0; i < 16; i++) {
                     double x = player.getX() + (player.getRandom().nextDouble() - 0.5) * 32;
