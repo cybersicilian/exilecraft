@@ -615,6 +615,23 @@ have been loaded in a game yet.
 7. **Stronghold loot act.**
    - Options: Act 4, when eyes of ender open; or Act 7, when the End path opens.
    - Applied: Act 4, since strongholds are found by accident early.
+8. **Emerald: a gem, never money.**
+   - **Decided (Ian, 29 Nov 2026):** emeralds are refactored from a currency to a Tinkers modifier, a building
+     component and a gemstone. The coins stay the only money.
+   - Applied defaults:
+     - Mined at Act 2, as single crystals in mountains (`#c:is_mountain`, `gen_ores.py`), with Create's ore crushing.
+     - The Tinkers emerald modifier is back at the tinker station. The emerald reinforcement is cast from molten
+       emerald again, not amethyst bronze.
+     - The emerald block recipe is back, and its twelve Chipped looks are on the alchemy bench.
+     - The gem role plugs into systems that already exist: a rockhounding specimen (#315) and a Gemcutting material
+       (#548). No new gem system was added.
+     - Everything that paid or priced in emeralds stays on coins: loot, mob drops, villagers, wandering traders and
+       mod merchants (#640). The Trade skill icon is a coin.
+   - Kept off, each for its own rule: the Oritech emerald node and Ore Excavation's vein (rule 1: Mystical
+     Agriculture's emerald seed is the one renewable, Act 8), CelesTech's emerald dust and Neo Vitae's fragments (one
+     form, one ore multiplier), the emerald ethereal record and the drawer upgrade (rule 2), Iron's emerald ring
+     (rule 2), the emerald Magnum Torch (the trophy ward), and Twilight's emerald stalactites.
+   - Goety keeps jade as its soul gem. Emerald is not a magic reagent.
 
 ## vehicles
 

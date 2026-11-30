@@ -1901,8 +1901,10 @@
     },
     {
       "id": "chipped:ancient_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:ancient_gold_block",
@@ -7955,8 +7957,10 @@
     },
     {
       "id": "chipped:chipped_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:chipped_gold_block",
@@ -17530,8 +17534,10 @@
     },
     {
       "id": "chipped:embossed_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:embossed_gold_block",
@@ -17583,8 +17589,10 @@
     },
     {
       "id": "chipped:emerald_block_panels",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:enclosed_acacia_planks",
@@ -17926,8 +17934,10 @@
     },
     {
       "id": "chipped:engraved_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:engraved_end_stone",
@@ -26509,8 +26519,10 @@
     },
     {
       "id": "chipped:layered_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:layered_gold_block",
@@ -33656,8 +33668,10 @@
     },
     {
       "id": "chipped:plated_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:plated_gold_block",
@@ -33992,8 +34006,10 @@
     },
     {
       "id": "chipped:polished_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:polished_end_stone",
@@ -36410,8 +36426,10 @@
     },
     {
       "id": "chipped:reinforced_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:reinforced_gilded_blackstone",
@@ -39894,8 +39912,10 @@
     },
     {
       "id": "chipped:sheet_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:sheet_gold_block",
@@ -40267,8 +40287,10 @@
     },
     {
       "id": "chipped:shuttered_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:shuttered_gold_block",
@@ -45703,8 +45725,10 @@
     },
     {
       "id": "chipped:stacked_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:stacked_end_stone_bricks",

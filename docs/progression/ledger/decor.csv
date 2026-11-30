@@ -135,7 +135,7 @@ chipped,chipped:*nether_wart*,,block,4,Variant of nether wart (Act 4) at the bot
 chipped,chipped:*nether_sprouts*,,block,4,Variant of Nether plants (Act 4) at the botanist workbench,chipped:botanist_workbench,construction,22,gate,none,,
 chipped,chipped:*end_stone*,,block,8,Variant of end stone (Act 8) at the mason table,chipped:mason_table,construction,55,gate,none,,
 chipped,chipped:*purpur*,,block,8,Variant of purpur (Act 8) at the mason table,chipped:mason_table,construction,55,gate,none,,
-chipped,chipped:*emerald_block*,,block,-,Cut: emeralds are gone (rule 8),,,,cut,datapack,chipped:*amethyst_block* variants (gem-block decor),Unobtainable base; the alchemy bench recipe group drops emerald
+chipped,chipped:*emerald_block*,,block,2,Variant of the emerald block (Act 2) at the alchemy bench,chipped:alchemy_bench,construction,,gate,none,,Emerald's building role
 chipped,chipped:*crying_obsidian*,,block,4,Variant of crying obsidian (Act 4) at the alchemy bench,chipped:alchemy_bench,construction,22,gate,none,,
 chipped,chipped:*raw_copper_block*,,block,0,Variant of raw copper (Act 0) at the mason table,chipped:mason_table,construction,1,keep,none,,
 chipped,chipped:*waxed*,,block,0,"Variant of waxed copper (copper and honeycomb, Act 0) at the alchemy bench",chipped:alchemy_bench,construction,1,keep,none,,
@@ -165,7 +165,7 @@ chipped,chipped:botanist_workbench,,block,0,"Flower pots and slabs, Farming 1",e
 chipped,chipped:glassblower,,block,1,"Iron, glass, bricks and a blast furnace (Act 1), Construction 5",exile:workbench,construction,5,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
 chipped,chipped:tinkering_table,,block,1,"Iron and redstone (Act 1), Engineering 5",exile:workbench,engineering,5,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
 chipped,chipped:alchemy_bench,,block,2,"Amethyst and gold (Act 2) instead of a brewing stand and an enchanting table, Alchemy 10",exile:workbench,alchemy,10,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
-chipped,recipe:chipped:alchemy_bench,,recipe,2,Alchemy bench variant group,chipped:alchemy_bench,alchemy,10,recipe,datapack,,Emerald blocks dropped from the group (rule 8)
+chipped,recipe:chipped:alchemy_bench,,recipe,2,Alchemy bench variant group,chipped:alchemy_bench,alchemy,10,recipe,datapack,,"Emerald blocks are back in the group (emerald is a building gem, 2026-11-29)"
 chipped,chipped:saw,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:carpenters_table,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
 chipped,chipped:chisel,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:mason_table,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
 chipped,chipped:needles,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:loom_table,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
