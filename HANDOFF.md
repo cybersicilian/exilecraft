@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 13:29 MST, by local-agent-mode-eng-journal: Terraria audit (#1183): every boss, biome, event, item family, NPC and mechanic of Terraria 1.4.4 and its biggest mods (Calamity, Thorium, Spirit, Starlight River, Avalon, Redemption, SotS, Polarities, Stars Above, Infe… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 13:35 MST, by local-agent-mode-eng-journal: Purpose audit (#1136) now covers blocks (idle stations, dead recipe types), mobs (no drop and no boss/bestiary/taming/ecology job) and structures (hollow loot, scenery, code-built). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -262,7 +262,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-30 13:29 MST** · local-agent-mode-eng-journal · `h-399df4` — Terraria audit (#1183): every boss, biome, event, item family, NPC and mechanic of Terraria 1.4.4 and its biggest mods (Calamity, Thorium, Spirit, Starlight River, Avalon, Redemption, SotS, Polarities, Stars Above, Infernum, Fargo's, QoL mods), 399 rows in do…
+- **2026-11-30 13:35 MST** · local-agent-mode-eng-journal · `h-e8164d` — Purpose audit (#1136) now covers blocks (idle stations, dead recipe types), mobs (no drop and no boss/bestiary/taming/ecology job) and structures (hollow loot, scenery, code-built). **Issues:** opened #1190, #1191, #1192, #1193; closed #1136.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
