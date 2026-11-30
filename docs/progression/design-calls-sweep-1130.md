@@ -120,3 +120,18 @@ the magic metal, not Luck; uranium holds Oritech's flux gate at Act 8 in place o
    Tinkers tool (`datapacks/exile-progression/data/tconstruct/tinkering/enchantments_to_modifiers.json`, which loads
    above the jars). Luck on drops is rose gold's alone. If Ian meant something else by silver, only that file changes.
 3. **The flux gate takes a uranium ingot** (`#c:ingots/uranium`, ChemLib's canonical ingot) where it took platinum.
+
+## Crates for the pack's woods (#1025)
+
+Ian's call (30 Nov): land the generated crate textures without a review; he flags any that look wrong in game.
+Defaults taken (`mods/exile-core/tools/gen_crates.py`):
+
+1. **39 woods, not 41.** `pack_woods()` less redwood, and less the woods whose planks the ledger cuts or merges:
+   Crabber's Delight palm (merged into Beach Party's) and Vinery dark cherry (cut).
+2. **A name two mods share goes in the id and the name**: `aether_skyroot_crate` "Skyroot Crate (The Aether)" and
+   `tconstruct_skyroot_crate`, likewise Goety's and Meadow's pine, Goety's and Spawn's rotten. Every other crate is
+   `<wood>_crate`, named after the mod's own planks ("Ashen Crate" for Quark's ancient wood).
+3. **Each crate's act is its planks' act** in the ledger (gear.csv rows), recipe as the vanilla crates' behind
+   `neoforge:item_exists` on the planks.
+4. **One design for all**, our own (framed boards with a hand-hole; a lid of boards under a batten), drawn in seven
+   shades taken from each wood's planks texture. The vanilla twelve keep their hand art.

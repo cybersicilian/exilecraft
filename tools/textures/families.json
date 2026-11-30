@@ -46,6 +46,7 @@
   {"glob": "mods/exile-commons/*/textures/block/*_pile_*.png", "by": "tools/textures/coins.py (coin piles, #225)"},
   {"glob": "mods/exile-core/*/assets/mysticalagriculture/textures/block/*", "by": "tools/textures/mystical_agriculture*.py (Mystical Agriculture restyle)"},
   {"glob": "mods/exile-core/*/textures/block/conduit/*.png", "by": "tools/textures/wire_conduits.py"},
+  {"glob": "mods/exile-core/*/textures/block/crate/*.png", "by": "mods/exile-core/tools/gen_crates.py (#1025): the pack's third-party woods, drawn from each wood's planks palette"},
   {"glob": "mods/exile-core/*/textures/block/*_crate_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d): each crate wears its vanilla wood's look on purpose"},
   {"glob": "mods/exile-core/*/textures/block/basket_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-core/*/textures/block/hide_sack_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},

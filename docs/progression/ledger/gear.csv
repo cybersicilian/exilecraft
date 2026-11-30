@@ -116,6 +116,45 @@ exile_core,exile_core:crimson_crafting_stump,Crimson Crafting Stump,block,4,"A N
 exile_core,exile_core:crimson_crate,Crimson Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
 exile_core,exile_core:warped_crafting_stump,Warped Crafting Stump,block,4,"A Nether stem, through the Descent, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
 exile_core,exile_core:warped_crate,Warped Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:aether_skyroot_crate,Skyroot Crate (The Aether),block,5,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of aether:skyroot_planks
+exile_core,exile_core:pewen_crate,Pewen Crate,block,2,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of alexscaves:pewen_planks
+exile_core,exile_core:thornwood_crate,Thornwood Crate,block,6,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of alexscaves:thornwood_planks
+exile_core,exile_core:arolla_pine_crate,Arolla Pine Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of alpinewhispers:arolla_pine_planks
+exile_core,exile_core:palm_crate,Palm Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of beachparty:palm_planks
+exile_core,exile_core:aspen_crate,Aspen Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:aspen_planks
+exile_core,exile_core:baobab_crate,Baobab Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:baobab_planks
+exile_core,exile_core:cactus_crate,Cactus Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:cactus_planks
+exile_core,exile_core:chestnut_crate,Chestnut Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:chestnut_planks
+exile_core,exile_core:cypress_crate,Cypress Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:cypress_planks
+exile_core,exile_core:ebony_crate,Ebony Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:ebony_planks
+exile_core,exile_core:fan_palm_crate,Fan Palm Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:fan_palm_planks
+exile_core,exile_core:fir_crate,Fir Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:fir_planks
+exile_core,exile_core:larch_crate,Larch Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:larch_planks
+exile_core,exile_core:swamp_cypress_crate,Swamp Cypress Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:swamp_cypress_planks
+exile_core,exile_core:swamp_oak_crate,Swamp Oak Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of bloomingnature:swamp_oak_planks
+exile_core,exile_core:dreamwood_crate,Dreamwood Crate,block,6,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of botania:dreamwood_planks
+exile_core,exile_core:livingwood_crate,Livingwood Crate,block,3,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of botania:livingwood_planks
+exile_core,exile_core:echo_crate,Echo Crate,block,6,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of deeperdarker:echo_planks
+exile_core,exile_core:cinnamon_crate,Cinnamon Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of expandeddelight:cinnamon_planks
+exile_core,exile_core:nut_crate,Nut Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of garnished:nut_planks
+exile_core,exile_core:sepia_crate,Sepia Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of garnished:sepia_planks
+exile_core,exile_core:chorus_crate,Chorus Crate,block,8,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of goety:chorus_planks
+exile_core,exile_core:corrupt_chorus_crate,Corrupted Chorus Crate,block,8,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of goety:corrupt_chorus_planks
+exile_core,exile_core:haunted_crate,Haunted Crate,block,5,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of goety:haunted_planks
+exile_core,exile_core:marsh_crate,Marsh Crate,block,3,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of goety:marsh_planks
+exile_core,exile_core:goety_pine_crate,Pine Crate (Goety),block,5,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of goety:pine_planks
+exile_core,exile_core:goety_rotten_crate,Rotten Crate (Goety),block,5,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of goety:rotten_planks
+exile_core,exile_core:windswept_crate,Windswept Crate,block,5,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of goety:windswept_planks
+exile_core,exile_core:meadow_pine_crate,Pine Crate (Meadow),block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of meadow:pine_planks
+exile_core,exile_core:ancient_crate,Ashen Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of quark:ancient_planks
+exile_core,exile_core:azalea_crate,Azalea Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of quark:azalea_planks
+exile_core,exile_core:blossom_crate,Trumpet Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of quark:blossom_planks
+exile_core,exile_core:date_crate,Date Crate,block,2,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of spawn:date_planks
+exile_core,exile_core:spawn_rotten_crate,Rotten Crate (Spawn),block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of spawn:rotten_planks
+exile_core,exile_core:bloodshroom_crate,Bloodshroom Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of tconstruct:bloodshroom_planks
+exile_core,exile_core:enderbark_crate,Enderbark Crate,block,8,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of tconstruct:enderbark_planks
+exile_core,exile_core:greenheart_crate,Greenheart Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of tconstruct:greenheart_planks
+exile_core,exile_core:tconstruct_skyroot_crate,Skyroot Crate (Neo Tinkers),block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#1025 a crate per pack wood (logical completion); act of tconstruct:skyroot_planks
 exile_core,exile_core:basket,Basket,item,0,"Sticks and cordage on the stump, or woven withies",,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:bow_drill,Bow Drill,item,0,Sticks and cordage on the stump; lights a campfire,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:hide_sack,Hide Sack,item,0,A hide and cordage on the stump,,,,keep,none,,#165 Act 0 camp

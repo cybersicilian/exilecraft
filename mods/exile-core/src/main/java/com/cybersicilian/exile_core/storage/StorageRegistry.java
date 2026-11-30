@@ -10,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -54,7 +55,7 @@ public final class StorageRegistry {
     /**
      * Every vanilla wood with planks, in vanilla's order, then the pack's own. A crate exists for each (logical
      * completion); a crate block is registered even when its wood's mod is absent, its recipe carries a mod_loaded
-     * condition (as the stumps' do). Third-party woods: #166 follow-up.
+     * condition (as the stumps' do). The pack's third-party woods follow in {@link PackWoodCrates} (generated, #1025).
      */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
             "mangrove", "cherry", "bamboo", "crimson", "warped", "redwood");
@@ -127,14 +128,14 @@ public final class StorageRegistry {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "ammo/" + kind));
     }
 
-    /** {@code <wood>_crate}, by wood. */
+    /** {@code <wood>_crate}, by wood: {@link #WOODS}, then {@link PackWoodCrates#IDS}. */
     public static final Map<String, DeferredBlock<StorageBoxBlock>> CRATES;
     public static final Map<String, DeferredItem<BlockItem>> CRATE_ITEMS;
 
     static {
         Map<String, DeferredBlock<StorageBoxBlock>> crates = new LinkedHashMap<>();
         Map<String, DeferredItem<BlockItem>> items = new LinkedHashMap<>();
-        for (String wood : WOODS) {
+        for (String wood : Stream.concat(WOODS.stream(), PackWoodCrates.IDS.stream()).toList()) {
             BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD);
             if (!NETHER_WOODS.contains(wood)) props = props.ignitedByLava();
             DeferredBlock<StorageBoxBlock> crate = BLOCKS.registerBlock(wood + "_crate", p -> new StorageBoxBlock(1, 6, false, p), props);
