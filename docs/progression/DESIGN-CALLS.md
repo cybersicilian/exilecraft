@@ -3080,7 +3080,7 @@ we can save on those resources (and then everything that in turn generates from 
    cherry. Default: an original counts as out when cut, or hidden with a `replaced_by`. A hide with no replacement
    stays: Dynamic Trees branches are hidden because they are world blocks, and blacklisting them would strip
    dynamic trees from modded woods; Iron's wisewood is structure-only but obtainable, so its furniture stays.
-4. **Left for follow-ups** (#1105 notes): mods with a few live ids among many cut ones (Ender IO keeps its conduits,
+4. **Left for follow-ups** ([#1106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1106)): mods with a few live ids among many cut ones (Ender IO keeps its conduits,
    Create Stuff Additions its brass cube, New Age its solar plate); per-mod config switches that might unregister
    hidden blocks rather than hide them (each needs a boot to confirm). Macaw's classic trapdoor is blacklisted for
    modded woods by hand though the ledger now keeps it (`recipe`): a logical-completion gap for the decor family.
