@@ -11,7 +11,7 @@
     {
       "stat": "alchemy.brew_strength",
       "at99": 0.4,
-      "text": "stronger brews: a landing grades as if nearer the node's centre"
+      "text": "stronger and longer brews: a landing grades as if nearer the node's centre, and its effects last longer"
     },
     {
       "stat": "alchemy.catch_radius",

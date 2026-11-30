@@ -4,10 +4,12 @@ import java.util.List;
 import java.util.SplittableRandom;
 
 /**
- * A finished brew as it leaves the cauldron (Alchemy tab): its kind, its effects with their grades, and whether it
- * is sludge or a masterwork. Bottling fills vials with it; finishing changes the bottled vials.
+ * A finished brew as it leaves the cauldron (Alchemy tab): its kind, its effects with their grades, whether it is
+ * sludge or a masterwork, and how much longer its timed effects last for its brewer's skill ({@code lasting}, 1 for
+ * none; {@link AlchemySkill.Brewer#lasting}). Bottling fills vials with it; finishing changes the bottled vials.
  */
-public record AlchemyBrew(String mapId, BrewKind kind, List<Effect> effects, boolean sludge, boolean masterwork) {
+public record AlchemyBrew(String mapId, BrewKind kind, List<Effect> effects, boolean sludge, boolean masterwork,
+                          double lasting) {
     /** The effect id a sludge vial carries until it is drunk. */
     public static final String SLUDGE_ID = "sludge";
 
@@ -20,6 +22,12 @@ public record AlchemyBrew(String mapId, BrewKind kind, List<Effect> effects, boo
 
     public AlchemyBrew {
         effects = List.copyOf(effects);
+        lasting = Math.max(1, lasting);
+    }
+
+    /** A brew whose brewer adds no length. */
+    public AlchemyBrew(String mapId, BrewKind kind, List<Effect> effects, boolean sludge, boolean masterwork) {
+        this(mapId, kind, effects, sludge, masterwork, 1);
     }
 
     static AlchemyBrew sludge(String mapId) {

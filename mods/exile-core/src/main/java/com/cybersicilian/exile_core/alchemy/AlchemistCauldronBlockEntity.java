@@ -273,7 +273,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             charges = AlchemyPlayers.flaskCharges(player, spec == null ? 3 : spec.charges());
         }
         AlchemyComponents.Brew data = new AlchemyComponents.Brew(brew.kind().id(), c.map().id(), effects, brew.sludge(),
-                brew.masterwork(), List.of(), charges, charges, seed + vialsLeft);
+                brew.masterwork(), List.of(), charges, charges, seed + vialsLeft, (float) brew.lasting());
         ItemStack out = new ItemStack(switch (brew.kind()) {
             case FLASK -> AlchemyRegistry.FLASK.get();
             case DRAUGHT -> AlchemyRegistry.DRAUGHT.get();

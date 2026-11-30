@@ -32,9 +32,11 @@ public final class AlchemyComponents {
      * @param charges    flask charges left (refilled by kills); unused for draughts and coatings
      * @param maxCharges flask charge capacity after finishes
      * @param seed       picks a sludge vial's random effect
+     * @param lasting    how much longer its timed effects last for its brewer's {@code alchemy.brew_strength} (#744);
+     *                   1 for none, and for a vial from before it
      */
     public record Brew(String kind, String map, List<BrewEffect> effects, boolean sludge, boolean masterwork,
-                       List<String> finishes, int charges, int maxCharges, long seed) {
+                       List<String> finishes, int charges, int maxCharges, long seed, float lasting) {
         public static final Codec<Brew> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("kind").forGetter(Brew::kind),
                 Codec.STRING.optionalFieldOf("map", "water").forGetter(Brew::map),
@@ -44,13 +46,21 @@ public final class AlchemyComponents {
                 Codec.STRING.listOf().optionalFieldOf("finishes", List.of()).forGetter(Brew::finishes),
                 Codec.INT.optionalFieldOf("charges", 0).forGetter(Brew::charges),
                 Codec.INT.optionalFieldOf("max_charges", 0).forGetter(Brew::maxCharges),
-                Codec.LONG.optionalFieldOf("seed", 0L).forGetter(Brew::seed)
+                Codec.LONG.optionalFieldOf("seed", 0L).forGetter(Brew::seed),
+                Codec.FLOAT.optionalFieldOf("lasting", 1f).forGetter(Brew::lasting)
         ).apply(i, Brew::new));
         public static final StreamCodec<RegistryFriendlyByteBuf, Brew> STREAM = ByteBufCodecs.fromCodecWithRegistries(CODEC);
 
         public Brew {
             effects = List.copyOf(effects);
             finishes = List.copyOf(finishes);
+            lasting = Math.max(1f, lasting);
+        }
+
+        /** A vial no skill lengthened (shop wares, tests, EMI pages). */
+        public Brew(String kind, String map, List<BrewEffect> effects, boolean sludge, boolean masterwork,
+                    List<String> finishes, int charges, int maxCharges, long seed) {
+            this(kind, map, effects, sludge, masterwork, finishes, charges, maxCharges, seed, 1f);
         }
 
         public BrewKind brewKind() { return BrewKind.byId(kind).orElse(BrewKind.DRAUGHT); }
@@ -62,13 +72,14 @@ public final class AlchemyComponents {
         }
 
         public Brew withCharges(int c) {
-            return new Brew(kind, map, effects, sludge, masterwork, finishes, Math.max(0, Math.min(maxCharges, c)), maxCharges, seed);
+            return new Brew(kind, map, effects, sludge, masterwork, finishes, Math.max(0, Math.min(maxCharges, c)), maxCharges, seed,
+                    lasting);
         }
 
         public Brew withFinish(AlchemyFinish f, List<BrewEffect> newEffects, int newCharges, int newMax) {
             List<String> fs = new ArrayList<>(finishes);
             fs.add(f.id());
-            return new Brew(kind, map, newEffects, sludge, masterwork, fs, newCharges, newMax, seed);
+            return new Brew(kind, map, newEffects, sludge, masterwork, fs, newCharges, newMax, seed, lasting);
         }
     }
 

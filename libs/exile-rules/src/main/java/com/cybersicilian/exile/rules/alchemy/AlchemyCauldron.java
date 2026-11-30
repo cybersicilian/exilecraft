@@ -240,7 +240,7 @@ public final class AlchemyCauldron {
                     l.accuracy()));
             masterwork |= l.deadCentre() && AlchemySkill.canMasterwork(brewer.level());
         }
-        return Optional.of(new AlchemyBrew(map.id(), landings.get(0).kind(), effects, false, masterwork));
+        return Optional.of(new AlchemyBrew(map.id(), landings.get(0).kind(), effects, false, masterwork, brewer.lasting()));
     }
 
     // --- movement ------------------------------------------------------------------------------------------

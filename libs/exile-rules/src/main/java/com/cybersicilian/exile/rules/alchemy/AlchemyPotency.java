@@ -4,7 +4,7 @@ package com.cybersicilian.exile.rules.alchemy;
  * Strength by distance and grade (Alchemy tab, the map; "Potency"). Landing near a node's centre makes a strong brew,
  * the edge a weak one: grade III, II or I by accuracy. Alchemy 60 adds a grade, Concentrated adds one, capped at the
  * config's maximum. A grade raises the effect's magnitude; finishes scale magnitude and duration; a masterwork
- * doubles duration.
+ * doubles duration; the brewer's {@code alchemy.brew_strength} lengthens it ({@code lasting}).
  */
 public final class AlchemyPotency {
     private AlchemyPotency() {}
@@ -39,7 +39,13 @@ public final class AlchemyPotency {
 
     /** Duration in ticks (20 a second). */
     public static int durationTicks(double baseSeconds, double durationMult, boolean masterwork, AlchemyConfig cfg) {
-        double s = baseSeconds * durationMult * (masterwork ? cfg.masterworkDuration() : 1);
+        return durationTicks(baseSeconds, durationMult, masterwork, 1, cfg);
+    }
+
+    /** Duration in ticks, lengthened by the brewer's skill ({@link AlchemyBrew#lasting}, never below 1). */
+    public static int durationTicks(double baseSeconds, double durationMult, boolean masterwork, double lasting,
+                                    AlchemyConfig cfg) {
+        double s = baseSeconds * durationMult * (masterwork ? cfg.masterworkDuration() : 1) * Math.max(1, lasting);
         return (int) Math.max(1, Math.round(s * 20));
     }
 

@@ -58,8 +58,8 @@ public final class AlchemySkill {
      * Who is steering: the skill level, the perks that change steering (Steersman: Steady Paddle, Wide Nodes;
      * Brewer: Compound Lore) and the two flat bonuses of Alchemy level (#744): {@code catchBonus}
      * ({@code alchemy.catch_radius}) widens every node's catch, {@code strength} ({@code alchemy.brew_strength})
-     * grades each landing as if it fell that share nearer the node's centre. Fixed for a brew so a replay of its steps
-     * gives the same result.
+     * grades each landing as if it fell that share nearer the node's centre and makes the brew last that share longer
+     * ({@link #lasting}). Fixed for a brew so a replay of its steps gives the same result.
      */
     public record Brewer(int level, boolean steadyPaddle, boolean wideNodes, boolean compoundLore, double catchBonus,
                          double strength) {
@@ -79,6 +79,9 @@ public final class AlchemySkill {
 
         /** The accuracy a landing grades at: {@code strength} of the way from where it fell to the dead centre. */
         public double gradeAccuracy(double accuracy) { return accuracy + strength * (1 - accuracy); }
+
+        /** How much longer this brewer's brews last: 1 plus {@code strength} (Ian, 30 Nov: stronger and longer). */
+        public double lasting() { return 1 + strength; }
 
         public double stirStep(AlchemyConfig cfg) { return steadyPaddle ? cfg.fineStirStep() : cfg.stirStep(); }
 

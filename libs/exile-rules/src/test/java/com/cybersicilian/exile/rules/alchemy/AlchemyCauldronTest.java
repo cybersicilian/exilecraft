@@ -187,6 +187,23 @@ class AlchemyCauldronTest {
     }
 
     @Test
+    void brewStrengthAlsoLengthensTheBrew() {   // #744, Ian 30 Nov: stronger and longer
+        AlchemyBrew plain = landOff(0.7, AlchemySkill.Brewer.of(1)).orElseThrow();
+        AlchemyBrew strong = landOff(0.7, new AlchemySkill.Brewer(1, false, false, false, 0, 0.4)).orElseThrow();
+        assertEquals(1, plain.lasting(), 1e-9);
+        assertEquals(1.4, strong.lasting(), 1e-9);
+        int base = AlchemyPotency.durationTicks(30, 1, false, plain.lasting(), CFG);
+        assertEquals(600, base);
+        assertEquals(base, AlchemyPotency.durationTicks(30, 1, false, CFG), "no lasting is the old duration");
+        assertEquals(840, AlchemyPotency.durationTicks(30, 1, false, strong.lasting(), CFG));
+        assertEquals(Math.round(30 * 0.5 * CFG.masterworkDuration() * 1.4 * 20),
+                AlchemyPotency.durationTicks(30, 0.5, true, strong.lasting(), CFG), "stacks with finishes and masterwork");
+        assertEquals(1, AlchemyBrew.sludge("water").lasting(), 1e-9);
+        assertEquals(1, new AlchemyBrew("water", BrewKind.DRAUGHT, List.of(), false, false, 0.2).lasting(), 1e-9,
+                "never shorter than unskilled");
+    }
+
+    @Test
     void brewerBonusesDefaultToNoneAndClamp() {
         AlchemySkill.Brewer old = new AlchemySkill.Brewer(40, true, false, true);
         assertEquals(0, old.catchBonus());

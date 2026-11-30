@@ -273,7 +273,8 @@ stump did nothing: a hole in every biome whose trees are a mod's. So each pack w
 
 Defaults taken while wiring the flat bonuses that had no reader:
 
-1. **Brew strength is a verb, not a duration number.** `alchemy.brew_strength` (0.4 at 99) grades each landing as if
+1. **Brew strength is a verb, not a duration number** (Ian later asked for duration too; see "Brew strength also
+   lengthens brews" below). `alchemy.brew_strength` (0.4 at 99) grades each landing as if
    it fell that share nearer the node's centre (`AlchemySkill.Brewer.gradeAccuracy`); the landing's own accuracy is
    kept. A grade raises magnitude and amplifier; duration stays the finishes' and the masterwork's. The skill line
    now reads "stronger brews" instead of "brew strength and duration".
@@ -410,3 +411,18 @@ Chipped has an oak one; every vanilla wood's is Chipped's; and Chipped's looks a
 (#1047, no Every Compat Chipped modules). Modded woods therefore have the classic look as Chipped's other looks do:
 not at all. The state cost (about 50 modded woods at 64 states, some 3,200) is not the reason. Undo with the Chipped
 modules, not with Macaw's.
+
+## Brew strength also lengthens brews (#744)
+
+Ian (30 Nov evening): `alchemy.brew_strength` should make brews stronger **and** longer.
+
+1. **One bonus, both verbs.** The same skill bonus (0.4 at 99) still grades each landing nearer the centre, and now
+   also lengthens every timed effect by that share: `AlchemySkill.Brewer.lasting()` is `1 + strength`, so a level-99
+   brewer's draughts run 40% longer. It multiplies after finishes and the masterwork's doubling
+   (`AlchemyPotency.durationTicks(..., lasting, ...)`).
+2. **Carried on the vial, fixed at the cauldron.** `AlchemyBrew.lasting` comes from the brewer who locked the brew in;
+   the bottled `exile_core:brew` component saves it as `lasting` (an old vial, a shop ware or an EMI page reads 1).
+   Whoever drinks it gets the brewer's length, so a skilled alchemist's vials are worth trading. Finishing keeps it.
+3. **Coatings are not lengthened.** A coating's length is its hits, which already grow with grade; the bonus's grading
+   half reaches them that way.
+4. The skill line reads "stronger and longer brews" again.

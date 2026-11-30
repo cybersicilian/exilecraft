@@ -161,7 +161,8 @@ public class BrewItem extends Item {
             for (AlchemyComponents.BrewEffect e : brew.effects()) {
                 AlchemyTables.EffectSpec spec = AlchemyTables.effect(e.id());
                 if (spec == null || spec.mobEffect() == null) continue;
-                int ticks = AlchemyPotency.durationTicks(Math.max(1, spec.seconds()), stats.durationMult(), brew.masterwork(), AlchemyEffects.CFG);
+                int ticks = AlchemyPotency.durationTicks(Math.max(1, spec.seconds()), stats.durationMult(), brew.masterwork(),
+                        brew.lasting(), AlchemyEffects.CFG);
                 AlchemyEffects.mobEffect(spec.mobEffect()).ifPresent(h -> effects.add(
                         new MobEffectInstance(h, ticks, AlchemyPotency.amplifier(e.grade(), stats.strengthMult()) + spec.amplifierBonus())));
             }
