@@ -155,10 +155,10 @@ quark,quark:music_disc_*,Ambient music discs,item,0,Spiders and creepers drop th
 quark,quark:tiny_potato,Tiny potato,block,1,A potato and a heart of diamond,exile:workbench,,,keep,none,,Decor (trophy). The diamond-and-emerald recipe only loads with stonelings off
 quark,quark:diamond_heart,Heart of diamond,item,1,Dropped by stonelings,,,,keep,none,,Crafts the tiny potato (the pickarang recipe is off)
 quark,quark:monster_box,Monster box,block,1,Found in deep caves (y -50 to 0); spawns a wave and drops loot,,,,loot,datapack,,"Loot: no diamonds, golden apples, gear, horse armor, raw gold or enchanted books"
-quark,quark:soul_bead,Soul bead,item,4,Dropped by wraiths (soul sand valley),,,,keep,none,,No recipe in 4.1; offered to alchemy as an ingredient
+quark,quark:soul_bead,Soul bead,item,4,Dropped by wraiths (soul sand valley),,,,keep,none,,No recipe in 4.1; Exile Core alchemy ingredient: key to the Soulsight draught (hostile creatures glow through walls; gravewater map; #972)
 quark,quark:crab_leg,Crab leg,item,0,Crabs on beaches,,,,keep,none,,Food row in foods/quark.json (raw_fish group); food family to add it to the dish table
 quark,quark:cooked_crab_leg,Cooked crab leg,item,0,A crab leg on the campfire or in a smoker,exile:kitchen,cooking,1,keep,none,,
-quark,quark:crab_shell,Crab shell,item,0,Crabs on beaches,,,,config,config,,Its brewing recipe is off (Enable Brewing false); offered to alchemy as an ingredient
+quark,quark:crab_shell,Crab shell,item,0,Crabs on beaches,,,,config,config,,Its brewing recipe is off (Enable Brewing false); Exile Core alchemy ingredient: key to the Sidestep draught (faster strafing; brine map; #972)
 quark,quark:crab_bucket*,Crab bucket,item,0,Catch a crab in a water bucket,,,,keep,none,,
 quark,quark:axolotl_bucket_*,Axolotl bucket variants,item,0,Vanilla axolotl bucket (Buckets Show Inhabitants model ids),,,,keep,none,,
 quark,quark:tropical_fish_bucket_*,Tropical fish bucket variants,item,0,Vanilla tropical fish bucket (model ids),,,,keep,none,,

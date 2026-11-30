@@ -49,6 +49,14 @@
       "xp": 12
     },
     {
+      "id": "sidestep_draught",
+      "kind": "draught",
+      "x": 5.25,
+      "y": 6.0,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
       "id": "divers_draught",
       "kind": "draught",
       "x": -2.3,

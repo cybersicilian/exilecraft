@@ -54,9 +54,9 @@
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "Alchemy"},
             {"from": "chemlib:elements", "via": "material", "what": "elements and compounds as reagents"},
-            {"from": "naturalist:animals", "via": "drop", "what": "fat and elastic tendon in the roster"},
-            {"from": "alexsmobs:creatures", "via": "drop", "what": "the scorpion's poison gland"},
-            {"from": "quark:critters", "via": "drop", "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster"},
+            {"from": "naturalist:animals", "via": "drop", "what": "fat, the scorpion's poison gland and game meat in the roster"},
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "elastic tendon, kangaroo meat, moose ribs and the purpose-audit drops (cockroach, dropbear claw, gazelle horn and more) in the roster"},
+            {"from": "quark:critters", "via": "drop", "what": "crab shell (the Sidestep draught: faster strafing) and the wraith's soul bead (the Soulsight draught: hostile creatures glow through walls)"},
             {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"}
           ]},
         "racks": {"name": "Racks and the brew shelf", "pillar": "store", "act": 0,

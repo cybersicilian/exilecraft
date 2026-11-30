@@ -27,7 +27,7 @@ ING = {
     "flickerroot": (["minecraft:glow_lichen"], [(1, 0.7), (1, -1.4), (1, 1.4), (1, -0.7)], None, "Flickerroot"),
     "rainleaf": (["minecraft:fern"], [(0, 5)], None, "Rainleaf"),
     "frostspine": (["minecraft:azure_bluet"], [(0, 3), (0.7, -0.5), (0.3, -1)], None, "Frostspine"),
-    "gravebell": (["minecraft:wither_rose", "quark:soul_bead"], [(0, -2.5), (-2, 0)], None, "Gravebell"),
+    "gravebell": (["minecraft:wither_rose"], [(0, -2.5), (-2, 0)], None, "Gravebell"),
     "cinderbloom": (["minecraft:crimson_fungus"], [(-3, 0)], None, "Cinderbloom"),
     "yarrow": (["minecraft:oxeye_daisy"], [(0, 2), (0.3, 0.5)], None, "Yarrow"),
     "meadowsweet": (["minecraft:lily_of_the_valley"], [(0, 1.5), (-0.8, 0.3)], None, "Meadowsweet"),
@@ -69,7 +69,7 @@ ING = {
     "bone_ash": (["minecraft:bone_meal"], [(-0.5, 1)], None, "Bone ash"),
     "quicklime": (["spawn:shell_fragments", "minecraft:calcite"], [(0.5, -1), (0.5, 0)], None, "Quicklime"),
     "crater_beetle_shell": (["minecraft:flint"], [(1, -1.5)], None, "Crater beetle shell"),
-    "armadillo_scute": (["minecraft:armadillo_scute", "quark:crab_shell"], [(0.5, -0.5), (0, -1)], None, "Armadillo scute"),
+    "armadillo_scute": (["minecraft:armadillo_scute"], [(0.5, -0.5), (0, -1)], None, "Armadillo scute"),
     # others named by the roster
     "honey": (["minecraft:honey_bottle", "minecraft:honeycomb"], [(0, 1.5)], None, "Honey"),
     "goat_horn": (["minecraft:goat_horn"], [(-1, -1)], None, "Goat horn"),

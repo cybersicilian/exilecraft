@@ -32,6 +32,10 @@ INGREDIENTS = {
     "phantom_membrane": (["minecraft:phantom_membrane"], [(-2, 0.5), (0.5, 0.5)], None, "Phantom membrane"),
     "silver_dust": (["#c:dusts/silver", "#c:nuggets/silver"], [(0, 1.5), (1, -0.5)], None, "Silver dust"),
     "spider_silk": (["minecraft:string", "minecraft:cobweb"], [(-1, 0), (0, -0.5)], None, "Spider silk"),
+    # Quark's critters (#972, Ian 30 Nov): each keys one verb no other ingredient gives. The crab walks sideways
+    # (Sidestep, on brine); the wraith's soul bead sees what hunts you (Soulsight, on gravewater).
+    "crab_shell": (["quark:crab_shell"], [(3, 1), (1.5, 1)], None, "Crab shell"),
+    "soul_bead": (["quark:soul_bead"], [(3, 1), (2.5, 2)], None, "Soul bead"),
     # -- mob drops whose own gear or vanilla potion the pack cut (#1133, purpose audit group 1). Each is a real drop, not
     # a placeholder, with a path of its own; most key one brew whose verb is the drop's (several are the very Alex's Mobs
     # effects their potions gave), the rest are roads to brews that already exist (rule 13).
@@ -157,6 +161,8 @@ def add(eff, ing):
         instant="coral_bloom", **B)
     eff("inkcloud", D, 2, ["ink_sac", "kelp"], "Inkcloud", "Thrown: blinds everything in the cloud",
         seconds=8, mob_effect="minecraft:blindness", **B)
+    eff("sidestep_draught", D, 1, ["crab_shell", "kelp"], "Sidestep draught",
+        "Sideways like a crab: you strafe half again as fast", seconds=300, custom=True, **B)
     eff("divers_draught", D, 4, ["nautilus_shell", "kelp"], "Diver's draught",
         "See clearly, breathe and mine at full speed underwater", seconds=300, mob_effect="minecraft:conduit_power", **B)
 
@@ -193,8 +199,9 @@ def add(eff, ing):
         "Thrown: struck creatures can't teleport (Endermen, rift-walkers)", seconds=30, custom=True, **G)
     eff("lichs_draught", D, 6, ["gravebell", "bone_ash"], "Lich's draught", "The undead take you for one of their own",
         seconds=180, custom=True, **G)
-    eff("soulsight_draught", D, 5, ["sculk_bloom", "starmoss"], "Soulsight draught", "See souls, spirits and the paths of the dead",
-        seconds=300, custom=True, **G)
+    eff("soulsight_draught", D, 5, ["soul_bead", "sculk_bloom"], "Soulsight draught",
+        "For a minute, hostile creatures nearby glow through walls, and the place you last died smokes",
+        seconds=60, custom=True, **G)
 
     # -- coatings (oil)
     eff("rime_oil", C, 2, ["frostspine", "polar_bear_fat"], "Rime oil", "Hits chill: the target slows and loses body heat",

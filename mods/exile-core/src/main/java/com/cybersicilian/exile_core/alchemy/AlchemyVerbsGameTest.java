@@ -81,6 +81,22 @@ public final class AlchemyVerbsGameTest {
         h.succeed();
     }
 
+    /** #972: Soulsight (the soul bead's) lights hostile creatures nearby and leaves the rest; Sidestep is a brew. */
+    @GameTest(template = "empty")
+    public static void soulsightLightsTheHostileOnes(GameTestHelper h) {
+        ServerPlayer p = SpellcraftTestKit.caster(h, "alchemy-soulsight");
+        AlchemyEffects.data(p).clearActive();
+        Zombie zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, 3, 2, 3);
+        Sheep sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, 1, 2, 3);
+        drink(p, SenseVerbs.SOULSIGHT);
+        SenseVerbs.soulsight(p);
+        h.assertTrue(zombie.hasEffect(MobEffects.GLOWING), "a zombie near a soulsight drinker glows");
+        h.assertFalse(sheep.hasEffect(MobEffects.GLOWING), "a sheep doesn't");
+        h.assertTrue(AlchemyTables.effect(MotionVerbs.SIDESTEP) != null, "the sidestep draught is in the roster");
+        AlchemyEffects.data(p).clearActive();
+        h.succeed();
+    }
+
     /** Radiation sickness is the iodine draught's to purge, not the town healer's (#1037). */
     @GameTest(template = "empty")
     public static void theIodineDraughtPurgesRadiationSickness(GameTestHelper h) {

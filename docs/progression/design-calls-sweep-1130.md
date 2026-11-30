@@ -209,3 +209,20 @@ road's feed. Defaults taken:
 3. **The brine base tag holds the brine bucket**, so the cauldron fills the brine map from it and hands the bucket back.
 4. **Lithium from brine** (#946) now takes a bucket of brine and one more salt on the superheated mixer (25% lithium
    dust). It took a water bucket and four salt and gave two back, so the salt per try is the same (two).
+
+## Quark's crab shell and soul bead key their own verbs (#972)
+
+Ian (30 Nov): the crab shell keys **Sidestep** (faster sideways movement and strafing) and the soul bead keys
+**Soulsight** (nearby hostile mobs glow through walls for a short while), each on a map other than the full water map.
+Defaults taken:
+
+1. **Sidestep draught** (Act 1, brine map, crab shell and kelp): for five minutes the drinker strafes about half again
+   as fast on the ground (`MotionClient` pushes them sideways while a strafe key is held). The crab shell no longer
+   stands in for armadillo scute.
+2. **Soulsight is the existing Soulsight draught, re-keyed** (Act 5, gravewater map, soul bead and sculk bloom), not a
+   second brew of the same name. Its verb becomes Ian's: for a minute, hostile creatures within 32 blocks glow
+   through walls (vanilla Glowing, as Tinkers' Echolocation lights what it hears, so others see the glow too); the
+   place you last died still smokes. The undead's soul-fire trails go, since the glow covers them. The soul bead no
+   longer stands in for gravebell, and sculk bloom with starmoss no longer brews anything.
+3. **No new effect type was needed:** both are custom verbs in the existing alchemy code (`MotionVerbs`,
+   `SenseVerbs`).
