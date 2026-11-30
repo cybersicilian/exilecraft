@@ -135,3 +135,12 @@ Defaults taken (`mods/exile-core/tools/gen_crates.py`):
    `neoforge:item_exists` on the planks.
 4. **One design for all**, our own (framed boards with a hand-hole; a lid of boards under a batten), drawn in seven
    shades taken from each wood's planks texture. The vanilla twelve keep their hand art.
+
+## Fractions of skill XP carry over (#1119)
+
+Default taken (sensible, reversible): every skill award keeps the part below one whole point and adds it to that
+skill's next award (`exile-rules` `XpCarry`, used by Exile Core's `ExileXp.award`). Before, awards floored, so a 1 XP
+act at a multiplier under 1x paid nothing at all: stone broken by a player who hasn't eaten a dish yet (0.5x) never
+trained Mining. Now two such stones pay one point, and every award pays what the multiplier says over time. The
+fraction isn't saved, so a relog loses under one point a skill. No table values changed; actions of 1 or 2 XP pay a
+little more on average than before at non-whole multipliers, which is the multiplier as designed.

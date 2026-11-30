@@ -18,8 +18,17 @@ public final class XpMultiplier {
 
     /** XP actually awarded for an action, rounded down; zero calories stops skill gain. */
     public static long award(double baseXp, double multiplier, boolean hasCalories) {
-        if (!hasCalories || baseXp <= 0) return 0;
-        return (long) Math.floor(baseXp * multiplier);
+        return (long) Math.floor(earned(baseXp, multiplier, hasCalories));
+    }
+
+    /** XP an action earns before rounding ({@link XpCarry} keeps the fraction); zero calories stops skill gain. */
+    public static double earned(double baseXp, double multiplier, boolean hasCalories) {
+        return !hasCalories || baseXp <= 0 ? 0 : baseXp * multiplier;
+    }
+
+    /** As {@link #earned(double, double, boolean)}, but with bodily needs off calories no longer gate skill gain. */
+    public static double earned(double baseXp, double multiplier, boolean hasCalories, boolean needsOff) {
+        return earned(baseXp, multiplier, hasCalories || needsOff);
     }
 
     /** As {@link #award(double, double, boolean)}, but with bodily needs off calories no longer gate skill gain. */
