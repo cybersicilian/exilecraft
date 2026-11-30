@@ -2388,3 +2388,7 @@ update). One call per mod; each names the mod's one verb.
    its functions and stay; the visible "Gurkis Datapacks" tab of tips is hidden (rule 4: the Ledger explains), by
    overriding its nine `gurkis` advancements with no display and an impossible criterion. Cost: a tick function that
    runs every tick and walks the flag item displays every seventh; fine for a town's flags, checked at #672.
+10. **Fast Item Frames (#881): keep.** Verb: an item frame dyed or made invisible, drawn cheaply, for museum labels
+   and shop counters (#365). Frames stay vanilla's items (Act 0 at the carpentry bench, glow frames Act 1); the
+   mod's two block ids are the placed form and are hidden. More Culling already culls frames; this goes further by
+   baking them, so it sits in the fps table as a gain.

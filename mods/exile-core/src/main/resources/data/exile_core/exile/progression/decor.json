@@ -103791,6 +103791,16 @@
       "station": "exile_core:crafting_stump"
     },
     {
+      "id": "fastitemframes:glow_item_frame",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fastitemframes:item_frame",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "framedblocks:error",
       "act": 0,
       "change": "hide"

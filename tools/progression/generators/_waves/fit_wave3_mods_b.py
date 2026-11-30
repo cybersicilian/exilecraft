@@ -144,7 +144,7 @@ def fit_fast_item_frames(d):
     rows = [row(FF, "mechanic:fastitemframes_frames", "Item frames as blocks", "mechanic", 0,
                 "Any item frame", notes="Keep. Verb: an item frame dyed or made invisible, drawn as a cheap block "
                 "model: museum labels and shop counters. Frames stay vanilla's items")]
-    rows += [row(FF, i, W.name_of(d, FF, i) or "Placed item frame", "block", 0, "Placed from vanilla's frame",
+    rows += [row(FF, i, W.name_of(d, FF, i) or "Placed " + i.split(":")[1].replace("_", " "), "block", 0, "Placed from vanilla's frame",
                  change="hide", notes="the placed frame's block form; it drops vanilla's frame")
              for i in W.ids(d) if i.startswith(FF + ":")]
     W.write_ledger("decor", rows, {FF})

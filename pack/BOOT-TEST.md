@@ -216,6 +216,7 @@ Rain and Sound Physics Remastered are the two to watch.
 | 3D Skin Layers | client | under 1% with up to eight friends in view | |
 | FancyMenu, Drippy Loading Screen | client | none in a world; a second or two of launch and some memory | |
 | CreativeCore, Konkrete, Melody | client | libraries | |
+| Fast Item Frames | both | a gain where frames crowd (museums, shops): a placed frame is a block with a baked model, not an entity drawn each frame | defaults |
 | Better Clouds | client | a few percent of GPU time: clouds drawn as instanced geometry, replacing vanilla's own cloud pass (Sodium's cloud renderer steps aside) | defaults: cloud distance a factor of view distance, so it shrinks with the 12-chunk budget |
 | Create: Train Perspective | client | none to speak of: one camera transform a frame while riding a train, nothing otherwise | defaults |
 

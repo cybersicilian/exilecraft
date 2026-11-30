@@ -2,6 +2,25 @@
   "family": "decor",
   "about": "Building blocks and furniture. Each mod brings one verb: Handcrafted furnishes, Macaw's fills the pieces Handcrafted lacks, Chipped varies a block's look, Chisels & Bits carves it, FramedBlocks shapes a frame that copies any look, Copycats+ puts a look on a working Create part, Every Compat completes every wood, and the Create addons dress Create's metals and parts. Most are sinks: they end in rooms (exile_core:home counts them through exile/furniture/<mod>.json).",
   "mods": {
+    "fastitemframes": {
+      "name": "Fast Item Frames",
+      "subsystems": {
+        "frames": {
+          "name": "Dyed and invisible item frames",
+          "pillar": "build",
+          "act": 0,
+          "role": "Vanilla's item frames dyed or made invisible, and drawn as blocks: labels and counters that cost little.",
+          "takes": [
+            {
+              "from": "minecraft:building",
+              "via": "host",
+              "what": "vanilla's item and glow item frames"
+            }
+          ],
+          "leaf": "a look: the frame stays a frame"
+        }
+      }
+    },
     "bannerflags": {
       "name": "Banner Flags",
       "subsystems": {
