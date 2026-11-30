@@ -65,7 +65,29 @@ does one taught task", `automata.md`) should reuse `StationWork` later.
 | Crafting stations (stump, workbench, cook's table and others in `exile/stations`) | The recipe set by the out-crate's lid sample, laid out from the in-crates by the rack's planner (`RecipeRack` plan) | One craft per set | The result |
 
 The kiln hatch and blast furnace already have item handlers. The grindstone and fletching table have no block entity,
-so they get block capabilities over `Worktop` (NeoForge `registerBlock` with a null block entity).
+so they register a `Workable` by block.
+
+Built in #692:
+- **Blast furnace** (`exile_core` `smelting/BlastFurnaceBlockEntity` is a `Workable.Station`; trains Smithing).
+  - Fuel goes in first whenever the hearth is below a quarter full. Ore goes next, through the same `take` a chute uses.
+  - While there is ore in, the worker pumps the bellows from its supply whenever the blast has room for another pump,
+    and waits otherwise. A shaft that isn't built shows as `Blocked` on the spot above the hearth.
+  - The metal is tapped one stack at a time. The player's charging click and `pump` go through the same calls.
+- **Grindstone and fletching table** (`exile_tinkers` `station/Grindstone.WORK`, `FletchingTable.WORK`, registered by
+  `station/Worktops`; they train Smithing and Archery).
+  - The grindstone takes a piece onto the wheel, then cranks.
+  - The fletching table takes each missing part, from whichever the supply holds, then one fletch.
+  - What a worker makes lies on the block in `out` slots (`Bench.deliver`) until a `Take` moves it into the out
+    crate, so a full crate leaves it there. A player's work still pops out of the block. A player's empty hand
+    gathers anything a worker left.
+- `Worker.asPlayer()` is how a station gives what only a player gets: the XP from its own door.
+- Tests:
+  - `SmeltingGameTest.aWorkerRunsTheHearthFromItsSupply`
+  - `WorktopWorkGameTest`, which grinds a pickaxe and fletches arrows from a supply
+
+Decided in #692, against the issue's plan: the worktops get no block capability. A Create deployer already works them
+through the player path: it sets parts, cranks or fletches with an empty hand, and what they make pops out for a
+funnel to catch. A capability would add a second way in with nothing new to do.
 
 ### 2. The Work Crate (Exile Core)
 
