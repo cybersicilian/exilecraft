@@ -2170,6 +2170,8 @@ Trophies on stands (Supplementaries pedestals and statues, Mannequins) are still
    The Compendium follows (#839, default call): its player build rewrites every skill, perk and branch mention in the
    design tabs as practice ("with practice", "practised farmers"), drops the Alchemy skill section and every table's
    Skill column, and `--reference` keeps the design text. The rewrites live in `tools/encyclopedia/book.json` → `player`.
+   The wiki's player build also leaves out the Ledger notes guides (`docs/progression/families/*.md` and this file):
+   they are our design notes and name skills about 110 times; the reference build keeps them (#741, default call).
 3. **Ledger levels stay descriptive (#803).** Only crafts that need a gate get an `exile/recipe_skills` rule (grafting
    at Farming 10 is the first). `build.py` does not write gates from the ledger, so no balance pass blocks on it.
 4. **Unmerged session branches merge now.** `claude/paragliders-weathering-wave` and `claude/undergarden` (PR #630)

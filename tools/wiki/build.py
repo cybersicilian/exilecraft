@@ -2322,7 +2322,8 @@ DISCOVERY = ("skill", "perk", "feat")  # discovery-first (#741): only the refere
 def player_build() -> int:
     """The player build, the default and the one CI publishes: skills are discovery-first (DESIGN-CALLS, #741), so it
     has no skill, perk or feat page, names no skill with a level in a ledger gate or note (item pages and the ledger
-    tables), shows no Skill row in an infobox, and drops per-skill machine XP. --reference keeps them all. Returns how
+    tables), shows no Skill row in an infobox, and drops per-skill machine XP; main() also leaves out the ledger notes
+    and design calls guides. --reference keeps them all. Returns how
     many pages left."""
     names = sorted({p["t"] for p in W.pages.values() if p["k"] == "skill"}, key=len, reverse=True)
     gone = [k for k, p in W.pages.items() if p["k"] in DISCOVERY]
@@ -2906,6 +2907,8 @@ def main() -> int:
     finalize(doc, bool(a.vanilla))
     data = export()
     data["guides"] = guides(doc)
+    if not a.reference:  # the ledger notes and design calls are our design notes and name skills freely (#741)
+        data["guides"] = [g for g in data["guides"] if g.get("grp") != "ledger"]
     makeups = item_makeups(data["pages"])
     data["elements"] = element_table(data["pages"], doc, makeups)
     for p in data["pages"]:
