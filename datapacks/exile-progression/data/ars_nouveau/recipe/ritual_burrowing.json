@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:green_archwood_log"
+    },
+    {
+      "item": "tconstruct:pick_head"
+    },
+    {
+      "tag": "c:storage_blocks/coal"
+    }
+  ],
+  "result": {
+    "id": "ars_nouveau:ritual_burrowing",
+    "count": 1
+  }
+}

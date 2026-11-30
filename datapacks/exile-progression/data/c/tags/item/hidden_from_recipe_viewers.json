@@ -4370,10 +4370,6 @@
       "required": false
     },
     {
-      "id": "ars_nouveau:allow_scroll",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:alteration_apparatus",
       "required": false
     },
@@ -4487,10 +4483,6 @@
     },
     {
       "id": "ars_nouveau:debug",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:deny_scroll",
       "required": false
     },
     {
@@ -4634,10 +4626,6 @@
       "required": false
     },
     {
-      "id": "ars_nouveau:mimic_scroll",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:mundane_belt",
       "required": false
     },
@@ -4746,10 +4734,6 @@
       "required": false
     },
     {
-      "id": "ars_nouveau:ritual_burrowing",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:ritual_challenge",
       "required": false
     },
@@ -4759,10 +4743,6 @@
     },
     {
       "id": "ars_nouveau:ritual_flight",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:ritual_harvest",
       "required": false
     },
     {
@@ -4810,10 +4790,6 @@
       "required": false
     },
     {
-      "id": "ars_nouveau:starbuncle_charm",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:starbuncle_plush",
       "required": false
     },
@@ -4823,10 +4799,6 @@
     },
     {
       "id": "ars_nouveau:starbuncle_shades",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:starbuncle_shards",
       "required": false
     },
     {

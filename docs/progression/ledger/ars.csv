@@ -183,11 +183,11 @@ ars_nouveau,ars_nouveau:ritual_fertility,Ritual: fertility,item,7,Tablet with ce
 ars_nouveau,ars_nouveau:ritual_containment,Ritual: containment,item,7,Tablet with certus quartz (Act 7): an infinite ritual,ars_nouveau:ritual_brazier,arcana,46,recipe,datapack,,Puts a mob in a jar; drains Source (bridge). Nothing infinite before Act 7
 ars_nouveau,ars_nouveau:ritual_warping,Ritual: warping,item,8,A warp scroll (Act 8),ars_nouveau:ritual_brazier,arcana,55,keep,none,,
 ars_nouveau,ars_nouveau:ritual_binding,Ritual: binding,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (familiars are cut),Made familiars
-ars_nouveau,ars_nouveau:ritual_burrowing,Ritual: burrowing,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_drill,Digs shafts to bedrock: a machine's job
+ars_nouveau,ars_nouveau:ritual_burrowing,Ritual: burrowing,item,5,Tablet at the brazier; a Tinkers pick head replaces the cut iron pickaxe in its recipe,ars_nouveau:ritual_brazier,arcana,30,recipe,datapack,,"Restored as a road (README § Principles, #1137). Verb: a one-off rite at the brazier digs a shaft to bedrock; the Create drill is a contraption you build and run"
 ars_nouveau,ars_nouveau:ritual_challenge,Ritual: challenge,item,-,Not offered: see replaced_by,,,,cut,datapack,vanilla raids (bad omen),Raids on demand for totems; needed an emerald block
 ars_nouveau,ars_nouveau:ritual_disintegration,Ritual: disintegration,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core skill XP; Resonance,Turns mobs into XP gems (no vanilla XP; a mob grinder)
 ars_nouveau,ars_nouveau:ritual_flight,Ritual: flight,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:flight_tiara (Act 9),Flight waits for Act 9
-ars_nouveau,ars_nouveau:ritual_harvest,Ritual: harvest,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_harvester,Auto-harvest: a machine's job
+ars_nouveau,ars_nouveau:ritual_harvest,Ritual: harvest,item,5,Tablet at the brazier; a Tinkers small blade replaces the cut iron hoe in its recipe,ars_nouveau:ritual_brazier,arcana,30,recipe,datapack,,"Restored as a road (README § Principles, #1137). Verb: a standing rite reaps and replants the crops around its brazier; the mechanical harvester rides a contraption through the field"
 ars_nouveau,ars_nouveau:ritual_overgrowth,Ritual: overgrowth,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,Bonemeals the area: repeats Grow and the Agricarnation
 ars_nouveau,ars_nouveau:runic_chalk,Runic Chalk,item,3,"Manipulation essence, bone meal, magebloom fiber",,arcana,15,keep,none,,Places rechargeable runes
 ars_nouveau,ars_nouveau:rune,Rune,block,3,Runic chalk or the Rune glyph,,arcana,15,keep,none,,
@@ -198,8 +198,8 @@ ars_nouveau,ars_nouveau:drygmy_shard,Drygmy Shard,item,7,Given by a wild drygmy,
 ars_nouveau,mob:ars_nouveau:drygmy,Drygmy,mob,7,Wild in forests; works from its charm at Act 7,,,,keep,none,,Natural spawn kept (harmless critter); the charm is the gate
 ars_nouveau,ars_nouveau:drygmy_stone,Drygmy Stone,block,7,The drygmy's home block,,,,keep,none,,
 ars_nouveau,recipe:ars_nouveau:resting_drygmy_painting,Resting Drygmy painting (apparatus),recipe,7,Apparatus: painting and a drygmy shard,ars_nouveau:enchanting_apparatus,,,keep,none,,
-ars_nouveau,ars_nouveau:starbuncle_charm,Starbuncle Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,"create logistics (funnels, chutes, packagers)",Worker cut (magic-roots Workers)
-ars_nouveau,mob:ars_nouveau:starbuncle,Starbuncle,mob,-,Not offered: see replaced_by,,,,cut,datapack,"create logistics (funnels, chutes, packagers)",Natural spawns off (biome modifier none)
+ars_nouveau,ars_nouveau:starbuncle_charm,Starbuncle Charm,item,4,Apparatus: a source gem and four gold (new recipe); a fallen starbuncle's shards remake it (Ars' recipe),ars_nouveau:enchanting_apparatus,arcana,22,recipe,datapack,,"Restored as a road (README § Principles, #1137). Verb: bind a creature to carry items between the containers you point it at; Create's logistics are belts, chutes and funnels you build. Gold is gilding (#404)"
+ars_nouveau,mob:ars_nouveau:starbuncle,Starbuncle,mob,4,Placed from its charm,,,,keep,none,,"Worker restored (README § Principles, #1137). Natural spawns stay off (biome modifier none): the charm is the gate"
 ars_nouveau,ars_nouveau:whirlisprig_charm,Whirlisprig Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,Worker cut (magic-roots Workers)
 ars_nouveau,mob:ars_nouveau:whirlisprig,Whirlisprig,mob,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,Natural spawns off (biome modifier none)
 ars_nouveau,ars_nouveau:wixie_charm,Wixie Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter and Exile Core alchemy,Worker cut (magic-roots Workers)
@@ -208,7 +208,7 @@ ars_nouveau,ars_nouveau:bookwyrm_charm,Bookwyrm Charm,item,-,Not offered: see re
 ars_nouveau,mob:ars_nouveau:bookwyrm,Bookwyrm,mob,-,Not offered: see replaced_by,,,,cut,datapack,ae2 and storage drawers,Worker cut
 ars_nouveau,ars_nouveau:alakarkinos_charm,Alakarkinos Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,Worker cut (magic-roots Workers); archaeology loot from sand would mint coins
 ars_nouveau,mob:ars_nouveau:alakarkinos,Alakarkinos,mob,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,Natural spawns off (biome modifier none)
-ars_nouveau,ars_nouveau:starbuncle_shards,Starbuncle Shards,item,-,Not offered: see replaced_by,,,,cut,datapack,create logistics,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:starbuncle_shards,Starbuncle Shards,item,4,Dropped by a fallen starbuncle,,,,keep,none,,Remake the starbuncle's charm at the apparatus (#1137)
 ars_nouveau,ars_nouveau:starbuncle_shades,Starbuncle Shades,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic for a cut mob),"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:carbuncle_shades,Carbuncle Shades,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic for a cut mob),"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:starbuncle_plush,Starbuncle Plush,item,-,Not offered: see replaced_by,,,,cut,datapack,handcrafted furniture,"Belongs to a cut worker, familiar or network"
@@ -225,9 +225,9 @@ ars_nouveau,ars_nouveau:repository,Repository,item,-,Not offered: see replaced_b
 ars_nouveau,ars_nouveau:repository_controller,Repository Controller,item,-,Not offered: see replaced_by,,,,cut,datapack,storagedrawers,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:alakarkinos_token,Alakarkinos Token,item,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:alakarkinos_hat,Alakarkinos Hat,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic),"Belongs to a cut worker, familiar or network"
-ars_nouveau,ars_nouveau:allow_scroll,Allow Scroll,item,-,Not offered: see replaced_by,,,,cut,datapack,create filters,"Belongs to a cut worker, familiar or network"
-ars_nouveau,ars_nouveau:deny_scroll,Deny Scroll,item,-,Not offered: see replaced_by,,,,cut,datapack,create filters,"Belongs to a cut worker, familiar or network"
-ars_nouveau,ars_nouveau:mimic_scroll,Mimic Scroll,item,-,Not offered: see replaced_by,,,,cut,datapack,create filters,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:allow_scroll,Allow Scroll,item,4,Blank parchment and a chest,,arcana,22,keep,none,,A starbuncle's filter (#1137)
+ars_nouveau,ars_nouveau:deny_scroll,Deny Scroll,item,4,Blank parchment and cobblestone,,arcana,22,keep,none,,A starbuncle's filter (#1137)
+ars_nouveau,ars_nouveau:mimic_scroll,Mimic Scroll,item,4,An allow scroll and a chest,,arcana,22,keep,none,,A starbuncle's filter that copies a container (#1137)
 ars_nouveau,ars_nouveau:*_sbed,Summon beds,item,-,Not offered: see replaced_by,,,,cut,datapack,handcrafted furniture,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:familiar_*,Familiars,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summons and Exile constructs,"Belongs to a cut worker, familiar or network"
 ars_nouveau,mob:ars_nouveau:familiar_*,Familiar mobs,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summons and Exile constructs,"Belongs to a cut worker, familiar or network"

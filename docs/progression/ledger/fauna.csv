@@ -587,7 +587,7 @@ naturalist,naturalist:snail_shell,Snail Shell,block,0,Only Naturalist's snail dr
 naturalist,naturalist:snail_eggs,Snail Eggs,block,0,Its snail no longer spawns,,,,hide,datapack,spawn:snail_eggs,
 spawn,recipe:spawn:tnt_from_blasted_sand,Tnt from blasted sand,recipe,-,Recipe removed,,,,cut,datapack,minecraft:tnt,"Second recipe for TNT, past the engineering bench"
 spawn,recipe:spawn:hummingbird_feeder,Hummingbird feeder,recipe,-,Recipe removed,,,,cut,datapack,alexsmobs:hummingbird_feeder,Second recipe for Alex's feeder
-spawn,recipe:spawn:slime_ball_from_smelting_mucus,Slime ball from smelting mucus,recipe,-,Recipe removed,,,,cut,datapack,minecraft:slime_ball,Second slime source; snails make mucus without end
+spawn,recipe:spawn:slime_ball_from_smelting_mucus,Slime ball from smelting mucus,recipe,1,Smelt the mucus kept snails leave,,farming,5,keep,none,,"Restored as a road (README § Principles, #1137). Verb: keep snails and smelt their mucus; the other slime road is hunting slimes in swamps and slime chunks"
 spawn,recipe:spawn:rotten_flesh_from_zombified_flower,Rotten flesh from zombified flower,recipe,-,Recipe removed,,,,cut,datapack,minecraft:rotten_flesh,Second recipe for rotten flesh
 spawn,recipe:spawn:bone_meal_from_dead_sea_star,Bone meal from dead sea star,recipe,-,Recipe removed,,,,cut,datapack,minecraft:bone_meal,Second recipe for bone meal
 spawn,recipe:spawn:bone_meal_from_dead_sea_urchin,Bone meal from dead sea urchin,recipe,-,Recipe removed,,,,cut,datapack,minecraft:bone_meal,Second recipe for bone meal

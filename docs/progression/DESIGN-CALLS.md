@@ -2986,6 +2986,13 @@ solving that problem for players, and ideally facilitate emergent and creative g
    but allow creativity in their approach"). A problem is its test, a condition any system can meet; the register's
    roads are known examples, not the answers. Gates, hazards and boss levers never ask for one item, machine or
    sequence where a property would do, and an unplanned answer that is too cheap gets an honest cost, not a block.
+8. **The old rule-1 cuts, reviewed (#1137).** Of the cuts made for redundancy alone with a replacement in another lens,
+   four come back as roads: the Starbuncle (Act 4, a creature carries items), the Rituals of Burrowing and Harvest
+   (Act 5, rites beside the drill and harvester) and slime from snail mucus (Act 1, kept snails beside slime hunting).
+   The rest stay cut, nearly all being one verb in another mod's skin; each group's reason is in
+   [rule1-review.md](rule1-review.md). Defaults taken: one road per lens and job among the candidates (rule 1 still holds
+   among them), and Acts 0 to 3 restore nothing that is only a second recipe. The Wixie and Ars Additions' locate ritual
+   are open in #1155.
 
 
 ## Content with no purpose (purpose audit, 30 Nov 2026)
