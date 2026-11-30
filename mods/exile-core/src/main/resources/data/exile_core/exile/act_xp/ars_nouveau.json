@@ -1,0 +1,4 @@
+{
+  "_note": "Ars Nouveau acts (#99, ActXpTable): casting a spell trains Channeling, a little more per glyph.",
+  "ars_nouveau:cast": { "skill": "channeling", "xp": 1, "per_level": 0.5 }
+}

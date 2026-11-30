@@ -1,0 +1,82 @@
+{
+  "brewery:beer_barley": {
+    "fluid": "exile_core:beer_barley",
+    "mb": 250,
+    "container": "brewery:beer_mug"
+  },
+  "brewery:beer_haley": {
+    "fluid": "exile_core:beer_haley",
+    "mb": 250,
+    "container": "brewery:beer_mug"
+  },
+  "brewery:beer_hops": {
+    "fluid": "exile_core:beer_hops",
+    "mb": 250,
+    "container": "brewery:beer_mug"
+  },
+  "brewery:beer_nettle": {
+    "fluid": "exile_core:beer_nettle",
+    "mb": 250,
+    "container": "brewery:beer_mug"
+  },
+  "brewery:beer_oat": {
+    "fluid": "exile_core:beer_oat",
+    "mb": 250,
+    "container": "brewery:beer_mug"
+  },
+  "brewery:beer_wheat": {
+    "fluid": "exile_core:beer_wheat",
+    "mb": 250,
+    "container": "brewery:beer_mug"
+  },
+  "brewery:dark_brew": {
+    "fluid": "exile_core:dark_brew",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_ak": {
+    "fluid": "exile_core:whiskey_ak",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_cristelwalker": {
+    "fluid": "exile_core:whiskey_cristelwalker",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_carrasconlabel": {
+    "fluid": "exile_core:whiskey_carrasconlabel",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_highland_hearth": {
+    "fluid": "exile_core:whiskey_highland_hearth",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_jamesons_malt": {
+    "fluid": "exile_core:whiskey_jamesons_malt",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_jojannik": {
+    "fluid": "exile_core:whiskey_jojannik",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_lilitusinglemalt": {
+    "fluid": "exile_core:whiskey_lilitusinglemalt",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_maggoallan": {
+    "fluid": "exile_core:whiskey_maggoallan",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  },
+  "brewery:whiskey_smokey_reverie": {
+    "fluid": "exile_core:whiskey_smokey_reverie",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  }
+}

@@ -197,18 +197,6 @@
           ]}
       }
     },
-    "create_power_loader": {
-      "name": "Create: Power Loader",
-      "subsystems": {
-        "train_loader": {"name": "Brass chunk loader (on trains only)", "pillar": "move", "act": 4,
-          "role": "Keeps a running train's chunks loaded (the brass loader on a contraption; static and station loading are off), to be paid from a town or Outpost Deed budget.",
-          "gap": "#72",
-          "takes": [
-            {"from": "create:processing", "via": "part", "what": "brass casing and a precision mechanism", "items": ["create:precision_mechanism", "create_power_loader:empty_brass_chunk_loader"]},
-            {"from": "create:trains", "via": "host", "what": "it rides a train contraption"}
-          ]}
-      }
-    },
     "create_mobile_packages": {
       "name": "Create: Mobile Packages",
       "subsystems": {
@@ -297,6 +285,7 @@
       "subsystems": {
         "shops": {"name": "Vendors and Salepoints", "pillar": "settle", "act": 1,
           "role": "A player's own shop: a Vendor sells or buys one item at the price its owner sets in copper, paid from and into the purse, with the takings banked on the Town Ledger; prices stay as set, so inflation shows as vendors to reprice (#507).",
+          "leaf": "A player's shop: coins change hands; nothing is made from it.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "brass casing and an electron tube", "items": ["create:electron_tube", "numismatics:vendor"]},
             {"from": "exile_commons:market", "via": "trade", "what": "the four coins, spent from the Core purse"},
@@ -305,6 +294,7 @@
           ]},
         "depositors": {"name": "Andesite and Brass Depositors", "pillar": "move", "act": 1,
           "role": "Paid redstone: a coin's worth (andesite) or a set price (brass, Act 4) from the purse powers the block, the pack's train tolls and paid gates (#507).",
+          "leaf": "Paid redstone: a toll or a paid gate spends coins; nothing is made from it.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "a sturdy sheet in the brass one", "items": ["create:sturdy_sheet", "numismatics:brass_depositor"]},
             {"from": "exile_commons:market", "via": "trade", "what": "the four coins, spent from the Core purse"},
@@ -312,6 +302,7 @@
           ]},
         "banking": {"name": "Bank Terminal, cards and the Blaze Banker", "pillar": "settle", "act": 2,
           "role": "Remote banking: a card spends the holder's Town Ledger balance anywhere, sub-account cards share it with limits, and a Blaze Banker holds an account for automation (#507).",
+          "leaf": "Accounts and cards move Town Ledger balances; nothing is made from them.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "a precision mechanism in the terminal and each card", "items": ["create:precision_mechanism", "numismatics:bank_terminal"]},
             {"from": "exile_commons:towns", "via": "hook", "what": "every account is a Town Ledger account (exile_compat bridge)"}
@@ -327,6 +318,7 @@
     "smart_bounds": "QoL: easier schematic bounds selection; no content of its own.",
     "frogport_overhaul": "No items: it reworks how Create's frogports behave (counted under create:packages).",
     "mechanicals": "Library (Mechanicals Lib) for Create Mechanical Extruder; its one item is hidden.",
-    "struts": "Library (Strut Your Stuff) for Create: Bits 'n' Bobs; no content of its own."
+    "struts": "Library (Strut Your Stuff) for Create: Bits 'n' Bobs; no content of its own.",
+    "create_power_loader": "All content cut (#72): chunk keeping is Exile Commons' towns and Outpost Deeds; Create trains run through unloaded chunks without a loader."
   }
 }

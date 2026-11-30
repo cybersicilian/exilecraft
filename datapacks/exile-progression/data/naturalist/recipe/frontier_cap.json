@@ -1,0 +1,25 @@
+{
+  "_comment": "Fauna family: a vanity hat (exile_core:vanity_only), so it is sewn on tanned leather instead of the cut leather helmet.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "HCH",
+    "  T"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:leathers"
+    },
+    "H": {
+      "item": "alexsmobs:bear_fur"
+    },
+    "T": {
+      "item": "alexsmobs:raccoon_tail"
+    }
+  },
+  "result": {
+    "id": "alexsmobs:frontier_cap",
+    "count": 1
+  }
+}

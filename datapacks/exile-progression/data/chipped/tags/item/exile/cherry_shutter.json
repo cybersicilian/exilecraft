@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:cherry_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:cherry_louvered_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:cherry_shutter",
+      "required": false
+    }
+  ]
+}

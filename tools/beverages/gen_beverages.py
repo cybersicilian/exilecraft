@@ -27,6 +27,8 @@ TABLE = RES / "exile/beverages"
 OUT = RES / "recipe/beverage"
 SHIPPED = Path(__file__).with_name("shipped.json")
 DATAPACK = REPO / "datapacks/exile-progression/data"
+sys.path.insert(0, str(REPO / "tools/progression"))
+import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
 OURS = "data/exile_core/recipe/beverage/"
 BUILTIN = {"minecraft", "exile_core", "c", "neoforge"}
 KINDS = {"create:filling": "filling", "create:emptying": "emptying", "brewinandchewin:keg_pouring": "pouring"}
@@ -133,8 +135,11 @@ def scan(paths):
         if "/recipe/" in rel:
             found[rel] = json.loads(f.read_text())
     shipped = {k: set() for k in KINDS.values()}
-    for body in found.values():
-        if not isinstance(body, dict) or {"type": "neoforge:false"} in body.get("neoforge:conditions", []):
+    rules = recipe_rules.load()
+    for rel, body in found.items():
+        parts = rel.split("/")   # data/<ns>/recipe/<path>.json
+        if not isinstance(body, dict) or {"type": "neoforge:false"} in body.get("neoforge:conditions", []) \
+                or rules.removes(parts[1] + ":" + "/".join(parts[3:])[:-5], body):
             continue
         made = made_by(body)
         if made:

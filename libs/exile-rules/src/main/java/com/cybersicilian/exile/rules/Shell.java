@@ -13,9 +13,11 @@ import java.util.Set;
  * The shell rule (#447): one grammar for every mod's multiblock shell, so the player learns it once (Tinkers' drains
  * and ducts at Act 1, Oritech's port cores at Act 7). A shell is the casing around a machine; some of its blocks are
  * ports, each with one {@link Role}, so a belt, pipe or interface on a port feeds or drains the right slots without
- * filters. This class reads ports by role and checks a shell against its {@link Spec}. Heat rungs (coils, #448) are
- * a later field of the same result. Adapters (the Oritech fork, Exile Core for Tinkers and Immersive Engineering) turn
- * the blocks they find into {@link Part}s; the block tag for a role is {@link Role#tagPath()}.
+ * filters. This class reads ports by role and checks a shell against its {@link Spec}, and reads a furnace shell's heat
+ * as the best of its fuel and its coil ring ({@link #heat}, #448). Adapters (the Oritech fork, Exile Core for Tinkers and Immersive Engineering) turn
+ * the blocks they find into {@link Part}s; the block tag for a role is {@link Role#tagPath()}. Blocks with a fixed role
+ * carry it as that tag (Exile Core's {@code #exile_core:ports/*}: Tinkers' chutes take items in, its drains and ducts
+ * move fluid both ways); an Oritech port core keeps the role its wrench set in its block entity ({@code PortRole}).
  */
 public final class Shell {
     private Shell() {}
@@ -70,6 +72,33 @@ public final class Shell {
         public boolean valid() { return failure.isEmpty(); }
 
         public List<Pos> ports(Role role) { return ports.getOrDefault(role, List.of()); }
+    }
+
+    /**
+     * A furnace shell's heat rung (#448): the best of what it burns and its coils. Coils heat only as a ring, so a rung
+     * counts when at least {@code ring} of the shell's coils give that rung or better; a broken ring falls back to the
+     * fuel. The coil block tags are {@code coils/<rung>} under the shell rule's namespace ({@link #coilTagPath}); a
+     * Pyrrhium coil carries both {@code coils/blazing} and {@code coils/starfire}, so its ring holds Starfire with an
+     * empty fuel input.
+     *
+     * @param fuel  the rung the shell's fuel gives now, empty when nothing burns
+     * @param coils the best rung of each coil block found in the shell
+     * @param ring  coil blocks a ring needs (at least 1)
+     */
+    public static Optional<HeatLevel> heat(Optional<HeatLevel> fuel, List<HeatLevel> coils, int ring) {
+        int need = Math.max(1, ring);
+        HeatLevel best = fuel.orElse(null);
+        for (HeatLevel rung : HeatLevel.values()) {
+            if (best != null && !rung.reaches(best)) continue;
+            long held = coils.stream().filter(c -> c.reaches(rung)).count();
+            if (held >= need) best = rung;
+        }
+        return Optional.ofNullable(best);
+    }
+
+    /** The block tag path for coils of one rung: {@code coils/starfire}. */
+    public static String coilTagPath(HeatLevel rung) {
+        return "coils/" + rung.id();
     }
 
     public static Result read(Spec spec, List<Part> parts) {

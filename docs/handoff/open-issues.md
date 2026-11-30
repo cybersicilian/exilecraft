@@ -174,3 +174,67 @@ Snapshot of every open issue in cybersicilian/friendsgiving-mc-27 when the rebui
 - Leads (quests): [#259](https://github.com/cybersicilian/friendsgiving-mc-27/issues/259) client playtest; [#260](https://github.com/cybersicilian/friendsgiving-mc-27/issues/260) boss leads for Acts 2, 3 and 9's Starfall, chapters for 10 and 11; [#261](https://github.com/cybersicilian/friendsgiving-mc-27/issues/261) learned flags as gates; [#262](https://github.com/cybersicilian/friendsgiving-mc-27/issues/262) shared town leads; [#263](https://github.com/cybersicilian/friendsgiving-mc-27/issues/263) pinned lead outside the book; [#470](https://github.com/cybersicilian/friendsgiving-mc-27/issues/470) amethyst in Act 1's fork.
 - [#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447) Industrial weave: GregTech-style shells as the spine of industry and automation (not GregTech itself). Children: [#448](https://github.com/cybersicilian/friendsgiving-mc-27/issues/448) Pyrrhium coils, [#449](https://github.com/cybersicilian/friendsgiving-mc-27/issues/449) ports with a role, [#450](https://github.com/cybersicilian/friendsgiving-mc-27/issues/450) clean room. The mega multiblocks are Act 10's Reach gates (also under [#434](https://github.com/cybersicilian/friendsgiving-mc-27/issues/434)): [#461](https://github.com/cybersicilian/friendsgiving-mc-27/issues/461) Great Flywheel, [#462](https://github.com/cybersicilian/friendsgiving-mc-27/issues/462) Mega Foundry, [#463](https://github.com/cybersicilian/friendsgiving-mc-27/issues/463) Discharge Tower, [#464](https://github.com/cybersicilian/friendsgiving-mc-27/issues/464) Prism Array.
 - Inspiration waves: the approved games-and-mods rows are #320 to #334 (list in [docs/handoff/pack-state.md](docs/handoff/pack-state.md)); waiting on Ian: [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274), [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451), [#473](https://github.com/cybersicilian/friendsgiving-mc-27/issues/473) (SevTech).
+
+## Older epics and backlog (moved from HANDOFF.md Open work, 2026-11-29 evening)
+
+Each line is an open GitHub issue filed before the 29 Nov wave; the issue has the detail.
+
+- #3 Create the dev instance and register it in Modlab
+- #4 Pack manifest: first wave of third-party mods (roster pinned in PR #64; done when the exported .mrpack launches)
+- #72 Create: Power Loader: gate or limit its chunk loading
+- #73 Contraption Terminals: retool off Tom's Simple Storage
+- #76 Storage Drawers: Resonium-gated, drawers count as stockpiles
+- #91 Chipped: variants for our woods and stones
+- #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings
+- #101 RightClickHarvest: works with every crop, Farming XP, soil
+- #107 Immersive Portals vs Sable: server won't boot with both (compat mixin)
+- #108 Boot-test leftovers: Broken Bad duplicate (Ian's call), Advanced Electricity manual download, broken recipes and loot tables
+- #5 Exile Core: first slice (stats, skills, room scanner)
+- #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod; draft PR, needs a client check)
+- #209 One handle: in-game check of the tough handle merge; Ian to decide 2 handles for single-handle heavy tools
+- #141 Exile Tinkers: forging step; #142 Resonance pays enchanting and anvil costs; #143 Curios slot group and accessory affixes; #144 own tool and material art; #145 remove vanilla gear; #146 bridge sync hooks and game test
+- #65 Foundry stone breaker: wired from Exile Tinkers (cobalt-family heads); Frontier owner to check in a dev world
+- #7 The one ore data pack
+- #8 Oritech: fork and fit it as the multiblock tier; #266 Roast step and chain yields; #267 the fork on `user/Ian` and the 4 + 4 netherite; #268 retexture to the pack look
+- #9, #11, #13, #14 Exile Frontier (client playtest, town folk into Exile Commons, rest of the first wave, art); #53, #55 its new bosses
+- #16 Exile Core: world systems (left: multiblocks and storehouse, pollution and garbage)
+- #265 Exile Core: single-kind inventory slots from Exploration and Construction perks
+- #17 Later: dynamic content hooks for AI-generated content
+- #19 Exile Core: combat skills, Agility, bestiary (format and Frontier's pages done, see `docs/bestiary.md`; the book itself open), map, body parts, sickness, implants
+- #20 Exile Core: crafting overhaul
+- #24-#29 Exile Commons: server playtest, townsperson entity, market screen, Core wiring, Charter and data, links between towns
+- #60 Exile Commons: room pictures for Jev (client renders on close calls; glue uncompiled; Core's Jev client must send them as images)
+- #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
+- #35 Units: one energy, power and fluid system
+- #36 Shaders and performance stack
+- #49 Redundancy audit: nothing done two ways (table in the bible)
+- #38 Surfaces: in-world interfaces instead of menus
+- #39 Second wave of mods
+- #37 Broken, not gone: repairable broken items
+- #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
+- #41 World gen: the reworked Nether on Incendium and Amplified Nether
+- #42 World gen: keep the world centre clear for the Sunken Foundry
+- #43 World gen: artificer ruins that tell the story (pylons, survey posts and wells built as wayside kinds; towers and workshops left)
+- #44 World gen: villages rebuilt for Exile Commons
+- #45 Lore books: logged in the Ledger, treatises raise skills
+- #71 Redwoods: compile, tune, textures, per-tree Logging XP
+- #88 Logical completion: full block families (Every Compat for wood, our generator for stone)
+- #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
+- #52 Materials: one table, alloy recipes, heat ladder and processing chain
+- #54 Bees and genetics: one genome for bees, crops, trees and livestock
+- #57 Skills, perk trees and the talent tree (draft on the Skills and perks tab, waiting on Ian)
+- #58 Flora, fauna and the culinary system (Flora, fauna and food tab)
+- #59 Abiotic Factor ideas: backgrounds, research by teardown, bench attachments, hazards, raids
+- #62 Exile Core: Jev client for JudgeService (text and room pictures)
+- #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
+- #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
+- #69 Draw the five embedded diagrams as Compendium plates
+- #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
+- #90 Logical completion: family manifest, pack test and gap fill
+- #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
+- #153 Living world in Exile Legends: all 13 ideas built as a first slice; follow-ups #171-#173 (roads, raids, Calling), #175 (Chronicle, memorials, storied items), #176 (townsfolk, graves, reeve), #177 (Record, vermin, seeps, heat, wanderers)
+- #164-#170 Act 0 by hand: playtest, ledger rows, wood completion, storage, by-hand, food and stump follow-ups
+- #215 Act 0 animations (bow drill, knapping, clay, stump, kiln): compile and tune
+- #229 Campfire burn stages (model, light, particles per stage): compile and tune
+- #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks … (…)
+- #613, #615, #640 Enhanced Celestials fit, decor looks follow-ups, merchant hook (mods' emerald trades become coins)

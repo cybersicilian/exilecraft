@@ -272,7 +272,7 @@ lightning card, oil before fire, lava, a Core alchemy brew to splash its effect,
 Words that make liquid (Conjure Water, and new ones for oil and acid if the breadth pass finds them) leave real fluid
 in the world, which the pack's finite fluids keep.
 
-Reactions are one data table (`exile_core/stains/reactions.json`): a pair of stains, or a stain and a school, and what
+Reactions are one data table (`data/<ns>/exile/spellcraft/reactions/*.json`, Core ships `exile_core:stains`; an addon adds rows with its own file): a pair of stains, or a stain and a school, and what
 happens. Iron's damage carries its school; Ars' damage is mapped through the one glyph-school table. Storms make lightning mages
 strong and fire mages careful; a cold cellar is an ice mage's armoury; a flask of oil is a fire mage's best friend.
 
@@ -323,14 +323,16 @@ Each slice is checked by itself and can be cut without breaking the others. The 
 
 1. Damage glyphs back, school-gated (data), and the glyph-school table. Ars 'n Spells check (#529). The jar check is
    done (2026-11-29): Ars' caster registry, resolver and events, Iron's cast, pre-cast, damage and level events and
-   learned-spell list, and Tinkers' material stat registry are all public; Iron's projectile hooks are still to check.
-2. Circles (rules, then Core checks).
-3. Cards and the deck runtime, on a plain test wand.
-4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot.
+   learned-spell list, and Tinkers' material stat registry are all public. Iron's projectiles post NeoForge's impact
+   event, so any mod's projectile can carry a Trigger (checked 2026-11-29, #552).
+2. Circles (rules, then Core checks). Built (#552).
+3. Cards and the deck runtime, on a plain test wand. Built (#552); tomes holding cards as pages are #735.
+4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot (#736).
 5. Stains and reactions, then the Flask card.
 6. Casting feel: concentration, dual-cast, fallen stars.
 7. Mastery: marks and ranks, then the Apprentice verbs; the rest in waves; traditions.
-8. Learning and charges: loot and the scribe, then unravelling, copying and charges.
+8. Learning and charges: loot and the scribe, then unravelling, copying and charges (#737; found cards already carry
+   charges).
 9. Master spells, overreach and Sanctums.
 
 ## Built so far (2026-11-29, #528)
@@ -344,16 +346,21 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
 - **One book, one scaling**, Core's way (Ars 'n Spells was weighed on #529 and not taken: its affinity, progression,
   "Resonance" bonus and cooldowns each duplicate a verb Spellcraft already owns). Ars' pool mirrors Iron's bar every
   tick (Ars' own regeneration off, its maximum the bar's), and Ars damage is multiplied by Iron's spell power times the
-  school's. Ars sentences in Iron's spellbook slots wait for the deck runtime (cards on tomes, Building order 3).
+  school's. Ars sentences in Iron's spellbook slots are #735 (cards as tome pages).
 - **Concentration**: `Concentrating` holds one sustained spell per player. Self-buffs are `#exile_core:concentration`
   (Iron's Oakskin, Evasion, Charged and the like), Neo Vitae's switched-on sigils and Ars' Linger and Wall entities
-  report through their adapters. A hit for a quarter of max health breaks it unless Channeling holds; the Spellguard
-  charm is a hook (`Concentrating.spellguard`) until the charm exists.
+  report through their adapters. A hit for a quarter of max health breaks it unless Channeling holds; a worn Spellguard
+  charm (`#exile_core:spellguard`: Iron's Amulet of Concentration renamed, Act 5, silver and epic ink at the Arcana
+  bench) always holds, read by the Curios adapter (#550; GameTest `spellguardholdsconcentration`).
 - **Dual-cast**: an Iron's spellbook cast, or an Ars spell book cast, whose words are one school, with a focus of that
   school in the off hand, goes out one level higher (Iron's) or with a free Empowered on each word (Ars), at twice the
   Resonance (both Ars' checked and charged costs).
 - **Stains**: Wet from rain and water on every creature; spell hits from either mod react through `Reactions.DEFAULT`
-  (the `reactions.json` data file is still to come). Flask card and liquids wait for the deck runtime.
+  (the `reactions.json` data file is still to come, #551). The Flask card and liquids are still to build on the deck
+  runtime.
+
+- **Stains**: Wet from rain and water on every creature; spell hits from either mod react through the data table
+  (`StainReactions`, from `exile/spellcraft/reactions/*.json`; Core's file is `Reactions.DEFAULT`, #551). Flask card and liquids wait for the deck runtime.
 - **Fallen stars**: `exile_core:fallen_star` falls near players on clear nights in the open and fades at dawn; using
   one refills 40 Resonance; three make a mana flask in Core alchemy (the `fallen_star` ingredient). A mana flask's
   Resonance (`AlchemyData.takeMana`) now reaches the bar, with Mana Sickness (spells at 75% for 10 s).
@@ -363,3 +370,22 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   word of its act (`tools/progression/generators/magic/spellcraft_words.py`: an Iron's scroll of an open school, or an
   Ars glyph whose act has come, the newly opened school weighted three to one), and Iron's library and bookshelf chests
   hold a tier I glyph one time in four. The town Scribe's stock waits for the town act system.
+- **Circles** (#552): `CircleGate` asks Channeling for casting and Arcana for writing, one circle over allowed
+  (overreach, surges not yet), further refused with a line on the action bar. Iron's spellbook and imbued casts are
+  checked at Iron's pre-cast (scrolls are exempt: anyone can read one); Ars sentences at Ars' cast event; inscribing an
+  Iron's spell and copying a sentence at the scribe's table check Arcana. A named spell's circle comes from its Iron's
+  rarity at its level (`IronsCards.circle`), a sentence's from its glyph tiers and inflections (`ArsCards.circle`).
+- **The deck runtime** (#552, `spellcraft/deck/`): `DeckRuntime.play` reads the cards on a vessel, lets the rules'
+  `Deck` draw one cast, refuses it when its circle is beyond Channeling, spends found cards' charges, and walks the
+  shot. Cards come through `CardSource` adapters: Ars written parchment is a sentence card (`compat/ars/ArsCards`,
+  no charges), an Iron's scroll a named card (`compat/irons/IronsCards`, found, so it has charges), and Core's
+  `exile_core:deck_card` carries the deck card's kind. Twin and Triple go off together; Fan spreads 30 degrees; Divide
+  goes off three times at a third of the damage (the damage adapters read `DeckRuntime.strength`); Echo copies.
+  Projectiles a card spawns are caught as they join the level, moved to the card's origin and followed by `Follows`:
+  Trigger goes off where the carrier hits (NeoForge's impact event, Ars' own hit event), Timer a beat (10 ticks) on,
+  Expiry where it ends; a spell with no projectile reaches what the line of sight strikes within 32 blocks. A
+  non-projectile Iron's spell set off at another point still goes off at the caster (#736). The vessel is
+  `exile_core:test_wand` (six slots, draw one, 8-tick delay, 20-tick recharge), hidden from EMI and without a recipe
+  until Tinkers wands (#736); cards are laid on it in the inventory like a bundle. Deck cards have no survival source
+  yet (#737). GameTests: `aCircleFiveCastIsRefusedAtChannelingOne`, `aTwinWandCastsBothCards`,
+  `aTimerCardGoesOffABeatLater`, and with `-PwithMagic` `arsCirclesAndATwinWand`.

@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:carminite_ghastguard",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "twilightforest:dark_tower"
+  ],
+  "drops": "twilightforest:entities/carminite_ghastguard",
+  "lore": "exile_core.bestiary.twilightforest.carminite_ghastguard.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.carminite_ghastguard.behaviour"
+}

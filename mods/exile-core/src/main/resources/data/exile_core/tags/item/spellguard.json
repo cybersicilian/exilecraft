@@ -1,0 +1,10 @@
+{
+  "_comment": "Charms that hold concentration through any hit (docs/progression/spellcraft.md, Casting feel; #550): Iron's Amulet of Concentration, renamed the Spellguard charm (Act 5). Read by compat/CuriosAccessories.",
+  "replace": false,
+  "values": [
+    {
+      "id": "irons_spellbooks:concentration_amulet",
+      "required": false
+    }
+  ]
+}

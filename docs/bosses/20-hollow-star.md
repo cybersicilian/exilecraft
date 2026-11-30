@@ -1,6 +1,6 @@
 # The Hollow Star
 
-**Rung / act / level band:** rung 10 / Act 11, the Dark Realm / boss level 100 (band 95-100, platinum coin).
+**Rung / act / level band:** rung 10 / Act 10 (the final act), the Dark Realm / boss level 100 (band 85-100, platinum coin).
 **Fight:** 12-15 minutes (target 13.5 for four on-band players), 3 phases (4 in Dissonant). **Status:** new.
 **Signature verb:** carry the stars home. Weapons only crack its Nullium shell open. What lowers its bar is the
 group taking the hoarded stars that spill out and carrying them back to the rift against its pull, while the
@@ -81,7 +81,7 @@ About 90 cubes in all. A plate hides when its bit clears in the synced `PLATES` 
 
 **Texture:** 1024×1024 Box UV and a 1024×1024 glow sheet. The largest regions are the h-beam (816×48), the
 v-beam (96×408), a quarter slab (672×184), a plate (320×160, one per force) and an emblem (256×128, one per force).
-**Palette (Act 11: void black with a cold, hungry light):** Nullium #0B0B10 / #15151D / #22222C edge light, inner
+**Palette (the Dark Realm: void black with a cold, hungry light):** Nullium #0B0B10 / #15151D / #22222C edge light, inner
 shell violet-black #1A1426. The hoard is Resonance's one colour: blue-white #CFE3FF, core #E8F1FF, with a hungry
 #9FA8D6 at the edges. Force colours on the emblems and plate seams: Motion brass #C9A54A, Heat kiln red #D2512A,
 Current storm blue #3D7BD9, Light prismatic white #F2EEE4 (with single rainbow edge pixels).
@@ -406,6 +406,14 @@ about 16 minutes. Turn timings and tells are the same at every size.
 be emptied"; lore line: "It never fell. It only took."
 
 ## Open questions
+
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Health: only carried stars lower the bar.
+- Resonance drink: only through Hollow motes.
+- After the first kill the Cannon refires for the repeat table.
+
+The questions as the planning pass left them:
 
 1. **The hoard as its health.** In the plan, only carried stars lower the bar, and weapons only knock them loose.
    Option B: weapons take half the bar directly and stars the other half (a more ordinary damage race, less

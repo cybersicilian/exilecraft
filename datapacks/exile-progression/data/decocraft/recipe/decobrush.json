@@ -1,0 +1,31 @@
+{
+  "_comment": "Decocraft's recipe on pack tags (rule 7): docs/progression/ledger/decor.csv",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "decocraft"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    " D ",
+    " S "
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "D": {
+      "item": "decocraft:decobench"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "decocraft:decobrush",
+    "count": 1
+  }
+}

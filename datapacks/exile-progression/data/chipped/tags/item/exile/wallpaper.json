@@ -1,0 +1,53 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:copper_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:forest_festive_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:monster_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:pumpkin_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:regal_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:sailor_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowflake_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:snowmen_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:soul_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:striped_festive_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:sunflower_wallpaper",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:vine_wallpaper",
+      "required": false
+    }
+  ]
+}

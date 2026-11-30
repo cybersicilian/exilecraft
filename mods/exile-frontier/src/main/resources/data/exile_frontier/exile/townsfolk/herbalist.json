@@ -1,0 +1,72 @@
+{
+  "name": "Herbalist",
+  "order": 25,
+  "arrival": {
+    "kind": "flag",
+    "flag": "boss/tolling_ring"
+  },
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.herbalist.greet.1",
+      "exile_frontier.herbalist.greet.2",
+      "exile_frontier.herbalist.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "farmersdelight:cabbage_seeds",
+      "count": 4,
+      "copper": 20,
+      "native": "#minecraft:is_beach"
+    },
+    {
+      "item": "farmersdelight:tomato_seeds",
+      "count": 4,
+      "copper": 20,
+      "native": "#minecraft:is_savanna"
+    },
+    {
+      "item": "farmersdelight:rice",
+      "count": 4,
+      "copper": 20,
+      "native": "#c:is_swamp"
+    },
+    {
+      "item": "minecraft:melon_seeds",
+      "count": 4,
+      "copper": 30,
+      "native": "#minecraft:is_jungle"
+    },
+    {
+      "item": "minecraft:cocoa_beans",
+      "count": 4,
+      "copper": 40,
+      "native": "#minecraft:is_jungle"
+    },
+    {
+      "item": "minecraft:bamboo",
+      "count": 4,
+      "copper": 30,
+      "native": "#minecraft:is_jungle"
+    },
+    {
+      "item": "minecraft:cactus",
+      "count": 2,
+      "copper": 30,
+      "native": "#c:is_desert"
+    }
+  ],
+  "likes": [
+    "farmer",
+    "#minecraft:is_forest"
+  ],
+  "dislikes": [
+    "exile_frontier:gunsmith",
+    "exile_frontier:sapper"
+  ],
+  "verb": {
+    "id": "exile_commons:read_air"
+  }
+}

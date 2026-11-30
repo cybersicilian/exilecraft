@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "experience": 0.0,
+  "ingredients": [
+    {
+      "tag": "farm_and_charm:water_bottles"
+    },
+    {
+      "item": "farm_and_charm:wild_ribwort"
+    },
+    {
+      "item": "farm_and_charm:wild_ribwort"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farm_and_charm:ribwort_tea"
+  },
+  "container": {
+    "count": 1,
+    "id": "minecraft:glass_bottle"
+  }
+}

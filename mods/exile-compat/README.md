@@ -28,6 +28,30 @@ Numismatics is pinned at 1.1.0+neoforge-mc1.21.1 with Create 6.0.10 (`gradle.pro
 its GameTests. Not checked in a client yet: the price screens' labels and coin icons, and that our
 `assets/numismatics/lang` lines win over Numismatics' own (the `ordering="AFTER"` dependency).
 
+## Extinguishing (the Aether and every other mod's flames)
+
+The Aether forbids fire; Aether Addon: Enhanced Extinguishing gives vanilla's torch, wall torch and lantern
+extinguished forms there. `extinguish/` does the same for every other mod's burning block (283 of them, from 14 mods'
+twins plus 75 lit-state blocks and 23 jack o'lantern swaps; Ian, 2026-11-29: "extend it throughout the mod").
+
+- **Where:** biomes in `#exile_compat:snuffs_flames` (holds `#aether:ultracold`, so it is empty without the Aether).
+- **What burns:** `#exile_compat:burns`. Placed there, a burning block goes out at once (`Extinguishing.onPlace`):
+  its lit-like property turns off (`lit=false`, Twilight's `lighting=none`), or it swaps to its real unlit block
+  (Chipped's jack o'lanterns to their carved pumpkins, Dusty's beet o'lantern to the carved beetroot), or it becomes its
+  **snuffed twin** `exile_compat:snuffed/<ns>/<path>` (`SnuffedBlock`). A block with none of these (Framed Blocks'
+  torches, which keep their camouflage in a block entity) will not place there.
+- **Snuffed twins** copy the source's states, shape, sounds and drops (breaking one gives the source item back), give no
+  light and no flame particles, and draw with the flame charred out of the textures (Macaw's, Chipped, Dusty and Quark
+  paper darkens instead). An igniter (`#exile_compat:igniters`) relights one anywhere flames can burn.
+- **Igniters** (flint and steel, fire charge, Tinkers' flint and brick, the Diesel Generators lighter, Exile's bow
+  drill) are banned in `#aether:ultracold` by the Aether's own item ban (`data/exile_compat/recipe/aether/`).
+- **Generated:** `tools/extinguish/gen_snuffed.py` writes `data/exile_compat/extinguish/snuffed.json`, the `burns` and
+  mining tags, the twins' blockstates, models and charred textures, and the `ordering="AFTER"` block in
+  `neoforge.mods.toml` (so every twin's source is registered before ours). Rerun it when a lighting mod is added; its
+  README says how to review the textures. At start-up the live block decides: a twin source that turns out to have a
+  lit-like property or a block entity gets no twin.
+- GameTests (`ExtinguishGameTest`): `./gradlew :exile-compat:runGameTestServer`.
+
 ## Build
 
 `./gradlew :exile-compat:build` from the repository root; the jar lands in `mods/exile-compat/dist/exile_compat.jar`.

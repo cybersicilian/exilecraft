@@ -4,13 +4,17 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.neoforged.fml.ModList;
 
 /**
  * Engineering XP per machine block (Skills and perks tab: Engineering), from {@code data/<ns>/exile/machine_xp/*.json}:
@@ -41,9 +45,25 @@ public final class MachineXpTable extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad machine XP file {}: {}", file, ex.getMessage());
             }
         });
-        ExileCore.LOGGER.info("Exile Core: {} machine XP entries", byBlock.size());
+        ExileCore.LOGGER.info("Exile Core: {} machine XP entries; machine namespaces {}", byBlock.size(), loadedNamespaces());
     }
 
     /** The row for this block id, or null. */
     public Machine get(ResourceLocation blockId) { return byBlock.get(blockId); }
+
+    /** Every row, by block id (read-only). */
+    public Map<ResourceLocation, Machine> rows() { return Collections.unmodifiableMap(byBlock); }
+
+    /** The namespaces with a row whose mod is loaded: the mods whose machines pay Engineering in this game. */
+    public Set<String> loadedNamespaces() {
+        Set<String> out = new TreeSet<>();
+        ModList mods = ModList.get();
+        for (ResourceLocation id : byBlock.keySet()) if (mods.isLoaded(id.getNamespace())) out.add(id.getNamespace());
+        return out;
+    }
+
+    /** Sets (or with null, removes) one row until the next reload; returns the row it replaced. For GameTests. */
+    Machine override(ResourceLocation blockId, Machine row) {
+        return row == null ? byBlock.remove(blockId) : byBlock.put(blockId, row);
+    }
 }

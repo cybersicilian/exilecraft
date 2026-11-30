@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/chests/shipwreck_treasure",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -11,6 +14,11 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
+          "value": "artifacts:items/golden_hook",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
           "value": "artifacts:items/snorkel"
         },
         {
@@ -19,7 +27,27 @@
         },
         {
           "type": "minecraft:loot_table",
+          "value": "artifacts:items/scarf_of_invisibility"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/steadfast_spikes"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/universal_attractor"
+        },
+        {
+          "type": "minecraft:loot_table",
           "value": "artifacts:items/feral_claws"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/night_vision_goggles"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/obsidian_skull"
         },
         {
           "type": "minecraft:loot_table",
@@ -32,7 +60,5 @@
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/chests/shipwreck_treasure",
-  "type": "minecraft:chest"
+  ]
 }

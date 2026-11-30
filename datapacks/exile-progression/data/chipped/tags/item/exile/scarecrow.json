@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:beetroot_scarecrow",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:pumpkin_scarecrow",
+      "required": false
+    },
+    {
+      "id": "mcwholidays:scarecrow",
+      "required": false
+    }
+  ]
+}

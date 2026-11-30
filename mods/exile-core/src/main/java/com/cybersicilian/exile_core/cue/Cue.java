@@ -95,6 +95,7 @@ public final class Cue {
             var r = e.registrar("1");
             r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg)));
             Words.register(r);
+            Talk.register(r);
         });
         CueCommand.init();
     }

@@ -33,6 +33,8 @@ public final class ExileCommons {
 
     public ExileCommons(IEventBus modBus, ModContainer container) {
         CommonsRegistries.register(modBus);
+        com.cybersicilian.exile_commons.world.WorkSitePois.register(modBus); // core trades' sites on Exile Core's blocks
+        com.cybersicilian.exile_commons.town.MoodModifiers.register(com.cybersicilian.exile_commons.town.Affinities::offset);
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
@@ -56,6 +58,7 @@ public final class ExileCommons {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                 e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class));
         NeoForge.EVENT_BUS.register(CoinDrops.class);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_commons.world.BossKills::onDeath); // killed/<mod> flags
         // Forged coins stay items: the purse won't take them, so they must be passed at a Town Ledger.
         com.cybersicilian.exile_core.purse.Purse.refuse(CommonsRegistries::forged);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);

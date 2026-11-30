@@ -20,17 +20,54 @@ public final class Townsperson {
     /** True until the corresponding world entity has been created successfully. */
     public boolean spawnPending;
     public boolean housed = true;
+    /**
+     * Came to town for their trade's work site (a core trade: farmer, fletcher, cleric...). A founder keeps that trade
+     * for good, like a Terraria townsperson: the job market, the watch and migration leave them alone.
+     */
+    public boolean founder;
     public double homeValue = 50;
     /** Distinct food commodities eaten recently, for variety. */
     public int foodVariety;
+    /** Settlement day they come of age; 0 for anyone who arrived grown. Until then they are a child (no work, no watch). */
+    public long grownOn;
+    /** False while they share someone else's bedroom (a child at home); leaving or dying frees no room then. */
+    public boolean ownsBedroom = true;
+    /** The station they were hired to work from a Command Post, or null. */
+    public Employment employment;
 
     public Townsperson(UUID id, String specialist) {
         this.id = Objects.requireNonNull(id);
         this.specialist = specialist;
+        this.needs.weights = Needs.weightsOf.apply(specialist);
     }
 
     public boolean isSpecialist() {
         return specialist != null;
+    }
+
+    /** A specialist or a founder: someone who came for a reason and stays in their role. */
+    public boolean keepsRole() {
+        return specialist != null || founder;
+    }
+
+    /** The key their likes are filed under: the specialist id, else the trade. */
+    public String likesKey() {
+        return specialist != null ? specialist : profession;
+    }
+
+    /** A child on settlement day {@code day}: born here and not yet come of age. */
+    public boolean isChild(long day) {
+        return day < grownOn;
+    }
+
+    /** Grown, but still living in someone else's room: the next to move out when no bedroom comes free. */
+    public boolean livesAtHome(long day) {
+        return !ownsBedroom && !isChild(day);
+    }
+
+    /** Hired from a Command Post to work a station (#690). */
+    public boolean employed() {
+        return employment != null;
     }
 
     public int level(String skill) {

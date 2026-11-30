@@ -438,7 +438,7 @@
     {
       "id": "ars_nouveau:bucket_of_source",
       "act": 3,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "ars_nouveau:carbuncle_shades",
@@ -884,8 +884,11 @@
     },
     {
       "id": "ars_nouveau:glyph_cold_snap",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_conjure_water",
@@ -902,8 +905,11 @@
     },
     {
       "id": "ars_nouveau:glyph_crush",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_cut",
@@ -979,8 +985,11 @@
     },
     {
       "id": "ars_nouveau:glyph_explosion",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_extend_time",
@@ -1000,8 +1009,11 @@
     },
     {
       "id": "ars_nouveau:glyph_fangs",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 55,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_fell",
@@ -1018,8 +1030,11 @@
     },
     {
       "id": "ars_nouveau:glyph_flare",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_fortune",
@@ -1071,8 +1086,11 @@
     },
     {
       "id": "ars_nouveau:glyph_harm",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 15,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_harvest",
@@ -1089,8 +1107,11 @@
     },
     {
       "id": "ars_nouveau:glyph_hex",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 55,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_ignite",
@@ -1152,8 +1173,11 @@
     },
     {
       "id": "ars_nouveau:glyph_lightning",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 55,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_linger",
@@ -1398,13 +1422,19 @@
     },
     {
       "id": "ars_nouveau:glyph_wind_shear",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:glyph_wither",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 55,
+      "station": "ars_nouveau:scribes_table"
     },
     {
       "id": "ars_nouveau:gold_grate",

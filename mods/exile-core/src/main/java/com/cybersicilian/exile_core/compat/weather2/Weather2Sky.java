@@ -24,10 +24,21 @@ final class Weather2Sky implements Sky.Source {
     /** WS&amp;T's stage numbers: 0 rain, 1 thunder, 2 high wind, 3 hail, 4 to 9 F0 to F5 (C0 to C5 over water). */
     static final int FUNNEL_STAGE = 4;
 
+    /**
+     * A raining storm front is over this column. Not WS&amp;T's own {@code isPrecipitatingAt}: it measures from the
+     * cloud layer in 3D, so ground well below the clouds (a valley, the flat test world) stays dry under a storm, and
+     * it casts every weather object to a storm front, which throws once a sand or snow storm exists (#510).
+     */
     @Override
     public boolean precipitating(Level level, BlockPos pos) {
         WeatherManagerServer wm = manager(level);
-        return wm != null && wm.isPrecipitatingAt(pos);
+        if (wm == null) return false;
+        for (WeatherObject wo : wm.getStormObjects()) {
+            if (!(wo instanceof StormObject so) || so.isDead || so.pos == null || !so.isPrecipitating()) continue;
+            double dx = so.pos.x - (pos.getX() + 0.5), dz = so.pos.z - (pos.getZ() + 0.5);
+            if (dx * dx + dz * dz < (double) so.size * so.size) return true;
+        }
+        return false;
     }
 
     @Override

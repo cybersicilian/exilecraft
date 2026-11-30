@@ -19,6 +19,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
@@ -107,15 +108,21 @@ public final class LandmarkCommands {
                 return 1;
             }
             if (set.key().location().toString().equals(parts[0])) {
-                // A spread set: the nearest start of its first structure, as /locate finds it.
+                // A spread set: the nearest candidate by its grid and biome (SpreadFinder), else as /locate finds it.
                 Holder<Structure> structure = set.value().structures().get(0).structure();
-                Pair<BlockPos, Holder<Structure>> found = level.getChunkSource().getGenerator()
-                        .findNearestMapStructure(level, HolderSet.direct(structure), player.blockPosition(), 64, false);
-                if (found == null) {
-                    src.sendFailure(Component.literal("None of " + parts[0] + " within 1,000 blocks"));
+                BlockPos p;
+                if (set.value().placement() instanceof RandomSpreadStructurePlacement spread) {
+                    ChunkPos c = SpreadFinder.nearest(level, spread, structure, player.chunkPosition(), 24);
+                    p = c == null ? null : c.getMiddleBlockPosition(0);
+                } else {
+                    Pair<BlockPos, Holder<Structure>> found = level.getChunkSource().getGenerator()
+                            .findNearestMapStructure(level, HolderSet.direct(structure), player.blockPosition(), 64, false);
+                    p = found == null ? null : found.getFirst();
+                }
+                if (p == null) {
+                    src.sendFailure(Component.literal("None of " + parts[0] + " found near here"));
                     return 0;
                 }
-                BlockPos p = found.getFirst();
                 player.teleportTo(level, p.getX() + 0.5, 250, p.getZ() + 0.5, player.getYRot(), player.getXRot());
                 return 1;
             }

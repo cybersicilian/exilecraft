@@ -34,11 +34,14 @@ import net.minecraft.world.phys.AABB;
  * geometry fetches its buffer right before drawing and never holds it across another type.
  */
 public final class PostRenderer implements BlockEntityRenderer<StickPostBlockEntity> {
-    static final ResourceLocation ROPE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/entity/stockpile_rope.png");
-    private static final ResourceLocation WOOD = ResourceLocation.withDefaultNamespace("textures/block/stripped_spruce_log.png");
-    private static final ResourceLocation SLATE = ResourceLocation.withDefaultNamespace("textures/block/smooth_basalt.png");
-    private static final ResourceLocation CHALK = ResourceLocation.withDefaultNamespace("textures/block/calcite.png");
-    private static final ResourceLocation FLOOR = ResourceLocation.withDefaultNamespace("textures/block/coarse_dirt.png");
+    static final ResourceLocation ROPE = tex("stockpile_rope");
+    private static final ResourceLocation WOOD = tex("tally_frame"), SLATE = tex("tally_slate"),
+            CHALK = tex("tally_chalk"), FLOOR = tex("stockpile_floor");
+
+    /** Our stockpile art (tools/textures/stockpile.py). */
+    private static ResourceLocation tex(String name) {
+        return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/entity/" + name + ".png");
+    }
 
     /** Rope height above the post's floor (the post is 13/16 tall) and its half-thickness. */
     private static final float ROPE_Y = 0.75f, ROPE_W = 0.04f;

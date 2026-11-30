@@ -1,5 +1,6 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "A": {
       "item": "create:andesite_alloy"
@@ -13,17 +14,33 @@
     "I": {
       "tag": "c:ingots/bronze"
     },
+    "K": {
+      "tag": "c:plates/cast_iron"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
     "S": {
       "item": "create:shaft"
     }
   },
   "pattern": [
-    "FIF",
-    " S ",
-    "ABA"
+    "FIIF",
+    " PS ",
+    "KABK"
   ],
   "result": {
-    "id": "createdieselgenerators:burner",
-    "count": 1
-  }
+    "count": 1,
+    "id": "createdieselgenerators:burner"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    }
+  ]
 }

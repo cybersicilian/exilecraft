@@ -79,6 +79,7 @@ public final class Gunsmith {
     /** Puts a build on a gun and lets its mod write the numbers it reads from the stack. */
     public static void rebuild(ItemStack gun, GunBuild build, HolderLookup.Provider registries) {
         gun.set(GUN_BUILD.get(), build);
+        GunWear.fit(gun, build);
         adapter(gun).ifPresent(a -> a.built(gun, build.scale(), registries));
     }
 }

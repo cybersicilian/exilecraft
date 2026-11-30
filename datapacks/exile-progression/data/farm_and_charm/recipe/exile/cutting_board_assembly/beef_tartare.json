@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmersdelight:minced_beef"
+    },
+    {
+      "tag": "farm_and_charm:onion"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "candlelight:beef_tartare"
+  }
+}

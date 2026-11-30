@@ -71,7 +71,6 @@ Cobalt, Nether alloys, netherite, manyullyn, hepatizon, Cinderite. Gold coin. Ri
 | Survive | Ours | **Ash air** in basalt deltas and soul valleys: Core's toxin hazard, answered by the respirator modifier | Core hazards, Exile Tinkers | S |
 | Settle | Ours | **Rail towns**: a Create train station in a town counts as a town building, and two towns on one line share a market | Commons market, Create trains (Act 5) | M |
 | Settle | Ours | Resident: the **Stoker**, found at the Nether landing; repairs Cinderite and sells superheat fuel | Commons townsfolk | S |
-| Power | Ours | **Lava exchanger**: a Cinderite plate over Nether lava heats a boiler and slowly cools the source to basalt. Heat without fuel, but it uses up the lava | Create steam, the finite world | S |
 | Make | Rows | Tinkers Nether alloys in the foundry, Create's superheated tier from Regent's Ember | ledger rows exist; matrix rows missing | S |
 | Store | Rows | Create packages and frogports, if their ledger act is 5 (README says logistics at 4 to 5); otherwise Store stays empty here on purpose | create-core.json | S |
 | Explore | Pinned | Twilight Forest, Mowzie's structures, the Ice Maze; the Hardlands biomes Smokewater Hollows and Tusk Steppe | biomes.md, #327 | Rows |
@@ -84,7 +83,7 @@ Spine: the Warden rework, the Sculk Tuning Bell, the Otherside. Echo-bearing ore
 | Pillar | Source | What | Plugs into | Size |
 | --- | --- | --- | --- | --- |
 | Survive | Ours | **Muffling**: long time near sculk dulls your hearing (game sounds fade, footsteps of mobs go silent). Answered by tuned ear-cups, an accessory with echo shard | Accessories, a client sound filter; fills "Act 6 has no hazard" | S |
-| Make | Ours | **Echo's verb: relay.** Echo-bearing metal is the ingredient of whatever senses or signals at range: wireless wire relays, the sculk radar, the Resonance theodolite | Wiring (#22), material roles | S |
+| Make | Ours | **Echo's verb: sensing at range.** Echo-bearing metal is the ingredient of whatever senses at range: the sculk radar, the Resonance theodolite. Wireless signals stay Create's Redstone Link (Act 4) | Wiring (#22), material roles | S |
 | Explore | Rows | The Resonance theodolite (Act 6 survey device, designed): ore regions, area monster levels | Maps (#520) | Rows |
 | Explore | #451 | DnT Ancient City Overhaul; the Otherside (pinned) | — | Try |
 | Move | #451 | Immersive Machinery's Copperfin submarine: the first underwater travel | Aquamirae oceans | Try |

@@ -51,6 +51,11 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | i15f (side branch, fauna wave 1) | fauna wave (Naturalist 2.0.7, Critters and Companions 2.7.0, Hybrid Birds 1.3.4, HAPI, YACL) on run 13's server with the nine CurseForge jars `main`'s manifest no longer installs put back; fresh world; the fauna data pack as a Moonlight global pack; 69 species summoned at spawn and ticked 120 s | **Done** (6.2 s). All 69 summoned, 64 alive after 2 min (catfish and piranha on land, deer and snail eaten by their neighbours), no entity or tick errors. The four Naturalist blacklist tags resolve. Without those nine jars, `main`'s manifest fails at data pack load (#308) |
 | i15t (side branch, Tide) | branch `claude/tide-fishing-engine-693848` (#322): the Tide fork jar (`mods/tide`, 2.1.1 + catch gates) and this branch's `exile_core.jar` added to `pack-run/server/mods`; install cloned from the main checkout's pack-run, synced by packwiz; fresh world, port 25605 | **Done** (72.6 s). Tide initialized and loaded 106 fish, 10 loot, 9 crate, 10 bait and 5 rod-accessory entries; `Exile Core: Fishing gates sent to Tide`. 734 ERROR lines, none from Tide or Exile Core. One expected WARN: Tide's optional Stardew Fishing mixin target is absent. The #308 failure did not appear on this install (cause not investigated) |
 | i16t (side branch, Tide) | control for i15t: same install and jars, `BOOT_SKIP=tide`, fresh world | **Done** (46.7 s). The same 734 ERROR lines as run 15 (one AlmostUnified message names its two tags in the other order), so Tide adds no errors |
+| 632-1 (2026-11-29, the consolidated boot) | `main` at b5db16fa, full reinstall into a scratch pack-run, our ten mods built from that commit (no Tide fork build), fresh world | mod loading failed: More Mob Variants: Renewed V1.0.0 (its only release) loads `RenderLayerParent` on the dedicated server ([#631](https://github.com/cybersicilian/friendsgiving-mc-27/issues/631)). Every later run sets it aside with `BOOT_SKIP=moremobvariants` |
+| 632-2 | as 1, More Mob Variants set aside | `Failed to load datapacks`: Terramity's three fairy spawn modifiers were malformed. Fixed in be5de105 |
+| 632-3 | as 2 with the Terramity fix | **Done** (75.8 s), then the watchdog killed the server on its first tick (60 s): Exile Frontier built the Sunken Foundry on the server thread (40.5 s), then CC: Tweaked's `onServerStarted` rebuilt every creative tab (Every Compat is slow there). [#833](https://github.com/cybersicilian/friendsgiving-mc-27/issues/833) |
+| 632-4 | as 3, `max-tick-time=-1` in the run's server.properties only, `BOOT_HOLD=90` | **Done** (13.7 s, the world from run 3), Foundry built in 16.0 s, held 90 s, clean stop, no crash. Errors read from this log: 14 Goety recipes and 33 Goety loot tables fail in our data pack (generated from Goety's dead 1.20 tree; the indexer bug is [#834](https://github.com/cybersicilian/friendsgiving-mc-27/issues/834)); `minecraft:mineable/axe` and every tool tag built on it fail, because our Chipped door and trapdoor groups named Macaw's blocks that don't register (`mcwdoors:crimson_nether_door` and 39 more); 12 Almost Unified parse errors (Botania, Tinkers); Tide's 6 loot tables and 2 baits fail because the Tide fork wasn't built for this boot; the rest are other mods' data errors ([#835](https://github.com/cybersicilian/friendsgiving-mc-27/issues/835)). "Built the Nether landing at" (#424) never logged in the 90 s hold |
+| 632-5 | as 4, from branch `goety-121-index` (6f4f5fc5): Goety regenerated from its 1.21 data, Chipped groups with optional foreign ids, Almost Unified ignoring Botania's and three Tinkers recipes; `BOOT_HOLD=30` | **Done** (14.2 s), held, clean stop. Goety: 0 loot-table errors (was 33) and 0 recipe errors of ours (was 14; Goety's Delight's own `minecraft:eggs` ritual is upstream). `minecraft:mineable/axe` loads. Almost Unified: 0 unify errors (was 12). Two `chipped:exile/*` window groups still failed; the rewrite had missed that subfolder, and its 255 files are fixed in the same branch. New in this run: 25 Fruits Delight and Seed Delight recipes, because those mods reached `main` after this run's install (not a regression; the next full install covers them) |
 
 ## Fixes made
 
@@ -103,6 +108,10 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
      never applies that Sable mixin. `CompatCanceller` (the tracking canceller, now table-driven from `CompatPatch`)
      cancels it, and `SableStandupPortalMixin` (client, priority 1500) wraps the same `noCollision` call inside Immersive
      Portals' body with Sable's rule (no standing up into a sub-level, `CanFallAtleastHelper`).
+     The crash came back on 2026-11-29 (#637) in an Exile Lens `-PlensPack` client run from `pack-run/client/mods`,
+     which holds no jars of ours, so Exile Compat and this patch were absent. A full-pack client needs Exile Compat:
+     `boot-client.sh` now copies our built jars (`mods/*/dist`, `CLIENT_OURS=0` leaves them out), and a Lens pack run
+     needs `-PlensMods=exile-compat` (or the jar in the pack's `mods/`). Client confirmation rides #632.
 
    **Static sweep** (`pack/tools/mixin-clash/run.sh immersive_portals`, which reads every mixin's `@Mixin`, priority,
    injectors and `@At` targets from the jars): against Sable, Create Aeronautics (with Simulated and Offroad) and
@@ -162,6 +171,25 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
    (`libasyncProfiler.so`, `ThreadFilter::accept`, from `WallClock::threadEntry`) about 70 s after Done. The pack now
    ships `config/spark/config.json` with `"backgroundProfilerEngine": "java"`; run 12 ran 9+ minutes with it. The
    client runs the same background profiler, so the instance needs that file too.
+
+**Where conflicts 2 to 6 stand (2026-11-29, #108):**
+
+- 2, Broken Bad: settled. Both Broken Bad builds and Mad Lab left the pack (ROSTER, Removed: drug synthesis has no place
+  on the acts).
+- 3, Advanced Electricity: settled. Its `.pw.toml` now downloads from the CurseForge CDN by URL, so packwiz-installer
+  fetches it like any other mod (sha1 unchanged); `packwiz update` still reads the CurseForge project.
+- 4, data errors: the twelve third-party recipes that failed to parse in the last full boot (11:18, 29 Nov) are removed
+  by `neoforge:false` overrides at their own ids in `datapacks/exile-progression` (createdeco placard, Misc and
+  Things' two, Create Cafe's three, Every Compat's five Dynamic Trees hedges, Create's AE2 fluix milling), so the
+  broken files are never parsed; none of them ever loaded. Our own overrides that failed then (Create's campfire bread, the two backpacks) named Exile items the
+  install lacked at the time. The coin errors in that log (`exile_commons:*_coin` in our loot tables, about 140) were
+  the same: Commons wasn't installed. The loot tables for blocks Design n' Decor (256), Steam 'n' Rails (243),
+  Connected (16), Encased (9), ExtendedAE and Better Motors (1 each) don't register stay as log noise: no such block
+  can be placed or broken, so nothing drops wrong, and 526 override files would hide nothing a player sees.
+- 5, mixin overwrites: recorded above; Iron's lecterns (skipped for Amendments') are a playtest item for #632.
+- Pre-releases: Petrolpark's Library is still 1.5.14 beta (no release at or above 1.5.13 yet); TFMG Community Edition
+  1.3.3a is a release.
+- The clean log check (no broken-recipe or missing-item errors from pack mods) rides the single boot, #632.
 
 ## Fps budget: look pass and performance suite (#323, #324)
 
@@ -245,3 +273,17 @@ Stats & Power's **harvest bushes** as the real gaps.
 Dynamic Trees fruit, sweet berries and glow berries are vanilla-style "use" harvests and are unaffected.
 
 This was a class scan; nobody has right-clicked anything in game yet.
+
+Covered since (#101): Exile Core's `event/HarvestEvents` harvests rice from its lower half
+(`#exile_core:harvest/lower_half`) and pays Farming XP for plants that pick themselves on use
+(`#exile_core:harvest/on_use`: sweet berries, Stats & Power blueberries, FD tomatoes, cave vines). The pack test
+`RightClickHarvestGameTest` fails on any other aged plant not exempted in `data/exile_core/exile/right_click_harvest.json`
+(colonies, budding bushes, stems, saplings and Garnished's sepia fungus colony are exempt with reasons).
+
+## Client checks for the playtest (after #632)
+
+- Nearby storage (#219): with chests (items) and a stockpile (blocks) within 4 blocks, the inventory's nearby sheet
+  lists them, Take pulls a stack (shift: one), a search lights the holding containers and cells for 8 s, and Stack to
+  nearby fills the storage that already holds an item. A tamed donkey with chests within 4 blocks shows its packs the
+  same way and the stump crafts from them. A Storage Drawers controller within 4 blocks makes the sheet's title read
+  8 blocks and reaches the drawers and chests that far.

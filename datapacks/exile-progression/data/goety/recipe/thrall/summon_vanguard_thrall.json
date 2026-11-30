@@ -1,0 +1,29 @@
+{
+  "activation_item": {
+    "tag": "c:ingots/iron"
+  },
+  "craftType": "necroturgy",
+  "duration": 30,
+  "entity_to_summon": "goety:vanguard_servant",
+  "ingredients": [
+    {
+      "tag": "c:bones"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:leathers"
+    },
+    {
+      "tag": "c:ingots/gold"
+    }
+  ],
+  "research": "front",
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:summon_tamed_no_variant",
+  "soulCost": 5,
+  "type": "goety:ritual"
+}

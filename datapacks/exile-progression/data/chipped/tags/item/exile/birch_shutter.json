@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:birch_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:birch_louvered_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:birch_shutter",
+      "required": false
+    }
+  ]
+}

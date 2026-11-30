@@ -77,6 +77,8 @@ All three draw on the body's one bar, and all three train Channeling.
 | Composed spells | Ars Nouveau's grammar: sentences of forms, effects and augments, written onto cards and played from wands as decks ([spellcraft.md](spellcraft.md)) | Fighting and shaping the world: bolts, zones and traps of any school; break, place, harvest, grow, light, blink, leap | Botania's rods (the Lands, Skies, Bifrost, Terra Firma and others are glyphs already); Neo Vitae's one-shot sigils |
 | Held toggles | Neo Vitae's sigils: switch one on, and it drains while it runs | Standing effects: magnetism, water walking, fire ward, projectile deflection, void-of-fluid | Sigils that repeat a glyph, a machine or a number: water, lava, blood light, green grove, phantom bridge, haste, holding |
 
+**A fourth mode: Goety's foci** (Ian, 2026-11-29: "Keep its spells too"). A focus in Goety's Dark Wand casts one of its 127 spells. Its 25 summon foci are the necromancer's (servants that stay) and train Summoning; the rest train Channeling. Its soul energy becomes the one bar through the bridge (#645). Where a focus repeats an Iron's spell (fireball, lightning, blizzard), both stay: one is cast from a focus, the other from a scroll or tome (families/goety.md).
+
 Since Spellcraft (2026-11-29, #528), Ars' ten damage glyphs are back, each under its Iron's school, and both kinds of
 spell are cast from the same vessels. A glyph or sigil with a school (Ignite and Freeze, for example) takes that school's reagent, the scroll forge's
 `irons_spellbooks:<school>_focus` tag, so it opens with its school. Ars' summon glyphs and familiars are cut:
@@ -117,6 +119,21 @@ becomes the Resonance jar, the mana pool and spreader become the Resonance pool 
 in play: 1 R = 1 mB of Liquid Resonance = 1 Source = 100 Botania mana = 1 Life Essence. Iron's spells already cost
 R on this scale.
 
+The renamed terms (#385), as `tools/lang/one_resonance.py` applies them to each mod's own `en_us.json`. Its output is
+Exile Core's built-in resource pack `resourcepacks/one_resonance`, which is always on and loads above every mod:
+
+| Mod | Player-facing word | Reads as |
+|---|---|---|
+| Ars Nouveau | Source (Source jar, Source gem, ...) | Resonance |
+| Ars Nouveau | Sourcelink, Sourcestone, Sourceberry | Resonance Link, Resonance Stone, Resonance Berry |
+| Ars Nouveau | `%s Source` (counts) | `%s R` |
+| Botania | mana (Mana Pool, Mana Spreader, ...) | Resonance |
+| Iron's Spells | Mana (the bar label), `%s Mana` | Resonance, `%s R` |
+| Neo Vitae | Essentia Vitae (its Life Essence), `%s EV`, EV | Resonance, `%s R`, R |
+
+Material names that only contain the word (Manasteel, Manaweave) keep it; Mana Diamond reads Resonance Diamond. Left (#385): Botania
+draws its numeric mana in code (100 mana = 1 R) rather than through lang, and a client check that the pack loads.
+
 ## The Resonance Bridge (Exile Core)
 
 The one piece of code the system needs: an Exile Core compat module with one small adapter per mod. Each adapter is
@@ -153,5 +170,5 @@ Guide books (the Botania lexicon, Ars' worn notebook, Neo Vitae's book) stay unt
 Each mod has a ledger family: `docs/progression/ledger/{ars,botania,vitae}.csv`,
 `docs/progression/families/{ars,botania,vitae}.md`, and data under `datapacks/exile-progression/data/<namespace>/`.
 A recipe moved to another mod's station lives in the source mod's folder, in the destination's recipe format, with a
-`neoforge:mod_loaded` condition on both mods. Build with `python3 tools/progression/build.py`, and check with
+`neoforge:mod_loaded` condition on both mods. Build with `python3 tools/progression/build.py --index DIR --write`, and check with
 `tools/progression/check_holes.py --family <family>`.

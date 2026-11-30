@@ -47,17 +47,14 @@ public class CoinDieItem extends Item {
         ItemStack ingots = player.getOffhandItem();
         Optional<Forgery.Blank> blank = blankFor(ingots);
         if (blank.isEmpty()) {
-            Cue.no(player, ctx.getClickedPos());
-            player.displayClientMessage(Component.translatable("message.exile_commons.forgery.no_blank"), true);
+            Cue.no(player, ctx.getClickedPos());   // no blank for these ingots in the off hand
             return InteractionResult.FAIL;
         }
         Forgery.Blank b = blank.get();
         int smithing = ExileSkills.level(player, Skill.SMITHING);
         Optional<Integer> quality = Forgery.quality(EconomyData.forgery(), b, smithing);
         if (quality.isEmpty()) {
-            Cue.no(player, ctx.getClickedPos());
-            player.displayClientMessage(Component.translatable("message.exile_commons.forgery.too_low",
-                    b.minSmithing(), kindName(b)), true);
+            Cue.no(player, ctx.getClickedPos());   // Smithing too low for this coin (the tooltip says the level)
             return InteractionResult.FAIL;
         }
         ItemStack die = ctx.getItemInHand();
@@ -82,10 +79,6 @@ public class CoinDieItem extends Item {
         return EconomyData.blanks().values().stream()
                 .filter(b -> ingots.is(TagKey.create(Registries.ITEM, ResourceLocation.parse(b.ingotTag()))))
                 .findFirst();
-    }
-
-    static Component kindName(Forgery.Blank b) {
-        return CommonsRegistries.coin(b.kind()).getDescription();
     }
 
     @Override

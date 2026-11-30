@@ -2,11 +2,13 @@ package com.cybersicilian.exile_tinkers.compat.ntgl;
 
 import com.cybersicilian.exile.rules.gunsmithing.GunStats;
 import com.cybersicilian.exile_tinkers.gunsmith.GunAdapter;
+import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import com.nukateam.ntgl.common.data.WeaponData;
 import com.nukateam.ntgl.common.data.attachment.IAttachment;
+import com.nukateam.ntgl.common.event.GunFireEvent;
 import com.nukateam.ntgl.common.foundation.init.NtglComponents;
 import com.nukateam.ntgl.common.foundation.item.WeaponItem;
 import com.nukateam.ntgl.common.util.util.WeaponStateHelper;
@@ -14,7 +16,9 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * NTGL, the runtime of Create: Gunsmithing's guns. A gun's numbers are a per-stack override NTGL merges over the gun's
@@ -26,6 +30,10 @@ import net.minecraft.world.item.ItemStack;
  * NTGL present.
  */
 public final class NtglGuns implements GunAdapter, ItemFitter {
+    /** Seating a gun's fittings trains Gunsmithing (#548). */
+    @Override
+    public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
+
     private static final NtglGuns INSTANCE = new NtglGuns();
 
     private NtglGuns() {
@@ -34,6 +42,16 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
     public static void register() {
         Gunsmith.register(INSTANCE);
         Vise.register(INSTANCE);
+        NeoForge.EVENT_BUS.addListener((GunFireEvent.Pre e) -> {
+            if (!e.isClient() && GunWear.misfires(e.getEntity(), e.getStack())) {
+                e.setCanceled(true);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((GunFireEvent.Post e) -> {
+            if (!e.isClient()) {
+                GunWear.fired(e.getStack());
+            }
+        });
     }
 
     @Override
@@ -84,10 +102,11 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public boolean seat(ItemStack held, ItemStack fitting, HolderLookup.Provider registries) {
+    public boolean seat(ItemStack held, ItemStack fitting, ServerPlayer smith) {
         if (!fits(held, fitting)) {
             return false;
         }
+        HolderLookup.Provider registries = smith.registryAccess();
         List<ItemStack> on = new ArrayList<>(WeaponStateHelper.getAttachmentItems(held, registries));
         on.add(fitting.copyWithCount(1));
         WeaponStateHelper.writeAttachments(on, new WeaponData(held, null, registries));
@@ -95,7 +114,8 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public ItemStack unseat(ItemStack held, HolderLookup.Provider registries) {
+    public ItemStack unseat(ItemStack held, ServerPlayer smith) {
+        HolderLookup.Provider registries = smith.registryAccess();
         List<ItemStack> on = new ArrayList<>(WeaponStateHelper.getAttachmentItems(held, registries));
         if (on.isEmpty()) {
             return ItemStack.EMPTY;

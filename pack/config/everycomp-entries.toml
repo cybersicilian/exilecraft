@@ -44,3 +44,17 @@
 	stripped_triple_drawer = false
 	table = false
 	triple_drawer = false
+# #570 begin (gen_macaws.py): Macaw's pieces hidden in the pack (their twins in Chipped, Create and Quark stay)
+[entries.wood_type.mcwdoors]
+	beach_door = false
+	glass_door = false
+	paper_door = false
+[entries.leaves_type.mcwfences]
+	fence = false
+	hedge = false
+[entries.wood_type.mcwtrpdoors]
+	barred_trapdoor = false
+	classic_trapdoor = false
+[entries.wood_type.mcwwindows]
+	pane_window = false
+# #570 end

@@ -75,12 +75,21 @@ def _drop(item, lo, hi):
          "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}]}]}
 
 
+def _stock(item, lo, hi):
+    """One pool: lo-hi of item, no Looting (chest stock)."""
+    return {"bonus_rolls": 0.0, "rolls": 1.0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+        {"function": "minecraft:set_count", "add": False,
+         "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}}]}]}
+
+
 # Pack jobs the bestiary pages promise (#439): Naturalist's fat is the one lard and blubber, its fur the one fur
 # lining. Manure is not a drop: fed livestock leave night soil (Exile Core body/continence/LivestockNightSoil).
+# The bonus chest's axe and pickaxe have no cast at Act 0 (cast_for), so it gives flint to knap the first heads (#764).
 JOBS = {
     "entities/pig": [_drop("naturalist:fat", 0, 1)],
     "entities/polar_bear": [_drop("naturalist:fat", 1, 2), _drop("naturalist:fur", 0, 2)],
     "entities/wolf": [_drop("naturalist:fur", 0, 1)],
+    "chests/spawn_bonus_chest": [_stock("minecraft:flint", 2, 4)],
 }
 
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"
@@ -172,12 +181,30 @@ def sub_for(item, act):
     return "DROP"
 
 
+PARTS = {part for _, part in CAST}
+CAST_RE = re.compile(r"tconstruct:(\w+?)(_sand|_red_sand)?_cast$")
+
+
 def cast_for(item, act):
+    """The gear piece's Tinkers cast at the ledger's acts (gear.csv): sand casts Act 1, gold casts Act 2. Act 0 has no
+    smeltery, so its chests get none."""
+    if act < 1:
+        return None
     name = item.split(":")[1]
     for suf, part in CAST:
         if name.endswith(suf) or name == suf:
-            return f"tconstruct:{part}{'_cast' if act >= 1 else '_sand_cast'}"
+            return f"tconstruct:{part}{'_cast' if act >= 2 else '_sand_cast'}"
     return None
+
+
+def recast(name, act):
+    """A cast already in a table, held to the same acts: a gold cast below Act 2 becomes sand, none at Act 0."""
+    m = CAST_RE.match(name)
+    if not m or m.group(1) not in PARTS:
+        return name
+    if act < 1:
+        return None
+    return f"tconstruct:{m.group(1)}_sand_cast" if act < 2 and not m.group(2) else name
 
 
 def clean_funcs(fs):
@@ -212,6 +239,8 @@ def fix_entry(e, act):
     if t != "minecraft:item":
         return e
     name, fs = e["name"], e.get("functions", [])
+    if recast(name, act) != name:
+        return dict(e, name=recast(name, act)) if recast(name, act) else None
     if name == "minecraft:flint_and_steel":
         STATS["removed_gear"] += 1
         e = {k: v for k, v in e.items() if k != "functions"}
@@ -333,6 +362,23 @@ def mod_overrides():
     write("blocks/jungle_leaves", {"_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work) plus Oritech's banana pool. Oritech's own override tested for minecraft:shears, which gear cuts.", **t})
 
 
+REQUESTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../bosses/structures/request_minecraft_loot")
+
+
+def requested():
+    """Dungeons and Taverns' own minecraft: tables (mansion rooms, fortress, jungle and swamp houses, archaeology), which
+    the bosses family rewrote at each structure's act (#618): held to the same rules again and written with ours."""
+    n = 0
+    for dirpath, _, files in os.walk(REQUESTED):
+        for f in sorted(files):
+            src = os.path.join(dirpath, f)
+            t = json.load(open(src))
+            act = int(re.search(r"Act (\d+)", t["_comment"]).group(1))
+            write(os.path.relpath(src, REQUESTED)[:-5], fix_table(t, act))
+            n += 1
+    return n
+
+
 def main():
     n = 0
     for key, table in V.items():
@@ -359,7 +405,7 @@ def main():
             f.write("\n")
         n += 1
     mod_overrides()
-    print(n, "tables", STATS)
+    print(n, "tables,", requested(), "requested", STATS)
 
 
 if __name__ == "__main__":

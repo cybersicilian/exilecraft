@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "values": [
+    "crabbersdelight:cooked_clam_meat",
+    "crabbersdelight:cooked_clawster",
+    "crabbersdelight:cooked_shrimp",
+    {
+      "id": "quark:cooked_crab_leg",
+      "required": false
+    }
+  ]
+}

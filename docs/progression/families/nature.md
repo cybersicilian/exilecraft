@@ -258,3 +258,70 @@ redrawn by `tools/textures/mystical_agriculture.py` (contact sheets in `docs/med
    can't change the tint.
 3. Air, earth, water and fire grist, their compounds and MA's templates are grey textures that MA tints in code with
    its own saturated colours; calming them needs an item and block colour override in Exile Core (checked in #361).
+
+## Weave pass (2026-11-29): Bok's Butterflies, Mystical Agriculture 8.0.29, Weather2, CoroUtil, Enhanced Celestials
+
+Checked against today's jars (the earlier rows were written against older indexes). Every id of these five mods now has
+a row: butterflies 946, mysticalagriculture 804, weather2 15, coroutil 3, enhancedcelestials 5 (build.py coverage 0
+missing for the family). check_holes reports nothing for nature's recipes.
+
+**Bok's Banging Butterflies (#314).** One catch-all row `butterflies:*` first (the per-species item names Bok's keeps
+as lang keys), then the real items by glob, so every species variant shares one row and one behaviour: nets holding a
+species (plain Act 0, fireproof Act 4), caterpillars, eggs, bottled critters (decor 2), scrolls (pinned specimens, Act 1:
+paper and an iron nugget), the 13 flower buds of pollination, spawn eggs and code templates hidden. The fireproof net's
+id was wrong (`fireproof_butterfly_net`, fixed). The microscope needs a spyglass, so it is Act 2 (ledger and furniture
+tier). The feeder scores decor 1 (Act 1, iron). The butterfly golem, which Bok's swaps in for an iron golem, drops silk
+instead of 3-5 iron (no golem iron before Act 7), and the peacemaker lair, which generates under every Overworld
+biome, loses its iron ingots and arrows too. Neither the infested apple nor the peacemaker honey is food (no food
+component), so no food rows. Peacemakers and the golem already have Systema names.
+
+**Mystical Agriculture 8.0.29.** The generator (`tools/progression/generators/nature/mystical_agriculture.py`) was
+extended and re-run; its other outputs did not change (lang identical):
+- 44 crops are hidden with their seeds, grist and crop block, and their infusion, seed and grist recipes are off: 31
+  whose material the pack lacks (Thermal, Mekanism, Powah, Astral Sorcery, Draconic, Extreme Reactors, Refined
+  Storage, PneumaticCraft, Integrated Dynamics, Redstone Arsenal, Immersive Engineering, and empty `c:` gem and rubber
+  tags) and 13 whose material the pack cut or merged (Ender IO's alloys and grains, TFMG constantan, iridium, emerald by
+  rule 8, pig iron merged into cast iron).
+- A crop is never reachable before its material: aluminum seeds, grist and crop are Act 9 (Farming 65); every other
+  kept crop's material is at or before its grade's act (checked).
+- Every crop block (`*_crop`) now has a row with its seeds' act; augments, the gear model ids (bow and crossbow pulling,
+  rod cast), awakened supremium, experience capsules, the static accelerator models, essence model templates and the
+  name templates are covered. Farming XP no longer lists hidden crops.
+
+**Weather2 and CoroUtil.** The placeable sand layer item follows the cut sand layer; pocket sand (a thrown blinding
+item, no recipe), the manual siren and two legacy sensor and siren ids are hidden. CoroUtil's repairing block, gel and
+blank block are code or creative only: hidden.
+
+**Enhanced Celestials.** Mechanic rows for the event engine, the blood, harvest, blue and super moons, and Exile Core's
+three quiet nights (Moth Night, Glow Tide, Aurora; #458). Its 16 `append_loot_tables` (lucky bonus loot: diamonds,
+emeralds, ancient debris, totems, iron and diamond gear) are emptied in the data pack. The blue moons keep their Luck
+but their x2 and x4 vanilla XP and cheaper anvil and enchanting table go back to x1. Blood and harvest moons ship as
+they are (ROSTER). Meteor and space moss ids are lang keys left from older versions; nothing is registered.
+
+**Hooks needed (each can become an issue).**
+1. Net catches as bestiary studies. What: a butterfly or moth caught with Bok's net counts as a study and pays
+   Exploration XP, like a jar or bucket catch (#414). Why: catching is the bug-collecting verb. Where: Core
+   `bestiary/CritterCatch` watches right-click interacts with `#exile_core:critter_catchers`, but Bok's
+   `ButterflyNetItem` catches on a left click (`onLeftClickEntity`), so add an `AttackEntityEvent` watch and the two
+   nets to the tag. Done when: a game test catches a butterfly with the net and its page gains a study.
+2. Hanging specimens score. What: butterfly scrolls (entity `ButterflyScroll`, hung like a painting) count as decor
+   2 in the room scan. Why: pinned specimens are the collection's display piece and the scan reads blocks only.
+   Where: Core `world/RoomSummaries` (or the furniture table, keyed by entity type). Done when: a room with a hung
+   scroll scores above the same room without it.
+
+**Requests to other families.**
+- Exile Core: `data/exile_core/tags/item/critter_catchers.json` gains `butterflies:butterfly_net` and
+  `butterflies:fireproof_butterfly_net` (optional entries), with hook 1.
+- Materials: a shared silk tag (`c:silk`, new) with `butterflies:silk` and `crittersandcompanions:silk`, so moth and
+  spider silk do the same jobs (string, silk lead, grappling hook, Tinkers bowstrings).
+- Materials: `c:rubbers` is empty; if rubber gets that tag, the hidden MA rubber crop can open (Act 7).
+
+**Design calls.**
+1. Pig iron crop: hidden (default), since pig iron is merged into cast iron and the iron crop covers iron; the other
+   choice is a cast iron crop by rewriting its grist recipe to `#c:ingots/cast_iron`.
+2. Two silks: share a tag (default request) or merge one into the other with Almost Unified.
+3. The blue moon: kept with its Luck, its XP and enchanting discounts removed (default); or remove the blue moons.
+
+**In-game checks.** The butterfly golem swap respects Core's NoVillagerGolems and drops silk; Enhanced Celestials loads
+the 16 empty append tables and the two blue moon files without errors; CoroUtil's repairing block never appears after
+an F2+ funnel; no hidden MA crop shows in EMI, and aluminum seeds need aluminum.

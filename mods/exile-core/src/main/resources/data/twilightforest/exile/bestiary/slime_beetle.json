@@ -1,0 +1,14 @@
+{
+  "entity": "twilightforest:slime_beetle",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "twilightforest:knight_stronghold",
+    "twilightforest:labyrinth",
+    "twilightforest:medium_hollow_hill",
+    "twilightforest:large_hollow_hill"
+  ],
+  "drops": "twilightforest:entities/slime_beetle",
+  "lore": "exile_core.bestiary.twilightforest.slime_beetle.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.slime_beetle.behaviour"
+}

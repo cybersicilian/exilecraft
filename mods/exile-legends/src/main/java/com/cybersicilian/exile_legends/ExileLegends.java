@@ -29,6 +29,8 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.memorial.MemorialInit.init(modBus);
         com.cybersicilian.exile_legends.storied.StoriedInit.init(modBus);
         com.cybersicilian.exile_legends.folk.FolkInit.init(modBus);
+        com.cybersicilian.exile_legends.family.FamilyInit.init(modBus);
+        com.cybersicilian.exile_legends.talk.TalkInit.init(modBus);
         com.cybersicilian.exile_legends.dead.DeadInit.init(modBus);
         com.cybersicilian.exile_legends.reeve.ReeveInit.init(modBus);
         com.cybersicilian.exile_legends.relief.ReliefHooks.init();

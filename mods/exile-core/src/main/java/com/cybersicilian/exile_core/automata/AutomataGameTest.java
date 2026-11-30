@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.automata;
 import com.cybersicilian.exile.rules.automata.Automaton;
 import com.cybersicilian.exile.rules.automata.Automaton.Duty;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.gametest.Arena;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -60,24 +61,32 @@ public final class AutomataGameTest {
         h.succeed();
     }
 
+    /**
+     * A villager's summon (MOB_SUMMONED) spawns nothing, a /summon (COMMAND) beside it does. Both land within 3 blocks
+     * of the spot, past the template, so the ground is loaded first ({@link Arena}); the control golem is checked by
+     * itself, since a neighbouring test's golems may stand near, and the summon by its mark.
+     */
     @GameTest(template = "empty")
     public static void villagersCannotSummonIronGolems(GameTestHelper h) {
-        floor(h, 9);
-        BlockPos at = h.absolutePos(new BlockPos(4, 2, 4));
-        Optional<IronGolem> summoned = SpawnUtil.trySpawnMob(EntityType.IRON_GOLEM, MobSpawnType.MOB_SUMMONED, h.getLevel(),
-                at, 10, 3, 3, SpawnUtil.Strategy.LEGACY_IRON_GOLEM);
-        Optional<IronGolem> built = SpawnUtil.trySpawnMob(EntityType.IRON_GOLEM, MobSpawnType.COMMAND, h.getLevel(),
-                at, 10, 3, 3, SpawnUtil.Strategy.LEGACY_IRON_GOLEM);
-        h.runAfterDelay(2, () -> {
-            // The spawn lands up to 10 blocks out, beyond the test's own bounds, so count in a box around it.
-            var golems = h.getLevel().getEntitiesOfClass(IronGolem.class, new net.minecraft.world.phys.AABB(at).inflate(12));
-            if (built.isEmpty()) h.fail("The control spawn (COMMAND) failed, so the test proves nothing");
-            else if (summoned.isPresent()) h.fail("A villager-style summon spawned an iron golem");
-            else if (golems.size() != 1) h.fail("Expected only the control golem, found " + golems.size());
-            else {
-                golems.forEach(g -> g.discard());
-                h.succeed();
+        Arena.whenLoaded(h, BlockPos.ZERO, new BlockPos(8, 6, 8), () -> {
+            floor(h, 9);
+            BlockPos at = h.absolutePos(new BlockPos(4, 2, 4));
+            Optional<IronGolem> summoned = SpawnUtil.trySpawnMob(EntityType.IRON_GOLEM, MobSpawnType.MOB_SUMMONED, h.getLevel(),
+                    at, 10, 3, 3, SpawnUtil.Strategy.LEGACY_IRON_GOLEM);
+            Optional<IronGolem> built = SpawnUtil.trySpawnMob(EntityType.IRON_GOLEM, MobSpawnType.COMMAND, h.getLevel(),
+                    at, 10, 3, 3, SpawnUtil.Strategy.LEGACY_IRON_GOLEM);
+            if (built.isEmpty() || h.getLevel().getEntity(built.get().getUUID()) == null) {
+                h.fail("The control spawn (COMMAND) did not join the level, so the test proves nothing");
+                return;
             }
+            if (summoned.isPresent()) { h.fail("A villager-style summon spawned an iron golem"); return; }
+            h.runAfterDelay(2, () -> {
+                int marked = h.getLevel().getEntitiesOfClass(IronGolem.class, new net.minecraft.world.phys.AABB(at).inflate(8),
+                        g -> g.getPersistentData().getBoolean(NoVillagerGolems.MARK)).size();
+                built.get().discard();
+                if (marked > 0) h.fail(marked + " villager-summoned iron golem(s) joined the level");
+                else h.succeed();
+            });
         });
     }
 

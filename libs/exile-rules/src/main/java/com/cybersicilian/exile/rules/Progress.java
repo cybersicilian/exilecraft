@@ -4,16 +4,19 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.random.RandomGenerator;
 
 /**
  * A character's progress (Skills and perks tab): skill XP on the RuneScape curve, the one character level fed by
- * skill level-ups, perks taken, attribute picks, feats, the background, Legendary skills and firsts. Every character
- * level past the first gives one perk point and one attribute pick; every tenth gives a feat. Nothing temporarily
+ * skill level-ups, perks taken, attributes, feats, the background, Legendary skills and firsts. Every character
+ * level past the first deals one {@link Draft} offer (three stat boosts and up to three perks or feats; keep two).
+ * Skills stay unknown to the player until they first gain XP ({@link #discovered}). Nothing temporarily
  * boosts a skill level (third draft: dishes carry table effects, flasks carry combat verbs). Pure state and rules;
  * Exile Core keeps one per player and saves it.
  */
@@ -23,12 +26,18 @@ public final class Progress {
         public boolean leveled() { return !skillLevels.isEmpty(); }
     }
 
-    private final EnumMap<Skill, Long> xp = new EnumMap<>(Skill.class);
-    private final EnumMap<Skill, Integer> legendary = new EnumMap<>(Skill.class);
+    private final Map<Skill, Long> xp = new HashMap<>();
+    private final Map<Skill, Integer> legendary = new HashMap<>();
+    /** XP saved under a skill id no table defines now (a niche skill's file removed): kept and saved back, unused. */
+    private final Map<String, Long> shelvedXp = new java.util.TreeMap<>();
     private final EnumMap<Attribute, Integer> attributes = new EnumMap<>(Attribute.class);
     private final Set<String> perks = new LinkedHashSet<>();
     private final Set<String> feats = new LinkedHashSet<>();
     private final Set<String> firsts = new HashSet<>();
+    private final Set<String> seen = new LinkedHashSet<>();
+    private final List<String> offer = new ArrayList<>();
+    private int draftsDone;
+    private int draftCredit;
     private double characterXp;
     private String background;
     private boolean flawBoughtOff;
@@ -71,58 +80,85 @@ public final class Progress {
     /** The grid ring cap at this skill's stations, from the base level. */
     public int ringCap(Skill s) { return SkillRules.ringCap(level(s)); }
 
-    // --- character level, points, attributes and feats ---
+    // --- character level, drafts, attributes and feats ---
 
     public double characterXp() { return characterXp; }
 
     public int characterLevel() { return CharacterLevel.levelForXp(characterXp); }
 
-    /** One perk point per character level past the first. */
-    public int perkPointsEarned() { return characterLevel() - 1; }
+    /** Offers earned: one per character level past the first, plus any credit (a reset refunds picks as offers). */
+    public int draftsEarned() { return characterLevel() - 1 + draftCredit; }
 
-    /** Points spent: one per branch node taken (roots are free), plus a bought-off flaw. */
-    public int perkPointsSpent() {
-        int spent = 0;
-        for (String id : perks) if (!isRootId(id)) spent++;
-        return spent + (flawBoughtOff ? Perks.FLAW_BUYOFF_POINTS : 0);
+    /** Offers already resolved (two cards kept, or spent on the flaw). */
+    public int draftsDone() { return draftsDone; }
+
+    public int draftCredit() { return draftCredit; }
+
+    /** Offers waiting to be dealt or chosen from. */
+    public int draftsPending() { return Math.max(0, draftsEarned() - draftsDone); }
+
+    /** The offer on the table, as {@link Draft.Card#key()}s; empty until {@link #deal} has been called for a pending offer. */
+    public List<String> offer() { return Collections.unmodifiableList(offer); }
+
+    /** Whether an offer is pending and none is on the table yet. */
+    public boolean needsDeal() { return draftsPending() > 0 && offer.isEmpty(); }
+
+    /** Every perk and feat card this player has been dealt, as keys. Taken cards stay in it. */
+    public Set<String> seen() { return Collections.unmodifiableSet(seen); }
+
+    /**
+     * The perk and feat cards this character may be dealt now: branch nodes of {@code trees} by {@link Perks#eligible},
+     * and untaken feats of {@code featIds} while {@link Feats#open} allows another.
+     */
+    public List<Draft.Card> eligible(Collection<Perks.Constellation> trees, Collection<String> featIds) {
+        List<Draft.Card> out = new ArrayList<>();
+        for (Perks.Constellation c : trees) {
+            int lvl = level(c.skill());
+            for (Perks.Node n : c.nodes()) if (Perks.eligible(n, lvl, perks)) out.add(new Draft.Card(Draft.Kind.PERK, n.id()));
+        }
+        if (Feats.open(characterLevel(), feats.size())) {
+            for (String f : featIds) if (!feats.contains(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
+        }
+        return out;
     }
 
-    private static boolean isRootId(String id) { return id.endsWith(".root"); }
+    /**
+     * Deals the next offer when one is pending and none is on the table (see {@link Draft#deal}); its perk and feat
+     * cards become seen. Returns the offer on the table either way.
+     */
+    public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
+                             RandomGenerator rng) {
+        if (!needsDeal()) return offer();
+        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), eligible(trees, featIds), worldPicked, seen, rng)) {
+            offer.add(c.key());
+            if (c.kind() != Draft.Kind.ATTRIBUTE) seen.add(c.key());
+        }
+        return offer();
+    }
 
-    public int perkPointsFree() { return perkPointsEarned() - perkPointsSpent(); }
+    /** Keeps {@link Draft#PICKS} cards of the offer on the table: an attribute rises one, a perk or feat is taken. */
+    public Draft.ChooseResult choose(List<String> keys) {
+        if (draftsPending() <= 0) return Draft.ChooseResult.NOTHING_PENDING;
+        Draft.ChooseResult r = Draft.check(offer, keys);
+        if (r != Draft.ChooseResult.OK) return r;
+        for (String k : keys) {
+            Draft.Card c = Draft.Card.parse(k).orElseThrow();
+            switch (c.kind()) {
+                case ATTRIBUTE -> Attribute.byId(c.id()).ifPresent(a -> attributes.merge(a, 1, Integer::sum));
+                case PERK -> perks.add(c.id());
+                case FEAT -> feats.add(c.id());
+            }
+        }
+        draftsDone++;
+        offer.clear();
+        return r;
+    }
 
     public int attribute(Attribute a) { return attributes.getOrDefault(a, 0); }
-
-    public int attributePicksFree() {
-        return characterLevel() - 1 - attributes.values().stream().mapToInt(Integer::intValue).sum();
-    }
-
-    /** Spends an attribute pick. Attributes are permanent. */
-    public boolean pickAttribute(Attribute a) {
-        if (attributePicksFree() <= 0) return false;
-        attributes.merge(a, 1, Integer::sum);
-        return true;
-    }
-
-    /** Feats earned so far: one per ten character levels. */
-    public int featsEarned() { return Feats.earned(characterLevel()); }
-
-    public int featsFree() { return featsEarned() - feats.size(); }
 
     public boolean hasFeat(String id) { return feats.contains(id); }
 
     public Set<String> feats() { return Collections.unmodifiableSet(feats); }
-
-    /**
-     * Takes a feat from the list {@code known} (the feats table's ids). Feats are permanent: nothing refunds them.
-     */
-    public Feats.TakeResult takeFeat(String id, Collection<String> known) {
-        if (id == null || !known.contains(id)) return Feats.TakeResult.UNKNOWN;
-        if (feats.contains(id)) return Feats.TakeResult.ALREADY_TAKEN;
-        if (featsFree() <= 0) return Feats.TakeResult.NONE_FREE;
-        feats.add(id);
-        return Feats.TakeResult.OK;
-    }
 
     public int limbHealthBonus() { return sum(a -> a.limbHealth); }
     public int staminaBonus() { return sum(a -> a.stamina); }
@@ -146,35 +182,26 @@ public final class Progress {
 
     public boolean has(String nodeId) { return perks.contains(nodeId); }
 
-    /** The perk node ids taken, roots included. */
+    /** The perk node ids taken. */
     public Set<String> perks() { return Collections.unmodifiableSet(perks); }
 
-    /** Whether the skill's free root is taken: it names the skill as one you're working at. */
-    public boolean workingAt(Skill s) { return perks.contains(Perks.rootId(s)); }
-
-    public Perks.TakeResult check(Perks.Node node) {
-        return Perks.check(node, level(node.skill()), perks, perkPointsFree());
-    }
-
-    public Perks.TakeResult take(Perks.Node node) {
-        Perks.TakeResult r = check(node);
-        if (r == Perks.TakeResult.OK) perks.add(node.id());
-        return r;
-    }
+    /** Whether the player has found this skill: any XP in it (a background's head start counts). */
+    public boolean discovered(Skill s) { return xp(s) > 0; }
 
     /** The flat bonus share for a skill (0..1): its level alone. */
     public double flatBonusScale(Skill s) { return FlatBonus.scale(level(s)); }
 
     /**
-     * Clears a constellation and refunds its points (a Scribe's reset, or Legendary). Returns points refunded. Feats
-     * and attribute picks are never refunded.
+     * Clears a constellation (a Scribe's reset, or Legendary) and refunds its picks as offers: one offer per two
+     * perks, rounded up. The offer on the table is withdrawn, since it may hold nodes no longer eligible. Returns the
+     * perks cleared. Feats and attributes are never refunded.
      */
     public int resetConstellation(Perks.Constellation c) {
-        int refunded = 0;
-        for (Perks.Node n : c.nodes()) {
-            if (perks.remove(n.id())) refunded += n.cost();
-        }
-        return refunded;
+        int cleared = 0;
+        for (Perks.Node n : c.nodes()) if (perks.remove(n.id())) cleared += n.cost();
+        draftCredit += (cleared + Draft.PICKS - 1) / Draft.PICKS;
+        offer.clear();
+        return cleared;
     }
 
     // --- Legendary ---
@@ -183,7 +210,7 @@ public final class Progress {
 
     public boolean canMakeLegendary(Skill s) { return level(s) >= XpCurve.MAX_LEVEL; }
 
-    /** At 99: back to 15, perk points refunded, a star kept. Character XP already earned stays. */
+    /** At 99: back to 15, its perks refunded as offers, a star kept. Character XP already earned stays. */
     public boolean makeLegendary(Skill s, Perks.Constellation c) {
         if (!canMakeLegendary(s) || c.skill() != s) return false;
         resetConstellation(c);
@@ -209,9 +236,17 @@ public final class Progress {
 
     public boolean flawBoughtOff() { return flawBoughtOff; }
 
+    /** Whether the flaw can be bought off now: a background with its flaw, and a whole offer to spend. */
+    public boolean canBuyOffFlaw() {
+        return background != null && !flawBoughtOff && draftsPending() >= Draft.FLAW_BUYOFF_DRAFTS;
+    }
+
+    /** Spends {@link Draft#FLAW_BUYOFF_DRAFTS} whole offers (the one on the table first) to strike the flaw out. */
     public boolean buyOffFlaw() {
-        if (background == null || flawBoughtOff || perkPointsFree() < Perks.FLAW_BUYOFF_POINTS) return false;
+        if (!canBuyOffFlaw()) return false;
         flawBoughtOff = true;
+        draftsDone += Draft.FLAW_BUYOFF_DRAFTS;
+        offer.clear();
         return true;
     }
 
@@ -227,12 +262,35 @@ public final class Progress {
     // --- restore (persistence) ---
 
     public void restoreXp(Skill s, long v) { xp.put(s, Math.max(0, v)); }
+    /** Keeps XP saved under an id no skill has now, so a skill whose data comes back finds it again. */
+    public void shelveXp(String id, long v) { if (v > 0) shelvedXp.put(id, v); }
+    /** XP kept under ids no skill has now, by id. */
+    public Map<String, Long> shelvedXp() { return Collections.unmodifiableMap(shelvedXp); }
     public void restoreLegendary(Skill s, int v) { if (v > 0) legendary.put(s, v); }
     public void restoreAttribute(Attribute a, int v) { if (v > 0) attributes.put(a, v); }
-    /** Restores a taken perk node (older saves stored ranks; any rank above zero counts as taken). */
-    public void restorePerk(String id) { perks.add(id); }
+    /** Restores a taken perk node (older saves stored ranks; any rank above zero counts as taken). Roots are dropped. */
+    public void restorePerk(String id) { if (!Perks.isRootId(id)) perks.add(id); }
     public void restoreFeat(String id) { feats.add(id); }
     public void restoreFirst(String key) { firsts.add(key); }
     public void restoreCharacterXp(double v) { characterXp = Math.max(0, v); }
     public void restoreBackground(String id, boolean flawOff) { background = id; flawBoughtOff = flawOff; }
+    public void restoreSeen(String key) { seen.add(key); }
+    public void restoreOffer(List<String> keys) {
+        offer.clear();
+        for (String k : keys) if (Draft.Card.parse(k).isPresent() && !offer.contains(k)) offer.add(k);
+    }
+    public void restoreDrafts(int done, int credit) { draftsDone = Math.max(0, done); draftCredit = Math.max(0, credit); }
+
+    /**
+     * For a save from before the draft: the offers its spent points stand for (perks, attribute picks, feats and a
+     * bought-off flaw's three points, two picks to an offer, rounded up), never more than were earned. Everything
+     * it took counts as seen.
+     */
+    public void restoreDraftsFromPoints() {
+        int spent = perks.size() + feats.size() + (flawBoughtOff ? 3 : 0);
+        for (int v : attributes.values()) spent += v;
+        draftsDone = Math.min(Math.max(0, characterLevel() - 1), (spent + Draft.PICKS - 1) / Draft.PICKS);
+        for (String id : perks) seen.add(new Draft.Card(Draft.Kind.PERK, id).key());
+        for (String id : feats) seen.add(new Draft.Card(Draft.Kind.FEAT, id).key());
+    }
 }

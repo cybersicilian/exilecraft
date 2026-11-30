@@ -1,0 +1,15 @@
+{
+  "entity": "mobs_of_mythology:kobold",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_wet/overworld",
+    "#c:is_swamp"
+  ],
+  "weaknesses": [
+    "blades"
+  ],
+  "lore": "exile_core.bestiary.mobs_of_mythology.kobold.lore",
+  "behaviour": "exile_core.bestiary.mobs_of_mythology.kobold.behaviour"
+}

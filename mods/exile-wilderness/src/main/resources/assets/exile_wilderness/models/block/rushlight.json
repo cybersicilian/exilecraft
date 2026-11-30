@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_torch",
+  "textures": {
+    "torch": "exile_wilderness:block/rushlight"
+  },
+  "render_type": "minecraft:cutout"
+}

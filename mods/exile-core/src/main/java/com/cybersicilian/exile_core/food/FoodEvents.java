@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.world.PaceTable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -36,7 +37,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * does), and the HUD draws calories in place of the hunger bar.
  */
 public final class FoodEvents {
-    /** Calories burned per second at rest: 1,200 over a 20-minute day, so a full reserve lasts about 2.5 days idle. */
+    /**
+     * Calories burned per second at rest before the world's pace: 1,200 over a 20-minute day. The pace's calorie burn
+     * (half, docs/pacing.md) makes it 600 a day, so a full reserve lasts about 5 days idle.
+     */
     static final double REST_PER_SECOND = 1.0;
     /** Sprinting and swimming burn this many times the rest rate. */
     static final double EXERTION = 4.0;
@@ -104,8 +108,14 @@ public final class FoodEvents {
         if (player.tickCount % 20 != 0) return;
         PlayerData data = ExileXp.of(player);
         FoodState state = player.getData(ExileFood.STATE);
+        if (com.cybersicilian.exile_core.body.Needs.off(player)) {
+            // no calories burned, no starving, no slowdown; the needs' owner (Goety's lich) keeps the vanilla gauge
+            setModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), SLOW_ID, 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+            if (player.tickCount % (20 * STACK_PASS_SECONDS) == 0) FoodStacks.maintain(player.getInventory(), player.level());
+            return;
+        }
         boolean exerting = player.isSprinting() || player.isSwimming();
-        data.calories().drain(REST_PER_SECOND * (exerting ? EXERTION : 1.0));
+        data.calories().drain(PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0)));
 
         // The vanilla food level is a gauge only: 1..20, never 0, so vanilla's own starvation never runs.
         FoodData vanilla = player.getFoodData();
@@ -160,7 +170,7 @@ public final class FoodEvents {
         ItemStack result = campfire.getCookableRecipe(held).get().value().getResultItem(player.level().registryAccess());
         Food food = FoodStacks.food(result);
         if (food == null || food.tier() == FoodTier.RAW) return;
-        if (ExileXp.of(player).calories().empty()) return;
+        if (ExileXp.of(player).starvedOfXp()) return;
         boolean first = ExileXp.of(player).progress().first("cook:" + food.id()) > 1;
         double xp = Cuisine.cookingXp(null, food.tier(), ExileFood.CFG);
         ExileXp.award(player, com.cybersicilian.exile.rules.Skill.COOKING, xp * (first ? SkillRules.FIRST_MULTIPLIER : 1.0));

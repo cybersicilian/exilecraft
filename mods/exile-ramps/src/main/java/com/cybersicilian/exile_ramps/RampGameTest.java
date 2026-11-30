@@ -158,6 +158,46 @@ public final class RampGameTest {
         helper.succeed();
     }
 
+    /**
+     * The viewer displays (EMI's pages, #398): one per stairs item, unique ids, each two of its stairs making exactly
+     * the ramp shown; and the recipe lists two stairs ingredients for crafters that fill grids from storage.
+     */
+    @GameTest(template = "empty")
+    public static void viewerDisplaysCoverEveryStairs(GameTestHelper helper) {
+        RampRecipe recipe = new RampRecipe(CraftingBookCategory.BUILDING);
+        List<RampDisplays.Display> all = RampDisplays.all();
+        int stairs = 0;
+        for (var ignored : RampMaterial.allStairs()) stairs++;
+        if (all.size() != stairs || stairs == 0) {
+            helper.fail(all.size() + " displays for " + stairs + " stairs items");
+            return;
+        }
+        if (all.stream().map(RampDisplays.Display::id).distinct().count() != all.size()) {
+            helper.fail("Two ramp displays share an id");
+            return;
+        }
+        for (RampDisplays.Display d : all) {
+            ItemStack in = new ItemStack(d.stairs());
+            ItemStack made = recipe.assemble(input(in, in), helper.getLevel().registryAccess());
+            if (!ItemStack.isSameItemSameComponents(made, d.ramp())) {
+                helper.fail("The display for " + d.stairs() + " shows " + d.ramp() + " but two of it make " + made);
+                return;
+            }
+        }
+        for (Block spot : List.of(Blocks.OAK_STAIRS, Blocks.STONE_BRICK_STAIRS)) {
+            if (all.stream().noneMatch(d -> d.stairs() == spot.asItem() && RampItem.materialOf(d.ramp()) == spot)) {
+                helper.fail("No ramp display for " + spot);
+                return;
+            }
+        }
+        if (recipe.getIngredients().size() != RampRecipe.STAIRS
+                || !recipe.getIngredients().stream().allMatch(i -> i.test(new ItemStack(Blocks.STONE_BRICK_STAIRS)) && !i.test(new ItemStack(Blocks.STONE)))) {
+            helper.fail("The recipe should list " + RampRecipe.STAIRS + " stairs ingredients, lists " + recipe.getIngredients());
+            return;
+        }
+        helper.succeed();
+    }
+
     private static CraftingInput input(ItemStack... stacks) {
         List<ItemStack> items = new ArrayList<>(List.of(stacks));
         while (items.size() < 4) items.add(ItemStack.EMPTY);

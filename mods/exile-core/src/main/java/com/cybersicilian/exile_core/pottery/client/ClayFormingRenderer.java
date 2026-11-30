@@ -18,7 +18,8 @@ import java.util.WeakHashMap;
 
 /**
  * The clay being formed: every laid voxel as a little block of clay (inner faces skipped), the working layer's
- * still-missing cells as a pale ghost, and clay the form doesn't want tinted red.
+ * still-missing cells as a pale ghost, the layers above it fainter still (the whole form, #286), and clay the form
+ * doesn't want tinted red.
  *
  * <p>Pressing and pinching are animated (Ian, 2026-11-29). The renderer remembers each spot's last-seen voxels and,
  * when a sync adds or removes one, plays a short tween: a pressed voxel lands squashed flat and wide and springs up
@@ -29,6 +30,8 @@ public class ClayFormingRenderer implements BlockEntityRenderer<ClayFormingBlock
     private static final int CLAY = 0xFFFFFFFF;
     private static final int WRONG = 0xFFE07060;
     private static final int GHOST = 0x60FFFFFF;
+    /** The layers above the working one, fainter still: the whole form in view, so pieces that start alike differ. */
+    private static final int FAINT = 0x22FFFFFF;
     /** Tween lengths, in ticks. */
     private static final float PRESS_TICKS = 5f, PINCH_TICKS = 6f;
     /** More voxels than this changing in one sync is a load or a reset, not a hand: no tween. */
@@ -83,15 +86,21 @@ public class ClayFormingRenderer implements BlockEntityRenderer<ClayFormingBlock
         }
 
         if (working < 0) return;
-        long ghost = form.missing(pattern, working);
-        if (ghost == 0) return;
         VertexConsumer glass = buffers.getBuffer(RenderType.translucent());
+        for (int y = working; y < pattern.height(); y++) {
+            ghost(glass, p, clay, form.missing(pattern, y), y, y == working ? GHOST : FAINT, light);
+        }
+    }
+
+    /** One layer's still-missing cells as pale, slightly inset boxes. */
+    private static void ghost(VertexConsumer vc, PoseStack.Pose p, TextureAtlasSprite s, long cells, int y, int colour, int light) {
+        if (cells == 0) return;
         float inset = 0.15f * V;
         for (int z = 0; z < ClayPattern.SIZE; z++) {
             for (int x = 0; x < ClayPattern.SIZE; x++) {
-                if ((ghost & ClayPattern.bit(x, z)) == 0) continue;
-                Boxes.box(glass, p, clay, x * V + inset, working * V, z * V + inset, (x + 1) * V - inset,
-                        (working + 1) * V - inset, (z + 1) * V - inset, GHOST, light, OverlayTexture.NO_OVERLAY, Boxes.ALL);
+                if ((cells & ClayPattern.bit(x, z)) == 0) continue;
+                Boxes.box(vc, p, s, x * V + inset, y * V, z * V + inset, (x + 1) * V - inset,
+                        (y + 1) * V - inset, (z + 1) * V - inset, colour, light, OverlayTexture.NO_OVERLAY, Boxes.ALL);
             }
         }
     }

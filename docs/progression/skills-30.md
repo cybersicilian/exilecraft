@@ -1,5 +1,10 @@
 # Thirty skills: ten per area
 
+> **Not a cap (Ian, 2026-11-29):** skills and perks are hidden until found, so asymmetry is fine and more skills are
+> welcome, niche and comedic ones included. These 30 are the core; areas need not be equal and a skill's
+> constellation need not be three branches of five. Each skill still needs real progression, perks, a passive bonus
+> and no performance cost: [DESIGN-CALLS.md § skills: asymmetry is fine](DESIGN-CALLS.md#skills-asymmetry-is-fine-more-is-better-ian-2026-11-29).
+
 Ian, 2026-11-29: skills should be spread more evenly across the combat classes, guns and the rest of magic
 (spellcrafting, enchanting) need a home, and the total is "an even 30". This replaces the 21-skill layout of the skills
 tab ([04-skills-and-perks.md](../handoff/design-doc/04-skills-and-perks.md)). Everything else in that tab stands
@@ -44,7 +49,7 @@ Each skill keeps the constellation shape: a free root and three branches of five
 | Cooking | Cooking | No change |
 | Construction | Building and furnishing | No change |
 | Tailoring | Cloth and leather | No change |
-| **Gemcutting** | Cutting gems, sockets, accessory combinations, rockhounding finds | New; takes Arcana's Socketwright and Mining's Heartstone |
+| **Gemcutting** | Cutting gems on the lapidary wheel, setting them at the vise, jewels on the assembly bench, accessory combinations, rockhounding finds ([gemcutting-and-jewelry.md](../gemcutting-and-jewelry.md)) | New; takes Arcana's Socketwright and Mining's Heartstone |
 
 ### Settle
 
@@ -84,6 +89,7 @@ Each skill keeps the constellation shape: a free root and three branches of five
   and +30% charge strength. The new Make and Settle skills follow their area's pattern (#547).
 - **Backgrounds.** Sellsword becomes Warrior and Sentinel. Fisher becomes Fishing and Throwing (spears). The new
   skills want backgrounds of their own (a trapper, a gunhand, a drover). #547.
-- **Code.** `mods/exile-core/src/main/resources/data/exile_core/exile/skills/*.json` (21 files, generated),
-  `event/CombatEvents.java` and `libs/exile-rules` `ProgressTest` name the old skills. Saves with Blades, Blunt,
-  Polearms or Defense XP map to Warrior and Sentinel (#548).
+- **Code (done, #548).** `Skill` is data: the 30 are constants in `libs/exile-rules`, and any other skill table file
+  registers its skill, in its area or in Odd jobs. The 30 tables are generated from perk-trees-30.md by
+  `tools/skills/gen_skills_30.py`. Saves with Blades, Blunt or Polearms XP add it into Warrior, and Defense becomes
+  Sentinel; perks keep their place where the node id survived, and the rest are refunded as level-up offers.

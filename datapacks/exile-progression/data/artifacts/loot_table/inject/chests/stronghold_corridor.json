@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/chests/stronghold_corridor",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -36,11 +39,13 @@
         {
           "type": "minecraft:loot_table",
           "value": "artifacts:items/rooted_boots"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/pickaxe_heater"
         }
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/chests/stronghold_corridor",
-  "type": "minecraft:chest"
+  ]
 }

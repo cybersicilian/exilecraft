@@ -63,4 +63,38 @@ class ShellTest {
         assertTrue(Role.POWER.takesIn() && Role.POWER.givesOut());
         assertEquals(Role.ITEM_IN, Role.POWER.next()); // the wrench cycles back round
     }
+
+    static final List<HeatLevel> NO_COILS = List.of();
+
+    @Test
+    void heatIsTheFuelWithoutCoils() {
+        assertEquals(Optional.of(HeatLevel.HOT), Shell.heat(Optional.of(HeatLevel.HOT), NO_COILS, 4));
+        assertEquals(Optional.empty(), Shell.heat(Optional.empty(), NO_COILS, 4));
+    }
+
+    @Test
+    void aFullPyrrhiumRingHoldsStarfireWithNoFuel() {
+        List<HeatLevel> ring = List.of(HeatLevel.STARFIRE, HeatLevel.STARFIRE, HeatLevel.STARFIRE, HeatLevel.STARFIRE);
+        assertEquals(Optional.of(HeatLevel.STARFIRE), Shell.heat(Optional.empty(), ring, 4));
+        assertEquals(Optional.of(HeatLevel.STARFIRE), Shell.heat(Optional.of(HeatLevel.HOT), ring, 4));
+    }
+
+    @Test
+    void aBrokenRingFallsBackToTheFuel() {
+        List<HeatLevel> three = List.of(HeatLevel.STARFIRE, HeatLevel.STARFIRE, HeatLevel.STARFIRE);
+        assertEquals(Optional.of(HeatLevel.HOT), Shell.heat(Optional.of(HeatLevel.HOT), three, 4));
+        assertEquals(Optional.empty(), Shell.heat(Optional.empty(), three, 4));
+    }
+
+    @Test
+    void aMixedRingGivesItsWeakestFullRung() {
+        List<HeatLevel> mixed = List.of(HeatLevel.STARFIRE, HeatLevel.STARFIRE, HeatLevel.BLAZING, HeatLevel.BLAZING);
+        assertEquals(Optional.of(HeatLevel.BLAZING), Shell.heat(Optional.empty(), mixed, 4));
+        assertEquals(Optional.of(HeatLevel.STARFIRE), Shell.heat(Optional.of(HeatLevel.STARFIRE), mixed, 4));
+    }
+
+    @Test
+    void coilTagsFollowTheRung() {
+        assertEquals("coils/starfire", Shell.coilTagPath(HeatLevel.STARFIRE));
+    }
 }

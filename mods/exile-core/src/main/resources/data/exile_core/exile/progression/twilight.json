@@ -502,7 +502,7 @@
     {
       "id": "twilightforest:boarkchop",
       "act": 4,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 22,
       "station": "exile:kitchen"

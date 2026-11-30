@@ -1,0 +1,11 @@
+{
+  "type": "farmersdelight:add_item",
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "item": "minersdelight:glow_squid",
+  "count": 1
+}

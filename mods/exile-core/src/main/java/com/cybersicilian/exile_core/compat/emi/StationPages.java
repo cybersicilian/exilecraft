@@ -35,8 +35,15 @@ final class StationPages {
 
     private static final ResourceLocation INLAY = id("textures/block/crafting_stump_inlay.png");
 
-    /** A shaped or shapeless crafting recipe as a 3x3 list (row-major) plus its shape; null for special recipes. */
-    record Grid(List<EmiIngredient> cells, int width, int height, boolean shapeless, EmiStack output) {
+    /**
+     * A shaped or shapeless crafting recipe as a {@code side} x {@code side} list (row-major; side 3 up to a 3x3, else
+     * the recipe's longer side, up to 6 for {@code exile_core:shaped}) plus its shape; null for special recipes.
+     */
+    record Grid(List<EmiIngredient> cells, int width, int height, boolean shapeless, EmiStack output, int side) {
+        Grid(List<EmiIngredient> cells, int width, int height, boolean shapeless, EmiStack output) {
+            this(cells, width, height, shapeless, output, 3);
+        }
+
         int used() {
             int n = 0;
             for (EmiIngredient i : cells) if (!i.isEmpty()) n++;
@@ -62,6 +69,7 @@ final class StationPages {
 
         /** Cells of the outer ring (row or column 3) the recipe needs, set into the top-left corner. */
         int outerCells() {
+            if (side > 3) return 0;
             if (shapeless) return Math.max(0, used() - 4);
             int n = 0;
             for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
@@ -78,10 +86,12 @@ final class StationPages {
             for (int i = 0; i < 9; i++) cells.add(EmiStack.EMPTY);
             if (recipe instanceof ShapedRecipe shaped) {
                 int w = shaped.getWidth(), h = shaped.getHeight();
-                if (w > 3 || h > 3) return null;
+                if (w > CraftGrid.MAX || h > CraftGrid.MAX) return null;
+                int side = Math.max(3, Math.max(w, h));
+                while (cells.size() < side * side) cells.add(EmiStack.EMPTY);
                 List<Ingredient> ings = shaped.getIngredients();
-                for (int r = 0; r < h; r++) for (int c = 0; c < w; c++) cells.set(r * 3 + c, EmiIngredient.of(ings.get(r * w + c)));
-                return new Grid(cells, w, h, false, EmiStack.of(out));
+                for (int r = 0; r < h; r++) for (int c = 0; c < w; c++) cells.set(r * side + c, EmiIngredient.of(ings.get(r * w + c)));
+                return new Grid(cells, w, h, false, EmiStack.of(out), side);
             }
             if (recipe instanceof ShapelessRecipe) {
                 List<Ingredient> ings = recipe.getIngredients();
@@ -137,35 +147,38 @@ final class StationPages {
         private final Component inlay;
 
         Stump(EmiRecipeCategory category, ResourceLocation id, Grid grid, boolean byHandToo, StationAssignments.Cost cost) {
-            super(category, id, 128, 64);
+            super(category, id, Math.max(128, grid.side() * 18 + 74), grid.side() * 18 + 10);
             this.grid = grid;
             this.byHandToo = byHandToo;
             this.cost = cost;
             int n = grid.outerCells();
             this.inlay = n == 0 ? null : cost == null ? tr("stump.inlay", n)
                     : tr("stump.inlay_cost", n, cost.count(), Component.translatable(tagName(cost)));
-            if (inlay != null) this.height = 64 + textHeight(inlay, 120) + 2;
+            if (inlay != null) this.height += textHeight(inlay, 120) + 2;
             for (EmiIngredient i : grid.cells()) if (!i.isEmpty()) inputs.add(i);
             outputs.add(grid.output());
         }
 
         @Override
         protected void draw(WidgetHolder w) {
-            stumpTop(w, grid.outerCells() > 0);
-            for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
-                w.addSlot(grid.cells().get(r * 3 + c), 6 + c * 18, 6 + r * 18).drawBack(false);
+            int side = grid.side(), span = side * 18, x = span + 10;
+            if (side > 3) benchTop(w, side);
+            else stumpTop(w, grid.outerCells() > 0);
+            for (int r = 0; r < side; r++) for (int c = 0; c < side; c++) {
+                w.addSlot(grid.cells().get(r * side + c), 6 + c * 18, 6 + r * 18).drawBack(side > 3);
             }
             if (grid.shapeless()) {
-                w.addTexture(EmiTexture.SHAPELESS, 66, 4);
-                w.addTooltipText(List.of(tr("stump.shapeless")), 66, 4, 9, 8);
+                w.addTexture(EmiTexture.SHAPELESS, x + 2, 4);
+                w.addTooltipText(List.of(tr("stump.shapeless")), x + 2, 4, 9, 8);
             }
-            w.addTexture(EmiTexture.EMPTY_ARROW, 68, 24);
-            w.addSlot(grid.output(), 96, 19).large(true).recipeContext(this);
+            int mid = 6 + span / 2;
+            w.addTexture(EmiTexture.EMPTY_ARROW, x + 4, mid - 8);
+            w.addSlot(grid.output(), x + 32, mid - 13).large(true).recipeContext(this);
             if (byHandToo) {
-                w.addDrawable(110, 4, 16, 16, (g, mx, my, d) -> HAND_ICON.render(g, 0, 0, d));
-                w.addTooltipText(List.of(tr("stump.by_hand_too")), 110, 4, 16, 16);
+                w.addDrawable(x + 46, 4, 16, 16, (g, mx, my, d) -> HAND_ICON.render(g, 0, 0, d));
+                w.addTooltipText(List.of(tr("stump.by_hand_too")), x + 46, 4, 16, 16);
             }
-            if (inlay != null) inkWrapped(w, inlay, 4, 64, 120, RED_INK);
+            if (inlay != null) inkWrapped(w, inlay, 4, span + 10, 120, RED_INK);
         }
 
         Grid grid() { return grid; }
@@ -174,6 +187,12 @@ final class StationPages {
             ResourceLocation t = cost.tag().location();
             return "tag.item." + t.getNamespace() + "." + t.getPath().replace('/', '.');
         }
+    }
+
+    /** A bigger station's work surface behind its {@code side} x {@code side} grid: dark wood, slot wells drawn by EMI. */
+    private static void benchTop(WidgetHolder w, int side) {
+        int s = side * 18 + 4;
+        w.addDrawable(4, 4, s, s, (g, mx, my, d) -> g.fill(0, 0, s, s, 0xFF3A2414));
     }
 
     /** The stump's top at (4, 4), a little wider than its 3x3, with the outer ring drawn inlaid when {@code outer}. */

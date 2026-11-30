@@ -24,6 +24,16 @@ class SpellcraftRulesTest {
     }
 
     @Test
+    void upperHalfOfARaritysLevels() {
+        assertFalse(Circles.upperHalf(1, 1, 2));
+        assertTrue(Circles.upperHalf(2, 1, 2));
+        assertFalse(Circles.upperHalf(4, 3, 6));
+        assertTrue(Circles.upperHalf(5, 3, 6));
+        assertFalse(Circles.upperHalf(7, 7, 7));
+        assertEquals(6, Circles.ofNamed(2, Circles.upperHalf(5, 4, 5)));
+    }
+
+    @Test
     void namedCirclesFollowRarity() {
         assertEquals(1, Circles.ofNamed(0, false));
         assertEquals(2, Circles.ofNamed(0, true));

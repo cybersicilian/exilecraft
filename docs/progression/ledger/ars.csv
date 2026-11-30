@@ -161,7 +161,7 @@ ars_nouveau,ars_nouveau:spell_prism,Spell Prism,block,4,"Gold, quartz block (Act
 ars_nouveau,ars_nouveau:void_prism,Void Prism,block,4,Obsidian around a spell prism,,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:redstone_relay,Redstone Relay,block,3,"Source block, gold and redstone",,arcana,15,keep,none,,"Wireless redstone, not a Source relay; Terraria-style wiring (#22) may retire it"
 ars_nouveau,ars_nouveau:item_detector,Item Detector,block,1,"Glass, an observer, archwood planks",,arcana,5,keep,none,,Redstone from an inventory's count
-ars_nouveau,recipe:ars_nouveau:spell_write,Spell writing on the apparatus,recipe,4,Apparatus,ars_nouveau:enchanting_apparatus,arcana,22,recipe,datapack,,sourceCost 3000 -> 0 until jars fill (bridge)
+ars_nouveau,recipe:ars_nouveau:spell_write,Spell writing on the apparatus,recipe,4,Apparatus,ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,"sourceCost 3000 (Ars' own, 3000 R): pipes fill jars (#384), restored by #509"
 ars_nouveau,recipe:ars_nouveau:*_armor_upgrade,Armor upgrades,recipe,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Ars armour is cut
 ars_nouveau,ars_nouveau:ritual_*,Ritual tablets,item,5,Tablets crafted from archwood logs and reagents; cast at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,
 ars_nouveau,ars_nouveau:ritual_brazier,Ritual Brazier,block,5,"Arcane pedestal, source block, three cobalt",exile:arcana_bench,arcana,30,recipe,datapack,,The one ritual system (magic-roots Shape); Neo Vitae's ritual stones are cut
@@ -193,7 +193,7 @@ ars_nouveau,ars_nouveau:runic_chalk,Runic Chalk,item,3,"Manipulation essence, bo
 ars_nouveau,ars_nouveau:rune,Rune,block,3,Runic chalk or the Rune glyph,,arcana,15,keep,none,,
 ars_nouveau,ars_nouveau:amethyst_golem_charm,Amethyst Golem Charm,item,3,"Amethyst blocks, bronze and a source gem (new recipe)",exile:arcana_bench,arcana,15,recipe,datapack,,Harvests amethyst clusters; its block-to-budding conversion is cut. Or the awakening ritual (Act 5)
 ars_nouveau,mob:ars_nouveau:amethyst_golem,Amethyst Golem,mob,3,Placed from its charm,,,,keep,none,,
-ars_nouveau,ars_nouveau:drygmy_charm,Drygmy Charm,item,7,"Apparatus: drygmy shard, mob foods, certus quartz, source gems",ars_nouveau:enchanting_apparatus,arcana,46,recipe,datapack,,"Mob drops without a kill: infinite, so Act 7. drygmyManaCost = 0 until jars fill (bridge)"
+ars_nouveau,ars_nouveau:drygmy_charm,Drygmy Charm,item,7,"Apparatus: drygmy shard, mob foods, certus quartz, source gems",ars_nouveau:enchanting_apparatus,arcana,46,recipe,datapack,,"Mob drops without a kill: infinite, so Act 7. drygmyManaCost = 1000 (Ars' own; pipes fill jars, #509)"
 ars_nouveau,ars_nouveau:drygmy_shard,Drygmy Shard,item,7,Given by a wild drygmy,,,,keep,none,,
 ars_nouveau,mob:ars_nouveau:drygmy,Drygmy,mob,7,Wild in forests; works from its charm at Act 7,,,,keep,none,,Natural spawn kept (harmless critter); the charm is the gate
 ars_nouveau,ars_nouveau:drygmy_stone,Drygmy Stone,block,7,The drygmy's home block,,,,keep,none,,

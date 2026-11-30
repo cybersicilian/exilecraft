@@ -1,0 +1,22 @@
+{
+  "activation_item": {
+    "tag": "c:glass_blocks"
+  },
+  "craftType": "storm",
+  "duration": 10,
+  "entity_to_summon": "goety:sprite",
+  "ingredients": [
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:summon_tamed_no_variant",
+  "soulCost": 1,
+  "type": "goety:ritual"
+}

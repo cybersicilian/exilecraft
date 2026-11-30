@@ -14,5 +14,12 @@
       "exile_frontier.builder.greet.2",
       "exile_frontier.builder.greet.3"
     ]
-  }
+  },
+  "likes": [
+    "mason",
+    "toolsmith"
+  ],
+  "dislikes": [
+    "#minecraft:is_ocean"
+  ]
 }

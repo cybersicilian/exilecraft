@@ -1,0 +1,37 @@
+{
+  "skill": "farming",
+  "entries": {
+    "vinery:red_grape_bush": {
+      "xp": 3,
+      "calories": 2
+    },
+    "vinery:white_grape_bush": {
+      "xp": 3,
+      "calories": 2
+    },
+    "vinery:savanna_grape_bush_red": {
+      "xp": 3,
+      "calories": 2
+    },
+    "vinery:savanna_grape_bush_white": {
+      "xp": 3,
+      "calories": 2
+    },
+    "vinery:taiga_grape_bush_red": {
+      "xp": 3,
+      "calories": 2
+    },
+    "vinery:taiga_grape_bush_white": {
+      "xp": 3,
+      "calories": 2
+    },
+    "vinery:jungle_grape_bush_red": {
+      "xp": 3,
+      "calories": 2
+    },
+    "vinery:jungle_grape_bush_white": {
+      "xp": 3,
+      "calories": 2
+    }
+  }
+}

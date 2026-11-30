@@ -127,6 +127,78 @@
       "y": 1.96,
       "radius": 1.0,
       "xp": 9
+    },
+    {
+      "id": "purging_draught",
+      "kind": "draught",
+      "x": -5.77,
+      "y": 5.28,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "vigil_draught",
+      "kind": "draught",
+      "x": 6.75,
+      "y": -4.68,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "springheel_draught",
+      "kind": "draught",
+      "x": 3.06,
+      "y": -5.58,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "goatstep_draught",
+      "kind": "draught",
+      "x": -0.09,
+      "y": -6.75,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "surefoot_draught",
+      "kind": "draught",
+      "x": 5.13,
+      "y": -6.07,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "stillwing_draught",
+      "kind": "draught",
+      "x": -8.97,
+      "y": -0.51,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "dowsing_draught",
+      "kind": "draught",
+      "x": 2.07,
+      "y": -7.49,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "weatherglass_draught",
+      "kind": "draught",
+      "x": 4.12,
+      "y": -7.98,
+      "radius": 1.0,
+      "xp": 9
+    },
+    {
+      "id": "quench",
+      "kind": "draught",
+      "x": 0.47,
+      "y": -8.94,
+      "radius": 1.0,
+      "xp": 9
     }
   ],
   "curdles": [

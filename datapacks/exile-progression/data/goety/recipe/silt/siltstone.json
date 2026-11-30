@@ -1,0 +1,11 @@
+{
+  "cookingTime": 20,
+  "ingredient": {
+    "tag": "c:sandstone/blocks"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:siltstone"
+  },
+  "type": "goety:cursed_infuser_recipes"
+}

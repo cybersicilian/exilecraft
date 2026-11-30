@@ -10,6 +10,11 @@ against; or the jars or mods folders given) and writes only the strings that cha
 resource pack, which loads above every mod (ExileCore registers it, always on):
     mods/exile-core/src/main/resources/resourcepacks/one_resonance/assets/<mod>/lang/en_us.json
 Material names that only contain the word (Manasteel, Manaweave) stay. --check writes nothing, exits 1 on a change.
+
+FIXED holds the screens that charge Resonance by the level since #142 (Exile Tinkers' bridge/ResonanceCosts lends
+1 level per R, so a level count on them is an R count): the enchanting table, the anvil, Apothic Enchanting's tooltips
+and Apotheosis' augmenting (#738). Vanilla ships no en_us.json in a jar, so these are written as set here, not read.
+The raw-XP lines show the XP points the screen thinks it takes, which are not what is charged, so they read empty.
 """
 import glob, json, os, re, sys, zipfile
 
@@ -28,6 +33,29 @@ RULES = {
     "botania": [(r"\b[Mm]ana\b", R)],
     "irons_spellbooks": [(NUM + r" Mana\b", r"\1 R"), (r"\b[Mm]ana\b", R)],
     "neovitae": [(NUM + r" EV\b", r"\1 R"), (r"\bEssentia Vitae\b", R), (r"\bEV\b", "R")],
+}
+FIXED = {
+    "minecraft": {
+        "container.enchant.level.one": "1 R",
+        "container.enchant.level.many": "%s R",
+        "container.enchant.level.requirement": "Resonance Required: %d R",
+        "container.repair.cost": "Resonance Cost: %1$s R",
+    },
+    "apothic_enchanting": {
+        "info.apothic_enchanting.xp_cost": "Resonance Cost: %2$s R",
+        "info.apothic_enchanting.anvil_xp_cost": "",
+        "info.apothic_enchanting.ench_at": "Enchanting at %s R",
+        "info.apothic_enchanting.anvil_at": "Forging at %s R",
+    },
+    "apotheosis": {
+        "button.apotheosis.augmenting.upgrade.exp_cost": "Resonance Cost: %s R",
+    },
+}
+# Exact names the one magic gives a mod's item, after the rules: the Spellguard charm is Iron's Amulet of
+# Concentration (#550).
+NAMES = {
+    "irons_spellbooks": {"item.irons_spellbooks.concentration_amulet": "Spellguard Charm",
+                         "item.irons_spellbooks.concentration_amulet.desc": "Struck, your held spell and long casts hold"},
 }
 MCMETA = {"pack": {"description": "Exile: one Resonance (Source, mana and Essentia Vitae)", "pack_format": 34}}
 
@@ -55,6 +83,7 @@ def renamed(ns, lang):
         new = text
         for pat, rep in RULES[ns]:
             new = re.sub(pat, rep, new)
+        new = NAMES.get(ns, {}).get(key, new)
         if new != text:
             out[key] = new
     return out
@@ -71,6 +100,10 @@ def main(argv):
         total += len(out)
         files[os.path.join(PACK, f"assets/{ns}/lang/en_us.json")] = out
         print(f"{ns}: {len(out)} strings from {os.path.basename(jar)}")
+    for ns, out in sorted(FIXED.items()):
+        total += len(out)
+        files[os.path.join(PACK, f"assets/{ns}/lang/en_us.json")] = dict(sorted(out.items()))
+        print(f"{ns}: {len(out)} strings set (#738)")
     for path, data in files.items():
         text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         if os.path.exists(path) and open(path, encoding="utf-8").read() == text:

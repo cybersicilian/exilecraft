@@ -183,7 +183,7 @@ No NeoForge 1.21.1 mod runs a whole settlement economy tied to skills, meals and
 | AnotherScape (CurseForge) | ARR | RuneScape-style skills, banks, shops and a Grand Exchange | Out: a RuneScape recreation, and it overlaps Exile Core's skills |
 | [Create: Numismatics](https://modrinth.com/mod/numismatics) | LGPL-3.0 | Coins, banking, vendors for Create | In for its machines (1.1.0, #507); its coins are hidden and its money is the four coins, the purse and the Town Ledger |
 | Lightman's Currency, Numismatic Overhaul NeoForged | Apache-2.0, MIT | Coins, ATMs, trader blocks | Numismatic Overhaul is a candidate base for the four coins (MIT); otherwise we write four coin items |
-| MCA Reborn | GPL-3.0 | Talk, marry, family life | Out: a different game. Reference for social needs |
+| MCA Reborn | GPL-3.0 | Talk, marry, family life | Not in the pack (it replaces villagers). It is the design reference for Legends' talk menu, marriage, children and family tree (#674) |
 | Villageria, Village Shop System | MIT | New professions; villagers shopping at shelves | Ideas for work blocks and the market square |
 | Visiting Villagers | ARR | Visitors arrive at dawn once a village has 6 villagers and a golem | Reference for migration |
 | Guard Villagers, Easy Villagers, Trade Cycling, Villager Trading Plus | Mixed | Guards, pickup, trade rerolls, faster trading | Out: they work around the vanilla trade screen we remove. Guards return as golem guards |

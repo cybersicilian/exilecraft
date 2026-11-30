@@ -32,6 +32,9 @@ vec3 skyAt(vec3 worldDir) {
     Place pl = currentPlace();
     vec3 c = skyGradient(worldDir, ds, pl);
     float nightness = saturate(1.0 - ds.day - ds.twilight * 0.5);
+#if DIMENSION == DIM_SPACE
+    nightness = 1.0; // no air to hide them: stars by day too
+#endif
     float clear = 1.0 - rainStrength;
 #ifdef STARFIELD
     if (worldDir.y > -0.05) c += starfield(worldDir, nightness * clear * smoothstep(-0.05, 0.12, worldDir.y));

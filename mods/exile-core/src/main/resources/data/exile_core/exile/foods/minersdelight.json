@@ -1,0 +1,321 @@
+{
+ "minersdelight:arthropod": {
+  "calories": 300,
+  "carbs": 0,
+  "protein": 9,
+  "fat": 6,
+  "vitamins": 0,
+  "tier": "raw",
+  "group": "raw_meat",
+  "poison": 0.1
+ },
+ "minersdelight:bat_wing": {
+  "calories": 300,
+  "carbs": 0,
+  "protein": 9,
+  "fat": 6,
+  "vitamins": 0,
+  "tier": "raw",
+  "group": "raw_meat",
+  "poison": 0.1
+ },
+ "minersdelight:spider_leg": {
+  "calories": 300,
+  "carbs": 0,
+  "protein": 9,
+  "fat": 6,
+  "vitamins": 0,
+  "tier": "raw",
+  "group": "raw_meat",
+  "poison": 0.3
+ },
+ "minersdelight:silverfish_eggs": {
+  "calories": 300,
+  "carbs": 0,
+  "protein": 9,
+  "fat": 6,
+  "vitamins": 0,
+  "tier": "raw",
+  "group": "raw_meat",
+  "poison": 0.1
+ },
+ "minersdelight:cave_carrot": {
+  "calories": 60,
+  "carbs": 3,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 8,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "minersdelight:copper_carrot": {
+  "calories": 80,
+  "carbs": 4,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 6,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "minersdelight:cooked_arthropod": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "minersdelight:smoked_bat_wing": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "minersdelight:baked_spider_leg": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "minersdelight:baked_cave_carrot": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "minersdelight:baked_tentacles": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "minersdelight:improvised_barbecue_stick": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "minersdelight:vegan_patty": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "minersdelight:crunchy_bar": {
+  "calories": 250,
+  "carbs": 0,
+  "protein": 10,
+  "fat": 3,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "minersdelight:nutritional_bar": {
+  "calories": 250,
+  "carbs": 0,
+  "protein": 10,
+  "fat": 3,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "minersdelight:golden_nutritional_bar": {
+  "calories": 250,
+  "carbs": 0,
+  "protein": 10,
+  "fat": 3,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "minersdelight:bat_soup": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:cave_soup": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:insect_stew": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:bat_rolls": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:plate_of_fake_meatloaf": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:plate_of_glazed_arachnid_limbs": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:pasta_with_veggieballs": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:glow_ink_pasta": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:takoyaki": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:vegan_hamburger": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:vegan_steak_and_potatoes": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:vegan_wrap": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:cave_hamburger": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:insect_sandwich": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:insect_wrap": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:squid_sandwich": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:seasoned_arthropods": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:weird_caviar": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "minersdelight:bat_cookie": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ }
+}

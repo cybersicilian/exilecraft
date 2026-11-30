@@ -19,7 +19,7 @@ but `MobCategory.MISC`) that have no page.
 | `kind` | no (`monster`) | `monster`, `boss`, `creature` or `townsfolk`: picks the default stages and the page's look |
 | `act` | no (0) | The act the creature belongs to, 0 to 12 |
 | `level` | no (act x 10, at least 1) | Its usual Exile level, 1 to 100. A monster spawned with Core's `exile_core:level` tag shows that instead |
-| `habitat` | yes | One id or a list: dimensions, biomes or structures where it is found |
+| `habitat` | yes | One id or a list: dimensions, biomes or structures where it is found, or `#` biome or structure tags. It also decides whether a world shows the page at all (below), so list every place |
 | `drops` | no | The loot table the drops page lists (`namespace:entities/<path>`) |
 | `weaknesses` | no | Damage kinds it takes more from (`blunt`, `blades`, `piercing`, `ranged`, `fire`, `cold`, `lightning`, ...) |
 | `resistances` | no | Damage kinds it takes less from |
@@ -81,8 +81,9 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   `sketch_reach`) is one study without killing, then `sketch_cooldown_ticks`, and wears out (64 uses).
 - **Reaching a stage** pays `study_xp` (default 30) Exploration XP, five times over the first time, and says so on the
   action bar. The numbers live in `config/exile_core-bestiary.toml`.
-- **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied and shows the selected page with
-  only the fields its stage has revealed (the server sends nothing else). The Artificer's Bestiary item opens the
+- **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied, then a locked `???` row for each
+  other creature this world can hold, with studied of total in the header, and shows the selected page with only the
+  fields its stage has revealed (the server sends nothing else; for unstudied creatures, only their count). The Artificer's Bestiary item opens the
   Ledger on that spread. Until the sketches land (#14) the page draws the creature itself.
 - Core ships pages for a few vanilla mobs (`data/minecraft/exile/bestiary/`); every other mod ships its own.
 
@@ -96,10 +97,31 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
 - **Reaching a stage** pays `study_xp` (default 30) Exploration XP, five times over the first time, with a page-turn
   sound (no text: the Ledger shows what was learned). The numbers live in `config/exile_core-bestiary.toml`.
-- **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied and shows the selected page with
-  only the fields its stage has revealed (the server sends nothing else). The Artificer's Bestiary item opens the
+- **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied, then a locked `???` row for each
+  other creature this world can hold, with studied of total in the header, and shows the selected page with only the
+  fields its stage has revealed (the server sends nothing else; for unstudied creatures, only their count). The Artificer's Bestiary item opens the
   Ledger on that spread. Until the sketches land (#14) the page draws the creature itself.
 - Core ships pages for a few vanilla mobs (`data/minecraft/exile/bestiary/`); every other mod ships its own.
+
+## Which creatures a world shows
+
+A world's biome layout is fixed when it is made: before any terrain exists, each dimension's generator already says
+which biomes and structures it can ever have. Once the server has started, Exile Core reads that
+(`bestiary/WorldRange`, read again when tags reload) into a `SpawnRange` (`libs/exile-rules`, tested in
+`SpawnRangeTest`): the dimensions, the possible biomes and their tags, the possible structures and their tags (a
+structure counts only where one of its own biomes is possible), and every entity that those biomes' spawn lists or
+those structures' spawn overrides name, with biome and structure modifiers applied.
+
+A page is left out of the book, and out of its total, when the creature is in none of those spawn lists **and** every
+id in its `habitat` is one the game knows but this world lacks. The check errs toward keeping pages:
+
+- an id the game does not know at all (a typo, a mod's spawn rule name) keeps the page;
+- a dimension id is present whenever that dimension is, so a mob that comes from an event, a conversion, a summon,
+  a spawner or a boss altar keeps its page by naming its dimension (`minecraft:overworld`);
+- a creature the player has studied anyway (a spawn egg) always shows.
+
+So a mob that only spawns by code, not by a biome's spawn list, needs a dimension or a structure in its `habitat`.
+The server log says how many biomes and structures the world can hold.
 
 ## Checklist for a new mob
 

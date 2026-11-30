@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:light",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_core.bestiary.butterflies.light.lore",
+  "behaviour": "exile_core.bestiary.butterflies.light.behaviour"
+}

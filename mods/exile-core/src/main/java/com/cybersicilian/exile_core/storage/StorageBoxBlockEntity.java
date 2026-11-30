@@ -91,22 +91,27 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
         return !StorageRules.refuses(this, stack);
     }
 
-    /** One piece of gear to a place: a rack's places are shown, not stacked. */
+    /** A rack's place holds one piece of gear; a shelf's place a few bottles of one brew (the block says). */
     @Override
-    public int getMaxStackSize() { return getBlockState().getBlock() instanceof GearRackBlock ? 1 : Container.super.getMaxStackSize(); }
+    public int getMaxStackSize() {
+        return getBlockState().getBlock() instanceof StorageBoxBlock b ? Math.min(b.perSlot(), Container.super.getMaxStackSize())
+                : Container.super.getMaxStackSize();
+    }
 
-    /** A rack shows what it holds, so its changes reach the clients that draw it. */
+    private boolean shown() { return getBlockState().getBlock() instanceof StorageBoxBlock b && b.shown(); }
+
+    /** A rack or shelf shows what it holds, so its changes reach the clients that draw it. */
     @Override
     public void setChanged() {
         super.setChanged();
-        if (level != null && !level.isClientSide() && getBlockState().getBlock() instanceof GearRackBlock) {
+        if (level != null && !level.isClientSide() && shown()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         }
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        if (!(getBlockState().getBlock() instanceof GearRackBlock)) return super.getUpdateTag(registries);
+        if (!shown()) return super.getUpdateTag(registries);
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag, registries);
         return tag;
@@ -114,7 +119,7 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
 
     @Override
     public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
-        return getBlockState().getBlock() instanceof GearRackBlock
+        return shown()
                 ? net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this) : null;
     }
 

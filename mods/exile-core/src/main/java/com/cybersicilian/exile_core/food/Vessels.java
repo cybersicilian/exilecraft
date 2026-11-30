@@ -16,7 +16,8 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * Vessels that cook on their own once loaded: a keg ferments for days after its brewer walks away. The brewer is the
+ * Vessels that cook on their own once loaded: a keg ferments for days after its brewer walks away, a cooking pot simmers
+ * its meal while the cook is busy elsewhere. The brewer is the
  * last player to use the vessel (load it, open it, tap it), kept on its block entity; when a batch finishes, a mod hook
  * calls {@link #batchDone} and the brewer, if online, is credited through {@link Cooking#dishCooked} as at any
  * kitchen. Which blocks count is the block tag {@code exile_core:kitchen/vessels}; the hooks live in mixins.

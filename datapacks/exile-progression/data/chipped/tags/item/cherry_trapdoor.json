@@ -1,0 +1,84 @@
+{
+  "replace": true,
+  "values": [
+    "chipped:barred_cherry_trapdoor",
+    "chipped:checkered_cherry_trapdoor",
+    "chipped:classic_cherry_trapdoor",
+    "chipped:classic_windowed_cherry_trapdoor",
+    "chipped:cobweb_cherry_trapdoor",
+    "chipped:distorted_cherry_trapdoor",
+    "chipped:fancy_cherry_trapdoor",
+    "chipped:golden_barred_cherry_trapdoor",
+    "chipped:heavy_cherry_trapdoor",
+    "chipped:iron_barred_cherry_trapdoor",
+    "chipped:leafy_cherry_trapdoor",
+    "chipped:meshed_cherry_trapdoor",
+    "chipped:overgrown_cherry_trapdoor",
+    "chipped:pointless_cherry_trapdoor",
+    "chipped:slotted_cherry_trapdoor",
+    "chipped:solid_cherry_trapdoor",
+    "chipped:suspicious_cherry_trapdoor",
+    "chipped:twisted_cherry_trapdoor",
+    "chipped:vined_cherry_trapdoor",
+    "chipped:warted_cherry_trapdoor",
+    "chipped:windowed_cherry_trapdoor",
+    "chipped:woven_cherry_trapdoor",
+    {
+      "id": "mcwtrpdoors:cherry_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_whispering_trapdoor",
+      "required": false
+    },
+    "minecraft:cherry_trapdoor"
+  ]
+}

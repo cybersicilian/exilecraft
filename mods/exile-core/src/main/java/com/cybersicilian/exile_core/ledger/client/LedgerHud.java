@@ -3,7 +3,7 @@ package com.cybersicilian.exile_core.ledger.client;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.ledger.Ledger;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -19,7 +19,7 @@ import net.minecraft.world.item.Items;
  *   <li><b>The skill you're training</b>: the last skill that gained XP, read by the plate as its icon and a pointer
  *       riding a scale under the plate's brass rule (brighter, with a hop, on a level-up). It is the plate's smallest
  *       piece on purpose, and it stays, dimmed, once you stop.</li>
- *   <li><b>A red bookmark</b> stands out of the plate's top edge while a perk, pick or feat waits, fluttering for a
+ *   <li><b>A red bookmark</b> stands out of the plate's top edge while a level-up draft waits, fluttering for a
  *       few seconds when one becomes free.</li>
  *   <li><b>A quill</b> beside it for a moment when a note is written.</li>
  * </ul>
@@ -49,30 +49,39 @@ public final class LedgerHud {
     static boolean notesUnread;
 
     /** Stand-in icons per skill until the Ledger's skill sprites land (#218): {@code ledger/skill/<id>} wins when present. */
-    static final Map<Skill, Item> ICONS = new EnumMap<>(Skill.class);
+    static final Map<Skill, Item> ICONS = new HashMap<>();
 
     static {
         ICONS.put(Skill.MINING, Items.IRON_PICKAXE);
         ICONS.put(Skill.LOGGING, Items.IRON_AXE);
         ICONS.put(Skill.FARMING, Items.WHEAT);
+        ICONS.put(Skill.HUSBANDRY, Items.LEAD);
+        ICONS.put(Skill.FORAGING, Items.SWEET_BERRIES);
+        ICONS.put(Skill.HUNTING, Items.LEATHER);
         ICONS.put(Skill.FISHING, Items.FISHING_ROD);
         ICONS.put(Skill.EXPLORATION, Items.COMPASS);
         ICONS.put(Skill.TRADE, Items.EMERALD);
         ICONS.put(Skill.AGILITY, Items.FEATHER);
         ICONS.put(Skill.SMITHING, Items.ANVIL);
+        ICONS.put(Skill.GUNSMITHING, Items.TRIPWIRE_HOOK);
         ICONS.put(Skill.ENGINEERING, Items.PISTON);
         ICONS.put(Skill.ARCANA, Items.AMETHYST_SHARD);
+        ICONS.put(Skill.ENCHANTING, Items.ENCHANTED_BOOK);
         ICONS.put(Skill.ALCHEMY, Items.GLASS_BOTTLE);
         ICONS.put(Skill.COOKING, Items.BREAD);
         ICONS.put(Skill.CONSTRUCTION, Items.BRICKS);
         ICONS.put(Skill.TAILORING, Items.STRING);
-        ICONS.put(Skill.BLADES, Items.IRON_SWORD);
-        ICONS.put(Skill.BLUNT, Items.MACE);
-        ICONS.put(Skill.POLEARMS, Items.TRIDENT);
+        ICONS.put(Skill.GEMCUTTING, Items.DIAMOND);
+        ICONS.put(Skill.WARRIOR, Items.IRON_SWORD);
+        ICONS.put(Skill.SENTINEL, Items.SHIELD);
         ICONS.put(Skill.ARCHERY, Items.BOW);
+        ICONS.put(Skill.GUNNERY, Items.FIRE_CHARGE);
         ICONS.put(Skill.CHANNELING, Items.BLAZE_ROD);
+        ICONS.put(Skill.WARDING, Items.GLISTERING_MELON_SLICE);
         ICONS.put(Skill.SUMMONING, Items.BONE);
-        ICONS.put(Skill.DEFENSE, Items.SHIELD);
+        ICONS.put(Skill.PERFORMANCE, Items.GOAT_HORN);
+        ICONS.put(Skill.THROWING, Items.TRIDENT);
+        ICONS.put(Skill.SIEGECRAFT, Items.TNT);
     }
 
     private LedgerHud() {}
@@ -82,7 +91,7 @@ public final class LedgerHud {
     static void gain(Ledger.Gain g) {
         long now = System.currentTimeMillis();
         Line line = training;
-        if (line == null || line.skill != g.skillEnum() || line.until <= now) line = new Line(g.skillEnum());
+        if (line == null || line.skill != g.skillOf() || line.until <= now) line = new Line(g.skillOf());
         line.amount += g.amount();
         line.level = g.level();
         line.fraction = g.fraction();
@@ -93,7 +102,7 @@ public final class LedgerHud {
     }
 
     static void hud(Ledger.Hud h) {
-        boolean more = h.perkFree() > hud.perkFree() || h.picksFree() > hud.picksFree() || h.featsFree() > hud.featsFree();
+        boolean more = h.drafts() > hud.drafts();
         if (more && h.waiting()) remindUntil = System.currentTimeMillis() + REMIND_MS;
         hud = h;
     }

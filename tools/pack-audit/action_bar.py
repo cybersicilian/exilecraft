@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Audit: no on-screen text from our mods' Java, outside an explicit allow-list (#518).
+"""Audit: no on-screen or chat text from our mods' Java, outside an explicit allow-list (#518, #665).
 
 Ian's rule (docs/feedback.md): feedback is diegetic. The client drops every action-bar message (Exile Core's
 mixin/ActionBarMixin), so a `displayClientMessage(..., true)` in our code is a message nobody sees; it belongs to the
-Cue kit (exile_core/cue/Cue.java) instead. Title cards are out too (#247). This check reads the Java sources of
+Cue kit (exile_core/cue/Cue.java) instead. Title cards are out too (#247), and so is game information sent to a
+player's chat with `sendSystemMessage` (#665): commands answer through their CommandSourceStack. This check reads the Java sources of
 mods/exile-* and fails on any call below in a file the allow-list does not name, and on allow-list entries that no
-longer match anything (so the list only shrinks).
+longer match anything (so the list only shrinks). A method of ours that makes such a call is a wrapper (a bench's
+`say`, say): calling it from another file (`Bench.say(...)`, or a bare `say(...)` in a class that extends Bench) counts
+as a call too, wrappers of wrappers included, so allow-listing a helper never hides its callers.
 
 Run: python3 tools/pack-audit/action_bar.py   (exit 1 lists the offenders)
      python3 tools/pack-audit/action_bar.py --third-party   (lists pack mods whose jars send such text, #245)
@@ -23,7 +26,10 @@ GRADLE_CACHE = pathlib.Path.home() / ".gradle/caches/modules-2/files-2.1"
 # What puts words on the HUD: the action bar (from the server or the client) and title cards.
 NAMES = ("displayClientMessage|setOverlayMessage|setActionBarText|ClientboundSetActionBarTextPacket"
          "|ClientboundSetTitleTextPacket|ClientboundSetSubtitleTextPacket")
-CALLS = re.compile(rf"\b({NAMES})\b")
+# Chat to a player: only a call counts (a test player's override declares it); jars are not scanned for it (every mod
+# that has a command names it).
+CHAT = r"\.\s*sendSystemMessage\s*\("
+CALLS = re.compile(rf"\b({NAMES})\b|{CHAT}")
 NEEDLES = re.compile(NAMES.encode())
 
 # Files allowed to name a call above, each with its reason. Globs are relative to the repository root.
@@ -41,15 +47,72 @@ def sources(root=ROOT):
         yield path.relative_to(root)
 
 
+# A method declaration, up to its body's brace: modifiers, a return type, the name, an opening parenthesis, and no
+# assignment or semicolon (a statement).
+DECL = re.compile(r"^\s*((?:(?:public|protected|private|static|final|synchronized|abstract|default)\s+)*)"
+                  r"(?:<[^>]+>\s+)?\w[\w.<>\[\]?, ]*?\s+(\w+)\s*\([^=;]*$")
+NOT_TYPES = {"return", "new", "throw", "else", "if", "for", "while", "switch", "catch", "case", "do", "try", "yield"}
+
+
+def declares(code):
+    """(method name, private?) when this line declares a method, else None."""
+    d = DECL.match(code.split("{", 1)[0])
+    return (d.group(2), "private" in d.group(1).split()) if d and code.split()[0] not in NOT_TYPES else None
+
+
+def code_lines(path):
+    """(line number, code without a trailing // comment, raw line) for each line that is not a comment."""
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        code = line.split("//", 1)[0]
+        if not code.lstrip().startswith(("*", "/*", "import ")):
+            yield n, code, line
+
+
+def method_of(lines, n):
+    """The method whose declaration last precedes line n, as (name, private?), or None."""
+    return next((d for m, code, _ in reversed(lines) if m <= n and (d := declares(code))), None)
+
+
 def hits(root=ROOT):
-    """Every call above: (relative path, line number, line)."""
-    out = []
-    for rel in sources(root):
-        for n, line in enumerate((root / rel).read_text(encoding="utf-8").splitlines(), 1):
-            code = line.split("//", 1)[0]
-            if CALLS.search(code) and not code.lstrip().startswith(("*", "/*", "import ")):
-                out.append((rel.as_posix(), n, line.strip()))
-    return out
+    """Every call above, direct or through one of our wrappers: (relative path, line number, line)."""
+    files = {rel: list(code_lines(root / rel)) for rel in sources(root)}
+    found = {}
+
+    def scan(match):
+        """Records each new matching line; returns the non-private methods those lines sit in (new wrappers)."""
+        out = set()
+        for rel, lines in files.items():
+            for n, code, line in lines:
+                if (rel, n) not in found and match(rel, code):
+                    found[(rel, n)] = line.strip()
+                    m = method_of(lines, n)
+                    if m and not m[1]:
+                        out.add((rel.stem, m[0]))
+        return out
+
+    wrappers, new = set(), scan(lambda rel, code: CALLS.search(code))
+    while new - wrappers:
+        new -= wrappers
+        wrappers |= new
+        new = scan(callers(new, files))
+    return sorted((rel.as_posix(), n, line) for (rel, n), line in found.items())
+
+
+def callers(wrappers, files):
+    """A test for a line in another file that calls one of these wrappers: Class.method(...) anywhere, or a bare
+    method(...) in a class that extends Class. Declarations (an override) are not calls."""
+    owners = {c for c, _ in wrappers}
+    qualified = re.compile("|".join(rf"\b{c}\s*\.\s*{m}\s*\(" for c, m in wrappers))
+    parents = {rel: {c for c in owners if re.search(rf"\bextends\s+{c}\b", "\n".join(x[1] for x in lines))}
+               for rel, lines in files.items()}
+
+    def match(rel, code):
+        if rel.stem in owners or declares(code):
+            return False
+        if qualified.search(code):
+            return True
+        return any(re.search(rf"(?<![.\w]){m}\s*\(", code) for c, m in wrappers if c in parents[rel])
+    return match
 
 
 def allowed(path, allow=ALLOWED):
@@ -122,13 +185,13 @@ def main():
     for path, n, line in bad:
         print(f"{path}:{n}: {line}")
     if bad:
-        print(f"{len(bad)} on-screen text call(s) in our mods; use the Cue kit (docs/feedback.md) or allow-list the "
-              f"file with a reason in tools/pack-audit/action_bar.py.")
+        print(f"{len(bad)} on-screen or chat text call(s) in our mods, direct or through a wrapper; use the Cue kit "
+              f"(docs/feedback.md) or allow-list the file with a reason in tools/pack-audit/action_bar.py.")
     for g in stale:
         print(f"Stale allow-list entry (nothing matches it any more, remove it): {g}")
     if bad or stale:
         return 1
-    print(f"No action-bar or title text in our mods outside {len(ALLOWED)} allow-listed file group(s).")
+    print(f"No action-bar, title or chat text in our mods outside {len(ALLOWED)} allow-listed file group(s).")
     return 0
 
 

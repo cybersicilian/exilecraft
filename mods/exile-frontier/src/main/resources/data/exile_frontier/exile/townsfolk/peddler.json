@@ -24,5 +24,12 @@
     "grain",
     "create_parts",
     "tinkers_parts"
+  ],
+  "likes": [
+    "exile_frontier:wayfinder",
+    "#minecraft:is_beach"
+  ],
+  "dislikes": [
+    "#c:is_snowy"
   ]
 }

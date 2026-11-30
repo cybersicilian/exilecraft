@@ -262,7 +262,9 @@ R(A, "apotheosis:gem_case", "Gem Case", "block", 2, "Gem storage", "keep", "exil
 R(A, "apotheosis:ender_gem_case", "Ender Gem Case", "block", 8, "Shared gem storage", "keep", "exile:workbench", "construction", 55)
 for s, a in [("socketing", 2), ("withdrawal", 3), ("unnaming", 1), ("rebirth", 5), ("enhancement", 5), ("malice", 4), ("supremacy", 8)]:
     R(A, f"apotheosis:sigil_of_{s}", f"Sigil of {s.title()}", "item", a, f"Sigil; Act {a}", "keep")
-R(A, "apotheosis:vial_of_*", "Vials", "item", 3, "Gem extraction, expulsion, unnaming", "keep", "exile:alchemy_bench", "alchemy", 15)
+R(A, "apotheosis:vial_of_extraction", "Vial of Arcane Extraction", "item", 3, "Prying at the vise lifts gems out (#685)", "cut", mechanism="none", replaced_by="prying at exile_tinkers:gunsmith_vise", notes="Not an item in Apotheosis 8.9 (1.21.1); the Sigil of Withdrawal is the paid route")
+R(A, "apotheosis:vial_of_expulsion", "Vial of Searing Expulsion", "item", 3, "Prying at the vise lifts gems out (#685)", "cut", mechanism="none", replaced_by="prying at exile_tinkers:gunsmith_vise", notes="Not an item in Apotheosis 8.9 (1.21.1); Gemcutting decides whether a pried gem survives")
+R(A, "apotheosis:vial_of_unnaming", "Vial of Unnaming", "item", 3, "Unnaming", "keep", "exile:alchemy_bench", "alchemy", 15)
 R(A, "apotheosis:lucky_foot", "Lucky Rabbit's Foot", "item", 1, "Loot", "keep")
 R(A, "apotheosis:star_cube", "Star Cube", "item", 7, "Loot", "keep")
 R(A, "apotheosis:ender_lead", "Ender Lead", "item", 8, "Carries a mob", "keep")
@@ -287,6 +289,7 @@ R(A, "mechanic:apotheosis:world_tiers", "World tiers", "mechanic", 0, "Haven act
 R(A, "mechanic:apotheosis:wanderer_trades", "Wandering trader trades", "mechanic", 0, "Emerald trades and vanilla gear: all Apotheosis trades are off", "cut", mechanism="datapack", replaced_by="Exile Commons coin trades")
 R(A, "mechanic:apotheosis:salvaging_vanilla", "Salvaging vanilla gear", "mechanic", 0, "Vanilla gear is gone", "cut", mechanism="datapack", replaced_by="salvaging affixed Tinkers gear")
 R(A, "mechanic:apotheosis:potion_charms", "Potion charms", "mechanic", 0, "Cut (decision)", "cut", mechanism="datapack", replaced_by="exile_core:flask")
+R(A, "mechanic:apotheosis:smithing_socketing", "Socketing at the smithing table", "mechanic", 0, "Gems are set and pried, and sigils struck, at the vise (#685)", "cut", mechanism="core-hook", replaced_by="exile_tinkers:gunsmith_vise", notes="exile_tinkers recipe rules remove socketing, widthdrawal and sigil_add_sockets")
 R(A, "structure:apotheosis:tower_*", "Tome towers", "structure", 2, "Overworld; loot rewritten to the Frontier band", "loot", mechanism="datapack")
 R(A, "structure:apotheosis:boss_dungeon*", "Boss dungeons", "structure", 1, "Overworld underground; loot rewritten", "loot", mechanism="datapack")
 R(A, "structure:apotheosis:rogue_spawner*", "Rogue spawners", "structure", 0, "Overworld caves; spawners can't be harvested", "loot", mechanism="datapack")

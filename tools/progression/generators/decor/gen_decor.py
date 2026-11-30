@@ -153,7 +153,8 @@ row(m, "handcrafted:hammer", 0, "Planks and sticks at the workbench", "keep", "e
     name="Hammer", kind="item", notes="Cycles trim shapes; a building tool, not gear")
 row(m, "handcrafted:fancy_painting", 0, "At the carpentry bench", "keep", "exile:carpentry_bench", "construction",
     kind="item")
-# furniture acts for nether wood / gold
+# furniture acts for nether wood / gold. General rule (tools/progression/check_furniture.py --fix): a furniture
+# row's tier is never below the act its piece unlocks in; run it after regenerating.
 for k, v in hc.items():
     p = k.split(":")[1]
     if p.startswith(("crimson_", "warped_")):

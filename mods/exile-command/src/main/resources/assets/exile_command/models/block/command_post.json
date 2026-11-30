@@ -1,11 +1,11 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "particle": "minecraft:block/dark_oak_planks",
-  "top": "minecraft:block/cartography_table_top",
-  "wood": "minecraft:block/dark_oak_planks",
-  "leg": "minecraft:block/dark_oak_log",
-  "brass": "minecraft:block/copper_block"
+  "particle": "exile_command:block/command_post_apron",
+  "top": "exile_command:block/command_post_top",
+  "wood": "exile_command:block/command_post_apron",
+  "leg": "exile_command:block/command_post_leg",
+  "brass": "exile_command:block/command_post_brass"
  },
  "elements": [
   {
@@ -364,6 +364,278 @@
       0,
       6,
       2
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2,
+    1.5
+   ],
+   "to": [
+    13,
+    4,
+    2.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      2,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      2,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2,
+    13.5
+   ],
+   "to": [
+    13,
+    4,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      2,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      2,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    2,
+    3
+   ],
+   "to": [
+    2.5,
+    4,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      2,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      2,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    2,
+    3
+   ],
+   "to": [
+    14.5,
+    4,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      2,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      2,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#wood",
+     "uv": [
+      0,
+      2,
+      10,
+      4
      ]
     }
    }

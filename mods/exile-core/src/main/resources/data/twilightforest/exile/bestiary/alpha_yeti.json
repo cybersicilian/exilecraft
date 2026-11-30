@@ -1,0 +1,12 @@
+{
+  "entity": "twilightforest:alpha_yeti",
+  "kind": "boss",
+  "act": 6,
+  "level": 40,
+  "habitat": [
+    "twilightforest:yeti_cave"
+  ],
+  "drops": "twilightforest:entities/alpha_yeti",
+  "lore": "exile_core.bestiary.twilightforest.alpha_yeti.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.alpha_yeti.behaviour"
+}

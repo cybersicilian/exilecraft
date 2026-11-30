@@ -10,12 +10,18 @@
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
-    "ae2.InscriberCleanRoomMixin"
+    "pack.CraftingUpgradeStationMixin",
+    "ae2.InscriberCleanRoomMixin",
+    "goety.SoulEnergyMixin",
+    "goety.DarkAltarSoulsMixin",
+    "vitae.AnimaBodyBarMixin",
+    "botania.ManaItemHandlerBodyBarMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
-    "enderio.client.FacadeRevealMixin"
+    "enderio.client.FacadeRevealMixin",
+    "jumpoverfences.client.FenceHopMixin"
   ],
   "injectors": {
     "defaultRequire": 1

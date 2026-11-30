@@ -2,6 +2,35 @@
   "family": "nature",
   "about": "Living things and the calendar: Dynamic Trees is the one tree system (growth and felling), Serene Seasons the one season clock, Complicated Bees the one breeding and genetics system, Bok's Butterflies the bug collecting.",
   "mods": {
+    "mysticalagradditions": {
+      "name": "Mystical Agradditions",
+      "subsystems": {
+        "insanium": {
+          "name": "Insanium and the boss seeds",
+          "pillar": "make",
+          "act": 9,
+          "role": "A sixth grist above pure grist that grows the boss materials (Nether Stars, Dragon Eggs, Gaia Spirits), plus one paxel per grist.",
+          "takes": [
+            {
+              "from": "mysticalagriculture:resource_crops",
+              "via": "host",
+              "what": "the infusion altar, grist and farmland"
+            },
+            {
+              "from": "oritech:machines",
+              "via": "material",
+              "what": "a Prometheum ingot per Insanium"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Farming 65"
+            }
+          ],
+          "leaf": "boss materials without the fight, at the end of the ladder"
+        }
+      }
+    },
     "dynamictrees": {
       "name": "Dynamic Trees",
       "subsystems": {
@@ -121,6 +150,18 @@
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "Farming"},
             {"from": "minecraft:farming", "via": "place", "what": "farmland and crops"}
+          ]}
+      }
+    },
+    "enhancedcelestials": {
+      "name": "Enhanced Celestials",
+      "subsystems": {
+        "lunar_events": {"name": "Lunar events (blood, blue, harvest and super moons)", "pillar": "survive", "act": 0,
+          "role": "Random overworld nights change the night: a blood moon doubles monster spawns and blocks sleep, a harvest moon gives better harvests; the blue moon's chest luck is emptied (fit: #613).",
+          "leaf": "A night event; nothing is made from it.",
+          "takes": [
+            {"from": "minecraft:mobs", "via": "host", "what": "blood moons raise the overworld's monster spawns"},
+            {"from": "minecraft:farming", "via": "host", "what": "harvest moons improve crop harvests"}
           ]}
       }
     }

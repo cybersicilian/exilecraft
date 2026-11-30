@@ -385,6 +385,14 @@ lines, and the mirrors must keep turning.
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Mirrors aim in 8 facings.
+- Failed Octave: surviving bells Solo in phase 3.
+- Material: Prismium with Lit.
+
+The questions as the planning pass left them:
+
 1. **Do prism mirrors aim or bounce?** The plan has them aim: a beam leaves along the pane's facing, whatever angle
    it came in at. That makes 8 positions per mirror, "home" is one notch, and every path can be drawn and read. The
    other options are true angle-of-incidence reflection, which is more physical but makes paths hard to predict at a

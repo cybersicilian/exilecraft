@@ -88,7 +88,7 @@
     }
   },
   "looks": {
-    "_about": "How code-drawn entities look in game, for their wiki icon when no model or tools/wiki/portraits picture exists: {like: vanilla mob, texture?} or {item: id}. Keep in step with the mod's renderers.",
+    "_about": "How code-drawn entities look in game, for their wiki icon when no model or tools/wiki/portraits picture exists: {like: vanilla mob, texture?}, {item: id}, {texture: key}, {face: skin}, {entity: texture} or {as: another page's id}. Keep in step with the mod's renderers.",
     "exile_frontier:slag_regent": {
       "like": "blaze"
     },
@@ -236,7 +236,216 @@
     "gravestone:player_ghost": {
       "like": "zombie",
       "texture": "minecraft:entity/player/wide/steve"
+    },
+    "amendments:tool_hook": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "copycats:wrapped_copycat": {
+      "texture": "create:block/copycat_base"
+    },
+    "create:crushing_wheel_controller": {
+      "item": "create:crushing_wheel"
+    },
+    "create:water_wheel_structure": {
+      "item": "create:large_water_wheel"
+    },
+    "dynamictrees:trunk_shell": {
+      "item": "minecraft:oak_log"
+    },
+    "oritech:framed_superconductor": {
+      "item": "oritech:superconductor"
+    },
+    "sophisticatedbackpacks:iron_backpack": {
+      "item": "sophisticatedbackpacks:backpack"
+    },
+    "sophisticatedbackpacks:diamond_backpack": {
+      "item": "sophisticatedbackpacks:backpack"
+    },
+    "sophisticatedbackpacks:netherite_backpack": {
+      "item": "sophisticatedbackpacks:backpack"
+    },
+    "supplementaries:jar_tinted": {
+      "item": "minecraft:tinted_glass"
+    },
+    "tconstruct:slimy_mud_green": {
+      "texture": "tconstruct:block/slime/dirt/earth"
+    },
+    "tconstruct:slimy_mud_blue": {
+      "texture": "tconstruct:block/slime/dirt/sky"
+    },
+    "tconstruct:slimy_mud_magma": {
+      "texture": "tconstruct:block/slime/dirt/ichor"
+    },
+    "apotheosis:invaders": {
+      "as": "minecraft:zombie"
+    },
+    "apotheosis:treasure_goblin": {
+      "item": "apotheosis:gem"
+    },
+    "ars_nouveau:wilden_boss": {
+      "as": "ars_nouveau:wilden_guardian"
+    },
+    "botania:gaia_guardian": {
+      "face": "minecraft:entity/player/wide/steve"
+    },
+    "incendium:hovering_inferno": {
+      "as": "minecraft:blaze"
+    },
+    "integrated_aether:keeper_of_meridian": {
+      "item": "integrated_aether:keepers_seal"
+    },
+    "integrated_aether:keeper_of_suns": {
+      "item": "integrated_aether:keepers_seal"
+    },
+    "integrated_aether:keeper_of_tides": {
+      "item": "integrated_aether:keepers_seal"
+    },
+    "integrated_aether:keeper_of_winds": {
+      "item": "integrated_aether:keepers_seal"
+    },
+    "neovitae:foreman": {
+      "entity": "neovitae:entity/daemonium_doloris"
+    },
+    "ae2:annihilation_plane": {
+      "item": "ae2:annihilation_core"
+    },
+    "ars_nouveau:novice_spell_book": {
+      "item": "ars_nouveau:worn_notebook"
+    },
+    "ars_nouveau:apprentice_spell_book": {
+      "item": "ars_nouveau:worn_notebook"
+    },
+    "ars_nouveau:archmage_spell_book": {
+      "item": "ars_nouveau:worn_notebook"
+    },
+    "ars_nouveau:lava_lily": {
+      "item": "ars_nouveau:lily"
+    },
+    "chemlib:lithium_dust": {
+      "texture": "chemlib:item/compound_dust_layer_0"
+    },
+    "chemlib:lithium_ingot": {
+      "texture": "chemlib:item/tin_ingot"
+    },
+    "chemlib:iridium_plate": {
+      "item": "create:iron_sheet"
+    },
+    "complicated_bees:drone": {
+      "item": "complicated_bees:princess"
+    },
+    "create_mobile_packages:drone_port": {
+      "item": "create_mobile_packages:bee_port"
+    },
+    "create_things_and_misc:diluted_bonemeal_bucket": {
+      "item": "minecraft:milk_bucket"
+    },
+    "exile_core:melon_juice": {
+      "item": "farmersdelight:melon_juice"
+    },
+    "fluid:c:argon": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:celestech:argon": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:celestech:helium": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:celestech:nitrogen": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:c:liquid_hydrogen": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:c:steam": {
+      "item": "oritech:still_steam_bucket"
+    },
+    "fluid:c:molten_metals": {
+      "item": "minecraft:lava_bucket"
+    },
+    "gnkinetics:planetary_gear_struct": {
+      "item": "gnkinetics:planetary_gear"
+    },
+    "gnkinetics:ring_gear_struct": {
+      "item": "gnkinetics:ring_gear"
+    },
+    "mcwwindows:stripped_crimson_window": {
+      "item": "mcwwindows:crimson_window"
+    },
+    "mcwwindows:stripped_warped_window": {
+      "item": "mcwwindows:warped_window"
+    },
+    "neovitae:essentia_vitae_bucket": {
+      "item": "minecraft:lava_bucket"
+    },
+    "petrolsparts:coaxial_gear": {
+      "item": "create:cogwheel"
+    },
+    "petrolsparts:large_coaxial_gear": {
+      "item": "create:large_cogwheel"
+    },
+    "tconstruct:flint_and_brick": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "exile_tinkers:socket": {
+      "item": "tconstruct:modifier_crystal"
+    },
+    "ars_nouveau:dummy": {
+      "face": "minecraft:entity/player/wide/steve"
+    },
+    "botania:diluted_ender_essence_cloud": {
+      "item": "botania:diluted_ender_essence"
+    },
+    "botania:pure_ender_essence_cloud": {
+      "item": "botania:pure_ender_essence"
+    },
+    "botania:ender_essence_flask": {
+      "texture": "botania:item/alfglass_flask"
+    },
+    "botania:mana_pool_minecart": {
+      "as": "botania:mana_pool"
+    },
+    "botania:pink_wither": {
+      "as": "minecraft:wither"
+    },
+    "exile_commons:coin_shot": {
+      "item": "exile_commons:copper_coin"
+    },
+    "exile_legends:peddler": {
+      "face": "exile_frontier:entity/resident/peddler"
+    },
+    "exile_legends:wayfarer": {
+      "face": "exile_frontier:entity/resident/peddler"
+    },
+    "exile_legends:shade": {
+      "face": "minecraft:entity/player/wide/steve"
+    },
+    "irons_artifice:drowned_pirate": {
+      "as": "minecraft:drowned"
+    },
+    "twilightforest:upper_goblin_knight": {
+      "as": "twilightforest:lower_goblin_knight"
+    },
+    "twilightforest:harbinger_cube": {
+      "item": "twilightforest:cube_talisman"
+    },
+    "twilightforest:roving_cube": {
+      "item": "twilightforest:cube_talisman"
     }
+  },
+  "iconless": {
+    "_about": "Pages that stay without an icon on purpose (#311), left out of 'Pages without a sprite', each with why.",
+    "minecraft:air": "nothing to draw: air has no icon in game either",
+    "minecraft:cave_air": "nothing to draw: air has no icon in game either",
+    "minecraft:void_air": "nothing to draw: air has no icon in game either",
+    "botania:thrown_item": "a technical entity: an item in flight, drawn as that item",
+    "botania:mana_burst": "a technical entity: a beam of mana, drawn as particles",
+    "botania:manastorm_epicenter": "a technical entity: the Manastorm's centre, drawn as particles",
+    "botania:gaia_trap": "a technical entity: the Gaia Guardian's landmine, drawn as particles",
+    "celestech:drone_bolt": "a projectile: the combat drone's round, drawn as a streak",
+    "twilightforest:plateau_boss": "Twilight Forest leaves the Final Plateau's boss unfinished: no model or texture",
+    "minecraft:ominous_banner": "a banner is drawn by code from its patterns: no flat icon to borrow",
+    "exile_core:hunt_banner": "a banner is drawn by code from its patterns: no flat icon to borrow"
   },
   "tables": [
     {
@@ -534,20 +743,20 @@
     },
     {
       "slug": "guide-skills",
-      "title": "Skills and perks",
-      "blurb": "21 skills, the character level, perks and feats.",
+      "title": "How you grow",
+      "blurb": "Practice, the skills it shows you, and the hand each level deals.",
       "from": [
         [
           "skills-and-perks.md",
-          "Three axes, no overlap"
+          "Practice"
         ],
         [
           "skills-and-perks.md",
-          "How XP is earned"
+          "A skill shows itself"
         ],
         [
           "skills-and-perks.md",
-          "Character level, perks and feats"
+          "Your character level and the draft"
         ]
       ]
     },

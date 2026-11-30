@@ -1,0 +1,245 @@
+{
+ "seeddelight:cherry": {
+  "calories": 80,
+  "carbs": 4,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 6,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "seeddelight:rosehip": {
+  "calories": 80,
+  "carbs": 4,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 6,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "seeddelight:acorn_kernel": {
+  "calories": 80,
+  "carbs": 4,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 6,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "seeddelight:cherry_ice_cream": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:cherry_jam_jar": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:rosehip_jam_jar": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:rose_cookie": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:rosehip_cake": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:rosehip_pie_slice": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:milk_cherry_mouss": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:sunflower_seed_crisp": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:pinenut_cake": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:rosehip_tea": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:seed_rosehip_pie": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:dried_pumpkin_seed": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:dried_watermelon_seed": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "seeddelight:acorn_bread": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "seeddelight:acorn_tofu": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "seeddelight:sunflower_seed_toast": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "seeddelight:cherry_jam_sandwich": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "seeddelight:rosehip_jam_sandwich": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "seeddelight:cherry_pork": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "seeddelight:pinenut_gruel": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "seeddelight:pinenut_with_meatballs": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "seeddelight:roasted_beef_with_seed": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "seeddelight:seed_tart": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "seeddelight:stir_fried_cabbage_with_acorn": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ }
+}

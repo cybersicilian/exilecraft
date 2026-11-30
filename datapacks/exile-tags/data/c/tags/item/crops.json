@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:crops/almond",
+      "required": false
+    },
+    {
+      "id": "#c:crops/banana",
+      "required": false
+    },
+    {
+      "id": "#c:crops/cashew",
+      "required": false
+    },
+    {
+      "id": "#c:crops/chestnut",
+      "required": false
+    },
+    {
+      "id": "#c:crops/hazelnut",
+      "required": false
+    },
+    {
+      "id": "#c:crops/hops",
+      "required": false
+    },
+    {
+      "id": "#c:crops/macadamia",
+      "required": false
+    },
+    {
+      "id": "#c:crops/pecan",
+      "required": false
+    },
+    {
+      "id": "#c:crops/pistachio",
+      "required": false
+    },
+    {
+      "id": "#c:crops/walnut",
+      "required": false
+    }
+  ]
+}

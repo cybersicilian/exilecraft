@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:blackstone_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_windmill_weave_path",
+      "required": false
+    }
+  ]
+}

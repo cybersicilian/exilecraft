@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
+
 import com.cybersicilian.exile.rules.Turrets;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +28,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * ({@link Turrets#pick}: in range, in sight, raiders first), aims ({@link Turrets#aim}), draws one round from the
  * containers touching it and hands both to its {@link Launcher}. It keeps no ammo of its own.
  */
+@KeepsState.Exempt("saves nothing: rounds are drawn from the containers touching it")
 public final class TurretBlockEntity extends BlockEntity {
     /**
      * Exile Legends tags each invader's persistent data with its run's UUID under this key

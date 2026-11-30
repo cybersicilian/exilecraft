@@ -28,8 +28,10 @@ built to the one-mod rules: no second quest book, no expository on-screen text, 
 - It writes its **notes** (first-steps hint ids) into Notes, if they are not there yet.
 - It sets **learned flags** that other systems may read to allow a verb: `ExileLeads.knows(player, "exile_core:fire")`.
   Flags set so far: `exile_core:stump`, `fire`, `stockpile`, `pottery`, `casting`; `exile_frontier:steam`,
-  `electricity`, `resonance`, `me_network`, `hardmode`. Nothing reads them yet; whether any verb
-  waits on one is Ian's call (#261).
+  `electricity`, `resonance`, `me_network`, `hardmode`. **Closing a lead gates no verb** (#261, default
+  applied, Ian to confirm): anyone who learned a verb by doing it some other way keeps it, and running ahead already
+  ticks the steps, so a gate would rarely bite and could only block. The flags stay data for later readers such as
+  town folk dialogue and Notes.
 - Rarely, it **gives** an item (`give`: a key, a page). No lead gives XP or coins.
 
 ## Data
@@ -89,7 +91,7 @@ Code: rules in `libs/exile-rules/.../rules/leads/` (`LeadBook`, `LeadProgress`, 
 `mods/exile-core/.../exile_core/leads/` (`ExileLeads`, `LeadTable`, `LeadEvents`, `LeadsSaved`); the page in
 `ledger/client/LedgerScreen#leads`. Op commands: `/exile leads list|reset|close <id>|forget <id>`.
 
-Open work: playtest #259, chapters for the other acts #260, flags as gates #261, shared town leads #262, the pinned
+Open work: playtest #259, chapters for the other acts #260, shared town leads #262, the pinned
 lead's next step outside the book #263.
 Check the data with `python3 tools/leads/check_leads.py`: chapters, `after`, notes and lang keys, and every item,
 mob and dimension a step names (`tools/leads/ids.py`). An id must have a progression-ledger row or be named in one of

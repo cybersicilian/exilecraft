@@ -37,7 +37,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li>a quench bath ({@code exile/forging/quench}): quench a hot piece. Steel takes its temper from how hot it was;
  *       other metals just cool (they work-harden instead);</li>
- *   <li>a heat source ({@code heat_sources.json}): heat the piece towards that fire's rung of the heat ladder;</li>
+ *   <li>a heat source ({@link ForgeTable#heatAt}: Exile Core's {@code Heat.at}, else {@code heat_sources.json}):
+ *       heat the piece towards that fire's rung of the heat ladder;</li>
  *   <li>the top of an anvil ({@code anvils.json}): lay it down to work ({@link WorkpieceBlock}).</li>
  * </ul>
  * Sneak-use on a piece turns the part wheel; with an empty hand it lifts the piece. All decisions are server side.
@@ -118,7 +119,7 @@ public final class ForgeEvents {
         if (bath.isPresent()) {
             return quench(player, held, metal.get(), bath.get(), pos, now);
         }
-        Optional<HeatLevel> fire = ForgeTable.heatAt(state);
+        Optional<HeatLevel> fire = ForgeTable.heatAt(level, pos);
         if (fire.isPresent()) {
             heatInHand(player, hand, metal.get(), fire.get(), pos, now);
             return true;

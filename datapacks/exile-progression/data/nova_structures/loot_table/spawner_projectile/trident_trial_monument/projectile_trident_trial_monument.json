@@ -1,0 +1,32 @@
+{
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "functions": [
+    {
+      "function": "minecraft:reference",
+      "name": "nova_structures:loot_modifier"
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty"
+        },
+        {
+          "type": "minecraft:empty"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:special_items/dolphin_splash"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:special_items/curse_linger"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

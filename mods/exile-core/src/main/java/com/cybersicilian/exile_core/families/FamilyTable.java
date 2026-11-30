@@ -15,7 +15,11 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.fml.ModList;
 
-/** Checks declared members against the actual loaded item registry and its resolved tags; members of mods that aren't loaded are skipped. */
+/**
+ * Checks declared members against the actual loaded item registry and its resolved tags. Members and tags of mods that
+ * aren't loaded are skipped (#343, #546), so Core's own GameTest run checks only what it loads; `c:` tags are always
+ * checked, and a loaded mod's missing item or tag is still a gap.
+ */
 public final class FamilyTable extends SimpleJsonResourceReloadListener {
     public static final FamilyTable INSTANCE = new FamilyTable();
     private Map<ResourceLocation, JsonElement> files = Map.of();
@@ -65,7 +69,7 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
 
     void checkMember(List<String> gaps, String prefix, JsonObject member) {
         ResourceLocation id = ResourceLocation.parse(member.get("item").getAsString());
-        if (!ModList.get().isLoaded(id.getNamespace())) return;
+        if (!present(id)) return; // its mod isn't here
         if (!BuiltInRegistries.ITEM.containsKey(id)) {
             gaps.add(prefix + ": missing item " + id);
             return;
@@ -74,8 +78,11 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
                 net.minecraft.resources.ResourceKey.create(Registries.ITEM, id));
         if (member.has("tags")) for (JsonElement tag : member.getAsJsonArray("tags")) {
             ResourceLocation tagId = ResourceLocation.parse(tag.getAsString());
-            if (!ModList.get().isLoaded(tagId.getNamespace()) && !"c".equals(tagId.getNamespace())) continue; // its mod isn't here
+            if (!present(tagId) && !"c".equals(tagId.getNamespace())) continue; // e.g. chipped:andesite without Chipped (#546)
             if (!holder.is(TagKey.create(Registries.ITEM, tagId))) gaps.add(prefix + ": missing tag " + tagId);
         }
     }
+
+    /** Whether the mod that owns this id is loaded. Shared `c:` tags belong to no one mod, so callers check them always. */
+    private static boolean present(ResourceLocation id) { return ModList.get().isLoaded(id.getNamespace()); }
 }

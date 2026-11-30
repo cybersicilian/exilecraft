@@ -1,0 +1,24 @@
+{
+  "category": "building",
+  "key": {
+    "c": {
+      "item": "neovitae:rune_blank"
+    },
+    "o": {
+      "tag": "c:obsidians"
+    },
+    "s": {
+      "item": "neovitae:tabula_robur"
+    }
+  },
+  "pattern": [
+    "oso",
+    "scs",
+    "oso"
+  ],
+  "result": {
+    "count": 4,
+    "id": "neovitae:ritual_stone"
+  },
+  "type": "minecraft:crafting_shaped"
+}

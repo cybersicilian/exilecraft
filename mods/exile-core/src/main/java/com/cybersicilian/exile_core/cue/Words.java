@@ -34,6 +34,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  *   <li>{@link #letter}: news from somewhere else (an outpost's upkeep), delivered as a sealed letter into the
  *       player's pack, to be read when they like.</li>
  * </ul>
+ * Talking to someone face to face opens {@link Talk}'s box instead: their line and buttons at the top of the screen,
+ * for that player only (Ian, 2026-11-29: townsfolk talk as Terraria's NPCs do).
  * The chat box is for players and commands. Client side: {@code cue.client.SpeechRenderer}.
  */
 public final class Words {

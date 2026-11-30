@@ -75,7 +75,9 @@ public final class ScrollWashGameTest {
         p.setItemInHand(InteractionHand.MAIN_HAND, scroll(fireball, 1));
         helper.getLevel().getBlockState(at).useItemOn(p.getMainHandItem(), helper.getLevel(), p, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
-        helper.assertTrue(p.getMainHandItem().isEmpty(), "the scroll went in");
+        // The ink comes back into the emptied hand (the first free slot), so look for the scroll, not an empty hand.
+        helper.assertTrue(p.getInventory().countItem(ItemRegistry.SCROLL.get()) == 0,
+                "the scroll went in (the hand holds " + p.getMainHandItem() + ")");
         helper.assertTrue(be.waterLevels() == AlchemistCauldronBlockEntity.WATER_FULL - 1, "washing takes a third of the water");
         InkItem want = InkItem.getInkForRarity(fireball.getRarity(1));
         int ink = p.getInventory().countItem(want);

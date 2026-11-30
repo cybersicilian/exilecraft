@@ -45,14 +45,22 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.Merchant;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 
 /**
  * The world representation of a Commons person. The settlement ledger owns their state; the entity shows it: a look
  * chosen from their id and trade ({@link Wearer}, drawn by FolkRenderer), and a day spent at work, at the square and
- * in a bed they claim ({@link FolkDay}).
+ * in a bed they claim ({@link FolkDay}). A worker keeps shop for their trade ({@link TownShop}) as a vanilla
+ * {@link Merchant}, so their own trade window and Fuzs' Trading Post both reach it; whoever they refuse service is
+ * refused there too.
  */
-public class TownspersonEntity extends PathfinderMob implements Wearer {
+public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant, com.cybersicilian.exile_core.cue.Talker {
     private static final EntityDataAccessor<String> SPECIALIST =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SKIN =
@@ -61,6 +69,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> SLIM =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> CHILD =
+            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BOOLEAN);
     private static BiConsumer<TownspersonEntity, Player> boundInteraction = (person, player) -> {};
     /** Guards take on enemies this close to the town's centre. */
     public static final int GUARD_RANGE = 40;
@@ -68,6 +78,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
     @Nullable private BlockPos bed;
     private boolean bound;
     private final FolkDay day = new FolkDay(this);
+    @Nullable private Player customer;
+    @Nullable private TownShop.Stall stall;
 
     public TownspersonEntity(EntityType<? extends TownspersonEntity> type, Level level) {
         super(type, level);
@@ -93,6 +105,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
         builder.define(SKIN, "");
         builder.define(OUTFIT, "");
         builder.define(SLIM, false);
+        builder.define(CHILD, false);
     }
 
     @Override protected void registerGoals() {
@@ -166,7 +179,17 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
     @Nullable public BlockPos home() { return home; }
 
     /** On a duty that fights: the town watch. */
-    public boolean isGuard() { return !bound && Duties.is(outfit()); }
+    public boolean isGuard() { return !bound && !isBaby() && Duties.is(outfit()); }
+
+    /** A child of the town (the ledger's {@code Townsperson#isChild}): drawn and sized as vanilla draws a baby. */
+    @Override public boolean isBaby() { return entityData.get(CHILD); }
+
+    public void setChild(boolean child) { entityData.set(CHILD, child); }
+
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (CHILD.equals(key)) refreshDimensions(); // half height while a child, on both sides
+    }
 
     @Nullable public BlockPos bed() { return bed; }
 
@@ -182,6 +205,26 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
         return Optional.empty();
     }
 
+    // Talk (TownTalk): who is talking to them, so they stand still and face them until the box closes.
+    @Nullable private Player listener;
+    private long listenUntil;
+
+    /** Talks to {@code player} for the next half minute (null ends it). */
+    void listenTo(@Nullable Player player) {
+        listener = player;
+        listenUntil = level().getGameTime() + 600;
+    }
+
+    @Override public void choose(net.minecraft.server.level.ServerPlayer player, String option) {
+        TownTalk.choose(player, this, option);
+    }
+
+    Optional<SettlementData.Town> talkTown(ServerLevel level) { return town(level); }
+
+    Optional<Townsperson> talkPerson(ServerLevel level) { return person(level); }
+
+    boolean refusesTalk(ServerLevel level, Player player) { return refuses(level, player); }
+
     private Optional<Townsperson> person(ServerLevel level) {
         for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
             Optional<Townsperson> person = town.settlement.person(getUUID());
@@ -196,6 +239,23 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
             boundInteraction.accept(this, player);
             return InteractionResult.sidedSuccess(false);
         }
+        if (refuses(server, player)) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, this);
+            return InteractionResult.sidedSuccess(false);
+        }
+        Optional<SettlementData.Town> home = town(server);
+        if (home.isPresent() && player instanceof net.minecraft.server.level.ServerPlayer commissioner && residentId()
+                .map(id -> com.cybersicilian.exile_commons.commission.Commissions.interact(server, home.get(), id, this, commissioner))
+                .orElse(false)) {
+            return InteractionResult.sidedSuccess(false);
+        }
+        // Talking opens the box with their line and buttons (TownTalk), as Terraria's townsfolk talk.
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp && !isSleeping()) TownTalk.greet(sp, this);
+        return InteractionResult.sidedSuccess(false);
+    }
+
+    /** True when this person won't serve the player: hostile, or a service gate of theirs is unmet. */
+    private boolean refuses(ServerLevel server, Player player) {
         Optional<Townsperson> person = person(server);
         int relationship = person.map(p -> p.relationship(player.getUUID())).orElse(0);
         ResidentDefinition definition = residentId().map(ResidentDefinitions::get).orElse(null);
@@ -224,21 +284,45 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
                 default -> conditions.add(new ServiceGate.LedgerObjective("unknown_service_gate"));
             }
         }
-        if (ServiceGate.firstUnmet(conditions, context).isPresent()) {
-            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, this);
-            return InteractionResult.sidedSuccess(false);
-        }
-        Optional<SettlementData.Town> home = town(server);
-        if (home.isPresent() && residentId().map(id -> com.cybersicilian.exile_commons.commission.Commissions
-                .interact(server, home.get(), id, player)).orElse(false)) {
-            return InteractionResult.sidedSuccess(false);
-        }
-        if (definition != null && !definition.dialogue().greet().isEmpty()) {
-            String line = definition.dialogue().greet().get(random.nextInt(definition.dialogue().greet().size()));
-            Cue.say(this, Component.translatable(line));
-        }
-        return InteractionResult.sidedSuccess(false);
+        return ServiceGate.firstUnmet(conditions, context).isPresent();
     }
+
+    // Merchant: the shop this person keeps (TownShop). Offers are priced afresh for each visit and held while it lasts.
+
+    @Override public void setTradingPlayer(@Nullable Player player) {
+        customer = player;
+        if (player == null) stall = null;
+        else if (stall != null && level() instanceof ServerLevel server && refuses(server, player)) {
+            stall.offers().forEach(MerchantOffer::setToOutOfStock); // reached through a Trading Post: refused there too
+        }
+    }
+
+    @Nullable @Override public Player getTradingPlayer() { return customer; }
+
+    @Override public MerchantOffers getOffers() {
+        if (!(level() instanceof ServerLevel server) || bound) return stall != null ? stall.offers() : new MerchantOffers();
+        if (stall == null || (customer == null && stall.builtAt() != server.getGameTime())) stall = TownShop.open(server, getUUID());
+        return stall.offers();
+    }
+
+    @Override public void overrideOffers(MerchantOffers offers) {} // client side only; a townsperson's client never trades
+
+    @Override public void notifyTrade(MerchantOffer offer) {
+        offer.increaseUses();
+        if (level() instanceof ServerLevel server && stall != null) TownShop.settle(server, getUUID(), stall, offer, customer);
+    }
+
+    @Override public void notifyTradeUpdated(ItemStack stack) {}
+
+    @Override public int getVillagerXp() { return 0; }
+
+    @Override public void overrideXp(int xp) {}
+
+    @Override public boolean showProgressBar() { return false; }
+
+    @Override public SoundEvent getNotifyTradeSound() { return SoundEvents.ITEM_PICKUP; }
+
+    @Override public boolean isClientSide() { return level().isClientSide; }
 
     @Override public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
@@ -253,7 +337,13 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
 
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
-        if (!bound && level() instanceof ServerLevel server) day.tick(server);
+        if (customer != null && (!customer.isAlive() || customer.isRemoved())) setTradingPlayer(null);
+        if (listener != null && (!listener.isAlive() || level().getGameTime() > listenUntil)) listener = null;
+        Player facing = customer != null ? customer : listener;
+        if (facing != null) {
+            getNavigation().stop(); // stand still for the customer, or whoever is talking to them
+            getLookControl().setLookAt(facing);
+        } else if (!bound && level() instanceof ServerLevel server) day.tick(server);
         if (home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
                 && level().getNearestPlayer(this, 24.0) == null) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
@@ -264,6 +354,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
 
     @Override public void remove(RemovalReason reason) {
         if (reason.shouldDestroy()) setBed(null); // dead or discarded: the bed is free for someone else
+        setTradingPlayer(null); // closes an open trade window
         super.remove(reason);
     }
 
@@ -274,6 +365,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
         tag.putBoolean("Bound", bound);
         tag.putString("Outfit", outfit());
         tag.putBoolean("Slim", slimSkin());
+        if (isBaby()) tag.putBoolean("Child", true);
         if (home != null) tag.putLong("Home", home.asLong());
         if (bed != null) tag.putLong("Bed", bed.asLong());
     }
@@ -285,6 +377,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
         bound = tag.getBoolean("Bound");
         entityData.set(OUTFIT, tag.getString("Outfit"));
         entityData.set(SLIM, tag.getBoolean("Slim"));
+        entityData.set(CHILD, tag.getBoolean("Child"));
         if (tag.contains("Home")) setHome(BlockPos.of(tag.getLong("Home")));
         if (tag.contains("Bed")) bed = BlockPos.of(tag.getLong("Bed"));
     }

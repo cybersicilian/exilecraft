@@ -1,0 +1,49 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "tfmg:fireproof_bricks"
+    },
+    "b": {
+      "tag": "c:player_workstations/furnaces"
+    },
+    "c": {
+      "tag": "c:ingots/electrum"
+    },
+    "f": {
+      "tag": "c:ingots/copper"
+    },
+    "m": {
+      "tag": "c:silicon"
+    },
+    "s": {
+      "item": "oritech:magnetic_coil"
+    }
+  },
+  "pattern": [
+    "fffff",
+    "mFcFm",
+    "ssbss"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:powered_furnace_block"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ]
+}

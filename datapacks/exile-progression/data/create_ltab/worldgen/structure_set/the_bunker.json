@@ -1,0 +1,16 @@
+{
+  "_comment": "Bosses family, world generation #40: switched off, a modern bunker placed in concentric rings about 200 blocks from 0,0, inside the Foundry's Wake exclusion. frequency 0 keeps the set valid.",
+  "structures": [
+    {
+      "structure": "create_ltab:the_bunker",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1,
+    "spacing": 64,
+    "separation": 16,
+    "frequency": 0.0
+  }
+}

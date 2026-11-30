@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.bestiary;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -39,32 +40,36 @@ public final class CritterCatchGameTest {
 
     @GameTest(template = "empty")
     public static void aBucketedCodIsAStudy(GameTestHelper helper) {
-        ServerPlayer p = player(helper);
-        Cod cod = helper.spawn(EntityType.COD, new BlockPos(1, 2, 1));
-        cod.setNoAi(true);
-        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
-        CritterCatch.watch(p, cod);
-        cod.interact(p, InteractionHand.MAIN_HAND);
-        helper.runAfterDelay(2, () -> {
-            if (!p.getMainHandItem().is(Items.COD_BUCKET)) helper.fail("The water bucket should have caught the cod");
-            else if (Bestiary.studies(p).count(COD) != 1 || Bestiary.stage(p, COD) != 1)
-                helper.fail("A caught cod should be one study and page stage 1, got " + Bestiary.studies(p).count(COD));
-            else if (!ExileXp.of(p).progress().seen(BestiaryEntry.firstKey(COD.toString(), 1)))
-                helper.fail("The first catch should pay stage 1's Exploration first");
-            else helper.succeed();
+        Arena.whenLoaded(helper, new BlockPos(-3, 0, -3), new BlockPos(5, 6, 5), () -> {
+            ServerPlayer p = player(helper);
+            Cod cod = helper.spawn(EntityType.COD, new BlockPos(1, 2, 1));
+            cod.setNoAi(true);
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+            CritterCatch.watch(p, cod);
+            cod.interact(p, InteractionHand.MAIN_HAND);
+            helper.runAfterDelay(2, () -> {
+                if (!p.getMainHandItem().is(Items.COD_BUCKET)) helper.fail("The water bucket should have caught the cod");
+                else if (Bestiary.studies(p).count(COD) != 1 || Bestiary.stage(p, COD) != 1)
+                    helper.fail("A caught cod should be one study and page stage 1, got " + Bestiary.studies(p).count(COD));
+                else if (!ExileXp.of(p).progress().seen(BestiaryEntry.firstKey(COD.toString(), 1)))
+                    helper.fail("The first catch should pay stage 1's Exploration first");
+                else helper.succeed();
+            });
         });
     }
 
     @GameTest(template = "empty")
     public static void aCreatureThatDiesIsNoCatch(GameTestHelper helper) {
-        ServerPlayer p = player(helper);
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
-        zombie.setNoAi(true);
-        CritterCatch.watch(p, zombie);
-        zombie.kill();
-        helper.runAfterDelay(2, () -> {
-            if (Bestiary.studies(p).count(ZOMBIE) != 0) helper.fail("A watched creature that died counted as a catch");
-            else helper.succeed();
+        Arena.whenLoaded(helper, new BlockPos(-3, 0, -3), new BlockPos(5, 6, 5), () -> {
+            ServerPlayer p = player(helper);
+            Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+            zombie.setNoAi(true);
+            CritterCatch.watch(p, zombie);
+            zombie.kill();
+            helper.runAfterDelay(2, () -> {
+                if (Bestiary.studies(p).count(ZOMBIE) != 0) helper.fail("A watched creature that died counted as a catch");
+                else helper.succeed();
+            });
         });
     }
 }

@@ -1,0 +1,58 @@
+{
+  "options": [
+    {
+      "id": "chat",
+      "order": 0,
+      "when": []
+    },
+    {
+      "id": "town",
+      "order": 10,
+      "when": [
+        "adult"
+      ]
+    },
+    {
+      "id": "work",
+      "order": 20,
+      "when": [
+        "adult"
+      ]
+    },
+    {
+      "id": "news",
+      "order": 30,
+      "when": [
+        "adult"
+      ]
+    },
+    {
+      "id": "family",
+      "order": 40,
+      "when": []
+    },
+    {
+      "id": "court",
+      "order": 50,
+      "when": [
+        "adult",
+        "single",
+        "regard:trusted"
+      ]
+    },
+    {
+      "id": "start_family",
+      "order": 60,
+      "when": [
+        "spouse"
+      ]
+    },
+    {
+      "id": "part_ways",
+      "order": 70,
+      "when": [
+        "spouse"
+      ]
+    }
+  ]
+}

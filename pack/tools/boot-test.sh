@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 # Installs the pack into pack-run/server (NeoForge dedicated server) and pack-run/client/mods, then boots the server
 # once and keeps the log. Needs Java 21, packwiz and network access to Modrinth, CurseForge and maven.neoforged.net.
+#
+#   PACK_RUN=DIR      install and boot there instead of pack-run (e.g. an APFS clone, `cp -cR pack-run/server DIR/server`,
+#                     so a test does not touch the shared install)
+#   BOOT_NO_INSTALL=1 boot the mods already installed in PACK_RUN (no packwiz, no network)
+#   BOOT_OURS=0       leave out our own mods (default: in, see below)
 set -euo pipefail
 export PATH="$PATH:$HOME/go/bin"  # packwiz installs here via go install
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PACK="$ROOT/pack"
-RUN="$ROOT/pack-run"
+RUN="${PACK_RUN:-$ROOT/pack-run}"
 NEOFORGE="$(sed -n 's/^neoforge = "\(.*\)"/\1/p' "$PACK/pack.toml")"
 BOOT="$RUN/packwiz-installer-bootstrap.jar"
 mkdir -p "$RUN/server" "$RUN/client"
+if [ "${BOOT_NO_INSTALL:-0}" != 1 ]; then
 (cd "$PACK" && packwiz refresh)
 [ -f "$BOOT" ] || curl -fL -o "$BOOT" https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
 
@@ -23,6 +29,26 @@ java -jar "$BOOT" -g -s server "file://$PACK/pack.toml"
 
 # Client mods folder (for the Prism instance, #3)
 (cd "$RUN/client" && java -jar "$BOOT" -g -s client "file://$PACK/pack.toml")
+fi
+
+# Our own mods, as pack/tools/export.sh ships them (#606): every mods/*/dist/*.jar from `./gradlew buildMods` except
+# Exile Lens (dev only), and the Tide fork when built. Without them the data pack's recipe rules (Exile Core) never run,
+# so ten thousand removed recipes come back. mods/.exile-ours lists what was copied, so the next run removes stale
+# copies first; packwiz leaves jars it did not install alone.
+cd "$RUN/server"
+OURS=mods/.exile-ours
+[ -f "$OURS" ] && while IFS= read -r f; do rm -f "mods/$f"; done < "$OURS"
+: > "$OURS"
+if [ "${BOOT_OURS:-1}" = 1 ]; then
+  for jar in "$ROOT"/mods/*/dist/*.jar "$ROOT"/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-*.jar; do
+    [ -f "$jar" ] || continue
+    case "$(basename "$jar")" in exile_lens*|*-sources.jar) continue ;; esac
+    [ "$(wc -c < "$jar")" -gt 1000 ] || continue   # an empty Stonecutter build of Tide
+    cp "$jar" mods/ && basename "$jar" >> "$OURS"
+  done
+  if [ -s "$OURS" ]; then echo "Our mods: $(tr '\n' ' ' < "$OURS")"
+  else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): booting without our mods, so recipe rules don't apply" >&2; fi
+fi
 
 # Boot once: stop as soon as the server reports Done, or give up after 15 minutes.
 # BOOT_SKIP="name1 name2" moves mods/<name>*.jar aside for this run only (to look past a known conflict); the
@@ -42,6 +68,8 @@ VOICE=config/voicechat/voicechat-server.properties
 [ -f "$VOICE" ] && sed -i.bak "s/^port=.*/port=${BOOT_VOICE_PORT:-24599}/" "$VOICE" && rm -f "$VOICE.bak"
 # Boot inside the pack's memory budget (docs/memory-budget.md): BOOT_XMX, default 8G. Without a cap the JVM takes a
 # quarter of the machine (32 GB on a 128 GB Mac), which hides a pack that no longer fits. GC log in logs/gc.log.
+# The JVM opens that file before NeoForge makes logs/, so a fresh install would fail with "Could not create the JVM".
+mkdir -p logs
 printf -- '-Xmx%s\n-Xlog:gc*:file=logs/gc.log:time,uptime\n' "${BOOT_XMX:-8G}" > user_jvm_args.txt
 # Our data packs (datapacks/*/pack.mcmeta) go into the world the server loads, mirrored from the repo on every boot.
 # A copy left from an earlier run goes stale (#308: an old exile-progression without its mod_loaded conditions kept

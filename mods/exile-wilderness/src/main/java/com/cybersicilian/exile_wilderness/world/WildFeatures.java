@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_wilderness.world;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.landform.LandformFeature;
+import com.cybersicilian.exile_wilderness.world.rings.RingFilter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -10,6 +13,14 @@ public final class WildFeatures {
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ExileWilderness.MODID);
 
     public static final DeferredHolder<Feature<?>, RedwoodFeature> REDWOOD = FEATURES.register("redwood", RedwoodFeature::new);
+    /** The microbiomes' one feature (#503): a landform drawn from data (LandformConfig). */
+    public static final DeferredHolder<Feature<?>, LandformFeature> LANDFORM = FEATURES.register("landform", LandformFeature::new);
+
+    public static final DeferredRegister<PlacementModifierType<?>> PLACEMENTS =
+            DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, ExileWilderness.MODID);
+    /** Holds a placed feature to a ring and those beyond it. */
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<RingFilter>> RING_FILTER =
+            PLACEMENTS.register("ring", () -> () -> RingFilter.CODEC);
 
     private WildFeatures() {
     }

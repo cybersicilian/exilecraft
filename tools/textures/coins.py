@@ -10,32 +10,34 @@ Ian (2026-11-29): "the coins should be gussied up", and the platinum coin became
   colour: copper is holed like a cash coin, silver bears a crescent, gold a crown.
 - The diamond chip is a small brilliant-cut gem: a table and crown facets above the girdle, a pavilion narrowing to
   the culet, lit from the top-left.
-- Coin piles (the block a stack of coins sets down as): a heap of small coins (or chips) on top, stacked milled edges
-  (or packed chips) on the sides.
+- Coin piles (the block a stack of coins sets down as) follow the block rules and sit quietly in a room: overlapping
+  coins (or chips) heaped every which way on top, coins stacked edge-on in staggered courses on the sides, mid shades
+  dominant, low contrast, no outlines, tiling.
+- Ramps are palette.json's copper, silver, gold and diamond (Ian, 2026-11-29 cohesion pass).
 
 Writes mods/exile-commons/src/main/resources/assets/exile_commons/textures/{item,block}/.
 """
 from __future__ import annotations
 
 import io
+import json
 import os
 import sys
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pixel_style import N, Canvas, clumps, stamp  # noqa: E402
+from pixel_style import N, Canvas, clumps, rng, stamp  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "mods/exile-commons/src/main/resources/assets/exile_commons/textures")
 
 # Seven shades each, darkest first: 0 outline, 1 edge, 2 rim shadow, 3 field shadow, 4 field, 5 light, 6 glint.
-RAMPS = {
-    "copper": ["3d1d0e", "6b3418", "8e4a22", "a95c2b", "c87538", "e39a5a", "f8c79a"],
-    "silver": ["2f323b", "5a5f6b", "7b808d", "989dab", "b8bdc8", "d9dde4", "f6f8fb"],
-    "gold": ["4a2f06", "805610", "a87414", "c9921c", "e4b52e", "f6d55a", "fff2b0"],
-    "diamond": ["0a2b2a", "0f514d", "177a73", "21a196", "3fcdbb", "84efdf", "e2fffa"],
-}
+# All four are palette.json's shared ramps: copper, silver (iron's neutral greys plus one brighter glint) and gold,
+# and the diamond chip's gem ramp, calmer than vanilla's diamond (saturation about 0.55, not 0.8).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "palette.json")) as _f:
+    _PALETTE = json.load(_f)["ramps"]
+RAMPS = {k: _PALETTE[k] for k in ("copper", "silver", "gold", "diamond")}
 
 # A coin in its metal's shades (digits) with '.' clear, 'F' the field and 'h' a hole. The body is shared; each
 # coin stamps its emblem over the field (digits; '.' keeps the body).
@@ -180,47 +182,97 @@ def digits(art: list[str], material: str) -> Canvas:
 
 # ---------------------------------------------------------------- piles
 
-# A small coin on a pile's top, 5x5: shade offsets from the pile's base shade ('.' leaves the heap showing).
-MINI_COIN = ["..000..", ".06650.", "0665540", "0654430", "0544320", ".04320.", "..000.."]
-MINI_CHIP = [".00000.", "0666550", "0555430", ".04432.", "..043..", "...0..."]
-TOP_SPOTS = [(0, 0), (8, 1), (4, 5), (12, 6), (0, 9), (8, 10), (4, 13), (12, 14)]
-SIDE_SPOTS = [(1, 0), (9, 2), (5, 6), (13, 8), (1, 10), (9, 12), (5, 15)]
+# Piles are blocks, so they follow the block rules: no outlines, tiles seamlessly, mid shades dominant and low
+# contrast so a pile sits quietly in a room. Shades used: 1 the shadow between coins, 2 a coin's lower rim, 3 its
+# face, 4 its lit upper rim, 5 a rare glint.
+
+def _disc(dx: int, dy: int, r: float) -> bool:
+    return dx * dx + dy * dy <= r * r
+
+
+def heap_top(kind: str, seed: int, count: int = 15) -> Canvas:
+    """Coins (or chips) lying every which way, overlapping, seen from above; drawn back to front, wrapping."""
+    c = Canvas(kind, 1)
+    c.set(np.ones((N, N), bool), clumps(seed, [1, 2], [1, 2] if kind == "diamond" else [2, 1]))
+    r = rng(seed)
+    pts = (np.stack(np.mgrid[0:4, 0:4], -1).reshape(-1, 2) * 4 + r.integers(0, 3, (16, 2)))[r.permutation(16)]
+    for k, (cy, cx) in enumerate(pts[:count]):
+        tone = int(r.choice([-1, 0, 0, 0, 1]))
+        if kind == "diamond":
+            _chip(c, cx, cy, tone)
+            continue
+        rad = 2.3 if k % 3 else 2.7
+        for dy in range(-3, 4):
+            for dx in range(-3, 4):
+                if not _disc(dx, dy, rad):
+                    continue
+                edge = not _disc(dx, dy, rad - 1)
+                s = 3 + tone
+                if edge and dx + dy <= -1:
+                    s = 4 + tone
+                elif edge and dx + dy >= 1:
+                    s = 2
+                c.idx[(cy + dy) % N, (cx + dx) % N] = int(np.clip(s, 2, 4))
+        if kind == "copper":  # the cash coin's square hole
+            c.idx[cy % N, cx % N] = 1
+        if k % 5 == 0:  # a glint on the lit rim of a few coins
+            c.idx[(cy - 2) % N, (cx - 1) % N] = 5
+    return c
+
+
+def _chip(c: Canvas, cx: int, cy: int, tone: int) -> None:
+    """A small cut chip: a lit table, crown facets, a shadowed pavilion point and a notch of shadow under it."""
+    shape = {(-1, -1): 5, (0, -1): 4, (1, -1): 4, (-1, 0): 4, (0, 0): 4, (1, 0): 3, (0, 1): 3,
+             (-2, 0): 4, (2, -1): 3, (-1, 1): 3, (1, 1): 1, (0, 2): 1, (2, 0): 2}
+    for (dx, dy), s in shape.items():
+        c.idx[(cy + dy) % N, (cx + dx) % N] = int(np.clip(s + (tone if s in (3, 4) else 0), 1, 5))
+
+
+# Copper's and gold's ramps sit dark and saturated low down (their mid shade is 4, not 3), so their piles are drawn
+# one shade up: brighter, and calmer (gold's lower shades are its most saturated).
+LIFT = {"copper": 1, "gold": 1}
+
+
+def lifted(c: Canvas, kind: str) -> Canvas:
+    c.idx += LIFT.get(kind, 0)
+    return c
 
 
 def pile_top(kind: str) -> Canvas:
-    seed = sum(map(ord, kind)) + 1
-    c = Canvas(kind, 3)
-    return heap(kind, TOP_SPOTS, seed)
-
-
-def heap(kind: str, spots, seed: int) -> Canvas:
-    c = Canvas(kind, 2)
-    c.set(np.ones((N, N), bool), clumps(seed, [1, 2, 2], [1, 2, 1]))
-    art = MINI_CHIP if kind == "diamond" else MINI_COIN
-    for (ox, oy) in spots:
-        for y, row in enumerate(art):
-            for x, ch in enumerate(row):
-                if ch == ".":
-                    continue
-                px, py = (ox + x) % N, (oy + y) % N
-                c.idx[py, px] = int(ch)
-    return c
+    return lifted(heap_top(kind, sum(map(ord, kind)) + 1), kind)
 
 
 def pile_side(kind: str) -> Canvas:
-    """Coins: stacked milled edges, each coin two rows (a lit ridge row and its shadow), staggered; chips heap."""
+    """Coins stacked edge-on in courses two rows high (lit upper edge, face below), each coin a short run with its
+    ends rounded off into the shadow between coins; courses staggered. Chips don't stack, so their sides are more
+    of the heap."""
     seed = sum(map(ord, kind)) + 2
-    c = Canvas(kind, 3)
     if kind == "diamond":
-        return heap(kind, SIDE_SPOTS, seed)  # chips don't stack: the sides are more of the heap
-    for y in range(N):
-        offset = (y // 2) * 3 % 4
-        for x in range(N):
-            ridge = (x + offset) % 2 == 0
-            c.idx[y, x] = (5 if ridge else 4) if y % 2 == 0 else (2 if ridge else 1)
-    c.set(np.array([[(x + 5 * (y // 2)) % 11 == 0 and y % 2 == 0 for x in range(N)] for y in range(N)]), 6)
-    _ = seed
-    return c
+        return heap_top(kind, seed, count=14)
+    c = Canvas(kind, 1)
+    r = rng(seed)
+    for course in range(N // 2):
+        y = course * 2
+        widths = []
+        while sum(widths) < N:
+            widths.append(int(r.integers(5, 10)))
+        widths[-1] -= sum(widths) - N  # the course closes exactly, so the face tiles
+        if widths[-1] < 3:
+            widths[-2] += widths.pop()
+        x = int(r.integers(0, N))
+        for w in widths:
+            tone = int(r.choice([-1, 0, 0, 0, 1]))
+            for i in range(w - 1):
+                xx = (x + i) % N
+                end = i in (0, w - 2)
+                c.idx[y, xx] = int(np.clip((3 if end else 4) + tone, 2, 4))
+                c.idx[y + 1, xx] = int(np.clip((2 if end else 3) + tone, 2, 3))
+            c.idx[y, (x + w - 1) % N] = 2
+            c.idx[y + 1, (x + w - 1) % N] = 1
+            if tone > 0:
+                c.idx[y, (x + 1) % N] = 5
+            x += w
+    return lifted(c, kind)
 
 
 ITEMS = {"copper_coin": lambda: coin("copper"), "silver_coin": lambda: coin("silver"),

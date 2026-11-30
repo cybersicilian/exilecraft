@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_tinkers.assembly;
 
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.assembly.Fitting;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -75,7 +74,7 @@ public class AssemblyBlockEntity extends BlockEntity {
 
     /** Lays another part beside the ones there; false when it won't take it (full, or the head is already seated). */
     boolean add(ServerPlayer player, ItemStack stack) {
-        if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack)) {
+        if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
             Cue.no(player, worldPosition);
             return false;
         }
@@ -153,7 +152,7 @@ public class AssemblyBlockEntity extends BlockEntity {
             return;
         }
         ForgeQuality grade = ForgedTools.grade(chosen.ordered(), Optional.of(fit));
-        ExileXp.awardFirst(player, Skill.SMITHING, XP_PER_TOOL * parts.size() * (1.0 + 0.25 * grade.ordinal()),
+        ExileXp.awardFirst(player, chosen.skill(), XP_PER_TOOL * parts.size() * (1.0 + 0.25 * grade.ordinal()),
                 "assemble:" + BuiltInRegistries.ITEM.getKey(tool.getItem()));
         parts.clear();
         Cue.done(server, worldPosition);

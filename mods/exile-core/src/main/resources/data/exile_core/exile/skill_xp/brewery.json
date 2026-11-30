@@ -1,0 +1,13 @@
+{
+  "skill": "farming",
+  "entries": {
+    "brewery:hops_crop": {
+      "xp": 3,
+      "calories": 2
+    },
+    "brewery:wild_hops": {
+      "xp": 2,
+      "calories": 1
+    }
+  }
+}

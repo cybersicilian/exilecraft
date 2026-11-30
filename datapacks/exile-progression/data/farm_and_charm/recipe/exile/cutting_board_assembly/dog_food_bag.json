@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farm_and_charm:dog_food"
+    },
+    {
+      "item": "farm_and_charm:dog_food"
+    },
+    {
+      "item": "farm_and_charm:dog_food"
+    },
+    {
+      "item": "farm_and_charm:dog_food"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farm_and_charm:dog_food_bag"
+  }
+}

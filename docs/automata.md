@@ -15,6 +15,7 @@ the one upkeep all three share.
 | Tuff golem | tuff, pumpkin, wool (Friends&Foes) | 0 to build, works from 2 | **Carry** | Picks up loose stacks within 8 blocks of its post and stores them in the stockpile there, one stack a trip. Its post becomes its home, where it sleeps | Core stockpiles (`StockpileAccess`) |
 | Copper golem | copper block, pumpkin, lightning rod (Friends&Foes) | 1 to build, works from 2 | **Press** | Its button presses carry power: the golem's cell is the power a `#exile_core:needs_power` switch needs, for 1 R a press. It doesn't weather while powered | Redstone on electricity (#405), Create |
 | Iron golem | vanilla pattern | 1 to build, works from 2 | **Guard** | Each powered one in a town adds 5 Safety, 25 at most | Commons Safety; Command Post orders (any iron golem) |
+| Nautilus golem | big nautilus lantern, dark oak planks, displayed oars (Dusty Decorations) | 1 | **Guard at sea** | It follows your boat and fights what attacks it (its own mod's behaviour); with a charged cell it is a guard like the iron golem, 5 Safety in the town it stands in, so a harbour can be guarded from the water | Commons Safety (`automata/guard` tag) |
 
 Villagers never summon iron golems (`NoVillagerGolems`, progression hook #127): golems are built and powered.
 
@@ -66,4 +67,5 @@ placement to `AutomataClient.BACKS` so the cell is drawn.
 - Client look check: the cell's placement on each golem's back, the glow, the item model (#444; Lens tour
   `mods/exile-lens/tours/golems.json`).
 - Act, recipe and drain tuning: whether the cell belongs at Act 2, the drain rate, a guard's Safety (#445).
+- The nautilus golem is a GeckoLib model, so `AutomataClient.BACKS` can't hang its cell (only hierarchical models): it works, but the cell isn't drawn until a GeckoLib render layer exists (#676).
 - Friends&Foes' other mobs (Iceologer, Wildfire, crab, glare and the rest) still need ledger rows (#446).

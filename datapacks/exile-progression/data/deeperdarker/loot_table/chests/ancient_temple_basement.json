@@ -1,209 +1,266 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Otherside, Act 6.",
+  "type": "minecraft:chest",
+  "random_sequence": "deeperdarker:chests/ancient_temple_basement",
   "pools": [
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 8.0,
-                "min": 6.0,
-                "type": "minecraft:uniform"
+                "min": 6.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:sculk",
-          "type": "minecraft:item",
           "weight": 32
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:soul_soil",
-          "type": "minecraft:item",
           "weight": 31
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "deeperdarker:soul_dust",
-          "type": "minecraft:item",
           "weight": 31
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 7.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
+                "min": 4.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:echo_shard",
-          "type": "minecraft:item",
           "weight": 30
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 13.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "deeperdarker:grime_brick",
-          "type": "minecraft:item",
           "weight": 28
         },
         {
-          "name": "minecraft:name_tag",
           "type": "minecraft:item",
+          "name": "minecraft:name_tag",
           "weight": 26
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 7.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "deeperdarker:sculk_bone",
-          "type": "minecraft:item",
           "weight": 25
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 16.0,
-                "min": 9.0,
-                "type": "minecraft:uniform"
+                "min": 9.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:string",
-          "type": "minecraft:item",
           "weight": 20
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "deeperdarker:crystallized_amber",
-          "type": "minecraft:item",
           "weight": 18
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 14.0,
-                "min": 7.0,
-                "type": "minecraft:uniform"
+                "min": 7.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:iron_ingot",
-          "type": "minecraft:item",
           "weight": 16
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 12.0,
-                "min": 7.0,
-                "type": "minecraft:uniform"
+                "min": 7.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:gold_ingot",
-          "type": "minecraft:item",
           "weight": 13
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:diamond",
-          "type": "minecraft:item",
           "weight": 10
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 2.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:book",
-          "type": "minecraft:item",
           "weight": 8
         },
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:enchanted_golden_apple",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_otherside",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "deeperdarker:warden_carapace"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 6.0,
+        "min": 4.0
+      }
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:echo_shard",
-          "weight": 3,
+          "weight": 7,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -214,51 +271,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "minecraft:music_disc_otherside",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
-          "name": "minecraft:book",
-          "type": "minecraft:item"
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 2.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "deeperdarker:warden_carapace",
-          "type": "minecraft:item"
-        }
-      ],
-      "rolls": {
-        "max": 6.0,
-        "min": 4.0,
-        "type": "minecraft:uniform"
-      }
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "functions": [
-            {
-              "function": "minecraft:set_potion",
-              "id": "minecraft:strong_strength"
-            }
-          ],
-          "name": "minecraft:potion",
-          "type": "minecraft:item",
-          "weight": 10
         },
         {
           "type": "minecraft:tag",
@@ -280,7 +292,7 @@
           "type": "minecraft:tag",
           "name": "c:ingots/manyullyn",
           "expand": true,
-          "weight": 7,
+          "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -311,22 +323,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:echo_shard",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
           "weight": 4,
           "functions": [
             {
@@ -341,6 +337,22 @@
         },
         {
           "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
           "name": "c:ingots/manyullyn",
           "expand": true,
           "weight": 3,
@@ -374,22 +386,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:echo_shard",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
           "weight": 2,
           "functions": [
             {
@@ -404,7 +400,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/manyullyn",
+          "name": "c:ingots/cobalt",
           "expand": true,
           "weight": 2,
           "functions": [
@@ -420,8 +416,74 @@
         }
       ],
       "rolls": 2.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 25,
+                "max": 70
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ]
     }
-  ],
-  "random_sequence": "deeperdarker:chests/ancient_temple_basement",
-  "type": "minecraft:chest"
+  ]
 }

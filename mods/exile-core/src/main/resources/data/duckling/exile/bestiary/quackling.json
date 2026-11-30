@@ -1,0 +1,11 @@
+{
+  "entity": "duckling:quackling",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_swamp"
+  ],
+  "drops": "duckling:entities/quackling",
+  "lore": "exile_core.bestiary.duckling.quackling.lore",
+  "behaviour": "exile_core.bestiary.duckling.quackling.behaviour"
+}

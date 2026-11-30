@@ -59,6 +59,8 @@ public final class CraftingEvents {
                 else stump.showCost(sp, r, c);
             } else if (held.isEmpty()) {
                 stump.take(sp, r, c);
+            } else if (com.cybersicilian.exile_core.food.kitchen.Handwork.work(sp, stump, held, r, c)) {
+                // a hand tool worked the ingredient on this cell (rolling pin, mortar and pestle)
             } else {
                 stump.place(sp, held, r, c, sneak);
             }

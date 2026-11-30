@@ -1,0 +1,49 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "hearth_and_timber:mangrove_window",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:mangrove_window_casing",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:mangrove_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:mangrove_plank_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:mangrove_plank_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:mangrove_plank_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:mangrove_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:mangrove_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_mangrove_log_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_mangrove_log_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_mangrove_log_window2",
+      "required": false
+    }
+  ]
+}

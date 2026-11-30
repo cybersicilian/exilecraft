@@ -1,0 +1,23 @@
+{
+  "key": {
+    "b": {
+      "item": "goety:cursed_cage"
+    },
+    "c": {
+      "item": "minecraft:sculk_catalyst"
+    },
+    "e": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "pattern": [
+    "e",
+    "b",
+    "c"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:sculk_converter"
+  },
+  "type": "minecraft:crafting_shaped"
+}

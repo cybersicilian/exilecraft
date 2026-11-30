@@ -68,6 +68,7 @@ Once a brew is bottled, you can finish it by mixing in another alchemical ingred
 | Deep (flasks) | A larger cast flask body | One more charge | Slower to drink | 3 |
 | Tacky (coatings) | Pine resin | Lasts twice as many hits |  | 1 |
 | Resonant | Resonium dust | Doubles the effect's radius for splash and lingering | Costs a Resonium dust | 7 |
+| Gilded (draughts) | Gilt, brushed once a day from a living gilded critter | Drinking it doses every player within 6 blocks too, outside their tolerance | Everyone's dose lasts half as long | 1 |
 
 Finishes stack in the order you add them, and the ingredient list on the vial's tooltip shows each one. The same finish can't be added twice.
 

@@ -2,6 +2,53 @@
   "family": "vehicles",
   "about": "Travel and base defence. The glider (Act 1) and the jetpack (Act 4) are personal; Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3. Aeronautics, Simulated, Offroad and Sable are set aside (#203), so built physics vehicles wait.",
   "mods": {
+    "aeroworks": {
+      "name": "Create: Aeroworks",
+      "subsystems": {
+        "cockpit": {
+          "name": "Gyroscopes, servos and the cockpit",
+          "pillar": "move",
+          "act": 4,
+          "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles on redstone links.",
+          "takes": [
+            {
+              "from": "aeronautics:airships",
+              "via": "host",
+              "what": "the assembled ship it steadies and steers"
+            },
+            {
+              "from": "create:kinetics",
+              "via": "power",
+              "what": "rotation for the gyroscope"
+            },
+            {
+              "from": "create:signals",
+              "via": "hook",
+              "what": "module outputs on redstone link frequencies"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 22"
+            }
+          ],
+          "leaf": "control: nothing is made from it"
+        }
+      }
+    },
+    "create_hypertube": {
+      "name": "Create: Hypertubes",
+      "subsystems": {
+        "tubes": {"name": "Hypertubes: riding powered tubes", "pillar": "move", "act": 3,
+          "role": "Players and mobs ride a powered glass tube between entrances across a base: the short-range people mover; trains stay the long haul.",
+          "leaf": "travel: nothing is made from it",
+          "takes": [
+            {"from": "create:kinetics", "via": "power", "what": "rotation drives the entrance and accelerators"},
+            {"from": "create:processing", "via": "part", "what": "brass sheets and precision mechanisms"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+          ]}
+      }
+    },
     "railways": {
       "name": "Create: Steam 'n' Rails",
       "subsystems": {
@@ -91,8 +138,7 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Construction 30"}
           ]},
         "graphite": {"name": "Graphite and the pencil", "pillar": "make", "act": 1,
-          "role": "Compacting coke dust makes graphite, the pack's only #c:ingots/graphite; today it makes only the pencil.",
-          "gap": "#429",
+          "role": "Compacting coke dust makes graphite, the pack's only #c:ingots/graphite: the electrical contact, as the brushes of every alternator and electric motor (and the pencil).",
           "takes": [
             {"from": "create:processing", "via": "gate", "what": "a Create press compacts coke dust"}
           ]}
@@ -265,6 +311,31 @@
             {"from": "offroad:wheels", "via": "part", "what": "mounted on a wheeled vehicle"},
             {"from": "tfmg:industry", "via": "material", "what": "steel sheet"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+          ]}
+      }
+    },
+    "horseman": {
+      "name": "Horseman",
+      "subsystems": {
+        "riding": {"name": "Riding, hitching and the Copper Horn", "pillar": "move", "act": 0,
+          "role": "Horses as the everyday mount: hitch to a fence with a lead, a saddled horse stays where you left it, it swims and fits in boats; the Copper Horn calls your horse from anywhere once a trained herder binds it.",
+          "leaf": "A way of riding: nothing is made from it.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Herder: Training (Farming 70) to bind a horse to the horn"}
+          ]}
+      }
+    },
+    "astikorcartsredux": {
+      "name": "AstikorCarts Redux",
+      "subsystems": {
+        "carts": {"name": "Hand carts, supply and animal carts, plows and seed drills", "pillar": "move", "act": 0,
+          "role": "Haulage before rails: a hand cart at Act 0, horse-drawn supply carts, plows and seed drills at Act 1, carts as rolling storage.",
+          "leaf": "A vehicle: it carries goods and works fields; no recipe takes it.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks and wheels"},
+            {"from": "minecraft:farming", "via": "host", "what": "draft animals pull it; plows and drills work the fields"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Construction, Farming"}
           ]}
       }
     }

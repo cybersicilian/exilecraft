@@ -1,0 +1,36 @@
+{
+  "activation_item": {
+    "item": "goety:occult_fabric"
+  },
+  "craftType": "deep",
+  "duration": 30,
+  "entity_to_convert": {
+    "display_name": "entity.minecraft.drowned",
+    "tag": "goety:necromancer/drowned_convert"
+  },
+  "entity_to_convert_into": "goety:drowned_necromancer_servant",
+  "ingredients": [
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "goety:soul_emerald"
+    },
+    {
+      "tag": "goety:rotting_focus"
+    },
+    {
+      "item": "minecraft:nautilus_shell"
+    },
+    {
+      "tag": "c:storage_blocks/gold"
+    }
+  ],
+  "research": "buried",
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:convert_complete_tamed",
+  "soulCost": 5,
+  "type": "goety:ritual"
+}

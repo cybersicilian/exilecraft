@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:crimson_cabinet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:crimson_cupboard",
+      "required": false
+    }
+  ]
+}

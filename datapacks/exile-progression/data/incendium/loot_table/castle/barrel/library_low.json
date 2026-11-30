@@ -1,65 +1,134 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 5.",
+  "type": "minecraft:chest",
   "pools": [
     {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book"
+        }
+      ],
       "conditions": [
         {
-          "chance": 0.33,
-          "condition": "minecraft:random_chance"
+          "condition": "minecraft:random_chance",
+          "chance": 0.33
         }
-      ],
-      "entries": [
-        {
-          "name": "minecraft:book",
-          "type": "minecraft:item"
-        }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": {
+        "min": 2,
+        "max": 10
+      },
       "entries": [
         {
+          "type": "minecraft:item",
+          "weight": 20,
+          "name": "minecraft:book",
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:book",
-          "type": "minecraft:item",
-          "weight": 20
+          ]
         },
         {
-          "functions": [
-            {
-              "count": {
-                "max": 7,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
+          "type": "minecraft:item",
+          "weight": 20,
           "name": "minecraft:paper",
-          "type": "minecraft:item",
-          "weight": 20
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 7
+              }
+            }
+          ]
         },
         {
-          "name": "minecraft:compass",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:compass"
         },
         {
-          "name": "minecraft:book",
           "type": "minecraft:item",
-          "weight": 10
+          "weight": 10,
+          "name": "minecraft:book"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 60
+              }
+            }
+          ]
         }
       ],
-      "rolls": {
-        "max": 10,
-        "min": 2
-      }
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

@@ -292,6 +292,9 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
    - Where: either Core adds `exile_core:tin_ore` and raw tin, or the ore pack places one. Cassiterite is SnO2, which
      matches `chemlib:tin_oxide`.
    - Done when: `#c:ores/tin` has a placed member and the sand milling recipe is removed.
+   - **Done (#7):** Exile Wilderness's tin stone (`exile_wilderness:cassiterite_ore`, in `#c:ores/tin`) is placed by
+     the ore pack's `tin` row (stone, -16 to 80); it breaks into `chemlib:tin_oxide_dust`, smelted to tin. The sand
+     milling recipe is deleted and its row cut.
 7. **Lithium from brine.**
    - What: an evaporation step from brine or salt water to `chemlib:lithium_dust`.
    - Where: a Core or Create recipe; late-tech's evaporation tower if it has one.
@@ -447,7 +450,7 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
 | `c:gems/starglass` | `exile_core:starglass` | `minecraft:glass` | 1 |
 | `c:gems/shardglass` | `exile_core:shardglass` | `minecraft:tinted_glass` | 2 |
 
-**Interim tin (R9).** This is hook 6. All new recipes are in the `chemlib` namespace.
+**Interim tin (R9).** This was hook 6; cut once tin stone was placed (#7). All new recipes are in the `chemlib` namespace.
 
 **Requests done in wave 2:**
 - `c:asphalt` (Diesel's asphalt block, for create-power).

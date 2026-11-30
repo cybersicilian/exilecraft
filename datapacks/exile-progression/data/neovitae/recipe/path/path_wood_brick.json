@@ -1,0 +1,25 @@
+{
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "neovitae:rune_blank"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "neovitae:wood_brick_path"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

@@ -593,7 +593,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 46,
-      "station": "exile:arcana_bench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:bedrock",
@@ -933,8 +933,8 @@
     },
     {
       "id": "minecraft:black_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -1133,8 +1133,8 @@
     },
     {
       "id": "minecraft:blue_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -1413,8 +1413,8 @@
     },
     {
       "id": "minecraft:brown_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -2141,7 +2141,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 10,
-      "station": "exile:arcana_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "minecraft:cooked_beef",
@@ -2660,8 +2660,8 @@
     },
     {
       "id": "minecraft:cyan_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -4095,8 +4095,8 @@
     },
     {
       "id": "minecraft:gray_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -4210,8 +4210,8 @@
     },
     {
       "id": "minecraft:green_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -4957,8 +4957,8 @@
     },
     {
       "id": "minecraft:light_blue_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -5072,8 +5072,8 @@
     },
     {
       "id": "minecraft:light_gray_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -5224,8 +5224,8 @@
     },
     {
       "id": "minecraft:lime_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -5373,8 +5373,8 @@
     },
     {
       "id": "minecraft:magenta_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -6370,8 +6370,8 @@
     },
     {
       "id": "minecraft:orange_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -6681,8 +6681,8 @@
     },
     {
       "id": "minecraft:pink_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -7499,8 +7499,8 @@
     },
     {
       "id": "minecraft:purple_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -7886,8 +7886,8 @@
     },
     {
       "id": "minecraft:red_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -7978,7 +7978,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 30,
-      "station": "exile:arcana_bench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:rooted_dirt",
@@ -9067,8 +9067,8 @@
     },
     {
       "id": "minecraft:template_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -10062,8 +10062,8 @@
     },
     {
       "id": "minecraft:white_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -10245,8 +10245,8 @@
     },
     {
       "id": "minecraft:yellow_wall_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"

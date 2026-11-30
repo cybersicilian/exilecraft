@@ -23,6 +23,8 @@ from __future__ import annotations
 import json
 import os
 
+import ctm
+
 DIRS = ("north", "south", "east", "west", "up", "down")
 SILK = {"condition": "minecraft:match_tool",
         "predicate": {"predicates": {"minecraft:enchantments": [
@@ -208,12 +210,14 @@ def build(fam: dict, out, tex_dir: str):
     assets, data = os.path.join(root, "assets", ns), os.path.join(root, "data", ns)
     glow = lambda tex: os.path.exists(os.path.join(tex_dir, tex + "_glow.png"))  # noqa: E731
     ids, names = [], {}
+    connected = {m["out"] for m in fam["members"] if m.get("ctm")}  # Athena connected textures (ctm.py)
     for bid, kind, side, end in blocks_of(fam):
         ids.append(bid)
         names[f"block.{ns}.{bid}"] = title(bid)
         st, md = os.path.join(assets, "blockstates", bid + ".json"), os.path.join(assets, "models", "block")
         if kind == "cube":
-            out.json(st, simple_state(ns, bid))
+            out.json(st, ctm.blockstate(ns, side, simple_state(ns, bid)) if side in connected
+                     else simple_state(ns, bid))
             out.json(os.path.join(md, bid + ".json"), cube_model(ns, side, glow(side)))
         elif kind == "pillar":
             out.json(st, pillar_state(ns, bid))

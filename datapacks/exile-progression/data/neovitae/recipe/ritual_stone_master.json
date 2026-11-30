@@ -3,8 +3,7 @@
   "category": "building",
   "key": {
     "c": {
-      "type": "neovitae:orb_tier",
-      "tier": 2
+      "item": "neovitae:blood_stained_glass"
     },
     "o": {
       "item": "minecraft:obsidian"

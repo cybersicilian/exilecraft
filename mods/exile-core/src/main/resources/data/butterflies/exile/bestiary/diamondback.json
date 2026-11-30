@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:diamondback",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_plains"
+  ],
+  "lore": "exile_core.bestiary.butterflies.diamondback.lore",
+  "behaviour": "exile_core.bestiary.butterflies.diamondback.behaviour"
+}

@@ -1,0 +1,26 @@
+{
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 400,
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "item": "accdelight:cooked_irradiated_cut"
+    },
+    {
+      "tag": "c:nuggets/uranium"
+    },
+    {
+      "item": "alexscaves:toxic_paste"
+    },
+    {
+      "item": "farmersdelight:onion"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "accdelight:irradiated_goulash"
+  },
+  "type": "farmersdelight:cooking"
+}

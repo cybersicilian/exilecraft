@@ -1,0 +1,10 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "particle": "terramity:block/reinforced_blackstone",
+    "bottom": "terramity:block/reinforced_blackstone",
+    "top": "terramity:block/reinforced_blackstone",
+    "side": "terramity:block/reinforced_blackstone"
+  },
+  "render_type": "solid"
+}

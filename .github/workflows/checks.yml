@@ -1,0 +1,29 @@
+# Source audits that need no Minecraft: fast, run on every push and pull request (tools/pack-audit/README.md).
+# Not here yet: tools/pack-audit/check.py (exits 1 by design while #90/#31 gaps remain) and keeps_state.py
+# (3 block entities still fail it).
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: No action-bar or title text in our mods (#518)
+        run: python3 tools/pack-audit/action_bar.py
+      - name: No duplicate keys in our lang files (#536)
+        run: python3 tools/pack-audit/lang_keys.py
+      - name: Every block entity keeps its state on the item or says why (#664)
+        run: python3 tools/pack-audit/keeps_state.py
+      - name: Pack-audit regression tests
+        run: python3 -m unittest discover -s tools/pack-audit -p 'test_*.py' -v

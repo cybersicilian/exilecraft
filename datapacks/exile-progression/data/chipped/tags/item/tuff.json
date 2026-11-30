@@ -1,30 +1,35 @@
 {
   "replace": true,
   "values": [
-    "tuff",
-    "chipped:tuff_mini_tiles",
-    "chipped:tuff_pillar_top",
-    "chipped:tuff_scales",
     "chipped:angry_tuff",
     "chipped:blank_tuff_carving",
+    "chipped:bordered_tuff",
+    "chipped:brick_bordered_tuff",
     "chipped:carved_tuff",
     "chipped:checkered_tuff_tiles",
     "chipped:cracked_disordered_tuff_bricks",
     "chipped:cracked_flat_tuff_tiles",
     "chipped:creeper_tuff_carving",
     "chipped:crying_tuff",
+    "chipped:curly_tuff_pillar",
     "chipped:cut_blank_tuff",
-    "chipped:glad_tuff",
+    "chipped:cut_tuff_column",
     "chipped:duh_tuff",
+    "chipped:edged_tuff_bricks",
     "chipped:engraved_tuff",
     "chipped:eroded_tuff",
     "chipped:etched_tuff_bricks",
+    "chipped:fine_tuff_pillar",
     "chipped:flat_tuff_tiles",
+    "chipped:glad_tuff",
     "chipped:inlayed_tuff",
     "chipped:inscribed_tuff",
     "chipped:layed_tuff_bricks",
     "chipped:loded_tuff",
+    "chipped:massive_tuff_bricks",
     "chipped:offset_tuff_bricks",
+    "chipped:ornate_tuff_pillar",
+    "chipped:overlapping_tuff_tiles",
     "chipped:pillar_tuff_bricks",
     "chipped:prismal_tuff_remnants",
     "chipped:rough_tuff",
@@ -32,43 +37,65 @@
     "chipped:runic_carved_tuff",
     "chipped:sad_tuff",
     "chipped:sanded_tuff",
+    "chipped:simple_tuff_pillar",
     "chipped:smooth_inlayed_tuff",
     "chipped:smooth_ringed_tuff",
+    "chipped:smooth_tuff_column",
     "chipped:smoothed_double_inlayed_tuff",
     "chipped:spider_tuff_carving",
     "chipped:spiraled_tuff",
     "chipped:stacked_tuff_bricks",
+    "chipped:thick_inlayed_tuff",
+    "chipped:tiled_bordered_tuff",
     "chipped:tiled_tuff",
-    "chipped:tiny_tuff_bricks",
+    "chipped:tiled_tuff_column",
+    "chipped:tiny_brick_bordered_tuff",
     "chipped:tiny_layered_tuff_bricks",
     "chipped:tiny_layered_tuff_slabs",
+    "chipped:tiny_tuff_bricks",
     "chipped:trodden_tuff",
+    "chipped:tuff_mini_tiles",
+    "chipped:tuff_pillar_top",
+    "chipped:tuff_scales",
     "chipped:unamused_tuff",
     "chipped:vertical_cut_tuff",
     "chipped:vertical_disordered_tuff_bricks",
     "chipped:weathered_tuff",
-    "chipped:bordered_tuff",
-    "chipped:brick_bordered_tuff",
-    "chipped:cut_tuff_column",
-    "chipped:edged_tuff_bricks",
-    "chipped:overlapping_tuff_tiles",
-    "chipped:smooth_tuff_column",
-    "chipped:thick_inlayed_tuff",
-    "chipped:tiled_tuff_column",
-    "chipped:tiled_bordered_tuff",
-    "chipped:tiny_brick_bordered_tuff",
-    "chipped:curly_tuff_pillar",
-    "chipped:fine_tuff_pillar",
-    "chipped:ornate_tuff_pillar",
-    "chipped:simple_tuff_pillar",
-    "chipped:massive_tuff_bricks",
-    "stoneworks:cobbled_tuff",
-    "stoneworks:cracked_tuff_bricks",
-    "stoneworks:cracked_tuff_tiles",
-    "stoneworks:mossy_cobbled_tuff",
-    "stoneworks:mossy_tuff_bricks",
-    "stoneworks:tuff_pavers",
-    "stoneworks:tuff_plates",
-    "stoneworks:tuff_shingles"
+    {
+      "id": "stoneworks:cobbled_tuff",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_tuff_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_tuff_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_tuff",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_tuff_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_plates",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_shingles",
+      "required": false
+    },
+    {
+      "id": "tuff",
+      "required": false
+    }
   ]
 }

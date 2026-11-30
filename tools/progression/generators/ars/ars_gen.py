@@ -145,7 +145,7 @@ cfgs = [
     toml("ars_nouveau-common.toml", "Ars Nouveau common config (Friendsgiving 2027, docs/progression/families/ars.md)", {
         "general": {"spawnBook": (False, "Ars opens at Act 3; the worn notebook is crafted then (lapis and a book)"),
                     "destructiveDiveBomb": (False, "the Wilden Chimera doesn't grief its arena (Iron's griefing is off too)")},
-        "drygmy_production": {"drygmyManaCost": (0, "no Source reaches a jar until the Resonance Bridge (#382); the Drygmy is Act 7")},
+        "drygmy_production": {"drygmyManaCost": (1000, "Ars' own cost: pipes fill Source jars (#384, #509); the Drygmy is Act 7")},
         "item": {"spawnTomes": (False, "caster tomes are cut; Iron's scrolls are the loot spells")},
     }),
     toml("ars_nouveau-server.toml", "Ars Nouveau server config", {

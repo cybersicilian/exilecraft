@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Market goods at any merchant's counter (Ian, 2026-11-29: "the market goods should be especially privileged for
  * trading"). A commodity always sells, each unit at the better of two prices: the town's market, when the player
- * stands in a town that wants it (sold as the Trade Post sells: stock rises, the treasury pays, each unit cheaper
+ * stands in a town that wants it (sold as the Export Post sells: stock rises, the treasury pays, each unit cheaper
  * than the last), or the merchant's own traveller's cut of the base value, which takes whatever the town won't or
  * can't afford. Everything quoted here is flagged as a market good, so the shop shows it apart. Other goods sell
  * only to a merchant's own "will buy" offers.

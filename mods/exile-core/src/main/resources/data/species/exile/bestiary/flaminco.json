@@ -1,0 +1,17 @@
+{
+  "entity": "species:flaminco",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:river",
+    "minecraft:beach"
+  ],
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.species.flaminco.lore",
+  "behaviour": "exile_core.bestiary.species.flaminco.behaviour"
+}

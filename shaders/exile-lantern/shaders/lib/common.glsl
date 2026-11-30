@@ -11,13 +11,21 @@
 #define DIM_STORMWIRE 5
 #define DIM_PRISM     6
 #define DIM_DARK      7
+#define DIM_AETHER    8   // The Aether: high, bright air over the clouds
+#define DIM_TWILIGHT  9   // Twilight Forest: the dusk that never ends
+#define DIM_OTHERSIDE 10  // Deeper Darker's Otherside: sculk under a stone sky
+#define DIM_SPACE     11  // Cosmonautics' Moon and deep space: no air
+#define DIM_ELSEWHERE 12  // any other world (pocket dimensions, AE2 spatial, Ars jars): overworld light, no rings
 #ifndef DIMENSION
 #define DIMENSION DIM_OVERWORLD
 #endif
-#if DIMENSION == DIM_OVERWORLD || DIMENSION == DIM_GEARWARD || DIMENSION == DIM_STORMWIRE || DIMENSION == DIM_PRISM
+// World classes, so a new dimension joins one place instead of every #if.
+#if DIMENSION == DIM_NETHER || DIMENSION == DIM_KILN
+#define WORLD_HOT   // skyless, molten below
+#elif DIMENSION == DIM_END || DIMENSION == DIM_DARK || DIMENSION == DIM_OTHERSIDE
+#define WORLD_VOID  // skyless, near-black
+#else
 #define HAS_SKY
-#endif
-#if DIMENSION == DIM_OVERWORLD || DIMENSION == DIM_GEARWARD || DIMENSION == DIM_STORMWIRE || DIMENSION == DIM_PRISM
 #define HAS_SUN
 #endif
 

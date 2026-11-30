@@ -1,0 +1,13 @@
+name = "Integrated API"
+filename = "integrated_api-neoforge-1.21.1-1.10.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/V6fKbpBN/versions/u7wV6T7Y/integrated_api-neoforge-1.21.1-1.10.0.jar"
+hash-format = "sha512"
+hash = "6d2cd301ca523ee958bc6302c936b21c4ca060a8cd71bf7e618c202bf8a4bddcda7af2ed769a02f286cde5cd337d943db4501d216922e173a08fdca8af72c916"
+
+[update]
+[update.modrinth]
+mod-id = "V6fKbpBN"
+version = "u7wV6T7Y"

@@ -10,11 +10,6 @@
           "weight": 17
         },
         {
-          "name": "tconstruct:boots_plating_sand_cast",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
           "name": "minecraft:leather",
           "type": "minecraft:item",
           "weight": 10
@@ -39,11 +34,6 @@
           "name": "minecraft:string",
           "type": "minecraft:item",
           "weight": 5
-        },
-        {
-          "name": "tconstruct:tool_handle_sand_cast",
-          "type": "minecraft:item",
-          "weight": 2
         },
         {
           "name": "minecraft:bowl",

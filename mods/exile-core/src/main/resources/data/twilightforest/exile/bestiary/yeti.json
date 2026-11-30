@@ -1,0 +1,12 @@
+{
+  "entity": "twilightforest:yeti",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "twilightforest:snowy_forest",
+    "twilightforest:yeti_cave"
+  ],
+  "drops": "twilightforest:entities/yeti",
+  "lore": "exile_core.bestiary.twilightforest.yeti.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.yeti.behaviour"
+}

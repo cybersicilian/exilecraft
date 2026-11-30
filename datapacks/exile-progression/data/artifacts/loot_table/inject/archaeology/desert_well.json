@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/archaeology/desert_well",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -9,7 +12,19 @@
         },
         {
           "type": "minecraft:loot_table",
+          "value": "artifacts:items/universal_attractor"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/superstitious_hat"
+        },
+        {
+          "type": "minecraft:loot_table",
           "value": "artifacts:items/umbrella"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/warp_drive"
         },
         {
           "type": "minecraft:loot_table",
@@ -18,7 +33,5 @@
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/archaeology/desert_well",
-  "type": "minecraft:chest"
+  ]
 }

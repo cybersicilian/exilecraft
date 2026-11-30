@@ -2,8 +2,9 @@ package com.cybersicilian.exile_core.critters;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -44,13 +45,13 @@ public final class GiltBrushing {
         if (!e.getLevel().isClientSide()) brush(e.getTarget(), e.getEntity(), e.getHand());
     }
 
-    /** Brushes a gilded critter: drops a gilt and returns true, or tells the player its gilt hasn't grown back. */
+    /** Brushes a gilded critter: drops a gilt and returns true, or knocks: its gilt hasn't grown back. */
     public static boolean brush(Entity critter, Player player, InteractionHand hand) {
         if (!Gilding.isGilded(critter)) return false;
         long now = critter.level().getGameTime();
         CompoundTag data = critter.getPersistentData();
         if (data.contains(LAST) && now - data.getLong(LAST) < EVERY_TICKS) {
-            player.displayClientMessage(Component.translatable("exile_core.gilt.bare", critter.getDisplayName()), true);
+            if (player instanceof ServerPlayer sp) Cue.no(sp, critter);   // its gilt hasn't grown back
             return false;
         }
         data.putLong(LAST, now);

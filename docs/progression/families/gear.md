@@ -27,9 +27,9 @@ vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (598 rows). Audite
 | 3 | Bronze, amethyst bronze; Tinker's anvil. Enchanting opens (Apothic table from book, amethyst and bronze; seashelves), enchanted books become modifiers at the worktable. War pick, swasher. Defibrillator. |
 | 4 | The foundry and quench: scorched bricks, foundry controller, alloyer. Steel, obsidian, ironwood and steeleaf (Twilight), blood slime island (ichor, bloodshroom). Slimesuit, hellshelves, tomes, library, reforging table, melting pan. |
 | 5 | Cobalt, manyullyn, hepatizon, netherite (the Tinkers modifier with the bastion template), queen's slime, cinderslime, knightmetal and fiery (Twilight). Earth and ichor staffs, augmenting table. |
-| 6 | Deepshelves and sculkshelves (echo resonators open the higher enchanting tiers), jeweled apple. |
-| 7 | Withering modifier (witherite, the Harbinger; R3). |
-| 8 | Ender slime island (enderslime, enderbark; ender-geode knightmetal clusters as late knightmetal), platinum, slime wings (the elytra replacement), endshelves, ender staff. |
+| 6 | Deepshelves and sculkshelves (echo resonators open the higher enchanting tiers), jeweled apple. **Hushed**, the echo shard trait: kills and footsteps make no vibration (#541). |
+| 7 | Withering modifier (a wither skeleton skull at the worktable; R3, #541). |
+| 8 | Ender slime island (enderslime, enderbark; ender-geode knightmetal clusters as late knightmetal), platinum, slime wings (the elytra replacement), endshelves, ender staff. Enderite (outer-End ore through the ore table) with **Displace**: a lunge ends behind the target, an arrow pulls it to you (#541). |
 | 9-11 | Mythic rarity (Pinnacle band); new materials by hook. |
 
 Apotheosis bands: Haven acts 0-1, Frontier 2-3, Ascent 4-5, Summit 6-8, Pinnacle 9-11 (world tier, set by act through a
@@ -102,6 +102,8 @@ Wave 2 (holes, R3, R12):
 
 ## Hooks needed (each becomes an issue)
 
+Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built; the others carry a status line.
+
 1. **Exile Tinkers bridge: loot, mobs and enchantments as Tinkers builds**
    - What: affix loot as Tinkers builds with act-band materials; mobs (gear sets, zombies, piglins, trial-chamber mobs)
      spawn with Tinkers builds; enchantments to modifiers (Eterna tier, Quanta bonus slot or curse; Mending,
@@ -110,25 +112,37 @@ Wave 2 (holes, R3, R12):
    - Why: 96 affix loot entries are off and trial-chamber equipment tables are empty, so nothing rolls gear today.
    - Where: `mods/exile-tinkers` (#6).
    - Done when: a Frontier-band chest gives an affixed Tinkers sword and an invader zombie carries a Tinkers axe.
+   - Status (audit 2026-11-29, #119): partly landed. Affix loot as Tinkers builds (`affix_loot_entries/`), the
+     enchantment-to-modifier map and gems to sockets are in (README seam table). Vanilla melee spawn gear (zombies,
+     piglins, wither skeletons, vindicators, vexes) becomes Tinkers builds through Tinkers' mob equipment
+     (`mods/exile-tinkers/tools/gen_spawn_gear.py`, #145). Open: bows, tridents and crossbows (the mobs' AI checks the
+     vanilla item), armor, trial-chamber tables, the Eterna/Quanta mapping.
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
-     duratium, Ignitium (6), Enderite (8) and the war-engine metals; rename and recolor pig iron as cast iron; hand
+     duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and
+     the war-engine metals; rename and recolor pig iron as cast iron; hand
      forging copper at Act 0.
    - Why: Materials tab rule 4; bosses' request. Where: `mods/exile-tinkers`.
    - Done when: each has a Tinkers row in game and its act's tools can be built from it.
+   - Status (audit 2026-11-29, #119): bellbronze and scorchsteel are materials; hand forging copper at Act 0 is the
+     cold forging of #336. Ignitium and Enderite are void (Cataclysm left the pack). Open: brass, verdigris alloy,
+     starsteel, adamant, duratium, the war-engine metals, the pig iron to cast iron rename.
 3. **Exile Tinkers tools and modifiers**
    - What: the hammer (fall-scaled smash, heavy core head, replaces the mace); Loyalty and Riptide for the javelin;
      wing membranes for End ships (vanilla elytra unwearable); the goggles helmet modifier (Create's goggle predicate:
      kinetic readout); a pneumatic drill modifier (Create SA, decor, late-tech drills); magnetic-anchor boots; a
-     respirator helmet modifier (toxins; vehicles' gas mask); a bee-proof armor modifier; the ten boss-trophy
-     modifiers and Cursed (Cursium); magic's foci, whips, mana-capacity trait, school wards, spellbound and autoloading
+     respirator helmet modifier (toxins; vehicles' gas mask); a bee-proof armor modifier; the boss-trophy
+     modifiers (Cursed left with Cursium, #541); magic's foci, whips, mana-capacity trait, school wards, spellbound and autoloading
      modifiers; lead lining (radiation); the forging step.
    - Why: these carry the cut gear's jobs. Where: `mods/exile-tinkers` (#6).
    - Done when: the vanilla elytra, mace and goggle trim can be cut and each listed modifier applies at the worktable.
-4. **Withering modifier from witherite (R3)**
-   - What: a Tinkers modifier, wither on hit, from `cataclysm:witherite_ingot` at Act 7. Why: ruling R3 (witherite is gear's,
-     the AE2 controller keeps the Nether Star). Where: `mods/exile-tinkers`, ledger row `mechanic:tconstruct:withering`.
-   - Done when: a witherite ingot at the worktable adds Withering to a sword.
+   - Status (audit 2026-11-29, #119): the hammer is the warhammer with Smash (`modifier/SmashModifier`), and the
+     forging step is in (#141). Cursed and the boss-trophy modifiers are void with Cataclysm. The rest is open.
+4. **Withering modifier from a wither skeleton skull (R3, #541)**
+   - What: a Tinkers modifier, wither on hit, from `minecraft:wither_skeleton_skull` at Act 7. Why: ruling R3 (Withering
+     is gear's, the AE2 controller keeps the Nether Star); witherite left with Cataclysm. Where: `mods/exile-tinkers`, ledger row `mechanic:tconstruct:withering`.
+   - Done when: a wither skeleton skull at the worktable adds Withering to a sword.
+   - Status (audit 2026-11-29, #119): still open; no modifier data exists yet.
 5. **Act 8 mining tier**
    - What: a Tinkers harvest tier above netherite (tag `exile_tinkers:needs_platinum_tool` or similar) for platinum,
      ilmenite and spodumene, with the Act 8 materials in it. Why: no vanilla tier sits above netherite (vanilla and
@@ -143,6 +157,7 @@ Wave 2 (holes, R3, R12):
 8. **Resonance for Apotheosis costs**
    - What: reforging, augmenting and Apothic enchanting levels cost Resonance. Why: XP is Resonance (#81). Where: Core
      `XpBridge`. Done when: the Apothic table takes Resonance, not levels.
+   - Status (audit 2026-11-29, #119): built by #142 (Exile Tinkers `ResonanceCosts`, commit 07bb732c); lands with it.
 9. **Ultimine range from Mining**
    - What: `ftbultimine:max_blocks_modifier` by level: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64 (config
      floor 3). Why: the cap is gated by Mining. Where: Core skills. Done when: Mining 30 mines 8.
@@ -155,9 +170,12 @@ Wave 2 (holes, R3, R12):
     - What: painkillers, morphine and the injectors become Core draughts once `ExileBody.treat` reads flasks; client
       `overlayMode = OFF` in `firstaid-client.toml` (key unverified). Why: one body system (#80). Where: Core. Done
       when: First Aid's medicines are hidden and Core's draughts heal parts.
+    - Status (audit 2026-11-29, #119): open; Core has the body system (`body/`) but no draught treatment of parts.
 12. **Foundry stone breaker for Tinkers area tools**
     - What: Tinkers AOE tools (sledge, excavator) respect the foundry-stone breaker rule; Ultimine is excluded by tag
       already. Why: #65. Where: Core or Exile Tinkers break event. Done when: a sledge can't 3x3 foundry stone.
+    - Status (audit 2026-11-29, #119): landed (`compat/FoundryBreakers`, the `#exile_tinkers:foundry_breakers`
+      material tag, #65).
 
 ## Requests to other families
 
@@ -178,7 +196,7 @@ Wave 2 (holes, R3, R12):
 
 | From | Asked | Gear's answer |
 | --- | --- | --- |
-| bosses | Materials Cursium (5), Ignitium (6), Witherite (7), Enderite (8), crab shell (2) | Add Ignitium (Act 6 has no Tinkers metal) and Enderite (8). Cursium and Witherite as modifiers (Cursed, Withering) on existing metals; crab shell no (amethyst bronze) |
+| bosses | Materials Cursium (5), Ignitium (6), Witherite (7), Enderite (8), crab shell (2) | After Cataclysm left (#541): Act 6's verb is Hushed on echo shard, Enderite (8) comes from outer-End ore with Displace, Withering from a wither skeleton skull; Cursium, Ignitium and Witherite are cut; crab shell no (amethyst bronze) |
 | bosses | Modifiers Horned, Stormcall, Void Rune, Tidal Hook, Venom, Frostbreath, Thousand Metals, Solar Flare, Earthrend, Rallying; loot roll | Add all ten as boss-trophy modifiers (one verb each); loot roll is hook 1 |
 | late-tech | Drill head and jetpack module modifiers, magnetic-anchor boots, rows for adamant, duratium, titanium alloy | Add one pneumatic drill modifier (shared with Create SA's drill and decor's drills) and anchor boots; adamant and duratium in hook 2; no jetpack module (jetpacks are vehicles); titanium alloy no |
 | magic | Foci (head, shaft, binding), whips, mana-capacity armor trait, school wards, spellbound and autoloading crossbow modifiers | Add all; foci build on the Tinkers staffs |
@@ -214,6 +232,23 @@ Wave 2 (holes, R3, R12):
    moves now. Recommend keep. Applied: kept.
 7. **Lure modifier input (wave 2).** Cheese is cut. Options: spider eyes, a raw fish, or cut Lure. Applied: 3 spider eyes.
 8. **Ender-geode knightmetal (wave 2).** Options: cut the cluster, or keep it as late knightmetal. Applied: kept at Act 8.
+
+## Cut gear from Legendary Monsters and Species (#643)
+
+Their weapons, armour and shields are cut by the gear rule. Each verb they carried is ruled here: built as one Tinkers
+modifier with a boss drop as its input, or dropped because the pack already does it. Checked against Neo Tinkers'
+own modifiers (`data/tconstruct/tinkering/modifiers/` in the jar) and the other families' verbs.
+
+| Candidate | From | Ruling | Why |
+| --- | --- | --- | --- |
+| Thunderstrike | Axe of Lightning | **Build** (new issue): a fully charged melee hit calls a lightning bolt on the target, with a cooldown; input is the drop of the boss that carried the axe | No Tinkers modifier or other pack system calls lightning (Tinkers' Shock is damage in water, Conductive doubles fire damage); Cataclysm's Stormcall left with Cataclysm |
+| Rime | The Great Frost, Frostbitten Shield | Drop | Tinkers' Freezing already freezes on hit and on counter; the Undergarden's froststeel is the pack's cold metal (#616) |
+| Blink | Entity Warper, Chorus Blade | Drop | Tinkers' Warping (sling teleport) and the ender slime's teleporting are the blink verbs |
+| Overgrowth | Mossy Hammer | Drop | Plant growth is farming's (bone meal, Botania); Tinkers' own Overgrowth is a different modifier of that name |
+| Anchorfall | Monstrous Anchor | Drop | The warhammer's Smash is the slam, and Tinkers' Dragonfall is damage while airborne (zanite's Plunge was dropped for the same reason, DESIGN-CALLS aether 1) |
+| Soul parry | Soul Great Sword | Drop | Parrying is a skill move (Defense's guard and shield-edge parry, Sharp's Riposte), not a modifier |
+| Sand and chorus cannons | Legendary Monsters' cannons | Drop | Ranged weapons are the guns family's (CGS launcher, Iron's Arms) and Tinkers' bows |
+| Reflecting, grapple | Species' kinetic core, hanger coil | Keep (built) | `datapacks/exile-progression/data/tconstruct/recipe/tools/modifiers/fauna/` |
 
 ## Wave 3 (consolidation)
 
@@ -261,8 +296,8 @@ Ian's sweep:
 - `twilightforest:stronghold_shield` is the knight stronghold's barrier block, not a shield item, so it needs no merge.
 - Horse and wolf armor stay as loot (R12).
 - Every kept mod metal has a Tinkers row or a hook. Ledger rows exist for the Materials-tab metals, cast iron, lead,
-  bronze and steel. Brass, bellbronze, verdigris, scorchsteel, starsteel, adamant, duratium, Ignitium, Enderite,
-  witherite and Cursium are hooks 2 to 4. The new `mechanic:tconstruct:mod_metals` row covers zinc, andesite alloy,
+  bronze and steel. Brass, bellbronze, verdigris, scorchsteel, starsteel, adamant, duratium and Enderite are hook
+  2; Hushed and Displace are hook 2's traits; Withering is hook 4. The new `mechanic:tconstruct:mod_metals` row covers zinc, andesite alloy,
   tin, wrought iron, nethersteel, pyrium, nickel, aluminum, invar, sky steel, biosteel, energite, prometheum,
   titanium, titanium alloy, tungsten and iridium.
 - Merged metals ride on their survivor. Cut metals (mithril, obdurium, the Creating Space alloys, sky bronze,

@@ -23,7 +23,7 @@ constructs, whips, sentries or accessories exist yet, and nothing pays Channelin
 | 3 Mossback Engine | none | Stormwire rod (lightning), Quarry staff (nature) | Rare ink (lapis) | Lantern wisps | Siphon locket, Resonance coil | Rare ink; expulsion ring; Liquid Resonance from a stand-in mixer recipe. Resonium is refined from here, so Resonance machines start here |
 | 4 Foundry Keeper | fire | Cinder wand, Ember brazier (fire) | none | Ember imp | Conductor's baton | Fire school; fireward ring; Blaze Enchanter; pyromancer tower; Lich scrolls (two are blood, a school early, as intended: see 11) |
 | 5 Overworld bosses | blood | Grave lantern (blood) | Grimoire (6 pages); epic ink (cobalt) | Grave moth swarm | Spellguard charm | Enchanted Spell Book; epic ink; the Dead King and Tyros |
-| 6 The Warden | eldritch | Lodestone staff (eldritch) | none | Stormwire drones | Mirror pendant | Eldritch school (echo shard, knowledge fragments). **The Design tab lists Ars Nouveau here, but it opens at Act 3 (see 4)** |
+| 6 The Warden | eldritch | Lodestone staff (eldritch) | none | Stormwire drones | Mirror pendant | Eldritch school (echo shard, knowledge fragments). Ars Nouveau opens at Act 3, Neo Vitae at 5 (4, applied) |
 | 7 The Wither | none | Starmoss wand (holy) | Legendary ink (certus) | Stone warden | Starcharm | Legendary ink; affix augmentor |
 | 8 Ender Dragon | ender | Void staff (ender) | Codex (9 pages) | none | none | Ancient Codex; portal frames and the pocket dimension |
 | 9 Second wave | none | none | none | Starling | none | **Nothing (see 8)** |
@@ -32,8 +32,15 @@ constructs, whips, sentries or accessories exist yet, and nothing pays Channelin
 
 ## Findings and fixes
 
-Each finding has a recommended fix. Items 1 to 5 and 7 change the Magic tab or the Design tab, so they wait for Ian.
-The rest are notes for the hooks in #121 and #99.
+Each finding has a recommended fix. **Ruled 2026-11-29 (#368): every recommended fix is applied as the default**
+(DESIGN-CALLS, magic 6). The Magic tab (`docs/handoff/design-doc/07-magic.txt`) and the Design tab's act table
+(`01-design/02-skeuomorphic-first-surfaces-in-the-world.md`) now say so: 1 shards at Acts 1-2; 2 the nine schools, no
+earth, each focus named with its school; 3 Starmoss wand at Act 2 (holy), Rainleaf staff nature; 4 Act 6 is the eldritch
+school, Ars Nouveau and Botania on Act 3's row and Neo Vitae on Act 5's; 5 one focus per school at its act; 6 summon
+spells train Summoning (a hook note, #121); 7 the Hedge mage's trait reads three lightning scrolls
+(`exile/backgrounds/landfall.json`; trait effects are unbuilt for every background); 8 Act 9 is mana implants; 9 the
+base pool is a floor (hook note); 10 Reach foci schools. 11 and 12 stand as written. The Google Doc copies of the tabs
+follow these text exports.
 
 1. **Focus crystals at Acts 1 and 2.** The Magic tab grows and tunes every focus crystal in Resonance machines, but
    Resonium is refined only from Act 3 (Materials tab, Starglass row). As written, the Act 1 and Act 2 foci can't be made.
@@ -63,7 +70,7 @@ The rest are notes for the hooks in #121 and #99.
    school's play needs them.
 6. **Summoning has nothing to train it.** No construct exists, and #99 has no source for Summoning. Iron's own summon
    spells cover the gap: Summon Vex (evocation, Act 1), Summon Polar Bear (ice, 2) and Raise Dead (blood, 5). Fix:
-   casting a summon spell trains Summoning, not Channeling, until constructs exist. Each action still trains one skill.
+   casting a summon spell trains Summoning, not Channeling, until constructs exist. Each action still trains one core skill.
    Confirm the spell ids against the id dump that hook 9 needs.
 7. **The Hedge mage's spark wand.** The background's trait is "Starts with a spark wand" (`backgrounds/landfall.json`),
    but the wand doesn't exist, it belongs to Act 1, and no code reads the trait. Fix: until wands exist, the Hedge mage

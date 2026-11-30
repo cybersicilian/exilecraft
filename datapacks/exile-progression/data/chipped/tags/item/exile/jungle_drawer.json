@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:jungle_drawer",
+      "required": false
+    },
+    {
+      "id": "furniture:jungle_dresser",
+      "required": false
+    },
+    {
+      "id": "handcrafted:jungle_drawer",
+      "required": false
+    }
+  ]
+}

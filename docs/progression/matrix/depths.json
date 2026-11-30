@@ -20,6 +20,33 @@
             {"from": "minecraft:structures", "via": "place", "what": "the ancient city's portal"}
           ]}
       }
+    },
+    "alexscaves": {
+      "name": "Alex's Caves Continued",
+      "subsystems": {
+        "caves": {"name": "The six cave biomes and their structures", "pillar": "explore", "act": 2,
+          "role": "Depth as progression: each cave's act comes from how deep and hard it is (Primordial 2, Magnetic 3, Abyssal 4, Candy 5, Forlorn 6, Toxic 8), found with cave tablets turned into maps.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "under the Overworld, following the terrain"},
+            {"from": "minecraft:terrain", "via": "place", "what": "under the Overworld's rings"},
+            {"from": "minecraft:structures", "via": "drop", "what": "cave tablets in vanilla structure loot"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Exploration: the spelunkery table turns a tablet into a map"}
+          ]},
+        "creatures": {"name": "Cave mobs and the six bosses", "pillar": "fight", "act": 2,
+          "role": "The caves' wildlife and its bosses (Luxtructosaurus, Magnetron, Hullbreaker, Gum Worm, Forsaken, Tremorzilla), each with its own prize and an act material.",
+          "takes": [
+            {"from": "alexscaves:caves", "via": "place", "what": "spawns in its cave"}
+          ]},
+        "tech": {"name": "Neodymium magnets, cave materials and gadgets", "pillar": "make", "act": 3,
+          "role": "Polarity is its verb: neodymium magnets push or pull metal blocks; the other caves add amber, sea glass, sweets and the one uranium (merged into Oritech and ChemLib).",
+          "leaf": "Its magnets, gadgets and the Tremorzilla are used by the player; its shared materials (uranium, sulfur) join #c: tags.",
+          "takes": [
+            {"from": "alexscaves:creatures", "via": "drop", "what": "boss prizes and mob parts"},
+            {"from": "alexscaves:caves", "via": "place", "what": "crystals and ores in each cave"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:engineering_bench, masonry table, kitchen"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering, Construction, Mining"}
+          ]}
+      }
     }
   },
   "excluded": {

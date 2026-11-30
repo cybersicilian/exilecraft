@@ -1,0 +1,25 @@
+{
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "tag": "c:ingots/platinum"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "neovitae:obsidian_brick_path"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

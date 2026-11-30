@@ -1,0 +1,43 @@
+{
+  "name": "Sapper",
+  "order": 15,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:gunpowder",
+      "minecraft:tnt"
+    ],
+    "with": [
+      "exile_frontier:peddler"
+    ]
+  },
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.sapper.greet.1",
+      "exile_frontier.sapper.greet.2",
+      "exile_frontier.sapper.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "minecraft:tnt",
+      "count": 1,
+      "copper": 120
+    },
+    {
+      "item": "cgs:frag_grenade",
+      "count": 2,
+      "copper": 200,
+      "after": "boss/foundry_keeper"
+    }
+  ],
+  "likes": [
+    "mason",
+    "exile_frontier:gunsmith"
+  ],
+  "dislikes": [
+    "exile_frontier:archivist"
+  ]
+}

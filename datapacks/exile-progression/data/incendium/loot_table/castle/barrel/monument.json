@@ -1,102 +1,105 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 5.",
+  "type": "minecraft:chest",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
-          "functions": [
-            {
-              "count": {
-                "max": 25,
-                "min": 6
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
+          "type": "minecraft:item",
           "name": "minecraft:sea_lantern",
-          "type": "minecraft:item"
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 6,
+                "max": 25
+              }
+            }
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
-      "entries": [
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 128,
-                "min": 40
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:prismarine_bricks",
-          "type": "minecraft:item"
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 128,
-                "min": 40
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:prismarine",
-          "type": "minecraft:item"
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 128,
-                "min": 40
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:dark_prismarine",
-          "type": "minecraft:item"
-        }
-      ],
       "rolls": {
-        "max": 3,
-        "min": 1
-      }
-    },
-    {
+        "min": 1,
+        "max": 3
+      },
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "minecraft:prismarine_bricks",
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 16,
-                "min": 9
-              },
-              "function": "minecraft:set_count"
+                "min": 40,
+                "max": 128
+              }
             }
-          ],
-          "name": "minecraft:gold_ingot",
-          "type": "minecraft:item"
+          ]
         },
         {
+          "type": "minecraft:item",
+          "name": "minecraft:prismarine",
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 6,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
+                "min": 40,
+                "max": 128
+              }
             }
-          ],
-          "name": "minecraft:gold_block",
-          "type": "minecraft:item"
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dark_prismarine",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 40,
+                "max": 128
+              }
+            }
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 9,
+                "max": 16
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_block",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -112,9 +115,75 @@
             }
           ]
         }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 60
+              }
+            }
+          ]
+        }
       ],
-      "rolls": 1
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

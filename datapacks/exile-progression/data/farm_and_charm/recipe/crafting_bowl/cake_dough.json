@@ -1,0 +1,21 @@
+{
+  "ingredients": [
+    {
+      "item": "create:wheat_flour"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "bakery:eggs"
+    },
+    {
+      "tag": "bakery:milk"
+    }
+  ],
+  "result": {
+    "count": 12,
+    "id": "bakery:cake_dough"
+  },
+  "type": "farm_and_charm:crafting_bowl"
+}

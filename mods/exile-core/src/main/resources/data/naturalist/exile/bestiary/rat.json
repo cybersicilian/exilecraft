@@ -6,5 +6,7 @@
   "habitat": [
     "minecraft:overworld"
   ],
-  "drops": "naturalist:entities/rat"
+  "drops": "naturalist:entities/rat",
+  "lore": "exile_core.bestiary.naturalist.rat.lore",
+  "behaviour": "exile_core.bestiary.naturalist.rat.behaviour"
 }

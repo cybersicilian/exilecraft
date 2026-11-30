@@ -141,6 +141,96 @@ Climate is the band in which a species thrives, given as temperature (cold, cool
 | Algae vat culture | Space stations | 9 | Algae | Oxygen; protein paste |
 | One signature species per Reach | Each Reach | 10 | Its own ingredient | Frontier designs them; each gives one top-tier dish ingredient and one reagent |
 
+### The wild-animal mods, species by species (fauna wave 1, #339)
+
+Naturalist, Critters and Companions and Hybrid Birds (`docs/progression/families/fauna.md`). Climate is read from
+where each mod spawns the animal (`tools/progression/generators/fauna/spawns.json`); what it gives is its ledger
+note (`species.py`). Alleles are listed only for the animals bred as livestock; the rest are wild or tamed. The
+seven species switched off for another mod's animal are not listed.
+
+| Species | Mod | Act | Climate | Gives and feeds | Alleles (bred) |
+| --- | --- | --- | --- | --- | --- |
+| Deer | Naturalist | 0 | Cold to mild, moderate | The design's red deer: venison (meals), antler (Act 0 Tinkers handle), leather; rawhide strips; herd animal | - |
+| Boar | Naturalist | 0 | Mild to warm, dry to moderate | Wild pig: pork, fat (lard, soap), hide; rawhide strips; herd animal. Charges when hit | - |
+| Brown Bear | Naturalist | 0 | Cool to mild, moderate | Fur (cold lining). Neutral, mauls when provoked; eats honey and berries | - |
+| Black Bear | Naturalist | 0 | Cold to mild, moderate | Fur. Shy; raids beehives | - |
+| Songbird | Naturalist | 0 | Cold to hot, dry to wet | Feathers (fletching) | - |
+| Firefly | Naturalist | 0 | Cold to warm, moderate to wet | Glow goop (light, alchemy); caught in a jar | - |
+| Hedgehog | Naturalist | 0 | Cool to mild, moderate | Eats garden pests; morsel | - |
+| Mole | Naturalist | 0 | Mild, moderate | Digs up dirt and fur; the farm pest that shows where soil is loose | - |
+| Snail | Naturalist | 0 | Cold to warm, dry to wet | Snail shell (dyeable block; shell lime), slime | - |
+| Snake | Naturalist | 0 | Cold to hot, dry to wet | Tooth, morsel; venom bites | - |
+| Lizard | Naturalist | 0 | Cold to hot, dry to wet | Drops its tail when hit (lizard tail: meals); bone meal | - |
+| Tortoise | Naturalist | 1 | Cold to hot, dry to wet | Scutes (the armour plating modifier the design gives armadillos); lays eggs | - |
+| Alligator | Naturalist | 1 | Cold to warm, wet | Tooth; nests guarded; swamp predator | - |
+| Capybara | Naturalist | 1 | Cold to warm, wet | Bushmeat, fur; other animals ride on it | - |
+| Jungle Scorpion | Naturalist | 1 | Warm, wet | Poison gland (alchemy: toxic; the poison modifier ingredient) | - |
+| Desert Scorpion | Naturalist | 1 | Hot, dry | The design's scorpion: poison gland (alchemy: toxic; poison modifier) | - |
+| Komodo Dragon | Naturalist | 1 | Warm to hot, dry to wet | Bushmeat, hide; venomous | - |
+| Elephant | Naturalist | 1 | Warm, dry | Bushmeat, hide; rawhide strips; herd animal. Candidate draught animal for vehicles (#30) | - |
+| Giraffe | Naturalist | 1 | Warm, dry | Bushmeat; eats from treetops; rawhide strips; herd animal | - |
+| Zebra | Naturalist | 1 | Warm, dry | Leather, bushmeat; rawhide; herd animal | - |
+| Rhino | Naturalist | 1 | Warm, dry | Bushmeat, hide; charges; rawhide; herd | - |
+| Hippo | Naturalist | 1 | Warm, dry to wet | Territorial in water; rawhide; herd | - |
+| Lion | Naturalist | 1 | Warm, dry | Fur, tooth; hunts the herds | - |
+| Tiger | Naturalist | 1 | Cold to hot, dry to wet | Fur, tooth; stalks | - |
+| Ostrich | Naturalist | 1 | Warm, dry | Drumstick, feathers, ostrich egg | - |
+| Vulture | Naturalist | 1 | Warm to hot, dry | Circles where something died: a Chronicle/bestiary cue. Feathers | - |
+| Mammoth | Naturalist | 1 | Cold, moderate | The design's elk-sized cold game: mammoth meat, fat, fur; rawhide; herd | - |
+| Ant | Naturalist | 1 | Warm, dry to wet | Carries food to the hill; the queen ant is an alchemy reagent | - |
+| Bass | Naturalist | 0 | Cold to warm, wet | Fish (meals); bait | - |
+| Catfish | Naturalist | 1 | Cold to warm, wet | The design's catfish: fish oil | - |
+| Piranha | Naturalist | 1 | Warm, wet | Fish; bites in schools | - |
+| Clam | Naturalist | 0 | Mild, wet | Clam meat (meals); shell lime | - |
+| Starfish | Naturalist | 0 | Mild, wet | Decor block; bucketable | - |
+| Jellyfish | Naturalist | 0 | Mild, wet | Slime; stings | - |
+| Ray | Naturalist | 0 | Mild, wet | Crab meat | - |
+| Anglerfish | Naturalist | 1 | Mild, wet | Fish, glowstone dust | - |
+| Blobfish | Naturalist | 1 | Mild, wet | Fish | - |
+| Giant Isopod | Naturalist | 1 | Mild, wet | Bone meal | - |
+| Great White Shark | Naturalist | 1 | Warm, wet | Tooth; the open-water threat | - |
+| Whale | Naturalist | 1 | Mild, wet | Fat (lamp oil, the design's blubber), fish | - |
+| Otter | Critters and Companions | 0 | Mild, wet | Opens fished clams for pearls (the design's oyster pearls: trade, Apotheosis gem bases) | - |
+| Ferret | Critters and Companions | 0 | Mild, moderate | Hunts chickens and rabbits; digs up loot when fed | - |
+| Koi | Critters and Companions | 0 | Mild, wet | Fish; a school gives luck (Fishing) | - |
+| Dragonfly | Critters and Companions | 0 | Mild to warm, wet | Wings (jumping spider taming); a pet that wears armour | - |
+| Leaf Insect | Critters and Companions | 0 | Mild to warm, moderate to wet | Ambient; dances to music | - |
+| Stick Bug | Critters and Companions | 0 | Mild to warm, moderate to wet | Ambient | - |
+| Ladybug | Critters and Companions | 0 | Mild to warm, moderate to wet | Garden helper | - |
+| Roly-Poly | Critters and Companions | 0 | Mild to warm, moderate to wet | Ambient; bait | - |
+| Acorn Weevil | Critters and Companions | 0 | Mild to warm, moderate to wet | Companion that throws dirt | - |
+| Stag Beetle | Critters and Companions | 0 | Mild to warm, moderate to wet | Hard-hitting companion | - |
+| Jumping Spider | Critters and Companions | 1 | Mild to warm, moderate to wet | Silk: the design's spider silk bowstrings, silk lead | - |
+| Red Panda | Critters and Companions | 1 | Warm, wet | Scares off neutral predators | - |
+| Shima Enaga | Critters and Companions | 0 | Cold, moderate | Feathers | - |
+| Sea Bunny | Critters and Companions | 0 | Mild to warm, wet | Slime (a bottle of it) | - |
+| Dumbo Octopus | Critters and Companions | 1 | Mild to warm, wet | Gives a drowning player an air bubble | - |
+| Goose | Hybrid Birds | 0 | Cool to mild, moderate to wet | Livestock: goose, eggs, feathers (down for bedding) | egg yield, down, temperament |
+| Turkey | Hybrid Birds | 0 | Cool to mild, moderate | Livestock: fattened on wheat for more meat; the Friendsgiving bird (turducken) | fattening rate, size, plumage |
+| Rooster | Hybrid Birds | 0 | Mild, moderate | Chicken meat, feathers; waking near one gives Rooster's Calling | egg yield, climate range, plumage |
+| Guinea Fowl | Hybrid Birds | 1 | Warm, dry | Livestock: up to four keets per breeding | egg yield, heat range, plumage |
+| Peacock | Hybrid Birds | 1 | Warm, wet | Feathers (dye, decor); eggs | plumage (dye), temperament |
+| Swan | Hybrid Birds | 0 | Mild, wet | Ambient; eggs, feathers | - |
+| Puffin | Hybrid Birds | 0 | Cold to cool, wet | Puffin meat: food on cold coasts | - |
+| Seagull | Hybrid Birds | 0 | Cool to warm, wet | Follows anyone holding fish; drops fish | - |
+| Pelican | Hybrid Birds | 0 | Mild to warm, wet | Follows anyone holding fish | - |
+| Albatross | Hybrid Birds | 1 | Mild, wet | Ambient over open sea | - |
+
+### Wild populations
+
+Exile Core's wild populations (#21) hold every wild species to these rules; until they land, the mods' own spawning
+stands.
+
+1. **A region keeps a count per species**, seeded from its spawn weight there. Kills, captures (jars, cages, leads)
+   and taming draw it down; animals bred in pens and their young are not counted.
+2. **It regrows toward its cap only inside its climate band.** One band step out, spawns and regrowth halve; two
+   steps out, the species does not spawn. Seasons move the band (a cold-band animal thins in summer lowlands).
+3. **Predators regrow at half the rate of prey,** so a hunted-out wolf or lion range stays empty longer.
+4. **Herds hunted below half draw wolves** to the farms nearby (Exile Legends' `#exile_legends:herd_animals`, live).
+5. **Finite early (rule 5):** before Act 7 a region hunted to zero refills only from neighbouring regions, a few
+   animals a season; mob farms in a box wait for Act 7.
+6. **Pens are bounded** by the Feeding Trough's breeding cap and a nearby player, not by the wild count.
+
 ## The culinary system
 
 Food comes in four tiers (Ian, 28 Nov 2026): raw, campfire, cooked and complex. Each tier needs more from the one before it: a complex dish is built from intermediates (dough, stock, sauce, pastry) and from lower-tier ingredients, so a good meal is a small production chain. The kitchen is something you build in the world, an idea taken from Cooking for Blockheads (which has a NeoForge 1.21.1 build). We build our own version in Exile Core, so it reads stockpiles, finite water, spoilage and the room scanner. Cooking for Blockheads itself is not in the pack.

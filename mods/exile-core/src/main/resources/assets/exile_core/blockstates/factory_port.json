@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "role=item_in": {
+      "model": "exile_core:block/factory_port_item_in"
+    },
+    "role=item_out": {
+      "model": "exile_core:block/factory_port_item_out"
+    },
+    "role=fluid_in": {
+      "model": "exile_core:block/factory_port_fluid_in"
+    },
+    "role=fluid_out": {
+      "model": "exile_core:block/factory_port_fluid_out"
+    },
+    "role=power": {
+      "model": "exile_core:block/factory_port_power"
+    }
+  }
+}

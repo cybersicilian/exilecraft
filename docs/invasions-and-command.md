@@ -65,7 +65,9 @@ its README. No Reign of Nether code is carried over, so the mod can link Commons
   Commons' town ground, a circle of 96 blocks round the hall (`SettlementData.TOWN_RADIUS`): units outside it can't
   be selected, and move and attack targets outside it are refused, on the server and with a line in the view. The
   view draws the edge as an optional layer, a gold band on the land above the fog (T toggles it). A view closes if
-  its town is gone.
+  its town is gone. The ground is a column, not a sphere, in Commons and Command alike (`town/TownGround`, #524): a
+  hilltop post or a mine under the hall is still the town's. Held paper maps don't draw the edge (the post's view is
+  the map the edge is for), and the circle stays a fixed 96 blocks until towns grow (#29).
 - **Several commanders**: any number of players can use one post at once, each with their own camera and selection.
   A unit follows whoever ordered it last.
 - **Everyone else plays normally**: the view belongs to the players using a post, only while they use it.
@@ -127,5 +129,16 @@ In peacetime the post is where the town is run from:
 
 - More invasions after the first, and who moves in after each: proposed in
   [invasions-and-defense.md](invasions-and-defense.md) (#554).
-- The Command Post block's recipe and act (Act 1 assumed), and whether 12 blocks is the right height.
-- Whether the post should also show the town's stockpiles and rooms (Reign of Nether's building view).
+
+## Settled by default (#423, 2026-11-29)
+
+Under the standing rule (sensible defaults, recorded in `docs/progression/DESIGN-CALLS.md` § "command post"):
+
+- **Act and recipe.** The Command Post is an Act 1 block, so a town can be commanded from its first
+  raid. The recipe stays planks, a map and two sheets of paper; a map is what you command from.
+- **Height.** 12 blocks above the ground (`CommandConfig.minElevation`), sight 160 blocks (`sightRange`): a two-storey
+  watchtower on a hill clears it, a hut does not. Both are config values, so a play-test can move them.
+- **Art.** The placeholder model is replaced by an original design drawn by vanilla's rules (the block-art rule:
+  never a recolour), a map table on a raised frame. That is the art lane's piece.
+- **The building view** (Reign of Nether's: the town's stockpiles and rooms from the post) waits until the stockpile
+  and room wiring (#27) reads the world; then it is a tab of the post's roster, not a new screen.
