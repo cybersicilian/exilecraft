@@ -26,6 +26,13 @@ sourceSets.main.resources {
     srcDir('../../datapacks/exile-ores')
     srcDir('../../datapacks/exile-world')
     exclude('pack.mcmeta')
+    // exile-world holds Trek's minecraft: structures with no biomes (#618), so they never start in the pack. Their
+    // start pools are Trek's, which only the full pack carries; without it the registry fails to freeze and no world
+    // loads. A -PlensPack run keeps them.
+    if (!(project.findProperty('lensPack') ?: '').toString()) {
+        exclude('data/minecraft/worldgen/structure/pillager_outpost_*.json')
+        exclude('data/minecraft/worldgen/structure/stronghold_big.json')
+    }
 }
 
 repositories {
