@@ -21,9 +21,11 @@ public final class AlchemyPlayers {
     /** Whether the player has taken a perk node (e.g. "alchemy.wide_nodes"). */
     public static boolean hasPerk(ServerPlayer p, String nodeId) { return ExileSkills.has(p, nodeId); }
 
+    /** Who is steering, with Alchemy's flat bonuses read now and fixed for the brew (#744). */
     public static AlchemySkill.Brewer brewer(ServerPlayer p) {
         return new AlchemySkill.Brewer(level(p), hasPerk(p, "alchemy.steady_paddle"), hasPerk(p, "alchemy.wide_nodes"),
-                hasPerk(p, "alchemy.compound_lore"));
+                hasPerk(p, "alchemy.compound_lore"), ExileSkills.bonus(p, "alchemy.catch_radius"),
+                ExileSkills.bonus(p, "alchemy.brew_strength"));
     }
 
     /** Vials one brew fills: three, six with Deep Pot. */

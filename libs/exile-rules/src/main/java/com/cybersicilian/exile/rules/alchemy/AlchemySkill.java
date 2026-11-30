@@ -55,13 +55,30 @@ public final class AlchemySkill {
     }
 
     /**
-     * Who is steering: the skill level and the perks that change steering (Steersman: Steady Paddle, Wide Nodes;
-     * Brewer: Compound Lore). Fixed for a brew so a replay of its steps gives the same result.
+     * Who is steering: the skill level, the perks that change steering (Steersman: Steady Paddle, Wide Nodes;
+     * Brewer: Compound Lore) and the two flat bonuses of Alchemy level (#744): {@code catchBonus}
+     * ({@code alchemy.catch_radius}) widens every node's catch, {@code strength} ({@code alchemy.brew_strength})
+     * grades each landing as if it fell that share nearer the node's centre. Fixed for a brew so a replay of its steps
+     * gives the same result.
      */
-    public record Brewer(int level, boolean steadyPaddle, boolean wideNodes, boolean compoundLore) {
+    public record Brewer(int level, boolean steadyPaddle, boolean wideNodes, boolean compoundLore, double catchBonus,
+                         double strength) {
+        public Brewer {
+            catchBonus = Math.max(0, catchBonus);
+            strength = Math.max(0, Math.min(1, strength));
+        }
+
+        /** No flat bonuses: a brewer from before #744, or a test's. */
+        public Brewer(int level, boolean steadyPaddle, boolean wideNodes, boolean compoundLore) {
+            this(level, steadyPaddle, wideNodes, compoundLore, 0, 0);
+        }
+
         public static Brewer of(int level) { return new Brewer(level, false, false, false); }
 
-        public double catchMultiplier() { return AlchemySkill.catchMultiplier(level, wideNodes); }
+        public double catchMultiplier() { return AlchemySkill.catchMultiplier(level, wideNodes) + catchBonus; }
+
+        /** The accuracy a landing grades at: {@code strength} of the way from where it fell to the dead centre. */
+        public double gradeAccuracy(double accuracy) { return accuracy + strength * (1 - accuracy); }
 
         public double stirStep(AlchemyConfig cfg) { return steadyPaddle ? cfg.fineStirStep() : cfg.stirStep(); }
 

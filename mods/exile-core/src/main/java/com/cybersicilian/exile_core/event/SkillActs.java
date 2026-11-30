@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -83,9 +84,18 @@ public final class SkillActs {
     public void onMinionKill(LivingDeathEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof Enemy)) return;
         Entity killer = e.getSource().getEntity();
-        if (killer == null || !killer.getType().is(MINIONS) || !(killer instanceof OwnableEntity minion)) return;
-        if (minion.getOwner() instanceof ServerPlayer owner && real(owner))
-            ActXpTable.award(owner, MINION_KILL, type(killer), 0);
+        ServerPlayer owner = minionOwner(killer);
+        if (owner != null) ActXpTable.award(owner, MINION_KILL, type(killer), 0);
+    }
+
+    /**
+     * The player who owns {@code e} when it is a minion ({@code #exile_core:minions}, an {@link OwnableEntity}): a
+     * clay soldier or a construct. Null for anything else, a wolf or a cat included, and for a fake player's.
+     */
+    @Nullable
+    public static ServerPlayer minionOwner(@Nullable Entity e) {
+        if (e == null || !e.getType().is(MINIONS) || !(e instanceof OwnableEntity minion)) return null;
+        return minion.getOwner() instanceof ServerPlayer owner && real(owner) ? owner : null;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

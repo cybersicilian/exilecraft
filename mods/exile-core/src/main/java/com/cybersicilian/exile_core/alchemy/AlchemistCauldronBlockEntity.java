@@ -371,6 +371,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         b.putBoolean("steady", brewer.steadyPaddle());
         b.putBoolean("wide", brewer.wideNodes());
         b.putBoolean("lore", brewer.compoundLore());
+        b.putDouble("catch", brewer.catchBonus());
+        b.putDouble("strength", brewer.strength());
         b.putBoolean("locked", brewerLocked);
         tag.put("brewer", b);
         tag.putBoolean("card", fromCard);
@@ -402,7 +404,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             savedSteps = new ArrayList<>();
         }
         CompoundTag b = tag.getCompound("brewer");
-        brewer = new AlchemySkill.Brewer(Math.max(1, b.getInt("level")), b.getBoolean("steady"), b.getBoolean("wide"), b.getBoolean("lore"));
+        brewer = new AlchemySkill.Brewer(Math.max(1, b.getInt("level")), b.getBoolean("steady"), b.getBoolean("wide"), b.getBoolean("lore"),
+                b.getDouble("catch"), b.getDouble("strength"));   // absent before #744: 0, no bonus
         brewerLocked = b.getBoolean("locked");
         fromCard = tag.getBoolean("card");
         vialsLeft = tag.contains("vials") ? tag.getInt("vials") : -1;

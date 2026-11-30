@@ -268,3 +268,25 @@ stump did nothing: a hole in every biome whose trees are a mod's. So each pack w
    (about 8 minutes bare-faced), shelter 6, respirators stop it whole (`protection` 1.0, not the 0.9 of smoke and
    dust, since the issue asks that the mask stops it). The biome tag `exile_core:exposure/ash_air` holds basalt deltas
    and soul sand valleys, as the hazard table names both.
+
+## Skill-level passives read by their systems (#744)
+
+Defaults taken while wiring the flat bonuses that had no reader:
+
+1. **Brew strength is a verb, not a duration number.** `alchemy.brew_strength` (0.4 at 99) grades each landing as if
+   it fell that share nearer the node's centre (`AlchemySkill.Brewer.gradeAccuracy`); the landing's own accuracy is
+   kept. A grade raises magnitude and amplifier; duration stays the finishes' and the masterwork's. The skill line
+   now reads "stronger brews" instead of "brew strength and duration".
+2. **Catch radius adds to the unlocks.** `alchemy.catch_radius` (0.5 at 99) adds to the level-30 and Wide Nodes
+   multipliers. Both bonuses are read when the brewer locks in and saved on the cauldron (`catch`, `strength`; an old
+   save reads 0).
+3. **Spell damage by damage type.** `channeling.spell_damage` scales every hit in `#exile_core:spells` (Iron's
+   schools and residues, Ars Nouveau's five types). A spell counts as no weapon class, so an Iron's bolt no longer
+   earns Archery's damage. `channeling.cast_speed` is Iron's `cast_time_reduction`; Ars casts instantly, so it has
+   nothing to speed.
+4. **Constructs are `#exile_core:minions`.** `summoning.construct_damage` scales a minion's hits for its owner (and
+   Iron's `summon_damage` for its summons); `summoning.construct_hold` is less damage taken by your minions (capped
+   at 90%), the reading of "hold together longer" that needs no lifetime system.
+5. **Seven stats re-homed to #1266** (arcana.resonance_output, arcana.crystal_growth, engineering.machine_speed,
+   engineering.breakdowns, exploration.survey_radius, tailoring.quality, trade.relationships): their systems don't
+   exist yet. `arcana.enchant_cost` named in #744 is no longer a stat (the 30-skill table has `arcana.crystal_growth`).

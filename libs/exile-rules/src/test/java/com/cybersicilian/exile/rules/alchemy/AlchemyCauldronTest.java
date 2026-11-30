@@ -159,6 +159,43 @@ class AlchemyCauldronTest {
         assertEquals(1, e.grade());
     }
 
+    /** Brews one landing {@code off} east of the north node (radius 1) by {@code brewer}; empty when it misses. */
+    static java.util.Optional<AlchemyBrew> landOff(double off, AlchemySkill.Brewer brewer) {
+        AlchemyCauldron c = new AlchemyCauldron(WATER, CFG, brewer);
+        c.add(new AlchemyIngredient("off", List.of(new Vec2(off, 5)), null), 1);
+        stirAll(c);
+        heatFull(c);
+        return c.result();
+    }
+
+    @Test
+    void catchRadiusBonusWidensTheCatchOnTopOfTheUnlocks() {   // #744
+        assertTrue(landOff(1.2, AlchemySkill.Brewer.of(1)).isEmpty());
+        assertTrue(landOff(1.2, new AlchemySkill.Brewer(1, false, false, false, 0.25, 0)).isPresent());
+        assertEquals(1.25 + 0.5, new AlchemySkill.Brewer(30, false, false, false, 0.5, 0).catchMultiplier(), 1e-9);
+    }
+
+    @Test
+    void brewStrengthGradesALandingNearerTheCentreButKeepsItsAccuracy() {   // #744
+        AlchemyBrew.Effect plain = landOff(0.7, AlchemySkill.Brewer.of(1)).orElseThrow().effects().get(0);
+        AlchemyBrew.Effect strong = landOff(0.7, new AlchemySkill.Brewer(1, false, false, false, 0, 0.4)).orElseThrow().effects().get(0);
+        assertEquals(0.3, strong.accuracy(), 1e-9, "the landing is where it fell");
+        assertEquals(AlchemyPotency.baseGrade(0.3 + 0.4 * 0.7, CFG), strong.grade());
+        assertTrue(strong.grade() >= plain.grade());
+        AlchemyBrew.Effect full = landOff(0.7, new AlchemySkill.Brewer(1, false, false, false, 0, 1)).orElseThrow().effects().get(0);
+        assertEquals(3, full.grade(), "full strength grades as a dead-centre landing");
+    }
+
+    @Test
+    void brewerBonusesDefaultToNoneAndClamp() {
+        AlchemySkill.Brewer old = new AlchemySkill.Brewer(40, true, false, true);
+        assertEquals(0, old.catchBonus());
+        assertEquals(0, old.strength());
+        AlchemySkill.Brewer wild = new AlchemySkill.Brewer(1, false, false, false, -1, 2);
+        assertEquals(0, wild.catchBonus());
+        assertEquals(1, wild.strength());
+    }
+
     @Test
     void levelSixtyAddsAGradeAndNinetyNineMakesMasterworks() {
         AlchemyCauldron c = new AlchemyCauldron(WATER, CFG, AlchemySkill.Brewer.of(99));

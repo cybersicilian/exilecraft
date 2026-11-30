@@ -236,7 +236,7 @@ public final class AlchemyCauldron {
         List<AlchemyBrew.Effect> effects = new ArrayList<>();
         boolean masterwork = false;
         for (Landing l : landings) {
-            effects.add(new AlchemyBrew.Effect(l.nodeId(), AlchemyPotency.grade(l.accuracy(), brewer.level(), 0, cfg),
+            effects.add(new AlchemyBrew.Effect(l.nodeId(), AlchemyPotency.grade(brewer.gradeAccuracy(l.accuracy()), brewer.level(), 0, cfg),
                     l.accuracy()));
             masterwork |= l.deadCentre() && AlchemySkill.canMasterwork(brewer.level());
         }
