@@ -17,7 +17,8 @@ import java.util.Set;
  * as the best of its fuel and its coil ring ({@link #heat}, #448). Adapters (the Oritech fork, Exile Core for Tinkers and Immersive Engineering) turn
  * the blocks they find into {@link Part}s; the block tag for a role is {@link Role#tagPath()}. Blocks with a fixed role
  * carry it as that tag (Exile Core's {@code #exile_core:ports/*}: Tinkers' chutes take items in, its drains and ducts
- * move fluid both ways); an Oritech port core keeps the role its wrench set in its block entity ({@code PortRole}).
+ * move fluid both ways, IE's wire connectors and wall feedthrough carry power; IE's kept multiblocks fix their IO
+ * by template, so they have no port blocks); an Oritech port core keeps the role its wrench set in its block entity ({@code PortRole}).
  */
 public final class Shell {
     private Shell() {}
