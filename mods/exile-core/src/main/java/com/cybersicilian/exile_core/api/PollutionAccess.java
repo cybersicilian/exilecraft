@@ -27,6 +27,12 @@ public interface PollutionAccess {
     /** Adds air to the chunk holding {@code pos} now (negative scrubs). For lines that pollute by throughput. */
     void addAir(Level level, BlockPos pos, double amount);
 
+    /** All the air the level has ever emitted (#1115); it only rises. */
+    double cumulative(Level level);
+
+    /** Raid evolution, 0 to 1, from {@link #cumulative}: Factorio's evolution, read by Legends' raid pressure. */
+    double evolution(Level level);
+
     /** Garbage heaps (blocks in {@code #c:garbage}) in the loaded part of the box from {@code min} to {@code max}, inclusive. */
     int garbageIn(Level level, BlockPos min, BlockPos max);
 
@@ -41,6 +47,10 @@ public interface PollutionAccess {
         public double cropGrowth(Level l, BlockPos p) { return 1; }
 
         public void addAir(Level l, BlockPos p, double a) {}
+
+        public double cumulative(Level l) { return 0; }
+
+        public double evolution(Level l) { return 0; }
 
         public int garbageIn(Level l, BlockPos a, BlockPos b) { return 0; }
     };

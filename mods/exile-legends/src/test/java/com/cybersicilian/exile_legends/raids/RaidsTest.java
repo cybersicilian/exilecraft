@@ -27,6 +27,20 @@ class RaidsTest {
     }
 
     @Test
+    void cumulativePollutionRaisesTheBand() {
+        // A village of 10 in clean air today, after a long factory past: evolution adds pressure and raiders.
+        ThreatPressure.TownThreat fresh = town(1, 10);
+        ThreatPressure.TownThreat evolved = new ThreatPressure.TownThreat(fresh.id(), "T", 1, 10, 50, 0, 1);
+        assertEquals(0, ThreatPressure.EVOLUTION.pressure(fresh), 1e-9);
+        assertEquals(30, ThreatPressure.EVOLUTION.pressure(evolved), 1e-9);
+        double before = RaidDirector.pressure(fresh), after = before + ThreatPressure.EVOLUTION.pressure(evolved);
+        assertTrue(RaidDirector.bandSize(after) > RaidDirector.bandSize(before), "a bigger band");
+        assertTrue(RaidDirector.chance(after) > RaidDirector.chance(before), "a likelier raid");
+        assertEquals(15, ThreatPressure.EVOLUTION.pressure(
+                new ThreatPressure.TownThreat(fresh.id(), "T", 1, 10, 50, 0, 0.5)), 1e-9);
+    }
+
+    @Test
     void biggerTownsDrawMorePressure() {
         assertTrue(RaidDirector.pressure(town(0, 4)) < RaidDirector.THRESHOLD, "hamlets are left alone");
         assertTrue(RaidDirector.pressure(town(1, 10)) >= RaidDirector.THRESHOLD);

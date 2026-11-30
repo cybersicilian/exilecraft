@@ -290,3 +290,30 @@ Defaults taken while wiring the flat bonuses that had no reader:
 5. **Seven stats re-homed to #1266** (arcana.resonance_output, arcana.crystal_growth, engineering.machine_speed,
    engineering.breakdowns, exploration.survey_radius, tailoring.quality, trade.relationships): their systems don't
    exist yet. `arcana.enchant_cost` named in #744 is no longer a stat (the 30-skill table has `arcana.crystal_growth`).
+
+## Land absorbs air; raids grow with cumulative pollution (#1115)
+
+Sensible defaults (rows 9-10 of `design-calls-factory-games.md`), all data in
+`exile_core/exile/pollution/pollution.json` and math in exile-rules (`LandAbsorption`, `AirEvolution`, `AirModel.step`).
+
+1. **Absorption is a flat amount per chunk per minute, read from the surface, not a faster half-life.** Factorio's
+   form: a forest soaks a set amount, so a small fire in the woods leaves no smog and a factory outruns any land. Each
+   step samples 16 columns (4 by 4) of every polluted loaded chunk, top block by the motion-blocking heightmap (so
+   leaves and water count, short grass doesn't hide the soil), and the chunk absorbs their mean. No block ticks. An
+   unloaded chunk keeps its last sample, or the default if never sampled.
+2. **Rates (air per minute, whole chunk of that surface):** leaves 1.5 (`#minecraft:leaves`, which holds Dynamic
+   Trees' leaves), grass block and moss 0.6, mud 0.5, farmland, other dirt and water 0.4, sand, stone and anything
+   unlisted (built ground, snow, gravel) 0.02. A lit furnace makes 2 a minute: a forest soaks most of one, ten furnaces
+   outrun any land and need scrubbers. In the model, a forest holds ten furnaces' regional cloud near a quarter of what
+   bare stone does.
+3. **The cumulative total counts what was emitted, never what was cleaned.** Per level, in `PollutionData`: each
+   step's positive net emission per chunk (a scrubber in the same chunk nets it out first) plus positive `addAir`
+   (Manifold and Oritech lines, a factory's vented air). It never falls.
+4. **Evolution = 1 - 0.5^(total / 20000)** (`evolution_half`): half after about eight hours of a twenty-furnace base, a
+   few percent for a campfire camp. Saturates at 1.
+5. **Evolution feeds the raid band's pressure, not a new tier ladder.** `ThreatPressure.EVOLUTION` adds up to 30 (beside
+   the air over the town's 40), so full evolution adds two or three raiders to every band and raises the nightly chance;
+   one threat system. Invasions keep their own sizes for now; scaling their group counts by evolution is a one-line
+   follow-up if wanted. `/exile pollution` shows the level total and evolution.
+
+Next in the build order: drive shards and echo cores, #1116.

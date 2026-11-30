@@ -45,6 +45,7 @@ public final class RaidsInit {
 
     public static void init(IEventBus modBus) {
         RaidDirector.addSource(ThreatPressure.POLLUTION);
+        RaidDirector.addSource(ThreatPressure.EVOLUTION);
         ITEMS.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {

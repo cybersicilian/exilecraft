@@ -40,9 +40,11 @@ public final class ExileCommand {
                     PollutionAccess air = ExileServices.pollution();
                     double here = air.airAt(player.level(), at);
                     ctx.getSource().sendSuccess(() -> Component.literal(String.format(
-                            "Air here %.1f (pressure %.2f); mean over 3 chunks %.1f (pressure %.2f); crops grow at x%.2f",
+                            "Air here %.1f (pressure %.2f); mean over 3 chunks %.1f (pressure %.2f); crops grow at x%.2f;"
+                                    + " level total %.0f (raid evolution %.2f)",
                             here, air.pressure(player.level(), at, 0), air.meanAir(player.level(), at, 3),
-                            air.pressure(player.level(), at, 3), air.cropGrowth(player.level(), at))), false);
+                            air.pressure(player.level(), at, 3), air.cropGrowth(player.level(), at),
+                            air.cumulative(player.level()), air.evolution(player.level()))), false);
                     return 1;
                 }))
                 .then(Commands.literal("scanroom").executes(ctx -> {

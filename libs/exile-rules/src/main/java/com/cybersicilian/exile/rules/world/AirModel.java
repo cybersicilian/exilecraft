@@ -2,11 +2,13 @@ package com.cybersicilian.exile.rules.world;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.LongToDoubleFunction;
 
 /**
  * Regional air pollution on a grid of chunks (design bible: Finite world, Pollution). One step adds each cell's net
- * emission (negative scrubs, never below zero), spreads a share of every cell to its four neighbours, then decays
- * everything exponentially. Spreading conserves the total; only decay and scrubbing remove it. Cells are keyed by
+ * emission (negative scrubs, never below zero), spreads a share of every cell to its four neighbours, lets the land
+ * under each cell absorb a flat amount (see {@link LandAbsorption}), then decays everything exponentially. Spreading
+ * conserves the total; only absorption, decay and scrubbing remove it. Cells are keyed by
  * {@link #key(int, int)}, the same packing as Minecraft's {@code ChunkPos.toLong}. Plain data in, plain data out:
  * every number is a parameter, and the map is sparse (cells at or below {@code prune} are dropped).
  */
@@ -40,8 +42,18 @@ public final class AirModel {
 
     public static int z(long key) { return (int) (key >> 32); }
 
-    /** One step. {@code emission} is air added per step per cell (negative scrubs); neither input is modified. */
+    /** One step with no land absorption. */
     public static Map<Long, Double> step(Map<Long, Double> air, Map<Long, Double> emission, Params p) {
+        return step(air, emission, k -> 0, p);
+    }
+
+    /**
+     * One step. {@code emission} is air added per step per cell (negative scrubs); {@code absorbed} is the air the
+     * land under a cell takes out per step (asked once per cell after spreading, never below zero); neither map is
+     * modified.
+     */
+    public static Map<Long, Double> step(Map<Long, Double> air, Map<Long, Double> emission, LongToDoubleFunction absorbed,
+                                         Params p) {
         Map<Long, Double> cur = new HashMap<>(air);
         emission.forEach((k, e) -> cur.merge(k, e, Double::sum));
         Map<Long, Double> next = new HashMap<>();
@@ -56,7 +68,7 @@ public final class AirModel {
             next.merge(key(x, z + 1), v * share, Double::sum);
             next.merge(key(x, z - 1), v * share, Double::sum);
         });
-        next.replaceAll((k, v) -> v * retained);
+        next.replaceAll((k, v) -> Math.max(0, v - Math.max(0, absorbed.applyAsDouble(k))) * retained);
         next.values().removeIf(v -> v <= p.prune());
         return next;
     }

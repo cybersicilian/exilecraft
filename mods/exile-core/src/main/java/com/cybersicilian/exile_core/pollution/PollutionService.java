@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.pollution;
 
+import com.cybersicilian.exile.rules.world.AirEvolution;
 import com.cybersicilian.exile.rules.world.AirModel;
+import com.cybersicilian.exile.rules.world.LandAbsorption;
 import com.cybersicilian.exile_core.api.PollutionAccess;
 import com.cybersicilian.exile_core.garbage.GarbageRegistry;
 import java.util.HashMap;
@@ -14,16 +16,21 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * The live air pollution: finds emitters, steps the model and answers {@link PollutionAccess}. Emitters are block
  * entities whose block has a row in {@link PollutionTable}; the loaded chunks are tracked from the chunk load and
- * unload events, so a step reads only each loaded chunk's block entities, never every block.
+ * unload events, so a step reads only each loaded chunk's block entities, never every block. Land absorption samples
+ * sixteen surface columns of each polluted loaded chunk per step ({@link LandAbsorption}); an unloaded chunk keeps its
+ * last sampled rate, or the table's default if it was never sampled.
  */
 public final class PollutionService implements PollutionAccess {
     public static final PollutionService INSTANCE = new PollutionService();
 
     private final Map<ResourceKey<Level>, Map<Long, LevelChunk>> loaded = new ConcurrentHashMap<>();
+    /** Last sampled land rate (air per minute) of chunks that hold air, per level. */
+    private final Map<ResourceKey<Level>, Map<Long, Double>> land = new ConcurrentHashMap<>();
 
     private PollutionService() {}
 
@@ -36,7 +43,10 @@ public final class PollutionService implements PollutionAccess {
         if (m != null) m.remove(pos.toLong());
     }
 
-    void clear() { loaded.clear(); }
+    void clear() {
+        loaded.clear();
+        land.clear();
+    }
 
     public boolean isTracked(ServerLevel level, BlockPos pos) {
         Map<Long, LevelChunk> m = loaded.get(level.dimension());
@@ -67,10 +77,45 @@ public final class PollutionService implements PollutionAccess {
         return out;
     }
 
-    /** One model step for a level: the emitters' air in, spread, decay. Runs on the interval; tests call it directly. */
+    /**
+     * One model step for a level: the emitters' air in (and into the cumulative total), spread, the land's
+     * absorption, decay. Runs on the interval; tests call it directly.
+     */
     public void step(ServerLevel level) {
         PollutionData data = PollutionData.get(level);
-        data.set(AirModel.step(data.air(), emission(level), PollutionTable.INSTANCE.model()));
+        AirModel.Params p = PollutionTable.INSTANCE.model();
+        Map<Long, Double> emitted = emission(level);
+        data.addCumulative(AirEvolution.emitted(emitted));
+        Map<Long, Double> next = AirModel.step(data.air(), emitted, k -> p.perStep(landRate(level, k)), p);
+        Map<Long, Double> rates = land.get(level.dimension());
+        if (rates != null) rates.keySet().retainAll(next.keySet());
+        data.set(next);
+    }
+
+    /**
+     * Air per minute the land of a chunk absorbs: the mean of its sampled surface columns' rates (top block by the
+     * motion-blocking heightmap, so leaves and water count) when loaded, else its last sample or the default.
+     */
+    public double landRate(ServerLevel level, long chunk) {
+        PollutionTable table = PollutionTable.INSTANCE;
+        Map<Long, LevelChunk> m = loaded.get(level.dimension());
+        LevelChunk c = m == null ? null : m.get(chunk);
+        Map<Long, Double> rates = land.computeIfAbsent(level.dimension(), k -> new ConcurrentHashMap<>());
+        if (c == null) return rates.getOrDefault(chunk, table.absorbDefault());
+        int[] at = LandAbsorption.offsets(LandAbsorption.PER_SIDE);
+        double[] samples = new double[at.length * at.length];
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int i = 0;
+        for (int ox : at) {
+            for (int oz : at) {
+                int y = c.getHeight(Heightmap.Types.MOTION_BLOCKING, ox, oz);
+                samples[i++] = y < level.getMinBuildHeight() ? 0
+                        : table.absorption(c.getBlockState(pos.set(c.getPos().getBlockX(ox), y, c.getPos().getBlockZ(oz))));
+            }
+        }
+        double rate = LandAbsorption.chunkRate(samples);
+        rates.put(chunk, rate);
+        return rate;
     }
 
     private static long chunk(BlockPos pos) { return ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4); }
@@ -95,8 +140,17 @@ public final class PollutionService implements PollutionAccess {
 
     @Override
     public void addAir(Level level, BlockPos pos, double amount) {
-        if (level instanceof ServerLevel sl) PollutionData.get(sl).add(chunk(pos), amount);
+        if (!(level instanceof ServerLevel sl)) return;
+        PollutionData data = PollutionData.get(sl);
+        data.add(chunk(pos), amount);
+        data.addCumulative(amount);
     }
+
+    @Override
+    public double cumulative(Level level) { return level instanceof ServerLevel sl ? PollutionData.get(sl).cumulative() : 0; }
+
+    @Override
+    public double evolution(Level level) { return AirEvolution.of(cumulative(level), PollutionTable.INSTANCE.evolutionHalf()); }
 
     @Override
     public int garbageIn(Level level, BlockPos min, BlockPos max) {

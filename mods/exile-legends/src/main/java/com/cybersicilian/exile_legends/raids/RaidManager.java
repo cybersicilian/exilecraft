@@ -122,8 +122,9 @@ public final class RaidManager {
 
     private static ThreatPressure.TownThreat threat(ServerLevel level, SettlementData.Town t) {
         Settlement s = t.settlement;
-        double air = com.cybersicilian.exile_core.api.ExileServices.pollution().pressure(level, t.center, AIR_RADIUS);
-        return new ThreatPressure.TownThreat(s.id, s.name, s.tier.ordinal(), s.population(), s.safety, air);
+        var pollution = com.cybersicilian.exile_core.api.ExileServices.pollution();
+        double air = pollution.pressure(level, t.center, AIR_RADIUS);
+        return new ThreatPressure.TownThreat(s.id, s.name, s.tier.ordinal(), s.population(), s.safety, air, pollution.evolution(level));
     }
 
     /** Sends a band at a town now. Returns a line for the command, or empty on success. */

@@ -9,13 +9,15 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 /**
  * One dimension's air pollution: a sparse map from chunk (ChunkPos.toLong) to its air level, saved with the level
- * ({@code data/exile_core_pollution.dat}). The model itself is exile-rules' {@code AirModel}.
+ * ({@code data/exile_core_pollution.dat}), and the cumulative air the level has ever emitted, which only rises and
+ * drives raid evolution (#1115). The model itself is exile-rules' {@code AirModel}.
  */
 public final class PollutionData extends SavedData {
     private static final String NAME = "exile_core_pollution";
     private static final Factory<PollutionData> FACTORY = new Factory<>(PollutionData::new, PollutionData::load);
 
     private Map<Long, Double> air = new HashMap<>();
+    private double cumulative;
 
     public static PollutionData get(ServerLevel level) { return level.getDataStorage().computeIfAbsent(FACTORY, NAME); }
 
@@ -31,6 +33,16 @@ public final class PollutionData extends SavedData {
         setDirty();
     }
 
+    /** All the air this level has emitted, scrubbed or not since. */
+    public double cumulative() { return cumulative; }
+
+    /** Counts emitted air into the cumulative total (only positive amounts count). */
+    public void addCumulative(double amount) {
+        if (amount <= 0) return;
+        cumulative += amount;
+        setDirty();
+    }
+
     public void set(Map<Long, Double> next) {
         air = new HashMap<>(next);
         setDirty();
@@ -41,6 +53,7 @@ public final class PollutionData extends SavedData {
         long[] cells = tag.getLongArray("cells");
         net.minecraft.nbt.ListTag values = tag.getList("values", net.minecraft.nbt.Tag.TAG_DOUBLE);
         for (int i = 0; i < Math.min(cells.length, values.size()); i++) d.air.put(cells[i], values.getDouble(i));
+        d.cumulative = tag.getDouble("cumulative");
         return d;
     }
 
@@ -55,6 +68,7 @@ public final class PollutionData extends SavedData {
         }
         tag.putLongArray("cells", cells);
         tag.put("values", values);
+        tag.putDouble("cumulative", cumulative);
         return tag;
     }
 }
