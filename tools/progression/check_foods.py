@@ -9,6 +9,10 @@ Foods (exile_core/exile/foods/*.json, read by Exile Core's FoodTable): every row
 the pack. Warnings (not failures): a nutrient above the 0-30 dish scale (whole wheels and pies hold several servings),
 and a row for an item the ledger cuts, hides or merges (dead data).
 
+Eat effects (#923): food gives calories, nutrients and table effects, not mob effects. A mod's foods lose their eat
+effects through exile_core/exile/food_effect_strip/<mod>.json (Core's FoodEffectStrip). No ledger row may still wait
+on the strip (a hook naming it), every row that names a strip file has one, and with --index every kept food exists.
+
 Species (--species, needs --index): each species in exile/taxonomy/{flora,species}/<namespace>.json, through the items
 it names, feeds at least two systems: meals (a food row), the kitchen (a kitchen recipe), alchemy (an alchemy
 ingredient), soil (compostable), fuel (a furnace fuel) and crafting (an ingredient of an enabled recipe outside its
@@ -68,6 +72,28 @@ def check_foods(foods, kitchen, last, ids):
         if dish not in foods and not (last.get(dish) and last[dish]["change"] in build.HIDDEN):
             errs.append(f"kitchen_recipes {dish}: a dish with no food row")
     return errs, warns
+
+
+STRIP_FILE = re.compile(r"exile/food_effect_strip/([a-z0-9_]+)\.json")
+
+
+def check_effect_strips(rows, ids):
+    """Errors for food-effect rows the strip files don't back (see the module docstring)."""
+    errs, strips = [], {}
+    for p in sorted(glob.glob(os.path.join(EXILE, "food_effect_strip", "*.json"))):
+        strips[os.path.basename(p)[:-5]] = json.load(open(p, encoding="utf-8")).get("keep", [])
+    for r in rows:
+        where, text = f"{r['_family']}.csv:{r['_line']} {r['item']}", r.get("replaced_by", "") + " " + r.get("notes", "")
+        if r["change"] == "hook" and "strips food-sourced" in text:
+            errs.append(f"{where}: still a hook waiting on the food-effect strip; add exile/food_effect_strip/{r['mod']}.json")
+        for ns in STRIP_FILE.findall(text):
+            if ns not in strips:
+                errs.append(f"{where}: names exile/food_effect_strip/{ns}.json, which does not exist")
+    for ns, keep in sorted(strips.items()):
+        for k in keep:
+            if not k.startswith(ns + ":") or (ids is not None and k not in ids):
+                errs.append(f"food_effect_strip/{ns}.json keep {k}: not an item of {ns} in the pack")
+    return errs
 
 
 def data_maps(idx_dir):
@@ -142,6 +168,7 @@ def main(argv):
     foods, kitchen = {k: v for k, (_, v) in foods_f.items()}, {k: v for k, (_, v) in load_dir("kitchen_recipes").items()}
     ids = set().union(*idx["ids"].values()) if idx else None
     errs, warns = check_foods(foods_f, kitchen, last, ids)
+    errs += check_effect_strips(rows, ids)
     for e in errs:
         print("ERROR  ", e)
     if "--warnings" in argv:

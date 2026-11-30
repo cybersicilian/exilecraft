@@ -2557,3 +2557,9 @@ In-world checks: #1055.
   Creators' filling and emptying of the bottle are removed by a recipe rule and its bucket is cut, as its cider and
   cocoa were; its mixer recipe (four slices and sugar) is kept as Create's bulk route but now makes 250 mB of ours, one
   bottle's serving, instead of 333 mB of its own.
+- **Eat effects stripped mod by mod (#923).** Confectionery, Cafe, Farmer's Delight (Comfort and Nourishment), BBQ
+  Delight's skewers and Garnished join Cultural Delights in `exile/food_effect_strip/`, none kept. Vinery's foods are
+  stripped but its wines keep their effects (food family design call 1: aging is the payoff), so a few wines still
+  give vanilla effects (glowing, night vision, invisibility...) from `vinery-common.toml`; whether those become Vinery's
+  own effects or go is Ian's. Other food mods' effects are not stripped yet: each needs its own look (Herbal Brews'
+  teas are their verb); `check_foods.py` fails while any ledger row still waits on the strip.

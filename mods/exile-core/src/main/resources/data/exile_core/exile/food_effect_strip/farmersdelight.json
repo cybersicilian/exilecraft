@@ -1,0 +1,4 @@
+{
+  "_comment": "Farmer's Delight's foods give no eat effects (#923): Comfort and Nourishment are cut (Core's calories replace hunger; table effects replace buffs). Its dishes carry calories, nutrients and table effects (exile/foods/farmersdelight.json).",
+  "keep": []
+}

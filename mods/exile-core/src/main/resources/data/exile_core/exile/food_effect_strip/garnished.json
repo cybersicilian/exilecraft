@@ -1,0 +1,4 @@
+{
+  "_comment": "Garnished's dishes give no eat effects (#923; food family hook 1). They carry calories, nutrients and table effects (exile/foods/garnished.json).",
+  "keep": []
+}
