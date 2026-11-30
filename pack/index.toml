@@ -297,12 +297,20 @@ file = "config/essential-mod-partner/hide_buttons.txt"
 hash = "ceb617ce488650fa38414a104d069c8d3e7c14538e8d4a56efc69184400b3eb1"
 
 [[files]]
+file = "config/everycomp-client.toml"
+hash = "66c3237df8657c042d059942b659dd245d92b37af1d3260ab51a3109f7d8f323"
+
+[[files]]
+file = "config/everycomp-common.toml"
+hash = "ca4c985cf9b67805e4689e880813568b24e2583fa27729ea60c49e6d1465828a"
+
+[[files]]
 file = "config/everycomp-entries.toml"
-hash = "d9e0a32532be66f126c7a9ba9d0004bf763072aa9d094d892486462c55610c01"
+hash = "fd43cf23fafdb7ea39351651f31e91ae989fb0f7418a88ba32383716fb163f3d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "6e1d57f17430762812acb569263931e1bf4484c2465b21b352e5a45ddf8d34a0"
+hash = "324971df1e592849df545779c27a7957a19c2c595a0ed6094459ce7fca125e2f"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -423,6 +431,10 @@ hash = "6385f6d797d7b71fae6f9b8865361a948e0a1bbdf9bb27b79e369189bd96d44c"
 [[files]]
 file = "config/irons_spellbooks-server.toml"
 hash = "5bd633c8fa8168b94a8d22c5bb0d53eb88088fba5e14aeac50288cde57ced51c"
+
+[[files]]
+file = "config/jd_resource_nodes.json"
+hash = "d2cabcdff344fc498fb763a1ae99fba0d07471d506813da67779cb0d56c8d861"
 
 [[files]]
 file = "config/legendary_monsters-common.toml"
@@ -1007,7 +1019,7 @@ metafile = true
 
 [[files]]
 file = "mods/coroutil.pw.toml"
-hash = "d901f874a1e09747b8d0d072c38c426eceead1f29c8ba36680f8f0082996b152"
+hash = "8ff227007d3ea2f499193f04410000892bcc35b87572ae74d3f19494c6572368"
 metafile = true
 
 [[files]]
@@ -1343,16 +1355,6 @@ metafile = true
 [[files]]
 file = "mods/diagonal-fences.pw.toml"
 hash = "632743d54d410c8b78fb92c94d8f3bb6a7a3faed45171f91e554877f94f82163"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-walls.pw.toml"
-hash = "bbc15c019fd260bbb9058b14a8e03232a55df77608d9aca466d051007d62abd2"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-windows.pw.toml"
-hash = "218dcd780f0251a15f78b097206ea22a519d57b974b39e2fdd43dce91ac07133"
 metafile = true
 
 [[files]]
