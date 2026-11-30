@@ -675,7 +675,8 @@ def fit_immersive_engineering(d, idx):
                  change="config", mech="config", notes="Finite veins: depletion on in immersiveengineering-server.toml "
                  "(#797)"),
              cut_row(IE, "mob:immersiveengineering:*", "Fusilier, Commando, Bulwark", "mob", "the pack's raiders",
-                     "IE's gunner illagers go with its guns (rule 6); their spawn is #797's")]
+                     "IE's gunner illagers go with its guns (rule 6); they never spawn: IE's raid upgrade needs "
+                     "the advancement main/kill_illager and the progression pack switches it off (#997)")]
     path = os.path.join(W.ROOT, "docs/progression/ledger", IE_FAM + ".csv")
     if not os.path.exists(path):
         open(path, "w", encoding="utf-8").write(

@@ -713,4 +713,4 @@ immersiveengineering,immersiveengineering:wooden_barrel,Wooden Barrel,item,-,Cut
 immersiveengineering,immersiveengineering:wooden_grip,Wooden Grip,item,-,Cut,,,,cut,datapack,"Tinkers, the guns family, Big Cannons",Rule 6: no vanilla-style gear; its shaders and patterns go with it
 immersiveengineering,immersiveengineering:workbench,Engineer's Workbench,item,-,Cut,,,,cut,datapack,"Create vaults, tanks, pipes, belts and funnels; Sophisticated Backpacks",Rule 1: logistics and storage
 immersiveengineering,mechanic:ie_mineral_veins,Mineral veins,mechanic,6,Found with core samples (Act 6),,,,config,config,,Finite veins: depletion on in immersiveengineering-server.toml (#797)
-immersiveengineering,mob:immersiveengineering:*,"Fusilier, Commando, Bulwark",mob,-,Cut,,,,cut,datapack,the pack's raiders,IE's gunner illagers go with its guns (rule 6); their spawn is #797's
+immersiveengineering,mob:immersiveengineering:*,"Fusilier, Commando, Bulwark",mob,-,Cut,,,,cut,datapack,the pack's raiders,IE's gunner illagers go with its guns (rule 6); they never spawn: IE's raid upgrade needs the advancement main/kill_illager and the progression pack switches it off (#997)
