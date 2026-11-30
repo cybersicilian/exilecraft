@@ -236,7 +236,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     Optional<Townsperson> talkPerson(ServerLevel level) { return person(level); }
 
-    boolean refusesTalk(ServerLevel level, Player player) { return refuses(level, player); }
+    boolean refusesTalk(ServerLevel level, Player player) { return refusal(level, player).isPresent(); }
 
     private Optional<Townsperson> person(ServerLevel level) {
         for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
@@ -252,10 +252,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             boundInteraction.accept(this, player);
             return InteractionResult.sidedSuccess(false);
         }
-        if (refuses(server, player)) {
-            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, this);
-            return InteractionResult.sidedSuccess(false);
-        }
+        if (checkRefusal(server, player)) return InteractionResult.sidedSuccess(false);
         Optional<SettlementData.Town> home = town(server);
         if (home.isPresent() && player instanceof net.minecraft.server.level.ServerPlayer commissioner && residentId()
                 .map(id -> com.cybersicilian.exile_commons.commission.Commissions.interact(server, home.get(), id, this, commissioner))
@@ -268,15 +265,28 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     }
 
     /** True when this person won't serve the player: hostile, or a service gate of theirs is unmet. */
-    private boolean refuses(ServerLevel server, Player player) {
+    boolean checkRefusal(ServerLevel server, Player player) {
+        Optional<ServiceGate.Condition> refusal = refusal(server, player);
+        town(server).ifPresent(t -> {
+            SettlementData data = SettlementData.get(server.getServer());
+            if (refusal.isPresent()) {
+                ServiceGate.Condition condition = refusal.get();
+                data.recordRefusal(player.getUUID(), t.settlement.id, getUUID(), condition.reasonKey(), condition.detail());
+            } else data.clearRefusal(player.getUUID(), t.settlement.id, getUUID());
+        });
+        refusal.ifPresent(condition -> Cue.say(this, Component.literal("Waiting for: " + condition.detail())));
+        return refusal.isPresent();
+    }
+
+    private Optional<ServiceGate.Condition> refusal(ServerLevel server, Player player) {
         Optional<Townsperson> person = person(server);
         int relationship = person.map(p -> p.relationship(player.getUUID())).orElse(0);
         ResidentDefinition definition = residentId().map(ResidentDefinitions::get).orElse(null);
         ServiceGate.Context context = new ServiceGate.Context() {
             public int relationship() { return relationship; }
-            public boolean objectiveDone(String objective) { return false; }
+            public boolean objectiveDone(String objective) { return player instanceof net.minecraft.server.level.ServerPlayer sp && ServiceObjectives.done(sp, objective); }
             public double daysOfStock(String commodity) {
-                return town(server).flatMap(t -> CommodityRegistry.defaults().get(commodity)
+                return town(server).flatMap(t -> DailyTick.goods.get(commodity)
                         .map(t.settlement::daysOfStock)).orElse(0.0);
             }
         };
@@ -297,7 +307,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 default -> conditions.add(new ServiceGate.LedgerObjective("unknown_service_gate"));
             }
         }
-        return ServiceGate.firstUnmet(conditions, context).isPresent();
+        return ServiceGate.firstUnmet(conditions, context);
     }
 
     // Merchant: the shop this person keeps (TownShop). Offers are priced afresh for each visit and held while it lasts.
@@ -305,7 +315,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override public void setTradingPlayer(@Nullable Player player) {
         customer = player;
         if (player == null) stall = null;
-        else if (stall != null && level() instanceof ServerLevel server && refuses(server, player)) {
+        else if (stall != null && level() instanceof ServerLevel server && refusal(server, player).isPresent()) {
             stall.offers().forEach(MerchantOffer::setToOutOfStock); // reached through a Trading Post: refused there too
         }
     }
