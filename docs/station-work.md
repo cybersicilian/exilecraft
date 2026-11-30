@@ -89,6 +89,30 @@ Decided in #692, against the issue's plan: the worktops get no block capability.
 through the player path: it sets parts, cranks or fletches with an empty hand, and what they make pops out for a
 funnel to catch. A capability would add a second way in with nothing new to do.
 
+Built in #693:
+- **The crafting stations** (stump, workbench, prep table and the rest in `exile/stations`). Each one's block entity
+  is a `Workable.Station`, and `exile_core` `crafting/StumpWork` holds the verbs.
+- **What to make:** the lid sample of the station's out crate names the result (`WorkCrates.order`). The station makes
+  it only by a recipe its own assignment allows and its owned cells can hold, its own recipe first. Otherwise it is
+  `Blocked`, and the worker refuses.
+- **Laying out:** the worker lays the ingredients one at a time (`Step.Load`) on the cells the rack would use
+  (`RecipeRack.layout`). A checked recipe keeps to the first kind laid, as the rack's planner does.
+  - This differs from the plan above, which had the planner lay a whole set per stroke. One at a time, a short supply
+    shows exactly which ingredients are missing.
+  - Anything else on the grid (a player's things) blocks the station until it is cleared.
+- **Crafting:** one stroke is one craft, and a skill-gated recipe (`RecipeSkills`) needs the worker at its level.
+  - Remainders, such as an emptied bucket, go to the out crate.
+  - A Cooking station's dish gets its batch-day stamp.
+  - The result lies on the station (worktop slot `made`) until a `Take` moves it into the out crate. A player's
+    side-click gathers it.
+- **The player's path:** a player's craft and a worker's take ingredients off the grid through one method
+  (`CraftingStumpBlockEntity.spend`).
+- **Inputs nobody sampled** (the note from #691): give each ingredient its own in crate, sampled with it, and haulers
+  keep each one stocked. A station has five free faces (the top is its grid), so a recipe of up to four kinds is
+  covered with no new code.
+- **Tests:** `crafting/StumpWorkGameTest` has a worker craft sticks from planks into the out crate, and refuse a
+  pumpkin pie, which belongs to the prep table.
+
 ### 2. The Work Crate (Exile Core)
 
 Built in #688 (`exile_core` `work/WorkCrateBlock`, `WorkCrateBlockEntity`, `WorkCrates`, `WorkRegistry`; art from
