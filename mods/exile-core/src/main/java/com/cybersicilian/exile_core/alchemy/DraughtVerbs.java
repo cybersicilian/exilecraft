@@ -5,6 +5,8 @@ import com.cybersicilian.exile_core.adrenaline.Adrenaline;
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.spellcraft.Concentrating;
+import com.cybersicilian.exile_core.spellcraft.SpellBody;
+import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.stamina.Stamina;
 import java.util.HashMap;
 import java.util.Map;
@@ -28,7 +30,11 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
@@ -47,6 +53,7 @@ import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.joml.Vector3f;
@@ -66,6 +73,8 @@ import org.joml.Vector3f;
  *       turn on you unless you strike them. stormproof: lightning can't hurt you. lodestar: your bed and last death
  *       show as stars on the horizon. bloodhound: what you've hit leaves a trail. hive: bees follow and pollinate
  *       what you pass.</li>
+ *   <li>magnet: items come to you from farther. hush: half the natural spawns near you don't happen. musk: hostile
+ *       creatures near turn on you first. flow: Resonance comes back faster. anglers and chum: fishing power and bite speed ({@code skills/Fishing}, #86).</li>
  *   <li>binding_curse, thrown: struck creatures can't teleport ({@link #mark}: a creature's custom effects).</li>
  * </ul>
  */
@@ -75,7 +84,15 @@ public final class DraughtVerbs {
             SCHOLARS = "scholars_draught", CLEARBREATH = "clearbreath_draught", EARTHING = "earthing_draught",
             BATS = "bats_draught", ANCHOR = "anchor_draught", LICHS = "lichs_draught", STORMPROOF = "stormproof_draught",
             LODESTAR = "lodestar_draught", BLOODHOUND = "bloodhound_draught", HIVE = "hive_draught",
-            BINDING = "binding_curse";
+            BINDING = "binding_curse", MAGNET = "magnet_draught", HUSH = "hush_draught", MUSK = "musk_draught", FLOW = "flow";
+    public static final String ANGLERS = "anglers_draught", CHUM = "chum";
+    /** Flow: Resonance back on the one bar each second, per grade. */
+    static final float FLOW_PER_GRADE = 2f;
+    /** Hush turns away this share of natural spawns near the drinker. */
+    static final double HUSH_SHARE = 0.5, HUSH_RANGE = 32, MUSK_RANGE = 16, MAGNET_RANGE = 6, MAGNET_PER_GRADE = 2;
+    /** Angler's draught: fishing power added; chum: lure levels added while it lasts. */
+    public static final double ANGLERS_POWER = 15;
+    public static final int CHUM_LURE = 2;
     static final double SCHOLAR_BOOST = 1.25;
     /** Bloodrage at the brink of death swings this much faster (add-multiplied-base on attack speed). */
     static final double BLOODRAGE_MAX = 1.0;
@@ -201,6 +218,7 @@ public final class DraughtVerbs {
     public void onPlayerTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         if (AlchemyEffects.level(p, BULWARK) > 0) unblockShields(p);
+        if (p.tickCount % 4 == 0 && AlchemyEffects.level(p, MAGNET) > 0) magnet(p, AlchemyEffects.level(p, MAGNET));
         if (p.tickCount % 10 != 0) return;
         bloodrage(p);
         if (p.tickCount % 20 != 0) return;
@@ -210,6 +228,30 @@ public final class DraughtVerbs {
         }
         if (AlchemyEffects.level(p, LODESTAR) > 0) lodestar(p);
         if (AlchemyEffects.level(p, HIVE) > 0) hive(p);
+        int flow = AlchemyEffects.level(p, FLOW);
+        if (flow > 0 && Spellcraft.body() != SpellBody.NONE) Spellcraft.body().addMana(p, FLOW_PER_GRADE * flow);
+        if (AlchemyEffects.level(p, MUSK) > 0) {
+            for (Mob m : p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(MUSK_RANGE),
+                    m -> m instanceof Enemy && m.getTarget() != p && m.hasLineOfSight(p))) m.setTarget(p);
+        }
+    }
+
+    @SubscribeEvent
+    public void onSpawn(MobSpawnEvent.PositionCheck e) {
+        if (e.getSpawnType() != MobSpawnType.NATURAL || !(e.getLevel() instanceof ServerLevel level)) return;
+        Player near = level.getNearestPlayer(e.getX(), e.getY(), e.getZ(), HUSH_RANGE, false);
+        if (near instanceof ServerPlayer p && AlchemyEffects.level(p, HUSH) > 0 && level.getRandom().nextDouble() < HUSH_SHARE) {
+            e.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
+        }
+    }
+
+    /** Loose items within reach drift to the drinker. */
+    private static void magnet(ServerPlayer p, int grade) {
+        double r = MAGNET_RANGE + MAGNET_PER_GRADE * grade;
+        for (ItemEntity item : p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(r), i -> !i.hasPickUpDelay())) {
+            Vec3 pull = p.position().add(0, 0.5, 0).subtract(item.position());
+            if (pull.lengthSqr() > 1) item.setDeltaMovement(pull.normalize().scale(0.35));
+        }
     }
 
     /** Starfire relights in water; a hounded creature leaves blood its hunter sees. */

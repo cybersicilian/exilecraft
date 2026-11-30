@@ -2315,3 +2315,7 @@ Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672)
    teleporting). Drunk, broody and molt act on animals around you and bellwether on the nearest one.
 4. **Stormproof** stops lightning's harm and fire; "a strike charges your gear" waits for a gear charge to exist.
 5. **Ruddle's banes** are nausea, blindness and weakness for 30 s, beside three random draughts outside tolerance.
+6. **Wave 1 verbs wired with these (#86):** keen 10% a grade to turn a swing critical; thrift returns one arrow in
+   five to the quiver as it leaves (that arrow can't be picked up); arcane +15% school power a grade; flow 2 Resonance
+   a second a grade; magnet pulls loose items from 6 blocks plus 2 a grade; hush turns away half the natural spawns
+   within 32 blocks; musk turns hostile creatures within 16 that can see you onto you; angler's +15 fishing power.

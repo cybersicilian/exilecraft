@@ -11,6 +11,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
+import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /**
@@ -21,12 +22,16 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  *   <li>fletch: your arrows fly flat for {@link #FLAT_TICKS} ticks (two seconds, past any bow's useful range), then
  *       fall as usual</li>
  *   <li>heft: a foe you knock into a wall slams into it, taking wall damage by the flask's grade</li>
+ *   <li>keen: a swing that wasn't critical becomes one, 10% a grade (#86)</li>
+ *   <li>thrift: one arrow in five comes back to the quiver as it leaves the bow; that arrow can't be picked up (#86)</li>
  *   <li>fury: your swings don't tire you (no stamina spent on melee while it lasts; nothing in the pack interrupts
  *       an attack, so stamina is what a fight wears down, DESIGN-CALLS 2026-11-29)</li>
  * </ul>
  */
 public final class FlaskVerbs {
-    static final String STEADFAST = "steadfast", FLETCH = "fletch", HEFT = "heft", FURY = "fury";
+    static final String STEADFAST = "steadfast", FLETCH = "fletch", HEFT = "heft", FURY = "fury", KEEN = "keen", THRIFT = "thrift";
+    /** Keen: this much more chance per grade to land a critical hit; thrift: this chance an arrow comes back. */
+    static final double KEEN_CHANCE = 0.10, THRIFT_CHANCE = 0.20;
     static final int FLAT_TICKS = 40;
     /** Ticks after a heft hit in which hitting a wall still counts as the slam. */
     static final int SLAM_TICKS = 6;
@@ -46,9 +51,25 @@ public final class FlaskVerbs {
     @SubscribeEvent
     public void onArrow(EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide() || e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow arrow)) return;
-        if (arrow.getOwner() instanceof ServerPlayer p && AlchemyEffects.level(p, FLETCH) > 0) {
+        if (!(arrow.getOwner() instanceof ServerPlayer p)) return;
+        if (AlchemyEffects.level(p, FLETCH) > 0) {
             arrow.setNoGravity(true);
             arrow.addTag(FLAT_TAG);
+        }
+        if (AlchemyEffects.level(p, THRIFT) > 0 && arrow.pickup == AbstractArrow.Pickup.ALLOWED
+                && p.getRandom().nextDouble() < THRIFT_CHANCE) {
+            arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
+            p.getInventory().placeItemBackInInventory(arrow.getPickupItemStackOrigin().copyWithCount(1));
+        }
+    }
+
+    @SubscribeEvent
+    public void onCrit(CriticalHitEvent e) {
+        if (e.isCriticalHit() || !(e.getEntity() instanceof ServerPlayer p)) return;
+        int grade = AlchemyEffects.level(p, KEEN);
+        if (grade > 0 && p.getRandom().nextDouble() < KEEN_CHANCE * grade) {
+            e.setCriticalHit(true);
+            e.setDamageMultiplier(Math.max(e.getDamageMultiplier(), 1.5f));
         }
     }
 

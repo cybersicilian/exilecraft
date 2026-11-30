@@ -144,8 +144,12 @@ public final class IronsSpellcraft {
                 for (School s : School.values()) best = Math.max(best, schoolPower(caster, s));
                 return best;
             }
-            return schoolPower(caster, school);
+            double arcane = caster instanceof ServerPlayer p ? com.cybersicilian.exile_core.alchemy.AlchemyEffects.level(p, ARCANE) : 0;
+            return schoolPower(caster, school) * (1 + ARCANE_PER_GRADE * arcane);   // the arcane flask (#86)
         }
+
+        private static final String ARCANE = "arcane";
+        private static final double ARCANE_PER_GRADE = 0.15;
 
         private static final String ATTUNE = "attune_draught";
 
