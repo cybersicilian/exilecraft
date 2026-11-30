@@ -2014,3 +2014,37 @@ Draft numbers under rule 10 (don't block on balance); tune in playtest (#672).
 - **Lightning (#876):** each metal piece adds 1.5% per 10-second check, capped at 12%; a rod makes the strike harmless (#911).
 - **Lead lining (#828):** three lead ingots, one upgrade slot; one lined piece is enough.
 - **Loom (#829):** 3 Tailoring per pattern woven. **Grape stomping (#853):** 3 Cooking per batch.
+## structure loot by place (2026-11-29; #725, #726)
+
+Ian asked to "rebuild loot tables across all structures accordingly", after every biome and dimension was given its
+ring or act (docs/biomes.md, "The whole map"). Built by `tools/progression/structure_loot.py` from
+`tools/progression/structure_loot.json`: 966 chest, archaeology, pot and spawner tables from the installed pack, 743
+in the overworld (686 graded by ring), 80 in the Nether, 59 in the Aether, 44 in the Twilight Forest, 34 in the End,
+6 in the Otherside. Defaults applied, all reversible in the JSON:
+
+1. **Loot holds the act of where it stands.** Biomes are now spread through every ring, so a mod's structure can
+   stand anywhere: the ring the chest stands in decides, not the structure. An overworld table holds one copy of its
+   pools per act behind the new `exile_wilderness:ring` loot condition (rings whose copies match share one). Another
+   dimension's table rolls that dimension's act. Ring acts: Wake 0, Settling 1-2, Frontier 3-4, Hardlands 5-6,
+   Outlands 7-9; dimensions: Nether 4-6, Twilight Forest 4-7, Aether 5-7, Otherside 6, End 8.
+2. **A structure's own tier sits inside its place's range.** The tiers the families set (Trek's rare 2 and very rare 3,
+   Alex's Caves by cave, the Aether's bronze 5, silver 6, gold 7, Twilight Forest by boss, Incendium's castle 5,
+   vanilla's stronghold 4) are raised to an outer ring's floor and lowered to an inner ring's ceiling: a very rare
+   Trek find in the Wake is Act 0, and in the Settling Act 2. A table with no tier rolls its place's floor.
+3. **The ledger decides an item's act and its cut.** The rules read Exile Core's progression data (44,854 rows), not
+   the old hand list: a cut item's slot takes the act's materials, so a chest keeps its odds (rule 9). Contents inside
+   containers (bundles) follow the rules too.
+4. **Every structure chest gets the act's coin pools** (the vanilla family's: copper always, silver from Act 2, gold
+   from 5, a diamond chip at 8), not only vanilla's. Coins enter the world through loot, so a mod's chest pays like a
+   vanilla one. Archaeology, pots, spawners and pools injected into another chest get none (that chest has its own).
+   The amounts are balance numbers, not calls.
+5. **No brewed potions or vanilla arrows in any structure** (the vanilla and Aether families' rules, now everywhere:
+   arrows are hidden because Tinkers arrows replace them); water bottles stay.
+6. **Hand-made tables are kept.** An override someone wrote by hand (Apotheosis's gem dust and timeworn fabric, the
+   vanilla family's Tinkers casts in place of gear, the Lost Castle's herald pool, the Aether's dungeon rewards: 66
+   tables) is saved under `tools/progression/structure_loot_bases/` and graded instead of the mod's own table.
+7. **A world without the ring layout rolls the innermost act** (the Wake's pools carry `"default": true`), and a chest
+   beyond the last ring rolls the Outlands'.
+8. **Not rebuilt:** our own landmarks (written for their ring), Creating Space's (unreachable), and the mods pack-run
+   lacks: Goety, Eternal Nether, Goety's Delight, Superb Warfare, Weapon Master (#725). Older generators that still
+   write single-act chest tables are #726. In-game check of the ring condition: boot test deferred to #632.
