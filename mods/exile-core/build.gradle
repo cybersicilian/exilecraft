@@ -59,7 +59,6 @@ neoForge {
                 withLetsDo: ['herbalbrews', 'vinery', 'foundation', 'architectury'],
                 withChemLib: ['chemlib'],
                 withAe2: ['ae2', 'guideme'],
-
                 withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
