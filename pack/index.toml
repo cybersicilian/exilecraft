@@ -66,7 +66,7 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "080fd5120897ee24b08f6c97517745a05c515fa18fde6ad0766a568fc9ed1966"
+hash = "7b6b76f96e20101029f3c2c165d5a3d0d2315957775222a309049ffdbb5239b3"
 
 [[files]]
 file = "config/amcdelight.json"
@@ -186,7 +186,7 @@ hash = "46f29d6a66d63d3a8401e89480840001c4cf095f3946619e76a58cc3e0f5f429"
 
 [[files]]
 file = "config/carryon-common.toml"
-hash = "57308ec133f82351c1c8c5f0cb4085dfa1084e34f53504bdc41423565627c463"
+hash = "73d42a56f2f89683d773b3c4173e32fc9d5b57c1edb0aef446dccf64a005b202"
 
 [[files]]
 file = "config/celestech-server.toml"
@@ -1160,11 +1160,6 @@ metafile = true
 [[files]]
 file = "mods/create-guardian-beam-defense.pw.toml"
 hash = "adad52f3c6aaca9125efd69b00c6c4584fa4aa6d11e18a629433cb503b7440af"
-metafile = true
-
-[[files]]
-file = "mods/create-harmonics.pw.toml"
-hash = "30ddc5e1982a7854e74c60a7f428b6f679524dcd762fdcb5975aecc417956aa3"
 metafile = true
 
 [[files]]

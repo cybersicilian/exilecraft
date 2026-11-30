@@ -95,7 +95,7 @@ Licenses marked custom or ARR need a reading before we ship, as with Macaw's Fur
 | [Deeper and Darker](https://modrinth.com/mod/deeperdarker) | 1.4.1, 2026-06-05 | AGPL-3.0 | Try | The Otherside, through a portal in an Ancient City, gives rung 6 (the Warden and its Echo Heart) a place of its own. Its sculk materials become Tinkers materials, and its gear is cut or converted under the gear rule | 6 | Our big dimensions are the Reaches. Settled: the Otherside is small and stays at Act 6; it is not a pillar |
 | [Mutant Monsters](https://modrinth.com/mod/mutant-monsters) | v21.1.1, 2025-11-17 | AGPL-3.0 | Try | Dissonance elites: sour Resonance mutates vanilla mobs. Each is renamed and retextured, with a bestiary page and a Dissonant drop | 2+ | Its last release is a year old, which is a risk |
 | [Immersive Melodies](https://modrinth.com/mod/immersive-melodies) | 0.8.5, 2026-11-28 | GPL-3.0 | Borrow (fork) | Playable instruments that everyone nearby hears, with MIDI songs. Its playback engine runs under the bard's Tinkers horn, drum and lute, and our Inspiration rule scores the rhythm | 2+ | The bard class owns instruments. Settled: we use its engine, not its items |
-| [Create: Sound of Steam](https://modrinth.com/mod/create-sound-of-steam) | 0.9.2.1, 2026-10-21 | MIT | Check | Steam pipe organs for town halls and the Tolling Ring's chapel | 2+ | Compare it with Create: Harmonics, which is already in, and keep one |
+| [Create: Sound of Steam](https://modrinth.com/mod/create-sound-of-steam) | 0.9.2.1, 2026-10-21 | MIT | Check | Steam pipe organs for town halls and the Tolling Ring's chapel | 2+ | Was weighed against Create: Harmonics; Harmonics was cut 2026-11-30 (DESIGN-CALLS) |
 
 ### Feel and sound (client only)
 

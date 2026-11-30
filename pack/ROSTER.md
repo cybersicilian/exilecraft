@@ -268,7 +268,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Numismatics | `numismatics` | 1.1.0+neoforge-mc1.21.1 | LGPL-3.0 | Back 2026-11-29 for its machines on the four coins (#507): Exile Compat's bridge; its own coins hidden |
 | Create: Interiors | `interiors` | 0.6.1 | GPL-3.0-or-later |  |
 | Create: Wooden Sails | `create-wooden-sails` | 1.21.1-1.0 | MIT |  |
-| Create: Harmonics | `create-harmonics` | 1.1.8 | MIT |  |
 | Create: Framed | `create-framed` | 1.8.2+1.21.1 | MIT |  |
 | Create: Garnished | `create-garnished` | 2.1.9.2+1.21.1-neoforged | MIT |  |
 | Delightful Creators | `delightful-creators` | 1.2.1 | CC0-1.0 | Both sides (Ian's list, 2026-11-29). The Act 3 Create rung of Farmer's Delight: soups as mixer fluids, dishes by sequenced assembly, the mechanical cutter for the board's cuts. Its cider and hot cocoa fluids are cut for Garnished's and Confectionery's. It also adds mixer versions of pot recipes at load: EMI check at #632 (docs/progression/design-calls-mod-wave-1129d.md) |
@@ -543,7 +542,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | GlitchCore | `glitchcore` | 2.1.0.2 (beta) | LicenseRef-All-Rights-Reserved | serene-seasons |
 | GuideME | `guideme` | 21.1.22 | LicenseRef-Multiple-OSS-Licenses | ae2 |
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |
-| Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, create-harmonics, observable |
+| Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, observable |
 | iChunUtil | `ichunutil` | 1.0.3 | LGPL-3.0-only | ding |
 | Iron's Lib | `irons-lib` | 1.21.1-2.4.0 | LicenseRef-All-Rights-Reserved | irons-spells-n-spellbooks (missing, added at boot test) |
 | Mechanicals Lib | `mechanicals-lib` | 1.21.1-1.1.6 | LGPL-3.0-only | create-mechanical-extruder |
@@ -625,6 +624,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Grappling Hook Mod (asked for 2026-11-29, left out): ParCool's grappling hook owns grappling at Agility 60, and Create SA's whisk already merged into it (cuts.md). One mod per job (docs/progression/design-calls-mod-wave-1129f.md).
 - Fast Item Frames (#881; cut 2026-11-30): it turns a placed item frame into a block, which breaks Botania's item-frame filters (hopperhock, corporea funnels and the like) and Botania warns at every launch. Botania's mechanics outrank a cheaper-to-draw frame; More Culling already culls frames, and vanilla's frames stay.
 - Krypton Reno (`krypton-fnp`; cut 2026-11-30): its server mixin redirects the same `getCipher` call in `ServerLoginPacketListenerImpl` that e4mc redirects. Krypton wins, e4mc's required redirect fails ("Critical injection failure"), and every singleplayer world disconnects with "failed to connect", leaving the world locked. Its config cannot turn that mixin off. e4mc is how the group hosts, so it stays; Krypton's bandwidth savings don't matter for four players.
+- Create: Harmonics (`create-harmonics`; cut 2026-11-30, Ian): on first launch it stops at a "Some libraries are missing" screen to download yt-dlp and FFmpeg, outside binaries a player shouldn't have to fetch. Its one verb (the andesite jukebox playing the brass ethereal record) goes with it; vanilla jukeboxes stay, and Kotlin for Forge stays for its other users.
 
 ## Set aside
 

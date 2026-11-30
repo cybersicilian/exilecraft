@@ -1854,11 +1854,6 @@
      "what": "nickel (hot-working dies)"
     },
     {
-     "to": "createoreexcavation:veins",
-     "via": "material",
-     "what": "a platinum block in the drilling machine and extractor"
-    },
-    {
      "to": "complicated_bees:apiary",
      "via": "part",
      "what": "silver (stand-in for the Royal Comb)"
@@ -2329,11 +2324,6 @@
      "what": "a Create seat in each colour"
     },
     {
-     "to": "createharmonics:jukebox",
-     "via": "power",
-     "what": "rotation drives the jukebox"
-    },
-    {
      "to": "bits_n_bobs:kinetic_extras",
      "via": "power",
      "what": "rotation it carries on (its recipes carry feature conditions the checker cannot read)"
@@ -2372,11 +2362,6 @@
      "to": "create_mechanical_extruder:extruder",
      "via": "part",
      "what": "an andesite casing and shaft (brass casing for the brass extruder)"
-    },
-    {
-     "to": "createoreexcavation:veins",
-     "via": "part",
-     "what": "a mechanical drill and brass casing in the drilling machine"
     },
     {
      "to": "schematicenergistics:cannon_interface",
@@ -3630,11 +3615,6 @@
      "to": "create_mechanical_extruder:extruder",
      "via": "gate",
      "what": "infinite stone waits for Act 7"
-    },
-    {
-     "to": "createoreexcavation:veins",
-     "via": "gate",
-     "what": "endless veins wait for the End"
     }
    ]
   },
@@ -4070,13 +4050,6 @@
      "from": "interiors:seats",
      "via": "host",
      "what": "scored as furniture (exile/furniture/interiors.json)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "createharmonics:jukebox",
-     "via": "host",
-     "what": "scored as furniture (exile/furniture/createharmonics.json)",
      "known": true,
      "optional": false
     },
@@ -5566,11 +5539,6 @@
      "to": "tfmg:industry",
      "via": "gate",
      "what": "the engineering bench (coke oven, industrial pipe)"
-    },
-    {
-     "to": "createoreexcavation:veins",
-     "via": "gate",
-     "what": "the survey desk (vein finder and atlas)"
     },
     {
      "to": "complicated_bees:apiary",
@@ -12031,13 +11999,6 @@
      "optional": false
     },
     {
-     "from": "createoreexcavation:veins",
-     "via": "material",
-     "what": "raw iron, copper, zinc and lead from drilled veins go to crushing",
-     "known": true,
-     "optional": true
-    },
-    {
      "from": "create_mechanical_extruder:extruder",
      "via": "material",
      "what": "extruded crimsite, asurine, ochrum and veridium go to crushing",
@@ -12162,11 +12123,6 @@
      "to": "createframed:framed_glass_and_cardboard",
      "via": "part",
      "what": "Create's framed glass, cardboard and pulp"
-    },
-    {
-     "to": "createharmonics:jukebox",
-     "via": "part",
-     "what": "brass, electron tubes, a precision mechanism, polished rose quartz"
     },
     {
      "to": "delightfulcreators:kitchen",
@@ -12885,40 +12841,6 @@
      "to": "tconstruct:modifiers",
      "via": "material",
      "what": "the goggle trim template, one of #minecraft:trim_templates for the trim modifier"
-    }
-   ]
-  },
-  {
-   "id": "createharmonics:jukebox",
-   "family": "decor",
-   "mod": "createharmonics",
-   "modName": "Create: Harmonics",
-   "name": "Andesite jukebox and the brass ethereal record",
-   "pillar": "build",
-   "act": 1,
-   "role": "Music as a Create machine: the andesite jukebox plays ethereal records on rotation, and the record press stamps the one brass record, which wears out and is pressed back.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:processing",
-     "via": "part",
-     "what": "brass, electron tubes, a precision mechanism, polished rose quartz",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:kinetics",
-     "via": "power",
-     "what": "rotation drives the jukebox",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "exile_core:home",
-     "via": "host",
-     "what": "scored as furniture (exile/furniture/createharmonics.json)"
     }
    ]
   },
@@ -16254,11 +16176,6 @@
      "to": "oritech:machines",
      "via": "material",
      "what": "steel in coils, motors and frames"
-    },
-    {
-     "to": "createoreexcavation:veins",
-     "via": "material",
-     "what": "steel for the drill"
     },
     {
      "to": "complicated_bees:mellarium",
@@ -23111,61 +23028,6 @@
    ]
   },
   {
-   "id": "createoreexcavation:veins",
-   "family": "materials",
-   "mod": "createoreexcavation",
-   "modName": "Create: Ore Excavation",
-   "name": "Endless ore veins",
-   "pillar": "make",
-   "act": 8,
-   "role": "Found, charted and drilled with rotation, its veins give endless iron, copper, zinc, lead and water: the Hardmode end of the finite rule for base metals.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:kinetics",
-     "via": "part",
-     "what": "a mechanical drill and brass casing in the drilling machine",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "chemlib:elements",
-     "via": "material",
-     "what": "a platinum block in the drilling machine and extractor",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "alloyed:alloys",
-     "via": "material",
-     "what": "steel for the drill",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "the survey desk (vein finder and atlas)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:finite",
-     "via": "gate",
-     "what": "endless veins wait for the End",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "create:processing",
-     "via": "material",
-     "what": "raw iron, copper, zinc and lead from drilled veins go to crushing"
-    }
-   ]
-  },
-  {
    "id": "irons_spellbooks:portals",
    "family": "magic",
    "mod": "irons_spellbooks",
@@ -24483,31 +24345,31 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 459,
-   "links": 1374,
-   "mods": 236
+   "subsystems": 457,
+   "links": 1365,
+   "mods": 234
   },
   "ledger": {
-   "rows": 22883,
+   "rows": 22848,
    "byChange": {
-    "keep": 10007,
-    "loot": 519,
-    "cut": 5756,
-    "hide": 2219,
-    "hook": 748,
+    "keep": 9997,
+    "loot": 520,
+    "cut": 5745,
+    "hide": 2217,
+    "hook": 742,
     "retag": 49,
-    "recipe": 1452,
-    "config": 81,
-    "gate": 1008,
-    "merge": 870,
+    "recipe": 1445,
+    "config": 82,
+    "gate": 1005,
+    "merge": 872,
     "worldgen": 174
    },
    "byActChange": {
     "1": {
-     "keep": 1911,
-     "hook": 94,
-     "hide": 444,
-     "recipe": 400,
+     "keep": 1907,
+     "hook": 91,
+     "hide": 442,
+     "recipe": 398,
      "loot": 50,
      "worldgen": 28,
      "retag": 13,
@@ -24520,10 +24382,10 @@
      "loot": 47,
      "keep": 551,
      "recipe": 58,
-     "hook": 43,
+     "hook": 42,
      "hide": 37,
      "worldgen": 13,
-     "config": 6,
+     "config": 7,
      "merge": 53,
      "gate": 36
     },
@@ -24553,8 +24415,8 @@
     },
     "8": {
      "loot": 24,
-     "recipe": 51,
-     "gate": 222,
+     "recipe": 49,
+     "gate": 219,
      "keep": 455,
      "hide": 148,
      "worldgen": 37,
@@ -24565,14 +24427,14 @@
      "cut": 2
     },
     "cut": {
-     "cut": 5747
+     "cut": 5736
     },
     "0": {
      "hide": 944,
      "hook": 66,
      "keep": 3809,
      "merge": 191,
-     "loot": 73,
+     "loot": 74,
      "config": 24,
      "recipe": 415,
      "cut": 4,
@@ -24606,9 +24468,9 @@
      "retag": 4
     },
     "3": {
-     "keep": 913,
-     "hook": 27,
-     "recipe": 155,
+     "keep": 909,
+     "hook": 25,
+     "recipe": 152,
      "gate": 113,
      "hide": 220,
      "loot": 38,
@@ -24622,9 +24484,9 @@
      "recipe": 27,
      "retag": 1,
      "hide": 57,
-     "keep": 160,
+     "keep": 158,
      "gate": 245,
-     "merge": 29,
+     "merge": 31,
      "hook": 355
     },
     "10": {
@@ -24708,7 +24570,7 @@
      "6": 6
     },
     "create-power": {
-     "3": 55,
+     "3": 50,
      "1": 58,
      "2": 3,
      "0": 3,
@@ -24722,7 +24584,7 @@
      "2": 24,
      "4": 297,
      "5": 28,
-     "1": 773,
+     "1": 765,
      "3": 31,
      "6": 1,
      "8": 16
@@ -24759,8 +24621,8 @@
      "7": 1
     },
     "food": {
-     "1": 512,
-     "3": 510,
+     "1": 509,
+     "3": 509,
      "0": 383,
      "4": 83,
      "8": 61,
@@ -24810,7 +24672,7 @@
      "9": 38,
      "0": 25,
      "4": 49,
-     "3": 59,
+     "3": 60,
      "6": 21,
      "1": 21,
      "2": 27,
@@ -24824,7 +24686,7 @@
      "0": 4
     },
     "letsdo": {
-     "0": 1829,
+     "0": 1830,
      "1": 236,
      "3": 53,
      "5": 1,
@@ -24844,10 +24706,10 @@
     },
     "materials": {
      "0": 74,
-     "3": 77,
+     "3": 73,
      "9": 76,
      "7": 83,
-     "8": 44,
+     "8": 39,
      "1": 241,
      "5": 18,
      "2": 68,

@@ -2059,7 +2059,7 @@ suite) and the mods already pinned are left as they are.
 3. **Try:** Mannequins (a release candidate; armour on show and a training dummy that gives no XP) and Nyf's Spiders
    (behaviour only; spiders climb).
 4. **Out.** Comforts (Let's Do Camping's sleeping bag and tent are the outpost bed, rule 1). Create: Sound of Steam
-   (Create: Harmonics is the organ, rule 1). Mutant Monsters (a year without a release; Dissonance elites are
+   (Create: Harmonics was the organ, rule 1; Harmonics was cut 2026-11-30, see below, and Sound of Steam stays out). Mutant Monsters (a year without a release; Dissonance elites are
    Frontier's). Shoulder Surfing, Camera Overhaul and Snow! Real Magic! (not in the approved look pass; the last changes
    blocks on the server). LambDynamicLights (Sodium Dynamic Lights is the one dynamic light, for the belt lantern).
    Simple Clouds (Better Clouds took its place). Spawn Animations (a custom licence for a look only). Dark Paintings
@@ -2600,3 +2600,12 @@ records the principle; `pacing.json` holds the moves; `tools/progression/pacing.
 4. **Open:** Acts 6 and 7 are valleys and Act 9 a crowd (#1084); machine-cooked dishes have no soft gate yet, so fine
    dining's move is mostly its placement (#1085); wild hostiles crowd Acts 0-1 and need ring placement, not level
    bands (#1087); the in-world check is #1086.
+
+## Create: Harmonics cut (30 Nov 2026)
+
+1. **Cut** (Ian, 2026-11-30). On first launch Harmonics holds the game at a "Some libraries are missing" screen while
+   it fetches yt-dlp and FFmpeg: outside binaries downloaded onto every player's machine, for a jukebox. Its kept
+   pieces (the andesite jukebox, the brass ethereal record and its press) leave with it; music stays with vanilla's
+   jukeboxes. Removed: the mod, its 18 decor ledger rows and their generated entries (hidden tag, decor progression,
+   cuts, coverage, map), its matrix subsystem and the links to it, its data-pack recipes and recipe rules, its
+   furniture scores, its Carry On entry and its section of the decor generator.

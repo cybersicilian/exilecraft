@@ -77,7 +77,6 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `createframed:framed_glass_and_cardboard` | `create:processing` | Create's framed glass, cardboard and pulp | 263 recipes, e.g. `create:bound_cardboard_block`, `create:cardboard`, `create:cardboard_block` |
 | OK | `creategbd:turrets` | `create:kinetics` | a shaft | 4 recipes, e.g. `create:shaft`, `create:zinc_nugget` |
 | OK | `creategoggles:goggles` | `create:processing` | Create's goggles and brass sheets | 2 recipes, e.g. `#c:plates/brass`, `create:goggles` |
-| OK | `createharmonics:jukebox` | `create:processing` | brass, electron tubes, a precision mechanism, polished rose quartz | 7 recipes, e.g. `#c:ingots/brass`, `#c:plates/iron`, `create:andesite_alloy` |
 | OK | `createhorsepower:horse_crank` | `create:kinetics` | a cogwheel in the crank | `createhorsepower:horse_crank` (Act 0 into Act 1) |
 | OK | `createrailwaysnavigator:navigator` | `create:trains` | railway casing, display board, precision mechanism | 10 recipes, e.g. `#c:ingots/zinc`, `#c:plates/copper`, `#c:plates/iron` |
 | OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 5 recipes, e.g. `#c:plates/iron`, `create:andesite_casing`, `create:shaft` |

@@ -616,35 +616,6 @@ for rid in recipes(m):
     remove_recipe(rid)
 
 # ---------------------------------------------------------------------------------------------------------------
-# Create: Harmonics: music on rotation; one record
-m = "createharmonics"
-row(m, "createharmonics:andesite_jukebox", 1, "Andesite alloy, rose quartz and a transmitter (Act 1), Engineering 5", "keep",
-    "exile:engineering_bench", "engineering", kind="block", notes="Plays ethereal records on rotation; scores as room decor")
-row(m, "createharmonics:ethereal_record_base", 1, "A music disc, amethyst and iron sheets", "keep", "exile:engineering_bench",
-    "engineering", kind="item")
-row(m, "createharmonics:record_press_base", 1, "Mechanical crafter: brass, electron tubes, a precision mechanism", "keep",
-    "create:mechanical_crafter", "engineering", kind="block")
-row(m, "createharmonics:brass_ethereal_record", 1, "Brass deployed onto a record base (Act 1)", "recipe", "create:deployer",
-    "engineering", kind="item", notes="The one ethereal record")
-row(m, "createharmonics:broken_brass_ethereal_record", 1, "A worn-out record; pressed back into amethyst", "keep",
-    kind="item")
-for t in ("stone", "gold", "emerald", "diamond", "netherite"):
-    row(m, f"createharmonics:{t}_ethereal_record", "-", "Cut: a record tier that only lasts longer", "cut",
-        replaced_by="createharmonics:brass_ethereal_record", kind="item",
-        notes="Verbs, not numbers (rule 2)" + ("; emeralds are gone (rule 8)" if t == "emerald" else ""))
-    row(m, f"createharmonics:broken_{t}_ethereal_record", "-", "Cut with its record", "cut",
-        replaced_by="createharmonics:broken_brass_ethereal_record", kind="item")
-    remove_recipe(f"createharmonics:deploying/ethereal_record/00_crafting/{t}")
-    remove_recipe(f"createharmonics:pressing/ethereal_record/{t}")
-row(m, "createharmonics:creative_ethereal_record", 1, "Creative only", "hide", kind="item")
-row(m, "createharmonics:ethereal_record_block", 1, "Internal block", "hide", kind="block")
-for rid in ("createharmonics:deploying/ethereal_record/00_crafting/brass", "createharmonics:base_record",
-            "createharmonics:mechanical_crafting/record_press_base"):
-    v, k = subst(recipes(m)[rid])
-    if k:
-        put(m, "recipe", rid.split(":")[1], v)
-
-# ---------------------------------------------------------------------------------------------------------------
 # Dreams & Desires: machines checked against Create's processing (one recipe per output)
 m = "dndesires"
 row(m, "dndesires:*", 1, "Create parts at the engineering bench, Engineering 5", "keep", "exile:engineering_bench",
@@ -758,7 +729,7 @@ for mm in J:
             WRITES[fp] = v2
             swept += 1
 print("rule-7 sweep rewrote", swept)
-for mm in ("createdeco", "dndecor", "dndesires", "bits_n_bobs", "createframed", "createharmonics", "copycats", "interiors"):
+for mm in ("createdeco", "dndecor", "dndesires", "bits_n_bobs", "createframed", "copycats", "interiors"):
     row(mm, f"recipe:{mm}:*", 1, "Create metals by c: tag", "recipe", kind="recipe",
         notes="create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them")
 
@@ -804,7 +775,6 @@ WRITES[f"{FURN}/dndecor.json"] = dd
 WRITES[f"{FURN}/bits_n_bobs.json"] = {
     "bits_n_bobs:lightbulb": F("lamp", 3, "any", 1), "bits_n_bobs:headlamp": F("lamp", 3, "any", 1),
     **{i: F("decor", 2, "study", 1) for i in sorted(IDS["bits_n_bobs"]) if "nixie" in i}}
-WRITES[f"{FURN}/createharmonics.json"] = {"createharmonics:andesite_jukebox": F("decor", 4, "any", 1)}
 WRITES[f"{FURN}/chiselsandbits.json"] = {"chiselsandbits:chiseled_block": F("carving", 1, "any", 1)}
 # sanity: every furniture key is a real id and not hidden
 allids = set().union(*IDS.values())
@@ -993,7 +963,7 @@ def retarget(o):
 
 
 W3MODS = ("chipped", "dndecor", "createdeco", "createframed", "interiors", "bits_n_bobs", "dndesires", "copycats",
-          "handcrafted", "mcwfurnitures", "framedblocks", "createharmonics", "chiselsandbits")
+          "handcrafted", "mcwfurnitures", "framedblocks", "chiselsandbits")
 for mm in W3MODS:
     for rid, v in recipes(mm).items():
         ns, p = rid.split(":", 1)

@@ -103,7 +103,6 @@
             {"from": "createdeco:metal_decor", "via": "host", "what": "scored as furniture (exile/furniture/createdeco.json)"},
             {"from": "dndecor:palette", "via": "host", "what": "scored as furniture (exile/furniture/dndecor.json)"},
             {"from": "interiors:seats", "via": "host", "what": "scored as furniture (exile/furniture/interiors.json)"},
-            {"from": "createharmonics:jukebox", "via": "host", "what": "scored as furniture (exile/furniture/createharmonics.json)"},
             {"from": "bits_n_bobs:lights_and_tiles", "via": "host", "what": "scored as furniture (exile/furniture/bits_n_bobs.json)"},
             {"from": "quark:building_blocks", "via": "host", "what": "scored as furniture (exile/furniture/quark.json)"},
             {"from": "supplementaries:decor", "via": "host", "what": "scored as furniture (exile/furniture/supplementaries.json)"},

@@ -469,23 +469,6 @@ interiors,interiors:kelp_*,,block,1,Dried kelp and a Create seat,exile:carpentry
 interiors,interiors:*_cushion,,item,0,Wool at the loom (an upholstery part),exile:loom,tailoring,1,keep,none,,
 interiors,interiors:seatwood_planks,,block,1,Crafting part,exile:carpentry_bench,construction,5,keep,none,,
 create_wooden_sails,create_wooden_sails:*,Wooden sails,block,-,Cut: a second set of wooden windmill sails (ruling R5),,,,cut,datapack,create_things_and_misc:*_sail,Create: Things and Misc's sails (fixed by create-core) are the one set; recipes removed
-createharmonics,createharmonics:andesite_jukebox,,block,1,"Andesite alloy, rose quartz and a transmitter (Act 1), Engineering 5",exile:engineering_bench,engineering,5,keep,none,,Plays ethereal records on rotation; scores as room decor
-createharmonics,createharmonics:ethereal_record_base,,item,1,"A music disc, amethyst and iron sheets",exile:engineering_bench,engineering,5,keep,none,,
-createharmonics,createharmonics:record_press_base,,block,1,"Mechanical crafter: brass, electron tubes, a precision mechanism",create:mechanical_crafter,engineering,5,keep,none,,
-createharmonics,createharmonics:brass_ethereal_record,,item,1,Brass deployed onto a record base (Act 1),create:deployer,engineering,5,recipe,datapack,,The one ethereal record
-createharmonics,createharmonics:broken_brass_ethereal_record,,item,1,A worn-out record; pressed back into amethyst,,,,keep,none,,
-createharmonics,createharmonics:stone_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2)"
-createharmonics,createharmonics:broken_stone_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
-createharmonics,createharmonics:gold_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2)"
-createharmonics,createharmonics:broken_gold_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
-createharmonics,createharmonics:emerald_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2); emeralds are gone (rule 8)"
-createharmonics,createharmonics:broken_emerald_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
-createharmonics,createharmonics:diamond_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2)"
-createharmonics,createharmonics:broken_diamond_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
-createharmonics,createharmonics:netherite_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2)"
-createharmonics,createharmonics:broken_netherite_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
-createharmonics,createharmonics:creative_ethereal_record,,item,1,Creative only,,,,hide,datapack,,
-createharmonics,createharmonics:ethereal_record_block,,block,1,Internal block,,,,hide,datapack,,
 dndesires,dndesires:*,Dreams & Desires,block,1,"Create parts at the engineering bench, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,
 dndesires,dndesires:*breccia*,,block,0,Needs stone,exile:engineering_bench,engineering,1,keep,none,,
 dndesires,dndesires:*asphalt*,,block,1,"Needs Diesel's asphalt block (the one asphalt mix, #432) and a dye",exile:engineering_bench,engineering,5,gate,none,,
@@ -560,7 +543,6 @@ dndecor,recipe:dndecor:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"
 dndesires,recipe:dndesires:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
 bits_n_bobs,recipe:bits_n_bobs:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
 createframed,recipe:createframed:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
-createharmonics,recipe:createharmonics:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
 copycats,recipe:copycats:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
 interiors,recipe:interiors:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
 chipped,chipped:andesite_bricks,,block,0,Not offered: an exact copy of quark:andesite_bricks,,,,hide,datapack,quark:andesite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:andesite_bricks"

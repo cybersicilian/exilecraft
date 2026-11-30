@@ -455,18 +455,6 @@
           ]}
       }
     },
-    "createharmonics": {
-      "name": "Create: Harmonics",
-      "subsystems": {
-        "jukebox": {"name": "Andesite jukebox and the brass ethereal record", "pillar": "build", "act": 1,
-          "role": "Music as a Create machine: the andesite jukebox plays ethereal records on rotation, and the record press stamps the one brass record, which wears out and is pressed back.",
-          "leaf": "Room decor (furniture/createharmonics.json).",
-          "takes": [
-            {"from": "create:processing", "via": "part", "what": "brass, electron tubes, a precision mechanism, polished rose quartz"},
-            {"from": "create:kinetics", "via": "power", "what": "rotation drives the jukebox"}
-          ]}
-      }
-    },
     "bits_n_bobs": {
       "name": "Create: Bits 'n' Bobs",
       "subsystems": {

@@ -1,7 +1,7 @@
 # Decor family
 
 Mods: Handcrafted, Macaw's Furniture, Macaw's Roofs, the ten newer Macaw's mods (#570, below), Stoneworks, Chipped, Chisels & Bits, FramedBlocks, Create: Copycats+, Every Compat, Create Deco,
-Design n' Decor, Dreams & Desires, Create: Framed, Create: Interiors, Create: Wooden Sails, Create: Harmonics, Bits 'n' Bobs.
+Design n' Decor, Dreams & Desires, Create: Framed, Create: Interiors, Create: Wooden Sails, Bits 'n' Bobs.
 Ledger: `docs/progression/ledger/decor.csv` (548 rows, every id of the 15 mods covered: 10,536 ids). Generator:
 `tools/progression/generators/decor/gen_decor.py` (with its helpers `ix.py`, `ingr.py`) wrote the rows, data pack
 files, furniture rows; it reads the content index. Treat it as a record; edit the outputs directly.
@@ -18,7 +18,7 @@ configs, and Exile Core's furniture table against every kept furniture piece.
 | Act | What opens |
 | --- | --- |
 | 0 | Handcrafted furniture, trims, crockery, cushions; Chipped variants of wood, stone, wool, glass, terracotta, plants (carpenter's, mason, loom, botanist benches); FramedBlocks shapes (planks); Create Deco and D&D copper and andesite decor; cog cranks |
-| 1 | Macaw's wardrobes, bookshelves, coffee and glass tables, sink; Create: Interiors chairs; Chipped glassblower and tinkering table (iron, redstone, lanterns); Chisels & Bits (iron chisel); iron, zinc, brass decor (Create Deco, D&D, Bits 'n' Bobs); Copycats+ working copycats (zinc); Create: Framed glass and cardboard; Harmonics jukebox and brass record; D&D gearboxes, multimeter, stirling engine, sanding sail; milkshakes |
+| 1 | Macaw's wardrobes, bookshelves, coffee and glass tables, sink; Create: Interiors chairs; Chipped glassblower and tinkering table (iron, redstone, lanterns); Chisels & Bits (iron chisel); iron, zinc, brass decor (Create Deco, D&D, Bits 'n' Bobs); Copycats+ working copycats (zinc); Create: Framed glass and cardboard; D&D gearboxes, multimeter, stirling engine, sanding sail; milkshakes |
 | 2 | Chipped alchemy bench (amethyst, gold); gold decor and golden pots; D&D golden mixer |
 | 3 | Create Deco shipping containers and D&D containers (vault skins); D&D industrial fan and hydraulic press; lapis variants |
 | 4 | Nether woods and stones in every set (crimson, warped, blackstone, basalt, quartz, glowstone, soul); obsidian; Create: Framed packages |
@@ -42,7 +42,7 @@ configs, and Exile Core's furniture table against every kept furniture piece.
     recipes for the frogport, stock link and meters, handheld drill and saw, spud sentry, smart hopper.
   - Wave 2: the three D&D shard-to-whole recipes (coal, diamond, lapis) removed with the shards; all 11 Create Wooden
     Sails recipes removed (ruling R5).
-  - Create Deco coins and coinstacks removed; Harmonics' stone, gold, emerald, diamond and netherite records removed;
+  - Create Deco coins and coinstacks removed;
     Chisels & Bits' stone, gold, diamond and netherite chisels removed; the sealant remover no longer needs a sponge.
   - Rule 7 sweep: every kept recipe that named `create:zinc_ingot`, `brass_ingot`, a Create sheet or nugget now uses
     the `#c:` tag (83 files), and two Handcrafted trophies no longer eat a crossbow or an iron axe.
@@ -55,7 +55,7 @@ configs, and Exile Core's furniture table against every kept furniture piece.
   to act 4 and gold pots to act 2; both gain block-tag fallbacks so Every Compat's generated pieces score like their
   originals (ids still win). New: `chipped.json` (bookshelf, barrel, lantern and lamp variants score like their base),
   `framedblocks.json`, `createdeco.json` (lamps, shipping containers, placards), `dndecor.json` (lamps, frontlights,
-  containers), `bits_n_bobs.json`, `createharmonics.json` (jukebox), `chiselsandbits.json` (chiseled block, category
+  containers), `bits_n_bobs.json`, `chiselsandbits.json` (chiseled block, category
   `carving`, value 1: diminishing returns cap it).
 
 ## Cuts (full list in the ledger and `cuts.md`)
@@ -70,7 +70,6 @@ configs, and Exile Core's furniture table against every kept furniture piece.
 | FramedBlocks framing saws, tank, hopper, axe, phantom paste | Carpentry bench; Create tank; Create chute; Tinkers hatchet; copycat ghost block |
 | Create Deco coins and coinstacks | Exile Commons coins |
 | Chisels & Bits stone, gold, diamond, netherite chisels | The iron chisel |
-| Harmonics stone, gold, emerald, diamond, netherite records | The brass record |
 | D&D freezing, seething, blasting, smoking, splashing, haunting sails; burner; shards; coal piece | Vanilla recipes; Create's crush-wash-smelt chain; Create's in-world fan catalysts; coal, diamond, lapis |
 | D&D handheld drill and saw; spud sentry; smart hopper | Tinkers tools; Create Big Cannons; Create smart chute |
 | Create Wooden Sails' 11 sails (ruling R5) | Create: Things and Misc's wooden sails |
@@ -309,7 +308,6 @@ Kept, different job:
 - **Magnifying glass:** Chisels & Bits' reads a chiseled block's bits. Things and Misc's is create-core's.
 - **Chisels & Bits wrench:** rotates and mirrors bit patterns, which Create's wrench can't do. It stays.
 - **`dndecor:text_plate` (deadend):** a placeable label plate. Being placed is its use.
-- **Harmonics record chains:** deployer then press is Create's sequenced verb, which is the point of the step.
 
 ## Wave 3b
 
