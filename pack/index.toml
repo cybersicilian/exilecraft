@@ -425,6 +425,10 @@ file = "config/magnumtorch-server.toml"
 hash = "d93e79f51fbef51b353161fde840bd08617099661c4ef8ce7c70e0d3d70f692e"
 
 [[files]]
+file = "config/modernfix-mixins.properties"
+hash = "cba8ce3da513bff078f3499f1e335c4cd77dd47fd8ddef3e8e1ccbbe121c19ad"
+
+[[files]]
 file = "config/mowziesmobs-common.toml"
 hash = "c75e0fae7bc013413e442fa4209b01ba2ab98f8172e69ec38a9180cc9502921a"
 

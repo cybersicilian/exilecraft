@@ -10,6 +10,8 @@
 #   CLIENT_EXTRA    extra jars to add, space-separated (e.g. a fresh exile_frontier.jar)
 #   CLIENT_SKIP     jar name prefixes to leave out, space-separated
 #   CLIENT_TIMEOUT  seconds before giving up (default 900)
+#   CLIENT_XMX      heap ceiling (default 8G, the pack's floor, #1047)
+#   CLIENT_JVM      extra JVM options, space-separated (e.g. "-Xlog:gc:file=gc.log" to measure the heap)
 #   CLIENT_OURS=0   leave out our own built mods (default: in, as boot-test.sh's BOOT_OURS; Exile Compat carries the
 #                   Sable and Immersive Portals mixin fixes, so a full-pack client without it crashes at load, #637)
 #
@@ -67,7 +69,8 @@ while IFS= read -r arg; do CMD+=("$arg"); done < <(python3 "$ROOT/pack/tools/cli
 # Exile Lens reads its tour from system properties, which go before the main class.
 MAIN=0
 for i in "${!CMD[@]}"; do [ "${CMD[$i]}" = "cpw.mods.bootstraplauncher.BootstrapLauncher" ] && MAIN=$i; done
-CMD=("${CMD[@]:0:$MAIN}" "-Dexile.lens.tours=$GAME/lens-tours" "-Dexile.lens.autotour=boot" "-Dexile.lens.seed=2027"
+JVM_EXTRA=(); [ -n "${CLIENT_JVM:-}" ] && read -r -a JVM_EXTRA <<< "$CLIENT_JVM"
+CMD=("${CMD[@]:0:$MAIN}" ${JVM_EXTRA[@]+"${JVM_EXTRA[@]}"} "-Dexile.lens.tours=$GAME/lens-tours" "-Dexile.lens.autotour=boot" "-Dexile.lens.seed=2027"
      "${CMD[@]:$MAIN}")
 
 cd "$GAME"
