@@ -8,6 +8,7 @@ import com.cybersicilian.exile_command.order.OrderGoal;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
 import com.cybersicilian.exile_command.logic.Territory;
+import com.cybersicilian.exile_command.logic.Elevation;
 import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
@@ -49,21 +50,24 @@ public final class CommandGameTest {
         return Orders.issue(h.getLevel(), h.absolutePos(postRel), RANGE, p, List.of(unit), kind, h.absolutePos(targetRel), target);
     }
 
-    /**
-     * The elevation wiring: the post is measured against the land on the sample ring, not the tower under it, and the
-     * threshold falls exactly at {@code minElevation}. The ring reaches 16 blocks out, past this test's field, onto
-     * whatever terrain and neighbouring tests surround it (#468), so the test reads that land first and places its
-     * posts relative to it; the median itself is unit-tested on fixed heights ({@code LogicTest}).
-     */
+    /** Check the world heightmap wiring against a controlled surface at every ring sample. */
     @GameTest(template = "field")
     public static void postNeedsHeight(GameTestHelper h) {
         var level = h.getLevel();
-        BlockPos at = h.absolutePos(new BlockPos(5, 1, 5));
-        int ground = at.getY() - PostRules.elevation(level, at);
         int need = CommandConfig.minElevation();
+        // Keep the fixture above generated terrain and the other GameTest structures.
+        int ground = level.getMaxBuildHeight() - need - 2;
+        BlockPos at = h.absolutePos(new BlockPos(5, 1, 5)).atY(ground);
+        for (int[] offset : Elevation.ring()) {
+            BlockPos sample = at.offset(offset[0], 0, offset[1]);
+            level.setBlockAndUpdate(sample.below(), Blocks.STONE.defaultBlockState());
+            for (int y = ground; y < level.getMaxBuildHeight(); y++) {
+                level.setBlockAndUpdate(sample.atY(y), Blocks.AIR.defaultBlockState());
+            }
+        }
         BlockPos low = at.atY(ground + need - 1), high = at.atY(ground + need);
-        // A tower under the post: the ring must not sample it, so neither answer may change.
-        for (int y = at.getY(); y < high.getY(); y++) level.setBlockAndUpdate(at.atY(y), Blocks.STONE.defaultBlockState());
+        // A tower under the post must not affect the ring samples.
+        for (int y = ground; y < high.getY(); y++) level.setBlockAndUpdate(at.atY(y), Blocks.STONE.defaultBlockState());
         int lowAbove = PostRules.elevation(level, low), highAbove = PostRules.elevation(level, high);
         if (highAbove != need) {
             h.fail("A post " + need + " blocks over the ring's median ground measured " + highAbove);

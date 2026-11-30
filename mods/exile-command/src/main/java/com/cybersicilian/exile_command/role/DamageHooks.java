@@ -10,7 +10,8 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 /**
  * Feeds the {@link DamageLedger}: explosions not set off by a player (event), blocks a mob destroys
- * ({@code mixin/LevelDestroyBlockMixin}) and doors a mob breaks down ({@code mixin/BreakDoorGoalMixin}). A player
+ * ({@code mixin/LevelDestroyBlockMixin}), doors a mob breaks down ({@code mixin/BreakDoorGoalMixin}) and blocks fire
+ * burns out ({@code mixin/FireBurnOutMixin}). A player
  * placing a block on a recorded spot clears it: the player rebuilt it, or wants something else there.
  */
 public final class DamageHooks {
@@ -21,6 +22,11 @@ public final class DamageHooks {
     public static void mobRemoves(Level level, BlockPos pos, Entity by) {
         if (by instanceof Player || !(level instanceof ServerLevel server)) return;
         DamageLedger.get(server).record(server, pos);
+    }
+
+    /** Fire is about to burn out the block at {@code pos} ({@code mixin/FireBurnOutMixin}). */
+    public static void burnsOut(Level level, BlockPos pos) {
+        if (level instanceof ServerLevel server) DamageLedger.get(server).record(server, pos);
     }
 
     public static void onDetonate(ExplosionEvent.Detonate event) {

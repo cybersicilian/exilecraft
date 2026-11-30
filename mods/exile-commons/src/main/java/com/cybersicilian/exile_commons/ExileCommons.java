@@ -66,6 +66,8 @@ public final class ExileCommons {
         com.cybersicilian.exile_core.purse.Purse.refuse(CommonsRegistries::forged);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
         com.cybersicilian.exile_core.shop.ShopValues.register(new com.cybersicilian.exile_commons.economy.MarketBuyer()); // market goods sell at any merchant
+        com.cybersicilian.exile_core.ledger.LedgerView.registerLeadProvider(
+                com.cybersicilian.exile_commons.world.RefusalLeads::append);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.register(com.cybersicilian.exile_commons.client.RoomViewCapture.class);

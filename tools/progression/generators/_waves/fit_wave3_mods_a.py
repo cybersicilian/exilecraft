@@ -529,18 +529,24 @@ IE_METAL = {"copper": 0, "iron": 1, "gold": 1, "lead": 2, "silver": 2, "electrum
 IE_KIND = {"ingot": "ingots", "nugget": "nuggets", "dust": "dusts", "plate": "plates", "raw": "raw_materials",
            "storage": "storage_blocks", "stick": "rods", "wire": "wires", "raw_block": "storage_blocks/raw"}
 MB, CB, EB, WB = "exile:masonry_table", "exile:carpentry_bench", "exile:engineering_bench", "exile:workbench"
+RM = "createaddition:rolling_mill"
 # (regex, act, station, skill, note); first match wins. Acts from DESIGN-CALLS § Immersive Engineering
 IE_KEEP = [
+    # rods and wires come off the rolling mill, the one machine that rolls them (create-power ledger; #797 dedup)
+    (r"stick_aluminum$", 9, RM, "engineering", "Rolled from aluminium on the rolling mill (#797); HV wire's part, so "
+     "aluminium's act (Act 9)"),
+    (r"wire_steel$", 4, RM, "engineering", "Rolled from a steel plate on the rolling mill (#797); the MV coil's and "
+     "electronic component's part"),
     (r"(hammer|wirecutter|voltmeter|screwdriver)$", 3, WB, "engineering", "IE's tools: form the kept multiblocks, "
      "cut and read wire (not gear, rule 6)"),
     (r"(wirecoil_copper(_ins)?|connector_lv(_relay)?|breaker_switch)$", 3, EB, "engineering",
      "LV overhead wire between buildings: IE's coils are the one overhead wire (call 4a)"),
     (r"(wirecoil_electrum(_ins)?|connector_mv(_relay)?|transformer|post_transformer|current_transformer|"
      r"feedthrough)$", 4, EB, "engineering", "MV wire, its transformer, meter and wall feedthrough (call 4a)"),
-    (r"(wirecoil_steel|connector_hv(_relay)?|transformer_hv|coil_hv|stick_aluminum)$", 9, EB, "engineering",
+    (r"(wirecoil_steel|connector_hv(_relay)?|transformer_hv|coil_hv)$", 9, EB, "engineering",
      "HV wire: aluminum connectors and coils, so aluminum's act (Act 9)"),
     (r"coil_lv$", 3, EB, "engineering", "A spool block of LV wire (a transformer part); steel wire"),
-    (r"(coil_mv|component_electronic|wire_steel)$", 4, EB, "engineering", "A spool block of MV wire and the electronic component, the transformers' parts (component: a plain recipe, the blueprint workbench is cut)"),
+    (r"(coil_mv|component_electronic)$", 4, EB, "engineering", "A spool block of MV wire and the electronic component, the transformers' parts (component: a plain recipe, the blueprint workbench is cut)"),
     (r"(treated_wood_\w+|slab_treated_wood_\w+|stairs_treated_wood_\w+|stick_treated|treated_\w+)$", 3, CB,
      "construction", "Treated wood, one verb: weatherproof wood, the posts and poles wires hang on. Creosote from "
      "TFMG's coke oven (Act 1) or IE's (Act 4)"),
@@ -556,10 +562,13 @@ IE_KEEP = [
      r"rs_engineering|radiator|component_iron|component_steel|(slab_|stairs_)?steel_scaffolding_\w+)$", 6, EB,
      "engineering", "Core samples and the excavator: the one vein system, finite veins (call 3); its parts"),
     (r"(steel_\w+|(slab_|stairs_)?alu_\w+|metal_ladder_\w+|aluminum_\w*sign|reinforced_window)$", None, MB, "construction",
-     "A metal post, fence, scaffold, catwalk or window: a look of its job (Chipped group, #796 split)"),
-    (r"((slab_)?sheetmetal_\w+)$", None, MB, "construction", "Sheet metal: a look (Chipped group, #796 split)"),
+     "IE's own metal pieces no other mod makes (posts, wallmounts, slopes, windows, gates, signs) and the "
+     "aluminium set (Act 9); its other steel pieces are looks of Alloyed's (DESIGN-CALLS IE call 5, #996)"),
+    (r"((slab_)?sheetmetal_\w+)$", None, MB, "construction", "Each metal's sheet cladding; the painted ones are looks of the iron one "
+     "(DESIGN-CALLS IE call 5, #996)"),
     (r"((slab_|stairs_|wall_)?concrete(?!_bucket|_fluid_block)\w*)$", 4, MB, "construction",
-     "IE concrete: a look in TFMG concrete's Chipped group (#796 split)"),
+     "Leaded concrete shields radiation (#938); sheets and quarters are shapes no other "
+     "concrete has; the rest are looks of TFMG's (DESIGN-CALLS IE call 5, #996)"),
     (r"((slab_|stairs_|wall_)?clinker_brick\w*|(slab_)?insulating_glass)$", 1, MB, "construction", "Brick and glass looks"),
     (r"warning_sign_\w+$", 3, WB, "construction", "Warning signs (decor)"),
 ]
@@ -637,12 +646,26 @@ def ie_recipes():
         "result": {"id": f"{IE}:component_electronic", "count": 1}})
 
 
+def ie_looks():
+    """IE ids looks.json names as members of a group (#996): gen_looks.py writes their rows, tags and recipe offs."""
+    import re
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "decor"))
+    import looks
+    table = looks.load_table()
+    pats = [re.compile(m.format(**sub)) for g in table["groups"] for sub in looks._subs(g, table)
+            for m in g["members"] if m.lstrip("^").startswith(IE + ":")]
+    return lambda i: any(p.match(i) for p in pats)
+
+
 @fit(IE, "ImmersiveEngineering")
 def fit_immersive_engineering(d, idx):
     import re
     rows = []
+    is_look = ie_looks()
     for i in W.ids(d):
         p, name, kind = i.split(":")[1], W.name_of(d, IE, i), W.kind_of(d, i)
+        if is_look(i):
+            continue  # a look of a crafted piece: gen_looks.py owns its row (#996)
         mat = ie_material(p)
         if mat and mat[0] == "merge":
             rows.append(row(IE, i, name, kind, mat[1], "The pack's one item of it", change="merge", mech="datapack",
@@ -675,7 +698,8 @@ def fit_immersive_engineering(d, idx):
                  change="config", mech="config", notes="Finite veins: depletion on in immersiveengineering-server.toml "
                  "(#797)"),
              cut_row(IE, "mob:immersiveengineering:*", "Fusilier, Commando, Bulwark", "mob", "the pack's raiders",
-                     "IE's gunner illagers go with its guns (rule 6); their spawn is #797's")]
+                     "IE's gunner illagers go with its guns (rule 6); they never spawn: IE's raid upgrade needs "
+                     "the advancement main/kill_illager and the progression pack switches it off (#997)")]
     path = os.path.join(W.ROOT, "docs/progression/ledger", IE_FAM + ".csv")
     if not os.path.exists(path):
         open(path, "w", encoding="utf-8").write(

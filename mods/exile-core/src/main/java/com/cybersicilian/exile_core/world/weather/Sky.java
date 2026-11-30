@@ -104,6 +104,20 @@ public final class Sky {
         state.getBlock().handlePrecipitation(state, level, below, p);
     }
 
+    /**
+     * Another mod's positionless {@code level.isRaining()} asked at {@code pos} (Immersive Weathering's rust, frost,
+     * icicles, #650): the storm overhead under a local engine, whatever the biome (as vanilla's world-wide flag),
+     * else vanilla's flag.
+     */
+    public static boolean rainingNear(Level level, BlockPos pos) {
+        return local() ? source.precipitating(level, pos) : level.isRaining();
+    }
+
+    /** As {@link #rainingNear}, for {@code level.isThundering()}. */
+    public static boolean thunderingNear(Level level, BlockPos pos) {
+        return local() ? thunderingAt(level, pos) : level.isThundering();
+    }
+
     /** Rain or snow is falling on this column now, in a biome that has any. Roofs don't count: see {@link #wetFromSky}. */
     public static boolean precipitating(Level level, BlockPos pos) {
         Biome biome = level.getBiome(pos).value();

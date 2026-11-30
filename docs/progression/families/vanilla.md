@@ -14,7 +14,7 @@ templates belong to the gear family, so this ledger has no rows for them.
   item I meant to cut. As a result, hopper, crafter, comparator, compass and the redstone torch became hooks, not cuts.
 - **All 196 non-block loot tables** (chests, entities, gameplay, archaeology, trial spawners, dispensers, pots and
   equipment). 80 of them changed. The 982 block tables are unchanged. Their shears checks are vanilla's raw data, and
-  NeoForge patches those checks to tool abilities, so the Tinkers kama still shears. Emerald ore is never placed.
+  NeoForge patches those checks to tool abilities, so the Tinkers kama still shears. Emerald ore is placed in mountains only.
 - **Overrides by other mods**, which my files take into account:
   - Create: Let The Adventure Begin adds Create items to the mineshaft, bastion-treasure, buried-treasure,
     cartographer and fishing tables. My rewrites start from its versions.
@@ -47,7 +47,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 **Data pack** (`datapacks/exile-progression/data/minecraft/`):
 
 - **Recipes (9 files).**
-  - Emeralds are removed: `emerald`, `emerald_block` and the four smelting and blasting recipes for emerald ore.
+  - Emerald recipes stay (2026-11-29: emerald is a gem, never money): the block, and smelting and blasting emerald ore.
   - `dispenser` uses string where vanilla uses a bow, since the bow is cut. This file also overrides Incendium's
     version.
   - `ender_chest` adds a shulker shell, which moves it to Act 8.
@@ -57,7 +57,8 @@ templates belong to the gear family, so this ledger has no rows for them.
     the trident (tough-handle cast) and armor (plating casts).
   - Flint and steel becomes flint.
   - Horse armor stays, at the act's own metal.
-  - Emeralds become coins: copper ×10 at Acts 0-1, silver from Act 2, gold from Act 5, platinum at Act 8.
+  - Emeralds become coins: copper ×10 at Acts 0-1, silver from Act 2, gold from Act 5, platinum at Act 8. Loot pays
+    money, and emerald is not money; emeralds come from mountain ore.
   - XP bottles become copper coins.
   - Enchanted books become plain books, and enchantments are stripped from everything else.
   - Brewed potions are removed. Water bottles stay.
@@ -92,7 +93,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 
 | Cut | Replaced by |
 | --- | --- |
-| Emerald, emerald block, emerald ores, emerald recipes | `exile_commons` copper and silver coins |
+| Emerald trades and emeralds in loot (the emerald stays as a gem, 2026-11-29) | `exile_commons` copper and silver coins |
 | Bottle o' enchanting; vanilla XP; grindstone XP | Exile Core skill XP; Resonance |
 | Brewing stand (Core's file) | Exile Core alchemy bench, alchemist cauldron, flasks |
 | Nether portal | The Descent (Frontier) |
@@ -251,13 +252,13 @@ run from the repo root). The older `vanilla-family-x7/` copy there is superseded
 
 **late-tech**
 - Swap the crafter out of the Oritech assembler recipes (hook 2).
-- `oritech:deepdrill/emerald` is dead.
+- `oritech:deepdrill/emerald` stays off: Mystical Agriculture's seed is the one renewable emerald (Act 8).
 
 **materials**
 - These `#c:` tags must resolve: `c:cobblestones`, `c:strings`, `c:dusts/redstone`, `c:obsidians`,
   `c:gems/amethyst` and `c:nuggets/copper` (used in loot).
-- The emerald crushing, cutting and doubling recipes (`create`, `createchromaticreturn`, `createoreexcavation`) are
-  dead and can be hidden.
+- Create's emerald ore crushing is back (2026-11-29). Chromatic Return's doubling and Ore Excavation's emerald vein
+  stay off.
 
 **nature**
 - `complicated_bees` emerald comb and the emeradic mutation are dead.

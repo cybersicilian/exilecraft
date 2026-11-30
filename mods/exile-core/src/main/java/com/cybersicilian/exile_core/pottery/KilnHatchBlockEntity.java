@@ -206,6 +206,8 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         if (fired && !pieces.isEmpty()) {
             int stacks = who.bulk() ? pieces.size() : 1;
             for (int i = 0; i < stacks; i++) who.receive(takeFired());
+            who.asPlayer().ifPresent(p -> com.cybersicilian.exile_core.event.NicheActs.credit(p,
+                    com.cybersicilian.exile_core.event.NicheActs.FIRE_CLAY, null, stacks));
             return;
         }
         if (lit()) {

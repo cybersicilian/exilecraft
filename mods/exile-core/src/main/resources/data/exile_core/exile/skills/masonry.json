@@ -1,0 +1,79 @@
+{
+  "skill": "masonry",
+  "area": "odd",
+  "discovered": "New skill: Masonry. Rock, but more so.",
+  "trained_by": "shaping stone at the stonecutter and with Stoneworks' cuts (taking a cut). Construction still trains on placing it.",
+  "stations": "None",
+  "root": {
+    "name": "Masonry",
+    "text": "Free: names Masonry as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "masonry.stonecutter_output",
+      "at99": 0.3,
+      "text": "stonecutter output"
+    },
+    {
+      "stat": "masonry.stone_walls_cut",
+      "at99": 0.3,
+      "text": "stone walls you cut take Breachers longer"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Mason's Mark: stone you cut carries your mark, and the Ledger counts how much of a building came from your hand"
+    },
+    {
+      "level": 45,
+      "text": "Fireplace: a stone fireplace you build warms its room as a stove does"
+    },
+    {
+      "level": 70,
+      "text": "Arrow Slit: cut a slit in a stone wall that you can shoot out of and nothing can shoot into"
+    },
+    {
+      "level": 99,
+      "text": "Cornerstone: lay a named cornerstone, and the first course of the building raised on it can't be broken by raids or Breachers"
+    }
+  ],
+  "branches": [
+    {
+      "id": "stoneyard",
+      "name": "Stoneyard",
+      "nodes": [
+        {
+          "id": "slab_split",
+          "name": "Slab Split",
+          "text": "strike a stone block along its grain and it splits into two slabs",
+          "level": 15
+        },
+        {
+          "id": "seam_read",
+          "name": "Seam Read",
+          "text": "see the size of a stone seam before you quarry it",
+          "level": 30
+        },
+        {
+          "id": "mortar",
+          "name": "Mortar",
+          "text": "pistons can't push a wall you've mortared",
+          "level": 50
+        },
+        {
+          "id": "hollow_knock",
+          "name": "Hollow Knock",
+          "text": "knock on a stone wall and hear the hidden rooms and passages behind it",
+          "level": 70
+        },
+        {
+          "id": "living_rock",
+          "name": "Living Rock",
+          "text": "a wall you built mends one block a night from its own rubble",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

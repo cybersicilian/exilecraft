@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.work;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.ToIntFunction;
 import net.minecraft.server.level.ServerLevel;
@@ -33,6 +34,11 @@ public interface Worker {
     /** Shows a cue to whoever should see this worker's feedback (the player; players near a townsperson). */
     void cue(Consumer<ServerPlayer> show);
 
+    /** The player working it themself, for what only a player gets (XP from the station's own door); empty otherwise. */
+    default Optional<ServerPlayer> asPlayer() {
+        return Optional.empty();
+    }
+
     /** Uses a tool once: a tool with durability wears by one, anything else is spent. Nothing when it doesn't spend. */
     default void use(ItemStack tool) {
         if (!spends() || tool.isEmpty()) return;
@@ -63,6 +69,7 @@ public interface Worker {
             if (!stack.isEmpty() && !player.getInventory().add(stack)) player.drop(stack, false);
         }
         @Override public void cue(Consumer<ServerPlayer> show) { show.accept(player); }
+        @Override public Optional<ServerPlayer> asPlayer() { return Optional.of(player); }
     }
 
     record MobWorker(LivingEntity body, ToIntFunction<Skill> levels, java.util.function.UnaryOperator<ItemStack> hands)

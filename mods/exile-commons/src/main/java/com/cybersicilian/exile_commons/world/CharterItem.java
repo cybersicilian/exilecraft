@@ -2,15 +2,26 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 
-/** Placing a charter establishes a town; renaming the item first names it. */
+/**
+ * Placing a charter establishes a town; renaming the item first names it. A new town comes with its Wayside Statue
+ * (Paragliders' goddess statue, #653), set down beside the charter for the founder to raise in the square: four Spirit
+ * Orbs buy a heart there. Villages that become towns have theirs already.
+ */
 public final class CharterItem extends BlockItem {
+    static final ResourceLocation WAYSIDE_STATUE = ResourceLocation.fromNamespaceAndPath("paraglider", "goddess_statue");
+
     public CharterItem(Block block, Properties properties) {
         super(block, properties);
     }
@@ -30,6 +41,8 @@ public final class CharterItem extends BlockItem {
                         : context.getPlayer() != null ? context.getPlayer().getName().getString() + "'s Town" : "Town";
                 data.found(level, context.getClickedPos(), name);
                 Cue.done(level, context.getClickedPos());   // founded: the hall's charter stands
+                Item statue = BuiltInRegistries.ITEM.get(WAYSIDE_STATUE);
+                if (statue != Items.AIR) Block.popResource(level, context.getClickedPos().above(), new ItemStack(statue));
             }
             return result;
         }

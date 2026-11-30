@@ -1,0 +1,44 @@
+{
+  "type": "exile_core:shaped",
+  "category": "redstone",
+  "key": {
+    "G": {
+      "item": "minecraft:tinted_glass"
+    },
+    "S": {
+      "item": "simulated:optical_sensor"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "R": {
+      "item": "create:redstone_link"
+    }
+  },
+  "pattern": [
+    "GSG",
+    "SMS",
+    "PRP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createpropulsion:lidar"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createpropulsion"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simulated"
+    }
+  ]
+}

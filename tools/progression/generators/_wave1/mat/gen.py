@@ -680,10 +680,6 @@ put("alloyed/recipe/mixing/bronze_ingot.json", {
     "ingredients": [{"tag": "c:ingots/copper"}, {"tag": "c:ingots/copper"}, {"tag": "c:ingots/copper"},
                     {"tag": "c:ingots/tin"}],
     "results": [{"id": "alloyed:bronze_ingot", "count": 4}]})
-put("alloyed/recipe/mixing/steel_ingot.json", {
-    "type": "create:mixing", "heat_requirement": "superheated",
-    "ingredients": [{"tag": "c:ingots/iron"}, {"tag": "c:coal_coke"}],
-    "results": [{"id": "alloyed:steel_ingot", "count": 1}]})
 
 if __name__ == "__main__":
     # write ledger

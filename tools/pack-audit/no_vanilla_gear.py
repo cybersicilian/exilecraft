@@ -7,7 +7,9 @@ Recipes: every effective recipe (tools/progression/world.py: the jars' recipes w
 replacements) whose output is vanilla gear the ledger cuts. Loot tables (bartering and mob drops included): every
 loot table in the pack's jars (PACK_RUN/client/mods and server/mods, default pack-run) and in the data pack, the data
 pack's file winning for its path, that can roll vanilla gear the ledger cuts. Mount and pet armour are kept by the
-ledger, so they never count. Exit 1 when anything is found, unless --report.
+ledger, so they never count; nor do the bows, crossbows and tridents of a mob-equipment table (`minecraft:equipment`),
+which the mob's AI needs (AI_RANGED; tools/progression/scrub_gear_loot.py rebuilds the rest as Tinkers gear). Exit 1
+when anything is found, unless --report.
 """
 import glob, json, os, re, sys, zipfile
 
@@ -21,6 +23,8 @@ GEAR = re.compile(r"minecraft:((wooden|stone|iron|golden|diamond|netherite)_(swo
                   r"|bow|crossbow|trident|shield|mace|turtle_helmet)$")
 OUT_KEYS = ("result", "results", "output", "outputs")
 LOOT = re.compile(r"^data/([^/]+)/loot_tables?/(.+)\.json$")
+# Ranged weapons a mob's AI checks for by class (skeletons, drowned, pillagers, piglins): kept on worn gear (#145).
+AI_RANGED = {"minecraft:bow", "minecraft:crossbow", "minecraft:trident"}
 
 
 def outputs(o, acc):
@@ -78,6 +82,10 @@ def loot_tables(run):
     return tables
 
 
+def disabled(table):
+    return any(c.get("type") == "neoforge:false" for c in table.get("neoforge:conditions") or [])
+
+
 def main(argv):
     idx = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
     run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
@@ -88,9 +96,10 @@ def main(argv):
         if w.possible(r):
             found += [f"recipe {rid} -> {o}" for o in outputs(r, []) if cut(o)]
     for tid, t in sorted(loot_tables(run).items()):
-        if t.get("neoforge:conditions") and any(c.get("type") == "neoforge:false" for c in t["neoforge:conditions"]):
+        if disabled(t):
             continue
-        gear = sorted(i for i in loot_items(t, set()) if cut(i))
+        worn = AI_RANGED if t.get("type") == "minecraft:equipment" else set()
+        gear = sorted(i for i in loot_items(t, set()) - worn if cut(i))
         if gear:
             found.append(f"loot {tid}: {', '.join(gear)}")
     print("\n".join(found) if found else "OK: no vanilla gear in recipes or loot tables")

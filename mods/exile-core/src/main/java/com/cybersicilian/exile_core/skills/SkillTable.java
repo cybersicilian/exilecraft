@@ -9,7 +9,6 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,18 +32,20 @@ public final class SkillTable {
 
     /**
      * One skill's table. {@code grants} are counts some perk nodes add (node id to {grant to amount}), from a node's
-     * optional {@code "grants"} object: e.g. a pockets node grants {@code inventory.rows: 1}.
+     * optional {@code "grants"} object: e.g. a pockets node grants {@code inventory.rows: 1}. {@code discovered} is the
+     * line the Ledger shows when the skill is first trained (a niche skill's announcement), or "".
      */
     public record Def(Skill skill, String trainedBy, String stations, Map<String, Double> bonuses,
                       Map<String, String> bonusText, List<Unlock> unlocks, Perks.Constellation constellation,
-                      Map<String, Map<String, Integer>> grants) {}
+                      Map<String, Map<String, Integer>> grants, String discovered) {}
 
     public static final Skills SKILLS = new Skills();
     public static final Backgrounds BACKGROUNDS = new Backgrounds();
     public static final FeatList FEATS = new FeatList();
     public static final Icons ICONS = new Icons();
 
-    private static final Map<Skill, Def> DEFS = new EnumMap<>(Skill.class);
+    /** Replaced whole on each reload, so readers on other threads see one table or the next, never half of one. */
+    private static volatile Map<Skill, Def> DEFS = Map.of();
     private static final Map<String, Background> BG = new LinkedHashMap<>();
     private static final Map<String, Feats.Feat> FEAT_MAP = new LinkedHashMap<>();
     private static final Map<String, String> ICON_MAP = new LinkedHashMap<>();
@@ -77,6 +78,21 @@ public final class SkillTable {
                 .map(d -> d.bonuses().getOrDefault(stat, 0.0)).orElse(0.0);
     }
 
+    /**
+     * A skill's name: its lang key {@code exile_core.skill.<id>}, falling back to the id in title case, so a data skill
+     * (a niche one) reads well before it has a lang line.
+     */
+    public static net.minecraft.network.chat.MutableComponent name(String id) {
+        String key = id.trim();
+        StringBuilder title = new StringBuilder();
+        for (String w : key.split("_")) {
+            if (w.isEmpty()) continue;
+            if (!title.isEmpty()) title.append(' ');
+            title.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1));
+        }
+        return net.minecraft.network.chat.Component.translatableWithFallback("exile_core.skill." + key, title.toString());
+    }
+
     public static Map<String, Background> backgrounds() { return BG; }
 
     /**
@@ -93,22 +109,24 @@ public final class SkillTable {
 
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
-            DEFS.clear();
+            Map<Skill, Def> defs = new LinkedHashMap<>();
             files.forEach((file, json) -> {
                 try {
                     Def d = parse(json.getAsJsonObject());
-                    DEFS.put(d.skill(), d);
+                    defs.put(d.skill(), d);
                 } catch (RuntimeException ex) {
                     ExileCore.LOGGER.error("Bad skill file {}: {}", file, ex.getMessage());
                 }
             });
-            for (Skill s : Skill.values()) if (!DEFS.containsKey(s)) ExileCore.LOGGER.error("Skill {} has no skills table entry", s.id());
-            ExileCore.LOGGER.info("Exile Core: {} skills, {} perk nodes", DEFS.size(),
-                    DEFS.values().stream().mapToInt(d -> d.constellation().nodes().size()).sum());
+            DEFS = java.util.Collections.unmodifiableMap(defs);
+            for (Skill s : Skill.core()) if (!defs.containsKey(s)) ExileCore.LOGGER.error("Skill {} has no skills table entry", s.id());
+            ExileCore.LOGGER.info("Exile Core: {} skills ({} core), {} perk nodes", defs.size(),
+                    defs.keySet().stream().filter(Skill::isCore).count(), defs.values().stream().mapToInt(d -> d.constellation().nodes().size()).sum());
         }
 
         static Def parse(JsonObject o) {
-            Skill skill = Skill.byId(o.get("skill").getAsString()).orElseThrow(() -> new IllegalArgumentException("unknown skill"));
+            // A file names its skill, so a new one (a niche skill) is just data: it registers here, in its area.
+            Skill skill = Skill.of(o.get("skill").getAsString(), Skill.Area.byId(str(o, "area")));
             Map<String, Double> bonuses = new LinkedHashMap<>();
             Map<String, String> bonusText = new LinkedHashMap<>();
             for (JsonElement e : o.getAsJsonArray("bonuses")) {
@@ -148,7 +166,7 @@ public final class SkillTable {
                 }
             }
             return new Def(skill, str(o, "trained_by"), str(o, "stations"), bonuses, bonusText, unlocks,
-                    new Perks.Constellation(skill, nodes), Map.copyOf(grants));
+                    new Perks.Constellation(skill, nodes), Map.copyOf(grants), str(o, "discovered"));
         }
 
         private static String str(JsonObject o, String k) { return o.has(k) ? o.get(k).getAsString() : ""; }

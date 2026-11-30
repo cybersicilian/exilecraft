@@ -1,0 +1,12 @@
+{
+  "legendary_monsters:infected_chorus_fruit": {
+    "calories": 120,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "fruit",
+    "poison": 0.5
+  }
+}

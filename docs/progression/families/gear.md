@@ -43,8 +43,8 @@ Data pack (`datapacks/exile-progression/data/`, 717 files):
   recipes read `#c:ingots/cast_iron` and `c:molten_cast_iron`, its own crafting and alloy are off, and a new casting
   recipe pours 90 mB molten iron over coal for a cast iron ingot. Brass alloy at the tab's 2:1. Off: the cheap
   netherite alloy and 17 alloys of metals the pack lacks; template duplication by casting; the six guide books;
-  Experienced and Emerald modifiers; the vein hammer; nahuatl; knightslime, soulsteel and cheese storage. Emerald
-  reinforcement casts from molten amethyst bronze. Tinkers' cobalt ore biome modifier is `neoforge:none`. Better Combat
+  the Experienced modifier; the vein hammer; nahuatl; knightslime, soulsteel and cheese storage. The Emerald modifier
+  is on again (Act 2), and the emerald reinforcement casts from molten emerald (2026-11-29: emerald is a gem). Tinkers' cobalt ore biome modifier is `neoforge:none`. Better Combat
   weapon attributes for 14 Tinkers weapons (`tconstruct/weapon_attributes/`).
 - **minecraft**: 61 vanilla gear recipes removed (every tool, weapon and armor, netherite smithing, bow, crossbow,
   shield and its decoration, mace, fishing rod, shears, flint and steel, arrow, spectral and tipped arrows, turtle shell).
@@ -78,7 +78,7 @@ Wave 2 (holes, R3, R12):
 - Rewritten: gem cutting table (kama for shears), salvaging table (Tinkers pick head and small axe head for the iron
   tools), lure modifier (3 spider eyes for cheese ingots), and the cast iron and emerald reinforcement recipes now name
   fluids and results by id (`tconstruct:molten_iron`, `createbigcannons:molten_cast_iron`, the only fluid in
-  `c:molten_cast_iron`; `tfmg:cast_iron_*`, materials' canonical cast iron; `tconstruct:molten_amethyst_bronze`).
+  `c:molten_cast_iron`; `tfmg:cast_iron_*`, materials' canonical cast iron; `tconstruct:molten_emerald`).
 - `c:tools/knife` gains `tconstruct:dagger` (R12). Ledger: 18 trim templates (kept, loot at their structure's act;
   Tinkers armor takes trims through `tconstruct:armor_trim_modifier`), iron, golden and diamond horse armor (kept, mount
   armor), Tinkers lead, bronze and steel material rows, the Withering and Act 8 tier hooks, steeleaf at Act 4,
@@ -212,6 +212,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
 | materials | Tinkers rows for cast iron (1), lead (2), bronze (3), steel (4); refined radiance, shadow steel; knightmetal | Rows written (`mechanic:tconstruct:material/*`, cast iron is `mechanic:tconstruct:cast_iron`). Refined radiance and shadow steel stay Create materials, not Tinkers. Tinkers' knightmetal reads `#c:ingots/knightmetal` (Twilight's wins) |
 | twilight | (a) metal acts 4, 4, 5, 5; (b) fur lining; (c) naga scale plating; (d) TF enchantments; (e) mystic crown; (f) ender-geode knightmetal | (a) applied. (b, c) twilight's own ledger cuts `arctic_fur` and `naga_scale`, so their Tinkers recycling is off; if twilight keeps them, the modifiers join hook 3. (d) hook 1. (e) unchecked: twilight's item. (f) accepted as late knightmetal (Act 8) |
 | vanilla | Trims and horse armor rows; Tinkers trims; trial-chamber mobs; heavy core; enchanting table; sightshelf; Act 8 tier | Rows written (R12); Tinkers armor takes trims (`tconstruct:armor_trim_modifier`), trim templates stay. Trial mobs in hook 1; heavy core is the hammer head (hook 3); the Apothic table is Act 3, the vanilla table stays yours at Act 6; sightshelf II uses a silver block (wave 1); Act 8 tier is hook 5 |
+| weather (#876, #911) | Tinkers metal gear conducts storm lightning; a copper rod modifier draws strikes | Built: `modifier/Conduction` registers `SkyHooks.conductors` (each worn or held Tinkers piece with a part in `#exile_tinkers:conductive`, the metals) and `SkyHooks.rods` (`exile_tinkers:lightning_rod`, one upgrade slot on a helmet: a lightning rod and two copper ingots; copper's verb, it carries the charge). `ConductionGameTest` |
 | storage | Curios slots of other mods | Gear has no Curios items; Frontier owns the slot list |
 | nature (wave 2) | Bee Staff; Dynamic Trees species for Tinkers woods | The Bee Staff is nature's item: cut it if it does damage (gear rule). Slime-island trees (greenheart, skyroot, bloodshroom, enderbark) are structure-placed, a recorded exception to Dynamic Trees |
 

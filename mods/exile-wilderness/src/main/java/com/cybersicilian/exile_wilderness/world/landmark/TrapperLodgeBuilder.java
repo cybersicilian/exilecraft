@@ -1,15 +1,14 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
@@ -67,7 +66,7 @@ final class TrapperLodgeBuilder {
         for (int z = -RZ - 1; z <= RZ + 1; z++) {
             int y = 3 + (RZ + 1 - Math.abs(z)) / 2;
             for (int x = -RX - 1; x <= RX + 1; x++) {
-                pl.set(x, y, z, z == 0 ? planks : Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), z < 0 ? Direction.SOUTH : Direction.NORTH, false));
+                pl.set(x, y, z, z == 0 ? planks : Ruin.stair(pl, Ruin.roof(pl, rnd), z < 0 ? Direction.SOUTH : Direction.NORTH, false));
             }
             for (int yy = 3; yy < y; yy++) {
                 pl.set(-RX, yy, z, planks);
@@ -82,18 +81,18 @@ final class TrapperLodgeBuilder {
         pl.set(-RX + 1, 2, -RZ + 1, Blocks.COBBLESTONE.defaultBlockState());
 
         // Inside: the bed, furs, the journal, a barrel.
-        Direction head = pl.turn(Direction.EAST);
-        pl.set(RX - 2, -1, -RZ + 1, Blocks.BROWN_BED.defaultBlockState().setValue(BedBlock.FACING, head).setValue(BedBlock.PART, BedPart.FOOT));
-        pl.set(RX - 1, -1, -RZ + 1, Blocks.BROWN_BED.defaultBlockState().setValue(BedBlock.FACING, head).setValue(BedBlock.PART, BedPart.HEAD));
+        Ruin.bed(pl, DecorStyles.RUSTIC, RX - 2, -1, -RZ + 1, Direction.EAST, rnd, Blocks.BROWN_BED);
         for (int i = 0; i < 6; i++) {
             int x = rnd.nextInt(2 * RX - 1) - RX + 1;
             int z = rnd.nextInt(2 * RZ - 1) - RZ + 1;
             if (pl.inside(pl.world(x, -1, z)) && pl.get(x, -1, z).isAir() && !(x == 0 && z == 0)) {
-                pl.set(x, -1, z, rnd.nextBoolean() ? Blocks.WHITE_CARPET.defaultBlockState() : Blocks.BROWN_CARPET.defaultBlockState());
+                pl.decor(DecorStyles.RUSTIC, "rug", x, -1, z, null, rnd, rnd.nextBoolean() ? Blocks.WHITE_CARPET.defaultBlockState() : Blocks.BROWN_CARPET.defaultBlockState());
             }
         }
         Ruin.lectern(pl, RX - 1, -1, RZ - 1, Direction.WEST, LandmarkLore.trapperJournal(piece, RandomSource.create(piece.seed)));
-        pl.set(-RX + 1, -1, RZ - 1, Blocks.BARREL.defaultBlockState());
+        pl.decor(DecorStyles.RUSTIC, "store", -RX + 1, -1, RZ - 1, null, rnd, Blocks.BARREL.defaultBlockState());
+        pl.furnish(DecorStyles.RUSTIC, "chair", RX - 2, -1, RZ - 1, Direction.EAST, rnd);
+        pl.furnish(DecorStyles.RUSTIC, "lamp_hanging", 0, 2, 0, null, rnd);
 
         // The cold cellar under the floor: a trapdoor, a ladder, packed ice, the stores.
         Ruin.fill(pl, -3, -8, -3, 3, -3, 3, Blocks.PACKED_ICE.defaultBlockState());
@@ -106,7 +105,7 @@ final class TrapperLodgeBuilder {
         pl.set(0, -2, 0, Blocks.SPRUCE_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.FACING, pl.turn(Direction.SOUTH))
                 .setValue(TrapDoorBlock.HALF, Half.TOP).setValue(TrapDoorBlock.OPEN, false));
         pl.loot(2, -6, -2, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), BuiltInLootTables.IGLOO_CHEST, rnd);
-        pl.set(-2, -6, -2, Blocks.BARREL.defaultBlockState());
+        pl.decor(DecorStyles.RUSTIC, "store", -2, -6, -2, null, rnd, Blocks.BARREL.defaultBlockState());
         pl.set(-2, -6, 2, Blocks.POWDER_SNOW.defaultBlockState());
         pl.set(2, -6, 2, Blocks.SNOW_BLOCK.defaultBlockState());
 

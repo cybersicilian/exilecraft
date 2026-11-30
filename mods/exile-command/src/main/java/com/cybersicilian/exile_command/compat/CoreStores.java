@@ -2,6 +2,7 @@ package com.cybersicilian.exile_command.compat;
 
 import com.cybersicilian.exile_core.api.ExileServices;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,6 +37,11 @@ public final class CoreStores {
     /** Takes up to {@code amount} matching items from the stores within {@code radius}; empty if none. */
     public static ItemStack take(Level level, BlockPos near, int radius, Predicate<ItemStack> filter, int amount) {
         return present() ? ExileServices.stockpiles().takeNear(level, near, radius, filter, amount, false) : ItemStack.EMPTY;
+    }
+
+    /** Where within {@code radius} a matching item lies, to walk to before taking it; empty if none or without Core. */
+    public static Optional<BlockPos> locate(Level level, BlockPos near, int radius, Predicate<ItemStack> filter) {
+        return present() ? ExileServices.stockpiles().locateNear(level, near, radius, filter) : Optional.empty();
     }
 
     /** Stores a stack within {@code radius}; returns what didn't fit (all of it without Core). */

@@ -7,30 +7,6 @@
       "required": false
     },
     {
-      "id": "bloomingnature:aspen_forest",
-      "required": false
-    },
-    {
-      "id": "bloomingnature:baobab_savanna",
-      "required": false
-    },
-    {
-      "id": "bloomingnature:brushland",
-      "required": false
-    },
-    {
-      "id": "bloomingnature:flower_glade",
-      "required": false
-    },
-    {
-      "id": "bloomingnature:forest_edge",
-      "required": false
-    },
-    {
-      "id": "bloomingnature:golden_glade",
-      "required": false
-    },
-    {
       "id": "goety:windswept_peaks",
       "required": false
     },

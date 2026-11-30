@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:skeletons",
+    "minecraft:iron_golem",
+    "minecraft:snow_golem",
+    "minecraft:blaze",
+    "minecraft:breeze",
+    "minecraft:slime",
+    "minecraft:magma_cube",
+    "minecraft:vex",
+    "minecraft:allay",
+    "minecraft:shulker",
+    "minecraft:armor_stand"
+  ]
+}

@@ -1,7 +1,11 @@
 package com.cybersicilian.exile_core.smelting;
 
 import com.cybersicilian.exile.rules.pottery.BlastRules;
+import com.cybersicilian.exile.rules.work.StationPace;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
+import com.cybersicilian.exile_core.work.StationWork;
+import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -9,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -17,6 +22,7 @@ import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
  * The furnace is retired and the blast furnace is a hearth under a brick shaft (docs/progression/vanilla-rework.md,
@@ -66,6 +72,29 @@ public final class SmeltingGameTest {
             be.handUse(p);
             int ingots = p.getInventory().countItem(Items.IRON_INGOT);
             helper.assertTrue(ingots == 2, "Tapped " + ingots + " iron ingots at " + Math.round(be.celsius()) + "°C");
+        });
+    }
+
+    /**
+     * A worker that isn't a player runs the hearth from a supply (docs/station-work.md, #692): the ore goes in, the
+     * bellows from the supply is pumped at a worker's pace until the metal is done, and the metal is tapped out.
+     */
+    @GameTest(template = "room7", timeoutTicks = 1600)
+    public static void aWorkerRunsTheHearthFromItsSupply(GameTestHelper helper) {
+        BlastFurnaceBlockEntity be = build(helper, 0);
+        Worker who = Worker.mob(helper.spawn(EntityType.ARMOR_STAND, new BlockPos(1, 1, 1)), skill -> 1, stack -> stack);
+        ItemStackHandler in = new ItemStackHandler(4), out = new ItemStackHandler(4);
+        in.setStackInSlot(0, new ItemStack(Items.RAW_IRON, 2));
+        in.setStackInSlot(1, new ItemStack(AlchemyRegistry.BELLOWS.get()));
+        BlockPos at = helper.absolutePos(HEARTH);
+        helper.onEachTick(() -> {
+            if (helper.getTick() % StationPace.DEFAULT_STROKE_TICKS == 0) StationWork.step(helper.getLevel(), at, who, in, out);
+        });
+        helper.succeedWhen(() -> {
+            int ingots = out.getStackInSlot(0).is(Items.IRON_INGOT) ? out.getStackInSlot(0).getCount() : 0;
+            helper.assertTrue(ingots == 2, "Tapped " + ingots + " iron ingots at " + Math.round(be.celsius()) + "°C");
+            helper.assertTrue(in.getStackInSlot(0).isEmpty(), "All the ore should have gone in");
+            helper.assertTrue(in.getStackInSlot(1).is(AlchemyRegistry.BELLOWS.get()), "The bellows should be back in the supply");
         });
     }
 

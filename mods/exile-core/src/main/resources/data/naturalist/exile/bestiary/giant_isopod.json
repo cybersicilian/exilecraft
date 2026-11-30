@@ -8,9 +8,9 @@
     "#minecraft:is_ocean"
   ],
   "drops": "naturalist:entities/giant_isopod",
-  "lore": "exile_core.bestiary.naturalist.giant_isopod.lore",
-  "behaviour": "exile_core.bestiary.naturalist.giant_isopod.behaviour",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.giant_isopod.lore",
+  "behaviour": "exile_core.bestiary.naturalist.giant_isopod.behaviour"
 }

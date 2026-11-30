@@ -8,6 +8,10 @@
     {
       "id": "farmersdelight:red_mushroom_colony",
       "required": false
+    },
+    {
+      "id": "#mysticalagriculture:seeds",
+      "required": false
     }
   ]
 }

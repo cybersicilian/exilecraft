@@ -83,6 +83,11 @@ public final class Adrenaline {
         });
     }
 
+    private static java.util.function.Predicate<ServerPlayer> quickFill = p -> false;
+
+    /** Who builds adrenaline twice as fast (the adrenal flask, #718); each source adds its own. */
+    public static void quickFill(java.util.function.Predicate<ServerPlayer> when) { quickFill = quickFill.or(when); }
+
     public static float level(ServerPlayer player) {
         return LEVEL.getOrDefault(player.getUUID(), 0.0F);
     }
@@ -95,7 +100,7 @@ public final class Adrenaline {
         if (!on) {
             level = 0.0F;
         } else if (nearBoss(player)) {
-            level = Math.min(1.0F, level + FILL);
+            level = Math.min(1.0F, level + FILL * (quickFill.test(player) ? 2 : 1));
         } else {
             level = Math.max(0.0F, level - DRAIN);
         }

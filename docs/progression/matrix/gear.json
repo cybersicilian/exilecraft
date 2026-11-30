@@ -201,6 +201,18 @@
             {"from": "exile_core:body", "via": "hook", "what": "each vein costs calories"}
           ]}
       }
+    },
+    "parcoolxsable": {
+      "name": "ParcoolXSable",
+      "subsystems": {
+        "ship_parkour": {"name": "Parkour on ships", "pillar": "move", "act": 3,
+          "role": "ParCool's moves work on a Sable vehicle's blocks: wall runs and wall jumps on hulls, ledge grabs on deck edges, vaults over railings, climbing masts and chains, on a ship that banks or pitches.",
+          "leaf": "A way to move, not a resource.",
+          "takes": [
+            {"from": "parcool", "via": "hook", "what": "each move keeps its Agility level"},
+            {"from": "sable", "via": "host", "what": "answers ParCool's block checks against the ship's real blocks"}
+          ]}
+      }
     }
   },
   "excluded": {

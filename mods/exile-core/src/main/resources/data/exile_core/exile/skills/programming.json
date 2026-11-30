@@ -1,0 +1,79 @@
+{
+  "skill": "programming",
+  "area": "odd",
+  "discovered": "New skill: Programming. It works on your machine.",
+  "trained_by": "a CC: Tweaked program you wrote running on a computer, turtle or pocket computer, once per program per day (the file's open; a file written while you're at that terminal is yours, and a move or copy keeps it so).",
+  "stations": "None",
+  "root": {
+    "name": "Programming",
+    "text": "Free: names Programming as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "programming.fuel_item_turtles",
+      "at99": 0.3,
+      "text": "fuel per item for your turtles"
+    },
+    {
+      "stat": "programming.computers_built_boot",
+      "at99": 0.5,
+      "text": "computers you built boot faster"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Plain Error: when your program fails, the computer tells you the line and what went wrong, in plain words"
+    },
+    {
+      "level": 45,
+      "text": "Field Debug: stand by a turtle and see what it's about to do next"
+    },
+    {
+      "level": 70,
+      "text": "Shared Library: friends' computers can load a program you wrote by its name"
+    },
+    {
+      "level": 99,
+      "text": "Crew: turtles running one program of yours split a job between them"
+    }
+  ],
+  "branches": [
+    {
+      "id": "hacker",
+      "name": "Hacker",
+      "nodes": [
+        {
+          "id": "rubber_duck",
+          "name": "Rubber Duck",
+          "text": "talk a program through to an Animatronic and it points at the wrong line",
+          "level": 15
+        },
+        {
+          "id": "watchdog",
+          "name": "Watchdog",
+          "text": "a program of yours that crashes restarts itself once",
+          "level": 30
+        },
+        {
+          "id": "turtle_recall",
+          "name": "Turtle Recall",
+          "text": "call your turtles home from wherever they are, with what they carry",
+          "level": 50
+        },
+        {
+          "id": "puppet_show",
+          "name": "Puppet Show",
+          "text": "an Animatronic running your program performs, and townsfolk gather to watch and like you for it",
+          "level": 70
+        },
+        {
+          "id": "remote_hands",
+          "name": "Remote Hands",
+          "text": "once a day, take a turtle's view and drive it yourself for a minute",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

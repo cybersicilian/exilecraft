@@ -40,7 +40,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * client so the renderer can float it over the grid). A recipe matches only through items on owned cells, so its
  * shape fits the cells the stump owns by construction.
  */
-public final class CraftingStumpBlockEntity extends BlockEntity implements KeepsState {
+public final class CraftingStumpBlockEntity extends BlockEntity implements KeepsState, com.cybersicilian.exile_core.work.Workable.Station {
     @Override
     public java.util.Set<String> spilledKeys() { return java.util.Set.of("Items", "result"); }
 
@@ -176,6 +176,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             Cue.no(player, worldPosition);   // a new cell must touch an inlaid one
             return;
         }
+        if (!skilled(player, ring)) return;
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(station()).cellCost(ring);
         if (cost != null && !player.getAbilities().instabuild && !pay(player, cost)) {
             Cue.want(player, worldPosition, Cue.of(cost.tag()));   // a ghost of the coin it takes
@@ -185,6 +186,22 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         cells = g.bits();
         sound(SoundEvents.WOOD_PLACE, 0.8f, 1.2f);
         changed();
+    }
+
+    /**
+     * Rings 4 to 6 also ask for the station's skill (CraftGrid.ringSkill: 20, 45, 70): below it the cell refuses,
+     * with a dial over the station showing how near the player is.
+     */
+    private boolean skilled(ServerPlayer player, int ring) {
+        int need = CraftGrid.ringSkill(ring);
+        if (need == 0 || player.getAbilities().instabuild) return true;
+        com.cybersicilian.exile.rules.Skill skill = StationAssignments.INSTANCE.station(station()).skill();
+        if (skill == null) return true;
+        int have = ExileXp.of(player).level(skill);
+        if (have >= need) return true;
+        Cue.no(player, worldPosition);
+        Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, have / (double) need, new ItemStack(getBlockState().getBlock()));
+        return false;
     }
 
     /** What a bare cell costs: a ghost of its coin over the stump (use again to pay). */
@@ -228,10 +245,10 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     // ---- Crafting ------------------------------------------------------------------------------------------
 
     /** The laid-out items, trimmed to their bounding box, and where that box sits on the grid. */
-    private record Layout(CraftingInput input, int top, int left) {}
+    record Layout(CraftingInput input, int top, int left) {}
 
     @Nullable
-    private Layout layout() {
+    Layout layout() {
         int top = size, left = size, bottom = -1, right = -1;
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
@@ -251,7 +268,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     /** The recipe the layout makes here: the stump's own recipes first, then the ones your own grid could do. */
     @Nullable
-    private RecipeHolder<CraftingRecipe> match(@Nullable Layout layout) {
+    RecipeHolder<CraftingRecipe> match(@Nullable Layout layout) {
         if (layout == null || level == null) return null;
         RecipeHolder<CraftingRecipe> fallback = null;
         for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, layout.input(), level)) {
@@ -293,23 +310,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             last = h.id();
             ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
             if (out.isEmpty()) break;
-            NonNullList<ItemStack> rest = h.value().getRemainingItems(layout.input());
-            int w = layout.input().width(), used = 0;
-            List<ItemStack> consumed = new ArrayList<>();
-            for (int i = 0; i < rest.size(); i++) {
-                int idx = (layout.top() + i / w) * size + layout.left() + i % w;
-                ItemStack here = items.get(idx);
-                if (!here.isEmpty()) {
-                    if (rest.get(i).isEmpty()) consumed.add(here.copyWithCount(1));
-                    here.shrink(1);
-                    used++;
-                    if (here.isEmpty()) items.set(idx, ItemStack.EMPTY);
-                }
-                ItemStack back = rest.get(i);
-                if (back.isEmpty()) continue;
-                if (items.get(idx).isEmpty()) items.set(idx, back);
-                else give(player, back);
-            }
+            Spent spent = spend(layout, h, back -> give(player, back), true);
+            int used = spent.used();
+            List<ItemStack> consumed = spent.consumed();
             out.onCraftedBy(level, player, out.getCount());
             // a Cooking station (the prep table) makes dishes: stamped with batch day and grade, trained as Cooking
             boolean dish = station.skill() == com.cybersicilian.exile.rules.Skill.COOKING
@@ -338,11 +341,39 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         changed();
     }
 
+    /** What one craft took off the grid: how many items, and those that didn't come back as a remainder. */
+    record Spent(int used, List<ItemStack> consumed) {}
+
+    /**
+     * Takes one set off the grid for a craft of {@code h}. A remainder (an emptied bucket) stays on its cell when
+     * {@code keep} and the cell emptied, else goes to {@code back}.
+     */
+    Spent spend(Layout layout, RecipeHolder<CraftingRecipe> h, java.util.function.Consumer<ItemStack> back, boolean keep) {
+        NonNullList<ItemStack> rest = h.value().getRemainingItems(layout.input());
+        int w = layout.input().width(), used = 0;
+        List<ItemStack> consumed = new ArrayList<>();
+        for (int i = 0; i < rest.size(); i++) {
+            int idx = (layout.top() + i / w) * size + layout.left() + i % w;
+            ItemStack here = items.get(idx);
+            if (!here.isEmpty()) {
+                if (rest.get(i).isEmpty()) consumed.add(here.copyWithCount(1));
+                here.shrink(1);
+                used++;
+                if (here.isEmpty()) items.set(idx, ItemStack.EMPTY);
+            }
+            ItemStack left = rest.get(i);
+            if (left.isEmpty()) continue;
+            if (keep && items.get(idx).isEmpty()) items.set(idx, left);
+            else back.accept(left);
+        }
+        return new Spent(used, consumed);
+    }
+
     /**
      * The finish everyone nearby sees and hears: a second, lighter tap of the mallet and a burst of the made thing
      * where the grid's items meet. The lift-and-merge tween is the renderer's, keyed off {@link #crafts}.
      */
-    private void crafted(ItemStack shown) {
+    void crafted(ItemStack shown) {
         crafts++;
         if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return;
         sound(SoundEvents.WOOD_PLACE, 0.6f, 1.5f + server.random.nextFloat() * 0.2f);
@@ -361,13 +392,29 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         result = h == null ? ItemStack.EMPTY : h.value().assemble(layout.input(), level.registryAccess());
     }
 
+    // ---- A worker at the station (Workable.Station; the verbs are StumpWork's) ------------------------------
+
+    private final StumpWork work = new StumpWork(this);
+
+    @Override public com.cybersicilian.exile_core.work.Step next() { return work.next(); }
+
+    @Override public boolean offer(com.cybersicilian.exile_core.work.Worker who, ItemStack held) { return work.offer(who, held); }
+
+    @Override public boolean stroke(com.cybersicilian.exile_core.work.Worker who, ItemStack tool) { return work.stroke(who); }
+
+    @Override public ItemStack take(com.cybersicilian.exile_core.work.Worker who) { return work.take(); }
+
+    @Override public java.util.Optional<com.cybersicilian.exile.rules.Skill> skill() {
+        return java.util.Optional.ofNullable(StationAssignments.INSTANCE.station(station()).skill());
+    }
+
     // ---- Plumbing ------------------------------------------------------------------------------------------
 
     private static void give(Player player, ItemStack stack) {
         if (!stack.isEmpty()) player.getInventory().placeItemBackInInventory(stack);
     }
 
-    private void sound(net.minecraft.sounds.SoundEvent sound, float volume, float pitch) {
+    void sound(net.minecraft.sounds.SoundEvent sound, float volume, float pitch) {
         if (level != null) level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, volume, pitch);
     }
 

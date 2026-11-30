@@ -48,12 +48,20 @@ public final class ShopLots {
 
     /** The lot a shopkeeper sells from the town's stock, if the town has a whole lot to spare. */
     public static Optional<Lot> sells(Market market, Commodity c, double target, int maxStack) {
+        return sells(market, c, target, maxStack, 1.0);
+    }
+
+    /**
+     * The same lot with its price times {@code markup}, what this customer is charged (a grimy one pays more,
+     * {@code Hygiene.priceFactor}); the lot's size is the market's, only the price moves.
+     */
+    public static Optional<Lot> sells(Market market, Commodity c, double target, int maxStack, double markup) {
         double stock = market.stock(c.id());
         int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(stock));
         if (units < 1) return Optional.empty();
         long total = 0;
         for (int i = 0; i < units; i++) total += unit(c, stock - i, target);
-        long copper = value(cost(total));
+        long copper = value(cost(Math.max(1, Math.round(total * markup))));
         int uses = (int) Math.min(MAX_LOTS, Math.floor(stock / units));
         return Optional.of(new Lot(Side.SELLS, c.id(), units, copper, uses));
     }

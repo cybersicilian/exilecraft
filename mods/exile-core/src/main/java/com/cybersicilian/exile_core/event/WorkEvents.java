@@ -41,7 +41,7 @@ public final class WorkEvents {
     static void work(ServerPlayer player, SkillXpTable.Award a) {
         PlayerData data = ExileXp.of(player);
         data.calories().drain(a == null ? SkillXpTable.BASE_WORK_CALORIES : a.calories());
-        if (a != null) ExileXp.award(player, a.skill(), a.xp());
+        if (a != null) a.pay(player);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -58,7 +58,7 @@ public final class WorkEvents {
         server.tell(new TickTask(server.getTickCount(), () -> {
             if (player.isRemoved() || level.getBlockState(pos) == before) return;
             ExileXp.of(player).calories().drain(use.award().calories());
-            ExileXp.award(player, use.award().skill(), use.award().xp());
+            use.award().pay(player);
         }));
     }
 }

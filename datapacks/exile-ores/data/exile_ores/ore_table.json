@@ -129,6 +129,20 @@
       "requires_mod": "exile_wilderness"
     },
     {
+      "name": "emerald",
+      "act": 2,
+      "blocks": [
+        "minecraft:emerald_ore",
+        "minecraft:deepslate_emerald_ore"
+      ],
+      "min_y": -16,
+      "max_y": 256,
+      "size": 3,
+      "count": 24,
+      "requires_mod": null,
+      "biomes": "#c:is_mountain"
+    },
+    {
       "name": "wet_stone",
       "act": 0,
       "blocks": [
@@ -139,6 +153,45 @@
       "size": 24,
       "count": 4,
       "requires_mod": "exile_legends"
+    },
+    {
+      "name": "nickel",
+      "act": 7,
+      "blocks": [
+        "oritech:nickel_ore",
+        "oritech:deepslate_nickel_ore"
+      ],
+      "min_y": -64,
+      "max_y": 40,
+      "size": 16,
+      "count": 4,
+      "requires_mod": "oritech"
+    },
+    {
+      "name": "titanium",
+      "act": 8,
+      "blocks": [
+        "rocketnautics:titanium_ore",
+        "rocketnautics:deepslate_titanium_ore"
+      ],
+      "min_y": -64,
+      "max_y": -8,
+      "size": 9,
+      "count": 5,
+      "requires_mod": "rocketnautics"
+    },
+    {
+      "name": "spodumene",
+      "act": 8,
+      "blocks": [
+        "celestech:spodumene_ore",
+        "celestech:deepslate_spodumene_ore"
+      ],
+      "min_y": -64,
+      "max_y": -8,
+      "size": 8,
+      "count": 5,
+      "requires_mod": "celestech"
     },
     {
       "name": "nether_quartz",
@@ -191,6 +244,29 @@
       "size": 3,
       "count": 2,
       "requires_mod": null
+    },
+    {
+      "name": "uranium",
+      "act": 8,
+      "blocks": [
+        "oritech:deepslate_uranium_ore",
+        "oritech:uranium_crystal"
+      ],
+      "dimension": "overworld",
+      "min_y": -64,
+      "max_y": -24,
+      "requires_mod": "oritech"
+    },
+    {
+      "name": "platinum",
+      "act": 8,
+      "blocks": [
+        "oritech:endstone_platinum_ore"
+      ],
+      "dimension": "the_end",
+      "min_y": 0,
+      "max_y": 256,
+      "requires_mod": "oritech"
     }
   ],
   "stones": [

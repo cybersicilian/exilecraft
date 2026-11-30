@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chalk"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:calcite"
+      },
+      {
+        "item": "exile_wilderness:chalk"
+      }
+    ]
+  ],
+  "result": {
+    "id": "chalk:chalk",
+    "count": 1
+  }
+}

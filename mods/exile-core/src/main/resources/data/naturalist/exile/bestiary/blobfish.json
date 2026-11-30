@@ -8,9 +8,9 @@
     "#minecraft:is_ocean"
   ],
   "drops": "naturalist:entities/blobfish",
-  "lore": "exile_core.bestiary.naturalist.blobfish.lore",
-  "behaviour": "exile_core.bestiary.naturalist.blobfish.behaviour",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.blobfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.blobfish.behaviour"
 }

@@ -264,9 +264,9 @@ R(T, "tfmg:industrial_pipe", "Industrial Pipe", "item", 1, "cast iron (Act 1)", 
   skill="engineering", notes="kept as the smokestack component")
 # heavy industry machines
 for i, why, repl in [
-    ("blast_furnace_*", "TFMG blast furnace (steel from crushed iron and flux)", "alloyed steel in the superheated mixer; Tinkers foundry alloying (gear family)"),
-    ("rusted_blast_furnace_*", "blast furnace decor", "alloyed steel in the superheated mixer"),
-    ("blast_stove", "blast furnace hot air", "alloyed steel in the superheated mixer"),
+    ("blast_furnace_*", "TFMG blast furnace (steel from crushed iron and flux)", "IE's blast furnace steel (iron and coke); Tinkers foundry alloying (gear family)"),
+    ("rusted_blast_furnace_*", "blast furnace decor", "IE's blast furnace steel (iron and coke)"),
+    ("blast_stove", "blast furnace hot air", "IE's blast furnace steel (iron and coke)"),
     ("firebox", "vat and furnace heater", "create:blaze_burner (the heat ladder)"),
     ("casting_basin", "TFMG casting", "Tinkers casting table and basin"),
     ("*chemical_vat", "chemical vat multiblock", "create:basin with create:mechanical_mixer (reagents are mixed in basins)"),
@@ -485,8 +485,8 @@ R(A, "alloyed:bronze_encased_*", "Bronze encased shafts and cogwheels", "block",
 R(A, "alloyed:bronze_bell", "Bronze Bell", "block", 3, "bronze", "keep", skill="construction")
 R(A, "alloyed:*steel*", "Steel decor (bars, catwalks, sheet metal, doors, fence, scaffolding, ladder)", "block", 4,
   "steel (Act 4)", "keep", skill="construction", notes="the one steel decor set")
-R(A, "alloyed:steel_ingot", "Steel Ingot", "item", 4, "iron with coke in a superheated mixer (Fe + C), or the Tinkers foundry", "recipe",
-  station="create:mechanical_mixer", skill="smithing", notes="canonical steel; Blazing heat")
+R(A, "alloyed:steel_ingot", "Steel Ingot", "item", 4, "iron with coke in IE's blast furnace (Fe + C), or the Tinkers foundry", "recipe",
+  station="immersiveengineering:blast_furnace", skill="smithing", notes="canonical steel; the superheated-mixer recipe is cut (#797, #998)")
 for i in ["steel_nugget", "steel_block", "steel_sheet"]:
     R(A, f"alloyed:{i}", "", "item", 4, "steel", "keep", notes="canonical")
 R(A, "alloyed:steel_casing", "Steel Casing", "block", 4, "steel on stripped wood", "keep", station="create:deployer",
@@ -731,7 +731,7 @@ _materials = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_materials)
 _material_rows = json.loads(_materials.TABLE.read_text())["alloys"]
 for _row in _material_rows:
-    if _row["id"] in {"bronze", "steel"}:
+    if _row["id"] in {"bronze"}:  # steel is IE's blast furnace (#797), no mixer recipe
         _ns, _path = _row["recipe_id"].split(":", 1)
         put(f"{_ns}/recipe/{_path}.json", _materials.recipe(_row))
 

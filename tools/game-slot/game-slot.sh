@@ -37,6 +37,14 @@ holders() {
   done
 }
 
+# Exit rather than treating a failed process listing as an empty machine.
+holders >/dev/null
+status=$?
+if [ "$status" -gt 1 ]; then
+  echo "game-slot: cannot inspect running processes; refusing to start $label." >&2
+  exit 1
+fi
+
 describe() {
   local pid dir
   for pid in "$@"; do

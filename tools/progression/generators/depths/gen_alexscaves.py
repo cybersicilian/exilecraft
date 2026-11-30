@@ -7,7 +7,9 @@ uranium is the pack's one uranium, and the nuke breaks no blocks (pack/config/al
 run(d, row, W, gl) writes the ledger rows (through row), the data pack files under data/alexscaves/ (through W) and
 Exile Core's foods/alexscaves.json and furniture/alexscaves.json, and returns the loot report.
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from structure_tables import report, skip  # noqa: E402  (structure chests are structure_loot.py's, #726)
 
 NS = "alexscaves"
 GEAR = "Tinkers + Apotheosis (gear family)"
@@ -528,7 +530,7 @@ def _loot(d, W, gl):
         return o
     for tid, tbl in sorted(d["loot_tables"].items()):
         path = tid.split(":")[1]
-        if path.startswith("blocks/"): continue
+        if path.startswith("blocks/") or skip(tid, tbl): continue
         mob = path.split("/")[-1] if path.startswith("entities/") else None
         act = TABLE_ACT.get(path) or (MOB_ACT_OVERRIDE.get(mob) or CAVES[MOBS[mob][1]][0] if mob in MOBS else None)
         if act is None: continue

@@ -48,9 +48,13 @@ public final class TradePostBlockEntity extends BlockEntity implements KeepsStat
         SettlementData data = SettlementData.get(server.getServer());
         SettlementData.Town town = data.nearest(server, pos, REACH).orElse(null);
         if (town == null || commodity.minTier().ordinal() > town.settlement.tier.ordinal()) return;
+        TownStock.refresh(server, town);
         Market market = town.settlement.market;
         long price = market.price(commodity, town.settlement.target(commodity));
         if (market.treasury() < price || !post.canPay(price)) return;
+        ItemStack one = input.copyWithCount(1);
+        if (!TownStock.put(server, town, one, true).isEmpty()) return;
+        if (!TownStock.put(server, town, one, false).isEmpty()) return;
         Market.Trade trade = market.sellToTown(commodity, 1, town.settlement.target(commodity), 1.0);
         if (trade.units() != 1) return;
         post.inventory.extractItem(0, 1, false);

@@ -1,0 +1,92 @@
+{
+  "farmersdelight:baked_cod_stew": {
+    "fluid": "delightfulcreators:baked_cod_stew",
+    "mb": 250,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:beef_stew": {
+    "fluid": "delightfulcreators:beef_stew",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:bone_broth": {
+    "fluid": "delightfulcreators:bone_broth",
+    "mb": 250,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:chicken_soup": {
+    "fluid": "delightfulcreators:chicken_soup",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:cooked_rice": {
+    "fluid": "delightfulcreators:cooked_rice",
+    "mb": 250,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:dog_food": {
+    "fluid": "delightfulcreators:dog_food",
+    "mb": 250,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:fish_stew": {
+    "fluid": "delightfulcreators:fish_stew",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:noodle_soup": {
+    "fluid": "delightfulcreators:noodle_soup",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:pumpkin_soup": {
+    "fluid": "delightfulcreators:pumpkin_soup",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:ratatouille": {
+    "fluid": "delightfulcreators:ratatouille",
+    "mb": 250,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:tomato_sauce": {
+    "fluid": "delightfulcreators:tomato_sauce",
+    "mb": 250,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "farmersdelight:vegetable_soup": {
+    "fluid": "delightfulcreators:vegetable_soup",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "minecraft:beetroot_soup": {
+    "fluid": "delightfulcreators:beetroot_soup",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "minecraft:mushroom_stew": {
+    "fluid": "delightfulcreators:mushroom_stew",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  },
+  "minecraft:rabbit_stew": {
+    "fluid": "delightfulcreators:rabbit_stew",
+    "mb": 333,
+    "container": "minecraft:bowl",
+    "keg": false
+  }
+}

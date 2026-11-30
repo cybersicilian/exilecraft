@@ -144,6 +144,12 @@
       "reason": "Mithril is cut (DESIGN-CALLS magic 2, #545): no mithril generates and the pack's data pack removes its recipes; Core's dev run loads Iron's without that pack, so its ore, raw and ingot still register with no smelting or storage path"
     },
     {
+      "family": "*",
+      "member": "complicated_bees:honeyed_*",
+      "trait": "recipe_out:minecraft:crafting",
+      "reason": "Complicated Bees ships its honeyed wood decor with no recipe and no log or tree behind it; the ledger hides it (nature.csv, honeyed_*). Only the planks, stick, frame and upgrade are kept (seen in the -PwithBees dev run, #751)"
+    },
+    {
       "family": "ingots",
       "member": "irons_spellbooks:pyrium_ingot",
       "trait": "recipe_out:minecraft:*",

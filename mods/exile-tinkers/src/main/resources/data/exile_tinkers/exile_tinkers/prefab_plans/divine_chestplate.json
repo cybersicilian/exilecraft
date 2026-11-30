@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:divine_chestplate",
+  "act": 2,
+  "skill": "smithing",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "minecraft:totem_of_undying"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/gold"
+    }
+  ]
+}

@@ -277,7 +277,7 @@ DC_CUT = {"apple_cider_bucket": ("garnished:apple_cider", "one cider fluid: Garn
 def fit_delightful_creators(d):
     rows = [row(DC, f"{DC}:*", "", "item", 3, "Act 3 Create kitchen, Cooking 15", "exile:kitchen", "cooking", 15,
                 notes="Keep: the Create rung of Farmer's Delight's kitchen. Soups and stews as fluids from the mixer, "
-                "bottled into bowls by the spout; dishes by sequenced assembly; the kitchen pot and board stay the "
+                "bottled into bowls by the spout and drained back on an item drain (beverage table soups.json); dishes by sequenced assembly; the kitchen pot and board stay the "
                 "hand route and pay Cooking XP. It also makes mixer versions of pot recipes at load "
                 "(CookingPotFallbackRecipes): check what EMI shows at #632")]
     for i in ids(d):

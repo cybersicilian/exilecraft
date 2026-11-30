@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:short_grass"
+    },
+    "S": {
+      "item": "irons_spellbooks:common_ink"
+    }
+  },
+  "pattern": [
+    "DSD",
+    "D D"
+  ],
+  "result": {
+    "count": 2,
+    "id": "clay:horse/grassy"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "clay"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}

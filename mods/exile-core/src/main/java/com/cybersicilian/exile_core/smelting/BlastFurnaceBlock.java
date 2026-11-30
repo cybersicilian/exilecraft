@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.heat.Heat;
 import com.cybersicilian.exile_core.pottery.KilnRecipes;
+import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -114,9 +115,7 @@ public class BlastFurnaceBlock extends BaseEntityBlock implements Heat.Source {
         }
         // A charge handed in at the hearth goes in as if dropped down the shaft (fewer steps up a ladder).
         be.scan();
-        int took = be.take(stack, false);
-        if (took > 0 && !player.getAbilities().instabuild) stack.shrink(took);
-        if (took == 0) be.handUse(sp);
+        if (!be.offer(Worker.of(sp), stack)) be.handUse(sp);
         return ItemInteractionResult.SUCCESS;
     }
 

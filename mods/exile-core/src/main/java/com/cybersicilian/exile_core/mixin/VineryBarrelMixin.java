@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin;
 
+import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.food.Vessels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
@@ -28,6 +29,6 @@ abstract class VineryBarrelMixin extends BlockEntity {
     @Inject(method = "craft", at = @At("TAIL"), require = 0)
     private void exile$wineMade(CallbackInfo ci) {
         if (level == null || level.isClientSide() || !((Object) this instanceof Container barrel)) return;
-        Vessels.batchDone(this, barrel.getItem(OUTPUT_SLOT).copyWithCount(1));
+        Vessels.batchDone(this, barrel.getItem(OUTPUT_SLOT).copyWithCount(1), NicheMakes.FERMENT);
     }
 }

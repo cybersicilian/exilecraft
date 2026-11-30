@@ -73,7 +73,7 @@ public final class SkillCommands {
             say(c, "exile_core.cmd.skill_unknown");
             return 0;
         }
-        say(c, "exile_core.cmd.skill_header", Component.translatable("exile_core.skill." + s.id()), pr.level(s), pr.xp(s),
+        say(c, "exile_core.cmd.skill_header", SkillTable.name(s.id()), pr.level(s), pr.xp(s),
                 pr.ringCap(s), pr.legendary(s));
         SkillTable.def(s).ifPresent(def -> {
             def.bonuses().forEach((stat, at99) -> say(c, "exile_core.cmd.bonus",
@@ -134,7 +134,7 @@ public final class SkillCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         Skill s = skill(c);
         boolean ok = SkillTable.constellation(s).map(con -> ExileXp.of(p).progress().makeLegendary(s, con)).orElse(false);
-        say(c, ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary", Component.translatable("exile_core.skill." + s.id()));
+        say(c, ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary", SkillTable.name(s.id()));
         return ok ? 1 : 0;
     }
 

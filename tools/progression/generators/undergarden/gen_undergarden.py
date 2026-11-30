@@ -34,9 +34,9 @@ GEAR_RE = re.compile(r"^(cloggrum|froststeel|utherium|forgotten|ancient)_(axe|ba
                      r"chestplate|leggings|boots|shield)(_.*)?$|^slingshot(_.*)?$|^spear(3d)?(_.*)?$|"
                      r"^forgotten_upgrade_smithing_template$")
 GEAR_NOTES = {  # the verbs the cut gear had, for Exile Tinkers (#616)
-    "froststeel": "Tinkers modifier idea: Chill (froststeel tools give Chilly, a slow, on hit)",
-    "utherium": "Tinkers modifier idea: Rotbane (utherium tools hit #undergarden:rotspawn harder)",
-    "forgotten": "Tinkers modifier idea: Oblivion (forgotten tools check the bosses tag: check in play)",
+    "froststeel": "Exile Tinkers material exile_tinkers:froststeel, trait Shatter (half again the damage on a frozen target; Chill was Tinkers' Freezing)",
+    "utherium": "Exile Tinkers material exile_tinkers:utherium, trait Rotbane (extra damage to #undergarden:rotspawn)",
+    "forgotten": "Exile Tinkers material exile_tinkers:forgotten, trait Homeground (extra damage to the Undergarden's creatures outside c:bosses, faster through its stone)",
     "slingshot": "Tinkers or Exile ranged; its ammo (pebbles, goo, gronglets) stays as throwables",
     "spear": "Denizens spawn with a Tinkers javelin in its place and throw that (Exile Compat's DenizenSpears mixins)",
 }
@@ -45,14 +45,16 @@ ENCHANTS = ("longevity", "ricochet", "self_sling")
 # Spawn gear as Tinkers builds, through Tinkers' own mob equipment (tinkering/mob_equipment, run on FinalizeSpawnEvent
 # after the mob's own finalizeSpawn): entity -> [(slot, items it replaces, Tinkers tool, part materials)]. Materials
 # come from the Materials tab at or below the mob's act. The Forgotten (Act 5, "armour and bone") get steel, the Act 4
-# metal their cloggrum stood beside, on bone; forgotten metal takes over once it is a Tinkers material (#616). Denizens
+# metal their cloggrum stood beside, on bone; the miner's pickaxe and the champion's broad axe have forgotten-metal heads
+# (#616). Denizens
 # (Act 4) get wood for wood, and a stone-tipped javelin for their spear: Exile Compat's DenizenSpears mixins let their
 # throw goal use it (the mod's goal checks for its own spear).
 STEEL, BONE, WOOD, ROCK = "tconstruct:steel", "tconstruct:bone", "tconstruct:wood", "tconstruct:rock"
+FORGOTTEN = "exile_tinkers:forgotten"   # forgotten metal, an Exile Tinkers material since #616
 SPAWN_GEAR = {
     "forgotten": [
-        ("mainhand", ["forgotten_pickaxe"], "pickaxe", [STEEL, BONE, BONE]),        # the depleted mines' miners
-        ("mainhand", ["cloggrum_battleaxe"], "broad_axe", [STEEL, BONE, STEEL, BONE]),  # the 1-in-50 champion
+        ("mainhand", ["forgotten_pickaxe"], "pickaxe", [FORGOTTEN, BONE, BONE]),    # the depleted mines' miners
+        ("mainhand", ["cloggrum_battleaxe"], "broad_axe", [FORGOTTEN, BONE, STEEL, BONE]),  # the 1-in-50 champion
         ("mainhand", ["cloggrum_sword"], "sword", [STEEL, BONE, BONE]),
         ("mainhand", ["cloggrum_axe"], "hand_axe", [STEEL, BONE, BONE]),
         ("head", ["ancient_helmet"], "plate_helmet", [STEEL, STEEL]),
@@ -75,12 +77,12 @@ ITEMS = {  # id: (act, gate, change, notes)
     "cloggrum_ingot": (ACT, "smelt raw cloggrum", "keep", "building metal and the Crumbling Catalyst; not a Tinkers tier (design call 2)"),
     "cloggrum_nugget": (ACT, "cloggrum", "keep", ""),
     "raw_froststeel": (ACT, "froststeel ore in shiverstone (Frostfields)", "keep", ""),
-    "froststeel_ingot": (ACT, "smelt raw froststeel", "keep", "Exile Tinkers material candidate: Chill (#616)"),
+    "froststeel_ingot": (ACT, "smelt raw froststeel", "keep", "Exile Tinkers material exile_tinkers:froststeel: Shatter (#616)"),
     "froststeel_nugget": (ACT, "froststeel", "keep", ""),
     "utheric_shard": (ACT, "utherium ore; utheric growths", "keep", "nine make a cluster"),
     "utheric_cluster": (ACT, "nine utheric shards", "keep", "purified to utherium in a mana pool over a rogdorium block"),
     "utherium_crystal": (ACT, "a utheric cluster in a mana pool over a rogdorium block (Act 3 pool)", "keep",
-                         "Exile Tinkers material candidate: Rotbane (#616); a utherium block is the corrupting catalyst"),
+                         "Exile Tinkers material exile_tinkers:utherium: Rotbane (#616); a utherium block is the corrupting catalyst"),
     "regalium_crystal": (ACT, "regalium ore", "keep", "role: the Stoneborn's barter crystal (they buy and sell for it, in code); trades to coins in #617"),
     "rogdorium": (ACT, "rogdorium ore in dreadrock", "keep", "role: the purifying catalyst (a rogdorium block under a mana pool); Denizen totems"),
     "rogdorium_block": (ACT, "nine rogdorium", "keep", "the purifying catalyst under a mana pool (was the infuser's fuel)"),
@@ -88,7 +90,7 @@ ITEMS = {  # id: (act, gate, change, notes)
     "rogdorium_nugget": (ACT, "rogdorium", "keep", ""),
     "forgotten_nugget": (DEEP, "the Forgotten and the Forgotten Guardian", "keep", "nine make a forgotten ingot"),
     "forgotten_ingot": (DEEP, "the Forgotten Guardian; nine forgotten nuggets", "keep",
-                        "the Undergarden's core: Exile Tinkers material candidate (#616); the Crumbling Catalyst"),
+                        "the Undergarden's core: Exile Tinkers material exile_tinkers:forgotten, Homeground (#616); the Crumbling Catalyst"),
     "brute_tusk": (ACT, "Brutes", "keep", "bone meal; Tinkers material candidate"),
     "goo_ball": (ACT, "Scintling trails", "keep", "throwable; goo blocks, leads, sticky pistons"),
     "twistytwig": (ACT, "wigglewood", "keep", "leads, scaffolding, blisterbombs"),

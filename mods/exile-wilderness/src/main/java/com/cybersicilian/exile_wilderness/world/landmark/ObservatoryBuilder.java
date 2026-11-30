@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -150,11 +151,18 @@ final class ObservatoryBuilder {
             be.setBook(LandmarkLore.observatoryLog(piece, RandomSource.create(piece.seed)));
         }
         pl.loot(-3, 0, -2, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), LOOT, rnd);
-        pl.set(-4, 0, 1, Blocks.BOOKSHELF.defaultBlockState());
-        pl.set(-4, 1, 1, rnd.nextBoolean() ? Blocks.BOOKSHELF.defaultBlockState() : Blocks.CHISELED_BOOKSHELF.defaultBlockState());
-        pl.set(-4, 0, 2, Blocks.BOOKSHELF.defaultBlockState());
-        pl.set(-3, 0, 2, Blocks.CANDLE.defaultBlockState().setValue(BlockStateProperties.CANDLES, 1 + rnd.nextInt(3)));
+        BlockState shelf = pl.decor(DecorStyles.SCHOLAR, "shelf", Direction.EAST, rnd, Blocks.BOOKSHELF.defaultBlockState());
+        pl.set(-4, 0, 1, shelf);
+        pl.set(-4, 1, 1, rnd.nextBoolean() ? shelf : Blocks.CHISELED_BOOKSHELF.defaultBlockState());
+        pl.set(-4, 0, 2, shelf);
+        pl.furnish(DecorStyles.SCHOLAR, "books", -4, 2, 1, null, rnd);
+        pl.decor(DecorStyles.SCHOLAR, "lamp_table", -3, 0, 2, null, rnd,
+                Blocks.CANDLE.defaultBlockState().setValue(BlockStateProperties.CANDLES, 1 + rnd.nextInt(3)));
         pl.set(2, 0, 3, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
+        pl.furnish(DecorStyles.SCHOLAR, "chair", 2, 0, 2, Direction.SOUTH, rnd);
+        pl.furnish(DecorStyles.SCHOLAR, "instrument", 1, 0, 3, Direction.NORTH, rnd);
+        pl.furnish(DecorStyles.SCHOLAR, "rug", 0, 0, 0, null, rnd);
+        pl.furnish(DecorStyles.SCHOLAR, "clock", -4, 0, -1, Direction.EAST, rnd);
         for (int i = 0; i < 5; i++) {
             pl.set(rnd.nextInt(9) - 4, 5 + rnd.nextInt(4), rnd.nextInt(9) - 4, Blocks.COBWEB.defaultBlockState());
         }

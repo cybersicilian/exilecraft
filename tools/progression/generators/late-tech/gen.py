@@ -240,18 +240,17 @@ for i in oids:
                 skill="mining", level=55, mechanism="datapack",
                 notes="Audit: the deep drill is Act 7 infinite ore. Node boulders no longer carry free ore blocks (configured features overridden).")
     elif p in ("nickel_ore", "deepslate_nickel_ore"):
-        row(O, i, 7, "Mining 46; Act 7 tool tier", "hook", nm, "block", skill="mining", level=46, mechanism="datapack",
-            replaced_by="datapacks/exile-ores (world generation places nickel, #7)",
-            notes="Oritech's nickel generation stays on until exile-ores places nickel (rule 9); then turn off oritech:ore_nickel.")
+        row(O, i, 7, "Mining 46; Act 7 tool tier", "worldgen", nm, "block", skill="mining", level=46, mechanism="datapack",
+            notes="Placed by exile-ores (exile_ores:nickel); Oritech's ore_nickel is off (#937).")
     elif p == "deepslate_platinum_ore":
         row(O, i, 8, "Mining 55", "worldgen", nm, "block", skill="mining", level=55, mechanism="datapack",
             notes="Overworld platinum turned off (biome modifier none); only the End's endstone ore spawns. Overworld rare nodes no longer show it.")
     elif p == "endstone_platinum_ore":
-        row(O, i, 8, "Mining 55; the outer End", "hook", nm, "block", skill="mining", level=55, mechanism="datapack",
-            replaced_by="datapacks/exile-ores (#7)", notes="Platinum (Sperrylite) in the End, Act 8. Oritech's End feature stays until exile-ores places it.")
+        row(O, i, 8, "Mining 55; the outer End", "worldgen", nm, "block", skill="mining", level=55, mechanism="datapack",
+            notes="Platinum (Sperrylite) in the outer End, Act 8: exile-ores places it (exile_ores:platinum); Oritech's End feature is off (#937).")
     elif p in ("deepslate_uranium_ore", "uranium_crystal"):
-        row(O, i, 8, "Mining 55; Act 8 tool tier", "hook", nm, "block", skill="mining", level=55, mechanism="datapack",
-            replaced_by="datapacks/exile-ores (#7)", notes="Uraninite; Oritech's uranium patches stay until exile-ores places uranium. Use is gated by the reactor (Act 8).")
+        row(O, i, 8, "Mining 55; Act 8 tool tier", "worldgen", nm, "block", skill="mining", level=55, mechanism="datapack",
+            notes="Uraninite; exile-ores places Oritech's uranium patches (exile_ores:uranium) and Oritech's own are off (#937). Use is gated by the reactor (Act 8).")
     elif p == "fuel_generator_block":
         row(O, i, "-", "none", "cut", nm, "block", mechanism="datapack", replaced_by="createdieselgenerators:diesel_engine",
             notes="Wave 2, create-power under R1: Diesel's engine is the one combustion engine (rotation into the Crafts & Additions alternator). Its fuelgen/* recipes go with it.")
@@ -643,10 +642,10 @@ for i in cids:
             notes="Gases are fluids in sealed vessels carried by Create (materials). Stays until the fork checks CelesTech's gases are fluid stacks Create can move, and its recipes stop asking for these pipes; tank tiers II-V are stat tiers (rule 2).")
     elif p.startswith("creative_") or p in ("machine_part", "machine_volume", "celda_contencion_llena", "fantasma"):
         row(C, i, 8, "not obtainable", "hide", nm, "block", mechanism="datapack", notes="Creative or technical.")
-    elif p == "holotablet":  # design call late-tech 10: CelesTech's displays at the top of the ladder
+    elif p == "holotablet":  # design call late-tech 14: CelesTech's displays at the top of the ladder
         row(C, i, 8, "Engineering 55; platinum and a basic circuit", "gate", nm, "item", skill="engineering", level=55,
             mechanism="datapack",
-            notes="Act 8 handheld display (design call late-tech 10): telemetry from linked machines, missions, the atlas and the meteorite impact log the tracking antenna fills, with its HUD route. "
+            notes="Act 8 handheld display (design call late-tech 14): telemetry from linked machines, missions, the atlas and the meteorite impact log the tracking antenna fills, with its HUD route. "
                   "Recipe: the book becomes a basic circuit and the redstone a platinum ingot. Not handed out on first join (config). Its Wiki and Blueprints apps are guide content (rule 4): the fork removes them (#707).")
     elif p.endswith("_spawn_egg"):
         row(C, i, 9, "not obtainable", "hide", nm, "item", mechanism="datapack")
@@ -659,8 +658,8 @@ for i in cids:
             replaced_by={"ilmenite_ore": "rocketnautics:titanium_ore", "deepslate_ilmenite_ore": "rocketnautics:deepslate_titanium_ore", "ilmenite": "rocketnautics:raw_titanium"}[p],
             notes="Wave 2: materials' canonical table makes Cosmonautics' titanium ore and raw titanium the survivors (AU). CelesTech's ilmenite placement is off (menas_acto1 none).")
     elif p in ("spodumene_ore", "deepslate_spodumene_ore"):
-        row(C, i, 8, "Mining 55", "hook", nm, "block", skill="mining", level=55, mechanism="datapack",
-            replaced_by="datapacks/exile-ores (#7)", notes="Lithium (spodumene) for batteries and tritium. Stays until exile-ores places it.")
+        row(C, i, 8, "Mining 55", "worldgen", nm, "block", skill="mining", level=55, mechanism="datapack",
+            notes="Lithium (spodumene) for batteries and tritium. Placed by exile-ores (exile_ores:spodumene); CelesTech's menas_tier1 is off (#937).")
     elif p in ("ilmenite_dust", "spodumene", "lithium_ingot"):
         row(C, i, 8, "Mining 55", "keep", nm, "item", mechanism="none")
     elif p.startswith("implante_"):
@@ -790,7 +789,7 @@ row(C, "fluid:celestech:oxygen", 8, "Engineering 55; the PEM electrolyzer", "mer
 for _g, _a in (("helium", 9), ("argon", 8), ("nitrogen", 8)):
     row(C, "fluid:celestech:" + _g, _a, "CelesTech machines (code)", "hook", _g.title(), "fluid", mechanism="fork",
         replaced_by="chemlib:" + _g, notes="Wave 3b: merges into ChemLib's once the fork makes CelesTech's code-made gases ChemLib's and its recipes accept #c:" + _g + " (hook 6). The fluid tag already holds both.")
-_ht = copy.deepcopy(CEL["recipes"]["celestech:mesa/holotableta"])  # design call late-tech 10
+_ht = copy.deepcopy(CEL["recipes"]["celestech:mesa/holotableta"])  # design call late-tech 14
 _ht["pattern"] = ["CVC", "CNC", "CPC"]
 _ht["key"] = {"C": {"tag": "c:ingots/copper"}, "V": {"tag": "c:glass_blocks/colorless"},
               "N": {"item": "celestech:basic_circuit"}, "P": {"tag": "c:ingots/platinum"}}
@@ -825,8 +824,8 @@ for p, ch, rb, notes in [
     ("copper_leg_thrusters", "cut", "Exile Tinkers wings", "Gear rule."),
     ("copper_anchor_boots", "hook", "a Tinkers boots modifier (magnetic anchor), gear family", "Keeps you on a ship in zero g: stays until the modifier exists (rule 9)."),
     ("space_helmet", "hook", "celestech:implante_sellado_hermetico_1 (hermetic seal), via the fork", "The one way to breathe in vacuum is CelesTech's hermetic seal; stays until Cosmonautics' vacuum check accepts it (rule 9)."),
-    ("titanium_ore", "hook", "datapacks/exile-ores (#7)", "The one titanium ore (materials' canonical table); Act 8, Mining 55. Cosmonautics' own Overworld feature stays until exile-ores places it."),
-    ("deepslate_titanium_ore", "hook", "datapacks/exile-ores (#7)", "As titanium_ore."),
+    ("titanium_ore", "worldgen", "", "The one titanium ore (materials' canonical table); Act 8, Mining 55. Placed by exile-ores (exile_ores:titanium); Cosmonautics' own feature is off (#937)."),
+    ("deepslate_titanium_ore", "worldgen", "", "As titanium_ore."),
     ("raw_titanium", "keep", "", "Ilmenite (FeTiO3): crushed to ilmenite dust (Create crushing or CelesTech's pulverizer), reduced under argon in the arc furnace. Not smelted."),
     ("raw_titanium_block", "keep", "", "Storage of raw titanium."),
     ("crushed_raw_titanium", "cut", "celestech:ilmenite_dust", ""),
@@ -851,7 +850,7 @@ for it, nm, kind, ch, rb, notes in [
      "Seven lunar biomes but no ores, structures or loot: world generation must add the Act 9 space metals and the second-wave hangars' Moon pieces. Id unverified."),
     ("mechanic:rocketnautics:rockets", "Crewed rockets", "mechanic", "gate", "", "Thrusters, separators and RCS on an Aeronautics ship; rocket fuel and oxidizer are fluids in Create tanks."),
     ("mechanic:rocketnautics:vacuum", "Breathing in vacuum", "mechanic", "hook", "celestech hermetic seal implant", "One way to breathe in space (design call)."),
-    ("config:worldgen/rocketnautics:titanium_ore", "Overworld titanium ore", "config", "hook", "datapacks/exile-ores (#7)", "Kept on (wave 2: Cosmonautics' ore is the titanium ore) until exile-ores places it; CelesTech's ilmenite placement is off instead."),
+    ("config:worldgen/rocketnautics:titanium_ore", "Overworld titanium ore", "config", "cut", "exile_ores:titanium", "Cosmonautics' Overworld titanium feature is off: exile-ores places its ore (#937)."),
 ]:
     row(R, it, 9 if ch != "cut" else "-", "Engineering 65" if ch != "cut" else "none", ch, nm, kind, mechanism="fork" if ch == "hook" else "datapack" if ch == "cut" else "none",
         replaced_by=rb, notes=notes)

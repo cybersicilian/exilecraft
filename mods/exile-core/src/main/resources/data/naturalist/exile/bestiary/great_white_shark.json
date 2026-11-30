@@ -10,9 +10,9 @@
     "minecraft:warm_ocean"
   ],
   "drops": "naturalist:entities/great_white_shark",
-  "lore": "exile_core.bestiary.naturalist.great_white_shark.lore",
-  "behaviour": "exile_core.bestiary.naturalist.great_white_shark.behaviour",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.great_white_shark.lore",
+  "behaviour": "exile_core.bestiary.naturalist.great_white_shark.behaviour"
 }

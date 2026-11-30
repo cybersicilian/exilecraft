@@ -1,0 +1,79 @@
+{
+  "skill": "fermentation",
+  "area": "odd",
+  "discovered": "New skill: Fermentation. You've taught yeast to work for you. It does not know.",
+  "trained_by": "a batch you set finishing in the Brewin' and Chewin' keg or Vinery's barrel (the batch's end). Cooking also trains on fermenting. Carousing trains on drinking it.",
+  "stations": "None",
+  "root": {
+    "name": "Fermentation",
+    "text": "Free: names Fermentation as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "fermentation.keg_speed",
+      "at99": 0.3,
+      "text": "keg speed"
+    },
+    {
+      "stat": "fermentation.batches_spoiled",
+      "at99": 0.3,
+      "text": "fewer batches spoiled"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Sniff the Barrel: know how far along a batch is without opening it"
+    },
+    {
+      "level": 45,
+      "text": "Mother Culture: keep a starter from a batch, and the next batch of that kind starts a day ahead"
+    },
+    {
+      "level": 70,
+      "text": "Wild Yeast: a keg left open in a biome catches that biome's yeast, and the batch takes its name and a table effect of its own"
+    },
+    {
+      "level": 99,
+      "text": "Vintage: a batch aged a season past ready gains a second table effect"
+    }
+  ],
+  "branches": [
+    {
+      "id": "cellar",
+      "name": "Cellar",
+      "nodes": [
+        {
+          "id": "skim",
+          "name": "Skim",
+          "text": "lift a spoiling batch out before it sours the keg",
+          "level": 15
+        },
+        {
+          "id": "cellar_sense",
+          "name": "Cellar Sense",
+          "text": "see which room in your home suits each kind of ferment",
+          "level": 30
+        },
+        {
+          "id": "blend",
+          "name": "Blend",
+          "text": "mix two finished batches of one kind into one that carries both effects",
+          "level": 50
+        },
+        {
+          "id": "bottle_conditioning",
+          "name": "Bottle Conditioning",
+          "text": "bottles you fill keep improving on the shelf for a week",
+          "level": 70
+        },
+        {
+          "id": "house_style",
+          "name": "House Style",
+          "text": "a tavern you sell to asks for your batches by name, as a standing order",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

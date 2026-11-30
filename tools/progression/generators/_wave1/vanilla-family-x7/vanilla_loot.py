@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Vanilla family: rewrite every non-block vanilla loot table so it is act-correct, has no vanilla gear, no emeralds,
-no XP bottles, no vanilla enchanted books or brewed potions, and (structure chests) gives coins. Writes only tables
-that change, into datapacks/exile-progression/data/minecraft/loot_table/. Run from the repo root."""
+no XP bottles, no vanilla enchanted books or brewed potions. Writes only tables that change, into
+datapacks/exile-progression/data/minecraft/loot_table/. Run from the repo root. Structure chests, archaeology and pots
+are structure_loot.py's (#726): this skips them, and their acts live in structure_loot.json's tiers."""
 import copy, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+from structure_tables import report, skip  # noqa: E402  (structure chests are structure_loot.py's, #726)
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 IDX = "/home/user/content-index/"
@@ -250,38 +253,17 @@ def fix_table(t, act):
     return t
 
 
-def coin_pools(act):
-    lo, hi = {0: (2, 6), 1: (4, 12), 2: (6, 20), 3: (10, 30), 4: (15, 40), 5: (20, 60), 6: (25, 70), 7: (30, 80), 8: (40, 90)}[min(act, 8)]
-
-    def pool(coin, a, b, chance=None):
-        p = {"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": coin_item(coin),
-             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": float(a), "max": float(b)}}]}]}
-        if chance:
-            p["conditions"] = [{"condition": "minecraft:random_chance", "chance": chance}]
-        return p
-    ps = [pool("copper", lo, hi)]
-    if act >= 2:
-        ps.append(pool("silver", 1, 1 + act // 2, chance=min(0.2 + 0.1 * act, 0.8)))
-    if act >= 5:
-        ps.append(pool("gold", 1, 1 + (act - 5) // 2, chance=0.1 + 0.05 * (act - 5)))
-    if act >= 8:
-        ps.append(pool("diamond", 1, 1, chance=0.1))
-    return ps
-
-
 def main():
     n = 0
     for key, table in V.items():
         path = key.split(":", 1)[1]
-        if path.startswith("blocks/"):
+        if path.startswith("blocks/") or skip(key, table):
             continue
         act = ACT[path]
         base = LTAB.get(key, table)  # keep Create: Let The Adventure Begin's additions
         new = fix_table(base, act)
         if path.startswith("equipment/"):
             new = {"type": "minecraft:equipment", "pools": []}
-        if path.startswith("chests/") and "dispenser" not in path and "intersection_barrel" not in path and "supply" not in path:
-            new["pools"] = new.get("pools", []) + coin_pools(act)
         if new == base:
             continue
         new.setdefault("random_sequence", key)
@@ -293,6 +275,7 @@ def main():
             f.write("\n")
         n += 1
     print(n, "tables", STATS)
+    report("vanilla_loot")
 
 
 if __name__ == "__main__":

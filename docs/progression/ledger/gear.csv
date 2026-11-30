@@ -16,6 +16,7 @@ tconstruct,tconstruct:budding_ichor_slime_crystal,Budding ichor slime crystal,bl
 tconstruct,tconstruct:blood_*,Blood slime set,item,4,The blood slime island (Act 4),,,,keep,,,islands placed by world generation
 tconstruct,tconstruct:*blood_slime*,Blood slime blocks,block,4,The blood slime island,,,,keep,,,
 tconstruct,tconstruct:budding_blood_slime_crystal,Budding blood slime crystal,block,4,Geode,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+tconstruct,tconstruct:budding_blood_slime_crystal,Budding blood slime crystal,block,4,Geode,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tconstruct,tconstruct:ender_*,Ender slime set,item,8,The ender slime island (Act 8),,,,keep,,,islands placed by world generation
 tconstruct,tconstruct:*ender_slime*,Ender slime blocks,block,8,The ender slime island,,,,keep,,,
 tconstruct,tconstruct:budding_ender_slime_crystal,Budding ender slime crystal,block,8,Geode,,,,keep,,,
@@ -292,7 +293,7 @@ tconstruct,tconstruct:slimesteel_reinforcement,Slimesteel Reinforcement,item,1,C
 tconstruct,tconstruct:gold_reinforcement,Gold Reinforcement,item,2,Cast from gold,tconstruct:smeltery_controller,smithing,10,keep,,,
 tconstruct,tconstruct:obsidian_reinforcement,Obsidian Reinforcement,item,4,Cast from obsidian,tconstruct:smeltery_controller,smithing,22,keep,,,
 tconstruct,tconstruct:cobalt_reinforcement,Cobalt Reinforcement,item,5,Cast from cobalt,tconstruct:smeltery_controller,smithing,30,keep,,,
-tconstruct,tconstruct:emerald_reinforcement,Emerald Reinforcement,item,4,Emeralds are gone: cast from molten amethyst bronze on an obsidian pane,tconstruct:foundry_controller,smithing,22,recipe,datapack,,
+tconstruct,tconstruct:emerald_reinforcement,Emerald Reinforcement,item,4,Cast from molten emerald on an obsidian pane,tconstruct:foundry_controller,smithing,22,recipe,datapack,,Emerald's Tinkers role
 tconstruct,tconstruct:molten_copper_[bf]*,Molten Copper,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_iron_[bf]*,Molten Iron,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_zinc_[bf]*,Molten Zinc,fluid,1,Melted in the smeltery,,,,keep,,,
@@ -330,7 +331,7 @@ tconstruct,tconstruct:molten_nickel_[bf]*,Molten Nickel,fluid,7,Melted in the fo
 tconstruct,tconstruct:molten_platinum_[bf]*,Molten Platinum,fluid,8,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:molten_uranium_[bf]*,Molten Uranium,fluid,8,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:molten_ender_[bf]*,Molten Ender,fluid,8,Melted in the foundry,,,,keep,,,
-tconstruct,tconstruct:molten_emerald_[bf]*,Molten Emerald,fluid,1,Melted in the smeltery,,,,keep,,,
+tconstruct,tconstruct:molten_emerald_[bf]*,Molten Emerald,fluid,2,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:seared_stone_[bf]*,Seared Stone,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:scorched_stone_[bf]*,Scorched Stone,fluid,4,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:meat_soup_[bf]*,Meat Soup,fluid,0,Melted in the smeltery,,,,keep,,,
@@ -347,8 +348,8 @@ tconstruct,tconstruct:magma_[bf]*,Magma,fluid,4,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:venom_[bf]*,Venom,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_porcelain_[bf]*,Molten Porcelain,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_steeleaf,Molten Steeleaf,fluid,4,Twilight,,,,hide,none,,"Fluid ID, not an item; the bucket and block variants are covered by the molten_steeleaf_[bf]* row. (#312)"
+tconstruct,tconstruct:molten_steeleaf,Molten Steeleaf,fluid,4,Twilight,,,,hide,none,,"Fluid ID, not an item; the bucket and block variants are covered by the molten_steeleaf_[bf]* row. (#312)"
 tconstruct,tconstruct:molten_pig_iron_*,Molten Pig Iron,fluid,1,Cast iron's melt is c:molten_cast_iron now,,,,hide,,c:molten_cast_iron,"wave 3b: when Exile Tinkers renames pig iron to cast iron (hook 2), this fluid becomes the one molten cast iron: frameworks adds it to c:molten_cast_iron, Big Cannons' merges into it, and the cast iron recipes switch to it"
-tconstruct,tconstruct:molten_emerald_*,Molten Emerald,fluid,1,Emeralds are gone,,,,hide,,c:molten_amethyst_bronze,
 tconstruct,tconstruct:molten_aluminum_*,Molten Aluminum,fluid,9,A metal the pack doesn't have,,,,hide,,,no alloy or ore makes it
 tconstruct,tconstruct:molten_bendalloy_*,Molten Bendalloy,fluid,9,A metal the pack doesn't have,,,,hide,,,no alloy or ore makes it
 tconstruct,tconstruct:molten_cadmium_*,Molten Cadmium,fluid,9,A metal the pack doesn't have,,,,hide,,,no alloy or ore makes it
@@ -405,6 +406,7 @@ tconstruct,tconstruct:*spaghetti,Spaghetti,item,0,Tinkers food joke items,,,,kee
 tconstruct,tconstruct:meat_soup,Meat Soup,item,0,Meat melted,,,,keep,,,
 tconstruct,tconstruct:*bottle,Slime bottles,item,1,Filled at a tank,,,,keep,,,
 tconstruct,tconstruct:skull,Skull,item,0,Model,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+tconstruct,tconstruct:skull,Skull,item,0,Model,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tconstruct,mechanic:tconstruct:materials,The Tinkers material table,mechanic,0,"Only the materials on the Materials tab (with act and heat): wood, rock, flint, bone, leather, string, feather, copper (0); iron, cast iron, sky slime, slimesteel (1); rose gold, electrum, lead, silver (2); bronze, amethyst bronze (3); steel, obsidian, ichor (4); cobalt, manyullyn, hepatizon, queen's slime, cinderslime, Twilight metals (5); platinum, ender slime (8)",,,,recipe,datapack,,"167 material recipes of 59 cut materials removed; new materials (brass, bellbronze, verdigris, scorchsteel, starsteel, adamant, duratium) are a hook"
 tconstruct,mechanic:tconstruct:new_materials,Pack materials Tinkers lacks,mechanic,1,"Brass (1), bellbronze (1 drop, 3 made), verdigris alloy (3), scorchsteel (4), starsteel (7), adamant (7), duratium (8), engine bronze/gunmetal/drill carbide (9) need Tinkers definitions with textures",,,,hook,fork,Exile Tinkers materials (#6),
 tconstruct,mechanic:tconstruct:forging,"Heat, shape, quench",mechanic,1,"Exile Tinkers' forging step between cast and station; hand forging copper at Act 0, quench at Act 4",exile:forge,smithing,5,hook,fork,Exile Tinkers forging (#6),
@@ -412,7 +414,7 @@ tconstruct,mechanic:tconstruct:alloying,Smeltery alloying,mechanic,4,"Tinkers al
 tconstruct,mechanic:tconstruct:cast_iron,Cast iron in the smeltery,mechanic,1,90 mB molten iron poured over coal on the casting table gives a cast iron ingot,tconstruct:smeltery_controller,smithing,5,recipe,datapack,,
 tconstruct,recipe:tconstruct:tools/modifiers/*,Tinkers modifiers,recipe,1,"At the modifier worktable or tinker station; each modifier's act is its rarest input (redstone, lapis 1-3; quartz, blaze, obsidian 4; cobalt, netherite 5; diamond, echo 6; ender, dragon 8)",tconstruct:tinker_station,smithing,5,gate,,,
 tconstruct,recipe:tconstruct:tools/modifiers/upgrade/experienced,Experienced,recipe,-,Vanilla XP is gone,,,,cut,datapack,Resonance (no XP),
-tconstruct,recipe:tconstruct:tools/modifiers/upgrade/emerald,Emerald modifier,recipe,-,Emeralds are gone,,,,cut,datapack,tconstruct diamond and reinforced modifiers,
+tconstruct,recipe:tconstruct:tools/modifiers/upgrade/emerald,Emerald modifier,recipe,2,An emerald at the tinker station,tconstruct:tinker_station,smithing,15,gate,,,Emerald's signature verb (material-roles.md)
 tconstruct,recipe:tconstruct:tools/modifiers/upgrade/netherite,Netherite modifier,recipe,5,Netherite ingot with the netherite upgrade template from bastions; this is the only netherite upgrade (no smithing table),tconstruct:tinker_station,smithing,30,gate,,,
 tconstruct,recipe:tconstruct:tools/modifiers/ability/wings,Wings,recipe,8,An elytra from the End ships on a Tinkers chestplate,tconstruct:tinker_station,smithing,55,gate,,,
 tconstruct,recipe:tconstruct:tools/modifiers/worktable/enchantment_converting/*,Enchantment converting,recipe,3,Tinkers turns enchanted books into modifiers at the worktable: the book path of the Apotheosis bridge already exists here,tconstruct:modifier_worktable,arcana,15,keep,,,
@@ -447,6 +449,7 @@ apotheosis,apotheosis:timeworn_fabric,Timeworn Fabric (uncommon),item,2,Uncommon
 apotheosis,apotheosis:luminous_crystal_shard,Luminous Crystal Shard (rare),item,4,Rare rarity material: Ascent band,,,,keep,,,
 apotheosis,apotheosis:arcane_sands,Arcane Sands (epic),item,6,Epic rarity material: Summit band,,,,keep,,,
 apotheosis,apotheosis:godforged_pearl,Godforged Pearl (mythic),item,9,Mythic rarity material: Pinnacle band,,,,keep,,,
+apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,10,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,10,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 apotheosis,apotheosis:gem_cutting_table,Gem Cutting Table,block,1,Upgrades gems,exile:arcana_bench,arcana,5,keep,,,
 apotheosis,apotheosis:salvaging_table,Salvaging Table,block,1,Breaks affixed gear into rarity materials,exile:forge,smithing,5,keep,,,
@@ -713,3 +716,45 @@ immersive_melodies,immersive_melodies:handpan,Handpan,item,4,"Brass plates and s
 immersive_melodies,immersive_melodies:piano,Piano,item,4,"Bone keys, note blocks and steel strings at the carpentry bench, Summoning 25",exile:carpentry_bench,summoning,25,gate,datapack,,"Held-song voice, placed like furniture; future in #576. Immersive Melodies plays the songs, sound and animation for the Bard (design call, #576); call and song effects and Performance XP hook in #576"
 immersive_melodies,immersive_melodies:ender_bass,Ender Bass,item,4,"Note blocks, an ender pearl and steel strings at the engineering bench, Summoning 25",exile:engineering_bench,summoning,25,gate,datapack,,"Held-song voice; future in #576. Immersive Melodies plays the songs, sound and animation for the Bard (design call, #576); call and song effects and Performance XP hook in #576"
 distractingtrims,mechanic:distractingtrims_gold_trim,Gold trims calm piglins,mechanic,2,A gold trim inlaid on Tinkers armour at the assembly bench,exile_tinkers:assembly,smithing,10,keep,none,,"Keep. Gold's world job is piglins (material-roles.md); the trim carries it onto real armour, since the pack has no gold armour (rule 6). The tag distractingtrims:distracts_piglins holds gold only. Check at #632 that the inlaid trim is the vanilla trim component the mod reads"
+immersive_armors,immersive_armors:bone_helmet,Bone Helmet,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:bone_chestplate,Bone Chestplate,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:bone_leggings,Bone Leggings,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:bone_boots,Bone Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:divine_helmet,Divine Helmet,item,2,Not crafted: the prefab replaces it,,,,hide,datapack,exile_tinkers:divine_helmet,"Prefab (#1007): plating, maille, a totem and two gold ingots on the assembly bench; born with Aegis; draws this item's model"
+immersive_armors,immersive_armors:divine_chestplate,Divine Chestplate,item,2,Not crafted: the prefab replaces it,,,,hide,datapack,exile_tinkers:divine_chestplate,"Prefab (#1007): plating, maille, a totem and two gold ingots on the assembly bench; born with Aegis; draws this item's model"
+immersive_armors,immersive_armors:divine_leggings,Divine Leggings,item,2,Not crafted: the prefab replaces it,,,,hide,datapack,exile_tinkers:divine_leggings,"Prefab (#1007): plating, maille, a totem and two gold ingots on the assembly bench; born with Aegis; draws this item's model"
+immersive_armors,immersive_armors:divine_boots,Divine Boots,item,2,Not crafted: the prefab replaces it,,,,hide,datapack,exile_tinkers:divine_boots,"Prefab (#1007): plating, maille, a totem and two gold ingots on the assembly bench; born with Aegis; draws this item's model"
+immersive_armors,immersive_armors:heavy_helmet,Heavy Helmet,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:heavy_chestplate,Heavy Chestplate,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:heavy_leggings,Heavy Leggings,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:heavy_boots,Heavy Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:prismarine_helmet,Prismarine Helmet,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:prismarine_chestplate,Prismarine Chestplate,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:prismarine_leggings,Prismarine Leggings,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:prismarine_boots,Prismarine Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:robe_helmet,Robe Helmet,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:robe_chestplate,Robe Chestplate,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:robe_leggings,Robe Leggings,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:robe_boots,Robe Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:slime_helmet,Slime Helmet,item,0,Not crafted: merged into Tinkers' slime armor,,,,hide,datapack,tconstruct:slime_helmet,Kept registered as the look's model: a look for Tinkers' slime armor (Ian 30 Nov; DESIGN-CALLS gear call 10)
+immersive_armors,immersive_armors:slime_chestplate,Slime Chestplate,item,0,Not crafted: merged into Tinkers' slime armor,,,,hide,datapack,tconstruct:slime_chestplate,Kept registered as the look's model: a look for Tinkers' slime armor (Ian 30 Nov; DESIGN-CALLS gear call 10)
+immersive_armors,immersive_armors:slime_leggings,Slime Leggings,item,0,Not crafted: merged into Tinkers' slime armor,,,,hide,datapack,tconstruct:slime_leggings,Kept registered as the look's model: a look for Tinkers' slime armor (Ian 30 Nov; DESIGN-CALLS gear call 10)
+immersive_armors,immersive_armors:slime_boots,Slime Boots,item,0,Not crafted: merged into Tinkers' slime armor,,,,hide,datapack,tconstruct:slime_boots,Kept registered as the look's model: a look for Tinkers' slime armor (Ian 30 Nov; DESIGN-CALLS gear call 10)
+immersive_armors,immersive_armors:steampunk_helmet,Steampunk Helmet,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:steampunk_chestplate,Steampunk Chestplate,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:steampunk_leggings,Steampunk Leggings,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:steampunk_boots,Steampunk Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:warrior_helmet,Warrior Helmet,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:warrior_chestplate,Warrior Chestplate,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:warrior_leggings,Warrior Leggings,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:warrior_boots,Warrior Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:wither_helmet,Wither Helmet,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:wither_chestplate,Wither Chestplate,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:wither_leggings,Wither Leggings,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:wither_boots,Wither Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:wooden_helmet,Wooden Helmet,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:wooden_chestplate,Wooden Chestplate,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:wooden_leggings,Wooden Leggings,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:wooden_boots,Wooden Boots,item,0,Not crafted until its prefab lands (#1007),,,,hide,datapack,,Kept registered as the look's model (look templates); becomes a prefab set under #1007
+immersive_armors,immersive_armors:emerald_chestplate,Emerald Chestplate,item,0,Not crafted,,,,hide,datapack,,"Emeralds are a gem, never gear stats (rule 8); no prefab"
+parcoolxsable,mechanic:parcoolxsable:ship_parkour,Parkour on ships,mechanic,3,"ParCool's moves on a Sable vehicle's blocks; each keeps its Agility level",,agility,1,keep,none,,"Keep. Verb: parkour on a moving ship (wall run, wall jump, ledge grab, vault, mast and chain climbing). Without it ParCool sees a ship as air, because Sable keeps a ship's blocks far off the map. Built against ParCool 4.0.0.2; the pack has 4.0.2.0, and a hook that no longer matches drops that move rather than crashing (#1055)"
