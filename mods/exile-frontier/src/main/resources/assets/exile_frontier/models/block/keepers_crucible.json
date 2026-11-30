@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/template_cauldron_full",
+  "textures": {
+    "bottom": "exile_frontier:block/keepers_crucible_bottom",
+    "content": "exile_frontier:block/keepers_crucible_melt",
+    "inside": "exile_frontier:block/keepers_crucible_inner",
+    "particle": "exile_frontier:block/keepers_crucible_side",
+    "side": "exile_frontier:block/keepers_crucible_side",
+    "top": "exile_frontier:block/keepers_crucible_top"
+  }
+}

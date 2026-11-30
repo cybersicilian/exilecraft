@@ -7521,7 +7521,7 @@
     {
       "id": "tconstruct:smeltery_controller",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 5,
       "station": "tconstruct:smeltery_controller"

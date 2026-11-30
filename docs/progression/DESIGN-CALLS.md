@@ -298,7 +298,14 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    Recommend cut only the vein hammer: veining is Ultimine's, and 3x3 is a tool trait. Applied: vein hammer cut.
 5. **Smeltery alloying at Act 1.** The tab opens the alloy tank at Act 4, but Create's mixer makes brass at Act 1.
    Options: lock alloying (hook 4), or let the smeltery alloy the same recipes from Act 1 as a second machine.
-   Recommend lock. Applied: data unchanged, hook recorded.
+   Recommend lock. **Decided (Ian, 30 Nov 2026, #930):** no unlock flag. "It shouldn't be a hard unlock, but just
+   require the crucible. Skills and bosses are the only hard lock for content." The Keeper's Crucible (the Foundry
+   Keeper's drop) is now a block. A smeltery alloys only while one sits in its shell (wall, floor or a block
+   touching the structure); the alloyer only with one on a side (`exile_tinkers/alloy/AlloyCrucible`,
+   `AlloyingModuleMixin`, `AlloyCrucibleGameTest`). Melting and casting need no crucible. The crucible comes back
+   from a crafting grid like a bucket (`KeepersCrucibleItem`), so kindling it for the Slag Regent or fitting it to an
+   iron backpack never costs the player alloying; that makes the Regent's summon cost magma cream only. Create's mixer keeps its own
+   brass and bronze; whether other alloy routes need the crucible too is open in the report to Ian.
 6. **ParCool's own tree until the Agility hook.** Options: keep it (a second progression for a while), or unlock all
    moves now. Recommend keep. Applied: kept.
 7. **Lure modifier input (wave 2).** Cheese is cut. Options: spider eyes, a raw fish, or cut Lure. Applied: 3 spider eyes.

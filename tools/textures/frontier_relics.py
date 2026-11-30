@@ -9,9 +9,11 @@ its own material's darkest shade:
 - Cinderite Ingot: the pack's ingot drawing on its own cinder-red ramp, pitted like cooled slag.
 - Kindled Crucible: the Keeper's Crucible blackened by the Nether's heat, melt brimming and running down its side.
 
-And one block (#801): the Descent Gate, a cast-iron floor hatch over the drop into the Nether. Its top is a lid in a
+And two blocks: the Descent Gate (#801), a cast-iron floor hatch over the drop into the Nether. Its top is a lid in a
 riveted frame with a four-spoked hand-wheel, the Nether's heat showing dull in the seam; its sides are the frame's
-riveted flange over ribbed casting; its underside is coffered casting.
+riveted flange over ribbed casting; its underside is coffered casting. And the Keeper's Crucible set down (#930), on
+vanilla's cauldron model: a blackened-iron pot with a lit rim, a riveted brass band and dark feet, its inside in
+shadow, still holding its melt (ember, crusted at the edge, brightest where it wells up).
 """
 from __future__ import annotations
 
@@ -256,6 +258,68 @@ DESCENT_GATE = {"descent_gate_top": descent_gate_top, "descent_gate_side": desce
                 "descent_gate_bottom": descent_gate_bottom}
 
 
+def crucible_side() -> Canvas:
+    c = Canvas("blackened_iron", 3)
+    c.idx[:] = clumps(3401, [2, 3, 4], [2, 5, 2])
+    c.idx[YY == 0] = 5                       # the rim's lip catches the light
+    c.idx[YY == 1] = 4
+    c.idx[YY == 2] = 0                       # the groove under the rim
+    band = (YY >= 5) & (YY <= 7)             # the brass band, lit on top, shadowed below
+    c.mat[band], c.idx[band] = "brass", 3
+    c.idx[YY == 5] = 5
+    c.idx[YY == 7] = 1
+    c.idx[(YY == 8)] = 1                     # the band's shadow on the iron
+    for x in (2, 7, 12):
+        c.mat[6, x], c.idx[6, x] = "brass", 6
+        c.mat[7, x + 1], c.idx[7, x + 1] = "brass", 0
+    c.idx[(YY >= 13) & (YY <= 15)] = np.clip(c.idx[(YY >= 13) & (YY <= 15)] - 1, 1, 5)  # the feet, in shadow
+    c.idx[YY == 13] = 0
+    c.idx[:, 0] = np.maximum(c.idx[:, 0], 2)
+    c.idx[:, 15] = np.minimum(c.idx[:, 15], 2)
+    return c
+
+
+def crucible_top() -> Canvas:
+    c = Canvas("blackened_iron", 3)
+    c.idx[:] = clumps(3501, [3, 4], [3, 2])
+    ring = (XX < 2) | (XX > 13) | (YY < 2) | (YY > 13)
+    c.idx[~ring] = 0                         # unseen: the model shows only the rim
+    c.idx[ring & ((YY == 0) | (XX == 0))] = 5
+    c.idx[ring & ((YY == 15) | (XX == 15))] = 2
+    c.idx[~ring & grow(ring) & ((YY == 2) | (XX == 2))] = 1   # the rim's inner edge, in the pot's shadow
+    return c
+
+
+def crucible_inner() -> Canvas:
+    c = Canvas("blackened_iron", 1)
+    r = np.hypot(XX - 7.5, YY - 7.5)
+    c.idx[:] = np.where(r > 6, 3, np.where(r > 4, 2, 1))
+    c.idx[(clumps(3601, [0, 1], [4, 1]) == 1) & (r > 4)] -= 1
+    return c
+
+
+def crucible_bottom() -> Canvas:
+    c = Canvas("blackened_iron", 1)
+    c.idx[:] = clumps(3701, [0, 1, 2], [2, 5, 2])
+    return c
+
+
+def crucible_melt() -> Canvas:
+    c = Canvas("ember", 2)
+    c.idx[:] = clumps(3801, [1, 2, 3], [2, 5, 3], grain=2)
+    r = np.hypot(XX - 7.5, YY - 7.5)
+    c.idx[r < 3] = np.clip(c.idx[r < 3] + 1, 0, 4)     # it wells up brightest at the middle
+    c.idx[(XX + 2 * YY) % 11 == 0] = 0                  # dark crust drifting on it
+    for x, y in ((5, 6), (9, 8), (7, 10)):
+        c.idx[y, x] = 5
+    return c
+
+
+CRUCIBLE = {"keepers_crucible_side": crucible_side, "keepers_crucible_top": crucible_top,
+            "keepers_crucible_inner": crucible_inner, "keepers_crucible_bottom": crucible_bottom,
+            "keepers_crucible_melt": crucible_melt}
+
+
 # ---------------------------------------------------------------- the boss blocks' LabPBR maps
 
 # The Cast Lock, Keeper's Seal and Ascent Gate keep their #14 art; they get _n/_s maps like the Foundry stone.
@@ -267,10 +331,10 @@ def block_maps(block_dir, ramps: dict[str, list[str]]) -> list[str]:
     BLOCK_PBR and the gate's; returns the names."""
     import pbr
     from PIL import Image
-    for name, fn in DESCENT_GATE.items():
+    for name, fn in {**DESCENT_GATE, **CRUCIBLE}.items():
         fn().render(ramps).save(block_dir / f"{name}.png")
-    for name, kind in {**BLOCK_PBR, **{n: "metal" for n in DESCENT_GATE}}.items():
+    for name, kind in {**BLOCK_PBR, **{n: "metal" for n in {**DESCENT_GATE, **CRUCIBLE}}}.items():
         n, s = pbr.maps(Image.open(block_dir / f"{name}.png").convert("RGBA"), kind)
         n.save(block_dir / f"{name}_n.png")
         s.save(block_dir / f"{name}_s.png")
-    return list(BLOCK_PBR) + list(DESCENT_GATE)
+    return list(BLOCK_PBR) + list(DESCENT_GATE) + list(CRUCIBLE)
