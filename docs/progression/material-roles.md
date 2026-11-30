@@ -57,6 +57,10 @@ Status key:
 | Concrete | 1 | Poured structure: rebar concrete, cinder block | world | ok |
 | Sulfur, saltpeter | 1 | Gunpowder; sulfur also makes the acids | alchemy | ok |
 | Brass | 1 | Create's precision tier: fittings and mechanisms | machine | ok |
+| Zinc | 1 | Brass's other half: no brass without it; Create's zinc parts and decor | machine | ok |
+| Tin | 1 | Solder: the join in circuit boards, soldered pipe and the tin can; bronze's other half | machine | ok (C10g) |
+| Redstone | 1 | Carries signals, never power: every logic wire, comparator and contraption link | machine | ok |
+| Starglass | 1 | The first star material: cut whole on the Arcana bench into Act 1 focus shards; holds Resonium only Act 3 can refine out | magic | ok |
 | Bellbronze | 1 | Its hits ring and strike nearby enemies (Tolling) | gear | ok |
 | Earth and sky slime, slimesteel | 0-1 | Overslime: durability that grows back | gear | C3 |
 | Lead | 2 | Mass: knockback heads, and later radiation shielding | gear, world | C1 |
@@ -64,17 +68,21 @@ Status key:
 | Gold | 2 | Piglin barter; the noble half of rose gold and electrum | world | ok |
 | Rose gold | 2 | Luck on drops | gear | C4 |
 | Electrum | 2 | Carries Resonance: contacts in Resonance parts | magic | ok, if call C6 gives graphite the electrical contacts |
+| Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
+| Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks) | machine, gear | ok |
 | Mercury | 2 | Alchemy reagent | alchemy | open (C9) |
 | Bronze | 3 | Never corrodes: rain, acid and toxins don't wear it | gear | ok (and C2) |
 | Verdigris alloy | 3 | Grows back durability in sunlight | gear | C3 |
 | Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
+| Lapis | 3 | Ultramarine: the blue pigment of rare ink and glazes | magic | ok (its Luck modifier is C4) |
 | Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
 | Scorchsteel | 4 | Harder on what burns (Scorching) | gear | C5 |
 | Obsidian | 4 | Blast-proof plates | world | ok |
+| Nether quartz | 4 | The oscillator: comparators, observers and timing parts; reduced to silicon from Act 7 | machine | ok |
 | Blaze powder | 4 | Blazing heat | world | ok |
 | Ironwood (Twilight) | 4 | None given | gear | open (C9) |
 | Steeleaf (Twilight) | 4 | None given (Twilight's own steeleaf gives fortune and looting) | gear | C4 |
@@ -95,17 +103,13 @@ Status key:
 | Ambrosium (Aether) | 5 | The light that burns in the Aether: ambrosium torches stay lit where every other flame is snuffed; fuels the Incubator (#634) | world | ok |
 | Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634); Ian kept it (C11) | magic | ok |
 | Icestone (Aether) | 5 | Freezes the fluids beside it, water to ice and lava to obsidian, which no ice does; also a room_cold source (#634) | world | ok |
-
 | Forgotten metal (Undergarden) | 5 | Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did | gear | ok (#616) |
-| Zanite (Aether) | 5 | Plunge: a hit made while falling deals more by the distance fallen and ends the fall (#633) | gear | ok |
-| Ambrosium (Aether) | 5 | Alchemy's healing salt: mending and regeneration bases (#634) | alchemy | ok, to check against the Alchemy roster |
-| Golden amber (Aether) | 5 | Seals: an amber-sealed jar or crock stops spoilage (#634) | world | ok |
-| Icestone (Aether) | 5 | The placed cold source: cools its room's climate band (#634) | world | ok |
 | Skyroot, holystone (Aether) | 5 | A wood species (the lightest handles) and a building stone | gear, world | ok |
 | Swet ball (Aether) | 5 | Slime (`#c:slime_balls`), plus spreading grass on dirt | world | ok |
 | Arsenic | 5 | Poison reagent | alchemy | ok |
 | Gravitite (Aether) | 6 | Uplift: a full hit throws the target about three blocks up, less by knockback resistance; Galebrass's Ballast inverted (exile_tinkers:gravitite, #633). Vehicle lift stays levitite's | gear | ok |
 | Echo shard | 6 | Hushed: kills and footsteps make no vibration (sculk, the Warden and listeners don't hear them) | gear | ok (#541) |
+| Echo-bearing ore | 6 | Resonium bound in sculk: the echo resonators that open Apotheosis's deeper enchanting tiers | magic | ok |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
 | Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
