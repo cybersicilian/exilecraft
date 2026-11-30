@@ -274,11 +274,6 @@ dependencies {
     compileOnly 'maven.modrinth:YL57xq9U:KduFYu4t'
     sodiumOuter 'maven.modrinth:AANobbMI:uMOpc5uV'
     compileOnly files(sodiumApiJar).builtBy('sodiumApi')
-    // Immersive Portals 6.0.7 (project zf4Szzx2, version HbBv6YVB; Apache-2.0): see-through portals (compat/portals). The
-    // pack ships the Sodium/Iris/DH compat fork of the same 6.0.7 (pack/mods/immersive-portals-sodium-iris-dh-compat-fork),
-    // whose API classes are byte-identical to this jar. Soft: only compat/portals/ImmersivePortalsBridge names its
-    // classes, behind ModList.isLoaded("immersive_portals_core"); mixin/PortalGateMixin is a @Pseudo mixin.
-    compileOnly 'maven.modrinth:zf4Szzx2:HbBv6YVB'
     // Golem automata (automata/). Friends&Foes neoforge-5.0.5 (project BOCJKD49, version SHNibBGE; CC-BY-NC-ND-4.0):
     // its tuff and copper golems are bodies. Soft: only compat/friendsandfoes names its classes. In the dev run only with
     // -PwithFriendsAndFoes (it needs Resourceful Lib 3.0.12, project G1hIVOrD, version x99nCLTm).

@@ -89,8 +89,7 @@ var extractCreateLibraries = tasks.register('extractCreateLibraries', Copy) {
 }
 
 dependencies {
-    // Only compiled against: the pack ships Immersive Portals and Sable itself (versions as in pack/mods/).
-    compileOnly "maven.modrinth:immersive-portals-neoforge:${immersive_portals_version}"
+    // Only compiled against: the pack ships Sable itself (version as in pack/mods/).
     sableJar "maven.modrinth:sable:${sable_version}"
     compileOnly "maven.modrinth:sable:${sable_version}"
     compileOnly files(layout.buildDirectory.file('sable-companion/sable-companion.jar')).builtBy(extractSableCompanion)

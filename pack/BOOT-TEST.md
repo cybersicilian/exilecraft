@@ -86,7 +86,8 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 
 ## Remaining conflicts and problems
 
-1. **Immersive Portals vs Sable (Create Aeronautics' physics library): fixed by `exile_compat` (#107).** Two clashes,
+1. **Immersive Portals vs Sable (Create Aeronautics' physics library)**, history only: Immersive Portals left the pack on
+   2026-11-30 (#1228) and these patches went with it. It was fixed by `exile_compat` (#107). Two clashes,
    both patched in `mods/exile-compat` only when both mods are loaded (`CompatPatch`), through MixinSquared (nested in
    the compat jar, so the pack needs no entry for it):
    - **a. Collision.** Both `@Redirect` the `Entity.collide` call in `Entity.move`. Sable's

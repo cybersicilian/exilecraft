@@ -9,20 +9,17 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * See-through portals between dimensions, when a portal mod is installed (today Immersive Portals). Every way into
- * another dimension in the pack goes through here: the Descent (Exile Frontier), the Twilight Forest pool
- * ({@code compat/twilight}) and, by Immersive Portals' own config, the End portal. Callers ask {@link #get()} and keep
- * their plain teleport when it is empty, so no portal mod is ever required. Only {@link ImmersivePortalsBridge}
- * touches the portal mod's types, and it loads only when that mod is present.
+ * See-through portals between dimensions, for a portal mod to provide. Every way into another dimension in the pack
+ * asks here: the Descent (Exile Frontier), the Twilight Forest pool ({@code compat/twilight}) and the factory buildings'
+ * doors. Callers ask {@link #get()} and keep their plain teleport when it is empty, so no portal mod is ever required.
+ * None is installed: Immersive Portals left the pack on 2026-11-30 for its render and tick cost (#1228), and its bridge
+ * went with it. A new portal mod plugs in as one implementation returned from {@link #get()}, loaded only when that
+ * mod is (see git history for the Immersive Portals 6.x bridge).
  */
 public interface SeeThroughPortals {
-    /** Immersive Portals' core mod id (its jar also declares {@code imm_ptl} and {@code q_misc_util}). */
-    String IMMERSIVE_PORTALS = "immersive_portals_core";
-
     /** How the far side is turned relative to this one. */
     enum Turn {
         /** Unturned: cross a floor going down and come out going down (the Descent's fall). */
@@ -130,17 +127,8 @@ public interface SeeThroughPortals {
     /** Removes a portal this opened, and its way back. False when no such portal is loaded. */
     boolean close(ServerLevel level, UUID id);
 
-    /** The installed portal mod's bridge, or empty when none is installed. */
+    /** The installed portal mod's bridge, or empty when none is installed (none is today). */
     static Optional<SeeThroughPortals> get() {
-        return Optional.ofNullable(Holder.INSTANCE);
-    }
-
-    /** Lazy holder, so the implementation class (and the portal mod's classes) load only when the mod is present. */
-    final class Holder {
-        private static final SeeThroughPortals INSTANCE = ModList.get() != null
-                && ModList.get().isLoaded(IMMERSIVE_PORTALS) ? new ImmersivePortalsBridge() : null;
-
-        private Holder() {
-        }
+        return Optional.empty();
     }
 }
