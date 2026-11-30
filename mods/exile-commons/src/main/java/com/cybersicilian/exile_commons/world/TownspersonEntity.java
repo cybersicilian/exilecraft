@@ -236,7 +236,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     Optional<Townsperson> talkPerson(ServerLevel level) { return person(level); }
 
-    boolean refusesTalk(ServerLevel level, Player player) { return refusal(level, player).isPresent(); }
+    boolean refusesTalk(ServerLevel level, Player player) { return refuses(level, player); }
 
     private Optional<Townsperson> person(ServerLevel level) {
         for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
@@ -266,6 +266,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     /** True when this person won't serve the player: hostile, or a service gate of theirs is unmet. */
     boolean checkRefusal(ServerLevel server, Player player) {
+        if (TownShop.shunned(player)) return true; // grimy and sick (#909)
         Optional<ServiceGate.Condition> refusal = refusal(server, player);
         town(server).ifPresent(t -> {
             SettlementData data = SettlementData.get(server.getServer());
@@ -276,6 +277,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         });
         refusal.ifPresent(condition -> Cue.say(this, Component.literal("Waiting for: " + condition.detail())));
         return refusal.isPresent();
+    }
+
+    /** True when this person won't serve the player: grimy and sick, hostile, or a service gate of theirs is unmet. */
+    private boolean refuses(ServerLevel server, Player player) {
+        return TownShop.shunned(player) || refusal(server, player).isPresent();
     }
 
     private Optional<ServiceGate.Condition> refusal(ServerLevel server, Player player) {
@@ -315,8 +321,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override public void setTradingPlayer(@Nullable Player player) {
         customer = player;
         if (player == null) stall = null;
-        else if (stall != null && level() instanceof ServerLevel server && refusal(server, player).isPresent()) {
-            stall.offers().forEach(MerchantOffer::setToOutOfStock); // reached through a Trading Post: refused there too
+        else if (level() instanceof ServerLevel server && !bound) {
+            stall = TownShop.reopen(server, getUUID(), stall, player); // priced for this customer
+            if (refuses(server, player)) stall.offers().forEach(MerchantOffer::setToOutOfStock); // a Trading Post too
         }
     }
 
@@ -324,7 +331,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     @Override public MerchantOffers getOffers() {
         if (!(level() instanceof ServerLevel server) || bound) return stall != null ? stall.offers() : new MerchantOffers();
-        if (stall == null || (customer == null && stall.builtAt() != server.getGameTime())) stall = TownShop.open(server, getUUID());
+        if (stall == null || (customer == null && stall.builtAt() != server.getGameTime())) stall = TownShop.open(server, getUUID(), customer);
         return stall.offers();
     }
 
