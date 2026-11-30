@@ -59,7 +59,13 @@ public final class DailyTick {
         }
         SettlementData data = SettlementData.get(server);
         for (SettlementData.Town town : data.towns()) {
-            level(server, town.dimension).ifPresent(l -> spawnPending(l, data, town));
+            level(server, town.dimension).ifPresent(l -> {
+                spawnPending(l, data, town);
+                if (server.getTickCount() % 1200 == 0) {
+                    TownRooms.refresh(l, town);
+                    data.setDirty();
+                }
+            });
         }
         long day = server.overworld().getDayTime() / 24000L;
         if (data.lastDay() < 0) {
