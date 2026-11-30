@@ -2976,3 +2976,17 @@ solving that problem for players, and ideally facilitate emergent and creative g
    roster (ember-hide, thistledown, moonstep, iodine, stormproof). Single-road today: the Moon (rocket only, #1132)
    and the Reach gates (their own power line only, #1131). The boss levers are single-object in their plans (#1130).
 
+
+## Content with no purpose (purpose audit, 30 Nov 2026)
+
+`tools/progression/check_purpose.py` lists kept items nothing uses; the map is [purpose-map.md](purpose-map.md). Ian's calls:
+
+1. **Orphaned mob drops are split by fit** (#1133): each of the 19 drops whose gear or vanilla-brew use was cut becomes a
+   Core alchemy ingredient or a Tinkers modifier, whichever matches its one verb.
+2. **Depth materials are done now, under #347**: the 8 "Tinkers material candidates" get a material or modifier each, or
+   are cut; they don't wait as hooks.
+3. **Unobtainable kept items: check each, cut if no source** (#1135): code-given ones keep a row naming the verb.
+4. **The audit grows to blocks, mobs and structures** (#1136).
+
+Defaults taken without asking: dev and test items shipped in jars are hidden (#1135); broken chains get their step back or
+are cut, item by item (#1134).
