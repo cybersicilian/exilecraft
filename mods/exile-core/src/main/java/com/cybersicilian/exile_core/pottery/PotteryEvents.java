@@ -48,16 +48,15 @@ public final class PotteryEvents {
         if (!player.isShiftKeyDown()) return;
         boolean clay = held.is(PotteryRegistry.CLAY);
         boolean firable = held.is(PotteryRegistry.FIRABLE);
-        if (!clay && !firable) return;
-
-        // into a kiln already set
-        if (firable && clicked.getBlock() instanceof PitKilnBlock) {
+        // into a kiln already set: anything a pit fires (sand, cobblestone...), not only the pottery tag
+        if (clicked.getBlock() instanceof PitKilnBlock && (firable || KilnRecipes.firable(level, held, false))) {
             if (!level.isClientSide() && player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln) {
                 kiln.addPiece(sp, held);
             }
             cancel(e);
             return;
         }
+        if (!clay && !firable) return;
         if (face != Direction.UP || clicked.getBlock() instanceof ClayFormingBlock) return;
         BlockPos at = pos.above();
         if (!level.getBlockState(at).canBeReplaced() || !clicked.isFaceSturdy(level, pos, Direction.UP)) return;

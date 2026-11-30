@@ -8,6 +8,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
@@ -68,7 +69,7 @@ public final class StockpileService implements StockpileAccess {
     }
 
     /** Takes up to {@code want} from the cell (which holds {@code h}); returns how many were taken. */
-    private static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
+    static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
         int t = Math.min(want, h.count());
         if (t <= 0) return 0;
         if (s.is(StockpileRegistry.PILE.get()) && level.getBlockEntity(bp) instanceof StockpilePileBlockEntity p) {
@@ -161,18 +162,47 @@ public final class StockpileService implements StockpileAccess {
 
     // --- item containers ---------------------------------------------------------------------------------------
 
-    /** Item handlers of the items-only containers in the box; a double chest is read once, from one half. */
+    /**
+     * Item handlers of the items-only containers in the box (a double chest is read once, from one half), then the
+     * packs of any pack animal standing in it ({@link PackAnimals}).
+     */
+    /** Positions of block entities inside the box, from its loaded chunks only, in a stable order. */
+    private static List<BlockPos> blockEntitiesIn(Level level, BlockPos min, BlockPos max) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int cx = min.getX() >> 4; cx <= max.getX() >> 4; cx++) {
+            for (int cz = min.getZ() >> 4; cz <= max.getZ() >> 4; cz++) {
+                if (!level.hasChunk(cx, cz)) continue;
+                for (BlockPos p : level.getChunk(cx, cz).getBlockEntities().keySet()) {
+                    if (p.getX() >= min.getX() && p.getX() <= max.getX() && p.getY() >= min.getY() && p.getY() <= max.getY()
+                            && p.getZ() >= min.getZ() && p.getZ() <= max.getZ()) out.add(p);
+                }
+            }
+        }
+        out.sort(java.util.Comparator.comparingInt((BlockPos p) -> p.getY()).thenComparingInt(p -> p.getZ()).thenComparingInt(p -> p.getX()));
+        return out;
+    }
+
     private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max) {
         List<IItemHandler> out = new ArrayList<>();
-        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
-            if (!level.isLoaded(p)) continue;
-            BlockState s = level.getBlockState(p);
-            if (!s.is(StorageRules.ITEMS_ONLY)) continue;
-            if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) continue;
-            IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, p.immutable(), null);
+        // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
+        // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
+        for (BlockPos p : blockEntitiesIn(level, min, max)) {
+            IItemHandler h = container(level, p);
             if (h != null) out.add(h);
         }
+        out.addAll(PackAnimals.handlers(level, min, max));
         return out;
+    }
+
+    /** The store a block entity at {@code p} is, or null: an items-only container, or a remote store's far storage. */
+    @Nullable
+    private static IItemHandler container(Level level, BlockPos p) {
+        // A remote store (a factory building's controller) counts its far storage as stored here.
+        if (level.getBlockEntity(p) instanceof RemoteStore remote) return remote.remoteStore();
+        BlockState s = level.getBlockState(p);
+        if (!s.is(StorageRules.ITEMS_ONLY)) return null;
+        if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) return null;
+        return level.getCapability(Capabilities.ItemHandler.BLOCK, p.immutable(), null);
     }
 
     // --- StockpileAccess ---------------------------------------------------------------------------------------
@@ -243,6 +273,31 @@ public final class StockpileService implements StockpileAccess {
         return kind == null || count == 0 ? ItemStack.EMPTY : kind.copyWithCount(count);
     }
 
+    /** Where {@link #take} would take a matching item first: a stockpile cell, top layer first, then a container. */
+    @Override
+    public Optional<BlockPos> locate(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter) {
+        if (level.isClientSide()) return Optional.empty();
+        BlockPos a = lo(min, max), b = hi(min, max);
+        for (Stockpiles.Area area : areas(level, a, b)) {
+            List<Pos> cells = area.cellsIn(StockpileData.pos(a), StockpileData.pos(b));
+            for (int i = cells.size() - 1; i >= 0; i--) {
+                BlockPos bp = StockpileData.block(cells.get(i));
+                if (!level.isLoaded(bp)) continue;
+                Held h = held(level, bp, level.getBlockState(bp));
+                if (h != null && filter.test(new ItemStack(h.item()))) return Optional.of(bp);
+            }
+        }
+        for (BlockPos p : blockEntitiesIn(level, a, b)) {
+            IItemHandler h = container(level, p);
+            if (h == null) continue;
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (!st.isEmpty() && filter.test(st)) return Optional.of(p.immutable());
+            }
+        }
+        return Optional.empty();
+    }
+
     @Override
     public ItemStack put(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate) {
         if (level.isClientSide() || stack.isEmpty()) return stack;
@@ -251,10 +306,11 @@ public final class StockpileService implements StockpileAccess {
 
         Item item = left.getItem();
         if (item instanceof BlockItem bi && !(bi.getBlock() instanceof EntityBlock)) {
-            int per = StockpileSizeTable.INSTANCE.perCell();
+            StockpileData data = StockpileData.get((ServerLevel) level);
             BlockState place = bi.getBlock().defaultBlockState();
             // Top up what is already there: piles of this block, and single blocks of it (which become piles).
             for (Stockpiles.Area area : areas(level, a, b)) {
+                int per = data.perCell(area);
                 for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
                     if (left.isEmpty() || per < 2) break;
                     BlockPos bp = StockpileData.block(p);

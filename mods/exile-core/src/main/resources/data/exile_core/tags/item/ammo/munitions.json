@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#createbigcannons:big_cannon_projectiles",
+      "required": false
+    },
+    {
+      "id": "#createbigcannons:big_cannon_propellant",
+      "required": false
+    },
+    {
+      "id": "#createbigcannons:big_cannon_cartridges",
+      "required": false
+    },
+    {
+      "id": "#createbigcannons:autocannon_cartridges",
+      "required": false
+    },
+    {
+      "id": "#createbigcannons:autocannon_rounds",
+      "required": false
+    },
+    {
+      "id": "#createbigcannons:autocannon_ammo_containers",
+      "required": false
+    }
+  ]
+}

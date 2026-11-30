@@ -1,0 +1,9 @@
+{
+  "skill": "farming",
+  "entries": {
+    "wok_and_bowl:sticky_rice_crop": {
+      "xp": 3,
+      "calories": 2
+    }
+  }
+}

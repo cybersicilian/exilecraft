@@ -1,0 +1,16 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_duration_down"
+  },
+  "type": "ars_nouveau:glyph"
+}

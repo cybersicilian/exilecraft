@@ -1,0 +1,7 @@
+{
+  "size": 1,
+  "operation": "SET",
+  "icon": "exile_wilderness:slot/empty_atlas_slot",
+  "add_cosmetic": false,
+  "render_toggle": false
+}

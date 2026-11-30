@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:gunpowder"
+    },
+    "P": {
+      "item": "minecraft:blaze_powder"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "PRP",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:overcharged_powder_modifier"
+  }
+}

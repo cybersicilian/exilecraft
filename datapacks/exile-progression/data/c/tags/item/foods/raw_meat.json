@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "amcdelight:fowl_cut",
+      "required": false
+    },
+    {
+      "id": "amcdelight:game_cut",
+      "required": false
+    },
+    {
+      "id": "amcdelight:kangaroo_cuts",
+      "required": false
+    },
+    {
+      "id": "amcdelight:moose_cuts",
+      "required": false
+    },
+    {
+      "id": "amcdelight:predator_cut",
+      "required": false
+    },
+    {
+      "id": "amcdelight:reptile_cut",
+      "required": false
+    },
+    {
+      "id": "amcdelight:small_game_cut",
+      "required": false
+    },
+    {
+      "id": "accdelight:gloom_cut",
+      "required": false
+    },
+    {
+      "id": "accdelight:saurian_cutlet",
+      "required": false
+    }
+  ]
+}

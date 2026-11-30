@@ -7,6 +7,7 @@
   },
   "work_block": "minecraft:lectern",
   "skin": "exile_frontier:textures/entity/resident/archivist.png",
+  "slim": true,
   "room": "bedroom",
   "dialogue": {
     "greet": [
@@ -21,5 +22,15 @@
   },
   "goods": [
     "paper"
-  ]
+  ],
+  "likes": [
+    "scribe",
+    "exile_frontier:wayfinder"
+  ],
+  "dislikes": [
+    "#c:is_swamp"
+  ],
+  "verb": {
+    "id": "exile_commons:study"
+  }
 }

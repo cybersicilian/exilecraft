@@ -4,11 +4,12 @@ package com.cybersicilian.exile.rules;
  * Carried slots (design bible: Inventory; design call 3 in docs/progression/DESIGN-CALLS.md, #16, #95).
  *
  * <p>The player's own inventory is vanilla's 36 slots: the hotbar (0-8) and three main rows (9-35). Only the hotbar and
- * one main row are ever open (18 slots); the other rows stay locked. Growth comes from one worn backpack (Sophisticated
+ * one main row are open at the start (18 slots); perks open the other two ({@link #openRows}, Tailoring's pockets,
+ * 2026-11-29). Most growth comes from one worn backpack (Sophisticated
  * Backpacks, in the Curios back slot), whose four tiers add 9, 18, 27 and 36 slots (set in the pack's
  * {@code sophisticatedbackpacks-server.toml}), so the carried total meets the design's steps: {@link #STEP_SLOTS} at
- * the acts in {@link #STEP_ACT}. One system grows carried storage, not two. Rows open from the hotbar upward: the first
- * open row is the bottom one on screen (slots 27-35), then 18-26, then 9-17 (only operators open more, for testing).
+ * the acts in {@link #STEP_ACT}. Rows open from the hotbar upward: the first open row is the bottom one on screen
+ * (slots 27-35), then 18-26, then 9-17.
  * Slots outside 0-35 (armour 36-39, offhand 40) are never locked.
  */
 public final class Inventory {
@@ -27,6 +28,11 @@ public final class Inventory {
     public static final int START_ROWS = 1;
 
     private Inventory() {}
+
+    /** Main rows open with {@code granted} extra rows from perks (operators may set more for testing). */
+    public static int openRows(int granted) {
+        return clampRows(START_ROWS + Math.max(0, granted));
+    }
 
     /** Carried slots at the latest inventory step reached by {@code act}. */
     public static int slotsForAct(int act) {

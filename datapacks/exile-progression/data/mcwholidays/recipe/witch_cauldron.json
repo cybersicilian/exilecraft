@@ -1,0 +1,20 @@
+{
+  "key": {
+    "F": {
+      "item": "minecraft:iron_nugget"
+    },
+    "W": {
+      "item": "exile_core:cauldron"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "FWF",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mcwholidays:witch_cauldron"
+  },
+  "type": "minecraft:crafting_shaped"
+}

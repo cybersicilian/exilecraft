@@ -1,0 +1,25 @@
+{
+  "ingredients": [
+    {
+      "item": "vinery:clark_wine"
+    },
+    {
+      "item": "vinery:chenet_wine"
+    },
+    {
+      "item": "vinery:bolvar_wine"
+    }
+  ],
+  "juice": {
+    "amount": 25,
+    "type": "white_general"
+  },
+  "result": {
+    "count": 1,
+    "id": "vinery:jellie_wine"
+  },
+  "type": "vinery:wine_fermentation",
+  "wine_bottle": {
+    "required": true
+  }
+}

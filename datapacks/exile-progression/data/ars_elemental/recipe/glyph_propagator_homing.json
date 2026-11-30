@@ -1,0 +1,16 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:manipulation_essence"
+    },
+    {
+      "item": "ars_elemental:glyph_homing_projectile"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_elemental:glyph_propagator_homing"
+  },
+  "type": "ars_nouveau:glyph"
+}

@@ -18,8 +18,9 @@ Ledger: `mechanic:exile_tinkers:act0_first_hour` and the binding rows in `docs/p
 | 9 | First tool: a dagger | knife blade + tool handle (two sticks stacked) | Tinker Station. **A dagger needs no binding**, so there is no knife-needs-a-binding-needs-a-knife loop. With it grass gives fibre 3 in 4, one or two at a time |
 | 10 | First bound tool: a hand axe | knapped axe head + handle + cordage binding (two cordage) | Second flint from the barrels, or a hard loose rock |
 | 11 | Bark strips | an axe (or any bark-bound tool) on a log | Every log stripped sheds one; two make a bark binding |
-| 12 | Hunt | the dagger | Adult cows, pigs, sheep, goats, horses, llamas and camels drop one or two **rawhide strips**; two make a rawhide binding. Three hides and cordage make a **hide sack** |
-| 13 | Fire, clay, storage | bow drill (sticks and cordage); clay from riverbanks | Campfire, then clay forming and a pit kiln: **crocks and jars** for food |
+| 12 | Hunt | the dagger | Adult cows, pigs, sheep, goats, horses, llamas and camels drop one or two **rawhide strips**; two make a rawhide binding. Three hides and cordage make a **hide sack**. Animals that dropped leather drop a **raw hide** instead |
+| 13 | Drying rack, tanning | a stick, a cordage, two planks; a raw hide and two bark strips | Stump, free 2x2: stick and cordage over two planks of a wood make that wood's **drying rack**. A raw hide with two bark strips is a **barked hide**; hung on the rack it dries to **leather** (about 8 minutes; sun, wind and a fire below speed it, rain on an open rack stops it). A raw hide hung bare dries to three rawhide strips. Meat dries to jerky, herbs for tea |
+| 14 | Fire, clay, storage | bow drill (sticks and cordage); clay from riverbanks | Campfire, then clay forming and a pit kiln: **crocks and jars** for food |
 
 ## The three bindings
 
@@ -28,10 +29,11 @@ All tier 0, no stats (bindings carry none in Tinkers 3.12), each with a trait th
 - **Cordage** (`exile_tinkers:cordage`), trait **Retwined**: the binding frays and is twisted back; the tool repairs
   at the Tinker Station with plant fibre (six to a material unit) or cordage. Tinkers' own `material_repair` module,
   as on string's Stringy.
-- **Bark** (`exile_tinkers:bark`), trait Tinkers' **Stripping**: a bark-bound tool strips logs, scrapes copper and
-  takes off wax, whatever its head, so bark brings more bark.
-- **Rawhide** (`exile_tinkers:rawhide`), trait Tinkers' **Hydraulic**: rawhide shrinks tight when wet, and the tool
-  mines faster in rain and much faster underwater.
+- **Bark** (`exile_tinkers:bark`), traits Tinkers' **Stripping** and our **Kindling**: a bark-bound tool strips
+  logs, scrapes copper and takes off wax, whatever its head, so bark brings more bark; once it breaks it burns as
+  kindling in any fire (`modifier/Kindling`, #212).
+- **Rawhide** (`exile_tinkers:rawhide`), trait **Shrink-tight** (#212): rawhide shrinks tight when wet, so a tool
+  used standing in water or out in the rain wears half as fast.
 
 ## Unverified
 

@@ -1,8 +1,6 @@
 {
   "values": [
-    "minecraft:flint",
-    "minecraft:obsidian",
-    "#exile_tinkers:loose_rocks",
-    "#exile_tinkers:knapping/verdigris_chert"
+    "#exile_tinkers:hard_knapping_stones",
+    "#exile_tinkers:soft_knapping_stones"
   ]
 }

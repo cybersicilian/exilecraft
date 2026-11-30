@@ -51,6 +51,7 @@ public final class StockpileRegistry {
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        Ropes.ATTACHMENTS.register(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(StockpilePayloads.View.TYPE, StockpilePayloads.View.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> StockpileClient.openView(msg)))
@@ -58,6 +59,7 @@ public final class StockpileRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) StockpileView.take(sp, msg);
                         })));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(StockpileGameTest.class));
         NeoForge.EVENT_BUS.register(new StockpileWatcher());
         NeoForge.EVENT_BUS.register(new StockpileEvents());
     }

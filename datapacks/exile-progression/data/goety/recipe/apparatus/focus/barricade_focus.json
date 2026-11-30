@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "c:storage_blocks/amethyst"
+    },
+    {
+      "item": "goety:magic_emerald"
+    },
+    {
+      "tag": "c:stones"
+    },
+    {
+      "tag": "c:stones"
+    },
+    {
+      "tag": "c:stones"
+    },
+    {
+      "tag": "c:stones"
+    },
+    {
+      "tag": "c:storage_blocks/amethyst"
+    },
+    {
+      "item": "minecraft:tnt"
+    }
+  ],
+  "reagent": {
+    "item": "goety:empty_focus"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:barricade_focus"
+  },
+  "sourceCost": 10
+}

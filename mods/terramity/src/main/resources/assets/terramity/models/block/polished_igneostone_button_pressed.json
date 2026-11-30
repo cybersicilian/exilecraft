@@ -1,0 +1,8 @@
+{
+  "parent": "block/button_pressed",
+  "textures": {
+    "particle": "terramity:block/polished_igneostone",
+    "texture": "terramity:block/polished_igneostone"
+  },
+  "render_type": "solid"
+}

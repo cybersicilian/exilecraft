@@ -1,0 +1,7 @@
+{
+  "parent": "chipped:block/dark_oak_torch",
+  "textures": {
+    "particle": "exile_compat:block/snuffed/chipped/torch/dark_oak_torch",
+    "torch": "exile_compat:block/snuffed/chipped/torch/dark_oak_torch"
+  }
+}

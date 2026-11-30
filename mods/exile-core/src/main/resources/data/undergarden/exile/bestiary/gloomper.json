@@ -1,0 +1,17 @@
+{
+  "entity": "undergarden:gloomper",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "undergarden:dense_forest",
+    "undergarden:forgotten_field",
+    "undergarden:gronglegrowth",
+    "undergarden:indigo_mushroom_bog",
+    "undergarden:smogstem_forest",
+    "undergarden:veil_mushroom_bog",
+    "undergarden:wigglewood_forest"
+  ],
+  "drops": "undergarden:entities/gloomper",
+  "lore": "exile_core.bestiary.undergarden.gloomper.lore",
+  "behaviour": "exile_core.bestiary.undergarden.gloomper.behaviour"
+}

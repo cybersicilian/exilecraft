@@ -1,0 +1,95 @@
+package com.cybersicilian.exile_legends.raids.invasion;
+
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import java.util.Optional;
+import java.util.Random;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
+
+/** Puts invaders in the world and moves them: musters a wave on one side, marches it on the centre, breaches. */
+final class InvasionSpawner {
+    /** A wave musters this far from the town's centre. */
+    static final int MUSTER = 48;
+    /** Persistent-data key naming the invasion run an invader belongs to. */
+    static final String TAG = "exile_legends_invasion";
+    private static final Random RNG = new Random();
+
+    private InvasionSpawner() {
+    }
+
+    /** A ticking surface spot {@link #MUSTER} out at {@code angle}, else the nearest of seven others round the town. */
+    static Optional<BlockPos> muster(ServerLevel level, BlockPos center, double angle) {
+        for (int i = 0; i < 8; i++) {
+            double a = angle + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * Math.PI / 4;
+            BlockPos p = new BlockPos(center.getX() + (int) (Math.cos(a) * MUSTER), center.getY(),
+                    center.getZ() + (int) (Math.sin(a) * MUSTER));
+            if (level.isPositionEntityTicking(p)) return Optional.of(surface(level, p));
+        }
+        return Optional.empty();
+    }
+
+    static BlockPos surface(ServerLevel level, BlockPos p) {
+        return new BlockPos(p.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ()), p.getZ());
+    }
+
+    /** One invader of {@code group} near {@code at}, tagged with the run; null if the entity id isn't a mob. */
+    static Mob spawn(ServerLevel level, BlockPos at, InvasionDefinition.Group group, java.util.UUID run) {
+        ResourceLocation id = ResourceLocation.tryParse(group.entity());
+        Optional<EntityType<?>> type = id == null ? Optional.empty() : EntityType.byString(id.toString());
+        if (type.isEmpty() || !(type.get().create(level) instanceof Mob m)) return null;
+        BlockPos p = surface(level, at.offset(RNG.nextInt(9) - 4, 0, RNG.nextInt(9) - 4));
+        m.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, RNG.nextFloat() * 360F, 0F);
+        m.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null);
+        m.setPersistenceRequired();
+        for (EquipmentSlot slot : EquipmentSlot.values()) m.setDropChance(slot, 0F);
+        m.getPersistentData().putUUID(TAG, run);
+        targetTownsfolk(m);
+        level.addFreshEntityWithPassengers(m);
+        return m;
+    }
+
+    /** Invaders go for townspeople too, not only players and golems: a town's people are what's defended. */
+    static void targetTownsfolk(Mob m) {
+        m.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(m, TownspersonEntity.class, true));
+    }
+
+    /** With nobody to fight, walk on the centre. */
+    static void march(Mob m, BlockPos center) {
+        if (m.getTarget() != null || !m.getNavigation().isDone()) return;
+        if (m.distanceToSqr(Vec3.atBottomCenterOf(center)) <= 12 * 12) return;
+        m.getNavigation().moveTo(center.getX() + 0.5, center.getY(), center.getZ() + 0.5, 1.0);
+    }
+
+    /**
+     * A breacher that has stopped short of the centre breaks the soft block in front of it, at the feet or the head
+     * (doors, planks, glass; never stone). Obeys mob griefing.
+     */
+    static void breach(ServerLevel level, Mob m, BlockPos center) {
+        if (m.getTarget() != null || !m.getNavigation().isDone()) return;
+        if (m.distanceToSqr(Vec3.atBottomCenterOf(center)) <= 8 * 8) return;
+        if (!EventHooks.canEntityGrief(level, m)) return;
+        Direction toward = Direction.getNearest(center.getX() - m.getX(), 0, center.getZ() - m.getZ());
+        BlockPos front = m.blockPosition().relative(toward);
+        for (BlockPos p : new BlockPos[]{front, front.above()}) {
+            BlockState s = level.getBlockState(p);
+            if (s.isAir() || !s.getFluidState().isEmpty()) continue;
+            if (!InvasionPlan.breakable(s.getDestroySpeed(level, p), s.getBlock().getExplosionResistance())) continue;
+            level.playSound(null, p, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1F, 0.9F);
+            level.destroyBlock(p, true, m);
+            return;
+        }
+    }
+}

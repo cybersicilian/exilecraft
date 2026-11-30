@@ -23,6 +23,8 @@ public final class ReeveData extends SavedData {
     final Map<UUID, UUID> reeves = new HashMap<>();
     final List<Ask> asks = new ArrayList<>();
     final Set<String> met = new HashSet<>();
+    /** The day each town was last struck by each kind of disaster, keyed "town/kind" (relief/ReliefHooks). */
+    final Map<String, Long> struck = new HashMap<>();
     long nextId = 1;
 
     public static ReeveData get(MinecraftServer server) {
@@ -39,12 +41,30 @@ public final class ReeveData extends SavedData {
         return asks.stream().filter(a -> a.town.equals(town)).toList();
     }
 
+    /** The reeve's own asks for a town, without relief. */
+    public List<Ask> ordinary(UUID town) {
+        return asks.stream().filter(a -> a.town.equals(town) && !a.isRelief()).toList();
+    }
+
+    /** The relief asks standing for a town. */
+    public List<Ask> relief(UUID town) {
+        return asks.stream().filter(a -> a.town.equals(town) && a.isRelief()).toList();
+    }
+
+    public List<Ask> asks() {
+        return asks;
+    }
+
+    public Map<String, Long> struck() {
+        return struck;
+    }
+
     /** For a Commons ServiceGate context: has this ask (by its ledger objective) been met? */
     public boolean objectiveDone(String objective) {
         return met.contains(objective);
     }
 
-    String newId() {
+    public String newId() {
         setDirty();
         return Long.toString(nextId++, 36);
     }
@@ -64,6 +84,10 @@ public final class ReeveData extends SavedData {
             t.putInt("delivered", a.delivered);
             t.putLong("posted", a.posted);
             t.putLong("due", a.due);
+            if (a.relief != null) t.putString("relief", a.relief);
+            CompoundTag g = new CompoundTag();
+            a.givers.forEach((who, n) -> g.putInt(who.toString(), n));
+            if (!g.isEmpty()) t.put("givers", g);
             list.add(t);
         }
         tag.put("asks", list);
@@ -71,6 +95,9 @@ public final class ReeveData extends SavedData {
         met.forEach(m -> done.add(StringTag.valueOf(m)));
         tag.put("met", done);
         tag.putLong("nextId", nextId);
+        CompoundTag st = new CompoundTag();
+        struck.forEach(st::putLong);
+        tag.put("struck", st);
         return tag;
     }
 
@@ -81,12 +108,16 @@ public final class ReeveData extends SavedData {
         for (Tag raw : tag.getList("asks", Tag.TAG_COMPOUND)) {
             CompoundTag t = (CompoundTag) raw;
             Ask a = new Ask(t.getString("id"), t.getUUID("town"), t.getString("commodity"), t.getInt("amount"),
-                    t.getLong("posted"), t.getLong("due"));
+                    t.getLong("posted"), t.getLong("due"), t.contains("relief") ? t.getString("relief") : null);
             a.delivered = t.getInt("delivered");
+            CompoundTag g = t.getCompound("givers");
+            for (String k : g.getAllKeys()) a.givers.put(UUID.fromString(k), g.getInt(k));
             d.asks.add(a);
         }
         for (Tag m : tag.getList("met", Tag.TAG_STRING)) d.met.add(m.getAsString());
         d.nextId = Math.max(1, tag.getLong("nextId"));
+        CompoundTag st = tag.getCompound("struck");
+        for (String k : st.getAllKeys()) d.struck.put(k, st.getLong(k));
         return d;
     }
 }

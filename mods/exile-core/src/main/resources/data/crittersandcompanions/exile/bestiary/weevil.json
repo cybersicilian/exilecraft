@@ -1,0 +1,11 @@
+{
+  "entity": "crittersandcompanions:weevil",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_forest",
+    "#c:is_lush"
+  ],
+  "lore": "exile_core.bestiary.crittersandcompanions.weevil.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.weevil.behaviour"
+}

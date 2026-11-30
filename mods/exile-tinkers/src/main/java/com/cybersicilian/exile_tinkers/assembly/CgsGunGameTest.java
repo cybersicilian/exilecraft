@@ -1,0 +1,160 @@
+package com.cybersicilian.exile_tinkers.assembly;
+
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
+import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Create: Gunsmithing's guns on the bench, headless, with Create, CGS and NTGL on the runtime
+ * ({@code ORG_GRADLE_PROJECT_withGuns=true}; skipped without them, #490): a barrel, lock, stock, precision mechanism
+ * and empty air tank make a nailgun; and the barrel's metal scales the damage NTGL reads from the stack's override
+ * ({@code compat/ntgl/NtglGuns}). Names only our classes and vanilla's, so it loads in runs without CGS.
+ */
+@GameTestHolder(ExileTinkers.MODID)
+@PrefixGameTestTemplate(false)
+public final class CgsGunGameTest {
+    private CgsGunGameTest() {
+    }
+
+    @GameTest(template = "empty")
+    public static void nailgunPlanBuilds(GameTestHelper helper) {
+        if (skipped(helper)) {
+            return;
+        }
+        ServerLevel level = helper.getLevel();
+        // a logged-in player, not a FakePlayer, so the build pays Gunsmithing XP (#548)
+        ServerPlayer smith = com.cybersicilian.exile_core.api.MockPlayers.join(helper, "cgs_smith");
+        try {
+            nailgun(helper, level, smith);
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(smith);
+        }
+    }
+
+    private static void nailgun(GameTestHelper helper, ServerLevel level, ServerPlayer smith) {
+        BlockPos top = new BlockPos(1, 2, 1);
+        helper.setBlock(top.below(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tconstruct:tinker_station")));
+        helper.setBlock(top, Assembly.ASSEMBLY.get().defaultBlockState().setValue(AssemblyBlock.FACING, Direction.EAST));
+        AssemblyBlockEntity bench = (AssemblyBlockEntity) helper.getBlockEntity(top);
+        for (ItemStack laid : List.of(GunAssemblyGameTest.part(Gunsmith.BARREL.get(), "tconstruct:steel"),
+                GunAssemblyGameTest.part(Gunsmith.LOCK.get(), "tconstruct:iron"),
+                GunAssemblyGameTest.part(Gunsmith.STOCK.get(), "tconstruct:wood"),
+                new ItemStack(item("create:precision_mechanism")), new ItemStack(item("cgs:tank_empty")))) {
+            if (!bench.add(smith, laid)) {
+                helper.fail("the bench refused " + laid);
+                return;
+            }
+        }
+        if (!bench.preview().is(item("cgs:nailgun"))) {
+            helper.fail("expected the nailgun's ghost, got " + bench.preview());
+            return;
+        }
+        long t = level.getGameTime() + 1;
+        for (int i = 0; i <= bench.joint().drives() && helper.getBlockEntity(top) instanceof AssemblyBlockEntity; i++) {
+            t = GunAssemblyGameTest.straight(t + 1, bench.phase());
+            bench.strike(smith, 0.0, t);
+        }
+        ItemStack nailgun = GunAssemblyGameTest.popped(helper, top, item("cgs:nailgun"));
+        GunBuild build = nailgun.isEmpty() ? null : nailgun.get(Gunsmith.GUN_BUILD.get());
+        if (build == null || !build.barrel().material().equals("tconstruct:steel") || damage(nailgun) <= 0) {
+            helper.fail("expected a nailgun with a steel barrel and NTGL damage, got " + nailgun + " " + build);
+            return;
+        }
+        if (com.cybersicilian.exile_core.data.ExileXp.of(smith).xp(com.cybersicilian.exile.rules.Skill.GUNSMITHING) <= 0) {
+            helper.fail("building a gun paid no Gunsmithing XP");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** A shot landed with a gun in hand trains Gunnery, not Archery (#548). */
+    @GameTest(template = "empty")
+    public static void gunShotsTrainGunnery(GameTestHelper helper) {
+        if (skipped(helper)) {
+            return;
+        }
+        ServerPlayer shooter = com.cybersicilian.exile_core.api.MockPlayers.join(helper, "cgs_shooter");
+        try {
+            var target = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+            target.setNoAi(true);
+            shooter.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(item("cgs:nailgun")));
+            var round = new net.minecraft.world.entity.projectile.Arrow(helper.getLevel(), shooter,
+                    new ItemStack(net.minecraft.world.item.Items.ARROW), null);
+            target.hurt(shooter.damageSources().arrow(round, shooter), 4);
+            var xp = com.cybersicilian.exile_core.data.ExileXp.of(shooter);
+            if (xp.xp(com.cybersicilian.exile.rules.Skill.GUNNERY) <= 0) helper.fail("a gun's shot paid no Gunnery XP");
+            else if (xp.xp(com.cybersicilian.exile.rules.Skill.ARCHERY) > 0) helper.fail("a gun's shot trained Archery");
+            else helper.succeed();
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(shooter);
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void barrelMetalSetsNailgunDamage(GameTestHelper helper) {
+        if (skipped(helper)) {
+            return;
+        }
+        double copper = damage(built(helper, "tconstruct:copper"));
+        double iron = damage(built(helper, "tconstruct:iron"));
+        double steel = damage(built(helper, "tconstruct:steel"));
+        if (!(copper > 0 && copper < iron && iron < steel)) {
+            helper.fail("nailgun damage by barrel: copper " + copper + ", iron " + iron + ", steel " + steel);
+            return;
+        }
+        helper.succeed();
+    }
+
+    static boolean skipped(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("cgs") || !ModList.get().isLoaded("ntgl")) {
+            ExileTinkers.LOGGER.info("CGS GameTest skipped: Create: Gunsmithing not on the runtime (ORG_GRADLE_PROJECT_withGuns=true)");
+            helper.succeed();
+            return true;
+        }
+        return false;
+    }
+
+    private static ItemStack built(GameTestHelper helper, String barrel) {
+        ItemStack gun = new ItemStack(item("cgs:nailgun"));
+        GunBuild.Piece plain = new GunBuild.Piece("tconstruct:iron", ForgeQuality.PLAIN);
+        Gunsmith.rebuild(gun, new GunBuild(new GunBuild.Piece(barrel, ForgeQuality.PLAIN), plain,
+                new GunBuild.Piece("tconstruct:wood", ForgeQuality.PLAIN), ForgeQuality.PLAIN, ForgeQuality.PLAIN),
+                helper.getLevel().registryAccess());
+        return gun;
+    }
+
+    /** The first ammo's projectile damage in the stack's NTGL override; 0 when it has none. */
+    @SuppressWarnings("unchecked")
+    static double damage(ItemStack gun) {
+        DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(
+                ResourceLocation.parse("ntgl:weapon_component"));
+        Object value = type == null ? null : gun.get((DataComponentType<Object>) type);
+        if (!(value instanceof CompoundTag weapon)) {
+            return 0;
+        }
+        CompoundTag ammo = weapon.getCompound("Gun").getCompound("AmmoData");
+        return ammo.getAllKeys().stream().sorted().findFirst()
+                .map(k -> (double) ammo.getCompound(k).getCompound("projectile").getFloat("Damage")).orElse(0.0);
+    }
+
+    static Item item(String id) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+    }
+}

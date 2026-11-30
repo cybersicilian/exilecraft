@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "artifacts"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/molten_skull",
+  "parts": [
+    "artifacts:obsidian_skull",
+    "artifacts:fire_gauntlet"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:silver_coin"
+    },
+    {
+      "item": "exile_frontier:scorchsteel_ingot"
+    }
+  ]
+}

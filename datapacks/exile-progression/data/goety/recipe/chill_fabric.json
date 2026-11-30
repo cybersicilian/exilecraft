@@ -1,0 +1,20 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:strings"
+    },
+    {
+      "tag": "c:strings"
+    },
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "result": {
+    "id": "goety:chill_fabric"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

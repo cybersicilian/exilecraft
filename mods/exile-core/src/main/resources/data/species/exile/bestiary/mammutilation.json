@@ -1,0 +1,14 @@
+{
+  "entity": "species:mammutilation",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:frozen_peaks",
+    "minecraft:ice_spikes",
+    "minecraft:frozen_river",
+    "minecraft:frozen_ocean"
+  ],
+  "lore": "exile_core.bestiary.species.mammutilation.lore",
+  "behaviour": "exile_core.bestiary.species.mammutilation.behaviour"
+}

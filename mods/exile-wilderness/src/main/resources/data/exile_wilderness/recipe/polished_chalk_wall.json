@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:polished_chalk"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "exile_wilderness:polished_chalk_wall"
+  }
+}

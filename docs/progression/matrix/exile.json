@@ -1,0 +1,362 @@
+{
+  "family": "exile",
+  "about": "Our own mods. They are the hubs: skills, stations, coins, towns and the Frontier bosses are what most other mods plug into. Other families reference these ids in their 'takes'.",
+  "mods": {
+    "exile_core": {
+      "name": "Exile Core",
+      "subsystems": {
+        "skills": {"name": "Skills (21)", "pillar": "survive", "act": 0,
+          "root": "The player has every skill at level 1 from the first minute.",
+          "role": "Every verb levels a skill and every skill gates a tier: the one progression clock under all the mods."},
+        "stations": {"name": "Stations", "pillar": "make", "act": 0,
+          "root": "The crafting stump and the hand are there at landfall.",
+          "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"}
+          ]},
+        "body": {"name": "Body: calories, stomach, continence, sickness, adrenaline", "pillar": "survive", "act": 0,
+          "root": "The body runs from the first minute.",
+          "role": "Hunger is calories and a stomach, waste is a meter, sickness and adrenaline change what the body can do: the need every food and medicine mod answers.",
+          "takes": [
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "exile_core:alchemy", "via": "hook", "what": "draughts and flasks treat sickness and change what the body can do"},
+            {"from": "exile_core:climate", "via": "hook", "what": "heat and cold reach the body"}
+          ]},
+        "food": {"name": "Food: calories and spoilage", "pillar": "survive", "act": 0,
+          "role": "Every food item has calories and a spoil time from one table, so every food mod's dishes are comparable.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "crops and meat"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the kitchen station"},
+            {"from": "mowziesmobs:creatures", "via": "drop", "what": "glowing jelly (foods/mowziesmobs.json)"},
+            {"from": "twilightforest:drying", "via": "material", "what": "jerky from the drying rack (foods/twilightforest.json)"},
+            {"from": "twilightforest:dimension", "via": "drop", "what": "Twilight berries, venison and dishes (foods/twilightforest.json)"},
+            {"from": "naturalist:animals", "via": "drop", "what": "wild meats with calories and food poisoning"},
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "wild meats and fish"},
+            {"from": "tide:fishing", "via": "drop", "what": "Tide's fish"},
+            {"from": "spawn:creatures", "via": "drop", "what": "fish, clams, dodo and their dishes (foods/spawn.json)"},
+            {"from": "species:creatures", "via": "drop", "what": "wraptor eggs and birtday cake (foods/species.json)"},
+            {"from": "duckling:ducks", "via": "drop", "what": "duck meat and duck eggs (foods/duckling.json)"}
+          ]},
+        "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
+          "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "wood and charcoal fuel"}
+          ]},
+        "pottery": {"name": "Clay forming, kiln firing, mould casting", "pillar": "make", "act": 0,
+          "role": "Act 0 hand-industry: clay vessels, the kiln, and copper cast in moulds before any machine.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "material", "what": "clay"},
+            {"from": "exile_core:fire", "via": "power", "what": "kiln heat"}
+          ]},
+        "alchemy": {"name": "Alchemy: cauldron, flasks, draughts", "pillar": "magic", "act": 1,
+          "role": "The pack's one potion system: ingredients mapped on a cauldron, finishes and flasks; replaces vanilla brewing.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Alchemy"},
+            {"from": "chemlib:elements", "via": "material", "what": "elements and compounds as reagents"},
+            {"from": "naturalist:animals", "via": "drop", "what": "fat and elastic tendon in the roster"},
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "the scorpion's poison gland"},
+            {"from": "quark:critters", "via": "drop", "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster"},
+            {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"}
+          ]},
+        "racks": {"name": "Racks and the brew shelf", "pillar": "store", "act": 0,
+          "role": "Storage you can see: weapons, armour and brews kept where they show (the brew shelf, bottles set down on a surface), read by nearby storage.",
+          "takes": [
+            {"from": "exile_core:alchemy", "via": "host", "what": "brews stacked on the shelf and stood on surfaces (#686)"}
+          ]},
+        "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
+          "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
+          "takes": [
+            {"from": "exile_core:home", "via": "hook", "what": "piles inside a home's bounds"}
+          ]},
+        "ledger": {"name": "The Ledger", "pillar": "survive", "act": 0,
+          "root": "Every player wakes with one.",
+          "role": "The one guide book: hints, the bestiary and recipes in one place; every mod's guide or quest book is hidden in its favour.",
+          "leaf": "A reader, not a resource: it shows the other systems."},
+        "hints": {"name": "Hints", "pillar": "survive", "act": 0,
+          "role": "Contextual first-time tips in the Ledger, fired by what the player touches.",
+          "leaf": "Feedback to the player.",
+          "takes": [
+            {"from": "exile_core:ledger", "via": "hook", "what": "pages to point at"}
+          ]},
+        "wiring": {"name": "Wiring: four colours, redstone on electricity", "pillar": "power", "act": 3,
+          "role": "One energy wire with four colours that share a tile; switches and sensors need power, so redstone is part of the grid.",
+          "takes": [
+            {"from": "createaddition:power", "via": "power", "what": "FE from the first electricity"},
+            {"from": "minecraft:redstone", "via": "hook", "what": "dust, repeaters and comparators carry signal on the powered wire"}
+          ]},
+        "congruency": {"name": "Congruency", "pillar": "make", "act": 0,
+          "root": "A data rule, active from the start.",
+          "role": "Siblings share tags, fuel, compost, food and tool behaviour, so every mod's variant of a thing works like the others.",
+          "leaf": "A rule that shapes the others."},
+        "finite": {"name": "Finite world", "pillar": "explore", "act": 0,
+          "root": "A world rule.",
+          "role": "No infinite fluid, ore or mob farm before Act 7: every source runs dry, so the player has to move and trade.",
+          "leaf": "A rule that shapes the others."},
+        "home": {"name": "Rooms and home score", "pillar": "settle", "act": 0,
+          "role": "One room rule (enclosed, lit, furnished) and a home score that towns, residents and comfort read.",
+          "takes": [
+            {"from": "minecraft:building", "via": "host", "what": "scored as furniture (exile/furniture/minecraft.json)"},
+            {"from": "chipped:variants", "via": "host", "what": "scored as furniture (exile/furniture/chipped.json)"},
+            {"from": "chiselsandbits:bits", "via": "host", "what": "scored as furniture (exile/furniture/chiselsandbits.json)"},
+            {"from": "framedblocks:shapes", "via": "host", "what": "scored as furniture (exile/furniture/framedblocks.json)"},
+            {"from": "createdeco:metal_decor", "via": "host", "what": "scored as furniture (exile/furniture/createdeco.json)"},
+            {"from": "dndecor:palette", "via": "host", "what": "scored as furniture (exile/furniture/dndecor.json)"},
+            {"from": "interiors:seats", "via": "host", "what": "scored as furniture (exile/furniture/interiors.json)"},
+            {"from": "createharmonics:jukebox", "via": "host", "what": "scored as furniture (exile/furniture/createharmonics.json)"},
+            {"from": "bits_n_bobs:lights_and_tiles", "via": "host", "what": "scored as furniture (exile/furniture/bits_n_bobs.json)"},
+            {"from": "quark:building_blocks", "via": "host", "what": "scored as furniture (exile/furniture/quark.json)"},
+            {"from": "supplementaries:decor", "via": "host", "what": "scored as furniture (exile/furniture/supplementaries.json)"},
+            {"from": "amendments:placed_items", "via": "host", "what": "scored as furniture (exile/furniture/amendments.json)"},
+            {"from": "storagedrawers:drawers", "via": "host", "what": "scored as furniture (exile/furniture/storagedrawers.json)"},
+            {"from": "butterflies:bugs", "via": "host", "what": "scored as furniture (exile/furniture/butterflies.json)"},
+            {"from": "farmersdelight:pantry", "via": "host", "what": "scored as furniture (exile/furniture/farmersdelight.json)"},
+            {"from": "light_bulb_addon_create_crafts_and__addions:fittings", "via": "host", "what": "scored as furniture (exile/furniture/light_bulb_addon_create_crafts_and__addions.json)"},
+            {"from": "create_things_and_misc:decor", "via": "host", "what": "scored as furniture (exile/furniture/create_things_and_misc.json)"},
+            {"from": "handcrafted:furniture", "via": "host", "what": "scored as furniture (exile/furniture/handcrafted.json)"},
+            {"from": "mcwfurnitures:furniture", "via": "host", "what": "scored as furniture (exile/furniture/mcwfurnitures.json)"},
+            {"from": "mcwholidays:holidays", "via": "host", "what": "scored as furniture (exile/furniture/mcwholidays.json)"},
+            {"from": "mcwlights:lights", "via": "host", "what": "scored as furniture (exile/furniture/mcwlights.json)"}
+          ]},
+        "kits": {"name": "Backgrounds and starter kits", "pillar": "survive", "act": 0,
+          "root": "Chosen at the first wake.",
+          "role": "A background picks a starting kit and skill lean, so each player starts on a different verb.",
+          "leaf": "A start, not a resource."},
+        "climate": {"name": "Climate", "pillar": "survive", "act": 0,
+          "role": "Temperature from season, biome and altitude reaches the body; shelter and clothing answer it.",
+          "takes": [
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "the season"},
+            {"from": "weather2:storms", "via": "hook", "what": "Sky reads WS&T's storms for rain, cold, wind and wildfire"}
+          ]},
+        "act_staging": {"name": "Act staging: the act card and the widening fog", "pillar": "explore", "act": 0,
+          "role": "The world opens act by act: closing a chapter of leads plays the next act's letterboxed title card (#775), and the overworld's fog starts at about half the render distance and widens each act until Act 5 (#774). A look, never a gate.",
+          "leaf": "A look: nothing takes from it.",
+          "takes": [
+            {"from": "exile_core:ledger", "via": "gate", "what": "the act, from the leads' closed chapters"}
+          ]},
+        "station_work": {"name": "Station workers and Work Crates", "pillar": "settle", "act": 1,
+          "role": "Townspeople hired from the Command Post work the same hand-worked stations a player does, drawing from and filling chalked Work Crates for a daily coin wage (docs/station-work.md): the pack's one way to staff a workshop.",
+          "leaf": "A service: what a worker makes goes into the out crate as the station's own output, so the station's links carry it on, not this one.",
+          "takes": [
+            {"from": "exile_core:stations", "via": "hook", "what": "the stations they work, through the Workable contract"},
+            {"from": "exile_commons:towns", "via": "hook", "what": "the townspeople who take the job"},
+            {"from": "exile_commons:market", "via": "hook", "what": "the daily coin wage"},
+            {"from": "exile_core:stockpiles", "via": "hook", "what": "haulers fill in crates from the stores and empty out crates into them"}
+          ]}
+      }
+    },
+    "exile_commons": {
+      "name": "Exile Commons",
+      "subsystems": {
+        "towns": {"name": "Settlements and townspeople", "pillar": "settle", "act": 1,
+          "role": "Towns with needs, moods and jobs grow from the rooms players build; townspeople are the pack's villagers.",
+          "takes": [
+            {"from": "exile_core:home", "via": "hook", "what": "rooms"},
+            {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's stores"},
+            {"from": "exile_frontier:residents", "via": "hook", "what": "town folk move in and work"}
+          ]},
+        "market": {"name": "Market and the four coins", "pillar": "settle", "act": 0,
+          "role": "Copper, silver and gold coins and diamond chips with prices from supply and need; coins only come from loot, drops, trade and bounties.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "trade", "what": "what towns make and need"},
+            {"from": "exile_frontier:bosses", "via": "drop", "what": "coins from bosses"},
+            {"from": "neovitae:demon_realm", "via": "drop", "what": "gold coins and diamond chips from the Demon Realm's chests"},
+            {"from": "mowziesmobs:bosses", "via": "drop", "what": "coins in boss loot"},
+            {"from": "twilightforest:bosses", "via": "drop", "what": "coins in boss loot"},
+            {"from": "incendium:nether", "via": "drop", "what": "coins in Incendium chests"},
+            {"from": "apotheosis:dungeons", "via": "drop", "what": "coins in Apotheosis dungeon chests"},
+            {"from": "betterdungeons:dungeons", "via": "drop", "what": "coins in YUNG's dungeon chests"},
+            {"from": "minecraft:structures", "via": "drop", "what": "coins where structure chests had emeralds"},
+            {"from": "exile_legends:raids", "via": "drop", "what": "lair loot and raid trophies"},
+            {"from": "exile_legends:roads", "via": "trade", "what": "peddlers carry goods between towns"},
+            {"from": "exile_legends:calling", "via": "trade", "what": "the reeve's asks and the Calling pay in coins"}
+          ]},
+        "keeping": {"name": "Chunk keeping and Outpost Deeds", "pillar": "settle", "act": 2,
+          "role": "Chunks stay loaded only when the economy pays for it: the pack's one chunk loader.",
+          "takes": [
+            {"from": "exile_commons:market", "via": "trade", "what": "upkeep in coins"}
+          ]}
+      }
+    },
+    "exile_frontier": {
+      "name": "Exile Frontier",
+      "subsystems": {
+        "bosses": {"name": "Act bosses", "pillar": "fight", "act": 1,
+          "role": "The summoned bosses that open each act (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper, Slag Regent): their drops are the act's keystone materials.",
+          "takes": [
+            {"from": "exile_frontier:foundry", "via": "place", "what": "boss halls"},
+            {"from": "exile_tinkers:modifiers", "via": "gate", "what": "gear good enough to win"}
+          ]},
+        "foundry": {"name": "The Sunken Foundry and the Descent", "pillar": "explore", "act": 0,
+          "root": "Built at world creation; the Wake Hall is spawn.",
+          "role": "The dungeon at the world's centre: spawn, the labyrinth, and the only way into the Nether."},
+        "biomes": {"name": "Frontier biomes", "pillar": "explore", "act": 0,
+          "role": "Story biomes placed into the overworld's biome map: the Verdigris Wilds' boulders are patina copper, the pack's source of verdigris.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "the biome map it slots into"}
+          ]},
+        "residents": {"name": "Town folk", "pillar": "settle", "act": 1,
+          "role": "Named folk who move into rooms you build and trade; rescued captives join them.",
+          "takes": [
+            {"from": "exile_core:home", "via": "hook", "what": "a valid room"},
+            {"from": "exile_frontier:bosses", "via": "drop", "what": "rescued captives"}
+          ]},
+        "bestiary": {"name": "Bestiary", "pillar": "fight", "act": 0,
+          "role": "A page per mob and boss in every mod, in one format, read by the Ledger.",
+          "leaf": "Read by the Ledger.",
+          "takes": [
+            {"from": "exile_frontier:bosses", "via": "hook", "what": "boss pages"},
+            {"from": "twilightforest:bosses", "via": "hook", "what": "a page per boss (docs/bestiary.md: every mob of every mod)"},
+            {"from": "mowziesmobs:bosses", "via": "hook", "what": "a page per boss (docs/bestiary.md: every mob of every mod)"},
+            {"from": "alexsmobs:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "alexsmobs:void_worm", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "naturalist:animals", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "friendsandfoes:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "friendsandfoes:wildfire", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "enderzoology:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "endermanoverhaul:endermen", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "creeperoverhaul:creepers", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "variantsandventures:undead", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "aquamirae:ice_maze", "via": "host", "what": "a bestiary page per mob and boss"},
+            {"from": "deeperdarker:otherside", "via": "host", "what": "a bestiary page per mob"},
+            {"from": "crittersandcompanions:animals", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "hybrid_birds:birds", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "spawn:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:paleontology", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:hostiles", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "duckling:ducks", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
+          ]},
+        "reach_gates": {"name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array", "pillar": "power", "act": 10,
+          "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Discharge Tower and the Prism Array also charge and aim the Stellar Cannon's shot.",
+          "gap": "#447 (#461-#464): designed, not built",
+          "takes": [
+            {"from": "celestech:stellar", "via": "power", "what": "star power runs the four mega multiblocks"},
+            {"from": "create:kinetics", "via": "gate", "what": "the Great Flywheel's kinetic gate (the Gearward)"},
+            {"from": "tconstruct:smeltery", "via": "gate", "what": "the Mega Foundry's foundry gate (the Kiln)"},
+            {"from": "oritech:power", "via": "gate", "what": "the Discharge Tower's FE gate (the Stormwire)"}
+          ]},
+        "reaches": {"name": "The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism", "pillar": "explore", "act": 10,
+          "role": "Four Nether-sized dimensions played in any order, each with its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a boss that drops a key.",
+          "gap": "#434: the dimensions are not built yet; their gates are #461-#464",
+          "takes": [
+            {"from": "exile_frontier:reach_gates", "via": "gate", "what": "each Reach opens on its tech gate"},
+            {"from": "exile_frontier:bosses", "via": "place", "what": "the Reach bosses (docs/bosses/16-19)"}
+          ]},
+        "dark_realm": {"name": "The Dark Realm and the Hollow Star", "pillar": "fight", "act": 10,
+          "role": "The finale: the Stellar Cannon fires the four keys into the Dark Realm, where the Hollow Star is fought for Nullium.",
+          "leaf": "The end of the ladder: the Hollow Star ends the game, and the Recurrence refights it.",
+          "gap": "#434: not built yet",
+          "takes": [
+            {"from": "exile_frontier:reaches", "via": "drop", "what": "the four Reach keys"},
+            {"from": "celestech:stellar", "via": "gate", "what": "the Stellar Cannon fires the keys"},
+            {"from": "exile_frontier:bosses", "via": "place", "what": "the Hollow Star, the Echoes and the Archon (docs/bosses/20-22)"}
+          ]}
+      }
+    },
+    "exile_legends": {
+      "name": "Exile Legends",
+      "subsystems": {
+        "chronicle": {"name": "Chronicle, memorials, the Founding Record", "pillar": "settle", "act": 0,
+          "role": "What happened is written down: boss kills, deaths, place names, memorial stones; authored lore bound to real sites.",
+          "leaf": "A record.",
+          "takes": [
+            {"from": "exile_frontier:bosses", "via": "hook", "what": "boss kills"}
+          ]},
+        "folk": {"name": "Folk traits, graves and the dead", "pillar": "settle", "act": 1,
+          "role": "Townsfolk have traits, ties and moods; the dead need coffins and graves or their shades walk.",
+          "leaf": "Story layer on towns.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "hook", "what": "townspeople"}
+          ]},
+        "raids": {"name": "Raids and wanderers", "pillar": "fight", "act": 2,
+          "role": "Raid bands with named leaders that learn and return, and one generated wanderer per deep band: threats that come to your town.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "hook", "what": "a town to raid"}
+          ]},
+        "roads": {"name": "Roads, peddlers and pilgrims", "pillar": "settle", "act": 2,
+          "role": "Travellers move between linked towns, carrying trade.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "hook", "what": "linked towns"}
+          ]},
+        "hazards": {"name": "Vermin, seeps and heat", "pillar": "survive", "act": 0,
+          "role": "Rats at open food, seeps that flood tunnels, fire and lava that read a material heat table: the world pushes back on careless building.",
+          "leaf": "The world pushing back on careless building; nothing is made from it.",
+          "takes": [
+            {"from": "exile_core:food", "via": "hook", "what": "open food draws vermin"},
+            {"from": "exile_core:fire", "via": "hook", "what": "the heat table"}
+          ]},
+        "calling": {"name": "The Calling and the reeve's asks", "pillar": "settle", "act": 1,
+          "role": "Crafter's lists with deadlines and notice-board asks: the pack's quests, in the world.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "hook", "what": "the town's needs"}
+          ]}
+      }
+    },
+    "exile_tinkers": {
+      "name": "Exile Tinkers",
+      "subsystems": {
+        "bridge": {"name": "Apotheosis bridge", "pillar": "fight", "act": 1,
+          "role": "Tinkers owns construction, Apotheosis owns rarity; affixes and gems land on Tinkers tools through data.",
+          "leaf": "A seam: what it shapes is the Tinkers tool itself (tconstruct:tools).",
+          "takes": [
+            {"from": "tconstruct:tools", "via": "hook", "what": "Tinkers tools"},
+            {"from": "apotheosis:affixes", "via": "hook", "what": "affixes and rarity"},
+            {"from": "apotheosis:gems", "via": "hook", "what": "gems become socketed modifiers"}
+          ]},
+        "modifiers": {"name": "Pack tool types and modifiers", "pillar": "fight", "act": 0,
+          "role": "Where other mods' gear ideas go: their tools and armour become Tinkers modifiers and materials (the gear rule).",
+          "takes": [
+            {"from": "tconstruct:tools", "via": "hook", "what": "the modifier system"}
+          ]},
+        "act0_tools": {"name": "Act 0 tools", "pillar": "fight", "act": 0,
+          "role": "Flint, stone and copper tools by hand before the smeltery.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "material", "what": "flint, stone"},
+            {"from": "exile_core:pottery", "via": "part", "what": "copper cast in moulds"}
+          ]}
+      }
+    },
+    "exile_wilderness": {
+      "name": "Exile Wilderness",
+      "subsystems": {
+        "redwoods": {"name": "Redwoods", "pillar": "explore", "act": 0,
+          "role": "A grove biome of giant trees: a wood set with every wood block, and hollow elders to explore.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "the biome map"}
+          ]}
+      }
+    },
+    "exile_scp": {
+      "name": "Exile: SCP (planned, #521, #522, #757)",
+      "subsystems": {
+        "gut": {"name": "The gut (containment-cell digester)", "pillar": "magic", "act": 3,
+          "role": "Digests raw meat, rot, bones and specimen drops into specimen reagents (sinew, bile, marrow), only while fed and kept in a dark, sealed containment room; Biomancy's decomposer idea, rebuilt as a specimen.",
+          "gap": "#757",
+          "takes": [
+            {"from": "exile_core:food", "via": "material", "what": "raw meat, bones and rot as its feed"},
+            {"from": "exile_core:home", "via": "host", "what": "a scored dark, sealed room as its containment cell"}
+          ]},
+        "mutation": {"name": "Mutation by feeding", "pillar": "magic", "act": 3,
+          "role": "Breeds a mutation into a caged specimen fed a gut reagent, through the one data-driven mutation mechanism; Biomancy's bio-mutation without an injector or gear.",
+          "leaf": "A mutated specimen goes to the bestiary and the containment cell; nothing is made from it.",
+          "gap": "#757",
+          "takes": [
+            {"from": "exile_scp:gut", "via": "hook", "what": "the reagent that names the mutation"},
+            {"from": "supplementaries:jars", "via": "host", "what": "the caged specimen"}
+          ]},
+        "breach_flesh": {"name": "Breach flesh", "pillar": "build", "act": 1,
+          "role": "Decor that marks a failed containment cell; an unfed gut creeps it one block at a time, and fire burns it back.",
+          "root": "Placed by the ruin pieces around breached cells.",
+          "leaf": "Decor: it marks a place.",
+          "gap": "#757",
+          "takes": [
+            {"from": "exile_core:fire", "via": "hook", "what": "fire burns it back"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+    "exile_compat": "Mixin patches between other mods; no content.",
+    "exile_lens": "Dev-only screenshot client; not in the pack."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "terramity:moonstone_bricks"
+    }
+  },
+  "result": {
+    "id": "terramity:moonstone_brick_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "spawn:sea_cow",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "spawn:seagrass_meadow"
+  ],
+  "drops": "spawn:entities/sea_cow",
+  "lore": "exile_core.bestiary.spawn.sea_cow.lore",
+  "behaviour": "exile_core.bestiary.spawn.sea_cow.behaviour"
+}

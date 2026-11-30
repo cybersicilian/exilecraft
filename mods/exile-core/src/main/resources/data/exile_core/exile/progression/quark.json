@@ -700,11 +700,8 @@
     },
     {
       "id": "quark:acacia_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:acacia_post",
@@ -1354,11 +1351,8 @@
     },
     {
       "id": "quark:birch_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:birch_post",
@@ -2186,11 +2180,8 @@
     },
     {
       "id": "quark:cherry_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:cherry_post",
@@ -2681,11 +2672,8 @@
     },
     {
       "id": "quark:dark_oak_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:dark_oak_post",
@@ -3878,11 +3866,8 @@
     },
     {
       "id": "quark:jungle_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:jungle_post",
@@ -4444,11 +4429,8 @@
     },
     {
       "id": "quark:mangrove_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:mangrove_post",
@@ -4864,11 +4846,8 @@
     },
     {
       "id": "quark:oak_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:oak_post",
@@ -6825,11 +6804,8 @@
     },
     {
       "id": "quark:spruce_leaf_carpet",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "quark:spruce_post",
@@ -7756,7 +7732,7 @@
     {
       "id": "quark:weather_sensor",
       "act": 1,
-      "change": "hook",
+      "change": "hide",
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
@@ -8720,7 +8696,7 @@
     {
       "id": "supplementaries:candelabra",
       "act": 2,
-      "change": "keep",
+      "change": "hide",
       "skill": "smithing",
       "level": 10,
       "station": "exile:forge"
@@ -8728,170 +8704,107 @@
     {
       "id": "supplementaries:candle_holder",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_black",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_blue",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_brown",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_cupric",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_cyan",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_ender",
-      "act": 8,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 55,
-      "station": "exile:forge"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_gray",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_green",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_light_blue",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_light_gray",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_lime",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_magenta",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_orange",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_pink",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_purple",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_red",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_soul",
-      "act": 4,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 22,
-      "station": "exile:forge"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_spectacle",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_white",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candle_holder_yellow",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "exile:forge"
+      "change": "hide"
     },
     {
       "id": "supplementaries:candy",
@@ -9721,7 +9634,7 @@
     {
       "id": "supplementaries:ominous_flag",
       "act": 0,
-      "change": "keep",
+      "change": "hide",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -10025,26 +9938,17 @@
     {
       "id": "supplementaries:rope_chandelier",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "supplementaries:rope_ender_chandelier",
-      "act": 8,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 55,
-      "station": "exile:forge"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "supplementaries:rope_glow_chandelier",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "supplementaries:rope_knot",
@@ -10056,11 +9960,8 @@
     },
     {
       "id": "supplementaries:rope_soul_chandelier",
-      "act": 4,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 22,
-      "station": "exile:forge"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "supplementaries:rope_tomatoes",

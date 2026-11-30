@@ -28,6 +28,13 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * Neither mod fires an event at the moment its side changes, so the sync runs where a tool reaches a player:
  * equipment change, pickup, crafting and closing any container (the Tinker Station, chests, the reforging table).
  * Server side only; components reach the client with the stack.
+ *
+ * <p>Coverage (#146, checked by {@code BridgeGameTest}): the Tinker Station's result is synced as it is taken, since
+ * the station's {@code onCraft} fires {@code ItemCraftedEvent}. Accepted gap: an affixed tool that only ever moves
+ * between containers, or is used by a dispenser or deployer, is not synced until a player holds it; its rarity
+ * modifier only adds modifier slots, which matter only at the station, so nothing is lost meanwhile. Better hooks
+ * would be a Tinkers volatile-data hook with stack access (sockets) or an Apotheosis rarity-change event, neither of
+ * which exists upstream.
  */
 public final class ApothBridge {
     private ApothBridge() {

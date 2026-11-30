@@ -1,0 +1,23 @@
+{
+  "_comment": "Server-wide money. inflation: price level P = clamp((M / D)^elasticity, min, max), moving drift of the gap a day. M = treasuries + Ledger accounts + purses of players seen in active_days; D = each townsperson's daily spend at base prices x hold_days + player_reserve x characterLevel^reserve_exponent per active player (copper). forgery: struck quality runs from worst_quality at the gate to 1 at Smithing 99; a Ledger deposit's catch chance per coin is max(floor_chance, (1 - quality) x (1 - trade_shield x Trade/99)), compounded over sqrt(coins).",
+  "inflation": {
+    "elasticity": 0.5,
+    "min": 0.8,
+    "max": 4.0,
+    "drift": 0.1,
+    "hold_days": 30,
+    "player_reserve": 500,
+    "reserve_exponent": 2.0,
+    "active_days": 30
+  },
+  "forgery": {
+    "worst_quality": 0.5,
+    "floor_chance": 0.03,
+    "trade_shield": 0.5,
+    "blanks": {
+      "silver": { "ingot_tag": "c:ingots/tin", "coins_per_ingot": 4, "min_smithing": 30 },
+      "gold": { "ingot_tag": "c:ingots/brass", "coins_per_ingot": 4, "min_smithing": 50 },
+      "diamond": { "ingot_tag": "c:gems/quartz", "coins_per_ingot": 2, "min_smithing": 70 }
+    }
+  }
+}

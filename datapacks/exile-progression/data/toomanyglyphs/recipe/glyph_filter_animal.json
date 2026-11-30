@@ -1,0 +1,13 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:beef"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "toomanyglyphs:glyph_filter_animal"
+  },
+  "type": "ars_nouveau:glyph"
+}

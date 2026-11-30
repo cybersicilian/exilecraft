@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:curtain_light_blue",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:light_blue_curtain",
+      "required": false
+    }
+  ]
+}

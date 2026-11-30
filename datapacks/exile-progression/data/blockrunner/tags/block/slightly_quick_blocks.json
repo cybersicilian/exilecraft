@@ -1,0 +1,461 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mcwpaths:brick_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:basalt_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:basalt_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:basalt_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:deepslate_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:deepslate_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:deepslate_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:end_stone_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:end_stone_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:end_stone_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:nether_brick_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:nether_brick_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:nether_brick_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:purpur_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:purpur_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:purpur_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:quartz_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:quartz_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:quartz_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_paver_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_pavers",
+      "required": false
+    }
+  ]
+}

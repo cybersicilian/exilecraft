@@ -78,9 +78,9 @@ public class CoffinBlock extends GraveBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof CoffinBlockEntity be) {
-            player.displayClientMessage((be.departed() == null
-                    ? Component.translatable("exile_legends.coffin.empty")
-                    : Component.translatable("exile_legends.coffin.rests", be.name())).withStyle(ChatFormatting.GRAY), true);
+            // a knock on the lid: hollow when empty, dull when someone rests in it (their name goes on the headstone)
+            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.WOOD_HIT, net.minecraft.sounds.SoundSource.BLOCKS,
+                    0.7F, be.departed() == null ? 1.3F : 0.6F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

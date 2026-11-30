@@ -1,0 +1,79 @@
+{
+  "skill": "undertaking",
+  "area": "odd",
+  "discovered": "New skill: Undertaking. Someone has to tidy up after the dead. Today, that's you.",
+  "trained_by": "recovering a fallen friend's belongings from a GraveStone grave that isn't yours, and handing them back (grave open, then a give).",
+  "stations": "None",
+  "root": {
+    "name": "Undertaking",
+    "text": "Free: names Undertaking as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "undertaking.speed_opening_graves",
+      "at99": 0.5,
+      "text": "speed opening graves"
+    },
+    {
+      "stat": "undertaking.items_recovered_graves",
+      "at99": 0.3,
+      "text": "items recovered from graves lose less durability"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Corpse Run: feel the direction of a fallen friend's grave"
+    },
+    {
+      "level": 45,
+      "text": "Pallbearer: carry a friend's whole grave as one item"
+    },
+    {
+      "level": 70,
+      "text": "Last Rites: a friend who respawns while you stand at their grave comes back beside you"
+    },
+    {
+      "level": 99,
+      "text": "Grave Warden: a grave you tend can't be opened by anyone else, and nothing in it is lost"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mortician",
+      "name": "Mortician",
+      "nodes": [
+        {
+          "id": "headstone",
+          "name": "Headstone",
+          "text": "carve a message on a friend's grave",
+          "level": 15
+        },
+        {
+          "id": "grave_robber",
+          "name": "Grave Robber",
+          "text": "an old grave in a structure gives up its goods",
+          "level": 30
+        },
+        {
+          "id": "ghost_whisper",
+          "name": "Ghost Whisper",
+          "text": "hear the last thing that hit the dead friend, and which way it went",
+          "level": 50
+        },
+        {
+          "id": "wake",
+          "name": "Wake",
+          "text": "a wake for a fallen friend at your home, with drink, gives everyone there a short buff",
+          "level": 70
+        },
+        {
+          "id": "rest_in_peace",
+          "name": "Rest in Peace",
+          "text": "a friend whose grave you tended respawns with their table effects intact",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

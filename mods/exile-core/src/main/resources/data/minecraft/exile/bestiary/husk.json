@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:husk",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "minecraft:desert"
+  ],
+  "drops": "minecraft:entities/husk",
+  "lore": "exile_core.bestiary.minecraft.husk.lore",
+  "behaviour": "exile_core.bestiary.minecraft.husk.behaviour"
+}

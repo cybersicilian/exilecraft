@@ -1,0 +1,30 @@
+{
+  "ingredients": [
+    {
+      "tag": "botania:petals/light_gray"
+    },
+    {
+      "tag": "botania:petals/light_gray"
+    },
+    {
+      "tag": "botania:petals/yellow"
+    },
+    {
+      "tag": "botania:petals/yellow"
+    },
+    {
+      "tag": "botania:petals/red"
+    },
+    {
+      "tag": "c:dusts/resonium"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "botania:gourmaryllis"
+  },
+  "reagent": {
+    "tag": "botania:seed_apothecary_reagent"
+  },
+  "type": "botania:petal_apothecary"
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
@@ -14,7 +15,6 @@ import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -22,9 +22,12 @@ import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -61,6 +64,10 @@ public final class RoadsManager {
 
     /** Traveler id to the walker standing in for it (this session only; walkers loaded from disk are refused). */
     private static final Map<UUID, UUID> WALKERS = new HashMap<>();
+    /** A group's other walkers (refugees, pilgrims): traveler id to the walkers beside its lead. */
+    private static final Map<UUID, List<UUID>> FOLLOWERS = new HashMap<>();
+    /** Most walkers one group puts on the road, lead included; the rest of a big group is the record's count. */
+    static final int MAX_GROUP = 4;
     private static final Random RNG = new Random();
 
     private RoadsManager() {
@@ -91,8 +98,10 @@ public final class RoadsManager {
     /** A walker loaded from an old chunk save, or for a traveler that has arrived, never joins the world. */
     public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof TravelerEntity t)) return;
-        UUID expected = t.travelerId().map(WALKERS::get).orElse(null);
-        if (!t.getUUID().equals(expected)) event.setCanceled(true);
+        UUID id = t.travelerId().orElse(null);
+        boolean known = id != null && (t.getUUID().equals(WALKERS.get(id))
+                || FOLLOWERS.getOrDefault(id, List.of()).contains(t.getUUID()));
+        if (!known) event.setCanceled(true);
     }
 
     private static void daily(MinecraftServer server, RoadsData data, long day) {
@@ -105,9 +114,10 @@ public final class RoadsManager {
         List<Traveler> leaving = RoadPlanner.plan(day, views.values(), links, landmarks, onRoad, data.lastRefugees, RNG);
         for (Traveler t : leaving) depart(server, towns, t, links).ifPresent(data.travelers::add);
         data.travelers.removeIf(t -> t.status != Traveler.Status.ON_ROAD);
+        MerchantCircuits.daily(server, data, views, links);
     }
 
-    private static RoadPlanner.TownView view(SettlementData.Town town) {
+    static RoadPlanner.TownView view(SettlementData.Town town) {
         Settlement s = town.settlement;
         Map<String, Double> surplus = new HashMap<>();
         Map<String, Long> price = new HashMap<>();
@@ -207,14 +217,9 @@ public final class RoadsManager {
 
     private static void walk(MinecraftServer server, RoadsData data) {
         double now = now(server);
-        boolean dirty = false;
-        for (Iterator<Traveler> it = data.travelers.iterator(); it.hasNext(); ) {
-            Traveler t = it.next();
-            if (t.status != Traveler.Status.ON_ROAD) {
-                it.remove();
-                dirty = true;
-                continue;
-            }
+        boolean dirty = data.travelers.removeIf(t -> t.status != Traveler.Status.ON_ROAD);
+        List<Traveler> next = new ArrayList<>();
+        for (Traveler t : List.copyOf(data.travelers)) {
             ServerLevel level = level(server, t.dimension);
             if (level == null) continue;
             UUID walkerId = WALKERS.get(t.id);
@@ -225,19 +230,17 @@ public final class RoadsManager {
                     if (!p.isSpectator() && p.distanceToSqr(w) <= COMPANY_RANGE * COMPANY_RANGE) t.walkedWith(p.getUUID(), CHECK_SECONDS);
                 }
                 dirty = true;
-                if (t.progress(now) >= 0.98 || Math.hypot(w.getX() - t.toX, w.getZ() - t.toZ) < 6) {
-                    WALKERS.remove(t.id);
-                    w.discard();
-                    arrive(server, t);
+                if (t.progress(now) >= 0.98 || !t.isStay() && Math.hypot(w.getX() - t.toX, w.getZ() - t.toZ) < 6) {
+                    takeAway(level, t.id, w);
+                    arrive(server, t).ifPresent(next::add);
                 } else if (level.getNearestPlayer(w, DESPAWN_RANGE) == null) {
-                    WALKERS.remove(t.id);
-                    w.discard();
+                    takeAway(level, t.id, w);
                 }
                 continue;
             }
-            if (walkerId != null) WALKERS.remove(t.id); // unloaded with its chunk; the record walks on alone
+            if (walkerId != null) takeAway(level, t.id, null); // unloaded with its chunk; the record walks on alone
             if (t.due(now)) {
-                arrive(server, t);
+                arrive(server, t).ifPresent(next::add);
                 dirty = true;
                 continue;
             }
@@ -250,7 +253,9 @@ public final class RoadsManager {
                 break;
             }
         }
-        if (dirty) data.setDirty();
+        data.travelers.removeIf(t -> t.status != Traveler.Status.ON_ROAD);
+        data.travelers.addAll(next);
+        if (dirty || !next.isEmpty()) data.setDirty();
     }
 
     private static void spawn(ServerLevel level, Traveler t, double x, double z) {
@@ -262,14 +267,43 @@ public final class RoadsManager {
         if (e == null) return;
         float yaw = (float) Math.toDegrees(Math.atan2(t.toZ - t.fromZ, t.toX - t.fromX)) - 90F;
         e.moveTo(bx + 0.5, y, bz + 0.5, yaw, 0F);
-        e.bind(t);
+        e.bind(t, MerchantCircuits.merchant(RoadsData.get(level.getServer()), t.merchant).orElse(null));
         WALKERS.put(t.id, e.getUUID());
-        if (!level.addFreshEntity(e)) WALKERS.remove(t.id);
+        if (!level.addFreshEntity(e)) {
+            WALKERS.remove(t.id);
+            return;
+        }
+        // A group walks as a group: up to MAX_GROUP of its people on the road together, a step or two apart.
+        int others = t.role == Traveler.Role.PEDDLER || t.merchant != null ? 0 : Math.min(t.people, MAX_GROUP) - 1;
+        List<UUID> group = new ArrayList<>();
+        FOLLOWERS.put(t.id, group);
+        for (int i = 0; i < others; i++) {
+            TravelerEntity f = RoadsInit.walkerType(t.role).create(level);
+            if (f == null) break;
+            double fx = bx + 0.5 + RNG.nextGaussian(), fz = bz + 0.5 + RNG.nextGaussian();
+            f.moveTo(fx, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(fx), (int) Math.floor(fz)),
+                    fz, yaw, 0F);
+            f.bind(t, null);
+            group.add(f.getUUID());
+            if (!level.addFreshEntity(f)) group.remove(f.getUUID());
+        }
+    }
+
+    /** Takes a traveler's walkers off the road (the lead, if given, and its group); the record walks on alone. */
+    private static void takeAway(ServerLevel level, UUID traveler, @Nullable Entity lead) {
+        WALKERS.remove(traveler);
+        if (lead != null) lead.discard();
+        for (UUID f : FOLLOWERS.getOrDefault(traveler, List.of())) {
+            Entity e = level.getEntity(f);
+            if (e != null) e.discard();
+        }
+        FOLLOWERS.remove(traveler);
     }
 
     // --- arrivals ---
 
-    private static void arrive(MinecraftServer server, Traveler t) {
+    /** Settles a traveler at the end of its line; a merchant's next leg comes back to put on the road. */
+    private static Optional<Traveler> arrive(MinecraftServer server, Traveler t) {
         t.status = Traveler.Status.ARRIVED;
         SettlementData towns = SettlementData.get(server);
         ServerLevel level = level(server, t.dimension);
@@ -277,10 +311,11 @@ public final class RoadsManager {
         BlockPos at = BlockPos.containing(t.toX, level.getSeaLevel(), t.toZ);
         List<UUID> escorts = new ArrayList<>(t.escorts());
         String escortNames = names(server, escorts);
+        if (t.merchant != null) return MerchantCircuits.legEnded(server, t, escorts);
         switch (t.role) {
             case PEDDLER -> {
                 Optional<SettlementData.Town> to = towns.town(t.to);
-                if (to.isEmpty()) return;
+                if (to.isEmpty()) return Optional.empty();
                 Settlement s = to.get().settlement;
                 List<String> sold = new ArrayList<>();
                 for (Map.Entry<String, Integer> e : t.cargo.entrySet()) {
@@ -308,7 +343,7 @@ public final class RoadsManager {
                 if (to.isEmpty()) {
                     record(level, "refugees_scattered", at, Map.of("from", t.fromName, "count", String.valueOf(t.people)),
                             List.of(), true);
-                    return;
+                    return Optional.empty();
                 }
                 Settlement s = to.get().settlement;
                 int settled = 0;
@@ -331,8 +366,7 @@ public final class RoadsManager {
                         ServerPlayer p = server.getPlayerList().getPlayer(u);
                         if (p != null) {
                             giveCoins(p, each);
-                            p.sendSystemMessage(Component.translatable("message.exile_legends.pilgrims.paid",
-                                    t.toName, Coins.format(each)));
+                            p.playNotifySound(SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.7F, 1.6F);
                         }
                     }
                     record(level, "pilgrims_guided", at, Map.of("from", t.fromName, "place", t.toName, "who", escortNames),
@@ -342,6 +376,7 @@ public final class RoadsManager {
                 }
             }
         }
+        return Optional.empty();
     }
 
     // --- the walker's verbs ---
@@ -349,20 +384,32 @@ public final class RoadsManager {
     /** A player speaks to a walker: a line about where it goes, and for pilgrims the guide's offer. */
     static void talk(ServerLevel level, TravelerEntity e, Player player) {
         find(level.getServer(), e).ifPresent(t -> {
+            Optional<Merchant> m = MerchantCircuits.merchant(RoadsData.get(level.getServer()), t.merchant);
+            if (m.isPresent()) {
+                Cue.say(e, t.isStay()
+                        ? Component.translatable("message.exile_legends.merchant.stay", m.get().name, t.toName)
+                        : Component.translatable("message.exile_legends.merchant.road", m.get().name, t.fromName, t.toName));
+                return;
+            }
             String key = switch (t.role) {
                 case PEDDLER -> "message.exile_legends.peddler.talk";
                 case REFUGEE -> "message.exile_legends.refugees.talk";
                 case PILGRIM -> "message.exile_legends.pilgrims.talk";
             };
-            player.sendSystemMessage(Component.translatable(key, t.fromName, t.toName, Coins.format(t.purse)));
+            Cue.say(e, Component.translatable(key, t.fromName, t.toName, Coins.format(t.purse)));
         });
     }
 
     /** A peddler's offers: one per good in its cargo that has an item, at its home town's price. */
-    static void fillOffers(ServerLevel level, TravelerEntity e, MerchantOffers offers) {
+    static void fillOffers(ServerLevel level, TravelerEntity e, MerchantOffers offers, @Nullable Player player) {
         Optional<Traveler> found = find(level.getServer(), e);
         if (found.isEmpty()) return;
         Traveler t = found.get();
+        Optional<Merchant> m = MerchantCircuits.merchant(RoadsData.get(level.getServer()), t.merchant);
+        if (m.isPresent()) {
+            MerchantCircuits.fillOffers(level.getServer(), m.get(), t, offers, player);
+            return;
+        }
         Optional<SettlementData.Town> from = SettlementData.get(level.getServer()).town(t.from);
         for (Map.Entry<String, Integer> c : t.cargo.entrySet()) {
             Optional<Item> item = RoadGoods.INSTANCE.item(c.getKey());
@@ -381,8 +428,14 @@ public final class RoadsManager {
         return new ItemCost(CommonsRegistries.coin(Coins.Kind.SILVER), silver);
     }
 
-    static void sold(ServerLevel level, TravelerEntity e, MerchantOffer offer) {
-        find(level.getServer(), e).ifPresent(t -> RoadGoods.INSTANCE.commodity(offer.getResult().getItem())
+    static void sold(ServerLevel level, TravelerEntity e, MerchantOffer offer, @Nullable Player player) {
+        Optional<Traveler> found = find(level.getServer(), e);
+        Optional<Merchant> m = found.flatMap(t -> MerchantCircuits.merchant(RoadsData.get(level.getServer()), t.merchant));
+        if (m.isPresent()) {
+            MerchantCircuits.traded(level.getServer(), m.get(), found.get(), offer, player);
+            return;
+        }
+        found.ifPresent(t -> RoadGoods.INSTANCE.commodity(offer.getResult().getItem())
                 .ifPresent(c -> {
                     t.take(c, 1);
                     RoadsData.get(level.getServer()).setDirty();
@@ -393,6 +446,20 @@ public final class RoadsManager {
     static void fell(ServerLevel level, TravelerEntity e, DamageSource source) {
         MinecraftServer server = level.getServer();
         Optional<Traveler> found = find(server, e);
+        List<UUID> group = FOLLOWERS.get(e.travelerId().orElse(null));
+        if (found.isPresent() && group != null && group.remove(e.getUUID())) {
+            // One of a group fell: the group is one fewer, and a killer is remembered for the harm.
+            Traveler t = found.get();
+            t.people = Math.max(1, t.people - 1);
+            RoadsData.get(server).setDirty();
+            if (source.getEntity() instanceof ServerPlayer killer) {
+                SettlementData towns = SettlementData.get(server);
+                towns.town(t.from).ifPresent(f -> feel(f.settlement, killer.getUUID(), Relationship.Event.HARMED));
+                towns.setDirty();
+            }
+            return;
+        }
+        if (found.isPresent()) takeAway(level, found.get().id, null);
         WALKERS.remove(e.travelerId().orElse(null));
         if (found.isEmpty()) return;
         Traveler t = found.get();
@@ -405,7 +472,10 @@ public final class RoadsManager {
                 RoadGoods.INSTANCE.item(c.getKey()).ifPresent(item -> e.spawnAtLocation(new ItemStack(item, Math.min(MAX_DROP, c.getValue()))));
             }
         }
-        if (killer == null) {
+        if (t.merchant != null) {
+            MerchantCircuits.died(level, t, at, killer);
+            if (killer == null) return;
+        } else if (killer == null) {
             record(level, t.role == Traveler.Role.PEDDLER ? "peddler_lost" : "travelers_lost", at,
                     Map.of("from", t.fromName, "to", t.toName), List.of(), false);
             return;
@@ -420,8 +490,8 @@ public final class RoadsManager {
             case REFUGEE -> "refugees_slain";
             case PILGRIM -> "pilgrims_slain";
         };
-        record(level, kind, at, Map.of("who", killer.getGameProfile().getName(), "from", t.fromName, "to", t.toName,
-                "count", String.valueOf(t.people)), List.of(killer.getUUID()), t.role != Traveler.Role.PEDDLER);
+        if (t.merchant == null) record(level, kind, at, Map.of("who", killer.getGameProfile().getName(), "from", t.fromName,
+                "to", t.toName, "count", String.valueOf(t.people)), List.of(killer.getUUID()), t.role != Traveler.Role.PEDDLER);
     }
 
     // --- helpers ---
@@ -433,16 +503,16 @@ public final class RoadsManager {
                 .findFirst();
     }
 
-    private static void feel(Settlement s, UUID player, Relationship.Event event) {
+    static void feel(Settlement s, UUID player, Relationship.Event event) {
         for (Townsperson p : s.people) p.feel(player, event);
     }
 
-    private static void record(ServerLevel level, String kind, BlockPos at, Map<String, String> args, List<UUID> people,
+    static void record(ServerLevel level, String kind, BlockPos at, Map<String, String> args, List<UUID> people,
                                boolean major) {
         ChronicleData.record(level, kind, at, args, people, major);
     }
 
-    private static String names(MinecraftServer server, List<UUID> players) {
+    static String names(MinecraftServer server, List<UUID> players) {
         return players.stream().map(u -> {
             ServerPlayer p = server.getPlayerList().getPlayer(u);
             return p != null ? p.getGameProfile().getName() : "a stranger";

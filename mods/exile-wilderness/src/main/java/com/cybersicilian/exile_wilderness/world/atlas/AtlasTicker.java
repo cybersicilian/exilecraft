@@ -1,0 +1,153 @@
+package com.cybersicilian.exile_wilderness.world.atlas;
+
+import com.cybersicilian.exile_wilderness.world.places.PlaceMaps;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.protocol.game.ClientboundMapItemDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.MapItem;
+import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import net.minecraft.world.level.saveddata.maps.MapId;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * What a carried atlas does each tick: draws the map you stand on (as a map in hand would), starts a new map on a
+ * blank sheet when you walk off every map it has (on vanilla's map grid, so the new one meets the last edge to edge),
+ * letters its maps with place names, and sends the maps round you to your client for the minimap. Vanilla sends a
+ * map's pixels only to players carrying that map loose, so the atlas sends its own: what changed since it last sent.
+ */
+public final class AtlasTicker {
+    /** What each player's client was last sent, per map: pixels and decorations. Not saved; a login sends afresh. */
+    private record Sent(byte[] colours, List<MapDecoration> decorations) {
+    }
+
+    private static final Map<UUID, Map<Integer, Sent>> SENT = new ConcurrentHashMap<>();
+
+    private AtlasTicker() {
+    }
+
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        SENT.remove(event.getEntity().getUUID());
+    }
+
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator()) {
+            return;
+        }
+        ItemStack atlas = AtlasFinder.find(player);
+        if (atlas.isEmpty()) {
+            return;
+        }
+        ServerLevel level = player.serverLevel();
+        String dim = level.dimension().location().toString();
+        AtlasContents c = AtlasItem.contents(atlas);
+        AtlasContents.Sheet here = c.at(dim, player.getX(), player.getZ());
+        if (here == null && c.paper() > 0 && player.tickCount % 10 == 0) {
+            here = startMap(player, atlas, c);
+        }
+        if (here != null) {
+            MapItemSavedData data = level.getMapData(new MapId(here.id()));
+            if (data != null && !data.locked) {
+                ((MapItem) Items.FILLED_MAP).update(level, player, data);
+            }
+        }
+        if (player.tickCount % 20 == 7) {
+            List<AtlasContents.Sheet> near = near(AtlasItem.contents(atlas), dim, player);
+            for (AtlasContents.Sheet s : near) {
+                MapItemSavedData data = level.getMapData(new MapId(s.id()));
+                if (data != null) {
+                    if (player.tickCount % 40 == 7) {
+                        PlaceMaps.letter(player, new MapId(s.id()), data);
+                    }
+                    send(player, s.id(), data);
+                }
+            }
+        }
+    }
+
+    /** A new map from a blank sheet, centred on vanilla's grid cell for this spot at the atlas's scale. */
+    private static AtlasContents.Sheet startMap(ServerPlayer player, ItemStack atlas, AtlasContents c) {
+        ItemStack made = MapItem.create(player.level(), player.getBlockX(), player.getBlockZ(), (byte) c.scale(), true, false);
+        MapId id = made.get(DataComponents.MAP_ID);
+        MapItemSavedData data = id == null ? null : player.serverLevel().getMapData(id);
+        if (data == null) {
+            return null;
+        }
+        AtlasContents.Sheet sheet = new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
+                data.dimension.location().toString());
+        atlas.set(Atlases.CONTENTS.get(), c.with(sheet).withPaper(-1));
+        player.level().playSound(null, player.blockPosition(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.6f, 1.0f);
+        return sheet;
+    }
+
+    /** The atlas's maps in this dimension within a map's width of the player: what the minimap can show. */
+    static List<AtlasContents.Sheet> near(AtlasContents c, String dim, ServerPlayer player) {
+        List<AtlasContents.Sheet> out = new ArrayList<>();
+        for (AtlasContents.Sheet s : c.maps()) {
+            int reach = s.half() * 2;
+            if (s.dimension().equals(dim) && Math.abs(player.getX() - s.x()) < reach && Math.abs(player.getZ() - s.z()) < reach) {
+                out.add(s);
+            }
+        }
+        return out;
+    }
+
+    /** Sends the part of the map that changed since this player was last sent it (all of it, the first time). */
+    private static void send(ServerPlayer player, int id, MapItemSavedData data) {
+        Map<Integer, Sent> sent = SENT.computeIfAbsent(player.getUUID(), u -> new HashMap<>());
+        Sent was = sent.get(id);
+        List<MapDecoration> decorations = new ArrayList<>();
+        data.getDecorations().forEach(decorations::add);
+        MapItemSavedData.MapPatch patch = was == null ? patch(data.colors, 0, 0, 127, 127) : diff(was.colours(), data.colors);
+        boolean newDecorations = was == null || !was.decorations().equals(decorations);
+        if (patch == null && !newDecorations) {
+            return;
+        }
+        player.connection.send(new ClientboundMapItemDataPacket(new MapId(id), data.scale, data.locked,
+                newDecorations ? decorations : null, patch));
+        sent.put(id, new Sent(data.colors.clone(), decorations));
+    }
+
+    /** The smallest rectangle holding every changed pixel, or null if none changed. */
+    private static MapItemSavedData.MapPatch diff(byte[] was, byte[] now) {
+        int x0 = 128;
+        int z0 = 128;
+        int x1 = -1;
+        int z1 = -1;
+        for (int i = 0; i < now.length; i++) {
+            if (was[i] != now[i]) {
+                int x = i & 127;
+                int z = i >> 7;
+                x0 = Math.min(x0, x);
+                z0 = Math.min(z0, z);
+                x1 = Math.max(x1, x);
+                z1 = Math.max(z1, z);
+            }
+        }
+        return x1 < 0 ? null : patch(now, x0, z0, x1, z1);
+    }
+
+    private static MapItemSavedData.MapPatch patch(byte[] colours, int x0, int z0, int x1, int z1) {
+        int w = x1 - x0 + 1;
+        int h = z1 - z0 + 1;
+        byte[] out = new byte[w * h];
+        for (int x = 0; x < w; x++) {
+            for (int z = 0; z < h; z++) {
+                out[x + z * w] = colours[x0 + x + (z0 + z) * 128];
+            }
+        }
+        return new MapItemSavedData.MapPatch(x0, z0, w, h, out);
+    }
+}

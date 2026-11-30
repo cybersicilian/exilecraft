@@ -1,0 +1,49 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "log",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 7,
+      "max_inclusive": 10
+    },
+    "height": 2,
+    "body": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "exile_wilderness:redwood_log"
+      }
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:moss_block"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 4,
+          "data": {
+            "Name": "minecraft:moss_carpet"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:brown_mushroom"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:red_mushroom"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.45,
+    "inner_chance": 0.15
+  }
+}

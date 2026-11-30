@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.processing;
 
+import rearth.oritech.util.Cues;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -92,7 +93,7 @@ public class RefineryModuleBlock extends HorizontalDirectionalBlock implements E
             }
             
             if (!isAssembled) {
-                player.sendSystemMessage(Component.translatable("message.oritech.machine.missing_core"));
+                Cues.want(player, pos, new net.minecraft.world.item.ItemStack(rearth.oritech.init.BlockContent.MACHINE_CORE_1));
                 return InteractionResult.SUCCESS;
             }
             

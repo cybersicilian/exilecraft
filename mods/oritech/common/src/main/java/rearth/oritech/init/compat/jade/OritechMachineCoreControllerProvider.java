@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import rearth.oritech.Oritech;
 import rearth.oritech.block.entity.MachineCoreEntity;
+import rearth.oritech.util.PortRole;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
@@ -23,11 +24,16 @@ public enum OritechMachineCoreControllerProvider implements IBlockComponentProvi
         if (accessor.getServerData().contains("controller")) {
             tooltip.add(Component.translatable(accessor.getServerData().getString("controller")).withStyle(ChatFormatting.WHITE).withStyle(ChatFormatting.ITALIC));
         }
+        // pack change (#449): a port core names its one role
+        if (accessor.getServerData().contains("port_role")) {
+            tooltip.add(Component.translatable("tooltip.oritech.port_role." + accessor.getServerData().getString("port_role")).withStyle(ChatFormatting.GRAY));
+        }
     }
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
         if (accessor.getBlockEntity() instanceof MachineCoreEntity coreEntity) {
+            if (coreEntity.getPortRole() != PortRole.NONE) data.putString("port_role", coreEntity.getPortRole().id());
             var controllerEntity = coreEntity.getCachedController();
             if (controllerEntity != null) {
                 var controller = accessor.getLevel().getBlockState(controllerEntity.getPosForMultiblock()).getBlock();

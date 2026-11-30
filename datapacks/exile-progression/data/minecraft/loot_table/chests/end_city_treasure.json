@@ -1,5 +1,7 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 8. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the End, Act 8.",
+  "random_sequence": "minecraft:chests/end_city_treasure",
+  "type": "minecraft:chest",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -64,7 +66,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "exile_commons:platinum_coin",
+          "name": "exile_commons:diamond_chip",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -90,16 +92,46 @@
           "weight": 3
         },
         {
-          "name": "minecraft:iron_horse_armor",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:shulker_shell",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "name": "minecraft:golden_horse_armor",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "name": "minecraft:diamond_horse_armor",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:chorus_fruit",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "name": "tconstruct:small_blade_cast",
@@ -186,15 +218,25 @@
           "weight": 14
         },
         {
-          "name": "minecraft:spire_armor_trim_smithing_template",
-          "type": "minecraft:item"
+          "type": "minecraft:tag",
+          "name": "c:ingots/platinum",
+          "expand": true,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -204,17 +246,17 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 40.0,
-                "max": 90.0
+                "min": 40,
+                "max": 90
               }
             }
           ]
         }
-      ]
+      ],
+      "name": "exile_coins"
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -224,13 +266,14 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 5.0
+                "min": 1,
+                "max": 5
               }
             }
           ]
         }
       ],
+      "name": "exile_coins",
       "conditions": [
         {
           "condition": "minecraft:random_chance",
@@ -240,7 +283,6 @@
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -250,13 +292,14 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 2.0
+                "min": 1,
+                "max": 2
               }
             }
           ]
         }
       ],
+      "name": "exile_coins",
       "conditions": [
         {
           "condition": "minecraft:random_chance",
@@ -266,23 +309,19 @@
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_commons:platinum_coin",
+          "name": "exile_commons:diamond_chip",
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 1.0
-              }
+              "count": 1
             }
           ]
         }
       ],
+      "name": "exile_coins",
       "conditions": [
         {
           "condition": "minecraft:random_chance",
@@ -290,7 +329,5 @@
         }
       ]
     }
-  ],
-  "random_sequence": "minecraft:chests/end_city_treasure",
-  "type": "minecraft:chest"
+  ]
 }

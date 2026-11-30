@@ -1,0 +1,41 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "E": {
+      "tag": "c:ingots/platinum"
+    },
+    "M": {
+      "item": "oritech:magnetic_coil"
+    },
+    "c": {
+      "item": "oritech:still_strange_matter_bucket"
+    },
+    "p": {
+      "item": "oritech:dubios_container"
+    },
+    "s": {
+      "item": "oritech:superconductor"
+    }
+  },
+  "pattern": [
+    "pppppp",
+    "sMEcMs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:shrinker_block"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

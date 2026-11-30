@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "L": {
+      "tag": "c:plates/silver"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "pattern": [
+    "SSSS",
+    "LPEL",
+    " BB "
+  ],
+  "result": {
+    "count": 1,
+    "id": "simulated:navigation_table"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simulated"
+    }
+  ]
+}

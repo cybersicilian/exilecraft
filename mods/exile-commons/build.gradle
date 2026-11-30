@@ -65,13 +65,25 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+repositories {
+    // Modrinth's maven, for Exposure (survey photos, #459).
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
 dependencies {
     compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
     testImplementation "com.cybersicilian.exile_core:exile_core:0.1.0"
+    // Exposure 1.9.21 NeoForge (version tjX0GpFW; MIT): survey photos (#459). Soft: only compat/ExposureSurveys
+    // names its classes, behind ModList.isLoaded("exposure"). Same version as pack/mods/exposure.pw.toml.
+    compileOnly 'maven.modrinth:exposure:tjX0GpFW'
 
     // Plain JUnit for the economy logic, which has no Minecraft types in it.
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testImplementation 'com.google.code.gson:gson:2.11.0' // Looks.parse reads JSON
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

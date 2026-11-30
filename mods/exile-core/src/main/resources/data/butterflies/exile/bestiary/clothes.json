@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:clothes",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:village"
+  ],
+  "lore": "exile_core.bestiary.butterflies.clothes.lore",
+  "behaviour": "exile_core.bestiary.butterflies.clothes.behaviour"
+}

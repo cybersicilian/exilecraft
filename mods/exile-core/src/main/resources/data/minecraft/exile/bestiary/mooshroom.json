@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:mooshroom",
+  "kind": "creature",
+  "act": 7,
+  "habitat": [
+    "minecraft:mushroom_fields"
+  ],
+  "drops": "minecraft:entities/mooshroom",
+  "lore": "exile_core.bestiary.minecraft.mooshroom.lore",
+  "behaviour": "exile_core.bestiary.minecraft.mooshroom.behaviour"
+}

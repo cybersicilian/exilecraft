@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "exile_frontier:block/polished_forge_stone"
+  }
+}

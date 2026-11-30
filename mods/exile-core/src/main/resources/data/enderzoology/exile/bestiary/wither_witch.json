@@ -1,0 +1,12 @@
+{
+  "entity": "enderzoology:wither_witch",
+  "kind": "monster",
+  "act": 4,
+  "level": 40,
+  "habitat": [
+    "#c:is_swamp"
+  ],
+  "drops": "enderzoology:entities/wither_witch",
+  "lore": "exile_core.bestiary.enderzoology.wither_witch.lore",
+  "behaviour": "exile_core.bestiary.enderzoology.wither_witch.behaviour"
+}

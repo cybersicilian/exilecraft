@@ -1,0 +1,26 @@
+{
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 400,
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "item": "alexsmobs:farseer_arm"
+    },
+    {
+      "item": "naturalist:fat"
+    },
+    {
+      "item": "amcdelight:cooked_small_game_cut"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "amcdelight:farseer_confit"
+  },
+  "type": "farmersdelight:cooking"
+}

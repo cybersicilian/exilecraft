@@ -25,15 +25,37 @@ public final class LandmarkPiece extends StructurePiece {
     final String founder;
     final String keeper;
 
+    /**
+     * Titles a landmark from where it stands (its region, peak or river; world/places), or returns null to keep its
+     * kind's own titles. Given the kind's id, the origin, the landmark's own culture name and a seeded draw.
+     */
+    public interface Siting {
+        String title(String kind, BlockPos origin, String ownName, long draw);
+    }
+
     LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed) {
+        this(kind, origin, seed, null, null);
+    }
+
+    LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed, Direction fixed) {
+        this(kind, origin, seed, fixed, null);
+    }
+
+    /** With a fixed facing (the build command; null draws one from the seed, as generation does) and a siting. */
+    LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed, Direction fixed, Siting siting) {
         super(Landmarks.PIECE.get(), 0, kind.box(origin));
         this.kind = kind;
         this.origin = origin;
         this.seed = seed;
         RandomSource rnd = RandomSource.create(seed);
-        this.facing = Direction.Plane.HORIZONTAL.getRandomDirection(rnd);
+        Direction drawn = Direction.Plane.HORIZONTAL.getRandomDirection(rnd);
+        this.facing = fixed == null ? drawn : fixed;
         String place = LandmarkNames.name(kind.culture, rnd);
-        this.name = String.format(kind.titles.get(rnd.nextInt(kind.titles.size())), place);
+        String own = String.format(kind.titles.get(rnd.nextInt(kind.titles.size())), place);
+        // Announced landmarks take their title from their site when it has one; the draw order stays the same, so
+        // founder and keeper don't change with it.
+        String sited = siting == null || !kind.announce ? null : siting.title(kind.id, origin, place, seed ^ 0x517EL);
+        this.name = sited == null ? own : sited;
         this.founder = LandmarkNames.person(kind.culture, rnd);
         this.keeper = LandmarkNames.person(kind.culture, rnd);
     }
@@ -65,7 +87,13 @@ public final class LandmarkPiece extends StructurePiece {
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
         // A fresh random from the landmark's own seed: every chunk replays the same decisions and lays its share.
-        kind.builder.build(this, new Placer(level, chunkBox, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
+        kind.builder.build(this, new Placer(level, generator, chunkBox, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
+    }
+
+    /** Builds the whole landmark at once in a live world, on the ground that is really there (the build command). */
+    void buildLive(WorldGenLevel level, ChunkGenerator generator) {
+        BoundingBox box = getBoundingBox();
+        kind.builder.build(this, new Placer(level, generator, Placer.Ground.live(level), box, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
     }
 
     public String name() {

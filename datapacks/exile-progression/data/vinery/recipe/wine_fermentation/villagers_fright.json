@@ -1,0 +1,19 @@
+{
+  "ingredients": [
+    {
+      "tag": "minecraft:arrows"
+    }
+  ],
+  "juice": {
+    "amount": 17,
+    "type": "white_jungle"
+  },
+  "result": {
+    "count": 1,
+    "id": "vinery:villagers_fright"
+  },
+  "type": "vinery:wine_fermentation",
+  "wine_bottle": {
+    "required": true
+  }
+}

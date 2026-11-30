@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SES",
+    "PFP",
+    "SES"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "E": {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    "P": {
+      "tag": "c:ingots/platinum"
+    },
+    "F": {
+      "item": "mysticalagriculture:machine_frame"
+    }
+  },
+  "result": {
+    "id": "mysticalagriculture:harvester"
+  }
+}

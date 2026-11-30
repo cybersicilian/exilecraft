@@ -1,0 +1,25 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:air_essence"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "tag": "irons_spellbooks:evocation_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_launch"
+  },
+  "type": "ars_nouveau:glyph"
+}

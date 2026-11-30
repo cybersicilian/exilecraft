@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "brewinandchewin:scarlet_cheese"
+    }
+  ],
+  "results": [
+    {
+      "id": "brewinandchewin:unripe_scarlet_cheese_wheel"
+    }
+  ]
+}

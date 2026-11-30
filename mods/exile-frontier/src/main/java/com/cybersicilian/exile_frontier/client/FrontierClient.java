@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_frontier.client;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.client.model.FoundryKeeperModel;
+import com.cybersicilian.exile_frontier.client.model.TollingBellModel;
+import com.cybersicilian.exile_frontier.client.model.TollingRingModel;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
@@ -16,8 +19,8 @@ public final class FrontierClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), BellRingRenderer::ring);
-        event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), BellRingRenderer::single);
+        event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), TollingRingRenderer::new);
+        event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), TollingBellRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), c -> new ThrownItemRenderer<>(c, 1.25F, true));
         event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), SlagRegentRenderer::new);
@@ -25,6 +28,13 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), OrreryRenderer::orrery);
         event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), OrreryRenderer::planet);
         event.registerBlockEntityRenderer(FrontierRegistries.CRYOPOD_ENTITY.get(), CryopodRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(TollingRingModel.LAYER, TollingRingModel::createBodyLayer);
+        event.registerLayerDefinition(TollingBellModel.LAYER, TollingBellModel::createBodyLayer);
+        event.registerLayerDefinition(FoundryKeeperModel.LAYER, FoundryKeeperModel::createBodyLayer);
     }
 
     @SubscribeEvent

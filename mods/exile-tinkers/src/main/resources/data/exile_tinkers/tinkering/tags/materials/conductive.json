@@ -1,0 +1,113 @@
+{
+  "values": [
+    "tconstruct:iron",
+    "tconstruct:copper",
+    "tconstruct:gold",
+    "tconstruct:rose_gold",
+    "tconstruct:cobalt",
+    {
+      "id": "tconstruct:steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:bronze",
+      "required": false
+    },
+    "tconstruct:amethyst_bronze",
+    {
+      "id": "tconstruct:silver",
+      "required": false
+    },
+    {
+      "id": "tconstruct:lead",
+      "required": false
+    },
+    {
+      "id": "tconstruct:aluminum",
+      "required": false
+    },
+    {
+      "id": "tconstruct:osmium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:electrum",
+      "required": false
+    },
+    {
+      "id": "tconstruct:constantan",
+      "required": false
+    },
+    {
+      "id": "tconstruct:invar",
+      "required": false
+    },
+    {
+      "id": "tconstruct:pewter",
+      "required": false
+    },
+    {
+      "id": "tconstruct:nicrosil",
+      "required": false
+    },
+    "tconstruct:pig_iron",
+    "tconstruct:slimesteel",
+    "tconstruct:hepatizon",
+    "tconstruct:manyullyn",
+    {
+      "id": "tconstruct:knightmetal",
+      "required": false
+    },
+    "tconstruct:knightslime",
+    "tconstruct:queens_slime",
+    "tconstruct:cinderslime",
+    {
+      "id": "tconstruct:platinum",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tungsten",
+      "required": false
+    },
+    {
+      "id": "tconstruct:necronium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fiery",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ironwood",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:bellbronze",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:scorchsteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:manasteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:terrasteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:elementium",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:froststeel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:forgotten",
+      "required": false
+    }
+  ]
+}

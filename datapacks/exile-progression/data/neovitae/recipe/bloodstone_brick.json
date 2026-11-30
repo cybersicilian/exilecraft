@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "s": {
+      "tag": "neovitae:vitae_stone"
+    },
+    "q": {
+      "tag": "c:gems/certus_quartz"
+    }
+  },
+  "pattern": [
+    "ss",
+    "sq"
+  ],
+  "result": {
+    "count": 4,
+    "id": "neovitae:bloodstone_brick"
+  }
+}

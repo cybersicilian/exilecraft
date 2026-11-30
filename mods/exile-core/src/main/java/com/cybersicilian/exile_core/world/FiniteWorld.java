@@ -31,6 +31,9 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
  *   Fake players (Create deployers, machines) count as no player, so a mob farm gives materials, not progress.</li>
  *   <li><b>Room to breed.</b> Two animals don't breed while their kind is already crowded around them. Feed stays
  *   vanilla's breeding food; feed upkeep and regional populations are #21's.</li>
+ *   <li><b>Dry fields.</b> In a dry place, watering a field costs water ({@link FieldWater}, #475).</li>
+ *   <li><b>Spawners run dry.</b> A monster spawner stops after a set number of mobs ({@link DrySpawners}, #778).</li>
+ *   <li><b>Cut mobs.</b> Types in {@code #exile_core:never_spawns} never spawn ({@link NeverSpawns}, #716).</li>
  * </ul>
  */
 public final class FiniteWorld {
@@ -41,7 +44,12 @@ public final class FiniteWorld {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(FiniteWorldGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> e.register(FieldWaterGameTest.class));
+        FieldWater.init();
+        DrySpawners.init();
+        NeverSpawns.init();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FiniteWorldTable.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PaceTable.INSTANCE));
         // Low priority, so drops other mods add (affixed gear, coins) are filtered too.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, FiniteWorld::onDrops);
         NeoForge.EVENT_BUS.addListener(FiniteWorld::onBreed);

@@ -8,6 +8,8 @@ Crops, wild plants and animals are driven by a climate system and by the soil, a
 
 **Crops have climate ranges.** Each crop has a temperature and rainfall range and growing seasons, in one JSON table. Inside its range it grows at full speed; outside, it grows slowly or not at all. Greenhouses (glass rooms the room scanner recognizes, with heating from Create or Oritech) stretch the season, and the space tier's sealed greenhouses ignore climate entirely.
 
+**Pace.** The world runs on slower clocks than vanilla (Ian, 29 Nov 2026: "a more casual pace"): crops keep a third of their growth ticks, Dynamic Trees grows at a third of its default, a sub-season lasts 14 days and seasons wait while the server is empty, and to match, calories burn at half rate and food keeps three times longer. Bone meal and the work you do yourself keep their price; only time is slowed. Factors and where they live: `docs/pacing.md`.
+
 **Soil.** Each farmland block holds three nutrients, as in Eco: nitrogen, phosphorus and potassium. Each crop uses its own mix, so planting the same crop again drains the same nutrient, and rotating crops keeps a field healthy. Nutrients come back from:
 
 - compost, from garbage, scraps and spoiled food (nitrogen);
@@ -167,6 +169,10 @@ The pack should look warm and lamplit and run well on a friend's laptop. There i
 | Memory and startup | ModernFix, FerriteCore | Faster launch and much less memory with a large mod list |
 | Server ticks | Lithium (NeoForge build) | Cheaper ticking for mobs, hoppers and chunks, without changing game rules |
 | Profiling | spark | A profiler for finding the slow machine or mod. The pack tests use it too |
+| Block-face culling | More Culling | Skips hidden leaf faces, item frames and paintings, the cost of a forested pack full of museum walls (#324) |
+| Renderer settings | Sodium Extra, Reese's Sodium Options | More switches for weak machines, on one searchable settings screen (#324) |
+| Recipe lookups | FastSuite | Cached recipe matching for crafters and Create, on the server (#324) |
+| World generation | Noisium (on trial) | Faster terrain noise for Chunky pre-generation, kept only if a seed check shows the same terrain (#324) |
 
 C2ME is left out for now, because its threaded world generation is risky with the ore data pack and the Frontier biomes. It can be tried later behind a test.
 
@@ -197,9 +203,9 @@ What the fork changes:
 | Act | Multiblocks |
 | --- | --- |
 | 1 | Bloomery and the first forge (ours) |
-| 3 | Storehouse (ours), Oritech's pulverizer and foundry, scrubbers |
-| 4 | Power hammer and quench tank (ours), Oritech's centrifuge and assembler |
-| 7 | Oritech's large reactors and generators, laser drills, the endless well |
+| 3 | Storehouse (ours), scrubbers; ore processing stays Create's |
+| 4 | Power hammer and quench tank (ours); Immersive Engineering's multiblocks fill Acts 4 to 6 (#329) |
+| 7 | Oritech opens, gated on nickel: its pulverizer, foundry, centrifuge and assembler, large reactors and generators, laser drills, the endless well |
 | 8 | Oritech's particle accelerator, Hardmode processing |
 | 9 | The Stellar Cannon (ours) |
 

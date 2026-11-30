@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:old_well",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 34,
+    "separation": 12,
+    "salt": 1701405822
+  }
+}

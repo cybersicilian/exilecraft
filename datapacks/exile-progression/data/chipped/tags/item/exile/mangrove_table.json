@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:mangrove_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:mangrove_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:mangrove_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_mangrove",
+      "required": false
+    }
+  ]
+}

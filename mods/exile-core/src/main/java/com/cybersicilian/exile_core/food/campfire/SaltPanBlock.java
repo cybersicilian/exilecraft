@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.MapCodec;
@@ -20,6 +21,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -144,12 +146,13 @@ public final class SaltPanBlock extends Block {
             if (!player.getInventory().add(out)) Block.popResource(level, pos.above(), out);
             level.setBlock(pos, state.setValue(SALT, 0), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.6f, 1.4f);
-            player.displayClientMessage(Component.translatable("exile_core.salt_pan.scraped", salt), true);
         } else {
+            // the water in the pan is drawn at its level; a dry pan asks for a bucket
             int water = state.getValue(WATER);
-            String key = water == 0 ? "exile_core.salt_pan.empty"
-                    : state.getValue(SEAWATER) ? "exile_core.salt_pan.seawater" : "exile_core.salt_pan.fresh";
-            player.displayClientMessage(Component.translatable(key, water, CampRules.PAN_WATER), true);
+            if (player instanceof ServerPlayer sp) {
+                if (water == 0) Cue.want(sp, pos, new ItemStack(Items.WATER_BUCKET));
+                else Cue.glance(sp, pos, Cue.Gauge.WATER, water / (double) CampRules.PAN_WATER);
+            }
         }
         return InteractionResult.CONSUME;
     }

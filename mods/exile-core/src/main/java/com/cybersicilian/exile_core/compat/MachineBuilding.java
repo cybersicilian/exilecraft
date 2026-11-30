@@ -2,9 +2,8 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.EngineeringLedger;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.carry.Carrying;
 import com.cybersicilian.exile_core.data.ExileXp;
-import java.util.Set;
-import java.util.TreeSet;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,25 +19,19 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * Engineering from machines (Skills and perks tab: Engineering is trained by building machines and multiblocks and by a
  * machine's first run of each recipe). Placing a machine from {@link MachineXpTable} pays its builder through
  * {@link EngineeringLedger} and marks the block entity with its owner. {@link #firstRun} is the one door a machine mod
- * calls when a machine finishes a recipe: it pays the owner once per recipe under the firsts rule. Machines running on
+ * calls when a machine finishes a recipe: it pays the owner once per recipe under the firsts rule. Every block the
+ * table names pays, whatever its mod; no compat class has to opt a namespace in (#544). Machines running on
  * their own, and anything a fake player (deployer, annihilation plane) does, train nothing.
  */
 public final class MachineBuilding {
-    private static final Set<String> WATCHED = new TreeSet<>();
-
-    /** Turns on machine XP for one mod's blocks; each mod's compat class calls this when that mod is loaded. */
-    static void watch(String namespace) { WATCHED.add(namespace); }
-
-    static Set<String> watched() { return WATCHED; }
-
     public static EngineeringLedger ledger(ServerPlayer player) { return player.getData(CompatAttachments.ENGINEERING); }
 
     @SubscribeEvent
     public void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer || player.isCreative()) return;
+        if (Carrying.moving(player)) return; // a carried machine moved, not built (#298)
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(event.getPlacedBlock().getBlock());
-        if (!WATCHED.contains(id.getNamespace())) return;
         MachineXpTable.Machine machine = MachineXpTable.INSTANCE.get(id);
         if (machine == null) return;
         BlockPos pos = event.getPos();

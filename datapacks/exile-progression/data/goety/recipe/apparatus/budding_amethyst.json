@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "tag": "c:gems/diamond"
+    }
+  ],
+  "reagent": {
+    "tag": "c:storage_blocks/amethyst"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:budding_amethyst"
+  },
+  "sourceCost": 10
+}

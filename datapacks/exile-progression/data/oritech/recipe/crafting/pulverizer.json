@@ -1,0 +1,39 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "oritech:plating"
+    },
+    "W": {
+      "tag": "c:plates/steel"
+    },
+    "b": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "c": {
+      "tag": "c:ingots/nickel"
+    },
+    "f": {
+      "item": "minecraft:iron_ingot"
+    },
+    "s": {
+      "item": "oritech:motor"
+    }
+  },
+  "pattern": [
+    "fffff",
+    "fWcWf",
+    "sLbLs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:pulverizer_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

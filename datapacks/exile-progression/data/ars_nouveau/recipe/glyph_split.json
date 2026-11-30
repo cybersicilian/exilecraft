@@ -1,0 +1,22 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "ars_nouveau:wilden_spike"
+    },
+    {
+      "item": "minecraft:stonecutter"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_split"
+  },
+  "type": "ars_nouveau:glyph"
+}

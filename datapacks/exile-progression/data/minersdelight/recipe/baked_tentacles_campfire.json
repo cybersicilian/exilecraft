@@ -1,0 +1,13 @@
+{
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.25,
+  "ingredient": {
+    "tag": "c:foods/tentacles"
+  },
+  "type": "minecraft:campfire_cooking",
+  "result": {
+    "count": 1,
+    "id": "minersdelight:baked_tentacles"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "exile_compat:block/snuffed/mcwlights/chain_lantern"
+    },
+    "hanging=true": {
+      "model": "exile_compat:block/snuffed/mcwlights/chain_lantern_hanging"
+    }
+  }
+}

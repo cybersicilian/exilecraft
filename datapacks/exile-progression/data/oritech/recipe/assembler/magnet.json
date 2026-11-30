@@ -1,0 +1,24 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/nickel"
+    },
+    {
+      "tag": "c:ingots/nickel"
+    },
+    {
+      "item": "createaddition:copper_spool"
+    }
+  ],
+  "results": [
+    {
+      "count": 6,
+      "id": "oritech:magnetic_coil"
+    }
+  ],
+  "time": 48,
+  "type": "oritech:assembler"
+}

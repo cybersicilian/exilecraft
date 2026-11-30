@@ -15,5 +15,11 @@ FTB Ultimine, CelesTech, Chisels & Bits and two Create addons) are added by `too
 - Install and boot test: `pack/tools/boot-test.sh` installs the pack into `pack-run/server` (a NeoForge dedicated
   server) and `pack-run/client/mods`, boots the server once and writes `boot.log` and `boot-summary.txt`.
   `pack-run/` is gitignored.
+- Memory: the pack is built to run with **8 GB given to Minecraft**, the host included (client and integrated server
+  share it). A .mrpack carries no memory setting, so each player sets it once in the launcher (Prism: the instance's
+  Settings, Java, Maximum memory allocation 8192 MiB; Modrinth app: the instance's Options, Java and memory). The
+  machine needs 16 GB in all: the client's process measured 8.7 GB in a world and peaked at 14.5 GB while loading
+  textures, which live outside the heap. `boot-test.sh` boots inside
+  the same budget (`BOOT_XMX`, default 8G). Measurements and levers: `docs/memory-budget.md`.
 - Sides: server-only worldgen mods (YUNG's, Lithostitched and so on) are marked `both`, because the group hosts from a
   client over e4mc, where the integrated server needs them. Only rendering mods are `client`.

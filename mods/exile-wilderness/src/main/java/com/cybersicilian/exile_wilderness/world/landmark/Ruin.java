@@ -1,15 +1,16 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import java.util.function.Function;
+import com.cybersicilian.exile_wilderness.world.decor.DecorPalettes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LecternBlock;
-import net.minecraft.world.level.block.PipeBlock;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
@@ -79,14 +80,42 @@ final class Ruin {
     /** A fence, wall-less bar or pane joined toward the given local sides (worldgen doesn't update shapes). */
     static BlockState joined(Placer pl, BlockState s, Direction... localSides) {
         for (Direction d : localSides) {
-            s = s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(pl.turn(d)), true);
+            s = DecorPalettes.with(s, pl.turn(d).getSerializedName(), "true");
         }
         return s;
     }
 
-    /** A stair whose tall side faces the local direction (you climb it walking that way). */
+    /**
+     * A stair whose tall side faces the local direction (you climb it walking that way). Properties are set by name,
+     * so a decor roof with stair-like state (Macaw's roofs: facing, half) takes them too, and a block without them
+     * is left as it is.
+     */
     static BlockState stair(Placer pl, BlockState s, Direction local, boolean top) {
-        return s.setValue(StairBlock.FACING, pl.turn(local)).setValue(StairBlock.HALF, top ? Half.TOP : Half.BOTTOM);
+        s = DecorPalettes.with(s, "facing", pl.turn(local).getSerializedName());
+        return DecorPalettes.with(s, "half", top ? "top" : "bottom");
+    }
+
+    /**
+     * A door from the style's palette in a doorway, both halves, facing out along the local direction; a palette
+     * whose door falls back to air leaves the doorway open.
+     */
+    static void door(Placer pl, ResourceLocation style, int x, int y, int z, Direction localOut, RandomSource rnd) {
+        BlockState lower = pl.decor(style, "door", localOut, rnd, Blocks.AIR.defaultBlockState());
+        pl.set(x, y, z, DecorPalettes.with(lower, "half", "lower"));
+        pl.set(x, y + 1, z, DecorPalettes.with(lower, "half", "upper"));
+    }
+
+    /** The rustic roof piece (Macaw's roof in the landmark's wood), stair-shaped so {@link #stair} orients it. */
+    static BlockState roof(Placer pl, RandomSource rnd) {
+        return pl.decor(DecorStyles.RUSTIC, "roof", null, rnd, Blocks.SPRUCE_STAIRS.defaultBlockState());
+    }
+
+    /** A bed from the style's palette: foot at the position, head one block toward the local direction. */
+    static void bed(Placer pl, ResourceLocation style, int x, int y, int z, Direction localToHead, RandomSource rnd, Block fallback) {
+        BlockState s = pl.decor(style, "bed", localToHead, rnd,
+                DecorPalettes.with(fallback.defaultBlockState(), "facing", pl.turn(localToHead).getSerializedName()));
+        pl.set(x, y, z, DecorPalettes.with(s, "part", "foot"));
+        pl.set(x + localToHead.getStepX(), y, z + localToHead.getStepZ(), DecorPalettes.with(s, "part", "head"));
     }
 
     static BlockState stoneBrick(RandomSource rnd) {

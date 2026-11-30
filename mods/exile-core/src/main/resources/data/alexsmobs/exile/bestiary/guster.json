@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:guster",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "drops": "alexsmobs:entities/guster",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.guster.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.guster.behaviour"
+}

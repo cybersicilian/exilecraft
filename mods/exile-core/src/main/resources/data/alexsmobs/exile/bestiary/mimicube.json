@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:mimicube",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "alexsmobs:entities/mimicube",
+  "lore": "exile_core.bestiary.alexsmobs.mimicube.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.mimicube.behaviour"
+}

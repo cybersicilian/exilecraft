@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:rush"
+    },
+    {
+      "item": "exile_wilderness:rush"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_tinkers:cordage"
+  }
+}

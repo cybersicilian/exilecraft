@@ -1,0 +1,27 @@
+{
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "item": "minecraft:slime_block"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "tconstruct:knockback",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": [
+    {
+      "tag": "tconstruct:modifiable/melee"
+    },
+    {
+      "tag": "tconstruct:modifiable/armor/chestplate"
+    }
+  ],
+  "type": "tconstruct:modifier"
+}

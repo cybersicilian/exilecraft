@@ -75,13 +75,19 @@ public final class RoomJudge {
     public Typed type(RoomSummary room, long lastChangeMs, RoomViews.Place where) {
         RoomTypeRules.Verdict rules = RoomTypeRules.classify(room);
         Typed fromRules = new Typed(rules.best(), rules.second(), "rules", null, Source.RULES);
-        if (rules.confident()) {
-            return fromRules;
-        }
         String key = room.fingerprint();
+        if (rules.confident() && !contested.contains(key)) {
+            return fromRules; // a disputed room keeps the judge's answer even when the rules are sure
+        }
+        if (rules.confident() && inFlight.contains(key)) {
+            return pending(fromRules);
+        }
         Typed cached = cache.get(key);
         if (cached != null) {
             return cached;
+        }
+        if (rules.confident()) {
+            return fromRules;
         }
         if (inFlight.contains(key)) {
             return pending(fromRules);
@@ -89,7 +95,7 @@ public final class RoomJudge {
         if (clock.getAsLong() - lastChangeMs < DEBOUNCE_MS || !takeBudget()) {
             return fromRules;
         }
-        send(room, key, rules, where);
+        send(room, key, rules, where, false);
         return pending(fromRules);
     }
 
@@ -104,7 +110,7 @@ public final class RoomJudge {
             return false;
         }
         cache.remove(key);
-        send(room, key, RoomTypeRules.classify(room), where);
+        send(room, key, RoomTypeRules.classify(room), where, true);
         return true;
     }
 
@@ -138,10 +144,14 @@ public final class RoomJudge {
         }
     }
 
-    private void send(RoomSummary room, String key, RoomTypeRules.Verdict rules, RoomViews.Place where) {
+    /**
+     * @param disputed a player disputed the rules' answer: said so in the question, which also keeps the judge's own
+     *                 answer cache from replying with the first answer (#79)
+     */
+    private void send(RoomSummary room, String key, RoomTypeRules.Verdict rules, RoomViews.Place where, boolean disputed) {
         inFlight.add(key);
         String summary = "{\"room\":" + room.toJson() + ",\"rules_guess\":" + "\"" + rules.best().id() + "\""
-                + ",\"rules_second\":" + "\"" + rules.second().id() + "\"" + "}";
+                + ",\"rules_second\":" + "\"" + rules.second().id() + "\"" + (disputed ? ",\"disputed\":true" : "") + "}";
         CompletableFuture<List<JudgeService.View>> pictures = where == null
                 ? CompletableFuture.completedFuture(List.of())
                 : views.views(room, where)
@@ -175,9 +185,11 @@ public final class RoomJudge {
     static Set<String> allowedTypes(RoomTypeRules.Verdict rules, boolean withPictures) {
         Set<String> all = EnumSet.complementOf(EnumSet.of(RoomType.UNKNOWN)).stream()
                 .map(RoomType::id).collect(Collectors.toUnmodifiableSet());
-        if (rules.ranked().stream().noneMatch(s -> s.type() == RoomType.TOWN_HALL && s.score() > 0)) {
-            all = new HashSet<>(all);
-            all.remove(RoomType.TOWN_HALL.id());
+        for (RoomType gated : RoomTypeRules.NEEDS_FIXTURE) {
+            if (rules.ranked().stream().noneMatch(s -> s.type() == gated && s.score() > 0)) {
+                all = new HashSet<>(all);
+                all.remove(gated.id());
+            }
         }
         if (!withPictures) {
             return all;

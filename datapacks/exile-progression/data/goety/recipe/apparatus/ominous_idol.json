@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "goety:ominous_stone_bricks"
+    },
+    {
+      "item": "goety:ominous_stone_bricks"
+    },
+    {
+      "item": "goety:ominous_stone_bricks"
+    },
+    {
+      "item": "goety:magic_emerald"
+    },
+    {
+      "item": "goety:ominous_stone_bricks"
+    },
+    {
+      "item": "goety:magic_emerald"
+    }
+  ],
+  "reagent": {
+    "item": "minecraft:totem_of_undying"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:ominous_idol"
+  },
+  "sourceCost": 100
+}

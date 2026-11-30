@@ -127,6 +127,66 @@ public final class FrontierRegistries {
     public static final DeferredBlock<Block> CHISELED_FORGE_STONE =
             foundryStone("chiseled_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
 
+    // Logical completion (#297): both Foundry stones carry the whole stone family. The ids must match
+    // tools/textures/families.json, which generates their textures, models, loot, tags, recipes and names.
+    public static final DeferredBlock<Block> RAW_FOUNDRY_STONE =
+            foundryStone("foundry_stone", MapColor.DEEPSLATE, SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> COBBLED_FOUNDRY_STONE =
+            foundryStone("cobbled_foundry_stone", MapColor.DEEPSLATE, SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> MOSSY_FOUNDRY_BRICKS =
+            foundryStone("mossy_foundry_bricks", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+    public static final DeferredBlock<Block> CUT_FOUNDRY_STONE =
+            foundryStone("cut_foundry_stone", MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FOUNDRY_SHINGLES =
+            foundryStone("foundry_shingles", MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> FOUNDRY_PILLAR =
+            foundryPillar("foundry_pillar", MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> COBBLED_FORGE_STONE =
+            foundryStone("cobbled_forge_stone", MapColor.COLOR_BLACK, SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> POLISHED_FORGE_STONE =
+            foundryStone("polished_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FORGE_TILES =
+            foundryStone("forge_tiles", MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> CRACKED_FORGE_TILES =
+            foundryStone("cracked_forge_tiles", MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> MOSSY_FORGE_BRICKS =
+            foundryStone("mossy_forge_bricks", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> CUT_FORGE_STONE =
+            foundryStone("cut_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FORGE_SHINGLES =
+            foundryStone("forge_shingles", MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> FORGE_PILLAR =
+            foundryPillar("forge_pillar", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+
+    static {
+        foundryShapes("cobbled_foundry_stone", COBBLED_FOUNDRY_STONE, MapColor.DEEPSLATE, SoundType.DEEPSLATE);
+        foundryShapes("polished_foundry_stone", POLISHED_FOUNDRY_STONE, MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+        foundryShapes("foundry_brick", FOUNDRY_BRICKS, MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+        foundryShapes("foundry_tile", FOUNDRY_TILES, MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
+        foundryShapes("cobbled_forge_stone", COBBLED_FORGE_STONE, MapColor.COLOR_BLACK, SoundType.DEEPSLATE);
+        foundryShapes("polished_forge_stone", POLISHED_FORGE_STONE, MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+        foundryShapes("forge_brick", FORGE_BRICKS, MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+        foundryShapes("forge_tile", FORGE_TILES, MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
+    }
+
+    private static DeferredBlock<Block> foundryPillar(String name, MapColor color, SoundType sound) {
+        DeferredBlock<Block> block = BLOCKS.registerBlock(name,
+                net.minecraft.world.level.block.RotatedPillarBlock::new, foundryStone(color, sound));
+        FOUNDRY_STONE.add(block);
+        return block;
+    }
+
+    /** Stairs, slab and wall of a Foundry stone, as unyielding as the block they are cut from. */
+    private static void foundryShapes(String prefix, DeferredBlock<Block> base, MapColor color, SoundType sound) {
+        FOUNDRY_STONE.add(BLOCKS.registerBlock(prefix + "_stairs",
+                p -> new net.minecraft.world.level.block.StairBlock(base.get().defaultBlockState(), p),
+                foundryStone(color, sound)));
+        FOUNDRY_STONE.add(BLOCKS.registerBlock(prefix + "_slab",
+                net.minecraft.world.level.block.SlabBlock::new, foundryStone(color, sound)));
+        FOUNDRY_STONE.add(BLOCKS.registerBlock(prefix + "_wall",
+                net.minecraft.world.level.block.WallBlock::new, foundryStone(color, sound).forceSolidOn()));
+    }
+
     /** A cryopod in the Wake Hall: where players first wake, and where they wake again after each death. */
     public static final DeferredBlock<Block> CRYOPOD = BLOCKS.registerBlock("cryopod",
             com.cybersicilian.exile_frontier.foundry.CryopodBlock::new,
@@ -136,6 +196,14 @@ public final class FrontierRegistries {
                     .isRedstoneConductor((state, getter, pos) -> false)
                     .isSuffocating((state, getter, pos) -> false)
                     .isViewBlocking((state, getter, pos) -> false));
+
+    /** The Wake Hall's Resonance panel, where the group sets the world's mode (#183). Part of the hall: unbreakable. */
+    public static final DeferredBlock<Block> RESONANCE_PANEL = BLOCKS.registerBlock("resonance_panel",
+            com.cybersicilian.exile_frontier.boss.ResonancePanelBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.COPPER).lightLevel(s -> 3 + 3 * s.getValue(
+                            com.cybersicilian.exile_frontier.boss.ResonancePanelBlock.MODE).ordinal())
+                    .noLootTable().isValidSpawn((state, getter, pos, type) -> false));
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);

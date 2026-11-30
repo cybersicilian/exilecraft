@@ -1,0 +1,15 @@
+{
+  "entity": "alexsmobs:emu",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_badlands"
+  ],
+  "drops": "alexsmobs:entities/emu",
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.emu.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.emu.behaviour"
+}

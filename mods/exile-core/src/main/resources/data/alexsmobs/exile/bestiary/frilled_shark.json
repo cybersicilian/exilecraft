@@ -1,0 +1,15 @@
+{
+  "entity": "alexsmobs:frilled_shark",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_deep_ocean"
+  ],
+  "drops": "alexsmobs:entities/frilled_shark",
+  "weaknesses": [
+    "lightning"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.frilled_shark.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.frilled_shark.behaviour"
+}

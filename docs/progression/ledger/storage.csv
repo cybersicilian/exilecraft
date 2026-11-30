@@ -29,26 +29,27 @@ ae2,ae2:*budding_quartz,,,7,Seeded by a Nether Star in Liquid Resonance; meteori
 ae2,ae2:*quartz_bud,,block,7,Grows on budding certus (Act 7),,,,keep,none,,
 ae2,ae2:quartz_cluster,Certus Quartz Cluster,,7,Grows on budding certus (Act 7); mined for Mining XP,,mining,46,keep,none,,
 ae2,ae2:certus_quartz_crystal,Certus Quartz Crystal,,7,"Budding certus clusters, or charged certus with certus dust in Liquid Resonance",exile:engineering_bench,engineering,46,recipe,datapack,,Certus grown in Resonance-charged water (materials.md)
-ae2,ae2:charged_certus_quartz_crystal,Charged Certus Quartz Crystal,,7,"The Act 7 charger (steel and nickel), powered by FE",ae2:charger,engineering,46,gate,datapack,,
+ae2,ae2:charged_certus_quartz_crystal,Charged Certus Quartz Crystal,,7,"100 mB of Liquid Resonance spouted onto certus (Act 7): charged certus is Resonium in certus (magic-industry.md seam 5, #558)",create:spout,engineering,46,gate,datapack,,"The charger's and the tesla coil's FE recipes are cut: the charge is Resonance, not power"
 ae2,ae2:certus_quartz_dust,Certus Quartz Dust,,7,Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,
 ae2,ae2:silicon,Silicon,,7,"Quartz blend (quartz, carbon, sand) reduced in a furnace (ExtendedAE recipe)",exile:engineering_bench,engineering,46,recipe,datapack,,"AE2's certus-dust smelting removed: one silicon recipe, SiO2 + C (materials family may move it)"
 ae2,mechanic:certus_growth_in_liquid_resonance,,mechanic,7,Item transforms in a Liquid Resonance pool,,,,recipe,datapack,,ae2:transform circumstance changed from water to the fluid tag #c:experience (Liquid Resonance); fluix stays in water
-ae2,ae2:inscriber,Inscriber,,7,Steel (Act 4) and nickel (Act 7) at the engineering bench,exile:engineering_bench,engineering,46,gate,datapack,,The AE2 gate: every processor goes through it
-ae2,ae2:charger,Charger,,7,Steel and nickel (Act 7); FE from the Oritech network,exile:engineering_bench,engineering,46,gate,datapack,,
-ae2,ae2:controller,ME Controller,,7,"A Nether Star (the Wither, Act 7)",exile:engineering_bench,engineering,46,gate,datapack,,Boss core gates the controller (whats-in-the-pack)
-ae2,ae2:condenser,Matter Condenser,,8,"Platinum (Act 8, Hardmode)",exile:engineering_bench,engineering,55,gate,datapack,,Matter condensing is Hardmode
+ae2,ae2:inscriber,Inscriber,,7,Steel and nickel on a Create mechanical press (weave),exile:engineering_bench,engineering,46,recipe,datapack,,The AE2 gate: every processor goes through it. Industry weave: AE2 starts on a Create press (was a vanilla piston); ring 5 recipe (#700)
+ae2,mechanic:ae2:processors_need_a_clean_room,Processors need a clean room,mechanic,7,"An inscriber in a room the scanner judges clean (sealed; filtered; plastic, concrete, glass or sheet metal)",,,,hook,core-hook,,"#450: Core mixin on the inscriber (mixin/compat/ae2) gives it no task for #exile_core:clean_room_products outside a clean room, and nearby players see a ghost of what the room lacks. Rule: libs/exile-rules CleanRoom; data: exile_core/exile/clean_room."
+ae2,ae2:charger,Charger,,7,Steel and nickel round an Oritech magnetic coil (weave); FE from the Oritech network,exile:engineering_bench,engineering,46,recipe,datapack,,Industry weave: charges by induction through an Oritech coil; ring 5 recipe (#700)
+ae2,ae2:controller,ME Controller,,7,"A Nether Star (the Wither, Act 7)",exile:engineering_bench,engineering,46,gate,datapack,,Boss core gates the controller (whats-in-the-pack); ring 5 recipe (#700)
+ae2,ae2:condenser,Matter Condenser,,8,"Platinum (Act 8, Hardmode)",exile:grand_assembly_table,engineering,55,gate,datapack,,Matter condensing is Hardmode; ring 6 recipe (#700)
 ae2,ae2:matter_ball,Matter Ball,,8,Matter condenser (Act 8),exile:engineering_bench,engineering,55,keep,none,,
 ae2,ae2:singularity,Singularity,,8,Matter condenser (Act 8),exile:engineering_bench,engineering,55,keep,none,,
 ae2,ae2:quantum_entangled_singularity,Quantum Entangled Singularity,,9,Singularity and ender dust in an explosion,exile:engineering_bench,engineering,65,keep,none,,
-ae2,ae2:quantum_ring,ME Quantum Ring,,9,"Prometheum (Act 9, Second Starfall)",exile:engineering_bench,engineering,65,gate,datapack,,
-ae2,ae2:quantum_link,ME Quantum Link Chamber,,9,Fluix pearls and quartz glass; useless without the Act 9 rings,exile:engineering_bench,engineering,65,keep,none,,
+ae2,ae2:quantum_ring,ME Quantum Ring,,9,"Prometheum (Act 9, Second Starfall); CelesTech quantum circuit",exile:engineering_bench,engineering,65,gate,datapack,,Engineering weave (#759): a CelesTech quantum circuit (Act 9) in place of the energy cell; the bridge reaches other worlds with the space tier's part.
+ae2,ae2:quantum_link,ME Quantum Link Chamber,,9,Fluix pearls and quartz glass; useless without the Act 9 rings,exile:grand_assembly_table,engineering,65,keep,none,,ring 6 recipe (#700)
 ae2,ae2:wireless_receiver,Wireless Receiver,,9,Prometheum (Act 9),exile:engineering_bench,engineering,65,gate,datapack,,"Gates every wireless terminal, access point and ExtendedAE connector"
-ae2,ae2:wireless_access_point,ME Wireless Access Point,,9,Wireless receiver (Act 9),exile:engineering_bench,engineering,65,keep,none,,
+ae2,ae2:wireless_access_point,ME Wireless Access Point,,9,Wireless receiver (Act 9),exile:grand_assembly_table,engineering,65,keep,none,,ring 6 recipe (#700)
 ae2,ae2:wireless_booster,Wireless Booster,,9,Wireless receiver (Act 9),exile:engineering_bench,engineering,65,keep,none,,
 ae2,ae2:wireless_terminal,Wireless Terminal,,9,Wireless receiver (Act 9),exile:engineering_bench,engineering,65,keep,none,,
 ae2,ae2:wireless_crafting_terminal,Wireless Crafting Terminal,,9,Wireless receiver (Act 9),exile:engineering_bench,engineering,65,keep,none,,
 ae2,ae2:spatial_*,,,9,Spatial IO port needs prometheum (Act 9): dimensional storage of real blocks,exile:engineering_bench,engineering,65,keep,none,,
-ae2,ae2:spatial_io_port,Spatial IO Port,,9,Prometheum (Act 9),exile:engineering_bench,engineering,65,gate,datapack,,
+ae2,ae2:spatial_io_port,Spatial IO Port,,9,Prometheum (Act 9),exile:grand_assembly_table,engineering,65,gate,datapack,,ring 6 recipe (#700)
 ae2,ae2:spatial_anchor,Spatial Anchor,,-,Cut,,,,cut,datapack,exile_commons:outpost_deed,Chunk loading is towns and Outpost Deeds only
 ae2,dimension:ae2:spatial_storage,,dimension,9,Spatial IO (Act 9),,,,keep,none,,
 ae2,ae2:crank,Wooden Crank,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,AE2 runs on the one FE network
@@ -56,7 +57,7 @@ ae2,ae2:vibration_chamber,Vibration Chamber,,-,Cut,,,,cut,datapack,ae2:energy_ac
 ae2,ae2:crystal_resonance_generator,Crystal Resonance Generator,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,Free power; FE comes from Oritech
 ae2,ae2:creative_energy_cell,Creative Energy Cell,,-,Cut,,,,cut,datapack,ae2:energy_cell,Creative only
 ae2,ae2:creative_storage_cell,Creative ME Storage Cell,,-,Cut,,,,cut,datapack,ae2:item_storage_cell_4k,Creative only
-ae2,ae2:energy_acceptor,Energy Acceptor,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,Takes FE from the Oritech cable network
+ae2,ae2:energy_acceptor,Energy Acceptor,,7,Iron and quartz glass round a Crafts & Additions capacitor (weave),exile:engineering_bench,engineering,46,recipe,datapack,,Takes FE from the Oritech cable network. Industry weave: the capacitor replaces a copper ingot; ring 5 recipe (#700)
 ae2,ae2:fe_p2p_tunnel,Energy P2P Tunnel,,-,Cut,,,,cut,datapack,oritech energy cables,FE transport is Oritech cables; attunement tag emptied
 ae2,ae2:fluid_p2p_tunnel,Fluid P2P Tunnel,,-,Cut,,,,cut,datapack,create:fluid_pipe,Fluids move in Create pipes; attunement tag emptied
 ae2,recipe:ae2:p2p_attunements,,recipe,7,Attuning an ME P2P tunnel,,,,retag,datapack,,#ae2:p2p_attunements/fe_p2p_tunnel and fluid_p2p_tunnel replaced with empty lists; capability attunement still needs a hook
@@ -198,7 +199,7 @@ storagedrawers,storagedrawers:*_half_drawers_*,,,3,Resonium salts (Act 3) at the
 storagedrawers,storagedrawers:*_trim,,,3,Planks and sticks,exile:carpentry_bench,construction,15,keep,none,,Connects drawers to a controller; decor
 storagedrawers,storagedrawers:compacting*drawers_*,,,3,Resonium salts and bronze (Act 3),exile:carpentry_bench,construction,15,recipe,datapack,,Ian: compacting stays
 storagedrawers,storagedrawers:framed_*,,,3,A drawer plus look blocks at the framing table,storagedrawers:framing_table,construction,15,keep,none,,
-storagedrawers,storagedrawers:controller,Drawer Controller,,3,Brass and Resonium salts (Act 3),exile:carpentry_bench,construction,15,recipe,datapack,,One controller = one stockpile for Exile Core's StockpileAccess (#76)
+storagedrawers,storagedrawers:controller,Drawer Controller,,3,Brass and Resonium salts (Act 3),exile:workbench,construction,15,recipe,datapack,,One controller = one stockpile for Exile Core's StockpileAccess (#76); ring 4 recipe (#700)
 storagedrawers,storagedrawers:controller_io,Drawer Controller IO,,3,Brass sheet and Resonium salts (Act 3),exile:carpentry_bench,construction,15,recipe,datapack,,
 storagedrawers,storagedrawers:obsidian_storage_upgrade,Storage Upgrade (I),,3,Resonium salts and bronze (Act 3),exile:carpentry_bench,construction,15,recipe,datapack,,Density tier I (x2): Resonium salts
 storagedrawers,storagedrawers:copper_storage_upgrade,Storage Upgrade (II),,6,Echo shards (Act 6) and steel,exile:carpentry_bench,construction,38,recipe,datapack,,Density tier II (x4): the echo-bearing Resonium
@@ -260,14 +261,14 @@ sophisticatedbackpacks,sophisticatedbackpacks:advanced_compacting_upgrade,Advanc
 sophisticatedbackpacks,sophisticatedbackpacks:advanced_tool_swapper_upgrade,Advanced Tool Swapper Upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
 sophisticatedbackpacks,sophisticatedbackpacks:advanced_pump_upgrade,Advanced Pump Upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
 sophisticatedbackpacks,sophisticatedbackpacks:advanced_feeding_upgrade,Advanced Feeding upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
-sophisticatedbackpacks,sophisticatedbackpacks:auto_smelting_upgrade,Auto-smelting Upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
+sophisticatedbackpacks,sophisticatedbackpacks:auto_smelting_upgrade,Auto-smelting Upgrade,,-,Cut,,,,cut,datapack,exile_core:blast_furnace,"A portable furnace smelts ore past the hearth and the kiln (#440): one smelter, the Blast Furnace hearth; pottery fires in the kiln"
 sophisticatedbackpacks,sophisticatedbackpacks:auto_smoking_upgrade,Auto-smoking Upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
 sophisticatedbackpacks,sophisticatedbackpacks:compacting_upgrade,Compacting Upgrade,,3,"Resonium salts (Act 3), as drawers",exile:loom,tailoring,15,recipe,datapack,,Packing items is paid for with Resonium (#76)
 sophisticatedbackpacks,sophisticatedbackpacks:crafting_upgrade,Crafting Upgrade,,1,"Crafting table, iron",exile:loom,tailoring,5,hook,core-hook,,"2x2 grid, upgradable to 4x4, sized by exile-rules CraftGrid (#96)"
 sophisticatedbackpacks,sophisticatedbackpacks:feeding_upgrade,Feeding Upgrade,,2,Golden food (Act 2),exile:loom,tailoring,10,hook,core-hook,,"Must pick varied meals and respect calories (#21, #95)"
-sophisticatedbackpacks,sophisticatedbackpacks:smelting_upgrade,Smelting Upgrade,,1,A furnace or smoker,exile:loom,tailoring,5,hook,core-hook,,"Burns fuel by the one fuel table in MJ and the heat ladder (#35, #52)"
+sophisticatedbackpacks,sophisticatedbackpacks:smelting_upgrade,Smelting Upgrade,,-,Cut,,,,cut,datapack,exile_core:blast_furnace,"A portable furnace smelts ore past the hearth and the kiln (#440): one smelter, the Blast Furnace hearth; pottery fires in the kiln"
 sophisticatedbackpacks,sophisticatedbackpacks:smoking_upgrade,Smoking Upgrade,,1,A furnace or smoker,exile:loom,tailoring,5,hook,core-hook,,"Burns fuel by the one fuel table in MJ and the heat ladder (#35, #52)"
-sophisticatedbackpacks,sophisticatedbackpacks:*blasting_upgrade,,,-,Cut,,,,cut,datapack,sophisticatedbackpacks:smelting_upgrade,A second portable furnace for the same job
+sophisticatedbackpacks,sophisticatedbackpacks:*blasting_upgrade,,,-,Cut,,,,cut,datapack,exile_core:blast_furnace,A second portable furnace; the hearth is the one smelter (#440)
 sophisticatedbackpacks,sophisticatedbackpacks:*alchemy_upgrade,,,-,Cut,,,,cut,datapack,Exile Core flasks,Potion automation; flasks are Core's
 sophisticatedbackpacks,sophisticatedbackpacks:anvil_upgrade,Anvil Upgrade,,-,Cut,,,,cut,datapack,exile:forge,One anvil; combining is the Tinkers worktable
 sophisticatedbackpacks,sophisticatedbackpacks:smithing_upgrade,Smithing Upgrade,,-,Cut,,,,cut,datapack,exile:forge,Smithing happens at the forge
@@ -300,3 +301,21 @@ megacells,megacells:cell_dock,ME Cell Dock,,7,Merged into its replacement,,,,mer
 megacells,megacells:portable_cell_workbench,Portable Cell Workbench,,8,Merged into its replacement,,,,merge,datapack,ae2:cell_workbench,Wave 3 consolidation: one item per job. The cell workbench is the one place to configure a cell
 megacells,megacells:mega_item_cell_housing,MEGA Item Cell Housing,,8,Merged into its replacement,,,,merge,datapack,ae2:item_cell_housing,Wave 3 consolidation: one item per job. Its only use left was the portable workbench
 megacells,megacells:sky_bronze_*,,,-,Cut,,,,cut,datapack,megacells:sky_steel_ingot,"Wave 3 consolidation: one item per job. Dead end: only MEGA fluid cells and housings used it, and those are merged"
+exile_core,exile_core:arrow_rack,Arrow Rack,block,0,"Sticks and cordage, at the crafting stump",,,,keep,none,,"Ammo store (docs/ammo-and-turrets.md): holds #curios:ammo only; opening it refills the worn arrow slots; nearby storage reads it"
+exile_core,exile_core:ammo_crate,Ammo Crate,block,1,Planks and iron nuggets (guns open in Act 1),,,,keep,none,,"Ammo store: holds #curios:bullets only; opening it refills the worn bullet slots"
+exile_core,exile_core:munitions_rack,Munitions Rack,block,3,Iron sheets and planks (Create Big Cannons opens in Act 3),,,,keep,none,,"Ammo store: holds CBC shells, charges and cartridges, placeable or not (other storage refuses placeable blocks); fire control loads from it"
+exile_core,exile_core:weapon_rack,Weapon Rack,block,0,"Sticks and planks, at the crafting stump",,,,keep,none,,"Armory (#389): holds four weapons or tools (#exile_core:racks/weapons), shown where they hang; nearby storage and the recipe rack read it"
+exile_core,exile_core:armour_rack,Armour Rack,block,0,"Sticks, cordage and planks, at the crafting stump",,,,keep,none,,"Armory (#389): holds one set of armour (#exile_core:racks/armour), each piece at its height; nearby storage and the recipe rack read it"
+exile_core,exile_core:brew_shelf,Brew Shelf,block,0,"Planks and sticks, at the crafting stump",,,,keep,none,,"Brew store (#686), drawer-like: 64 brews on two boards of two places, 16 of one brew to a place (#exile_core:racks/brews); one to six 3D bottles in the brew's colour stand on each board place as it fills; nearby storage and the recipe rack read it"
+exile_core,exile_core:set_down_brews,Set-down Brews,block,0,"Sneak-use a brew on the top of a block (no item or recipe of its own)",,,,keep,none,,"Up to four bottles stood on a surface, one to a corner; an empty hand takes the one pointed at; knocked over when the block below goes (#686)"
+trashslot,mechanic:trashslot,TrashSlot,mechanic,0,The inventory screen,,,,keep,none,,"Deletes what is put in it (one undo); the job of the cut Trash Cans block and Kaleidoscope's trash can"
+ae2,ae2:drive,Drive,item,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,split from the ae2:* row for its big-grid recipe; ring 5 recipe (#700)
+ae2,ae2:io_port,Io port,item,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,split from the ae2:* row for its big-grid recipe; ring 5 recipe (#700)
+ae2,ae2:pattern_provider,Pattern provider,item,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,split from the ae2:* row for its big-grid recipe; ring 5 recipe (#700)
+extendedae,extendedae:crystal_assembler,Crystal assembler,,8,Extended machine frame needs platinum (Act 8),exile:grand_assembly_table,engineering,55,keep,none,,split from the extendedae:* row for its big-grid recipe; ring 6 recipe (#700)
+exile_core,exile_core:factory_controller,Factory Controller,block,9,"Iron, brass, an iron door and Prometheum (its non-locality role), at the engineering bench",exile:engineering_bench,engineering,65,keep,none,,"Factory buildings (docs/factory-buildings.md, after Factorissimo): the controller of a 7x7 shell whose doorway (Immersive Portals) opens on a 32x12x32 room in exile_core:factory; the room's storage counts as stored at the controller (crafting from nearby, AE2 storage bus, funnels); its plot rides on the item"
+exile_core,exile_core:factory_port,Factory Port,block,9,"Iron, brass and a hopper, at the engineering bench",exile:engineering_bench,engineering,65,keep,none,,"A factory shell's port: pairs with a port in the room's matching wall and passes one Shell role (items in or out, fluids in or out, power), turned with a wrench"
+exile_core,exile_core:factory_wall,Factory Wall,block,9,Not offered: the factory room's unbreakable wall,,,,hide,none,,Built by a factory in exile_core:factory
+exile_core,dimension:exile_core:factory,Factory dimension,dimension,9,Reached only through a factory building's doorway,,,,keep,none,,"One plot per factory, 512 blocks apart; loaded only while its building is"
+schematicenergistics,schematicenergistics:*,Cannon Interface,block,8,"AE2 interface and engineering processor (Act 7), Engineering 55 at the engineering bench",exile:engineering_bench,engineering,55,keep,none,,"Keep. Verb: the schematicannon prints from the ME network and autocrafts what is missing, gunpowder too. Act 8 by its skill level: AE2 opens at Act 7, mass printing a step after. The panel and block forms swap one for one"
+schematicenergistics,schematicenergistics:display_base,,item,8,Internal,,,,hide,none,,"the terminal's screen model, no recipe"

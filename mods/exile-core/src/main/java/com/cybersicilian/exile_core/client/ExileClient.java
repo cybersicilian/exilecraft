@@ -6,17 +6,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
+import net.minecraft.client.tutorial.TutorialSteps;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Client-only setup. The pack's screens are drawn for GUI scale 3 (design bible: UI kit), so the first launch sets
- * it once. A marker file means a player's own later choice is never overwritten. The pack has no vanilla XP
- * ({@code event/VanillaXpRemoval}), so the XP bar and level number are never drawn.
+ * it once. A marker file means a player's own later choice is never overwritten. Vanilla's tutorial is always off.
+ * The HUD is {@code hud/client/HudPlate}, which also hides the vanilla bars it replaces, the XP bar and level number
+ * among them (the pack has no vanilla XP, {@code event/VanillaXpRemoval}).
  */
 public final class ExileClient {
     public static final int DEFAULT_GUI_SCALE = 3;
@@ -24,12 +23,46 @@ public final class ExileClient {
     private ExileClient() {}
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(ExileClient::applyFirstLaunchDefaults));
+        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            applyFirstLaunchDefaults();
+            noTutorial();
+        }));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
-        NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e) -> {
-            if (e.getName().equals(VanillaGuiLayers.EXPERIENCE_BAR) || e.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL))
-                e.setCanceled(true);
-        });
+        com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
+        com.cybersicilian.exile_core.client.wiki.WikiLookup.init(modBus);
+        com.cybersicilian.exile_core.cue.client.CueRenderer.init();
+        com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
+        com.cybersicilian.exile_core.cue.client.TalkScreen.install();
+        com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);
+        com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
+        com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
+        com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
+            com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
+        }
+        com.cybersicilian.exile_core.fire.client.FuelTooltip.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            com.cybersicilian.exile_core.compat.client.CuriosCompat.init();
+            modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(
+                    com.cybersicilian.exile_core.elytra.client.ElytraBackRenderer::register));
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("firstaid")) {
+            com.cybersicilian.exile_core.body.compat.client.FirstAidStatus.init();
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedbackpacks")) {
+            com.cybersicilian.exile_core.compat.pack.client.PackClient.init(modBus);
+        }
+    }
+
+    /**
+     * Vanilla's tutorial toasts ("Move with W, A, S and D", "Punch a tree") are expository on-screen text, which the
+     * pack doesn't show (docs/feedback.md); the Wake Hall and the Ledger's Notes teach instead. Every start, not once.
+     */
+    static void noTutorial() {
+        Options options = Minecraft.getInstance().options;
+        if (options.tutorialStep == TutorialSteps.NONE) return;
+        options.tutorialStep = TutorialSteps.NONE;
+        options.save();
     }
 
     static void applyFirstLaunchDefaults() {

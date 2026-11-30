@@ -11,8 +11,6 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -103,22 +101,9 @@ public final class ChronicleHooks {
         ChronicleData.record(level, kind, at, args, List.of(player.getUUID()), false);
     }
 
-    /**
-     * The player's current Iteration from Frontier's Wake Hall, or 0 if it has none. CryoData's own reader is
-     * package-private, so this reads its saved form; it runs once per player death, which is cheap.
-     * TODO: switch to a public CryoData.iteration(UUID) if Frontier opens one.
-     */
+    /** The player's current Iteration from Frontier's Wake Hall, or 0 if it has none. */
     static int iteration(MinecraftServer server, UUID player) {
-        try {
-            CompoundTag tag = CryoData.get(server).save(new CompoundTag(), server.registryAccess());
-            for (Tag t : tag.getList("Sleepers", Tag.TAG_COMPOUND)) {
-                CompoundTag s = (CompoundTag) t;
-                if (s.hasUUID("Id") && s.getUUID("Id").equals(player)) return s.getInt("Iteration");
-            }
-        } catch (RuntimeException ignored) {
-            // Frontier changed its save format: write the death without an Iteration rather than fail.
-        }
-        return 0;
+        return CryoData.get(server).iteration(player);
     }
 
     @SubscribeEvent

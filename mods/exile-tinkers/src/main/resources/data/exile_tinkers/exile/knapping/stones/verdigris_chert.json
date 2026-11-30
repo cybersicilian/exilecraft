@@ -1,7 +1,0 @@
-{
-  "tag": "exile_tinkers:knapping/verdigris_chert",
-  "material": "tconstruct:flint",
-  "display": "minecraft:oxidized_copper",
-  "knappable": true,
-  "hammer_uses": 32
-}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/kettle_pond",
+  "features": "exile_wilderness:kettle_pond",
+  "step": "local_modifications"
+}

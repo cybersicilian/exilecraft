@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Transport.Kind;
@@ -29,6 +30,26 @@ class TransportTest {
         // The weaker town limits the link.
         Transport.Ends mixed = new Transport.Ends(Tier.CITY, Set.of(), Tier.HAMLET, Set.of(), 8, false);
         assertEquals(Kind.TRAIL, Transport.best(link, mixed));
+    }
+
+    /** #171: links open only within reach of the best kind the towns could have, and a day plans and builds them. */
+    @Test
+    void linksOpenWithinReachAndADayBuildsThem() {
+        UUID a = UUID.randomUUID(), b = UUID.randomUUID();
+        assertNull(Transport.open(a, b, 400, ends(Tier.HAMLET, 0, false)), "480 blocks of path is past a trail");
+        Transport.Link link = Transport.open(a, b, 400, ends(Tier.VILLAGE, 0, false));
+        assertNotNull(link, "a road would reach");
+        assertEquals(480, link.length);
+        assertEquals(Kind.TRAIL, link.built);
+        assertFalse(link.inRange(), "nothing travels it until the road is laid");
+        Market market = new Market(0);
+        market.addStock("stone", 1000);
+        double laid = 0;
+        for (int day = 0; day < 40 && link.built != Kind.ROAD; day++) laid += Transport.day(link, ends(Tier.VILLAGE, 0, false), 1, market);
+        assertEquals(Kind.ROAD, link.built);
+        assertTrue(link.inRange());
+        assertEquals(480, laid, 1e-6);
+        assertEquals(0, Transport.day(link, ends(Tier.VILLAGE, 0, false), 0, market), "nothing left to build");
     }
 
     @Test
@@ -60,4 +81,20 @@ class TransportTest {
         assertNull(link.building);
         assertEquals(48 * 0.95, Transport.deliver(link, 1_000), 1e-9);
     }
+    @Test
+    void surplusFoodMovesAcrossAThreeHundredBlockLinkWithSharedCapacity() {
+        Transport.Link link = Transport.open(UUID.randomUUID(), UUID.randomUUID(), 300,
+                ends(Tier.HAMLET, 0, false));
+        assertNotNull(link);
+        Market source = new Market(0), destination = new Market(0);
+        source.setStock("grain", 100);
+        source.setStock("produce", 100);
+        // a big destination, so its grain need alone outruns the trail's cargo (#29)
+        double moved = Transport.trade(link, source, 2, destination, 50, CommodityRegistry.defaults());
+        assertEquals(8 * 0.85, moved, 1e-9);
+        assertEquals(92, source.stock("grain"), 1e-9);
+        assertEquals(moved, destination.stock("grain"), 1e-9);
+        assertEquals(0, destination.stock("produce"), 1e-9, "cargo capacity is shared");
+    }
+
 }

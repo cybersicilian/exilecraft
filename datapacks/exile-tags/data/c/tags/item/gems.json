@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:gems/jade",
+      "required": false
+    },
+    {
+      "id": "#c:gems/resonium",
+      "required": false
+    },
+    {
+      "id": "#c:gems/shardglass",
+      "required": false
+    },
+    {
+      "id": "#c:gems/starglass",
+      "required": false
+    }
+  ]
+}

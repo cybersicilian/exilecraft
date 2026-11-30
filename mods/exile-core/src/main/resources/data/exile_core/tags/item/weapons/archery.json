@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:bow",
+    "minecraft:crossbow",
+    {
+      "id": "tconstruct:longbow",
+      "required": false
+    },
+    {
+      "id": "tconstruct:crossbow",
+      "required": false
+    }
+  ]
+}

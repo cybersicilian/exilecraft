@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:gunpowder"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    " I ",
+    " S ",
+    "IBI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:steel_core_modifier"
+  }
+}

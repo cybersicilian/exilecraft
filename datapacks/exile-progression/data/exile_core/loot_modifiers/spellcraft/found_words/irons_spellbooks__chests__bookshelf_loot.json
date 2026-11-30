@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "exile_core:spellcraft/found_words",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "irons_spellbooks:chests/bookshelf_loot"
+    }
+  ]
+}

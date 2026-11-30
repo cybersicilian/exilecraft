@@ -39,6 +39,7 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
+                    if (e.getKey().startsWith("_")) continue;
                     JsonObject o = e.getValue().getAsJsonObject();
                     FurnitureSpec spec = new FurnitureSpec(e.getKey(), o.get("category").getAsString(),
                             JsonTables.num(o, "value", 1), o.has("room") ? o.get("room").getAsString() : "any",
@@ -54,6 +55,14 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
             }
         });
         ExileCore.LOGGER.info("Exile Core: {} furniture blocks and {} tags", byBlock.size(), byTag.size());
+    }
+
+    /**
+     * A row by its key alone, for things a block id does not name: a mounted hunt trophy is a vanilla banner or head
+     * carrying a component, and scores as {@code exile_core:hunt_trophy} (#299).
+     */
+    public FurnitureSpec forKey(ResourceLocation key) {
+        return byBlock.get(key);
     }
 
     public FurnitureSpec forBlock(BlockState state) {

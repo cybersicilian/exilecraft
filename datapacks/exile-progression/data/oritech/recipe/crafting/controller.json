@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "oritech:advanced_computing_engine"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "c": {
+      "item": "oritech:reactor_wall"
+    },
+    "r": {
+      "item": "oritech:processing_unit"
+    }
+  },
+  "pattern": [
+    " LLLL ",
+    "rPcAPr",
+    " LLLL "
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:reactor_controller"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

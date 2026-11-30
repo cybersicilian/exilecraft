@@ -1,0 +1,25 @@
+{
+  "ingredients": [
+    {
+      "item": "fruitsdelight:durian"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 6,
+        "id": "fruitsdelight:durian_flesh"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "fruitsdelight:durian_shell"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "minecraft:axes"
+  },
+  "type": "farmersdelight:cutting"
+}

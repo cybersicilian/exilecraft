@@ -64,21 +64,14 @@ class RoadsTest {
     }
 
     @Test
-    void onePeddlerPerLink() {
+    void thePlannerSendsNoOneOffPeddlersNow() {
         RoadPlanner.TownView a = town("A", 0, 10, 60, 0, Map.of("grain", 30.0), Map.of("grain", 1L));
         RoadPlanner.TownView b = town("B", 300, 10, 60, 0, Map.of("grain", -30.0), Map.of("grain", 3L));
         RoadPlanner.LinkView link = new RoadPlanner.LinkView(a.id(), b.id(), 300, "trail", 8);
-        List<Traveler> road = new ArrayList<>();
         Random rng = new Random(1);
-        for (int day = 0; day < 40 && road.isEmpty(); day++) {
-            road.addAll(RoadPlanner.plan(day, List.of(a, b), List.of(link), List.of(), road, new HashMap<>(), rng));
-        }
-        assertEquals(1, road.size());
-        Traveler p = road.get(0);
-        assertEquals(a.id(), p.from);
-        assertEquals(8, p.cargoUnits());
-        for (int day = 40; day < 80; day++) {
-            assertTrue(RoadPlanner.plan(day, List.of(a, b), List.of(link), List.of(), road, new HashMap<>(), rng).isEmpty());
+        for (int day = 0; day < 40; day++) {
+            assertTrue(RoadPlanner.plan(day, List.of(a, b), List.of(link), List.of(), List.of(), new HashMap<>(), rng)
+                    .stream().noneMatch(t -> t.role == Traveler.Role.PEDDLER), "merchants carry goods now");
         }
     }
 

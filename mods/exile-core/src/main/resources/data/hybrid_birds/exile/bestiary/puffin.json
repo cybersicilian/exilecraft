@@ -1,0 +1,16 @@
+{
+  "entity": "hybrid_birds:puffin",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:cold_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_frozen_ocean",
+    "minecraft:frozen_ocean",
+    "minecraft:snowy_beach",
+    "minecraft:stony_shore"
+  ],
+  "drops": "hybrid_birds:entities/puffin",
+  "lore": "exile_core.bestiary.hybrid_birds.puffin.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.puffin.behaviour"
+}

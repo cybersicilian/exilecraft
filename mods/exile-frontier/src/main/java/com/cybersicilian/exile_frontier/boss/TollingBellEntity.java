@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -14,7 +16,13 @@ import net.minecraft.world.phys.Vec3;
 /** A bell broken off the Tolling Ring in its second phase. It flies at you through walls and rings on contact. */
 public class TollingBellEntity extends Monster {
     private static final int LIFETIME = 2400;
+    /** Entity event for a melee hit (vanilla's own number for it); starts the lunge. */
+    private static final byte ATTACK_EVENT = 4;
     private int attackCooldown;
+
+    // Client-side animation states, read by the model.
+    public final AnimationState idleAnimation = new AnimationState();
+    public final AnimationState lungeAnimation = new AnimationState();
 
     public TollingBellEntity(EntityType<? extends TollingBellEntity> type, Level level) {
         super(type, level);
@@ -40,6 +48,24 @@ public class TollingBellEntity extends Monster {
     public void tick() {
         noPhysics = true;
         super.tick();
+        if (level().isClientSide) {
+            idleAnimation.startIfStopped(tickCount);
+        }
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        level().broadcastEntityEvent(this, ATTACK_EVENT);
+        return super.doHurtTarget(target);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == ATTACK_EVENT) {
+            lungeAnimation.start(tickCount);
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     @Override

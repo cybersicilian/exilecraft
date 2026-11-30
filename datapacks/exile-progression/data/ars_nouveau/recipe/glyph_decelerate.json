@@ -1,0 +1,19 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "minecraft:clock"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_decelerate"
+  },
+  "type": "ars_nouveau:glyph"
+}

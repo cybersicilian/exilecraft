@@ -1,0 +1,11 @@
+{
+  "_comment": "Four fragments make one brick block, so one stone block cuts into four, not sixteen (IW's 16 made four brick blocks from one stone; rule 5).",
+  "ingredient": {
+    "item": "minecraft:polished_blackstone"
+  },
+  "result": {
+    "count": 4,
+    "id": "immersive_weathering:blackstone_brick"
+  },
+  "type": "minecraft:stonecutting"
+}

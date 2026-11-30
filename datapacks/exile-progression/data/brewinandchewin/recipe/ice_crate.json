@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:strings"
+    },
+    "i": {
+      "item": "minecraft:packed_ice"
+    },
+    "p": {
+      "tag": "minecraft:planks"
+    },
+    "s": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "pSp",
+    "sis",
+    "psp"
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewinandchewin:ice_crate"
+  }
+}

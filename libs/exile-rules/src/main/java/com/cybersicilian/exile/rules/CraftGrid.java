@@ -11,6 +11,24 @@ import java.util.List;
  */
 public final class CraftGrid {
     public static final int MAX = 6;
+    /** Your own grid (the inventory's): ring 1 at the start, and perks open whole rings up to {@link #HAND_MAX}. */
+    public static final int HAND_START = 1, HAND_MAX = 3;
+    /**
+     * The Sophisticated Backpacks crafting upgrade (Ian 2026-11-28, #96): a whole square, 2x2 as made and 4x4 once
+     * upgraded. It buys no cells; {@link #square} is its grid.
+     */
+    public static final int BACKPACK_START = 2, BACKPACK_MAX = 4;
+    /** Crafting by hand takes time (Ian 2026-11-29): a moment to start, and a little more for each ingredient. */
+    public static final int HAND_BASE_TICKS = 6, HAND_TICKS_PER_INGREDIENT = 4;
+    /**
+     * A cell of ring 4, 5 or 6 also asks for the station's skill at 20, 45 or 70 (design bible: Crafting, "What a cell
+     * costs"); rings 1-3 ask for none. Index = ring.
+     */
+    private static final int[] RING_SKILL = {0, 0, 0, 0, 20, 45, 70};
+
+    /** The station skill level a cell of this ring needs (0 for none). */
+    public static int ringSkill(int ring) { return RING_SKILL[Math.max(0, Math.min(MAX, ring))]; }
+
     private long cells; // bit (row * MAX + col)
     private final int ringCap;
 
@@ -33,6 +51,11 @@ public final class CraftGrid {
     public boolean owns(int r, int c) { return r >= 0 && c >= 0 && r < MAX && c < MAX && (cells & bit(r, c)) != 0; }
 
     public int size() { return Long.bitCount(cells); }
+
+    /** How long your own grid takes to make a recipe of {@code ingredients} items, in ticks (10 for one, 42 for nine). */
+    public static int handTicks(int ingredients) {
+        return HAND_BASE_TICKS + HAND_TICKS_PER_INGREDIENT * Math.max(1, ingredients);
+    }
 
     /** The ring a cell belongs to: ring n is the cells of the n x n square that are not in the (n-1) x (n-1). */
     public static int ringOf(int r, int c) { return Math.max(r, c) + 1; }
@@ -117,6 +140,22 @@ public final class CraftGrid {
         List<int[]> out = new ArrayList<>();
         for (int r = 0; r < MAX; r++) for (int c = 0; c < MAX; c++) if (owns(r, c)) out.add(new int[]{r, c});
         return out;
+    }
+
+    /** Your own grid's ring with {@code granted} rings from perks (Construction's carpentry, 2026-11-29). */
+    public static int handRing(int granted) {
+        return Math.min(HAND_MAX, HAND_START + Math.max(0, granted));
+    }
+
+    /** The backpack crafting upgrade's side: {@link #BACKPACK_START}, or {@link #BACKPACK_MAX} once upgraded. */
+    public static int backpackRing(boolean upgraded) { return upgraded ? BACKPACK_MAX : BACKPACK_START; }
+
+    /** A grid that owns its whole {@code n} x {@code n} square, capped there: a fixed grid such as the backpack's. */
+    public static CraftGrid square(int n) {
+        if (n < 1 || n > MAX) throw new IllegalArgumentException("side 1..6");
+        long bits = 0;
+        for (int r = 0; r < n; r++) for (int c = 0; c < n; c++) bits |= bit(r, c);
+        return new CraftGrid(n, bits);
     }
 
     /** The cells a fresh grid of this cap starts with: the starting 2x2 (or 1x1). */

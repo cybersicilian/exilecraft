@@ -1,0 +1,6 @@
+{
+  "parent": "chipped:block/wooden_cage_soul_lantern",
+  "textures": {
+    "0": "exile_compat:block/snuffed/chipped/soul_lantern/wooden_cage_soul_lantern"
+  }
+}

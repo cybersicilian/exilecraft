@@ -1,0 +1,22 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:earth_essence"
+    },
+    {
+      "item": "minecraft:grindstone"
+    },
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "tag": "irons_spellbooks:nature_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_crush"
+  },
+  "type": "ars_nouveau:glyph"
+}

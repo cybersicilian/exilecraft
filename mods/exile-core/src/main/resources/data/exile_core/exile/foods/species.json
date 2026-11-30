@@ -1,0 +1,42 @@
+{
+  "species:ghoul_tongue": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "never",
+    "poison": 0.8
+  },
+  "species:cracked_wraptor_egg": {
+    "calories": 320,
+    "carbs": 2,
+    "protein": 14,
+    "fat": 10,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  },
+  "species:birtday_cake_slice": {
+    "calories": 220,
+    "carbs": 5,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "bread",
+    "variety": "cake_slice"
+  },
+  "species:monster_meal": {
+    "calories": 120,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "never",
+    "poison": 0.5
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "key": {
+    "B": {
+      "item": "minecraft:stick"
+    },
+    "S": {
+      "item": "minecraft:cherry_slab"
+    },
+    "X": {
+      "item": "minecraft:cherry_planks"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "X X",
+    "B B"
+  ],
+  "result": {
+    "id": "vinery:dark_cherry_table"
+  },
+  "type": "minecraft:crafting_shaped"
+}

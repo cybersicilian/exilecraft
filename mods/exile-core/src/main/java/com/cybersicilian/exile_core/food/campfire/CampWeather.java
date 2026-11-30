@@ -1,38 +1,53 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile.rules.CampRules;
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Reads the weather around a camp station for {@link CampRules}: open sky, daylight, rain or snow, open sides (wind),
- * a lit fire below and the biome's temperature. Core has no climate model yet, so this reads the vanilla weather and
- * biome; when the climate lands, only this class changes.
+ * a lit fire below, and the air's temperature and humidity: outdoors under open sky, else the station's room
+ * ({@link RoomClimates#nearby}, #436), so a rack in a warm dry loft dries faster than one in a damp cellar. Rain comes from {@link Sky}, which asks the weather engine (its storms
+ * are local, so vanilla's world-wide rain flag would be wrong here).
  */
 public final class CampWeather {
     private CampWeather() {}
 
     /** The weather at {@code pos}; a fire counts when it is lit and within {@code fireDepth} blocks below. */
     public static CampRules.Weather at(Level level, BlockPos pos, int fireDepth) {
-        Biome biome = level.getBiome(pos).value();
-        boolean sky = level.canSeeSky(pos.above());
-        boolean wet = level.isRaining() && biome.hasPrecipitation();
+        boolean sky = openSky(level, pos);
+        boolean wet = Sky.precipitating(level, pos);
         int open = 0;
         for (Direction d : Direction.Plane.HORIZONTAL) {
             if (level.getBlockState(pos.relative(d)).isAir()) open++;
         }
-        return new CampRules.Weather(sky, level.isDay(), wet, open, fireBelow(level, pos, fireDepth), biome.getBaseTemperature());
+        RoomClimate.Reading air = RoomClimates.nearby(level, pos, sky);
+        return new CampRules.Weather(sky, level.isDay(), wet, open, fireBelow(level, pos, fireDepth), air.tempC(),
+                air.humidity());
     }
 
     /** True when rain or snow is falling on this spot from an open sky. */
     public static boolean wetFromSky(Level level, BlockPos pos) {
-        return level.isRaining() && level.canSeeSky(pos.above()) && level.getBiome(pos).value().hasPrecipitation();
+        return openSky(level, pos) && Sky.precipitating(level, pos);
+    }
+
+    /**
+     * True when nothing is overhead: the sky is in view and no motion-blocking block (a roof, thatch, shingles,
+     * leaves) stands above, which is vanilla's own rain rule. Partial roof blocks such as Macaw's can let sky light
+     * through, so sky light alone would count a fire under them as out in the rain (#168, #320).
+     */
+    public static boolean openSky(Level level, BlockPos pos) {
+        BlockPos up = pos.above();
+        return level.canSeeSky(up) && level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, up).getY() <= up.getY();
     }
 
     /** A lit heat source (the alchemy heat tag: campfires, fire, lava, magma) within {@code depth} blocks below. */

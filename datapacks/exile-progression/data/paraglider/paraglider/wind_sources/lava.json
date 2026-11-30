@@ -1,0 +1,11 @@
+{
+  "conditions": {
+    "block": [
+      "minecraft:lava"
+    ],
+    "properties": {
+      "level": "0"
+    }
+  },
+  "height": 4
+}

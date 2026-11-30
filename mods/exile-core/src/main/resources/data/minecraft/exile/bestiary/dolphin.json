@@ -1,0 +1,15 @@
+{
+  "entity": "minecraft:dolphin",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:ocean",
+    "minecraft:warm_ocean"
+  ],
+  "drops": "minecraft:entities/dolphin",
+  "lore": "exile_core.bestiary.minecraft.dolphin.lore",
+  "behaviour": "exile_core.bestiary.minecraft.dolphin.behaviour"
+}

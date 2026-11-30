@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.storage.client.StorageClient;
@@ -10,6 +11,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
@@ -36,7 +40,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Act 0 storage (design bible: Storage, Inventory; #16): stockpile stakes, baskets and one wooden crate per wood,
- * the items-only rule for chests and barrels, locked inventory rows, and the live {@code StockpileAccess}.
+ * the ammo stores, the gear racks and the brew shelf, set-down brews, the items-only rule for chests and barrels, locked inventory rows, and the live {@code StockpileAccess}.
  * ExileCore calls {@link #init} once.
  */
 public final class StorageRegistry {
@@ -47,9 +51,13 @@ public final class StorageRegistry {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
 
-    /** Every vanilla wood with planks, in vanilla's order. A crate exists for each (logical completion). */
+    /**
+     * Every vanilla wood with planks, in vanilla's order, then the pack's own. A crate exists for each (logical
+     * completion); a crate block is registered even when its wood's mod is absent, its recipe carries a mod_loaded
+     * condition (as the stumps' do). Third-party woods: #166 follow-up.
+     */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
-            "mangrove", "cherry", "bamboo", "crimson", "warped");
+            "mangrove", "cherry", "bamboo", "crimson", "warped", "redwood");
     private static final List<String> NETHER_WOODS = List.of("crimson", "warped");
 
     // --- stockpiles ---
@@ -70,6 +78,54 @@ public final class StorageRegistry {
             p -> new StorageBoxBlock(1, 4, true, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.5f)
                     .sound(SoundType.WOOL).noOcclusion().ignitedByLava());
     public static final DeferredItem<BlockItem> HIDE_SACK_ITEM = ITEMS.registerSimpleBlockItem(HIDE_SACK);
+
+    // --- ammo stores (docs/ammo-and-turrets.md): one row of nine, all open, each holding one tag ---
+    /** Arrows and rockets ({@code #curios:ammo}); opening it refills the worn arrow slots. Act 0. */
+    public static final DeferredBlock<StorageBoxBlock> ARROW_RACK = BLOCKS.registerBlock("arrow_rack",
+            p -> new StorageBoxBlock(1, 9, false, ammoTag("arrows"), Ammo.Kind.ARROWS, p), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).ignitedByLava());
+    public static final DeferredItem<BlockItem> ARROW_RACK_ITEM = ITEMS.registerSimpleBlockItem(ARROW_RACK);
+    /** Bullets, rounds, nails and gun rockets ({@code #curios:bullets}); opening it refills the worn bullet slots. Act 1. */
+    public static final DeferredBlock<StorageBoxBlock> AMMO_CRATE = BLOCKS.registerBlock("ammo_crate",
+            p -> new StorageBoxBlock(1, 9, false, ammoTag("bullets"), Ammo.Kind.BULLETS, p), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN).strength(2.0f).sound(SoundType.WOOD).ignitedByLava());
+    public static final DeferredItem<BlockItem> AMMO_CRATE_ITEM = ITEMS.registerSimpleBlockItem(AMMO_CRATE);
+    /** Create Big Cannons' shells, charges and cartridges; a cannon's fire control loads from it. Act 3. */
+    public static final DeferredBlock<StorageBoxBlock> MUNITIONS_RACK = BLOCKS.registerBlock("munitions_rack",
+            p -> new StorageBoxBlock(1, 9, false, ammoTag("munitions"), null, p), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> MUNITIONS_RACK_ITEM = ITEMS.registerSimpleBlockItem(MUNITIONS_RACK);
+
+    // --- the armory (#389): gear shown where it hangs ---
+    /** Four weapons or tools, side by side. Act 0: planks and sticks at the stump. */
+    public static final DeferredBlock<GearRackBlock> WEAPON_RACK = BLOCKS.registerBlock("weapon_rack",
+            p -> new GearRackBlock(GearRackBlock.Kind.WEAPONS, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
+    public static final DeferredItem<BlockItem> WEAPON_RACK_ITEM = ITEMS.registerSimpleBlockItem(WEAPON_RACK);
+    /** One set of armour, head to feet. Act 0, with cordage to hang it. */
+    public static final DeferredBlock<GearRackBlock> ARMOUR_RACK = BLOCKS.registerBlock("armour_rack",
+            p -> new GearRackBlock(GearRackBlock.Kind.ARMOUR, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
+    public static final DeferredItem<BlockItem> ARMOUR_RACK_ITEM = ITEMS.registerSimpleBlockItem(ARMOUR_RACK);
+    /** 64 brews on two boards of two places, 16 of one brew to a place. Act 0, planks and sticks at the stump. */
+    public static final DeferredBlock<GearRackBlock> BREW_SHELF = BLOCKS.registerBlock("brew_shelf",
+            p -> new GearRackBlock(GearRackBlock.Kind.BREWS, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
+    public static final DeferredItem<BlockItem> BREW_SHELF_ITEM = ITEMS.registerSimpleBlockItem(BREW_SHELF);
+    /** Up to four bottles stood on a surface ({@link SetDown}); no item of its own, the bottles are its drops. */
+    public static final DeferredBlock<GearRackBlock> SET_DOWN_BREWS = BLOCKS.registerBlock("set_down_brews",
+            p -> new GearRackBlock(GearRackBlock.Kind.SET_DOWN, p), BlockBehaviour.Properties.of().mapColor(MapColor.NONE)
+                    .instabreak().sound(SoundType.GLASS).noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY));
+
+    /** {@code #exile_core:racks/<kind>}: what a gear rack holds. */
+    public static TagKey<Item> rackTag(String kind) {
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "racks/" + kind));
+    }
+
+    /** {@code #exile_core:ammo/<kind>}: what an ammo store holds. */
+    public static TagKey<Item> ammoTag(String kind) {
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "ammo/" + kind));
+    }
 
     /** {@code <wood>_crate}, by wood. */
     public static final Map<String, DeferredBlock<StorageBoxBlock>> CRATES;
@@ -95,6 +151,13 @@ public final class StorageRegistry {
                 valid.add(BASKET.get());
                 valid.add(HIDE_SACK.get());
                 CRATES.values().forEach(c -> valid.add(c.get()));
+                valid.add(ARROW_RACK.get());
+                valid.add(AMMO_CRATE.get());
+                valid.add(MUNITIONS_RACK.get());
+                valid.add(WEAPON_RACK.get());
+                valid.add(ARMOUR_RACK.get());
+                valid.add(BREW_SHELF.get());
+                valid.add(SET_DOWN_BREWS.get());
                 return BlockEntityType.Builder.of(StorageBoxBlockEntity::new, valid.toArray(Block[]::new)).build(null);
             });
 
@@ -109,8 +172,10 @@ public final class StorageRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BOX_BE.get(), (be, side) -> new InvWrapper(be)));
         modBus.addListener(StorageRegistry::creativeTabs);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(GearRackGameTest.class));
 
         NeoForge.EVENT_BUS.register(new StorageEvents());
+        NeoForge.EVENT_BUS.addListener(SetDown::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StockpileSizeTable.INSTANCE));
         ExileServices.install(null, StockpileService.INSTANCE);
 
@@ -122,6 +187,12 @@ public final class StorageRegistry {
             e.accept(BASKET_ITEM);
             e.accept(HIDE_SACK_ITEM);
             for (DeferredItem<BlockItem> crate : CRATE_ITEMS.values()) e.accept(crate);
+            e.accept(ARROW_RACK_ITEM);
+            e.accept(AMMO_CRATE_ITEM);
+            e.accept(MUNITIONS_RACK_ITEM);
+            e.accept(WEAPON_RACK_ITEM);
+            e.accept(ARMOUR_RACK_ITEM);
+            e.accept(BREW_SHELF_ITEM);
         }
     }
 }

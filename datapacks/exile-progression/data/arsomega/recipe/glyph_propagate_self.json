@@ -1,0 +1,16 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:manipulation_essence"
+    },
+    {
+      "item": "ars_nouveau:glyph_self"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "arsomega:glyph_propagate_self"
+  },
+  "type": "ars_nouveau:glyph"
+}

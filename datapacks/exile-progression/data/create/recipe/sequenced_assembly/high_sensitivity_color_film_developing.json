@@ -1,0 +1,67 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "exposure:high_sensitivity_color_film"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "exposure:developed_color_film"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "exposure:high_sensitivity_color_film"
+        },
+        {
+          "type": "neoforge:single",
+          "fluid": "minecraft:water",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "exposure:high_sensitivity_color_film"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exposure:high_sensitivity_color_film"
+        },
+        {
+          "tag": "c:dusts/potassium_hydroxide"
+        }
+      ],
+      "results": [
+        {
+          "id": "exposure:high_sensitivity_color_film"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "exposure:high_sensitivity_color_film"
+        },
+        {
+          "tag": "c:dusts/sodium_chloride"
+        }
+      ],
+      "results": [
+        {
+          "id": "exposure:high_sensitivity_color_film"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "exposure:high_sensitivity_color_film"
+  }
+}

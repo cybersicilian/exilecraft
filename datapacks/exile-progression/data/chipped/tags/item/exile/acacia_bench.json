@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:acacia_bench",
+      "required": false
+    },
+    {
+      "id": "handcrafted:acacia_bench",
+      "required": false
+    }
+  ]
+}

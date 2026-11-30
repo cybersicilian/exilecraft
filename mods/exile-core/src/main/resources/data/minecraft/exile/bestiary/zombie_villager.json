@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:zombie_villager",
+  "kind": "monster",
+  "act": 0,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "minecraft:entities/zombie_villager",
+  "lore": "exile_core.bestiary.minecraft.zombie_villager.lore",
+  "behaviour": "exile_core.bestiary.minecraft.zombie_villager.behaviour"
+}

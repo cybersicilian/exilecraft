@@ -1,0 +1,35 @@
+{
+  "_comment": "Garbage (design bible: Garbage). sources: finishing the item (eating, drinking) leaves this many garbage items; stews leave scraps, bottled and packaged food its wrapper. sinks: blocks that take garbage up to capacity items; lined ones take tailings too. Broken parts and ore-processing tailings are later rows of the same shape.",
+  "sources": {
+    "minecraft:mushroom_stew": {
+      "garbage": 1
+    },
+    "minecraft:rabbit_stew": {
+      "garbage": 1
+    },
+    "minecraft:beetroot_soup": {
+      "garbage": 1
+    },
+    "minecraft:suspicious_stew": {
+      "garbage": 1
+    },
+    "minecraft:honey_bottle": {
+      "garbage": 1
+    },
+    "#c:foods/soup": {
+      "garbage": 1
+    },
+    "#c:foods/pie": {
+      "garbage": 1
+    }
+  },
+  "sinks": {
+    "exile_core:landfill": {
+      "capacity": 256
+    },
+    "exile_core:lined_landfill": {
+      "capacity": 512,
+      "lined": true
+    }
+  }
+}

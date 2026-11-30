@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:boundroid",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "alexscaves:magnetic_caves"
+  ],
+  "drops": "alexscaves:entities/boundroid",
+  "lore": "exile_core.bestiary.alexscaves.boundroid.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.boundroid.behaviour"
+}

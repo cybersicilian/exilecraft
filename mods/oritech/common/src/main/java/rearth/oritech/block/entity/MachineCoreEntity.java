@@ -5,12 +5,13 @@ import rearth.oritech.api.energy.EnergyApi;
 import rearth.oritech.api.energy.containers.DelegatingEnergyStorage;
 import rearth.oritech.api.energy.containers.SimpleEnergyStorage;
 import rearth.oritech.api.fluid.FluidApi;
-import rearth.oritech.api.fluid.containers.DelegatingFluidStorage;
 import rearth.oritech.api.item.ItemApi;
-import rearth.oritech.api.item.containers.DelegatingInventoryStorage;
+import rearth.oritech.OritechPlatform;
+import rearth.oritech.block.base.entity.MachineBlockEntity;
 import rearth.oritech.block.blocks.processing.MachineCoreBlock;
 import rearth.oritech.init.BlockEntitiesContent;
 import rearth.oritech.util.MultiblockMachineController;
+import rearth.oritech.util.PortRole;
 import rearth.oritech.util.RelativePosition;
 
 import java.util.HashMap;
@@ -20,6 +21,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -28,8 +31,9 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
     private BlockPos controllerOffset = BlockPos.ZERO;
     private MultiblockMachineController controllerEntity;
     private final Map<Direction, DelegatingEnergyStorage> delegatedEnergy = new HashMap<>(6);
-    private final Map<Direction, DelegatingFluidStorage> delegatedFluid = new HashMap<>(6);
-    private final Map<Direction, DelegatingInventoryStorage> delegatedItem = new HashMap<>(6);
+    private final Map<Direction, FluidApi.FluidStorage> delegatedFluid = new HashMap<>(6);
+    private final Map<Direction, ItemApi.InventoryStorage> delegatedItem = new HashMap<>(6);
+    private PortRole role = PortRole.NONE;
     
     public MachineCoreEntity(BlockPos pos, BlockState state) {
         super(BlockEntitiesContent.MACHINE_CORE_ENTITY, pos, state);
@@ -41,6 +45,7 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
         nbt.putInt("controller_x", controllerOffset.getX());
         nbt.putInt("controller_y", controllerOffset.getY());
         nbt.putInt("controller_z", controllerOffset.getZ());
+        if (role != PortRole.NONE) nbt.putString("port_role", role.id());
     }
     
     @Override
@@ -48,6 +53,29 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
         super.loadAdditional(nbt, registryLookup);
         var storedPosition = new BlockPos(nbt.getInt("controller_x"), nbt.getInt("controller_y"), nbt.getInt("controller_z"));
         controllerOffset = RelativePosition.normalizeOffset(storedPosition, worldPosition);
+        role = PortRole.of(nbt.getString("port_role"));
+    }
+
+    /** Pack change (#449): this core's port role; a plain core passes nothing. */
+    public PortRole getPortRole() {
+        return role;
+    }
+
+    /** Sets the port role, and tells neighbours (pipes, belts, wires) that what this block offers has changed. */
+    public void setPortRole(PortRole role) {
+        if (this.role == role) return;
+        this.role = role;
+        resetCaches();
+        setChanged();
+        if (level instanceof ServerLevel server) {
+            OritechPlatform.INSTANCE.resetCapabilities(server, worldPosition);
+            server.blockUpdated(worldPosition, getBlockState().getBlock());
+        }
+    }
+
+    /** Could the machine this core belongs to use the stack (an item-in port takes nothing else)? */
+    private boolean controllerAccepts(ItemStack stack) {
+        return !(getCachedController() instanceof MachineBlockEntity machine) || machine.acceptsInput(stack);
     }
     
     public BlockPos getControllerPos() {
@@ -112,6 +140,7 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
     
     @Nullable
     private EnergyApi.EnergyStorage getEnergyStorageDelegated(Direction direction) {
+        if (role != PortRole.POWER) return null;
         return delegatedEnergy.computeIfAbsent(direction, dir -> {
             if (getMainEnergyStorage(dir) == null) return null;
             return new DelegatingEnergyStorage(() -> getMainEnergyStorage(dir), this::isEnabled);
@@ -119,16 +148,18 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
     }
     
     private FluidApi.FluidStorage getFluidStorageDelegated(Direction direction) {
+        if (!role.fluids()) return null;
         return delegatedFluid.computeIfAbsent(direction, dir -> {
             if (getMainFluidStorage(dir) == null) return null;
-            return new DelegatingFluidStorage(() -> getMainFluidStorage(dir), this::isEnabled);
+            return PortStorages.fluids(() -> getMainFluidStorage(dir), this::isEnabled, role.takesIn());
         });
     }
     
     private ItemApi.InventoryStorage getItemStorageDelegated(Direction direction) {
+        if (!role.items()) return null;
         return delegatedItem.computeIfAbsent(direction, dir -> {
             if (getMainItemStorage(dir) == null) return null;
-            return new DelegatingInventoryStorage(() -> getMainItemStorage(dir), this::isEnabled);
+            return PortStorages.items(() -> getMainItemStorage(dir), this::isEnabled, role.takesIn(), this::controllerAccepts);
         });
     }
     

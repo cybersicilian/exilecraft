@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "simulated:iron_handle",
-    "#simulated:handle_variants"
+    {
+      "id": "simulated:iron_handle",
+      "required": false
+    },
+    {
+      "id": "#simulated:handle_variants",
+      "required": false
+    }
   ]
 }

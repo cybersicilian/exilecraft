@@ -1,0 +1,164 @@
+{
+  "bakery:baguette": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:baked_sweet_dough": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:braided_bread": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:bread": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:bread_with_jam": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "bakery:bun": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:chocolate_truffle": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "bakery:cornet_shell": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "bakery:croissant": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:crusty_bread": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:grilled_bacon_sandwich": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "bakery:grilled_salmon_sandwich": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "bakery:misslilitu_biscuit": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "bakery:sandwich": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "bakery:sponge_sheet": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "bakery:toast": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "bakery:vegetable_sandwich": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "bakery:waffle": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,mode=standard": {
+      "model": "exile_frontier:block/resonance_panel_standard"
+    },
+    "facing=east,mode=standard": {
+      "model": "exile_frontier:block/resonance_panel_standard",
+      "y": 90
+    },
+    "facing=south,mode=standard": {
+      "model": "exile_frontier:block/resonance_panel_standard",
+      "y": 180
+    },
+    "facing=west,mode=standard": {
+      "model": "exile_frontier:block/resonance_panel_standard",
+      "y": 270
+    },
+    "facing=north,mode=dissonant": {
+      "model": "exile_frontier:block/resonance_panel_dissonant"
+    },
+    "facing=east,mode=dissonant": {
+      "model": "exile_frontier:block/resonance_panel_dissonant",
+      "y": 90
+    },
+    "facing=south,mode=dissonant": {
+      "model": "exile_frontier:block/resonance_panel_dissonant",
+      "y": 180
+    },
+    "facing=west,mode=dissonant": {
+      "model": "exile_frontier:block/resonance_panel_dissonant",
+      "y": 270
+    },
+    "facing=north,mode=hollow": {
+      "model": "exile_frontier:block/resonance_panel_hollow"
+    },
+    "facing=east,mode=hollow": {
+      "model": "exile_frontier:block/resonance_panel_hollow",
+      "y": 90
+    },
+    "facing=south,mode=hollow": {
+      "model": "exile_frontier:block/resonance_panel_hollow",
+      "y": 180
+    },
+    "facing=west,mode=hollow": {
+      "model": "exile_frontier:block/resonance_panel_hollow",
+      "y": 270
+    }
+  }
+}

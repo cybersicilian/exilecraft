@@ -2,9 +2,9 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": false,
   "textures": {
-    "particle": "minecraft:block/stripped_oak_log",
-    "post": "minecraft:block/stripped_oak_log",
-    "top": "minecraft:block/stripped_oak_log_top",
+    "particle": "exile_core:block/stick_post",
+    "post": "exile_core:block/stick_post",
+    "top": "exile_core:block/stick_post_top",
     "twine": "exile_core:block/twine"
   },
   "elements": [

@@ -45,6 +45,8 @@ public final class Traveler {
     /** A pilgrim's landmark (the Chronicle entry it walks to), or 0. */
     public long landmarkEntry;
     public Status status = Status.ON_ROAD;
+    /** The {@link Merchant} walking this leg, or null for a one-off traveler. */
+    @javax.annotation.Nullable public UUID merchant;
     /** Seconds each player has walked alongside, for escorts and guides. */
     public final Map<UUID, Integer> company = new HashMap<>();
 
@@ -63,6 +65,14 @@ public final class Traveler {
         this.toZ = toZ;
         this.departDay = departDay;
         this.travelDays = Math.max(0.05, travelDays);
+    }
+
+    /**
+     * A merchant's half day at a town's square: a leg that starts and ends at the same place, so the walker machinery
+     * shows them standing there, and it ends by the clock, not by reaching a point.
+     */
+    public boolean isStay() {
+        return merchant != null && to != null && to.equals(from);
     }
 
     public double length() {
@@ -99,6 +109,7 @@ public final class Traveler {
      * pushed off the road doesn't undo the trip.
      */
     public void syncTo(double fraction, double now) {
+        if (isStay()) return;
         double f = Math.max(progress(now), clamp(fraction));
         departDay = now - f * travelDays;
     }

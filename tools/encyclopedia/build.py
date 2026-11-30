@@ -103,6 +103,8 @@ def plain(html_text: str) -> str:
 LIST_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}")
 EMBED_RE = re.compile(r"^\[embedded content:\s*(.*?)\\?\]\s*$")
+# Drawn plates for the design document's embedded diagrams, keyed by the placeholder's title (book.json "diagrams").
+DIAGRAMS: dict = {}
 
 
 class Chapter:
@@ -167,6 +169,15 @@ class Chapter:
             if em:
                 cap = em.group(1).replace("\\", "")
                 title, _, rest = cap.partition("·")
+                drawn = DIAGRAMS.get(title.strip().lower())
+                if drawn:  # a plate drawn for this placeholder (book.json "diagrams", #69)
+                    out.append(
+                        f'<figure class="figure-plate">{(HERE / drawn["file"]).read_text(encoding="utf-8").strip()}'
+                        f'<figcaption><span class="fig-title">Figure: {html.escape(title.strip().capitalize())}</span>'
+                        f'<span class="fig-sub">{html.escape(drawn.get("sub", rest.strip()))}</span></figcaption></figure>'
+                    )
+                    i += 1
+                    continue
                 out.append(
                     '<figure class="figure-note"><div class="fig-mark" aria-hidden="true"></div>'
                     f'<figcaption><span class="fig-title">Figure: {html.escape(title.strip().capitalize())}</span>'
@@ -350,6 +361,7 @@ def main() -> int:
     args = ap.parse_args()
 
     book = json.loads(Path(args.book).read_text())
+    DIAGRAMS.update(book.get("diagrams", {}))
     src_dir = HERE / book.get("src", "src")
 
     confs = list(book["chapters"])
@@ -397,7 +409,11 @@ def main() -> int:
         "index": build_index(chapters),
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    template = (HERE / "template.html").read_text(encoding="utf-8")
+    # the template's /*@include FILE*/ lines take the partials beside it (book.css, book-*.js), inlined whole
+    template = re.sub(r"^/\*@include ([\w.-]+)\*/\n", lambda m: (HERE / m.group(1)).read_text(encoding="utf-8"),
+                      (HERE / "template.html").read_text(encoding="utf-8"), flags=re.M)
+    if DIAGRAMS:  # the plates' styles, kept out of the template
+        template = template.replace("</style>", (HERE / "plates" / "diagrams" / "diagrams.css").read_text(encoding="utf-8") + "</style>", 1)
     page = template.replace("/*__BOOK_DATA__*/{}", payload).replace("__BOOK_TITLE__", html.escape(book["title"]))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

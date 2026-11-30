@@ -15,12 +15,12 @@
           "type": "minecraft:item"
         },
         {
-          "name": "tconstruct:bow_limb_cast",
+          "name": "tconstruct:bow_limb_sand_cast",
           "quality": 1,
           "type": "minecraft:item"
         },
         {
-          "name": "tconstruct:tool_handle_cast",
+          "name": "tconstruct:tool_handle_sand_cast",
           "quality": 1,
           "type": "minecraft:item"
         },

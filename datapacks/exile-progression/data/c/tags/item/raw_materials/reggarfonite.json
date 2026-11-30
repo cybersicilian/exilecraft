@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "create_better_motors:raw_reggarfonite",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:manipulation_essence"
+    },
+    {
+      "item": "minecraft:lever"
+    },
+    {
+      "tag": "minecraft:wooden_pressure_plates"
+    },
+    {
+      "tag": "minecraft:buttons"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_interact"
+  },
+  "type": "ars_nouveau:glyph"
+}

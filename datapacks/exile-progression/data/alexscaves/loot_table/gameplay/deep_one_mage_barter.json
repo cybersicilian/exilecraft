@@ -1,0 +1,184 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:raw_gold",
+          "type": "item",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 6
+        },
+        {
+          "name": "minecraft:nautilus_shell",
+          "type": "item",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 12,
+                "min": 6
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:prismarine_shard",
+          "type": "item",
+          "weight": 50
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 12,
+                "min": 6
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:prismarine_crystals",
+          "type": "item",
+          "weight": 30
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 13,
+                "min": 10
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:prismarine",
+          "type": "item",
+          "weight": 60
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 10,
+                "min": 5
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:dark_prismarine",
+          "type": "item",
+          "weight": 25
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 7,
+                "min": 2
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:lapis_lazuli",
+          "type": "item",
+          "weight": 15
+        },
+        {
+          "name": "minecraft:book",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:book",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water_breathing"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:night_vision"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item",
+          "weight": 15
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 5,
+                "min": 2
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexscaves:glow_ink_bomb",
+          "type": "item",
+          "weight": 24
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 8,
+                "min": 4
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexscaves:sea_glass_shards",
+          "type": "item",
+          "weight": 3
+        }
+      ],
+      "name": "sea_pig_digestion",
+      "rolls": 1
+    }
+  ]
+}

@@ -19,6 +19,10 @@ public final class RoomTypeRules {
     public static final double MIN_LEAD_SHARE = 0.25;
     /** Weight of one Core furniture-table hint toward its type. */
     public static final double HINT_WEIGHT = 3.0;
+    /** Open blocks a Market Hall needs: a proper building, about a 7 by 6 floor three blocks high. */
+    public static final int MARKET_HALL_MIN_VOLUME = 120;
+    /** Types that score nothing without their fixture: a Town Hall's ledger, a Market Hall's Trading Post. */
+    public static final java.util.Set<RoomType> NEEDS_FIXTURE = java.util.EnumSet.of(RoomType.TOWN_HALL, RoomType.MARKET_HALL);
 
     private static final Map<RoomType, Map<String, Double>> FURNITURE = new EnumMap<>(RoomType.class);
     private static final Map<RoomType, Map<String, Double>> WORK = new EnumMap<>(RoomType.class);
@@ -38,10 +42,19 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.SHRINE, Map.of("altar", 4.0, "resonance_lamp", 3.0, "candle", 0.5));
         FURNITURE.put(RoomType.CLINIC, Map.of("basin", 3.0, "flask_shelf", 3.0, "bed", 0.75));
         FURNITURE.put(RoomType.GUARDHOUSE, Map.of("weapon_rack", 3.0, "armor_stand", 2.0, "bed", 0.5));
-        FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5, "town_ledger", 10.0));
+        FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5, "trophy", 0.5, "town_ledger", 10.0));
         // Exile Legends' coffin and headstone (data/exile_legends/exile/furniture/legends.json).
         FURNITURE.put(RoomType.GRAVE, Map.of("coffin", 3.0, "headstone", 2.0, "candle", 0.5, "lamp", 0.5));
+        // Exile Command's command post (data/exile_commons/exile/furniture/commons.json).
+        FURNITURE.put(RoomType.COMMAND_POST, Map.of("command_post", 6.0));
+        // Exhibits: hunt trophies (Core's hunt.json also hints "museum"), display cases, skulls; fish mounts, fossils
+        // and photographs are the rows the angling, rockhounding and camera furniture fill (#365).
+        FURNITURE.put(RoomType.MUSEUM, Map.of("trophy", 2.0, "fish_mount", 2.0, "fossil", 2.0, "photo", 1.0));
         FURNITURE.put(RoomType.TOMB, Map.of("coffin", 2.5, "headstone", 1.0, "candle", 0.5, "lamp", 0.5));
+        // Fuzs' Trading Post (data/exile_commons/exile/furniture/commons.json). A shop's fittings count as much here as
+        // in a shop, so a room with the post always reads as the hall once it is big enough.
+        FURNITURE.put(RoomType.MARKET_HALL, Map.of("trading_post", 6.0, "counter", 2.0, "display", 2.5, "register", 3.0,
+                "seat", 0.25, "table", 0.5));
 
         WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "minecraft:crafter", 3.0, "create:mechanical_crafter", 4.0,
                 "create:", 1.5, "tconstruct:", 2.0));
@@ -51,6 +64,7 @@ public final class RoomTypeRules {
         WORK.put(RoomType.SHRINE, Map.of("resonance", 3.0));
         WORK.put(RoomType.TOWN_HALL, Map.of("exile_commons:town_ledger", 10.0));
         WORK.put(RoomType.SHOP, Map.of("exile_commons:market_stall", 5.0, "exile_commons:trade_post", 5.0));
+        WORK.put(RoomType.MARKET_HALL, Map.of("exile_commons:market_stall", 5.0));
     }
 
     private RoomTypeRules() {
@@ -98,6 +112,10 @@ public final class RoomTypeRules {
             if (type == RoomType.TOWN_HALL && room.count("town_ledger") == 0
                     && room.workBlocks().stream().noneMatch(b -> b.equals("exile_commons:town_ledger"))) {
                 scores.add(new Score(type, 0));
+                continue;
+            }
+            if (type == RoomType.MARKET_HALL && (room.count("trading_post") == 0 || room.volume() < MARKET_HALL_MIN_VOLUME)) {
+                scores.add(new Score(type, 0)); // a post in a small room is a stall, not a hall
                 continue;
             }
             double s = 0;

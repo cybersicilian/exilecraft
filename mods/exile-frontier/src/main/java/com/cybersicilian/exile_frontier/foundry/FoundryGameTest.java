@@ -1,0 +1,127 @@
+package com.cybersicilian.exile_frontier.foundry;
+
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers;
+import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import java.util.Comparator;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * #9 playtest, headless, against the Sunken Foundry the server built at startup: the world spawn is the Wake
+ * Hall with the Foundry under it, a first-time player wakes in a pod, and at night the Archivist wakes the Keeper,
+ * whose death drops the Keeper's Crucible and unseals the Descent. Killing the Keeper is permanent for the world,
+ * so run this on a throwaway world (the GameTest server's, or a scratch dev server).
+ */
+@GameTestHolder(ExileFrontier.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class FoundryGameTest {
+    private FoundryGameTest() {
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void wakeHallSpawnAndFirstPod(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FoundryData town = FoundryData.get(level.getServer());
+        CryoData cryo = CryoData.get(level.getServer());
+        helper.assertTrue(town.foundryBuilt(), "the server did not build the Sunken Foundry");
+        BlockPos spawn = level.getSharedSpawnPos();
+        helper.assertTrue(!cryo.pods().isEmpty(), "the Foundry has no cryopods");
+        double nearestPod = cryo.pods().stream().mapToDouble(p -> Math.sqrt(p.at().distSqr(spawn))).min().orElse(1e9);
+        helper.assertTrue(nearestPod < 24.0, "the world spawn " + spawn + " is " + nearestPod + " blocks from a pod");
+        helper.assertTrue(town.keeperPos().getY() < spawn.getY(),
+                "the Keeper's hall " + town.keeperPos() + " is not under the Wake Hall " + spawn);
+
+        TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(spawn), "wake_test");
+        helper.assertTrue(cryo.iteration(player.getUUID()) == 0, "a new player already has an Iteration");
+        CryoWake.wake(player); // what the first login does (CryoWake.loggedIn, Iteration 0)
+        helper.assertTrue(player.lastTeleport != null, "waking did not move the player");
+        Vec3 to = player.lastTeleport.to();
+        CryoData.Pod pod = cryo.pods().stream()
+                .min(Comparator.comparingDouble(p -> Vec3.atBottomCenterOf(p.at()).distanceToSqr(to)))
+                .orElseThrow();
+        helper.assertTrue(Vec3.atBottomCenterOf(pod.at()).distanceTo(to) < 1.0, "the player woke at " + to + ", not in a pod");
+        helper.assertTrue(level.getBlockEntity(pod.at()) instanceof CryopodBlockEntity be && be.busy()
+                && be.sleeperName().equals("wake_test"), "the pod the player woke in is not cycling with them in it");
+        helper.assertTrue(cryo.iteration(player.getUUID()) == 1, "the first wake is not Iteration 1");
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void archivistWakesKeeperWhoseDeathOpensDescent(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FoundryData town = FoundryData.get(level.getServer());
+        helper.assertTrue(!town.hasFlag(FoundryKeeperEntity.FLAG), "the Keeper already fell in this world");
+        level.setDayTime(18000L);
+        BlockPos keeperPos = town.keeperPos();
+        level.getChunkAt(keeperPos);
+        level.getChunkAt(town.descentPos());
+        TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(keeperPos.above()), "keeper_test");
+
+        helper.runAtTickTime(3, () -> {
+            helper.assertTrue(level.isNight(), "it is not night");
+            List<TownspersonEntity> archivists = level.getEntitiesOfClass(TownspersonEntity.class,
+                    new AABB(keeperPos).inflate(64.0), r -> r.isBound()
+                            && r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false));
+            helper.assertTrue(archivists.size() == 1, "expected the Archivist in his alcove, found " + archivists.size());
+            BoundCaptives.interact(archivists.get(0), player);
+            List<FoundryKeeperEntity> keepers = keepers(level, keeperPos);
+            helper.assertTrue(keepers.size() == 1, "talking to the Archivist at night woke " + keepers.size() + " Keepers");
+
+            // A sealed gate only knocks (a Cue, no message since the diegetic pass), so it must not move the player.
+            useDescent(level, town, player);
+            helper.assertTrue(player.lastTeleport == null && player.level().dimension() == Level.OVERWORLD,
+                    "the Descent opened before the Keeper fell");
+            keepers.get(0).kill();
+        });
+        helper.runAtTickTime(6, () -> {
+            helper.assertTrue(town.hasFlag(FoundryKeeperEntity.FLAG), "the Keeper's death did not set its flag");
+            List<ItemEntity> crucibles = level.getEntitiesOfClass(ItemEntity.class, new AABB(keeperPos).inflate(32.0),
+                    e -> e.getItem().is(FrontierRegistries.KEEPERS_CRUCIBLE.get()));
+            helper.assertTrue(!crucibles.isEmpty(), "the Keeper dropped no Keeper's Crucible");
+            boolean archivistLeft = level.getEntitiesOfClass(TownspersonEntity.class, new AABB(keeperPos).inflate(64.0),
+                    r -> r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false)).isEmpty();
+            helper.assertTrue(archivistLeft, "the Archivist is still chained after the Keeper fell");
+            useDescent(level, town, player);
+        });
+        helper.runAtTickTime(10, () -> {
+            helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == Level.NETHER,
+                    "the Descent did not send the player to the Nether after the Keeper fell");
+            TestPlayers.remove(player);
+            helper.succeed();
+        });
+    }
+
+    private static List<FoundryKeeperEntity> keepers(ServerLevel level, BlockPos at) {
+        return level.getEntitiesOfClass(FoundryKeeperEntity.class, new AABB(at).inflate(48.0));
+    }
+
+    private static void useDescent(ServerLevel level, FoundryData town, TestPlayer player) {
+        BlockPos gate = town.descentPos();
+        check(level.getBlockState(gate).is(FrontierRegistries.DESCENT_GATE.get()),
+                "no Descent gate at " + gate + " (found " + level.getBlockState(gate) + ")");
+        level.getBlockState(gate).useWithoutItem(level, player,
+                new BlockHitResult(Vec3.atCenterOf(gate), Direction.UP, gate, false));
+    }
+
+    private static void check(boolean ok, String message) {
+        if (!ok) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(message);
+        }
+    }
+}

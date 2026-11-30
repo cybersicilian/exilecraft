@@ -1,0 +1,14 @@
+{
+  "entity": "alexsmobs:alligator_snapping_turtle",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_swamp"
+  ],
+  "weaknesses": [
+    "cold"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.alligator_snapping_turtle.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.alligator_snapping_turtle.behaviour"
+}

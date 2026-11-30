@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:plates/steel"
+    },
+    "b": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "item": "create:crushing_wheel"
+    },
+    "f": {
+      "tag": "c:plates/plastic"
+    },
+    "s": {
+      "item": "oritech:motor"
+    }
+  },
+  "pattern": [
+    "ff ff",
+    "fWcWf",
+    "sbbbs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:fragment_forge_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

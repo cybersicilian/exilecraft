@@ -1,0 +1,13 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:poppy"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "toomanyglyphs:glyph_filter_player"
+  },
+  "type": "ars_nouveau:glyph"
+}

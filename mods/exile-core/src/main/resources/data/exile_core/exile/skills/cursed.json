@@ -1,0 +1,79 @@
+{
+  "skill": "cursed",
+  "area": "odd",
+  "discovered": "New skill: Cursed. On the bright side, you're very good at it.",
+  "trained_by": "taking hits and landing blows while you wear or wield cursed gear (binding, vanishing, Apotheosis and Goety curses), on the damage events.",
+  "stations": "None",
+  "root": {
+    "name": "Cursed",
+    "text": "Free: names Cursed as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "cursed.curse_effects",
+      "at99": 0.5,
+      "text": "less curse effects on you"
+    },
+    {
+      "stat": "cursed.duration_curses_pass",
+      "at99": 0.3,
+      "text": "duration of curses you pass on"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Curse Sense: an item's curses show before you put it on"
+    },
+    {
+      "level": 45,
+      "text": "Tolerance: pick one curse, and it stops affecting you"
+    },
+    {
+      "level": 70,
+      "text": "Hex: hit a foe and pass it one of your curses for a minute"
+    },
+    {
+      "level": 99,
+      "text": "Curse Breaker: lift a curse from any item, at the price of a night's sleep"
+    }
+  ],
+  "branches": [
+    {
+      "id": "jinx",
+      "name": "Jinx",
+      "nodes": [
+        {
+          "id": "bad_luck_charm",
+          "name": "Bad Luck Charm",
+          "text": "a foe that hits you may drop its weapon",
+          "level": 15
+        },
+        {
+          "id": "pass_it_on",
+          "name": "Pass It On",
+          "text": "hand a cursed item to a friend and its binding lets go of you",
+          "level": 30
+        },
+        {
+          "id": "hexed_ground",
+          "name": "Hexed Ground",
+          "text": "stand still a moment and the block under you is cursed: foes that step on it stumble",
+          "level": 50
+        },
+        {
+          "id": "mirror_curse",
+          "name": "Mirror Curse",
+          "text": "a curse cast on you rebounds on its caster",
+          "level": 70
+        },
+        {
+          "id": "thirteen",
+          "name": "Thirteen",
+          "text": "every thirteenth hit you take, the misfortune lands on the attacker instead",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,11 @@
 {
+  "wake_log": {
+    "trigger": "exile_frontier:wake",
+    "match": "1",
+    "text": "exile_frontier.cryo.open.first",
+    "delay": 20,
+    "order": 0
+  },
   "wake_barrels": {
     "trigger": "exile_frontier:wake",
     "match": "1",

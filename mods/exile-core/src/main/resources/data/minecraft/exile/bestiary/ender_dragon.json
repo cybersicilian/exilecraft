@@ -1,0 +1,13 @@
+{
+  "entity": "minecraft:ender_dragon",
+  "kind": "boss",
+  "act": 8,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.minecraft.ender_dragon.lore",
+  "behaviour": "exile_core.bestiary.minecraft.ender_dragon.behaviour"
+}

@@ -1,0 +1,38 @@
+{
+  "category": "building",
+  "group": "fd_organic_compost",
+  "ingredients": [
+    {
+      "item": "minecraft:dirt"
+    },
+    {
+      "item": "farmersdelight:straw"
+    },
+    {
+      "item": "farmersdelight:straw"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "tag": "exile_core:bark_strips"
+    },
+    {
+      "tag": "exile_core:bark_strips"
+    },
+    {
+      "tag": "exile_core:bark_strips"
+    },
+    {
+      "tag": "exile_core:bark_strips"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:organic_compost"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

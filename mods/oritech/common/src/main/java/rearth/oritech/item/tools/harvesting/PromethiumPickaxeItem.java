@@ -1,5 +1,6 @@
 package rearth.oritech.item.tools.harvesting;
 
+import rearth.oritech.util.Cues;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 import dev.architectury.event.EventResult;
@@ -109,7 +110,7 @@ public class PromethiumPickaxeItem extends DiggerItem implements GeoItem {
             var isArea = !wasArea;
             setAreaEnabled(stack, isArea);
             
-            user.sendSystemMessage(isArea ? Component.translatable("message.oritech.tool_mode.area_effect") : Component.translatable("message.oritech.tool_mode.silk_touch"));
+            Cues.toggled(user, isArea);
         }
         
         return super.use(world, user, hand);

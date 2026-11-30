@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.dead;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
@@ -129,8 +130,7 @@ public final class DeadHooks implements TownEvents.Listener {
         if (d == null || d.buried()) return;
         Optional<SettlementData.Town> town = SettlementData.get(server).townAt(level, at);
         if (town.isEmpty()) {
-            if (by != null) by.displayClientMessage(Component.translatable("exile_legends.grave.not_in_town")
-                    .withStyle(ChatFormatting.GRAY), true);
+            if (by instanceof ServerPlayer sp) Cue.no(sp, at);   // only a town's ground takes its dead
             return;
         }
         long day = Towns.day(server);
@@ -145,8 +145,8 @@ public final class DeadHooks implements TownEvents.Listener {
                 onTime ? "townsperson_buried" : "townsperson_buried_late",
                 Map.of("who", d.name, "town", t.settlement.name, "days", Long.toString(day - d.diedDay)),
                 List.of(d.id), false));
-        if (by != null) by.displayClientMessage(Component.translatable("exile_legends.grave.buried", d.name)
-                .withStyle(ChatFormatting.GRAY), true);
+        // laid to rest: a slow bell, heard by everyone near
+        level.playSound(null, at, net.minecraft.sounds.SoundEvents.BELL_BLOCK, net.minecraft.sounds.SoundSource.BLOCKS, 0.6F, 0.5F);
     }
 
     /** Lays a shade to rest (removes it if it walks). */
@@ -163,14 +163,11 @@ public final class DeadHooks implements TownEvents.Listener {
     public static void carve(ServerLevel level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof HeadstoneBlockEntity stone)) return;
         if (stone.carved()) {
-            player.displayClientMessage(Component.translatable("exile_legends.headstone.reads", stone.name())
-                    .withStyle(ChatFormatting.GRAY), true);
-            return;
+            return;   // the name is carved on its face
         }
         CoffinBlockEntity coffin = coffinNear(level, pos);
         if (coffin == null) {
-            player.displayClientMessage(Component.translatable("exile_legends.headstone.blank")
-                    .withStyle(ChatFormatting.GRAY), true);
+            if (player instanceof ServerPlayer sp) Cue.want(sp, pos, new net.minecraft.world.item.ItemStack(DeadInit.COFFIN_ITEM.get()));
             return;
         }
         MinecraftServer server = level.getServer();
@@ -178,8 +175,7 @@ public final class DeadHooks implements TownEvents.Listener {
         tryBury(level, coffin.getBlockPos(), player);
         DeadData data = DeadData.get(server);
         Departed d = data.dead.get(coffin.departed());
-        player.displayClientMessage(Component.translatable("exile_legends.headstone.carved", coffin.name())
-                .withStyle(ChatFormatting.GRAY), true);
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.STONE_HIT, net.minecraft.sounds.SoundSource.BLOCKS, 0.7F, 0.9F);
         if (d == null || d.carved) return;
         d.carved = true;
         data.setDirty();

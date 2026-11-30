@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.food;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.data.FoodTable;
+import com.cybersicilian.exile_core.world.PaceTable;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,10 +33,15 @@ public final class FoodStacks {
         return FoodTable.INSTANCE.forStack(stack, stack.get(DataComponents.FOOD));
     }
 
+    /** A food's shelf at the world's pace (docs/pacing.md): the food table's days times the pace's shelf life. */
+    public static Spoilage.Shelf shelf(Food f) {
+        return f == null ? Spoilage.Shelf.NEVER : PaceTable.current().shelf(f.shelf());
+    }
+
     /** Stamps a dish just made: today's batch day, the cook's grade and Cooking level. */
     public static ItemStack stampCooked(ItemStack stack, Level level, int grade, int cookLevel) {
         Food f = food(stack);
-        Spoilage.Shelf shelf = f == null ? Spoilage.Shelf.NEVER : f.shelf();
+        Spoilage.Shelf shelf = shelf(f);
         stack.set(ExileFood.STAMP.get(), FoodStamp.of(today(level), grade, cookLevel, shelf));
         return stack;
     }
@@ -56,13 +62,14 @@ public final class FoodStacks {
             Food f = food(stack);
             if (f == null) continue;
             FoodStamp s = stack.get(ExileFood.STAMP.get());
+            Spoilage.Shelf shelf = shelf(f);
             if (s == null) {
-                if (f.shelf().neverSpoils()) continue;
-                stack.set(ExileFood.STAMP.get(), FoodStamp.of(today, 0, 0, f.shelf()));
+                if (shelf.neverSpoils()) continue;
+                stack.set(ExileFood.STAMP.get(), FoodStamp.of(today, 0, 0, shelf));
                 continue;
             }
-            if (!s.equals(s.withShelf(f.shelf()))) {   // the food table changed under a reload
-                s = s.withShelf(f.shelf());
+            if (!s.equals(s.withShelf(shelf))) {   // the food table or the pace changed under a reload
+                s = s.withShelf(shelf);
                 stack.set(ExileFood.STAMP.get(), s);
             }
             if (s.stage(today) == Spoilage.Stage.ROTTEN) items.set(i, new ItemStack(ExileFood.ROT.get(), stack.getCount()));

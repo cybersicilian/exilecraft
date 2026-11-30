@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "meadow:alpine_birch_leaves",
+      "required": false
+    },
+    {
+      "id": "meadow:pine_leaves",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "exile_core:block/fire_control"
+    },
+    "powered=true": {
+      "model": "exile_core:block/fire_control_on"
+    }
+  }
+}

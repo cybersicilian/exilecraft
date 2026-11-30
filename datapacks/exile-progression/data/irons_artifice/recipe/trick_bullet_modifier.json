@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:gunpowder"
+    },
+    "I": {
+      "tag": "c:ingots/gold"
+    },
+    "S": {
+      "tag": "c:storage_blocks/gold"
+    }
+  },
+  "pattern": [
+    " I ",
+    " S ",
+    "IBI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:trick_bullet_modifier"
+  }
+}

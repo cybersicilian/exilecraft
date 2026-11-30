@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enderio"
+    }
+  ],
+  "type": "exile_core:green_wire",
+  "description": {
+    "translate": "conduit.exile_core.green_wire"
+  },
+  "texture": "exile_core:block/conduit/green_wire",
+  "transfer_rate": 10000
+}

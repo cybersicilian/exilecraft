@@ -1,0 +1,92 @@
+{
+  "replace": true,
+  "values": [
+    "chipped:airy_oak_trapdoor",
+    "chipped:barred_oak_trapdoor",
+    "chipped:checkered_oak_trapdoor",
+    "chipped:classic_windowed_oak_trapdoor",
+    "chipped:cobweb_oak_trapdoor",
+    "chipped:distorted_oak_trapdoor",
+    "chipped:fancy_oak_trapdoor",
+    "chipped:golden_barred_oak_trapdoor",
+    "chipped:heavy_oak_trapdoor",
+    "chipped:iron_barred_oak_trapdoor",
+    "chipped:leafy_oak_trapdoor",
+    "chipped:meshed_oak_trapdoor",
+    "chipped:overgrown_oak_trapdoor",
+    "chipped:pointless_oak_trapdoor",
+    "chipped:slotted_oak_trapdoor",
+    "chipped:solid_oak_trapdoor",
+    "chipped:suspicious_oak_trapdoor",
+    "chipped:twisted_oak_trapdoor",
+    "chipped:vined_oak_trapdoor",
+    "chipped:warted_oak_trapdoor",
+    "chipped:windowed_oak_trapdoor",
+    "chipped:woven_oak_trapdoor",
+    {
+      "id": "mcwtrpdoors:oak_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_classic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:oak_whispering_trapdoor",
+      "required": false
+    },
+    "minecraft:oak_trapdoor"
+  ]
+}

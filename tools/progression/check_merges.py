@@ -15,7 +15,7 @@ def main(argv):
     for r in rows:
         for i in build.expand(r["item"], idx):
             last[i] = r
-    allids = set().union(*idx["ids"].values())
+    allids = set().union(*idx["ids"].values()) | idx.get("fluids", set())
     bad = 0
     for i, r in sorted(last.items()):
         if r["change"] != "merge":

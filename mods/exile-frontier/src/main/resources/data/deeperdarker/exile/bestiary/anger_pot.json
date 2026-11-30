@@ -1,0 +1,18 @@
+{
+  "entity": "deeperdarker:anger_pot",
+  "kind": "monster",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "deeperdarker:ancient_temple"
+  ],
+  "drops": "deeperdarker:entities/anger_pot",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_frontier.bestiary.deeperdarker.anger_pot.lore",
+  "behaviour": "exile_frontier.bestiary.deeperdarker.anger_pot.behaviour"
+}

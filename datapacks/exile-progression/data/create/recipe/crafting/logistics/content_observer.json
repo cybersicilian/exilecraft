@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "I": {
+      "tag": "c:dusts/redstone"
+    },
+    "R": {
+      "item": "create:electron_tube"
+    }
+  },
+  "pattern": [
+    "R",
+    "B",
+    "I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:content_observer"
+  },
+  "type": "minecraft:crafting_shaped"
+}

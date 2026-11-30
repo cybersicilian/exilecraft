@@ -1,0 +1,10 @@
+{
+  "condition": {
+    "type": "neoforge:mod_loaded",
+    "modid": "undergarden"
+  },
+  "craftable": false,
+  "hidden": false,
+  "sortOrder": 28,
+  "tier": 3
+}

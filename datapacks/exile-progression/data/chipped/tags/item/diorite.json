@@ -1,32 +1,38 @@
 {
   "replace": true,
   "values": [
-    "diorite",
-    "chipped:diorite_mini_tiles",
-    "chipped:diorite_pillar_top",
-    "chipped:diorite_scales",
     "chipped:angry_diorite",
     "chipped:blank_diorite_carving",
+    "chipped:bordered_diorite",
+    "chipped:brick_bordered_diorite",
     "chipped:carved_diorite",
     "chipped:checkered_diorite_tiles",
-    "chipped:cobbled_diorite",
-    "chipped:cracked_diorite_bricks",
     "chipped:cracked_disordered_diorite_bricks",
     "chipped:cracked_flat_diorite_tiles",
     "chipped:creeper_diorite_carving",
     "chipped:crying_diorite",
+    "chipped:curly_diorite_pillar",
     "chipped:cut_blank_diorite",
-    "chipped:glad_diorite",
+    "chipped:cut_diorite_column",
+    "chipped:diorite_mini_tiles",
+    "chipped:diorite_pillar_top",
+    "chipped:diorite_scales",
     "chipped:duh_diorite",
+    "chipped:edged_diorite_bricks",
     "chipped:engraved_diorite",
     "chipped:eroded_diorite",
     "chipped:etched_diorite_bricks",
+    "chipped:fine_diorite_pillar",
     "chipped:flat_diorite_tiles",
+    "chipped:glad_diorite",
     "chipped:inlayed_diorite",
     "chipped:inscribed_diorite",
     "chipped:layed_diorite_bricks",
     "chipped:loded_diorite",
+    "chipped:massive_diorite_bricks",
     "chipped:offset_diorite_bricks",
+    "chipped:ornate_diorite_pillar",
+    "chipped:overlapping_diorite_tiles",
     "chipped:pillar_diorite_bricks",
     "chipped:prismal_diorite_remnants",
     "chipped:rough_diorite",
@@ -34,13 +40,19 @@
     "chipped:runic_carved_diorite",
     "chipped:sad_diorite",
     "chipped:sanded_diorite",
+    "chipped:simple_diorite_pillar",
+    "chipped:smooth_diorite_column",
     "chipped:smooth_inlayed_diorite",
     "chipped:smooth_ringed_diorite",
     "chipped:smoothed_double_inlayed_diorite",
     "chipped:spider_diorite_carving",
     "chipped:spiraled_diorite",
     "chipped:stacked_diorite_bricks",
+    "chipped:thick_inlayed_diorite",
+    "chipped:tiled_bordered_diorite",
     "chipped:tiled_diorite",
+    "chipped:tiled_diorite_column",
+    "chipped:tiny_brick_bordered_diorite",
     "chipped:tiny_diorite_bricks",
     "chipped:tiny_layered_diorite_bricks",
     "chipped:tiny_layered_diorite_slabs",
@@ -49,20 +61,45 @@
     "chipped:vertical_cut_diorite",
     "chipped:vertical_disordered_diorite_bricks",
     "chipped:weathered_diorite",
-    "chipped:bordered_diorite",
-    "chipped:brick_bordered_diorite",
-    "chipped:cut_diorite_column",
-    "chipped:edged_diorite_bricks",
-    "chipped:overlapping_diorite_tiles",
-    "chipped:smooth_diorite_column",
-    "chipped:thick_inlayed_diorite",
-    "chipped:tiled_diorite_column",
-    "chipped:tiled_bordered_diorite",
-    "chipped:tiny_brick_bordered_diorite",
-    "chipped:curly_diorite_pillar",
-    "chipped:fine_diorite_pillar",
-    "chipped:ornate_diorite_pillar",
-    "chipped:simple_diorite_pillar",
-    "chipped:massive_diorite_bricks"
+    {
+      "id": "diorite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:chiseled_diorite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_diorite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_diorite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_plates",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_shingles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_diorite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_diorite_bricks",
+      "required": false
+    }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:fletching_table"
+    },
+    {
+      "item": "minecraft:arrow"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_projectile"
+  },
+  "type": "ars_nouveau:glyph"
+}

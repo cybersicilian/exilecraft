@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.generators;
 
+import rearth.oritech.util.Cues;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.block.base.block.PassiveGeneratorBlock;
 import rearth.oritech.block.entity.generators.BigSolarPanelEntity;
@@ -73,7 +74,7 @@ public class BigSolarPanelBlock extends PassiveGeneratorBlock {
             }
             
             if (!isAssembled) {
-                player.sendSystemMessage(Component.translatable("message.oritech.machine.missing_core"));
+                Cues.want(player, pos, new net.minecraft.world.item.ItemStack(rearth.oritech.init.BlockContent.MACHINE_CORE_1));
             } else {
                 solarPanel.sendInfoMessageToPlayer(player);
             }

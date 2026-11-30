@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.body.BodyConfig;
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
@@ -24,12 +25,17 @@ import net.minecraft.world.entity.player.Player;
  * trains nothing.
  */
 public final class ExileBody {
-    public static final BodyConfig CFG = BodyConfig.DEFAULTS;
+    /** {@code config/exile_core-body.toml}: every number of {@link BodyConfig}, with its defaults. */
+    static final com.cybersicilian.exile_core.config.RecordConfig<BodyConfig> SETTINGS =
+            new com.cybersicilian.exile_core.config.RecordConfig<>(BodyConfig.class, BodyConfig.DEFAULTS, "exile_core-body.toml", "body");
 
     static BodyBackend backend = BodyBackend.NONE;
     private static ToIntFunction<Player> vitality = p -> 0;
 
     private ExileBody() {}
+
+    /** The body's numbers from Exile Core's config (the defaults until it loads). */
+    public static BodyConfig cfg() { return SETTINGS.get(); }
 
     public static BodyData data(Player player) { return player.getData(BodyInit.BODY); }
 
@@ -76,7 +82,7 @@ public final class ExileBody {
             case UNLOCATED -> HitLocator.Hit.unlocated();
             case DIRECTIONAL -> HitLocator.Hit.at(0.6, BodyPart.Side.NONE, player.getRandom().nextDouble());
         };
-        for (Map.Entry<BodyPart, Double> e : HitLocator.locate(hit, body, CFG).entrySet()) {
+        for (Map.Entry<BodyPart, Double> e : HitLocator.locate(hit, body, cfg()).entrySet()) {
             backend.damage(player, e.getKey(), (float) (amount * e.getValue()), source);
             d.wounds.hit(e.getKey());
         }
@@ -84,8 +90,8 @@ public final class ExileBody {
 
     /** Sets a sickness in at once (for example food poisoning from a spoiled meal). Returns false if already sick. */
     public static boolean sicken(ServerPlayer player, Sickness sickness) {
-        boolean set = data(player).sicknesses.sicken(sickness, CFG);
-        if (set) player.displayClientMessage(Component.translatable("exile_core.body.sick", name(sickness)), true);
+        boolean set = data(player).sicknesses.sicken(sickness, cfg());
+        if (set) feel(player, true);
         return set;
     }
 
@@ -94,18 +100,31 @@ public final class ExileBody {
      * true when the sickness sets in.
      */
     public static boolean expose(ServerPlayer player, Sickness sickness, double amount) {
-        boolean set = data(player).sicknesses.expose(sickness, amount, CFG);
-        if (set) player.displayClientMessage(Component.translatable("exile_core.body.sick", name(sickness)), true);
+        boolean set = data(player).sicknesses.expose(sickness, amount, cfg());
+        if (set) feel(player, true);
         return set;
     }
 
     /** Applies a cure (a restorative flask, a medicinal dish, a town healer); returns what it cured. */
     public static Set<Sickness> cure(ServerPlayer player, Sickness.Cure cure) {
         Set<Sickness> cured = data(player).sicknesses.cure(cure);
-        for (Sickness s : cured) {
-            player.displayClientMessage(Component.translatable("exile_core.body.cured", name(s)), true);
-        }
+        if (!cured.isEmpty()) feel(player, false);
         return cured;
+    }
+
+    /**
+     * How a sickness setting in (or lifting) feels, with no text: a queasy shudder and a sneeze of particles, or a
+     * relieved breath and a few motes. The body figure in the corner shows the sickness tint while it lasts.
+     */
+    public static void feel(ServerPlayer player, boolean sick) {
+        net.minecraft.world.phys.Vec3 head = player.position().add(0, 1.5, 0);
+        if (sick) {
+            player.playNotifySound(net.minecraft.sounds.SoundEvents.PLAYER_HURT, net.minecraft.sounds.SoundSource.PLAYERS, 0.4f, 0.6f);
+            Cue.motes(player.serverLevel(), head, net.minecraft.core.particles.ParticleTypes.SNEEZE, 6, 0.2);
+        } else {
+            player.playNotifySound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 1.2f);
+            Cue.motes(player.serverLevel(), head, net.minecraft.core.particles.ParticleTypes.WAX_OFF, 5, 0.3);
+        }
     }
 
     /**
@@ -116,11 +135,22 @@ public final class ExileBody {
         BodyHealth body = backend.read(target);
         if (body == null) return 0;
         BodyData d = data(target);
-        double healed = Treatments.apply(treatment, part, body, d.wounds, flaskHeal, CFG);
+        double healed = Treatments.apply(treatment, part, body, d.wounds, flaskHeal, cfg());
         if (healed <= 0) return 0;
         float done = backend.heal(target, part, (float) healed);
         d.previous = null; // a heal is not a hit; re-read next second
         return done;
+    }
+
+    /**
+     * A healing flask's heal through the body (#80): the most hurt part a flask treats (head or torso, by the table)
+     * takes it; hurt limbs want splints and bandages. Returns false without part health, so the caller heals as usual.
+     */
+    public static boolean flask(ServerPlayer target, double heal) {
+        BodyHealth body = backend.read(target);
+        if (body == null) return false;
+        Treatments.target(Treatment.FLASK, body, data(target).wounds).ifPresent(p -> treat(target, Treatment.FLASK, p, heal));
+        return true;
     }
 
     /** Treats the part that most needs it (a bandage or splint used on yourself or a friend). */
@@ -130,6 +160,45 @@ public final class ExileBody {
         Optional<BodyPart> part = Treatments.target(treatment, body, data(target).wounds);
         part.ifPresent(p -> treat(target, treatment, p, 0));
         return part;
+    }
+
+    /**
+     * What a town healer would mend: the health missing over every part (vanilla's missing hearts without First Aid),
+     * and the sicknesses only a healer cures.
+     */
+    public record Ailing(double missing, Set<Sickness> sicknesses) {
+        public boolean well() { return missing < 0.5 && sicknesses.isEmpty(); }
+    }
+
+    public static Ailing ailing(ServerPlayer player) {
+        BodyHealth body = backend.read(player);
+        double missing = 0;
+        if (body == null) missing = Math.max(0, player.getMaxHealth() - player.getHealth());
+        else for (BodyPart p : BodyPart.values()) missing += Math.max(0, body.max(p) - body.health(p));
+        Set<Sickness> sick = java.util.EnumSet.noneOf(Sickness.class);
+        for (Sickness s : data(player).sicknesses.active()) if (s.cure == Sickness.Cure.TOWN_HEALER) sick.add(s);
+        return new Ailing(missing, sick);
+    }
+
+    /**
+     * A town healer's care (the Mender): every part healed in full, which no flask or bandage does (those follow
+     * {@link Treatments}), and what a healer cures, cured. Returns the health restored.
+     */
+    public static double mend(ServerPlayer player) {
+        BodyHealth body = backend.read(player);
+        double restored = 0;
+        if (body == null) {
+            restored = Math.max(0, player.getMaxHealth() - player.getHealth());
+            player.heal((float) restored);
+        } else {
+            for (BodyPart p : BodyPart.values()) {
+                double gap = body.max(p) - body.health(p);
+                if (gap > 0) restored += backend.heal(player, p, (float) gap);
+            }
+            data(player).previous = null; // a heal is not a hit; re-read next second
+        }
+        cure(player, Sickness.Cure.TOWN_HEALER);
+        return restored;
     }
 
     public static Component name(Sickness s) { return Component.translatable("exile_core.body.sickness." + s.id()); }

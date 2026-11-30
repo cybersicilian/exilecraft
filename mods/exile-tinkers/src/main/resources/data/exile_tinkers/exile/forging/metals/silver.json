@@ -1,0 +1,8 @@
+{
+  "tag": "c:ingots/silver",
+  "material": "tconstruct:silver",
+  "work_temp": 300,
+  "cold_work": true,
+  "anvil": 0,
+  "treatment": "work_harden"
+}

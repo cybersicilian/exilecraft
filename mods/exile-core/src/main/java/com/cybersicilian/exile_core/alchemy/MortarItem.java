@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.alchemy.AlchemyIngredient;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -31,14 +32,15 @@ public class MortarItem extends Item {
         if (ing.isEmpty()) return InteractionResultHolder.pass(mortar);
         if (!level.isClientSide()) {
             if (AlchemyTables.ingredientFor(ing) == null) {
-                player.displayClientMessage(Component.translatable("exile_core.alchemy.not_ingredient"), true);
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp);
                 return InteractionResultHolder.fail(mortar);
             }
             float before = grind(ing);
             float after = (float) AlchemyIngredient.grindOnce(before, AlchemyEffects.CFG);
             ing.set(AlchemyRegistry.GRIND.get(), after);
             level.playSound(null, player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.5f, 1.4f);
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.ground", Math.round(after * 100)), true);
+            // how fine it is now: the dial at your hands, the ingredient in its face (exact grind is on the tooltip)
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.glance(sp, Cue.hands(sp), Cue.Gauge.PROGRESS, after, ing);
         }
         player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
         return InteractionResultHolder.sidedSuccess(mortar, level.isClientSide());

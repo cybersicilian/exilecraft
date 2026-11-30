@@ -207,13 +207,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:amber_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:amber_toolbox": {
     "category": "storage",
@@ -237,13 +237,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:aqua_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:aqua_toolbox": {
     "category": "storage",
@@ -261,13 +261,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:beige_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:beige_toolbox": {
     "category": "storage",
@@ -315,7 +315,7 @@
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:brown_nixie_tube": {
     "category": "decor",
@@ -351,13 +351,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:coral_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:coral_toolbox": {
     "category": "storage",
@@ -393,13 +393,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:forest_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:forest_toolbox": {
     "category": "storage",
@@ -417,13 +417,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:ginger_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:ginger_toolbox": {
     "category": "storage",
@@ -477,13 +477,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:indigo_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:indigo_toolbox": {
     "category": "storage",
@@ -573,13 +573,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:maroon_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:maroon_toolbox": {
     "category": "storage",
@@ -597,13 +597,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:mint_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:mint_toolbox": {
     "category": "storage",
@@ -621,13 +621,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:navy_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:navy_toolbox": {
     "category": "storage",
@@ -651,13 +651,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:olive_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:olive_toolbox": {
     "category": "storage",
@@ -741,13 +741,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:rose_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:rose_toolbox": {
     "category": "storage",
@@ -765,13 +765,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:slate_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:slate_toolbox": {
     "category": "storage",
@@ -789,13 +789,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:tan_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:tan_toolbox": {
     "category": "storage",
@@ -813,13 +813,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:teal_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:teal_toolbox": {
     "category": "storage",
@@ -837,13 +837,13 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:verdant_table_cloth": {
     "category": "table",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "create:verdant_toolbox": {
     "category": "storage",

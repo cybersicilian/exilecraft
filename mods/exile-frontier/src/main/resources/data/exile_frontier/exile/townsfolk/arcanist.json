@@ -1,0 +1,60 @@
+{
+  "name": "Arcanist",
+  "order": 35,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "irons_spellbooks:scroll"
+    ]
+  },
+  "room": "study",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.arcanist.greet.1",
+      "exile_frontier.arcanist.greet.2",
+      "exile_frontier.arcanist.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "irons_spellbooks:common_ink",
+      "count": 1,
+      "copper": 60
+    },
+    {
+      "item": "irons_spellbooks:uncommon_ink",
+      "count": 1,
+      "copper": 200,
+      "after": "boss/tolling_ring"
+    },
+    {
+      "item": "irons_spellbooks:rare_ink",
+      "count": 1,
+      "copper": 600,
+      "after": "boss/foundry_keeper",
+      "per_day": 2
+    },
+    {
+      "item": "irons_spellbooks:epic_ink",
+      "count": 1,
+      "copper": 2000,
+      "after": "boss/gale_orrery",
+      "per_day": 1
+    },
+    {
+      "item": "irons_spellbooks:legendary_ink",
+      "count": 1,
+      "copper": 8000,
+      "after": "killed/minecraft:wither",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "scribe",
+    "exile_frontier:archivist"
+  ],
+  "dislikes": [
+    "exile_frontier:hexer"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:rocky_roller",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:dripstone_caves"
+  ],
+  "drops": "alexsmobs:entities/rocky_roller",
+  "lore": "exile_core.bestiary.alexsmobs.rocky_roller.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.rocky_roller.behaviour"
+}

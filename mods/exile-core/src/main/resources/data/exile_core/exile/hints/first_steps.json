@@ -14,7 +14,7 @@
   },
   "first_knap_stone": {
     "trigger": "pickup",
-    "match": "minecraft:flint|*:*loose_*",
+    "match": "#exile_tinkers:hard_knapping_stones",
     "text": "exile_core.hint.first_knap_stone",
     "delay": 10,
     "order": 1
@@ -42,6 +42,12 @@
     "text": "exile_core.hint.first_bark_strip",
     "delay": 10
   },
+  "first_raw_hide": {
+    "trigger": "pickup",
+    "match": "exile_core:raw_hide",
+    "text": "exile_core.hint.first_raw_hide",
+    "delay": 10
+  },
   "first_rawhide": {
     "trigger": "pickup",
     "match": "exile_tinkers:rawhide_strip",
@@ -67,7 +73,7 @@
   },
   "first_copper": {
     "trigger": "pickup",
-    "match": "*:*native_copper*",
+    "match": "#c:raw_materials/copper|#exile_core:pottery/native_copper",
     "text": "exile_core.hint.first_copper",
     "delay": 10
   },
@@ -114,5 +120,11 @@
     "trigger": "place",
     "match": "exile_core:clay_cauldron",
     "text": "exile_core.hint.first_clay_cauldron"
+  },
+  "first_brew": {
+    "trigger": "craft",
+    "match": "#exile_core:racks/brews",
+    "text": "exile_core.hint.first_brew",
+    "delay": 10
   }
 }

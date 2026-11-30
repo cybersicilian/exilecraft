@@ -1,0 +1,19 @@
+{
+  "entity": "aquamirae:captain_cornelia",
+  "kind": "boss",
+  "act": 5,
+  "level": 40,
+  "habitat": [
+    "minecraft:deep_frozen_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "drops": "aquamirae:entities/captain_cornelia",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_frontier.bestiary.aquamirae.captain_cornelia.lore",
+  "behaviour": "exile_frontier.bestiary.aquamirae.captain_cornelia.behaviour"
+}

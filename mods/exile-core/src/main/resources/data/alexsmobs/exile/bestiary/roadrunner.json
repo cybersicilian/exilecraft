@@ -1,0 +1,15 @@
+{
+  "entity": "alexsmobs:roadrunner",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "drops": "alexsmobs:entities/roadrunner",
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.roadrunner.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.roadrunner.behaviour"
+}

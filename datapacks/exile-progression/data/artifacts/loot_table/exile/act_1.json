@@ -1,0 +1,197 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "anglers_hat.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/anglers_hat",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "charm_of_sinking.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/charm_of_sinking",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "cowboy_hat.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/cowboy_hat",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "cross_necklace.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/cross_necklace",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "digging_claws.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/digging_claws",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "feral_claws.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/feral_claws",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "flippers.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/flippers",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "kitty_slippers.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/kitty_slippers",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "panic_necklace.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/panic_necklace",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "running_shoes.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/running_shoes",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "snorkel.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/snorkel",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "snowshoes.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/snowshoes",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "villager_hat.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/villager_hat",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "artifacts:config_value",
+                  "value": "plastic_drinking_hat.generateAsLoot"
+                },
+                {
+                  "condition": "artifacts:config_value",
+                  "value": "novelty_drinking_hat.generateAsLoot"
+                }
+              ]
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/drinking_hat",
+          "weight": 8
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "umbrella.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/umbrella",
+          "weight": 5
+        },
+        {
+          "conditions": [
+            {
+              "condition": "artifacts:config_value",
+              "value": "whoopee_cushion.generateAsLoot"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/whoopee_cushion",
+          "weight": 5
+        }
+      ],
+      "name": "main",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "artifacts:artifact"
+}

@@ -1,0 +1,1077 @@
+{
+  "tide:abyss_angler": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:alpha_fish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:amber_rockfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:anchovy": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:angelfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:anglerfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:aquathorn": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:arapaima": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:ash_perch": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:bedrock_bug": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:bedrock_tetra": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:black_crappie": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:blazing_swordfish": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:blossom_bass": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:blue_neonfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:bluegill": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:brook_trout": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:bull_shark": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:carp": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:catfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:cave_crawler": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:cave_eel": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:chasm_eel": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:chorus_cod": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:coelacanth": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:cooked_fish": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "tide:cooked_fish_slice": {
+    "calories": 100,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "tide:crimson_fangjaw": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:crystal_shrimp": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:crystalline_carp": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:darkness_eater": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:deep_blue": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:deep_grouper": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:devils_hole_pupfish": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:dragon_fish": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:dripstone_darter": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:dutchman_sock": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:echo_snapper": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:elytrout": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:ember_koi": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:ender_glider": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:enderfin": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:endergazer": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:fish_slice": {
+    "calories": 60,
+    "carbs": 0,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:flounder": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:frostbite_flounder": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:gilded_minnow": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:glowfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:great_white_shark": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:grilled_tuna": {
+    "calories": 520,
+    "carbs": 0,
+    "protein": 22,
+    "fat": 6,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "tide:guppy": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:incandescent_larva": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:inferno_guppy": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:iron_tetra": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:judgment_fish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:lapis_lanternfish": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:large_cooked_fish": {
+    "calories": 600,
+    "carbs": 0,
+    "protein": 24,
+    "fat": 8,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "tide:largemouth_bass": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:luminescent_jellyfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:mackerel": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:magma_mackerel": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:mahi_mahi": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:manta_ray": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:mantyvern": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:marstilus": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:midas_fish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:mirage_catfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:mooneye": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:nephrosilu": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:neptune_koi": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:obsidian_pike": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:ocean_perch": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:pale_clubfish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:pentapus": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:pike": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:pluto_snail": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:rainbow_trout": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:red_40": {
+    "calories": 90,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:red_snapper": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:sailfish": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:sand_tiger_shark": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:saturn_cuttlefish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:shadow_shark": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:shadow_snapper": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:shooting_starfish": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:sleepy_carp": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:slimy_salmon": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:small_cooked_fish": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "tide:smallmouth_bass": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:snatcher_squid": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:snook": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:soulscale": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:spore_stalker": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:sturgeon": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:sun_emblem": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:swordfish": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:tuna": {
+    "calories": 350,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:uranias_pisces": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:vengeance": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:violet_carp": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:voidseeker": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:volcano_tuna": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:walleye": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:warped_guppy": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:white_crappie": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:windbass": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:witherfin": {
+    "calories": 220,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "tide:yellow_perch": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  }
+}

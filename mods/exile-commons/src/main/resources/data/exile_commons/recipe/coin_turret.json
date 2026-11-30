@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [{ "type": "neoforge:mod_loaded", "modid": "create" }],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "IRI",
+    "I I"
+  ],
+  "key": {
+    "C": { "item": "exile_commons:coin_cannon" },
+    "I": { "tag": "c:ingots/iron" },
+    "R": { "item": "minecraft:repeater" }
+  },
+  "result": { "id": "exile_core:coin_turret", "count": 1 }
+}

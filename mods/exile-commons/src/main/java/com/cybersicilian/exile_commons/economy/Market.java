@@ -9,8 +9,18 @@ import java.util.Map;
  * Every unit traded moves the stock, so a big sale walks the price down as it goes.
  */
 public final class Market {
+    /** The server's price level ({@link PriceLevel}); one for every market, set by the world economy each day. */
+    private static volatile double priceLevel = 1.0;
     private final Map<String, Double> stock = new HashMap<>();
     private long treasury;
+
+    public static double priceLevel() {
+        return priceLevel;
+    }
+
+    public static void setPriceLevel(double level) {
+        priceLevel = level > 0 && Double.isFinite(level) ? level : 1.0;
+    }
 
     public Market(long treasury) {
         this.treasury = treasury;
@@ -45,9 +55,9 @@ public final class Market {
         return (c.dailyUse() * population + extraDailyUse) * PriceRule.TARGET_DAYS;
     }
 
-    /** Current unit price before mood and relationship. */
+    /** Current unit price before mood and relationship: stock moves it, the server's price level scales it. */
     public long price(Commodity c, double target) {
-        return PriceRule.unitPrice(c.baseValue(), stock(c.id()), target);
+        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock(c.id()), target), priceLevel);
     }
 
     /**

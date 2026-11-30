@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:iron_golem",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "#minecraft:village"
+  ],
+  "drops": "minecraft:entities/iron_golem",
+  "lore": "exile_core.bestiary.minecraft.iron_golem.lore",
+  "behaviour": "exile_core.bestiary.minecraft.iron_golem.behaviour"
+}

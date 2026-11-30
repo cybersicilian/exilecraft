@@ -1,0 +1,614 @@
+{
+  "dustydecorations:acacia_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:bamboo_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:beet_o_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:beetroot_scarecrow": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:big_nautilus_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:big_nautilus_shell": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:big_shark_jaw": {
+    "category": "trophy",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:birch_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:burlap_carpet": {
+    "category": "rug",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:burlap_sack": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:camera": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "dustydecorations:camera_quadropod": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "dustydecorations:carved_beetroot": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:ceramic_pot": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:cerulean_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:cherry_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:chicken_jockey_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:cluttered_small_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:cold_nautilus_wind_chime": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:copper_light": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:cowhide_rug": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:cream_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:creeper_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:crimson_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "dustydecorations:dark_oak_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:displayed_oars": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:empty_barrel": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:empty_small_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:fairy_lights": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "dustydecorations:fall_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:fish_bones": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:fishing_lures": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:giant_anchor": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:glass_buoy": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "dustydecorations:glazed_ceramic_pot": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:globe": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "dustydecorations:gourd": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:hanging_cod": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:hanging_gourds": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:hanging_knives": {
+    "category": "decor",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "dustydecorations:hanging_salmon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:hanging_sausages": {
+    "category": "decor",
+    "value": 1,
+    "room": "kitchen",
+    "act": 0
+  },
+  "dustydecorations:hazel_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:holiday_ornaments": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:honey_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:ink_and_quill": {
+    "category": "decor",
+    "value": 1,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:jars": {
+    "category": "decor",
+    "value": 1,
+    "room": "kitchen",
+    "act": 0
+  },
+  "dustydecorations:jungle_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:life_preserver": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:lilac_wicker_basket": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:liquorice_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:mangrove_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:megalodon_tooth": {
+    "category": "trophy",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:mini_snowman": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:mint_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:mocha_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:mooshroom_cowhide_rug": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:movie_camera": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "dustydecorations:nutcracker": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:oak_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:orchid_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:panda_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:paper_stack": {
+    "category": "decor",
+    "value": 1,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:peony_wicker_basket": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:pillager_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:pink_petals_wicker_basket": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:plushie": {
+    "category": "decor",
+    "value": 1,
+    "room": "bedroom",
+    "act": 0
+  },
+  "dustydecorations:posters": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:pots_and_pans": {
+    "category": "decor",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "dustydecorations:pumpkin_scarecrow": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:rose_bush_wicker_basket": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:rusted_anchor": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:sailor_flag": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:sailor_pennon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:sakura_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:scarlet_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:scattered_papers": {
+    "category": "decor",
+    "value": 1,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:shoddy_copper_light": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:small_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:small_glass_buoys": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "dustydecorations:small_nautilus_shell": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:small_shark_jaw": {
+    "category": "trophy",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:spruce_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "dustydecorations:taiga_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:taupe_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:teal_seaglass_lamp": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:treasure_map": {
+    "category": "decor",
+    "value": 1,
+    "room": "study",
+    "act": 1
+  },
+  "dustydecorations:villager_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:vintage_cash_register": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "dustydecorations:vintage_globe": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "dustydecorations:warden_paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:warped_large_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "dustydecorations:waxed_copper_light": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:waxed_shoddy_copper_light": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:wedged_cleaver": {
+    "category": "decor",
+    "value": 1,
+    "room": "kitchen",
+    "act": 1
+  },
+  "dustydecorations:wedged_knife": {
+    "category": "decor",
+    "value": 1,
+    "room": "kitchen",
+    "act": 1
+  },
+  "dustydecorations:wicker_basket": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:winter_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "dustydecorations:winter_wreath": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:wooden_buoys": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:wrapped_meat": {
+    "category": "decor",
+    "value": 1,
+    "room": "kitchen",
+    "act": 0
+  }
+}

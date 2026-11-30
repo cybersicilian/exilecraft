@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "D": {
+      "tag": "c:ingots/iron"
+    },
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "P": {
+      "item": "create:piston_extension_pole"
+    },
+    "p": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "pattern": [
+    " D ",
+    "pCp",
+    "GPG",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createbigcannons:cannon_drill"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ]
+}

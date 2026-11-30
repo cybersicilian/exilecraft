@@ -90,7 +90,8 @@
     },
     "gravebell": {
       "items": [
-        "minecraft:wither_rose"
+        "minecraft:wither_rose",
+        "quark:soul_bead"
       ],
       "path": [
         [
@@ -179,6 +180,7 @@
     },
     "deer_sinew": {
       "items": [
+        "alexsmobs:elastic_tendon",
         "minecraft:leather"
       ],
       "path": [
@@ -291,6 +293,7 @@
     },
     "eel_slime": {
       "items": [
+        "spawn:mucus",
         "minecraft:slime_ball"
       ],
       "path": [
@@ -343,6 +346,7 @@
     },
     "polar_bear_fat": {
       "items": [
+        "naturalist:fat",
         "minecraft:snowball"
       ],
       "path": [
@@ -365,6 +369,7 @@
     },
     "scorpion_venom": {
       "items": [
+        "naturalist:scorpion_poison_gland",
         "minecraft:spider_eye"
       ],
       "path": [
@@ -498,6 +503,7 @@
     },
     "quicklime": {
       "items": [
+        "spawn:shell_fragments",
         "minecraft:calcite"
       ],
       "path": [
@@ -524,7 +530,8 @@
     },
     "armadillo_scute": {
       "items": [
-        "minecraft:armadillo_scute"
+        "minecraft:armadillo_scute",
+        "quark:crab_shell"
       ],
       "path": [
         [
@@ -595,6 +602,11 @@
     },
     "raw_meat": {
       "items": [
+        "naturalist:venison",
+        "naturalist:bushmeat",
+        "naturalist:mammoth_meat",
+        "alexsmobs:kangaroo_meat",
+        "alexsmobs:moose_ribs",
         "minecraft:beef",
         "minecraft:porkchop",
         "minecraft:mutton"
@@ -684,6 +696,17 @@
         [
           -1,
           -2
+        ]
+      ]
+    },
+    "fallen_star": {
+      "items": [
+        "exile_core:fallen_star"
+      ],
+      "path": [
+        [
+          0.72,
+          0.48
         ]
       ]
     },
@@ -782,6 +805,83 @@
         ]
       ],
       "element": "prismium"
+    },
+    "nautilus_shell": {
+      "items": [
+        "minecraft:nautilus_shell"
+      ],
+      "path": [
+        [
+          -1,
+          1.5
+        ],
+        [
+          0.5,
+          1
+        ]
+      ]
+    },
+    "ink_sac": {
+      "items": [
+        "minecraft:ink_sac"
+      ],
+      "path": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ]
+    },
+    "phantom_membrane": {
+      "items": [
+        "minecraft:phantom_membrane"
+      ],
+      "path": [
+        [
+          -2,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "silver_dust": {
+      "items": [
+        "#c:dusts/silver",
+        "#c:nuggets/silver"
+      ],
+      "path": [
+        [
+          0,
+          1.5
+        ],
+        [
+          1,
+          -0.5
+        ]
+      ]
+    },
+    "spider_silk": {
+      "items": [
+        "minecraft:string",
+        "minecraft:cobweb"
+      ],
+      "path": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -0.5
+        ]
+      ]
     }
   },
   "salts": {

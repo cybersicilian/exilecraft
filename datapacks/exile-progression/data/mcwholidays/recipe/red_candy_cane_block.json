@@ -1,0 +1,17 @@
+{
+  "group": "candy_block",
+  "key": {
+    "F": {
+      "item": "aether:candy_cane"
+    }
+  },
+  "pattern": [
+    " FF",
+    " FF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mcwholidays:red_candy_cane_block"
+  },
+  "type": "minecraft:crafting_shaped"
+}

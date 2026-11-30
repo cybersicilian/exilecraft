@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:dusts/pixie"
+    },
+    "G": {
+      "tag": "c:ingots/elementium"
+    },
+    "P": {
+      "item": "botania:alchemy_catalyst"
+    },
+    "S": {
+      "item": "botania:livingrock"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "GPG",
+    "SNS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:conjuration_catalyst"
+  },
+  "type": "minecraft:crafting_shaped"
+}

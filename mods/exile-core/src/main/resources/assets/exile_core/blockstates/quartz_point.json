@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "exile_core:block/quartz_point"
+    }
+  }
+}

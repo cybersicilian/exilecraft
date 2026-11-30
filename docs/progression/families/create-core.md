@@ -50,10 +50,10 @@ Data pack `datapacks/exile-progression/data/{create,create_connected,create_drag
 
 Configs (only changed keys, each with its reason):
 
-- `pack/defaultconfigs/create-server.toml`: `[logistics] seatHostileMobs = false` (world generation's `[fluids]` key kept).
-- `pack/defaultconfigs/create_power_loader-server.toml`: andesite `enableStatic = false`; brass `enableStatic` and `enableStation = false`.
-- `pack/defaultconfigs/create_mobile_packages-server.toml`: `beeMaxDistance = 256`.
-- `pack/defaultconfigs/petrolsparts-server.toml`: `superHeatedMinSpeedDifference = 1024` (friction heater never superheats).
+- `pack/config/create-server.toml`: `[logistics] seatHostileMobs = false` (world generation's `[fluids]` key kept).
+- `pack/config/create_power_loader-server.toml`: every mode of both loaders off (`enableStatic`, `enableContraption`, `enableTrain`, `enableStation`), #72.
+- `pack/config/create_mobile_packages-server.toml`: `beeMaxDistance = 256`.
+- `pack/config/petrolsparts-server.toml`: `superHeatedMinSpeedDifference = 1024` (friction heater never superheats).
 - `pack/config/petrolsparts-common.toml`: `pneumaticTube = false`.
 - `pack/config/createcobblestone-common.toml`: basalt, limestone and scoria generators off (cobble and stone stay).
 - `pack/config/create_connected-common.toml`: `copycats = false` (Copycats+ owns copycats).
@@ -93,9 +93,10 @@ legacy chromatic items and Encased's creative, radiance, shadow steel, chorium a
    Core #22. Done when wiring has gates and timers and these rows are `cut`.
 5. **Patterns for automation.** What: mechanical crafters (and Encased variants) need a learned pattern and work at
    base cost. Why: automation runs only what the player has learned. Where: Core #22. Done when an unlearned recipe won't run in a crafter.
-6. **Chunk budget.** What: the brass chunk loader draws from a town or Outpost Deed budget. Why: chunk keeping is the
-   economy's. Where: Commons, #72.
-   Done when the chunk-loading pack test (#31) passes with a train loader running.
+6. **Chunk budget.** Settled 2026-11-29 (#72): no hook. Both Power Loader loaders are cut (recipes removed, every mode
+   off by config), because nothing needs them: Create trains run through unloaded chunks on the rail graph, and their
+   stations sit in towns or under Outpost Deeds. The chunk-loading pack test (#31) checks that only towns and deeds
+   keep chunks.
 7. **Engineering first runs.** What: mixins into Create's processing block entities (press, mixer, fan, crafter,
    deployer, crushing wheel, millstone, spout, burner, steam engine, schematicannon) calling
    `MachineBuilding.firstRun`. Why: wiring.md pays x5 Engineering on a machine's first run. Encased variants share
@@ -180,7 +181,7 @@ Done:
 - **Twilight Forest:** Petrolpark's drying rack (`petrolpark:shared/crafting/drying_rack`) and its one drying recipe
   disabled; row `cut`, replaced_by `twilightforest:oak_drying_rack`. Petrolpark has no config key for the feature;
   it is enabled by dependents, so the recipe is the lever.
-- **food (Dragons Plus):** dye-fluid contact and open-pipe colouring off (`pack/defaultconfigs/create_dragons_plus-server.toml`);
+- **food (Dragons Plus):** dye-fluid contact and open-pipe colouring off (`pack/config/create_dragons_plus-server.toml`);
   bulk ending (cobblestone to end stone) is already Act 8 by its input, dragon's breath, since dripstone duplication
   is off. The four Dragons Plus freezing duplicates were removed in the first pass; DnDesires' own are its family's.
 - **Hole:** `create_things_and_misc:ticket_craft` used the cut shears; it now deploys with any `#c:tools/shear`
@@ -294,7 +295,7 @@ logical completion. Applied: cut.
 
 Script: `tools/progression/generators/create-core/wave3b.py` (idempotent; run after `wave3.py`).
 
-- **One fan dyer.** Dragons Plus `enableBulkColoring = false` (`pack/defaultconfigs/create_dragons_plus-server.toml`).
+- **One fan dyer.** Dragons Plus `enableBulkColoring = false` (`pack/config/create_dragons_plus-server.toml`).
   `mechanic:fan_coloring` is cut, replaced_by Garnished's dye blowing through the same Dragons Plus dye fluid.
 - **Create: Connected's 32 dyeing catalysts are cut,** with every recipe that makes or uses them. A dye fluid source in
   front of the fan does the job. `mechanic:fan_catalysts` is corrected to match.

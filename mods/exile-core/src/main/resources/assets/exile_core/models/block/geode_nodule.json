@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/specimen",
+  "textures": {
+    "stone": "minecraft:block/calcite",
+    "particle": "minecraft:block/calcite"
+  }
+}

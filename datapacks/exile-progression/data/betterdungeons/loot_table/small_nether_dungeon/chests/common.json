@@ -1,111 +1,118 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 4.",
+  "type": "minecraft:chest",
   "pools": [
     {
+      "rolls": {
+        "min": 2.0,
+        "max": 6.0,
+        "type": "minecraft:uniform"
+      },
       "entries": [
         {
-          "functions": [
-            {
-              "count": {
-                "max": 4.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:coal",
           "type": "minecraft:item",
-          "weight": 15
-        },
-        {
+          "weight": 15,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 8.0,
                 "min": 1.0,
+                "max": 4.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:rotten_flesh",
           "type": "minecraft:item",
-          "weight": 10
-        },
-        {
+          "weight": 10,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 7.0,
-                "min": 2.0,
+                "min": 1.0,
+                "max": 8.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:quartz",
           "type": "minecraft:item",
-          "weight": 5
-        },
-        {
+          "weight": 5,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 8.0,
-                "min": 4.0,
+                "min": 2.0,
+                "max": 7.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:iron_ingot",
           "type": "minecraft:item",
-          "weight": 10
-        },
-        {
+          "weight": 10,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 7.0,
-                "min": 2.0,
+                "min": 4.0,
+                "max": 8.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:gold_ingot",
           "type": "minecraft:item",
-          "weight": 15
-        },
-        {
+          "weight": 15,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 6.0,
                 "min": 2.0,
+                "max": 7.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:redstone",
           "type": "minecraft:item",
-          "weight": 2
-        },
-        {
+          "weight": 2,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 10.0,
-                "min": 1.0,
+                "min": 2.0,
+                "max": 6.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:nether_wart",
           "type": "minecraft:item",
-          "weight": 5
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1.0,
+                "max": 10.0,
+                "type": "minecraft:uniform"
+              }
+            }
+          ]
         },
         {
           "name": "minecraft:saddle",
@@ -285,18 +292,18 @@
           ]
         },
         {
-          "name": "minecraft:music_disc_otherside",
           "type": "minecraft:item",
-          "weight": 2
+          "weight": 2,
+          "name": "minecraft:music_disc_otherside"
         }
-      ],
-      "rolls": {
-        "max": 6.0,
-        "min": 2.0,
-        "type": "minecraft:uniform"
-      }
+      ]
     },
     {
+      "rolls": {
+        "min": 1.0,
+        "max": 3.0,
+        "type": "minecraft:uniform"
+      },
       "entries": [
         {
           "name": "minecraft:saddle",
@@ -319,8 +326,9 @@
           "weight": 15
         },
         {
-          "name": "minecraft:music_disc_pigstep",
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
           "weight": 4
         },
         {
@@ -329,9 +337,8 @@
           "weight": 20
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 2
         },
         {
@@ -339,127 +346,167 @@
           "type": "minecraft:item",
           "weight": 10
         }
-      ],
-      "rolls": {
-        "max": 3.0,
-        "min": 1.0,
-        "type": "minecraft:uniform"
-      }
+      ]
     },
     {
+      "rolls": {
+        "min": 1.0,
+        "max": 3.0,
+        "type": "minecraft:uniform"
+      },
       "entries": [
         {
-          "functions": [
-            {
-              "count": {
-                "max": 9.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
           "name": "minecraft:coal",
           "type": "minecraft:item",
-          "weight": 15
-        },
-        {
+          "weight": 15,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 5.0,
                 "min": 1.0,
+                "max": 9.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:rotten_flesh",
           "type": "minecraft:item",
-          "weight": 10
-        },
-        {
+          "weight": 10,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 9.0,
-                "min": 2.0,
+                "min": 1.0,
+                "max": 5.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:quartz",
           "type": "minecraft:item",
-          "weight": 5
-        },
-        {
+          "weight": 5,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 8.0,
-                "min": 4.0,
+                "min": 2.0,
+                "max": 9.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:gold_nugget",
           "type": "minecraft:item",
-          "weight": 15
-        },
-        {
+          "weight": 15,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 9.0,
-                "min": 3.0,
+                "min": 4.0,
+                "max": 8.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:gold_ingot",
           "type": "minecraft:item",
-          "weight": 15
-        },
-        {
+          "weight": 15,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
+                "min": 3.0,
                 "max": 9.0,
-                "min": 2.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:redstone",
           "type": "minecraft:item",
-          "weight": 2
-        },
-        {
+          "weight": 2,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 10.0,
-                "min": 6.0,
+                "min": 2.0,
+                "max": 9.0,
                 "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+              }
             }
-          ],
+          ]
+        },
+        {
           "name": "minecraft:nether_wart",
           "type": "minecraft:item",
-          "weight": 5
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 6.0,
+                "max": 10.0,
+                "type": "minecraft:uniform"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 15,
+                "max": 40
+              }
+            }
+          ]
         }
       ],
-      "rolls": {
-        "max": 3.0,
-        "min": 1.0,
-        "type": "minecraft:uniform"
-      }
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

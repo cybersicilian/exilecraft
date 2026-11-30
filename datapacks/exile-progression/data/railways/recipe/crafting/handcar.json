@@ -1,0 +1,46 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "create:andesite_casing"
+    },
+    "%": {
+      "item": "create:andesite_alloy"
+    },
+    "*": {
+      "item": "create:cogwheel"
+    },
+    "/": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "item": "create:contraption_controls"
+    },
+    "R": {
+      "item": "create:railway_casing"
+    },
+    "_": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "/%%%/",
+    "__C__",
+    "#*R*#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "railways:handcar"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railways"
+    }
+  ]
+}

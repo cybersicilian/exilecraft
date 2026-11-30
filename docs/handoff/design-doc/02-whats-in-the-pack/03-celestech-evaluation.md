@@ -21,6 +21,21 @@ How we'd make it fit:
 
 With a private fork, these changes go into CelesTech's own code instead of being worked around: asteroid loot tables, implants writing Exile Core stats, its gear removed, and its machines merged into the shared ore chain. Risk: the upstream alpha will keep changing, so the fork tracks it and we rebase on each release we want. Oritech stays the fallback late tier.
 
+### One space spine: Ad Astra against CelesTech, Creating Space and Cosmonautics (#333)
+
+Checked on Modrinth on 2026-11-29. There is one space spine, so one mod leads each job and the rest are routes into it or stay out.
+
+| | Ad Astra | CelesTech | Creating Space | Create Cosmonautics |
+| --- | --- | --- | --- | --- |
+| NeoForge 1.21.1 | Yes, 1.16.26 (2026-09-13), stable; needs Resourceful Lib, Resourceful Config, Botarium | Yes, only that; 0.1.10 alpha | Yes, 1.7.23 (2026-10-21) | Yes, only that; 26.08.307 beta |
+| License | Terrarium Licence: pack use only, no modified copies | All Rights Reserved; private fork, never published | MIT | GPL-3.0-or-later |
+| Content | Four rocket tiers, a rover, space suits, oxygen distribution, fuel refining, its own generators, cables and machines, three metals (desh, ostrum, calorite), about 250 building blocks, five bodies (Moon, Mars, Venus, Mercury, Glacio) | Star power, uncrewed asteroid missions, implants, drones, the Stellar Cannon | Rockets built as Create contraptions, three planets | Crewed rockets on Sable physics, titanium, orbit and the Moon |
+| Fit with Oritech FE | Botarium speaks FE, but its generators, cables and processing machines make Oritech's outputs a second way (rule 1) | FE; its crusher and arc furnace are already cut back to Oritech's chain | Create rotation only, no FE | Create kinetics; the weave hands CelesTech's titanium into its hull alloy |
+| Acts 8-9 ladder | A whole second ladder: its metals collide with ours (rule 11), its space suits are gear outside Tinkers (rule 6) | Already placed: Act 8 star power, Act 9 space tier | Would duplicate Cosmonautics' rockets | Already placed: Act 9 rockets |
+| Server cost | About ten more dimensions (each body and its orbit), each generated and ticked | No new dimension | Three planets and their orbits | Sable steps once per tick; one Moon |
+
+**Recommendation: Ad Astra stays out.** It would be the most finished space mod in the pack, but every job it does is already someone's: Cosmonautics flies the crew to orbit and the Moon, CelesTech owns star power and the late machines, Oritech owns ore processing and power, and Tinkers owns suits. Taking it would mean cutting most of it back to its planets, and its licence forbids the fork that would need. Nothing else changes: the late-tech call (Cosmonautics for crewed flight, CelesTech for the rest, Creating Space cut) stands. If the Moon alone ever feels thin, Ad Astra's planets are the one piece worth asking its authors about.
+
 ## Frontier track: Terraria-style bosses, biomes and town folk
 
 This track brings Terraria's kind of play into the pack: summonable progression bosses, biomes you notice the moment you walk in, and town folk who move into houses you build (Ian, 28 Nov 2026). It starts at Terraria 1.1.2 scale, a handful of early bosses, and grows toward Calamity and Thorium scale over later waves.
@@ -45,7 +60,7 @@ This is the detailed roster behind the spine's ladder; the spine diagram stays t
 | 3 | The Mossback Engine (ours) | Verdigris Wilds shrine, by repairing its heart with Create parts | Gearwork Heart | First electricity (Crafts and Additions) |
 | 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the only way into the Nether |
 | 5 | The Slag Regent and the Gale Orrery (ours), with Mowzie's bosses beside them | Regent: the Nether landing's cold great furnace, relit with Keeper's Crucible metal. Orrery: above a mountain peak in a thunderstorm, with a Storm Lens on a lightning rod. Mowzie's: their own structures | Regent's Ember, Orrery Gimbal (Mowzie's: their cores, spine thread) | Ember: Cinderite, the first Nether-side Tinkers metal, which cuts Foundry stone (#65), and Create's superheated tier. Gimbal: Exile Tinkers' first wings |
-| 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart | Echo resonators: enchanting and Ars tier |
+| 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart (Deeper and Darker's Heart of the Deep, renamed; it also lights the Otherside portal) | Echo resonators: enchanting and Ars tier; the Otherside, the Warden's realm (#328) |
 | 7 | The Wither, reworked | Nether fortress altar | Nether Star | AE2 and Oritech power |
 | 8 | The Ender Dragon, reworked | The End | Seal Shard | Hardmode: the Second Starfall begins |
 | 9 | Second wave (later): three war engines of the old artificer order: the Siege Loom, the Cannon Walker and the Drill Abbot | Woken by the Second Starfall, each called at its buried hangar | One core each: Loom Core, Walker Core, Abbot Core | Late tech, the CelesTech space tier |
@@ -61,8 +76,8 @@ The ladder, the fighting roles and the difficulty modes now take their structure
 
 | Idea | Where it comes from | Our version | Where it lives |
 | --- | --- | --- | --- |
-| A long post-finale tier | Calamity's bosses after the Moon Lord | Afterlight (rung 11): three Echoes of fallen stars, then the Archon in the twelfth cryopod | Exile Frontier |
-| Boss rush | Calamity's Boss Rush | The Recurrence (rung 12): every boss in ladder order in the Wake Hall arena. Your Iteration counts deaths; three ends the run | Exile Frontier |
+| A long post-finale tier | Calamity's bosses after the Moon Lord | Afterlight (after the Hollow Star, Act 10): three Echoes of fallen stars, then the Archon in the twelfth cryopod | Exile Frontier |
+| Boss rush | Calamity's Boss Rush | The Recurrence (post-finale, Act 10): every boss in ladder order in the Wake Hall arena. Your Iteration counts deaths; three ends the run | Exile Frontier |
 | Difficulty modes that change fights | Calamity's Revengeance and Death | Resonance modes: Standard, Dissonant, Hollow (below) | Exile Frontier, with Core for Adrenaline |
 | Rogue class | Calamity's rogue | Rides Blades: thrown blades and Stealth | Exile Core and Exile Tinkers |
 | Healer class | Thorium's healer | Rides Channeling: ward spells that mend allies limb by limb | Exile Core |
@@ -158,7 +173,7 @@ The first nine residents:
 | Resident | Arrives when | Offers |
 | --- | --- | --- |
 | Wayfinder | The first valid room exists | Advice: shows the next Ledger step and opens its recipes in the recipe viewer |
-| Peddler | A player carries any coin (copper, silver, gold or platinum) | Torches, rope, basic Create parts, Tinkers patterns |
+| Peddler | A player carries any coin (copper, silver, gold or a diamond chip) | Torches, rope, basic Create parts, Tinkers patterns |
 | Mender | Any player owns a flask | Heals for coins, refills flasks, clears debuffs |
 | Tinker-Smith | A Tinkers smeltery is built | Casts, patterns and repairs; buys spare materials |
 | Sapper | A player holds an explosive | Mining charges and Create Big Cannons ammo |

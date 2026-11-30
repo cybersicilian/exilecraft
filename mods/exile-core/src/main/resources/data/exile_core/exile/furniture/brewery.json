@@ -1,0 +1,86 @@
+{
+  "brewery:bar_counter": {
+    "category": "counter",
+    "value": 3,
+    "room": "kitchen",
+    "act": 0
+  },
+  "brewery:barrel_head_right": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:barrel_main": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:barrel_main_head": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:barrel_right": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:mashed_potatoes": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:patterned_carpet_block": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:potato_salad": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:sideboard": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:table": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "brewery:wall_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  }
+}

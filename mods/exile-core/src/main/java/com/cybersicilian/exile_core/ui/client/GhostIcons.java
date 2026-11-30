@@ -22,7 +22,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * Draws the ghost icons of {@link GhostSlot} (the pack-wide rule): over every empty, active slot that only takes
  * certain items, a picture of what goes there under a veil of the slot's own grey, so it reads as a hint and never
  * as an item. Our own slots implement {@link GhostSlot}; vanilla slots that take only certain things and show no
- * icon of their own get one from the rules below. Other mods' slots are left to those mods (see HANDOFF.md).
+ * icon of their own get one from the rules below. Other mods' slots get rules from their compat code through
+ * {@link #register} (Exile Tinkers: {@code compat/client/TinkersGhostIcons}).
  */
 public final class GhostIcons {
     /** What one rule shows for a slot, or null when the rule does not cover it. */
@@ -32,13 +33,16 @@ public final class GhostIcons {
         List<ItemStack> ghosts(AbstractContainerMenu menu, Slot slot);
     }
 
-    /** The vanilla slot background, mostly opaque, laid over the item so it is faint. */
-    private static final int VEIL = 0xB08B8B8B;
+    /** The kit's slot well (tools/gui/kit_textures.py), mostly opaque, laid over the item so it is faint. */
+    private static final int VEIL = 0xB08A7352;
     private static final List<Rule> RULES = new CopyOnWriteArrayList<>();
 
     private GhostIcons() {}
 
     public static void register(Rule rule) { RULES.add(rule); }
+
+    /** What a solid-fuel slot shows, the same in every screen (vanilla furnaces, and other mods' rules). */
+    public static List<ItemStack> fuel() { return Vanilla.FUEL; }
 
     public static void init() {
         register(GhostIcons::vanilla);

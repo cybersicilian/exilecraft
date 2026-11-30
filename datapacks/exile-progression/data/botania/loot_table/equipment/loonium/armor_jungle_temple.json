@@ -1,0 +1,382 @@
+{
+  "type": "minecraft:equipment",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:leather"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:travelers_helmet"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:leather"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:travelers_chestplate"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:leather"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:travelers_leggings"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:leather"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:travelers_boots"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              }
+            ]
+          },
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:rose_gold"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:rose_gold"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_helmet"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:rose_gold"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:rose_gold"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_chestplate"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:rose_gold"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:rose_gold"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_leggings"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:rose_gold"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:rose_gold"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_boots"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              }
+            ]
+          },
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_helmet"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_chestplate"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_leggings"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "tconstruct:plate_boots"
+                  }
+                ],
+                "rolls": {
+                  "type": "minecraft:uniform",
+                  "max": 1.0,
+                  "min": 0.0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

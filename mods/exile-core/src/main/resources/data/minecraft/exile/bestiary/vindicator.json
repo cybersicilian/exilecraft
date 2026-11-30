@@ -1,0 +1,12 @@
+{
+  "entity": "minecraft:vindicator",
+  "kind": "monster",
+  "act": 2,
+  "habitat": [
+    "minecraft:mansion",
+    "#minecraft:village"
+  ],
+  "drops": "minecraft:entities/vindicator",
+  "lore": "exile_core.bestiary.minecraft.vindicator.lore",
+  "behaviour": "exile_core.bestiary.minecraft.vindicator.behaviour"
+}

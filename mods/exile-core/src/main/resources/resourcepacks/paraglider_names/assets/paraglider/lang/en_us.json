@@ -1,0 +1,15 @@
+{
+  "item.paraglider.deku_leaf": "Leaf Glider",
+  "block.paraglider.goddess_statue": "Wayside Statue",
+  "block.paraglider.goron_goddess_statue": "Wayside Statue",
+  "block.paraglider.kakariko_goddess_statue": "Wayside Statue",
+  "block.paraglider.rito_goddess_statue": "Wayside Statue",
+  "tooltip.paraglider.goron_goddess_statue.0": "Gilt style",
+  "tooltip.paraglider.kakariko_goddess_statue.0": "Timber style",
+  "tooltip.paraglider.rito_goddess_statue.0": "Flower style",
+  "advancement.paraglider.all_vessels": "Full Measure",
+  "advancement.paraglider.all_vessels.desc": "Take every Heart Container the statues will give",
+  "advancement.paraglider.pray_to_the_goddess": "A Wayside Prayer",
+  "advancement.paraglider.pray_to_the_goddess.desc": "Trade 4 Spirit Orbs at a Wayside Statue",
+  "tooltip.paraglider.stamina_vessel.1": "Not used in this world: the Ledger grows your stamina."
+}

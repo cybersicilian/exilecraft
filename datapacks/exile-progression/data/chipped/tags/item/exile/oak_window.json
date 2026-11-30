@@ -1,0 +1,49 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "hearth_and_timber:oak_window",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:oak_window_casing",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:oak_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:oak_plank_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:oak_plank_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:oak_plank_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:oak_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:oak_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_oak_log_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_oak_log_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_oak_log_window2",
+      "required": false
+    }
+  ]
+}

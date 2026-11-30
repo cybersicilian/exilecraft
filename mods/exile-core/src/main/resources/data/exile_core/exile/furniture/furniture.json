@@ -1,0 +1,986 @@
+{
+  "furniture:acacia_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:acacia_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:arolla_pine_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:arolla_pine_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:arolla_pine_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:arolla_pine_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:arolla_pine_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:aspen_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:aspen_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:aspen_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:aspen_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:aspen_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:aspen_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:aspen_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:baobab_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:baobab_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:baobab_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:baobab_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:baobab_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:baobab_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:baobab_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:birch_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:birch_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:boat_in_a_jar": {
+    "category": "decor",
+    "value": 1,
+    "room": "kitchen",
+    "act": 0
+  },
+  "furniture:cactus_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cactus_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cactus_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cactus_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:cactus_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:cactus_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cactus_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:cherry_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cherry_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:chestnut_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:chestnut_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:chestnut_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:chestnut_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:chestnut_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:chestnut_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:chestnut_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:cypress_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cypress_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cypress_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cypress_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:cypress_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:cypress_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cypress_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:dark_cherry_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:dark_cherry_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:dark_cherry_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:dark_cherry_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:dark_cherry_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:dark_cherry_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:dark_cherry_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:dark_oak_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:dark_oak_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:ebony_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:ebony_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:ebony_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:ebony_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:ebony_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:ebony_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:ebony_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:fan_palm_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:fan_palm_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:fan_palm_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:fan_palm_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:fan_palm_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:fan_palm_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:fan_palm_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:fir_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:fir_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:fir_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:fir_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:fir_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:fir_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:fir_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:jungle_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:jungle_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_black": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_blue": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_brown": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_chambray": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_cyan": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_gray": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_green": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_homespun": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_jacquard": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_light_blue": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_light_gray": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_lime": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_linen": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_magenta": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_orange": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_pink": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_plaid": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_purple": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_red": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_rustic": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_tweed": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_warped": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_white": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_wall_yellow": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_warped": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:larch_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:larch_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:larch_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:larch_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:larch_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:larch_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:larch_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:mangrove_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:mangrove_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:oak_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:oak_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:palm_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:palm_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:palm_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:palm_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:palm_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:palm_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:palm_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:pine_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:pine_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:pine_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:pine_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:pine_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:plated_street_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:plated_street_lantern_wall": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_black": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_blue": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_brown": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_cyan": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_gray": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_green": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_light_blue": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_light_gray": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_lime": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_magenta": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_orange": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_pink": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_purple": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_red": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_white": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:sofa_yellow": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:spruce_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:spruce_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:street_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:street_lantern_pot": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:street_lantern_wall": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_cypress_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_cypress_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_cypress_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_cypress_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:swamp_cypress_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:swamp_cypress_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_cypress_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "furniture:swamp_oak_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_oak_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_oak_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_oak_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 0
+  },
+  "furniture:swamp_oak_desk_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "furniture:swamp_oak_grandfather_clock": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:swamp_oak_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  }
+}

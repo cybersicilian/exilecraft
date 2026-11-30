@@ -25,7 +25,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *       cold; lit with the {@link BowDrillItem}; burns down on a fuel store ({@link CampfireFuel}: the light gives about
  *       two minutes, anything that burns adds more, at zero it goes out); rain on an open fire puts it out (mixins).</li>
  *   <li>Drying rack: Twilight Forest's, one per wood, with its jerky and dried fish; Core adds weather
- *       ({@code DryingRackWeatherMixin}) and a drying recipe for herbs.</li>
+ *       ({@code DryingRackWeatherMixin}) and drying recipes for herbs and hides.</li>
+ *   <li>Hides: animals drop a {@link #RAW_HIDE} where they dropped leather (Exile Tinkers' Mantle loot swap). Packed
+ *       with two bark strips on the stump it is a {@link #BARKED_HIDE}, which the rack dries into leather; a raw hide
+ *       dried as it is gives rawhide strips. Four rabbit hides make one raw hide.</li>
  *   <li>Salt pan: Core's ({@link SaltPanBlock}), making the pack's one salt.</li>
  *   <li>Campfire dishes Core adds: ash flatbread (dough on a campfire) and herb tea (dried herbs and water).</li>
  * </ul>
@@ -45,6 +48,8 @@ public final class CampfireRegistry {
     public static final DeferredItem<Item> ASH_FLATBREAD = ITEMS.registerSimpleItem("ash_flatbread",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build()));
     public static final DeferredItem<Item> DRIED_HERBS = ITEMS.registerSimpleItem("dried_herbs", new Item.Properties());
+    public static final DeferredItem<Item> RAW_HIDE = ITEMS.registerSimpleItem("raw_hide", new Item.Properties());
+    public static final DeferredItem<Item> BARKED_HIDE = ITEMS.registerSimpleItem("barked_hide", new Item.Properties());
     public static final DeferredItem<HerbTeaItem> HERB_TEA = ITEMS.register("herb_tea",
             () -> new HerbTeaItem(new Item.Properties().stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).alwaysEdible().build())));
@@ -56,7 +61,9 @@ public final class CampfireRegistry {
         ITEMS.register(modBus);
         // Fuel is energy (FireRules): the fuel table serves the campfire and the pit kiln alike.
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FuelTable.LISTENER));
+        NeoForge.EVENT_BUS.addListener(FuelTable::furnaceBurnTime);
         NeoForge.EVENT_BUS.register(new CampfireFuelEvents());
+        NeoForge.EVENT_BUS.addListener(DryingRackTakes::onUse);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SALT_PAN_ITEM.get());
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BOW_DRILL.get());
@@ -64,7 +71,11 @@ public final class CampfireRegistry {
                 e.accept(ASH_FLATBREAD.get());
                 e.accept(HERB_TEA.get());
             }
-            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(DRIED_HERBS.get());
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+                e.accept(DRIED_HERBS.get());
+                e.accept(RAW_HIDE.get());
+                e.accept(BARKED_HIDE.get());
+            }
         });
     }
 }

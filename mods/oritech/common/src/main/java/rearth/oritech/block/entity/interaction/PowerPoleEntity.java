@@ -1,5 +1,6 @@
 package rearth.oritech.block.entity.interaction;
 
+import rearth.oritech.util.Cues;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
@@ -148,13 +149,13 @@ public class PowerPoleEntity extends NetworkedBlockEntity implements MultiblockM
         var dist = target.distManhattan(worldPosition);
         
         if (dist < OritechConfig.poleConfig.minRange.get() || dist > OritechConfig.poleConfig.maxRange.get()) {
-            player.sendSystemMessage(Component.translatable("message.oritech.target_designator.pole_dist_invalid", OritechConfig.poleConfig.minRange.get(), OritechConfig.poleConfig.maxRange.get(), dist));
+            Cues.no(player, target);
             return;
         }
         
         var targetEntityCandidate = level.getBlockEntity(target, BlockEntitiesContent.POWER_POLE_ENTITY);
         if (targetEntityCandidate.isEmpty() || target.equals(worldPosition)) {
-            player.sendSystemMessage(Component.translatable("message.oritech.target_designator.pole_position_invalid"));
+            Cues.no(player, worldPosition);
             return;
         }
         
@@ -170,7 +171,7 @@ public class PowerPoleEntity extends NetworkedBlockEntity implements MultiblockM
             targetEntity.updateConnectionsInState(net);
             
             netData.updateNetworkSplit(Set.of(worldPosition, target), getNetwork());
-            player.sendSystemMessage(Component.translatable("message.oritech.target_designator.removing_pole_connection"));
+            Cues.cut(player);
             return;
         }
         
@@ -214,7 +215,7 @@ public class PowerPoleEntity extends NetworkedBlockEntity implements MultiblockM
         this.setChanged(false);
         this.sendUpdate(SyncType.CUSTOM);
         
-        player.sendSystemMessage(Component.translatable("message.oritech.target_designator.connected_poles"));
+        Cues.done(level, worldPosition);
     }
     
     private void joinNetwork(PoleNetwork target, PoleNetworkData data) {

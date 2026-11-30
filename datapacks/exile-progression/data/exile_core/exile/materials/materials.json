@@ -234,15 +234,23 @@
       "mineral": "Sperrylite PtAs₂, in the End",
       "act": "8",
       "frees": "Pt, As",
-      "notes": "The platinum coin, catalysts, duratium. Moves into the ore data pack"
+      "notes": "Catalysts, duratium. Moves into the ore data pack"
     },
     {
       "id": "emerald",
       "name": "Emerald",
-      "mineral": "",
-      "act": "none",
+      "mineral": "Beryl, Be₃Al₂Si₆O₁₈ coloured by chromium",
+      "act": "2",
+      "frees": "Be, Al, Si, O",
+      "notes": "A gem, never money: the Tinkers emerald modifier and reinforcement, the emerald block, and gemcutting. Mountains only"
+    },
+    {
+      "id": "wet_stone",
+      "name": "Wet stone",
+      "mineral": "Wet ground",
+      "act": "0",
       "frees": "",
-      "notes": "Not placed; emerald trading is gone"
+      "notes": "Exile Legends wet ground; exposed wet stone becomes a seep."
     }
   ],
   "materials": [
@@ -483,7 +491,7 @@
       "act": "8",
       "heat": "Blazing",
       "source": "Oritech",
-      "tinkers": "Catalysts, the platinum coin",
+      "tinkers": "Catalysts",
       "forging": "Soft"
     },
     {
@@ -570,7 +578,7 @@
     },
     {
       "name": "Nullium Nl",
-      "act": "11",
+      "act": "10",
       "source": "The Dark Realm",
       "materials": "None: it unmakes matter",
       "smithing": "",

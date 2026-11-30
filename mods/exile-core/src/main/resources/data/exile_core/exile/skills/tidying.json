@@ -1,0 +1,79 @@
+{
+  "skill": "tidying",
+  "area": "odd",
+  "discovered": "New skill: Tidying. A place for everything, and you in your place.",
+  "trained_by": "sorting a container with the sort stud, and putting items into chests that already hold them.",
+  "stations": "None",
+  "root": {
+    "name": "Tidying",
+    "text": "Free: names Tidying as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "tidying.quick_stack_range",
+      "at99": 0.3,
+      "text": "Quick Stack range"
+    },
+    {
+      "stat": "tidying.sorting_instant",
+      "at99": 1,
+      "text": "sorting is instant"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Label: a chest shows its main item on its face"
+    },
+    {
+      "level": 45,
+      "text": "Quick Stack: one press puts everything in your bags into nearby chests that already hold the same item"
+    },
+    {
+      "level": 70,
+      "text": "Where Did I Put It: name an item and the chest in your home that holds it glows"
+    },
+    {
+      "level": 99,
+      "text": "Tidy Mind: your own grid and bags sort themselves when you close them"
+    }
+  ],
+  "branches": [
+    {
+      "id": "neat_freak",
+      "name": "Neat Freak",
+      "nodes": [
+        {
+          "id": "dust_off",
+          "name": "Dust Off",
+          "text": "an item you pick up in your home flies to the chest that holds its kind",
+          "level": 15
+        },
+        {
+          "id": "stocktake",
+          "name": "Stocktake",
+          "text": "the Ledger lists everything in your home's chests",
+          "level": 30
+        },
+        {
+          "id": "matching_set",
+          "name": "Matching Set",
+          "text": "chests of a kind standing together sort as one",
+          "level": 50
+        },
+        {
+          "id": "found_it",
+          "name": "Found It",
+          "text": "crafting in your home takes what it needs straight from nearby chests",
+          "level": 70
+        },
+        {
+          "id": "assigned_seating",
+          "name": "Assigned Seating",
+          "text": "name a chest for one item, and that item never goes anywhere else in your home",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

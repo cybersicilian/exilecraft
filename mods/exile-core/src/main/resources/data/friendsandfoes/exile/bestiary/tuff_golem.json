@@ -1,0 +1,18 @@
+{
+  "entity": "friendsandfoes:tuff_golem",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "friendsandfoes:entities/tuff_golem",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_core.bestiary.friendsandfoes.tuff_golem.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.tuff_golem.behaviour"
+}

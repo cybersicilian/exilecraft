@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:warped_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:warped_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_warped",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_warped",
+      "required": false
+    }
+  ]
+}

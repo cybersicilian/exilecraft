@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
 """Build the progression ledger into game data, and check it.
 
-    python3 tools/progression/build.py [--index DIR] [--coverage [FAMILY]] [--check]
+    python3 tools/progression/build.py [--index DIR] [--coverage [FAMILY]] [--check] [--verify | --write]
 
-Reads docs/progression/ledger/*.csv (columns in docs/progression/README.md) and writes:
+Reads docs/progression/ledger/*.csv (columns in docs/progression/README.md) and, with --write, writes:
   - datapacks/exile-progression/data/c/tags/item/hidden_from_recipe_viewers.json  (cut, hide and merge rows)
   - mods/exile-core/src/main/resources/data/exile_core/exile/progression/<family>.json  (act and gate per id)
   - docs/progression/cuts.md  (every cut and merge with what replaces it)
+  - mods/exile-core/src/main/resources/data/exile_core/exile/mob_levels/ledger.json  (mob rows' level bands, #671)
   - docs/progression/coverage.md  (per mod: how many of its items and blocks have a row)
 Globs and tags in the item column are expanded against the content index (default /home/user/content-index, built by
-index_jars.py). Without an index the generated files are left as they are and only the rows are validated.
+index_jars.py). Without an index only cuts.md is generated (the rest needs the index) and the rows are validated.
+Only --write writes files; every other run is a report that names how many generated files a --write would change.
 --check exits non-zero on any invalid row. --coverage prints the ids no row covers (for one family, or all).
+--verify (needs --index) exits non-zero when a committed output differs from what a regeneration would write, naming
+the files (a hand merge or a ledger edit nobody regenerated). tools/progression/regen.sh runs them.
 """
 import csv, fnmatch, glob, json, os, re, sys
 from collections import defaultdict
+
+VALID_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9/._-]+")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LEDGER = os.path.join(ROOT, "docs/progression/ledger")
 README = os.path.join(ROOT, "docs/progression/README.md")
 DP = os.path.join(ROOT, "datapacks/exile-progression")
 CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/progression")
+MOB_LEVELS = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/mob_levels")
 
 CHANGES = {"keep", "gate", "recipe", "retag", "config", "loot", "worldgen", "merge", "hide", "cut", "hook"}
 HIDDEN = {"cut", "hide", "merge"}
@@ -39,23 +46,26 @@ def families_from_readme():
     for line in sec.splitlines():
         m = re.match(r"\|\s*`([a-z0-9-]+)`\s*\|(.*)\|\s*$", line)
         if m:
-            names = re.findall(r"\b([a-z0-9_]+)\b", m.group(2).split(";")[0])
+            names = re.findall(r"\b([a-z0-9_]+)\b", re.sub(r"\([^)]*\)", "", m.group(2).split(";")[0]))  # "(cut)" is a note
             fam[m.group(1)] = [n for n in names if n not in ("and", "our", "fork", "in", "mods", "oritech_fork", "bundled", "every", "owns")]
     return fam
 
 
 def load_index(path):
-    """ns -> set of item/block ids; also tag -> values; and entity ids."""
-    ids, tags, ents = defaultdict(set), defaultdict(set), set()
+    """ns -> set of item/block ids; also tag -> values; entity ids; and fluid ids (from their names)."""
+    ids, tags, ents, fluids, mods = defaultdict(set), defaultdict(set), set(), set(), set()
     if not path or not os.path.isdir(path):
         return None
     def walk(d):
+        mods.update(m.get("id") for m in d.get("mods", []) if isinstance(m, dict) and m.get("id"))
         for i in d.get("items", []) + d.get("blocks", []):
             ids[i.split(":")[0]].add(i)
         for k in d.get("lang", {}):
             p = k.split(".")
             if p[0] == "entity" and len(p) == 3:
                 ents.add(p[1] + ":" + p[2])
+            if p[0] == "fluid" and len(p) == 3:
+                fluids.add(p[1] + ":" + p[2])
             if p[0] in ("item", "block") and len(p) == 3:
                 ids[p[1]].add(p[1] + ":" + p[2])
         for t, v in d.get("tags", {}).items():
@@ -88,8 +98,12 @@ def load_index(path):
             walk(json.load(open(f, encoding="utf-8")))
         except Exception:
             pass
-    # vanilla items: from recipe results and loot entries of the vanilla jar
-    return {"ids": ids, "tags": tags, "entities": ents}
+    return {"ids": ids, "tags": tags, "entities": ents, "fluids": fluids, "mods": mods}
+
+
+# Namespaces with ids that are libraries or engines, not content a player meets: no family needs them.
+LIBRARY_NAMESPACES = {"emi", "moonlight", "ftblibrary", "irons_patreon_lib", "dragonlib", "azimuth", "scena",
+                      "vslab_compat", "destroy", "immersive_portals", "neoforge", "c"}
 
 
 def expand(item, idx):
@@ -146,8 +160,8 @@ def read_rows():
                 if ch == "cut":
                     if act not in ("-", "") and not act.isdigit():
                         errors.append(f"{where}: act '{act}'")
-                elif not (act.isdigit() and 0 <= int(act) <= 11):
-                    errors.append(f"{where}: act '{act}' must be 0-11")
+                elif not (act.isdigit() and 0 <= int(act) <= 10):
+                    errors.append(f"{where}: act '{act}' must be 0-10")
                 if ch in ("cut", "merge") and not r.get("replaced_by"):
                     errors.append(f"{where}: {ch} needs replaced_by")
                 sk = r.get("skill", "").lower()
@@ -162,11 +176,45 @@ def read_rows():
     return rows, errors
 
 
+OUT = {}  # path -> text this run would write; written (or, with --verify, compared) at the end
+
+
 def write_json(path, obj):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=2, sort_keys=False)
-        f.write("\n")
+    OUT[path] = json.dumps(obj, indent=2, sort_keys=False) + "\n"
+
+
+def write_text(path, text):
+    OUT[path] = text
+
+
+def flush(write):
+    """Write every output whose file differs (write), or only list them; return the paths that differ."""
+    stale = []
+    for path, text in sorted(OUT.items()):
+        old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+        if old == text:
+            continue
+        stale.append(os.path.relpath(path, ROOT))
+        if write:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+    return stale
+
+
+BAND = re.compile(r"level band (\d+)-(\d+)")
+
+
+def mob_level_bands(rows):
+    """Exile Core's per-creature level bands (#671): every kept mob row whose gate says "level band A-B"."""
+    bands = []
+    for r in rows:
+        m = BAND.search(r.get("gate", ""))
+        if not m or not r["item"].startswith("mob:") or r["change"] == "cut" or "*" in r["item"]:
+            continue
+        bands.append({"entity": r["item"][4:], "levels": [int(m.group(1)), int(m.group(2))]})
+    return {"_comment": "Generated by tools/progression/build.py from the ledger's mob rows (gate: level band A-B). Do not edit.",
+            "bands": bands}
 
 
 def main(argv):
@@ -186,7 +234,9 @@ def main(argv):
         for r in rows:
             for i in expand(r["item"], idx):
                 per_id[i] = r
-        hidden = sorted(i for i, r in per_id.items() if r["change"] in HIDDEN)
+        # Only real resource locations go in the tag: one malformed id (a capital, a glob left unexpanded) makes
+        # Minecraft drop the whole tag at load, and every cut item shows in EMI again.
+        hidden = sorted(i for i, r in per_id.items() if r["change"] in HIDDEN and VALID_ID.fullmatch(i))
         write_json(os.path.join(DP, "data/c/tags/item/hidden_from_recipe_viewers.json"),
                    {"replace": False, "values": [{"id": i, "required": False} for i in hidden]})
         byfam = defaultdict(list)
@@ -214,17 +264,38 @@ def main(argv):
                 lines.append(f"| {fam} | {ns} | {len(allids)} | {len(allids) - len(miss)} | {len(miss)} |")
                 if "--coverage" in argv and (want is None or want == fam) and miss:
                     print(f"-- {fam}/{ns}: {len(miss)} uncovered: " + " ".join(miss[:400]))
-        with open(os.path.join(ROOT, "docs/progression/coverage.md"), "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
+        # a mod in the pack that no family lists is invisible to the rows above, so name it
+        listed = {ns for nss in fams.values() for ns in nss}
+        # only installed mod ids: compat lang files also name mods that aren't in the pack
+        for ns in sorted((set(idx["ids"]) & idx["mods"]) - listed - LIBRARY_NAMESPACES):
+            if ns.startswith("exile_") or not idx["ids"][ns]:
+                continue
+            n, miss = len(idx["ids"][ns]), sorted(idx["ids"][ns] - covered)
+            lines.append(f"| (no family) | {ns} | {n} | {n - len(miss)} | {len(miss)} |")
+            if "--coverage" in argv and want is None:
+                print(f"-- (no family)/{ns}: {n} ids, {len(miss)} uncovered; list it under a family in docs/progression/README.md")
+        write_text(os.path.join(ROOT, "docs/progression/coverage.md"), "\n".join(lines) + "\n")
 
     cuts = [r for r in rows if r["change"] in ("cut", "merge")]
-    with open(os.path.join(ROOT, "docs/progression/cuts.md"), "w", encoding="utf-8") as f:
-        f.write("# Cuts and merges\n\nGenerated by `tools/progression/build.py` from the ledger. Each thing the pack no longer offers, and what does its job.\n\n")
-        f.write("| Family | Mod | What | Change | Replaced by | Why |\n| --- | --- | --- | --- | --- | --- |\n")
-        for r in cuts:
-            what = (r.get("name") or "") + (" " if r.get("name") else "") + "`" + r["item"] + "`"
-            f.write(f"| {r['_family']} | {r['mod']} | {what} | {r['change']} | {r.get('replaced_by', '')} | {r.get('notes', '').replace('|', '/')} |\n")
-    if "--check" in argv and errors:
+    text = ("# Cuts and merges\n\nGenerated by `tools/progression/build.py` from the ledger. Each thing the pack no longer offers, and what does its job.\n\n"
+            "| Family | Mod | What | Change | Replaced by | Why |\n| --- | --- | --- | --- | --- | --- |\n")
+    for r in cuts:
+        what = (r.get("name") or "") + (" " if r.get("name") else "") + "`" + r["item"] + "`"
+        text += f"| {r['_family']} | {r['mod']} | {what} | {r['change']} | {r.get('replaced_by', '')} | {r.get('notes', '').replace('|', '/')} |\n"
+    write_text(os.path.join(ROOT, "docs/progression/cuts.md"), text)
+    write_json(os.path.join(MOB_LEVELS, "ledger.json"), mob_level_bands(rows))
+    verify, write = "--verify" in argv, "--write" in argv
+    if verify and (write or idx is None):
+        print("ERROR --verify needs --index DIR (a full content index: tools/progression/index_pack.sh) and no --write")
+        sys.exit(2)
+    stale = flush(write)
+    if write:
+        print(f"{len(OUT)} generated files; wrote {len(stale)}")
+    else:
+        for f in stale:
+            print("STALE", f)
+        print(f"{len(OUT)} generated files; {len(stale)} differ from a regeneration" + (": run with --write, or tools/progression/regen.sh" if stale else ""))
+    if ("--check" in argv and errors) or (verify and stale):
         sys.exit(1)
 
 

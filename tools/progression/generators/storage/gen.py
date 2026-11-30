@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Storage family generator: ledger rows, data pack files, configs and Core data for the storage mods.
 Run: python3 tools/progression/generators/storage/gen.py  (writes the ledger, data pack and Core data; idempotent).
-Configs in pack/config and pack/defaultconfigs are hand-written, not generated."""
+Configs in pack/config are hand-written, not generated."""
 import csv, json, os, re, fnmatch
 
 IDX = "/home/user/content-index"
@@ -334,7 +334,7 @@ for i, a, g in [("upgrade_base", 1, "Leather, string, iron"), ("pickup_upgrade",
     row("sophisticatedbackpacks", SB + i, a, g, "recipe" if i == "tool_swapper_upgrade" else "keep", LOOM, TAI)
 for i in ["advanced_pickup_upgrade", "advanced_magnet_upgrade", "advanced_deposit_upgrade", "advanced_restock_upgrade",
           "advanced_refill_upgrade", "advanced_void_upgrade", "advanced_compacting_upgrade", "advanced_tool_swapper_upgrade",
-          "advanced_pump_upgrade", "advanced_feeding_upgrade", "auto_smelting_upgrade", "auto_smoking_upgrade"]:
+          "advanced_pump_upgrade", "advanced_feeding_upgrade", "auto_smoking_upgrade"]:
     row("sophisticatedbackpacks", SB + i, 6, "Diamond (Act 6)", "keep", LOOM, TAI, notes="Advanced: more filter slots and automatic use")
 row("sophisticatedbackpacks", SB + "compacting_upgrade", 3, "Resonium salts (Act 3), as drawers", "recipe", LOOM, TAI,
     notes="Packing items is paid for with Resonium (#76)")
@@ -342,11 +342,14 @@ row("sophisticatedbackpacks", SB + "crafting_upgrade", 1, "Crafting table, iron"
     notes="2x2 grid, upgradable to 4x4, sized by exile-rules CraftGrid (#96)")
 row("sophisticatedbackpacks", SB + "feeding_upgrade", 2, "Golden food (Act 2)", "hook", LOOM, TAI, mechanism="core-hook",
     notes="Must pick varied meals and respect calories (#21, #95)")
-for i in ["smelting_upgrade", "smoking_upgrade"]:
+for i in ["smoking_upgrade"]:
     row("sophisticatedbackpacks", SB + i, 1, "A furnace or smoker", "hook", LOOM, TAI, mechanism="core-hook",
         notes="Burns fuel by the one fuel table in MJ and the heat ladder (#35, #52)")
-row("sophisticatedbackpacks", SB + "*blasting_upgrade", "-", "cut", "cut", replaced_by="sophisticatedbackpacks:smelting_upgrade",
-    notes="A second portable furnace for the same job")
+row("sophisticatedbackpacks", SB + "*blasting_upgrade", "-", "cut", "cut", replaced_by="exile_core:blast_furnace",
+    notes="A second portable furnace; the hearth is the one smelter (#440)")
+for i in ["smelting_upgrade", "auto_smelting_upgrade"]:
+    row("sophisticatedbackpacks", SB + i, "-", "cut", "cut", replaced_by="exile_core:blast_furnace",
+        notes="A portable furnace smelts ore past the hearth and the kiln (#440): one smelter, the Blast Furnace hearth; pottery fires in the kiln")
 row("sophisticatedbackpacks", SB + "*alchemy_upgrade", "-", "cut", "cut", replaced_by="Exile Core flasks", notes="Potion automation; flasks are Core's")
 row("sophisticatedbackpacks", SB + "anvil_upgrade", "-", "cut", "cut", replaced_by="exile:forge", notes="One anvil; combining is the Tinkers worktable")
 row("sophisticatedbackpacks", SB + "smithing_upgrade", "-", "cut", "cut", replaced_by="exile:forge", notes="Smithing happens at the forge")

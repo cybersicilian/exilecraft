@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yyy",
+    "xcx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "tag": "c:glass_blocks"
+    },
+    "y": {
+      "item": "ars_nouveau:archwood_slab"
+    },
+    "c": {
+      "tag": "c:gems/certus_quartz"
+    }
+  },
+  "result": {
+    "id": "ars_nouveau:mob_jar",
+    "count": 1
+  }
+}

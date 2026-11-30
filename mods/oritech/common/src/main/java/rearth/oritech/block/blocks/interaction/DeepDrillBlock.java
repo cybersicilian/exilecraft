@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.interaction;
 
+import rearth.oritech.util.Cues;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.block.entity.interaction.DeepDrillEntity;
 
@@ -79,12 +80,12 @@ public class DeepDrillBlock extends Block implements EntityBlock {
             }
             
             if (!isAssembled) {
-                player.sendSystemMessage(Component.translatable("message.oritech.machine.missing_core"));
+                Cues.want(player, pos, new net.minecraft.world.item.ItemStack(rearth.oritech.init.BlockContent.MACHINE_CORE_1));
                 return InteractionResult.SUCCESS;
             }
             
             if (!deepDrill.init(true)) {
-                player.sendSystemMessage(Component.translatable("message.oritech.deep_drill.ore_placement"));
+                Cues.no(player, pos);
                 return InteractionResult.SUCCESS;
             }
             

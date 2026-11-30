@@ -1,0 +1,20 @@
+{
+  "entity": "undergarden:brute",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "undergarden:dense_forest",
+    "undergarden:forgotten_field",
+    "undergarden:frostfields",
+    "undergarden:frosty_smogstem_forest",
+    "undergarden:gronglegrowth",
+    "undergarden:smogstem_forest",
+    "undergarden:wigglewood_forest"
+  ],
+  "drops": "undergarden:entities/brute",
+  "resistances": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.undergarden.brute.lore",
+  "behaviour": "exile_core.bestiary.undergarden.brute.behaviour"
+}

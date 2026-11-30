@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:tungsten_ingot",
+      "required": false
+    }
+  ]
+}

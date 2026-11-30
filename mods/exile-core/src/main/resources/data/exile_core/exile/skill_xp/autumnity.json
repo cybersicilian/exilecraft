@@ -1,0 +1,13 @@
+{
+  "skill": "farming",
+  "entries": {
+    "autumnity:foul_berry_bush": {
+      "xp": 2,
+      "calories": 1
+    },
+    "autumnity:tall_foul_berry_bush": {
+      "xp": 2,
+      "calories": 1
+    }
+  }
+}

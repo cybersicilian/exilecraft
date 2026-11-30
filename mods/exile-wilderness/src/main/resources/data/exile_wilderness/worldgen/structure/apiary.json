@@ -1,0 +1,9 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "apiary",
+  "biomes": "#exile_wilderness:has_structure/apiary",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "max_radius": 5400
+}

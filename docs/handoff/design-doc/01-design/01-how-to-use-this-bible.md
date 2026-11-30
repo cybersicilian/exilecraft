@@ -46,6 +46,8 @@ The pack today, one job per row, with the single choice that stays:
 | Gear | Vanilla, Tinkers, Apotheosis, Oritech and Mekanism tools | Tinkers with Apotheosis | All other gear is removed |
 | Furniture | Handcrafted, Macaw's, Create: Interiors and decor addons | Handcrafted first; Macaw's and Create decor only for pieces Handcrafted lacks | Duplicate pieces are hidden; every piece left has one value row |
 | Block variety | Rechiseled, Chipped, Chisels and Bits | Chipped for variants, at its workbenches; Chisels and Bits for bits | Rechiseled is not added |
+| Stone building blocks | Vanilla, Create's palettes, Quark's stone variants, Stoneworks, Bits 'n' Bobs and Supplementaries tiles, Chipped | Stoneworks fills each vanilla stone's missing members (cobbled, cracked and mossy bricks, tiles, shingles, pavers, plates), all from the stonecutter; when two blocks share a name, the one already in the pack stays (#320) | Stoneworks' same-named copies are hidden with their recipes off; Chipped's copies of Stoneworks blocks leave their bench groups and Stoneworks' take their place |
+| Roofs | Stairs and slabs, Macaw's Roofs, Quark thatch, Quark terracotta shingles, Stoneworks stone shingles | Macaw's Roofs for roof shapes (every wood through Every Compat, stones, terracotta, concrete, thatch); thatch, terracotta shingles and stone shingles stay as roofing blocks, one per material (#320) | Macaw's thatch roofs are made from `#c:thatch` (Quark's), so there is one thatch |
 | Food | Farmer's Delight, Create food addons, food mods | One food table; duplicates unified | Duplicate foods are merged by tag |
 | Seasons and climate | Serene Seasons, other season or temperature mods | Serene Seasons plus Exile Core's climate | No second season mod |
 | Health | First Aid, other body or health mods | First Aid New | No second health mod |
@@ -54,9 +56,15 @@ The pack today, one job per row, with the single choice that stays:
 | Maps | Minimaps, JourneyMap, Xaero's | The drawn map in the Ledger | No minimap mods |
 | Quests and guides | FTB Quests, Patchouli books, mod wikis in game | The Ledger | Mod guide books are folded into the Ledger |
 | Chunk loading | Mekanism, FTB Chunks, Create addons | Towns and Outpost Deeds | All other chunk loaders are cut |
-| Money | Emeralds, Numismatics | Four coins | Others are cut |
+| Money | Emeralds, Numismatics' coins | Four coins | Others are cut; Numismatics' machines run on the four coins (#507) |
 | Signals | Redstone, Create links, logic mods | Terraria-style wiring on a redstone carrier; Create links as wireless wiring | Redstone dust and its parts are removed |
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
+| Client rendering and its settings | Sodium, Embeddium, Rubidium, OptiFine; Sodium Extra, Embeddium Extra; Reese's Sodium Options, Sodium Options API; More Culling, Entity Culling | Sodium with Sodium Extra's switches on Reese's one settings screen; More Culling for block faces (leaves, frames), Entity Culling for entities and block entities (#324) | Embeddium, Rubidium, OptiFine and Sodium Options API are not added |
+| Dynamic light | LambDynamicLights, Sodium Dynamic Lights | Sodium Dynamic Lights (pulled in by Immersive Lanterns) | LambDynamicLights is not added |
+| Server-side speed-ups | Lithium, FastSuite, Noisium, C2ME | Lithium for ticking, FastSuite for recipe lookups, Noisium (on trial) for terrain noise: three different jobs (#324) | C2ME stays out (threaded world generation with the ore data pack) |
+| Sound | AmbientSounds, Ambient Environment, Dynamic Surroundings; Sound Physics Remastered; Presence Footsteps | AmbientSounds for background by biome, Sound Physics Remastered for acoustics, Presence Footsteps for steps: one mod per layer (#323) | Ambient Environment and Dynamic Surroundings are not added |
+| Title and loading screens | FancyMenu with Drippy Loading Screen, Custom Main Menu, YUNG's Menu Tweaks | FancyMenu and Drippy, laid out in the UI kit (#323) | YUNG's Menu Tweaks only if it adds world-screen tidying FancyMenu can't, and then without its own look |
+| Weather visuals | Particle Rain, Sodium Extra's weather switches, cloud mods | Particle Rain for rain, snow, sand and fog; Sodium Extra's switches are its off switches, not a second system (#323) | Better Clouds is held as the one cloud mod, untested |
 
 The audit is redone whenever a mod is added. If a new mod overlaps a row, it either replaces that row's choice or stays out.
 
@@ -66,8 +74,8 @@ Every variant belongs to one or more families, and gets every member of each (ru
 
 | Family | Every variant gets | Variants today |
 | --- | --- | --- |
-| Wood | Log, stripped log, wood, stripped wood, planks, stairs, slab, fence, gate, door, trapdoor, sign, hanging sign, button, pressure plate, boat, chest boat, leaves, sapling; Handcrafted and Macaw's furniture, a Farmer's Delight cabinet, Create windows, Chipped variants; a Tinkers handle material and a Dynamic Trees species | Vanilla woods; our rubber, date palm and mango; any new wood |
-| Stone | Raw, cobbled, polished, bricks, cracked and mossy bricks, tiles, pillar, chiseled, each with stairs, slab and wall; Chipped variants; Create's cut forms | Andesite, granite, diorite, tuff, calcite, deepslate, basalt, blackstone, Create's palette stones, any new stone |
+| Wood | Log, stripped log, wood, stripped wood, planks, stairs, slab, fence, gate, door, trapdoor, sign, hanging sign, button, pressure plate, boat, chest boat, leaves, sapling; Handcrafted and Macaw's furniture, Macaw's roofs, a Farmer's Delight cabinet, Create windows, Chipped variants; a Tinkers handle material and a Dynamic Trees species | Vanilla woods; our rubber, date palm and mango; any new wood |
+| Stone | Raw, cobbled, polished, bricks, cracked and mossy bricks, tiles, pillar, shingles, chiseled, each with stairs, slab and wall; Chipped variants; Create's cut forms | Andesite, granite, diorite, tuff, calcite, deepslate, basalt, blackstone, Create's palette stones, any new stone |
 | Metal | Ore in stone and deepslate, raw, raw block, crushed ore, dust, nugget, ingot, block, sheet, rod, wire, gear, molten fluid, Tinkers material and casts; decor: cut, bricks, tiles, pillar, grate, bars, chain, door, trapdoor, lantern | Copper, tin, zinc, lead, silver, gold, iron, bronze, brass, steel, cast iron, every act alloy |
 | Gem and crystal | Ore, raw gem, cut gem (an Apotheosis socket gem), shard, block, crystal growth where it fits; decor | Quartz, amethyst, Resonium, the echo-bearing gems |
 | Glass and dye | Block and pane in all 16 colours; leaded and framed glass; wool, carpet, concrete, terracotta, candles, beds, banners and cloth in every colour | Every glass, every colourable block, any new dye |

@@ -1,0 +1,20 @@
+{
+  "entity": "minecraft:skeleton",
+  "kind": "monster",
+  "act": 0,
+  "level": 4,
+  "habitat": [
+    "minecraft:overworld",
+    "minecraft:soul_sand_valley",
+    "minecraft:fortress"
+  ],
+  "drops": "minecraft:entities/skeleton",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_core.bestiary.minecraft.skeleton.lore",
+  "behaviour": "exile_core.bestiary.minecraft.skeleton.behaviour"
+}

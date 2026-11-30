@@ -30,10 +30,21 @@ class ScalingTest {
     }
 
     @Test
+    void partyFactorIsOneSoloAndGrowsPerPlayer() {
+        assertEquals(1.0, Scaling.partyHealthFactor(0, cfg), 1e-9);
+        assertEquals(1.0, Scaling.partyHealthFactor(1, cfg), 1e-9);
+        assertEquals(3.25, Scaling.partyHealthFactor(4, cfg), 1e-9);
+        // The same curve as a boss tuned for four: solo is a quarter-ish of the four-player health.
+        assertEquals(Scaling.bossHealth(1000, 1, cfg) * Scaling.partyHealthFactor(4, cfg), 1000, 1e-9);
+    }
+
+    @Test
     void actBandsCoverOneToHundred() {
         assertEquals(0, Scaling.actForLevel(1));
         assertEquals(4, Scaling.actForLevel(30));
-        assertEquals(11, Scaling.actForLevel(100));
+        assertEquals(10, Scaling.actForLevel(90));
+        assertEquals(10, Scaling.actForLevel(100));
+        assertEquals(11, Scaling.ACT_BANDS.length);
     }
 
     @Test
@@ -43,7 +54,7 @@ class ScalingTest {
         assertEquals(1_234_567, p.totalCopper());
         assertEquals("copper", Coins.topCoinForAct(0));
         assertEquals("silver", Coins.topCoinForAct(4));
-        assertEquals("platinum", Coins.topCoinForAct(11));
+        assertEquals("diamond", Coins.topCoinForAct(10));
         assertEquals(18, Inventory.slotsForAct(0));
         assertEquals(27, Inventory.slotsForAct(3));
         assertEquals(54, Inventory.slotsForAct(9));

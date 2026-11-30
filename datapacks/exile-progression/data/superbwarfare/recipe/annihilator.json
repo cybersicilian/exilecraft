@@ -1,0 +1,13 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "defense",
+  "inputs": [
+    "24 #c:storage_blocks/steel",
+    "3 superbwarfare:cemented_carbide_block",
+    "32 superbwarfare:laser_unit",
+    "36 superbwarfare:small_battery_pack"
+  ],
+  "result": {
+    "entity": "superbwarfare:annihilator"
+  }
+}

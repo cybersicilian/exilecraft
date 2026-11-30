@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.memorial;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.hooks.PlaceNames;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -36,22 +37,21 @@ public class CarvingChiselItem extends Item {
             return InteractionResult.SUCCESS;
         }
         if (memorial.carved()) {
-            player.displayClientMessage(Component.translatable("block.exile_legends.memorial.reads",
-                    memorial.text(), memorial.carver()), true);
+            Cue.no(player, pos);   // already carved: the words are on its face
             return InteractionResult.CONSUME;
         }
         Chronicle chronicle = ChronicleData.get(level.getServer()).chronicle;
         List<Chronicle.Entry> near = chronicle.near(level.dimension().location().toString(), pos.getX(), pos.getZ(),
                 MemorialCycle.RADIUS, MemorialCycle.CHOICES);
         if (near.isEmpty()) {
-            player.displayClientMessage(Component.translatable("item.exile_legends.carving_chisel.nothing"), true);
+            Cue.no(player, pos);   // nothing has happened near here worth carving
             return InteractionResult.CONSUME;
         }
         List<Long> ids = near.stream().map(Chronicle.Entry::id).toList();
 
         if (player.isSecondaryUseActive()) {
             if (!MemorialCycle.canCarve(ids, memorial.shown())) {
-                player.displayClientMessage(Component.translatable("item.exile_legends.carving_chisel.choose"), true);
+                Cue.no(player, pos);   // choose a line first (use the chisel without sneaking)
                 return InteractionResult.CONSUME;
             }
             Optional<Chronicle.Entry> entry = chronicle.byId(memorial.shown());
@@ -60,18 +60,18 @@ public class CarvingChiselItem extends Item {
             memorial.carve(entry.get().id(), line, player.getName().getString());
             context.getItemInHand().hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
             level.playSound(null, pos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
-            player.displayClientMessage(Component.translatable("item.exile_legends.carving_chisel.carved", line), true);
+            Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(pos), SoundEvents.STONE_PLACE, 0.6F, 0.8F,
+                    new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, level.getBlockState(pos)), 12);
             ChronicleData.record(level, "memorial_carved", pos, Map.of("who", player.getName().getString(),
                     "where", PlaceNames.of(level, pos)), List.of(player.getUUID()), false);
             return InteractionResult.CONSUME;
         }
 
         long next = MemorialCycle.next(ids, memorial.shown());
-        memorial.show(next);
+        // the chosen line is scratched faintly on the face; sneak-use cuts it for good
         String line = chronicle.byId(next).map(ChronicleTemplates.INSTANCE::render).orElse("");
+        memorial.preview(next, line);
         level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.5F, 1.4F);
-        player.displayClientMessage(Component.translatable("item.exile_legends.carving_chisel.shown",
-                MemorialCycle.position(ids, next), ids.size(), line), true);
         return InteractionResult.CONSUME;
     }
 }

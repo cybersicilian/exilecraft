@@ -97,23 +97,38 @@ for name, (order, result, rows, mats) in patterns.items():
 # ---- knapping: stone families (data/exile_tinkers/exile/knapping/stones/<family>.json)
 hard = {
   "flint": {"items": ["minecraft:flint"], "material": "tconstruct:flint", "display": "minecraft:blackstone"},
-  "obsidian": {"items": ["minecraft:obsidian"], "material": "tconstruct:flint", "display": "minecraft:obsidian"},
+  # No obsidian: its heads were flint's, so it brought no verb, and laying it as a stone stopped it placing (#168).
   "basalt": {"items": [f"{NS}:loose_basalt"], "material": "tconstruct:flint#basalt", "display": "minecraft:basalt"},
   "andesite": {"items": [f"{NS}:loose_andesite"], "material": "tconstruct:rock#andesite", "display": "minecraft:andesite"},
   "granite": {"items": [f"{NS}:loose_granite"], "material": "tconstruct:rock#granite", "display": "minecraft:granite"},
-  "verdigris_chert": {"tag": f"{NS}:knapping/verdigris_chert", "material": "tconstruct:flint", "display": "minecraft:oxidized_copper"},
 }
+# Blows a stone takes as a hammerstone before it splits (fuel is energy: hand tools wear, docs/decisions.md).
+# The soft sedimentary stones split soonest, the tough igneous ones last.
+HAMMER_USES = {"flint": 24, "basalt": 64, "andesite": 64, "granite": 64, "stone": 48, "diorite": 64,
+               "tuff": 24, "deepslate": 64, "sandstone": 16, "limestone": 24, "calcite": 16}
 for fam, row in hard.items():
-    w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True))
+    w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True, hammer_uses=HAMMER_USES[fam]))
 for fam in ["stone","diorite","tuff","deepslate","sandstone","limestone","calcite"]:
     w(f"data/{NS}/exile/knapping/stones/{fam}.json",
-      {"items": [f"{NS}:loose_{fam}"], "knappable": False, "display": DISPLAY[fam]})
+      {"items": [f"{NS}:loose_{fam}"], "knappable": False, "display": DISPLAY[fam], "hammer_uses": HAMMER_USES[fam]})
+
+# ---- whittling and carving: a stick or bone laid with a knife in the other hand, cut at the pixel (act0/carving).
+# The patterns are the parts' own sprites, written by tools/gen_carving.py; here only the stock rows and tags.
+w(f"data/{NS}/exile/knapping/stones/stick.json", {"tag": "c:rods/wooden", "medium": "wood",
+  "material": "tconstruct:wood", "display": "minecraft:stripped_oak_log", "knappable": True})
+w(f"data/{NS}/exile/knapping/stones/bone.json", {"items": ["minecraft:bone"], "medium": "bone",
+  "material": "tconstruct:bone", "display": "minecraft:bone_block", "knappable": True})
+w(f"data/{NS}/tags/item/carving_stock.json", {"values": ["#c:rods/wooden", "minecraft:bone"]})
+w(f"data/{NS}/tags/item/carving_knives.json", {"values": [f"#{NS}:fibre_cutters"]})
 
 # ---- tags
 w(f"data/{NS}/tags/item/loose_rocks.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS]})
-w(f"data/{NS}/tags/item/knapping/verdigris_chert.json", {"values": []})
+w(f"data/{NS}/tags/item/hard_knapping_stones.json", {"values": ["minecraft:flint",
+    *[f"{NS}:loose_{r}" for r in ["basalt", "andesite", "granite"]]]})
+w(f"data/{NS}/tags/item/soft_knapping_stones.json", {"values": [
+    f"{NS}:loose_{r}" for r in ["stone", "diorite", "tuff", "deepslate", "sandstone", "limestone", "calcite"]]})
 w(f"data/{NS}/tags/item/knapping_stones.json", {"values": [
-    "minecraft:flint", "minecraft:obsidian", f"#{NS}:loose_rocks", f"#{NS}:knapping/verdigris_chert"]})
+    f"#{NS}:hard_knapping_stones", f"#{NS}:soft_knapping_stones"]})
 w(f"data/{NS}/tags/item/hammerstones.json", {"values": [
     f"#{NS}:loose_rocks", "minecraft:flint", {"id": "#c:cobblestones", "required": False}]})
 w(f"data/{NS}/tags/block/ground_clutter.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS] + [f"{NS}:fallen_sticks"]})
@@ -151,14 +166,16 @@ def modifier(name, biomes, feature):
 modifier("loose_rocks", "#minecraft:is_overworld", "loose_rock")
 modifier("loose_rocks_riverbank", "#minecraft:is_river", "loose_rock_riverbank")
 modifier("loose_rocks_beach", "#minecraft:is_beach", "loose_rock_riverbank")
-for b in ["forest", "taiga", "jungle"]:
-    modifier(f"fallen_sticks_{b}", f"#minecraft:is_{b}", "fallen_sticks")
+# One modifier over the union: a biome in two of the tags (the redwood grove is forest and taiga) would otherwise get
+# the feature twice, which is a feature-order cycle (#199).
+modifier("fallen_sticks", {"type": "neoforge:or", "values": [f"#minecraft:is_{b}" for b in ["forest", "taiga", "jungle"]]},
+         "fallen_sticks")
 
 # ---- recipes: handles, bindings, shafts and fletching off the crafting grid (no part builder at Act 0)
 def part(item, material, count=1):
     return {"id": item, "count": count, "components": {"minecraft:custom_data": {"Material": material}}}
-w(f"data/{NS}/recipe/act0/tool_handle.json", {"type": "minecraft:crafting_shaped", "category": "equipment",
-  "pattern": ["s", "s"], "key": {"s": {"tag": "c:rods/wooden"}}, "result": part("tconstruct:tool_handle", "tconstruct:wood")})
+# No handle recipe: a handle is whittled from a stick or carved from a bone with a knife (exile/knapping/tool_handle.json),
+# and its grade goes into the tool's (assembly/).
 # No tough handle: it is merged into the tool handle (tools/gen_one_handle.py); heavy tools take 2 handles.
 w(f"data/{NS}/recipe/act0/tool_binding_string.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"tag": "c:strings"}, {"tag": "c:strings"}], "result": part("tconstruct:tool_binding", "tconstruct:string")})
@@ -249,16 +266,17 @@ BINDINGS = {
   # material: (item, items per binding, sort order, trait, color, palette 063..255)
   "cordage": ("cordage", 2, 1, f"{NS}:retwined", "FFB9A062",
               ["FF3B301A", "FF5E4E2C", "FF7F6A3D", "FF9C8450", "FFB9A062", "FFD6C083"]),
-  "bark": ("bark_strip", 2, 2, "tconstruct:stripping", "FF6B4F2F",
+  "bark": ("bark_strip", 2, 2, ["tconstruct:stripping", f"{NS}:kindling"], "FF6B4F2F",
            ["FF22180D", "FF3A2A17", "FF4F3A21", "FF6B4F2F", "FF85663F", "FFA08050"]),
-  "rawhide": ("rawhide_strip", 2, 3, "tconstruct:hydraulic", "FFC9A27E",
+  "rawhide": ("rawhide_strip", 2, 3, f"{NS}:shrink_tight", "FFC9A27E",
               ["FF4A3324", "FF6E4D37", "FF8F6A4D", "FFAD8664", "FFC9A27E", "FFE2C3A2"]),
 }
 for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
     w(f"data/{NS}/tinkering/materials/definition/{mat}.json",
       {"craftable": True, "hidden": False, "sortOrder": order, "tier": 0})
     w(f"data/{NS}/tinkering/materials/stats/{mat}.json", {"stats": {"tconstruct:binding": {}}})
-    w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": trait}]})
+    traits = trait if isinstance(trait, list) else [trait]
+    w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": t} for t in traits]})
     w(f"{A}/tinkering/materials/{mat}.json", {
       "color": color, "fallbacks": ["primitive", "cloth"],
       "generator": {"supported_stats": ["tconstruct:binding"], "transformer": {
@@ -275,6 +293,17 @@ w(f"data/{NS}/recipe/tools/materials/cordage_fibre.json", {"type": "tconstruct:m
 # Retwined: the binding frays and is twisted back with a handful of grass. Same module as Tinkers' stringy.
 w(f"data/{NS}/tinkering/modifiers/retwined.json", {"level_display": "tconstruct:default", "modules": [
   {"type": "tconstruct:material_repair", "durability": 60, "material": f"{NS}:cordage"}]})
+
+# Shrink-tight (rawhide, #212): wet rawhide tightens as it dries, so a tool used wet (feet in water, or out in the
+# rain) wears half as fast. Kindling (bark, #212): no module; once the tool breaks it burns as kindling
+# (Java: modifier/Kindling, a fuel burn time any fire reads).
+WET = {"type": "tconstruct:conditional", "condition_type": "mantle:feet_in_water", "if_true": 0.5,
+       "if_false": {"type": "tconstruct:conditional", "condition_type": "mantle:raining_at", "if_true": 0.5,
+                    "if_false": 0.0}}
+w(f"data/{NS}/tinkering/modifiers/shrink_tight.json", {"level_display": "tconstruct:single_level", "modules": [
+  {"type": "tconstruct:reduce_tool_damage", "formula": ["$wet"], "reinforced_tooltip": True,
+   "variables": {"wet": dict(WET, type="tconstruct:entity", entity_type="tconstruct:conditional", fallback=0.0)}}]})
+w(f"data/{NS}/tinkering/modifiers/kindling.json", {"level_display": "tconstruct:single_level", "modules": []})
 
 w(f"data/{NS}/recipe/act0/cordage.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
   "ingredients": [{"item": f"{NS}:plant_fibre"}] * 3, "result": {"id": f"{NS}:cordage", "count": 1}})
@@ -309,7 +338,9 @@ w(f"data/{NS}/tags/entity_type/drops_rawhide.json", {"values": [
   "minecraft:donkey", "minecraft:mule", "minecraft:llama", "minecraft:trader_llama", "minecraft:camel",
   "minecraft:hoglin",
   {"id": "twilightforest:deer", "required": False}, {"id": "twilightforest:boar", "required": False},
-  {"id": "twilightforest:bighorn_sheep", "required": False}]})
+  {"id": "twilightforest:bighorn_sheep", "required": False}] + [
+  {"id": f"naturalist:{animal}", "required": False}
+  for animal in ["deer", "boar", "zebra", "giraffe", "rhino", "hippo", "elephant", "mammoth"]]})
 w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
   "conditions": [
     {"condition": "tconstruct:has_context_set", "set": "minecraft:entity"},
@@ -321,8 +352,13 @@ w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
     {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
      "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}],
   "post_conditions": []})
+# A mob's leather drops as Exile Core's raw hide, which is tanned before it is leather (hide tanning).
+w(f"data/{NS}/loot_modifiers/raw_hide.json", {"type": "mantle:replace_item",
+  "conditions": [{"condition": "tconstruct:has_context_set", "set": "minecraft:entity"}],
+  "original": {"item": "minecraft:leather"}, "replacement": "exile_core:raw_hide", "functions": []})
 w("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [
-  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide"]})
+  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide",
+  f"{NS}:raw_hide"]})  # raw_hide.json (leather becomes Core's raw hide) is hand-written, not generated here
 
 for item in ["plant_fibre", "cordage", "bark_strip", "rawhide_strip"]:
     w(f"{A}/models/item/{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})

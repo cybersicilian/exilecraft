@@ -2,38 +2,54 @@ package com.cybersicilian.exile_core.food.client;
 
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.Beverages;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStamp;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.cue.client.CueRenderer;
+import com.cybersicilian.exile_core.hud.client.HudGauge;
+import com.cybersicilian.exile_core.hud.client.HudGlyph;
+import com.cybersicilian.exile_core.hud.client.HudPlate;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * The food system on the client: the spoilage stage and quality grade in food tooltips (Design tab: stages, not
- * timers), and a calorie bar in place of the vanilla hunger bar (Design tab: HUD; vanilla's hunger bar is hidden).
- * The bar reads the vanilla food level, which the server keeps as a 1..20 calorie gauge.
+ * timers), and calories, a vital bar on the HUD plate, in place of the vanilla hunger bar (Design tab: HUD; the plate hides
+ * vanilla's). The row reads the vanilla food level, which the server keeps as a 1..20 calorie gauge.
  */
 public final class FoodClient {
     static final ResourceLocation CALORIES = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "calories");
-    static final int BAR_WIDTH = 81;
 
     private FoodClient() {}
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((RegisterGuiLayersEvent e) -> e.replaceLayer(VanillaGuiLayers.FOOD_LEVEL, FoodClient::renderCalories));
+        HudPlate.vital(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
+        modBus.addListener(FoodClient::drinkFluids);
+    }
+
+    static final ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still");
+    static final ResourceLocation WATER_FLOW = ResourceLocation.withDefaultNamespace("block/water_flow");
+
+    /** Exile Core's drink fluids draw as tinted water in tanks, pipes and basins. */
+    static void drinkFluids(RegisterClientExtensionsEvent e) {
+        for (Beverages.DrinkFluid f : Beverages.FLUIDS) {
+            e.registerFluidType(new IClientFluidTypeExtensions() {
+                @Override public ResourceLocation getStillTexture() { return WATER_STILL; }
+                @Override public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+                @Override public int getTintColor() { return f.tint(); }
+            }, f.type().get());
+        }
     }
 
     static void onTooltip(ItemTooltipEvent event) {
@@ -54,20 +70,15 @@ public final class FoodClient {
         }
     }
 
-    /** A slim calorie bar where the hunger bar was. */
-    static void renderCalories(GuiGraphics g, DeltaTracker delta) {
-        Minecraft mc = Minecraft.getInstance();
-        Player player = mc.player;
-        if (player == null || mc.options.hideGui || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
-        if (player.getVehicle() instanceof LivingEntity) return;   // the mount's hearts sit here
-        int right = g.guiWidth() / 2 + 91;
-        int y = g.guiHeight() - mc.gui.rightHeight;
-        mc.gui.rightHeight += 10;
-        double fraction = Math.max(0, (player.getFoodData().getFoodLevel() - 1) / 19.0);
-        int x = right - BAR_WIDTH;
-        g.fill(x, y + 2, right, y + 7, 0xC0201810);
-        int fill = (int) Math.round((BAR_WIDTH - 2) * fraction);
-        int colour = fraction < 0.10 ? 0xFFB03A2E : fraction < 0.25 ? 0xFFD08A2E : 0xFFD9B44A;
-        if (fill > 0) g.fill(x + 1, y + 3, x + 1 + fill, y + 6, colour);
+    /**
+     * Calories, the plate's bottom vital bar. Too tired for that (a cue), the bar shudders; empty (no
+     * calories, so no XP), its track pulses red. This replaces the old "No calories, no XP" line: the bar says it.
+     */
+    static HudGauge.Reading calories(LocalPlayer player, long now) {
+        float fraction = Math.max(0, (player.getFoodData().getFoodLevel() - 1) / 19f);
+        int colour = fraction < 0.10f ? 0xFFB03A2E : fraction < 0.25f ? 0xFFD08A2E : 0xFFD9B44A;
+        HudGauge.Signal signal = now < CueRenderer.shudderUntil ? HudGauge.Signal.SHUDDER
+                : fraction <= 0 ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
+        return new HudGauge.Reading(fraction, colour, HudGlyph.CALORIES, signal);
     }
 }

@@ -1,0 +1,33 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "tag": "c:dusts/cinnamon"
+    },
+    {
+      "item": "culturaldelights:mint"
+    },
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "tag": "c:crops/corn"
+    },
+    {
+      "tag": "c:foods/raw_chicken"
+    },
+    {
+      "tag": "c:drinks/milk"
+    }
+  ],
+  "container": {
+    "id": "minecraft:bowl",
+    "count": 1
+  },
+  "result": {
+    "id": "culturaldelights:cinnamon_mint_curry",
+    "count": 1
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

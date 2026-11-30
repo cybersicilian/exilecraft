@@ -1,0 +1,13 @@
+{
+  "entity": "minecraft:silverfish",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "minecraft:stronghold",
+    "#minecraft:is_mountain",
+    "#minecraft:is_hill",
+    "minecraft:grove"
+  ],
+  "lore": "exile_core.bestiary.minecraft.silverfish.lore",
+  "behaviour": "exile_core.bestiary.minecraft.silverfish.behaviour"
+}

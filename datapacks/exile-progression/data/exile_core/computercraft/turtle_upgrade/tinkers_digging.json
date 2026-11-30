@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "computercraft:tool",
+  "adjective": {
+    "translate": "upgrade.minecraft.diamond_shovel.adjective"
+  },
+  "item": {
+    "tag": "exile_core:turtle_tools/digging"
+  },
+  "damageMultiplier": 1.0,
+  "allowEnchantments": true,
+  "consumeDurability": "always",
+  "breakable": "computercraft:turtle_shovel_harvestable"
+}

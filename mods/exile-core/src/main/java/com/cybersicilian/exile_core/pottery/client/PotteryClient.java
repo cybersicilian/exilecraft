@@ -14,6 +14,7 @@ public final class PotteryClient {
             e.registerBlockEntityRenderer(PotteryRegistry.PIT_KILN_BE.get(), ctx -> new PotteryRenderers.Kiln());
             e.registerBlockEntityRenderer(PotteryRegistry.CRUCIBLE_BE.get(), ctx -> new PotteryRenderers.Crucible());
             e.registerBlockEntityRenderer(PotteryRegistry.MOULD_BE.get(), ctx -> new PotteryRenderers.Mould());
+            e.registerBlockEntityRenderer(PotteryRegistry.KILN_HATCH_BE.get(), ctx -> new PotteryRenderers.Hatch());
         });
     }
 }
