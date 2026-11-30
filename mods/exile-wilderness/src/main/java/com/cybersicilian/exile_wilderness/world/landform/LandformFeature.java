@@ -242,7 +242,10 @@ public class LandformFeature extends Feature<LandformConfig> {
         s.set(new BlockPos(s.x, floor - 3, s.z), s.pick(s.c.inner(), new BlockPos(s.x, floor - 3, s.z)));
     }
 
-    /** Boulders of one stone each, stacked and shifting a little as they rise; inner in a few of their cracks. */
+    /**
+     * Boulders of one stone each, stacked and shifting a little as they rise; inner in a few of their cracks, and now and
+     * then a specimen of the stone sitting in a notch on top, on the stone below it (#788).
+     */
     private static void boulders(Site s) {
         int count = s.c.height().sample(s.random);
         int bx = s.x;
@@ -266,7 +269,9 @@ public class LandformFeature extends Feature<LandformConfig> {
                         }
                         BlockPos pos = new BlockPos(bx + dx, (int) Math.round(cy) + dy, bz + dz);
                         boolean crack = v > 0.6 && s.random.nextFloat() < s.c.innerChance();
-                        s.set(pos, crack ? s.pick(s.c.inner(), pos) : stone);
+                        boolean top = (dx * dx + dz * dz) / (rx * rx) + (dy + 1) * (dy + 1) / (ry * ry) > 1 && dy > 0;
+                        BlockState here = crack ? s.pick(s.c.inner(), pos) : stone;
+                        s.set(pos, top ? s.c.finds().specimen(stone, s.random).orElse(here) : here);
                     }
                 }
             }
@@ -276,7 +281,7 @@ public class LandformFeature extends Feature<LandformConfig> {
         }
     }
 
-    /** A fallen trunk of one wood lying along x or z, partly rotted to inner, dressed along its top. */
+    /** A fallen trunk of one wood lying along x or z, partly rotted to inner, dressed along its top, critters beside it. */
     private static void log(Site s) {
         boolean alongX = s.random.nextBoolean();
         int thick = Math.min(2, s.c.height().sample(s.random));
@@ -300,6 +305,16 @@ public class LandformFeature extends Feature<LandformConfig> {
             }
             for (int u = 0; u < thick; u++) {
                 s.dress(alongX ? s.x + t : s.x + u, alongX ? s.z + u : s.z + t, y + thick);
+            }
+        }
+        // A critter or two in the litter beside the trunk (#791): on the ground, one block off its side.
+        for (int tries = 0, placed = 0; tries < 4 && placed < 2; tries++) {
+            int t = s.random.nextInt(2 * s.r + 1) - s.r;
+            int u = s.random.nextBoolean() ? -1 : thick;
+            int px = alongX ? s.x + t : s.x + u;
+            int pz = alongX ? s.z + u : s.z + t;
+            if (s.c.finds().critter(s.level, s.random, new BlockPos(px, s.ground(px, pz), pz))) {
+                placed++;
             }
         }
     }

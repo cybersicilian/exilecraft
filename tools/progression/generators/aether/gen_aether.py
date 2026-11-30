@@ -11,6 +11,8 @@ docs/inspiration/2026-11-29-the-aether.md and docs/progression/families/aether.m
 same files.
 """
 import copy, csv, glob, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from structure_tables import report, skip  # noqa: E402  (structure chests are structure_loot.py's, #726)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -325,12 +327,13 @@ def fix_entries(entries, log):
 
 
 def loot(jar, ns):
+    """Rewrites the mod's mob and gameplay tables; its chests are structure_loot.py's (#726)."""
     changed = {}
     for rid, t in sorted(jar["loot_tables"].items()):
         if not rid.startswith(ns + ":") or t is None:
             continue
         path = rid.split(":", 1)[1]
-        if path.startswith("blocks/"):
+        if path.startswith("blocks/") or skip(rid, t):
             continue
         log, new = [], copy.deepcopy(t)
         pools = []
@@ -391,6 +394,7 @@ def main(argv):
     removed, infused = recipes(jars["aether"])
     la = loot(jars["aether"], "aether")
     li = loot(jars["integrated_aether"], "integrated_aether")
+    report("gen_aether")
     tags()
     gem_shares()
     print(f"{len(rows)} ledger rows; {len(removed)} recipes removed; mana infusion: {', '.join(infused)}; "

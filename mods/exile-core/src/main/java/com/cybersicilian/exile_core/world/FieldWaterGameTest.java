@@ -47,7 +47,7 @@ public final class FieldWaterGameTest {
      * from a jittered pick among the 4-block cells round it ({@code BiomeManager}), so the paint reaches well past the
      * crop on every side, height too; painting only the plot left the crop reading the old biome at some test spots.
      */
-    private static void inBiome(GameTestHelper h, ResourceKey<Biome> biome, Runnable body) {
+    static void inBiome(GameTestHelper h, ResourceKey<Biome> biome, Runnable body) {
         ServerLevel level = h.getLevel();
         BlockPos from = h.absolutePos(new BlockPos(-8, -6, -8)), to = h.absolutePos(new BlockPos(8, 10, 8));
         Holder<Biome> before = level.getBiome(h.absolutePos(CROP));

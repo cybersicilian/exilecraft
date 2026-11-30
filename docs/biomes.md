@@ -172,6 +172,24 @@ chunks (the redwood grove's deadfall) to one in 200 (crater lake). The fumarole 
 within 19 blocks of their chunk's centre, the most a feature may write. Design calls: `docs/progression/DESIGN-CALLS.md`,
 "microbiomes". Boot check (`place feature` and counts in force-loaded chunks) deferred to #632.
 
+**Finds** (`LandformFinds`, plain ids resolved at placement, so a row may name another mod's block or mob): a tor's or
+erratic's boulders set a rockhounding specimen of their own stone (#315) in a notch on top now and then, granite a
+quartz point or beryl, andesite and deepslate pyrite, diorite quartz, tuff a geode nodule (#788). A deadfall has a
+critter or two in the litter beside its trunk for a terrarium (#314, #791): stag beetles (cage) in every deadfall, banana
+slugs (jar) as well by the redwood's. They are placed with the trunk and kept (persistent), so the log is where to look.
+A crater lake has its own catch (#789, `tools/fishing/gen_local_waters.py`): fresh water above y 63 with tuff within
+12 blocks of the hook adds rainbow and brook trout, now and then a sturgeon, and the crystalline carp, which elsewhere
+bites only in deep caves. These are Tide merger entries (`data/exile_wilderness/fishing/fish/crater_lake/`), so they add
+bites without new journal entries, and Core's Fishing gates still apply.
+A warm spring warms the air (#786, Core's `world/WarmSprings`): within 6 blocks sideways and 3 up or down of still water
+lying on `#exile_core:warm_spring_bed` (calcite), the outdoor temperature reads at least 15 °C, the warm band, so a
+camp or a crop there gets through the winter. Only cold spots look, the answer is cached per 4-block cell for a minute,
+and unloaded chunks are never read. A flooded calcite geode would count too; that is rare enough to leave.
+Grazers gather at salt licks at dawn and dusk (#787, Core's `world/SaltLicks`): a wild (untamed, unleashed) mob in
+`#exile_core:grazers` looks now and then at dawn (22500 to 1000) and dusk (11500 to 13500) for a `#exile_core:salt_lick`
+block on the ground within 24 blocks (the lick's calcite, or another mod's salt ore), walks there and stays about 20
+seconds. The look reads only the top block of every other column, so a hunter or herder knows where and when to wait.
+
 ## How they would be built
 
 - **Where:** Exile Frontier owns biomes (TerraBlender regions, `data/exile_frontier/worldgen/biome/`), as with the
