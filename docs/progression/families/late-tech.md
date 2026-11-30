@@ -219,7 +219,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 10. **Two assembling machines** (new in wave 3). CelesTech's fabricator (tiers I-V, multi-step) and Oritech's assembler
     both assemble parts, in Act 8-9 and Act 7. Each makes only its own mod's parts, so both stay; the fork could move
     CelesTech's tier I recipes onto the assembler. **Applied: kept.**
-11. **CelesTech's displays at the top of the ladder** (Ian, 2026-11-29; DESIGN-CALLS late-tech 10). CelesTech's
+11. **CelesTech's displays at the top of the ladder** (Ian, 2026-11-29; DESIGN-CALLS late-tech 14). CelesTech's
     machine monitors, holograms, camera optics and Neural Visor HUD are the Act 8-9 surface style; CelesTech's machines
     keep them as their only interface, and Oritech's Act 8 machines join them (hook 15). The Holotablet moves from
     hidden to an Act 8 gate (Engineering 55; platinum and a basic circuit in place of the book and redstone), because

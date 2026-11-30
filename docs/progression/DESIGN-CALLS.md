@@ -330,6 +330,18 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
    gave (nickel from iron, gold from copper), so acid brings a verb, not a number (rule 2). Chains whose centrifuge
    makes the metal itself (Create zinc) keep upstream's numbers (about 2.33). Fork `MetalProcessingChainBuilder`,
    generator `late-tech/gen.py` `chain_yield`.
+14. **CelesTech's displays at the top of the ladder** (Ian, 2026-11-29: "use CelesTech's in-game displays as
+    appropriate at higher levels of technology"). CelesTech draws every machine's interface in the world: a monitor on
+    the machine's front or a hologram above it, running an OS with apps, plus camera optics (Stellar Cannon, nebula
+    condenser) and the Neural Visor's HUD. **Applied:** (a) these are the Act 8-9 surface style (the bible's surfaces
+    table splits "electric" into lit amber for Acts 6-7 and CelesTech's monitors for Acts 8-9); (b) CelesTech's machines
+    keep their monitors as their only interface; (c) Oritech's Act 8 machines and our Act 8+ blocks draw through the same
+    style once Exile Core surfaces has a style extension point the CelesTech fork fills (#705, under #38); Acts 6-7
+    and AE2 stay amber; (d) the Holotablet is no longer hidden as a guide: it is the Act 8 handheld display (telemetry,
+    missions, atlas, the meteorite impact log the tracking antenna fills, which nothing else shows), crafted with
+    platinum and a basic circuit, still not handed out on join; its Wiki and Blueprints apps are guide content the fork
+    removes (#707). **Ruled by Ian, 2026-11-29: "Keep Jade on."** Jade's look-at readout stays on at every act, an
+    out-of-character reference like EMI; it is not tied to the Neural Visor.
 
 ## magic
 

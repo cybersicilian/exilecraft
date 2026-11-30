@@ -236,6 +236,7 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 
 The older epics and backlog (59 one-line entries from #3 to #640, filed before the 29 Nov wave) are listed in [docs/handoff/open-issues.md](docs/handoff/open-issues.md), "Older epics and backlog"; GitHub has them all.
+- [#705](https://github.com/cybersicilian/friendsgiving-mc-27/issues/705) CelesTech's machine monitors as the Act 8-9 surface style: a style extension point in Exile Core surfaces (#38), the CelesTech fork fills it, Oritech's Act 8 machines draw through it; [#707](https://github.com/cybersicilian/friendsgiving-mc-27/issues/707) the fork drops the Holotablet's Wiki and Blueprints apps (DESIGN-CALLS late-tech 14).
 
 ## Known issues and gotchas
 
@@ -265,6 +266,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - 2026-11-29 (Ian, to every ongoing session: "skip boot tests and just get it all wired in, and then start aggressively applying our content design principles to figuring everything out"): boot tests are paused. Sessions finish their wiring and then hold each piece of content to the README rules: keep it with its one verb, merge, gate, hide or cut. Any done line that asks for a clean boot is deferred to the single boot after the wave, [#632](https://github.com/cybersicilian/friendsgiving-mc-27/issues/632). Why: about fifty sessions share one game slot, and waiting on a boot for every change stalled the integration. The full rule is in `AGENTS.md`, under "Boot tests paused".
 - 2026-11-29 (mod wave 1129d): Ian answered only the Biomancy card ("Fold into Exile: SCP"); the other ten mods took the recommended defaults (six in, four overlaps out), each reversible by its line in docs/progression/design-calls-mod-wave-1129d.md.
 - 2026-11-29 (#632 boot): the content index reads only a jar's 1.21 folders (`recipe/`, `loot_table/`, `advancement/`), because those are all 1.21.1 loads; a jar's 1.20 plural folders are counted as `legacy_data` and ignored. Group tags we write over another mod's blocks (Chipped looks) list that mod's ids as `required: false`, because one id that doesn't register fails the tag and every tag that includes it.
+- 2026-11-29 (Ian: "use CelesTech's in-game displays as appropriate at higher levels of technology"): CelesTech's in-world machine monitors, holograms, camera optics and Neural Visor HUD are the Act 8-9 surface style (Acts 6-7 and AE2 stay lit amber); the Holotablet is un-hidden as the Act 8 handheld display (platinum and a basic circuit), since its meteorite log is the only display of the tracking antenna's finds (#705, #707; DESIGN-CALLS late-tech 14).
 - Earlier and settled decisions: [docs/decisions.md](docs/decisions.md).
 
 ## Deltas
