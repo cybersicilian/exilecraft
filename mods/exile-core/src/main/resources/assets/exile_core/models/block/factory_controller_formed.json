@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/orientable",
   "textures": {
-    "top": "minecraft:block/iron_block",
-    "side": "minecraft:block/bricks",
-    "front": "minecraft:block/blast_furnace_front_on"
+    "top": "exile_core:block/factory_controller_top",
+    "side": "exile_core:block/factory_controller_side",
+    "front": "exile_core:block/factory_controller_front_formed"
   }
 }

@@ -8,12 +8,16 @@ its own material's darkest shade:
 - Regent's Ember (the Slag Regent's core): a slag-crusted lump split by glowing seams (heat, so ember is right).
 - Cinderite Ingot: the pack's ingot drawing on its own cinder-red ramp, pitted like cooled slag.
 - Kindled Crucible: the Keeper's Crucible blackened by the Nether's heat, melt brimming and running down its side.
+
+And one block (#801): the Descent Gate, a cast-iron floor hatch over the drop into the Nether. Its top is a lid in a
+riveted frame with a four-spoked hand-wheel, the Nether's heat showing dull in the seam; its sides are the frame's
+riveted flange over ribbed casting; its underside is coffered casting.
 """
 from __future__ import annotations
 
 import numpy as np
 
-from pixel_style import N, Canvas, path, rng
+from pixel_style import N, Canvas, bevel, clumps, grid, path, rng
 from sprite_kit import _shift, dome_shade, rims
 
 Mask = np.ndarray
@@ -176,18 +180,97 @@ def kindle(frames: list[Canvas]) -> list[Canvas]:
     return out
 
 
+# ---------------------------------------------------------------- Descent Gate (block)
+
+YY, XX = GRID
+RIVETS: list[Pixel] = [(0, 0), (15, 0), (0, 15), (15, 15)]
+
+
+def rivet(c: Canvas, x: int, y: int) -> None:
+    """A domed iron stud: lit pixel, its shadow below-right (wrapping, so corner studs tile into one)."""
+    c.mat[y, x], c.idx[y, x] = "iron", 5
+    c.mat[(y + 1) % N, (x + 1) % N], c.idx[(y + 1) % N, (x + 1) % N] = "iron", 1
+
+
+def descent_gate_top() -> Canvas:
+    c = Canvas("blackened_iron", 3)
+    c.idx[:] = clumps(3101, [2, 3, 4], [2, 5, 2])
+    frame = (XX < 2) | (XX > 13) | (YY < 2) | (YY > 13)
+    seam = ~frame & ((XX == 2) | (XX == 13) | (YY == 2) | (YY == 13))
+    lid = ~frame & ~seam
+    label = np.where(frame, 1, np.where(lid, 2, 0))
+    bevel(c, label, top=+1, left=+1, bottom=-1, right=-1, lo=1, hi=5, wrap=False)
+    c.idx[seam] = 0
+    heat = seam & ((YY == 13) | (XX == 13)) & ((XX + YY) % 3 != 0)  # the drop's heat, dull, on the shadow side
+    c.mat[heat], c.idx[heat] = "ember", 0
+    for x, y in RIVETS:
+        rivet(c, x, y)
+    # the hand-wheel: a raised iron rim and four spokes on a hub, lit by where each part faces
+    cx = cy = 7.5
+    r = np.hypot(XX - cx, YY - cy)
+    rim = lid & (r >= 2.9) & (r <= 4.1)
+    spokes = lid & (r < 2.9) & ((np.abs(XX - cx) < 1) | (np.abs(YY - cy) < 1))
+    wheel = rim | spokes
+    c.mat[wheel] = "iron"
+    c.idx[rim] = by_angle(XX, YY, cx, cy, 2, 5)[rim]
+    c.idx[lid & (r < 2.9) & ~spokes] = 1  # the lid seen between the spokes, in the wheel's shade
+    c.idx[spokes] = 3
+    c.idx[spokes & ((XX > cx) | (YY > cy))] = 2
+    hub = lid & (r < 1)
+    c.idx[hub] = 4
+    c.idx[7, 7] = 5
+    shadow = np.roll(np.roll(wheel, 1, 0), 1, 1) & lid & ~wheel  # the wheel's cast shadow on the lid
+    c.idx[shadow] = 1
+    return c
+
+
+def descent_gate_side() -> Canvas:
+    c = Canvas("blackened_iron", 3)
+    c.idx[:] = clumps(3201, [2, 3, 4], [2, 5, 2])
+    flange = YY < 3
+    ribs = ~flange & ((XX % 8 == 3) | (XX % 8 == 4)) & (YY > 3) & (YY < 15)
+    label = np.where(flange, 1, np.where(ribs, 2 + XX // 8, 0))
+    c.mat[ribs], c.idx[ribs] = "iron", 2
+    bevel(c, label, top=+1, left=+1, bottom=-1, right=-1, lo=1, hi=5)
+    c.idx[np.roll(ribs, 1, 1) & ~ribs & ~flange] = 1  # each rib's shadow to its right
+    c.idx[YY == 3] = 0      # the flange's joint
+    c.idx[YY == 15] = 1     # the casting's foot in shadow
+    for x in (1, 9):
+        rivet(c, x, 1)
+    return c
+
+
+def descent_gate_bottom() -> Canvas:
+    c = Canvas("blackened_iron", 2)
+    c.idx[:] = clumps(3301, [1, 2, 3], [2, 5, 2])
+    label, joint = grid(8)
+    bevel(c, label, top=+1, left=+1, bottom=-1, right=0, lo=1, hi=4)
+    c.idx[joint] = 0
+    for x in (3, 11):
+        for y in (3, 11):
+            rivet(c, x, y)
+    return c
+
+
+DESCENT_GATE = {"descent_gate_top": descent_gate_top, "descent_gate_side": descent_gate_side,
+                "descent_gate_bottom": descent_gate_bottom}
+
+
 # ---------------------------------------------------------------- the boss blocks' LabPBR maps
 
 # The Cast Lock, Keeper's Seal and Ascent Gate keep their #14 art; they get _n/_s maps like the Foundry stone.
 BLOCK_PBR = {"cast_lock": "stone", "keeper_seal": "stone", "ascent_gate": "stone"}
 
 
-def block_maps(block_dir) -> list[str]:
-    """Writes <name>_n.png and <name>_s.png beside each block texture in BLOCK_PBR; returns the names."""
+def block_maps(block_dir, ramps: dict[str, list[str]]) -> list[str]:
+    """Draws the Descent Gate's faces, then writes <name>_n.png and <name>_s.png beside each block texture in
+    BLOCK_PBR and the gate's; returns the names."""
     import pbr
     from PIL import Image
-    for name, kind in BLOCK_PBR.items():
+    for name, fn in DESCENT_GATE.items():
+        fn().render(ramps).save(block_dir / f"{name}.png")
+    for name, kind in {**BLOCK_PBR, **{n: "metal" for n in DESCENT_GATE}}.items():
         n, s = pbr.maps(Image.open(block_dir / f"{name}.png").convert("RGBA"), kind)
         n.save(block_dir / f"{name}_n.png")
         s.save(block_dir / f"{name}_s.png")
-    return list(BLOCK_PBR)
+    return list(BLOCK_PBR) + list(DESCENT_GATE)

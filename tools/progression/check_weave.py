@@ -33,6 +33,8 @@ def act_of(w, item):
 def scan(w, industry):
     """(makers: output -> [(recipe id, set of input ids)], edges: consumer -> Counter(supplier), examples)."""
     makers, edges, examples = defaultdict(list), defaultdict(Counter), defaultdict(set)
+    # a cut or merged item is no supplier: a merged one (superbwarfare:silver_ingot) is the item it unifies into
+    gone = set(w.cut) | {i for i, r in w.last.items() if r["change"] == "merge"}
     for rid, j in w.recipes.items():
         if not isinstance(j, dict) or not w.enabled(j):
             continue
@@ -41,11 +43,11 @@ def scan(w, industry):
         for o in outs:
             makers[o].append((rid, flat))
             cm = o.split(":")[0]
-            if cm not in industry or o in w.cut:
+            if cm not in industry or o in gone:
                 continue
             suppliers = set()
             for label, ids in ins:
-                nss = {i.split(":")[0] for i in ids if i not in w.cut}
+                nss = {i.split(":")[0] for i in ids if i not in gone}
                 if len(nss) == 1 and (sm := nss.pop()) in industry and sm != cm:
                     suppliers.add(sm)
                     examples[(cm, sm)].add(label)

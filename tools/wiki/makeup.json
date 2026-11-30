@@ -186,7 +186,48 @@
     "twilightforest:fire_jet": "Si O Al Ca Py",
     "twilightforest:smoker": "Si O Al Ca C",
     "twilightforest:slider": "Si O Al Ca Rs",
-    "twilightforest:brazier": "Fe C"
+    "twilightforest:brazier": "Fe C",
+    "bloomingnature:chiseled_laterit": "Fe Al Si O",
+    "hearth_and_timber:splitstone_path": "Si O Ca",
+    "immersive_weathering:fulgurite": "Si O",
+    "immersive_weathering:icicle": "H O",
+    "immersive_weathering:permafrost": "H O Si",
+    "immersive_weathering:silt": "Si O Al",
+    "beachparty:seashell": "Ca C O",
+    "beachparty:sandcastle": "Si O",
+    "beachparty:sandwaves": "Si O",
+    "beachparty:beach_ball": "C H Cl",
+    "beachparty:tall_beach_goal": "C H O",
+    "beachparty:message_in_a_bottle": "Si O C H",
+    "spawn:moonstone": "K Al Si O",
+    "spawn:unstable_heliostone": "Rs Si O",
+    "spawn:dodo_translator": "Fe Cu Si",
+    "dustydecorations:big_shark_jaw": "Ca P O",
+    "dustydecorations:small_shark_jaw": "Ca P O",
+    "dustydecorations:movie_camera": "Fe Si O",
+    "dustydecorations:vintage_globe": "C H O Fe",
+    "wildernature:beaver_dam": "C H O",
+    "wildernature:burrow": "Si O Al",
+    "wildernature:hollow_cache": "C H O",
+    "wildernature:termite_mound": "Si O Al",
+    "wildernature:termite_mound_storage": "Si O Al",
+    "bakery:faucet": "Fe",
+    "bloomingnature:stove": "Fe",
+    "exile_commons:market_stall": "C H O N",
+    "exile_scp:composer_organ": "C H O Fe",
+    "exile_tinkers:look_template": "C H O",
+    "exile_wilderness:fumarole": "S Si O",
+    "farm_and_charm:trampled_stable_floor": "C H O N",
+    "farmers_spell:ember_bars": "Fe Rs",
+    "kaleidoscope_cookery:recipe_item_has_recipe": "C H O",
+    "kaleidoscope_cookery:recipe_item_no_recipe": "C H O",
+    "kaleidoscope_cookery:stockpot_lid_normal": "Fe",
+    "kaleidoscope_cookery:stockpot_lid_using": "Fe",
+    "kaleidoscope_cookery:teapot_3d": "Al Si O",
+    "lilis_lucky_lures:floating_debris": "C H O",
+    "ribbits:maraca": "C H O",
+    "barbequesdelight:burnt_skewer": "C",
+    "exile_core:whiskey_ak": "C H O N"
   },
   "rules": [
     {
@@ -804,6 +845,56 @@
     {
       "re": "compass|watch\\b|clock|gauge",
       "el": "Fe Cu",
+      "weak": true
+    },
+    {
+      "re": "focus",
+      "el": "Si O Rs",
+      "weak": true
+    },
+    {
+      "re": "potted",
+      "el": "Al Si O C H N",
+      "weak": true
+    },
+    {
+      "re": "amphore|vase|cupella|planter|garden pot|square pot|statue",
+      "el": "Al Si O",
+      "weak": true
+    },
+    {
+      "re": "whiskey|brandy|gin|tequila|cola|margarita|mojito|cocktail|pretzel|croissant|waffle|cupcake|pudding|lasagne|bolognese|bibimbap|skewer|cracker|wafer|durian|hamimelon|coconut|dates|truffle|hops|reindeer|carbuncle|biluochun|tieguanyin|fubuki|cranberry|octopus",
+      "el": "C H O N",
+      "weak": true
+    },
+    {
+      "re": "cattail|sungrass|moss|mogmoss|ditchbulb|gloomgourd|ivy|weeds|rooibos|yerba mate|agave|mint|lavender|hibiscus|delphinium|enzian|eriophorum|saxifrage",
+      "el": "C H O N",
+      "weak": true
+    },
+    {
+      "re": "wallpaper|garland|wreath|ornaments|photo|raw material",
+      "el": "C H O",
+      "weak": true
+    },
+    {
+      "re": "flag|pennon|rug|cowhide|bag",
+      "el": "C H O N S",
+      "weak": true
+    },
+    {
+      "re": "charger|condenser|drive|inscriber|printer",
+      "el": "Fe Si O Cu",
+      "weak": true
+    },
+    {
+      "re": "bearing|propeller|burner|arm|frogport|packager|repackager|ejector|extruder|accumulator|fermenter|physics assembler|handcar|mechanism",
+      "el": "Fe Cu Zn",
+      "weak": true
+    },
+    {
+      "re": "cannon|deployer|reset kit|container|electrolyzer|console|structure|sputnik|projector",
+      "el": "Fe Al Cu",
       "weak": true
     }
   ]

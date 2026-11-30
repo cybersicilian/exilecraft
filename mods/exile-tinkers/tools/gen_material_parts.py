@@ -1,4 +1,5 @@
-"""Part textures for our own Tinkers metals (#144, #766): Bellbronze, Scorchsteel and Botania's three on the pack's ramps.
+"""Part textures for our own Tinkers metals (#144, #766, #991): Bellbronze, Scorchsteel, Botania's three and the
+Undergarden's three on the pack's ramps.
 
 Run from the repo root: python3 mods/exile-tinkers/tools/gen_material_parts.py [jar] [--check]
 
@@ -38,7 +39,14 @@ PALETTES = {
     "manasteel": R["manasteel"],
     "terrasteel": R["terrasteel"],
     "elementium": R["elementium"],
+    # the Undergarden's three (#991): froststeel and forgotten metal take maille, utherium is a crystal with no armour
+    "froststeel": R["froststeel"],
+    "utherium": R["utherium"],
+    "forgotten": R["forgotten_metal"],
 }
+# materials without armour stats skip Tinkers' armour bases, and their render info names the stats they support
+TOOL_ONLY = {"utherium": ["head", "handle", "binding", "limb"]}
+ARMOUR = ("/tool/armor/", "/plate/", "/travelers/")
 TEMPLATE = "_tconstruct_copper.png"   # the parts Tinkers recolours for a metal
 
 
@@ -59,6 +67,8 @@ def render_info(material: str, ramp: list[str]) -> dict:
     info["generator"] = {"transformer": {"type": "tconstruct:recolor_sprite", "color_mapping": {
         "type": "tconstruct:grey_to_color",
         "palette": {f"{s:03d}": "FF" + h.upper() for s, h in zip(STOPS, ramp)}}}}
+    if material in TOOL_ONLY:
+        info["generator"]["supported_stats"] = [f"tconstruct:{s}" for s in TOOL_ONLY[material]]
     return info
 
 
@@ -73,6 +83,8 @@ def outputs(jar_path: str) -> dict[str, bytes]:
             img = Image.open(io.BytesIO(z.read(base + ".png")))
             meta = base + ".png.mcmeta"
             for material, ramp in PALETTES.items():
+                if material in TOOL_ONLY and any(a in base for a in ARMOUR):
+                    continue
                 rel = os.path.relpath(f"{base}_exile_tinkers_{material}.png", "assets")
                 buf = io.BytesIO()
                 recolour(img, ramp).save(buf, "PNG")

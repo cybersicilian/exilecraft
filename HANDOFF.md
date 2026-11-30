@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 06:23 MST, by codex-mcp-client: Resolved the in-progress origin/main merge and merged current local main, retaining both alchemy and genomics design calls and the redwood recovery handoff. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 07:36 MST, by codex-mcp-client: Merged main into lane3/mods-a, reconciled progression conflicts and refreshed pack hashes. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -58,6 +58,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+**2026-11-30:** Merged local `main` into `lane3/mods-a`; later main decisions supersede the lane’s earlier Immersive Engineering outputs. Progression ledger and recipe-rule checks pass; full indexed regeneration requires the pack content index.
 
 2026-11-30: **Ship and rail mods in** (Ian's links): Create: Transcontinental (worldgen railway lines, walk from Act 0, ride at Act 5), ParcoolXSable (ParCool on Sable ships), Aeronautics Player Tilt with its required Camera Sync. Rows in the vehicles and gear ledger and matrix; calls in DESIGN-CALLS § "Ship and rail mods". Not booted yet: ids, ParCool 4.0.2.0 hooks, fall mode, and Transcontinental's `bondLength` (settle before the group's world is made) are [#1055](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1055).
 2026-11-30: three Create addons Ian linked ([design calls](docs/progression/design-calls-mod-links-1130.md)). Create Aeronautics: Curios Compat is in: the Linked Typewriter is worn in its own `linked_typewriter` slot (`AccessoryPool.OWN_SLOTS`) and Y drives a ship's links. All the Soup as You Go is merged, not added: its bowl drains are 14 rows in the beverage table (`exile/beverages/soups.json`) into Delightful Creators' fluids. Infinite Railways is out for now (needs Railways Untold) pending Ian's call, [#1054](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1054). In-world checks are on #632.
@@ -250,10 +252,11 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-30 07:36 MST** · codex-mcp-client · `lane3/mods-a` at `aff9f3c`, no commits · `h-663d27` — Merged main into lane3/mods-a, reconciled progression conflicts and refreshed pack hashes. **Next:** Composite can integrate the branch; indexed regeneration and in-world checks remain under existing project issues. **Decided:** Retained main's later IE deduplication and decor ownership, preserving other merged lane additions; rebuilt cuts from the combined ledger.
 - **2026-11-30 07:13 MST** · local-agent-mode-eng-journal · `h-c2e783` — Mod wave 1130 landed on main (09f3f257): Create Propulsion: Simulated in the vehicles family (thrusters Act 4 to 9; platinum merged, its ore off; generators, cables, pumps and dev tools cut or hidden) and Clay Soldiers ported to NeoForge 1.21.1 (`mods/clay-soldiers`) as Summoning's warband at Act 1, with Exile Core's warband cap and `exile_core:minion_kill`. Built and checked offline, not booted. **Next:** #1050 boot and GameTest checks, then a full `regen.sh`. **Decided:** warband is the swarm beside the few constructs; common ink animates the clay; the cap is generic by tag; free thrust waits for space. **Issues:** opened #1050.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-30 06:23 MST** · codex-mcp-client · `h-4e0549` — Resolved the in-progress origin/main merge and merged current local main, retaining both alchemy and genomics design calls and the redwood recovery handoff. **Next:** Redwood client art review remains #297; recovered originals remain in commit 428be764.
 - **2026-11-30 06:21 MST** · codex-mcp-client · `h-1a9a9b` — Resolved the existing origin/main merge by retaining both Mystical Agriculture and alchemy design decisions. **Next:** Composite can merge the branch after validation; head mug GameTest and visual review remain in #307.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-30 06:17 MST** · local-agent-mode-eng-journal · `h-e61654` — Exile Genomics, crops first (#54): the one genome as pure rules in libs/exile-rules (genome package, 11 unit tests) and a new mod mods/exile-genomics. **Next:** #1016 in-world check at the #632 boot; #1012 Ledger Breeding page; #1013 crop mutations; #1015 Farming breeding perks; #1014 flavor gene; bees onto the genome (#54). **Issues:** opened #1012, #1013, #1014, #1015, #1016.
 - **2026-11-30 06:13 MST** · codex-mcp-client · `h-7165aa` — Recovered five untracked redwood boat and sign textures in commit 428be764 and merged main, retaining main's later artwork in the working tree. **Next:** Original textures remain recoverable from commit 428be764; existing art playtest issue #297 remains.
 - **2026-11-30 06:07 MST** · local-agent-mode-eng-journal · `h-df819a` — Mystical Agriculture now covers the pack's own materials: Exile Core's MA plugin (compat/mysticalagriculture) registers 35 resource crops from one generated table (tools/progression/generators/nature/mystical_crops.py, run by the MA generator), which also wri… **Next:** #1011: check the 35 crops in a full pack boot (fold into #632). **Issues:** opened #1010, #1011.
@@ -262,6 +265,9 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-30 05:33 MST** · codex-mcp-client · `h-0a66f3` — Moved the detailed 29 November integration inventory into a linked handoff snapshot to bring HANDOFF.md under its size budget. **Next:** Complete Exile SCP specimens and the Quiet survival entrance under #521 and #522.
 - **2026-11-30 05:29 MST** · codex-mcp-client · `h-737d04` — Resolved the existing origin/main merge by preserving both taxonomy datasets, regenerating the guide and taxonomy, and retaining the Biomancy design. **Next:** Complete and verify Exile SCP specimens and a survival entrance to the Quiet under #521 and #522.
 - **2026-11-30 05:27 MST** · codex-mcp-client · `h-36f7a6` — Preserved the #289 client-check handoff while merging current main; confirmed the issue is closed and both follow-up commits are already present. **Next:** No remaining work from this branch.
+- **2026-11-29 08:18 MST** · me (after local-agent-mode-eng-journal) · `h-d454a3` — #254 (EMI pages for every hands-on process) is merged into user/Ian. **Next:** #252: in the pack client, check a joined client, /reload, and JEI-only mods in EMI.
+- **2026-11-28 19:13 MST** · codex-mcp-client · `h-5cfab1` — Partial #52: record design metals, ores, heat and process in a checked data table; generate three existing mixer recipes and detect duplicate local mixer outputs. **Next:** Complete #52 material and recipe coverage, loaded-registry and upstream-recipe audit, Tinkers/Oritech adapters, heat and processing runtime; leave #34 and #35 open.
+- **2026-11-28 18:48 MST** · claude-code · `h-3a03d9` — Exile Tinkers first slice (#6) on claude/exile-tinkers-slice-1, commit 8751090: Apotheosis bridge (Apothic Enchanting rows in Tinkers' merged enchantment map; Tinkers tools categorised for Apotheosis by the bridge table through one mixin on LootCategory.forIt…
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
