@@ -5,15 +5,21 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
 import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -73,5 +79,26 @@ public final class FishingPerksGameTest {
         FishingPerks.snapLine(boater);
         if (!hook.isRemoved() || boater.fishing != null) { h.fail("a snapped line should take the hook in"); return; }
         h.succeed();
+    }
+
+    /** Cold Water (#1063): Tide's permafrost hook clips onto a rod only for an angler with the node. */
+    @GameTest(template = "empty")
+    public static void coldWaterClipsThePermafrostHook(GameTestHelper h) {
+        Item permafrost = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Fishing.TIDE, "permafrost_hook"));
+        if (permafrost == Items.AIR) { h.succeed(); return; } // Tide is not in this run (-PwithTide)
+        if (!clipRefused(angler(h, "no_cold_water"), permafrost)) { h.fail("without Cold Water the permafrost hook clipped on"); return; }
+        if (clipRefused(angler(h, "cold_water", FishingPerks.COLD_WATER), permafrost)) { h.fail("Cold Water should let the permafrost hook on"); return; }
+        if (clipRefused(angler(h, "plain_hook"), BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Fishing.TIDE, "fishing_hook")))) {
+            h.fail("a plain hook needs no node"); return;
+        }
+        h.succeed();
+    }
+
+    /** Right-clicks {@code hook} onto a rod in {@code p}'s inventory; true when the perk gate refused it. */
+    static boolean clipRefused(ServerPlayer p, Item hook) {
+        ItemStackedOnOtherEvent e = new ItemStackedOnOtherEvent(new ItemStack(hook), new ItemStack(Items.FISHING_ROD),
+                p.inventoryMenu.getSlot(9), ClickAction.SECONDARY, p, SlotAccess.NULL);
+        PerkUses.onStack(e);
+        return e.isCanceled();
     }
 }

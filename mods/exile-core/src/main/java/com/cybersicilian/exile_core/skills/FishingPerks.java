@@ -39,12 +39,15 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li>Wreck Diver ({@code fishing.wreck_diver}): a crate on the line also brings up a roll of the shipwreck
  *       tables ({@code exile_core:gameplay/fishing/wreck_diver}).</li>
  * </ul>
- * Trophy Mounts is data ({@code exile/perk_uses/tide.json}, {@code exile/furniture/tide.json}).
+ * Trophy Mounts and Cold Water are data ({@code exile/perk_uses/tide.json}, {@code exile/furniture/tide.json}): a fish
+ * display is placed, and the permafrost hook (it chills the water so cold-water fish bite) clipped on, only with the node.
  */
 public final class FishingPerks {
     public static final String CLEAN_GUT = "fishing.clean_gut";
     public static final String SEA_LEGS = "fishing.sea_legs";
     public static final String WRECK_DIVER = "fishing.wreck_diver";
+    /** Cold Water: Tide's permafrost hook clips onto a rod only with it ({@code exile/perk_uses/tide.json}, #1063). */
+    public static final String COLD_WATER = "fishing.cold_water";
     public static final TagKey<Item> GUT_YIELD = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fishing/gut_yield"));
     public static final ResourceKey<LootTable> WRECK_HAUL = ResourceKey.create(Registries.LOOT_TABLE,

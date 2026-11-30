@@ -1,4 +1,5 @@
 {
-  "_comment": "Trophy Mounts (Fishing 50, Angler, #818): a fish display is placed, and a catch mounted, only by an angler with the node. Placed, it is trophy furniture (exile/furniture/tide.json).",
-  "tide:fish_display": { "perk": "fishing.trophy_mounts", "on": "block" }
+  "_comment": "Trophy Mounts (Fishing 50, Angler, #818): a fish display is placed, and a catch mounted, only by an angler with the node. Placed, it is trophy furniture (exile/furniture/tide.json). Cold Water (Fishing 50, Deepwater, #1063): the permafrost hook, which chills the water it is cast into so cold-water fish bite, clips onto a rod only for an angler with the node.",
+  "tide:fish_display": { "perk": "fishing.trophy_mounts", "on": "block" },
+  "tide:permafrost_hook": { "perk": "fishing.cold_water", "on": "stack" }
 }

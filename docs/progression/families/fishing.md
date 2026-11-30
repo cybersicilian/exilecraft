@@ -51,7 +51,7 @@ The Fishing table on Tide (#353):
 | Clean Gut (Netter 70) | Every fish also gives one of each item in `#exile_core:fishing/gut_yield`: bone meal (fish meal) and fish oil (`skills/FishingPerks`, #819) |
 | Sea Legs (Deepwater 15) | Without it a line out from a boat under way snaps (`skills/FishingPerks`, #820) |
 | Wreck Diver (Deepwater 70) | A crate on the line also brings up a roll of the shipwreck tables (`exile_core:gameplay/fishing/wreck_diver`, #820) |
-| Fly Casting, Lure Making, Night Lines, Legend Seeker; Cast Net, Salvage Hook, Fish Traps, Fleetmaster; Cold Water | Not yet: each has its own issue (most need a Tide fork change or a new block; Cold Water waits on the permafrost hook becoming a Tinkers rod part, #349) |
+| Fly Casting, Lure Making, Night Lines, Legend Seeker; Cast Net, Salvage Hook, Fish Traps, Fleetmaster | Not yet: each has its own issue (most need a Tide fork change or a new block). Cold Water landed (#1063): the permafrost hook clips on only with the node |
 
 ## What the data pack and configs change
 

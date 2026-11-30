@@ -110,7 +110,7 @@ tide,mob:tide:*,Tide fish,mob,0,Spawn by biome (Tide's spawn configs),,,,keep,no
 tide,tide:*_fishing_rod,Tide fishing rods,item,-,"Not offered: recipes cut (recipe_rules/tide.json), chest loot off (data/tide/loot_modifiers)",,,,cut,datapack,tconstruct:fishing_rod,"The Tinkers rod casts Tide's hook and takes its tackle by hand (Tide fork changes 5 and 7, #349); overrideVanillaRod=false"
 tide,tide:angling_table,Angling Table,block,-,Not offered: recipe cut (recipe_rules/tide.json),,,,cut,datapack,Tackle by hand on the Tinkers rod (Tide fork change 7),A menu for what a right-click does (#349)
 tide,tide:fishing_hook,Fishing Hook,item,0,Iron nugget,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
-tide,tide:permafrost_hook,Permafrost Hook,item,1,Ice (cold water),,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
+tide,tide:permafrost_hook,Permafrost Hook,item,1,Ice (cold water),,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349), only for an angler with Cold Water (#1063)
 tide,tide:lavaproof_hook,Lavaproof Hook,item,4,Nether materials,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
 tide,tide:fiery_hook,Fiery Hook,item,4,Blaze heat,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
 tide,tide:twilight_hook,Twilight Hook,item,4,Twilight Forest materials,,,,hook,fork,,Hook: changes which fish bite. Clips onto the Tinkers rod by hand (#349)
