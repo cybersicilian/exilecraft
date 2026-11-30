@@ -113,6 +113,9 @@ def species_systems(world, foods, kitchen, maps):
         for _, s in ins:
             for i in s:
                 used[i].update(outs)
+    def expand(keys):  # a data map key may be a tag ("#dynamictrees:seeds")
+        return set().union(*[world.resolve(W.tag_key(k[1:])) if k.startswith("#") else {k} for k in keys]) if keys else set()
+    compost, fuel = expand(maps["neoforge:item/compostables"]), expand(maps["neoforge:item/furnace_fuels"])
     feeds = {}
     for name, items in species.items():
         sys_ = set()
@@ -120,8 +123,8 @@ def species_systems(world, foods, kitchen, maps):
             if i in foods: sys_.add("meals")
             if i in kitchen or i in kitchen_in: sys_.add("kitchen")
             if i in alchemy: sys_.add("alchemy")
-            if i in maps["neoforge:item/compostables"]: sys_.add("soil")
-            if i in maps["neoforge:item/furnace_fuels"]: sys_.add("fuel")
+            if i in compost: sys_.add("soil")
+            if i in fuel: sys_.add("fuel")
             if used.get(i, set()) - items: sys_.add("crafting")
         feeds[name] = (sys_, items)
     return feeds
