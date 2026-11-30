@@ -2870,3 +2870,28 @@ the measure of success is the curve.
    one place hunger bites before starving, it costs no code, and stamina already decides everything above it.
 8. **#84's draft numbers stand (rule 10).** Stomach size, density cap 100, spoilage days and the cuisine curve are
    drafts in `RulesConfig.DEFAULTS`; nothing waits on tuning them. Tune in play (#672, #673).
+## XP sources lane xp3: stations, wave two, vehicles, senses (#1030, #915, #956, #744, #1029, 30 Nov 2026)
+1. **A station's craft pays its recipe type's row.** Any recipe a mod credits to a player through vanilla's
+   `triggerRecipeCrafted` (the "recipe crafted" advancement hook) pays the `exile/act_xp` row named by its recipe type
+   (`event/StationActs`). Botania reports this way, so the mana pool (3), petal apothecary (4), runic altar (6) and terra
+   plate (12) train Arcana from `act_xp/botania.json` with no Botania code. The crafting table and furnace report too;
+   their types have no row (crafting XP stays `recipe_skills`). Ars' apparatus (6, a craft started), scribe's table
+   (8, a glyph set) and ritual brazier (8, a ritual lit) pay from compat mixins; the blood altar (4 + 2 per tier) pays
+   the nearest survival player within 8 blocks, the one tending it, since the altar runs on its own.
+2. **Wild plants are Foraging.** Every `skill_xp` row for a `wild_*` plant, and the wild bushes (hazelnut, foul berry,
+   dry bush, wild sunflower and vines, Aether berry bush), pays Foraging instead of Farming (#915). Sown crops stay
+   Farming.
+3. **Second-wave acts (#915):** milking a cow or goat pays Husbandry 2, at most every 10 s (a cow milks without end);
+   mounting a hunt trophy pays Hunting 15, the first of each species; healing another player with an Iron's spell pays
+   Warding 3 + 1 per heart (up to ten); NTGL's rounds are Gunnery's (`projectiles/guns`). Create Big Cannons' shot
+   stays Siegecraft's job, not Gunnery's.
+4. **Driving a machine trains Exploration and Engineering (#956):** any vehicle that is no boat or mount (a minecart,
+   a train or contraption, an Offroad car) pays both, 4 per 50 m, whether you steer it or it has no driver; riding while
+   someone else steers is still Hitchhiking. A minecart passenger, Hitchhiking before, now drives.
+5. **Farming's yield bonus covers animals (#744):** a farm animal a player kills (no pet) may drop one more of its
+   first drop, at the same chance as a ripe crop.
+6. **The senses draughts (#1029)** show what they sense as particles only the drinker sees, sampled once a second:
+   dowsing marks groundwater on the ground above it, starwatch raises pillars over fallen stars within 96 blocks,
+   clearsight makes invisible creatures shimmer, soulsight trails soul fire over the undead and the place you last died,
+   the weatherglass reads the coming weather on the action bar every 30 s. Silvertongue takes a tenth off per grade, up
+   to half, at villagers and Exile Commons' shops and market stalls.
