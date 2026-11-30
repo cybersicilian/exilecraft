@@ -25,7 +25,7 @@ from PIL import Image, ImageDraw
 # the busiest vanilla item sprites about 20; saturation of vanilla's most vivid items about 0.7).
 MAX_COLOURS = 24
 MAX_SAT = 0.78
-DITHER_SHARE = 0.18
+DITHER_SHARE = 0.10  # share of a 2-D checker; a 4-row dithered band in a 16x16 scores 0.12
 BLACK = 24  # luminance below this is "pure black"
 
 
@@ -60,9 +60,13 @@ def measure(path: Path) -> Report:
     colours = len({tuple(p) for p in px.astype(int)}) if len(px) else 0
     sat = float(np.mean([colorsys.rgb_to_hsv(*(p / 255))[1] for p in px])) if len(px) else 0.0
     lum = _lum(rgb)
-    # dithering: pixels whose 4 neighbours all differ from them in the same direction, in a checker pattern
-    q = np.round(lum / 24)
-    checker = (q != np.roll(q, 1, 0)) & (q != np.roll(q, 1, 1)) & (q == np.roll(np.roll(q, 1, 0), 1, 1))
+    # dithering: a pixel inside a 2-D checker, unlike its four orthogonal neighbours and like all four diagonal ones.
+    # A clean 45-degree edge, line or outlined stroke runs along one diagonal only, so it is not dither (#802).
+    q = np.where(solid, np.round(lum / 24), -1)
+    up, down = np.roll(q, 1, 0), np.roll(q, -1, 0)
+    checker = ((q != up) & (q != down) & (q != np.roll(q, 1, 1)) & (q != np.roll(q, -1, 1))
+               & (q == np.roll(up, 1, 1)) & (q == np.roll(up, -1, 1))
+               & (q == np.roll(down, 1, 1)) & (q == np.roll(down, -1, 1)))
     dither = float(np.mean(checker[solid])) if solid.any() else 0.0
     h, w = lum.shape
     yy, xx = np.mgrid[0:h, 0:w]
