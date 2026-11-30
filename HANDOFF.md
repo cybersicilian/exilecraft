@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 09:48 MST, by local-agent-mode-eng-journal: Progression paced and softened: recipe_skills levels now botch instead of refusing (ReachRules; only bosses hard-gate, README rule 12), and docs/progression/pacing.json + tools/progression/pacing.py moved ~400 rows out… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 10:37 MST, by local-agent-mode-eng-journal: Pacing batch 2 landed on main (d5958b89): README rule 12 restated (smooth curve is the goal; soft gates by default, hard locks allowed). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -266,11 +266,9 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-30 09:48 MST** · local-agent-mode-eng-journal · `h-0025f2` — Progression paced and softened: recipe_skills levels now botch instead of refusing (ReachRules; only bosses hard-gate, README rule 12), and docs/progression/pacing.json + tools/progression/pacing.py moved ~400 rows out of Acts 0-1 into Acts 1-3 with soft keys… **Next:** #1086 in-world check of soft gates (game slot, or fold into #632); #1084 more pacing moves for the Act 6-7 valleys and Act 9 crowd; #1085 soft Cooking gate on machine-cooked dishes with #704; #1087 s… **Issues:** opened #1084, #1085, #1086, #1087.
-- **2026-11-30 09:17 MST** · local-agent-mode-eng-journal · `h-0023be` — Lean Exo (PR #2871 into user/Ian, not installed). **Next:** Install #2871 through the pipeline. **Issues:** opened #2862, #2863, #2864, #2865, #2866.
-- **2026-11-30 07:36 MST** · codex-mcp-client · `h-663d27` — Merged main into lane3/mods-a, reconciled progression conflicts and refreshed pack hashes. **Next:** Composite can integrate the branch; indexed regeneration and in-world checks remain under existing project issues.
-- **2026-11-30 07:13 MST** · local-agent-mode-eng-journal · `h-c2e783` — Mod wave 1130 landed on main (09f3f257). **Next:** #1050: boot both mods through the game slot, check the owner layer, warband cap, minion_kill (make it a GameTest), Propulsion fuels and wings; then a full tools/progression/regen.sh so coverage.md li… **Issues:** opened #1050.
-- **2026-11-30 06:23 MST** · codex-mcp-client · `h-4e0549` — Resolved the in-progress origin/main merge and merged current local main, retaining both alchemy and genomics design calls and the redwood recovery handoff. **Next:** Redwood client art review remains #297; recovered originals remain in commit 428be764.
+- **2026-11-30 10:37 MST** · local-agent-mode-eng-journal · `h-8f1eed` — Pacing batch 2 landed on main (d5958b89): README rule 12 restated (smooth curve is the goal; soft gates by default, hard locks allowed).
+- **2026-11-30 10:31 MST** · codex-mcp-client · `h-31a216` — Preserved 17 telemetry UX files in 392531abc2; fixed plural helper call sites and merged user/Ian, preserving touch-accessible relationship actions. **Next:** Integrate branch after validating client build with matching @tpd/office dependency; focused plural and UI tests passed.
+- **2026-11-30 10:15 MST** · codex-mcp-client · `h-16929e` — Recovered #6153 bounded event delivery and notice checks, merged user/Ian; fixed tracking of queued deliveries and expired reentrant permits with focused tests. **Next:** Verify database-backed delivery, server build and seven-day production timeout criterion under #6153; private registry returned 403 and local database was starting.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
