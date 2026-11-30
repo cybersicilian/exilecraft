@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the industry weave: every declared hand-off between the tech mods exists in the pack's effective recipes.
 
-    python3 tools/progression/check_weave.py --index DIR [--weave FILE] [--out FILE]
+    python3 tools/progression/check_weave.py --index DIR [--weave FILE] [--out FILE] [--check]   (--check: write nothing)
 
 Reads docs/progression/weave.json (the declared spine) and the effective recipes (world.py: jar recipes, minus the data
 pack's disabled ones, plus its own). Reports:
@@ -22,7 +22,7 @@ from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json, os, sys
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import world
+import world, split_report
 
 WEAVE = os.path.join(world.ROOT, "docs/progression/weave.json")
 REPORT = os.path.join(world.ROOT, "docs/progression/weave.md")
@@ -150,8 +150,12 @@ def main(argv):
     for (cm, sm), labels in sorted(examples.items()):
         lines.append(f"- {industry[cm]} ← {industry[sm]}: " + ", ".join(f"`{l}`" for l in sorted(labels)[:6]))
     lines += ["", "## Open calls", ""] + [f"- {c}" for c in spec.get("open_calls", [])]
-    open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
-    print(f"{sum(1 for l in lines if l.startswith('| OK'))} OK, {failed} failing; islands: {', '.join(islands) or 'none'}; wrote {os.path.relpath(out, world.ROOT)}")
+    text = "\n".join(lines) + "\n"
+    # split into parts past the size limit, as the committed report is (split_report.py); --check writes nothing (#1069)
+    stale = split_report.check(out, text) if "--check" in argv else split_report.write(out, text)
+    print(f"{os.path.relpath(out, world.ROOT)}: " + ("up to date" if not stale else
+          f"{len(stale)} file(s) " + ("would change (run without --check to rewrite)" if "--check" in argv else "rewritten")))
+    print(f"{sum(1 for l in lines if l.startswith('| OK'))} OK, {failed} failing; islands: {', '.join(islands) or 'none'}; " + ("checked " if "--check" in argv else "wrote ") + os.path.relpath(out, world.ROOT))
     for l in lines:
         if l.startswith(("| MISSING", "| ACT", "| UNINDEXED", "| ONE-WAY")):
             print(l)

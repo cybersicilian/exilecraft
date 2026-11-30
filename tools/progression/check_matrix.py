@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the compatibility matrix: every content mod's subsystems have a place, a role and links into the rest.
 
-    python3 tools/progression/check_matrix.py --index DIR [--out FILE]
+    python3 tools/progression/check_matrix.py --index DIR [--out FILE] [--check]   (--check: report, write nothing)
     python3 tools/progression/check_matrix.py --format      (rewrite the family files in their house layout)
 
 Reads docs/progression/matrix/*.json (one file per family; schema in docs/progression/matrix/README.md) and the
@@ -25,7 +25,7 @@ import glob, json, os, sys
 from collections import Counter, defaultdict
 from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import world, check_weave
+import world, check_weave, split_report
 
 MATRIX = os.path.join(world.ROOT, "docs/progression/matrix")
 REPORT = os.path.join(world.ROOT, "docs/progression/matrix.md")
@@ -215,12 +215,16 @@ def main(argv):
     L += [f"| {c} | {s} | {n} | " + ", ".join(f"`{l}`" for l in sorted(examples[(c, s)])[:4]) + " |" for c, s, n in seams]
     L += ["", "## Excluded", "", "| Mod | Family | Why |", "| --- | --- | --- |"]
     L += [f"| `{m}` | {f} | {why} |" for m, (f, why) in sorted(excluded.items())]
-    open(out, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    text = "\n".join(L) + "\n"
+    # split into parts past the size limit, as the committed report is (split_report.py); --check writes nothing (#1069)
+    stale = split_report.check(out, text) if "--check" in argv else split_report.write(out, text)
+    print(f"{os.path.relpath(out, world.ROOT)}: " + ("up to date" if not stale else
+          f"{len(stale)} file(s) " + ("would change (run without --check to rewrite)" if "--check" in argv else "rewritten")))
 
     failing = sum(len(v) for _, v in problems)
     print(f"{len(mods)} mods, {len(subs)} subsystems, {len(links)} links; parts "
           + ", ".join(f"{n} {st}" for st, n in Counter(p[0] for p in parts).items())
-          + f"; {len(orphans)} orphans, {len(gaps)} gaps, {len(seams)} undeclared seams; {failing} problems; wrote {os.path.relpath(out, world.ROOT)}")
+          + f"; {len(orphans)} orphans, {len(gaps)} gaps, {len(seams)} undeclared seams; {failing} problems; " + ("checked " if "--check" in argv else "wrote ") + os.path.relpath(out, world.ROOT))
     for title, rows in problems:
         for r in rows[:40]:
             print(f"{title}: {r}")
