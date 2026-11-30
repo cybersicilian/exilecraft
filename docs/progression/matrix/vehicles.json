@@ -5,35 +5,15 @@
     "aeroworks": {
       "name": "Create: Aeroworks",
       "subsystems": {
-        "cockpit": {
-          "name": "Gyroscopes, servos and the cockpit",
-          "pillar": "move",
-          "act": 4,
+        "cockpit": {"name": "Gyroscopes, servos and the cockpit", "pillar": "move", "act": 4,
           "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles on redstone links.",
+          "leaf": "control: nothing is made from it",
           "takes": [
-            {
-              "from": "aeronautics:airships",
-              "via": "host",
-              "what": "the assembled ship it steadies and steers"
-            },
-            {
-              "from": "create:kinetics",
-              "via": "power",
-              "what": "rotation for the gyroscope"
-            },
-            {
-              "from": "create:signals",
-              "via": "hook",
-              "what": "module outputs on redstone link frequencies"
-            },
-            {
-              "from": "exile_core:skills",
-              "via": "gate",
-              "what": "Engineering 22"
-            }
-          ],
-          "leaf": "control: nothing is made from it"
-        }
+            {"from": "aeronautics:airships", "via": "host", "what": "the assembled ship it steadies and steers"},
+            {"from": "create:kinetics", "via": "power", "what": "rotation for the gyroscope"},
+            {"from": "create:signals", "via": "hook", "what": "module outputs on redstone link frequencies"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+          ]}
       }
     },
     "create_hypertube": {

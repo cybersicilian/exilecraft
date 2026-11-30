@@ -5,30 +5,14 @@
     "mysticalagradditions": {
       "name": "Mystical Agradditions",
       "subsystems": {
-        "insanium": {
-          "name": "Insanium and the boss seeds",
-          "pillar": "make",
-          "act": 9,
+        "insanium": {"name": "Insanium and the boss seeds", "pillar": "make", "act": 9,
           "role": "A sixth grist above pure grist that grows the boss materials (Nether Stars, Dragon Eggs, Gaia Spirits), plus one paxel per grist.",
+          "leaf": "boss materials without the fight, at the end of the ladder",
           "takes": [
-            {
-              "from": "mysticalagriculture:resource_crops",
-              "via": "host",
-              "what": "the infusion altar, grist and farmland"
-            },
-            {
-              "from": "oritech:machines",
-              "via": "material",
-              "what": "a Prometheum ingot per Insanium"
-            },
-            {
-              "from": "exile_core:skills",
-              "via": "gate",
-              "what": "Farming 65"
-            }
-          ],
-          "leaf": "boss materials without the fight, at the end of the ladder"
-        }
+            {"from": "mysticalagriculture:resource_crops", "via": "host", "what": "the infusion altar, grist and farmland"},
+            {"from": "oritech:machines", "via": "material", "what": "a Prometheum ingot per Insanium"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 65"}
+          ]}
       }
     },
     "dynamictrees": {
