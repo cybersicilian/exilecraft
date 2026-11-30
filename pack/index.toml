@@ -644,7 +644,7 @@ metafile = true
 
 [[files]]
 file = "mods/almanac.pw.toml"
-hash = "48dc30b2906d2a2523443d47395d4d222390297fafbc24e3d2658479e0b4b0a5"
+hash = "251d6b4f85e9436a0a5a978e35666788065c4352974f01071130107f8812e620"
 metafile = true
 
 [[files]]
@@ -1324,7 +1324,7 @@ metafile = true
 
 [[files]]
 file = "mods/crops-love-rain.pw.toml"
-hash = "330afccb46443c0dd5ec8c5fa5f03e8694db62f7c7ca362338cff8241b83378b"
+hash = "0629512cb2ddbaa2f022b2d9f8c5eb583226ea4baec09039a66983f1012c55a6"
 metafile = true
 
 [[files]]
@@ -1754,7 +1754,7 @@ metafile = true
 
 [[files]]
 file = "mods/healing-campfire.pw.toml"
-hash = "742d709975ec28bb22491d3abb5bc3009fbd75b8ccb2751b54f4e359a7018e73"
+hash = "40d864c1d08edc2cc41ad9e58803c22e23f20309932b4ac0726e0a99348cbe9d"
 metafile = true
 
 [[files]]
@@ -2049,7 +2049,7 @@ metafile = true
 
 [[files]]
 file = "mods/lmd.pw.toml"
-hash = "3a7ce6901bb81cff9fe73366613defe50708cb401dc03daa27e7abe918089d7b"
+hash = "80da9a0429682809b417e1f706aa43d6345b73e3581afe7be50b95b2aa7f2297"
 metafile = true
 
 [[files]]
@@ -2609,7 +2609,7 @@ metafile = true
 
 [[files]]
 file = "mods/the-lost-castle.pw.toml"
-hash = "bed358ef794f4da33902e1be98f6c601aab959c214df1bddbc2014a5d2e79417"
+hash = "e9516367cf0cd25ceb121d9a72a9dcdd3e4a756c1fe1e45082d6622132a76399"
 metafile = true
 
 [[files]]
