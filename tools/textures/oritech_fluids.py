@@ -9,6 +9,8 @@ through one ramp. Frame counts match the shipped .mcmeta files, which stay as th
 - molten_metal_flow: the same greys, stretched down the flow and scrolling 2 px a frame.
 - fluid_roiling_plasma (Sheol fire): the ember ramp, heat being the one colour that may glow; fast churn.
 - fluid_strange_mixture (strange matter, and the Shrinker's surface): its own plum ramp, slow swirl.
+- fluid_molten (heavy oil, naphtha), fluid_steam (steam, diesel) and fluid_strange_pale_2 (fuel, biofuel): tinted
+  by Oritech per fluid, so drawn in the tint greys too (#1067). Steam keeps to the pale end and broad pools.
 
     python3 tools/textures/oritech_fluids.py                      # write the textures
     python3 tools/textures/oritech_fluids.py --sheet review.png   # plus before/after frames at 4x
@@ -52,6 +54,9 @@ FLUIDS: dict[str, Fluid] = {
     "molten_metal_flow": Fluid(TINT_GREY, [1, 2, 4, 4, 2, 1], 16, size=32, grain=1, stretch=3, scroll=2, seed=8002),
     "fluid_roiling_plasma": Fluid(RAMPS["ember"], [1, 2, 3, 3, 3, 1], 30, grain=2, seed=8003),
     "fluid_strange_mixture": Fluid(RAMPS["strange_matter"], [3, 4, 4, 2, 1, 1, 0.5], 30, grain=3, seed=8004),
+    "fluid_molten": Fluid(TINT_GREY, [1, 2, 4, 4, 2, 1], 30, grain=2, seed=8005),
+    "fluid_steam": Fluid(TINT_GREY[2:], [1, 3, 4, 2], 30, grain=3, seed=8006),
+    "fluid_strange_pale_2": Fluid(TINT_GREY, [1, 2, 4, 4, 2, 1], 30, grain=3, seed=8007),
 }
 
 
