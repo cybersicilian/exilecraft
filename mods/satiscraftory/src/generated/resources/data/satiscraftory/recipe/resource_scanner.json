@@ -2,10 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": "satiscraftory:cable",
-    "P": "satiscraftory:iron_plate",
-    "R": "satiscraftory:iron_rod",
-    "W": "satiscraftory:wire"
+    "C": {
+      "item": "satiscraftory:cable"
+    },
+    "P": {
+      "item": "satiscraftory:iron_plate"
+    },
+    "R": {
+      "item": "satiscraftory:iron_rod"
+    },
+    "W": {
+      "item": "satiscraftory:wire"
+    }
   },
   "pattern": [
     "W W",

@@ -31,7 +31,7 @@ public final class DemolitionSelectionManager {
      * Toggles a canonical building position in/out of the player's selection
      */
     public static boolean toggle(ServerPlayer player, BlockPos canonicalPos) {
-        LinkedHashSet<BlockPos> selection = SELECTIONS.computeIfAbsent(player.getUUID(), _ -> new LinkedHashSet<>());
+        LinkedHashSet<BlockPos> selection = SELECTIONS.computeIfAbsent(player.getUUID(), unused -> new LinkedHashSet<>());
 
         if (selection.remove(canonicalPos)) {
             sync(player, selection);
@@ -49,7 +49,7 @@ public final class DemolitionSelectionManager {
 
     public static void onHoldPing(ServerPlayer player) {
         UUID id = player.getUUID();
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
 
         LinkedHashSet<BlockPos> selection = SELECTIONS.get(id);
         if (selection == null || selection.isEmpty()) return;

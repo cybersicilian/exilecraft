@@ -7,7 +7,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.ArrayList;
@@ -16,10 +16,10 @@ import java.util.List;
 /**
  * The material cost required to place a building (used by build gun)
  */
-public record BuildingCost(Identifier id, Identifier buildingItemId, List<RecipeIngredient> inputs) {
+public record BuildingCost(ResourceLocation id, ResourceLocation buildingItemId, List<RecipeIngredient> inputs) {
     public static final StreamCodec<ByteBuf, BuildingCost> STREAM_CODEC = StreamCodec.composite(
-            Identifier.STREAM_CODEC, BuildingCost::id,
-            Identifier.STREAM_CODEC, BuildingCost::buildingItemId,
+            ResourceLocation.STREAM_CODEC, BuildingCost::id,
+            ResourceLocation.STREAM_CODEC, BuildingCost::buildingItemId,
             RecipeIngredient.STREAM_CODEC.apply(ByteBufCodecs.list()), BuildingCost::inputs,
             BuildingCost::new
     );
@@ -30,13 +30,13 @@ public record BuildingCost(Identifier id, Identifier buildingItemId, List<Recipe
         }
     }
 
-    public record Data(Identifier buildingItemId, List<RecipeIngredient> inputs) {
+    public record Data(ResourceLocation buildingItemId, List<RecipeIngredient> inputs) {
         public static final Codec<Data> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Identifier.CODEC.fieldOf("buildingItemId").forGetter(Data::buildingItemId),
+                ResourceLocation.CODEC.fieldOf("buildingItemId").forGetter(Data::buildingItemId),
                 RecipeIngredient.CODEC.listOf().fieldOf("inputs").forGetter(Data::inputs)
         ).apply(i, Data::new));
 
-        public BuildingCost withId(Identifier id) {
+        public BuildingCost withId(ResourceLocation id) {
             return new BuildingCost(id, buildingItemId, inputs);
         }
 
@@ -45,10 +45,10 @@ public record BuildingCost(Identifier id, Identifier buildingItemId, List<Recipe
         }
 
         public static class Builder {
-            private final Identifier buildingItemId;
+            private final ResourceLocation buildingItemId;
             private final List<RecipeIngredient> inputs = new ArrayList<>();
 
-            private Builder(Identifier buildingId) {
+            private Builder(ResourceLocation buildingId) {
                 this.buildingItemId = buildingId;
             }
 

@@ -26,17 +26,17 @@ public class SCBlocks {
     public static final DeferredBlock<PowerPoleBlock> POWER_POLE_MK1 = registerPowerPole("power_pole_mk1");
     public static final DeferredBlock<GeneratorBlock> BIOMASS_BURNER = BLOCKS.registerBlock("biomass_burner",
             properties -> new BiomassBurnerBlock(properties, SCGeneratorTypes.BIOMASS, 30d),
-            () -> BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2f)
                     .noOcclusion()
-                    .isViewBlocking((_, _, _) -> false)
+                    .isViewBlocking((unused, unused2, unused3) -> false)
     );
 
     private static DeferredBlock<BeltBlock> registerBelt(String id, float speed) {
         return BLOCKS.registerBlock(id,
                 properties -> new BeltBlock(properties, BeltConstants.getScaledBeltSpeed(speed)),
-                () -> BlockBehaviour.Properties.of()
+                BlockBehaviour.Properties.of()
                         .noOcclusion()
                         .mapColor(MapColor.STONE)
                         .strength(2f)
@@ -46,7 +46,7 @@ public class SCBlocks {
     public static DeferredBlock<ResourceNodeBlock> registerResourceNode(String name, Item resource) {
         return BLOCKS.registerBlock(name+"_resource_node",
                 properties -> new ResourceNodeBlock(properties, ItemUtils.idOf(resource)),
-                () -> BlockBehaviour.Properties.of()
+                BlockBehaviour.Properties.of()
                         .mapColor(MapColor.STONE)
                         .strength(-1f, 360_000f)
                         .noLootTable()
@@ -56,22 +56,22 @@ public class SCBlocks {
     private static DeferredBlock<MinerBlock> registerMiner(String id, long intervalTicks) {
         return BLOCKS.registerBlock(id,
                 properties -> new MinerBlock(properties, intervalTicks),
-                () -> BlockBehaviour.Properties.of()
+                BlockBehaviour.Properties.of()
                         .mapColor(MapColor.METAL)
                         .strength(2f)
                         .noOcclusion()
-                        .isViewBlocking((_, _, _) -> false)
+                        .isViewBlocking((unused, unused2, unused3) -> false)
         );
     }
 
     private static DeferredBlock<PowerPoleBlock> registerPowerPole(String id) {
         return BLOCKS.registerBlock(id,
                 PowerPoleBlock::new,
-                () -> BlockBehaviour.Properties.of()
+                BlockBehaviour.Properties.of()
                         .mapColor(MapColor.METAL)
                         .strength(2f)
                         .noOcclusion()
-                        .isViewBlocking((_, _, _) -> false)
+                        .isViewBlocking((unused, unused2, unused3) -> false)
         );
     }
 }

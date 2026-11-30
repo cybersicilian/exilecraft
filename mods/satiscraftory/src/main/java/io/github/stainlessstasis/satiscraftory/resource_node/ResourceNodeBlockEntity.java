@@ -3,24 +3,26 @@ package io.github.stainlessstasis.satiscraftory.resource_node;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import io.github.stainlessstasis.manifold.port.ValueInput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import io.github.stainlessstasis.manifold.port.ValueOutput;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
 public class ResourceNodeBlockEntity extends BlockEntity {
-    public static final Identifier DEFAULT_RESOURCE_TYPE = ItemUtils.idOf(Items.RAW_IRON);
+    public static final ResourceLocation DEFAULT_RESOURCE_TYPE = ItemUtils.idOf(Items.RAW_IRON);
     public static final ResourceNodePurity DEFAULT_PURITY = ResourceNodePurity.NORMAL;
 
-    private Identifier resourceType = DEFAULT_RESOURCE_TYPE;
-    private @Nullable Identifier nodeTypeId = null;
+    private ResourceLocation resourceType = DEFAULT_RESOURCE_TYPE;
+    private @Nullable ResourceLocation nodeTypeId = null;
     private ResourceNodePurity purity = DEFAULT_PURITY;
     private @Nullable BlockPos minerPos = null;
 
@@ -32,11 +34,11 @@ public class ResourceNodeBlockEntity extends BlockEntity {
         super(SCBlockEntities.RESOURCE_NODE_MARKER.get(), pos, state);
     }
 
-    public Identifier getResourceType() {
+    public ResourceLocation getResourceType() {
         return resourceType;
     }
 
-    public void setResourceType(Identifier resourceType) {
+    public void setResourceType(ResourceLocation resourceType) {
         this.resourceType = resourceType;
         setChanged();
     }
@@ -50,11 +52,11 @@ public class ResourceNodeBlockEntity extends BlockEntity {
         setChanged();
     }
 
-    public @Nullable Identifier getNodeTypeId() {
+    public @Nullable ResourceLocation getNodeTypeId() {
         return nodeTypeId;
     }
 
-    public void setNodeTypeId(Identifier nodeTypeId) {
+    public void setNodeTypeId(ResourceLocation nodeTypeId) {
         this.nodeTypeId = nodeTypeId;
         setChanged();
     }
@@ -82,8 +84,9 @@ public class ResourceNodeBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(@NonNull ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+        super.saveAdditional(tag, registries);
+        ValueOutput output = new ValueOutput(tag, registries);
         output.putString("ResourceType", resourceType.toString());
         output.putString("Purity", purity.name());
         if (nodeTypeId != null) {
@@ -93,12 +96,13 @@ public class ResourceNodeBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(@NonNull ValueInput input) {
-        super.loadAdditional(input);
-        resourceType = Identifier.parse(input.getStringOr("ResourceType", DEFAULT_RESOURCE_TYPE.toString()));
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+        super.loadAdditional(tag, registries);
+        ValueInput input = new ValueInput(tag, registries);
+        resourceType = ResourceLocation.parse(input.getStringOr("ResourceType", DEFAULT_RESOURCE_TYPE.toString()));
         purity = ResourceNodePurity.valueOf(input.getStringOr("Purity", DEFAULT_PURITY.name()));
         String nodeTypeString = input.getStringOr("NodeTypeId", "");
-        nodeTypeId = nodeTypeString.isEmpty() ? null : Identifier.parse(nodeTypeString);
+        nodeTypeId = nodeTypeString.isEmpty() ? null : ResourceLocation.parse(nodeTypeString);
 
         long storedMinerPos = input.getLongOr("MinerPos", Long.MIN_VALUE);
         minerPos = storedMinerPos == Long.MIN_VALUE ? null : BlockPos.of(storedMinerPos).immutable();

@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public abstract class MultiblockRenderer<T extends BlockEntity, S extends MultiblockRenderState> implements BlockEntityRenderer<T> {
     /** 26.1's EntityModel.MODEL_Y_OFFSET (the 1.501 a living-entity renderer translates by). */
-    private static final float MODEL_Y_OFFSET = -1.501f;
+    public static final float MODEL_Y_OFFSET = -1.501f;
 
     protected abstract MultiblockShape shape();
     public abstract ResourceLocation getTexture();

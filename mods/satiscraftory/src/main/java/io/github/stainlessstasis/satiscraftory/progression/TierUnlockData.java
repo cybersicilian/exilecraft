@@ -3,10 +3,12 @@ package io.github.stainlessstasis.satiscraftory.progression;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
+import io.github.stainlessstasis.manifold.port.SavedDataType;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -18,8 +20,13 @@ public class TierUnlockData extends SavedData {
             TierUnlock.UNLOCKED_BY_DEFAULT
     );
 
+    @Override // 1.21.1 port: SavedData saves itself; the codec lives in TYPE
+    public @org.jetbrains.annotations.NotNull CompoundTag save(@org.jetbrains.annotations.NotNull CompoundTag tag, HolderLookup.@org.jetbrains.annotations.NotNull Provider registries) {
+        return TYPE.save(this, tag, registries);
+    }
+
     public static final SavedDataType<TierUnlockData> TYPE = new SavedDataType<>(
-            Identifier.fromNamespaceAndPath(Satiscraftory.MODID, "tier_unlocks"),
+            ResourceLocation.fromNamespaceAndPath(Satiscraftory.MODID, "tier_unlocks"),
             TierUnlockData::new,
             RecordCodecBuilder.create(instance -> instance.group(
                     Codec.INT.fieldOf("tier").forGetter(unlockData -> unlockData.tier),
@@ -34,7 +41,7 @@ public class TierUnlockData extends SavedData {
 
     public static TierUnlockData get(ServerLevel level) {
         ServerLevel overworld = level.getServer().overworld();
-        return overworld.getDataStorage().computeIfAbsent(TYPE);
+        return TYPE.get(overworld.getDataStorage());
     }
 
     private static TierUnlockData fromLoaded(int tier, List<TierUnlock> unlocks) {

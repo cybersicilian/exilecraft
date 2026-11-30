@@ -17,7 +17,7 @@ public class ResourceNodeFixer {
     public static void onChunkLoad(ChunkEvent.Load event) {
         if (!(event.getLevel() instanceof ServerLevel serverLevel)) return;
 
-        LevelChunk chunk = event.getChunk();
+        if (!(event.getChunk() instanceof LevelChunk chunk)) return; // 1.21.1 port: getChunk() is a ChunkAccess
         ChunkPos chunkPos = chunk.getPos();
         ResourceNodeData data = ResourceNodeData.get(serverLevel);
         var cachedNodes = data.getNodesInChunk(serverLevel.dimension(), chunkPos);

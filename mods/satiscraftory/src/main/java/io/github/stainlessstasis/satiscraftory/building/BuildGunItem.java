@@ -20,7 +20,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -37,8 +37,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -46,15 +46,15 @@ import java.util.Map;
 import java.util.UUID;
 
 public class BuildGunItem extends Item {
-    private static final Map<UUID, Identifier> selectedBlockByPlayer = new HashMap<>();
-    private static @Nullable Identifier clientSelectedId;
+    private static final Map<UUID, ResourceLocation> selectedBlockByPlayer = new HashMap<>();
+    private static @Nullable ResourceLocation clientSelectedId;
 
     public BuildGunItem(Properties properties) {
         super(properties.stacksTo(1));
     }
 
     @Override
-    public @NonNull InteractionResult useOn(UseOnContext context) {
+    public @NotNull InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         if (!(player instanceof ServerPlayer serverPlayer) || !(context.getLevel() instanceof ServerLevel)) {
             return InteractionResult.SUCCESS; // success is intended to be here so client doesnt open block menus
@@ -62,7 +62,7 @@ public class BuildGunItem extends Item {
 
         if (player.isCrouching()) {
             cycleSelection(serverPlayer);
-            return InteractionResult.SUCCESS_SERVER;
+            return InteractionResult.SUCCESS;
         }
 
         BlockItem selected = getSelectedBlockItem(serverPlayer);
@@ -86,7 +86,7 @@ public class BuildGunItem extends Item {
 
         if (markedPos == null || !markedPos.dimension().equals(player.level().dimension())) {
             LaneMarker.mark(player, clickedPos);
-            return InteractionResult.SUCCESS_SERVER;
+            return InteractionResult.SUCCESS;
         }
 
         Boolean axisHint = LaneMarker.getAxisHint(player);
@@ -108,7 +108,7 @@ public class BuildGunItem extends Item {
             }
         }
 
-        Identifier selectedId = BuiltInRegistries.ITEM.getKey(selected);
+        ResourceLocation selectedId = BuiltInRegistries.ITEM.getKey(selected);
         BuildingCost baseCost = BuildingCosts.get(selectedId);
         boolean buildingCostsEnabled = SatiscraftoryConfig.BUILDING_COSTS.getAsBoolean();
 
@@ -148,11 +148,11 @@ public class BuildGunItem extends Item {
         }
 
         playPlacementSound(player, positions.getFirst());
-        return InteractionResult.SUCCESS_SERVER;
+        return InteractionResult.SUCCESS;
     }
 
     private static void playPlacementSound(ServerPlayer player, BlockPos blockPos) {
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
         BlockState placedState = level.getBlockState(blockPos);
         SoundType soundType = placedState.getSoundType();
         Vec3 pos = blockPos.getCenter();
@@ -168,7 +168,7 @@ public class BuildGunItem extends Item {
 
     private InteractionResult placeSelected(UseOnContext context, ServerPlayer player) {
         BlockItem selected = getSelectedBlockItem(player);
-        Identifier selectedId = BuiltInRegistries.ITEM.getKey(selected);
+        ResourceLocation selectedId = BuiltInRegistries.ITEM.getKey(selected);
 
         BuildingCost cost = BuildingCosts.get(selectedId);
         boolean buildingCostsEnabled = SatiscraftoryConfig.BUILDING_COSTS.getAsBoolean();
@@ -206,7 +206,7 @@ public class BuildGunItem extends Item {
             }
 
             playPlacementSound(player, placedPos);
-            return InteractionResult.SUCCESS_SERVER;
+            return InteractionResult.SUCCESS;
         }
 
         return InteractionResult.CONSUME;
@@ -237,7 +237,7 @@ public class BuildGunItem extends Item {
         }
     }
 
-    public static int countHeld(Inventory inventory, Identifier itemId) {
+    public static int countHeld(Inventory inventory, ResourceLocation itemId) {
         Item item = BuiltInRegistries.ITEM.getOptional(itemId).orElse(null);
         if (item == null) return 0;
 
@@ -249,7 +249,7 @@ public class BuildGunItem extends Item {
         return count;
     }
 
-    private static void removeHeld(Inventory inventory, Identifier itemId, int amount) {
+    private static void removeHeld(Inventory inventory, ResourceLocation itemId, int amount) {
         Item item = BuiltInRegistries.ITEM.getOptional(itemId).orElse(null);
         if (item == null) return;
 
@@ -266,19 +266,19 @@ public class BuildGunItem extends Item {
 
     private static void cycleSelection(ServerPlayer player) {
         UUID uuid = player.getUUID();
-        Identifier current = selectedBlockByPlayer.get(uuid);
+        ResourceLocation current = selectedBlockByPlayer.get(uuid);
         var buildingEntries = BuildingCatalog.allForCurrentTier(player.level());
 
         int index = current == null ? -1 : indexOf(current);
         int nextIndex = (index + 1) % buildingEntries.size();
 
-        Identifier nextId = buildingEntries.get(nextIndex).id();
+        ResourceLocation nextId = buildingEntries.get(nextIndex).id();
         selectedBlockByPlayer.put(uuid, nextId);
         syncSelection(player, nextId);
         LaneMarker.clear(player);
     }
 
-    private static int indexOf(Identifier id) {
+    private static int indexOf(ResourceLocation id) {
         var buildingEntries = BuildingCatalog.all();
         for (int i = 0; i < buildingEntries.size(); i++) {
             if (buildingEntries.get(i).id().equals(id)) return i;
@@ -286,7 +286,7 @@ public class BuildGunItem extends Item {
         return -1;
     }
 
-    public static void setSelectedBlock(ServerPlayer player, Identifier buildingItemId) {
+    public static void setSelectedBlock(ServerPlayer player, ResourceLocation buildingItemId) {
         selectedBlockByPlayer.put(player.getUUID(), buildingItemId);
         syncSelection(player, buildingItemId);
         LaneMarker.clear(player);
@@ -296,13 +296,13 @@ public class BuildGunItem extends Item {
         syncSelection(player, selectedBlockByPlayer.get(player.getUUID()));
     }
 
-    private static void syncSelection(ServerPlayer player, @Nullable Identifier selectedId) {
-        Identifier selection = selectedId != null ? selectedId : BuildingCatalog.getFirst().id();
+    private static void syncSelection(ServerPlayer player, @Nullable ResourceLocation selectedId) {
+        ResourceLocation selection = selectedId != null ? selectedId : BuildingCatalog.getFirst().id();
         PacketDistributor.sendToPlayer(player, new SelectedBuildingSyncPacket(selection));
     }
 
     public static BlockItem getSelectedBlockItem(Player player) {
-        Identifier selectedId = selectedBlockByPlayer.get(player.getUUID());
+        ResourceLocation selectedId = selectedBlockByPlayer.get(player.getUUID());
         if (selectedId != null) {
             BuildingCatalog.BuildingEntry entry = BuildingCatalog.byId(selectedId).orElse(null);
             if (entry != null) return entry.blockItem();
@@ -310,16 +310,16 @@ public class BuildGunItem extends Item {
         return BuildingCatalog.getFirst().blockItem();
     }
 
-    public static @Nullable Identifier getSelectedBlockId(Player player) {
+    public static @Nullable ResourceLocation getSelectedBlockId(Player player) {
         return selectedBlockByPlayer.get(player.getUUID());
     }
 
     public static @Nullable BuildingCost getSelectedBuildingCost(Player player) {
-        Identifier selectedId = BuiltInRegistries.ITEM.getKey(getSelectedBlockItem(player));
+        ResourceLocation selectedId = BuiltInRegistries.ITEM.getKey(getSelectedBlockItem(player));
         return BuildingCosts.get(selectedId);
     }
 
-    public static void applyClientSync(Identifier selectedId) {
+    public static void applyClientSync(ResourceLocation selectedId) {
         clientSelectedId = selectedId;
     }
 
@@ -332,7 +332,7 @@ public class BuildGunItem extends Item {
     }
 
     public static @Nullable BuildingCost getSelectedBuildingCostClientSide() {
-        Identifier selectedId = BuiltInRegistries.ITEM.getKey(getSelectedBlockItemClientSide());
+        ResourceLocation selectedId = BuiltInRegistries.ITEM.getKey(getSelectedBlockItemClientSide());
         return BuildingCosts.getClientSide(selectedId);
     }
 }

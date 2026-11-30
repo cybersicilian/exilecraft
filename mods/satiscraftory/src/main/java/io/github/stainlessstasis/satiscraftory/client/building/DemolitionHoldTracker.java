@@ -15,8 +15,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(modid = Satiscraftory.MODID, value = Dist.CLIENT)
 public final class DemolitionHoldTracker {
@@ -45,7 +45,7 @@ public final class DemolitionHoldTracker {
         if (active) {
             int ticks = Math.min(DemolitionSelectionManager.clientHoldTicks() + 1, DemolitionSelectionManager.HOLD_TICKS_TO_DEMOLISH);
             DemolitionSelectionManager.setClientHoldTicks(ticks);
-            ClientPacketDistributor.sendToServer(new DemolitionHoldPingPacket());
+            PacketDistributor.sendToServer(new DemolitionHoldPingPacket());
         } else {
             DemolitionSelectionManager.setClientHoldTicks(0);
         }

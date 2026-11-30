@@ -18,10 +18,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import io.github.stainlessstasis.manifold.port.ValueInput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import io.github.stainlessstasis.manifold.port.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -46,7 +48,7 @@ public class BiomassBurnerBlockEntity extends GeneratorBlockEntity
 
     public BiomassBurnerBlockEntity(BlockPos pos, BlockState state) {
         super(SCBlockEntities.BIOMASS_BURNER.get(), pos, state);
-        this.cableAnchorPos = new Vec3(getBlockPos()).add(getCableOffset(state, CABLE_ANCHOR_LOCAL_OFFSET));
+        this.cableAnchorPos = Vec3.atLowerCornerOf(getBlockPos()).add(getCableOffset(state, CABLE_ANCHOR_LOCAL_OFFSET));
 
         Direction facing = DirectionalOffset.facingOf(state);
         this.soundOffset = DirectionalOffset.toWorld(facing, SOUND_LOCAL_OFFSET);
@@ -103,14 +105,16 @@ public class BiomassBurnerBlockEntity extends GeneratorBlockEntity
     }
 
     @Override
-    protected void saveAdditional(@NonNull ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+        super.saveAdditional(tag, registries);
+        ValueOutput output = new ValueOutput(tag, registries);
         output.putBoolean("EffectivelyBurning", burningDebouncer.get());
     }
 
     @Override
-    protected void loadAdditional(@NonNull ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+        super.loadAdditional(tag, registries);
+        ValueInput input = new ValueInput(tag, registries);
         burningDebouncer.restore(input.getBooleanOr("EffectivelyBurning", false));
     }
 

@@ -3,8 +3,8 @@ package io.github.stainlessstasis.satiscraftory.registry.world;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.valueproviders.TrapezoidInt;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.valueproviders.ClampedNormalInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -13,15 +13,16 @@ import net.minecraft.world.level.block.Blocks;
 import java.util.List;
 
 public class SCResourceNodes {
+    // 1.21.1 port: 26.1 TrapezoidInt.of(1, 4, 2) has no 1.21.1 form; ClampedNormalInt keeps the 2-3 bias.
     // TODO: custom neo registry
     public static final ResourceNodeType IRON = new ResourceNodeType(
             "iron", Items.RAW_IRON, Blocks.IRON_ORE,
-            UniformInt.of(3, 5), TrapezoidInt.of(1, 4, 2), UniformInt.of(20, 30),
+            UniformInt.of(3, 5), ClampedNormalInt.of(2.5f, 1f, 1, 4), UniformInt.of(20, 30),
             500
     );
     public static final ResourceNodeType COPPER = new ResourceNodeType(
             "copper", Items.RAW_COPPER, Blocks.COPPER_ORE,
-            UniformInt.of(3, 5), TrapezoidInt.of(1, 4, 2), UniformInt.of(20, 30),
+            UniformInt.of(3, 5), ClampedNormalInt.of(2.5f, 1f, 1, 4), UniformInt.of(20, 30),
             500
     );
 
@@ -35,11 +36,11 @@ public class SCResourceNodes {
         return TYPES.stream().filter(resourceNodeType -> resourceNodeType.getNodeBlock().get() == block).findFirst().orElse(null);
     }
 
-    public static ResourceNodeType byNodeId(Identifier nodeId) {
+    public static ResourceNodeType byNodeId(ResourceLocation nodeId) {
         return TYPES.stream().filter(resourceNodeType -> resourceNodeType.getNodeId().equals(nodeId)).findFirst().orElse(null);
     }
 
-    public static ParticleOptions particleFor(Identifier resourceNodeId) {
+    public static ParticleOptions particleFor(ResourceLocation resourceNodeId) {
         ResourceNodeType type = TYPES.stream()
                 .filter(resourceNodeType -> resourceNodeType.getNodeId().equals(resourceNodeId))
                 .findFirst()

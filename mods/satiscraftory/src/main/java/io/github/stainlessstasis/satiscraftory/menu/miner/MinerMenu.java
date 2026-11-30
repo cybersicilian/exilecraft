@@ -8,13 +8,13 @@ import io.github.stainlessstasis.manifold.menu.SingleSlotMenu;
 import io.github.stainlessstasis.satiscraftory.factory_component.miner.MinerBlockEntity;
 import io.github.stainlessstasis.satiscraftory.registry.SCMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class MinerMenu extends SingleSlotMenu implements ProgressBar {
     public static final int DATA_PROGRESS = 0;
@@ -42,7 +42,7 @@ public class MinerMenu extends SingleSlotMenu implements ProgressBar {
     }
 
     public static MinerMenu fromNetwork(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
-        Identifier itemId = buf.readIdentifier();
+        ResourceLocation itemId = buf.readResourceLocation();
         long intervalTicks = buf.readVarLong();
         double powerDemandMw = buf.readDouble();
 
@@ -75,7 +75,7 @@ public class MinerMenu extends SingleSlotMenu implements ProgressBar {
     }
 
     @Override
-    public boolean stillValid(@NonNull Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return super.stillValid(player) && access.evaluate(
                 (level, pos) -> level.getBlockEntity(pos) instanceof MinerBlockEntity,
                 true

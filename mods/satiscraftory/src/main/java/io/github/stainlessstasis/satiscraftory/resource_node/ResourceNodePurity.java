@@ -6,7 +6,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public enum ResourceNodePurity implements StringRepresentable {
     IMPURE("impure", 25, 0.5f),
@@ -30,7 +30,7 @@ public enum ResourceNodePurity implements StringRepresentable {
     }
 
     @Override
-    public @NonNull String getSerializedName() {
+    public @NotNull String getSerializedName() {
         return serializedName;
     }
 

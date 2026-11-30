@@ -8,7 +8,7 @@ import io.github.stainlessstasis.satiscraftory.registry.world.ResourceNodeType;
 import io.github.stainlessstasis.satiscraftory.registry.world.SCResourceNodes;
 import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeData;
 import io.github.stainlessstasis.satiscraftory.resource_node.SavedResourceNode;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -17,8 +17,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,21 +27,21 @@ import java.util.UUID;
 public class ResourceScannerItem extends Item {
     private static final ResourceNodeType DEFAULT_SCAN_TYPE = SCResourceNodes.IRON;
     private static final int MAX_RESULTS = 24;
-    private static final Map<UUID, Identifier> selectedTypeByPlayer = new HashMap<>();
+    private static final Map<UUID, ResourceLocation> selectedTypeByPlayer = new HashMap<>();
 
     public ResourceScannerItem(Properties properties) {
         super(properties.stacksTo(1));
     }
 
 //    @Override
-//    public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
+//    public @NotNull InteractionResult use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
 //        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
 //        if (!(player instanceof ServerPlayer serverPlayer) || !(level instanceof ServerLevel serverLevel)) {
 //            return InteractionResult.SUCCESS;
 //        }
 //
 //        performScan(serverPlayer, serverLevel, getSelectedType(player));
-//        return InteractionResult.SUCCESS_SERVER;
+//        return InteractionResult.SUCCESS;
 //    }
 
     public static void performScan(ServerPlayer player, ServerLevel level, ResourceNodeType type) {
@@ -66,16 +66,16 @@ public class ResourceScannerItem extends Item {
         return new ResourceScanResultPacket.ScannedNode(node.pos().pos(), node.purity());
     }
 
-    public static void setSelectedType(Player player, Identifier nodeTypeId) {
+    public static void setSelectedType(Player player, ResourceLocation nodeTypeId) {
         selectedTypeByPlayer.put(player.getUUID(), nodeTypeId);
     }
 
-    public static @Nullable Identifier getSelectedTypeId(Player player) {
+    public static @Nullable ResourceLocation getSelectedTypeId(Player player) {
         return selectedTypeByPlayer.get(player.getUUID());
     }
 
     public static ResourceNodeType getSelectedType(Player player) {
-        Identifier selectedId = selectedTypeByPlayer.get(player.getUUID());
+        ResourceLocation selectedId = selectedTypeByPlayer.get(player.getUUID());
         if (selectedId != null) {
             ResourceNodeType resolved = SCResourceNodes.byNodeId(selectedId);
             if (resolved != null) return resolved;

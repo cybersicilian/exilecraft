@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class CableItem extends PowerLinkItem {
     public static final double MAX_CABLE_LENGTH = 32.0;
@@ -48,7 +48,7 @@ public class CableItem extends PowerLinkItem {
         if (player == null) return;
 
         //noinspection DataFlowIssue - gamemode is nullable but should not be null here
-        if (!player.gameMode().isCreative()) {
+        if (!player.isCreative()) {
             context.getItemInHand().shrink(1);
         }
     }

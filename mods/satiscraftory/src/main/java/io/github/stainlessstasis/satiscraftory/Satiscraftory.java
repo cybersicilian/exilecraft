@@ -6,13 +6,13 @@ import io.github.stainlessstasis.satiscraftory.registry.SCItems;
 import io.github.stainlessstasis.satiscraftory.registry.SCRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
@@ -40,15 +40,15 @@ public class Satiscraftory {
     @SubscribeEvent
     static void commonSetup(FMLCommonSetupEvent event) {}
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MODID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FACTORY_COMPONENTS_TAB = CREATIVE_MODE_TABS.register("factory_components", () -> CreativeModeTab.builder()
             .title(Component.translatable("factory_components_tab."+MODID))
             .withTabsBefore(CreativeModeTabs.OP_BLOCKS)
             .icon(() -> ManifoldItems.MACHINE.get().getDefaultInstance())
-            .displayItems((_, output) -> {
+            .displayItems((unused, output) -> {
                 SCItems.getFactoryBlockItems().forEach(item -> output.accept(item.get()));
                 output.accept(ManifoldItems.SPLITTER.get());
                 output.accept(ManifoldItems.MERGER.get());
@@ -63,7 +63,7 @@ public class Satiscraftory {
             .title(Component.translatable("factory_items_tab."+MODID))
             .withTabsBefore(FACTORY_COMPONENTS_TAB.getKey())
             .icon(() -> SCItems.SCREWS.get().getDefaultInstance())
-            .displayItems((_, output) -> {
+            .displayItems((unused, output) -> {
                 output.accept(SCItems.BUILD_GUN);
                 output.accept(SCItems.RESOURCE_SCANNER);
                 output.accept(ManifoldItems.CABLE_CUTTER);
@@ -72,7 +72,7 @@ public class Satiscraftory {
     );
 
     @SubscribeEvent
-    static void onAddReloadListeners(AddServerReloadListenersEvent event) {
-        event.addListener(Satiscraftory.id(BuildingCosts.PATH), new BuildingCosts());
+    static void onAddReloadListeners(AddReloadListenerEvent event) {
+        event.addListener(new BuildingCosts()); // 1.21.1 port: listeners have no id
     }
 }

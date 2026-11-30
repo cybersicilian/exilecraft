@@ -17,9 +17,9 @@ public class MinerDrillSoundInstance extends AbstractTickableSoundInstance {
         super(sound, SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
         minerRef = new WeakReference<>(miner);
         Vec3 pos = miner.getBlockPos().getCenter().add(miner.getParticleOffset());
-        x = pos.x();
-        y = pos.y();
-        z = pos.z();
+        x = pos.x;
+        y = pos.y;
+        z = pos.z;
         looping = true;
         delay = 0;
         volume = 1f;

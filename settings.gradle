@@ -28,3 +28,4 @@ includeBuild 'mods/clay-soldiers'  // Clay Soldiers Reborn (MIT), ported to NeoF
 includeBuild 'mods/exile-genomics'  // Exile Genomics: the one genome for everything you breed, crops first (#54)
 includeBuild 'mods/resource-nodes'  // Resource Nodes (Apache-2.0) fork: depleting nodes and the node pressurizer (#1142)
 includeBuild 'mods/manifold'       // Manifold, the factory simulation engine (Satiscraftory's engine, MIT), ported to 1.21.1 (#1140)
+includeBuild 'mods/satiscraftory'  // Satiscraftory, factory content on Manifold (GPLv3), ported to 1.21.1 (#1141)

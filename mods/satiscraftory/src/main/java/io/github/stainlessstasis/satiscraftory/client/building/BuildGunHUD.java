@@ -24,15 +24,15 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.client.gui.GuiLayer;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -64,7 +64,7 @@ public final class BuildGunHUD implements GuiLayer {
     private record ItemBox(ItemStack icon, Component amountText, int color, int width) {}
 
     @Override
-    public void render(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker deltaTracker) {
+    public void render(@NotNull GuiGraphicsExtractor graphics, @NotNull DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || !(player.level() instanceof ClientLevel level)) return;
@@ -245,7 +245,7 @@ public final class BuildGunHUD implements GuiLayer {
         if (!SatiscraftoryConfig.BUILDING_COSTS.getAsBoolean()) return List.of();
 
         boolean groupAsLane = LaneBuildModeManager.getClientSide().isLane();
-        Map<Identifier, Integer> totals = new LinkedHashMap<>();
+        Map<ResourceLocation, Integer> totals = new LinkedHashMap<>();
         for (BlockPos pos : marked) {
             DemolitionTarget target = DemolitionResolver.resolve(level, pos, groupAsLane);
             if (target == null) continue;

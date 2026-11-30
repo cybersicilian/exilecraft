@@ -25,7 +25,7 @@ public class SpawnGuaranteeHandler {
         if (data.isIronGuaranteed()) return;
 
         // TODO: idk if this is the ACTUAL world spawn, but its the only spawn point i could find so it is what it is
-        BlockPos spawnPos = overworld.getServer().getRespawnData().pos();
+        BlockPos spawnPos = overworld.getSharedSpawnPos();
         RandomSource random = RandomSource.create(overworld.getSeed());
 
         boolean placed = false;

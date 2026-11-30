@@ -3,11 +3,11 @@ package io.github.stainlessstasis.satiscraftory.menu.miner;
 import io.github.stainlessstasis.manifold.factory_component.producer.Producer;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class MinerOutputSlot extends Slot {
     private final Producer producer;
@@ -18,28 +18,28 @@ public class MinerOutputSlot extends Slot {
     }
 
     @Override
-    public @NonNull ItemStack getItem() {
+    public @NotNull ItemStack getItem() {
         int count = producer.getBufferedCount();
         if (count <= 0) return ItemStack.EMPTY;
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(producer.getItemId()), count);
+        return new ItemStack(BuiltInRegistries.ITEM.get(producer.getItemId()), count);
     }
 
     @Override
-    public boolean mayPlace(@NonNull ItemStack stack) {
-        Identifier stackItemId = ItemUtils.idOf(stack.getItem());
+    public boolean mayPlace(@NotNull ItemStack stack) {
+        ResourceLocation stackItemId = ItemUtils.idOf(stack.getItem());
         return stackItemId.equals(producer.getItemId());
     }
 
     @Override
-    public @NonNull ItemStack remove(int amount) {
-        Identifier itemId = producer.getItemId();
+    public @NotNull ItemStack remove(int amount) {
+        ResourceLocation itemId = producer.getItemId();
         int taken = producer.tryExtractBuffered(amount);
         if (taken <= 0) return ItemStack.EMPTY;
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(itemId), taken);
+        return new ItemStack(BuiltInRegistries.ITEM.get(itemId), taken);
     }
 
     @Override
-    public void set(@NonNull ItemStack stack) {
+    public void set(@NotNull ItemStack stack) {
         producer.setBufferedCountClientSide(stack.getCount());
     }
 
@@ -57,7 +57,7 @@ public class MinerOutputSlot extends Slot {
     }
 
     @Override
-    public @NonNull ItemStack safeInsert(@NonNull ItemStack stack, int amount) {
+    public @NotNull ItemStack safeInsert(@NotNull ItemStack stack, int amount) {
         if (!mayPlace(stack)) return stack;
         int toInsert = Math.min(amount, stack.getCount());
         int inserted = producer.tryInsertBuffered(toInsert);

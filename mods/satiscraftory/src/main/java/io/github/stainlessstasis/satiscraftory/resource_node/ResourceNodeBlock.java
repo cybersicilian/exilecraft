@@ -3,7 +3,7 @@ package io.github.stainlessstasis.satiscraftory.resource_node;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -14,39 +14,39 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class ResourceNodeBlock extends Block implements EntityBlock {
-    private final Identifier resourceItemId;
+    private final ResourceLocation resourceItemId;
 
-    public ResourceNodeBlock(Properties properties, Identifier resourceItemId) {
+    public ResourceNodeBlock(Properties properties, ResourceLocation resourceItemId) {
         super(properties);
         this.resourceItemId = resourceItemId;
     }
 
-    public Identifier getResourceType() {
+    public ResourceLocation getResourceType() {
         return resourceItemId;
     }
 
     @Nullable
     @Override
-    public BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
+    public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         ResourceNodeBlockEntity blockEntity = new ResourceNodeBlockEntity(SCBlockEntities.RESOURCE_NODE_MARKER.get(), pos, state);
         blockEntity.setResourceType(resourceItemId);
         return blockEntity;
     }
 
     @Override
-    protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hitResult) {
         //noinspection DataFlowIssue
-        if (!(level instanceof ServerLevel serverLevel) || !player.gameMode().isCreative()) return InteractionResult.PASS;
+        if (!(level instanceof ServerLevel serverLevel) || !player.isCreative()) return InteractionResult.PASS;
         if (!(serverLevel.getBlockEntity(pos) instanceof ResourceNodeBlockEntity nodeBE)) return InteractionResult.PASS;
 
         var values = ResourceNodePurity.values();
         int next = (nodeBE.getPurity().ordinal() + 1) % values.length;
         nodeBE.setPurity(values[next]);
-        player.sendOverlayMessage(Component.literal("Purity set to " + values[next]));
+        player.displayClientMessage(Component.literal("Purity set to " + values[next]), true);
 
-        return InteractionResult.SUCCESS_SERVER;
+        return InteractionResult.SUCCESS;
     }
 }

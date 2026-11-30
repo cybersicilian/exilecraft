@@ -13,9 +13,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -67,7 +67,7 @@ public class BuildingSelectScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, this.width, this.height, 0xB0000000);
         graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, PANEL_BG);
 
@@ -176,7 +176,7 @@ public class BuildingSelectScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(@NonNull MouseButtonEvent event, boolean doubleClick) {
+    public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
         if (event.button() == 0) {
             BuildingCategory[] categories = BuildingCategory.values();
             int tabWidth = gridWidth / categories.length;
@@ -216,7 +216,7 @@ public class BuildingSelectScreen extends Screen {
         if (!TierUnlocks.isUnlockedOnClient(entry.unlock())) {
             return;
         }
-        ClientPacketDistributor.sendToServer(new SelectBuildingPacket(entry.id()));
+        PacketDistributor.sendToServer(new SelectBuildingPacket(entry.id()));
         this.onClose();
     }
 

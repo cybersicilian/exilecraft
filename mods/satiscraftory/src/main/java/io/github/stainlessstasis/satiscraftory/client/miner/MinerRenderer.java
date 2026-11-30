@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.client.miner;
 
+import io.github.stainlessstasis.manifold.animation.PhasedAnimationStates;
 import io.github.stainlessstasis.manifold.client.util.LoopingSoundTracker;
 import io.github.stainlessstasis.manifold.client.animation.AnimationPhaseDriver;
 import io.github.stainlessstasis.manifold.client.model.PoweredFactoryModel;
@@ -12,21 +13,19 @@ import io.github.stainlessstasis.satiscraftory.factory_component.miner.MinerBloc
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import io.github.stainlessstasis.satiscraftory.registry.world.SCResourceNodes;
 import io.github.stainlessstasis.satiscraftory.registry.SCSounds;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class MinerRenderer extends MultiblockRenderer<MinerBlockEntity, MinerRenderState> {
-    public static final Identifier TEXTURE = Satiscraftory.id("textures/block/miner.png");
-    public static final Vec3 MODEL_OFFSET = new Vec3(0, EntityModel.MODEL_Y_OFFSET, -0.125);
+    public static final ResourceLocation TEXTURE = Satiscraftory.id("textures/block/miner.png");
+    public static final Vec3 MODEL_OFFSET = new Vec3(0, MultiblockRenderer.MODEL_Y_OFFSET, -0.125);
 
     private static final AnimationPhaseDriver ANIMATION_DRIVER = new AnimationPhaseDriver(MinerAnimations.STARTUP_ROTATION, MinerAnimations.COOLDOWN);
     private static final LoopingSoundTracker<MinerBlockEntity> DRILL_SOUND = new LoopingSoundTracker<>();
@@ -40,10 +39,9 @@ public class MinerRenderer extends MultiblockRenderer<MinerBlockEntity, MinerRen
 
     @Override
     public void extractRenderState(
-            @NonNull MinerBlockEntity blockEntity, @NonNull MinerRenderState state, float partialTick,
-            @NonNull Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
+            @NotNull MinerBlockEntity blockEntity, @NotNull MinerRenderState state, float partialTick, @NotNull Vec3 cameraPosition
     ) {
-        super.extractRenderState(blockEntity, state, partialTick, cameraPosition, crumblingOverlay);
+        super.extractRenderState(blockEntity, state, partialTick, cameraPosition);
 
         boolean shouldRun = blockEntity.isPowered() && !blockEntity.isBufferFull();
         blockEntity.animationPhase = ANIMATION_DRIVER.tick(
@@ -64,11 +62,11 @@ public class MinerRenderer extends MultiblockRenderer<MinerBlockEntity, MinerRen
         spawnDrillParticles(blockEntity, state.ageInTicks, state.resourceNodeId);
     }
 
-    private void spawnDrillParticles(MinerBlockEntity blockEntity, float ageInTicks, Identifier resourceNodeId) {
+    private void spawnDrillParticles(MinerBlockEntity blockEntity, float ageInTicks, ResourceLocation resourceNodeId) {
         if (!(blockEntity.getLevel() instanceof Level level)) return;
         if (!blockEntity.animationStates.loop.isStarted()) return;
 
-        long ms = blockEntity.animationStates.loop.getTimeInMillis(ageInTicks);
+        long ms = PhasedAnimationStates.timeInMillis(blockEntity.animationStates.loop, ageInTicks);
         long deltaTime = ms - blockEntity.getLastParticleTime();
         if (deltaTime < MinerBlockEntity.PARTICLE_INTERVAL_MS) return;
 
@@ -92,7 +90,7 @@ public class MinerRenderer extends MultiblockRenderer<MinerBlockEntity, MinerRen
     }
 
     @Override
-    public @NonNull MinerRenderState createRenderState() {
+    public @NotNull MinerRenderState createRenderState() {
         return new MinerRenderState();
     }
 
@@ -102,7 +100,7 @@ public class MinerRenderer extends MultiblockRenderer<MinerBlockEntity, MinerRen
     }
 
     @Override
-    public Identifier getTexture() {
+    public ResourceLocation getTexture() {
         return TEXTURE;
     }
 

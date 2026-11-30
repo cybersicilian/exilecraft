@@ -7,7 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public record DemolitionHoldPingPacket() implements CustomPacketPayload {
     public static final Type<DemolitionHoldPingPacket> TYPE = new Type<>(Satiscraftory.id("demolition_hold_ping"));
@@ -15,7 +15,7 @@ public record DemolitionHoldPingPacket() implements CustomPacketPayload {
     public static final StreamCodec<ByteBuf, DemolitionHoldPingPacket> STREAM_CODEC = StreamCodec.unit(new DemolitionHoldPingPacket());
 
     @Override
-    public @NonNull Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 

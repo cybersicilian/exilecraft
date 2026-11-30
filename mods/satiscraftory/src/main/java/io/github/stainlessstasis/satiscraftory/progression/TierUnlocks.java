@@ -16,7 +16,7 @@ public final class TierUnlocks {
     private TierUnlocks() {}
 
     public static TierUnlockData server(MinecraftServer server) {
-        return server.getDataStorage().computeIfAbsent(TierUnlockData.TYPE);
+        return TierUnlockData.TYPE.get(server.overworld().getDataStorage());
     }
 
     public static boolean isTierReachedOnServer(MinecraftServer server, int tier) {

@@ -7,22 +7,22 @@ import io.github.stainlessstasis.satiscraftory.item.ResourceScannerItem;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
-public record SelectScanTargetPacket(Identifier nodeTypeId) implements CustomPacketPayload {
+public record SelectScanTargetPacket(ResourceLocation nodeTypeId) implements CustomPacketPayload {
     public static final Type<SelectScanTargetPacket> TYPE = new Type<>(Satiscraftory.id("select_scan_target"));
 
     public static final StreamCodec<ByteBuf, SelectScanTargetPacket> STREAM_CODEC = StreamCodec.composite(
-            Identifier.STREAM_CODEC, SelectScanTargetPacket::nodeTypeId,
+            ResourceLocation.STREAM_CODEC, SelectScanTargetPacket::nodeTypeId,
             SelectScanTargetPacket::new
     );
 
     @Override
-    public @NonNull Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 

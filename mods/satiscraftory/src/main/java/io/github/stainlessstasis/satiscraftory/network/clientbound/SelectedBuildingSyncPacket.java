@@ -5,20 +5,20 @@ import io.github.stainlessstasis.satiscraftory.building.BuildGunItem;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
-public record SelectedBuildingSyncPacket(Identifier selectedId) implements CustomPacketPayload {
+public record SelectedBuildingSyncPacket(ResourceLocation selectedId) implements CustomPacketPayload {
     public static final Type<SelectedBuildingSyncPacket> TYPE = new Type<>(Satiscraftory.id("selected_building_sync"));
 
     public static final StreamCodec<ByteBuf, SelectedBuildingSyncPacket> STREAM_CODEC = StreamCodec.composite(
-            Identifier.STREAM_CODEC, SelectedBuildingSyncPacket::selectedId,
+            ResourceLocation.STREAM_CODEC, SelectedBuildingSyncPacket::selectedId,
             SelectedBuildingSyncPacket::new
     );
 
     @Override
-    public @NonNull Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 

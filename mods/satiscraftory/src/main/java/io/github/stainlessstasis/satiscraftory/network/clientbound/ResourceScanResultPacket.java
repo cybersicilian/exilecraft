@@ -8,23 +8,23 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public record ResourceScanResultPacket(Identifier nodeTypeId, List<ScannedNode> nodes) implements CustomPacketPayload {
+public record ResourceScanResultPacket(ResourceLocation nodeTypeId, List<ScannedNode> nodes) implements CustomPacketPayload {
     public static final Type<ResourceScanResultPacket> TYPE = new Type<>(Satiscraftory.id("resource_scan_result"));
 
     public static final StreamCodec<ByteBuf, ResourceScanResultPacket> STREAM_CODEC = StreamCodec.composite(
-            Identifier.STREAM_CODEC, ResourceScanResultPacket::nodeTypeId,
+            ResourceLocation.STREAM_CODEC, ResourceScanResultPacket::nodeTypeId,
             ScannedNode.STREAM_CODEC.apply(ByteBufCodecs.list()), ResourceScanResultPacket::nodes,
             ResourceScanResultPacket::new
     );
 
     @Override
-    public @NonNull Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 

@@ -9,7 +9,7 @@ public class MinerAnimationStates extends PhasedAnimationStates {
 
     public void copyFrom(MinerAnimationStates other) {
         super.copyFrom(other);
-        startupDescend.copyFrom(other.startupDescend);
-        startupAlreadyDescended.copyFrom(other.startupAlreadyDescended);
+        copy(other.startupDescend, startupDescend); // 1.21.1 port
+        copy(other.startupAlreadyDescended, startupAlreadyDescended); // 1.21.1 port
     }
 }

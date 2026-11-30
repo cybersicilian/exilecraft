@@ -18,7 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import org.apache.commons.lang3.StringUtils;
 
@@ -66,7 +66,7 @@ public final class ResourceScannerClientEvents {
                 .toList();
 
         RadialMenuScreen.open(options, (ResourceNodeType selected) ->
-                ClientPacketDistributor.sendToServer(new SelectScanTargetPacket(selected.getNodeId()))
+                PacketDistributor.sendToServer(new SelectScanTargetPacket(selected.getNodeId()))
         );
     }
 

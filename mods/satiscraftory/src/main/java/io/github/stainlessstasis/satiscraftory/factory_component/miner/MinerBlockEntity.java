@@ -24,7 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,12 +35,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import io.github.stainlessstasis.manifold.port.ValueInput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import io.github.stainlessstasis.manifold.port.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import io.github.stainlessstasis.manifold.port.MenuDataProvider;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -49,14 +51,14 @@ import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_Y
 
 public class MinerBlockEntity extends ProducerBlockEntity
         implements MultiblockControllerAccess, CableAnchorProvider, AnimationPhaseTransition,
-        MenuProvider, IMenuProviderExtension {
+        MenuDataProvider {
     private static final int SLOT_X = (int) (PLAYER_INV_X * 1.5);
     private static final int SLOT_Y = PLAYER_INV_Y / 2 - 10;
     private static final double DEMAND_MW = 5d;
     private static final int BUFFER_FULL_THRESHOLD_TICKS = 100;
 
     private @Nullable BlockPos linkedNodePos = null;
-    private @Nullable Identifier resourceNodeId = null;
+    private @Nullable ResourceLocation resourceNodeId = null;
 
     public final MinerAnimationStates animationStates = new MinerAnimationStates();
     public AnimationPhase animationPhase = AnimationPhase.IDLE;
@@ -85,7 +87,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
                 ? state.getValue(BlockStateProperties.HORIZONTAL_FACING)
                 : Direction.NORTH;
         this.particleOffset = DirectionalOffset.toWorld(facing, PARTICLE_LOCAL_OFFSET);
-        this.cableAnchorPos = new Vec3(getBlockPos()).add(getCableOffset(state, CABLE_ANCHOR_LOCAL_OFFSET));
+        this.cableAnchorPos = Vec3.atLowerCornerOf(getBlockPos()).add(getCableOffset(state, CABLE_ANCHOR_LOCAL_OFFSET));
     }
 
     @Override
@@ -151,7 +153,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
         return linkedNodePos;
     }
 
-    public @Nullable Identifier getResourceNodeId() {
+    public @Nullable ResourceLocation getResourceNodeId() {
         return resourceNodeId;
     }
 
@@ -231,9 +233,9 @@ public class MinerBlockEntity extends ProducerBlockEntity
     }
 
     @Override
-    public void writeClientSideData(@NonNull AbstractContainerMenu menu, @NonNull RegistryFriendlyByteBuf buf) {
+    public void writeClientSideData(@Nullable AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buf) {
         Producer producer = getFactoryComponent();
-        buf.writeIdentifier(producer.getItemId());
+        buf.writeResourceLocation(producer.getItemId());
         buf.writeVarLong(producer.getInterval());
         buf.writeDouble(getPowerDemand());
         buf.writeVarInt(SLOT_X);
@@ -243,7 +245,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, @NonNull Inventory playerInventory, @NonNull Player player) {
+    public AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
         if (!(level instanceof ServerLevel serverLevel)) return null;
         Producer producer = getFactoryComponent();
         return new MinerMenu(
@@ -255,13 +257,14 @@ public class MinerBlockEntity extends ProducerBlockEntity
     }
 
     @Override
-    public @NonNull Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return getBlockState().getBlock().getName();
     }
 
     @Override
-    protected void saveAdditional(@NonNull ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+        super.saveAdditional(tag, registries);
+        ValueOutput output = new ValueOutput(tag, registries);
         if (resourceNodeId != null) {
             output.putString("ResourceNodeId", resourceNodeId.toString());
         }
@@ -270,11 +273,12 @@ public class MinerBlockEntity extends ProducerBlockEntity
     }
 
     @Override
-    protected void loadAdditional(@NonNull ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+        super.loadAdditional(tag, registries);
+        ValueInput input = new ValueInput(tag, registries);
         String resourceNodeString = input.getStringOr("ResourceNodeId", "");
         if (!resourceNodeString.isEmpty()) {
-            resourceNodeId = Identifier.parse(resourceNodeString);
+            resourceNodeId = ResourceLocation.parse(resourceNodeString);
         }
         bufferFullDebouncer.restore(input.getBooleanOr("IsBlocked", false));
         isPowered = input.getBooleanOr("IsPowered", false);
@@ -287,7 +291,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
     }
 
     @Override
-    public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries) {
+    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

@@ -25,7 +25,8 @@ public class PhasedAnimationStates {
     }
 
     // 1.21.1 port: AnimationState has no copyFrom here (fields opened by accesstransformer.cfg).
-    private static void copy(AnimationState from, AnimationState to) {
+    /** 1.21.1 port: 26.1's {@code to.copyFrom(from)}. */
+    public static void copy(AnimationState from, AnimationState to) {
         to.lastTime = from.lastTime;
         to.accumulatedTime = from.accumulatedTime;
     }

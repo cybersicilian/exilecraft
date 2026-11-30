@@ -6,8 +6,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.resources.Identifier;
-import org.jspecify.annotations.Nullable;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -15,7 +15,7 @@ public final class ClientResourceScanState {
     public static final int RESULT_LIFETIME_TICKS = 20 * 120; // how long results stay visible before the bar stops showing them
     public static final double PING_SPEED_BLOCKS_PER_TICK = 300d / 20d;
 
-    private static volatile @Nullable Identifier nodeTypeId = null;
+    private static volatile @Nullable ResourceLocation nodeTypeId = null;
     private static volatile List<ResourceScanResultPacket.ScannedNode> results = List.of();
     private static volatile long receivedAtTick = -1;
     private static volatile double originX = 0;
@@ -23,7 +23,7 @@ public final class ClientResourceScanState {
 
     private ClientResourceScanState() {}
 
-    public static void setResults(Identifier nodeTypeId, List<ResourceScanResultPacket.ScannedNode> results) {
+    public static void setResults(ResourceLocation nodeTypeId, List<ResourceScanResultPacket.ScannedNode> results) {
         ClientResourceScanState.nodeTypeId = nodeTypeId;
         ClientResourceScanState.results = results;
 
@@ -47,7 +47,7 @@ public final class ClientResourceScanState {
         receivedAtTick = -1;
     }
 
-    public static @Nullable Identifier getNodeTypeId() {
+    public static @Nullable ResourceLocation getNodeTypeId() {
         return nodeTypeId;
     }
 

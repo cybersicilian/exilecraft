@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.client.miner;
 
+import io.github.stainlessstasis.manifold.port.client.BakedAnimation;
 import io.github.stainlessstasis.manifold.client.animation.BakedAnimationPhases;
 import io.github.stainlessstasis.manifold.client.model.PoweredFactoryModel;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
@@ -13,8 +14,8 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import org.jspecify.annotations.NonNull;
+import net.minecraft.client.renderer.RenderType;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -23,11 +24,11 @@ public class MinerModel extends PoweredFactoryModel<MinerRenderState> {
 	private final ModelPart powerIndicator;
 	private final List<ModelPart> powerIndicatorAncestry;
 	private final BakedAnimationPhases phaseAnimations;
-	private final KeyframeAnimation startupDescend;
-	private final KeyframeAnimation startupAlreadyDescended;
+	private final BakedAnimation startupDescend;
+	private final BakedAnimation startupAlreadyDescended;
 
 	public MinerModel(ModelPart root) {
-		super(root, RenderTypes::entityCutout);
+		super(root, RenderType::entityCutout);
 		ModelPart rootPart = root.getChild("root");
 		ModelPart powerPart = rootPart.getChild("power");
 		this.powerIndicatorAncestry = List.of(rootPart, powerPart);
@@ -38,8 +39,8 @@ public class MinerModel extends PoweredFactoryModel<MinerRenderState> {
 				root, MinerAnimations.IDLE, MinerAnimations.STARTUP_ROTATION,
 				MinerAnimations.SPIN_LOOP, MinerAnimations.COOLDOWN
 		);
-		this.startupDescend = MinerAnimations.STARTUP_DESCEND.bake(root);
-		this.startupAlreadyDescended = MinerAnimations.STARTUP_ALREADY_DESCENDED.bake(root);
+		this.startupDescend = BakedAnimation.bake(MinerAnimations.STARTUP_DESCEND, root);
+		this.startupAlreadyDescended = BakedAnimation.bake(MinerAnimations.STARTUP_ALREADY_DESCENDED, root);
 	}
 
 	@Override
@@ -53,7 +54,7 @@ public class MinerModel extends PoweredFactoryModel<MinerRenderState> {
 	}
 
 	@Override
-	public void setupAnim(@NonNull MinerRenderState state) {
+	public void setupAnim(@NotNull MinerRenderState state) {
 		super.setupAnim(state);
 		phaseAnimations.apply(state.animationStates, state.ageInTicks);
 

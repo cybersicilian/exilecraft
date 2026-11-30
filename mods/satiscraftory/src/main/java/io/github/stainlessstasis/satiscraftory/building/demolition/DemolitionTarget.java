@@ -3,7 +3,7 @@ package io.github.stainlessstasis.satiscraftory.building.demolition;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCost;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 

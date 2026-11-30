@@ -16,7 +16,8 @@ import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = Satiscraftory.MODID, value = Dist.CLIENT)
 public class SCKeybinds {
-    public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Satiscraftory.id("building"));
+    // 1.21.1 port: key categories are translation keys, not registered ids
+    public static final String CATEGORY = "key.category." + Satiscraftory.MODID + ".building";
 
     public static final Lazy<KeyMapping> OPEN_BUILD_MENU = Lazy.of(() ->
         new KeyMapping(
@@ -28,7 +29,6 @@ public class SCKeybinds {
 
     @SubscribeEvent
     static void registerBindings(RegisterKeyMappingsEvent event) {
-        event.registerCategory(SCKeybinds.CATEGORY);
         event.register(SCKeybinds.OPEN_BUILD_MENU.get());
     }
 

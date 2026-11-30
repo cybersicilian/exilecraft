@@ -7,21 +7,21 @@ import io.github.stainlessstasis.satiscraftory.building.BuildGunItem;
 import io.github.stainlessstasis.satiscraftory.progression.TierUnlocks;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
-public record SelectBuildingPacket(Identifier buildingItemId) implements CustomPacketPayload {
+public record SelectBuildingPacket(ResourceLocation buildingItemId) implements CustomPacketPayload {
     public static final Type<SelectBuildingPacket> TYPE = new Type<>(Satiscraftory.id("select_building"));
 
     public static final StreamCodec<io.netty.buffer.ByteBuf, SelectBuildingPacket> STREAM_CODEC = StreamCodec.composite(
-            Identifier.STREAM_CODEC, SelectBuildingPacket::buildingItemId,
+            ResourceLocation.STREAM_CODEC, SelectBuildingPacket::buildingItemId,
             SelectBuildingPacket::new
     );
 
     @Override
-    public @NonNull Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 

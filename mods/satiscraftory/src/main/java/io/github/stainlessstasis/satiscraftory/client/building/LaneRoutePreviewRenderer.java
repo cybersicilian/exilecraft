@@ -25,8 +25,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.awt.Color;
 
@@ -86,7 +86,7 @@ public final class LaneRoutePreviewRenderer {
 
         if (!hysteresisPrimaryIsX.equals(lastSentPrimaryIsX)) {
             lastSentPrimaryIsX = hysteresisPrimaryIsX;
-            ClientPacketDistributor.sendToServer(new LaneAxisHintPacket(hysteresisPrimaryIsX));
+            PacketDistributor.sendToServer(new LaneAxisHintPacket(hysteresisPrimaryIsX));
         }
 
         boolean routeOk = route.feasible() && route.length() <= LaneManager.MAX_LANE_LENGTH;

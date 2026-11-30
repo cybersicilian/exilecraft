@@ -8,12 +8,12 @@ import io.github.stainlessstasis.satiscraftory.building.demolition.DemolitionTar
 import io.github.stainlessstasis.satiscraftory.building.lane.LaneBuildModeManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.TriState;
+import net.neoforged.neoforge.common.util.TriState;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 @EventBusSubscriber(modid = Satiscraftory.MODID)
 public final class BuildGunEvents {
@@ -28,7 +28,7 @@ public final class BuildGunEvents {
     }
 
     @SubscribeEvent
-    static void onBlockBreak(BreakBlockEvent event) {
+    static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         if (!(event.getPlayer().getMainHandItem().getItem() instanceof BuildGunItem)) {
             return;

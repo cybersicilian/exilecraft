@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.client.biomass_burner;
 
+import io.github.stainlessstasis.manifold.port.client.BakedAnimation;
 import io.github.stainlessstasis.manifold.client.model.PoweredFactoryModel;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.manifold.client.animation.BakedAnimationPhases;
@@ -8,8 +9,8 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import org.jspecify.annotations.NonNull;
+import net.minecraft.client.renderer.RenderType;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -20,7 +21,7 @@ public class BiomassBurnerModel extends PoweredFactoryModel<BiomassBurnerRenderS
     private final BakedAnimationPhases phaseAnimations;
 
     public BiomassBurnerModel(ModelPart root) {
-        super(root, RenderTypes::entityCutout);
+        super(root, RenderType::entityCutout);
         ModelPart rootPart = root.getChild("root");
         ModelPart powerPart = rootPart.getChild("power");
         this.powerIndicatorAncestry = List.of(rootPart, powerPart);
@@ -43,7 +44,7 @@ public class BiomassBurnerModel extends PoweredFactoryModel<BiomassBurnerRenderS
     }
 
     @Override
-    public void setupAnim(@NonNull BiomassBurnerRenderState state) {
+    public void setupAnim(@NotNull BiomassBurnerRenderState state) {
         super.setupAnim(state);
         phaseAnimations.apply(state.animationStates, state.ageInTicks);
     }

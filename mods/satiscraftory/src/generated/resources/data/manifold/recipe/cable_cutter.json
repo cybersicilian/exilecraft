@@ -2,9 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": "satiscraftory:iron_plate",
-    "S": "minecraft:shears",
-    "W": "satiscraftory:wire"
+    "P": {
+      "item": "satiscraftory:iron_plate"
+    },
+    "S": {
+      "item": "minecraft:shears"
+    },
+    "W": {
+      "item": "satiscraftory:wire"
+    }
   },
   "pattern": [
     " W ",

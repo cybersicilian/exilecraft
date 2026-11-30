@@ -4,7 +4,7 @@ import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlocks;
 import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeBlock;
 import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeConfig;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -40,7 +40,7 @@ public class ResourceNodeType {
     public IntProvider getClusterSpread() { return clusterSpread; }
     public int getRarity() { return rarity; }
     public DeferredBlock<ResourceNodeBlock> getNodeBlock() { return nodeBlock; }
-    public Identifier getNodeId() {
+    public ResourceLocation getNodeId() {
         return Satiscraftory.id(name + "_node");
     }
     public ResourceNodeConfig toConfig() {

@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -20,7 +20,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = Satiscraftory.MODID, value = Dist.CLIENT)
@@ -43,8 +43,8 @@ public final class BuildGunClientEvents {
 
         event.setCanceled(true);
 
-        Identifier itemId = BuiltInRegistries.ITEM.getKey(target.canonicalItem());
-        ClientPacketDistributor.sendToServer(new SelectBuildingPacket(itemId));
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(target.canonicalItem());
+        PacketDistributor.sendToServer(new SelectBuildingPacket(itemId));
     }
 
     @SubscribeEvent
@@ -58,7 +58,7 @@ public final class BuildGunClientEvents {
         if (!(selected.getBlock() instanceof Laneable)) return;
 
         while (mc.options.keySwapOffhand.consumeClick()) {
-            ClientPacketDistributor.sendToServer(new LaneBuildModeTogglePacket());
+            PacketDistributor.sendToServer(new LaneBuildModeTogglePacket());
         }
     }
 }

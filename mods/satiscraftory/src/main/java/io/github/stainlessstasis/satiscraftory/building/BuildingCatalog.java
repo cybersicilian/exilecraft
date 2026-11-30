@@ -6,7 +6,7 @@ import io.github.stainlessstasis.satiscraftory.progression.TierUnlock;
 import io.github.stainlessstasis.satiscraftory.progression.TierUnlockData;
 import io.github.stainlessstasis.satiscraftory.progression.TierUnlocks;
 import io.github.stainlessstasis.satiscraftory.registry.SCItems;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -157,7 +157,7 @@ public final class BuildingCatalog {
                 .toList();
     }
 
-    public static Optional<BuildingEntry> byId(Identifier itemId) {
+    public static Optional<BuildingEntry> byId(ResourceLocation itemId) {
         for (BuildingEntry entry : ENTRIES) {
             if (entry.id().equals(itemId)) return Optional.of(entry);
         }
@@ -181,7 +181,7 @@ public final class BuildingCatalog {
             return blockItem;
         }
 
-        public Identifier id() {
+        public ResourceLocation id() {
             return ItemUtils.idOf(blockItem());
         }
     }

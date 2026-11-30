@@ -3,18 +3,18 @@ package io.github.stainlessstasis.satiscraftory.client.power_pole;
 import io.github.stainlessstasis.manifold.client.model.HorizontallyCenteredModel;
 import io.github.stainlessstasis.manifold.client.multiblock.MultiblockRenderState;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
-import net.minecraft.client.model.Model;
+import io.github.stainlessstasis.manifold.port.client.StatefulModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.RenderType;
 
-public class PowerPoleModel extends Model<MultiblockRenderState> implements HorizontallyCenteredModel {
+public class PowerPoleModel extends StatefulModel<MultiblockRenderState> implements HorizontallyCenteredModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Satiscraftory.id("power_pole"), "main");
 
 	public PowerPoleModel(ModelPart root) {
-		super(root, RenderTypes::entitySolid);
+		super(root, RenderType::entitySolid);
 	}
 
 	public static LayerDefinition createBodyLayer() {

@@ -11,7 +11,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public record ResourceNodeAddFeaturesModifier(
         HolderSet<Biome> biomes, HolderSet<PlacedFeature> features, GenerationStep.Decoration step
@@ -24,7 +24,7 @@ public record ResourceNodeAddFeaturesModifier(
     ).apply(instance, ResourceNodeAddFeaturesModifier::new));
 
     @Override
-    public void modify(@NonNull Holder<Biome> biome, @NonNull Phase phase, ModifiableBiomeInfo.BiomeInfo.@NonNull Builder builder) {
+    public void modify(@NotNull Holder<Biome> biome, @NotNull Phase phase, ModifiableBiomeInfo.BiomeInfo.@NotNull Builder builder) {
         if (phase != Phase.ADD) return;
         if (!SatiscraftoryConfig.GENERATE_RESOURCE_NODES.getAsBoolean()) return;
         if (!biomes.contains(biome)) return;
@@ -36,7 +36,7 @@ public record ResourceNodeAddFeaturesModifier(
     }
 
     @Override
-    public @NonNull MapCodec<? extends BiomeModifier> codec() {
+    public @NotNull MapCodec<? extends BiomeModifier> codec() {
         return SCBiomeModifiers.ADD_RESOURCE_NODE_FEATURES.get();
     }
 }

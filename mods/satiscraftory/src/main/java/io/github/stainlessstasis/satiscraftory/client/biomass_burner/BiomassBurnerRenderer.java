@@ -1,5 +1,8 @@
 package io.github.stainlessstasis.satiscraftory.client.biomass_burner;
 
+import io.github.stainlessstasis.manifold.animation.PhasedAnimationStates;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.world.level.block.Blocks;
 import io.github.stainlessstasis.manifold.client.util.LoopingParticleTracker;
 import io.github.stainlessstasis.manifold.client.util.LoopingSoundTracker;
 import io.github.stainlessstasis.manifold.client.model.PoweredFactoryModel;
@@ -14,18 +17,17 @@ import io.github.stainlessstasis.satiscraftory.factory_component.biomass_burner.
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import io.github.stainlessstasis.satiscraftory.registry.SCSounds;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class BiomassBurnerRenderer extends MultiblockRenderer<BiomassBurnerBlockEntity, BiomassBurnerRenderState> {
-    public static final Identifier TEXTURE = Satiscraftory.id("textures/block/biomass_burner.png");
+    public static final ResourceLocation TEXTURE = Satiscraftory.id("textures/block/biomass_burner.png");
     private static final AnimationPhaseDriver ANIMATION_DRIVER = new AnimationPhaseDriver(BiomassBurnerAnimations.STARTUP, BiomassBurnerAnimations.COOLDOWN);
 
     private static final LoopingSoundTracker<BiomassBurnerBlockEntity> BURNING_SOUND = new LoopingSoundTracker<>();
@@ -48,10 +50,9 @@ public class BiomassBurnerRenderer extends MultiblockRenderer<BiomassBurnerBlock
 
     @Override
     public void extractRenderState(
-            @NonNull BiomassBurnerBlockEntity blockEntity, @NonNull BiomassBurnerRenderState state, float partialTick,
-            @NonNull Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
+            @NotNull BiomassBurnerBlockEntity blockEntity, @NotNull BiomassBurnerRenderState state, float partialTick, @NotNull Vec3 cameraPosition
     ) {
-        super.extractRenderState(blockEntity, state, partialTick, cameraPosition, crumblingOverlay);
+        super.extractRenderState(blockEntity, state, partialTick, cameraPosition);
 
         blockEntity.animationPhase = ANIMATION_DRIVER.tick(
                 blockEntity.animationStates, blockEntity.animationPhase,
@@ -74,14 +75,14 @@ public class BiomassBurnerRenderer extends MultiblockRenderer<BiomassBurnerBlock
     private void emitParticles(BiomassBurnerBlockEntity blockEntity, float ageInTicks, boolean burning) {
         if (!(blockEntity.getLevel() instanceof Level level)) return;
 
-        long ms = blockEntity.animationStates.loop.getTimeInMillis(ageInTicks);
+        long ms = PhasedAnimationStates.timeInMillis(blockEntity.animationStates.loop, ageInTicks);
         RandomSource random = level.getRandom();
 
         LEAF_PARTICLES.emitIfDue(blockEntity, burning, ms, LEAF_PARTICLE_INTERVAL_MS, () ->
                 FactoryParticles.spawnJittered(
                         level, blockEntity.getBlockPos(), blockEntity.getLeafParticleOffset(),
                         LEAF_PARTICLE_XZ_JITTER, random,
-                        ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFFB07A2E)
+                        new BlockParticleOption(ParticleTypes.BLOCK, Blocks.OAK_LEAVES.defaultBlockState()) // 1.21.1 port: no tinted leaves particle (26.1 TINTED_LEAVES, 0xFFB07A2E)
                 )
         );
 
@@ -99,7 +100,7 @@ public class BiomassBurnerRenderer extends MultiblockRenderer<BiomassBurnerBlock
     }
 
     @Override
-    public Identifier getTexture() {
+    public ResourceLocation getTexture() {
         return TEXTURE;
     }
 
@@ -109,7 +110,7 @@ public class BiomassBurnerRenderer extends MultiblockRenderer<BiomassBurnerBlock
     }
 
     @Override
-    public @NonNull BiomassBurnerRenderState createRenderState() {
+    public @NotNull BiomassBurnerRenderState createRenderState() {
         return new BiomassBurnerRenderState();
     }
 }

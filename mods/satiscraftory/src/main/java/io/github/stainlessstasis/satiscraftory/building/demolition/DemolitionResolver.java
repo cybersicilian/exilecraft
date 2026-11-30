@@ -15,13 +15,13 @@ import io.github.stainlessstasis.satiscraftory.building.lane.LaneCosts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -46,7 +46,7 @@ public final class DemolitionResolver {
         Item canonicalItem = canonicalState.getBlock().asItem();
         if (canonicalItem == Items.AIR) return null;
 
-        Identifier itemId = BuiltInRegistries.ITEM.getKey(canonicalItem);
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(canonicalItem);
 
         // build gun can only ever demolish factory buildings
         if (BuildingCatalog.byId(itemId).isEmpty()) return null;
@@ -100,7 +100,7 @@ public final class DemolitionResolver {
     }
 
     private static List<RecipeIngredient> sumRefundForBlocks(Level level, List<BlockPos> positions, BuildingCost cost) {
-        Map<Identifier, Integer> totals = new LinkedHashMap<>();
+        Map<ResourceLocation, Integer> totals = new LinkedHashMap<>();
         for (BlockPos pos : positions) {
             for (RecipeIngredient ingredient : refundForSingleBlock(level, pos, cost)) {
                 totals.merge(ingredient.itemId(), ingredient.amount(), Integer::sum);

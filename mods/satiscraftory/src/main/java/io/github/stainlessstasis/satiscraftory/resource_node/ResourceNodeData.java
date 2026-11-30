@@ -9,7 +9,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.saveddata.SavedDataType;
+import io.github.stainlessstasis.manifold.port.SavedDataType;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 import java.util.Comparator;
 import java.util.List;
@@ -23,6 +25,11 @@ public class ResourceNodeData extends SavedData {
             ResourceNodeData::new,
             SavedResourceNode.CODEC.listOf().xmap(ResourceNodeData::fromList, ResourceNodeData::toList)
     );
+
+    @Override // 1.21.1 port: SavedData saves itself; the codec lives in TYPE
+    public @org.jetbrains.annotations.NotNull CompoundTag save(@org.jetbrains.annotations.NotNull CompoundTag tag, HolderLookup.@org.jetbrains.annotations.NotNull Provider registries) {
+        return TYPE.save(this, tag, registries);
+    }
 
     private final Map<GlobalPos, SavedResourceNode> nodes = new ConcurrentHashMap<>();
     private final Map<ChunkKey, List<SavedResourceNode>> byChunk = new ConcurrentHashMap<>();
@@ -42,7 +49,7 @@ public class ResourceNodeData extends SavedData {
     }
 
     public static ResourceNodeData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(TYPE);
+        return TYPE.get(level.getDataStorage());
     }
 
     public void addRecord(SavedResourceNode node) {
@@ -53,7 +60,7 @@ public class ResourceNodeData extends SavedData {
     private void index(SavedResourceNode node) {
         nodes.put(node.pos(), node);
         ChunkKey key = ChunkKey.of(node.pos());
-        byChunk.computeIfAbsent(key, _ -> new CopyOnWriteArrayList<>()).add(node);
+        byChunk.computeIfAbsent(key, unused -> new CopyOnWriteArrayList<>()).add(node);
     }
 
     public SavedResourceNode getAt(GlobalPos pos) {
@@ -76,14 +83,14 @@ public class ResourceNodeData extends SavedData {
     }
 
     public List<SavedResourceNode> getNodesInChunk(ResourceKey<Level> dimension, ChunkPos chunkPos) {
-        List<SavedResourceNode> found = byChunk.get(new ChunkKey(dimension, chunkPos.x(), chunkPos.z()));
+        List<SavedResourceNode> found = byChunk.get(new ChunkKey(dimension, chunkPos.x, chunkPos.z));
         return found != null ? found : List.of();
     }
 
     private record ChunkKey(ResourceKey<Level> dimension, int x, int z) {
         static ChunkKey of(GlobalPos pos) {
-            ChunkPos chunk = ChunkPos.containing(pos.pos());
-            return new ChunkKey(pos.dimension(), chunk.x(), chunk.z());
+            ChunkPos chunk = new ChunkPos(pos.pos());
+            return new ChunkKey(pos.dimension(), chunk.x, chunk.z);
         }
     }
 }

@@ -15,7 +15,6 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -32,7 +31,7 @@ public class ResourceNodeCommand {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("findnode")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.argument("type", StringArgumentType.word())
                         .suggests(TYPE_SUGGESTIONS)
                         .executes(ResourceNodeCommand::execute)));
@@ -48,7 +47,7 @@ public class ResourceNodeCommand {
 
         ServerPlayer player = context.getSource().getPlayerOrException();
         BlockPos playerPos = player.blockPosition();
-        ResourceNodeData data = ResourceNodeData.get(player.level());
+        ResourceNodeData data = ResourceNodeData.get(player.serverLevel());
 
         List<SavedResourceNode> matches = data.getNodesOfType(type).stream()
                 .filter(node -> node.pos().dimension().equals(player.level().dimension()))

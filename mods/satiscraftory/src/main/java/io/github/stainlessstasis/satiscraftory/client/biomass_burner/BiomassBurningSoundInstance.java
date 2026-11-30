@@ -18,9 +18,9 @@ public class BiomassBurningSoundInstance extends AbstractTickableSoundInstance {
         super(sound, SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
         burnerRef = new WeakReference<>(burner);
         Vec3 pos = burner.getBlockPos().getCenter().add(burner.getSoundOffset());
-        x = pos.x();
-        y = pos.y();
-        z = pos.z();
+        x = pos.x;
+        y = pos.y;
+        z = pos.z;
         looping = true;
         delay = 0;
         volume = 1f;

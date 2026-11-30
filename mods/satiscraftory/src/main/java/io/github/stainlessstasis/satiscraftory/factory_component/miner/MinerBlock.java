@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.factory_component.miner;
 
+import io.github.stainlessstasis.manifold.port.MenuDataProvider;
 import io.github.stainlessstasis.manifold.factory_component.producer.ProducerBlock;
 import io.github.stainlessstasis.manifold.item.power_link.PowerLinkItem;
 import io.github.stainlessstasis.manifold.multiblock.Multiblock;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> {
     public static final int NODE_SEARCH_RADIUS = 5;
@@ -36,21 +37,21 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
     }
 
     @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NonNull Level level, @NonNull BlockState blockState, @NonNull BlockEntityType<T> type) {
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState blockState, @NotNull BlockEntityType<T> type) {
         if (!(level instanceof ServerLevel serverLevel)) return null;
         return type == SCBlockEntities.MINER.get()
-                ? (_, pos, state, be) -> MinerBlockEntity.serverTick(serverLevel, pos, state, (MinerBlockEntity) be)
+                ? (unused, pos, state, be) -> MinerBlockEntity.serverTick(serverLevel, pos, state, (MinerBlockEntity) be)
                 : null;
     }
 
     @Override
-    protected boolean canSurvive(@NonNull BlockState state, @NonNull LevelReader level, @NonNull BlockPos pos) {
+    protected boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
         boolean occupied = level.getBlockEntity(pos) instanceof ResourceNodeBlockEntity nodeBE && nodeBE.isOccupied();
         return !occupied && findNearbyResourceNode(level, pos) != null;
     }
 
     @Override
-    public BlockState getStateForPlacement(@NonNull BlockPlaceContext context) {
+    public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
         Level level = context.getLevel();
         BlockPos anchor = context.getClickedPos();
 
@@ -69,7 +70,7 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new MinerBlockEntity(SCBlockEntities.MINER.get(), pos, state);
     }
 
@@ -85,9 +86,9 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
     }
 
     @Override
-    protected @NonNull InteractionResult useWithoutItem(
-            @NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos,
-            @NonNull Player player, @NonNull BlockHitResult hitResult
+    protected @NotNull InteractionResult useWithoutItem(
+            @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+            @NotNull Player player, @NotNull BlockHitResult hitResult
     ) {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
@@ -102,22 +103,22 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
             return InteractionResult.PASS;
         }
 
-        player.openMenu(minerBE);
+        MenuDataProvider.open(player, minerBE); // 1.21.1 port: extra menu data goes through the opener
         return InteractionResult.CONSUME;
     }
 
     @Override
-    public @NonNull RenderShape getRenderShape(@NonNull BlockState state) {
+    public @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
         return RenderShape.INVISIBLE;
     }
 
     @Override
-    protected float getShadeBrightness(@NonNull BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos) {
+    protected float getShadeBrightness(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
         return 1f;
     }
 
     @Override
-    protected boolean propagatesSkylightDown(@NonNull BlockState state) {
+    protected boolean propagatesSkylightDown(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
         return true;
     }
 
