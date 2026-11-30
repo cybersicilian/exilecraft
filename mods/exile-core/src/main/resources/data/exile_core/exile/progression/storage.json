@@ -397,7 +397,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 46,
-      "station": "ae2:charger"
+      "station": "create:spout"
     },
     {
       "id": "ae2:charged_staff",

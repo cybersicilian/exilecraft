@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "alloyed:steel_door",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:steel_door",
+      "required": false
+    }
+  ]
+}

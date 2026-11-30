@@ -1,0 +1,8 @@
+{
+  "_comment": "#997: IE's gunner illagers (Fusilier, Commando, Bulwark) are cut with its guns (rule 6). IE turns raiders into them only when a player in the raid has this advancement (EventHandler.onMobSpawn, IE 12.4.2); with it gone they never spawn. Nothing else spawns them, and no advancement has this one as parent.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

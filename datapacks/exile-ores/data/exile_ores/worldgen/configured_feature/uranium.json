@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "type": "oritech:uranium_patch",
+  "config": {
+    "blockId": "oritech:deepslate_uranium_ore",
+    "crystalId": "oritech:uranium_crystal",
+    "number": 5
+  }
+}

@@ -771,6 +771,54 @@
     },
     {
       "tag": "chipped:exile/ceramic_pot"
+    },
+    {
+      "tag": "chipped:exile/steel_door"
+    },
+    {
+      "tag": "chipped:exile/steel_trapdoor"
+    },
+    {
+      "tag": "chipped:exile/steel_fence"
+    },
+    {
+      "tag": "chipped:exile/steel_catwalk"
+    },
+    {
+      "tag": "chipped:exile/steel_catwalk_stairs"
+    },
+    {
+      "tag": "chipped:exile/steel_ladder"
+    },
+    {
+      "tag": "chipped:exile/steel_sheet_metal"
+    },
+    {
+      "tag": "chipped:exile/steel_sheet_slab"
+    },
+    {
+      "tag": "chipped:exile/painted_sheet_metal"
+    },
+    {
+      "tag": "chipped:exile/painted_sheet_slab"
+    },
+    {
+      "tag": "chipped:exile/concrete"
+    },
+    {
+      "tag": "chipped:exile/concrete_slab"
+    },
+    {
+      "tag": "chipped:exile/concrete_stairs"
+    },
+    {
+      "tag": "chipped:exile/concrete_wall"
+    },
+    {
+      "tag": "chipped:exile/rebar_concrete"
+    },
+    {
+      "tag": "chipped:exile/rebar_concrete_slab"
     }
   ]
 }

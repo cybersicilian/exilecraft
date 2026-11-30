@@ -1,7 +1,23 @@
 {
-  "_comment": "#797: the cut machines' recipe types, hammer crushing (Create crushes ore) and hammered plates (Create's press makes plates). The coke oven, blast furnace and mineral mixes (the veins) stay.",
+  "_comment": "#797: the cut machines' recipe types, hammer crushing (Create crushes ore) and hammered plates (Create's press makes plates). The coke oven, blast furnace and mineral mixes (the veins) stay. Second routes to an output that has its owner (rule 1, the duplicate-output scan of 2026-11-30): IE's creosote torch, hemp string, lead dyes, lead-wire tinted glass, sawdust paper and dust gunpowder (TFMG's black powder is the one); dust-to-ingot smelting of cut dusts; nugget-to-ingot of merged nuggets; rods and wire by hand or saw (the rolling mill rolls them); Crafts & Additions' deployer copies of IE's reinforced blast brick and leaded concrete (IE's own recipes stay). IE's coke oven charcoal stays: the larger oven over TFMG's recipe (call 1c).",
   "remove": [
-    "immersiveengineering:crafting/plate_*_hammering"
+    "create:cutting/compat/immersiveengineering/wire_steel",
+    "createaddition:compat/immersiveengineering/item_application/leaded_concrete",
+    "createaddition:compat/immersiveengineering/item_application/reinforced_blast_brick",
+    "immersiveengineering:crafting/gunpowder_from_dusts",
+    "immersiveengineering:crafting/lead_white",
+    "immersiveengineering:crafting/nugget_copper_to_copper_ingot",
+    "immersiveengineering:crafting/nugget_netherite_to_netherite_ingot",
+    "immersiveengineering:crafting/paper_from_sawdust",
+    "immersiveengineering:crafting/plate_*_hammering",
+    "immersiveengineering:crafting/stick_aluminum",
+    "immersiveengineering:crafting/string",
+    "immersiveengineering:crafting/tinted_glass_lead_wire",
+    "immersiveengineering:crafting/torch",
+    "immersiveengineering:crafting/wire_steel",
+    "immersiveengineering:smelting/*_ingot_from_dust",
+    "immersiveengineering:smelting/*_ingot_from_dust_from_blasting",
+    "immersiveengineering:smelting/lead_red"
   ],
   "remove_types": [
     "immersiveengineering:alloy",

@@ -405,6 +405,10 @@ file = "config/immersive_weathering-common.toml"
 hash = "5636d0b9c29534507900435859693e22c78556459a20a7defb7b8d3df1884435"
 
 [[files]]
+file = "config/immersiveengineering-server.toml"
+hash = "6385f6d797d7b71fae6f9b8865361a948e0a1bbdf9bb27b79e369189bd96d44c"
+
+[[files]]
 file = "config/irons_spellbooks-server.toml"
 hash = "5bd633c8fa8168b94a8d22c5bb0d53eb88088fba5e14aeac50288cde57ced51c"
 

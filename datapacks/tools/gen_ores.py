@@ -26,6 +26,12 @@ ORES = [
  # Not an ore: water-bearing stone (Exile Legends, Living world idea 11). A band of wet stone that turns into a
  # seep when the block beside it is broken. Placed only when Exile Legends is loaded.
  ("wet_stone", 0, "exile_legends:wet_stone", None,                      8,  56, 24,  4, 0.0, "exile_legends"),
+ # Late-tech ores (#937, late-tech hook 3): the mods' own placement is switched off below. Nickel is Oritech's (Act 7;
+ # CelesTech's pentlandite is cut), titanium Cosmonautics' (ilmenite merged into it), spodumene CelesTech's (lithium).
+ # Oritech's nickel numbers; titanium and spodumene kept deep for Act 8 (the mining tier gates them too).
+ ("nickel",   7, "oritech:nickel_ore",     "oritech:deepslate_nickel_ore",   -64,  40, 16,  4, 0.0, "oritech"),
+ ("titanium", 8, "rocketnautics:titanium_ore", "rocketnautics:deepslate_titanium_ore", -64, -8, 9, 5, 0.3, "rocketnautics"),
+ ("spodumene",8, "celestech:spodumene_ore", "celestech:deepslate_spodumene_ore", -64, -8, 8, 5, 0.3, "celestech"),
 ]
 
 # Ores kept to some biomes; every other ore goes in the whole Overworld.
@@ -116,6 +122,47 @@ w("exile_ores/neoforge/biome_modifier/add_nether_ores.json", {
   "type": "neoforge:add_features", "biomes": "#minecraft:is_nether",
   "features": [f"exile_ores:{n}" for n, c in nether if not c], "step": "underground_decoration"})
 
+# Act 8 ores that are not plain blobs: Oritech's uranium patches (uraninite with its crystals, deep in the Overworld) and
+# its platinum in the outer End (end stone only; the main island stays bare). Oritech's own numbers, its own features
+# switched off below. name, act, configured feature, placement, biomes, step.
+SPECIAL = [
+ ("uranium", 8, {"type": "oritech:uranium_patch", "config": {"blockId": "oritech:deepslate_uranium_ore",
+                 "crystalId": "oritech:uranium_crystal", "number": 5}},
+  [{"type": "minecraft:count", "count": 2}, {"type": "minecraft:in_square"},
+   {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+    "min_inclusive": {"above_bottom": 0}, "max_inclusive": {"above_bottom": 40}}},
+   {"type": "minecraft:environment_scan", "direction_of_search": "up", "max_steps": 9,
+    "target_condition": {"type": "minecraft:has_sturdy_face", "direction": "down"},
+    "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+   {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": -1}, {"type": "minecraft:biome"}],
+  "#minecraft:is_overworld", "underground_ores", ["oritech:deepslate_uranium_ore", "oritech:uranium_crystal"],
+  "overworld", -64, -24),
+ ("platinum", 8, {"type": "minecraft:ore", "config": {"size": 5, "discard_chance_on_air_exposure": 0.3, "targets": [
+                 {"target": {"predicate_type": "minecraft:block_match", "block": "minecraft:end_stone"},
+                  "state": {"Name": "oritech:endstone_platinum_ore"}}]}},
+  [{"type": "minecraft:count", "count": 40}, {"type": "minecraft:in_square"},
+   {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+    "min_inclusive": {"above_bottom": 10}, "max_inclusive": {"below_top": 10}}}, {"type": "minecraft:biome"}],
+  {"type": "neoforge:and", "values": ["#minecraft:is_end", {"type": "neoforge:not", "value": "minecraft:the_end"}]},
+  "underground_ores", ["oritech:endstone_platinum_ore"], "the_end", 0, 256),
+]
+for name, act, cf, placement, biomes, step, blocks, dim, lo, hi in SPECIAL:
+    c = [{"type": "neoforge:mod_loaded", "modid": "oritech"}]
+    w(f"exile_ores/worldgen/configured_feature/{name}.json", {"neoforge:conditions": c, **cf})
+    w(f"exile_ores/worldgen/placed_feature/{name}.json", {"neoforge:conditions": c, "feature": f"exile_ores:{name}",
+                                                          "placement": placement})
+    w(f"exile_ores/neoforge/biome_modifier/add_{name}.json", {"neoforge:conditions": c, "type": "neoforge:add_features",
+      "biomes": biomes, "features": f"exile_ores:{name}", "step": step})
+
+# The mods' own placement of the ores above, switched off (same path wins), as Create's zinc is below. Oritech's
+# Overworld platinum and CelesTech's ilmenite are already off in exile-progression (late-tech gen.py); menas_tier1
+# also placed CelesTech's pentlandite, which is cut (Oritech's nickel is the one nickel ore).
+MOD_ORES_OFF = ["oritech:ore_nickel", "oritech:ore_platinum_end", "oritech:uranium_patch",
+                "rocketnautics:add_titanium_ore", "celestech:menas_tier1"]
+for f in MOD_ORES_OFF:
+    ns, path = f.split(":")
+    w(f"{ns}/neoforge/biome_modifier/{path}.json", {"type": "neoforge:none"})
+
 # Vanilla's Overworld ore features, all removed (the ORES table above places the pack's own).
 VANILLA = ["ore_coal_upper","ore_coal_lower","ore_iron_upper","ore_iron_middle","ore_iron_small",
  "ore_gold","ore_gold_lower","ore_gold_extra","ore_redstone","ore_redstone_lower",
@@ -146,7 +193,9 @@ w("exile_ores/ore_table.json", {"_comment": "Generated by datapacks/tools/gen_or
             **({"biomes": ORE_BIOMES[n]} if n in ORE_BIOMES else {})}
            for n, a, s, d, lo, hi, sz, ct, air, c in ORES]
           + [{"name": n, "act": a, "blocks": [b], "dimension": "the_nether", "min_y": lo, "max_y": hi, "size": sz,
-              "count": ct, "requires_mod": c} for n, a, b, tg, lo, hi, sz, ct, air, c in NETHER],
+              "count": ct, "requires_mod": c} for n, a, b, tg, lo, hi, sz, ct, air, c in NETHER]
+          + [{"name": n, "act": a, "blocks": bl, "dimension": dim, "min_y": lo, "max_y": hi, "requires_mod": "oritech"}
+             for n, a, cf, pl, bi, st, bl, dim, lo, hi in SPECIAL],
   "stones": [{"name": n, "act": a, "block": b, "min_y": lo, "max_y": hi, "size": sz, "count": ct, "biomes": bi, "requires_mod": c}
              for n, a, b, lo, hi, sz, ct, bi, c in STONES],
   "removed_vanilla_features": [f"minecraft:{v}" for v in VANILLA + VANILLA_NETHER]})
