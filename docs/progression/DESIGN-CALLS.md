@@ -2637,6 +2637,37 @@ Draft numbers under rule 10; tune in playtest (#672).
 8. **Surface ore samples (#792, #793, #777):** the sample block lives in Exile Core; Wilderness's feature places it (Wilderness can't depend on exile-tinkers).
 9. **Blooming Nature trees (#581):** aspen, baobab, cypress and larch are switched off as static trees and come in as Dynamic Trees species through our addon (#812), per Ian's DT call.
 
+## The 8 GB client budget (#1047, 30 Nov 2026)
+
+The client must load into a world at `-Xmx8G`. At 30 Nov it held 4.6 M block states (vanilla has about 25 K) and ran
+out of heap while the singleplayer server loaded the world. Exile Core's state census (`logs/exile-blockstates.tsv`,
+written at every server start) names the cost per mod. Defaults applied; each is one line to undo.
+
+1. **Diagonal Walls and Diagonal Windows cut** (Ian added them, #274; his veto stands). They registered 2,191 hidden
+   blocks with 1.54 M states, a third of the game's states, for diagonal joins of walls, panes and bars. Diagonal
+   Fences stays (446 blocks, 232 K states): pens and paddocks are where diagonals earn their place. Undo: restore the
+   two `.pw.toml` files.
+2. **No Every Compat blocks from Dynamic Trees' leaves or Chipped's own leaves.** Dynamic Trees' leaves are tree parts
+   no player holds, and Chipped's leaves are already Chipped's variants (`everycomp-hazardous.toml`).
+3. **No Every Compat Quark posts for modded woods.** A post has 4,374 states; Every Compat made two per modded wood,
+   about 440 K states. Quark's posts for the vanilla woods stay. The `post = false` lines in `everycomp-entries.toml`
+   never took effect (the playtest instance still had 100 of them, 437,400 states, 14% of the game), so the cut now
+   sits in `everycomp-hazardous.toml`'s entry-set blacklist (`quark:post`, `quark:stripped_post`), which Every Compat
+   honours.
+4. **No Every Compat Chipped modules** (30 Nov, playtest "a ton of block lag, it's choppy", Ian: "it needs to run
+   smoothly on 8 GB"). Every Compat copied Chipped's carvings, doors, glass and leaves onto every modded wood: 9,175
+   blocks, half of what Every Compat made and a sixth of all blocks. Chipped's own variants of the vanilla woods stay,
+   and Chipped stays the variants mod. Undo: empty `[module] blacklist` in `everycomp-hazardous.toml`.
+5. **Every Compat caches its generated assets on disk** (`everycomp-client.toml`, `everycomp-common.toml`: `CACHED`, as
+   Supplementaries already does), instead of holding every generated texture, model and recipe in the heap all session.
+6. **Swinging doors wrap models on demand.** Exile Core's door swing wrapped the model of every state of every door,
+   trapdoor and fence gate at load; under ModernFix's dynamic resources each of those lookups baked the model and pinned
+   it for the session, a few hundred thousand models. It now wraps through ModernFix's `onBakedModelLoad` as models are
+   baked (`client/motion/SwingModelsOnDemand`); without ModernFix it wraps eagerly as before.
+7. **CoroUtil 1.3.9 (CurseForge only).** Weather2 2.8.7 calls `CoroUtilColor.getColors(BlockState)`, which the 1.3.8
+   build on Modrinth lacks, so its client thread threw on every leaf particle (2,868 error lines in seven minutes of
+   play). 1.3.9 only adds API.
+
 ## Ship and rail mods (30 Nov 2026)
 
 Ian's links: Create: Transcontinental, Aeronautics Player Tilt, ParcoolXSable. One call per mod; each names its verb.
