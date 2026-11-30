@@ -44,7 +44,7 @@ The Fishing table on Tide (#353):
 | --- | --- |
 | 1 river and lake, 30 sea, 60 lava, 75 night and storm, 99 legendary; Abyssal (void) | Catch gates (#322) |
 | 15 bait from Create mixers | Bait, lucky and magnetic bait are `create:mixing` recipes (data pack), ledger level 15 |
-| 45 size on the line, release small fish | Not yet: needs its own issue (Tide's fish length is there) |
+| 45 size on the line, release small fish | An undersized fish (under its species' legal length, Tide's typical low) says so on its tooltip; at 45, crouch and use it toward water to let it go (+3 Fishing XP); legal fish are kept (`skills/FishRelease`, data map `exile_core:legal_length`, #817) |
 | Bonuses: power, bite speed | Luck and lure speed at cast |
 | Tide Reader (Deepwater 30) | Best hours, weather and moon on the Ledger's Fishing page (#350) |
 | Angler, Netter and the other Deepwater nodes | Not yet: need their own issues |
@@ -75,7 +75,7 @@ The Fishing table on Tide (#353):
 - The Tinkers rod casts Tide's hook (`#tide:casts_tide_hook`, FORK.md change 5; Exile Tinkers' `TideRodGameTest`).
   Interim: hooks, lines and bobbers still reach a rod only at Tide's angling table and on Tide's rods, so those stay
   until they become Tinkers rod parts or modifiers (#349); then they are cut and `overrideVanillaRod` goes off.
-- Size and release (Fishing 45) and the perk nodes other than Abyssal and Tide Reader (#353 follow-ups).
+- The perk nodes other than Abyssal and Tide Reader (#818, #819, #820).
 
 ## Create: Integrated Farming, 2026-11-29 (weave pass, #352)
 

@@ -61,6 +61,7 @@ public final class Fishing {
     /** Called once from Exile Core's constructor. */
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(Fishing::onFished);
+        FishRelease.init(modBus);
         if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
     }
 
