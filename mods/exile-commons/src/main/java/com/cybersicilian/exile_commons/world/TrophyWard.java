@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.hunt.Ward;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import java.util.ArrayList;
@@ -46,7 +47,7 @@ public final class TrophyWard {
     /** A town that wards a species: enough to test a spawn position against its bounds. */
     record Warded(String dimension, BlockPos center) {
         boolean contains(String dim, BlockPos pos) {
-            return dimension.equals(dim) && center.distSqr(pos) <= (double) SettlementData.TOWN_RADIUS * SettlementData.TOWN_RADIUS;
+            return dimension.equals(dim) && TownGround.inColumn(center.getX(), center.getZ(), pos.getX(), pos.getZ());
         }
     }
 
