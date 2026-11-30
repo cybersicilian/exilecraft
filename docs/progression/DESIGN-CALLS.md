@@ -2521,3 +2521,9 @@ Draft numbers under rule 10; tune in playtest (#672).
 6. **Overreach's price (#341).** The feat sprints past an empty stamina bar "at the cost of limb strain". Applied
    (rule 10 draft): while overreaching the bar does not regenerate and each second hurts a random leg by half a
    heart (`Stamina.OVERREACH_STRAIN_PER_SECOND`), so a broken leg ends the sprint on its own. Tune in play (#672).
+7. **Hunger still stops a sprint (#84 item 9).** The vanilla food level is Core's calorie gauge
+   (`1 + fraction * 19`, `FoodEvents`), so vanilla's own rule (no sprinting at food level 6 or less) stops a sprint
+   below about a third of full calories. Options: keep it, or let stamina alone decide. Applied: keep it. It is the
+   one place hunger bites before starving, it costs no code, and stamina already decides everything above it.
+8. **#84's draft numbers stand (rule 10).** Stomach size, density cap 100, spoilage days and the cuisine curve are
+   drafts in `RulesConfig.DEFAULTS`; nothing waits on tuning them. Tune in play (#672, #673).
