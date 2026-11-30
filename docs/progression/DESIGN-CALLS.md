@@ -2707,9 +2707,9 @@ the measure of success is the curve.
 
 ## Silver from galena (#1078, 30 Nov 2026)
 
-1. **Cupellation in a heated mixer.** Crushed lead (`create:crushed_raw_lead`, from TFMG's lead ore) with a bone in a
+1. **Cupellation in a heated mixer.** Crushed lead (`create:crushed_raw_lead`, from TFMG's lead ore) with bone meal in a
    heated Create mixer gives a lead ingot and three silver nuggets
-   (`datapacks/exile-progression/data/create/recipe/mixing/silver_cupellation.json`). The bone is the cupel: no
-   bone-ash item is added, so bone keeps its one role ("the cupel for refining silver", material-roles.md) without
-   a new intermediate. Three nuggets is a starting number (rule: don't block on balance).
+   (`datapacks/exile-progression/data/create/recipe/mixing/silver_cupellation.json`). Bone meal is the bone ash
+   (as alchemy's `bone_ash` ingredient already reads it), so no new item; bone keeps its one role ("the cupel for
+   refining silver", material-roles.md). Three nuggets is a starting number (rule: don't block on balance).
 2. **Washing crushed gold** keeps a 25% silver nugget byproduct, the second source.
