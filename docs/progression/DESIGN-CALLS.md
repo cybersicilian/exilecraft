@@ -359,16 +359,16 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     64 at 99 (`libs/exile-rules/.../skills/UltimineRange.java`). A sensible default; the steps are the numbers to tune.
 12. **Withering (#928).** Tinkers modifier from a wither skeleton skull at the tinker station: hits wither the target,
     armor with it keeps wither off the wearer. Default: keep, the skull's one verb.
-
-## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
-
-The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-and-jewelry.md`, and code follows in
-#683-#685.
 13. **The Act 8 mining tier (#929, #860; Ian, 30 Nov 2026).** Enderite is the tier-8 head
     (`exile_tinkers:tier_8_heads`). Blocks in `exile_tinkers:needs_tier_8_tool` drop and mine at speed only for a tool
     with an Enderite head (`compat/TierEight`, a harvest check; `TierEightGameTest`). Defaults applied for the tag:
     platinum, ilmenite, spodumene and Alex's Caves radrock uranium (Ian's list), plus titanium and the deepslate
     uranium and uranium crystal, which sit at the same act. Every entry is optional, so a missing mod is skipped.
+
+## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
+
+The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-and-jewelry.md`, and code follows in
+#683-#685.
 
 1. **Gems drop rough.** Options: (a) the same Apotheosis item, uncut until a component marks it cut; (b) a new rough
    item for every gem kind; (c) no rough stones, with cutting only upgrading rarity. Recommend (a): it adds no items,
@@ -650,6 +650,10 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     applied: (a)** in material-roles.md; the recipe and hide moves are in #1083.
 20. **Regalium's job (#617).** Applied: the Stoneborn's barter crystal, the Undergarden's one market currency, never
     coin and never melted to coin (rule: coins can't be made). Its row is `ok`.
+21. **Lithium from brine (#946; Ian, 30 Nov 2026: brine earlier and slower, spodumene the later bulk source).**
+    Default applied: Create superheated mixing, Act 5 (the Slag Regent's blaze tier), a bucket of water and 4 salt
+    give back 2 salt and a 1 in 4 chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene
+    stays Act 8 and gives lithium by the ore. The numbers are the ones to tune.
 
 ## nature
 
