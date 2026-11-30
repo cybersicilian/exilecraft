@@ -78,8 +78,8 @@ class Rules:
             return True
         if not isinstance(recipe, dict) or not (self.types.size or self.outputs.size):
             return False
-        t = recipe.get("type")
-        return any(self.removes_parsed(rid, t, o) for o in (result_ids(recipe) or [None]))
+        # Core reads the parsed recipe's one result (getResultItem): a by-product never removes a recipe.
+        return self.removes_parsed(rid, recipe.get("type"), (result_ids(recipe) or [None])[0])
 
     def drop(self, recipes):
         """Delete from a {recipe id: JSON} map what the rules remove; returns the removed ids."""

@@ -2628,3 +2628,17 @@ records the principle; `pacing.json` holds the moves; `tools/progression/pacing.
    casting and display items. Alex's Caves' dinosaur nugget is a food (it is in `c:foods` through the roster).
    Oritech's `*_gem` items are ore-processing steps and stay out. Default applied; add any of them to `ADOPT`
    if a second mod ever makes one.
+
+## Recipes by output: cut items lose every recipe (#607, #922, 30 Nov 2026)
+
+1. **`cut` only, never `merge` or `hide`.** build.py writes `recipe_rules/ledger_cuts.json`: every item whose ledger
+   row is `cut` goes in `remove_outputs` (8,534 ids). That took 274 live recipes out, 228 of them Immersive
+   Engineering's (steel armour and tools, capacitors, chutes, the alloy brick) plus Mystical Agradditions' imperium
+   casting, Twilight Delight's ice gear and the Aether's skyroot crafting table and pistons. check_holes shows
+   no new holes. A `merge` item's recipes are rewritten to its owner by Almost Unified at runtime. A `hide` item
+   stays: 382 recipes make one, and nearly all of them are unreachable (milk teas of fruits the pack lacks,
+   framed glass that needs Dye Depot), intermediates (sequenced assembly) or dummies (Goety's JEI rituals).
+2. **The primary result decides.** Core reads `getResultItem`, the one result, so a recipe whose by-product is cut
+   stays. The Python mirror (`recipe_rules.Rules.removes`) checked every result and now matches.
+3. **check_datapacks refuses our own recipe for a cut item** (#922): Core would drop it silently. The two it found
+   (Bits 'n' Bobs' brass lamp and Copycats' iron door, both off by the mod's config) are deleted.

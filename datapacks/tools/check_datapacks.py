@@ -5,7 +5,8 @@
 Fails (exit 1) when: a JSON file doesn't parse; a placed feature or biome modifier names a feature that doesn't
 exist (unless it is switched off with a count of 0, or it is the mod's own feature named by an override of that mod's
 own biome modifier, which the checker can't see in the jar); an ore block is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed in its dimension; or
-ore_table.json disagrees with the features (regenerate with gen_ores.py).
+ore_table.json disagrees with the features (regenerate with gen_ores.py); or one of our recipes makes an item the
+ledger cuts (its result is in a recipe rule's remove_outputs, such as the generated ledger_cuts.json, #922).
 """
 import json, pathlib, sys
 
@@ -130,6 +131,33 @@ if table.exists():
     table_blocks = {b for row in t["ores"] for b in row["blocks"]} | {row["block"] for row in t.get("stones", [])}
     if table_blocks != set(ore_blocks):
         errors.append(f"ore_table.json and the features disagree: {sorted(table_blocks ^ set(ore_blocks))}")
+
+# Our recipes never make a cut item (#922): Core would drop them at load by output (ledger_cuts.json, #607), so one
+# here is a recipe that silently does nothing. Exact ids only; keep rules win, as in Core's RecipeRules.
+def result_id(d):
+    for k in ("result", "results", "output", "outputs"):
+        v = d.get(k)
+        v = v[0] if isinstance(v, list) and v else v
+        if isinstance(v, str):
+            return v
+        if isinstance(v, dict):
+            o = v.get("id") or v.get("item")
+            return o if isinstance(o, str) else None
+    return None
+
+cut_outputs, kept = set(), set()
+for p, d in docs.items():
+    if isinstance(d, dict) and "/exile/recipe_rules/" in p.as_posix():
+        cut_outputs |= {o for o in d.get("remove_outputs", []) if "*" not in o}
+        kept |= set(d.get("keep", []))
+for p, d in docs.items():
+    if not isinstance(d, dict) or "/recipe/" not in p.as_posix() or "/exile/" in p.as_posix():
+        continue
+    if any(isinstance(c, dict) and c.get("type") == "neoforge:false" for c in d.get("neoforge:conditions") or []):
+        continue
+    out = result_id(d)
+    if out in cut_outputs and rid(p, "recipe") not in kept:
+        errors.append(f"{p.relative_to(ROOT)} makes {out}, which the ledger cuts")
 
 if errors:
     print("\n".join(errors))
