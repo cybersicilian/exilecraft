@@ -11,7 +11,7 @@
       "item": "minecraft:brick"
     },
     "i": {
-      "tag": "c:ingots/iron"
+      "tag": "c:ingots/cast_iron"
     }
   },
   "pattern": [

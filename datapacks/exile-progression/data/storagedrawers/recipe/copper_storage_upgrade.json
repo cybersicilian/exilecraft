@@ -4,7 +4,7 @@
       "item": "minecraft:echo_shard"
     },
     "/": {
-      "tag": "c:ingots/steel"
+      "tag": "c:ingots/brass"
     },
     "X": {
       "item": "storagedrawers:upgrade_template"

@@ -8,13 +8,16 @@
       "tag": "c:plates/iron"
     },
     "W": {
-      "tag": "c:wires/electrum"
+      "item": "createaddition:copper_spool"
+    },
+    "G": {
+      "tag": "c:ingots/graphite"
     }
   },
   "pattern": [
     " S ",
     "BWB",
-    " S "
+    "GSG"
   ],
   "result": {
     "count": 2,

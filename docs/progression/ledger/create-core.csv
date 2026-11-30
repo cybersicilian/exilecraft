@@ -232,7 +232,7 @@ create,create:copycat_bars,,block,1,Engineering 5; Internal,exile:engineering_be
 create,create:schematicannon,Schematicannon,block,1,Engineering 5; Dispenser and iron block,exile:engineering_bench,engineering,5,keep,none,,
 create,create:peculiar_bell,Peculiar Bell,block,1,Engineering 5; Brass,exile:engineering_bench,engineering,5,keep,none,,
 create,create:placard,Placard,block,1,Engineering 5; Brass sheet,exile:engineering_bench,engineering,5,keep,none,,
-create,create:track,Train Track,block,5,Engineering 30; sleepers with a cobalt nugget and an iron or zinc nugget (Act 5),exile:engineering_bench,engineering,30,gate,datapack,,R2: trains are Act 5
+create,create:track,Train Track,block,5,"Engineering 30; sleepers with a steel nugget and an iron or zinc nugget (steel rails, C10f, #404)",exile:engineering_bench,engineering,30,gate,datapack,,R2: trains are Act 5
 create,create:incomplete_track,,block,5,Engineering 30; Sequenced assembly,exile:engineering_bench,engineering,30,keep,none,,
 create,create:minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
 create,create:chest_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
@@ -260,7 +260,7 @@ create,create:blaze_burner,Blaze Burner (coal-fired),block,1,Engineering 5; empt
 create,create:blaze_cake_base,,item,4,"Cinder flour (Nether), egg, sugar",create:mechanical_press,engineering,22,keep,none,,
 create,create:blaze_cake,,item,4,"Filled with lava: Superheated (Blazing heat, Act 4)",create:spout,engineering,22,keep,none,,
 create,create:creative_blaze_cake,,item,0,Creative only,,,,hide,datapack,,
-create,create:railway_casing,Train Casing,block,5,Engineering 30; brass casing with a cobalt ingot (Act 5),exile:engineering_bench,engineering,30,gate,datapack,,"R2: trains are Act 5 (was the obsidian sheet, Act 4)"
+create,create:railway_casing,Train Casing,block,5,"Engineering 30; brass casing with a steel ingot (C10f, #404)",exile:engineering_bench,engineering,30,gate,datapack,,"R2: trains are Act 5 (was the obsidian sheet, Act 4)"
 create,create:railway_encased_shaft,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
 create,create:railway_encased_cogwheel,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
 create,create:railway_encased_large_cogwheel,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
@@ -290,7 +290,7 @@ create,create:redstone_link,Redstone Link,block,4,"Engineering 22; transmitter, 
 create,create:linked_controller,,item,4,Engineering 22; redstone links,exile:workbench,engineering,22,keep,none,,ring 4 recipe (#700)
 create,create:linked_controller/*,,item,4,Model,,,,keep,none,,
 create,create:lectern_controller,,block,4,Linked controller on a lectern,exile:engineering_bench,engineering,22,keep,none,,
-create,create:item_vault,Item Vault,block,3,"Engineering 15; iron sheet, barrel and bronze",exile:engineering_bench,engineering,15,gate,datapack,,"Vaults are the Act 3 item storage (storage ladder); holds only items you cannot place (stockpile rule, Core #16)"
+create,create:item_vault,Item Vault,block,3,"Engineering 15; iron sheet, barrel and iron (housings are iron, C10b, #404)",exile:engineering_bench,engineering,15,gate,datapack,,"Vaults are the Act 3 item storage (storage ladder); holds only items you cannot place (stockpile rule, Core #16)"
 create,create:haunted_bell,,block,4,"Haunted peculiar bell (soul fire, Act 4)",create:encased_fan,engineering,22,keep,none,,
 create,create:wand_of_symmetry,Wand of Symmetry,item,5,"Construction 30; obsidian, ender pearl, precision mechanism",exile:engineering_bench,construction,30,keep,none,,"A building tool, not gear: kept"
 create,create:wand_of_symmetry/*,,item,5,Model,,,,keep,none,,

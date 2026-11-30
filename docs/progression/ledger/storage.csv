@@ -146,7 +146,7 @@ extendedae,extendedae:me_packing_tape,ME Packing Tape,,7,AE2 parts: certus and f
 extendedae,extendedae:package,Packaged Device,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,"Filter and tool verbs (tags, mods, thresholds)"
 extendedae,extendedae:quartz_blend,Quartz Blend,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,"Filter and tool verbs (tags, mods, thresholds)"
 extendedae,extendedae:silicon_block,Block of Silicon,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,"Filter and tool verbs (tags, mods, thresholds)"
-extendedae,extendedae:machine_frame,Extended Machine Frame,,8,Platinum (Act 8) replaces the copper,exile:engineering_bench,engineering,55,gate,datapack,,"Gates the crystal assembler, circuit cutter, crystal fixer and the Assembler Matrix"
+extendedae,extendedae:machine_frame,Extended Machine Frame,,7,"Fluix (ME, Act 7) replaces the copper (C10d, #404)",exile:engineering_bench,engineering,55,gate,datapack,,"Gates the crystal assembler, circuit cutter, crystal fixer and the Assembler Matrix"
 extendedae,extendedae:assembler_matrix_*,,,8,Extended machine frame needs platinum (Act 8),exile:engineering_bench,engineering,55,keep,none,,Multiblock autocrafter (fits the multiblock rule)
 extendedae,extendedae:ex_drive,ME Extended Drive,,8,Merged into its replacement,,,,merge,datapack,ae2:drive,Twice the cells per block undercuts floor space; numbers only
 extendedae,extendedae:drive_upgrade,Drive Upgrade,,8,Merged into its replacement,,,,merge,datapack,ae2:drive,
@@ -194,16 +194,16 @@ ae2wtlib,ae2wtlib:*,,,9,"Wireless receiver (prometheum, Act 9)",exile:engineerin
 ae2wtlib,ae2wtlib:quantum_bridge_card,Quantum Bridge Card,,9,Quantum ring and link (Act 9),exile:engineering_bench,engineering,65,keep,none,,"Anywhere, across dimensions"
 ae2wtlib,ae2wtlib:magnet_card,Magnet Card,,9,Wireless terminal upgrade (Act 9),exile:engineering_bench,engineering,65,keep,none,,
 storagedrawers,storagedrawers:*,,,3,Resonium salts (Act 3) at the carpentry bench,exile:carpentry_bench,construction,15,keep,none,,Default: drawers are stockpiles made with Resonium (#76)
-storagedrawers,storagedrawers:*_full_drawers_*,,,3,Resonium salts (Act 3) at the carpentry bench,exile:carpentry_bench,construction,15,hook,core-hook,,"Recipe needs #c:dusts/resonium (data pack); Core counts a drawer as a stockpile (blocks allowed), #76"
-storagedrawers,storagedrawers:*_half_drawers_*,,,3,Resonium salts (Act 3) at the carpentry bench,exile:carpentry_bench,construction,15,hook,core-hook,,As full drawers
+storagedrawers,storagedrawers:*_full_drawers_*,,,1,"Iron hardware (Act 1) at the carpentry bench; Resonium only in compacting drawers (C10i, #404)",exile:carpentry_bench,construction,15,hook,core-hook,,"Recipe needs #c:ingots/iron (data pack; C10i); Core counts a drawer as a stockpile (blocks allowed), #76"
+storagedrawers,storagedrawers:*_half_drawers_*,,,1,"Iron hardware (Act 1) at the carpentry bench (C10i, #404)",exile:carpentry_bench,construction,15,hook,core-hook,,As full drawers
 storagedrawers,storagedrawers:*_trim,,,3,Planks and sticks,exile:carpentry_bench,construction,15,keep,none,,Connects drawers to a controller; decor
 storagedrawers,storagedrawers:compacting*drawers_*,,,3,Resonium salts and bronze (Act 3),exile:carpentry_bench,construction,15,recipe,datapack,,Ian: compacting stays
 storagedrawers,storagedrawers:framed_*,,,3,A drawer plus look blocks at the framing table,storagedrawers:framing_table,construction,15,keep,none,,
-storagedrawers,storagedrawers:controller,Drawer Controller,,3,Brass and Resonium salts (Act 3),exile:workbench,construction,15,recipe,datapack,,One controller = one stockpile for Exile Core's StockpileAccess (#76); ring 4 recipe (#700)
-storagedrawers,storagedrawers:controller_io,Drawer Controller IO,,3,Brass sheet and Resonium salts (Act 3),exile:carpentry_bench,construction,15,recipe,datapack,,
-storagedrawers,storagedrawers:obsidian_storage_upgrade,Storage Upgrade (I),,3,Resonium salts and bronze (Act 3),exile:carpentry_bench,construction,15,recipe,datapack,,Density tier I (x2): Resonium salts
-storagedrawers,storagedrawers:copper_storage_upgrade,Storage Upgrade (II),,6,Echo shards (Act 6) and steel,exile:carpentry_bench,construction,38,recipe,datapack,,Density tier II (x4): the echo-bearing Resonium
-storagedrawers,storagedrawers:iron_storage_upgrade,Storage Upgrade (III),,7,"Certus (Act 7, the Resonium-charged crystal) and nickel",exile:carpentry_bench,construction,46,recipe,datapack,,Density tier III (x8): certus
+storagedrawers,storagedrawers:controller,Drawer Controller,,3,"Brass, a precision mechanism and redstone (signals, C10i #404)",exile:workbench,construction,15,recipe,datapack,,One controller = one stockpile for Exile Core's StockpileAccess (#76); ring 4 recipe (#700)
+storagedrawers,storagedrawers:controller_io,Drawer Controller IO,,3,"Brass sheet and redstone (C10i, #404)",exile:carpentry_bench,construction,15,recipe,datapack,,
+storagedrawers,storagedrawers:obsidian_storage_upgrade,Storage Upgrade (I),,4,"Iron and obsidian (Act 4; C10e, #404)",exile:carpentry_bench,construction,15,recipe,datapack,,Density tier I (x2): obsidian
+storagedrawers,storagedrawers:copper_storage_upgrade,Storage Upgrade (II),,6,"Echo shards (Act 6) and brass (C10e, #404)",exile:carpentry_bench,construction,38,recipe,datapack,,Density tier II (x4): echo shards
+storagedrawers,storagedrawers:iron_storage_upgrade,Storage Upgrade (III),,9,"Prometheum (Act 9, bigger on the inside) and ender pearls (C10e, #404)",exile:carpentry_bench,construction,46,recipe,datapack,,Density tier III (x8): Prometheum
 storagedrawers,storagedrawers:gold_storage_upgrade,Storage Upgrade (IV),,3,Merged into its replacement,,,,merge,datapack,storagedrawers:iron_storage_upgrade,Seven multiplier tiers become three Resonium tiers (verbs rule); disabled in config
 storagedrawers,storagedrawers:emerald_storage_upgrade,Storage Upgrade (V),,3,Merged into its replacement,,,,merge,datapack,storagedrawers:iron_storage_upgrade,Seven multiplier tiers become three Resonium tiers (verbs rule); disabled in config
 storagedrawers,storagedrawers:diamond_storage_upgrade,Storage Upgrade (VI),,3,Merged into its replacement,,,,merge,datapack,storagedrawers:iron_storage_upgrade,Seven multiplier tiers become three Resonium tiers (verbs rule); disabled in config
@@ -231,9 +231,9 @@ storagedrawers,storagedrawers:keybutton_personel,,,3,"Internal id (model, state 
 storagedrawers,storagedrawers:detached_drawer_full,,,3,"Internal id (model, state or bound form)",,,,hide,datapack,,Not offered
 storagedrawers,storagedrawers:remote_*upgrade_bound,,,3,"Internal id (model, state or bound form)",,,,hide,datapack,,Not offered
 sophisticatedbackpacks,sophisticatedbackpacks:*,,,1,"Upgrade base (leather, string, iron) at the loom",exile:loom,tailoring,5,keep,none,,Default for upgrades; rows below override
-sophisticatedbackpacks,sophisticatedbackpacks:backpack,Backpack,,1,"Leather, string, brass and the Tuned Core (Act 1)",exile:loom,tailoring,5,hook,core-hook,,"Worn in the Curios back slot; 9 slots (18 -> 27). Core clamps the player inventory to 18 (#95, #16)"
-sophisticatedbackpacks,sophisticatedbackpacks:iron_backpack,Iron Backpack,,4,Steel and the Keeper's Crucible (Act 4),exile:loom,tailoring,22,recipe,datapack,,"18 slots (-> 36), 2 upgrade slots"
-sophisticatedbackpacks,sophisticatedbackpacks:diamond_backpack,Diamond Backpack,,7,Nickel and a Nether Star (Act 7),exile:loom,tailoring,46,recipe,datapack,,"27 slots (-> 45), 4 upgrade slots"
+sophisticatedbackpacks,sophisticatedbackpacks:backpack,Backpack,,1,"Leather, string, iron and the Tuned Core (Act 1; C10e, #404)",exile:loom,tailoring,5,hook,core-hook,,"Worn in the Curios back slot; 9 slots (18 -> 27). Core clamps the player inventory to 18 (#95, #16)"
+sophisticatedbackpacks,sophisticatedbackpacks:iron_backpack,Iron Backpack,,4,"Iron and the Keeper's Crucible (Act 4; C10e, #404)",exile:loom,tailoring,22,recipe,datapack,,"18 slots (-> 36), 2 upgrade slots"
+sophisticatedbackpacks,sophisticatedbackpacks:diamond_backpack,Diamond Backpack,,7,"Brass and a Nether Star (Act 7; C10e, #404)",exile:loom,tailoring,46,recipe,datapack,,"27 slots (-> 45), 4 upgrade slots"
 sophisticatedbackpacks,sophisticatedbackpacks:netherite_backpack,Netherite Backpack,,9,"Prometheum and ender pearls (Act 9, dimensional pockets)",exile:loom,tailoring,65,recipe,datapack,,"36 slots (-> 54), 6 upgrade slots; netherite smithing template gone"
 sophisticatedbackpacks,sophisticatedbackpacks:copper_backpack,Copper Backpack,,1,Merged into its replacement,,,,merge,datapack,sophisticatedbackpacks:iron_backpack,Four tiers on the four inventory steps (design 'Inventory')
 sophisticatedbackpacks,sophisticatedbackpacks:gold_backpack,Gold Backpack,,1,Merged into its replacement,,,,merge,datapack,sophisticatedbackpacks:diamond_backpack,Four tiers on the four inventory steps

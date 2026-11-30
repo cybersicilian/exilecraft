@@ -1593,7 +1593,7 @@
     },
     {
       "id": "irons_spellbooks:portal_frame",
-      "act": 8,
+      "act": 9,
       "change": "recipe",
       "skill": "arcana",
       "level": 55,

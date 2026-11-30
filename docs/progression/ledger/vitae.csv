@@ -136,7 +136,7 @@ neovitae,neovitae:spike_trap,Spike Trap,block,7,Demon Realm structure block,,,,h
 neovitae,neovitae:mimic,Mimic,block,7,Demon Realm structure block,,,,hide,none,,
 neovitae,neovitae:simple_key,Simple Dungeon Key,item,7,iron and certus quartz at the apparatus; Antechamber chests,ars_nouveau:enchanting_apparatus,,,recipe,datapack,,
 neovitae,neovitae:standard_key,Standard Dungeon Key,item,7,Demon Realm chests and spawners,,,,keep,none,,
-neovitae,neovitae:mine_entrance_key,Mine Entrance Key,item,8,"simple key, echo shard, diamond, platinum at the apparatus",ars_nouveau:enchanting_apparatus,,,recipe,datapack,,Removed from Act 7 chests: the Mines are Act 8
+neovitae,neovitae:mine_entrance_key,Mine Entrance Key,item,8,"simple key, echo shard, diamond, brass at the apparatus (C10d, #404)",ars_nouveau:enchanting_apparatus,,,recipe,datapack,,Removed from Act 7 chests: the Mines are Act 8
 neovitae,neovitae:mine_key,Mine Dungeon Key,item,8,the Foreman; Mines spawners,,,,keep,none,,
 neovitae,neovitae:boss_key,Boss Key,item,8,the Mines,,,,keep,none,,
 neovitae,mob:neovitae:daemonium_animaris,Daemonium Animaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept

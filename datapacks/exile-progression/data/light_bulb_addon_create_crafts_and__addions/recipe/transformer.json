@@ -6,7 +6,7 @@
       "item": "createaddition:copper_spool"
     },
     "G": {
-      "tag": "c:wires/gold"
+      "tag": "c:wires/copper"
     },
     "I": {
       "tag": "c:storage_blocks/iron"

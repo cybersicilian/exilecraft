@@ -5,10 +5,10 @@
       "item": "minecraft:brick"
     },
     "N": {
-      "tag": "c:nuggets/electrum"
+      "tag": "c:ingots/graphite"
     },
     "W": {
-      "tag": "c:wires/electrum"
+      "tag": "c:wires/copper"
     }
   },
   "pattern": [

@@ -6,7 +6,7 @@
       "tag": "c:rods/copper"
     },
     {
-      "tag": "c:ingots/bronze"
+      "item": "minecraft:brick"
     },
     {
       "tag": "c:slime_balls"

@@ -6,10 +6,10 @@
       "tag": "createaddition:large_connector_usable_rods"
     },
     {
-      "tag": "c:ingots/bronze"
+      "item": "minecraft:brick"
     },
     {
-      "tag": "c:ingots/bronze"
+      "item": "minecraft:brick"
     },
     {
       "tag": "c:slime_balls"

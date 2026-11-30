@@ -5,7 +5,10 @@
       "item": "light_bulb_addon_create_crafts_and__addions:burnt_fuse"
     },
     {
-      "tag": "c:wires/electrum"
+      "tag": "c:wires/copper"
+    },
+    {
+      "tag": "c:ingots/graphite"
     }
   ],
   "result": {
