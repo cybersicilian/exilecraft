@@ -126,6 +126,8 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 6. **Boss refights and second cores.**
    What: decide whether a refight (Cataclysm's respawner, the phylactery) pays a second core; today it does. Where:
    Frontier or Core boss data. Done when the rule is set.
+   **Rule set (2026-11-29, DESIGN-CALLS bosses 9):** once per player; a refight pays only the repeat table. What is
+   left is the per-player record of cores taken (a Core loot condition), filed as its own hook.
 7. **Ancient Factory and Harbinger tour check.**
    What: the factory's start is underground; with its tag on Outlands surface biomes it must still find a start; check
    the Harbinger's wake item. Where: world generation's Exile Lens tour. Done when the tour finds a factory and wakes it.

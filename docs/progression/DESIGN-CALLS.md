@@ -40,6 +40,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    in `#exile_core:party_scaled` (`#c:bosses` plus Legendary Monsters' bosses and minibosses) by
    1 + 0.75 x (players - 1), the brief's curve, counted within 48 blocks on each player hit and never lowered.
    A boss with its own scaling (AttackDirector, #560) leaves the tag.
+9. **Refights pay no second core** (#114, hook 6). A boss's core is paid once per player: each player present at a kill
+   who has not had that boss's core gets one, as call 6's first-kill rule. A refight (Iron's phylactery, our
+   Recurrence, a re-summon) pays only the repeat table (its material, coins, gems), so four players each get a core and
+   none farms a second. Options were: (a) once per player; (b) every kill, as today. Default applied: (a). The
+   per-player record of cores taken is the remaining hook (Exile Core, a loot condition over a saved set).
 
 ## by hand, Act 0 (#168)
 
