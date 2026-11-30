@@ -25,8 +25,8 @@ unattended on a stationary contraption. Defaults taken for the rest:
    one comes back every quarter day (`TRAP_REFILL_TICKS`, 6000). A moving net and rods take nothing from it. Fish
    ponds at Act 7 stay the endless source.
 5. **A trap trains no one**, as the moving net and other machines.
-6. **Fleetmaster (Netter 90) is split out** (#1154): a deeded outpost already keeps its chunks loaded for
-   everyone, so traps there already work; the node needs a rule that traps elsewhere stop when no one is near first.
+6. **Fleetmaster (Netter 90) is dropped** (Ian, #1154): a deeded outpost already keeps its chunks loaded for
+   everyone, so traps there already work. The Netter's level 90 gets another perk later.
 
 ## Enderite, the outer-End ore (#1073)
 Enderite is Exile Wilderness's outer-End ore (Ian, 30 Nov). `exile_wilderness:enderite_ore` (end stone, diamond tool)

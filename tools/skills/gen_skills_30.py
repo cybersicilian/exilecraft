@@ -303,8 +303,8 @@ def build():
         ids = [n["id"] for b in d["branches"] for n in b["nodes"]]
         if len(ids) != len(set(ids)):
             raise SystemExit(f"{skill}: a node id repeats: {sorted(i for i in ids if ids.count(i) > 1)}")
-        if len(d["branches"]) != 3 or any(len(b["nodes"]) != 5 for b in d["branches"]):
-            raise SystemExit(f"{skill}: expected three branches of five")
+        if not d["branches"] or any(not 1 <= len(b["nodes"]) <= 5 for b in d["branches"]):  # branches may be short (#547)
+            raise SystemExit(f"{skill}: expected branches of one to five nodes")
     return files, moved, backgrounds(md, set(area_of))
 
 
