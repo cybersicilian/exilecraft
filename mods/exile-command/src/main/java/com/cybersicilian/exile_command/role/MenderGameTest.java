@@ -95,13 +95,17 @@ public final class MenderGameTest {
         }
     }
 
-    /** #900: fire burning planks out in town puts them in the ledger. */
+    /**
+     * #900: fire burning planks out in town puts them in the ledger. The GameTest server keeps fire off, so this turns
+     * doFireTick on for its own run and back as it was after.
+     */
     @GameTest(template = "field", timeoutTicks = 600)
     public static void fireBurningPlanksOutIsRecorded(GameTestHelper h) {
-        if (!h.getLevel().getGameRules().getBoolean(GameRules.RULE_DOFIRETICK)) {
-            h.fail("fire needs doFireTick");
-            return;
-        }
+        GameRules.BooleanValue fireTick = h.getLevel().getGameRules().getRule(GameRules.RULE_DOFIRETICK);
+        boolean was = fireTick.get();
+        Runnable restore = () -> fireTick.set(was, h.getLevel().getServer());
+        fireTick.set(true, h.getLevel().getServer());
+        h.runAfterDelay(590, restore);
         floor(h);
         town(h, "Cinderby");
         for (int x = 4; x <= 6; x++) {
@@ -115,7 +119,10 @@ public final class MenderGameTest {
             for (int x = 4; x <= 6; x++) {
                 for (int z = 4; z <= 6; z++) {
                     var d = ledger.at(h.absolutePos(new BlockPos(x, 1, z)));
-                    if (d.isPresent() && d.get().state().is(Blocks.OAK_PLANKS)) return;
+                    if (d.isPresent() && d.get().state().is(Blocks.OAK_PLANKS)) {
+                        restore.run();
+                        return;
+                    }
                 }
             }
             h.fail("a burnt-out plank should be in the ledger");
