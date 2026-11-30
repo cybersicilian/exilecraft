@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers;
 import com.cybersicilian.exile_tinkers.bridge.AccessoryCategory;
 import com.cybersicilian.exile_tinkers.bridge.ApothBridge;
 import com.cybersicilian.exile_tinkers.bridge.BridgeTables;
+import com.cybersicilian.exile_tinkers.bridge.ResonanceCosts;
 import com.cybersicilian.exile_tinkers.compat.FoundryBreakers;
 import com.cybersicilian.exile_tinkers.modifier.TinkersModifiers;
 import com.cybersicilian.exile_tinkers.registry.TinkersItems;
@@ -38,6 +39,7 @@ public final class ExileTinkers {
         NeoForge.EVENT_BUS.register(ApothBridge.class);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         BridgeTables.register(NeoForge.EVENT_BUS);
+        ResonanceCosts.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
     }
 
