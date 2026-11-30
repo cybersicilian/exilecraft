@@ -36362,6 +36362,10 @@
       "required": false
     },
     {
+      "id": "mcwtrpdoors:print_classic",
+      "required": false
+    },
+    {
       "id": "mcwtrpdoors:spruce_barred_trapdoor",
       "required": false
     },

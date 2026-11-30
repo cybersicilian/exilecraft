@@ -1733,7 +1733,7 @@ mcwtrpdoors,mcwtrpdoors:print_bamboo,Mesh Trapdoor Print,item,1,"Inputs open at 
 mcwtrpdoors,mcwtrpdoors:print_barred,Barred Trapdoor Print,item,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwtrpdoors,mcwtrpdoors:print_beach,Beach Trapdoor Print,item,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwtrpdoors,mcwtrpdoors:print_blossom,Waffle Trapdoor Print,item,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
-mcwtrpdoors,mcwtrpdoors:print_classic,Classic Trapdoor Print,item,0,"Inputs open at Act 0; at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,#570
+mcwtrpdoors,mcwtrpdoors:print_classic,Classic Trapdoor Print,item,0,Not offered: it only makes the classic trapdoors Chipped offers instead,,,,hide,datapack,,"#570, #1232: its one use is Macaw's classic trapdoors, all hidden for Chipped's; recipes off"
 mcwtrpdoors,mcwtrpdoors:print_cottage,Cottage Trapdoor Print,item,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwtrpdoors,mcwtrpdoors:print_four_panel,Four Panel Trapdoor Print,item,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwtrpdoors,mcwtrpdoors:print_mystic,Mystic Trapdoor Print,item,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
