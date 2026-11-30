@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " P ",
+    "ARA",
+    "ASA"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:ingots/prometheum"
+    },
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "tag": "c:silicon"
+    }
+  },
+  "result": {
+    "id": "minetorio:spidertron_remote",
+    "count": 1
+  }
+}

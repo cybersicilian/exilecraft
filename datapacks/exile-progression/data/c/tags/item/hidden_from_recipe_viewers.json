@@ -41598,6 +41598,934 @@
       "required": false
     },
     {
+      "id": "minetorio:accumulator",
+      "required": false
+    },
+    {
+      "id": "minetorio:advanced_circuit",
+      "required": false
+    },
+    {
+      "id": "minetorio:artillery_shell",
+      "required": false
+    },
+    {
+      "id": "minetorio:artillery_targeting_remote",
+      "required": false
+    },
+    {
+      "id": "minetorio:artillery_turret",
+      "required": false
+    },
+    {
+      "id": "minetorio:artillery_wagon",
+      "required": false
+    },
+    {
+      "id": "minetorio:assembling_machine_1",
+      "required": false
+    },
+    {
+      "id": "minetorio:assembling_machine_2",
+      "required": false
+    },
+    {
+      "id": "minetorio:assembling_machine_3",
+      "required": false
+    },
+    {
+      "id": "minetorio:atomic_bomb",
+      "required": false
+    },
+    {
+      "id": "minetorio:auto_feeder_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:automation_science_pack",
+      "required": false
+    },
+    {
+      "id": "minetorio:battery",
+      "required": false
+    },
+    {
+      "id": "minetorio:battery_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:battery_mk2_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:beacon",
+      "required": false
+    },
+    {
+      "id": "minetorio:behemoth_biter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:behemoth_pincer_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:behemoth_spitter_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:behemoth_spitter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:behemoth_stinger_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:behemoth_worm_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:belt_immunity_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:big_biter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:big_electric_pole",
+      "required": false
+    },
+    {
+      "id": "minetorio:big_pincer_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:big_spitter_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:big_spitter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:big_stinger_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:big_worm_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:blueprint",
+      "required": false
+    },
+    {
+      "id": "minetorio:blueprint_book",
+      "required": false
+    },
+    {
+      "id": "minetorio:boiler",
+      "required": false
+    },
+    {
+      "id": "minetorio:bombardier_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:burner_inserter",
+      "required": false
+    },
+    {
+      "id": "minetorio:burner_mining_drill",
+      "required": false
+    },
+    {
+      "id": "minetorio:burrower_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:cannon_shell",
+      "required": false
+    },
+    {
+      "id": "minetorio:car",
+      "required": false
+    },
+    {
+      "id": "minetorio:cargo_wagon",
+      "required": false
+    },
+    {
+      "id": "minetorio:centrifuge",
+      "required": false
+    },
+    {
+      "id": "minetorio:charger_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:chemical_plant",
+      "required": false
+    },
+    {
+      "id": "minetorio:chemical_science_pack",
+      "required": false
+    },
+    {
+      "id": "minetorio:chunk_loader",
+      "required": false
+    },
+    {
+      "id": "minetorio:cluster_grenade",
+      "required": false
+    },
+    {
+      "id": "minetorio:coal",
+      "required": false
+    },
+    {
+      "id": "minetorio:coal_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:combat_shotgun",
+      "required": false
+    },
+    {
+      "id": "minetorio:construction_robot",
+      "required": false
+    },
+    {
+      "id": "minetorio:copper_cable",
+      "required": false
+    },
+    {
+      "id": "minetorio:copper_ore",
+      "required": false
+    },
+    {
+      "id": "minetorio:copper_ore_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:copper_plate",
+      "required": false
+    },
+    {
+      "id": "minetorio:copy_paste_tool",
+      "required": false
+    },
+    {
+      "id": "minetorio:crude_oil_barrel",
+      "required": false
+    },
+    {
+      "id": "minetorio:crude_oil_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:cut_paste_tool",
+      "required": false
+    },
+    {
+      "id": "minetorio:deconstruction_planner",
+      "required": false
+    },
+    {
+      "id": "minetorio:dimensional_converter",
+      "required": false
+    },
+    {
+      "id": "minetorio:discharge_defense_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:discharge_defense_remote",
+      "required": false
+    },
+    {
+      "id": "minetorio:effectivity_module",
+      "required": false
+    },
+    {
+      "id": "minetorio:effectivity_module_2",
+      "required": false
+    },
+    {
+      "id": "minetorio:effectivity_module_3",
+      "required": false
+    },
+    {
+      "id": "minetorio:electric_engine_unit",
+      "required": false
+    },
+    {
+      "id": "minetorio:electric_furnace",
+      "required": false
+    },
+    {
+      "id": "minetorio:electric_mining_drill",
+      "required": false
+    },
+    {
+      "id": "minetorio:electronic_circuit",
+      "required": false
+    },
+    {
+      "id": "minetorio:empty_barrel",
+      "required": false
+    },
+    {
+      "id": "minetorio:energy_shield_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:energy_shield_mk2_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:engine_unit",
+      "required": false
+    },
+    {
+      "id": "minetorio:exoskeleton_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:explosive_cannon_shell",
+      "required": false
+    },
+    {
+      "id": "minetorio:explosive_rocket",
+      "required": false
+    },
+    {
+      "id": "minetorio:explosive_uranium_cannon_shell",
+      "required": false
+    },
+    {
+      "id": "minetorio:explosives",
+      "required": false
+    },
+    {
+      "id": "minetorio:express_splitter",
+      "required": false
+    },
+    {
+      "id": "minetorio:express_transport_belt",
+      "required": false
+    },
+    {
+      "id": "minetorio:express_underground_belt",
+      "required": false
+    },
+    {
+      "id": "minetorio:fast_inserter",
+      "required": false
+    },
+    {
+      "id": "minetorio:fast_splitter",
+      "required": false
+    },
+    {
+      "id": "minetorio:fast_transport_belt",
+      "required": false
+    },
+    {
+      "id": "minetorio:fast_underground_belt",
+      "required": false
+    },
+    {
+      "id": "minetorio:filter_inserter",
+      "required": false
+    },
+    {
+      "id": "minetorio:firearm_magazine",
+      "required": false
+    },
+    {
+      "id": "minetorio:flamethrower",
+      "required": false
+    },
+    {
+      "id": "minetorio:flamethrower_ammo",
+      "required": false
+    },
+    {
+      "id": "minetorio:flamethrower_turret",
+      "required": false
+    },
+    {
+      "id": "minetorio:fluid_wagon",
+      "required": false
+    },
+    {
+      "id": "minetorio:flying_robot_frame",
+      "required": false
+    },
+    {
+      "id": "minetorio:fusion_reactor_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:gate",
+      "required": false
+    },
+    {
+      "id": "minetorio:ghost",
+      "required": false
+    },
+    {
+      "id": "minetorio:glider_wings_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:grenade",
+      "required": false
+    },
+    {
+      "id": "minetorio:guide_book",
+      "required": false
+    },
+    {
+      "id": "minetorio:gun_turret",
+      "required": false
+    },
+    {
+      "id": "minetorio:heat_exchanger",
+      "required": false
+    },
+    {
+      "id": "minetorio:heat_pipe",
+      "required": false
+    },
+    {
+      "id": "minetorio:heavy_armor",
+      "required": false
+    },
+    {
+      "id": "minetorio:heavy_oil_barrel",
+      "required": false
+    },
+    {
+      "id": "minetorio:inserter",
+      "required": false
+    },
+    {
+      "id": "minetorio:iron_chest",
+      "required": false
+    },
+    {
+      "id": "minetorio:iron_gear_wheel",
+      "required": false
+    },
+    {
+      "id": "minetorio:iron_ore",
+      "required": false
+    },
+    {
+      "id": "minetorio:iron_ore_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:iron_plate",
+      "required": false
+    },
+    {
+      "id": "minetorio:iron_stick",
+      "required": false
+    },
+    {
+      "id": "minetorio:jetpack_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:lab",
+      "required": false
+    },
+    {
+      "id": "minetorio:land_mine",
+      "required": false
+    },
+    {
+      "id": "minetorio:landfill",
+      "required": false
+    },
+    {
+      "id": "minetorio:laser_turret",
+      "required": false
+    },
+    {
+      "id": "minetorio:light_armor",
+      "required": false
+    },
+    {
+      "id": "minetorio:light_oil_barrel",
+      "required": false
+    },
+    {
+      "id": "minetorio:locomotive",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_active_provider",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_buffer",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_passive_provider",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_requester",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_chest_storage",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_robot",
+      "required": false
+    },
+    {
+      "id": "minetorio:logistic_science_pack",
+      "required": false
+    },
+    {
+      "id": "minetorio:long_handed_inserter",
+      "required": false
+    },
+    {
+      "id": "minetorio:low_density_structure",
+      "required": false
+    },
+    {
+      "id": "minetorio:lubricant_barrel",
+      "required": false
+    },
+    {
+      "id": "minetorio:medium_biter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:medium_electric_pole",
+      "required": false
+    },
+    {
+      "id": "minetorio:medium_pincer_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:medium_spitter_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:medium_spitter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:medium_stinger_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:medium_worm_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:military_science_pack",
+      "required": false
+    },
+    {
+      "id": "minetorio:modular_armor",
+      "required": false
+    },
+    {
+      "id": "minetorio:night_vision_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:nuclear_fuel",
+      "required": false
+    },
+    {
+      "id": "minetorio:nuclear_reactor",
+      "required": false
+    },
+    {
+      "id": "minetorio:offshore_pump",
+      "required": false
+    },
+    {
+      "id": "minetorio:oil_refinery",
+      "required": false
+    },
+    {
+      "id": "minetorio:overmind_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:personal_laser_defense_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:personal_roboport_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:personal_roboport_mk2_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:petroleum_gas_barrel",
+      "required": false
+    },
+    {
+      "id": "minetorio:piercing_rounds_magazine",
+      "required": false
+    },
+    {
+      "id": "minetorio:piercing_shotgun_shell",
+      "required": false
+    },
+    {
+      "id": "minetorio:pipe",
+      "required": false
+    },
+    {
+      "id": "minetorio:pipe_to_ground",
+      "required": false
+    },
+    {
+      "id": "minetorio:pistol",
+      "required": false
+    },
+    {
+      "id": "minetorio:plastic_bar",
+      "required": false
+    },
+    {
+      "id": "minetorio:poison_capsule",
+      "required": false
+    },
+    {
+      "id": "minetorio:power_armor",
+      "required": false
+    },
+    {
+      "id": "minetorio:power_armor_mk2",
+      "required": false
+    },
+    {
+      "id": "minetorio:power_switch",
+      "required": false
+    },
+    {
+      "id": "minetorio:processing_unit",
+      "required": false
+    },
+    {
+      "id": "minetorio:production_science_pack",
+      "required": false
+    },
+    {
+      "id": "minetorio:productivity_module",
+      "required": false
+    },
+    {
+      "id": "minetorio:productivity_module_2",
+      "required": false
+    },
+    {
+      "id": "minetorio:productivity_module_3",
+      "required": false
+    },
+    {
+      "id": "minetorio:pump",
+      "required": false
+    },
+    {
+      "id": "minetorio:pumpjack",
+      "required": false
+    },
+    {
+      "id": "minetorio:queen_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:radar",
+      "required": false
+    },
+    {
+      "id": "minetorio:rail",
+      "required": false
+    },
+    {
+      "id": "minetorio:rail_bed",
+      "required": false
+    },
+    {
+      "id": "minetorio:rail_chain_signal",
+      "required": false
+    },
+    {
+      "id": "minetorio:rail_signal",
+      "required": false
+    },
+    {
+      "id": "minetorio:repair_pack",
+      "required": false
+    },
+    {
+      "id": "minetorio:roboport",
+      "required": false
+    },
+    {
+      "id": "minetorio:rocket",
+      "required": false
+    },
+    {
+      "id": "minetorio:rocket_control_unit",
+      "required": false
+    },
+    {
+      "id": "minetorio:rocket_fuel",
+      "required": false
+    },
+    {
+      "id": "minetorio:rocket_launcher",
+      "required": false
+    },
+    {
+      "id": "minetorio:rocket_silo",
+      "required": false
+    },
+    {
+      "id": "minetorio:satellite",
+      "required": false
+    },
+    {
+      "id": "minetorio:shotgun",
+      "required": false
+    },
+    {
+      "id": "minetorio:shotgun_shell",
+      "required": false
+    },
+    {
+      "id": "minetorio:slowdown_capsule",
+      "required": false
+    },
+    {
+      "id": "minetorio:small_biter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:small_electric_pole",
+      "required": false
+    },
+    {
+      "id": "minetorio:small_lamp",
+      "required": false
+    },
+    {
+      "id": "minetorio:small_pincer_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:small_spitter_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:small_spitter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:small_stinger_flyer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:small_worm_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:solar_panel",
+      "required": false
+    },
+    {
+      "id": "minetorio:solar_panel_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:solid_fuel",
+      "required": false
+    },
+    {
+      "id": "minetorio:space_science_pack",
+      "required": false
+    },
+    {
+      "id": "minetorio:speed_module",
+      "required": false
+    },
+    {
+      "id": "minetorio:speed_module_2",
+      "required": false
+    },
+    {
+      "id": "minetorio:speed_module_3",
+      "required": false
+    },
+    {
+      "id": "minetorio:splitter",
+      "required": false
+    },
+    {
+      "id": "minetorio:stack_filter_inserter",
+      "required": false
+    },
+    {
+      "id": "minetorio:stack_inserter",
+      "required": false
+    },
+    {
+      "id": "minetorio:steam_engine",
+      "required": false
+    },
+    {
+      "id": "minetorio:steam_turbine",
+      "required": false
+    },
+    {
+      "id": "minetorio:steel_chest",
+      "required": false
+    },
+    {
+      "id": "minetorio:steel_furnace",
+      "required": false
+    },
+    {
+      "id": "minetorio:steel_plate",
+      "required": false
+    },
+    {
+      "id": "minetorio:stone",
+      "required": false
+    },
+    {
+      "id": "minetorio:stone_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:stone_furnace",
+      "required": false
+    },
+    {
+      "id": "minetorio:stone_wall",
+      "required": false
+    },
+    {
+      "id": "minetorio:storage_tank",
+      "required": false
+    },
+    {
+      "id": "minetorio:submachine_gun",
+      "required": false
+    },
+    {
+      "id": "minetorio:substation",
+      "required": false
+    },
+    {
+      "id": "minetorio:sulfur",
+      "required": false
+    },
+    {
+      "id": "minetorio:sulfuric_acid_barrel",
+      "required": false
+    },
+    {
+      "id": "minetorio:tank",
+      "required": false
+    },
+    {
+      "id": "minetorio:tanker_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minetorio:train_stop",
+      "required": false
+    },
+    {
+      "id": "minetorio:transport_belt",
+      "required": false
+    },
+    {
+      "id": "minetorio:underground_belt",
+      "required": false
+    },
+    {
+      "id": "minetorio:upgrade_planner",
+      "required": false
+    },
+    {
+      "id": "minetorio:uranium_235",
+      "required": false
+    },
+    {
+      "id": "minetorio:uranium_238",
+      "required": false
+    },
+    {
+      "id": "minetorio:uranium_cannon_shell",
+      "required": false
+    },
+    {
+      "id": "minetorio:uranium_fuel_cell",
+      "required": false
+    },
+    {
+      "id": "minetorio:uranium_ore",
+      "required": false
+    },
+    {
+      "id": "minetorio:uranium_ore_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:uranium_rounds_magazine",
+      "required": false
+    },
+    {
+      "id": "minetorio:used_up_uranium_fuel_cell",
+      "required": false
+    },
+    {
+      "id": "minetorio:utility_science_pack",
+      "required": false
+    },
+    {
+      "id": "minetorio:water_barrel",
+      "required": false
+    },
+    {
+      "id": "minetorio:wing_thruster_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:wooden_chest",
+      "required": false
+    },
+    {
+      "id": "minetorio:wrench",
+      "required": false
+    },
+    {
       "id": "mint_lib:template_spawn_egg",
       "required": false
     },

@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "redstone",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "QRRQ",
+    "WTTW",
+    "IIII"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:arithmetic_combinator"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
+}

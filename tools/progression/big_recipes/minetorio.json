@@ -1,0 +1,127 @@
+{
+ "mod": "minetorio",
+ "about": "Big-grid recipes (#700) for MineTorio's kept pieces (factory-sim, #1146): combinators, combat drones, the dimension gate and the spidertron. Generated into the data pack by tools/progression/big_recipes.py; tools/progression/generators/minetorio/gen_minetorio.py leaves these ids out of its removals.",
+ "recipes": [
+  {
+   "item": "minetorio:arithmetic_combinator",
+   "id": "minetorio:arithmetic_combinator",
+   "pattern": [
+    "QRRQ",
+    "WTTW",
+    "IIII"
+   ],
+   "key": {
+    "Q": "#c:gems/quartz",
+    "R": "#c:dusts/redstone",
+    "W": "#c:wires/copper",
+    "T": "create:electron_tube",
+    "I": "#c:plates/iron"
+   },
+   "category": "redstone",
+   "why": "Quartz keeps time, redstone carries the signals, copper feeds it, two tubes do the sums in an iron case (4x3)."
+  },
+  {
+   "item": "minetorio:decider_combinator",
+   "id": "minetorio:decider_combinator",
+   "pattern": [
+    "QCCQ",
+    "WTTW",
+    "IIII"
+   ],
+   "key": {
+    "Q": "#c:gems/quartz",
+    "C": "minecraft:comparator",
+    "W": "#c:wires/copper",
+    "T": "create:electron_tube",
+    "I": "#c:plates/iron"
+   },
+   "category": "redstone",
+   "why": "The arithmetic combinator's body with two comparators where it compares (4x3)."
+  },
+  {
+   "item": "minetorio:defender_capsule",
+   "id": "minetorio:defender_capsule",
+   "pattern": [
+    "C G C",
+    "BTPTB",
+    "C G C"
+   ],
+   "key": {
+    "C": "#c:ingots/cobalt",
+    "G": "#c:gunpowders",
+    "B": "#c:ingots/brass",
+    "T": "create:electron_tube",
+    "P": "create:precision_mechanism"
+   },
+   "category": "combat",
+   "why": "A light cobalt drone (cobalt's role: light and fast), a brass mechanism to aim and gunpowder to shoot (5x3)."
+  },
+  {
+   "item": "minetorio:distractor_capsule",
+   "id": "minetorio:distractor_capsule",
+   "pattern": [
+    "S D S",
+    " AKA ",
+    "S D S"
+   ],
+   "key": {
+    "S": "minecraft:sculk_sensor",
+    "D": "minetorio:defender_capsule",
+    "A": "#c:gems/amethyst",
+    "K": "create:electron_tube"
+   },
+   "category": "combat",
+   "why": "Two defenders tuned into a lure: sculk sensors calibrated by amethyst (amethyst's role) draw the fire (5x3)."
+  },
+  {
+   "item": "minetorio:destroyer_capsule",
+   "id": "minetorio:destroyer_capsule",
+   "pattern": [
+    "P S P",
+    "DDSDD",
+    "P S P"
+   ],
+   "key": {
+    "P": "#c:plates/plastic",
+    "S": "#c:silicon",
+    "D": "minetorio:distractor_capsule"
+   },
+   "category": "combat",
+   "why": "Four distractors with silicon logic to chase (silicon's role) in plastic housings (5x3)."
+  },
+  {
+   "item": "minetorio:dimension_gate",
+   "id": "minetorio:dimension_gate",
+   "pattern": [
+    "BBNBB",
+    "B   B",
+    "BNSNB"
+   ],
+   "key": {
+    "B": "minetorio:biter_frame",
+    "N": "#c:ingots/nickel",
+    "S": "#c:silicon"
+   },
+   "category": "misc",
+   "why": "Biter frames from the nests make the arch, nickel coils the field (nickel's role) and silicon the control (5x3)."
+  },
+  {
+   "item": "minetorio:spidertron",
+   "id": "minetorio:spidertron",
+   "pattern": [
+    " PSSP ",
+    "AALLAA",
+    "A AA A",
+    "A    A"
+   ],
+   "key": {
+    "P": "#c:plates/plastic",
+    "S": "#c:silicon",
+    "L": "#c:ingots/lithium",
+    "A": "#c:plates/aluminum"
+   },
+   "category": "transportation",
+   "why": "An aluminium airframe on six legs (aluminium's role: light frames), lithium cells for portable power, silicon and plastic for the brain (6x4)."
+  }
+ ]
+}

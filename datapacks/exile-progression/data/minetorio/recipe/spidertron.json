@@ -1,0 +1,34 @@
+{
+  "type": "exile_core:shaped",
+  "category": "transportation",
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "L": {
+      "tag": "c:ingots/lithium"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "S": {
+      "tag": "c:silicon"
+    }
+  },
+  "pattern": [
+    " PSSP ",
+    "AALLAA",
+    "A AA A",
+    "A    A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:spidertron"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
+}

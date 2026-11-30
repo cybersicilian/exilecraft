@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "combat",
+  "key": {
+    "D": {
+      "item": "minetorio:distractor_capsule"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "S": {
+      "tag": "c:silicon"
+    }
+  },
+  "pattern": [
+    "P S P",
+    "DDSDD",
+    "P S P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:destroyer_capsule"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
+}
