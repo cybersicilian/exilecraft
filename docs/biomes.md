@@ -177,6 +177,10 @@ erratic's boulders set a rockhounding specimen of their own stone (#315) in a no
 quartz point or beryl, andesite and deepslate pyrite, diorite quartz, tuff a geode nodule (#788). A deadfall has a
 critter or two in the litter beside its trunk for a terrarium (#314, #791): stag beetles (cage) in every deadfall, banana
 slugs (jar) as well by the redwood's. They are placed with the trunk and kept (persistent), so the log is where to look.
+A crater lake has its own catch (#789, `tools/fishing/gen_local_waters.py`): fresh water above y 63 with tuff within
+12 blocks of the hook adds rainbow and brook trout, now and then a sturgeon, and the crystalline carp, which elsewhere
+bites only in deep caves. These are Tide merger entries (`data/exile_wilderness/fishing/fish/crater_lake/`), so they add
+bites without new journal entries, and Core's Fishing gates still apply.
 
 ## How they would be built
 
