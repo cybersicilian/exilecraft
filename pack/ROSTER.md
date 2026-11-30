@@ -185,7 +185,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Dreams & Desires | `create-dreams-and-desires` | 2.3a-BETA | LicenseRef-MIT-Code-AND-ARR-Art |  |
 | Create: Ultimate Factory | `create-ultimate-factory` | 2.2.4 | LicenseRef-All-Rights-Reserved |  |
 | Create Cobblestone | `create-cobblestone` | 1.5.1+neoforge-1.21.1-160 | CC0-1.0 | Kept as is (Ian, 2026-11-28): the cobblestone generator is fine |
-| Create Ore Excavation | `create-ore-excavation` | 1.21.1-1.6.8 | MIT | Limited to base metals (design doc) |
 | Create: Better Material | `create-better-material` | 1.0.0 | LicenseRef-All-Rights-Reserved |  |
 | Create: Enchantment Industry | `create-enchantment-industry` | 2.4.2 | LGPL-3.0-or-later |  |
 
@@ -624,6 +623,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Fast Item Frames (#881; cut 2026-11-30): it turns a placed item frame into a block, which breaks Botania's item-frame filters (hopperhock, corporea funnels and the like) and Botania warns at every launch. Botania's mechanics outrank a cheaper-to-draw frame; More Culling already culls frames, and vanilla's frames stay.
 - Krypton Reno (`krypton-fnp`; cut 2026-11-30): its server mixin redirects the same `getCipher` call in `ServerLoginPacketListenerImpl` that e4mc redirects. Krypton wins, e4mc's required redirect fails ("Critical injection failure"), and every singleplayer world disconnects with "failed to connect", leaving the world locked. Its config cannot turn that mixin off. e4mc is how the group hosts, so it stays; Krypton's bandwidth savings don't matter for four players.
 - Create: Harmonics (`create-harmonics`; cut 2026-11-30, Ian): on first launch it stops at a "Some libraries are missing" screen to download yt-dlp and FFmpeg, outside binaries a player shouldn't have to fetch. Its one verb (the andesite jukebox playing the brass ethereal record) goes with it; vanilla jukeboxes stay, and Kotlin for Forge stays for its other users.
+- Create Ore Excavation (#1043; cut 2026-11-30): its endless ore veins break finite early and repeat Immersive Engineering's excavator, the pack's one vein system (finite mineral veins, Act 6); zinc and lead come from exile-ores. Every recipe was off and every item hidden before the jar left.
 
 ## Set aside
 

@@ -182,7 +182,7 @@ hash = "46f29d6a66d63d3a8401e89480840001c4cf095f3946619e76a58cc3e0f5f429"
 
 [[files]]
 file = "config/carryon-common.toml"
-hash = "73d42a56f2f89683d773b3c4173e32fc9d5b57c1edb0aef446dccf64a005b202"
+hash = "7c5d22441938cc3732242122e803d9e90e6723854169dd01845be79fd3371313"
 
 [[files]]
 file = "config/celestech-server.toml"
@@ -478,7 +478,7 @@ hash = "3a53550855b22d89e3e59d7b0b4a26b6195c86be2c368c756826af6c90f82f03"
 
 [[files]]
 file = "config/parcool-server.toml"
-hash = "918219a2924ddf627a5f1759be465ee83d5632d7aaf978fe9947af065f4d1649"
+hash = "70d1e9d1a8d8228536df50c882b8d5ceffef401f0c29eb5668d0f0739d535d86"
 
 [[files]]
 file = "config/particlerain/config.json"
@@ -1234,11 +1234,6 @@ metafile = true
 [[files]]
 file = "mods/create-new-age.pw.toml"
 hash = "39499039e11a6e0f50542d80af94c172342fdb686f3a59d5ee4457d978a54e75"
-metafile = true
-
-[[files]]
-file = "mods/create-ore-excavation.pw.toml"
-hash = "10d3389f72e8e8f78518f5b6786ccec4e62dbad117491d2970e8e1f75e390251"
 metafile = true
 
 [[files]]
