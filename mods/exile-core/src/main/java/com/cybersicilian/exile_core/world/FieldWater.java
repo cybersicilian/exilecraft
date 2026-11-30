@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.world;
 import com.cybersicilian.exile.rules.Irrigation;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.event.level.block.CropGrowEvent;
  *   none in reach the debt waits for the next stage.</li>
  * </ul>
  * Frost stops crops where the air is freezing, unless they stand in a warm room ({@link #frostHolds}, #750).
+ * A crop's own genes can make it frost or drought hardy ({@link ExileServices#cropTraits}, Exile Genomics, #54).
  * Moisture from flowing water fed by a source out of reach still counts as watered; the source is charged once
  * one is in reach. Ditches, ollas and cisterns (#475 steps 2 and 3) will become further places to draw from.
  */
@@ -63,7 +65,8 @@ public final class FieldWater {
         BlockState soil = level.getBlockState(crop.below());
         if (!(soil.getBlock() instanceof FarmBlock)) return null;
         boolean watered = soil.hasProperty(FarmBlock.MOISTURE) && soil.getValue(FarmBlock.MOISTURE) > 0;
-        return Irrigation.field(RoomClimates.outdoor(level, crop), state.is(DRY_CROPS), watered);
+        boolean dry = state.is(DRY_CROPS) || ExileServices.cropTraits().droughtHardy(level, crop, state);
+        return Irrigation.field(RoomClimates.outdoor(level, crop), dry, watered);
     }
 
     private static void onPre(CropGrowEvent.Pre e) {
@@ -86,7 +89,7 @@ public final class FieldWater {
      * scanned only where the open air is freezing.
      */
     public static boolean frostHolds(ServerLevel level, BlockPos crop, BlockState state) {
-        if (state.is(FROST_HARDY)) return false;
+        if (state.is(FROST_HARDY) || ExileServices.cropTraits().frostHardy(level, crop, state)) return false;
         if (RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, crop), RoomClimates.sunNow(level)).cropsGrow()) return false;
         return !RoomClimates.nearby(level, crop, false).cropsGrow();
     }

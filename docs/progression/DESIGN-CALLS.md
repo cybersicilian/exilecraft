@@ -2353,3 +2353,28 @@ Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672)
 7. **Chum** baits the drinker's own line: for three minutes your bites come two lure levels faster (Tide's lure bonus),
    whether you drank it or were caught in its splash. Baiting a patch of water would need a place-bound bite rule
    Tide doesn't expose. Turnabout waits for animal sexes and coax for the keystone herbs' bloom (#58).
+
+## Exile Genomics, crops first (#54, 30 Nov 2026)
+
+Ian: "Can we extend genetics to crops so I can be monsanto?", then "Let's start implementing it. We can call this
+'Exile Genomics'." Design and code map: docs/genomics.md.
+
+- **Crops before bees.** The one genome lands with crops: they need only our own code, while bees need the Complicated
+  Bees fork. Bees join the same genome later (#54 stays open for them).
+- **Its own mod.** `mods/exile-genomics` holds every breeding hook (crops now; bees, trees and livestock later), and the
+  genome is pure rules in `libs/exile-rules` (`genome` package). Core gets one small seam: `ExileServices.cropTraits()`,
+  which its frost and dry-field rules ask.
+- **Three crop genes, each a verb or a plain multiplier the design already named:** yield, growth, hardiness (grows
+  through frost, or unwatered in a dry place). Improved alleles are dominant, so a cross of two true lines shows the
+  best of both. Flavor waits until dish quality can read it (no gene without an effect).
+- **The Monsanto loop is plain Mendel, not sterile seed.** Hybrid vigor (+40% yield, +25% growth at full
+  heterozygosity) fades as saved seed breeds true, so buyers come back for hybrid seed. Deliberately sterile seed was
+  turned down: it breaks the design's "lines don't die out".
+- **Alleles come from places.** Gene-less seed is a landrace of its climate (frost hardiness in the cold, drought
+  hardiness in the dry), so the first varieties come from travelling.
+- **Crossing by neighbours.** Each seed's pollen donor is a same-species crop north, south, east or west of it, else
+  itself, so a checkerboard of two lines gives all hybrids. Potatoes, carrots and onions are clones.
+- **One harvest path.** A global loot modifier, so breaking a crop, RightClickHarvest (which replants from the first
+  seed, so a hybrid can't be kept by replanting) and Create's harvesters all agree.
+- **Resource crops carry no genes.** Mystical Agriculture and Agradditions are excluded in the crop kind's data, so
+  genes never multiply ore essence (finite world).
