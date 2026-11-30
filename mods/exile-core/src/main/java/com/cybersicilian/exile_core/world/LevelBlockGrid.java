@@ -4,11 +4,18 @@ import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.FurnitureSpec;
 import com.cybersicilian.exile_core.data.FurnitureTable;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.Tags;
 
 /** The room scanner's view of a real level (design bible: room scanner). */
@@ -44,6 +51,38 @@ public final class LevelBlockGrid implements BlockGrid {
             FurnitureSpec trophy = FurnitureTable.INSTANCE.forKey(HuntTrophies.FURNITURE_ROW);
             if (trophy != null) return trophy;
         }
-        return FurnitureTable.INSTANCE.forBlock(s);
+        FurnitureSpec block = FurnitureTable.INSTANCE.forBlock(s);
+        return block != null ? block : hung(cursor);
+    }
+
+    /** Hung decor in each scanned section, keyed by cell (#851); looked up once per section per scan. */
+    private final Map<Long, Map<Long, FurnitureSpec>> hungBySection = new HashMap<>();
+
+    /**
+     * A hung entity's row at this cell: a painting, Exposure's photograph frames or a butterfly scroll by entity type,
+     * and an item frame by what it holds (a photograph), from the same furniture table ({@code exile/furniture/hung.json}).
+     */
+    private FurnitureSpec hung(BlockPos pos) {
+        Map<Long, FurnitureSpec> section = hungBySection.computeIfAbsent(SectionPos.asLong(pos), k -> {
+            Map<Long, FurnitureSpec> found = new HashMap<>();
+            SectionPos sp = SectionPos.of(pos);
+            AABB box = new AABB(sp.minBlockX(), sp.minBlockY(), sp.minBlockZ(), sp.maxBlockX() + 1, sp.maxBlockY() + 1, sp.maxBlockZ() + 1);
+            for (Entity e : level.getEntitiesOfClass(Entity.class, box, LevelBlockGrid::mayHang)) {
+                FurnitureSpec spec = hungSpec(e);
+                if (spec != null) found.putIfAbsent(e.blockPosition().asLong(), spec);
+            }
+            return found;
+        });
+        return section.get(pos.asLong());
+    }
+
+    private static boolean mayHang(Entity e) { return e instanceof HangingEntity || hungSpec(e) != null; }
+
+    static FurnitureSpec hungSpec(Entity e) {
+        if (e instanceof ItemFrame frame && !frame.getItem().isEmpty()) {
+            FurnitureSpec held = FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ITEM.getKey(frame.getItem().getItem()));
+            if (held != null) return held;
+        }
+        return FurnitureTable.INSTANCE.forKey(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()));
     }
 }
