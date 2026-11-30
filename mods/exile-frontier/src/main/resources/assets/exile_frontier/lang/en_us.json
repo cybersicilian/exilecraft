@@ -112,6 +112,8 @@
   "exile_frontier.resonance.standard": "Standard",
   "exile_frontier.resonance.dissonant": "Dissonant",
   "exile_frontier.resonance.hollow": "Hollow",
+  "block.exile_frontier.resonance_panel": "Resonance Panel",
+  "exile_frontier.resonance.bar": "%s · %s",
   "exile_frontier.resonance.current": "The world's Resonance is %s.",
   "exile_frontier.resonance.unknown": "There's no Resonance called %s. Try standard, dissonant or hollow.",
   "exile_frontier.resonance.locked": "A boss has fallen since the Resonance last changed, so it can only be raised now.",

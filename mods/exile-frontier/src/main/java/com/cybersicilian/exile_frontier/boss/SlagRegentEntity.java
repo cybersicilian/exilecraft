@@ -459,6 +459,7 @@ public class SlagRegentEntity extends Monster {
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
+        bossEvent.setName(Resonance.barName(this));
         bossEvent.addPlayer(player);
     }
 
@@ -501,7 +502,7 @@ public class SlagRegentEntity extends Monster {
             fires.put(BlockPos.of(firePos[i]), fireUntil[i]);
         }
         if (hasCustomName()) {
-            bossEvent.setName(getDisplayName());
+            bossEvent.setName(Resonance.barName(this));
         }
     }
 }

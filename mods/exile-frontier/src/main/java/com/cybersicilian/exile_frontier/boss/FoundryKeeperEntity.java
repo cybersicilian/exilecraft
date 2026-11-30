@@ -341,6 +341,7 @@ public class FoundryKeeperEntity extends Monster {
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
+        bossEvent.setName(Resonance.barName(this));
         bossEvent.addPlayer(player);
     }
 
@@ -363,7 +364,7 @@ public class FoundryKeeperEntity extends Monster {
         entityData.set(PHASE, Math.max(1, tag.getInt("Phase")));
         arena = BlockPos.of(tag.getLong("Arena"));
         if (hasCustomName()) {
-            bossEvent.setName(getDisplayName());
+            bossEvent.setName(Resonance.barName(this));
         }
     }
 }

@@ -197,6 +197,14 @@ public final class FrontierRegistries {
                     .isSuffocating((state, getter, pos) -> false)
                     .isViewBlocking((state, getter, pos) -> false));
 
+    /** The Wake Hall's Resonance panel, where the group sets the world's mode (#183). Part of the hall: unbreakable. */
+    public static final DeferredBlock<Block> RESONANCE_PANEL = BLOCKS.registerBlock("resonance_panel",
+            com.cybersicilian.exile_frontier.boss.ResonancePanelBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.COPPER).lightLevel(s -> 3 + 3 * s.getValue(
+                            com.cybersicilian.exile_frontier.boss.ResonancePanelBlock.MODE).ordinal())
+                    .noLootTable().isValidSpawn((state, getter, pos, type) -> false));
+
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);
     public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =

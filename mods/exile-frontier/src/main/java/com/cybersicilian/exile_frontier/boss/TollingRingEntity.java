@@ -281,6 +281,7 @@ public class TollingRingEntity extends Monster {
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
+        bossEvent.setName(Resonance.barName(this));
         bossEvent.addPlayer(player);
     }
 
@@ -301,7 +302,7 @@ public class TollingRingEntity extends Monster {
         super.readAdditionalSaveData(tag);
         entityData.set(PHASE, Math.max(1, tag.getInt("Phase")));
         if (hasCustomName()) {
-            bossEvent.setName(getDisplayName());
+            bossEvent.setName(Resonance.barName(this));
         }
     }
 }
