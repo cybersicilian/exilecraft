@@ -146,6 +146,10 @@ dependencies {
     compileOnly('maven.modrinth:eE2Db4YU:LSCebAiM') { transitive = false }
     if (project.findProperty('withImmersiveArmors')) localRuntime('maven.modrinth:eE2Db4YU:LSCebAiM') { transitive = false }
 
+    // The Undergarden 0.9.6 (Modrinth Ejfl5qDL, version sY4KZ9q3: the file pack/mods/the-undergarden.pw.toml pins), dev
+    // runtime only: UndergardenTraitGameTest checks its three metals' traits (#616), and skipped itself without it (#992).
+    localRuntime 'maven.modrinth:Ejfl5qDL:sY4KZ9q3'
+
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
     // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
     // composite build; Frontier needs Exile Core and Exile Commons at runtime.
