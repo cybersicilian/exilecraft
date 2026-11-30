@@ -1575,6 +1575,33 @@
         "sunwort"
       ]
     },
+    "wolfsbane_draught": {
+      "kind": "draught",
+      "instant": "cure_lycanthropy",
+      "act": 2,
+      "ingredients": [
+        "gravebell",
+        "silver_dust"
+      ]
+    },
+    "sanguine_draught": {
+      "kind": "draught",
+      "instant": "turn_vampire",
+      "act": 5,
+      "ingredients": [
+        "raw_meat",
+        "cinderbloom"
+      ]
+    },
+    "dawn_draught": {
+      "kind": "draught",
+      "instant": "cure_vampirism",
+      "act": 5,
+      "ingredients": [
+        "sunwort",
+        "silver_dust"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

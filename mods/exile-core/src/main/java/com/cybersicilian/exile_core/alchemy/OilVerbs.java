@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  *   <li>sapping: a struck caster loses Resonance from the one bar.</li>
  *   <li>hooked: the target is pulled toward you.</li>
  *   <li>shatter: a raised shield is knocked down for three seconds.</li>
- *   <li>silver: the undead take half again (silver's bane).</li>
+ *   <li>silver: the undead, and players in a silver-bane form (werewolf, vampire), take half again (silver's bane).</li>
  *   <li>sleep: the third hit on a beast puts it to sleep, for taming or penning.</li>
  * </ul>
  */
@@ -69,7 +69,8 @@ public final class OilVerbs {
     public void onIncoming(LivingIncomingDamageEvent e) {
         if (!(e.getSource().getEntity() instanceof LivingEntity attacker) || e.getSource().getDirectEntity() != attacker) return;
         AlchemyComponents.Coating c = attacker.getMainHandItem().get(AlchemyRegistry.COATING.get());
-        if (c != null && c.effect().equals("silver_oil") && e.getEntity().getType().is(EntityTypeTags.UNDEAD)) {
+        if (c != null && c.effect().equals("silver_oil")
+                && (e.getEntity().getType().is(EntityTypeTags.UNDEAD) || com.cybersicilian.exile_core.forms.Forms.silverBane(e.getEntity()))) {
             e.setAmount(e.getAmount() * SILVER);
         }
     }

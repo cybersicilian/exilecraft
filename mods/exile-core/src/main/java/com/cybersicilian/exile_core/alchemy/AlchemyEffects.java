@@ -134,8 +134,12 @@ public final class AlchemyEffects {
                     countsTolerance(spec, stats, thrown), true));
             recorded = true;
         }
-        // a thrown tree tonic pours where it splashes (BrewItem.throwBrew), not round whoever stood in the splash
-        if (spec.instant() != null && !(thrown && TreeTonics.is(spec.instant()))) instant(player, spec.instant(), grade);
+        // a thrown tree tonic pours where it splashes (BrewItem.throwBrew), not round whoever stood in the splash; a form
+        // is only ever taken by drinking it: a thrown Sanguine draught never turns the player it splashes
+        if (spec.instant() != null && !(thrown && (TreeTonics.is(spec.instant())
+                || com.cybersicilian.exile_core.forms.Forms.givesForm(spec.instant())))) {
+            instant(player, spec.instant(), grade);
+        }
         if (!recorded && ticks > 0) {
             data(player).activate(new AlchemyData.Active(spec.id(), spec.kind().id(), grade,
                     AlchemyPotency.magnitude(1, grade, str, CFG), now + ticks, countsTolerance(spec, stats, thrown), false));

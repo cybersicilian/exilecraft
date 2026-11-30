@@ -1,0 +1,146 @@
+{
+  "skill": "lich",
+  "area": "odd",
+  "discovered": "New skill: Lich. Congratulations on your death.",
+  "trained_by": "kills made while a lich (act_xp/forms.json). Goety's foci still train Channeling and Summoning.",
+  "stations": "None",
+  "root": {
+    "name": "Lich",
+    "text": "Free: undeath is yours, and its tree shows while you keep it"
+  },
+  "bonuses": [
+    {
+      "stat": "lich.spell_damage",
+      "at99": 0.5,
+      "text": "harder spells"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Grave Sight: undead and spirits nearby show through walls"
+    },
+    {
+      "level": 45,
+      "text": "Phylactery: bind your soul to a gem in your home; die, and you rise beside it"
+    },
+    {
+      "level": 70,
+      "text": "Command Undead: wild undead nearby fight for you for one battle"
+    },
+    {
+      "level": 99,
+      "text": "Archlich: call up a standing guard of the dead that waits in your home"
+    }
+  ],
+  "branches": [
+    {
+      "id": "necromancy",
+      "name": "Necromancy",
+      "nodes": [
+        {
+          "id": "grave_calling",
+          "name": "Grave Calling",
+          "text": "a creature you kill rises once as your servant for a minute",
+          "level": 15
+        },
+        {
+          "id": "bone_armour",
+          "name": "Bone Armour",
+          "text": "a servant's death shields you from the next hit",
+          "level": 30
+        },
+        {
+          "id": "corpse_burst",
+          "name": "Corpse Burst",
+          "text": "burst a fallen servant into a blast of bone",
+          "level": 50
+        },
+        {
+          "id": "legion",
+          "name": "Legion",
+          "text": "each kill raises two servants instead of one",
+          "level": 70
+        },
+        {
+          "id": "lord_of_bones",
+          "name": "Lord of Bones",
+          "text": "your servants stay until they fall",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "soulcraft",
+      "name": "Soulcraft",
+      "nodes": [
+        {
+          "id": "reap",
+          "name": "Reap",
+          "text": "every kill feeds your soul energy",
+          "level": 15
+        },
+        {
+          "id": "soul_lantern",
+          "name": "Soul Lantern",
+          "text": "the souls you carry light the dark around you",
+          "level": 30
+        },
+        {
+          "id": "drain",
+          "name": "Drain",
+          "text": "a spell that hurts a living foe mends you",
+          "level": 50
+        },
+        {
+          "id": "soul_shield",
+          "name": "Soul Shield",
+          "text": "spend souls to turn aside a hit",
+          "level": 70
+        },
+        {
+          "id": "soul_storm",
+          "name": "Soul Storm",
+          "text": "release every soul you carry as a storm around you",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "dread",
+      "name": "Dread",
+      "nodes": [
+        {
+          "id": "frightful_presence",
+          "name": "Frightful Presence",
+          "text": "weaker creatures flee when you come near",
+          "level": 15
+        },
+        {
+          "id": "chill_touch",
+          "name": "Chill Touch",
+          "text": "your hits frost a foe, slowing it",
+          "level": 30
+        },
+        {
+          "id": "withering_gaze",
+          "name": "Withering Gaze",
+          "text": "a foe you stare down withers",
+          "level": 50
+        },
+        {
+          "id": "deaths_door",
+          "name": "Death's Door",
+          "text": "brought to the edge, you turn to a wraith for a moment and nothing can touch you",
+          "level": 70
+        },
+        {
+          "id": "undead_dominion",
+          "name": "Undead Dominion",
+          "text": "any undead you strike turns and fights for you",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

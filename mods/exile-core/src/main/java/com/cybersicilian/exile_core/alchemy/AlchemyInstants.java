@@ -121,7 +121,7 @@ final class AlchemyInstants {
                 return !near.isEmpty();
             }
             default -> {
-                return false;
+                return com.cybersicilian.exile_core.forms.Forms.instant(player, action);   // a form's brew or cure
             }
         }
         return true;

@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.forms.Forms;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -12,7 +13,7 @@ import java.util.SplittableRandom;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Exile Core's side of the level-up {@link Draft}: deals a player's next offer from the skills and feats tables and
+ * Exile Core's side of the level-up {@link Draft}: deals a player's next offer from the skills and feats tables (a form's tree only while in the form) and
  * the world's {@link PerkCensus}, and keeps two cards of it. The Ledger and {@code /exile draft} both come here.
  */
 public final class SkillDraft {
@@ -21,17 +22,19 @@ public final class SkillDraft {
     /** A card as the pages show it: what it is called, what it does, which skill it belongs to and its icon. */
     public record Shown(Draft.Card card, String name, String text, Skill skill, String icon) {}
 
-    static List<Perks.Constellation> trees() {
+    /** The trees this player may be dealt from: every skill's, but a form's only while in the form ({@link Forms}). */
+    public static List<Perks.Constellation> trees(ServerPlayer player) {
         List<Perks.Constellation> out = new ArrayList<>();
-        for (Skill s : Skill.values()) SkillTable.constellation(s).ifPresent(out::add);
+        for (Skill s : Skill.values()) if (Forms.visible(player, s)) SkillTable.constellation(s).ifPresent(out::add);
         return out;
     }
 
     /** Deals the next offer if one is pending and none is on the table; withdraws an offer the tables no longer know. */
     public static List<String> dealIfNeeded(ServerPlayer player) {
         Progress p = ExileXp.of(player).progress();
-        if (!p.offer().isEmpty() && p.offer().stream().anyMatch(k -> describe(k).isEmpty())) p.restoreOffer(List.of());
-        return p.deal(trees(), SkillTable.feats().keySet(), PerkCensus.get(player.server).picked(),
+        if (!p.offer().isEmpty() && p.offer().stream().anyMatch(k -> describe(k)
+                .map(c -> c.skill() != null && !Forms.visible(player, c.skill())).orElse(true))) p.restoreOffer(List.of());
+        return p.deal(trees(player), SkillTable.feats().keySet(), PerkCensus.get(player.server).picked(),
                 new SplittableRandom(player.getRandom().nextLong()));
     }
 

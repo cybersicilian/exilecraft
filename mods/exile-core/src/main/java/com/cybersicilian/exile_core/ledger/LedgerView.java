@@ -183,7 +183,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
         ListTag skills = new ListTag();
         for (Skill s : Skill.values()) {
-            if (!p.discovered(s)) continue;
+            if (!p.discovered(s) || !com.cybersicilian.exile_core.forms.Forms.visible(player, s)) continue;   // a form's tree shows with the form
             CompoundTag k = new CompoundTag();
             int lvl = p.level(s);
             k.putString("id", s.id());

@@ -230,3 +230,13 @@ def add(eff, ing):
         "Splash a tree: its soil is spent, so it grows no further", instant="tree_deplete")
     eff("harvest_tonic", D, 2, ["honey", "sunwort"], "Harvest tonic",
         "Splash a tree: it drops more fruit and seed for a while", instant="tree_harvest")
+
+    # -- transformations (forms/Forms.java, exile/forms/*.json; Ian 30 Nov 2026). The instants are the forms' own:
+    # a form's "brew" is only ever taken by drinking it (a thrown Sanguine draught turns nobody), its "cure" either way.
+    eff("wolfsbane_draught", D, 2, ["gravebell", "silver_dust"], "Wolfsbane draught",
+        "Lifts the werewolf's curse", instant="cure_lycanthropy")
+    eff("sanguine_draught", D, 5, ["raw_meat", "cinderbloom"], "Sanguine draught",
+        "Drunk: your heart stops, and you become a vampire. No needs, but the sun burns and you must feed",
+        instant="turn_vampire", **G)
+    eff("dawn_draught", D, 5, ["sunwort", "silver_dust"], "Dawn draught", "Lifts vampirism: your heart beats again",
+        instant="cure_vampirism")

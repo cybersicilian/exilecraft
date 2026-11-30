@@ -1,0 +1,9 @@
+{
+  "_comment": "A form (forms/Forms.java, FormTable.java). Goety's lich (Potion of Transformation, Act 8): compat/goety/GoetyLich registers its test. #669.",
+  "skill": "lich",
+  "discover_xp": 20,
+  "needs_off": true,
+  "silver_bane": false,
+  "gained": "Your flesh falls away. You need nothing now but your home.",
+  "cured": ""
+}

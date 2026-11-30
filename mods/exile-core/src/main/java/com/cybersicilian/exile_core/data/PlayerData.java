@@ -152,7 +152,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     public List<String> summaryLines() {
         List<String> out = new ArrayList<>();
         out.add(String.format("Calories %.0f / %d", calories.calories(), calories.max()));
-        out.add(needsOff ? String.format("Lich: no bodily needs  Home x%.2f  =  x%.2f", homeMultiplier(), multiplier())
+        out.add(needsOff ? String.format("Undying: no bodily needs  Home x%.2f  =  x%.2f", homeMultiplier(), multiplier())
                 : String.format("Meals x%.2f  Home x%.2f  =  x%.2f", mealsMultiplier(), homeMultiplier(), multiplier()));
         out.add(String.format("Character level %d  (%d level-up drafts waiting)", progress.characterLevel(),
                 progress.draftsPending()));

@@ -705,6 +705,22 @@
       "xp": 12
     },
     {
+      "id": "wolfsbane_draught",
+      "kind": "draught",
+      "x": -6.32,
+      "y": -9.31,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "dawn_draught",
+      "kind": "draught",
+      "x": 8.39,
+      "y": 11.11,
+      "radius": 0.9,
+      "xp": 21
+    },
+    {
       "id": "life_flask_4",
       "kind": "flask",
       "x": 0.18,

@@ -71,7 +71,9 @@ public final class NicheSkillsGameTest {
 
     @GameTest(template = "empty")
     public static void seventySixNicheSkillsHaveTables(GameTestHelper helper) {
-        List<Skill> odd = Skill.Area.ODD.skills().stream().filter(s -> SkillTable.def(s).isPresent()).toList();
+        // form skills (werewolf, vampire, lich) are Odd too, but full trees: FormsGameTest checks them
+        List<Skill> odd = Skill.Area.ODD.skills().stream().filter(s -> SkillTable.def(s).isPresent())
+                .filter(s -> com.cybersicilian.exile_core.forms.FormTable.ofSkill(s).isEmpty()).toList();
         if (odd.size() != NICHE) { helper.fail("niche skills with tables: " + odd.size()); return; }
         for (Skill s : odd) {
             var def = SkillTable.def(s).orElseThrow();

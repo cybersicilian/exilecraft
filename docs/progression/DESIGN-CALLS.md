@@ -2934,3 +2934,23 @@ Defaults (rule 10), each swap keeping the recipe's act by another part:
 4. **Not moved yet (#1083 stays open):** the flux gate (Oritech's Act 8 root: the superconductor and duratium both
    descend from it), bolted grist, the chip bank, the holotablet, the Vitae obsidian path, the eyes of air and
    sandstorm (electrum), mercury's source, and enchanting books mapping to Luck.
+
+## Forms: werewolf, vampire, lich (30 Nov 2026)
+
+Ian, 2026-11-30: "Transformations like werewolfs, vampires and liches should exist and should have perk trees that
+appear with their transforms." Design and trees in [forms.md](forms.md). Defaults applied:
+
+1. **Native forms in Exile Core, not Vampirism or Werewolves: Become a Beast.** Those bring their own levels and skill
+   trees, a second skill system (rule 1). A form is a row in `exile/forms` plus its skill file; Goety keeps the lich
+   and registers its test (`Forms.source`).
+2. **A form's tree shows only while the player has the form.** The Ledger and the level-up draft skip it otherwise; the
+   first time the form is taken its skill is discovered. A cure keeps the XP and perks for a return.
+3. **Werewolf: caught, Act 2-3.** A dire wolf's or hostile wolf's bite at night passes it one time in four; the full
+   moon turns you; the Wolfsbane draught (Act 2) lifts it.
+4. **Vampire: chosen, Act 5.** Drinking the Sanguine draught (gravewater) turns you; a thrown one turns nobody. No
+   bodily needs; feed on living creatures, never players or the undead; the sun burns the bareheaded; the Dawn
+   draught (Act 5) lifts it. Townsfolk are living creatures, so a vampire may feed on them: it hurts them, which
+   Commons already answers.
+5. **Lich: Goety's reward, Act 8** (#669), now with its own tree.
+6. **Silver oil bites werewolves and vampires** as it bites the undead (rule 11: silver's verb is the bane).
+7. **Form skills sit in the Odd area** for now; a Forms spread in the Ledger is a follow-up.
