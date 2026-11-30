@@ -299,5 +299,9 @@
   "modifier.exile_tinkers.rotbane.description": "Extra damage against the Undergarden's rotspawn.",
   "modifier.exile_tinkers.homeground": "Homeground",
   "modifier.exile_tinkers.homeground.flavor": "It knows the way down",
-  "modifier.exile_tinkers.homeground.description": "Extra damage against the Undergarden's creatures, and faster through its stone."
+  "modifier.exile_tinkers.homeground.description": "Extra damage against the Undergarden's creatures, and faster through its stone.",
+  "item.exile_tinkers.divine_helmet": "Divine Helmet",
+  "item.exile_tinkers.divine_chestplate": "Divine Chestplate",
+  "item.exile_tinkers.divine_leggings": "Divine Leggings",
+  "item.exile_tinkers.divine_boots": "Divine Boots"
 }
