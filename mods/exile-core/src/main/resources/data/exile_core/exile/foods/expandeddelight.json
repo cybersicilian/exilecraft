@@ -67,11 +67,11 @@
   "table_effect": "warm_belly"
  },
  "expandeddelight:baked_sweet_potato": {
-  "calories": 110,
-  "carbs": 6,
+  "calories": 150,
+  "carbs": 8,
   "protein": 1,
   "fat": 0,
-  "vitamins": 4,
+  "vitamins": 5,
   "tier": "campfire",
   "group": "cooked"
  },
@@ -132,10 +132,10 @@
   "table_effect": "taut_line"
  },
  "expandeddelight:chocolate_cookie": {
-  "calories": 100,
-  "carbs": 1,
-  "protein": 0,
-  "fat": 1,
+  "calories": 200,
+  "carbs": 9,
+  "protein": 2,
+  "fat": 5,
   "vitamins": 0,
   "tier": "cooked",
   "group": "bread"
@@ -178,9 +178,9 @@
   "table_effect": "sure_foot"
  },
  "expandeddelight:cranberry_cobbler": {
-  "calories": 1030,
-  "carbs": 42,
-  "protein": 16,
+  "calories": 1330,
+  "carbs": 56,
+  "protein": 18,
   "fat": 13,
   "vitamins": 24,
   "tier": "complex",
@@ -188,8 +188,8 @@
   "table_effect": "steady_hands"
  },
  "expandeddelight:cranberry_cobbler_slice": {
-  "calories": 260,
-  "carbs": 10,
+  "calories": 330,
+  "carbs": 14,
   "protein": 4,
   "fat": 3,
   "vitamins": 6,
@@ -272,13 +272,13 @@
   "table_effect": "steady_hands"
  },
  "expandeddelight:goat_cheese_beetroot_salad": {
-  "calories": 510,
-  "carbs": 8,
-  "protein": 12,
-  "fat": 10,
-  "vitamins": 14,
+  "calories": 570,
+  "carbs": 10,
+  "protein": 15,
+  "fat": 12,
+  "vitamins": 16,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "fruit"
  },
  "expandeddelight:goat_cheese_slice": {
   "calories": 380,
@@ -308,18 +308,18 @@
   "group": "raw_meat"
  },
  "expandeddelight:grilled_cheese": {
-  "calories": 900,
-  "carbs": 18,
-  "protein": 16,
-  "fat": 11,
-  "vitamins": 2,
+  "calories": 1200,
+  "carbs": 24,
+  "protein": 21,
+  "fat": 15,
+  "vitamins": 3,
   "tier": "campfire",
   "group": "cooked"
  },
  "expandeddelight:honeyed_goat_cheese_tart": {
-  "calories": 2230,
-  "carbs": 35,
-  "protein": 59,
+  "calories": 2530,
+  "carbs": 49,
+  "protein": 61,
   "fat": 54,
   "vitamins": 18,
   "tier": "complex",
@@ -327,8 +327,8 @@
   "table_effect": "keen_nose"
  },
  "expandeddelight:honeyed_goat_cheese_tart_slice": {
-  "calories": 560,
-  "carbs": 9,
+  "calories": 630,
+  "carbs": 12,
   "protein": 15,
   "fat": 14,
   "vitamins": 4,
@@ -393,12 +393,12 @@
   "table_effect": "warm_belly"
  },
  "expandeddelight:peanut_salad": {
-  "calories": 250,
+  "calories": 310,
   "carbs": 8,
-  "protein": 4,
-  "fat": 5,
-  "vitamins": 17,
-  "tier": "raw",
+  "protein": 7,
+  "fat": 7,
+  "vitamins": 19,
+  "tier": "cooked",
   "group": "fruit"
  },
  "expandeddelight:peperonata": {
@@ -412,18 +412,18 @@
   "table_effect": "warm_belly"
  },
  "expandeddelight:snickerdoodle": {
-  "calories": 100,
-  "carbs": 1,
-  "protein": 0,
+  "calories": 200,
+  "carbs": 10,
+  "protein": 2,
   "fat": 0,
   "vitamins": 0,
   "tier": "cooked",
   "group": "bread"
  },
  "expandeddelight:sugar_cookie": {
-  "calories": 100,
-  "carbs": 2,
-  "protein": 0,
+  "calories": 200,
+  "carbs": 11,
+  "protein": 1,
   "fat": 0,
   "vitamins": 0,
   "tier": "cooked",
@@ -477,12 +477,12 @@
   "table_effect": "warm_belly"
  },
  "expandeddelight:sweet_potato_salad": {
-  "calories": 220,
+  "calories": 280,
   "carbs": 12,
-  "protein": 2,
-  "fat": 0,
-  "vitamins": 16,
-  "tier": "raw",
+  "protein": 5,
+  "fat": 2,
+  "vitamins": 18,
+  "tier": "cooked",
   "group": "fruit"
  }
 }

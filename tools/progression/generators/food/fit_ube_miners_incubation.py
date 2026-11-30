@@ -238,6 +238,7 @@ def main(argv):
     rows = [r for ns, d in mods.items() for r in rows_for(ns, d, made)]
     write_ledger(rows, set(mods))
     foods = write_foods(mods)
+    __import__("refine_foods").refine_mods(list(mods), idxdir)  # kind rows are a seed (#747)
     json.dump({"written": sorted(set(fk.WRITTEN))}, open(REPORT, "w"), indent=1)
     off = sum(1 for w in set(fk.WRITTEN) if "/recipe/" in w and json.load(open(os.path.join(ROOT, w))) == fk.OFF)
     print(f"{len(rows)} ledger rows, {foods} food rows, {off} recipes off, {glm} loot modifiers off; "

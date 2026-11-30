@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Food rows for Alex's Caves and the two Alex's Delight bridges (#574, #575), and the bridges' ledger rows.
 
-    python3 -I tools/progression/generators/food/gen_alex_foods.py
+    python3 -I tools/progression/generators/food/gen_alex_foods.py [--index DIR]
 
 Writes, re-runnably:
   - mods/exile-core/.../exile/foods/{alexscaves,accdelight,amcdelight}.json   calories, tier and shelf group per food
   - docs/progression/ledger/depths.csv   accdelight rows (with Alex's Caves)
   - docs/progression/ledger/fauna.csv    amcdelight rows (with Alex's Mobs)
 Rows follow the pack's reference foods (beef 300 raw, cooked beef 400 campfire, rabbit stew 1000 complex, apple 80
-fruit); the numbers are defaults by kind, not balance (rule 10). Ingredients that are not eaten (tallow, fat, blubber,
+fruit); the numbers by kind are only a seed: refine_foods.py then reads each dish from its recipe (#747). Ingredients that are not eaten (tallow, fat, blubber,
 marrow) get no row. None of either bridge's 135 recipes uses an item the ledger cuts or hides (checked 2026-11-29).
 """
-import csv, io, json, os
+import csv, io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -93,4 +93,8 @@ if __name__ == "__main__":
                                               ("amcdelight", AMCDELIGHT)))
     ledger("depths", "accdelight", "Alex's Caves", 2, "Cutting board and cooking pot, from cave foods (act of the cave)")
     ledger("fauna", "amcdelight", "Alex's Mobs", 1, "Cutting board and cooking pot, from Alex's Mobs drops")
+    sys.path.insert(0, HERE)
+    import refine_foods  # the kind rows are a seed: each dish is then read from its recipe (#747)
+    refine_foods.refine_mods(["alexscaves", "accdelight", "amcdelight"],
+                             sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else refine_foods.CONTENT_INDEX)
     print(n, "food rows")

@@ -2777,3 +2777,20 @@ the measure of success is the curve.
    its ingots are already merged into `#c:ingots/cast_iron`. Its trait (Dense) stays.
 3. **Brass stays a machine metal** (material roles: Create's precision tier), not a Tinkers material.
 4. **Verdigris alloy (Sunfed) and starsteel wait for their ingots**: neither has an item in the pack yet.
+## Food rows read from recipes, not templates (#747, 30 Nov 2026)
+
+1. **A dish is the sum of what goes in.** The template generators (`gen_alex_foods.KIND`, `letsdo/tables.food_row`
+   and the wave scripts that borrow them) now only seed a file; `tools/progression/generators/food/refine_foods.py`
+   then reads each dish from its recipe with the Kitchen estimator (`dish_stats.py`), and every template generator
+   calls it after writing. 17 mods' files are refined (1 to 72 rows each); rows no recipe explains (a crop, a mob drop,
+   a placed feast's serving, a ritual of reagents) keep their row, and a short hand table (`FIXED`) covers the listed
+   tier and group errors and the feasts and ritual sweets of Goety's Delight and Farmer's Spell.
+2. **A serving is at least a snack, and the floor lifts the whole serving.** A station dish is at least 100 kcal, a
+   baked one at least 200 (vanilla's cookie): a mod that bakes four loaves from one dough sets its economy, not the
+   loaf's size. When the floor lifts a dish, its nutrients rise with it, so two floored dishes still differ.
+3. **Raw dough, raw buns and dumplings are tier raw, group bread**, and get no dish credit; baking them is the dish.
+   Grains a recipe uses that are not food on their own (flour, oats, barley, yeast, pasta and dough) have plain
+   staple numbers in `dish_stats.STAPLES`; sticks and seeds in a recipe are not eaten.
+4. **Every complex dish carries a table effect**, chosen from what the dish is (its name first, then its parts).
+   Teas of different leaves are one food (the variant rule); `refine_foods.py --check` fails on any other cluster of
+   six or more dishes in one mod with identical numbers, or a complex dish with no effect. Defaults (rule 10).

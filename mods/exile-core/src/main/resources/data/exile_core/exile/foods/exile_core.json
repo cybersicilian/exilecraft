@@ -24,6 +24,7 @@
     "fat": 10,
     "vitamins": 6,
     "tier": "complex",
-    "group": "never"
+    "group": "never",
+    "table_effect": "green_thumb"
   }
 }

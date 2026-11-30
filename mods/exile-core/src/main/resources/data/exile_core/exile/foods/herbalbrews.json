@@ -1,12 +1,12 @@
 {
   "herbalbrews:black_tea": {
-    "calories": 150,
-    "carbs": 6,
+    "calories": 70,
+    "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 3,
+    "vitamins": 2,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "fruit"
   },
   "herbalbrews:coffee": {
     "calories": 150,
@@ -27,31 +27,31 @@
     "group": "preserved"
   },
   "herbalbrews:hibiscus_tea": {
-    "calories": 150,
-    "carbs": 6,
+    "calories": 70,
+    "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 3,
+    "vitamins": 2,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "fruit"
   },
   "herbalbrews:lavender_tea": {
-    "calories": 150,
-    "carbs": 6,
+    "calories": 70,
+    "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 3,
+    "vitamins": 2,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "fruit"
   },
   "herbalbrews:milk_coffee": {
-    "calories": 150,
-    "carbs": 6,
+    "calories": 340,
+    "carbs": 8,
     "protein": 0,
     "fat": 0,
-    "vitamins": 3,
+    "vitamins": 12,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "fruit"
   },
   "herbalbrews:oolong_tea": {
     "calories": 150,
@@ -72,12 +72,12 @@
     "group": "preserved"
   },
   "herbalbrews:yerba_mate_tea": {
-    "calories": 150,
-    "carbs": 6,
+    "calories": 70,
+    "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 3,
+    "vitamins": 2,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "fruit"
   }
 }

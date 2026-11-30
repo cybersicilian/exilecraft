@@ -62,7 +62,8 @@
     "fat": 8,
     "vitamins": 6,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "undergarden:raw_dweller_meat": {
     "calories": 300,

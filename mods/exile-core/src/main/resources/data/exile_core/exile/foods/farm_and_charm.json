@@ -1,93 +1,100 @@
 {
   "farm_and_charm:bacon_with_eggs": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 280,
+    "carbs": 1,
+    "protein": 8,
+    "fat": 9,
+    "vitamins": 2,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "farm_and_charm:baked_lamb_ham": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
+    "calories": 330,
+    "carbs": 2,
+    "protein": 8,
+    "fat": 6,
+    "vitamins": 6,
     "tier": "cooked",
     "group": "cooked"
   },
   "farm_and_charm:barley_patties_with_potatoes": {
-    "calories": 350,
-    "carbs": 8,
-    "protein": 3,
-    "fat": 2,
-    "vitamins": 8,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 330,
+    "carbs": 11,
+    "protein": 6,
+    "fat": 4,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "farm_and_charm:barley_soup": {
-    "calories": 350,
-    "carbs": 8,
-    "protein": 3,
-    "fat": 2,
-    "vitamins": 8,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 390,
+    "carbs": 12,
+    "protein": 8,
+    "fat": 5,
+    "vitamins": 2,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "farm_and_charm:beef_patty_with_vegetables": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 380,
+    "carbs": 9,
+    "protein": 6,
+    "fat": 4,
+    "vitamins": 11,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "farm_and_charm:butter": {
-    "calories": 60,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
-  },
-  "farm_and_charm:chicken_wrapped_in_bacon": {
     "calories": 300,
-    "carbs": 10,
-    "protein": 2,
-    "fat": 2,
+    "carbs": 0,
+    "protein": 0,
+    "fat": 12,
     "vitamins": 1,
     "tier": "cooked",
-    "group": "bread"
+    "group": "preserved"
+  },
+  "farm_and_charm:chicken_wrapped_in_bacon": {
+    "calories": 600,
+    "carbs": 8,
+    "protein": 14,
+    "fat": 11,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "farm_and_charm:cooked_cod": {
-    "calories": 450,
-    "carbs": 3,
+    "calories": 470,
+    "carbs": 8,
     "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "fat": 4,
+    "vitamins": 16,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
   },
   "farm_and_charm:cooked_lamb_ham": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
+    "calories": 370,
+    "carbs": 0,
+    "protein": 11,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
     "group": "cooked"
   },
   "farm_and_charm:cooked_salmon": {
-    "calories": 450,
-    "carbs": 3,
+    "calories": 470,
+    "carbs": 7,
     "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "fat": 6,
+    "vitamins": 16,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
   },
   "farm_and_charm:corn": {
     "calories": 60,
@@ -99,77 +106,82 @@
     "group": "fruit"
   },
   "farm_and_charm:corn_grits": {
-    "calories": 350,
-    "carbs": 8,
-    "protein": 3,
-    "fat": 2,
-    "vitamins": 8,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 280,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 3,
+    "vitamins": 14,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "farm_and_charm:farmer_salad": {
-    "calories": 60,
-    "carbs": 3,
+    "calories": 110,
+    "carbs": 6,
     "protein": 0,
     "fat": 0,
-    "vitamins": 6,
-    "tier": "raw",
+    "vitamins": 13,
+    "tier": "cooked",
     "group": "fruit"
   },
   "farm_and_charm:farmers_bread": {
-    "calories": 300,
-    "carbs": 10,
-    "protein": 2,
-    "fat": 2,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "bread"
+    "calories": 200,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "steady_hands"
   },
   "farm_and_charm:farmers_breakfast": {
-    "calories": 60,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
-  },
-  "farm_and_charm:goulash": {
-    "calories": 350,
-    "carbs": 8,
-    "protein": 3,
-    "fat": 2,
-    "vitamins": 8,
+    "calories": 790,
+    "carbs": 19,
+    "protein": 13,
+    "fat": 12,
+    "vitamins": 17,
     "tier": "cooked",
     "group": "cooked"
   },
+  "farm_and_charm:goulash": {
+    "calories": 940,
+    "carbs": 26,
+    "protein": 12,
+    "fat": 7,
+    "vitamins": 30,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
   "farm_and_charm:grandmothers_strawberry_cake": {
-    "calories": 300,
+    "calories": 200,
     "carbs": 10,
-    "protein": 2,
-    "fat": 2,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "bread"
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "steady_hands"
   },
   "farm_and_charm:lamb_ham": {
-    "calories": 150,
+    "calories": 280,
     "carbs": 0,
-    "protein": 5,
-    "fat": 3,
+    "protein": 8,
+    "fat": 6,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
-    "poison": 0.15
+    "poison": 0.1
   },
   "farm_and_charm:lamb_with_corn": {
-    "calories": 450,
-    "carbs": 3,
+    "calories": 560,
+    "carbs": 9,
     "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "fat": 8,
+    "vitamins": 15,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "farm_and_charm:lettuce": {
     "calories": 60,
@@ -181,85 +193,92 @@
     "group": "fruit"
   },
   "farm_and_charm:oatmeal_with_strawberries": {
-    "calories": 60,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
+    "calories": 280,
+    "carbs": 9,
+    "protein": 6,
+    "fat": 5,
     "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
-  },
-  "farm_and_charm:onion_soup": {
-    "calories": 350,
-    "carbs": 8,
-    "protein": 3,
-    "fat": 2,
-    "vitamins": 8,
     "tier": "cooked",
     "group": "cooked"
   },
+  "farm_and_charm:onion_soup": {
+    "calories": 430,
+    "carbs": 16,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 12,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
   "farm_and_charm:pasta_with_onion_sauce": {
-    "calories": 300,
+    "calories": 200,
     "carbs": 10,
     "protein": 2,
-    "fat": 2,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "bread"
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "steady_hands"
   },
   "farm_and_charm:potato_soup": {
-    "calories": 350,
-    "carbs": 8,
-    "protein": 3,
-    "fat": 2,
-    "vitamins": 8,
+    "calories": 210,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 7,
     "tier": "cooked",
     "group": "cooked"
   },
   "farm_and_charm:potato_with_roast_meat": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 340,
+    "carbs": 10,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "farm_and_charm:roasted_chicken": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 200,
+    "carbs": 6,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "farm_and_charm:roasted_corn": {
-    "calories": 350,
+    "calories": 220,
     "carbs": 8,
-    "protein": 3,
+    "protein": 2,
     "fat": 2,
-    "vitamins": 8,
-    "tier": "cooked",
-    "group": "cooked"
+    "vitamins": 14,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "farm_and_charm:sausage_with_oat_patty": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 380,
+    "carbs": 9,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 5,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "farm_and_charm:simple_tomato_soup": {
-    "calories": 350,
-    "carbs": 8,
-    "protein": 3,
-    "fat": 2,
-    "vitamins": 8,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 260,
+    "carbs": 12,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 17,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "farm_and_charm:strawberry": {
     "calories": 60,
@@ -271,21 +290,23 @@
     "group": "fruit"
   },
   "farm_and_charm:stuffed_chicken": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "calories": 350,
+    "carbs": 7,
+    "protein": 9,
+    "fat": 2,
+    "vitamins": 11,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "farm_and_charm:stuffed_rabbit": {
-    "calories": 450,
-    "carbs": 3,
+    "calories": 310,
+    "carbs": 7,
     "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
-    "group": "cooked"
+    "fat": 1,
+    "vitamins": 11,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
   }
 }

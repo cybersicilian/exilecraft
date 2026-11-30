@@ -65,11 +65,11 @@
   "group": "fruit"
  },
  "kaleidoscope_cookery:blaze_lamb_chop": {
-  "calories": 270,
-  "carbs": 0,
-  "protein": 5,
-  "fat": 7,
-  "vitamins": 0,
+  "calories": 330,
+  "carbs": 1,
+  "protein": 8,
+  "fat": 9,
+  "vitamins": 2,
   "tier": "cooked",
   "group": "cooked"
  },
@@ -83,21 +83,21 @@
   "group": "cooked"
  },
  "kaleidoscope_cookery:braised_beef": {
-  "calories": 310,
-  "carbs": 1,
-  "protein": 6,
-  "fat": 7,
-  "vitamins": 6,
+  "calories": 370,
+  "carbs": 2,
+  "protein": 9,
+  "fat": 9,
+  "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
  },
  "kaleidoscope_cookery:braised_beef_rice_bowl": {
-  "calories": 610,
-  "carbs": 13,
-  "protein": 8,
-  "fat": 7,
-  "vitamins": 7,
+  "calories": 670,
+  "carbs": 14,
+  "protein": 11,
+  "fat": 9,
+  "vitamins": 9,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
@@ -112,11 +112,11 @@
   "group": "cooked"
  },
  "kaleidoscope_cookery:braised_pork_ribs": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 10,
-  "fat": 14,
-  "vitamins": 0,
+  "calories": 460,
+  "carbs": 1,
+  "protein": 13,
+  "fat": 16,
+  "vitamins": 2,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
@@ -126,12 +126,12 @@
   "carbs": 1,
   "protein": 2,
   "fat": 0,
-  "vitamins": 4,
+  "vitamins": 5,
   "tier": "cooked",
   "group": "cooked"
  },
  "kaleidoscope_cookery:buddha_jumps_over_the_wall": {
-  "calories": 600,
+  "calories": 610,
   "carbs": 3,
   "protein": 20,
   "fat": 13,
@@ -186,11 +186,11 @@
   "group": "preserved"
  },
  "kaleidoscope_cookery:candied_potato": {
-  "calories": 320,
-  "carbs": 12,
-  "protein": 1,
-  "fat": 3,
-  "vitamins": 1,
+  "calories": 380,
+  "carbs": 13,
+  "protein": 4,
+  "fat": 5,
+  "vitamins": 3,
   "tier": "complex",
   "group": "preserved",
   "table_effect": "green_thumb"
@@ -234,11 +234,11 @@
   "group": "cooked"
  },
  "kaleidoscope_cookery:chorus_fried_egg": {
-  "calories": 370,
-  "carbs": 6,
-  "protein": 6,
-  "fat": 8,
-  "vitamins": 5,
+  "calories": 430,
+  "carbs": 7,
+  "protein": 9,
+  "fat": 10,
+  "vitamins": 7,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "green_thumb"
@@ -271,23 +271,22 @@
   "group": "preserved"
  },
  "kaleidoscope_cookery:cold_roasted_meat": {
-  "calories": 1210,
-  "carbs": 0,
+  "calories": 1270,
+  "carbs": 1,
   "protein": 30,
-  "fat": 24,
-  "vitamins": 0,
+  "fat": 26,
+  "vitamins": 2,
   "tier": "cooked",
   "group": "cooked"
  },
  "kaleidoscope_cookery:cold_style_sashimi": {
-  "calories": 290,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 4,
-  "vitamins": 0,
-  "tier": "raw",
-  "group": "raw_fish",
-  "poison": 0.1
+  "calories": 350,
+  "carbs": 1,
+  "protein": 15,
+  "fat": 6,
+  "vitamins": 2,
+  "tier": "cooked",
+  "group": "cooked"
  },
  "kaleidoscope_cookery:cooked_cow_offal": {
   "calories": 190,
@@ -339,16 +338,16 @@
   "carbs": 1,
   "protein": 2,
   "fat": 0,
-  "vitamins": 3,
+  "vitamins": 4,
   "tier": "cooked",
   "group": "cooked"
  },
  "kaleidoscope_cookery:crystal_lamb_chop": {
-  "calories": 270,
-  "carbs": 0,
-  "protein": 5,
-  "fat": 7,
-  "vitamins": 0,
+  "calories": 330,
+  "carbs": 1,
+  "protein": 8,
+  "fat": 9,
+  "vitamins": 2,
   "tier": "cooked",
   "group": "cooked"
  },
@@ -363,21 +362,20 @@
   "poison": 0.4
  },
  "kaleidoscope_cookery:desert_style_sashimi": {
-  "calories": 350,
-  "carbs": 4,
-  "protein": 12,
-  "fat": 4,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "raw_fish",
-  "poison": 0.1
+  "calories": 410,
+  "carbs": 5,
+  "protein": 15,
+  "fat": 6,
+  "vitamins": 8,
+  "tier": "cooked",
+  "group": "cooked"
  },
  "kaleidoscope_cookery:dongpo_pork": {
-  "calories": 330,
-  "carbs": 1,
-  "protein": 6,
-  "fat": 9,
-  "vitamins": 3,
+  "calories": 390,
+  "carbs": 2,
+  "protein": 9,
+  "fat": 11,
+  "vitamins": 5,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
@@ -412,23 +410,23 @@
   "table_effect": "steady_hands"
  },
  "kaleidoscope_cookery:egg_fried_rice": {
-  "calories": 550,
-  "carbs": 12,
-  "protein": 8,
-  "fat": 8,
-  "vitamins": 2,
+  "calories": 610,
+  "carbs": 13,
+  "protein": 11,
+  "fat": 10,
+  "vitamins": 4,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "steady_hands"
  },
  "kaleidoscope_cookery:end_style_sashimi": {
-  "calories": 650,
-  "carbs": 18,
-  "protein": 12,
-  "fat": 4,
-  "vitamins": 12,
-  "tier": "raw",
-  "group": "raw_fish"
+  "calories": 710,
+  "carbs": 19,
+  "protein": 15,
+  "fat": 6,
+  "vitamins": 14,
+  "tier": "cooked",
+  "group": "cooked"
  },
  "kaleidoscope_cookery:fearsome_thick_soup": {
   "calories": 140,
@@ -440,21 +438,21 @@
   "group": "cooked"
  },
  "kaleidoscope_cookery:fish_flavored_shredded_pork": {
-  "calories": 370,
-  "carbs": 2,
-  "protein": 7,
-  "fat": 9,
-  "vitamins": 9,
+  "calories": 430,
+  "carbs": 3,
+  "protein": 10,
+  "fat": 11,
+  "vitamins": 11,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "taut_line"
  },
  "kaleidoscope_cookery:fish_flavored_shredded_pork_rice_bowl": {
-  "calories": 670,
-  "carbs": 14,
-  "protein": 9,
-  "fat": 9,
-  "vitamins": 10,
+  "calories": 730,
+  "carbs": 15,
+  "protein": 12,
+  "fat": 11,
+  "vitamins": 12,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "taut_line"
@@ -469,21 +467,21 @@
   "group": "fruit"
  },
  "kaleidoscope_cookery:fondant_pie": {
-  "calories": 1100,
-  "carbs": 20,
-  "protein": 3,
-  "fat": 11,
-  "vitamins": 6,
+  "calories": 1160,
+  "carbs": 21,
+  "protein": 6,
+  "fat": 13,
+  "vitamins": 8,
   "tier": "complex",
   "group": "bread",
   "table_effect": "steady_hands"
  },
  "kaleidoscope_cookery:fondant_spider_eye": {
-  "calories": 240,
-  "carbs": 6,
-  "protein": 2,
-  "fat": 3,
-  "vitamins": 0,
+  "calories": 300,
+  "carbs": 7,
+  "protein": 5,
+  "fat": 5,
+  "vitamins": 2,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "green_thumb"
@@ -498,30 +496,30 @@
   "group": "cooked"
  },
  "kaleidoscope_cookery:fried_caterpillar": {
-  "calories": 150,
-  "carbs": 0,
-  "protein": 4,
-  "fat": 4,
-  "vitamins": 0,
+  "calories": 210,
+  "carbs": 1,
+  "protein": 7,
+  "fat": 6,
+  "vitamins": 2,
   "tier": "cooked",
   "group": "cooked"
  },
  "kaleidoscope_cookery:fried_spring_roll": {
-  "calories": 690,
-  "carbs": 1,
-  "protein": 21,
-  "fat": 17,
-  "vitamins": 3,
+  "calories": 760,
+  "carbs": 2,
+  "protein": 24,
+  "fat": 19,
+  "vitamins": 5,
   "tier": "complex",
   "group": "bread",
   "table_effect": "steady_hands"
  },
  "kaleidoscope_cookery:frost_lamb_chop": {
-  "calories": 270,
-  "carbs": 0,
-  "protein": 5,
-  "fat": 7,
-  "vitamins": 0,
+  "calories": 330,
+  "carbs": 1,
+  "protein": 8,
+  "fat": 9,
+  "vitamins": 2,
   "tier": "cooked",
   "group": "cooked"
  },
@@ -535,13 +533,13 @@
   "group": "fruit"
  },
  "kaleidoscope_cookery:golden_salad": {
-  "calories": 1130,
+  "calories": 1190,
   "carbs": 30,
-  "protein": 0,
-  "fat": 0,
+  "protein": 3,
+  "fat": 2,
   "vitamins": 30,
   "tier": "cooked",
-  "group": "cooked"
+  "group": "fruit"
  },
  "kaleidoscope_cookery:hot_dry_noodles": {
   "calories": 120,
@@ -564,11 +562,11 @@
   "table_effect": "steady_hands"
  },
  "kaleidoscope_cookery:laba_congee": {
-  "calories": 180,
-  "carbs": 8,
+  "calories": 230,
+  "carbs": 10,
   "protein": 0,
-  "fat": 0,
-  "vitamins": 4,
+  "fat": 1,
+  "vitamins": 6,
   "tier": "cooked",
   "group": "cooked"
  },
@@ -612,14 +610,13 @@
   "poison": 0.2
  },
  "kaleidoscope_cookery:nether_style_sashimi": {
-  "calories": 370,
-  "carbs": 2,
-  "protein": 16,
-  "fat": 4,
-  "vitamins": 4,
-  "tier": "raw",
-  "group": "raw_fish",
-  "poison": 0.1
+  "calories": 430,
+  "carbs": 3,
+  "protein": 19,
+  "fat": 6,
+  "vitamins": 6,
+  "tier": "cooked",
+  "group": "cooked"
  },
  "kaleidoscope_cookery:numbing_spicy_chicken": {
   "calories": 240,
@@ -631,11 +628,11 @@
   "group": "cooked"
  },
  "kaleidoscope_cookery:oil_splashed_fish": {
-  "calories": 280,
-  "carbs": 1,
-  "protein": 6,
-  "fat": 5,
-  "vitamins": 7,
+  "calories": 340,
+  "carbs": 2,
+  "protein": 9,
+  "fat": 7,
+  "vitamins": 9,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "taut_line"
@@ -650,11 +647,11 @@
   "group": "fruit"
  },
  "kaleidoscope_cookery:pan_seared_knight_steak": {
-  "calories": 460,
-  "carbs": 4,
-  "protein": 11,
-  "fat": 12,
-  "vitamins": 6,
+  "calories": 520,
+  "carbs": 5,
+  "protein": 14,
+  "fat": 14,
+  "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
@@ -679,7 +676,7 @@
  },
  "kaleidoscope_cookery:qingtuan": {
   "calories": 100,
-  "carbs": 2,
+  "carbs": 7,
   "protein": 0,
   "fat": 0,
   "vitamins": 0,
@@ -740,7 +737,7 @@
   "carbs": 1,
   "protein": 2,
   "fat": 0,
-  "vitamins": 4,
+  "vitamins": 5,
   "tier": "cooked",
   "group": "cooked"
  },
@@ -754,11 +751,11 @@
   "group": "fruit"
  },
  "kaleidoscope_cookery:samsa": {
-  "calories": 410,
-  "carbs": 9,
-  "protein": 8,
-  "fat": 4,
-  "vitamins": 6,
+  "calories": 550,
+  "carbs": 12,
+  "protein": 11,
+  "fat": 5,
+  "vitamins": 8,
   "tier": "campfire",
   "group": "bread"
  },
@@ -773,21 +770,21 @@
   "poison": 0.1
  },
  "kaleidoscope_cookery:scramble_egg_with_tomatoes": {
-  "calories": 310,
-  "carbs": 3,
-  "protein": 6,
-  "fat": 8,
-  "vitamins": 9,
+  "calories": 370,
+  "carbs": 4,
+  "protein": 9,
+  "fat": 10,
+  "vitamins": 11,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "green_thumb"
  },
  "kaleidoscope_cookery:scramble_egg_with_tomatoes_rice_bowl": {
-  "calories": 610,
-  "carbs": 15,
-  "protein": 8,
-  "fat": 8,
-  "vitamins": 10,
+  "calories": 670,
+  "carbs": 16,
+  "protein": 11,
+  "fat": 10,
+  "vitamins": 12,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "green_thumb"
@@ -812,11 +809,11 @@
   "table_effect": "steady_hands"
  },
  "kaleidoscope_cookery:slime_ball_meal": {
-  "calories": 130,
-  "carbs": 2,
-  "protein": 0,
-  "fat": 3,
-  "vitamins": 0,
+  "calories": 190,
+  "carbs": 3,
+  "protein": 3,
+  "fat": 5,
+  "vitamins": 2,
   "tier": "cooked",
   "group": "cooked"
  },
@@ -830,31 +827,31 @@
   "group": "cooked"
  },
  "kaleidoscope_cookery:spicy_chicken": {
-  "calories": 300,
-  "carbs": 1,
-  "protein": 7,
-  "fat": 4,
-  "vitamins": 6,
+  "calories": 360,
+  "carbs": 2,
+  "protein": 10,
+  "fat": 6,
+  "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
  },
  "kaleidoscope_cookery:spicy_rabbit_head": {
-  "calories": 310,
-  "carbs": 1,
-  "protein": 10,
-  "fat": 4,
-  "vitamins": 6,
+  "calories": 370,
+  "carbs": 2,
+  "protein": 13,
+  "fat": 6,
+  "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
  },
  "kaleidoscope_cookery:stargazy_pie": {
-  "calories": 1150,
-  "carbs": 14,
-  "protein": 9,
-  "fat": 13,
-  "vitamins": 7,
+  "calories": 1210,
+  "carbs": 15,
+  "protein": 12,
+  "fat": 15,
+  "vitamins": 9,
   "tier": "complex",
   "group": "bread",
   "table_effect": "taut_line"
@@ -880,31 +877,31 @@
   "table_effect": "steady_hands"
  },
  "kaleidoscope_cookery:stir_fried_pork_with_peppers": {
-  "calories": 330,
-  "carbs": 1,
-  "protein": 5,
-  "fat": 9,
-  "vitamins": 6,
+  "calories": 390,
+  "carbs": 2,
+  "protein": 8,
+  "fat": 11,
+  "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
  },
  "kaleidoscope_cookery:stir_fried_pork_with_peppers_rice_bowl": {
-  "calories": 630,
-  "carbs": 13,
-  "protein": 7,
-  "fat": 9,
-  "vitamins": 7,
+  "calories": 690,
+  "carbs": 14,
+  "protein": 10,
+  "fat": 11,
+  "vitamins": 9,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
  },
  "kaleidoscope_cookery:stuffed_tiger_skin_pepper": {
-  "calories": 200,
-  "carbs": 1,
-  "protein": 3,
-  "fat": 4,
-  "vitamins": 6,
+  "calories": 260,
+  "carbs": 2,
+  "protein": 6,
+  "fat": 6,
+  "vitamins": 8,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "warm_belly"
@@ -920,31 +917,31 @@
   "poison": 0.3
  },
  "kaleidoscope_cookery:sweet_and_sour_ender_pearls": {
-  "calories": 120,
-  "carbs": 0,
-  "protein": 0,
-  "fat": 3,
-  "vitamins": 0,
+  "calories": 180,
+  "carbs": 1,
+  "protein": 3,
+  "fat": 5,
+  "vitamins": 2,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "green_thumb"
  },
  "kaleidoscope_cookery:sweet_and_sour_pork": {
-  "calories": 400,
-  "carbs": 6,
-  "protein": 5,
-  "fat": 9,
-  "vitamins": 0,
+  "calories": 460,
+  "carbs": 7,
+  "protein": 8,
+  "fat": 11,
+  "vitamins": 2,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
  },
  "kaleidoscope_cookery:sweet_and_sour_pork_rice_bowl": {
-  "calories": 700,
-  "carbs": 18,
-  "protein": 7,
-  "fat": 9,
-  "vitamins": 1,
+  "calories": 760,
+  "carbs": 19,
+  "protein": 10,
+  "fat": 11,
+  "vitamins": 3,
   "tier": "complex",
   "group": "cooked",
   "table_effect": "sure_foot"
@@ -959,10 +956,10 @@
   "group": "fruit"
  },
  "kaleidoscope_cookery:tea_egg": {
-  "calories": 290,
+  "calories": 190,
   "carbs": 0,
   "protein": 6,
-  "fat": 8,
+  "fat": 5,
   "vitamins": 2,
   "tier": "cooked",
   "group": "cooked"
@@ -977,14 +974,13 @@
   "group": "fruit"
  },
  "kaleidoscope_cookery:tundra_style_sashimi": {
-  "calories": 290,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 4,
-  "vitamins": 0,
-  "tier": "raw",
-  "group": "raw_fish",
-  "poison": 0.1
+  "calories": 360,
+  "carbs": 1,
+  "protein": 15,
+  "fat": 6,
+  "vitamins": 4,
+  "tier": "cooked",
+  "group": "cooked"
  },
  "kaleidoscope_cookery:udon_noodle": {
   "calories": 300,
@@ -1001,7 +997,7 @@
   "carbs": 1,
   "protein": 2,
   "fat": 0,
-  "vitamins": 3,
+  "vitamins": 4,
   "tier": "cooked",
   "group": "cooked"
  },

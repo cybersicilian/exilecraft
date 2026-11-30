@@ -1,11 +1,11 @@
 {
  "incubation:scrambled_eggs": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
-  "tier": "campfire",
+  "calories": 490,
+  "carbs": 4,
+  "protein": 18,
+  "fat": 15,
+  "vitamins": 6,
+  "tier": "cooked",
   "group": "cooked"
  }
 }

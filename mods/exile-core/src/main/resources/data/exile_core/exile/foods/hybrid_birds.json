@@ -101,6 +101,7 @@
     "fat": 25,
     "vitamins": 2,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   }
 }

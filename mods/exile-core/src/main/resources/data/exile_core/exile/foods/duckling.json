@@ -26,6 +26,7 @@
     "vitamins": 5,
     "tier": "complex",
     "group": "cooked",
-    "minutes": 10
+    "minutes": 10,
+    "table_effect": "steady_hands"
   }
 }

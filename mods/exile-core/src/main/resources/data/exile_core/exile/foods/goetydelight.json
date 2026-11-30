@@ -40,13 +40,13 @@
   "poison": 0.1
  },
  "goetydelight:ectoplasmic_melon": {
-  "calories": 80,
+  "calories": 100,
   "carbs": 4,
   "protein": 0,
   "fat": 0,
   "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
+  "tier": "cooked",
+  "group": "cooked"
  },
  "goetydelight:metamorphic_scent_fruit": {
   "calories": 80,
@@ -85,12 +85,12 @@
   "group": "cooked"
  },
  "goetydelight:grill_frog_leg": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
-  "tier": "campfire",
+  "calories": 330,
+  "carbs": 3,
+  "protein": 8,
+  "fat": 4,
+  "vitamins": 8,
+  "tier": "cooked",
   "group": "cooked"
  },
  "goetydelight:roast_spider_egg": {
@@ -103,94 +103,99 @@
   "group": "cooked"
  },
  "goetydelight:poached_spider_egg": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
-  "tier": "campfire",
+  "calories": 120,
+  "carbs": 2,
+  "protein": 4,
+  "fat": 0,
+  "vitamins": 7,
+  "tier": "cooked",
   "group": "cooked"
  },
  "goetydelight:poached_nether_wart_egg": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
-  "tier": "campfire",
-  "group": "cooked"
+  "calories": 200,
+  "carbs": 6,
+  "protein": 4,
+  "fat": 0,
+  "vitamins": 9,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "keen_nose"
  },
  "goetydelight:roasted_corpse_maggots": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
-  "tier": "campfire",
-  "group": "cooked"
+  "calories": 640,
+  "carbs": 17,
+  "protein": 9,
+  "fat": 6,
+  "vitamins": 8,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "sure_foot"
  },
  "goetydelight:nether_wart_omelette": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
+  "calories": 110,
+  "carbs": 5,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 5,
   "tier": "campfire",
   "group": "cooked"
  },
  "goetydelight:warped_wart_omelette": {
-  "calories": 400,
-  "carbs": 0,
-  "protein": 12,
-  "fat": 8,
-  "vitamins": 0,
+  "calories": 160,
+  "carbs": 7,
+  "protein": 3,
+  "fat": 0,
+  "vitamins": 8,
   "tier": "campfire",
   "group": "cooked"
  },
  "goetydelight:ascension_mooncake": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "calories": 450,
+  "carbs": 14,
+  "protein": 4,
+  "fat": 6,
+  "vitamins": 1,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "bread"
  },
  "goetydelight:baklava": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
+  "calories": 200,
+  "carbs": 10,
+  "protein": 1,
   "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "vitamins": 1,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "steady_hands"
  },
  "goetydelight:biscat": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
+  "calories": 160,
+  "carbs": 8,
+  "protein": 1,
+  "fat": 3,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "bread"
  },
  "goetydelight:blue_ectoplasmic_sundae": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 530,
+  "carbs": 21,
+  "protein": 3,
+  "fat": 3,
+  "vitamins": 22,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:candy_fish": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 380,
+  "carbs": 12,
+  "protein": 6,
+  "fat": 2,
+  "vitamins": 2,
+  "tier": "complex",
+  "group": "preserved",
+  "table_effect": "taut_line"
  },
  "goetydelight:cold_leaf_candy": {
   "calories": 150,
@@ -202,76 +207,80 @@
   "group": "preserved"
  },
  "goetydelight:crisp_biscuit": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
+  "calories": 320,
+  "carbs": 11,
+  "protein": 2,
+  "fat": 0,
   "vitamins": 0,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "bread"
  },
  "goetydelight:cry_sugar_pack": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 400,
+  "carbs": 18,
+  "protein": 3,
+  "fat": 3,
+  "vitamins": 1,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:sugar_pack": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 400,
+  "carbs": 18,
+  "protein": 3,
+  "fat": 3,
+  "vitamins": 1,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:ectoplasm_jelly": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 100,
+  "carbs": 4,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 1,
   "tier": "cooked",
   "group": "preserved"
  },
  "goetydelight:frenzied_fungus_pop_rocks": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 140,
+  "carbs": 6,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 1,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "cooked"
  },
  "goetydelight:hidden_pancake": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 610,
+  "carbs": 14,
+  "protein": 13,
+  "fat": 7,
+  "vitamins": 15,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "steady_hands"
  },
  "goetydelight:magic_quartz_cookie": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 360,
+  "carbs": 13,
+  "protein": 5,
+  "fat": 3,
+  "vitamins": 3,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "green_thumb"
  },
  "goetydelight:ominous_ice_cream": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 140,
+  "carbs": 6,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 1,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "cooked"
  },
  "goetydelight:promotion_hard_candy": {
   "calories": 150,
@@ -283,374 +292,400 @@
   "group": "preserved"
  },
  "goetydelight:ruby_hard_candy": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 630,
+  "carbs": 29,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "fat": 0,
+  "vitamins": 15,
+  "tier": "complex",
+  "group": "preserved",
+  "table_effect": "green_thumb"
  },
  "goetydelight:royal_cake": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "calories": 400,
+  "carbs": 14,
+  "protein": 2,
+  "fat": 2,
+  "vitamins": 4,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "bread"
  },
  "goetydelight:sundae_of_the_philosophers_potion": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 1240,
+  "carbs": 30,
+  "protein": 10,
+  "fat": 5,
+  "vitamins": 30,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:sunshine_sugar_bun": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 400,
+  "carbs": 18,
+  "protein": 3,
+  "fat": 3,
+  "vitamins": 1,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "steady_hands"
  },
  "goetydelight:sweet_berry_pudding": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 240,
+  "carbs": 11,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "fat": 0,
+  "vitamins": 16,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:taiyaki": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "calories": 300,
+  "carbs": 12,
+  "protein": 4,
+  "fat": 3,
+  "vitamins": 1,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "bread"
  },
  "goetydelight:quick_growing_seed_popcorn": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 420,
+  "carbs": 6,
+  "protein": 9,
+  "fat": 12,
+  "vitamins": 1,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:ring_packed_void_gel_jelly": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 180,
+  "carbs": 10,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 1,
   "tier": "cooked",
   "group": "preserved"
  },
  "goetydelight:creamy_berry_fish_paste_dumpling_with_chocolate_sauce": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 600,
+  "carbs": 15,
+  "protein": 11,
+  "fat": 8,
+  "vitamins": 11,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "taut_line"
  },
  "goetydelight:grape_slush": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 340,
+  "carbs": 14,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "fat": 0,
+  "vitamins": 13,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:pure_drink": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 430,
+  "carbs": 21,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 3,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "cooked"
  },
  "goetydelight:tainted_drink": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 430,
+  "carbs": 21,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 3,
   "tier": "cooked",
-  "group": "preserved",
+  "group": "cooked",
   "poison": 0.4
  },
  "goetydelight:ominous_ramune": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 500,
+  "carbs": 24,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 18,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "cooked"
  },
  "goetydelight:raki": {
-  "calories": 150,
+  "calories": 210,
   "carbs": 9,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 14,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "cooked"
  },
  "goetydelight:spider_egg_bubble_tea": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
+  "calories": 340,
+  "carbs": 12,
+  "protein": 4,
+  "fat": 3,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:spider_egg_bubble_tea_2": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "calories": 260,
+  "carbs": 12,
+  "protein": 3,
+  "fat": 2,
+  "vitamins": 1,
   "tier": "cooked",
   "group": "preserved"
  },
  "goetydelight:liquid_void_tea_drink": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 240,
+  "carbs": 12,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 1,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "cooked"
  },
  "goetydelight:boiling_blood_brew": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "calories": 120,
+  "carbs": 4,
+  "protein": 2,
+  "fat": 0,
+  "vitamins": 1,
   "tier": "cooked",
   "group": "preserved"
  },
  "goetydelight:skull_shot": {
-  "calories": 150,
-  "carbs": 9,
+  "calories": 220,
+  "carbs": 10,
   "protein": 0,
-  "fat": 1,
-  "vitamins": 0,
+  "fat": 0,
+  "vitamins": 7,
   "tier": "cooked",
-  "group": "preserved"
+  "group": "cooked"
  },
  "goetydelight:bone_lord_ash_rice": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
+  "calories": 700,
+  "carbs": 14,
+  "protein": 10,
+  "fat": 6,
+  "vitamins": 4,
   "tier": "complex",
-  "group": "cooked"
+  "group": "cooked",
+  "table_effect": "steady_hands"
  },
  "goetydelight:snap_unholy_tripe": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
+  "calories": 600,
+  "carbs": 2,
+  "protein": 16,
+  "fat": 10,
+  "vitamins": 2,
   "tier": "complex",
-  "group": "cooked"
+  "group": "cooked",
+  "table_effect": "green_thumb"
  },
  "goetydelight:eternal_refusal_of_black_meat_soup": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
+  "calories": 280,
+  "carbs": 0,
+  "protein": 8,
+  "fat": 4,
+  "vitamins": 1,
+  "tier": "cooked",
   "group": "cooked"
  },
  "goetydelight:exotic_breakfast": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
+  "calories": 840,
+  "carbs": 16,
+  "protein": 16,
+  "fat": 11,
+  "vitamins": 3,
   "tier": "complex",
-  "group": "cooked"
+  "group": "cooked",
+  "table_effect": "steady_hands"
  },
  "goetydelight:forbidden_soup_bun": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
+  "calories": 650,
+  "carbs": 14,
+  "protein": 10,
+  "fat": 6,
+  "vitamins": 6,
   "tier": "complex",
-  "group": "cooked"
+  "group": "cooked",
+  "table_effect": "warm_belly"
  },
  "goetydelight:frog_leg_sandwich": {
   "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
+  "carbs": 30,
+  "protein": 8,
+  "fat": 2,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
  },
  "goetydelight:jungle_salad": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
+  "calories": 450,
+  "carbs": 9,
+  "protein": 9,
+  "fat": 4,
+  "vitamins": 7,
   "tier": "complex",
-  "group": "cooked"
+  "group": "fruit",
+  "table_effect": "sure_foot"
  },
  "goetydelight:ectoplasmic_melon_salad": {
-  "calories": 1000,
+  "calories": 350,
   "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 16,
   "tier": "complex",
-  "group": "cooked"
+  "group": "fruit",
+  "table_effect": "green_thumb"
  },
  "goetydelight:lichs_chaos_stew": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:menemen_with_bread": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:nether_style_fried_egg_sandwich": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:night_heart_pea_soup": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:obsidian_thick_soup": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:onion_pork_chop_rice": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:polarice": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:rejected_dark_meat_soup": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:rotten_corpse_maggot_feast": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:sauce_grilled_candy_fish": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:shawarma": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:stuffed_tall_skull_rice": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
-  "vitamins": 10,
-  "tier": "complex",
-  "group": "cooked"
- },
- "goetydelight:toxic_meal": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
-  "fat": 8,
+  "calories": 900,
+  "carbs": 8,
+  "protein": 18,
+  "fat": 10,
   "vitamins": 10,
   "tier": "complex",
   "group": "cooked",
+  "table_effect": "warm_belly"
+ },
+ "goetydelight:menemen_with_bread": {
+  "calories": 800,
+  "carbs": 16,
+  "protein": 12,
+  "fat": 10,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "steady_hands"
+ },
+ "goetydelight:nether_style_fried_egg_sandwich": {
+  "calories": 1190,
+  "carbs": 30,
+  "protein": 14,
+  "fat": 7,
+  "vitamins": 2,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "steady_hands"
+ },
+ "goetydelight:night_heart_pea_soup": {
+  "calories": 550,
+  "carbs": 10,
+  "protein": 10,
+  "fat": 2,
+  "vitamins": 12,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "warm_belly"
+ },
+ "goetydelight:obsidian_thick_soup": {
+  "calories": 170,
+  "carbs": 5,
+  "protein": 4,
+  "fat": 0,
+  "vitamins": 12,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "warm_belly"
+ },
+ "goetydelight:onion_pork_chop_rice": {
+  "calories": 850,
+  "carbs": 14,
+  "protein": 16,
+  "fat": 10,
+  "vitamins": 6,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "steady_hands"
+ },
+ "goetydelight:polarice": {
+  "calories": 770,
+  "carbs": 30,
+  "protein": 4,
+  "fat": 2,
+  "vitamins": 15,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "goetydelight:rejected_dark_meat_soup": {
+  "calories": 280,
+  "carbs": 0,
+  "protein": 8,
+  "fat": 4,
+  "vitamins": 1,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "goetydelight:rotten_corpse_maggot_feast": {
+  "calories": 1200,
+  "carbs": 4,
+  "protein": 24,
+  "fat": 16,
+  "vitamins": 2,
+  "tier": "complex",
+  "group": "cooked",
+  "poison": 0.3,
+  "table_effect": "green_thumb"
+ },
+ "goetydelight:sauce_grilled_candy_fish": {
+  "calories": 440,
+  "carbs": 12,
+  "protein": 8,
+  "fat": 2,
+  "vitamins": 2,
+  "tier": "complex",
+  "group": "preserved",
+  "table_effect": "taut_line"
+ },
+ "goetydelight:shawarma": {
+  "calories": 1190,
+  "carbs": 17,
+  "protein": 26,
+  "fat": 15,
+  "vitamins": 26,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "goetydelight:stuffed_tall_skull_rice": {
+  "calories": 950,
+  "carbs": 16,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 8,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "steady_hands"
+ },
+ "goetydelight:toxic_meal": {
+  "calories": 370,
+  "carbs": 11,
+  "protein": 7,
+  "fat": 1,
+  "vitamins": 1,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "taut_line",
   "poison": 0.6
  },
  "goetydelight:possible_holy_representative": {
-  "calories": 1000,
-  "carbs": 10,
-  "protein": 14,
+  "calories": 510,
+  "carbs": 14,
+  "protein": 10,
   "fat": 8,
-  "vitamins": 10,
+  "vitamins": 4,
   "tier": "complex",
-  "group": "cooked"
+  "group": "cooked",
+  "table_effect": "green_thumb"
  }
 }

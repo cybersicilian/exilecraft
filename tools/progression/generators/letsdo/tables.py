@@ -2,6 +2,7 @@
 
 Sensible defaults by kind (rule 10, don't block on balance); a family audit may tune any row by hand afterwards.
 Rows are written only for ids no other table file already lists, so the looks pass and hand-tuned rows stay.
+Food rows by kind are only a seed: gen_letsdo.py then reads each dish from its recipe (food/refine_foods.py, #747).
 """
 import glob, json, os
 

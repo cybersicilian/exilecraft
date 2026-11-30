@@ -159,6 +159,7 @@ def main(argv):
     r = rows(d)
     fu.write_ledger(r, {NS})
     foods = write_foods(d)
+    __import__("refine_foods").refine_mods([NS], argv[argv.index("--index") + 1])  # kind rows are a seed (#747)
     json.dump({"written": sorted(set(fk.WRITTEN))}, open(REPORT, "w"), indent=1)
     print(f"{len(r)} ledger rows, {foods} food rows, {n} recipe rules; report {os.path.relpath(REPORT, fk.ROOT)}")
     return 0

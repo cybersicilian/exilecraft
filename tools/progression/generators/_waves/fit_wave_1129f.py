@@ -304,6 +304,7 @@ def main(argv):
     out = {"aeroworks": fit_aeroworks(jar(idx, AW)), "streams": fit_streams(jar(idx, SR)),
            "cccbridge": fit_cccbridge(jar(idx, CB)), "agradditions": fit_agradditions(jar(idx, MAA)),
            "farmers_spell": fit_farmers_spell(jar(idx, FS))}
+    __import__("refine_foods").refine_mods([FS], idx)  # kind rows are a seed; dishes read from recipes (#747)
     json.dump({"written": sorted(set(w.WRITTEN))}, open(REPORT, "w"), indent=1)
     print(json.dumps(out), "report", os.path.relpath(REPORT, ROOT))
     return 0

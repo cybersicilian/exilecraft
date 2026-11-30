@@ -10,11 +10,11 @@
     "poison": 0.1
   },
   "alexscaves:cooked_trilocaris_tail": {
-    "calories": 350,
+    "calories": 240,
     "carbs": 0,
-    "protein": 12,
+    "protein": 11,
     "fat": 3,
-    "vitamins": 2,
+    "vitamins": 1,
     "tier": "campfire",
     "group": "cooked"
   },
@@ -38,17 +38,17 @@
     "poison": 0.1
   },
   "alexscaves:cooked_dinosaur_chop": {
-    "calories": 1400,
+    "calories": 1200,
     "carbs": 0,
     "protein": 32,
-    "fat": 22,
+    "fat": 24,
     "vitamins": 0,
     "tier": "campfire",
     "group": "cooked"
   },
   "alexscaves:dinosaur_nugget": {
-    "calories": 120,
-    "carbs": 2,
+    "calories": 100,
+    "carbs": 0,
     "protein": 3,
     "fat": 2,
     "vitamins": 0,
@@ -56,30 +56,30 @@
     "group": "cooked"
   },
   "alexscaves:serene_salad": {
-    "calories": 400,
-    "carbs": 6,
-    "protein": 2,
-    "fat": 3,
-    "vitamins": 12,
-    "tier": "complex",
-    "group": "cooked"
+    "calories": 190,
+    "carbs": 5,
+    "protein": 6,
+    "fat": 8,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "fruit"
   },
   "alexscaves:seething_stew": {
-    "calories": 900,
-    "carbs": 4,
-    "protein": 18,
-    "fat": 10,
-    "vitamins": 6,
-    "tier": "complex",
+    "calories": 1270,
+    "carbs": 1,
+    "protein": 30,
+    "fat": 26,
+    "vitamins": 2,
+    "tier": "cooked",
     "group": "cooked"
   },
   "alexscaves:primordial_soup": {
-    "calories": 800,
-    "carbs": 4,
-    "protein": 16,
-    "fat": 6,
-    "vitamins": 8,
-    "tier": "complex",
+    "calories": 550,
+    "carbs": 1,
+    "protein": 25,
+    "fat": 8,
+    "vitamins": 4,
+    "tier": "cooked",
     "group": "cooked"
   },
   "alexscaves:lanternfish": {
@@ -93,11 +93,11 @@
     "poison": 0.1
   },
   "alexscaves:cooked_lanternfish": {
-    "calories": 280,
+    "calories": 200,
     "carbs": 0,
-    "protein": 10,
+    "protein": 8,
     "fat": 4,
-    "vitamins": 2,
+    "vitamins": 1,
     "tier": "campfire",
     "group": "cooked"
   },
@@ -112,11 +112,11 @@
     "poison": 0.1
   },
   "alexscaves:cooked_tripodfish": {
-    "calories": 300,
+    "calories": 210,
     "carbs": 0,
-    "protein": 11,
+    "protein": 9,
     "fat": 3,
-    "vitamins": 2,
+    "vitamins": 1,
     "tier": "campfire",
     "group": "cooked"
   },
@@ -140,13 +140,14 @@
     "group": "cooked"
   },
   "alexscaves:deep_sea_sushi_roll": {
-    "calories": 650,
-    "carbs": 8,
-    "protein": 14,
-    "fat": 4,
-    "vitamins": 8,
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 3,
+    "vitamins": 4,
     "tier": "complex",
-    "group": "cooked"
+    "group": "bread",
+    "table_effect": "taut_line"
   },
   "alexscaves:radgill": {
     "calories": 150,
@@ -159,31 +160,31 @@
     "poison": 0.5
   },
   "alexscaves:cooked_radgill": {
-    "calories": 300,
+    "calories": 200,
     "carbs": 0,
-    "protein": 10,
+    "protein": 8,
     "fat": 3,
-    "vitamins": 1,
+    "vitamins": 0,
     "tier": "campfire",
     "group": "cooked"
   },
   "alexscaves:spelunkie": {
-    "calories": 200,
-    "carbs": 12,
+    "calories": 100,
+    "carbs": 6,
     "protein": 0,
-    "fat": 1,
+    "fat": 0,
     "vitamins": 0,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "cooked"
   },
   "alexscaves:slam": {
-    "calories": 600,
-    "carbs": 2,
-    "protein": 14,
-    "fat": 12,
+    "calories": 340,
+    "carbs": 0,
+    "protein": 10,
+    "fat": 10,
     "vitamins": 0,
-    "tier": "complex",
-    "group": "preserved"
+    "tier": "cooked",
+    "group": "cooked"
   },
   "alexscaves:green_soylent": {
     "calories": 500,
@@ -192,7 +193,8 @@
     "fat": 4,
     "vitamins": 6,
     "tier": "complex",
-    "group": "preserved"
+    "group": "preserved",
+    "table_effect": "green_thumb"
   },
   "alexscaves:stinky_fish": {
     "calories": 100,
@@ -215,30 +217,30 @@
     "poison": 0.2
   },
   "alexscaves:vesper_stew": {
-    "calories": 600,
-    "carbs": 6,
+    "calories": 230,
+    "carbs": 2,
     "protein": 10,
     "fat": 4,
-    "vitamins": 6,
-    "tier": "complex",
+    "vitamins": 5,
+    "tier": "cooked",
     "group": "cooked"
   },
   "alexscaves:darkened_apple": {
-    "calories": 150,
-    "carbs": 6,
+    "calories": 80,
+    "carbs": 4,
     "protein": 0,
     "fat": 0,
     "vitamins": 6,
-    "tier": "complex",
+    "tier": "raw",
     "group": "fruit"
   },
   "alexscaves:sundae": {
-    "calories": 900,
-    "carbs": 30,
-    "protein": 4,
-    "fat": 12,
-    "vitamins": 4,
-    "tier": "complex",
+    "calories": 150,
+    "carbs": 5,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
     "group": "cooked"
   },
   "alexscaves:jelly_bean": {
@@ -271,13 +273,13 @@
     "variety": "soda"
   },
   "alexscaves:hot_chocolate_bottle": {
-    "calories": 300,
-    "carbs": 12,
-    "protein": 2,
-    "fat": 6,
+    "calories": 100,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
     "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
+    "tier": "raw",
+    "group": "never"
   },
   "alexscaves:peppermint_powder": {
     "calories": 40,
@@ -300,12 +302,12 @@
     "variety": "caramel"
   },
   "alexscaves:caramel_apple": {
-    "calories": 300,
-    "carbs": 18,
+    "calories": 80,
+    "carbs": 4,
     "protein": 0,
-    "fat": 3,
+    "fat": 0,
     "vitamins": 6,
-    "tier": "complex",
+    "tier": "raw",
     "group": "fruit"
   },
   "alexscaves:gumball_pile": {
@@ -329,21 +331,21 @@
     "variety": "candy"
   },
   "alexscaves:alex_meal": {
-    "calories": 1200,
-    "carbs": 16,
-    "protein": 18,
+    "calories": 1050,
+    "carbs": 30,
+    "protein": 17,
     "fat": 10,
-    "vitamins": 10,
-    "tier": "complex",
+    "vitamins": 13,
+    "tier": "cooked",
     "group": "cooked"
   },
   "alexscaves:biome_treat": {
-    "calories": 300,
-    "carbs": 18,
+    "calories": 430,
+    "carbs": 25,
     "protein": 0,
-    "fat": 2,
-    "vitamins": 2,
-    "tier": "complex",
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
     "group": "never"
   },
   "alexscaves:sweetish_fish_red": {

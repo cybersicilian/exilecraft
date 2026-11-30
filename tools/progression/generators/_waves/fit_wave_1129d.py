@@ -426,6 +426,7 @@ def main(argv):
     counts[DC] = len(DC_ROWS)
     recipes = fit_seed_recipes(d[SD])
     counts[SD], foods = fit_seed_delight(d[SD])
+    __import__("refine_foods").refine_mods([SD], idx)  # kind rows are a seed; dishes read from recipes (#747)
     json.dump({"written": sorted(set(WRITTEN))}, open(REPORT, "w"), indent=1)
     print(f"ledger rows {counts}; {foods} Seed Delight food rows; {recipes} Seed Delight recipe files; "
           f"report {os.path.relpath(REPORT, ROOT)}")

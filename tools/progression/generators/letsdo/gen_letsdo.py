@@ -353,6 +353,7 @@ def main(argv):
                 jdump(p, {"type": "neoforge:none"}, written)
 
     tables(jars, calls, hidden, makers, recipes, written)
+    refine_written(written, a.index)
     bestiary()
     seasons()
     json.dump(sorted(set(written)), open(MANIFEST, "w"), indent=1)
@@ -407,6 +408,15 @@ def convert(kind, r):
                 "experience": 0.0, "fermenting_time": slow, "ingredients": ing[:4],
                 "result": {"amount": 1000, "id": "exile_core:" + name}, "unit": "millibuckets"}
     return None
+
+
+def refine_written(written, index):
+    """Food rows by kind are a seed: each dish is then read from its recipe (food/refine_foods.py, #747)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "food"))
+    import refine_foods
+    mods = [os.path.basename(p)[:-5] for p in written if "/exile/foods/" in p]
+    if mods:
+        refine_foods.refine_mods(mods, index)
 
 
 def tables(jars, calls, hidden, makers, recipes, written):

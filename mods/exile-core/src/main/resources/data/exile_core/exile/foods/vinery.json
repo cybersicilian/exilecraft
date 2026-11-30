@@ -371,7 +371,8 @@
     "fat": 0,
     "vitamins": 1,
     "tier": "complex",
-    "group": "never"
+    "group": "never",
+    "table_effect": "green_thumb"
   },
   "vinery:jellie_wine": {
     "calories": 220,
@@ -380,7 +381,8 @@
     "fat": 0,
     "vitamins": 1,
     "tier": "complex",
-    "group": "never"
+    "group": "never",
+    "table_effect": "green_thumb"
   },
   "vinery:apple_cider": {
     "calories": 200,

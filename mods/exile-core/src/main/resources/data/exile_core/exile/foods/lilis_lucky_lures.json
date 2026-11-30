@@ -1,29 +1,29 @@
 {
   "lilis_lucky_lures:cooked_cod_meal": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
+    "calories": 550,
+    "carbs": 11,
+    "protein": 16,
     "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
+    "vitamins": 9,
+    "tier": "campfire",
     "group": "cooked"
   },
   "lilis_lucky_lures:grilled_tropical_fish": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
+    "calories": 440,
+    "carbs": 11,
+    "protein": 13,
+    "fat": 4,
+    "vitamins": 9,
+    "tier": "campfire",
     "group": "cooked"
   },
   "lilis_lucky_lures:puffer_plater": {
-    "calories": 450,
-    "carbs": 3,
-    "protein": 10,
-    "fat": 5,
-    "vitamins": 3,
-    "tier": "cooked",
+    "calories": 520,
+    "carbs": 17,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 5,
+    "tier": "campfire",
     "group": "cooked"
   }
 }

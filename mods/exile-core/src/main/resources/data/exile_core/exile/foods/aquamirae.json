@@ -43,7 +43,8 @@
     "fat": 6,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "aquamirae:sea_casserole": {
     "calories": 1100,
@@ -52,7 +53,8 @@
     "fat": 10,
     "vitamins": 12,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "aquamirae:poseidon_breakfast": {
     "calories": 1000,
@@ -61,7 +63,8 @@
     "fat": 8,
     "vitamins": 12,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "green_thumb"
   },
   "aquamirae:void_squid": {
     "calories": 250,

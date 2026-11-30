@@ -189,12 +189,13 @@
   },
   "barbequesdelight:burnt_skewer": {
     "calories": 60,
-    "carbs": 1,
+    "carbs": 0,
     "protein": 1,
     "fat": 1,
     "vitamins": 0,
-    "tier": "raw",
-    "group": "cooked"
+    "tier": "cooked",
+    "group": "cooked",
+    "poison": 0.2
   },
   "barbequesdelight:kebab_wrap": {
     "calories": 1300,

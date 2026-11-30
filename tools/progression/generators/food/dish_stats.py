@@ -11,13 +11,15 @@ egg, milk), divided by the servings the recipe makes, then changed by its techni
 
     simmer (cooking pot, stockpot)  broth adds a little; a soup is warm_belly
     fry (wok)                       oil adds fat
-    steam, bake, roast              the heat costs some water, nothing else
+    roast (fire, oven, smoker)      a third more of everything, as the pack's cooked meats (beef 300, cooked 400)
+    steam, bake                     the heat costs some water, nothing else
     split (cutting board)           the input over the pieces
     assemble (crafting grid)        the parts as they are
     press (juicer), brew (teapot)   most of the fruit's calories, more of its vitamins
 
-A dish a station or oven made is at least a snack (SNACK calories): eight cookies from two wheat is the grid's
-economy, not the body's. Tier: raw parts split or assembled stay raw (and spoil as their quickest part does); one part over a fire is campfire; a station's work is cooked; complex
+A dish a station or oven made is at least a snack (SNACK calories; BAKED for a baked thing, vanilla's cookie): eight
+cookies from two wheat is the grid's economy, not the body's. The floor lifts the whole serving, so a lifted dish keeps
+the make-up of its parts. Tier: raw parts split or assembled stay raw (and spoil as their quickest part does); one part over a fire is campfire; a station's work is cooked; complex
 is a station dish of three or more foods, or one built on an intermediate (dough, pasta, noodles, cooked rice, a
 stuffing, or any complex dish). A grid recipe for a baked thing (cookie, roll, pie, cake) is baking. Complex dishes always carry a table effect (the six in Core's TableEffects), chosen from what the dish is.
 Nothing here is mod-specific: a generator passes its own STAPLES or per-id overrides where a recipe can't be read.
@@ -40,7 +42,12 @@ STAPLES = {
     "minecraft:sugar": row(100, 6, 0, 0, 0, group="never"), "#c:sugars": row(100, 6, 0, 0, 0, group="never"),
     "minecraft:wheat": row(100, 5, 1, 0, 0, group="bread"), "#c:crops/wheat": row(100, 5, 1, 0, 0, group="bread"),
     "#c:flours": row(100, 5, 1, 0, 0, group="bread"), "#c:flours/wheat": row(100, 5, 1, 0, 0, group="bread"),
+    "create:wheat_flour": row(100, 5, 1, 0, 0, group="bread"), "farm_and_charm:flour": row(100, 5, 1, 0, 0, group="bread"),
+    "farm_and_charm:oat": row(110, 6, 2, 1, 0, group="bread"), "#c:grains/oats": row(110, 6, 2, 1, 0, group="bread"),
+    "farm_and_charm:barley": row(100, 6, 1, 0, 0, group="bread"), "#c:grains/barley": row(100, 6, 1, 0, 0, group="bread"),
     "#c:dough": row(150, 6, 1, 0, 0, group="bread"), "#c:foods/dough": row(150, 6, 1, 0, 0, group="bread"),
+    "farm_and_charm:dough": row(150, 6, 1, 0, 0, group="bread"), "farm_and_charm:raw_pasta": row(150, 6, 2, 0, 0, group="bread"),
+    "#c:pasta": row(150, 6, 2, 0, 0, group="bread"), "farm_and_charm:yeast": row(10, 0, 1, 0, 0, group="never"),
     "minecraft:milk_bucket": row(480, 12, 12, 12, 8, group="raw_meat"), "#c:buckets/milk": row(480, 12, 12, 12, 8, group="raw_meat"),
     "#c:foods/milk": row(120, 3, 3, 3, 2, group="raw_meat"), "#c:drinks/milk": row(120, 3, 3, 3, 2, group="raw_meat"),
     "farmersdelight:rice": row(150, 8, 1, 0, 0, group="root"), "#c:crops/rice": row(150, 8, 1, 0, 0, group="root"), "#c:grain/rice": row(150, 8, 1, 0, 0, group="root"),
@@ -64,9 +71,12 @@ TECHNIQUE = {
     "cooking": "simmer", "stockpot": "simmer", "flex_stockpot": "simmer", "pot": "fry", "flex_pot": "fry",
     "steamer": "steam", "baking": "bake", "smelting": "roast", "smoking": "roast", "campfire_cooking": "roast",
     "cutting": "split", "crafting_shaped": "assemble", "crafting_shapeless": "assemble", "juicing": "press",
-    "teapot": "brew", "mixing": "assemble", "compacting": "assemble", "filling": "assemble", "deploying": "assemble",
+    "teapot": "brew", "stove": "bake", "baking_mat": "assemble", "crafting_bowl": "assemble", "mincer": "split",
+    "drying": "roast", "ritual": "assemble", "mixing": "assemble", "compacting": "assemble", "filling": "assemble", "deploying": "assemble",
+    "kettle_brewing": "brew", "alchemist_cooking": "simmer",
 }
-SNACK = 100
+SNACK, BAKED = 100, 200
+NOT_EATEN = re.compile(r"^minecraft:stick$|^#c:rods|_seeds?$")  # carriers and reagents a recipe holds
 SPOILS_FIRST = ["raw_fish", "raw_meat", "fruit", "cooked", "bread", "root", "preserved", "never"]  # Spoilage.FoodGroup
 PREFER = ["simmer", "fry", "steam", "bake", "roast", "press", "brew", "assemble", "split"]
 
@@ -78,8 +88,11 @@ EFFECT_WORDS = [  # first match wins: what the dish is says what it does for the
     ("sure_foot", r"beef|pork|lamb|mutton|chicken|rabbit|steak|chop|rib|meat|roast|burger|ham"),
     ("green_thumb", r""),
 ]
-GROUP_WORDS = [("preserved", r"jam|jelly|pickle|preserve|candied|candy|jerky|dried|cured|ham_slices|ristra|strung"),
-               ("bread", r"cookie|bread|bun|roll|mantou|toast|sandwich|cake|pie|tart|cobbler|samsa|snickerdoodle|baozi")]
+GROUP_WORDS = [("fruit", r"salad"), ("preserved", r"jam|jelly|pickle|preserve|candied|candy|jerky|dried|cured|ham_slices|ristra|strung"),
+               ("bread", r"cookie|bread|bun|roll|mantou|toast|sandwich|cake|pie|tart(?!are)|cobbler|samsa|snickerdoodle|baozi|baguette|"
+                          r"croissant|waffle|bagel|brioche|loaf|pretzel|muffin|scone|donut|doughnut|crepe|pancake|biscuit|"
+                          r"baklava|strudel|cupcake|brownie|focaccia|ciabatta")]
+RAW_MIX = re.compile(r"^raw_|dough|batter")  # mixed, not cooked: a dough or a raw stuffed dish stays raw
 
 
 SCALE = 30  # the dish scale of one serving; a whole wheel or pie (something a cutting board divides) may go above
@@ -173,7 +186,7 @@ class Kitchen:
                     "tier": rows[0]["tier"], "group": rows[0]["group"]}
         if ref in self.rows:
             return self.rows[ref]
-        return self.estimate(ref, required=False)
+        return None if NOT_EATEN.search(ref) else self.estimate(ref, required=False)
 
     def recipe(self, item):
         """(technique, recipe id, recipe, servings) of the recipe a dish is best read from, or None."""
@@ -197,6 +210,10 @@ class Kitchen:
             out = self._from_recipe(item, *rec)
         finally:
             self._busy.discard(item)
+        if out is None:
+            if required:
+                raise KeyError(f"{item}: its recipe has no food in it; give it an override row")
+            return None
         self.rows[item] = out
         return out
 
@@ -222,16 +239,22 @@ class Kitchen:
         elif tech == "fry":
             total["calories"] += 90
             total["fat"] += 3
+        elif tech == "roast":
+            total = {k: v * 4 / 3 for k, v in total.items()}
         elif tech in ("press", "brew"):
             total = {"calories": total["calories"] * 0.7, "carbs": total["carbs"] * 0.7, "protein": 0,
                      "fat": 0, "vitamins": total["vitamins"] * 1.2 + (2 if tech == "brew" else 0)}
         per = {k: v / max(1, servings) for k, v in total.items()}
         name = item.split(":", 1)[1]
-        if tech == "assemble" and re.search(GROUP_WORDS[1][1], name) and not re.search("sandwich|toast", name):
+        if not foods:
+            return None  # nothing eaten goes in (a crate unpacked, a ritual of reagents): the recipe can't say
+        if tech == "assemble" and re.search(GROUP_WORDS[2][1], name) and not re.search("sandwich|toast", name):
             tech = "bake"
         tiers = [x["tier"] for _, _, x in foods]
         intermediate = any(INTERMEDIATE.search(ref) or x["tier"] == "complex" for ref, _, x in foods)
-        if tech in ("split", "assemble") and all(t == "raw" for t in tiers):
+        if tech == "assemble" and RAW_MIX.search(name):
+            tier = "raw"
+        elif all(t == "raw" for t in tiers) and (tech == "split" or (tech == "assemble" and len(foods) < 2)):
             tier = "raw"
         elif tech == "roast" and len(foods) <= 1:
             tier = "campfire"
@@ -240,19 +263,25 @@ class Kitchen:
         else:
             tier = "cooked"
         if tier in ("cooked", "complex") and tech not in ("press", "brew"):
-            per["calories"] = max(per["calories"], SNACK)
+            floor = BAKED if tech == "bake" else SNACK
+            if 0 < per["calories"] < floor:
+                per = {k: v * floor / per["calories"] for k, v in per.items()}
         main = max(foods, key=lambda f: f[2]["calories"] * f[1], default=(None, 0, row(0, 0, 0, 0, 0)))[2]
         quickest = min((x["group"] for _, _, x in foods), key=SPOILS_FIRST.index, default="fruit")
-        group = quickest if tier == "raw" else next(
+        group = "bread" if tier == "raw" and re.search("dough|batter", name) else quickest if tier == "raw" else next(
             (g for g, w in GROUP_WORDS if re.search(w, name)), "fruit" if tech in ("press", "brew") else "cooked")
         out = {**{k: per[k] for k in ("calories",) + NUTRIENTS}, "tier": tier, "group": group}
         if tier == "raw" and main.get("poison"):
             out["poison"] = main["poison"]
         if tier == "complex":
-            refs = " ".join(ref for ref, _, _ in foods)  # what the dish is called first, then what is in it
-            out["table_effect"] = next((e for e, w in EFFECT_WORDS[:-1] if re.search(w, name)), None) or next(
-                e for e, w in EFFECT_WORDS if re.search(w, refs))
+            out["table_effect"] = effect_for(name, " ".join(ref for ref, _, _ in foods))
         return _round(out, item in self.whole)
+
+
+def effect_for(name, refs=""):
+    """A complex dish's table effect: what it is called says first, then what is in it; green_thumb otherwise."""
+    return next((e for e, w in EFFECT_WORDS[:-1] if re.search(w, name)), None) or next(
+        e for e, w in EFFECT_WORDS if re.search(w, refs))
 
 
 def load_rows(paths):
