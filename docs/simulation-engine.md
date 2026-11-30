@@ -1,0 +1,95 @@
+# The factory simulation engine
+
+One simulation runs every factory in the pack (Ian, 2026-11-30: "I do want all the content to move to a simulation
+engine ideally"). Machines, belts, nodes, power, pollution and research are state in one engine. A block in the
+world is a view of that state, not its owner, so a factory keeps working while nobody is near it.
+
+The engine is **Manifold**, the engine half of Satiscraftory (StainlessStasis, GPLv3), ported from Minecraft 26.1.2
+to NeoForge 1.21.1 and widened from Satiscraftory's own blocks to the whole pack.
+
+## Ian's calls (2026-11-30, question cards)
+
+| Call | Answer |
+| --- | --- |
+| How the engine is built | **GPLv3, ported from Manifold's code.** `mods/manifold` and `mods/satiscraftory` are GPLv3. Code that links the engine is GPLv3 too, so the adapters live in `mods/manifold`, and Exile Core's public `api` package is offered under MIT so GPL code may call it (Exile Core itself stays All Rights Reserved) |
+| Unloaded factories | **Run at measured rates.** Nothing loads chunks. The engine advances unloaded factories itself; factory halls follow the same rule (this replaces "the room sleeps when the building does", `docs/factory-buildings.md`) |
+| Belts | **Create's belts for Acts 0-6, lane belts from Act 7.** Under rule 13 they are two roads: Create's belt is physical (you see, grab and carry items, it moves contraptions); the lane belt is simulated (two lanes, a measured rate, runs unloaded) |
+| Satiscraftory | **Port and fold in**: keep its verbs, move its power, nodes and items onto the pack's |
+| MineTorio | **Audit it and merge in what we lack, as systems** (`docs/progression/families/factory-sim.md`) |
+| Resource Nodes | **Throughput depletes with mining, and Act 7 technology restores it**; purity stays |
+
+## What Manifold is
+
+About 12,900 lines: one world-wide graph (`FactoryNetwork`, saved data on the Overworld, every dimension in it),
+keyed by `GlobalPos`. Components: producer, consumer, machine (a recipe and progress), container, splitter, merger,
+belt lane (`LaneManager`, `BeltLane`, `BeltLaneRouter`), generator, power producer, and a power grid (`PowerGrid`).
+Items move as payloads through ports; a scheduler orders the tick; block entities only relink and render. It ticks
+whether or not a chunk is loaded. Satiscraftory adds miners on nodes, the build gun, the resource scanner, the
+biomass burner and tier unlocks (about 7,900 lines).
+
+## What we change in it
+
+1. **Port to 1.21.1.** Java 21 (no unnamed `_` variables), `ResourceLocation` for `Identifier`, `SavedData.Factory`
+   for `SavedDataType`, the 1.21.1 render path for the 26.1 one, NeoForge 21.1.267 events and payloads.
+2. **The pack's units (#35).** Power in W and energy in J, never Satisfactory's flat MW. The grid speaks FE at the
+   pack rate (1 FE = 100 J) at its edges, so a Manifold grid feeds and draws from the Act 7 FE network.
+3. **Components from data.** A machine kind (`data/<ns>/manifold/machine_kind/*.json`) names its recipe types,
+   ports, power draw and pollution per minute, so a mod joins with data, not code. Satiscraftory's hard-coded
+   machine list becomes the first set of kinds.
+4. **Two clocks.** *Live*: a component in a loaded chunk ticks every tick. *Measured*: a component whose chunk is (#1143).
+   unloaded advances in steps of 20 ticks at the rate it last ran at, input-limited (it stops when an input lane or
+   container runs dry, as live would). The same step code serves both, with tests that compare a live run against a
+   measured run of the same line.
+5. **Adapters for other mods' machines.** A Create, Oritech, Immersive Engineering or Crafts & Additions machine (#1144).
+   that touches the engine through a port (a lane, a container, a grid link) becomes an **adapted component**:
+   while loaded, the mod runs it and the engine samples what moves through its item, fluid and energy capabilities;
+   while unloaded, the engine runs it as a measured component at those sampled rates. A Create line therefore keeps
+   producing unloaded at the rate it showed, without its contraptions moving. Create kinetics stay Create's.
+6. **Pollution through Exile Core.** Every component's pollution per minute goes into Exile Core's air model
+   (`PollutionService.addAir`), live or measured, so a distant factory still draws raids.
+7. **Rendering with Flywheel.** Lane belts and the items on them, nodes and miners draw through Flywheel 1.0.6 (the
+   copy Create carries as jar-in-jar), as instanced visuals, not block entity renderers.
+
+## Who runs on it
+
+| Content | How | Act |
+| --- | --- | --- |
+| Satiscraftory's miners, machines, lane belts, splitters, mergers, containers, build gun, scanner | Native components | 1-7 (`families/factory-sim.md`) |
+| Resource Nodes | A node is a producer with throughput that depletes; Act 7 remediation restores it | 0+, refill 7 |
+| Research (MineTorio's lab and technology format) | A lab is a consumer that eats kits from lanes or containers; progress is world-wide state | 1-9 |
+| Pollution | Every component reports pollution per minute; Exile Core's air model is the one air | 0+ |
+| Factory halls | The room's machines are components; they run unloaded like any other | 9 |
+| Create, Oritech, IE, Crafts & Additions, TFMG, Create: New Age | Adapted components (sampled live, measured unloaded) | 0+ |
+| AE2 | An ME network touching a port is a container; autocrafting stays AE2's | 7+ |
+| Rates and the planner (#22) | Read straight from the engine: every component knows its rate | 1+ |
+
+## Limits
+
+- **Not a chunk loader.** Measured components never load chunks or block entities; when a chunk loads, the block
+  entity reads its component's state.
+- **Budget.** The measured clock gets a fixed share of each server tick (default 2 ms) and spreads its steps over
+  ticks when a world has more; `/manifold stats` shows the cost. The one-game-slot rule holds for every test run.
+- **Contraptions and entities stay live-only.** Moving structures, mobs and players are not simulated unloaded.
+
+## Where the code goes
+
+| Piece | Where | License |
+| --- | --- | --- |
+| Engine, adapters, Flywheel visuals | `mods/manifold` | GPLv3 |
+| Satiscraftory content | `mods/satiscraftory` | GPLv3 (assets: `ATTRIBUTIONS.md` carried over) |
+| Resource Nodes with depletion | `mods/resource-nodes` (fork of JammingDino/Resource-Nodes) | Apache-2.0 |
+| Rules with no Minecraft types (node depletion curve, measured-step arithmetic) | `mods/manifold/.../rules`, tested with JUnit | GPLv3 |
+| Pack data (machine kinds, ledger rows, technologies) | `datapacks/exile-progression/`, `docs/progression/ledger/factory-sim.csv` | the pack's |
+
+## Phases
+
+Each phase is an issue under the epic #1139; done means the check in the issue passes. #1146 (MineTorio into the pack), #1147 (Flywheel) and #1148 (ledger, pacing, map) run beside these.
+
+1. **Port Manifold's engine to 1.21.1** with its tests and a GameTest: a producer feeds a machine through a lane (#1140).
+   that crosses an unloaded chunk, and output arrives.
+2. **Port Satiscraftory's content** on top, power in W/FE, nodes from Resource Nodes, items from pack tags (#1141).
+3. **Resource Nodes fork**: depletion, purity, Act 7 remediation, pack ores as nodes, worldgen in the act rings (#1142).
+4. **Two clocks**: the measured step and the live-versus-measured test (#1143).
+5. **Adapters**: Create first (the mechanical press and crafter), then Oritech, IE, Crafts & Additions (#1144).
+6. **Pollution and research** on the engine; MineTorio's kept systems (#1145).
+7. **Flywheel visuals** for lanes, items on lanes, nodes and miners (#1147).
