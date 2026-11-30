@@ -3278,6 +3278,15 @@ we can save on those resources (and then everything that in turn generates from 
    compat tracks for absent mods are already unregistered (`registerMissingTracks = false`), so the census
    over-counts them. Macaw's classic trapdoor gap is now
    [#1232](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1232).
+7. **Cut ids in kept mods are not registered (Ian, 30 Nov 2026: "every kept mod", then "enable all 120 now").**
+   Since no mod has a switch, Exile Compat refuses them itself (`UNLOAD_CUT_IDS`): a mixin on NeoForge's
+   `RegisterEvent` skips every block and item the ledger cuts or merges in a namespace listed as enabled in
+   `pack/config/exile_compat/unload.json`. Mystical Agriculture's 26 cut crops leave its crop map whole
+   (`MYSTICAL_CUT_CROPS`), since MA holds its crops and would miss their items. `tools/progression/unload.py --write`
+   generates the lists (6,208 ids in 120 namespaces); `enabled` is kept by hand. It is in Exile Compat, not Exile Core,
+   because it patches other mods (Ian). Hidden ids stay registered: they can be intermediates or world blocks. All 120
+   are on untested, under the test hold: Ian's boot settles which come back out
+   ([#1231](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1231)).
 
 ## Terraria and its mods (audit, 30 Nov 2026, #1183)
 
