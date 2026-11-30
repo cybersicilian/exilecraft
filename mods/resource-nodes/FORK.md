@@ -105,6 +105,12 @@ fork").
    rated draw brings a harvested pure node back to zero strain by refill and the next refill is the base time again; a
    powered pressurizer revives a spent node; and relief through `NodeStrainAccess` alone (no power) revives one.
 
+6. **Harvesters that do not break the node** (`api/NodeStrainAccess`: `view`, `addStrain`, `isNodeBlock`,
+   `baseRefillTicks`). Satiscraftory's miner (#1141) mines a node on the factory engine, also while unloaded, so it
+   never breaks the block: it reads the node (`view`: output item, purity, strain), runs the strain rule itself on its
+   own clock, and settles the strain it owes with `addStrain` whenever both are loaded. A node that strain spends turns
+   to its base block and stays spent, as after a hand harvest, and the pressurizer revives it the same way.
+
 ## Still to do (follow-ups)
 
 - **Done 2026-11-30:** the pressurizer's recipe (`tools/progression/big_recipes/jd_resource_nodes.json`), the ledger

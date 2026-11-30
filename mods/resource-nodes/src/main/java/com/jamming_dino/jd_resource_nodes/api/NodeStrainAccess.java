@@ -1,11 +1,17 @@
 package com.jamming_dino.jd_resource_nodes.api;
 
+import com.jamming_dino.jd_resource_nodes.NodeActivationState;
 import com.jamming_dino.jd_resource_nodes.ResourceNodesConfig;
+import com.jamming_dino.jd_resource_nodes.block.ResourceNodeBlock;
 import com.jamming_dino.jd_resource_nodes.block.entity.ResourceNodeBlockEntity;
 import com.jamming_dino.jd_resource_nodes.strain.NodeStrain;
+import com.jamming_dino.jd_resource_nodes.strain.Purity;
+import java.util.Optional;
 import java.util.OptionalDouble;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The open way to read and remediate a node's strain, for any system (Ian, 2026-11-30: "solutions to problems
@@ -47,6 +53,49 @@ public final class NodeStrainAccess {
     public static double relieve(Level level, BlockPos pos, double relief) {
         ResourceNodeBlockEntity node = node(level, pos);
         return node == null ? 0 : node.relieve(relief);
+    }
+
+    /**
+     * A node as a harvester that does not break it sees it: what it yields, its purity and its strain. Empty when
+     * there is no node at {@code pos} or the node is disabled. With {@link #rule()} and {@link #baseRefillTicks()} a
+     * caller can run the node's rule itself while the node is unloaded (Satiscraftory's miner on the factory engine).
+     * Friendsgiving fork (FORK.md, change 6), with {@link #addStrain}, {@link #isNodeBlock} and {@link #baseRefillTicks}.
+     */
+    public record NodeView(ResourceLocation item, Purity purity, double strain) {}
+
+    public static Optional<NodeView> view(Level level, BlockPos pos) {
+        ResourceNodeBlockEntity node = node(level, pos);
+        if (node == null || !(node.getBlockState().getBlock() instanceof ResourceNodeBlock block)) return Optional.empty();
+        if (!NodeActivationState.isNodeEnabled(level, block)) return Optional.empty();
+        return Optional.of(new NodeView(block.getOutputItemId(), node.purity(), node.getStrain()));
+    }
+
+    /**
+     * Strains the node by {@code harvests} (fractions allowed) that a harvester made without breaking it, such as a
+     * simulated miner that ran while the node was unloaded. A node this spends turns to its base block and stays
+     * spent, as after a hand harvest. Returns the strain added (0 when there is no node or {@code harvests} is not
+     * positive). Gates and rates belong to the caller.
+     */
+    public static double addStrain(Level level, BlockPos pos, double harvests) {
+        ResourceNodeBlockEntity node = node(level, pos);
+        if (node == null || harvests <= 0) return 0;
+        node.setStrain(node.getStrain() + harvests);
+        BlockState state = node.getBlockState();
+        if (node.isSpent() && !state.getValue(ResourceNodeBlock.REGENERATING)) {
+            level.setBlockAndUpdate(pos, state.setValue(ResourceNodeBlock.REGENERATING, true));
+            node.activate(0);
+        }
+        return harvests;
+    }
+
+    /** Whether {@code state} is a resource node block (ready or refilling); either side, no block entity needed. */
+    public static boolean isNodeBlock(BlockState state) {
+        return state.getBlock() instanceof ResourceNodeBlock;
+    }
+
+    /** A fresh node's refill time in ticks (the config's {@code regeneration_ticks}). */
+    public static int baseRefillTicks() {
+        return ResourceNodesConfig.getRegenerateTicks();
     }
 
     /** The strain rule and its numbers, for callers that price their own relief. */
