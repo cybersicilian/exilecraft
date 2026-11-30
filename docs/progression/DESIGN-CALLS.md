@@ -1857,15 +1857,30 @@ cut or moved rows in the ledger; check_holes adds no hole.
    traffic is the story. An escorted aid leg (counting as `DEFENDED_TOWN`) is a later slice.
 2. **Neighbours fill at most half of an ask.** The rest is the players' to bring, so relief stays a player's verb,
    and aid alone never closes an ask. Aid counts toward "not abandoned".
-3. **Standing is one number per pair of towns, the same both ways** (`relief/TownTies`), +10 per aid sent. Nothing
-   lowers it yet (aid that never came) and nothing reads it yet (refugees, circuits, road building).
+3. **Standing is one number per pair of towns, the same both ways** (`relief/TownTies`), +10 per aid sent, -5 with
+   every road neighbour when a town's relief lapses with the town abandoned (#901), so a neighbour that aided still
+   ends ahead. Migrants and refugees weigh it: each point counts as half a point of mood among the towns that would
+   take them (`Migration.STANDING_MOOD`); it never makes an unfit town fit. Circuits and road building don't read it yet.
 
 ## trophies hung before a town (#367)
 
-**A trophy wards from the moment it is hung inside a town.** One already hanging when a charter founds the town
-around it wards nothing until a player takes it down and hangs it again (a cue shows it was mounted). Finding old
-trophies would need a scan of the town's blocks, and the ward neither scans nor ticks (#299). Trophies on stands
-(Supplementaries pedestals and statues, Mannequins) are still open in #367.
+**Trophies already hanging when a town is founded ward it.** Founding looks once at the block entities of the town's
+loaded chunks (heads and banners are block entities, so no block-by-block scan; nothing ticks). They are not museum
+donations: only hanging one in a museum is. A trophy in a chunk not loaded at the founding still needs re-hanging.
+Trophies on stands (Supplementaries pedestals and statues, Mannequins) are still open in #367.
+
+## Commons and Command, wave 3 (#909, #754, #898, #899, #486, #682)
+
+1. **Grime (#909) raises what townsfolk sell, not what they pay.** A grimy customer pays x1.2 for lots and
+   specialist wares; the town still pays the market price for what it buys from them. Grimy and sick is refused like a
+   hostile customer: no talk, no shop, sold out through a Trading Post.
+2. **Menders fetch on foot (#898, #899).** A mender walks to the store that holds the block before carrying it to the
+   gap. Menders and the post's panel look at the stores within 32 blocks of the centre of the gap's 8-block cell, one
+   scan per cell; a store two cells share counts for both on the panel. Pack animals' packs aren't walked to (they move).
+3. **Commission rewards sell for 400 copper, one a day (#486)** unless the commission file sets `copper` (0 never
+   sells), at the seller's mood like wares.
+4. **Feelings fade a point a day toward neutral (#682)**, Relationship's DAILY_DRIFT wired into the daily step; a
+   townsperson's regard for the player they married never fades. A feeling faded to 0 is forgotten.
 
 ## Ian's calls, 29 Nov 2026 evening (#71, #741, #803, branches)
 
