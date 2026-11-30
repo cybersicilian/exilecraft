@@ -4,9 +4,10 @@
     python3 -I tools/progression/generators/bosses/gen_trek.py TREK_JAR_DIR
 
 TREK_JAR_DIR is the unzipped trek-B0.6.2.jar. Writes, re-runnably:
-  - datapacks/exile-progression/data/trek/loot_table/...   every Trek chest through the bosses family's loot rules
-                                                            (vanilla gear -> the act's materials, emeralds -> coins,
-                                                            enchantments stripped)
+  - datapacks/exile-progression/data/trek/loot_table/...   any Trek table that isn't a structure's, through the bosses
+                                                            family's loot rules (vanilla gear -> the act's materials,
+                                                            emeralds -> coins, enchantments stripped); its chests
+                                                            are structure_loot.py's, graded by ring (#726)
   - docs/progression/ledger/bosses.csv                     trek rows (replaced in place on a rerun)
 Villages stay Commons': exile-world's minecraft:villages structure set lists only the vanilla villages and, as a world
 data pack, loads above Trek's copy, so Trek's village/* structures never place. Its village chests are left alone.
@@ -19,6 +20,8 @@ DP = os.path.join(REPO, "datapacks/exile-progression/data")
 LEDGER = os.path.join(REPO, "docs/progression/ledger/bosses.csv")
 _spec = importlib.util.spec_from_file_location("gen_loot", os.path.join(HERE, "gen_loot.py"))
 gl = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(gl)
+sys.path.insert(0, os.path.join(REPO, "tools/progression"))
+from structure_tables import report, skip  # noqa: E402
 
 ACTS = [  # (glob, act) first match wins: rarer finds sit later, other dimensions at their act
     ("village/*", None), ("end/*", 7), ("nether/*", 4), ("overworld/very_rare/*", 3), ("overworld/rare/*", 2),
@@ -41,7 +44,10 @@ def loot(jar):
             act = act_of(path)
             if act is None:
                 continue
-            out = gl.rewrite_table(json.load(open(os.path.join(d, f))), gl.Ctx(act, "trek:" + path))
+            tbl = json.load(open(os.path.join(d, f)))
+            if skip("trek:" + path, tbl):
+                continue
+            out = gl.rewrite_table(tbl, gl.Ctx(act, "trek:" + path))
             full = os.path.join(DP, "trek/loot_table", path + ".json")
             os.makedirs(os.path.dirname(full), exist_ok=True)
             with open(full, "w") as fh:
@@ -79,4 +85,5 @@ def ledger():
 
 if __name__ == "__main__":
     print(loot(sys.argv[1]), "Trek loot tables rewritten")
+    report("gen_trek")
     ledger()

@@ -5,8 +5,7 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy"
+          "type": "minecraft:empty"
         }
       ],
       "rolls": {
@@ -36,9 +35,8 @@
           "value": "alexscaves:chests/underground_cabin"
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 10
         }
       ],
@@ -85,8 +83,7 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "alexscaves:cave_book"
+          "type": "minecraft:empty"
         }
       ],
       "rolls": {
@@ -203,8 +200,7 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "alexscaves:cave_book"
+          "type": "minecraft:empty"
         }
       ],
       "rolls": {
@@ -321,8 +317,7 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "alexscaves:cave_book"
+          "type": "minecraft:empty"
         }
       ],
       "rolls": {
@@ -468,8 +463,7 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "alexscaves:cave_book"
+          "type": "minecraft:empty"
         }
       ],
       "rolls": {

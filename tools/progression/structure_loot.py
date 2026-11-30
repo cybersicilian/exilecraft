@@ -32,6 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(HERE, "generators", "bosses"))
 import gen_loot as G  # noqa: E402  (its rules only; main() needs the old content index and is not called)
+sys.path.insert(0, HERE)
+from structure_tables import INJECT_RE, is_structure_table  # noqa: E402  (shared with the family writers, #726)
 
 DP = os.path.join(ROOT, "datapacks", "exile-progression", "data")
 CONFIG = os.path.join(HERE, "structure_loot.json")
@@ -42,22 +44,11 @@ MC_JAR = os.environ.get("MC_JAR", os.path.expanduser("~/Library/Application Supp
 RING = "exile_wilderness:ring"
 MARK = "Structure loot (tools/progression/structure_loot.py)"
 TABLE_RE = re.compile(r"^data/([^/]+)/loot_table/(.+)\.json$")  # 1.21 reads only loot_table/; a 1.20 loot_tables/ copy is dead (#834)
-INJECT_RE = re.compile(r"(^|/)(inject|injected)(/|$)")
 REGISTERED = set()  # every item the --index jars register; empty means no pruning
 COINS = {"exile_commons:copper_coin", "exile_commons:silver_coin", "exile_commons:gold_coin", "exile_commons:diamond_chip"}
 
 
 # ---------------------------------------------------------------- what the pack ships
-def is_structure_table(path, tbl):
-    """Chests, barrels, pots and brushable blocks: the containers a structure is built with."""
-    typ = tbl.get("type", "") if isinstance(tbl, dict) else ""
-    head = path.split("/", 1)[0]
-    if INJECT_RE.search(path):  # a pool another mod adds to a vanilla table: a mob's or a block's isn't a structure's
-        return re.search(r"(^|/)(entities|gameplay|blocks)(/|$)", path) is None
-    return ("chest" in typ or "archaeology" in typ or head in ("chests", "chest", "archaeology", "archaelogy", "pots",
-                                                               "barrels", "spawners", "spawner_projectile"))
-
-
 def kind_of(path, tbl):
     """chest (gets coin pools), or inject, archaeology, pot, spawner (rolled beside or inside a chest of its own)."""
     if INJECT_RE.search(path):
