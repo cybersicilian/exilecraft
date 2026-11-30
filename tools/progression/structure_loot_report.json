@@ -1,16 +1,16 @@
 {
  "summary": {
-  "tables": 966,
+  "tables": 980,
   "by_place": {
-   "overworld": 743,
+   "overworld": 748,
    "the Aether": 59,
-   "the End": 34,
+   "the End": 43,
    "the Nether": 80,
    "the Otherside": 6,
    "the Twilight Forest": 44
   },
   "hand_made_bases": 68,
-  "graded_by_ring": 687
+  "graded_by_ring": 692
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -18545,6 +18545,342 @@
    "changes": [
     "emerald->coin",
     "late minecraft:gold_ingot"
+   ]
+  },
+  "mes:archaeology/end_sand": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "archaeology",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:end_common": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "mes:end_rare": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:spire_armor_trim_smithing_template"
+   ]
+  },
+  "mes:end_uncommon": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:spire_armor_trim_smithing_template"
+   ]
+  },
+  "mes:mega_ship_barrel": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:mega_ship_barrel_empty": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:mega_ship_barrel_empty_rare": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle"
+   ]
+  },
+  "mes:mega_ship_crate": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "mes:mega_ship_treasure": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_leggings",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_sword",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:spire_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template"
+   ]
+  },
+  "minecraft:archaelogy/ancient_city": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "archaeology",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "enchant stripped minecraft:book",
+    "gear minecraft:iron_hoe",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template",
+    "late minecraft:amethyst_shard",
+    "late minecraft:arms_up_pottery_sherd",
+    "late minecraft:burn_pottery_sherd",
+    "late minecraft:compass",
+    "late minecraft:diamond",
+    "late minecraft:disc_fragment_5",
+    "late minecraft:echo_shard",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:golden_apple",
+    "late minecraft:heartbreak_pottery_sherd",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:mourner_pottery_sherd",
+    "late minecraft:redstone",
+    "late minecraft:skull_pottery_sherd"
+   ]
+  },
+  "minecraft:chests/ancient_city_center": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6,
+    7
+   ],
+   "changes": [
+    "brewed potion cut",
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_axe",
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_hoe",
+    "gear minecraft:diamond_leggings",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_shovel",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:iron_axe",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_hoe",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_shovel",
+    "gear minecraft:iron_sword",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:disc_fragment_5",
+    "late minecraft:dragon_breath",
+    "late minecraft:echo_shard",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:glow_berries",
+    "late minecraft:iron_ingot",
+    "late minecraft:music_disc_13",
+    "late minecraft:music_disc_otherside",
+    "late minecraft:redstone",
+    "late minecraft:sculk",
+    "late minecraft:sculk_catalyst",
+    "late minecraft:sculk_sensor",
+    "late minecraft:sculk_shrieker",
+    "late minecraft:sculk_vein"
+   ]
+  },
+  "nova_structures:chests/ancient_city": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6,
+    7
+   ],
+   "changes": [
+    "brewed potion cut",
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_axe",
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_hoe",
+    "gear minecraft:diamond_horse_armor",
+    "gear minecraft:diamond_leggings",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_shovel",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:iron_axe",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_hoe",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_shovel",
+    "gear minecraft:iron_sword",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template",
+    "late minecraft:amethyst_shard",
+    "late minecraft:compass",
+    "late minecraft:diamond",
+    "late minecraft:disc_fragment_5",
+    "late minecraft:dragon_breath",
+    "late minecraft:echo_shard",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:glow_berries",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:music_disc_13",
+    "late minecraft:music_disc_cat",
+    "late minecraft:music_disc_otherside",
+    "late minecraft:sculk",
+    "late minecraft:sculk_catalyst",
+    "late minecraft:sculk_sensor",
+    "late minecraft:soul_torch"
+   ]
+  },
+  "nova_structures:chests/ancient_city_ice_box": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6,
+    7
+   ],
+   "changes": [
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template",
+    "late minecraft:golden_carrot",
+    "late minecraft:packed_ice"
+   ]
+  },
+  "nova_structures:pots/pot_ancient_city": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "pot",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "changes": [
+    "brewed potion cut",
+    "cut minecraft:experience_bottle",
+    "emerald->coin",
+    "enchant stripped minecraft:book",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:echo_shard",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:redstone",
+    "late minecraft:sculk"
    ]
   }
  }

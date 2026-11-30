@@ -20,6 +20,15 @@ public final class CraftGrid {
     public static final int BACKPACK_START = 2, BACKPACK_MAX = 4;
     /** Crafting by hand takes time (Ian 2026-11-29): a moment to start, and a little more for each ingredient. */
     public static final int HAND_BASE_TICKS = 6, HAND_TICKS_PER_INGREDIENT = 4;
+    /**
+     * A cell of ring 4, 5 or 6 also asks for the station's skill at 20, 45 or 70 (design bible: Crafting, "What a cell
+     * costs"); rings 1-3 ask for none. Index = ring.
+     */
+    private static final int[] RING_SKILL = {0, 0, 0, 0, 20, 45, 70};
+
+    /** The station skill level a cell of this ring needs (0 for none). */
+    public static int ringSkill(int ring) { return RING_SKILL[Math.max(0, Math.min(MAX, ring))]; }
+
     private long cells; // bit (row * MAX + col)
     private final int ringCap;
 

@@ -51,7 +51,8 @@
         "lootr:chests/elytra",
         "*:*end_city*",
         "nova_structures:*end_castle*",
-        "nova_structures:*end_lighthouse*"
+        "nova_structures:*end_lighthouse*",
+        "mes:*"
       ],
       "acts": [
         8,
@@ -163,6 +164,22 @@
     ],
     [
       "minecraft:chests/ancient_city_ice_box",
+      6
+    ],
+    [
+      "minecraft:chests/ancient_city_center",
+      6
+    ],
+    [
+      "minecraft:archaelogy/ancient_city",
+      6
+    ],
+    [
+      "nova_structures:chests/ancient_city*",
+      6
+    ],
+    [
+      "nova_structures:pots/pot_ancient_city",
       6
     ],
     [

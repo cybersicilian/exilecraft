@@ -3974,6 +3974,374 @@
       "required": false
     },
     {
+      "id": "ars_additions:advanced_dominion_wand",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ancient_codex_entry",
+      "required": false
+    },
+    {
+      "id": "ars_additions:archwood_chain",
+      "required": false
+    },
+    {
+      "id": "ars_additions:archwood_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:archwood_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:codex_entry",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_polished_sourcestone",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_polished_sourcestone_large_bricks",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_polished_sourcestone_small_bricks",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_polished_sourcestone_wall",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_sourcestone",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_sourcestone_large_bricks",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_sourcestone_small_bricks",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_sourcestone_wall",
+      "required": false
+    },
+    {
+      "id": "ars_additions:dispel_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ender_mask_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:exploration_warp_scroll",
+      "required": false
+    },
+    {
+      "id": "ars_additions:fall_prevention_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:fire_resistance_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:glyph_mark",
+      "required": false
+    },
+    {
+      "id": "ars_additions:glyph_recall",
+      "required": false
+    },
+    {
+      "id": "ars_additions:golden_chain",
+      "required": false
+    },
+    {
+      "id": "ars_additions:golden_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:golden_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:golden_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:handy_haversack",
+      "required": false
+    },
+    {
+      "id": "ars_additions:handy_haversack_filled",
+      "required": false
+    },
+    {
+      "id": "ars_additions:handy_haversack_open",
+      "required": false
+    },
+    {
+      "id": "ars_additions:imbued_spell_parchment",
+      "required": false
+    },
+    {
+      "id": "ars_additions:lost_codex_entry",
+      "required": false
+    },
+    {
+      "id": "ars_additions:magebloom_carpet",
+      "required": false
+    },
+    {
+      "id": "ars_additions:magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:memory_crystal",
+      "required": false
+    },
+    {
+      "id": "ars_additions:nexus_warp_scroll",
+      "required": false
+    },
+    {
+      "id": "ars_additions:night_vision_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:polished_sourcestone_chain",
+      "required": false
+    },
+    {
+      "id": "ars_additions:polished_sourcestone_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:polished_sourcestone_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:powdered_snow_walk_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ritual_chunk_loading",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ritual_locate_structure",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sonic_boom_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:soul_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:source_spawner",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sourcestone_chain",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sourcestone_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sourcestone_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:stabilized_warp_index",
+      "required": false
+    },
+    {
+      "id": "ars_additions:thread_reach",
+      "required": false
+    },
+    {
+      "id": "ars_additions:undying_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:unstable_reliquary",
+      "required": false
+    },
+    {
+      "id": "ars_additions:void_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:warp_index",
+      "required": false
+    },
+    {
+      "id": "ars_additions:warp_nexus",
+      "required": false
+    },
+    {
+      "id": "ars_additions:water_breathing_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_00",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_01",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_02",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_03",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_04",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_05",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_06",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_07",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_08",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_09",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_10",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_11",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_12",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_13",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_14",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_15",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_16",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_17",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_18",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_19",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_20",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_21",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_22",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_23",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_24",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_25",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_26",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_27",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_28",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_29",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_30",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_31",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_blank",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wither_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:xp_jar",
+      "required": false
+    },
+    {
+      "id": "ars_creo:starbuncle_wheel",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:agronomic_sourcelink",
       "required": false
     },
@@ -4478,7 +4846,15 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_air_focus",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_amethyst_golem",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_cheap_damage",
       "required": false
     },
     {
@@ -4494,7 +4870,15 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_earth_focus",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_feather",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_fire_focus",
       "required": false
     },
     {
@@ -4518,6 +4902,10 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_knockback",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_life_drain",
       "required": false
     },
@@ -4530,11 +4918,35 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_scritchance",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_scritdamage",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_shaper_focus",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_sharp_paper",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_slow_power",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_spellpower",
       "required": false
     },
     {
       "id": "ars_nouveau:thread_starbuncle",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_summon_focus",
       "required": false
     },
     {
@@ -4546,7 +4958,15 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_water_focus",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_whirlisprig",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_wild_magic",
       "required": false
     },
     {
@@ -4903,6 +5323,50 @@
     },
     {
       "id": "better_material:material_scrab",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:icon",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:random_fish_bag",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_andesite_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_calcite_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_deepslate_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_diorite_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_dripstone_block_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_granite_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_stone_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_tuff_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:translucent_lava_block",
       "required": false
     },
     {
@@ -16439,6 +16903,62 @@
     },
     {
       "id": "createaddition:zinc_sheet",
+      "required": false
+    },
+    {
+      "id": "createarscompact:abjuration_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:air_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:brass_whisk",
+      "required": false
+    },
+    {
+      "id": "createarscompact:conjuration_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:earth_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:fire_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:incomplete_source_engine",
+      "required": false
+    },
+    {
+      "id": "createarscompact:manipulation_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_mechanical_drill",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_mechanical_mixer",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_mechanical_press",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_mechanical_saw",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_tank",
+      "required": false
+    },
+    {
+      "id": "createarscompact:water_essence_crate",
       "required": false
     },
     {
@@ -30906,6 +31426,1894 @@
       "required": false
     },
     {
+      "id": "immersiveengineering:acetaldehyde_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:acetaldehyde_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:alloy_smelter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:alloybrick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:arc_furnace",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_faraday_boots",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_faraday_chestplate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_faraday_helmet",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_faraday_leggings",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_copper_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_gold_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_iron_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_copper_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_gold_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_iron_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_copper_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_gold_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_iron_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:assembler",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:auto_workbench",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:axe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:balloon",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_bevels",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_hammer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_ornate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_screwdriver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_treated_wood",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_warning",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_windmill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_wirecutter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_wolf",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:basic_engineering",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:biodiesel_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:biodiesel_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:blueprint",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:blueprint_shelf",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bottling_machine",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_armor_piercing",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_buckshot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_casull",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_dragons_breath",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_firework",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_flare",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_he",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_homing",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_potion",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bullet_wolfpack",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bulwark_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:buzzsaw",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:cagelamp",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:capacitor_creative",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:capacitor_hv",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:capacitor_lv",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:capacitor_mv",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:charging_station",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chemthrower",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chunk_loader",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_black",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_blue",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_brown",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_cyan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_gray",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_green",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_light_blue",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_light_gray",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_lime",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_magenta",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_orange",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_pink",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_purple",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_red",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_white",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_yellow",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_iron",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:circuit_board",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:circuit_table",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:cloche",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:coal_coke",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:coke",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:commando_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:component_electronic_adv",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:concrete_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:concrete_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:connector_bundled",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:connector_probe",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:connector_redstone",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:connector_structural",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_basic",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_dropper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_extract",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_redstone",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_splitter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_vertical",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:craftingtable",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:crate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:crusher",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:cushion",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:deepslate_ore_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:deepslate_ore_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:deepslate_ore_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:deepslate_ore_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:deepslate_ore_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:diesel_generator",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:drill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:drillhead_iron",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:drillhead_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:duroplast",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_coke",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_constantan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_gold",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_hop_graphite",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_iron",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_saltpeter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_sulfur",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dust_wood",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dynamo",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:earmuffs",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:electric_lantern",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:electromagnet",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:electron_tube",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:empty_casing",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:empty_shell",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ersatz_leather",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ethanol_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ethanol_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_icon_achtung",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_icon_birthday",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_icon_bttf",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_icon_drillbreak",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_icon_fried",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_icon_lucky",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_icon_ravenholm",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_icon_snake",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fake_light",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:faraday_suit_chest",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:faraday_suit_feet",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:faraday_suit_head",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:faraday_suit_legs",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fermenter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fertilizer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fiberboard",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:floodlight",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fluid_pipe",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fluid_placer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fluid_pump",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fluid_sorter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fluorescent_tube",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:furnace_heater",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fusilier_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:generator",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:glider",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:graphite_electrode",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:grindingdisk",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:grit_sand",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:gunpart_barrel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:gunpart_drum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:gunpart_hammer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:gunpowder_barrel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hatch",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hemp",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hemp_fabric",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hemp_fiber",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hempcrete",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hempcrete_brick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hempcrete_brick_cracked",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hempcrete_chiseled",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hempcrete_pillar",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:herbicide_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:herbicide_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:high_power_biodiesel_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:high_power_biodiesel_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hoe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ie_item_base",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_constantan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_hop_graphite",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:item_batcher",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:jerrycan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:lantern",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:light_bulb",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:lightning_rod",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:logic_circuit",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:logic_unit",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:machine_interface",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:maintenance_kit",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:maneuver_gear",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:manual",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:metal_barrel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:metal_press",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:minecart_metalbarrel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:minecart_reinforcedcrate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:minecart_woodenbarrel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:minecart_woodencrate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mixer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mold_bullet_casing",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mold_gear",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mold_packing_4",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mold_packing_9",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mold_plate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mold_rod",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mold_unpacking",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:mold_wire",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_constantan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_netherite",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ore_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ore_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ore_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ore_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ore_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:phenolic_resin_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:phenolic_resin_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:pickaxe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:pipe_valve",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plantoil_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plantoil_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_constantan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_duroplast",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_gold",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_hop_graphite",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_iron",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:potion_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:potted_hemp",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:powerpack",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:radio_tower",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:railgun",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_block_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_block_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_block_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_block_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_block_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:raw_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:razor_wire",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:redstone_acid_bucket",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:redstone_acid_fluid_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:redstone_breaker",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:redstone_state_cell",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:redstone_switchboard",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:redstone_timer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:refinery",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:reinforced_crate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:resonanz_engineering",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:robot_wolf",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:rockcutter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sawblade",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sawdust",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sawmill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:seed",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_acepride",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_ancient",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_angelsthesis",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_argo",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_astartes",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_bag",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_bag_common",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_bag_epic",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_bag_immersiveengineering_masterwork",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_bag_rare",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_bag_uncommon",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_banner",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_banner_wall",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_bipride",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_chloris",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_crescentrose",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_crimsonlotus",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_darkfire",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_dominator",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_dragonsbreath",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_enbypride",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_erruption",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_exia",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_eyas",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_felix",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_fox",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_gaypride",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_glacis",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_harrowed",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_hawk",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_hollow",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_ikelos",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_kindled",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_lesbianpride",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_locus",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_lususnaturae",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_magnum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_massfusion",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_matrix",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_microshark",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_milo",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_n7",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_netherforged",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_normandy",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_omnitool",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_phoenix",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_qrow",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_radiant",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_regal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_rosequartz",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_sharkface",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_sponsor",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_stormflower",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_sunstrike",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_sutherland",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_taken",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_transpride",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_trident",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_twili",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_usurper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_vanguard",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_vaulttec",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_waaagh",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shader_warbird",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_constantan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shelf",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shield",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shovel_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:silo",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:siren",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:skyhook",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_alloybrick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_coke",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_hempcrete",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_hempcrete_brick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_constantan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_constantan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sorter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:speedloader",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:squeezer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_hempcrete",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_hempcrete_brick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stick_iron",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stick_netherite",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stick_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_constantan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_nickel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_uranium",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:strip_curtain",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sword_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:tank",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:tesla_coil",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:thermoelectric_generator",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolbox",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolbox_block",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_buzzsaw_spareblades",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_chemthrower_focus",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_chemthrower_multitank",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_drill_capacity",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_drill_damage",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_drill_fortune",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_drill_lube",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_drill_waterproof",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_powerpack_antenna",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_powerpack_induction",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_powerpack_magnet",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_powerpack_tesla",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_railgun_capacitors",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_railgun_scope",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_revolver_bayonet",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_revolver_electro",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_revolver_magazine",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_shield_flash",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_shield_magnet",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_shield_shock",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_skyhook_insulation",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_skyhook_mace",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:toolupgrade_skyhook_slope",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:turntable",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:turret_chem",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:turret_gun",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wall_hempcrete",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wall_hempcrete_brick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:watermill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:waterwheel_segment",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:windmill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:windmill_blade",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:windmill_sail",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wire_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wire_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wire_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wire_lead",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wirecoil_redstone",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wirecoil_structure_rope",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wirecoil_structure_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wooden_barrel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wooden_grip",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:workbench",
+      "required": false
+    },
+    {
       "id": "incubation:fried_egg",
       "required": false
     },
@@ -38218,6 +40626,10 @@
       "required": false
     },
     {
+      "id": "mint_lib:template_spawn_egg",
+      "required": false
+    },
+    {
       "id": "mobs_of_mythology:automaton_spawn_egg",
       "required": false
     },
@@ -43474,6 +45886,118 @@
       "required": false
     },
     {
+      "id": "not_enough_glyphs:glyph_plow",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:spell_binder",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_air_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_air_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_cheap_damage",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_cheap_damage_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_earth_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_earth_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_fire_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_fire_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_knockback",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_knockback_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_scritchance",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_scritchance_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_scritdamage",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_scritdamage_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_shaper_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_shaper_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_sharp_paper",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_sharp_paper_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_slow_power",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_slow_power_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_summon_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_summon_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_water_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_water_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_wild_magic",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_wild_magic_icon",
+      "required": false
+    },
+    {
       "id": "ntgl:classic10mm",
       "required": false
     },
@@ -48127,6 +50651,10 @@
     },
     {
       "id": "rusticdelight:wild_cotton",
+      "required": false
+    },
+    {
+      "id": "schematicenergistics:display_base",
       "required": false
     },
     {

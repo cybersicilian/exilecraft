@@ -176,6 +176,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             Cue.no(player, worldPosition);   // a new cell must touch an inlaid one
             return;
         }
+        if (!skilled(player, ring)) return;
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(station()).cellCost(ring);
         if (cost != null && !player.getAbilities().instabuild && !pay(player, cost)) {
             Cue.want(player, worldPosition, Cue.of(cost.tag()));   // a ghost of the coin it takes
@@ -185,6 +186,22 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         cells = g.bits();
         sound(SoundEvents.WOOD_PLACE, 0.8f, 1.2f);
         changed();
+    }
+
+    /**
+     * Rings 4 to 6 also ask for the station's skill (CraftGrid.ringSkill: 20, 45, 70): below it the cell refuses,
+     * with a dial over the station showing how near the player is.
+     */
+    private boolean skilled(ServerPlayer player, int ring) {
+        int need = CraftGrid.ringSkill(ring);
+        if (need == 0 || player.getAbilities().instabuild) return true;
+        com.cybersicilian.exile.rules.Skill skill = StationAssignments.INSTANCE.station(station()).skill();
+        if (skill == null) return true;
+        int have = ExileXp.of(player).level(skill);
+        if (have >= need) return true;
+        Cue.no(player, worldPosition);
+        Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, have / (double) need, new ItemStack(getBlockState().getBlock()));
+        return false;
     }
 
     /** What a bare cell costs: a ghost of its coin over the stump (use again to pay). */

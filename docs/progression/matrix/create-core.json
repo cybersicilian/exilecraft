@@ -44,6 +44,7 @@
           "takes": [
             {"from": "exile_core:fire", "via": "power", "what": "coal and the fuel table"},
             {"from": "createbiomass", "via": "material", "what": "bio-pellets as burner fuel"},
+            {"from": "createarscompact:sorcerer_burner", "via": "power", "optional": true, "what": "from Act 7 Source heats a sorcerer burner (Create Ars Nouveau)"},
             {"from": "minecraft:nether", "via": "gate", "what": "Superheated waits for blaze cakes from Nether cinder flour (Act 4)"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]},

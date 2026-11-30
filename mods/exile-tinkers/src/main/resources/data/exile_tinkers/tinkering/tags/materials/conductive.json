@@ -100,6 +100,14 @@
     {
       "id": "exile_tinkers:elementium",
       "required": false
+    },
+    {
+      "id": "exile_tinkers:froststeel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:forgotten",
+      "required": false
     }
   ]
 }

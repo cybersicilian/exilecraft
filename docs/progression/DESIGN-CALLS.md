@@ -2137,3 +2137,90 @@ Defaults applied, Ian to confirm.
 3. **Thunderstrike's rune (#849).** The Cumulonimbus drops 1-2 air runes on a player kill; the rune is kept (Act 3).
 4. **CGS's gunpowder (#850).** Its charcoal dust, its gunpowder-from-dust and its magma-block sulfur crushing are off
    with the dust and sulfur they make; gunpowder stays chemistry's (`tfmg:mixing/gunpowder`, docs/guns-and-brewing.md).
+
+
+## Mod verdicts, wave 3 mods-a
+
+The accepted late-game rows of #451, wired in by `tools/progression/generators/_waves/fit_wave3_mods_a.py` (re-run it
+with `--index` after a mod update). One call per mod; each names the mod's one verb.
+
+1. **Schematic Energistics (#866): keep.** Verb: the schematicannon prints from the ME network and autocrafts what is
+   missing. Its recipe needs only AE2 parts (Act 7), so Act 8 is held by Engineering 55 at the engineering bench:
+   copying a build stays Create's schematics, and mass printing from storage comes a step after the network opens.
+2. **Ars Creo (#862): keep, Starbuncle Wheel cut.** Verb: a moving contraption casts (turrets, jars and braziers that
+   ride). The wheel is a second rotation source (rule 1), cut by a recipe rule on its id, which also catches Create Ars
+   Nouveau's copy of that recipe. The wave proposed Act 6, but the mod adds no item to gate: a turret on a contraption
+   works from the first turret, so the ledger says Act 3. It fills no Act 6 cell.
+3. **Create Ars Nouveau (#863): keep the Sorcerer Blaze Burner only.** Verb: Source as Create heat (Heated on Source,
+   Superheated with four source tubes), on the heat ladder beside the blaze. Act 7 by recipe, as the wave asked: certus
+   quartz (it stores Resonance charge) replaces the source gem step of the source engine that converts a burner. Cut:
+   the four Source mechanical machines and the brass whisk (rule 2, the same machine faster), the Source tank (rule 1,
+   the Source jar with the Resonance Bridge's fluid face), and its mixer recipes that make essences, pods and source
+   gems a second way (rule 1). Kept: magebloom crushing (the same recipe on a faster machine), polished amethyst, the
+   casing and encased shafts (a casing look). It also overrides seven Ars recipes, gold to brass; gold is the metal of
+   inscription and brass of mechanisms (material-roles.md), so Ars' own recipes are restored at those ids. The
+   recipes it ships for mods the pack lacks (Ars Technica, Create Ages, Starbunclemania) are removed to keep the log
+   clean.
+4. **Not Enough Glyphs (#864): glyphs only.** Verb: more glyphs for the same three books, the signature one the
+   contingency (a stored spell that fires when its condition happens). Each glyph keeps its own tier, so its act is its
+   book's (novice 3, apprentice 5, archmage 8), as Ars' glyphs are; the contingencies are held to the archmage book by
+   dragon's breath in their recipe, as Linger and Wall are. Every glyph recipe costs no XP (rule 8). Its recipes'
+   cut gear and emerald become an armour stand, an iron ingot and an item frame (rules 6 and 8). Cut: the Spell Binder
+   (a second spell book), Plow (the hoe's and Harvest's job) and its armour threads (Ars' threads are cut). The wave
+   placed it at Acts 7-8; most of its glyphs are tier I and II, so it fills Acts 3-5 as well as 8.
+5. **Ars Additions (#865): three pieces.** The Ender Source Jar (verb: one Source pool reachable from every Ender jar;
+   Act 8 by its popped chorus fruit), Retaliate (the spell lands on whoever last hurt you; tier III, its netherite
+   sword becomes an ingot) and the Wixie Enchanting Apparatus (the apparatus automated). The apparatus is made in the
+   world from a wixie charm, so it comes at Act 4 with the apparatus, not 8. Also kept under rule 3: the sourcestone
+   and smooth sourcestone wall, button, door and trapdoor, which Ars' own family lacks. Cut by one `ars_additions:*`
+   rule with a `keep` list: Mark, Recall, the reliquary, warp scrolls and the nexus (no teleport, #29), the warp index
+   (AE2's wireless terminal), the chunk-load ritual (Outpost Deeds), the locate ritual and wayfinder (survey maps),
+   the twelve charms (the accessory pool), the haversack, the XP jar (rule 8), the source spawner (rule 5), the
+   advanced dominion wand (rule 2), the memory crystal, the imbued parchment, the reach thread, codex pages, its
+   lanterns, chains, carpet and cracked stone (Immersive Weathering cracks stone). Its three structure sets are at
+   frequency 0. Its Minecraft range is `[1.21,1.21.1)` in every release; others run it on 1.21.1, so the #632 boot
+   confirms it loads.
+6. **MES (#867): keep.** Verb: things to find on the outer End islands after the dragon. Its biome tag included
+   `#minecraft:is_end`, the dragon's island too, so it is narrowed to the outer End's four biomes (and
+   `#c:is_outer_end_island`). Its nine loot tables join the End place in `structure_loot.json` and are rebuilt to
+   Act 8; `structure_loot.py` gained `--only GLOB` so one new mod's tables can be rebuilt without a full pack-run.
+7. **Wither: Reincarnated (#869): try.** Verb: the Act 7 rung's fight made memorable and fair (bosses are the
+   exception to lean). It adds no items: the Nether Star stays the Wither's own drop and feeds Act 7 (starsteel, the
+   beacon, the AE2 controller); the vanilla entity table stays empty. Its config stays at defaults; its toggles
+   (`disable_wither_laser_attack`, `vanilla_wither_phases`, `wither_changes_time` and others in
+   `witherreincarnated-common.toml`) are the fallback if the playtest finds the first phase too rough on the arena.
+8. **DnT Ancient City Overhaul (#870): try.** Verb: the Warden's city becomes a place to explore. It is a data pack
+   in a jar that replaces `minecraft:ancient_city` and its pools; its city centres keep reinforced deepslate (the
+   Otherside frame) in their palettes, and the frame's shape is the playtest's check. Its five new tables are tiered
+   Act 6 in `structure_loot.json`, as vanilla's ancient city chests are, and rebuilt with `--only`. Its illager
+   mansion tables duplicate Dungeons and Taverns' own, which the pack already rebuilds, so nothing changes there.
+9. **Better Fishtanks (#873): try at Act 4.** Verb: keep live fish. The tank (workbench), aquarist table (carpentry
+   bench) and fish bag are gated on Fishing 22; decor and fish food come from the table. Hooks: Tide's fish (not its
+   sharks or boss fish) and the pack's small water critters join `betterfishtanks:catchable_fish`; its mini shrimp,
+   added to the vanilla fish table, becomes a Tide catch through Tide's own auto fish data. Its egg drops are set in
+   `betterfishtanks-common.toml` to sea things (no diamonds, emeralds, books or hearts of the sea), the emerald cave
+   decor is cut, and the aquarist villager is a Commons fisher, so its random fish bag (a trade) is hidden. That the
+   config's `[eggLoot]` section is kept on load is a boot check (#632).
+10. **Immersive Engineering family (#796): the audit applied.** 715 ids: 241 gated, 64 merged into the pack's one
+    item of each element, 390 cut, 19 hidden. Defaults beyond the audit: HV wire waits for aluminum (Act 9), since
+    its connectors, coils and transformer are aluminum; capacitors are cut (CA's accumulator stores charge); the
+    blueprint workbench is cut, so the electronic component (the transformers' part) is a plain recipe at the
+    engineering bench. Four kept recipes took a cut input and are swapped at the same id: the radiator takes copper
+    plates (not constantan), the preheater an LV coil (not the furnace heater and pipe), the survey tools leather
+    (not hemp fabric). Treated wood (Act 3) takes TFMG's creosote. Sheet metal, metal posts and IE concrete are
+    kept as looks; folding them into Chipped groups is a follow-up.
+
+5. **The Undergarden's metals (#616).** Froststeel's verb is **Shatter** (half again the damage on a target with frost
+   on it), not Chill, which was Tinkers' Freezing: Freezing sets the frost and froststeel breaks it. Utherium keeps
+   **Rotbane** (+3 damage to rotspawn) and forgotten metal gets **Homeground** (+3 damage to the Undergarden's
+   creatures outside `c:bosses`, +4 mining speed in its stone), which is what the forgotten tools did. Froststeel and
+   forgotten metal are forged (Act 4 cold-quenched, Act 5 hot-worked at a seething blaze); utherium is a crystal like
+   zanite. Cloggrum stays a building metal (undergarden call 2). The Forgotten's pickaxe and broad axe have
+   forgotten-metal heads. Options: froststeel as an ice cutter (ice drops whole), or Chill kept and Freezing hidden.
+
+
+## Core, wave 3 core-b (29-30 Nov 2026)
+
+- **Monster levels (#671):** bands live in `exile_core/exile/mob_levels/*.json`; the most specific wins (the creature, then its structure, then the biome, then the dimension), and the level is rolled evenly in the band. The ledger's "level band A-B" mob rows become per-creature bands (`ledger.json`, generated by `build.py`); places are hand-written (`aether.json`: the Aether 36-45, bronze dungeon 36-45, silver 45-55, gold 55-65). Creatures placed by world generation take their level the first time one is asked for, since their spawn runs off the server thread. The Overworld has no place bands yet: its creatures with no ledger band still count as your level; ring bands are a follow-up.
+- **Kitchen surfaces (#708):** Cooking XP per item made: 1 for a cut on Farmer's Delight's board, 2 for rolling on Ube's baking mat, 4 for a pressed wheel from Meadow's cheese form (it takes the longest). The board and mat pay only for food (in the food table or edible), so an axe stripping a log trains nothing. The cheese form pays its taker, the one who works the crank and lifts the wheel; a hopper's take pays no one.
+- **The vessel rule (#704):** each vessel goes in-world by a small mixin just before its own screen opens, calling Core's `HandFed` (as the keg did for #498), not by a block tag that blocks the menu. Why: the mods do useful things before their screens (Farmer's Delight's pot serves a portion when you use the meal's container, and a sneaking empty hand sets its tray), and a tag-level cancel would swallow those. The pot keeps its own heat and timing; no stir verb (it would be a sound with no rule behind it).
