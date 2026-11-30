@@ -48,7 +48,7 @@ def validate(data, design, ore_table):
         expected = design_names(design, start, end)
         actual = {row['id'] for row in data[section]}
         errors.extend(f'{section}: missing {name}' for name in sorted(expected - actual))
-    actual_ores = {row['id'] for row in data['ores']}
+    actual_ores = {row.get('ore_table', row['id']) for row in data['ores']}  # 'ore_table': the ore table's name
     errors.extend(f'ore table: missing {row["name"]}' for row in ore_table['ores'] if row['name'] not in actual_ores)
     material_ids = {row['id'] for row in data['materials']}
     results, recipes = set(), set()
