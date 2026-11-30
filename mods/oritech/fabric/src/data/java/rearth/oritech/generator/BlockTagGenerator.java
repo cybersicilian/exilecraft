@@ -140,6 +140,17 @@ public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
           .addOptional(ResourceLocation.fromNamespaceAndPath("clutter", "medium_onyx_bud"))
           .addOptional(ResourceLocation.fromNamespaceAndPath("clutter", "large_onyx_bud"));
         
+        // pack change 13 (#1104): the only blocks a beam powers, and the blocks that bend it
+        getOrCreateTagBuilder(TagContent.LASER_POWERED)
+          .add(BlockContent.ATOMIC_FORGE_BLOCK)
+          .add(BlockContent.DEEP_DRILL_BLOCK)
+          .add(BlockContent.ENCHANTMENT_CATALYST_BLOCK)
+          .add(BlockContent.UNSTABLE_CONTAINER)
+          .add(BlockContent.ACCELERATOR_MOTOR)
+          .add(BlockContent.LASER_RECEIVER);
+        getOrCreateTagBuilder(TagContent.LASER_MIRRORS)
+          .add(BlockContent.LASER_MIRROR);
+        
         getOrCreateTagBuilder(TagContent.LASER_ACCELERATED)
           .forceAddTag(ConventionalBlockTags.BUDDING_BLOCKS);
         getOrCreateTagBuilder(ConventionalBlockTags.BUDDING_BLOCKS)

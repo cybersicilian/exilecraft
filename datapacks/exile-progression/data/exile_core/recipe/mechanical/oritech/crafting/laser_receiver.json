@@ -1,0 +1,46 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "oritech:enderic_lens"
+    },
+    "P": {
+      "item": "oritech:processing_unit"
+    },
+    "S": {
+      "item": "oritech:superconductor"
+    },
+    "p": {
+      "tag": "c:ingots/platinum"
+    },
+    "s": {
+      "tag": "c:ingots/steel"
+    },
+    "w": {
+      "tag": "c:silicon"
+    }
+  },
+  "pattern": [
+    "wwwwww",
+    "pSSSSp",
+    "pPEEPp",
+    "ssssss"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:laser_receiver"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

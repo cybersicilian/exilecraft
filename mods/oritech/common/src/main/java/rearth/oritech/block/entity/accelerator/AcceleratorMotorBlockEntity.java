@@ -20,9 +20,13 @@ public class AcceleratorMotorBlockEntity extends BlockEntity implements EnergyAp
         super(BlockEntitiesContent.ACCELERATOR_MOTOR_BLOCK_ENTITY, pos, state);
     }
     
+    /**
+     * Pack change 13 (#1104): the accelerator runs on laser power only. The beam asks for the side-less store; wires
+     * and cables ask with a side and find nothing, so a motor can't be wired.
+     */
     @Override
     public EnergyApi.EnergyStorage getEnergyStorage(Direction direction) {
-        return energyStorage;
+        return direction == null ? energyStorage : null;
     }
     
     @Override

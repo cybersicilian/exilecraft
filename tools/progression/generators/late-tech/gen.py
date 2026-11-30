@@ -167,6 +167,10 @@ W3 = {
        for k in ("energy_pipe", "energy_pipe_duct_block", "framed_energy_pipe")},
     **{k: ("cut", "enderio:conduit (an energy wire)", "Technical part of a cut pipe (#407).")
        for k in ("energy_pipe_connection", "framed_energy_pipe_connection")},
+    # #1104 (late-tech call 9, Ian 2026-11-30): the superconductor is a crafting part only; the late carrier is the laser beam
+    **{k: ("cut", "oritech:laser_mirror (the laser grid)", "Late-tech call 9 (#1104): the superconductor is a crafting part only; power goes long distances as a laser beam (docs/progression/design-calls-laser-power.md). Its framed form and duct are cut.")
+       for k in ("framed_superconductor", "superconductor_duct_block")},
+    "framed_superconductor_connection": ("cut", "oritech:laser_mirror (the laser grid)", "Technical part of the cut framed superconductor (#1104)."),
     "ceiling_light": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3 (create-power's request): plain decor (steel and glowstone, no power, no function); Advanced Electricity's ceiling light is the pack's industrial ceiling light."),
     "ceiling_light_hanging": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3: the hanging form of the merged ceiling light (chain plus light)."),
     # wave 3b (frameworks)

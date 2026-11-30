@@ -42,6 +42,7 @@ public class ModRenderers {
         
         // interactions
         BlockEntityRenderers.register(BlockEntitiesContent.LASER_ARM_ENTITY, ctx -> new LaserArmRenderer<>("models/laser_arm_block"));
+        BlockEntityRenderers.register(BlockEntitiesContent.LASER_MIRROR_ENTITY, ctx -> new LaserMirrorRenderer());
         BlockEntityRenderers.register(BlockEntitiesContent.DEEP_DRILL_ENTITY, ctx -> new MachineRenderer<>("models/deep_drill_block"));
         BlockEntityRenderers.register(BlockEntitiesContent.DRONE_PORT_ENTITY, ctx -> new MachineRenderer<>("models/drone_port_block"));
         BlockEntityRenderers.register(BlockEntitiesContent.TREEFELLER_BLOCK_ENTITY, ctx -> new MachineRenderer<>("models/treefeller_block"));
