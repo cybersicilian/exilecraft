@@ -3009,3 +3009,14 @@ are cut, item by item (#1134).
 3. **Ian's call:** a shield in the shield slot blocks as if held when the off hand is empty (drawn into the off hand
    for the block, back afterwards). Default applied: any item that can shield-block fits; the main hand's own use
    always comes first. See docs/accessories.md.
+
+## Acts get Age names (30 Nov 2026)
+
+1. **Ian's call:** each Act carries an Age that names its technology: 0 Copper, 1 Brass, 2 Silver, 3 Electric, 4 Steel,
+   5 Alloy, 6 Echo, 7 Silicon, 8 Void, 9 Orbital, 10 Starfire. Drafted from each Act's materials, power, heat and
+   storage tiers; "Orbital Age" rather than "Space Age", which is a Factorio expansion's name.
+2. **Display form:** "Act 4: Foundry Keeper, the Steel Age", or the Age as a subtitle where a full line does not fit
+   (the progression map's column heads, the Compendium's progression plate, the in-game act card's small line).
+3. **One declaration:** the `Age` column of the Acts table in `docs/progression/README.md`. Tools read it through
+   `tools/progression/acts.py` (the progression map, the wiki's Act pages, the Compendium plate, the ladder report);
+   in game it is `exile_core.act.<n>.age`, and `python3 tools/progression/acts.py --check` fails when the two drift.

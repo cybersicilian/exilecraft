@@ -6,6 +6,8 @@ template.html (.dg ...), so the plates follow the page's ink and brass.
 Each plate is drawn from the text around its placeholder in the design document; change the data here and rerun."""
 import sys, math
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "progression"))
+from acts import acts as declared_acts  # noqa: E402  (the Acts table: names and Ages)
 from xml.sax.saxutils import escape as esc
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "plates" / "diagrams"
 
@@ -30,19 +32,20 @@ def path(d, cls="dg-ln"):
     return f'<path class="{cls}" d="{d}" marker-end="ARROW"/>'
 
 # 1. progression map: eleven acts, four Reaches, one finale
-acts = [("0", "Landfall", "1–5"), ("1", "Tolling Ring", "5–12"), ("2", "Splinter Matriarch", "12–20"),
-        ("3", "Mossback Engine", "20–28"), ("4", "Foundry Keeper", "28–36"), ("5", "Overworld bosses", "36–45"),
-        ("6", "The Warden", "45–55"), ("7", "The Wither", "55–65"), ("8", "Ender Dragon", "65–75"),
-        ("9", "Second wave", "75–85")]
+# Names and Ages from the Acts table (docs/progression/README.md); level bands stay here.
+BANDS = ["1–5", "5–12", "12–20", "20–28", "28–36", "36–45", "45–55", "55–65", "65–75", "75–85", "85–100"]
+ACTS = declared_acts()
+acts = [(str(a.act), a.short_name, a.age, BANDS[a.act]) for a in ACTS[:10]]
 b = [t(240, 26, "The ladder: one boss ends each act, and its core opens the next act's tech", "dg-cap")]
 xs = [52, 146, 240, 334, 428]
 pos = [(xs[i], 70) for i in range(5)] + [(xs[4 - i], 168) for i in range(5)]
-for i, ((x, y), (n, name, band)) in enumerate(zip(pos, acts)):
+for i, ((x, y), (n, name, age, band)) in enumerate(zip(pos, acts)):
     hard = n in ("8", "9")
     b.append(f'<circle class="{"dg-node dg-hard" if hard else "dg-node"}" cx="{x}" cy="{y}" r="15"/>')
     b.append(t(x, y + 5, n, "dg-num"))
     b.append(t(x, y + 31, name, "dg-t"))
-    b.append(t(x, y + 44, "level " + band, "dg-s"))
+    b.append(t(x, y + 44, age, "dg-s"))
+    b.append(t(x, y + 56, "level " + band, "dg-s"))
     if i < 9:
         nx, ny = pos[i + 1]
         if ny == y:
@@ -50,10 +53,10 @@ for i, ((x, y), (n, name, band)) in enumerate(zip(pos, acts)):
             b.append(line(x + 17 * d, y, nx - 19 * d, ny))
         else:
             b.append(path(f"M{x + 17} {y}C{x + 46} {y} {x + 46} {ny} {nx + 19} {ny}"))
-b.append(t(146, 228, "Act 8 starts Hardmode, the Second Starfall", "dg-s"))
-b.append(path("M37 172C18 190 18 240 30 260", "dg-ln"))
+b.append(t(146, 240, "Act 8 starts Hardmode, the Second Starfall", "dg-s"))
+b.append(path("M37 176C6 196 6 240 30 260", "dg-ln"))
 b.append(box(18, 262, 444, 86, "dg-band"))
-b.append(t(240, 279, "Act 10, the final act · level 85–100", "dg-num2"))
+b.append(t(240, 279, f"Act 10, the final act: the {ACTS[10].age} · level {BANDS[10]}", "dg-num2"))
 reaches = [("The Gearward", "motion", "Tensium"), ("The Kiln", "heat", "Pyrrhium"),
            ("The Stormwire", "current", "Fulgurium"), ("The Prism", "light", "Prismium")]
 for i, (r, tech, mat) in enumerate(reaches):

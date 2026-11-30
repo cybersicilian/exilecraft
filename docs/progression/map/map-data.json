@@ -3,6 +3,7 @@
   {
    "act": 0,
    "name": "Landfall",
+   "age": "Copper Age",
    "opens": "start",
    "materials": "stone, flint, wood, copper, clay, andesite alloy",
    "coin": "Copper",
@@ -17,6 +18,7 @@
   {
    "act": 1,
    "name": "The Tolling Ring",
+   "age": "Brass Age",
    "opens": "Cracked Tuning Fork at night",
    "materials": "iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop)",
    "coin": "Copper",
@@ -31,6 +33,7 @@
   {
    "act": 2,
    "name": "Splinter Matriarch",
+   "age": "Silver Age",
    "opens": "three Discord Hearts",
    "materials": "Shardglass, lead, silver, rose gold, electrum",
    "coin": "Silver",
@@ -45,6 +48,7 @@
   {
    "act": 3,
    "name": "Mossback Engine",
+   "age": "Electric Age",
    "opens": "shrine heart repaired",
    "materials": "Verdigris, bronze, Resonium (refined), amethyst bronze",
    "coin": "Silver",
@@ -59,6 +63,7 @@
   {
    "act": 4,
    "name": "Foundry Keeper",
+   "age": "Steel Age",
    "opens": "the Sunken Foundry",
    "materials": "Nether metals, steel, Scorchsteel, obsidian, blaze heat",
    "coin": "Silver",
@@ -73,6 +78,7 @@
   {
    "act": 5,
    "name": "Overworld bosses",
+   "age": "Alloy Age",
    "opens": "their structures",
    "materials": "cobalt, Nether alloys, netherite, manyullyn, hepatizon",
    "coin": "Gold",
@@ -87,6 +93,7 @@
   {
    "act": 6,
    "name": "The Warden",
+   "age": "Echo Age",
    "opens": "Sculk Tuning Bell",
    "materials": "echo-bearing ores",
    "coin": "Gold",
@@ -101,6 +108,7 @@
   {
    "act": 7,
    "name": "The Wither",
+   "age": "Silicon Age",
    "opens": "fortress altar",
    "materials": "Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources",
    "coin": "Gold",
@@ -115,6 +123,7 @@
   {
    "act": 8,
    "name": "The Ender Dragon (Hardmode)",
+   "age": "Void Age",
    "opens": "the End",
    "materials": "End and asteroid ores, platinum",
    "coin": "Platinum",
@@ -129,6 +138,7 @@
   {
    "act": 9,
    "name": "Second wave",
+   "age": "Orbital Age",
    "opens": "Second Starfall",
    "materials": "space metals, prometheum",
    "coin": "Platinum",
@@ -143,6 +153,7 @@
   {
    "act": 10,
    "name": "The final act: the four Reaches and the Dark Realm",
+   "age": "Starfire Age",
    "opens": "each Reach's tech gate; then the four keys from the Stellar Cannon",
    "materials": "Tensium, Pyrrhium, Fulgurium, Prismium; Nullium",
    "coin": "Platinum",
@@ -26202,11 +26213,11 @@
   "ledger": {
    "rows": 22855,
    "byChange": {
-    "keep": 10024,
+    "keep": 10025,
     "loot": 520,
-    "cut": 5749,
+    "cut": 5753,
     "hide": 2221,
-    "hook": 696,
+    "hook": 691,
     "retag": 49,
     "recipe": 1446,
     "config": 84,
@@ -26216,12 +26227,12 @@
    },
    "byActChange": {
     "1": {
-     "keep": 1905,
-     "hook": 87,
+     "keep": 1873,
+     "hook": 85,
      "hide": 442,
      "recipe": 401,
      "loot": 50,
-     "worldgen": 29,
+     "worldgen": 27,
      "retag": 13,
      "merge": 204,
      "gate": 78,
@@ -26230,9 +26241,9 @@
     },
     "2": {
      "loot": 47,
-     "keep": 828,
+     "keep": 821,
      "recipe": 58,
-     "hook": 34,
+     "hook": 33,
      "hide": 37,
      "worldgen": 14,
      "config": 13,
@@ -26242,7 +26253,7 @@
     "4": {
      "loot": 141,
      "recipe": 180,
-     "keep": 967,
+     "keep": 968,
      "worldgen": 13,
      "hook": 28,
      "gate": 120,
@@ -26253,7 +26264,7 @@
     },
     "5": {
      "loot": 84,
-     "keep": 496,
+     "keep": 502,
      "hide": 149,
      "retag": 3,
      "recipe": 49,
@@ -26267,7 +26278,7 @@
      "loot": 24,
      "recipe": 48,
      "gate": 218,
-     "keep": 465,
+     "keep": 449,
      "hide": 148,
      "worldgen": 37,
      "config": 7,
@@ -26277,12 +26288,12 @@
      "cut": 3
     },
     "cut": {
-     "cut": 5739
+     "cut": 5743
     },
     "0": {
      "hide": 948,
-     "hook": 57,
-     "keep": 3610,
+     "hook": 56,
+     "keep": 3606,
      "merge": 191,
      "loot": 74,
      "config": 25,
@@ -26305,7 +26316,7 @@
      "hook": 13
     },
     "7": {
-     "keep": 389,
+     "keep": 392,
      "loot": 34,
      "recipe": 88,
      "hide": 147,
@@ -26318,13 +26329,13 @@
      "retag": 4
     },
     "3": {
-     "keep": 927,
-     "hook": 22,
+     "keep": 977,
+     "hook": 21,
      "recipe": 145,
      "gate": 112,
      "hide": 220,
      "loot": 38,
-     "worldgen": 15,
+     "worldgen": 17,
      "config": 7,
      "merge": 60,
      "cut": 1,
@@ -26451,13 +26462,14 @@
      "8": 42
     },
     "fauna": {
-     "0": 264,
-     "1": 165,
-     "5": 19,
-     "3": 75,
-     "8": 29,
-     "2": 74,
-     "4": 3,
+     "0": 259,
+     "1": 131,
+     "5": 25,
+     "3": 127,
+     "8": 13,
+     "2": 67,
+     "4": 4,
+     "7": 3,
      "6": 3,
      "9": 1
     },
@@ -26575,10 +26587,10 @@
     "nature": {
      "0": 147,
      "4": 25,
-     "1": 57,
-     "2": 54,
+     "1": 55,
      "8": 253,
-     "3": 20,
+     "2": 53,
+     "3": 19,
      "7": 224,
      "5": 3,
      "6": 1,
