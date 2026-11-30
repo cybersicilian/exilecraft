@@ -393,7 +393,7 @@
    "act": 3,
    "label": "3 Mossback Engine",
    "Melee (and Sentinel)": "◇ war pick, swasher; ◇ verdigris regrows in sunlight. Sentinel: trophy ✚ Mossback boss; ✚ Challenge gorget",
-   "Ranged (and Trapper, Rogue)": "✚ Amethyst broadhead; ◇ clockwork rifle; ◇ CBC fire control (base)",
+   "Ranged (and Trapper, Rogue)": "✓ Amethyst broadhead; ◇ clockwork rifle; ◇ CBC fire control (base)",
    "Magic (and Healer)": "◇ Stormwire rod, Quarry staff; ◇ Siphon locket, Resonance coil",
    "Summoning (and Bard)": "◇ Lantern wisps; ◇ Spark post sentry (act set here)"
   },
@@ -416,7 +416,7 @@
   {
    "act": 6,
    "label": "6 The Warden",
-   "Melee (and Sentinel)": "✚ Hushed (echo shard trait)",
+   "Melee (and Sentinel)": "✓ Hushed (echo shard modifier)",
    "Ranged (and Trapper, Rogue)": "✚ Lure arrow (Trapper)",
    "Magic (and Healer)": "◇ Lodestone staff, Mirror pendant",
    "Summoning (and Bard)": "◇ Stormwire drones; trophy ✚ Sculk tine (Bard)"
@@ -24374,13 +24374,13 @@
    "mods": 234
   },
   "ledger": {
-   "rows": 22849,
+   "rows": 22850,
    "byChange": {
-    "keep": 10010,
+    "keep": 10015,
     "loot": 520,
     "cut": 5748,
     "hide": 2221,
-    "hook": 713,
+    "hook": 709,
     "retag": 49,
     "recipe": 1446,
     "config": 82,
@@ -24390,8 +24390,8 @@
    },
    "byActChange": {
     "1": {
-     "keep": 1903,
-     "hook": 87,
+     "keep": 1904,
+     "hook": 86,
      "hide": 442,
      "recipe": 401,
      "loot": 50,
@@ -24467,7 +24467,7 @@
      "worldgen": 36
     },
     "6": {
-     "keep": 277,
+     "keep": 278,
      "retag": 1,
      "loot": 28,
      "recipe": 23,
@@ -24475,11 +24475,11 @@
      "hide": 3,
      "gate": 22,
      "merge": 1,
-     "hook": 14,
-     "config": 1
+     "config": 1,
+     "hook": 13
     },
     "7": {
-     "keep": 388,
+     "keep": 389,
      "loot": 34,
      "recipe": 89,
      "hide": 147,
@@ -24488,12 +24488,12 @@
      "config": 1,
      "cut": 1,
      "merge": 122,
-     "hook": 32,
+     "hook": 31,
      "retag": 4
     },
     "3": {
-     "keep": 926,
-     "hook": 25,
+     "keep": 927,
+     "hook": 24,
      "recipe": 146,
      "gate": 112,
      "hide": 220,
@@ -24506,9 +24506,9 @@
     },
     "9": {
      "recipe": 27,
+     "keep": 159,
      "retag": 1,
      "hide": 57,
-     "keep": 158,
      "gate": 245,
      "merge": 31,
      "hook": 152
@@ -24655,7 +24655,8 @@
      "8": 64,
      "2": 195,
      "6": 16,
-     "5": 53
+     "5": 53,
+     "9": 1
     },
     "frameworks": {
      "0": 8,

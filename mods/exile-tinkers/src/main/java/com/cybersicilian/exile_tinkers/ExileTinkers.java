@@ -42,6 +42,9 @@ public final class ExileTinkers {
         NeoForge.EVENT_BUS.register(ApothBridge.class);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
+        com.cybersicilian.exile_tinkers.modifier.BroadheadModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.DisplaceModifier.register();
+        com.cybersicilian.exile_tinkers.modifier.Hushed.register();
         com.cybersicilian.exile_tinkers.station.Worktops.register();
         BridgeTables.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);

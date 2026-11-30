@@ -2749,3 +2749,21 @@ the measure of success is the curve.
    precision case), a glass pane (the dial and tube), an Oritech processing unit (the counting circuit) and copper
    wire (the probe's cord); the recipe loads only with Oritech. The other way, an Act 7 counter, would arrive before
    anything radiates.
+
+## Fight verbs built: broadhead, Hushed, Displace (#1073, 30 Nov 2026)
+
+1. **The broadhead is an arrow head only.** Amethyst bronze gains Tinkers' `arrow_head` stat and the `broadhead` ammo
+   trait; the arrow head is made at the part builder with the arrow cast, as Tinkers' own arrow heads are. Javelins,
+   throwing axes and shuriken keep their head traits, so the verb sits on one part. A lodge is one set of shards
+   (not a stack), they are the shooter's own, fall out after 30 s and burst for +4 damage on the next hit by arrow or
+   blade. The hit that lodges them never bursts them, so a volley alternates lodge and burst. Starting numbers.
+2. **Hushed is a modifier, not a material.** Two echo shards at the tinker station, one upgrade slot, on melee, ranged
+   or worn armour. A material would need parts, stats and sprites for a stone that is no tool head; a modifier keeps
+   one verb on the echo shard. On the weapon: its hits and kills send no `entity_damage`/`entity_die` vibration
+   (and so feed no sculk catalyst). On armour: no `step`/`hit_ground` vibration.
+3. **Displace's lunge is a sprinting, fully charged hit**, so ordinary swings never teleport you. It needs open ground
+   behind the target. An arrow turns the hit's knockback toward the shooter (0.4 to 1.6, more for far targets),
+   still reduced by knockback resistance.
+4. **Enderite waits for its ore.** The Displace modifier is built and tested; the Enderite ore, ingot and Tinkers
+   material that carry it are not (no Enderite item exists since Cataclysm left), so the Act 8 cells stay `designed`.
+

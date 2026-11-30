@@ -6,7 +6,7 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.modifiers.ModifierManager;
 
 /**
- * Smash, tolling, cling, uplift, aegis, thunderstrike and shatter are static modifiers; the rest are data in
+ * Smash, tolling, cling, uplift, aegis, thunderstrike, shatter, broadhead and displace are static modifiers; the rest are data in
  * {@code data/exile_tinkers/tinkering/modifiers} and only declared here so a missing file is logged.
  */
 public final class TinkersModifiers {
@@ -26,6 +26,10 @@ public final class TinkersModifiers {
     public static final ModifierId SHATTER = new ModifierId(ExileTinkers.id("shatter"));
     public static final ModifierId ROTBANE = new ModifierId(ExileTinkers.id("rotbane"));
     public static final ModifierId HOMEGROUND = new ModifierId(ExileTinkers.id("homeground"));
+    /** The Act 3, 6 and 8 fight verbs (#1073): amethyst bronze's broadhead and Enderite's Displace are code; the echo
+     * shard's Hushed is a data modifier read by {@link Hushed}. */
+    public static final ModifierId BROADHEAD = new ModifierId(ExileTinkers.id("broadhead"));
+    public static final ModifierId DISPLACE = new ModifierId(ExileTinkers.id("displace"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -47,6 +51,8 @@ public final class TinkersModifiers {
         event.registerStatic(AEGIS, new AegisModifier());
         event.registerStatic(THUNDERSTRIKE, new ThunderstrikeModifier());
         event.registerStatic(SHATTER, new ShatterModifier());
+        event.registerStatic(BROADHEAD, new BroadheadModifier());
+        event.registerStatic(DISPLACE, new DisplaceModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }
@@ -56,6 +62,7 @@ public final class TinkersModifiers {
         event.registerExpected(SHRINK_TIGHT);
         event.registerExpected(WITHERING);
         event.registerExpected(Kindling.KINDLING);
+        event.registerExpected(Hushed.HUSHED);
         event.registerExpected(LeadLining.LEAD_LINED);
         event.registerExpected(Conduction.LIGHTNING_ROD);
         RARITIES.forEach(event::registerExpected);

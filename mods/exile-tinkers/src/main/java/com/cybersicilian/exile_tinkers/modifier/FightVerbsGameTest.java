@@ -1,0 +1,174 @@
+package com.cybersicilian.exile_tinkers.modifier;
+
+import com.cybersicilian.exile_frontier.gametest.TestPlayers;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.mojang.authlib.GameProfile;
+import java.util.Arrays;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.monster.Silverfish;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SculkSensorBlock;
+import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
+import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
+import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
+import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
+import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+
+/**
+ * The Act 3, 6 and 8 fight verbs (#1073): the amethyst broadhead's shards burst on the next hit, a Hushed kill sends no
+ * vibration to a sculk sensor (and the same kill without Hushed does), and a Displace lunge lands behind the target.
+ * The two sculk tests run in batches of their own, so no other test's noise reaches the sensor.
+ */
+@GameTestHolder(ExileTinkers.MODID)
+@PrefixGameTestTemplate(false)
+public final class FightVerbsGameTest {
+    private static final GameProfile HUNTER = new GameProfile(UUID.fromString("f1e7c400-0000-4000-8000-000000001073"), "verb_test");
+
+    private FightVerbsGameTest() {
+    }
+
+    @GameTest(template = "empty")
+    public static void amethystBronzeArrowsCarryTheBroadhead(GameTestHelper helper) {
+        ItemStack arrow = build(helper, "tconstruct:arrow", "tconstruct:amethyst_bronze", "tconstruct:wood", "tconstruct:feather");
+        helper.assertTrue(ToolStack.from(arrow).getModifierLevel(TinkersModifiers.BROADHEAD) == 1,
+                "an amethyst bronze arrow head gives Broadhead");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void theNextHitBurstsTheShards(GameTestHelper helper) {
+        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        ServerPlayer hunter = FakePlayerFactory.get(helper.getLevel(), HUNTER);
+        BroadheadModifier.lodge(pig, hunter);
+        float full = pig.getHealth();
+        pig.hurt(hunter.damageSources().playerAttack(hunter), 1.0F);
+        helper.assertTrue(full - pig.getHealth() == 1.0F, "the hit that lodges the shards doesn't burst them");
+        helper.assertTrue(BroadheadModifier.lodged(pig, hunter), "the shards stay in");
+        helper.runAfterDelay(2, () -> {
+            float before = pig.getHealth();
+            pig.invulnerableTime = 0;
+            pig.hurt(hunter.damageSources().playerAttack(hunter), 1.0F);
+            helper.assertTrue(before - pig.getHealth() == 1.0F + BroadheadModifier.BURST, "the next hit bursts them");
+            helper.assertFalse(BroadheadModifier.lodged(pig, hunter), "and they are spent");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = "exile_tinkers_hushed_quiet", timeoutTicks = 120)
+    public static void aHushedKillSendsNoVibration(GameTestHelper helper) {
+        BlockPos sensor = sculkKill(helper, true);
+        helper.startSequence()
+                .thenExecuteAfter(50, () -> {
+                    helper.assertTrue(!awake(helper, sensor), "the sensor never woke");
+                    // Then a plain death cry at the same spot, to show the sensor was listening all along.
+                    helper.getLevel().gameEvent(GameEvent.ENTITY_DIE, helper.absoluteVec(new Vec3(0.5, 1, 0.5)),
+                            GameEvent.Context.of((Entity) null));
+                })
+                .thenWaitUntil(() -> helper.assertTrue(awake(helper, sensor), "the sensor still hears other deaths"))
+                .thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "exile_tinkers_hushed_heard", timeoutTicks = 80, attempts = 3, requiredSuccesses = 1)
+    public static void anUnhushedKillIsHeard(GameTestHelper helper) {
+        BlockPos sensor = sculkKill(helper, false);
+        helper.succeedWhen(() -> helper.assertTrue(awake(helper, sensor), "the sensor hears the kill"));
+    }
+
+    private static boolean awake(GameTestHelper helper, BlockPos sensor) {
+        return helper.getBlockState(sensor).is(Blocks.SCULK_SENSOR)
+                && SculkSensorBlock.getPhase(helper.getBlockState(sensor)) != SculkSensorPhase.INACTIVE;
+    }
+
+    /** A still silverfish on a stone strip; a sensor is set beside it once it has settled, then a player kills it. */
+    private static BlockPos sculkKill(GameTestHelper helper, boolean hushed) {
+        for (int x = 0; x < 4; x++) {
+            helper.setBlock(new BlockPos(x, 0, 0), Blocks.STONE);
+        }
+        BlockPos sensor = new BlockPos(3, 1, 0);
+        Silverfish silverfish = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, new BlockPos(0, 1, 0));
+        silverfish.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
+        silverfish.skipDropExperience();
+        ItemStack blade = build(helper, "tconstruct:pickaxe", "tconstruct:iron", "tconstruct:wood", "tconstruct:wood");
+        if (hushed) {
+            ToolStack.from(blade).addModifier(Hushed.HUSHED, 1);
+            helper.assertTrue(Hushed.hushed(blade), "the blade is hushed");
+        }
+        helper.runAfterDelay(10, () -> helper.setBlock(sensor, Blocks.SCULK_SENSOR));
+        helper.runAfterDelay(14, () -> {
+            ServerPlayer killer = FakePlayerFactory.get(helper.getLevel(), HUNTER);
+            killer.setItemInHand(InteractionHand.MAIN_HAND, blade);
+            silverfish.hurt(killer.damageSources().playerAttack(killer), 100.0F);
+            killer.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            helper.assertTrue(silverfish.isDeadOrDying(), "the silverfish dies");
+        });
+        return sensor;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void aLungeLandsBehindTheTarget(GameTestHelper helper) {
+        for (int x = 0; x < 5; x++) {
+            helper.setBlock(new BlockPos(x, 0, 0), Blocks.STONE);
+        }
+        TestPlayers.TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(0, 1, 0))), "displace_test");
+        Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(2, 1, 0));
+        target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
+        ItemStack stack = build(helper, "tconstruct:pickaxe", "tconstruct:iron", "tconstruct:wood", "tconstruct:wood");
+        ToolStack tool = ToolStack.from(stack);
+        tool.addModifier(TinkersModifiers.DISPLACE, 1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        double start = player.getX();
+
+        ToolAttackUtil.attackEntity(tool, player, InteractionHand.MAIN_HAND, target, ToolAttackUtil.NO_COOLDOWN, false);
+        helper.assertTrue(player.getX() == start, "a standing hit is no lunge");
+        target.invulnerableTime = 0;
+        player.setSprinting(true);
+        ToolAttackUtil.attackEntity(tool, player, InteractionHand.MAIN_HAND, target, ToolAttackUtil.NO_COOLDOWN, false);
+        helper.assertTrue(player.getX() > target.getX(), "the lunge ends past the target");
+        helper.assertTrue(player.distanceTo(target) < 1.5F, "right at its back");
+        TestPlayers.remove(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aDisplacingArrowPullsTheTargetIn(GameTestHelper helper) {
+        Zombie target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 1, 0));
+        Vec3 shooter = target.position().add(-6, 0, 0);
+        Zombie archer = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 1, 0));
+        archer.moveTo(shooter.x, shooter.y, shooter.z);
+        DisplaceModifier.markPull(target, archer);
+        target.setDeltaMovement(Vec3.ZERO);
+        // What an arrow's hit does next: knock the target away from the arrow, which flew in from the shooter's side.
+        target.knockback(0.4, archer.getX() - target.getX(), archer.getZ() - target.getZ());
+        helper.assertTrue(target.getDeltaMovement().x < 0, "the target moves toward the shooter, not away");
+        helper.assertTrue(DisplaceModifier.pullStrength(30) == DisplaceModifier.MAX_PULL, "a far target is hauled, within reason");
+        helper.succeed();
+    }
+
+    static ItemStack build(GameTestHelper helper, String item, String... materials) {
+        ResourceLocation id = ResourceLocation.parse(item);
+        helper.assertTrue(BuiltInRegistries.ITEM.get(id) instanceof IModifiable, item + " is a Tinkers tool");
+        return ToolBuildHandler.buildItemFromMaterials((IModifiable) BuiltInRegistries.ITEM.get(id), new MaterialNBT(
+                Arrays.stream(materials).map(m -> MaterialVariant.of(MaterialVariantId.parse(m))).toList()));
+    }
+}

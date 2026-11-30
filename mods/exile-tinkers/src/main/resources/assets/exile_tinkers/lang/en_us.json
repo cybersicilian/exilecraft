@@ -304,5 +304,14 @@
   "item.exile_tinkers.divine_helmet": "Divine Helmet",
   "item.exile_tinkers.divine_chestplate": "Divine Chestplate",
   "item.exile_tinkers.divine_leggings": "Divine Leggings",
-  "item.exile_tinkers.divine_boots": "Divine Boots"
+  "item.exile_tinkers.divine_boots": "Divine Boots",
+  "modifier.exile_tinkers.broadhead": "Broadhead",
+  "modifier.exile_tinkers.broadhead.flavor": "Crystal in the wound",
+  "modifier.exile_tinkers.broadhead.description": "An arrow leaves amethyst shards in the foe it strikes. Your next hit on that foe, arrow or blade, bursts them for extra damage.",
+  "modifier.exile_tinkers.hushed": "Hushed",
+  "modifier.exile_tinkers.hushed.flavor": "Nothing down here hears you",
+  "modifier.exile_tinkers.hushed.description": "On a weapon, its hits and kills send no vibration. On armour, your footsteps and landings send none. Sculk, the Warden and every listener stay deaf to you.",
+  "modifier.exile_tinkers.displace": "Displace",
+  "modifier.exile_tinkers.displace.flavor": "Space folds around the blow",
+  "modifier.exile_tinkers.displace.description": "A sprinting, fully charged hit ends with you behind the target. An arrow pulls its target toward you instead of pushing it away."
 }
