@@ -13,6 +13,7 @@
     "DryingRackTakeMixin",
     "KegFermentingMixin",
     "VineryBarrelMixin",
+    "VineryStompMixin",
     "CookingPotMealMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
