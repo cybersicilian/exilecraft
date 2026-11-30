@@ -31,6 +31,15 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    own questions take its recommended option, listed at the top of its Open questions; where it had none: the Foundry
    Keeper's Great Casting copies the current target, the Gale Orrery adds no material, the Drill Abbot's Recurrence
    stamps a one-floor Delving House, the Key of Motion is one per player, and the Crucible Wyrm's body crumbles.
+7. **`mobGriefing` stays on (vanilla's default)** (#642). It governs Legendary Monsters' bosses breaking blocks, and
+   also creepers, endermen and the invasions' door breaking (`InvasionSpawner`, which obeys it). Options: (a) on, and
+   cut griefing per mod by its own config where it breaks a design (Iron's `spellGriefing`, Ars' Chimera dive, both
+   already off); (b) off for the world, which also stops invasions breaking in and endermen moving blocks. Recommend
+   (a): invasions need it, and a boss that tears its arena is a set piece the player can see. Default applied: on.
+8. **Party-size health for bosses without their own** (#642). Exile Core's `combat/PartyScaling` scales everything
+   in `#exile_core:party_scaled` (`#c:bosses` plus Legendary Monsters' bosses and minibosses) by
+   1 + 0.75 x (players - 1), the brief's curve, counted within 48 blocks on each player hit and never lowered.
+   A boss with its own scaling (AttackDirector, #560) leaves the tag.
 
 ## by hand, Act 0 (#168)
 

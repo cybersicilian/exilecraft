@@ -30,6 +30,15 @@ class ScalingTest {
     }
 
     @Test
+    void partyFactorIsOneSoloAndGrowsPerPlayer() {
+        assertEquals(1.0, Scaling.partyHealthFactor(0, cfg), 1e-9);
+        assertEquals(1.0, Scaling.partyHealthFactor(1, cfg), 1e-9);
+        assertEquals(3.25, Scaling.partyHealthFactor(4, cfg), 1e-9);
+        // The same curve as a boss tuned for four: solo is a quarter-ish of the four-player health.
+        assertEquals(Scaling.bossHealth(1000, 1, cfg) * Scaling.partyHealthFactor(4, cfg), 1000, 1e-9);
+    }
+
+    @Test
     void actBandsCoverOneToHundred() {
         assertEquals(0, Scaling.actForLevel(1));
         assertEquals(4, Scaling.actForLevel(30));
