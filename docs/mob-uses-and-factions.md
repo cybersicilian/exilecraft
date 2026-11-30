@@ -63,6 +63,7 @@ Each is one drop, an existing item where the mod has one (checked against the ja
 | `irons_spellbooks:catacombs_zombie`, `irons_spellbooks:dead_king_soul` | grave dust (new, one item) | Goety and blood-school inks |
 | `twilightforest:rising_zombie`, `twilightforest:adherent` | Twilight's own drops (rotten flesh, the adherent's ink) | the Twilight kit |
 | `aquamirae:tortured_soul` | a soul fragment (Aquamirae's own) | Aquamirae's frozen kit |
+| `goety:haunted_armor`, `aether:aerwhale`, `legendary_monsters:fractured` | to choose (#1237) | moved here from § 3: the jars showed no job (the haunted armor is a hostile crypt guard, not a summon; only an Aether developer can ride the aerwhale; the fractured has no boss bar or loot) |
 
 ## 3. A job only code shows: mark its row
 
@@ -71,19 +72,22 @@ checked against the mod first.
 
 | Mobs | Verb |
 | --- | --- |
-| Goety's 25 summons and constructs (wargs, cubes, ministrosities, haunts, vines, the inferno, the sprite…) | a necromancer's servant; may join the town's squads like a tamed mob (§ 4) |
+| Goety's 24 summons and constructs (wargs, cubes, ministrosities, haunts, vines, the inferno, the sprite…; the tormentor, irk and inferno are its hostile casters' minions) | a necromancer's servant; may join the town's squads like a tamed mob (§ 4) |
 | Ars Nouveau's amethyst golem, drygmy and four weald walkers | workers: the golem tends amethyst, the drygmy farms mob drops, weald walkers guard |
-| Exile Legends' peddler, wanderer, wayfarer | the road roles: trade and carry news ([townsfolk-and-merchants.md](townsfolk-and-merchants.md)) |
+| Exile Legends' peddler, wayfarer | the road roles: trade and carry news ([townsfolk-and-merchants.md](townsfolk-and-merchants.md)) |
+| Exile Legends' wanderer | a hunt: one named monster of the deep per lair, slain once and written in the Chronicle |
 | Exile Legends' rat and shade | vermin (`#exile_core:vermin`) and the night's haunt |
 | `alexscaves:vallumraptor`, `alexsmobs:capuchin_monkey`, `alexsmobs:mantis_shrimp`, `alexsmobs:sugar_glider`, `alexsmobs:elephant` | tamed: a raptor pack, a dart-throwing monkey, a shrimp that breaks blocks, a pet, a pack animal that carries a chest |
-| `alexsmobs:orca`, `alexsmobs:sunbird`, `alexsmobs:hummingbird`, `crittersandcompanions:ladybug` | a buff to swimmers, a blessing of slow fall, a pollinator, a garden helper that eats aphids |
+| `alexsmobs:orca`, `alexsmobs:sunbird`, `alexsmobs:hummingbird`, `crittersandcompanions:ladybug` | a buff to swimmers, a blessing of slow fall, a pollinator, a tamed companion with a healing aura |
 | `alexsmobs:mungus`, `alexsmobs:underminer`, `alexsmobs:leafcutter_ant` | spreads mycelium, mines an ore it is shown, farms leaves into fungus |
-| `mobs_of_mythology:pegasus`, `aether:aerwhale` | mounts (a flying horse; the aerwhale carries riders across the Aether) |
+| `mobs_of_mythology:pegasus` | a mount (a flying horse) |
 | `friendsandfoes:rascal` | hide and seek: found three times, it gives a reward |
-| Integrated Aether's four keepers, `legendary_monsters:ambusher`, `fractured` | guardians: given their boss tag (`#c:bosses`) so they read as minibosses, with their vault key or loot table |
+| Integrated Aether's four keepers, `legendary_monsters:ambusher` | the keepers are no entity type of their own but named vanilla and Aether mobs from the Meridian Observatory's trial spawners, which pay victory medals; the ambusher drops lead (a tag drop). Neither is a miniboss, so no `#c:bosses` |
 
 Critters (`species:birt`, `flaminco`, `limpet`, `alexsmobs:jerboa`, `crittersandcompanions:stick_bug`, `species:fracture`)
-go into `#exile_core:gildable` (Terraria's gold critters, #457): caught in a jar or cage, a collecting job.
+go into `#exile_core:gildable` (Terraria's gold critters, #457): caught in a jar or cage, a collecting job. The
+fracture stays out: it never spawns naturally (it appears where blocks break or things die), so gilding can't reach it;
+its job is turning a music disc handed to it into the Fractured disc.
 
 ## 4. Factions: who fights the town, and who can join it
 

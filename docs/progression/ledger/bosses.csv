@@ -454,7 +454,7 @@ legendary_monsters,legendary_monsters:swinging_axe,Swinging Axe,block,2,structur
 legendary_monsters,legendary_monsters:indestructible_block,Indestructible Block,block,2,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
 legendary_monsters,legendary_monsters:somber_trapdoor,Somber Trapdoor,block,7,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
 legendary_monsters,mob:legendary_monsters:ancient_guardian,Ancient Guardian,miniboss,2,"Ancient Stronghold, Settling dark forests and taigas; Eye of Many Ribs; level band 12-20",,,,loot,datapack,,"drops: silver, lead, silver coins"
-legendary_monsters,mob:legendary_monsters:ambusher,Ambusher,mob,2,Ancient Stronghold; level band 12-20,,,,loot,datapack,,drops: lead
+legendary_monsters,mob:legendary_monsters:ambusher,Ambusher,mob,2,Ancient Stronghold; level band 12-20,,,,loot,datapack,,verb: drop: 0-2 lead ingots (#c:ingots/lead in our table; the audit can't read tag drops); drops: lead
 legendary_monsters,mob:legendary_monsters:spiky_bug,Spiky Worm,mob,2,Ancient Stronghold; level band 12-20,,,,loot,datapack,,drops: pointed dripstone
 legendary_monsters,mob:legendary_monsters:dune_sentinel,Dune Sentinel,miniboss,3,"Ruined Pyramid, Frontier deserts; Eye of Sandstorm; level band 20-28",,,,loot,datapack,,"drops: bronze, silver coins"
 legendary_monsters,mob:legendary_monsters:bomber,Bomber,mob,3,deserts (biome modifier); level band 20-28,,,,loot,datapack,,drops: gunpowder

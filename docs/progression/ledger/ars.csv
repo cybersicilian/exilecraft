@@ -192,10 +192,10 @@ ars_nouveau,ars_nouveau:ritual_overgrowth,Ritual: overgrowth,item,-,Not offered:
 ars_nouveau,ars_nouveau:runic_chalk,Runic Chalk,item,3,"Manipulation essence, bone meal, magebloom fiber",,arcana,15,keep,none,,Places rechargeable runes
 ars_nouveau,ars_nouveau:rune,Rune,block,3,Runic chalk or the Rune glyph,,arcana,15,keep,none,,
 ars_nouveau,ars_nouveau:amethyst_golem_charm,Amethyst Golem Charm,item,3,"Amethyst blocks, gold and a source gem (gold: gilding, C10b, #404)",exile:arcana_bench,arcana,15,recipe,datapack,,Harvests amethyst clusters; its block-to-budding conversion is cut. Or the awakening ritual (Act 5)
-ars_nouveau,mob:ars_nouveau:amethyst_golem,Amethyst Golem,mob,3,Placed from its charm,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:amethyst_golem,Amethyst Golem,mob,3,Placed from its charm,,,,keep,none,,"verb: worker: tends budding amethyst (grows, harvests and stores its clusters)"
 ars_nouveau,ars_nouveau:drygmy_charm,Drygmy Charm,item,7,"Apparatus: drygmy shard, mob foods, certus quartz, source gems",ars_nouveau:enchanting_apparatus,arcana,46,recipe,datapack,,"Mob drops without a kill: infinite, so Act 7. drygmyManaCost = 1000 (Ars' own; pipes fill jars, #509)"
 ars_nouveau,ars_nouveau:drygmy_shard,Drygmy Shard,item,7,Given by a wild drygmy,,,,keep,none,,
-ars_nouveau,mob:ars_nouveau:drygmy,Drygmy,mob,7,Wild in forests; works from its charm at Act 7,,,,keep,none,,Natural spawn kept (harmless critter); the charm is the gate
+ars_nouveau,mob:ars_nouveau:drygmy,Drygmy,mob,7,Wild in forests; works from its charm at Act 7,,,,keep,none,,"verb: worker: with the Drygmy Henge, gathers the drops of mobs penned nearby; Natural spawn kept (harmless critter); the charm is the gate"
 ars_nouveau,ars_nouveau:drygmy_stone,Drygmy Stone,block,7,The drygmy's home block,,,,keep,none,,
 ars_nouveau,recipe:ars_nouveau:resting_drygmy_painting,Resting Drygmy painting (apparatus),recipe,7,Apparatus: painting and a drygmy shard,ars_nouveau:enchanting_apparatus,,,keep,none,,
 ars_nouveau,ars_nouveau:starbuncle_charm,Starbuncle Charm,item,4,Apparatus: a source gem and four gold (new recipe); a fallen starbuncle's shards remake it (Ars' recipe),ars_nouveau:enchanting_apparatus,arcana,22,recipe,datapack,,"Restored as a road (README § Principles, #1137). Verb: bind a creature to carry items between the containers you point it at; Create's logistics are belts, chutes and funnels you build. Gold is gilding (#404)"
@@ -331,10 +331,10 @@ ars_nouveau,ars_nouveau:wilden_tribute,Wilden Tribute,item,5,The Wilden Chimera,
 ars_nouveau,structure:ars_nouveau:guardian_wilden_den,Wilden den (guardian),structure,3,Overworld (structure set wilden_den_set),,,,keep,none,,World generation places it in Act 3 land (#106)
 ars_nouveau,structure:ars_nouveau:hunter_wilden_den,Wilden den (hunter),structure,3,Overworld (structure set wilden_den_set),,,,keep,none,,World generation places it in Act 3 land (#106)
 ars_nouveau,structure:ars_nouveau:stalker_wilden_den,Wilden den (stalker),structure,3,Overworld (structure set wilden_den_set),,,,keep,none,,World generation places it in Act 3 land (#106)
-ars_nouveau,mob:ars_nouveau:blazing_weald_walker,Blazing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,
-ars_nouveau,mob:ars_nouveau:cascading_weald_walker,Cascading Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,
-ars_nouveau,mob:ars_nouveau:flourishing_weald_walker,Flourishing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,
-ars_nouveau,mob:ars_nouveau:vexing_weald_walker,Vexing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:blazing_weald_walker,Blazing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,"verb: guard: woken by the Ritual of Awakening, guards its home and casts its school's spell"
+ars_nouveau,mob:ars_nouveau:cascading_weald_walker,Cascading Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,"verb: guard: woken by the Ritual of Awakening, guards its home and casts its school's spell"
+ars_nouveau,mob:ars_nouveau:flourishing_weald_walker,Flourishing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,"verb: guard: woken by the Ritual of Awakening, guards its home and casts its school's spell"
+ars_nouveau,mob:ars_nouveau:vexing_weald_walker,Vexing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,"verb: guard: woken by the Ritual of Awakening, guards its home and casts its school's spell"
 ars_nouveau,mob:ars_nouveau:lily,Lily,mob,5,Ars' pet critter,,,,keep,none,,
 ars_nouveau,mob:ars_nouveau:nook,Nook,mob,5,Ars' pet critter,,,,keep,none,,
 ars_nouveau,loot:ars_nouveau:dispel_witch,Dispelled witch,loot,-,Not offered: see replaced_by,,,,cut,datapack,nothing (the Wixie is cut),Its dispel recipe is off

@@ -333,3 +333,24 @@ marked `verb:`. Defaults taken:
 3. **The Nether fossil is terrain:** bone blocks to mine in soul sand valleys, scenery otherwise (#1193).
 4. **Both hollow trees** (Twilight Forest's and its swamp copy) hold a `twilightforest:tree_cache` chest in a leaf
    dungeon with a Swarm Spider spawner, and bugs on the trunk. Kept.
+
+## Mob jobs only code shows (#1238)
+
+Each § 3 mob of [mob-uses-and-factions.md](../mob-uses-and-factions.md) was checked in its jar (or our source) before its
+`mob:` row got a `verb:`. Where the claim didn't hold, defaults taken:
+
+1. **Three mobs move to #1237 (give them a drop):** `goety:haunted_armor` is a hostile crypt guard, not a summon;
+   `aether:aerwhale` lets only one hard-coded developer ride it; `legendary_monsters:fractured` has no boss bar and no
+   loot table.
+2. **No `#c:bosses` for the keepers or the ambusher.** Integrated Aether's four keepers aren't entity types at all
+   (named Bogged, Breeze, Blaze and Valkyrie from the Meridian Observatory's trial spawners, paid in victory medals),
+   and the ambusher has no boss bar; it drops lead through a tag, which the audit can't read.
+3. **The ladybug is a healing companion,** not an aphid eater (C&C's healing-aura behaviour). The **wanderer** is a hunt
+   (one named monster of the deep per lair, written in the Chronicle), not a road role.
+4. **The fracture stays out of `#exile_core:gildable`:** gilding takes natural spawns only, and it appears where blocks
+   break or things die. Its job is turning a music disc into the Fractured disc. Birt, flaminco, limpet and the stick
+   bug are gildable now (critters.json `gild`), the jerboa already was.
+5. **The rat joins `#exile_core:vermin`**, so killing one trains Pest Control, as the doc said it did.
+6. **Not mobs:** Superb Warfare's DPS generator (a damage dummy), and `create_addon:potato_entity` and
+   `enhancedcelestials:space_moss_bug` (lang keys with no registered entity) go into `purpose_passes.NOT_MOB`.
+7. **Goety's summons get their own rows** (Act 5, keep), split from the `mob:goety:*` "in their structures only" row.

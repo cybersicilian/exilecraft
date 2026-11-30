@@ -3,6 +3,7 @@
     "minecraft:silverfish",
     "minecraft:endermite",
     "minecraft:cave_spider",
-    { "id": "spawn:ant", "required": false }
+    { "id": "spawn:ant", "required": false },
+    { "id": "exile_legends:rat", "required": false }
   ]
 }

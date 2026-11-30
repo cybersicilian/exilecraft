@@ -447,11 +447,27 @@
       "required": false
     },
     {
+      "id": "crittersandcompanions:stick_bug",
+      "required": false
+    },
+    {
       "id": "spawn:ant",
       "required": false
     },
     {
       "id": "spawn:snail",
+      "required": false
+    },
+    {
+      "id": "species:limpet",
+      "required": false
+    },
+    {
+      "id": "species:birt",
+      "required": false
+    },
+    {
+      "id": "species:flaminco",
       "required": false
     },
     {

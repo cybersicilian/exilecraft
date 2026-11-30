@@ -642,7 +642,8 @@
       "id": "crittersandcompanions:stick_bug",
       "name": "Stick Bug",
       "holder": "jar",
-      "where": "forests and lush caves"
+      "where": "forests and lush caves",
+      "gild": true
     },
     {
       "id": "crittersandcompanions:ladybug",
@@ -806,7 +807,8 @@
       "id": "species:limpet",
       "name": "Limpet",
       "holder": "jar",
-      "where": "cave"
+      "where": "cave",
+      "gild": true
     },
     {
       "id": "species:stackatick",
@@ -842,7 +844,8 @@
       "id": "species:birt",
       "name": "Birt",
       "holder": "cage",
-      "where": "birch forest, old growth birch forest, forest, flower forest"
+      "where": "birch forest, old growth birch forest, forest, flower forest",
+      "gild": true
     },
     {
       "id": "spawn:seal",
@@ -860,7 +863,8 @@
       "id": "species:flaminco",
       "name": "Flaminco",
       "holder": "cage_baby",
-      "where": "swamp, mangrove swamp, river, beach"
+      "where": "swamp, mangrove swamp, river, beach",
+      "gild": true
     },
     {
       "id": "species:goober",

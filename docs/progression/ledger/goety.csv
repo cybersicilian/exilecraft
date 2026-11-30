@@ -455,3 +455,27 @@ goety,goety:soul_energy,Soul Energy,item,5,Not an item: a model for the soul ene
 goety,goety:resilience_lotion,Resilience Lotion,item,5,"Only the witch's cauldron makes it, cut",,,,hide,datapack,,"Its one recipe is goety:cauldron/resilience_lotion, cut with Goety's witch brewing (the revelation recipe needs goety_revelation, not in the pack); resistance brews are Exile Core alchemy's (purpose audit, #1135)"
 goety,goety:end_mud_bottle,End Mud Bottle,item,8,A glass bottle on end mud,,,,hide,datapack,,"Bottled from end mud in code (ItemEvents), and its only use is filling the end mud cauldron, cut with Goety's witch brewing (purpose audit, #1135)"
 goety,structure:goety:wrecked_mansion,Wrecked Mansion,structure,2,"Dark forests, as the woodland mansion (#minecraft:has_structure/woodland_mansion)",,,,keep,none,,"verb: loot and mobs: woodland mansion chests (minecraft:chests/woodland_mansion); Goety's Necromancer, Wraiths and Zombie Vindicators at its markers. Code-built rooms in dark forests, beside the vanilla mansion (shares its biome tag)"
+goety,mob:goety:haunted_skull,Haunted Skull,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,"verb: summon: a necromancer's servant, raised by the Haunted Skull spell"
+goety,mob:goety:sprite,Sprite,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,"verb: summon: a necromancer's servant, raised by the Sprite spell"
+goety,mob:goety:mini_ghast,Mini Ghast,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,"verb: summon: a necromancer's servant, raised by the Ghast spell"
+goety,mob:goety:ravaged,Ravaged,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: ridden in by an Evoker servant's ravaging spell
+goety,mob:goety:black_wolf,Black Wolf,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,"verb: summon: a necromancer's hound, raised by the Hunting spell or the wolf totem"
+goety,mob:goety:stormhound,Stormhound,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,"verb: summon: a necromancer's hound, raised by the Hunting spell or the wolf totem"
+goety,mob:goety:black_beast,Black Beast,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: the Howling Soul's beast
+goety,mob:goety:redstone_ministrosity,Redstone Ministrosity,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct raised by the Ministrous spell
+goety,mob:goety:stone_ministrosity,Stone Ministrosity,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct raised by the Ministrous spell
+goety,mob:goety:ice_golem,Ice Golem,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct raised by the Ice Golem spell or mold
+goety,mob:goety:grave_monstrosity,Grave Monstrosity,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a construct built from its mold
+goety,mob:goety:grave_cube,Grave Cube,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: thrown out by a Grave Monstrosity
+goety,mob:goety:redstone_cube,Redstone Cube,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: thrown out by a Redstone Monstrosity
+goety,mob:goety:haunt,Haunt,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a Grave Golem's haunt
+goety,mob:goety:poison_quill_vine,Poison Quill Vine,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: grown by the Overgrowth spell or a quick-grow seed
+goety,mob:goety:quick_growing_vine,Quick Growing Vine,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: grown by the Overgrowth spell or a quick-grow seed
+goety,mob:goety:poison_anemone,Poison Anemone,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: grown under water by the vines and the Wavewhisperer
+goety,mob:goety:quick_growing_kelp,Quick Growing Kelp,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: grown under water by the vines and the Wavewhisperer
+goety,mob:goety:cerberus,Cerberus,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a mount from the wolf totem
+goety,mob:goety:warg,Warg,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a mount from the wolf totem
+goety,mob:goety:skeletal_warg,Skeletal Warg,mob,5,Summoned: Goety's necromancy (Act 5),,,,keep,none,,verb: summon: a Warg's skeletal howl
+goety,mob:goety:inferno,Inferno,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,"verb: summon: the Apostle's fire minion, and the Blaze spell's"
+goety,mob:goety:tormentor,Tormentor,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Envioker's minion
+goety,mob:goety:irk,Irk,mob,5,Summoned by Goety's hostile casters in their structures,,,,keep,none,,verb: summon: the Vizier's minion

@@ -232,7 +232,7 @@ alexscaves,alexscaves:sweetish_fish_pink,Pink Sweetish Fish,item,5,cooked at the
 alexscaves,alexscaves:gelatin_pink,Pink Gelatin,item,5,cooked at the kitchen,exile:kitchen,cooking,30,keep,none,,food row (exile_core foods/alexscaves.json); food family to review
 alexscaves,mob:alexscaves:trilocaris,Trilocaris,mob,2,the Primordial Caves: cave water; level band 12-20,,,,keep,none,,tail: food; Systema Trilocaris primordialis (bestiary request)
 alexscaves,mob:alexscaves:subterranodon,Subterranodon,mob,2,the Primordial Caves: cave air; level band 12-20,,,,keep,none,,tameable flying mount; Systema Subterranodon volans (bestiary request)
-alexscaves,mob:alexscaves:vallumraptor,Vallumraptor,mob,2,the Primordial Caves: packs; level band 12-20,,,,keep,none,,tameable; Systema Vallumraptor velox (bestiary request)
+alexscaves,mob:alexscaves:vallumraptor,Vallumraptor,mob,2,the Primordial Caves: packs; level band 12-20,,,,keep,none,,"verb: tamed: hatched from its egg, a raptor pack that fights for you; tameable; Systema Vallumraptor velox (bestiary request)"
 alexscaves,mob:alexscaves:grottoceratops,Grottoceratops,mob,2,the Primordial Caves: herds; level band 12-20,,,,keep,none,,tough hide; tameable; Systema Grottoceratops speluncae (bestiary request)
 alexscaves,mob:alexscaves:relicheirus,Relicheirus,mob,2,the Primordial Caves: pewen groves; level band 12-20,,,,keep,none,,fells trees when fed soup; Systema Relicheirus falcatus (bestiary request)
 alexscaves,mob:alexscaves:tremorsaurus,Tremorsaurus,mob,2,the Primordial Caves: the caves' apex predator; level band 12-20,,,,keep,none,,tameable mount; Systema Tremorsaurus rex (bestiary request)

@@ -117,7 +117,7 @@ alexsmobs,mob:alexsmobs:bone_serpent,Bone Serpent,mob,5,Found in the nether; lev
 alexsmobs,mob:alexsmobs:bunfungus,Bunfungus,mob,7,Found in mushroom fields; level band 70,,,,keep,none,,Scientific name Fungilepus gigas
 alexsmobs,mob:alexsmobs:cachalot_whale,Cachalot Whale,mob,3,Found in deep ocean; level band 30,,,,keep,none,,Scientific name Physeter macrocephalus
 alexsmobs,mob:alexsmobs:caiman,Caiman,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Caiman crocodilus
-alexsmobs,mob:alexsmobs:capuchin_monkey,Capuchin Monkey,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Cebus capucinus
+alexsmobs,mob:alexsmobs:capuchin_monkey,Capuchin Monkey,mob,3,Found in jungle; level band 30,,,,keep,none,,verb: tamed: throws darts at the mobs you strike; Scientific name Cebus capucinus
 alexsmobs,mob:alexsmobs:catfish,Catfish,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Silurus glanis
 alexsmobs,mob:alexsmobs:cockroach,Cockroach,mob,0,Found in overworld; level band 1,,,,keep,none,,Scientific name Periplaneta americana
 alexsmobs,mob:alexsmobs:comb_jelly,Comb Jelly,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Mnemiopsis leidyi
@@ -128,7 +128,7 @@ alexsmobs,mob:alexsmobs:crocodile,Crocodile,mob,1,"Found in swamp, desert; level
 alexsmobs,mob:alexsmobs:crow,Crow,mob,0,Found in plains; level band 1,,,,keep,none,,Scientific name Corvus corone
 alexsmobs,mob:alexsmobs:devils_hole_pupfish,Devil's Hole Pupfish,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Cyprinodon diabolis
 alexsmobs,mob:alexsmobs:dropbear,Dropbear,mob,5,Found in nether wastes; level band 50,,,,keep,none,,Scientific name Thylarctos plummetus
-alexsmobs,mob:alexsmobs:elephant,Elephant,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Loxodonta africana
+alexsmobs,mob:alexsmobs:elephant,Elephant,mob,1,Found in savanna; level band 10,,,,keep,none,,"verb: mount: tamed and ridden, carries a chest; Scientific name Loxodonta africana"
 alexsmobs,mob:alexsmobs:emu,Emu,mob,3,Found in badlands; level band 30,,,,keep,none,,Scientific name Dromaius novaehollandiae
 alexsmobs,mob:alexsmobs:endergrade,Endergrade,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Tardivacuus endericus
 alexsmobs,mob:alexsmobs:enderiophage,Enderiophage,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Phagovacuus endericus
@@ -145,22 +145,22 @@ alexsmobs,mob:alexsmobs:gorilla,Gorilla,mob,3,Found in jungle; level band 30,,,,
 alexsmobs,mob:alexsmobs:grizzly_bear,Grizzly Bear,mob,1,Found in taiga; level band 10,,,,keep,none,,Scientific name Ursus arctos horribilis
 alexsmobs,mob:alexsmobs:guster,Guster,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Ventulus arenarius
 alexsmobs,mob:alexsmobs:hammerhead_shark,Hammerhead Shark,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Sphyrna mokarran
-alexsmobs,mob:alexsmobs:hummingbird,Hummingbird,mob,0,"Found in flower forest, forest; level band 1",,,,keep,none,,Scientific name Archilochus colubris
-alexsmobs,mob:alexsmobs:jerboa,Jerboa,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Jaculus jaculus
+alexsmobs,mob:alexsmobs:hummingbird,Hummingbird,mob,0,"Found in flower forest, forest; level band 1",,,,keep,none,,"verb: pollinator: pollinates flowers and crops; caught in a jar, gildable (#exile_core:gildable); Scientific name Archilochus colubris"
+alexsmobs,mob:alexsmobs:jerboa,Jerboa,mob,3,Found in desert; level band 30,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Jaculus jaculus"
 alexsmobs,mob:alexsmobs:kangaroo,Kangaroo,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Osphranter rufus
 alexsmobs,mob:alexsmobs:komodo_dragon,Komodo Dragon,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Varanus komodoensis
 alexsmobs,mob:alexsmobs:laviathan,Laviathan,mob,5,Found in the nether; level band 50,,,,keep,none,,Scientific name Magmachelys colossa
-alexsmobs,mob:alexsmobs:leafcutter_ant,Leafcutter Ant,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Atta cephalotes
+alexsmobs,mob:alexsmobs:leafcutter_ant,Leafcutter Ant,mob,3,Found in jungle; level band 30,,,,keep,none,,"verb: farms leaves into fungus at its anthill; caught in a jar, gildable (#exile_core:gildable); Scientific name Atta cephalotes"
 alexsmobs,mob:alexsmobs:lobster,Lobster,mob,3,Found in beach; level band 30,,,,keep,none,,Scientific name Homarus americanus
 alexsmobs,mob:alexsmobs:maned_wolf,Maned Wolf,mob,1,Found in savanna; level band 10,,,,keep,none,,Scientific name Chrysocyon brachyurus
-alexsmobs,mob:alexsmobs:mantis_shrimp,Mantis Shrimp,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Odontodactylus scyllarus
+alexsmobs,mob:alexsmobs:mantis_shrimp,Mantis Shrimp,mob,3,Found in ocean; level band 30,,,,keep,none,,verb: tamed: punches blocks and mobs on command; Scientific name Odontodactylus scyllarus
 alexsmobs,mob:alexsmobs:mimic_octopus,Mimic Octopus,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Thaumoctopus mimicus
 alexsmobs,mob:alexsmobs:mimicube,Mimicube,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Gelatinosus mimeticus
 alexsmobs,mob:alexsmobs:moose,Moose,mob,2,Found in taiga; level band 20,,,,keep,none,,Scientific name Alces alces
 alexsmobs,mob:alexsmobs:mudskipper,Mudskipper,mob,3,Found in mangrove swamp; level band 30,,,,keep,none,,Scientific name Periophthalmus barbarus
-alexsmobs,mob:alexsmobs:mungus,Mungus,mob,7,Found in mushroom fields; level band 70,,,,keep,none,,Scientific name Fungitalpa mungus
+alexsmobs,mob:alexsmobs:mungus,Mungus,mob,7,Found in mushroom fields; level band 70,,,,keep,none,,"verb: spreads its soil: fed a mushroom, turns the ground around it to mycelium or nylium; Scientific name Fungitalpa mungus"
 alexsmobs,mob:alexsmobs:murmur,Murmur,mob,3,Found in cave; level band 30,,,,keep,none,,Scientific name Phantasma susurrans
-alexsmobs,mob:alexsmobs:orca,Orca,mob,3,Found in ocean; level band 30,,,,keep,none,,Scientific name Orcinus orca
+alexsmobs,mob:alexsmobs:orca,Orca,mob,3,Found in ocean; level band 30,,,,keep,none,,verb: buff: Orca's Might to players swimming beside it; Scientific name Orcinus orca
 alexsmobs,mob:alexsmobs:platypus,Platypus,mob,1,Found in river; level band 10,,,,keep,none,,Scientific name Ornithorhynchus anatinus
 alexsmobs,mob:alexsmobs:potoo,Potoo,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Nyctibius griseus
 alexsmobs,mob:alexsmobs:raccoon,Raccoon,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Procyon lotor
@@ -180,8 +180,8 @@ alexsmobs,mob:alexsmobs:soul_vulture,Soul Vulture,mob,5,Found in soul sand valle
 alexsmobs,mob:alexsmobs:spectre,Spectre,mob,8,Found in the end; level band 80,,,,keep,none,,Scientific name Spectrimanta pellucida
 alexsmobs,mob:alexsmobs:straddler,Straddler,mob,5,Found in basalt deltas; level band 50,,,,keep,none,,Scientific name Magmambulus major
 alexsmobs,mob:alexsmobs:stradpole,Stradpole,mob,5,Found in basalt deltas; level band 50,,,,keep,none,,Scientific name Magmambulus major
-alexsmobs,mob:alexsmobs:sugar_glider,Sugar Glider,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Petaurus breviceps
-alexsmobs,mob:alexsmobs:sunbird,Sunbird,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Solavis aurea
+alexsmobs,mob:alexsmobs:sugar_glider,Sugar Glider,mob,0,Found in forest; level band 1,,,,keep,none,,"verb: tamed: a shoulder pet that glides; caught in a cage, gildable (#exile_core:gildable); Scientific name Petaurus breviceps"
+alexsmobs,mob:alexsmobs:sunbird,Sunbird,mob,2,Found in mountain; level band 20,,,,keep,none,,verb: buff: Sunbird's Blessing (slow fall) to players beneath it; Scientific name Solavis aurea
 alexsmobs,mob:alexsmobs:tarantula_hawk,Tarantula Hawk,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Pepsis grossa
 alexsmobs,mob:alexsmobs:tasmanian_devil,Tasmanian Devil,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Sarcophilus harrisii
 alexsmobs,mob:alexsmobs:terrapin,Terrapin,mob,0,Found in river; level band 1,,,,keep,none,,Scientific name Malaclemys terrapin
@@ -189,7 +189,7 @@ alexsmobs,mob:alexsmobs:tiger,Tiger,mob,3,Found in jungle; level band 30 (spawn 
 alexsmobs,mob:alexsmobs:toucan,Toucan,mob,3,Found in jungle; level band 30,,,,keep,none,,Scientific name Ramphastos toco
 alexsmobs,mob:alexsmobs:triops,Triops,mob,3,Found in desert; level band 30,,,,keep,none,,Scientific name Triops cancriformis
 alexsmobs,mob:alexsmobs:tusklin,Tusklin,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Sus glacialis
-alexsmobs,mob:alexsmobs:underminer,Underminer,mob,3,Found in cave; level band 30,,,,keep,none,,Scientific name Phantasma fodiens
+alexsmobs,mob:alexsmobs:underminer,Underminer,mob,3,Found in cave; level band 30,,,,keep,none,,verb: a cave spirit that mines the ores around it (alexsmobs:underminer_ores): follow one to ore; Scientific name Phantasma fodiens
 alexsmobs,mob:alexsmobs:void_worm,Void Worm,miniboss,8,Summoned by dropping a Mysterious Worm into the End's void; level band 80,,,,keep,none,,"Mid-boss. Drops its eye, mandible, beak and effigy; no core, no ladder rung. Scientific name Vermivacuus colossus"
 alexsmobs,mob:alexsmobs:warped_mosco,Warped Mosco,mob,5,Found in warped forest; level band 50,,,,keep,none,,Scientific name Culex monstrosus
 alexsmobs,mob:alexsmobs:warped_toad,Warped Toad,mob,5,Found in warped forest; level band 50,,,,keep,none,,Scientific name Bufo distortus
@@ -247,7 +247,7 @@ friendsandfoes,mob:friendsandfoes:illusioner,Illusioner,mob,2,Found in taiga; le
 friendsandfoes,mob:friendsandfoes:mauler,Mauler,mob,1,"Found in savanna, badlands; level band 10",,,,keep,none,,Scientific name Gulocrocus avidus
 friendsandfoes,mob:friendsandfoes:moobloom,Moobloom,mob,0,Found in flower forest; level band 1,,,,keep,none,,Scientific name Bos taurus floriferus
 friendsandfoes,mob:friendsandfoes:penguin,Penguin,mob,2,Found in snowy; level band 20,,,,keep,none,,Scientific name Spheniscus humboldti
-friendsandfoes,mob:friendsandfoes:rascal,Rascal,mob,1,Found in cave; level band 10,,,,keep,none,,Scientific name Furunculus ludens
+friendsandfoes,mob:friendsandfoes:rascal,Rascal,mob,1,Found in cave; level band 10,,,,keep,none,,"verb: hide and seek: found three times, it pays from friendsandfoes:gameplay/rascal_good_reward; Scientific name Furunculus ludens"
 friendsandfoes,mob:friendsandfoes:tuff_golem,Tuff Golem,mob,3,Found in overworld; level band 30,,,,keep,none,,Scientific name Golemus tofaceus
 friendsandfoes,mob:friendsandfoes:wildfire,Wildfire,miniboss,5,Its citadel in the Nether; it wakes when you enter. Shields of four blazes; level band 50,,,,keep,none,,"Mid-boss. Drops blaze rods and its crown fragments; no core, no ladder rung. Scientific name Flammator dominus"
 naturalist,mob:naturalist:alligator,Alligator,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Alligator mississippiensis
@@ -365,8 +365,8 @@ crittersandcompanions,mob:crittersandcompanions:ferret,Ferret,mob,0,"Spawns: pla
 crittersandcompanions,mob:crittersandcompanions:koi_fish,Koi,mob,0,Spawns: rivers,,,,keep,none,,Fish; a school gives luck (Fishing)
 crittersandcompanions,mob:crittersandcompanions:dragonfly,Dragonfly,mob,0,"Spawns: rivers, swamps, lush caves; tamed with spider eyes",,,,keep,none,,Wings (jumping spider taming); a pet that wears armour
 crittersandcompanions,mob:crittersandcompanions:leaf_insect,Leaf Insect,mob,0,"Spawns: forests, jungles",,,,keep,none,,Ambient; dances to music
-crittersandcompanions,mob:crittersandcompanions:stick_bug,Stick Bug,mob,0,"Spawns: forests, lush caves",,,,keep,none,,Ambient
-crittersandcompanions,mob:crittersandcompanions:ladybug,Ladybug,mob,0,Spawns: flowers,,,,keep,none,,Garden helper
+crittersandcompanions,mob:crittersandcompanions:stick_bug,Stick Bug,mob,0,"Spawns: forests, lush caves",,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Ambient"
+crittersandcompanions,mob:crittersandcompanions:ladybug,Ladybug,mob,0,Spawns: flowers,,,,keep,none,,verb: tamed: a companion with a healing aura; Garden helper
 crittersandcompanions,mob:crittersandcompanions:roly_poly,Roly-Poly,mob,0,"Spawns: forests, swamps, lush caves",,,,keep,none,,Ambient; bait
 crittersandcompanions,mob:crittersandcompanions:weevil,Acorn Weevil,mob,0,"Spawns: forests, lush caves; tamed with acorns",,,,keep,none,,Companion that throws dirt
 crittersandcompanions,mob:crittersandcompanions:stag_beetle,Stag Beetle,mob,0,"Spawns: forests, lush caves; tamed with berries",,,,keep,none,,Hard-hitting companion
@@ -656,20 +656,20 @@ spawn,mob:spawn:stranded,Stranded,mob,3,Found in ocean; level band 30,,,,keep,no
 spawn,mob:spawn:sunfish,Sunfish,mob,3,"Found in cold ocean, lukewarm ocean, deep cold ocean, deep lukewarm ocean; level band 30",,,,keep,none,,Scientific name Mola mola
 spawn,mob:spawn:tuna,Tuna,mob,3,"Found in deep ocean, deep cold ocean; level band 30",,,,keep,none,,Scientific name Thunnus thynnus
 species,mob:species:bewereager,Bewereager,mob,1,Found in overworld; tamed wolves turn on full-moon nights; level band 10,,,,keep,none,,Scientific name Castor lycanthropus. Hostile; drops werefang and iron
-species,mob:species:birt,Birt,mob,0,Found in birch and flower forests (birted birch trees); level band 1,,,,keep,none,,Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs
+species,mob:species:birt,Birt,mob,0,Found in birch and flower forests (birted birch trees); level band 1,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs"
 species,mob:species:cliff_hanger,Cliff Hanger,mob,1,Found in overworld stone and cliffs; level band 10,,,,keep,none,,Scientific name Pendulator insidians rupestris. Hostile ambusher; drops coil
 species,mob:species:cruncher,Cruncher,mob,2,"Found in hatched from a cruncher egg (dig sites, epic finds); level band 20",,,,keep,none,,"Scientific name Frangosaurus vorax. Fed meat, it hunts and coughs up pellets of its kills' drops"
 species,mob:species:deepfish,Deepfish,mob,1,Found in underground water; level band 10,,,,keep,none,,Scientific name Abyssopiscis ululans. Bucketable; drops slime
 species,mob:species:droul,Droul,mob,2,Found in overworld; besieges at night; level band 20,,,,keep,none,,Scientific name Ghula sanguinaria. Hostile
-species,mob:species:flaminco,Flaminco,mob,1,"Found in swamp, mangrove swamp, river, beach; level band 10",,,,keep,none,,Scientific name Phoenicopterus gyrans. No loot table
+species,mob:species:flaminco,Flaminco,mob,1,"Found in swamp, mangrove swamp, river, beach; level band 10",,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Phoenicopterus gyrans. No loot table"
 species,mob:species:ghoul,Ghoul,mob,3,Found in overworld at night; level band 30,,,,keep,none,,Scientific name Ghula vigilans. Hostile
 species,mob:species:goober,Goober,mob,1,Found in hatched from a petrified egg (paleontology dig sites); level band 10,,,,keep,none,,Scientific name Sternutosaurus somnolentus. Its sneeze (goober goo) turns blocks alphacene
 species,mob:species:leaf_hanger,Leaf Hanger,mob,1,"Found in swamp, mangrove swamp, lush caves; level band 10",,,,keep,none,,Scientific name Pendulator insidians frondicola. Hostile ambusher; drops coil
-species,mob:species:limpet,Limpet,mob,1,Found in cave stone (not the deep dark); level band 10,,,,keep,none,,"Scientific name Gemmipatella lapidaria. Rockhounding: a plain shell, no ore (mechanic row)"
+species,mob:species:limpet,Limpet,mob,1,Found in cave stone (not the deep dark); level band 10,,,,keep,none,,"verb: collect: caught in a jar or cage; one natural spawn in 400 comes gilded (#exile_core:gildable, #457); Scientific name Gemmipatella lapidaria. Rockhounding: a plain shell, no ore (mechanic row)"
 species,mob:species:mammutilation,Mammutilation,mob,5,"Found in remnants in frozen peaks, ice spikes, frozen rivers and oceans; woken by lightning; level band 50",,,,keep,none,,Scientific name Mammuthus fulminatus. Gives ichor; kin of Naturalist's mammoth
 species,mob:species:quake,Quake,mob,3,Found in overworld at night; level band 30,,,,keep,none,,Scientific name Tremor percussor. Hostile; drops the kinetic core and the Spawner disc
 species,mob:species:spectre,Spectre,mob,2,Found in the Spectralibur Chamber (forests); released by Spectralibur; level band 20,,,,keep,none,,Scientific name Phantasma gladiatorium. Hostile; drops broken links
-species,mob:species:fracture,Fracture,mob,2,Overworld: very rarely breaks out where a block is broken or a portal lights; level band 20,,,,keep,none,,Scientific name Fractor discophagus. Changes what it is given (Species' fractured recipes); bestiary page (#644)
+species,mob:species:fracture,Fracture,mob,2,Overworld: very rarely breaks out where a block is broken or a portal lights; level band 20,,,,keep,none,,"verb: transforms: hand it a music disc and it gives back the Fractured disc (species:gameplay/fracture); appears at random where blocks break, things explode or die; Scientific name Fractor discophagus. Changes what it is given (Species' fractured recipes); bestiary page (#644)"
 species,mob:species:springling,Springling,mob,1,Found in hatched from a springling egg (dig sites); level band 10,,,,keep,none,,Scientific name Spiracollis extensibilis. Tamed with saplings
 species,mob:species:stackatick,Stackatick,mob,1,"Found in badlands, savanna; level band 10",,,,keep,none,,"Scientific name Cumulixodes turritus. Tamed with honeycomb, bred on honeycomb blocks"
 species,mob:species:treeper,Treeper,mob,3,Found in old growth spruce and pine taiga; level band 30,,,,keep,none,,Scientific name Silvambulus pinifer. Drops the ancient pinecone
@@ -719,7 +719,7 @@ mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in te
 mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 30",,,,keep,none,,Scientific name Drakon minor
 mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 10",,,,keep,none,,Scientific name Koboldus palustris
 mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,keep,none,,Scientific name Koboldus palustris bellator
-mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Equus alatus
+mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,keep,none,,"verb: mount: a flying horse, tamed and ridden; Scientific name Equus alatus"
 mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,1,Found in swamp; level band 10,,,,keep,none,,Scientific name Amanita ambulans
 species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
