@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "jd_resource_nodes"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "jd_resource_nodes:ore_node",
+  "config": {
+    "ores": [
+      "minecraft:gold_ore",
+      "minecraft:deepslate_gold_ore"
+    ]
+  }
+}

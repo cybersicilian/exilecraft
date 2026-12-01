@@ -1,14 +1,11 @@
 package io.github.stainlessstasis.satiscraftory.command;
 
+import com.jamming_dino.jd_resource_nodes.api.NodeFinder;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
-import io.github.stainlessstasis.satiscraftory.registry.world.ResourceNodeType;
-import io.github.stainlessstasis.satiscraftory.registry.world.SCResourceNodes;
-import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeData;
-import io.github.stainlessstasis.satiscraftory.resource_node.SavedResourceNode;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -19,14 +16,18 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
+/**
+ * {@code /findnode <kind>}: the five nearest known Resource Nodes nodes of a kind ({@code iron}, {@code tin}, ...), at
+ * any distance, from Resource Nodes' node index (#1271). Operators only.
+ */
 @EventBusSubscriber(modid = Satiscraftory.MODID)
 public class ResourceNodeCommand {
 
     private static final SuggestionProvider<CommandSourceStack> TYPE_SUGGESTIONS = (ctx, builder) ->
-            SharedSuggestionProvider.suggest(SCResourceNodes.TYPES.stream().map(ResourceNodeType::getName), builder);
+            SharedSuggestionProvider.suggest(NodeFinder.kinds().stream().map(NodeFinder.Kind::name), builder);
 
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
@@ -39,21 +40,15 @@ public class ResourceNodeCommand {
 
     private static int execute(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         String typeName = StringArgumentType.getString(context, "type");
-        ResourceNodeType type = SCResourceNodes.byName(typeName);
-        if (type == null) {
+        NodeFinder.Kind kind = NodeFinder.byName(typeName).orElse(null);
+        if (kind == null) {
             context.getSource().sendFailure(Component.literal("Unknown resource node type: " + typeName));
             return 0;
         }
 
         ServerPlayer player = context.getSource().getPlayerOrException();
         BlockPos playerPos = player.blockPosition();
-        ResourceNodeData data = ResourceNodeData.get(player.serverLevel());
-
-        List<SavedResourceNode> matches = data.getNodesOfType(type).stream()
-                .filter(node -> node.pos().dimension().equals(player.level().dimension()))
-                .sorted(Comparator.comparingDouble(node -> node.pos().pos().distSqr(playerPos)))
-                .limit(5)
-                .toList();
+        List<NodeFinder.Found> matches = NodeFinder.nearest(player.serverLevel(), playerPos, 0, kind.item(), 5);
 
         if (matches.isEmpty()) {
             context.getSource().sendSuccess(() -> Component.literal("No known " + typeName + " nodes in this dimension"), false);
@@ -62,9 +57,10 @@ public class ResourceNodeCommand {
 
         context.getSource().sendSuccess(() -> {
             StringBuilder string = new StringBuilder("Nearest " + typeName + " nodes:");
-            for (SavedResourceNode node : matches) {
-                BlockPos pos = node.pos().pos();
-                string.append(String.format("\n %s (%.0f blocks)", pos.toShortString(), Math.sqrt(pos.distSqr(playerPos))));
+            for (NodeFinder.Found node : matches) {
+                BlockPos pos = node.pos();
+                string.append(String.format("\n %s, %s (%.0f blocks)", pos.toShortString(),
+                        node.purity().name().toLowerCase(Locale.ROOT), Math.sqrt(pos.distSqr(playerPos))));
             }
             return Component.literal(string.toString());
         }, false);

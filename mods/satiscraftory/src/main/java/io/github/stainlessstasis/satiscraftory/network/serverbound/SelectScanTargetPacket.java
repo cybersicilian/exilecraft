@@ -1,14 +1,12 @@
 package io.github.stainlessstasis.satiscraftory.network.serverbound;
 
+import com.jamming_dino.jd_resource_nodes.api.NodeFinder;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
-import io.github.stainlessstasis.satiscraftory.registry.world.ResourceNodeType;
-import io.github.stainlessstasis.satiscraftory.registry.world.SCResourceNodes;
 import io.github.stainlessstasis.satiscraftory.item.ResourceScannerItem;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
@@ -32,13 +30,9 @@ public record SelectScanTargetPacket(ResourceLocation nodeTypeId) implements Cus
         context.enqueueWork(() -> {
             if (!(player.getMainHandItem().getItem() instanceof ResourceScannerItem)) return;
 
-            ResourceNodeType type = SCResourceNodes.byNodeId(packet.nodeTypeId());
-            if (type == null) return;
-
-            ResourceScannerItem.setSelectedType(player, packet.nodeTypeId());
-            if (player.level() instanceof ServerLevel serverLevel) {
-                ResourceScannerItem.performScan(player, serverLevel, type);
-            }
+            // The target is a kind of Resource Nodes node, by what it yields (#1271).
+            NodeFinder.byItem(packet.nodeTypeId()).ifPresent(kind ->
+                    ResourceScannerItem.performScan(player, player.serverLevel(), kind));
         });
     }
 }

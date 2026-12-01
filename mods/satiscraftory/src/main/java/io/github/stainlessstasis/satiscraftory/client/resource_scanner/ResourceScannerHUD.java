@@ -5,8 +5,6 @@ import io.github.stainlessstasis.manifold.menu.GuiColors;
 import io.github.stainlessstasis.satiscraftory.client.HudColors;
 import io.github.stainlessstasis.satiscraftory.network.clientbound.ResourceScanResultPacket;
 import io.github.stainlessstasis.satiscraftory.registry.SCSounds;
-import io.github.stainlessstasis.satiscraftory.registry.world.ResourceNodeType;
-import io.github.stainlessstasis.satiscraftory.registry.world.SCResourceNodes;
 import io.github.stainlessstasis.satiscraftory.item.ResourceScannerItem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -15,9 +13,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.client.gui.LayeredDraw;
@@ -60,8 +61,10 @@ public final class ResourceScannerHUD implements LayeredDraw.Layer {
             pingedNodes.clear();
         }
 
-        ResourceNodeType type = SCResourceNodes.byNodeId(ClientResourceScanState.getNodeTypeId());
-        ItemStack markerIcon = new ItemStack(type != null ? type.getResourceBlock().asItem() : Items.BARRIER);
+        // The scan's id is what the scanned nodes yield (#1271).
+        ResourceLocation scanned = ClientResourceScanState.getNodeTypeId();
+        Item yield = scanned == null ? Items.AIR : BuiltInRegistries.ITEM.get(scanned);
+        ItemStack markerIcon = new ItemStack(yield == Items.AIR ? Items.BARRIER : yield);
 
         int screenWidth = mc.getWindow().getGuiScaledWidth();
         int centerX = screenWidth / 2;

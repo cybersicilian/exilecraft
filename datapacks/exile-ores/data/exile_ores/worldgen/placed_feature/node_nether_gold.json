@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "jd_resource_nodes"
+    }
+  ],
+  "feature": "exile_ores:node_nether_gold",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 256
+    }
+  ]
+}

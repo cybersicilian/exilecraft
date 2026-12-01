@@ -19,6 +19,7 @@
     "stretch": 3.0,
     "pressurizer_rated_draw_fe": 128
   },
+  "ore_replacement_enabled": false,
   "impure_weight": 60,
   "normal_weight": 30,
   "pure_weight": 10,

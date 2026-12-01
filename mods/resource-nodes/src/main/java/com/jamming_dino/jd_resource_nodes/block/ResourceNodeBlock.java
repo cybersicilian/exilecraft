@@ -29,6 +29,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
@@ -125,6 +127,12 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
         }
 
         // 4. Normal Mining -> REGENERATE
+        // Friendsgiving fork (FORK.md, change 8): the event for this break is cancelled below, so listeners after this
+        // one never see it. A harvest is mining the ore, so post the ore's own break: skill XP (Exile Core's Mining),
+        // exposure and claims see it as they would the ore, and a listener that refuses it refuses the harvest.
+        if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, readyBlock.defaultBlockState(), player)).isCanceled()) {
+            return false;
+        }
         // Loop drops based on tier
         if (canHarvest) dropConfiguredLoot(level, pos, tier.getDropCount());
         deplete(level, pos, state);

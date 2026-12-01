@@ -28,7 +28,8 @@ Mod id and namespace `jd_resource_nodes`; package `com.jamming_dino.jd_resource_
 - One block entity type for all nodes: `jd_resource_nodes:resource_node_be`.
 - Items: `jd_resource_nodes:node_configurator` (upstream's op tool that opens the node manager screen).
 - Fork: block, item and block entity type `jd_resource_nodes:node_pressurizer`.
-- Feature `jd_resource_nodes:ore_to_node` (biome modifiers `ore_to_node_overworld`, `ore_to_node_nether`), attachment
+- Feature `jd_resource_nodes:ore_to_node` (biome modifiers `ore_to_node_overworld`, `ore_to_node_nether`); fork: feature
+  `jd_resource_nodes:ore_node` (change 7, no biome modifier of its own); attachment
   `jd_resource_nodes:scanner_data`, creative tab `jd_resource_nodes:general`.
 - Config: `config/jd_resource_nodes.json` (Gson, upstream's own file, not a NeoForge TOML).
 
@@ -111,13 +112,43 @@ fork").
    own clock, and settles the strain it owes with `addStrain` whenever both are loaded. A node that strain spends turns
    to its base block and stays spent, as after a hand harvest, and the pressurizer revives it the same way.
 
+7. **Placement by data, the pack's per act ring** (#1221; `world/OreNodeFeature`, feature `jd_resource_nodes:ore_node`).
+   Config `{"ores": [block ids or a #tag]}`: per placement it picks one block of those ores in the placement's chunk,
+   uniformly at random (one pass, reservoir sampling; sections whose palette lacks the ores are skipped), and turns it
+   into that ore's node, purity rolled from the config's weights; disabled nodes are skipped. Built-in nodes are found
+   by their ore, custom nodes by their configured `ready_block` id (so the lookup does not depend on block
+   registration order). The mod knows no world layout: where and how often is the placed feature's placement. The pack
+   places it from `datapacks/exile-ores` (written by `datapacks/tools/gen_ores.py`, table `ore_table.json` key `nodes`):
+   one placed feature per ore, `exile_ores:node_<ore>`, a `rarity_filter` of 256 chunks (a node of each ore every 250-odd
+   blocks) and Exile Wilderness's `exile_wilderness:ring` filter set to the ring of the ore's act (wake 0, settling 1-2,
+   frontier 3-4, hardlands 5-6, outlands 7-9), so an ore's nodes appear in its ring and beyond, never nearer spawn. The
+   Nether's quartz, gold and debris nodes take no ring (the dimension is its act). Upstream's global replacement
+   (`OreToNodeFeature`, 1 in `ore_replacement_chance` ore blocks, built-in nodes only) stays in the jar, off in the
+   pack (`ore_replacement_enabled: false`). Resource Nodes carries no Exile dependency: the ring filter is named only in
+   the pack's data, under a `mod_loaded` condition.
+8. **A harvest is mining the ore** (#1222; `ResourceNodeBlock.handlePlayerBreak`). Upstream cancels the break event of a
+   hand harvest (the block stays, as its base block), so listeners after it never saw the break: Exile Core's Mining
+   XP (`WorkEvents`, lowest priority, cancelled events skipped) paid nothing. Before a normal harvest the fork posts a
+   `BlockEvent.BreakEvent` for the node's ready block (the ore) at the node's position, the convention RightClickHarvest
+   already uses for crops: every break listener (skill XP, exposure, claims) sees mining the ore, and if one cancels it
+   the harvest does not happen. No dependency either way: Exile Core keys its Mining XP on `#c:ores`, which the ore
+   blocks carry. Removing a node (sneak, creative) is an ordinary break of the node block and posts nothing extra.
+9. **The node index and `api/NodeFinder`** (#1271; `world/NodeIndex`). A per-dimension saved index of every node the
+   level has loaded: position, yield and purity. A node's block entity adds itself in `onLoad` (server side, enabled
+   nodes only) and removes itself in `setRemoved` unless the chunk is unloading (`onChunkUnloaded` sets a flag), so a
+   node broken for good leaves and one in an unloaded chunk stays known; a drill's revive (remove, then re-place)
+   comes back on the re-place. `NodeFinder.kinds()` lists the kinds of node (one per yield, enabled in the config,
+   either side) and `NodeFinder.nearest(level, from, range, item, max)` the nearest known nodes of a yield; an entry
+   whose chunk is loaded but holds no node is dropped on the way. Nothing loads or scans a chunk. Satiscraftory's
+   resource scanner and `/findnode` read it. GameTests (`gametest/NodePlacementGameTest`, written 2026-11-30, not yet
+   run): the ore-node feature turns a listed ore into its node, and a loaded node is found until it leaves the world.
+
+10. **Load order for custom nodes.** Custom nodes resolve their `ready_block` and output while blocks register, so `neoforge.mods.toml` declares optional `ordering="AFTER"` dependencies on the mods whose ores the pack's nodes wrap (Create, Exile Wilderness, Oritech, TFMG, Chemlib). Without it, alphabetical order put `jd_resource_nodes` before `oritech` and `tfmg`, and the nickel and lead nodes fell back to stone.
+
 ## Still to do (follow-ups)
 
 - **Done 2026-11-30:** the pressurizer's recipe (`tools/progression/big_recipes/jd_resource_nodes.json`), the ledger
   rows (`factory-sim.csv`, from `gen_minetorio.py`) and `pack/config/jd_resource_nodes.json`.
-- **Placement in the act rings** (#1221). Upstream turns 1 in `ore_replacement_chance` (1000) vanilla ores into nodes,
-  everywhere, built-in nodes only. Per-ring placement of the pack's ores (a node every few hundred blocks) needs Exile
-  Core's rings or the ore pack (`datapacks/exile-ores`).
-- **Mining XP on a node harvest** (#1222). Upstream cancels the break event for a harvest, so Exile Core's Mining XP on block
-  break may not fire; check and, if so, post the XP from `handlePlayerBreak`.
+- **Done 2026-11-30, unrun:** placement in the act rings (#1221, change 7).
+- **Done 2026-11-30, unrun:** Mining XP on a node harvest (#1222 part 1, change 8).
 - **Art** for the node pressurizer (#1222) (vanilla-style original, not a recolour).

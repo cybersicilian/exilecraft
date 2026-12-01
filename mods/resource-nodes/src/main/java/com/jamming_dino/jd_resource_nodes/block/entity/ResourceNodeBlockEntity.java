@@ -1,13 +1,16 @@
 package com.jamming_dino.jd_resource_nodes.block.entity;
 
+import com.jamming_dino.jd_resource_nodes.NodeActivationState;
 import com.jamming_dino.jd_resource_nodes.ResourceNodes;
 import com.jamming_dino.jd_resource_nodes.ResourceNodesConfig;
 import com.jamming_dino.jd_resource_nodes.block.ResourceNodeBlock;
 import com.jamming_dino.jd_resource_nodes.strain.NodeStrain;
 import com.jamming_dino.jd_resource_nodes.strain.Purity;
+import com.jamming_dino.jd_resource_nodes.world.NodeIndex;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -76,6 +79,30 @@ public class ResourceNodeBlockEntity extends BlockEntity {
         double after = ResourceNodesConfig.strain().relieve(strain, relief);
         if (after != before) setStrain(after);
         return before - after;
+    }
+
+    // --- Friendsgiving fork (FORK.md, change 9): the node index (NodeIndex, read through api/NodeFinder) ---
+
+    private boolean unloading;
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level instanceof ServerLevel server && getBlockState().getBlock() instanceof ResourceNodeBlock block
+                && NodeActivationState.isNodeEnabled(server, block)) {
+            NodeIndex.get(server).put(worldPosition, new NodeIndex.Entry(block.getOutputItemId(), purity()));
+        }
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        unloading = true;
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (!unloading && level instanceof ServerLevel server) NodeIndex.get(server).remove(worldPosition);
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, ResourceNodeBlockEntity be) {
