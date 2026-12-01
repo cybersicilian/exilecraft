@@ -148,8 +148,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: the Lens tour and GameTests, then halls, atrium, traps and deeper layers.
 - [#1458](https://github.com/cybersicilian/exilecraft/issues/1458) Fruit woods: boot look and index regen; #1468 stumps and crates for seven pack woods.
 - [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) Tighten the content in phases ([TIGHTENING.md](docs/progression/TIGHTENING.md)).
-- [#1405](https://github.com/cybersicilian/exilecraft/issues/1405) Finer advancements: #1407 and #1408 act lanes, #1409 and #1411 trade lanes, #1410 the coverage check.
-- [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) Progression on advancements in game; #1372 Acts 1-3 nodes, #1376 Acts 4-10 in every pillar, #262 party, #907 triggers, #260 nodes waiting on content.
+- [#1405](https://github.com/cybersicilian/exilecraft/issues/1405) Finer advancements: #1408 Acts 8-10, #1409 and #1411 trade lanes.
+- [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) Progression on advancements in game; #1372 Acts 1-3 nodes, #262 party, #907 triggers, #260 nodes waiting on content.
 - [#1478](https://github.com/cybersicilian/exilecraft/issues/1478) Vanilla 1.21 systems ([design calls](docs/progression/design-calls-vanilla-systems.md)), #1478-#1491: archaeology, sniffer crops, critter buckets, froglights, vaults, damage types, trophies, attribute passives, gravity brews, sculk, dripstone, signal smoke, patina, the sculk XP check.
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
 - [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) Systema: re-run the creature audit with `--log` after the next full pack boot (six mods pinned 2026-12-01 unscanned).
@@ -176,7 +176,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1323](https://github.com/cybersicilian/exilecraft/issues/1323) Wake Hall: client look at the Specimen Glass and Reckoning Board; their redesign is #1522.
 - [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) Wake Hall library and placeable books: client look and their two GameTests.
 - [#1522](https://github.com/cybersicilian/exilecraft/issues/1522) The Wake Hall's ancient devices, redrawn for the barrow crypt: Ian's look.
-- [#1384](https://github.com/cybersicilian/exilecraft/issues/1384) Content rules audit: #1384 one kitchen, #1385, #1386, #1387, #1388 blocked recipes, #1389 smooth the curve, #1390, #1398; Ian's calls #1391.
+- [#1385](https://github.com/cybersicilian/exilecraft/issues/1385) Content rules audit: #1385 late-tech tiers, #1386 material roles, #1590 kitchen duplicates, #1387, #1388 blocked recipes, #1389 smooth the curve, #1390, #1398; Ian's calls #1391.
 - [#1092](https://github.com/cybersicilian/exilecraft/issues/1092) Pacing: #1092 Act 6, #1093 act_audit flags, #1086 soft gates in world, #1380 Acts 7, 9, 10 content, #1381 pepper merge.
 - [#1139](https://github.com/cybersicilian/exilecraft/issues/1139) Factory simulation ([simulation-engine.md](docs/simulation-engine.md)): #1273 run list and #1225 client look close #1141, #1144, #1146, #1271, #1327, #1335; calls #1328, #1336; to build #1145, #1147, #1224, #1194, #1195.
 - [#1116](https://github.com/cybersicilian/exilecraft/issues/1116) Factory-game additions: #1116 drive shards, #1117 FE breakers, #1118 geothermal vents, #1115 pollution.
