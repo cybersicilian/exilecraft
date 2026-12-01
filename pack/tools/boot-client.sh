@@ -34,7 +34,7 @@ TIMEOUT="${CLIENT_TIMEOUT:-900}"
 
 # One modded Minecraft per machine (tools/game-slot): wait for the slot before booting.
 "$ROOT/tools/game-slot/game-slot.sh" boot-client || exit 1
-if [ "${EXILE_GAME_SLOTS:-1}" -le 1 ] && pgrep -f "XstartOnFirstThread" >/dev/null; then
+if [ "${EXILE_GAME_SLOTS:-1}" -le 1 ] && pgrep -f "^[^ ]*java .*-XstartOnFirstThread" >/dev/null; then
   echo "A Minecraft client is already running; boot-client.sh needs the client slot." >&2
   exit 2
 fi
