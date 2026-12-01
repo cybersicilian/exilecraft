@@ -35,15 +35,15 @@ agents work in this repository at once.
 - Before you stop: file an issue for whatever is left, rewrite HANDOFF.md's Current state, call `merge_handoff` (or
   `pass_handoff` if you're stopping unfinished), and update MASTER-HANDOFF.md's row for your work.
 
-**Where things stand (30 Nov night):**
+**Where things stand (1 Dec, about 21:30 MST):**
 - The pack is branded Exilecraft. `main` loads, with cut-id pruning off (`pack/config/exile_compat/unload.json` `enabled: []`) because pruning all
   120 mods crashed mod loading (#1297). The keep-list fix sits uncommitted in `~/Documents/Projects/fg27-build/fps-tour`.
 - 8 GB smoothness is measured: 0 full GCs at join, 5.78 GB idle live set (docs/memory-budget.md). Three FPS fixes
   landed unmeasured (docs/performance.md § Results); measuring them is open, as is capping Ultra on Retina screens. World generation is serial and stalls fast flight
   (#1317).
-- MineTorio stays, narrowed: bot network, turrets, walls, radar and artillery come back; the biters are played up for
-  horror. Resource Nodes is being cut and Satiscraftory's ore patches tweaked. The "Drop MineTorio and re-point the
-  biter raids" chat owns this; don't duplicate it.
+- MineTorio stays, narrowed (bot network, turrets, walls, radar, artillery; biters played for horror). Resource
+  Nodes is cut and Satiscraftory's miners read real ore. Alchemy runs in 3D (fields blend, no reagent keys). All of it
+  is compiled, not booted: Ian's game-slot hold is on.
 - Ian plays the "Friendsgiving 2027 · everything (test)" profile, refreshed by
   `pack/tools/install-instance.sh ~/Documents/Projects/fg27-build/instances/fg27-test-all`. Never run it while his
   client is open (the script refuses anyway).
