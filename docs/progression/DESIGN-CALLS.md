@@ -4506,3 +4506,19 @@ Mining, Engineering, Construction). Calls made with defaults:
 3. **Apiary stays its own tab; Husbandry is livestock and genetics. Critters keeps kept critters; Foraging is wild
    plants.** One verb, one node, one tab.
 4. **A skill level is never a node alone**: a trade capstone may pair a doing criterion with the act's skill band.
+
+## Pickpocketing (#1430; 2026-12-01)
+
+Calls made with defaults while building the mechanic (Core `pickpocket/`, `PickpocketRules`):
+
+1. **Bystanders roll too.** Everyone `Sight.witnesses` lists rolls the same catch odds as the mark; a catch by a
+   bystander alone lets the lift through but is reported. Players never count as witnesses (co-op).
+2. **Every noticed lift is reported**, hostiles' included; the law (#1427) decides which victims count. A plant takes
+   nothing, so it is never reported, only grudged when the mark catches it.
+3. **Grudges come from the mark only**, scaled by `grudge_caught`; Innocent Face waives the grudge and the report once
+   a day.
+4. **Pockets are finite**: four, filled from `<ns>:pickpocket/<entity>` loot tables and topped up a day after the last
+   fill. Townsfolk carry a few copper coins among their things (coins enter from loot, rule 7); a boss's single
+   Master Thief pocket is one roll of its own drops and never refills.
+5. **Bump** lifts from any side at half the time; **Shadow** is ten seconds following a townsperson at 4-16 blocks,
+   then a minute unseen by them; **Reverse Pickpocket** plants `#exile_core:pickpocket/bombs` (TNT) lit, riding the foe.
