@@ -1755,6 +1755,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:electric_heater",
+      "act": 3,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:geothermal_vent",
       "act": 7,
       "change": "keep"

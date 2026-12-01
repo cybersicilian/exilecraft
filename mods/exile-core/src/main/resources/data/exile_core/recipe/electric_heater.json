@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "PPPP",
+    "BSSB",
+    "BBBB"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/copper"
+    },
+    "S": {
+      "item": "createaddition:copper_spool"
+    },
+    "B": {
+      "item": "tfmg:fireproof_brick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_core:electric_heater"
+  }
+}

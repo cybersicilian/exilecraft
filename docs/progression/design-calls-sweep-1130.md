@@ -1999,3 +1999,33 @@ The #1326 shape, applied to the last act: `tools/advancements/tabs/hollow_star.j
 2. **Ramps from the palette**: foliage (beach and coconut), rope (coconut rachis), biomass (fan), the grey leaves
    ramp (date). The sapling and the leaves block keep each mod's own leaves texture.
 
+## Electric Heater (#1343; lane heater105)
+
+Call 1 of [design-calls-power-tiers.md](design-calls-power-tiers.md): re-feed one part of a heat line. Code: Exile Core
+`power.ElectricHeater` and `ElectricHeaterBlockEntity` (registered from `compat.CreateCompat`, since the block carries
+Create's own heat property); rates in exile-rules `units.ElectricHeat`.
+
+1. **One verb: heats from a wire.** FE on any side fills a one-second buffer (500 FE). While a basin stands on it or a
+   turning fan's air passes through it, it draws 25 FE/t (a burner's 50 kW) and is Heated (Create's KINDLED). With no
+   user it draws nothing and goes cold, so an idle line costs no power. It looks for a user once a second.
+2. **Create reads it with no mixin.** It carries `BlazeBurnerBlock.HEAT_LEVEL`, which the basin reads below itself.
+   For the fan it is in `create:fan_processing_catalysts/blasting` (Create wants FADING or more, so a cold heater is no
+   catalyst) and `create:fan_transparent` (it is a full cube, and the air must pass on to the items beyond it). A fan
+   counts as a user when its air current's bounds hold the heater and it turns; the scan runs 20 blocks along each
+   axis, Create's own fan reach.
+3. **Never a boiler heater.** It is in neither Create's `BoilerHeater` registry nor `create:passive_boiler_heaters`, so a
+   boiler over it reads no heat (rule 5; the motor stays the one way from FE to rotation).
+4. **The beam face is kept free.** Its FE face answers every side but the null one, which is how Oritech's laser asks;
+   a beam therefore never fills the wire buffer, and #1344 can give the beam its own road to Superheated.
+5. **Recipe:** ring 4 (4x3) at the workbench, Act 3, Engineering 15: four copper plates over two copper spools (the
+   coil) set in six fireproof bricks (the lining). Build XP 8, the electric pump's.
+6. **Feedback** (Cues, no text): coming on, a fire-charge puff and a few flames; going off, a wisp of smoke. While hot,
+   flames flicker over the grille and the coil ticks. Textures show the coil dull, ember (Heated) or blue-white
+   (Superheated, for #1344).
+7. **Art** from `tools/textures/fe_machines.py`: fireproof brick courses between copper bands with a barred grille over
+   the coil; a copper top round a square-wound coil; a plain copper underside.
+8. **Tests** (not run: agent test runs are on hold): exile-rules `ElectricHeatTest` (passes); GameTests in
+   `compat.ElectricHeaterGameTest` (batch `exile_electric_heater`, needs Create: `-PwithIntegratedFarming`):
+   `aWiredHeaterUnderABasinMixesBrass`, `anUnwiredHeaterMixesNothing`, `aFanThroughAWiredHeaterBlasts`,
+   `itNeverHeatsABoiler`.
+9. **create-core hook 1** (the coal burner's look) is not touched: the heater is its own block, not a burner reskin.

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.boost.MachineBoosts;
+import com.cybersicilian.exile_core.power.ElectricHeater;
 import com.cybersicilian.exile_core.power.GeothermalVents;
 import com.cybersicilian.exile_core.power.VentCapBlock;
 import com.simibubi.create.api.boiler.BoilerHeater;
@@ -42,10 +43,13 @@ final class CreateCompat {
         // Geothermal vents (#1118): a vent cap on a vent is a boiler heater that needs no fuel.
         BoilerHeater capHeat = (level, pos, state) -> VentCapBlock.heat(level, pos);
         BoilerHeater.REGISTRY.registerProvider(block -> block == GeothermalVents.CAP.get() ? capHeat : null);
+        // The Electric Heater (#1343) carries Create's heat property, so it registers only with Create; never a boiler heater.
+        ElectricHeater.init(modBus);
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(MachineWrenchGameTest.class);
             e.register(CreateBoostGameTest.class);
             e.register(VentCapGameTest.class);
+            e.register(ElectricHeaterGameTest.class);
         });
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
     }

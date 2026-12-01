@@ -5014,6 +5014,11 @@
      "what": "Engineering 15"
     },
     {
+     "to": "exile_core:heater",
+     "via": "gate",
+     "what": "Engineering 15"
+    },
+    {
      "to": "manifold:grid_interface",
      "via": "gate",
      "what": "Engineering 46"
@@ -5806,6 +5811,11 @@
      "to": "exile_core:wiring",
      "via": "gate",
      "what": "the engineering bench"
+    },
+    {
+     "to": "exile_core:heater",
+     "via": "gate",
+     "what": "the workbench (ring 4)"
     },
     {
      "to": "exile_core:facades",
@@ -12599,6 +12609,13 @@
      "optional": false
     },
     {
+     "from": "exile_core:heater",
+     "via": "power",
+     "what": "Heated from a wire under a basin or in a fan's air, no fuel (#1343)",
+     "known": true,
+     "optional": true
+    },
+    {
      "from": "create:burner",
      "via": "power",
      "what": "Heated and Superheated basins",
@@ -13385,6 +13402,11 @@
      "to": "exile_core:wiring",
      "via": "material",
      "what": "copper wire (#c:wires/copper)"
+    },
+    {
+     "to": "exile_core:heater",
+     "via": "part",
+     "what": "two copper spools, the coil"
     },
     {
      "to": "satiscraftory:power",
@@ -15698,6 +15720,11 @@
      "to": "create_new_age:solar",
      "via": "material",
      "what": "nickel plates"
+    },
+    {
+     "to": "exile_core:heater",
+     "via": "part",
+     "what": "fireproof bricks, the lining"
     },
     {
      "to": "alloyed:alloys",
@@ -18857,6 +18884,61 @@
    "feeds": []
   },
   {
+   "id": "exile_core:heater",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Electric Heater",
+   "pillar": "power",
+   "act": 3,
+   "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; never a boiler heater.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:wiring",
+     "via": "power",
+     "what": "25 FE/t (a burner's 50 kW) while its heat is used",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:rolling",
+     "via": "part",
+     "what": "two copper spools, the coil",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "tfmg:industry",
+     "via": "part",
+     "what": "fireproof bricks, the lining",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the workbench (ring 4)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 15",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "create:processing",
+     "via": "power",
+     "what": "Heated from a wire under a basin or in a fan's air, no fuel (#1343)"
+    }
+   ]
+  },
+  {
    "id": "exile_core:wiring",
    "family": "exile",
    "mod": "exile_core",
@@ -18913,6 +18995,11 @@
      "to": "createaddition:power",
      "via": "carry",
      "what": "energy wires carry FE inside a base"
+    },
+    {
+     "to": "exile_core:heater",
+     "via": "power",
+     "what": "25 FE/t (a burner's 50 kW) while its heat is used"
     },
     {
      "to": "exile_core:facades",
@@ -27223,12 +27310,12 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 475,
-   "links": 1433,
+   "subsystems": 476,
+   "links": 1439,
    "mods": 236
   },
   "ledger": {
-   "rows": 22264,
+   "rows": 22265,
    "byChange": {
     "keep": 10284,
     "loot": 525,
@@ -27237,7 +27324,7 @@
     "hook": 546,
     "merge": 819,
     "retag": 50,
-    "recipe": 1490,
+    "recipe": 1491,
     "config": 85,
     "gate": 824,
     "worldgen": 157
@@ -27324,7 +27411,7 @@
      "keep": 986,
      "merge": 59,
      "hook": 32,
-     "recipe": 153,
+     "recipe": 154,
      "gate": 112,
      "hide": 203,
      "loot": 38,
@@ -27454,7 +27541,7 @@
      "6": 5
     },
     "create-power": {
-     "3": 46,
+     "3": 47,
      "5": 3,
      "1": 51,
      "2": 7,

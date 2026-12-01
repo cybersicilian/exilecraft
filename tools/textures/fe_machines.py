@@ -9,6 +9,10 @@ helpers (plate, bands, rivet), so it sits with the steel family the laser grid a
 - Breaker (`exile_core:breaker`, #1117): a riveted steel box. The front is a sunk panel with a dark slot and a
   plastic handle in it, up when closed and down when tripped, under a sight window that shows green when it passes
   current and red when it has tripped; the top (line) and bottom (load) each carry one terminal bushing.
+- Electric heater (`exile_core:electric_heater`, #1343, Act 3): courses of fireproof brick (the lining) between two
+  riveted copper bands, with a barred grille across each side where the coil shows; the top, where a basin stands, a
+  copper plate round a square-wound coil behind bars; the underside a plain riveted copper plate. The coil is dull
+  copper cold, ember when Heated and blue-white when a beam makes it Superheated.
 - Vent cap (`exile_core:vent_cap`, #1118): a riveted steel hood. The sides are the breaker's vessel with three louvres
   low down where the vent glows through; the top, where a boiler stands, a nickel heat plate in a copper flange; the
   underside an open throat glowing ember.
@@ -33,7 +37,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(__file__))
-from pixel_style import N, Canvas, clumps, streaks  # noqa: E402
+from pixel_style import N, Canvas, bevel, clumps, courses, streaks  # noqa: E402
 from oritech_blocks import XX, YY, bands, inset_panel, plate, rivet  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -229,6 +233,69 @@ def vent_cap_bottom() -> Canvas:
     return c
 
 
+# ---------------------------------------------------------------- electric heater (#1343)
+
+# The coil's look by heat: (material, shade of a lit turn); cold is the copper itself, dull.
+GLOW = {"": ("copper", 3), "heated": ("ember", 3), "superheated": ("resonance", 4)}
+
+
+def heater_side(heat: str) -> Canvas:
+    """Fireproof brick courses (the lining) in running bond between riveted copper bands top and bottom, a grille of
+    blackened bars across the middle with the coil's turns behind them."""
+    label, joint = courses([(4, [8, 8], 4), (4, [8, 8], 0), (4, [8, 8], 4), (4, [8, 8], 0)])
+    c = Canvas("sandstone", 1)
+    c.set(~joint, clumps(1601, [2, 3, 4], [2, 6, 2], grain=1))
+    bevel(c, label, top=+1, left=+1, bottom=-1, right=0, lo=1, hi=5)
+    c.set(joint, 1)
+    for rows, edge in (((0, 1), 0), ((14, 15), 15)):  # the copper bands; each lit on top, shadowed underneath
+        band = np.isin(YY, rows)
+        c.set(band, clumps(1603 + edge, [3, 4], [2, 3], grain=1), "copper")
+        c.idx[YY == rows[0]] = np.minimum(c.idx[YY == rows[0]] + 1, 6)
+        c.idx[YY == rows[1]] = 2
+        for x in (2, 7, 12):
+            c.idx[rows[0], x] = 6
+    mat, lit = GLOW[heat]
+    window = (XX >= 3) & (XX <= 12) & (YY >= 5) & (YY <= 10)
+    c.set(window, 0, "blackened_iron")
+    turns = window & (YY >= 6) & (YY <= 9)
+    c.set(turns & (YY % 2 == 0), lit, mat)  # a turn of the coil, lit on its top
+    c.set(turns & (YY % 2 == 1), max(lit - 2, 1), mat)  # and its underside
+    bars = window & np.isin(XX, (3, 6, 9, 12))
+    c.set(bars, 2, "blackened_iron")
+    c.idx[bars & (YY == 5)] = 4  # the bars' tops catch the light
+    c.set(((YY == 11) & (XX >= 3) & (XX <= 12)), 4, "sandstone")  # the lit sill under the grille
+    return c
+
+
+def heater_top(heat: str) -> Canvas:
+    """Where the basin stands: a riveted copper plate round a square-wound coil behind two bars."""
+    label, seam = inset_panel(2)
+    c = plate("copper", label, seam, clumps(1611, [3, 4, 5], [2, 6, 2], grain=2), sink=label == 2)
+    for x, y in ((1, 1), (13, 1), (1, 13), (13, 13)):
+        rivet(c, x, y)
+    mat, lit = GLOW[heat]
+    d = np.maximum(np.abs(XX - 7.5), np.abs(YY - 7.5))
+    well = d < 4.5
+    c.set(well, 0, "blackened_iron")
+    turn = well & ((np.floor(d) % 2) == 0)
+    c.set(turn, lit, mat)
+    c.idx[turn & ((XX - 7.5) + (YY - 7.5) < -2.0)] = min(lit + 1, 6)  # the top-left of each turn is lit
+    c.idx[turn & ((XX - 7.5) + (YY - 7.5) > 2.0)] = max(lit - 1, 1)
+    bars = well & np.isin(XX, (5, 10))
+    c.set(bars, 2, "blackened_iron")
+    c.idx[bars & (YY == 4)] = 4
+    return c
+
+
+def heater_bottom() -> Canvas:
+    """The underside, where a wire may come in: a plain riveted copper plate."""
+    label, seam = inset_panel(2)
+    c = plate("copper", label, seam, clumps(1621, [3, 4, 5], [2, 6, 2], grain=2), sink=label == 2)
+    for x, y in ((1, 1), (12, 1), (1, 12), (12, 12)):
+        rivet(c, x, y)
+    return c
+
+
 DESIGNS: dict[str, tuple[Path, Callable[[], Canvas]]] = {
     "grid_interface_side": (MANIFOLD, grid_interface_side),
     "grid_interface_top": (MANIFOLD, grid_interface_top),
@@ -241,9 +308,17 @@ DESIGNS: dict[str, tuple[Path, Callable[[], Canvas]]] = {
     "vent_cap_top": (CORE, vent_cap_top),
     "vent_cap_side": (CORE, vent_cap_side),
     "vent_cap_bottom": (CORE, vent_cap_bottom),
+    "electric_heater_side": (CORE, lambda: heater_side("")),
+    "electric_heater_side_heated": (CORE, lambda: heater_side("heated")),
+    "electric_heater_side_superheated": (CORE, lambda: heater_side("superheated")),
+    "electric_heater_top": (CORE, lambda: heater_top("")),
+    "electric_heater_top_heated": (CORE, lambda: heater_top("heated")),
+    "electric_heater_top_superheated": (CORE, lambda: heater_top("superheated")),
+    "electric_heater_bottom": (CORE, heater_bottom),
 }
 # name -> vanilla compare
-BLOCKS = {"grid_interface": "block/smithing_table", "breaker": "block/smoker", "vent_cap": "block/blast_furnace"}
+BLOCKS = {"grid_interface": "block/smithing_table", "breaker": "block/smoker", "vent_cap": "block/blast_furnace",
+          "electric_heater": "block/blast_furnace"}
 
 
 # ---------------------------------------------------------------- review sheet
@@ -283,7 +358,8 @@ def sheet(made: dict[str, Image.Image], path: Path) -> None:
         for name, im in row:
             big = im if im.width == 128 else im.resize((128, 128), Image.NEAREST)
             out.alpha_composite(big, (x, y))
-            d.text((x, y + 130), name.replace("grid_interface_", "").replace("breaker_", "").replace("vent_cap_", ""),
+            d.text((x, y + 130), name.replace("grid_interface_", "").replace("breaker_", "").replace("vent_cap_", "")
+                   .replace("electric_heater_", ""),
                    fill=(220, 220, 220, 255))
             x += 152
         x = 8

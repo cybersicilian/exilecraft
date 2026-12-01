@@ -22,6 +22,7 @@
           "role": "Machine processing by rotation: press, crush, mill, mix, wash and assemble ore and stock into the sheets, brass, electron tubes and precision mechanisms the rest of the tech spine is built from.",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation"},
+            {"from": "exile_core:heater", "via": "power", "what": "Heated from a wire under a basin or in a fan's air, no fuel (#1343)", "optional": true},
             {"from": "create:burner", "via": "power", "what": "Heated and Superheated basins"},
             {"from": "create:logistics", "via": "carry", "what": "belts, funnels and depots feed the machines"},
             {"from": "create:vaults", "via": "carry", "what": "vaults buffer a line's stock"},
