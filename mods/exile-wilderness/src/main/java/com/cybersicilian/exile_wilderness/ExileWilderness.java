@@ -40,9 +40,11 @@ public final class ExileWilderness {
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         WakeBlocks.bootstrap();
+        com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         WildOres.bootstrap();
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
+        com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
         WildBiomeSources.SOURCES.register(modBus);

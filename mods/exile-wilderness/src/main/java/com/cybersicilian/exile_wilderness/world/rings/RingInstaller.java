@@ -87,6 +87,9 @@ public final class RingInstaller {
             RingLayout layout = new RingLayout(rings.seed,
                     intOr(json, "cell_size", 320), intOr(json, "warp", 96), intOr(json, "unlisted_from", 2),
                     intOr(json, "anchors_per_biome", 2), list);
+            if (json.has("retired")) {
+                layout.retired.addAll(resolve(biomes, json.getAsJsonArray("retired"), rings));
+            }
             long t0 = System.nanoTime();
             RingCache cache = level.getDataStorage().computeIfAbsent(RingCache.FACTORY, RingCache.NAME);
             long key = cacheKey(rings.seed, text, rings);
