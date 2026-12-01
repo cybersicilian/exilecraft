@@ -1,8 +1,13 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.WorkCrates;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -76,5 +81,21 @@ public final class WorkshopCraft {
             if (!s.isEmpty()) out.add(s);
         }
         return out;
+    }
+
+    // ---- A townsperson at a table (#1160, #1233): what every table worked as a station shares ---------------------
+
+    /** What an <i>out</i> crate touching {@code table} orders: the first of {@code makeable} that makes its lid sample. */
+    public static Optional<WorkshopRecipes.Recipe> ordered(ServerLevel level, BlockPos table, List<WorkshopRecipes.Recipe> makeable) {
+        ItemStack want = WorkCrates.order(level, table);
+        if (want.isEmpty()) return Optional.empty();
+        for (WorkshopRecipes.Recipe r : makeable) if (r.output() == want.getItem()) return Optional.of(r);
+        return Optional.empty();
+    }
+
+    /** The step of an order short of ingredients: they come from the <i>in</i> crates, ghosted for the worker's cue. */
+    public static Step.Load fetch(WorkshopRecipes.Recipe r) {
+        return Step.Load.of("ingredients", s -> r.ingredients().stream().anyMatch(i -> i.test().test(s)),
+                icons(r).toArray(ItemStack[]::new));
     }
 }

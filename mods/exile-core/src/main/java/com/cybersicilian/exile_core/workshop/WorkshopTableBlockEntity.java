@@ -10,7 +10,6 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.pollution.PollutionData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.work.Step;
-import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
@@ -196,10 +195,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     @Nullable
     private WorkshopRecipes.Recipe order(Workshop.Layout w) {
         if (!(level instanceof ServerLevel sl)) return null;
-        ItemStack want = WorkCrates.order(sl, worldPosition);
-        if (want.isEmpty()) return null;
-        for (WorkshopRecipes.Recipe r : makeable(w, ANY_RING)) if (r.output() == want.getItem()) return r;
-        return null;
+        return WorkshopCraft.ordered(sl, worldPosition, makeable(w, ANY_RING)).orElse(null);
     }
 
     private boolean startable(WorkshopRecipes.Recipe r, Workshop.Layout w) {
@@ -217,9 +213,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         if (order != null && startable(order, w)) return Step.Stroke.bareHanded();   // the stroke starts it
         if (held != null || appliances(w, null).stream().anyMatch(ApplianceBlockEntity::working)) return Step.Stroke.bareHanded();
         if (order == null) return new Step.Blocked(List.of(worldPosition));
-        WorkshopRecipes.Recipe r = order;
-        return Step.Load.of("ingredients", s -> r.ingredients().stream().anyMatch(i -> i.test().test(s)),
-                WorkshopCraft.icons(r).toArray(ItemStack[]::new));
+        return WorkshopCraft.fetch(order);
     }
 
     /** Ingredients come from the <i>in</i> crates touching the table, not from the worker's hands. */

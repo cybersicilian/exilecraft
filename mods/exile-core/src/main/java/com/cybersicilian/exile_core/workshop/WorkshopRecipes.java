@@ -185,7 +185,7 @@ public final class WorkshopRecipes extends SimpleJsonResourceReloadListener {
     }
 
     /** Adds a recipe that runs with no other mod installed, for GameTests (a reload drops it). */
-    void putForTest(Recipe r) { byDomain.computeIfAbsent(r.domain(), d -> new TreeMap<>()).put(r.id(), r); }
+    public void putForTest(Recipe r) { byDomain.computeIfAbsent(r.domain(), d -> new TreeMap<>()).put(r.id(), r); }
 
     /** A recipe by id, in any domain. */
     @Nullable

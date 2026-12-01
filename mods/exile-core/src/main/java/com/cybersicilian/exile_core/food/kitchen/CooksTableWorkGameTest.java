@@ -1,0 +1,77 @@
+package com.cybersicilian.exile_core.food.kitchen;
+
+import com.cybersicilian.exile.rules.Cuisine;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.food.FoodStamp;
+import com.cybersicilian.exile_core.work.StationWork;
+import com.cybersicilian.exile_core.work.WorkCrateBlock;
+import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
+import com.cybersicilian.exile_core.work.WorkCrates;
+import com.cybersicilian.exile_core.work.WorkMark;
+import com.cybersicilian.exile_core.work.WorkRegistry;
+import com.cybersicilian.exile_core.work.Worker;
+import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
+import com.cybersicilian.exile_core.worktop.Worktop;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.joml.Vector3f;
+
+/**
+ * A townsperson at the Cook's Table (#1233), on a test dish that needs no appliance (kelp dried at a bare table): the
+ * <i>out</i> crate's lid sample orders it, the worker's stroke starts it from the <i>in</i> crate, and once cooked the
+ * worker takes it into the out crate, stamped with the grade of its Cooking level (docs/progression/
+ * design-calls-sweep-1130.md).
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class CooksTableWorkGameTest {
+    private static final BlockPos TABLE = new BlockPos(1, 1, 1), IN = new BlockPos(2, 1, 1), OUT = new BlockPos(1, 1, 2);
+    private static final int COOK_LEVEL = 10;
+
+    private CooksTableWorkGameTest() {}
+
+    private static void dish() {
+        KitchenRecipes.INSTANCE.putForTest(new WorkshopRecipes.Recipe("kitchen",
+                ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "test/dried_kelp"), Items.DRIED_KELP, 1, List.of(),
+                List.of(new WorkshopRecipes.Ingredient("kelp", s -> s.is(Items.KELP), 2, Items.KELP, null)),
+                List.of(), 0, 2, 0, 0.0, List.of(), 0, 0, Map.of()));
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void aTownspersonCooksFromCrateToCrate(GameTestHelper helper) {
+        dish();
+        ServerLevel level = helper.getLevel();
+        helper.setBlock(TABLE, ExileFood.COOKS_TABLE.get().defaultBlockState());
+        helper.setBlock(IN, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.IN));
+        helper.setBlock(OUT, WorkRegistry.WORK_CRATE.get().defaultBlockState().setValue(WorkCrateBlock.MARK, WorkMark.OUT));
+        ((WorkCrateBlockEntity) helper.getBlockEntity(IN)).setItem(0, new ItemStack(Items.KELP, 2));
+        Worktop.place(level, helper.absolutePos(OUT), WorkCrateBlock.SAMPLE, new ItemStack(Items.DRIED_KELP), new Vector3f());
+        BlockPos table = helper.absolutePos(TABLE);
+        Worker cook = Worker.mob(helper.spawn(EntityType.ARMOR_STAND, new BlockPos(3, 1, 3)),
+                skill -> skill == Skill.COOKING ? COOK_LEVEL : 1, stack -> stack);
+        StationWork.Result first = StationWork.step(level, table, cook, WorkCrates.supply(level, table), WorkCrates.output(level, table));
+        helper.assertTrue(first.outcome() == StationWork.Outcome.STRUCK, "the cook's stroke starts the order, got " + first.outcome());
+        helper.assertTrue(((WorkCrateBlockEntity) helper.getBlockEntity(IN)).getItem(0).isEmpty(), "the kelp came out of the in crate");
+        helper.succeedWhen(() -> {
+            StationWork.step(level, table, cook, WorkCrates.supply(level, table), WorkCrates.output(level, table));
+            ItemStack dish = ((WorkCrateBlockEntity) helper.getBlockEntity(OUT)).getItem(0);
+            helper.assertTrue(dish.is(Items.DRIED_KELP), "the dish went into the out crate");
+            FoodStamp stamp = dish.get(ExileFood.STAMP.get());
+            helper.assertTrue(stamp != null && stamp.cookLevel() == COOK_LEVEL, "stamped with the cook's level, got " + stamp);
+            int floor = Math.min(ExileFood.CFG.maxGrade(), (int) Math.floor(Cuisine.expectedGrades(COOK_LEVEL, false, ExileFood.CFG)));
+            helper.assertTrue(stamp.grade() >= floor, "graded at the cook's level (at least " + floor + "), got " + stamp.grade());
+        });
+    }
+}

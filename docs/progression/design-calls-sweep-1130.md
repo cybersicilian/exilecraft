@@ -516,3 +516,15 @@ family doc says to merge the pylon line into IE's wire, so it stays.
 Left open for Ian (#1278): the pylon arm is a Crafts & Additions wire node in its own code, so the
 pylons still string CA spool wire 128 blocks between their arms. That keeps a second overhead wire beside IE's MV line
 at Act 4; the IE connector is only a crafting part, not what the pylon connects to.
+
+## A townsperson's dish is graded at their Cooking level (#1233)
+
+Default call (sweep lane, not Ian's): the Cook's Table is a `Workable.Station` like the workshop tables. A
+townsperson's dish has no player grade, so it is rolled at the worker's Cooking level alone (`Cooking.gradeAt`:
+`Cuisine.rollGrade` with the level's own grades and its share of the flat bonus, no perks), and stamped with that level
+as the cook level. That is the roll a player of the same level gets before skill-file perks, so a townsperson cooks no
+better than the player who trained to that level. A townsperson spends no calories and trains no Cooking XP from the
+dish (their trade levels through the station turn, as at every station). Their finished dish waits on the table for
+the worker to take into the *out* crate; a player's still pops out on top, and a player who clicks the table while a
+townsperson's dish waits takes it. The player's own ingredients now also come from *in* crates touching the table, as
+at the workshop tables.

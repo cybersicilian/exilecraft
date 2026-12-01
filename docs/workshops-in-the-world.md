@@ -49,8 +49,11 @@ unchanged. Rewrite the baseline only with Ian's say-so.
 All six are in the mechanism (docs/workshops.md § The rule), the lab uses each, and the kitchen has the rack.
 `WorkshopWorldGameTest` covers the batch in the appliance and taken by hand, a left batch keeping its time and strokes
 taking time off, water halving the tub's time, the rack's lit and dimmed cards, and a townsperson working an order from
-an *in* crate to an *out* crate. Not yet: the kitchen's batches stay on the Cook's Table (its appliances are other
-mods'), and the kitchen is not a townsfolk station yet ([#1233](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1233)); Core's appliances still wear placeholder models (#1189).
+an *in* crate to an *out* crate. The Cook's Table is a townsfolk station too
+([#1233](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1233)): an *out* crate's lid sample orders the dish,
+a stroke starts it from the *in* crates, and the dish waits on the table, graded at the worker's Cooking level, until
+the worker takes it into the *out* crate (`CooksTableWorkGameTest`). By design the kitchen's batches stay on the Cook's
+Table (its appliances are other mods'); Core's appliances still wear placeholder models (#1189).
 
 ## Per workshop
 

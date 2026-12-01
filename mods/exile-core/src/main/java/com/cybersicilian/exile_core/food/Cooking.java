@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -32,6 +33,14 @@ public final class Cooking {
     public static int rollGrade(ServerPlayer cook) {
         return Cuisine.rollGrade(baseLevel(cook), false, ExileSkills.bonus(cook, QUALITY),
                 cook.getRandom().nextDouble(), cook.getRandom().nextDouble(), ExileFood.CFG);
+    }
+
+    /**
+     * A grade rolled at a Cooking level alone: a townsperson's dish (#1233), which has no player grade. The level's
+     * own grades and its share of the flat bonus, with no perks; the same roll a player of that level makes without them.
+     */
+    public static int gradeAt(int cookingLevel, RandomSource random) {
+        return Cuisine.rollGrade(cookingLevel, false, random.nextDouble(), random.nextDouble(), ExileFood.CFG);
     }
 
     /** The Cooking skill file's flat bonus that adds quality grades. */

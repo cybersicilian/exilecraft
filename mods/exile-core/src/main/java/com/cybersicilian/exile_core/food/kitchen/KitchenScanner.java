@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.workshop.WorkshopScanner;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
@@ -30,8 +31,11 @@ public final class KitchenScanner {
                 ExileFood.CFG.maxKitchenBlocks(), false);
     }
 
-    /** Where ingredients come from: the cook's inventory first, then the kitchen's cupboards and larders. */
-    public static List<IItemHandler> sources(Level level, Workshop.Layout kitchen, Player cook) {
-        return WorkshopScanner.sources(level, kitchen, cook, null);
+    /**
+     * Where ingredients come from: the cook's inventory first (none for a townsperson), then the <i>in</i> Work Crates
+     * touching the table (#1233), then the kitchen's cupboards and larders.
+     */
+    public static List<IItemHandler> sources(Level level, Workshop.Layout kitchen, @Nullable Player cook, BlockPos table) {
+        return WorkshopScanner.sources(level, kitchen, cook, table);
     }
 }
