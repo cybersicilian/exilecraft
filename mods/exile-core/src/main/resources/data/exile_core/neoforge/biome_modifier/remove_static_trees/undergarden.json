@@ -1,5 +1,5 @@
 {
-  "_comment": "The Undergarden's smogstem, wigglewood and grongle, removed so they grow as Exile Core's Dynamic Trees (#812; trees/exile_core/world_gen/default.json). Kept: the huge mushrooms (in #dynamictrees:feature_canceller_exclusions).",
+  "_comment": "The Undergarden's smogstem, wigglewood and grongle, removed so they grow as Exile Core's Dynamic Trees (#812; trees/exile_core/world_gen/default.json). Not removed: the huge mushrooms, whose huge_* configured features are overridden instead to grow Dynamic Trees+ mushrooms (#1306; data/undergarden/worldgen/configured_feature), so the Undergarden's own placement stays.",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

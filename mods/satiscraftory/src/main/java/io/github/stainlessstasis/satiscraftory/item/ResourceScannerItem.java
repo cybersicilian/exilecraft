@@ -1,7 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.item;
 
-import io.github.stainlessstasis.manifold.util.MessageUtil;
-import io.github.stainlessstasis.satiscraftory.Satiscraftory;
+import io.github.stainlessstasis.manifold.util.Cues;
 import io.github.stainlessstasis.satiscraftory.SatiscraftoryConfig;
 import io.github.stainlessstasis.satiscraftory.network.clientbound.ResourceScanResultPacket;
 import io.github.stainlessstasis.satiscraftory.resource_scan.OreKinds;
@@ -44,10 +43,7 @@ public class ResourceScannerItem extends Item {
                 counts.add(count);
             }
         }
-        if (!any) {
-            MessageUtil.warnPlayer(player, Satiscraftory.MODID + ".resource_scanner.no_ore_found", kind.icon().getHoverName());
-            return;
-        }
+        if (!any) Cues.no(player); // none in range: the knock in the hands, and a dark grid on the screen
         PacketDistributor.sendToPlayer(player, new ResourceScanResultPacket(kind.name(), originX, originZ, radius, counts));
     }
 }

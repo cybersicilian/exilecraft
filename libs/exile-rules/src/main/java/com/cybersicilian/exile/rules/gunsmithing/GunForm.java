@@ -158,6 +158,25 @@ public final class GunForm {
                 s.recoil() * m(c, Stat.RECOIL));
     }
 
+    /**
+     * What this shot adds over what {@link #fold} already baked into a gun at build time ({@link Shot#IDLE}): per stat,
+     * the shot's multiplier over the idle one and its add less the idle add. Stats the shot leaves as built are left
+     * out. For a gun mod that takes its numbers at build but offers a per-shot hook for some of them (NTGL, #727).
+     */
+    public static Map<Stat, Change> beyondIdle(List<Effect> effects, Shot shot) {
+        Map<Stat, Change> now = changes(effects, shot);
+        Map<Stat, Change> idle = changes(effects, Shot.IDLE);
+        Map<Stat, Change> out = new EnumMap<>(Stat.class);
+        now.forEach((stat, c) -> {
+            Change base = idle.getOrDefault(stat, Change.NONE);
+            Change extra = new Change(c.multiply() / base.multiply(), c.add() - base.add());
+            if (!extra.equals(Change.NONE)) {
+                out.put(stat, extra);
+            }
+        });
+        return out;
+    }
+
     private static double m(Map<Stat, Change> c, Stat stat) {
         return c.getOrDefault(stat, Change.NONE).multiply();
     }

@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "undergarden:block/blood_mushroom_stem",
+    "rings": "undergarden:block/blood_mushroom_stem"
+  }
+}

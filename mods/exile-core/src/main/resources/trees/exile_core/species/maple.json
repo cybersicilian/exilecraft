@@ -15,7 +15,18 @@
   "growth_rate": 0.8,
   "preferred_climate": "temperate",
   "climate_tolerance": 0.5,
+  "pods": [
+    "exile_core:maple_sap_tap"
+  ],
   "features": [
+    {
+      "name": "pod",
+      "properties": {
+        "pod": "exile_core:maple_sap_tap",
+        "fruiting_radius": 3,
+        "blocks_per_pod": 6
+      }
+    },
     "bee_nest"
   ]
 }

@@ -3,12 +3,10 @@ package io.github.stainlessstasis.satiscraftory.item;
 import io.github.stainlessstasis.manifold.factory_power.network.PowerLinkable;
 import io.github.stainlessstasis.manifold.item.power_link.PowerLinkItem;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
-import org.jetbrains.annotations.Nullable;
 
 public class CableItem extends PowerLinkItem {
     public static final double MAX_CABLE_LENGTH = 32.0;
@@ -18,28 +16,16 @@ public class CableItem extends PowerLinkItem {
     }
 
     @Override
-    protected @Nullable Component validateChainStart(ServerLevel level, GlobalPos pos) {
-        if (!(level.getBlockEntity(pos.pos()) instanceof PowerLinkable)) {
-            return Component.literal("That block can't be connected to the power grid");
-        }
-        return null;
+    protected boolean canStartChain(ServerLevel level, GlobalPos pos) {
+        return level.getBlockEntity(pos.pos()) instanceof PowerLinkable;
     }
 
+    /** Same dimension, a linkable block, and within {@link #MAX_CABLE_LENGTH}. */
     @Override
-    protected @Nullable Component validateLink(ServerLevel level, GlobalPos fromPos, GlobalPos toPos, ItemStack heldStack) {
-        if (!fromPos.dimension().equals(toPos.dimension())) {
-            return Component.literal("Can't run a cable between dimensions");
-        }
-        if (!(level.getBlockEntity(toPos.pos()) instanceof PowerLinkable)) {
-            return Component.literal("That block can't be connected to the power grid");
-        }
-
-        double distance = Math.sqrt(fromPos.pos().distSqr(toPos.pos()));
-        if (distance > MAX_CABLE_LENGTH) {
-            return Component.literal(String.format("Too far away (max %.0f blocks)", MAX_CABLE_LENGTH));
-        }
-
-        return null;
+    protected boolean canLink(ServerLevel level, GlobalPos fromPos, GlobalPos toPos, ItemStack heldStack) {
+        return fromPos.dimension().equals(toPos.dimension())
+                && level.getBlockEntity(toPos.pos()) instanceof PowerLinkable
+                && Math.sqrt(fromPos.pos().distSqr(toPos.pos())) <= MAX_CABLE_LENGTH;
     }
 
     @Override

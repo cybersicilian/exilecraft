@@ -1,0 +1,14 @@
+{
+  "only_if_loaded": "undergarden",
+  "type": "dynamictreesplus:mushroom",
+  "common_species": "exile_core:ink_mushroom",
+  "common_cap": "exile_core:ink_mushroom",
+  "primitive_log": "undergarden:ink_mushroom_stem",
+  "max_branch_radius": 24,
+  "lang_overrides": {
+    "branch": "Ink Mushroom Stem"
+  },
+  "generate_stripped_branch": false,
+  "stick": "air",
+  "max_signal_depth": 64
+}

@@ -162,14 +162,6 @@
       "requires": "goety"
     },
     {
-      "name": "pyrium",
-      "tier": 4,
-      "look": "ingot",
-      "color": "#E87A2A",
-      "material": "#c:ingots/pyrium",
-      "requires": "irons_spellbooks"
-    },
-    {
       "name": "nethersteel",
       "tier": 4,
       "look": "ingot",

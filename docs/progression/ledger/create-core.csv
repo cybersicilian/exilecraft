@@ -137,9 +137,6 @@ create,create:andesite_funnel,Andesite Funnel,block,0,Engineering 1; Alloy and k
 create,create:andesite_belt_funnel,,block,0,Engineering 1; Andesite funnel,exile:workbench,engineering,1,keep,none,,
 create,create:andesite_tunnel,Andesite Tunnel,block,0,Engineering 1; Alloy and kelp,exile:workbench,engineering,1,keep,none,,
 create,create:copper_casing,Copper Casing,block,0,Engineering 1; Copper on a stripped log,exile:workbench,engineering,1,keep,none,,
-create,create:copper_encased_shaft,,block,0,Engineering 1; Copper casing,exile:workbench,engineering,1,keep,none,,
-create,create:copper_encased_cogwheel,,block,0,Engineering 1; Copper casing,exile:workbench,engineering,1,keep,none,,
-create,create:copper_encased_large_cogwheel,,block,0,Engineering 1; Copper casing,exile:workbench,engineering,1,keep,none,,
 create,create:spout,Spout,block,0,Engineering 1; Copper casing and kelp,exile:workbench,engineering,1,keep,none,,
 create,create:clipboard,Clipboard,item,0,"Engineering 1; Alloy, planks, paper",exile:workbench,engineering,1,keep,none,,
 create,create:clipboard_0,,block,0,Engineering 1; Clipboard model,exile:workbench,engineering,1,keep,none,,
@@ -198,8 +195,6 @@ create,create:stressometer,Stressometer,block,1,Engineering 5; Compass,exile:wor
 create,create:fluid_pipe,Fluid Pipe,block,1,Engineering 5; Copper sheet,exile:workbench,engineering,5,keep,none,,
 create,create:encased_fluid_pipe,,block,1,Engineering 5; Copper casing,exile:workbench,engineering,5,keep,none,,
 create,create:glass_fluid_pipe,,block,1,Engineering 5; Pipe and glass,exile:workbench,engineering,5,keep,none,,
-create,create:andesite_encased_fluid_pipe,,block,1,Engineering 5; Casing,exile:workbench,engineering,5,keep,none,,
-create,create:brass_encased_fluid_pipe,,block,1,Engineering 5; Casing,exile:workbench,engineering,5,keep,none,,
 create,create:fluid_tank,Fluid Tank,block,1,Engineering 5; Copper sheet and a barrel,exile:workbench,engineering,5,keep,none,,
 create,create:fluid_valve,Fluid Valve,block,1,Engineering 5; Iron sheet,exile:workbench,engineering,5,keep,none,,
 create,create:mechanical_pump,Mechanical Pump,block,1,Engineering 5; Pipe and cogwheel,exile:workbench,engineering,5,keep,none,,
@@ -261,10 +256,6 @@ create,create:blaze_cake_base,,item,4,"Cinder flour (Nether), egg, sugar",create
 create,create:blaze_cake,,item,4,"Filled with lava: Superheated (Blazing heat, Act 4)",create:spout,engineering,22,keep,none,,
 create,create:creative_blaze_cake,,item,0,Creative only,,,,hide,datapack,,
 create,create:railway_casing,Train Casing,block,5,"Engineering 30; brass casing with a steel ingot (C10f, #404)",exile:engineering_bench,engineering,30,gate,datapack,,"R2: trains are Act 5 (was the obsidian sheet, Act 4)"
-create,create:railway_encased_shaft,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
-create,create:railway_encased_cogwheel,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
-create,create:railway_encased_large_cogwheel,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
-create,create:railway_encased_fluid_pipe,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
 create,create:track_station,Train Station,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:track_signal,Train Signal,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:track_observer,Train Observer,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
@@ -374,7 +365,6 @@ create_connected,create_connected:blue_fan_dyeing_catalyst,Blue Fan Dyeing Catal
 create_connected,create_connected:brake,Brake,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
 create_connected,create_connected:brass_chute,Brass Chute,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_connected,create_connected:brass_encased_cross_connector,Brass Encased Cross Connector,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_connected,create_connected:brass_gearbox,Brass Gearbox,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 create_connected,create_connected:brown_fan_dyeing_catalyst,Brown Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:centrifugal_clutch,Centrifugal Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
 create_connected,create_connected:charged_kinetic_battery,Charged Kinetic Battery,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
@@ -391,7 +381,6 @@ create_connected,create_connected:copycat_stairs,Copycat Stairs,item,1,Engineeri
 create_connected,create_connected:copycat_vertical_step,Copycat Vertical Step,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_connected,create_connected:copycat_wall,Copycat Wall,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_connected,create_connected:crank_wheel,Crank Wheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_connected,create_connected:creative_fluid_vessel,Creative Fluid Vessel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_connected,create_connected:cross_connector,Cross Connector,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_connected,create_connected:cyan_fan_dyeing_catalyst,Cyan Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
 create_connected,create_connected:dashboard,Dashboard,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: factory-readouts
@@ -486,7 +475,6 @@ create_connected,create_connected:redstone_link_wildcard,Redstone Link Wildcard,
 create_connected,create_connected:sequenced_pulse_generator,Sequenced Pulse Generator,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 create_connected,create_connected:shear_pin,Shear Pin,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_connected,create_connected:six_way_gearbox,6-way Gearbox,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
-create_connected,create_connected:vertical_brass_gearbox,Vertical Brass Gearbox,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 create_connected,create_connected:vertical_parallel_gearbox,Vertical Parallel Gearbox,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_connected,create_connected:vertical_six_way_gearbox,Vertical 6-way Gearbox,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_connected,create_connected:white_fan_dyeing_catalyst,White Fan Dyeing Catalyst,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: fan-catalysts
@@ -516,12 +504,10 @@ create_connected,create_connected:sequenced_pulse_generator,,item,2,Engineering 
 create_connected,create_connected:creative_fluid_vessel,,item,0,Creative only,,,,hide,datapack,,
 create_connected,create_connected:music_disc_*,,item,1,Music discs (loot),,,,keep,none,,Keep as collectibles; the bosses family may place them in loot
 create_connected,mechanic:fan_catalysts,,mechanic,1,Fan catalysts per processing type and dye,,,,keep,none,,"Each catalyst is reachable at the act of its source block (soul fire 4, sculk 6, the End 8). Dyeing catalysts are cut: a Dragons Plus dye fluid source in front of the fan does it"
-gnkinetics,gnkinetics:andesite_cogwheel,Andesite Cogwheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:brass_gear,Brass Gear,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:chainable_cogwheel,Chainable Cogwheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:cog_crank,Cog Crank,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:cogstone,Cogstone,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
-gnkinetics,gnkinetics:creative_gear_motor,Creative Gear Motor,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:hollow_brass_gear,Hollowed Brass Gear,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:hollow_cogwheel,Hollowed Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 gnkinetics,gnkinetics:hollow_large_brass_gear,Large Hollowed Brass Gear,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
@@ -536,7 +522,6 @@ gnkinetics,gnkinetics:planetary_gear,Planetary Gear,item,2,Engineering 10; its r
 gnkinetics,gnkinetics:planetary_gear_struct,Planetary Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 gnkinetics,gnkinetics:ring_gear,Ring Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 gnkinetics,gnkinetics:ring_gear_struct,Ring Gear,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-gnkinetics,gnkinetics:shaftless_andesite_cogwheel,Shaftless Andesite Cogwheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:shaftless_brass_gear,Shaftless Brass Gear,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:shaftless_cogstone,Shaftless Cogstone,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 gnkinetics,gnkinetics:shaftless_cogwheel,Shaftless Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
@@ -575,7 +560,6 @@ petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/single_and_shaft,,item,0,Eng
 petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/single_axis,,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/three,,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/three_and_shaft,,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
-petrolsparts,petrolsparts:brass_depot,Brass Depot,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 petrolsparts,petrolsparts:brass_encased_assemblage,Brass Encased Assemblage,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,hide,none,,No item under this generic ID; single-shaft and separate-shaft-halves variants have their own Act 0 rows. (#312)
 petrolsparts,petrolsparts:brass_encased_bevel_cogwheel,Brass Encased Bevel Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,hide,none,,"Model or generic name, not a registered item in the installed version; retain the actual variant rows. (#312)"
 petrolsparts,petrolsparts:brass_encased_corner_shaft,Brass Encased Corner Shaft,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
@@ -592,15 +576,12 @@ petrolsparts,petrolsparts:high_friction_compound,High-Friction Compound,item,-,N
 petrolsparts,petrolsparts:hydraulic_transmission,Hydraulic Transmission,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:large_coaxial_cogwheel,Large Coaxial Cogwheel,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:large_coaxial_gear,,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-petrolsparts,petrolsparts:large_shaftless_cogwheel,Large Shaftless Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:movement,Movement,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:overload_clutch,Overload Clutch,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:planetary_gearset,Planetary Gearset,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
-petrolsparts,petrolsparts:pneumatic_tube,Pneumatic Tube,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 petrolsparts,petrolsparts:redstone_transmission,Redstone Transmission,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: exotic-gearing
 petrolsparts,petrolsparts:separate_shaft_halves_assemblage,,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:shaft_half,Shaft Half,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
-petrolsparts,petrolsparts:shaftless_cogwheel,Shaftless Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:single_shaft_assemblage,,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:straight_corner_shaft,,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:*encased*,,item,0,Engineering 1; casing on a part,exile:workbench,engineering,1,keep,none,,
@@ -656,7 +637,6 @@ createcasing,createcasing:*_configurable_gearbox,,block,1,Engineering 5; same as
 createcasing,createcasing:*steam_*,,block,2,Engineering 10; gold sheet (as the Create steam engine),exile:workbench,engineering,10,keep,none,,
 createcasing,createcasing:*railway*,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
 createcasing,createcasing:*_sheet,,item,1,Pressed,create:mechanical_press,engineering,5,keep,none,,
-createcasing,createcasing:andesite_sheet,,item,1,Pressed andesite alloy,create:mechanical_press,engineering,5,keep,none,,
 createcasing,createcasing:*creative*,,block,7,Creative only,,,,hide,datapack,,
 createcasing,createcasing:*refined_radiance*,,block,7,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,"Integration (wave 3): Create's ids are the survivors; Almost Unified picks them, and Chromatic Return's copies merge into them"
 createcasing,createcasing:*shadow_steel*,,block,7,Chromatic Return's mixer recipes make Create's ids (materials wave 3),,,,keep,none,,"Integration (wave 3): Create's ids are the survivors; Almost Unified picks them, and Chromatic Return's copies merge into them"
@@ -707,7 +687,6 @@ create_things_and_misc,create_things_and_misc:card_press,Card Inscriber,item,1,E
 create_things_and_misc,create_things_and_misc:card_reader,Card Reader,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:card_reader_on,Card Reader on,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:cherry_sail,Cherry Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:chorus_sail,Chorus Nest Sail,item,5,Engineering 30; its recipe's materials (Act 5),exile:engineering_bench,engineering,30,keep,none,,
 create_things_and_misc,create_things_and_misc:copper_casing_trapdoor,Copper Casing Trapdoor,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:copper_knife,Copper Knife,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:crimson_sail,Crimson Sail,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
@@ -726,28 +705,21 @@ create_things_and_misc,create_things_and_misc:green_sing_3,Train Sign,item,0,Eng
 create_things_and_misc,create_things_and_misc:green_sing_4,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:green_sing_5,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:green_sing_6,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
-create_things_and_misc,create_things_and_misc:incomplete_mending_rune,Incomplete Mending Rune,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:incomplete_vibration_mechanism,Incomplete Vibration Mechanism,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:jaboticaba_sail,Jaboticaba Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:jungle_sail,Jungle Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:magnifying_glass,Magnifying Glass,item,3,Engineering 15; its recipe's materials (Act 3),exile:workbench,engineering,15,keep,none,,
 create_things_and_misc,create_things_and_misc:mangrove_sail,Mangrove Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:mending_rune,Mending Rune,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:neon_tube,Neon Tube,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:neon_tube_block,Neon Tube Block,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:netherite_portable_whistle,Netherite Portable Whistle,item,5,Engineering 30; its recipe's materials (Act 5),exile:engineering_bench,engineering,30,keep,none,,
 create_things_and_misc,create_things_and_misc:oak_sail,Oak Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:obsidian_sand_paper,Obsidian Sand Paper,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 create_things_and_misc,create_things_and_misc:portable_whistle,Portable Whistle,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 create_things_and_misc,create_things_and_misc:powdered_obsidian_block,Powdered Obsidian Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
-create_things_and_misc,create_things_and_misc:radar,Radar,item,3,Engineering 15; its recipe's materials (Act 3),exile:workbench,engineering,15,keep,none,,
-create_things_and_misc,create_things_and_misc:ramboutan_sail,Ramboutan Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:radar,Radar,item,4,Engineering 22; nether quartz's pulse (Act 4),exile:workbench,engineering,22,keep,none,,"verb: the pack's one radar (DESIGN-CALLS ""One radar"", 2026-11-30): used, it lights every living thing within 25 blocks for 3 s (25 s cooldown) and points at the 3 nearest biter nests within 7 chunks with a mark and dial each, charting them on MineTorio's map (Exile Core NestRadar); it absorbs the worn radar (terra_curio:radar) and MineTorio's radar (minetorio:radar); ring 4 recipe (#700)"
 create_things_and_misc,create_things_and_misc:redsing,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:redsing_1,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:redsing_2,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:rose_quartz_sheet,Rose Quartz Sheet,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:slime,Slime,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
-create_things_and_misc,create_things_and_misc:slime_bucket,Slime Bucket,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:slime_cake,Slime Cake,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:speed_100,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:speed_25,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
@@ -763,9 +735,7 @@ create_things_and_misc,create_things_and_misc:sprinkler,Sprinkler,item,1,Enginee
 create_things_and_misc,create_things_and_misc:sprinkler_head,Sprinkler Head,item,-,Not offered: see replaced_by,,,,cut,datapack,create_things_and_misc:sprinkler,Wave 3: folded; the sprinkler takes copper ingots
 create_things_and_misc,create_things_and_misc:sprinkleron,Sprinkler,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:spruce_sail,Spruce Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:sticky_boots_boots,Sticky Boots,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:sticky_launcher,Copper Sticky Launcher,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:stoup_gun_water,Spout Gun,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:sturdy_sheet_block,Sturdy Sheet Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:sturdy_sheet_slab,Sturdy Sheet Slab,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:sturdy_sheet_slab_stairs,Sturdy Sheet Stairs,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
@@ -798,7 +768,6 @@ create_things_and_misc,create_things_and_misc:crimson_sail,,item,4,Engineering 2
 create_things_and_misc,create_things_and_misc:warped_sail,,item,4,Engineering 22; Warped planks (Nether),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:vibration_mechanism,,item,6,Engineering 38; Amethyst and sculk (Act 6),exile:engineering_bench,engineering,38,keep,none,,
 create_things_and_misc,create_things_and_misc:incomplete_vibration_mechanism,,item,6,Engineering 38; ,exile:engineering_bench,engineering,38,keep,none,,
-create_things_and_misc,create_things_and_misc:radar,,item,6,Engineering 38; Vibration mechanism,exile:engineering_bench,engineering,38,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_speaker,,item,5,Engineering 30; Vibration mechanism,exile:engineering_bench,engineering,30,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:*sing*,,item,4,Engineering 22; Train signs (decor),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:train_buffer,,item,4,Engineering 22; Train decor,exile:workbench,engineering,22,keep,none,,paced: material-acts
@@ -878,7 +847,7 @@ create_ultimate_factory,recipe:create_ultimate_factory:crushing_cryingobsidian,,
 create_ultimate_factory,recipe:create_ultimate_factory:mixing_dripstone,,recipe,0,Calcite and water,,,,keep,none,,
 create_ultimate_factory,recipe:create_ultimate_factory:splashing_terracotta,,recipe,0,Washes dye off,,,,keep,none,,
 petrolpark,petrolpark:shared/drying_rack,,block,-,Not offered: see replaced_by,,,,cut,datapack,twilightforest:oak_drying_rack,One drying rack (Twilight Forest's); recipe and Petrolpark's drying recipe removed
-create_dragons_plus,mechanic:fan_coloring_contact,Dye fluid colours what touches it,mechanic,-,Not offered: see replaced_by,,,,cut,config,mechanic:fan_coloring,[dyeFluid] contact and open-pipe colouring off; Garnished's dye blowing and fan colouring stay
+create_dragons_plus,mechanic:fan_coloring_contact,Dye fluid colours what touches it,mechanic,-,Not offered: see replaced_by,,,,cut,config,mechanic:garnished_dye_blowing,[dyeFluid] contact and open-pipe colouring off; Garnished's dye blowing and fan colouring stay
 create,create:copper_encased_shaft,,,0,Not offered: see replaced_by,,,,merge,datapack,createcasing:copper_encased_shaft,Wave 3: registered in create: by Mixed Casing; Create Encased's block does the same job
 create,create:copper_encased_cogwheel,,,0,Not offered: see replaced_by,,,,merge,datapack,createcasing:copper_encased_cogwheel,Wave 3: registered in create: by Mixed Casing; Create Encased's block does the same job
 create,create:copper_encased_large_cogwheel,,,0,Not offered: see replaced_by,,,,merge,datapack,createcasing:copper_encased_large_cogwheel,Wave 3: registered in create: by Mixed Casing; Create Encased's block does the same job
@@ -933,7 +902,7 @@ exile_commons,exile_commons:trade_post,Export Post,block,0,"Paper, planks and a 
 exile_commons,exile_commons:market_stall,Market Stall,block,0,"Wool, sticks, a copper coin and planks on the stump (#1324)",,,,keep,none,,"verb: sells at the counter: coins set on top pay for the selected good; the shop and market hall rooms count it (RoomTypeRules). The coin in its recipe is the first a player takes from a hostile mob, so the first stall follows the first coin"
 exile_commons,exile_commons:outpost_deed,Outpost Deed,item,0,"Paper and an ink sac on the stump",,,,keep,none,,"verb: keeps a chunk loaded: used in a chunk, it binds it to the nearest town that trusts you, which keeps it loaded while you pay the daily upkeep from your account there; the pack's one chunk loader (#1318)"
 exile_commons,exile_commons:coin_die,Coin Die,item,1,"Iron ingots and nuggets on the stump; striking needs Smithing 30 (silver from tin), 50 (gold from brass) or 70 (chips from quartz)",,smithing,,keep,none,,"verb: counterfeits: base-metal ingots in the off hand struck on an anvil become forged coins that may pass at a Town Ledger (Forgery; money.json blanks); the only coin a player makes, and a crime (#1318)"
-exile_commons,exile_commons:coin_cannon,Coin Cannon,item,1,"Brass, gold, a Create fluid pipe and a stick on the stump",,,,keep,none,,"verb: shoots money: each shot spends one coin (the metal sets the damage), a sink that pulls the price level down; forged coins go too. Makes Exile Core's coin turret (#1318)"
+exile_commons,exile_commons:coin_cannon,Coin Cannon,item,2,"Brass, gold, a Create fluid pipe and a stick on the stump",,,,keep,none,,"verb: shoots money: each shot spends one coin (the metal sets the damage), a sink that pulls the price level down; forged coins go too. Makes Exile Core's coin turret (#1318); paced: material-acts"
 numismatics,numismatics:banking_guide,Banking Guide,item,4,"Engineering 22; a silver coin, sturdy sheet and paper (Act 4)",exile:workbench,engineering,22,recipe,datapack,,verb: read: the banking guide (code); #507: its Numismatics cog becomes exile_commons:silver_coin (Numismatics coins never exist). Used on a blaze burner it makes the Blaze Banker
 numismatics,numismatics:blaze_banker,Blaze Banker,block,4,A Banking Guide used on a blaze burner (Act 4),,engineering,22,gate,core-hook,,"Done (#507, #920): a shared account for automation, held on the Town Ledger under the banker's id"
 numismatics,numismatics:spur,Spur (Numismatics coin),item,0,Not offered: see replaced_by,,,,hide,datapack,"exile_commons copper, silver, gold and platinum coins (the Core purse)","#507: never made (no recipe, starter money off, payouts go to the purse, coin slots give nothing); hidden by exile_compat's tag and the data pack's. The denomination is worth 1 copper in prices"

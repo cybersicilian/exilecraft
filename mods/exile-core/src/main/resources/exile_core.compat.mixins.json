@@ -17,7 +17,7 @@
     "ae2.QuantumClusterBeamMixin",
     "ae2.QuantumBridgeBeamMixin",
     "ae2.SpatialIOPortBeamMixin",
-    "ae2.AssemblerSignalStopMixin",
+    "ae2.AssemblerStopSignalMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
     "goety.SoulEnergyMixin",

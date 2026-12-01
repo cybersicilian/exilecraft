@@ -1,6 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.network.serverbound;
 
-import io.github.stainlessstasis.manifold.util.MessageUtil;
+import io.github.stainlessstasis.manifold.util.Cues;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCatalog;
 import io.github.stainlessstasis.satiscraftory.building.BuildGunItem;
@@ -36,12 +36,12 @@ public record SelectBuildingPacket(ResourceLocation buildingItemId) implements C
 
             boolean unlocked = TierUnlocks.isUnlockedOnServer(player.level().getServer(), entry.unlock());
             if (!unlocked) {
-                MessageUtil.warnPlayer(player, Satiscraftory.MODID+".progression.not_unlocked", entry.unlock().name(), entry.tier());
+                Cues.no(player); // not unlocked yet: the gun knocks in the hands
                 return;
             }
 
             if (!TierUnlocks.isTierReachedOnServer(player.level().getServer(), entry.tier())) {
-                MessageUtil.warnPlayer(player, Satiscraftory.MODID+".progression.tier_not_met", entry.tier());
+                Cues.no(player); // tier not reached
                 return;
             }
 

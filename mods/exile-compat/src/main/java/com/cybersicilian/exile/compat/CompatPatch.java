@@ -118,6 +118,13 @@ public enum CompatPatch {
      */
     JEI_GUI_OFF(Set.of(), Set.of(), Mods.JEI, Mods.EMI),
     /**
+     * EMI builds the stacks of each tag once and shares them across every recipe that shows the tag, instead of a fresh
+     * copy per ingredient: 6.26 million {@code ItemEmiStack}s, about 300 MB in world ({@code emi.SharedTagStacks}, #1358).
+     * The two EMI places that mark a tag's stacks for one recipe get their own copies.
+     */
+    EMI_SHARED_TAG_STACKS(Set.of("SharedTagValuesMixin", "UnshareMarkedStacksMixin", "UnshareCatalystsMixin"), Set.of(),
+            Mods.EMI),
+    /**
      * Blocks and items the ledger cuts in a kept mod are never registered, for each mod listed as enabled in
      * {@code config/exile_compat/unload.json} ({@code unload.CutIds}, #1106). Needs no other mod.
      */

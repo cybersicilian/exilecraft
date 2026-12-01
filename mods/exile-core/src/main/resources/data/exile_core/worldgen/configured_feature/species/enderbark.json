@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "exile_core:species",
+  "config": {
+    "species": "exile_core:enderbark",
+    "radius": 4,
+    "fallback": "tconstruct:ender_slime_tree"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "_comment": "Sap taps on a living maple: a glass bottle at a full one takes Autumnity's sap bottle (RubberTapping, #1311). Exile Core's Dynamic Trees pod on the maple species' trunks (dt_woods/autumnity.json, #812).",
+  "replace": false,
+  "values": [
+    { "id": "exile_core:maple_sap_tap", "required": false }
+  ]
+}

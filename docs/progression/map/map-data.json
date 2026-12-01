@@ -2716,11 +2716,6 @@
      "what": "Create shafts"
     },
     {
-     "to": "petrolsparts:friction_heater",
-     "via": "power",
-     "what": "a fast shaft"
-    },
-    {
      "to": "createcasing:encased",
      "via": "part",
      "what": "Create gearboxes, shafts and cogs"
@@ -4418,6 +4413,16 @@
      "what": "calories for every drink; drink fluids still to come"
     },
     {
+     "to": "trailandtales_delight:dishes",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "twilightdelight:dishes",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
      "to": "farm_and_charm:kitchen",
      "via": "hook",
      "what": "calories and spoilage"
@@ -5641,6 +5646,11 @@
      "to": "artifacts:trinkets",
      "via": "gate",
      "what": "combinations"
+    },
+    {
+     "to": "terra_curio:accessories",
+     "via": "gate",
+     "what": "the crafting stump's combinations"
     },
     {
      "to": "ascended_quark:blocks",
@@ -7114,6 +7124,16 @@
      "to": "culturaldelights:kitchen",
      "via": "gate",
      "what": "the cutting board and cooking pot"
+    },
+    {
+     "to": "trailandtales_delight:dishes",
+     "via": "gate",
+     "what": "cutting board and cooking pot"
+    },
+    {
+     "to": "twilightdelight:dishes",
+     "via": "gate",
+     "what": "cutting board and cooking pot"
     },
     {
      "to": "farm_and_charm:kitchen",
@@ -8900,6 +8920,11 @@
      "what": "sugar, apples, sweet berries, wheat, potatoes, eggs, milk"
     },
     {
+     "to": "trailandtales_delight:dishes",
+     "via": "material",
+     "what": "the sniffer's ancient crops, cherry and pitcher"
+    },
+    {
      "to": "tconstruct:armor",
      "via": "material",
      "what": "leather and string"
@@ -9134,6 +9159,11 @@
    "feeds": [
     {
      "to": "artifacts:trinkets",
+     "via": "place",
+     "what": "chests of the act's structures"
+    },
+    {
+     "to": "terra_curio:accessories",
      "via": "place",
      "what": "chests of the act's structures"
     },
@@ -12686,13 +12716,6 @@
      "optional": false
     },
     {
-     "from": "petrolsparts:friction_heater",
-     "via": "host",
-     "what": "a basin over a friction heater counts as Heated",
-     "known": true,
-     "optional": false
-    },
-    {
      "from": "exile_core:skills",
      "via": "gate",
      "what": "Engineering 5",
@@ -12751,11 +12774,6 @@
      "to": "create_connected:controls",
      "via": "part",
      "what": "electron tube and golden sheet in the control chip"
-    },
-    {
-     "to": "petrolsparts:friction_heater",
-     "via": "part",
-     "what": "powdered obsidian in the high-friction compound"
     },
     {
      "to": "create_pattern_schematics:patterns",
@@ -15604,6 +15622,34 @@
    ]
   },
   {
+   "id": "terra_curio:accessories",
+   "family": "accessories",
+   "mod": "terra_curio",
+   "modName": "Terra Curio",
+   "name": "Terraria's accessories (the 24 with a verb of their own)",
+   "pillar": "fight",
+   "act": 1,
+   "role": "Joins the accessory pool with worn verbs Artifacts lacks (gravity flip, aggro draw and shed, werewolf and merfolk forms, ore and critter readouts); its stat-only and duplicate pieces are cut or merged into Artifacts' (#1298).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:structures",
+     "via": "place",
+     "what": "chests of the act's structures",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the crafting stump's combinations",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "tfmg:concrete",
    "family": "materials",
    "mod": "tfmg",
@@ -15752,6 +15798,41 @@
      "what": "steel sheet"
     }
    ]
+  },
+  {
+   "id": "trailandtales_delight:dishes",
+   "family": "food",
+   "mod": "trailandtales_delight",
+   "modName": "Trail & Tales Delight",
+   "name": "The 1.20 finds' kitchen",
+   "pillar": "survive",
+   "act": 1,
+   "role": "Cooks what the sniffer and the trail ruins turn up (cherry blossom, pitcher pods, torchflower seeds, the sniffer's ancient crops) at the Act 1 kitchen.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:farming",
+     "via": "material",
+     "what": "the sniffer's ancient crops, cherry and pitcher",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "farmersdelight:kitchen",
+     "via": "gate",
+     "what": "cutting board and cooking pot",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "trek:structures",
@@ -18891,7 +18972,7 @@
    "name": "Electric Heater",
    "pillar": "power",
    "act": 3,
-   "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; never a boiler heater.",
+   "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; a laser beam on it gives Superheated (#1344); never a boiler heater.",
    "gap": "",
    "takes": [
     {
@@ -18900,6 +18981,13 @@
      "what": "25 FE/t (a burner's 50 kW) while its heat is used",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)",
+     "known": true,
+     "optional": true
     },
     {
      "from": "createaddition:rolling",
@@ -20836,40 +20924,6 @@
    "feeds": []
   },
   {
-   "id": "petrolsparts:friction_heater",
-   "family": "create-core",
-   "mod": "petrolsparts",
-   "modName": "Petrol's Parts",
-   "name": "Friction heater",
-   "pillar": "power",
-   "act": 4,
-   "role": "Heat from rotation: a fast shaft rubbing high-friction compound heats a basin to Heated with no fuel (it never superheats here).",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:kinetics",
-     "via": "power",
-     "what": "a fast shaft",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:processing",
-     "via": "part",
-     "what": "powdered obsidian in the high-friction compound",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "create:processing",
-     "via": "host",
-     "what": "a basin over a friction heater counts as Heated"
-    }
-   ]
-  },
-  {
    "id": "simulated:sensors",
    "family": "vehicles",
    "mod": "simulated",
@@ -21008,6 +21062,41 @@
    ]
   },
   {
+   "id": "twilightdelight:dishes",
+   "family": "food",
+   "mod": "twilightdelight",
+   "modName": "Twilight Delight",
+   "name": "The Twilight Forest's larder",
+   "pillar": "survive",
+   "act": 4,
+   "role": "Gives the Twilight Forest's plants and mob meats (torchberries, liveroot, mushgloom, venison, the Labyrinth's and the Hydra's meat) a kitchen at their zone's act.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "twilightforest:dimension",
+     "via": "place",
+     "what": "the forest's plants and creatures",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "farmersdelight:kitchen",
+     "via": "gate",
+     "what": "cutting board and cooking pot",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "twilightforest:bosses",
    "family": "twilight",
    "mod": "twilightforest",
@@ -21107,6 +21196,11 @@
      "to": "createcafe:drinks",
      "via": "material",
      "what": "blackberry, blueberry and raspberry teas take Twilight's berries (#c:foods/*berry)"
+    },
+    {
+     "to": "twilightdelight:dishes",
+     "via": "place",
+     "what": "the forest's plants and creatures"
     },
     {
      "to": "twilightforest:bosses",
@@ -22563,10 +22657,10 @@
    "family": "create-core",
    "mod": "create_things_and_misc",
    "modName": "Create: Misc and Things",
-   "name": "Vibration mechanism, radar, brass speaker",
+   "name": "Vibration mechanism, brass speaker",
    "pillar": "explore",
    "act": 6,
-   "role": "Sculk-tuned machines at Act 6: a radar that shows what moves nearby on a display board, and a speaker that carries sound.",
+   "role": "Sculk-tuned machines at Act 6: a vibration mechanism that hears movement, and a speaker that carries sound (the radar left the group for Act 4, the pack's one radar, 2026-11-30).",
    "gap": "",
    "takes": [
     {
@@ -23830,6 +23924,11 @@
      "to": "createdieselgenerators:engines",
      "via": "fluid",
      "what": "refined diesel from Oritech's refinery (ruling R1)"
+    },
+    {
+     "to": "exile_core:heater",
+     "via": "power",
+     "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)"
     },
     {
      "to": "satiscraftory:lanes",
@@ -26015,7 +26114,7 @@
     ]
    },
    "5": {
-    "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, and forgotten metal is at home in the Undergarden. Netherite is an upgrade, never a tier.",
+    "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, forgotten metal is at home in the Undergarden, and cinderite, the Slag Regent's metal, cuts Foundry stone faster than any other head. Netherite is an upgrade, never a tier.",
     "materials": [
      "cobalt",
      "manyullyn",
@@ -26027,7 +26126,8 @@
      "queen's slime",
      "fiery",
      "skyroot",
-     "nethersteel"
+     "nethersteel",
+     "cinderite"
     ],
     "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
     "status": "built",
@@ -26660,7 +26760,7 @@
     "also": null
    },
    "6": {
-    "verb": "Signal without a wire: amethyst-tuned vibration mechanisms hear movement and sound and turn it into a signal (the sculk radar on a display board, the brass speaker).",
+    "verb": "Signal without a wire: amethyst-tuned vibration mechanisms hear movement and sound and turn it into a signal (the brass speaker).",
     "materials": [
      "amethyst"
     ],
@@ -27310,30 +27410,30 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 476,
-   "links": 1439,
-   "mods": 236
+   "subsystems": 478,
+   "links": 1445,
+   "mods": 239
   },
   "ledger": {
-   "rows": 22265,
+   "rows": 22293,
    "byChange": {
-    "keep": 10284,
+    "keep": 10290,
     "loot": 525,
-    "cut": 5331,
-    "hide": 2153,
+    "cut": 5358,
+    "hide": 2157,
     "hook": 546,
-    "merge": 819,
+    "merge": 821,
     "retag": 50,
-    "recipe": 1491,
+    "recipe": 1480,
     "config": 85,
     "gate": 824,
     "worldgen": 157
    },
    "byActChange": {
     "1": {
-     "keep": 1940,
+     "keep": 1926,
      "hook": 81,
-     "merge": 217,
+     "merge": 218,
      "hide": 400,
      "recipe": 399,
      "loot": 50,
@@ -27346,7 +27446,7 @@
     "2": {
      "loot": 48,
      "merge": 71,
-     "keep": 826,
+     "keep": 820,
      "recipe": 59,
      "hook": 33,
      "hide": 38,
@@ -27356,9 +27456,9 @@
     },
     "4": {
      "loot": 142,
-     "merge": 87,
-     "recipe": 192,
-     "keep": 968,
+     "merge": 88,
+     "recipe": 185,
+     "keep": 990,
      "worldgen": 13,
      "hook": 29,
      "hide": 92,
@@ -27368,7 +27468,7 @@
     },
     "5": {
      "loot": 85,
-     "keep": 632,
+     "keep": 629,
      "hide": 149,
      "retag": 3,
      "recipe": 61,
@@ -27380,8 +27480,8 @@
     },
     "8": {
      "loot": 25,
-     "keep": 445,
-     "recipe": 43,
+     "keep": 441,
+     "recipe": 44,
      "gate": 145,
      "hide": 138,
      "worldgen": 19,
@@ -27392,12 +27492,12 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5319
+     "cut": 5346
     },
     "0": {
-     "hide": 959,
+     "hide": 963,
      "hook": 59,
-     "keep": 3675,
+     "keep": 3692,
      "merge": 191,
      "loot": 74,
      "config": 23,
@@ -27408,10 +27508,10 @@
      "worldgen": 37
     },
     "3": {
-     "keep": 986,
+     "keep": 979,
      "merge": 59,
      "hook": 32,
-     "recipe": 154,
+     "recipe": 144,
      "gate": 112,
      "hide": 203,
      "loot": 38,
@@ -27424,7 +27524,7 @@
      "keep": 309,
      "retag": 1,
      "loot": 28,
-     "recipe": 41,
+     "recipe": 46,
      "worldgen": 6,
      "hide": 7,
      "gate": 22,
@@ -27433,7 +27533,7 @@
      "config": 1
     },
     "7": {
-     "keep": 372,
+     "keep": 373,
      "loot": 35,
      "hide": 127,
      "recipe": 84,
@@ -27526,19 +27626,19 @@
      "0": 9
     },
     "computers": {
-     "3": 40,
-     "4": 13
+     "3": 22,
+     "4": 7
     },
     "create-core": {
-     "0": 237,
-     "1": 278,
-     "2": 153,
-     "4": 100,
-     "5": 31,
-     "3": 13,
+     "0": 231,
+     "1": 262,
+     "2": 151,
+     "4": 101,
+     "5": 25,
+     "3": 12,
      "7": 13,
      "8": 10,
-     "6": 5
+     "6": 4
     },
     "create-power": {
      "3": 47,
@@ -27548,14 +27648,14 @@
      "0": 3,
      "6": 1,
      "4": 19,
-     "7": 14
+     "7": 15
     },
     "decor": {
-     "0": 1191,
+     "0": 1188,
      "2": 26,
      "4": 303,
-     "5": 28,
-     "1": 782,
+     "5": 27,
+     "1": 780,
      "3": 31,
      "6": 1,
      "8": 16
@@ -27573,11 +27673,11 @@
      "7": 55,
      "4": 18,
      "1": 20,
-     "6": 29,
+     "6": 34,
      "3": 24,
      "0": 10,
      "5": 15,
-     "8": 4,
+     "8": 5,
      "9": 3,
      "2": 1
     },
@@ -27676,13 +27776,13 @@
      "10": 56
     },
     "letsdo": {
-     "0": 1656,
+     "0": 1654,
      "1": 286,
      "4": 15,
      "3": 64,
-     "2": 137,
      "8": 3,
-     "6": 1
+     "6": 1,
+     "2": 136
     },
     "magic": {
      "1": 60,
@@ -27708,15 +27808,15 @@
      "4": 26
     },
     "nature": {
-     "0": 148,
-     "4": 27,
-     "1": 88,
-     "8": 256,
-     "2": 49,
-     "3": 19,
+     "0": 181,
+     "4": 48,
+     "1": 94,
+     "8": 252,
+     "2": 46,
+     "3": 21,
      "7": 224,
-     "5": 3,
-     "6": 1,
+     "5": 9,
+     "6": 2,
      "9": 32
     },
     "nether": {
@@ -27731,8 +27831,8 @@
      "4": 2
     },
     "quark": {
-     "0": 216,
-     "1": 80,
+     "0": 215,
+     "1": 79,
      "8": 15,
      "4": 37,
      "3": 4,
@@ -27753,7 +27853,7 @@
     "twilight": {
      "4": 282,
      "0": 32,
-     "5": 82,
+     "5": 80,
      "6": 58,
      "7": 46,
      "1": 1

@@ -71,6 +71,14 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+repositories {
+    // Modrinth's maven, for the pack-pinned mods Legends' compat mixins name (mixin/compat, #1285).
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
 dependencies {
     // The other Exile mods, resolved from the composite build (settings.gradle at the repo root).
     compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
@@ -83,6 +91,10 @@ dependencies {
     // behind ModList.isLoaded.
     compileOnly "com.cybersicilian.exile_command:exile_command:0.1.0"
     localRuntime "com.cybersicilian.exile_command:exile_command:0.1.0"
+    // Alex's Caves 1.1.3 (Modrinth cO2CvXug, version ReYW4B9C), as pinned in pack/mods/. Soft: only the
+    // mixin/compat/alexscaves mixins name its classes (a Deep One barter is a faction trade, #1285), applied only when
+    // it is installed (LegendsMixinPlugin).
+    compileOnly 'maven.modrinth:cO2CvXug:ReYW4B9C'
 
     // Plain JUnit for the legends logic (chronicle, memories, the record), which has no Minecraft types.
     // The townsfolk, dead and reeve rules build on Commons' pure town and economy types.

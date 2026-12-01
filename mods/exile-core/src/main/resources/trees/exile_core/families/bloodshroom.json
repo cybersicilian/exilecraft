@@ -1,0 +1,12 @@
+{
+  "only_if_loaded": "tconstruct",
+  "type": "dynamictrees:nether_fungus",
+  "common_species": "exile_core:bloodshroom",
+  "common_leaves": "exile_core:blood_slime",
+  "primitive_log": "tconstruct:bloodshroom_log",
+  "max_branch_radius": 24,
+  "lang_overrides": {
+    "branch": "Bloodshroom Stem"
+  },
+  "primitive_stripped_log": "tconstruct:stripped_bloodshroom_log"
+}

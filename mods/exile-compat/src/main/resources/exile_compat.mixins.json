@@ -36,7 +36,10 @@
     "seamless.LeaveScreenshotMixin",
     "electricity.BlockTextureSamplerMixin",
     "electricity.BlockTextureSamplerAccess",
-    "cosmonautics.StarPlasmaRateMixin"
+    "cosmonautics.StarPlasmaRateMixin",
+    "emi.SharedTagValuesMixin",
+    "emi.UnshareMarkedStacksMixin",
+    "emi.UnshareCatalystsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

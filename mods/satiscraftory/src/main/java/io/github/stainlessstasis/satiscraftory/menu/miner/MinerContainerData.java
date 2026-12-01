@@ -3,15 +3,19 @@ package io.github.stainlessstasis.satiscraftory.menu.miner;
 import io.github.stainlessstasis.manifold.factory_component.producer.Producer;
 import net.minecraft.world.inventory.ContainerData;
 
+import java.util.function.IntSupplier;
 import java.util.function.LongSupplier;
 
 public class MinerContainerData implements ContainerData {
     private final Producer producer;
     private final LongSupplier currentTickSupplier;
+    private final IntSupplier chosenSample;
 
-    public MinerContainerData(Producer producer, LongSupplier currentTickSupplier) {
+    /** {@code chosenSample}: the index of the mined kind among the panel's sample windows, -1 for none. */
+    public MinerContainerData(Producer producer, LongSupplier currentTickSupplier, IntSupplier chosenSample) {
         this.producer = producer;
         this.currentTickSupplier = currentTickSupplier;
+        this.chosenSample = chosenSample;
     }
 
     @Override
@@ -20,6 +24,7 @@ public class MinerContainerData implements ContainerData {
             case MinerMenu.DATA_PROGRESS -> computeProgress();
             case MinerMenu.DATA_DURATION -> Math.clamp(producer.getInterval(), 0, Integer.MAX_VALUE);
             case MinerMenu.DATA_FLAGS    -> computeFlags();
+            case MinerMenu.DATA_CHOSEN   -> chosenSample.getAsInt();
             default -> throw new IllegalArgumentException("Unknown ContainerData index: " + index);
         };
     }

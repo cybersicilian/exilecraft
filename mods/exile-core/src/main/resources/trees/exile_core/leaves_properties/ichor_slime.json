@@ -1,0 +1,10 @@
+{
+  "only_if_loaded": "tconstruct",
+  "primitive_leaves": "tconstruct:ichor_slime_leaves",
+  "type": "dynamictrees:wart",
+  "cell_kit": "dynamictrees:nether_fungus",
+  "smother": 7,
+  "light_requirement": 0,
+  "fire_spread": 0,
+  "flammability": 0
+}

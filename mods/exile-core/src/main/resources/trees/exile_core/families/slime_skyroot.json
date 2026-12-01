@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "tconstruct",
+  "common_species": "exile_core:slime_skyroot",
+  "common_leaves": "exile_core:sky_slime",
+  "primitive_log": "tconstruct:skyroot_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Skyroot Tree"
+  },
+  "primitive_stripped_log": "tconstruct:stripped_skyroot_log"
+}

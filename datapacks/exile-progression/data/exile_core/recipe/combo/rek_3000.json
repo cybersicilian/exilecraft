@@ -12,7 +12,6 @@
   "type": "exile_core:accessory_combo",
   "combo": "exile_core:combo/rek_3000",
   "parts": [
-    "terra_curio:radar",
     "terra_curio:life_form_analyzer",
     "terra_curio:tally_counter"
   ],

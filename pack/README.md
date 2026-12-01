@@ -17,9 +17,11 @@ FTB Ultimine, CelesTech, Chisels & Bits and two Create addons) are added by `too
   `pack-run/` is gitignored.
 - Memory: the pack is built to run with **8 GB given to Minecraft**, the host included (client and integrated server
   share it). A .mrpack carries no memory setting, so each player sets it once in the launcher (Prism: the instance's
-  Settings, Java, Maximum memory allocation 8192 MiB; Modrinth app: the instance's Options, Java and memory). Add the
-  JVM argument `-XX:ReservedCodeCacheSize=512m` there too: the default 240 MB code cache fills in this pack and forces a
-  collection every few seconds (#1332). The
+  Settings, Java, Maximum memory allocation 8192 MiB; Modrinth app: the instance's Options, Java and memory). Add these
+  JVM arguments there too: `-XX:ReservedCodeCacheSize=512m -XX:+UseStringDeduplication -XX:SoftRefLRUPolicyMSPerMB=100`.
+  The default 240 MB code cache fills in this pack and forces a collection every few seconds (#1332); the other two
+  share the bytes of equal strings and let soft caches go after a few minutes unused instead of holding them on a full
+  heap (#1358). The
   machine needs 16 GB in all: the client's process measured 8.7 GB in a world and peaked at 14.5 GB while loading
   textures, which live outside the heap. `boot-test.sh` boots inside
   the same budget (`BOOT_XMX`, default 8G). Measurements and levers: `docs/memory-budget.md`.

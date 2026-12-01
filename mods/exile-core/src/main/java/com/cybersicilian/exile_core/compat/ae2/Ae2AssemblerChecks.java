@@ -19,8 +19,10 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import java.util.Arrays;
 
 /**
- * The body of {@link Ae2BeamGameTest#assemblerStopsOnASignal} (#1355); only loaded when AE2 is. A creative cell powers
- * the assembler, a chest takes what it makes, and a redstone block above it stands in for any wiring signal.
+ * The body of {@link Ae2BeamGameTest#assemblerStopsOnASignal} (#1355, {@code AssemblerStopSignalMixin}); only loaded
+ * when AE2 is. A creative cell powers the assembler, a planks pattern is pushed to it the way a grid would, and a
+ * chest to its east takes what it makes. A redstone block set on it mid-craft stands in for any wiring signal: the
+ * progress freezes and nothing reaches the chest until the block is taken away, then the planks arrive.
  */
 final class Ae2AssemblerChecks {
     private static final BlockPos CELL = new BlockPos(1, 2, 1);
@@ -51,7 +53,7 @@ final class Ae2AssemblerChecks {
         return chest.countItem(Items.OAK_PLANKS);
     }
 
-    static void stopsOnASignal(GameTestHelper helper) {
+    static void assemblerStopsOnASignal(GameTestHelper helper) {
         helper.setBlock(CELL, AEBlocks.CREATIVE_ENERGY_CELL.block());
         helper.setBlock(ASSEMBLER, AEBlocks.MOLECULAR_ASSEMBLER.block());
         helper.setBlock(CHEST, Blocks.CHEST);

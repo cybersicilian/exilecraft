@@ -1,0 +1,7 @@
+{
+  "only_if_loaded": "tconstruct",
+  "primitive_soil": "tconstruct:ender_sky_slime_grass",
+  "acceptable_soils": [
+    "dirt_like"
+  ]
+}

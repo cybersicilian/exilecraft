@@ -13,7 +13,12 @@
     "exile_frontier:tolling_ring/backpack",
     "exile_frontier:tolling_ring/meteor",
     "exile_frontier:tolling_ring/night_bells",
-    "exile_frontier:tolling_ring/ring_falls"
+    "exile_frontier:tolling_ring/ring_falls",
+    "exile_frontier:tolling_ring/blast",
+    "exile_frontier:tolling_ring/retort",
+    "exile_frontier:tolling_ring/crushing",
+    "exile_frontier:tolling_ring/survey",
+    "exile_frontier:tolling_ring/nightlace"
   ],
   "required": [
     "exile_frontier:tolling_ring/smeltery",

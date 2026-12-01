@@ -1,0 +1,32 @@
+{
+  "type": "dynamictreesplus:mushroom",
+  "family": "exile_core:indigo_mushroom",
+  "cap_properties": "exile_core:indigo_mushroom",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "undergarden:indigo_mushroom",
+  "lang_overrides": {
+    "species": "Huge Indigo Mushroom",
+    "seed": "Indigo Mushroom Spores"
+  },
+  "tapering": 0,
+  "signal_energy": 8,
+  "growth_rate": 1.2,
+  "soil_longevity": 3,
+  "climate_tolerance": 1.0,
+  "max_light_for_planting": 16,
+  "mushroom_shape_kit": {
+    "name": "dynamictreesplus:bell",
+    "properties": {
+      "max_age_curve_factor": 0.1,
+      "min_age_curve_factor": 0.2
+    }
+  },
+  "acceptable_soils": [
+    "fungus_like",
+    "dirt_like"
+  ],
+  "features": [
+    "bottom_flare"
+  ]
+}

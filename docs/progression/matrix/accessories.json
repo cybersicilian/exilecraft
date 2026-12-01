@@ -24,6 +24,18 @@
             {"from": "exile_core:body", "via": "host", "what": "the Curios hat slot"}
           ]}
       }
+    },
+    "terra_curio": {
+      "name": "Terra Curio",
+      "subsystems": {
+        "accessories": {"name": "Terraria's accessories (the 24 with a verb of their own)", "pillar": "fight", "act": 1,
+          "role": "Joins the accessory pool with worn verbs Artifacts lacks (gravity flip, aggro draw and shed, werewolf and merfolk forms, ore and critter readouts); its stat-only and duplicate pieces are cut or merged into Artifacts' (#1298).",
+          "leaf": "Worn: an accessory ends in the player's slots.",
+          "takes": [
+            {"from": "minecraft:structures", "via": "place", "what": "chests of the act's structures"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the crafting stump's combinations"}
+          ]}
+      }
     }
   }
 }

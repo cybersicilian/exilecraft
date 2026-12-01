@@ -42,7 +42,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * Pelts (#1236; docs/mob-uses-and-factions.md § 1): every species in {@code #exile_core:pelted} drops a pelt to its
  * player killer ({@link PeltModifier}, odds in {@link PeltRules}). The pelt names its species ({@link #SPECIES}, as
  * {@link HuntTrophies#TROPHY} does a trophy's) and has two uses: it is a raw hide ({@code #exile_core:raw_hides}), so
- * it tans into leather; or, rubbed with salt ({@link PeltSaltRecipe}) and hung whole on a drying rack, it dries into a
+ * it tans into leather; or, rubbed with salt ({@link SaltRecipe}) and hung whole on a drying rack, it dries into a
  * {@link PeltRugBlock pelt rug}. The rug carries {@link HuntTrophies#TROPHY}, so the furniture table scores it on the
  * hunt row and a museum takes it as a donation, with no code of theirs; it does not ward (block tag
  * {@code exile_core:hunt/no_ward}): the ward stays the 50th kill's.
@@ -81,8 +81,8 @@ public final class Pelts {
             () -> new PeltRugItem(RUG.get(), new Item.Properties().stacksTo(16)));
     public static final Supplier<BlockEntityType<PeltRugBlockEntity>> RUG_ENTITY = BLOCK_ENTITIES.register("pelt_rug",
             () -> BlockEntityType.Builder.of(PeltRugBlockEntity::new, RUG.get()).build(null));
-    public static final Supplier<RecipeSerializer<PeltSaltRecipe>> SALTING = SERIALIZERS.register("pelt_salting",
-            () -> new SimpleCraftingRecipeSerializer<>(PeltSaltRecipe::new));
+    public static final Supplier<RecipeSerializer<SaltRecipe>> SALTING = SERIALIZERS.register("pelt_salting",
+            () -> new SimpleCraftingRecipeSerializer<>(SaltRecipe::new));
 
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
