@@ -14,7 +14,8 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Piece | Where | State |
 | --- | --- | --- |
 | Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
-| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; one roster, the Hollowed Muster (#421 playtest) |
+| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; two rosters, the Hollowed Muster (#421 playtest) and Smog Night (MineTorio's biters, #1146) |
+| Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air and the act of the players near it; MineTorio's biters are the polluter band | Legends `raids/RaidForce`, `legends/raid_forces/*.json` | Built (#1146); in-game unverified |
 | Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
 | Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
 | The watch (guards per eight people), Command Post orders and roles (mender, hauler, guard, medic) | Commons, Exile Command | Built |
@@ -65,11 +66,17 @@ thing.
 **`when`.** Beside `unlock` (a flag) and `chance`: `night` (default), `thunder` (a thunderstorm night), `new_moon`,
 `day`, `pollution` (the region above Core's pollution line), and `first_on` (a flag whose setting brings the
 first one at once: a hangar opened, a Reach key taken; after that it recurs like the rest). The world holds at most
-one invasion a night, and a town rests 5 days after one.
+one invasion a night, and a town rests 5 days after one. **Built (#1146):** the pollution line, as `min_pollution`
+(an invasion is heralded only at a town whose air pressure, the mean over 4 chunks round its centre, clears it);
+`requires` (mods the file waits for); and `unlock` may name a Commons flag (`killed/minecraft:wither`) as well as
+Frontier's `boss/` flags.
 
 **`target`.** What the force goes for: `centre` (default), `stores` (Commons stockpiles), `loudest` (the block
 making the most sound nearby), `polluter` (the machine adding the most pollution) or `players` (those in the
-open).
+open). **Built (#1146):** `centre` and `polluter`, shared by invasions and raid forces (`RaidTarget`). The polluter
+is Exile Core's `PollutionAccess.polluter`: the strongest emitter in the dirtiest chunk within 4 chunks of the town,
+else that chunk's middle on the surface, else the centre when the air is clean. It is fixed when the band or the
+invasion sets out, and the waves march and breach toward it.
 
 **Standard-bearer.** The last wave carries one standard-bearer. Killed, it drops that invasion's war banner (below).
 
@@ -90,7 +97,7 @@ Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md
 | 5 | **The Cinder Host** | 5 | After the Slag Regent, night | The Nether: a Wildfire (Friends&Foes) leading blazes and piglin brutes | Fire (stone roofs, water) | Centre |
 | 6 | **Storm Night** | 5 | After the Gale Orrery, thunderstorm night | Gale-riders | Fliers (roofs, anti-air) | Players |
 | 7 | **The Hush** | 6 | After the Warden, night | Blind listeners from the Otherside | Sound (quiet machines, lure them) | Loudest |
-| 8 | **Smog Night** | 7 | After the Wither, region above the pollution line | Soot wraiths | Guard the stacks, clean the air | Polluter |
+| 8 | **Smog Night** | 7 | After the Wither, a town over the pollution line | MineTorio's biters: biters, spitters, chargers, burrowers, bombardiers, behemoths, a tanker | Guard the stacks, clean the air | Polluter |
 | 9 | **The Starfall Muster** | 8 | After the Ender Dragon, night | Hollowed and Starborn, with bombards | Siege from range (sortie or counter-fire) | Centre |
 | 10 | **The Eclipse** | 8 | One day in ten after the Seal breaks | Starborn elites in daylight | A hunt, not a siege: elites with one trick each | Players |
 | 11 | **Hangar crews** (three) | 9 | First when its hangar opens, then recurs | The war engine's crew | An exam: two earlier verbs at once (below) | Centre |
@@ -117,8 +124,12 @@ Notes, one per row:
 7. **The Hush.** Listeners go to the loudest block in town: a running Create machine, a bell, a fight. Dampers
    quiet the machines. To draw them into a killing ground, ring the alarm bell there or loose a Trapper's lure arrow
    (one lure, no separate lure block: design call, 2026-11-29).
-8. **Smog Night.** Soot wraiths go for the worst polluter in the region. Scrubbers lower the line (canon), and
-   turrets by the stacks hold them.
+8. **Smog Night.** MineTorio's biters go for the worst polluter in the region, as Factorio's attack groups do
+   (#1146, built: `legends/invasions/smog_night.json`). After the Wither (`killed/minecraft:wither`), only at a town
+   whose air pressure is at least 0.25; four waves of Act 7's ground force, small biters up to behemoths and a
+   tanker. No worms (they guard nests and don't march) and no flyers (the biter dimension's; fliers are Storm
+   Night's verb). Waves scale with players watching like every invasion's; cumulative pollution doesn't scale them
+   (Ian: raids only, #1115). Scrubbers lower the line (canon), and turrets by the stacks hold them.
 9. **Starfall Muster.** Bombards set up out of turret range behind shields and shell the walls. The town sallies
    (a Command Post sortie) or counter-fires: the spotter's glass lets a commander call fire control's cannons on a
    spot.
@@ -135,7 +146,20 @@ Notes, one per row:
 The nightly bands go on between invasions. Each band now belongs to a force: it is a small detachment of one
 unlocked invasion's force (Hollowed bands after the Muster, shardling bands after the Brood), and before any
 invasion is unlocked it is the generic band that ships today. A leader's Trick picks from the same roles, so a band
-that came back with sappers digs the way the Undermining does. A town that hangs a force's war banner gets no more
+that came back with sappers digs the way the Undermining does.
+
+**Built (#1146): raid forces.** A force is data, `legends/raid_forces/<name>.json`: a leader list and a list per
+band role (melee, shielded, ranged, climber, sapper), each entry an entity id and the act it joins at; a
+`min_pollution` line, a `target` and `requires`. A town whose air clears a force's line, watched by a player who has
+reached the act of its first fighter (Exile Core's `Acts`), draws that force: the band's roles are filled from its
+lists (a role with nobody yet sends a melee kind), led by its latest-act leader, and they march on its target. The
+band's size is still `RaidDirector.bandSize` of the raid pressure, which already counts the town's air and the
+level's evolution (#1115), so no force scales its own numbers. A leader keeps its force when it comes back. The one
+force so far is **the biters** (`biters.json`, MineTorio): air pressure 0.1, on the polluter; small biters from
+Act 3, medium biters and spitters 4, chargers and burrowers (the sappers) 5, big biters, big spitters and
+bombardiers 6, behemoths and tankers 7. Biters climb, so they fill the climber role; worms and flyers stay out.
+Without MineTorio the file is left out and bands are as before. Open: a biter leader who escapes still makes the
+raiders' camp at its lair. A town that hangs a force's war banner gets no more
 bands from that force (below).
 
 ## What invasions leave behind

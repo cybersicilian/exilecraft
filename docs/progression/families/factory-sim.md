@@ -85,13 +85,13 @@ ingredients, count, time, unlocks), so the engine reads the same format.
 | What | How it is merged | Act |
 | --- | --- | --- |
 | **Research**: labs, kits, a tech tree, a world-wide queue | Reimplemented on the engine: a lab is a consumer fed by lanes or containers, reading technologies in MineTorio's JSON format from `data/<ns>/technology/`; the tree is the pack's (one tree in the Ledger, #22), one kit per act: brass (1), Shardglass (2), gearwork (3), foundry (4), echo (6), star (7), seal (8), orbit (9). MineTorio's own research off (`ENABLE_RESEARCH=false`), its lab and 190 technologies hidden | 1-9 |
-| **Biters**: biters, spitters, worms, flyers, burrowers, bombardiers, chargers, tankers, nests that expand | Kept from the jar. Their sizes follow the world's cumulative pollution (evolution, #1115); waves come through Exile Core's invasion framework, drawn by Exile Core's air (MineTorio's pollution off), and **Smog Night** (raid 8) is theirs. Breaches stay repairable (`BITERS_DESTROY_MACHINES=false`) | 3 (small) to 7 (behemoth) |
+| **Biters**: biters, spitters, worms, flyers, burrowers, bombardiers, chargers, tankers, nests that expand | Kept from the jar. The world's cumulative pollution (evolution, #1115) raises raid pressure, so bands grow and come more often (raids only, Ian); waves come through the raid framework (built: the biter raid force and Smog Night, below), drawn by Exile Core's air (MineTorio's pollution off), and **Smog Night** (raid 8) is theirs. Breaches stay repairable (`BITERS_DESTROY_MACHINES=false`) | 3 (small) to 7 (behemoth) |
 | **The biter dimension** and its gate | Kept: an expedition world, four times the nests and rich nodes, reached through the gate | 7 |
 | **Queen and overmind** | Bosses of the biter dimension; each gets a rung and a core in the bosses family | 7, 8 |
 | **Numeric signals**: arithmetic, decider and constant combinators, red and green wire, display panel, speaker | Kept as the numeric road beside the four boolean wire colours (#22) and CC: Tweaked's programs; a spike checks they read Create and engine containers | 4 |
 | **Combat drone capsules** (defender, distractor, destroyer) | Kept as Summoning's tech road | 5-7 |
 | **Spidertron** and its remote | Kept as the late legged vehicle | 9 |
-| **Withered leaves** | Exile Core's air withers leaves into MineTorio's withered leaf blocks (its own tree-killing off) | 3 |
+| **Withered leaves** | Exile Core's air withers leaves into MineTorio's withered leaf blocks (its own tree-killing off); built, see below | 3 |
 | **Production and pollution stats** | Reimplemented from engine rates as the Ledger planner (#22) | 1 |
 
 **Cut: the pack already has a road from the same lens with the same verb (rule 1: same lens, same verb)**
@@ -192,8 +192,9 @@ older than the committed outputs of ten other families, so `build.py --write` wr
 - Does the dimension gate charge from FE (the pack cuts MineTorio's poles; `joulesPerFe` suggests it can)? An open
   gate keeps the ground loaded at both ends, which is chunk loading. Engine adapters (#1144) or a hook may need to
   stop it.
-- Evolution grows with time, pollution and nests killed. With its pollution off, #1115 has to drive the sizes from
-  Exile Core's cumulative air.
+- Evolution grows with time, pollution and nests killed. With its pollution off, #1115 drives raid pressure from
+  Exile Core's cumulative air instead (Ian: raids only; it never scales invasion groups). Its own evolution still
+  picks what its nests spawn, which nothing here touches.
 - Seven biter drops have no use yet ("no use yet" in its guide). Their jobs are
   for #1133 (orphaned mob drops become alchemy ingredients or Tinkers modifiers). The Queen's heart and the Overmind's ganglion go to the bosses family.
 - The recipes are defaults picked by material role. The materials family may revise them, and the decor family may
@@ -210,4 +211,34 @@ older than the committed outputs of ten other families, so `build.py --write` wr
 - The seven big-grid recipes and twelve small recipes show at their stations.
 - A gate charges from an FE source.
 - Dying leaves a Gravestone grave, not a MineTorio body.
-- Polluting a test region far out draws a biter wave (that needs #1146's invasion hook).
+- Polluting a test region far out draws a biter wave (the hook below): `/legends raid <town>` at Act 3+ with the
+  town's air pressure at 0.1 or more sends biters at the polluter; Smog Night needs the Wither's flag and 0.25.
+- A forest beside heavy smog withers from the top (withered leaves appear), and the log line counts 10 withering
+  leaves.
+
+## Biters through the raids, withered leaves (built, 2026-11-30, #1146)
+
+All by entity and block ids and data; no MineTorio class is referenced. Each file waits for MineTorio (`requires`,
+checked with `ModList`), so the pack runs the same without it.
+
+- **The polluter band.** `mods/exile-legends/.../legends/raid_forces/biters.json`, a raid force (Legends
+  `RaidForce`, docs/invasions-and-defense.md "raid forces"). A town whose air pressure (mean over 4 chunks) is at
+  least 0.1, watched by a player at Act 3 or later, gets a biter band instead of the generic one, and it marches on
+  the polluter: Exile Core's new `PollutionAccess.polluter`, the strongest emitter in the dirtiest chunk near the
+  town. Kinds by the ledger's acts: small biters 3; medium biters and spitters 4; chargers and burrowers (sappers) 5;
+  big biters, big spitters and bombardiers 6; behemoths and tankers 7. The band's size is the raid pressure's, which
+  already holds the town's air and evolution (#1115); nothing scales by evolution on its own.
+- **Smog Night** (invasion 8): `legends/invasions/smog_night.json`. After the Wither (`killed/minecraft:wither`), at a
+  town over pressure 0.25, four waves of Act 7's ground force on the polluter.
+- **Left out on purpose.** Worms (Factorio's are nest turrets; they don't march) and flyers (its guide keeps them in
+  the biter dimension, and fliers are Storm Night's verb). Both stay where its nests and the dimension put them.
+- **Withered leaves.** Exile Core's pollution step withers leaves where a chunk's pressure is at least
+  `wither_pressure` (0.5): it tries `wither_columns` (4) random columns per such chunk and step, and turns the leaf on
+  top, and up to three under it, into MineTorio's withered leaf of the same wood
+  (`exile_core/exile/pollution/minetorio.json`, ten woods). Sampled, never ticked per block, and neighbours get no
+  shape update, so a dead crown doesn't make the tree decay. Withered leaves absorb 0.4 air a minute against living
+  leaves' 1.5, so a forest under heavy smog stops cleaning it.
+- **Not verified in game** (no runs): biters following our navigation to the polluter while their own raid goal
+  idles (MineTorio's pollution is off), the leader's camp for a biter leader who escapes (still the raiders' camp),
+  withering's look and pace.
+
