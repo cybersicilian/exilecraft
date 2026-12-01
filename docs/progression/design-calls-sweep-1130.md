@@ -1184,7 +1184,7 @@ Defaults taken (no card) for Terra Curio's 181 ids (`ledger/accessories.csv`): 2
    feast's size. Eat effects are stripped.
 2. **The ironwood tree is cut (rule 5).** Its log drops raw ironwood and its leaves drop steeleaf ingots, which makes
    it an infinite metal farm at Act 4. The log and sapling point at raw ironwood and the leaves at the steeleaf ingot.
-   Disabling the sapling's sources is #1298.
+   Its sapling's source is switched off by data (#1298, below).
 3. **Dishes that need what the pack cuts are cut, each with a kept sibling.**
    - The oreberry jellies and the raw-metal ice cream need oreberries; the raspberry jelly stands in.
    - Glacier ice tea needs arctic fur; the glacier popsicle stands in.
@@ -1197,8 +1197,244 @@ Defaults taken (no card) for Terra Curio's 181 ids (`ledger/accessories.csv`): 2
    are removed. The knight phantom's trophy now gives only phantom bones, and the Snow Queen's trophy no longer gives a
    glass sword (`recipe_rules/twilightdelight.json`, `data/twilightdelight/recipe/cutting`).
 4. **Thirteen ice creams and milkshakes are hidden, not cut.** Their recipes need Neapolitan, which the pack lacks.
-   Re-routing them onto Trail&Tales' ice bucket is #1298.
+   Re-routing them onto Trail&Tales' ice bucket is Ian's call (#1302).
 5. **One stove, one pot, one knife, no extra gear.** The maze stove and the fiery cooking pot are cut for Farmer's
    Delight's. The five knives are cut for the Tinkers dagger. The antler bow is cut for the Tinkers longbow, and the
    teardrop and wrought-iron swords for the Tinkers sword (the gear family may make prefabs of them). The guide book
    is hidden. The Twilight rich soil is a `hook` for Exile Core's soil nitrogen, as Farmer's Delight's is.
+
+## Faction recruits (#1282)
+
+Defaults taken for docs/mob-uses-and-factions.md § 4's allied tier; Ian to confirm.
+
+1. **Recruits are Exile Command units, not squad members yet.** Squads (#1049) aren't built, so an enlisted fighter
+   is a unit the town's posts order like a townsperson (a persistent-data flag, `exile_command.enlisted`, rather than
+   the commandable tag, so wild knights stay wild). It guards until a commander gives it another role. When squads
+   land it joins one like any unit.
+2. **Enlisting is a sneaking hand-over.** At a town allied with the faction, a player sneaks and uses one of the
+   faction's wants on a fighter standing on or near the town's land; that want is its first day's upkeep. An ordinary
+   use stays a gift. No post or menu step.
+3. **The fighters are the doc's:** Deep One knights and Umvuthana raptors (`"recruits": {"entities", "max"}` in the
+   faction file). The kobolds send none (they dig, not fight). Goety's summons aren't included: they join squads as
+   tamed mobs do, with #1049.
+4. **Four per town per faction** (`max`, default 4).
+5. **Upkeep is one want a day from the town's stores** (within 24 blocks of the recruit, else of the hall; a medic's
+   reach), standing in for the squad's supply crate until #1049. Days a recruit spends unloaded aren't charged.
+6. **It goes home after three dry days in a row** (it says so each dry day), and at once when the town falls below
+   allied. Its death at a player's hand costs `RECRUIT_KILLED` (−30), as #1239 set.
+7. **A recruit or envoy is nobody's foe by kind.** The town's golems, guards and units don't target a placed member
+   though it is a monster, and it never turns on the town's people unprovoked.
+
+## The apothecary (#1184)
+Alchemy's room around the cauldron (docs/workshops.md § Workshops today). Defaults taken without a card:
+
+1. **The cauldron is the hub; there is no apothecary table.** The workshop scan runs from any block (`Apothecary.room`),
+   so the room needs no new block. A table would add a block, a ledger row and recipes to claim, and the guard forbids
+   folding the cauldron (a hands-on station) into one. The domain file `exile/workshops/apothecary.json` holds only the
+   skill (Alchemy) and the 48-block cap; there are no workshop recipes and no `heat` kind (the cauldron keeps its own fire).
+2. **Who joins, by tag** (`exile_core:workshop/apothecary/*`): `cauldron` (iron and clay), `rack` (Twilight Forest's
+   drying racks, the pack's one rack), `bench` (the Alchemy bench, so the finishing rack stands in the room and links
+   it), `storage` (the shared `workshop/storage` list: chests, barrels, crates, cabinets, baskets). No new shelf block:
+   the "reagent shelves" are the storage the pack already has.
+3. **What the shelves do.** A recipe card or remembered brew (#1220) repeated at the cauldron takes its makings from the
+   pack first, then off the room's shelves. Hand brewing is unchanged: ingredients still go in one at a time by hand.
+4. **What the rack does.** Herbs it dried itself (item tag `workshop/apothecary/dried`: dried herbs), taken by hand in a
+   room with a cauldron, pay Alchemy XP equal to one finish at the bench (2). Hung up already dry, or taken by a hopper,
+   or dried before a server restart: nothing. Cooking's pay for dried food is unchanged.
+5. **Drying time stays as it is** (dried herbs: 2 minutes on the rack). "Herbs dry over days" would slow the Act 0 camp
+   tea, which the workshop guard forbids; the rack already shows the herb hanging while it dries. Lengthening it is Ian's.
+6. **No still.** Ian kept the still cut (#762; #1082, 30 Nov): tincture fills from Create's ethanol at Act 3. The
+   apothecary has no distilling appliance; the lab's retort distils for Chemistry.
+7. **No ledger row.** The room adds no item or block; the progression check and baseline are untouched.
+8. **Tests** (`ApothecaryGameTest`, not run: agent test runs are on hold): the room joins by tag; a repeat takes its
+   makings off a shelf in the room, not one outside it, and the bottled repeat pays Alchemy XP; herbs dried in the room
+   pay Alchemy XP. The rack case needs Twilight Forest: run with `-PwithTwilight` (new flag, CurseForge 227639/7797302).
+
+## The Deep: a tank of air and a sounding chart (#1299)
+Defaults taken for the Deep's last two designed roads (gear and knowledge); neither needs a card:
+
+1. **The gas is ChemLib's oxygen, no new fluid.** The pack already has one: `#c:oxygen` (canonical `chemlib:oxygen`,
+   from electrolysis at Act 3, frameworks ledger). The tank reads `#exile_tinkers:breathable`, which holds `#c:oxygen`,
+   so a compressed-air fluid can join later by tag. Create's backtank, CelesTech's lung implant and the cut oxygen
+   tanks are not this road.
+2. **Tinkers' own tank modifier, no new modifier.** Any worn armour piece with `tconstruct:tank` holding a breathable
+   gas counts; pieces are drawn in slot order. The hook is Exile Tinkers' `modifier/BreathingTank`, once a second with
+   the eyes under water.
+3. **It tops up, it doesn't cancel.** Each second the tank gives back what the water took (drowning and the Deep's
+   squeeze alike) at 5 air ticks a millibucket (`AirTank.TICKS_PER_MB`), whole millibuckets, never past a full bar.
+   A 1,000 mB tank is about four minutes of plain diving and about a minute and a half at the Abyssal Chasm's floor in
+   the dark. The pressure dose still builds: the tank holds breath, not pressure.
+4. **The sounding chart is Tide's depth meter, no new item.** It already reads the depth below sea level on Tide's info
+   overlay while held (either hand, Curios' informational slot, or placed nearby); Tide's fork (change 12, the
+   `"depth_band"` gate) adds the Deep's band beside it, "-57 m, Deep band 4". Core sends `AreaExposure.depthBand`.
+5. **The band is by depth alone.** It is the highest band of any depth-banded `area` source whose biome and dimension
+   match, whatever the light or water at the head, so it reads the same from a diving bell or the submarine as in the
+   open water, and above the Deep's floor it reads nothing. The dark doubling isn't shown; the player sees the light.
+6. **Air pockets are not charted.** The issue's "and air pockets nearby" would mean a scan for enclosed air every read;
+   left out (lean). A diving bell you built is where you left it.
+
+## Tonight's HUD text becomes cues (#1300)
+
+`tools/pack-audit/action_bar.py` failed on 21 calls (docs/feedback.md). Defaults taken; Ian can overrule any:
+
+1. **The flame test is read against the Chart.** The flame's colour is the whole cue; no name appears. Each Chart square's
+   tooltip carries its element's flame line (a Starfall element's once isolated), so a chemist matches the colour to the
+   Chart as a real flame chart is used. A first isolation keeps its page-turn sound; the square fills.
+2. **A cold hearth knocks and marks the spot under it**, as the cold cauldron does.
+3. **Field Repair with the parts gone shows a ghost of each part** over the spot (`Cue.want`).
+4. **Overclock is heard and seen at the block**: marking it hisses electric sparks (a piston's rise), clearing it sighs
+   smoke (its fall). The mark itself is still not drawn on the block between uses.
+5. **A wire side's mode is a comparator click and sparks**: high for insert, low for extract, between for both, dull for
+   off; sparks drawn into the block, thrown off it, both, or smoke. The socket plate does not yet show the mode at rest
+   (#1301).
+6. **Lodestone portal refusals knock at the frame** (a short pool adds a FUEL dial of the toll held); binding rings the
+   lodestone compass's lock with reverse-portal motes. The why goes to the Ledger's Notes once per case
+   (`exile/hints/lodestone_portal.json`).
+7. **An unpainted facade just knocks**: its tooltip already says it wants paint.
+8. **The audit skips test sources** (`src/test`, `*GameTest.java`): they put nothing in front of a player, and a GameTest
+   driving a wrapper counted as its caller.
+
+## Terra Curio, Trail&Tales Delight and Twilight Delight fitted to the data pack (#1298)
+
+1. **Fourteen Terra Curio combinations are crafting-stump recipes** (`data/exile_core/recipe/combo/`, 27 now), costed
+   by the act of their latest part: Act 1 a copper coin and a brass plate (Sweetheart Necklace, GPS, R.E.K. 3000),
+   Act 2 a silver coin and electrum (Bee Cloak, Star Veil, Amphibian Boots), Act 3 silver and bronze (Moon Shell,
+   Angler's Almanac), Act 4 silver and Scorchsteel (Obsidian Horseshoe, Obsidian Shield), Act 6 a gold coin and an
+   echo shard (Goblin Tech, PDA), Act 8 a diamond chip and platinum (Hero Shield, Frozen Shield). The PDA chains the
+   Angler's Almanac, Goblin Tech, R.E.K. 3000 and GPS combinations. Acts 6 and 8 had no tier part yet: the echo shard
+   is the Warden's act's own find and platinum is the Void Age's metal. Terra Curio's 14 items are cut, each
+   `replaced_by` its combination, and its `terra_curio:workshop` recipe type is removed
+   (`recipe_rules/terra_curio.json`).
+   - **The GPS is the pocket watch and depth meter only.** The ledger had the survey chain's brass compass as a third
+     part, but it is a survey tool, not a worn readout: fused, it would do nothing and be lost to the survey chain.
+   - **Terraria's Fish Finder is the Angler's Almanac**, since its host is Tide's own Fish Finder (the same name would
+     read as the plain gauge). The others keep Terraria's names; the Ambhipian Boots are spelled Amphibian.
+2. **Merged items drop their owner; cut ones drop nothing.** The structure loot rules (`gen_loot.py`, which
+   `structure_loot.py` uses) now read the ledger's merges for the mods in `LOOT_MERGE_MODS` (Terra Curio only) and roll
+   the owner, which then meets the act rules like any item. Other mods' merges are left out until checked as loot: a
+   gold backpack merged into the diamond one would make a chest richer. Terra Curio's 22 chest tables, its archaeology
+   table and the desert well (Trail&Tales' mud stove and pottery pot) were rebuilt. Its mob and villager-gift tables
+   are kept by hand (`data/terra_curio/loot_table/with/entities`, `.../gameplay`): a cut item becomes an empty entry
+   with the same odds, a merged one its owner when the owner's act is no later than the mob's, else empty (bat's
+   compass and depth meter, cave spider's bezoar, frog's leg, witch's vitamins). Twilight Delight's eight tower loot
+   modifiers that added the cut wrought iron sword are switched off.
+3. **Kept recipes on pack materials (rule 7).** Stopwatch, DPS meter and ice skates (Artifacts' running shoes for the
+   merged Hermes boots), the ice bucket (any planks and wooden trapdoor round blue ice), the big wooden spoon and the
+   bamboo basket (any wool) take tags; the ledger puts them at the workbench (the basket at the carpentry bench). Terra
+   Curio's six metal watches and obsidian skull recipes are removed: they made the merged duplicates.
+4. **The ironwood tree can't grow.** Twilight rich soil turns a darkwood sapling into an ironwood sapling in code
+   (`RichSoilUtil.convertIronwood`, no config). Data closes it: the `twilightdelight:tree/ironwood_tree` feature is
+   Twilight Forest's homegrown darkwood tree, and the ironwood sapling breaks into a darkwood sapling, so no ironwood
+   log or leaves ever exist. Twilight Delight's grid recipe for raw ironwood (liveroot, iron ingot, gold nugget) is
+   removed: it skipped Twilight Forest's own at the forge.
+5. **Twilight Delight's ice creams stay hidden** for now: re-routing them onto the ice bucket is Ian's call (#1302).
+
+## Squads with upkeep (#1049)
+
+Defaults taken building docs/invasions-and-command.md § "From Villager Recruits" (DESIGN-CALLS § "command post: from
+Villager Recruits", calls 3 and 4); Ian to confirm.
+
+1. **Refill keeps the unseen.** Ctrl+N on an existing squad makes the members the commander can see exactly the
+   selection; members out of sight (away, unloaded) stay, since nobody could have left them out. A unit is in one
+   squad at a time: joining one leaves any other, in any town.
+2. **An emptied squad stays.** A squad whose last member died or left keeps its number, name and crate until it is
+   disbanded or refilled. Disband takes two clicks (it loses the name and crate); split, merge and rename take one.
+3. **Split and merge.** Split sends the 2nd, 4th, … members to the first free number, named "<old name> <n>", drawing
+   on the same crate; it needs two members and a free number. Merge keeps the target's name and crate, or takes the
+   other's crate when the target had none.
+4. **The soldier's rate is a share of the station wage.** A soldier draws `Wages.soldier(station wage, soldierRate)`,
+   the wage its trade would earn it at a station times `soldierRate` (server config, default 1.0), at least a copper,
+   into the town's treasury as a station worker's does.
+5. **With no crate, both food and wage come from the stores.** The design names the stores near home for food; the
+   wage follows it (good coins from the stores within 24 blocks of home, change put back), so a squad without a crate
+   isn't unpaid by default. With a crate set, only the crate is used; a crate that is gone or no longer chalked "in"
+   counts as no crate.
+6. **Who owes upkeep.** Only Commons townspeople. Golems, tamed mobs and units another mod enlisted
+   (`exile_command.enlisted`: Legends' faction recruits, which are fed their faction's wants by Legends) cost nothing
+   here. Days a soldier spends unloaded aren't charged, as with recruits.
+7. **Leaving.** A soldier says so on each dry day ("N more like this"), and on the third unfed or unpaid day in a row
+   says why and leaves the squad; its standing order ends, so it goes back to its role. A member that dies or is
+   discarded leaves its squad; one that unloads stays.
+8. **Recruits switch to the crate (#1282).** A recruit in a squad with a supply crate eats its faction's want from that
+   crate (only); out of a squad, or with no crate, from the stores as before. This replaces call 5 of "Faction
+   recruits (#1282)" above once squads exist.
+9. **Without Commons** each dimension is one town for squads, as posts then act everywhere.
+
+## State on the block: wire sockets and Overclock marks (#1301, #1303)
+Sensible defaults, open to Ian on review:
+
+1. **A socket's plates point the energy's way.** Each is two or three 1 px plates stepped like an arrowhead: insert is
+   narrow at the block and wide behind (pointing in), extract wide at the block and narrow behind (pointing out), both a
+   bead (narrow, wide, narrow). Shown only while the wrench or goggles reveal wires, as before.
+2. **The plate's metal names the mode too**: brass both ways (as before), copper giving energy in, steel taking it out.
+   Same riveted design, drawn from `palette.json`'s copper and steel ramps.
+3. **An overclocked machine shows only while it turns.** A spark every other second or so under the limit; a shower of
+   sparks and a wisp of smoke past it; nothing while it stands still. Sent once a second to players within 24 blocks
+   (Diagnose's tick), from the marks the server already keeps; the gesture and the one-mark rule (#1274) are unchanged.
+
+## Depth in the cauldron: reagents move the brew up or down (#1219)
+
+Ian settled the shape (30 Nov): spheres may intersect when their reagents differ, a node catching only a brew that
+holds all of its reagents; curdles are spheres too and may be keyed to reagents; the cauldron itself shows depth. The
+issue's defaults are taken for the rest:
+
+1. **Reagents walk only vertically.** A reagent's path is one vertical leg (roster path `[0, 0, up]`), by the issue's
+   table: Resonium +7, Fulgurium +6, Pyrrhium +5, Prismium +4, shardglass +3, quicklime +2.5, bone ash +1.5; magnetite
+   -2.5, arsenic -3, silver -3.5, mercury -4.5, gold -5, Tensium -5, Nullium -7. Consequence worth Ian's eye: the six
+   fantasy reagents used to carry the marker 18 units out to their far regions; now herbs steer it there (the solver
+   reaches every far node at Alchemy 1 in 7 to 10 additions). The alternative (keep their horizontal legs, add the
+   vertical one) is a roster-only change in `gen_alchemy.py` (`roster_path`).
+2. **Every shipped node keeps its x, y; only z is added** (and `reagents`). The generator still places nodes by the
+   ingredients' old plan legs, so the regenerated maps differ from the shipped ones only by `z` and `reagents`. A node's
+   recipe keys may now stop short of it on the plan; the EMI page pencils the rest in as herb steering.
+3. **Catch is a sphere** of the node's catch radius, gated by its reagents: its recipe keys that rise or sink, plus its
+   far element's reagent. Its depth is what those add up to, fully ground (Round-trip draught: Nullium + Resonium, on the
+   surface).
+4. **Ladle** pulls toward the centre in 3D; **salt** turns about the vertical axis and leaves depth alone.
+5. **Overlap precedence:** the nearest qualifying centre catches; a curdle that spoils this brew beats any node (entering
+   it spoils); a keyed curdle spoils only brews holding all its keys, and dropping the key into a brew already inside the
+   patch curdles it there. Fog clears by x, y.
+6. **Depth clamps to half the inner radius** per base (water 5, oil 6, brine and milk 5, gravewater 7, tincture and
+   resonant 8; a map may set `depth`); the clay cauldron is narrower, not shallower. The marker rides the ceiling or
+   floor; reagents queued together still cancel, but one stirred out past the rim loses the excess. The generator
+   asserts every node fits its maps' range.
+7. **Old cards and remembered recipes are re-solved.** `AlchemySolver` (exile-rules) keeps a card that still makes its
+   effects and otherwise finds new steps: the node's reagents first, then the plain ingredient and grind that bring the
+   marker nearest, the card's own ingredients tried first. A remembered recipe is re-solved once on login (keeping its
+   key and bookmark); a card is re-solved when repeated at the pot.
+8. **Element salts rise or sink too** (the issue: "take a leg by the same density rule when they land"). They keep their
+   heading toward their property (#1127) and gain a vertical leg: charcoal +2, phosphorus +3, potash +1, sulfur +1, green
+   vitriol -1.5, verdigris -2, litharge -4. Bone ash, quicklime, magnetite and mercury, being in the reagent table, walk
+   only vertically, so the Chemist's fog patches for calcium, iron and mercury now clear the centre.
+9. **No content curdles added.** The generator takes `(x, y, r, z, [reagents])` for deep and keyed curdles; the shipped
+   ones stay on the surface, unkeyed (z 0). New brews placed after depth (`alchemy_more.DEEP`, empty) are placed in 3D:
+   they keep room only from nodes keyed to the same reagents and from curdles as spheres.
+10. **In game the cauldron shows depth, no gauge:** a lifted marker is a bright mote in a column of steam over the liquid
+    (`CauldronMapRenderer`), a sunk one a glint in the liquid, dimmer the deeper; the scheme gains a cutaway of the vessel
+    in section beside the plan (`SchemeCutaway`): steam, liquid line, stippled sediment, the marker and nearby nodes at
+    their depths, curdles as dark knots (faint when keyed to a reagent this brew lacks).
+
+## Structure loot rebuilt against the ledger (#1304)
+
+1. **Loot rolls a merge's owner for three more mods** (`gen_loot.py` `LOOT_MERGE_MODS`). Kaleidoscope Cookery's and
+   Wok and Bowl's crops become the same-act (Act 0) Farmer's Delight, Expanded Delight and Farm and Charm crops.
+   Eternal Nether's warped ender pearl becomes the ender pearl (Act 1) in the Act 4 citadel. Left off:
+   Sophisticated Backpacks, whose owners are a grade up (copper to iron, Act 4; gold to diamond, Act 7). Also off:
+   vanilla's cauldron, whose owner `exile_core:cauldron` has no ledger row and would read as Act 0, and which
+   converts in game anyway. Also off: Immersive Engineering, Neo Vitae and Superb Warfare, whose owners are `c:`
+   tags that Almost Unified's loot unification already applies.
+2. **The Chthonian Breach's chest rolls the Nether's act** (Act 4), because the structure generates in
+   `#minecraft:is_nether`. Terramity's four hand-scrubbed overworld chests are kept as saved bases and graded by ring.
+
+## Turnabout and coax, the last wave-2 instants (#1029)
+1. **Turnabout readies a resting breeder (default; Ian may override).** The pack has no animal sexes, and none are
+   planned: #316's livestock genome carries yield, temper, hardiness, fertility and coat. So "flips the animal's sex"
+   would never have a target. The tonic keeps its stated job, "a breeding line never stalls", by a verb that exists:
+   splashed on an adult animal resting after breeding (vanilla's breeding cooldown), it is ready to breed again now.
+   Drunk, it does this for every resting adult within reach. It doesn't grow the young (that is the growing tonic's
+   verb) and doesn't put an animal in love (feed still does). `AlchemyInstants`, GameTest
+   `turnaboutReadiesARestingBreeder`.
+2. **Coax stays refused.** Its target is a keystone herb's bloom, and the seven keystone herbs are still vanilla
+   placeholder items (`gen_alchemy.py` `ING`: dandelion, blue orchid, fern and so on) with no bloom condition. Rewriting
+   it to grow plants would duplicate bone meal and the hive draught's bees, so it waits for herb blocks that bloom,
+   tracked in #1310; brewed meanwhile, it cues a refusal.

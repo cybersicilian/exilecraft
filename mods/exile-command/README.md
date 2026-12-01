@@ -31,7 +31,8 @@ player opens a tactical view and directs their townspeople anywhere the post can
   | P, then left click | Patrol between where the unit stands and there, fighting what it meets |
   | V | Step the selection's stance: aggressive (chases within 16), defensive (6, the old hold), passive (never fights) |
   | H / R | Hold where it stands / release to its own routine |
-  | Ctrl+1-9 / 1-9 | Store the selection as a group / select the group (press twice quickly to look at it) |
+  | Ctrl+1-9 / 1-9 | Make or refill the town's squad N from the selection / select squad N in sight (twice quickly: look at it) |
+  | Right click an in crate | With one squad selected: that Work Crate (chalked "in") becomes the squad's supply |
   | . / Ctrl+A | Select the next idle unit and look at it / select every unit in sight |
   | Tab | The roster |
   | Esc | Cancel an armed A or P, else leave |
@@ -44,6 +45,21 @@ player opens a tactical view and directs their townspeople anywhere the post can
   click a role to step it (right click steps back), for every selected row when the clicked one is selected. Above
   it, the town line: idle, working and sheltering counts, repairs waiting around the post, and what the stores lack
   to make them. Role changes are checked on the server like orders (a session at a post, sight, ownership).
+  A squad column names each unit's squad (click it to select the squad); a soldier short of today's food or wage
+  shows **Unfed** or **Unpaid** in the task column.
+- **Squads (#1049)** belong to the town, not the player (`squad/SquadData`, saved with the world, keyed by the Commons
+  settlement or, without Commons, the dimension), so every commander of the town shares them and they outlast the
+  view, a relog and their members unloading. The pure rules are `exile-rules` `command/Squads` and `SquadUpkeep`.
+  Ctrl+digit makes or refills squad N: members in sight become the selection, members out of sight stay; a unit is in
+  one squad at a time. The roster's squads table (above the units) selects a squad, renames it (click the name, type,
+  Enter), splits it (every second member to a new squad under the first free number, same crate), merges it into
+  another (Merge, then the other's row) and disbands it (twice). **Upkeep is enlisting** (`squad/Payday`): each day a
+  townsperson in a squad eats one food from its squad's supply crate, or with no crate standing, from the stores
+  within 24 blocks of its home; and draws the station wage of its trade at `soldierRate` (server config, default 1)
+  through Commons' `Payroll.paySoldier`, from the same place, into the town's treasury. Three unfed or unpaid days in
+  a row and it says so and leaves the squad, its order cleared, back to its role. Golems, tamed mobs and units another
+  mod enlisted (`Roles.ENLISTED`, e.g. Legends' recruits, fed their faction's wants from the squad's crate) cost
+  nothing here.
 - **Sight is range, inside the town.** A unit can be selected and ordered, and a move target chosen, only if it is on
   the post's town's land (`logic/Territory`: Commons' 96-block town circle, or everywhere without Commons) and a block
   ray reaches it, up to 160 blocks (`sightRange`). One `order/Lookout` (eye, floor, range, territory) decides it on
@@ -106,7 +122,7 @@ resources, the minimap, production and the match flow.
 
 ## Build and test
 
-From the repo root: `./gradlew :exile-command:build` (JUnit: formation, selection box, elevation, control groups,
+From the repo root: `./gradlew :exile-command:build` (JUnit: formation, selection box, elevation, double tap,
 the waypoint queue, stances) and `./gradlew :exile-command:runGameTestServer` (the elevation rule, no orders through a
 wall, move, attack, orders outlasting the session and a reload, two commanders on one post, release; `RtsGameTest`:
 queued waypoints in order, attack-move fighting on the way, passive never striking, role changes needing a session;
@@ -117,7 +133,8 @@ runtime classpath.
 
 - The view, roster and roles have not been seen in a client yet (#422).
 - A commander sees which units another commander ordered (orange ring), not what they have selected.
-- Control groups are forgotten when the view closes; ranged units only get a target set; sync cost unmeasured (#467).
+- Ranged units only get a target set; sync cost unmeasured (#467). (Control groups forgotten on closing the view:
+  replaced by squads saved with the town, #1049.)
 - Roles: held items overwritten, stock taken at a distance, fire and endermen unrecorded, unreachable gaps retried
   (#466).
 - `postNeedsHeight` depends on the terrain at the test's position (#468).

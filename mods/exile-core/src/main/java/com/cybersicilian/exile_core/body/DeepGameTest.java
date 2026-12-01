@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.body.ExposureTable.Source;
 import com.cybersicilian.exile_core.body.ExposureTable.Trigger;
 import com.cybersicilian.exile_core.gametest.Arena;
 import com.mojang.authlib.GameProfile;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -101,6 +102,27 @@ public final class DeepGameTest {
             helper.assertTrue(AreaExposure.bands(housed, r) == 2, "a flooded room is no diving bell");
         });
         helper.assertFalse(AreaExposure.in(at(helper, open), s), "no Deep outside deep water's biomes");
+        helper.succeed();
+    }
+
+    /**
+     * #1299, the sounding road: the depth meter's band (Tide's fork reads {@link AreaExposure#depthBand}) is the
+     * Deep's band by depth alone, so it reads the same from a diving bell, where the Deep doesn't reach, as in the
+     * water outside; outside the Deep's biomes it reads nothing.
+     */
+    @GameTest(template = "empty")
+    public static void aSoundingReadsTheBandFromADivingBell(GameTestHelper helper) {
+        BlockPos bell = new BlockPos(3, 2, 3);
+        Source lit = deep(helper, false);
+        Source s = from(helper, lit, bell, lit.where().area().band());  // two bands down
+        Arena.inBiome(helper, Biomes.DEEP_OCEAN, 8, () -> {
+            box(helper, bell, Blocks.AIR);
+            ServerPlayer diver = at(helper, bell);
+            helper.assertTrue(AreaExposure.bands(diver, s) == 0, "the bell holds air");
+            int band = AreaExposure.depthBand(diver, List.of(s));
+            helper.assertTrue(band == 2, "the sounding reads two bands from the bell, got " + band);
+        });
+        helper.assertTrue(AreaExposure.depthBand(at(helper, bell), List.of(s)) == 0, "no Deep outside its biomes");
         helper.succeed();
     }
 

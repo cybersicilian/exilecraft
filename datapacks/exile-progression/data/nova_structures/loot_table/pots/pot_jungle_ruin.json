@@ -37,19 +37,18 @@
         },
         {
           "type": "minecraft:item",
+          "name": "create:andesite_alloy",
+          "weight": 6,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 7.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 7
+              }
             }
-          ],
-          "name": "minecraft:cookie",
-          "weight": 6
+          ]
         },
         {
           "type": "minecraft:item",
@@ -99,8 +98,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
           "weight": 4,
           "functions": [
             {
@@ -115,7 +115,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
+          "name": "c:ingots/copper",
           "expand": true,
           "weight": 4,
           "functions": [
@@ -125,22 +125,6 @@
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
-          "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
               }
             }
           ]
@@ -163,6 +147,22 @@
         {
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
           "expand": true,
           "weight": 6,
           "functions": [

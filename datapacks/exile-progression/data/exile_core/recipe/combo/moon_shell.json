@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terra_curio"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/moon_shell",
+  "parts": [
+    "terra_curio:moon_charm",
+    "terra_curio:neptunes_shell"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:silver_coin"
+    },
+    {
+      "tag": "c:ingots/bronze"
+    }
+  ]
+}

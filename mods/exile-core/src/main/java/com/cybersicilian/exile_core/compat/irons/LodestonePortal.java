@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.compat.irons;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import io.redspace.ironsspellbooks.block.portal_frame.PortalFrameBlock;
 import io.redspace.ironsspellbooks.block.portal_frame.PortalFrameBlockEntity;
 import io.redspace.ironsspellbooks.capabilities.magic.PortalManager;
@@ -10,16 +12,16 @@ import io.redspace.ironsspellbooks.entity.spells.portal.PortalPos;
 import io.redspace.ironsspellbooks.registries.BlockRegistry;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.LodestoneTracker;
@@ -47,7 +49,8 @@ public final class LodestonePortal {
     /** R each crossing takes from the traveller's pool; a default to tune in play (design-calls-sweep-1130.md). */
     public static final int COST = 100;
     static final String ANCHOR = ExileCore.MODID + ":lodestone_anchor";
-    private static final String MSG = "message." + ExileCore.MODID + ".lodestone_portal.";
+    /** The hint trigger a refusal fires (subject: same_world, anchor_gone, short); lines in exile/hints/lodestone_portal.json. */
+    static final String HINT = ExileCore.MODID + ":lodestone_portal";
 
     private LodestonePortal() {}
 
@@ -65,12 +68,13 @@ public final class LodestonePortal {
         if (!(e.getEntity() instanceof ServerPlayer player)) return;
         GlobalPos lodestone = tracker.target().get();
         if (lodestone.dimension().equals(e.getLevel().dimension())) {
-            tell(player, "same_world", ChatFormatting.RED);
+            Cue.no(player, e.getPos());
+            ExileHints.fire(player, HINT, "same_world");   // the why, once, in the Ledger's Notes
             return;
         }
-        if (e.getLevel().getBlockEntity(e.getPos()) instanceof PortalFrameBlockEntity frame) {
+        if (e.getLevel().getBlockEntity(e.getPos()) instanceof PortalFrameBlockEntity frame && e.getLevel() instanceof ServerLevel level) {
             bind(frame, lodestone);
-            tell(player, "bound", ChatFormatting.LIGHT_PURPLE);
+            Cue.burst(level, Vec3.atCenterOf(e.getPos()), SoundEvents.LODESTONE_COMPASS_LOCK, 1f, 0.8f, ParticleTypes.REVERSE_PORTAL, 24);
         }
     }
 
@@ -125,10 +129,17 @@ public final class LodestonePortal {
         return true;
     }
 
-    /** Holds the entity on this frame's cooldown while it stands in it, so a player hears why once per entry. */
+    /**
+     * Holds the entity on this frame's cooldown while it stands in it, so a player is refused once per entry: the knock
+     * at the frame, and for a short pool a dial of the crossing's cost they hold; the why goes to the Notes once.
+     */
     private static boolean refuse(PortalFrameBlockEntity frame, Entity entity, @Nullable String why) {
         PortalManager.INSTANCE.addDirectPortalCooldown(entity, frame.getUUID());
-        if (why != null && entity instanceof ServerPlayer player) tell(player, why, ChatFormatting.RED);
+        if (why == null || !(entity instanceof ServerPlayer player)) return false;
+        BlockPos at = frame.getBlockPos().above();
+        Cue.no(player, at);
+        if (why.equals("short")) Cue.glance(player, at, Cue.Gauge.FUEL, ResonancePool.amount(player) / (double) COST);
+        ExileHints.fire(player, HINT, why);
         return false;
     }
 
@@ -155,10 +166,5 @@ public final class LodestonePortal {
     static PortalFrameBlockEntity lower(PortalFrameBlockEntity half) {
         if (half.getBlockState().getValue(PortalFrameBlock.HALF) == DoubleBlockHalf.LOWER) return half;
         return half.getLevel() != null && half.getLevel().getBlockEntity(half.getBlockPos().below()) instanceof PortalFrameBlockEntity f ? f : null;
-    }
-
-    private static void tell(ServerPlayer player, String key, ChatFormatting colour) {
-        Object[] args = key.equals("short") ? new Object[] {COST, ResonancePool.amount(player)} : new Object[0];
-        player.displayClientMessage(Component.translatable(MSG + key, args).withStyle(colour), true);
     }
 }

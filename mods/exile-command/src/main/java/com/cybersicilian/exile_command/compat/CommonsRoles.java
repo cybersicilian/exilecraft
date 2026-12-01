@@ -12,6 +12,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * Roles' view of Exile Commons, called only once {@code ModList} says it is loaded: jobs, homes and towns, and for a
@@ -92,6 +93,15 @@ public final class CommonsRoles {
             case UNPAID -> Pay.UNPAID;
             case QUIT, NOT_EMPLOYED -> Pay.LEFT;
         };
+    }
+
+    /**
+     * Pays a squad soldier's day (#1049) through Commons' payroll: the station wage at the soldier's {@code rate},
+     * from the squad's crate ({@code purse}) or, with none, the stores near {@code near}. True when paid or owed nothing.
+     */
+    public static boolean paySoldier(ServerLevel level, PathfinderMob mob, Optional<IItemHandler> purse, BlockPos near, int radius,
+                                     double rate) {
+        return Payroll.paySoldier(level, mob, purse.orElse(null), near, radius, rate);
     }
 
     private static Optional<Townsperson> person(ServerLevel level, PathfinderMob mob) {

@@ -1,5 +1,5 @@
 {
-  "_comment": "Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; arsenic waits for its Act 5 ore); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground.",
+  "_comment": "Alchemy tab ingredients. Chemical reagents are the Chemist's lab's ChemLib products (#1127; arsenic waits for its Act 5 ore); herb and critter items are vanilla placeholders until the flora and fauna threads add the real species (#58). Path legs are [east, north] map units, fully ground; a third component rises (+) or sinks (-) the brew (#1219): reagents walk only vertically.",
   "ingredients": {
     "sunwort": {
       "items": [
@@ -410,8 +410,9 @@
       ],
       "path": [
         [
-          -2,
-          -1
+          0,
+          0,
+          -4.5
         ]
       ]
     },
@@ -422,7 +423,8 @@
       "path": [
         [
           0,
-          -2.5
+          0,
+          -3.0
         ]
       ]
     },
@@ -495,8 +497,9 @@
       ],
       "path": [
         [
-          -0.5,
-          1
+          0,
+          0,
+          1.5
         ]
       ]
     },
@@ -506,12 +509,9 @@
       ],
       "path": [
         [
-          0.5,
-          -1
-        ],
-        [
-          0.5,
-          0
+          0,
+          0,
+          2.5
         ]
       ]
     },
@@ -632,8 +632,9 @@
       ],
       "path": [
         [
-          1,
-          0.5
+          0,
+          0,
+          -2.5
         ]
       ]
     },
@@ -658,8 +659,9 @@
       ],
       "path": [
         [
-          1,
-          0
+          0,
+          0,
+          -5.0
         ]
       ]
     },
@@ -691,8 +693,9 @@
       ],
       "path": [
         [
-          -1,
-          -2
+          0,
+          0,
+          3.0
         ]
       ]
     },
@@ -708,6 +711,11 @@
         [
           -1,
           -0.3
+        ],
+        [
+          0,
+          0,
+          2.0
         ]
       ]
     },
@@ -723,6 +731,11 @@
         [
           -1,
           -0.5
+        ],
+        [
+          0,
+          0,
+          1.0
         ]
       ]
     },
@@ -738,6 +751,11 @@
         [
           1,
           -0.2
+        ],
+        [
+          0,
+          0,
+          1.0
         ]
       ]
     },
@@ -753,6 +771,11 @@
         [
           -0.3,
           1
+        ],
+        [
+          0,
+          0,
+          -1.5
         ]
       ]
     },
@@ -768,6 +791,11 @@
         [
           0.3,
           -1.2
+        ],
+        [
+          0,
+          0,
+          -4.0
         ]
       ]
     },
@@ -783,6 +811,11 @@
         [
           2.5,
           0.5
+        ],
+        [
+          0,
+          0,
+          3.0
         ]
       ]
     },
@@ -798,6 +831,11 @@
         [
           -1,
           -1.5
+        ],
+        [
+          0,
+          0,
+          -2.0
         ]
       ]
     },
@@ -818,12 +856,9 @@
       ],
       "path": [
         [
-          0.0,
-          9.0
-        ],
-        [
-          0.0,
-          9.0
+          0,
+          0,
+          7.0
         ]
       ],
       "element": "resonium"
@@ -834,12 +869,9 @@
       ],
       "path": [
         [
-          7.794,
-          4.5
-        ],
-        [
-          7.794,
-          4.5
+          0,
+          0,
+          6.0
         ]
       ],
       "element": "fulgurium"
@@ -850,12 +882,9 @@
       ],
       "path": [
         [
-          7.794,
-          -4.5
-        ],
-        [
-          7.794,
-          -4.5
+          0,
+          0,
+          -5.0
         ]
       ],
       "element": "tensium"
@@ -866,12 +895,9 @@
       ],
       "path": [
         [
-          0.0,
-          -9.0
-        ],
-        [
-          0.0,
-          -9.0
+          0,
+          0,
+          -7.0
         ]
       ],
       "element": "nullium"
@@ -882,12 +908,9 @@
       ],
       "path": [
         [
-          -7.794,
-          -4.5
-        ],
-        [
-          -7.794,
-          -4.5
+          0,
+          0,
+          5.0
         ]
       ],
       "element": "pyrrhium"
@@ -898,12 +921,9 @@
       ],
       "path": [
         [
-          -7.794,
-          4.5
-        ],
-        [
-          -7.794,
-          4.5
+          0,
+          0,
+          4.0
         ]
       ],
       "element": "prismium"
@@ -961,11 +981,8 @@
       "path": [
         [
           0,
-          1.5
-        ],
-        [
-          1,
-          -0.5
+          0,
+          -3.5
         ]
       ]
     },

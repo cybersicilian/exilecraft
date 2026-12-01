@@ -1,9 +1,13 @@
 package com.cybersicilian.exile_core.wiring;
 
 import com.cybersicilian.exile.rules.wiring.WireColour;
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +20,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * of its core toward a side, turns that colour's mode there: toward a block both, insert, extract, off; toward
  * another wire on and off. Sneak-clicking takes the facade off first, then the strand you aim at; the last strand
  * takes the tile with it. Runs before the block and the wrench's own use, so Create's wrench never rotates a wire.
+ * A mode is told by its click and sparks at the socket ({@link #modeCue}), never by text (docs/feedback.md), and at rest
+ * by the socket itself while wires show: its plates point the energy's way, in brass, copper or steel ({@link WireGeometry#socket}).
  */
 final class WireWrench {
     private WireWrench() {}
@@ -48,11 +54,27 @@ final class WireWrench {
             boolean toWire = level.getBlockEntity(pos.relative(side)) instanceof WireBundleBlockEntity;
             WireMode next = toWire ? be.mode(c, side).toggled() : be.mode(c, side).next();
             be.setMode(c, side, next);
-            player.displayClientMessage(Component.translatable("message.exile_core.wire.mode",
-                    Wiring.wire(c).getDescription(), Component.translatable("message.exile_core.wire.side." + side.getName()),
-                    Component.translatable("message.exile_core.wire.mode." + next.id())), true);
+            modeCue((ServerLevel) level, pos, side, next);
         }
         WireBundleBlock.click(level, pos);
+    }
+
+    /**
+     * What the click set, heard and seen at the socket: a comparator's click high for in, low for out, middling for both,
+     * dull for off, with sparks drawn into the block (in), thrown off it (out), both, or a wisp of smoke (off).
+     */
+    static void modeCue(ServerLevel level, BlockPos pos, Direction side, WireMode m) {
+        Vec3 socket = Vec3.atCenterOf(pos).relative(side, 0.45);
+        float pitch = switch (m) { case INSERT -> 1.6f; case EXTRACT -> 0.9f; case BOTH -> 1.25f; case OFF -> 0.5f; };
+        level.playSound(null, pos, SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.5f, pitch);
+        if (m == WireMode.OFF) Cue.motes(level, socket, ParticleTypes.SMOKE, 2, 0.05);
+        if (m.inserts()) spark(level, socket, side.getStepX(), side.getStepY(), side.getStepZ());
+        if (m.extracts()) spark(level, socket, -side.getStepX(), -side.getStepY(), -side.getStepZ());
+    }
+
+    /** A few sparks moving along (dx, dy, dz) from the socket. */
+    private static void spark(ServerLevel level, Vec3 at, int dx, int dy, int dz) {
+        for (int i = 0; i < 3; i++) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, dx, dy, dz, 0.15);
     }
 
     private static void give(Player player, ItemStack stack) {

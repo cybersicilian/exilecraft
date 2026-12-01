@@ -1,12 +1,15 @@
 package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile_command.net.CommandNetwork;
+import com.cybersicilian.exile_command.net.SquadView;
 import com.cybersicilian.exile_command.net.UnitState;
 import com.cybersicilian.exile_command.role.RoleKind;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -14,8 +17,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 
 /**
- * What the server last told this client's view: each unit's role, task, health and order, the town line, and the
- * units under attack. Cleared whenever the view opens or closes, so nothing lingers into first person.
+ * What the server last told this client's view: each unit's role, task, health and order, the town line, the
+ * town's squads, and the units under attack. Cleared whenever the view opens or closes, so nothing lingers into first person.
  */
 public final class UnitBook {
     /** An alert shows this long. */
@@ -32,6 +35,8 @@ public final class UnitBook {
     private static final Map<Integer, Long> ALERTS = new LinkedHashMap<>();
     private static int repairs;
     private static Map<ResourceLocation, Integer> lacking = Map.of();
+    /** The town's squads, by number (#1049). */
+    private static List<SquadView> squads = List.of();
     private static long lastSound;
 
     private UnitBook() {
@@ -67,6 +72,26 @@ public final class UnitBook {
         lacking = Map.copyOf(msg.lacking());
     }
 
+    public static void squads(CommandNetwork.SquadList msg) {
+        if (!TacticalView.active) return;
+        squads = List.copyOf(msg.squads());
+    }
+
+    static List<SquadView> squads() {
+        return squads;
+    }
+
+    static Optional<SquadView> squad(int number) {
+        for (SquadView s : squads) if (s.number() == number) return Optional.of(s);
+        return Optional.empty();
+    }
+
+    /** The squad a unit serves in, if any. */
+    static Optional<SquadView> squadOf(UUID unit) {
+        for (SquadView s : squads) if (s.has(unit)) return Optional.of(s);
+        return Optional.empty();
+    }
+
     public static void alert(CommandNetwork.Alert msg) {
         if (!TacticalView.active) return;
         long now = Util.getMillis();
@@ -83,6 +108,7 @@ public final class UnitBook {
         ALERTS.clear();
         repairs = 0;
         lacking = Map.of();
+        squads = List.of();
     }
 
     static Optional<UnitState> state(int id) {

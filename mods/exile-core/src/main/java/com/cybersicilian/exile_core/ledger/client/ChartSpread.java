@@ -9,8 +9,10 @@ import com.cybersicilian.exile_core.ledger.ChartPage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -18,7 +20,8 @@ import net.minecraft.util.FormattedCharSequence;
  * The Ledger's Chart spread (#1122; #34 hook 1): the Chemist's Chart on the left, every element of the makeup table
  * as a square, the real ones in rows of {@value #COLS} by atomic number and the Starfall six on their own row below
  * (row 8 for the pack's 40 real elements, Resonium first). A square fills in the element's chart colour once it is
- * isolated; a Starfall element glimpsed by flame shows a question mark. The right page says how the Chart is filled.
+ * isolated; a Starfall element glimpsed by flame shows a question mark. A square's tooltip names the colour its
+ * element's flame burns (a Starfall one's once isolated), which is how a flame test at the hearth is read (#1300). The right page says how the Chart is filled.
  * Reads {@link ChartPage#latest}.
  */
 final class ChartSpread {
@@ -39,10 +42,10 @@ final class ChartSpread {
         int rows = (real.size() + COLS - 1) / COLS + (fantasy.isEmpty() ? 0 : 1);
         int h = Math.max(9, Math.min(CELL_H, (bottom - top - 14) / Math.max(1, rows) - GAP));
         int y0 = top + 13;
-        for (int i = 0; i < real.size(); i++) square(g, font, hot, real.get(i), all.get(real.get(i)), page.square(real.get(i)),
+        for (int i = 0; i < real.size(); i++) square(g, font, hot, real.get(i), all.get(real.get(i)), page.square(real.get(i)), false,
                 lx + (i % COLS) * (CELL_W + GAP), y0 + (i / COLS) * (h + GAP), h);
         int fy = y0 + ((real.size() + COLS - 1) / COLS) * (h + GAP);
-        for (int i = 0; i < fantasy.size(); i++) square(g, font, hot, fantasy.get(i), all.get(fantasy.get(i)), page.square(fantasy.get(i)),
+        for (int i = 0; i < fantasy.size(); i++) square(g, font, hot, fantasy.get(i), all.get(fantasy.get(i)), page.square(fantasy.get(i)), true,
                 lx + (i % COLS) * (CELL_W + GAP), fy, h);
 
         int y = top;
@@ -53,7 +56,7 @@ final class ChartSpread {
     }
 
     private static void square(GuiGraphics g, Font font, Hot hot, String symbol, MakeupTooltips.Element el, Square state,
-                               int x, int y, int h) {
+                               boolean fantasy, int x, int y, int h) {
         int colour = el == null ? 0x8A6CFF : el.color();
         g.fill(x, y, x + CELL_W, y + h, PAPER_EDGE);
         g.fill(x + 1, y + 1, x + CELL_W - 1, y + h - 1, state == Square.FILLED ? 0xFF000000 | colour : PAPER_SHADE);
@@ -69,6 +72,9 @@ final class ChartSpread {
                 : Component.literal(el == null ? symbol : el.name() + " (" + symbol + ")"));
         tip.add(tr("state." + state.name().toLowerCase(java.util.Locale.ROOT)));
         if (el != null && el.act() >= 0 && state != Square.GLIMPSED) tip.add(tr("act", el.act()));
+        // the colour its flame burns, so a flame test at the hearth reads against the Chart (a Starfall one once isolated)
+        String flame = "exile_core.chemistry.flame." + symbol.toLowerCase(java.util.Locale.ROOT);
+        if ((state == Square.FILLED || !fantasy) && I18n.exists(flame)) tip.add(Component.translatable(flame).withStyle(ChatFormatting.GRAY));
         hot.add(x, y, CELL_W, h, null, tip);
     }
 

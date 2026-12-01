@@ -59,8 +59,16 @@ applied when the worker holds that node. `yield_stat` is a skill bonus: the chan
 | --- | --- | --- | --- |
 | kitchen | Cook's Table | the kitchen's appliances (docs/kitchen-by-hand.md) | Cooking |
 | lab | Chemist's Bench | `tub` (leaching tub), `hearth` (roasting hearth), `retort`, `cupel` (cupel hearth), `heat`, `storage`, `vent` (a chimney or hood) | Chemistry (docs/progression/chemistry-early.md) |
+| apothecary | none: the alchemist cauldron is the hub | `cauldron`, `rack` (Twilight Forest's drying racks), `bench` (the Alchemy bench), `storage` (the reagent shelves) | Alchemy |
 
 The Arcana study, the smithy, the carpenter's shop and the textile room fit the same rule when they come.
+
+**The apothecary** (#1184, `alchemy/Apothecary`) is a room with no table and no workshop recipes. Its cauldron, rack
+and bench stay hands-on stations, worked as before; the room only joins them by the same tags and flood fill
+(`Apothecary.room`, from any block of it). It helps two ways: a recipe card or remembered brew repeated at the cauldron
+takes what the pack lacks off the room's shelves, and herbs a rack in the room dried (item tag
+`exile_core:workshop/apothecary/dried`) pay Alchemy XP when taken, as much as a finish at the bench. Herbs hung up
+already dry pay nothing. There is no still: Ian kept it cut (#762, #1082), and tincture fills from Create's ethanol.
 
 ## Reuse and limits
 

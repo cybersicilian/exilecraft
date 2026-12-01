@@ -50514,6 +50514,10 @@
       "required": false
     },
     {
+      "id": "terra_curio:ambhipian_boots",
+      "required": false
+    },
+    {
       "id": "terra_curio:ancient_chisel",
       "required": false
     },
@@ -50555,6 +50559,10 @@
     },
     {
       "id": "terra_curio:base_point",
+      "required": false
+    },
+    {
+      "id": "terra_curio:bee_cloak",
       "required": false
     },
     {
@@ -50714,6 +50722,10 @@
       "required": false
     },
     {
+      "id": "terra_curio:fish_finder",
+      "required": false
+    },
+    {
       "id": "terra_curio:fishermans_pocket_guide",
       "required": false
     },
@@ -50754,7 +50766,19 @@
       "required": false
     },
     {
+      "id": "terra_curio:frozen_shield",
+      "required": false
+    },
+    {
+      "id": "terra_curio:goblin_tech",
+      "required": false
+    },
+    {
       "id": "terra_curio:gold_watch",
+      "required": false
+    },
+    {
+      "id": "terra_curio:gps",
       "required": false
     },
     {
@@ -50775,6 +50799,10 @@
     },
     {
       "id": "terra_curio:hermes_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:hero_shield",
       "required": false
     },
     {
@@ -50850,6 +50878,10 @@
       "required": false
     },
     {
+      "id": "terra_curio:moon_shell",
+      "required": false
+    },
+    {
       "id": "terra_curio:moon_stone",
       "required": false
     },
@@ -50858,7 +50890,15 @@
       "required": false
     },
     {
+      "id": "terra_curio:obsidian_horseshoe",
+      "required": false
+    },
+    {
       "id": "terra_curio:obsidian_rose",
+      "required": false
+    },
+    {
+      "id": "terra_curio:obsidian_shield",
       "required": false
     },
     {
@@ -50875,6 +50915,10 @@
     },
     {
       "id": "terra_curio:panic_necklace",
+      "required": false
+    },
+    {
+      "id": "terra_curio:pda",
       "required": false
     },
     {
@@ -50899,6 +50943,10 @@
     },
     {
       "id": "terra_curio:recon_scope",
+      "required": false
+    },
+    {
+      "id": "terra_curio:rek_3000",
       "required": false
     },
     {
@@ -50986,6 +51034,10 @@
       "required": false
     },
     {
+      "id": "terra_curio:star_veil",
+      "required": false
+    },
+    {
       "id": "terra_curio:step_stool",
       "required": false
     },
@@ -50995,6 +51047,10 @@
     },
     {
       "id": "terra_curio:sun_stone",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sweetheart_necklace",
       "required": false
     },
     {

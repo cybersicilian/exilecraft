@@ -1,5 +1,5 @@
 {
-  "_comment": "Alex's Caves' Deep Ones (docs/mob-uses-and-factions.md \u00a7 4, #1239). Start wary. Wants: pearls and fish. Their own barter counts as trade (follow-up). The Drowned Muster (invasions/drowned_muster.json, #1240) is theirs, and passes a friendly town by.",
+  "_comment": "Alex's Caves' Deep Ones (docs/mob-uses-and-factions.md \u00a7 4, #1239). Start wary. Wants: pearls and fish. Their own barter counts as trade (follow-up). The Drowned Muster (invasions/drowned_muster.json, #1240) is theirs, and passes a friendly town by. Recruits at allied: knights, who fight in water (#1282).",
   "name": "The Deep Ones",
   "requires": [
     "alexscaves"
@@ -22,5 +22,11 @@
   "envoy": {
     "entity": "alexscaves:deep_one",
     "resident": "exile_legends:deep_one_envoy"
+  },
+  "recruits": {
+    "entities": [
+      "alexscaves:deep_one_knight"
+    ],
+    "max": 4
   }
 }

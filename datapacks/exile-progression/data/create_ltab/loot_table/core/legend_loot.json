@@ -278,24 +278,24 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:rose_quartz",
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
           "weight": 4,
-          "quality": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
                 "max": 4
-              },
-              "add": false
+              }
             }
           ]
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/lead",
+          "name": "c:ingots/silver",
           "expand": true,
           "weight": 6,
           "functions": [
@@ -406,7 +406,7 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/silver",
+          "name": "c:ingots/rose_gold",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -562,18 +562,18 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:rose_quartz",
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true,
           "weight": 4,
-          "quality": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
                 "max": 4
-              },
-              "add": false
+              }
             }
           ]
         },
@@ -690,7 +690,7 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/electrum",
+          "name": "c:gems/lapis",
           "expand": true,
           "weight": 5,
           "functions": [

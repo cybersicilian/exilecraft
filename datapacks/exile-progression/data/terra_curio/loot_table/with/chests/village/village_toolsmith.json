@@ -7,43 +7,21 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:toolbelt",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "name": "create:andesite_alloy"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:toolbox",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:portable_cement_mixer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:brick_layer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -89,44 +67,24 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:toolbelt",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:toolbox",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:portable_cement_mixer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:brick_layer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/iron",
+          "expand": true
         }
       ],
       "conditions": [
@@ -172,44 +130,24 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:toolbelt",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:toolbox",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/lapis",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:portable_cement_mixer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/amethyst_bronze",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:brick_layer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/bronze",
+          "expand": true
         }
       ],
       "conditions": [
@@ -289,43 +227,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:toolbelt",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "name": "minecraft:netherite_scrap"
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:toolbox",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:portable_cement_mixer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:brick_layer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true
         }
       ],
       "conditions": [
@@ -433,44 +350,24 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:toolbelt",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:toolbox",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.6
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/diamond",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:portable_cement_mixer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/hepatizon",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:brick_layer",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/nickel",
+          "expand": true
         }
       ],
       "conditions": [

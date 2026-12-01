@@ -60,24 +60,24 @@
           ]
         },
         {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 20,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 4.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
             }
-          ],
-          "name": "minecraft:cake",
-          "type": "minecraft:item",
-          "weight": 20
+          ]
         },
         {
           "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
+          "name": "c:ingots/copper",
           "expand": true,
           "weight": 20,
           "functions": [
@@ -92,9 +92,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 20,
           "functions": [
             {

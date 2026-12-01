@@ -7,43 +7,21 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:panic_necklace",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "name": "create:andesite_alloy"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:putrid_scent",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:shackle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:cloud_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.25
-            }
-          ]
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -90,7 +68,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:panic_necklace",
+          "name": "artifacts:panic_necklace",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -109,24 +87,14 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:shackle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:cloud_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.25
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true
         }
       ],
       "conditions": [
@@ -173,7 +141,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:panic_necklace",
+          "name": "artifacts:panic_necklace",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -192,18 +160,13 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:shackle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:cloud_in_a_bottle",
+          "name": "artifacts:cloud_in_a_bottle",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -289,7 +252,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:panic_necklace",
+          "name": "artifacts:panic_necklace",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -309,17 +272,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:shackle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "name": "minecraft:netherite_scrap"
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:cloud_in_a_bottle",
+          "name": "artifacts:cloud_in_a_bottle",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -434,7 +391,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:panic_necklace",
+          "name": "artifacts:panic_necklace",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -453,18 +410,13 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:shackle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:cloud_in_a_bottle",
+          "name": "artifacts:cloud_in_a_bottle",
           "conditions": [
             {
               "condition": "minecraft:random_chance",

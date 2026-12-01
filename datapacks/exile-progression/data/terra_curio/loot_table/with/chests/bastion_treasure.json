@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:obsidian_rose"
+          "name": "artifacts:obsidian_skull"
         }
       ]
     },

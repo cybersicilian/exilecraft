@@ -7,23 +7,12 @@ import org.junit.jupiter.api.Test;
 
 class RtsLogicTest {
     @Test
-    void controlGroupsStoreRecallAndForgetTheGone() {
-        ControlGroups g = new ControlGroups();
-        g.assign(1, List.of(10, 11, 12));
-        assertEquals(List.of(10, 12), g.get(1, id -> id != 11), "a unit that has gone is dropped");
-        assertEquals(List.of(10, 12), g.get(1, id -> true), "and stays dropped");
-        assertTrue(g.get(2, id -> true).isEmpty());
-        g.assign(1, List.of());
-        assertFalse(g.has(1), "assigning nothing clears the group");
-    }
-
-    @Test
     void recallingTwiceQuicklyTurnsTheView() {
-        ControlGroups g = new ControlGroups();
+        DoubleTap g = new DoubleTap();
         assertFalse(g.recall(3, 1000));
-        assertTrue(g.recall(3, 1000 + ControlGroups.DOUBLE_TAP_MS));
-        assertFalse(g.recall(4, 1100), "another group is a fresh recall");
-        assertFalse(g.recall(4, 1100 + ControlGroups.DOUBLE_TAP_MS + 1), "too slow");
+        assertTrue(g.recall(3, 1000 + DoubleTap.WINDOW_MS));
+        assertFalse(g.recall(4, 1100), "another squad is a fresh recall");
+        assertFalse(g.recall(4, 1100 + DoubleTap.WINDOW_MS + 1), "too slow");
     }
 
     @Test

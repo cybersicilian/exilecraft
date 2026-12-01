@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-17 problems, 75 roads: 38 built, 8 wired, 29 designed, 0 hole. 0 errors, 0 notes against the principle.
+17 problems, 75 roads: 38 built, 10 wired, 27 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -110,12 +110,12 @@ _Pressure sickness (slows, drains stamina) is its own sickness, cured by sleepin
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
 | gear | wear a breathing helmet | Respiration on a Tinkers helmet cuts the squeeze as it cuts drowning (an oxygen bonus of n keeps n breaths in n + 1). | `tconstruct:modifiers` | ◐ wired #1170 |
-| gear | carry a tank of air | A Tinkers tank modifier filled with air refills breath on the way down. | `tconstruct:modifiers` | ○ designed #1299 |
+| gear | carry a tank of air | Tinkers' tank modifier on worn armour, filled with oxygen from electrolysis (#exile_tinkers:breathable), gives back the breath the water takes, drowning and the squeeze alike, until it runs dry (1,000 mB is about four minutes of plain diving). | `tconstruct:modifiers`, `chemlib:elements` | ◐ wired #1299 |
 | build | build a pocket of air | A sealed room on the sea floor holds air: a diving bell you build and come back to; sleeping in a sealed room cures pressure sickness. | `exile_core:home` | ◐ wired #1170 |
 | build | light the deep | Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose. | `minecraft:building` | ◐ wired #1170 |
 | alchemy | drink before the dive | A kelp or diver's draught (water breathing) makes the squeeze moot for the dive; pressure still builds. | `exile_core:alchemy` | ◐ wired #1170 |
 | tech | pilot down | The Alex's Caves submarine seals its crew off from the water: no squeeze, no dose. | `alexscaves:tech` | ◐ wired #1170 |
-| knowledge | chart the descent | A sounding chart shows the depth band and the air pockets, so you plan the dive. |  | ○ designed #1299 |
+| knowledge | chart the descent | Tide's depth meter, held, reads the Deep's band beside the depth below sea level ("-57 m, Deep band 4"), by depth alone, so it reads from a diving bell too and the dive is planned band by band. | `tide:fishing` | ◐ wired #1299 |
 
 ## Act 6: deep-dark
 

@@ -81,6 +81,11 @@ public enum CompatPatch {
     IRIS_RESOURCE_PATHS(Set.of("ResourceLocationPathMixin"), Set.of("net.irisshaders.iris.mixin.texture.MixinResourceLocation"),
             Mods.IRIS),
     /**
+     * More Culling fills a block state's cull shapes on first use instead of baking every state's model at each reload
+     * ({@code moreculling.LazyCullShapesMixin}, #1047).
+     */
+    MORE_CULLING_LAZY_SHAPES("LazyCullShapesMixin", null, Mods.MORE_CULLING),
+    /**
      * Create: Advanced Electricity's camera samples block textures lazily: its whole-registry sampler stays off (it baked
      * every block's model on the render thread after each join and kept them all, #1047), and the server asks a client
      * for just the blocks the camera sees, a bounded table ({@code electricity.CameraTextures}, #1265).
@@ -154,6 +159,7 @@ public enum CompatPatch {
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
         public static final String JEI = "jei";
         public static final String EMI = "emi";
+        public static final String MORE_CULLING = "moreculling";
 
         private Mods() {
         }

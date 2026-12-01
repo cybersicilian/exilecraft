@@ -28,6 +28,7 @@ import net.minecraft.world.phys.HitResult;
  * only how you read it, so it never takes the mouse or pauses the game. North on the scheme is north in the world.
  * Brews you remember are inked with a tick beside their node, and on a fresh pot your bookmarks for its base sit on a
  * strip above the sheet, each with its ribbon: an empty hand follows the first you carry the makings for (#1220).
+ * Beside the plan, a cutaway of the cauldron in section shows depth ({@link SchemeCutaway}, #1219).
  *
  * <p>Art, all under {@code textures/alchemy/}: {@code chart_paper.png} (128 px), an optional {@code chart_wash_<base>.png},
  * {@code frame_<kind>.png} per brew kind and {@code frame_unknown.png} for a node still in fog, an optional {@code effect/<id>.png} per effect (else the kind's frame),
@@ -37,19 +38,19 @@ import net.minecraft.world.phys.HitResult;
 public final class SchemeOverlay {
     public static final ResourceLocation LAYER = id("alchemy_scheme");
     private static final String DIR = "textures/alchemy/";
-    private static final ResourceLocation PAPER = id(DIR + "chart_paper.png");
-    private static final ResourceLocation BLOT = id(DIR + "curdle.png");
+    static final ResourceLocation PAPER = id(DIR + "chart_paper.png");
+    static final ResourceLocation BLOT = id(DIR + "curdle.png");
     private static final ResourceLocation NIB = id(DIR + "nib.png");
     private static final ResourceLocation SEAL = id(DIR + "seal.png");
     /** Brew kinds in ordinal order, then the blank mark for a node still in fog. */
     private static final String[] KINDS = {"flask", "draught", "coating", "unknown"};
 
     /** The chart is 128 px, like a filled map; the map's outer radius fills it inside a 4 px border. */
-    private static final int SIZE = 128;
+    static final int SIZE = 128;
     private static final int MARGIN = 4;
     private static final int ICON = 10;
-    private static final int INK = 0xFF3B2414;
-    private static final int INK_FAINT = 0x803B2414;
+    static final int INK = 0xFF3B2414;
+    static final int INK_FAINT = 0x803B2414;
     private static final int PARCHMENT = 0xFFEADCB8, RIBBON = 0xFF8A2A1A;
     /** Bookmarks shown on the strip; the rest wait in the Ledger. */
     private static final int MAX_MARKS = 4;
@@ -98,20 +99,22 @@ public final class SchemeOverlay {
             g.drawCenteredString(mc.font, Component.translatable("exile_core.alchemy.scheme.sludge"), (int) cx, (int) cy - 4, 0xFF6A3A1A);
         } else {
             int[] c = v.curdles();
-            for (int i = 0; i + 2 < c.length; i += 3) {
-                int size = Math.max(6, Math.round(c[i + 2] / 100f * scale * 2));
+            for (int i = 0; i + CauldronView.CURDLE - 1 < c.length; i += CauldronView.CURDLE) {
+                int size = Math.max(6, Math.round(c[i + 3] / 100f * scale * 2));
+                if (c[i + 4] == 0) RenderSystem.setShaderColor(1, 1, 1, 0.35f);   // keyed to a reagent this brew lacks
                 blitCentred(g, BLOT, cx + c[i] / 100f * scale, cy - c[i + 1] / 100f * scale, size);
+                RenderSystem.setShaderColor(1, 1, 1, 1);
             }
             int[] n = v.nodes();
             String[] ids = v.nodeIds();
             String nearest = null;
             float best = Float.MAX_VALUE;
-            for (int i = 0, k = 0; i + 4 < n.length; i += 5, k++) {
+            for (int i = 0, k = 0; i + CauldronView.NODE - 1 < n.length; i += CauldronView.NODE, k++) {
                 float nx = cx + n[i] / 100f * scale, ny = cy - n[i + 1] / 100f * scale;
                 String effect = k < ids.length ? ids[k] : "";
-                int state = n[i + 4];
+                int state = n[i + 5];
                 if (state == 2 && (t / 5) % 2 == 0) circle(g, nx, ny, ICON * 0.8f, 0xFFC06020, 1);
-                blitCentred(g, iconFor(effect, n[i + 3]), nx, ny, ICON);
+                blitCentred(g, iconFor(effect, n[i + 4]), nx, ny, ICON);
                 if (state == 1) blitCentred(g, SEAL, nx + 4, ny + 4, 7);
                 else if (!effect.isEmpty() && remembered.contains(effect)) {   // inked in: you've brewed it before
                     line(g, nx + 3, ny - 5, nx + 4, ny - 4, INK, 1);
@@ -123,18 +126,19 @@ public final class SchemeOverlay {
             // the queued path, from the marker, as a solid ink line
             int[] p = v.path();
             float px = cx + v.markerX() * scale, py = cy - v.markerY() * scale;
-            for (int i = 0; i + 1 < p.length; i += 2) {
+            for (int i = 0; i + CauldronView.POINT - 1 < p.length; i += CauldronView.POINT) {
                 float qx = cx + p[i] / 100f * scale, qy = cy - p[i + 1] / 100f * scale;
                 line(g, px, py, qx, qy, INK, 1);
                 px = qx;
                 py = qy;
             }
-            if (p.length >= 2) blitCentred(g, NIB, px, py, 7);
+            if (p.length >= CauldronView.POINT) blitCentred(g, NIB, px, py, 7);
             if (nearest != null && best < 9f) {
                 Component name = Component.translatable("exile_core.alchemy.effect." + nearest);
                 g.drawString(mc.font, name, Math.round(cx - mc.font.width(name) / 2f), y0 + SIZE - 16, INK, false);
             }
         }
+        SchemeCutaway.draw(g, v, y0, t);
         float bob = Mth.sin((t + delta.getGameTimeDeltaPartialTick(false)) * 0.15f) * 0.8f;
         blitCentred(g, marker(v.base()), cx + v.markerX() * scale, cy - v.markerY() * scale + bob, 11);
 
@@ -168,13 +172,13 @@ public final class SchemeOverlay {
     }
 
     /** An effect's own composited icon if the art has one, otherwise its kind's frame. */
-    private static ResourceLocation iconFor(String effect, int kindOrdinal) {
+    static ResourceLocation iconFor(String effect, int kindOrdinal) {
         ResourceLocation own = effect.isEmpty() ? null : optional(DIR + "effect/" + effect + ".png");
         return own != null ? own : id(DIR + "frame_" + KINDS[Mth.clamp(kindOrdinal, 0, KINDS.length - 1)] + ".png");
     }
 
     /** The bottle that marks where the brew is: oil makes coatings, every other base draughts and flasks. */
-    private static ResourceLocation marker(String base) {
+    static ResourceLocation marker(String base) {
         return id(DIR + "marker_" + ("oil".equals(base) ? "coating" : "draught") + ".png");
     }
 
@@ -188,7 +192,7 @@ public final class SchemeOverlay {
     /** Drops the cached effect icons, so a resource reload picks up new art. */
     public static void clearIconCache() { EFFECT_ICONS.clear(); }
 
-    private static void blitCentred(GuiGraphics g, ResourceLocation tex, float x, float y, int size) {
+    static void blitCentred(GuiGraphics g, ResourceLocation tex, float x, float y, int size) {
         int ix = Math.round(x - size / 2f), iy = Math.round(y - size / 2f);
         g.blit(tex, ix, iy, size, size, 0f, 0f, 16, 16, 16, 16);
     }
@@ -207,7 +211,7 @@ public final class SchemeOverlay {
         }
     }
 
-    private static void line(GuiGraphics g, float ax, float ay, float bx, float by, int argb, int dash) {
+    static void line(GuiGraphics g, float ax, float ay, float bx, float by, int argb, int dash) {
         float len = (float) Math.hypot(bx - ax, by - ay);
         int steps = Math.max(1, Math.round(len));
         for (int i = 0; i <= steps; i++) {
@@ -216,7 +220,7 @@ public final class SchemeOverlay {
         }
     }
 
-    private static void dot(GuiGraphics g, float x, float y, int argb) {
+    static void dot(GuiGraphics g, float x, float y, int argb) {
         int ix = Math.round(x), iy = Math.round(y);
         g.fill(ix, iy, ix + 1, iy + 1, argb);
     }

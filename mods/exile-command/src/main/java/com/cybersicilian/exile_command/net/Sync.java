@@ -7,6 +7,8 @@ import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.Repairs;
 import com.cybersicilian.exile_command.role.Roles;
+import com.cybersicilian.exile_command.squad.SquadSync;
+import com.cybersicilian.exile_command.squad.SquadTowns;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -25,7 +27,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Keeps each open view current: the units it can see (every 10 ticks), the town line (every 40), and an alert when
+ * Keeps each open view current: the units it can see (every 10 ticks), the town line and squads (every 40), and an alert when
  * a unit in sight is hurt (at most once per unit every {@link #ALERT_TICKS}). Only open sessions cost anything.
  */
 public final class Sync {
@@ -42,6 +44,7 @@ public final class Sync {
         // The entity query over a post's whole range is most of a sync's cost (#467): one per post, shared by its commanders.
         Map<Sessions.Session, List<PathfinderMob>> around = new HashMap<>();
         Map<Sessions.Session, CommandNetwork.Town> towns = new HashMap<>(); // the town line doesn't depend on who asks
+        Map<Sessions.Session, CommandNetwork.SquadList> squads = new HashMap<>(); // nor do the town's squads
         open.forEach((id, s) -> {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
             if (p == null || p.level().dimension() != s.dimension()) return;
@@ -58,6 +61,7 @@ public final class Sync {
             if (tickCount % TOWN_EVERY == 0) {
                 PacketDistributor.sendToPlayer(p, towns.computeIfAbsent(s, k -> new CommandNetwork.Town(
                         Repairs.pending(level, k.post(), k.range()), top(Repairs.missing(level, k.post(), k.range())))));
+                PacketDistributor.sendToPlayer(p, squads.computeIfAbsent(s, k -> SquadSync.list(level, SquadTowns.key(level, k.post()))));
             }
         });
     }
@@ -65,7 +69,7 @@ public final class Sync {
     /** A hurt unit alerts every commander whose post sees it. */
     public static void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof PathfinderMob m) || !(m.level() instanceof ServerLevel level)) return;
-        if (!m.getType().is(CommandRegistries.COMMANDABLE) || Sessions.open().isEmpty()) return;
+        if (!Roles.unit(m) || Sessions.open().isEmpty()) return;
         long now = level.getGameTime();
         Sessions.open().forEach((id, s) -> {
             if (s.dimension() != level.dimension()) return;
@@ -82,7 +86,7 @@ public final class Sync {
     /** Every live commandable mob within the post's range box, for anyone. */
     static List<PathfinderMob> units(ServerLevel level, Sessions.Session s) {
         return level.getEntitiesOfClass(PathfinderMob.class, new AABB(s.post()).inflate(s.range()),
-                e -> e.isAlive() && e.getType().is(CommandRegistries.COMMANDABLE));
+                e -> e.isAlive() && Roles.unit(e));
     }
 
     static List<PathfinderMob> inSight(ServerLevel level, ServerPlayer p, Sessions.Session s) {

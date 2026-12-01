@@ -44,7 +44,7 @@ public class WireBundleBlockEntity extends BlockEntity {
         super(Wiring.BUNDLE_BE.get(), pos, state);
     }
 
-    public WireLook look() { return new WireLook(colours, links, facade, kind); }
+    public WireLook look() { return new WireLook(colours, links, WireLook.sockets(links, modes), facade, kind); }
 
     public boolean has(WireColour c) { return (colours & 1 << c.ordinal()) != 0; }
 

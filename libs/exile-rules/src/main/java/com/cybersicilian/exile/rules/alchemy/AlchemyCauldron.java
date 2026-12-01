@@ -18,6 +18,12 @@ import java.util.function.Function;
  * effect into the liquid, up to three effects reached in turn. Crossing a curdle patch spoils the brew to sludge.
  * The marker cannot leave the map: a stir that would carry it over the edge stops there until a ladle pulls it in.
  *
+ * <p>The cauldron has depth (#1219): reagents move the marker up into the steam or down into the sediment, and nodes
+ * and curdles are spheres. A node catches the marker only when the brew holds all of its reagents; a keyed curdle
+ * spoils only a brew that holds all of its own; where spheres overlap, the nearest qualifying node catches and a curdle
+ * that spoils this brew beats any node. A ladle pulls toward the centre in depth too; a salt turns about the vertical
+ * axis, leaving depth alone. Depth past the map's range is clamped, so the marker rides along its ceiling or floor.
+ *
  * <p>Everything is deterministic: {@link #replay} of {@link #steps()} on a fresh cauldron gives the same state.
  */
 public final class AlchemyCauldron {
@@ -26,12 +32,14 @@ public final class AlchemyCauldron {
     private final AlchemyMap map;
     private final AlchemyConfig cfg;
     private final AlchemySkill.Brewer brewer;
-    private Vec2 marker = Vec2.ZERO;
-    /** Absolute map positions of the queued path's vertices, nearest first. */
-    private final Deque<Vec2> pending = new ArrayDeque<>();
+    private Vec3 marker = Vec3.ZERO;
+    /** Absolute map positions of the queued path's vertices, nearest first (depth unclamped, so legs still cancel). */
+    private final Deque<Vec3> pending = new ArrayDeque<>();
     private final List<AlchemyStep> steps = new ArrayList<>();
     private final List<Landing> landings = new ArrayList<>();
     private final Set<String> elements = new LinkedHashSet<>();
+    /** Every ingredient id added: the reagents a node or keyed curdle asks for are looked up here. */
+    private final Set<String> held = new LinkedHashSet<>();
     private boolean sludge;
     private String heatingNode;
     private int heatProgress;
@@ -74,15 +82,18 @@ public final class AlchemyCauldron {
 
     public AlchemySkill.Brewer brewer() { return brewer; }
 
-    public Vec2 marker() { return marker; }
+    public Vec3 marker() { return marker; }
 
-    public List<Vec2> pendingPath() { return List.copyOf(pending); }
+    public List<Vec3> pendingPath() { return List.copyOf(pending); }
 
     public List<AlchemyStep> steps() { return Collections.unmodifiableList(steps); }
 
     public List<Landing> landings() { return Collections.unmodifiableList(landings); }
 
     public Set<String> elements() { return Collections.unmodifiableSet(elements); }
+
+    /** Ingredient ids in the brew, in the order first added. */
+    public Set<String> held() { return Collections.unmodifiableSet(held); }
 
     public boolean isSludge() { return sludge; }
 
@@ -105,13 +116,15 @@ public final class AlchemyCauldron {
     public boolean add(AlchemyIngredient ing, double grind) {
         if (sludge) return false;
         double g = Math.max(0, Math.min(1, grind));
-        Vec2 at = pending.isEmpty() ? marker : pending.peekLast();
-        for (Vec2 leg : ing.path(g, cfg)) {
+        Vec3 at = pending.isEmpty() ? marker : pending.peekLast();
+        for (Vec3 leg : ing.path(g, cfg)) {
             at = at.plus(leg);
             pending.addLast(at);
         }
         if (ing.element() != null) elements.add(ing.element());
+        held.add(ing.id());
         steps.add(new AlchemyStep.Add(ing.id(), g));
+        if (map.inCurdle(marker, held)) spoil();   // a reagent dropped into its own keyed curdle curdles there
         return true;
     }
 
@@ -125,10 +138,11 @@ public final class AlchemyCauldron {
         steps.add(new AlchemyStep.Stir(distance));
         double left = distance;
         while (left > EPS && !pending.isEmpty()) {
-            Vec2 target = pending.peekFirst();
+            Vec3 vertex = pending.peekFirst();
+            Vec3 target = vertex.atDepth(map.clampDepth(vertex.z()));   // ride the ceiling or floor to the vertex
             double d = marker.distance(target);
             boolean whole = d <= left + EPS;
-            Vec2 to = whole ? target : marker.lerp(target, left / d);
+            Vec3 to = whole ? target : marker.lerp(target, left / d);
             left = whole ? left - d : 0;
             StirOutcome moved = moveTo(to);
             if (moved != StirOutcome.MOVED) return moved;
@@ -137,29 +151,29 @@ public final class AlchemyCauldron {
         return StirOutcome.MOVED;
     }
 
-    /** A ladle of water: the marker and its queued path move straight toward the centre. */
+    /** A ladle of water: the marker and its queued path move straight toward the centre, depth included. */
     public StirOutcome ladle() {
         if (sludge) return StirOutcome.SLUDGE;
         steps.add(new AlchemyStep.Ladle());
         double len = marker.length();
         if (len < EPS) return StirOutcome.NO_PATH;
-        Vec2 delta = marker.scale(-Math.min(cfg.ladleStep(), len) / len);
+        Vec3 delta = marker.scale(-Math.min(cfg.ladleStep(), len) / len);
         StirOutcome out = moveTo(marker.plus(delta));
         if (out == StirOutcome.SLUDGE) return out;
         shiftPending(delta);
         return StirOutcome.MOVED;
     }
 
-    /** A pinch of salt turns the marker and its path clockwise around the centre by {@code degrees}. */
+    /** A pinch of salt turns the marker and its path clockwise about the vertical axis by {@code degrees}. */
     public StirOutcome salt(String saltId, double degrees) {
         if (sludge) return StirOutcome.SLUDGE;
         steps.add(new AlchemyStep.Salt(saltId, degrees));
         int n = Math.max(1, cfg.saltSamples());
-        Vec2 start = marker;
-        Vec2 prev = start;
+        Vec3 start = marker;
+        Vec3 prev = start;
         for (int i = 1; i <= n; i++) {
-            Vec2 p = start.rotate(degrees * i / n);
-            double t = map.firstCurdleHit(prev, p);
+            Vec3 p = start.rotate(degrees * i / n);
+            double t = map.firstCurdleHit(prev, p, held);
             if (t >= 0) {
                 marker = prev.lerp(p, t);
                 spoil();
@@ -169,19 +183,19 @@ public final class AlchemyCauldron {
             prev = p;
         }
         marker = start.rotate(degrees);
-        Deque<Vec2> turned = new ArrayDeque<>();
-        for (Vec2 p : pending) turned.addLast(p.rotate(degrees));
+        Deque<Vec3> turned = new ArrayDeque<>();
+        for (Vec3 p : pending) turned.addLast(p.rotate(degrees));
         pending.clear();
         pending.addAll(turned);
         return StirOutcome.MOVED;
     }
 
     /** Where a salt would turn the marker (the Steersman perks' preview). */
-    public Vec2 previewSalt(double degrees) { return marker.rotate(degrees); }
+    public Vec3 previewSalt(double degrees) { return marker.rotate(degrees); }
 
     /**
      * One pump of the bellows. On a node that catches the marker (and that this brew may take: same kind as its
-     * first effect, not brewed yet, its element's reagent added), heat builds; after enough pumps the node's effect
+     * first effect, not brewed yet, its element's reagent and its own reagents added), heat builds; after enough pumps the node's effect
      * is brewed in. Leaving the node, or pumping off any node, loses the heat built so far.
      */
     public HeatResult heat() {
@@ -218,6 +232,7 @@ public final class AlchemyCauldron {
             if (n.pos().distance(marker) > n.catchRadius() * mult) continue;
             if (kind.isPresent() && kind.get() != n.kind()) continue;
             if (n.element() != null && !elements.contains(n.element())) continue;
+            if (!n.admits(held)) continue;
             if (brewed(n.id())) continue;
             return Optional.of(n);
         }
@@ -245,17 +260,21 @@ public final class AlchemyCauldron {
 
     // --- movement ------------------------------------------------------------------------------------------
 
-    /** Moves the marker straight to {@code to}, stopping at the map edge or spoiling on a curdle patch. */
-    private StirOutcome moveTo(Vec2 to) {
-        Vec2 end = to;
+    /**
+     * Moves the marker straight to {@code to} (its depth clamped to the map's), stopping at the map edge or spoiling on
+     * a curdle patch that spoils this brew.
+     */
+    private StirOutcome moveTo(Vec3 target) {
+        Vec3 to = target.atDepth(map.clampDepth(target.z()));
+        Vec3 end = to;
         boolean edge = false;
         double reach = map.outerRadius();
-        if (to.length() > reach + EPS) {
+        if (to.flat().length() > reach + EPS) {
             double t = exitShare(marker, to, reach);
             end = marker.lerp(to, t);
             edge = true;
         }
-        double hit = map.firstCurdleHit(marker, end);
+        double hit = map.firstCurdleHit(marker, end, held);
         if (hit >= 0) {
             marker = marker.lerp(end, hit);
             spoil();
@@ -266,7 +285,7 @@ public final class AlchemyCauldron {
         return edge ? StirOutcome.AT_EDGE : StirOutcome.MOVED;
     }
 
-    private void resetHeatOutside(Vec2 position) {
+    private void resetHeatOutside(Vec3 position) {
         if (heatingNode != null && map.node(heatingNode)
                 .filter(n -> n.pos().distance(position) <= n.catchRadius() * brewer.catchMultiplier()).isEmpty()) {
             heatingNode = null;
@@ -274,9 +293,9 @@ public final class AlchemyCauldron {
         }
     }
 
-    /** Share of a to b at which the segment leaves the circle of radius r (a inside it). */
-    private static double exitShare(Vec2 a, Vec2 b, double r) {
-        Vec2 d = b.minus(a);
+    /** Share of a to b at which the segment leaves the column of radius r across the plan (a inside it). */
+    private static double exitShare(Vec3 a3, Vec3 b3, double r) {
+        Vec2 a = a3.flat(), d = b3.flat().minus(a);
         double qa = d.dot(d), qb = 2 * a.dot(d), qc = a.dot(a) - r * r;
         if (qa < EPS) return 0;
         double disc = Math.max(0, qb * qb - 4 * qa * qc);
@@ -284,9 +303,9 @@ public final class AlchemyCauldron {
         return Math.max(0, Math.min(1, t));
     }
 
-    private void shiftPending(Vec2 delta) {
-        Deque<Vec2> moved = new ArrayDeque<>();
-        for (Vec2 p : pending) moved.addLast(p.plus(delta));
+    private void shiftPending(Vec3 delta) {
+        Deque<Vec3> moved = new ArrayDeque<>();
+        for (Vec3 p : pending) moved.addLast(p.plus(delta));
         pending.clear();
         pending.addAll(moved);
     }

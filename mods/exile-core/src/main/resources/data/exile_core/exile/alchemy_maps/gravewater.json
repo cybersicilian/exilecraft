@@ -13,6 +13,7 @@
       "kind": "draught",
       "x": -2.56,
       "y": 0.49,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -21,6 +22,7 @@
       "kind": "draught",
       "x": -6.51,
       "y": -6.61,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -29,6 +31,7 @@
       "kind": "draught",
       "x": -5.19,
       "y": 0.4,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -37,6 +40,7 @@
       "kind": "draught",
       "x": -5.28,
       "y": -4.88,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -45,6 +49,7 @@
       "kind": "draught",
       "x": 0.0,
       "y": -6.8,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -53,6 +58,7 @@
       "kind": "draught",
       "x": -1.77,
       "y": -1.77,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -61,6 +67,7 @@
       "kind": "draught",
       "x": -6.22,
       "y": -2.54,
+      "z": 0,
       "radius": 1.0,
       "xp": 24
     },
@@ -69,22 +76,31 @@
       "kind": "draught",
       "x": -3.01,
       "y": -5.24,
+      "z": 3.0,
       "radius": 1.0,
-      "xp": 24
+      "xp": 24,
+      "reagents": [
+        "shardglass_dust"
+      ]
     },
     {
       "id": "lichs_draught",
       "kind": "draught",
       "x": -3.89,
       "y": -3.31,
+      "z": 1.5,
       "radius": 1.0,
-      "xp": 24
+      "xp": 24,
+      "reagents": [
+        "bone_ash"
+      ]
     },
     {
       "id": "soulsight_draught",
       "kind": "draught",
       "x": 5.95,
       "y": 1.7,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -93,6 +109,7 @@
       "kind": "draught",
       "x": -3.82,
       "y": -1.2,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -101,6 +118,7 @@
       "kind": "draught",
       "x": -7.18,
       "y": -0.54,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     },
@@ -109,6 +127,7 @@
       "kind": "draught",
       "x": -5.95,
       "y": -8.65,
+      "z": 0,
       "radius": 1.0,
       "xp": 21
     }
@@ -117,21 +136,25 @@
     {
       "x": 0,
       "y": 8,
+      "z": 0,
       "radius": 1.6
     },
     {
       "x": 4.5,
       "y": 9.5,
+      "z": 0,
       "radius": 1.3
     },
     {
       "x": -4.5,
       "y": 9.5,
+      "z": 0,
       "radius": 1.3
     },
     {
       "x": 8,
       "y": 4,
+      "z": 0,
       "radius": 1.1
     }
   ],

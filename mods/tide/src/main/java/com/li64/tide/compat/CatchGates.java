@@ -37,6 +37,8 @@ import java.util.function.ToIntFunction;
  *   bite weight for this player's hook (1 leaves it as Tide has it).</li>
  *   <li>{@code "catch_roller"} (FORK.md, change 10): a {@code Consumer<Function<LootParams, List<ItemStack>>>}, handed
  *   {@link UnattendedCatch#roll} at once, for a line fished with no hook (a rod left in a holder).</li>
+ *   <li>{@code "depth_band"} (FORK.md, change 12): a {@code ToIntFunction<Player>}, the band of a depth hazard where the
+ *   player stands (the pack's Deep), 0 for none; the depth meter shows the highest beside its depth.</li>
  * </ul>
  * Only JDK and Minecraft types cross the boundary, so neither mod compiles against the other.
  */
@@ -48,6 +50,7 @@ public final class CatchGates {
     public static final String CAST_AIM = "cast_aim";
     public static final String TARGET_WEIGHT = "target_weight";
     public static final String CATCH_ROLLER = "catch_roller";
+    public static final String DEPTH_BAND = "depth_band";
     /** Tide's hook in flight: it falls this much a tick and keeps {@link #DRAG} of its speed ({@code TideFishingHook.tick}). */
     private static final double GRAVITY = 0.03, DRAG = 0.92;
 
@@ -55,6 +58,7 @@ public final class CatchGates {
     private static final List<BiPredicate<Player, ResourceLocation>> MEDIUM = new CopyOnWriteArrayList<>();
     private static final List<ToIntFunction<Player>> LUCK = new CopyOnWriteArrayList<>();
     private static final List<ToIntFunction<Player>> LURE = new CopyOnWriteArrayList<>();
+    private static final List<ToIntFunction<Player>> DEPTH = new CopyOnWriteArrayList<>();
     private static final List<Function<Player, Vec3>> AIM = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleBiFunction<Player, Item>> TARGET = new CopyOnWriteArrayList<>();
     /** The angler of a catch picked with no hook ({@link UnattendedCatch}), so their gates still apply. */
@@ -67,6 +71,10 @@ public final class CatchGates {
     public static void register(String method, Object gate) {
         if ((method.equals(LUCK_BONUS) || method.equals(LURE_BONUS)) && gate instanceof ToIntFunction<?> bonus) {
             (method.equals(LUCK_BONUS) ? LUCK : LURE).add((ToIntFunction<Player>) bonus);
+            return;
+        }
+        if (method.equals(DEPTH_BAND) && gate instanceof ToIntFunction<?> band) {
+            DEPTH.add((ToIntFunction<Player>) band);
             return;
         }
         if (method.equals(CAST_AIM) && gate instanceof Function<?, ?> aim) {
@@ -108,6 +116,13 @@ public final class CatchGates {
     /** Extra lure-speed levels for {@code player}'s hook at cast (FORK.md, change 4); 0 with no bonus registered. */
     public static int lureBonus(Player player) {
         return sum(LURE, player);
+    }
+
+    /** The highest depth-hazard band where {@code player} stands (FORK.md, change 12); 0 with none registered. */
+    public static int depthBand(Player player) {
+        int band = 0;
+        for (ToIntFunction<Player> b : DEPTH) band = Math.max(band, b.applyAsInt(player));
+        return band;
     }
 
     /** Runs {@code pick} with {@code angler} as the angler of a hookless catch (FORK.md, change 10). */

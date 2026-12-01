@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.order;
 
 import com.cybersicilian.exile_command.CommandRegistries;
+import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.logic.Footprint;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -47,9 +48,9 @@ public final class Sight {
         }, lvl -> null);
     }
 
-    /** A unit the player may order: a pathfinding mob in the tag, alive, and not someone else's pet. */
+    /** A unit the player may order: a pathfinding mob in the tag or enlisted ({@link Roles#unit}), alive, and not someone else's pet. */
     public static boolean commandable(Entity e, Player player) {
-        if (!(e instanceof PathfinderMob m) || !m.isAlive() || !m.getType().is(CommandRegistries.COMMANDABLE)) return false;
+        if (!(e instanceof PathfinderMob m) || !m.isAlive() || !Roles.unit(m)) return false;
         return !(e instanceof OwnableEntity o) || o.getOwnerUUID() == null || o.getOwnerUUID().equals(player.getUUID());
     }
 }

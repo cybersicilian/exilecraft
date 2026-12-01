@@ -44,7 +44,12 @@ public final class RoleGoal extends Goal {
 
     public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m)) return;
-        if (!m.getType().is(CommandRegistries.COMMANDABLE) && Roles.hint(m) == null) return;
+        if (!Roles.unit(m) && Roles.hint(m) == null) return;
+        attach(m);
+    }
+
+    /** Gives the mob the goal unless it has it (also for a mob enlisted while in the world, {@link Roles#enlist}). */
+    public static void attach(PathfinderMob m) {
         for (WrappedGoal g : m.goalSelector.getAvailableGoals()) if (g.getGoal() instanceof RoleGoal) return;
         m.goalSelector.addGoal(0, new RoleGoal(m));
     }
@@ -68,6 +73,7 @@ public final class RoleGoal extends Goal {
     public boolean canUse() {
         if (!free() || --look > 0) return false;
         look = LOOK_EVERY;
+        if (!Roles.unit(mob) && Roles.hint(mob) == null) return false;   // discharged: its own mob again
         RoleKind now = Roles.role(mob);
         if (now != role) {
             role = now;

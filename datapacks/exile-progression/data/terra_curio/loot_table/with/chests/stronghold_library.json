@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:trifold_map"
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -53,8 +53,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:trifold_map"
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "conditions": [
@@ -101,7 +102,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:trifold_map"
+          "name": "artifacts:antidote_vessel"
         }
       ],
       "conditions": [
@@ -181,7 +182,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:trifold_map"
+          "name": "artifacts:antidote_vessel"
         }
       ],
       "conditions": [
@@ -290,7 +291,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:trifold_map"
+          "name": "artifacts:antidote_vessel"
         }
       ],
       "conditions": [

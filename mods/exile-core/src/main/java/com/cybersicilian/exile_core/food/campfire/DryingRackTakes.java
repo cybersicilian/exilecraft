@@ -5,6 +5,9 @@ import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.ExileFood;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +21,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * stack its batch stamp, through {@link Cooking#dishCooked}. The rack's own code hands the item over, so a use on a
  * rack names its player here and {@code mixin/DryingRackTakeMixin} claims that name at the take, on the same tick and
  * at the same rack (a hopper's take names no one). Only a drying recipe's own product, not yet stamped, counts: so
- * hanging up jerky again pays nothing.
+ * hanging up jerky again pays nothing. Herbs dried in the apothecary pay Alchemy XP the same way
+ * ({@link com.cybersicilian.exile_core.alchemy.Apothecary#rackTaken}, #1184).
  */
 public final class DryingRackTakes {
     private DryingRackTakes() {}
@@ -28,6 +32,18 @@ public final class DryingRackTakes {
     private record Taker(ServerPlayer player, BlockPos pos, long tick) {}
 
     private static final ThreadLocal<Taker> TAKER = new ThreadLocal<>();
+
+    /** Products a rack has just dried (the very stacks, so one hung up again is not among them); kept weakly. */
+    private static final Set<ItemStack> FRESH = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
+
+    /** A rack finished drying {@code product} ({@code mixin/DryingRackKeepsMixin}). */
+    public static ItemStack dried(ItemStack product) {
+        FRESH.add(product);
+        return product;
+    }
+
+    /** Whether {@code stack} is a product a rack dried, not one hung up already dry. */
+    public static boolean fresh(ItemStack stack) { return FRESH.contains(stack); }
 
     public static void onUse(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -42,6 +58,7 @@ public final class DryingRackTakes {
         Taker t = TAKER.get();
         TAKER.remove();
         if (t == null || !t.pos().equals(pos) || t.tick() != level.getGameTime() || stack.isEmpty()) return;
+        com.cybersicilian.exile_core.alchemy.Apothecary.rackTaken(t.player(), level, pos, stack);
         if (stack.has(ExileFood.STAMP.get()) || FoodTable.INSTANCE.entry(stack.getItem()) == null || !dried(level, stack)) return;
         NicheActs.credit(t.player(), NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(stack.getItem()), 0);
         Cooking.dishCooked(t.player(), stack, level, null);

@@ -13,9 +13,16 @@ import org.joml.Matrix4f;
 /**
  * The cauldron's liquid: its base's colour (sludge goes murky, heat lightens it). The brew map itself is read off the
  * parchment scheme held up beside the cauldron ({@link SchemeOverlay}), Potion Craft style (Ian, 28 Nov 2026).
+ *
+ * <p>The cauldron's own volume is the brew's depth (#1219), no gauge: a brew a reagent has lifted shows as a bright mote
+ * in a column of steam over the liquid, higher the higher it sits; one a reagent has sunk shows as a glint in the
+ * liquid over where it lies, dimmer and smaller the deeper it has settled into the sediment.
  */
 public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldronBlockEntity> {
     private static final int SEGMENTS = 32;
+    /** How far above the liquid, in blocks, the steam column reaches at the map's full depth. */
+    private static final float STEAM = 0.55f;
+    private static final int MOTE = 0xF0FFF4C8, VAPOUR = 0x30FFFFFF, GLINT = 0xFFE8C060;
 
     @Override
     public void render(AlchemistCauldronBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers,
@@ -30,6 +37,43 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
         // a third of water stands lower, as in the old cauldron: two sixteenths a third
         float surface = vessel.surface() - 2f * (3 - Math.min(3, v.water()));
         disc(vc, m, 0, 0, vessel.radius() / 16f, surface / 16f, colour);
+        if (!v.sludge()) depthCue(vc, m, v, vessel, surface / 16f, be.getLevel() == null ? 0 : be.getLevel().getGameTime() + partialTick);
+    }
+
+    /** The marker's depth, shown in the vessel: a mote in the steam above, or a glint sinking into the sediment. */
+    private static void depthCue(VertexConsumer vc, Matrix4f m, CauldronView v, AlchemistCauldronBlock.Vessel vessel,
+                                 float surface, float t) {
+        float share = Math.max(-1, Math.min(1, v.markerZ() / v.depth()));
+        if (Math.abs(share) < 0.02f) return;
+        float k = vessel.radius() / 16f / v.outer();
+        float mx = v.markerX() * k, mn = v.markerY() * k;
+        if (share > 0) {
+            float top = surface + share * STEAM + (float) Math.sin(t * 0.12f) * 0.01f;
+            for (int i = 1; i <= 4; i++) {   // the steam the mote rides up in, thinning as it climbs
+                float y = surface + (top - surface) * i / 5f;
+                disc(vc, m, mx, mn, 0.06f - i * 0.008f, y, VAPOUR);
+            }
+            mote(vc, m, mx, mn, top, 0.035f, MOTE);
+        } else {
+            float deep = -share;
+            int alpha = Math.round(0xE0 * (1 - 0.75f * deep));
+            disc(vc, m, mx, mn, 0.045f * (1 - 0.5f * deep), surface + 0.002f, (alpha << 24) | (GLINT & 0xFFFFFF));
+        }
+    }
+
+    /** A small bright point seen from any side: two crossed upright quads and a flat one. */
+    private static void mote(VertexConsumer vc, Matrix4f m, float cx, float cn, float y, float r, int argb) {
+        quad(vc, m, cx - r, cn, y - r, cx + r, cn, y + r, argb);
+        quad(vc, m, cx, cn - r, y - r, cx, cn + r, y + r, argb);
+        disc(vc, m, cx, cn, r, y, argb);
+    }
+
+    /** An upright quad from (ax, an, y0) to (bx, bn, y1), in map (east, north) offsets. */
+    private static void quad(VertexConsumer vc, Matrix4f m, float ax, float an, float y0, float bx, float bn, float y1, int argb) {
+        vertex(vc, m, ax, an, y0, argb);
+        vertex(vc, m, bx, bn, y0, argb);
+        vertex(vc, m, bx, bn, y1, argb);
+        vertex(vc, m, ax, an, y1, argb);
     }
 
     private static int mix(int a, int b, float t) {

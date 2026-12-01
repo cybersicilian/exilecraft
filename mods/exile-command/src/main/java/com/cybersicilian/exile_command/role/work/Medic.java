@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_command.role.work;
 
-import com.cybersicilian.exile_command.CommandRegistries;
+import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.Comparator;
@@ -36,7 +36,7 @@ public final class Medic extends Work {
         lacking = false;
         Optional<LivingEntity> hurt = mob.level().getEntitiesOfClass(LivingEntity.class, mob.getBoundingBox().inflate(RANGE),
                         e -> e != mob && e.isAlive() && e.getHealth() < e.getMaxHealth() * HURT
-                                && (e instanceof Player p && !p.isSpectator() || e.getType().is(CommandRegistries.COMMANDABLE)))
+                                && (e instanceof Player p && !p.isSpectator() || Roles.unit(e)))
                 .stream().min(Comparator.comparingDouble(mob::distanceToSqr));
         if (hurt.isEmpty()) return false;
         food = CoreStores.take(mob.level(), hurt.get().blockPosition(), STORES, s -> s.has(DataComponents.FOOD), 1);

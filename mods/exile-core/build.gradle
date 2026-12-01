@@ -205,6 +205,9 @@ dependencies {
     // Dynamic Trees 1.7.2 (project vdjF5PL5, version G4uJ0UA0), as pack/mods/dynamictrees.pw.toml: in the dev run only with
     // -PwithDynamicTrees (runs TreeTonicsGameTest, #809); -PwithDynamicTrees=<jar> takes a local jar. Reached by name.
     if (project.hasProperty('withDynamicTrees')) localRuntime(project.withDynamicTrees ? files(project.withDynamicTrees) : 'maven.modrinth:vdjF5PL5:G4uJ0UA0')
+    // The Twilight Forest 4.8.3345 (CurseForge 227639/7797302), as pack/mods/the-twilight-forest.pw.toml: in the dev run only
+    // with -PwithTwilight (runs ApothecaryGameTest's drying rack case, #1184, and PeltGameTest's rug). Reached by name.
+    if (project.hasProperty('withTwilight')) localRuntime 'curse.maven:the-twilight-forest-227639:7797302'
     // The Tide fork (mods/tide, its own Gradle build; FORK.md) and Cloth Config 15.0.140, in the dev run only with
     // -PwithTide (runs FishReleaseGameTest, #817); -PwithTide=<jar> takes a built jar from elsewhere.
     if (project.hasProperty('withTide')) {

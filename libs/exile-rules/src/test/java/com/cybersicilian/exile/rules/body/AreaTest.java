@@ -89,6 +89,16 @@ class AreaTest {
     }
 
     @Test
+    void aSoundingReadsTheBandByDepthAlone() {
+        assertEquals(0, DEEP.bandAt(23), "above the Deep");
+        assertEquals(1, DEEP.bandAt(24));
+        assertEquals(10, DEEP.bandAt(118), "the Abyssal Chasm's floor");
+        assertEquals(DEEP.bands(wet(60, 0, true)), DEEP.bandAt(60), "the band a diver feels there");
+        assertEquals(4, DEEP.bandAt(60), "read from a diving bell, where the Deep doesn't reach");
+        assertEquals(0, Area.ANYWHERE.bandAt(100), "no depth band");
+    }
+
+    @Test
     void oneBandWithoutAStep() {
         assertEquals(1, Area.ANYWHERE.bands(OPEN));
         Area flat = new Area(Integer.MIN_VALUE, Integer.MAX_VALUE, 0, 15, 0, false, 0, 24, 0, true);

@@ -7,13 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 1
-            }
-          ]
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -60,7 +54,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
+          "name": "artifacts:running_shoes",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -113,7 +107,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
+          "name": "artifacts:running_shoes",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -199,7 +193,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
+          "name": "artifacts:running_shoes",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -314,7 +308,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
+          "name": "artifacts:running_shoes",
           "conditions": [
             {
               "condition": "minecraft:random_chance",

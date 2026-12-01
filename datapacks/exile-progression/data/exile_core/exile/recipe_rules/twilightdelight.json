@@ -1,9 +1,10 @@
 {
-  "_comment": "#1296: Twilight Delight recipes that only make or take Twilight Forest items the pack cuts. Cutting the alpha yeti's trophy gives its fur (cut: leather) and ice bombs; salvaging phantom armour needs the armour (cut: Tinkers armour); naga chips (cut) need the diamond minotaur axe (cut). The knight phantom's and Snow Queen's trophy recipes are replaced in data/twilightdelight/recipe/cutting without their cut results.",
+  "_comment": "#1296: Twilight Delight recipes that only make or take Twilight Forest items the pack cuts. Cutting the alpha yeti's trophy gives its fur (cut: leather) and ice bombs; salvaging phantom armour needs the armour (cut: Tinkers armour); naga chips (cut) need the diamond minotaur axe (cut). The knight phantom's and Snow Queen's trophy recipes are replaced in data/twilightdelight/recipe/cutting without their cut results. #1298: its raw ironwood recipe (liveroot, an iron ingot and a gold nugget in the grid) is a second route past Twilight Forest's own at the forge.",
   "remove": [
     "twilightdelight:cutting/alpha_yeti_trophy",
     "twilightdelight:cutting/naga_scale",
     "twilightdelight:cutting/phantom_chestplate",
-    "twilightdelight:cutting/phantom_helmet"
+    "twilightdelight:cutting/phantom_helmet",
+    "twilightdelight:raw_ironwood"
   ]
 }

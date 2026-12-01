@@ -25,6 +25,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -54,6 +55,7 @@ public final class FactionHooks {
         game.addListener(FactionHooks::onDeath);
         game.addListener(FactionHooks::onChangeTarget);
         Envoys.register();
+        Enlistment.register(game);
     }
 
     /** Whether the town is friendly or allied with the faction whose bands are {@code force}. */
@@ -92,6 +94,10 @@ public final class FactionHooks {
         if (faction.isEmpty() || !wanted(faction.get(), gift)) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
+        if (Enlistment.asks(player, member, faction.get(), gift)) {
+            Enlistment.enlist(level, player, (PathfinderMob) member, faction.get(), gift);
+            return;
+        }
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).nearest(level, member.blockPosition(), Double.MAX_VALUE);
         if (town.isEmpty() || !step(level, town.get(), faction.get(), FactionStanding.Event.GIFT, List.of(player.getUUID())).moved()) {
             Cue.no(player, member);   // no town to stand for, or enough gifts for today
@@ -132,15 +138,21 @@ public final class FactionHooks {
 
     /**
      * A member near a town that isn't hostile leaves its people be, unless one of them struck it. A housed resident
-     * (an envoy) never turns on them unprovoked, even after the town falls to hostile.
+     * (an envoy) or an enlisted recruit never turns on them unprovoked, even after the town falls to hostile, and the
+     * town's own (its golems, its guards) don't take one for a foe though it is a monster.
      */
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity target = event.getNewAboutToBeSetTarget();
+        if (target != null && !(event.getEntity() instanceof Enemy) && placed(target)
+                && event.getEntity().getLastHurtByMob() != target) {
+            event.setCanceled(true);
+            return;
+        }
         if (target == null || target instanceof Enemy || !(event.getEntity() instanceof Mob mob)
                 || !(mob.level() instanceof ServerLevel level) || mob.getLastHurtByMob() == target || fighting(mob)) return;
         Optional<Faction> faction = open(mob);
         if (faction.isEmpty()) return;
-        if ("resident".equals(mob.getPersistentData().getString(ROLE))) {
+        if (placed(mob)) {
             event.setCanceled(true);
             return;
         }
@@ -152,6 +164,11 @@ public final class FactionHooks {
 
     // --- helpers ---
 
+    /** A member with a place in a town: its resident (envoy) or a recruit. */
+    private static boolean placed(Entity e) {
+        return !e.getPersistentData().getString(ROLE).isEmpty();
+    }
+
     /** The open (not locked) faction an entity belongs to. */
     private static Optional<Faction> open(Entity e) {
         return Factions.INSTANCE.ofMember(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString()).filter(f -> !f.locked());
@@ -162,7 +179,8 @@ public final class FactionHooks {
         return RaidManager.raider(e) || InvasionManager.invader(e);
     }
 
-    private static Optional<SettlementData.Town> near(ServerLevel level, BlockPos pos) {
+    /** The town whose ground (or {@link #NEAR} past it) {@code pos} is on. */
+    static Optional<SettlementData.Town> near(ServerLevel level, BlockPos pos) {
         return SettlementData.get(level.getServer()).nearest(level, pos, TownGround.RADIUS + NEAR);
     }
 

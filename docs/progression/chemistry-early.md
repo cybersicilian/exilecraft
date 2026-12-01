@@ -97,7 +97,8 @@ first drops. No new items.
 **As built (#1122, 2026-11-30).** Data `exile/element_chart/chart.json` (canonical forms, flame dusts, colours, salts),
 loaded by `chemistry/ElementChartData`; rules `libs/exile-rules/.../chemistry/ElementChart` (tested in
 `ElementChartTest`); behaviour `chemistry/ChemistsChart`. Using a listed dust or crystal on an idle roasting hearth
-with a lit fire touching it bursts the element's flame colour and names it in the action bar. Holding an element's
+with a lit fire touching it bursts the element's flame colour; the Chart's square tooltips say which colour is whose, so the flame is read
+against the Chart (a cold hearth knocks and marks the spot under it; #1300). Holding an element's
 canonical form for the first time fills its square and pays 50 XP once (firsts `element:<symbol>`). The Chart is the
 Ledger's new Chart spread: every makeup element by atomic number in rows of six, the Starfall six on row 8, a "?" for
 a glimpse. `exile_core:starglass_shard` is the glimpse item and waits for #948. Defaults in
