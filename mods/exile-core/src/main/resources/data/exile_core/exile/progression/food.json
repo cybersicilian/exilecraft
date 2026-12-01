@@ -4175,8 +4175,11 @@
     },
     {
       "id": "culturaldelights:oven",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "culturaldelights:pickle",

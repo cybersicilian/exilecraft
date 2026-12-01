@@ -1,4 +1,10 @@
 {
+  "culturaldelights:oven": {
+    "category": "stove",
+    "value": 7,
+    "room": "kitchen",
+    "act": 1
+  },
   "culturaldelights:beanstalk_cabinet": {
     "category": "storage",
     "value": 4,

@@ -165,7 +165,7 @@ What each station does was read from its jar, which changed the job the issue de
 33. **Candlelight's eleven stoves are looks of Farm and Charm's stove** (same block entity), made at a Chipped bench,
     all Act 1. The basalt, quartz, red nether brick and End stoves no longer need their stone. Alternative: keep their
     recipes as material-gated variants.
-34. **Ian: Cultural Delights' oven is cut for Farm and Charm's stove.** The stove has three slots, so five bakes lose an
+34. **Reversed by Ian (answers below): Cultural Delights' oven was cut for Farm and Charm's stove.** The stove has three slots, so five bakes lose an
     ingredient or a repeat (butterscotch pie, chips with cheese, two muffins, rustic loaf) and sausages and mash became
     a pot dish. Alternative: keep the oven as the kitchen's six-slot oven.
 35. **One kettle, and the teapot stays**: the copper kettle is a look of Herbal Brews' kettle; Kaleidoscope's teapot
@@ -177,7 +177,7 @@ What each station does was read from its jar, which changed the job the issue de
 
 ## Late-tech and power tiers (#1385)
 
-37. **Ian: stat tiers go.** CelesTech chip levels II and III of seven types merge into level I (a board takes one chip
+37. **Reversed by Ian (answers below): stat tiers were merged.** CelesTech chip levels II and III of seven types merge into level I (a board takes one chip
     of a type, so a level is a bigger number on the same slot); Satiscraftory's belt Mk2 and Mk3 merge into the lane
     belt (more throughput is more lanes); Botania's elven and Gaia spreaders merge into the mana spreader.
     Alternatives: keep each as its act's grade.
@@ -228,7 +228,7 @@ What each station does was read from its jar, which changed the job the issue de
     tab where its step can first be done; `gen.py` now fails when a tab lacks a pillar its ladder cell builds.
 51. **Pacing**: 23 Settling-ring structures open at Act 2; Goety's Skull Lord and Malghast and Mowzie's Sculptor at
     Act 6 (#1389).
-52. **Ian: two sprinklers are live** (Things and Misc's, which the Fields tab asks for, and Farm and Charm's, which
+52. **Answered by Ian (below): two sprinklers are live** (Things and Misc's, which the Fields tab asks for, and Farm and Charm's, which
     DESIGN-CALLS #475 names). Not settled.
 
 ## Records put straight in the second pass
@@ -258,3 +258,24 @@ What each station does was read from its jar, which changed the job the issue de
 55. **The Sealed Gate has a ledger row** (bosses, Act 4): it holds the End portal where the stronghold did.
 
 Monster Expansion's five boss structures and its matrix entry are left to its port (#1469).
+
+## Ian's answers, by card (2026-12-01)
+
+Put to him as two sets of question cards once both passes had landed. An answer of "keep" leaves the default above as
+applied.
+
+| Call | Answer | What changed |
+| --- | --- | --- |
+| 34. Cultural Delights' oven | **It comes back** as the kitchen's six-slot oven | Its nine bakes are the oven's again; the stove versions are removed; ledger, furniture and the kitchen oven tag name it |
+| 37. Stat tiers: CelesTech chips II-III, belts Mk2 and Mk3, elven and Gaia spreaders | **All three stay as tiers**, each its act's grade | 14 chip rows live at Acts 9 and 10, the belts at 8 and 9, the spreaders at 6 and 8; their recipes are back |
+| 52. Two sprinklers | **Keep both**, as two tiers | Things and Misc's is the Act 1 sprinkler, Farm and Charm's the powered Act 3 one; both rows say so |
+| 49. Chipped's wood looks | **Leave vanilla-only** | Recorded as an exception to the whole-or-cut rule: vanilla woods keep Chipped's looks, the 54 modded woods get none, no block states added |
+| 32. Jam Pot; 5. dragonskin dishes | Keep cut | Nothing |
+| 38. Oritech's gantry set; 19. the Wroughtnaut slam; 14. framed radon lamps | Keep cut | Nothing |
+| 42. Copper out of the Act 0 benches; 43. manasteel in Ars' apparatus; 16. AE2 presses from grist | Keep as applied | Nothing |
+| 28, 29. Additional Structures (#1530) | Leave as applied | Wells, camps, two pyramids and static trees stay off; the twelve other kinds keep generating. #1530 closed |
+| 23. Alex's Mobs' venom bottles; 15. the spike trap; 49. Bits 'n' Bobs' iron casings | Keep as applied | Nothing |
+
+What this says about rule 2: a tier of an automation part (a chip level, a belt mark, a spreader grade) is its act's
+grade and stays, even when the only thing it changes is a number. The pass read "verbs, not numbers" too widely there.
+Not asked: a base for the cobblestone pavings (#1591), and the four material calls of #1391.

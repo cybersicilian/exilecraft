@@ -1184,7 +1184,7 @@ farm_and_charm,farm_and_charm:tomato_seeds,Tomato Seeds,item,0,Merged into farme
 farm_and_charm,farm_and_charm:tool_rack,Toolrack,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 farm_and_charm,farm_and_charm:trampled_packed_dirt,Trampled Packed Dirt,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:trampled_stable_floor,Trampled Stable Floor,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
-farm_and_charm,farm_and_charm:water_sprinkler,Water Sprinkler,block,3,"Act 3: brass and a water supply, Farming 15",,farming,15,gate,none,,Irrigation (#475) arrives by act; the sprinkler is its powered tier
+farm_and_charm,farm_and_charm:water_sprinkler,Water Sprinkler,block,3,"Act 3: brass and a water supply, Farming 15",,farming,15,gate,none,,"verb: waters a wider field from a water supply: the powered sprinkler, irrigation's Act 3 tier (#475); Ian, 2026-12-01, by card: both sprinklers stay; Irrigation (#475) arrives by act; the sprinkler is its powered tier"
 farm_and_charm,farm_and_charm:water_trough,Water Trough,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:wheat_pile,Wheat Pile,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:wild_barley,Wild Barley,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"

@@ -143,7 +143,7 @@ The second pass of #1403 (rule 1). What each second-kitchen block does was read 
   pot and roaster, so they ran the 25 pot and 17 roaster recipes that moved on 29 Nov and had nothing left to cook.
 - **Bakery's Jam Pot is cut.** Its five jams (`bakery:jam_cooking`) cook in Farmer's Delight's pot and are served by
   the `bakery:jar` (`data/bakery/recipe/exile/jam_cooking`). Its "perfect jam" is gone; the cook's grade does that job.
-- **The eleven Candlelight stoves are looks of Farm & Charm's stove**, the one oven: the same block entity, so each
+- **The eleven Candlelight stoves are looks of Farm & Charm's stove**: the same block entity, so each
   bakes the stove's recipes, and Candlelight already puts them in `#farmersdelight:heat_sources`. Their own recipes are
   off, and a Chipped bench turns the stove into any of them (`candlelight:stove_looks`, a tag and a
   `chipped:workbench` recipe under Candlelight's namespace). Every look is Act 1, as its base is.
@@ -152,7 +152,8 @@ The second pass of #1403 (rule 1). What each second-kitchen block does was read 
 - **`bakery:dough` merges into Create's dough.** Nothing made or took it.
 
 Stations, before and after: three pots to one, two pans to one (the roaster's dishes are pot dishes; the skillet is the
-pan), twelve bakers to one oven with eleven looks, two kettles to one with a look. Written by the lane's scripts
+pan), twelve stoves to one with eleven looks (Cultural Delights' six-slot oven stays beside it: Ian, by card), two
+kettles to one with a look. Written by the lane's scripts
 (`convert.py`, `ledger.py`), which are not in the repository; the rule file is
 `exile_core/exile/recipe_rules/collapse_kitchen.json`. Nothing was booted.
 

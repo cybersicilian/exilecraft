@@ -1,20 +1,6 @@
 {
-  "_comment": "Collapse pass, power lane (#1403, #1385, 2026-12-01): recipes of stat tiers and repeat machines the ledger now cuts or hides. CelesTech chips: levels II-III of the seven graded chips with no Oritech counterpart (cadence, fleet, hold, rapid repair, recycling, slow burn, stability) are numbers on the level I chip; the throughput, reach and solar tracker chips fit only cut machines (energy bank, water pump, solar panel); the auto-loading chip fits no board. The speed, efficiency, yield and capacity chips keep their recipes until CelesTech's boards read Oritech's addons (#1399). The resonant pulverizer is a third crusher: its four live recipes are Create crushing recipes already. Oritech's destroyer, placer and fertilizer repeat Create's drill, deployer and Create: Biomass's fertilizer; the machine frame and crop filter served only them. Lane belts Mk2 and Mk3 differ from Mk1 only in speed. Botania's elven and gaia spreaders are the mana spreader with bigger numbers.",
+  "_comment": "Collapse pass, power lane (#1403, #1385, 2026-12-01): recipes of repeat machines and dead-end chips the ledger cuts or hides. Ian, 2026-12-01, by card: stat tiers stay as each act's grade, so CelesTech chip levels II-III, lane belts Mk2 and Mk3 and Botania's elven and gaia spreaders keep their recipes. CelesTech's throughput, reach and solar tracker chips fit only cut machines (energy bank, water pump, solar panel); the auto-loading chip fits no board. The resonant pulverizer is a third crusher: its four live recipes are Create crushing recipes already. Oritech's destroyer, placer and fertilizer repeat Create's drill, deployer and Create: Biomass's fertilizer; the machine frame and crop filter served only them.",
   "remove": [
-    "celestech:fabricador/chip_cadencia_2",
-    "celestech:fabricador/chip_cadencia_3",
-    "celestech:fabricador/chip_flota_2",
-    "celestech:fabricador/chip_flota_3",
-    "celestech:fabricador/chip_bodega_2",
-    "celestech:fabricador/chip_bodega_3",
-    "celestech:fabricador/chip_reparacion_2",
-    "celestech:fabricador/chip_reparacion_3",
-    "celestech:fabricador/chip_reciclaje_2",
-    "celestech:fabricador/chip_reciclaje_3",
-    "celestech:fabricador/chip_combustion_2",
-    "celestech:fabricador/chip_combustion_3",
-    "celestech:fabricador/chip_estabilidad_2",
-    "celestech:fabricador/chip_estabilidad_3",
     "celestech:fabricador/chip_caudal_1",
     "celestech:fabricador/chip_caudal_2",
     "celestech:fabricador/chip_caudal_3",
@@ -28,12 +14,6 @@
     "oritech:crafting/placer",
     "oritech:crafting/fertilizer",
     "oritech:crafting/frame",
-    "oritech:crafting/addon/cropfilter",
-    "satiscraftory:belt_mk2",
-    "satiscraftory:belt_mk3",
-    "exile_core:mechanical/satiscraftory/belt_mk2",
-    "exile_core:mechanical/satiscraftory/belt_mk3",
-    "botania:elven_mana_spreader",
-    "botania:gaia_mana_spreader"
+    "oritech:crafting/addon/cropfilter"
   ]
 }

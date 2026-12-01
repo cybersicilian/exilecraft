@@ -117,7 +117,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 6. **CelesTech plumbing, gases and chips** (CelesTech fork).
    What: confirm its gases are fluid stacks Create pipes move, then stop its recipes asking for its own pipes and tanks
    and cut the pipes, gas pipes and tanks I-V. Make its code-made helium, argon and nitrogen ChemLib's, and have its
-   recipes (`fluidos_entrada`) accept `#c:helium`, `#c:argon` and `#c:nitrogen`. Merge stat chips II-III. Why: one pipe
+   recipes (`fluidos_entrada`) accept `#c:helium`, `#c:argon` and `#c:nitrogen`. Chip levels II-III stay as tiers (Ian, 2026-12-01). Why: one pipe
    system (Create) and one set of gases (ChemLib's; frameworks). Where: CelesTech's fluid handlers, gas machines and
    recipe parser. Done when CelesTech needs no pipe of its own and makes no gas of its own. The liquid gases,
    nebula gas, enriched gas and deuterium stay CelesTech's.
@@ -335,8 +335,8 @@ its wiki pages) and the Oritech fork's source. Nothing was booted.
 - **Upgrade chips.** A board takes one chip of a type, so a level is a number on the same slot.
   - Speed, efficiency, yield and capacity I-III are `hook` rows naming #1399 (Ian: Oritech's addons are the one upgrade
     system); they stay playable until CelesTech's boards read an Oritech addon, then go with their recipes.
-  - Cadence, fleet, hold, rapid repair, recycling, slow burn and stability keep level I with its verb; levels II-III
-    are cut for it (recipes removed).
+  - Cadence, fleet, hold, rapid repair, recycling, slow burn and stability keep all three levels, at Acts 8, 9 and
+    10 (Ian, 2026-12-01, by card: chip levels stay as tiers, each its act's grade). The pass had cut II and III.
   - Throughput I-III, reach and solar tracker fit only cut machines (energy bank, water pump, solar panel): cut.
     Auto-loading fits no board (the mod switches the type off): hidden.
   - The one-level chips each have their verb recorded (cooling, network, telemetry, insulation, weather shield, fast

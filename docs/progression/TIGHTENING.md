@@ -10,8 +10,8 @@ what proves each phase done. Umbrella issue: [#1403](https://github.com/cybersic
 | Measure | Before | After the first pass | After the second | Source |
 | --- | --- | --- | --- | --- |
 | Ledger rows | 22,915 in 38 families | 23,588 in 39 | 23,688 in 40 (main added mods meanwhile) | `ledger/*.csv` |
-| Live rows (not cut, merged or hidden) | 14,285 | 14,749 | 14,835 | same |
-| Cut / hidden / merged | 5,442 / 2,346 / 842 | 5,589 / 2,375 / 875 | 5,634 / 2,329 / 890 | same |
+| Live rows (not cut, merged or hidden) | 14,285 | 14,749 | 14,854 | same |
+| Cut / hidden / merged | 5,442 / 2,346 / 842 | 5,589 / 2,375 / 875 | 5,615 / 2,329 / 890 | same |
 | `hook` rows naming no issue | 287 of 546 | 0 of 549 | 0 of 558 | same |
 | Ids with disagreeing rows in two family files | 19 | 0 | 0 (`build.py` fails on one) | same |
 | Exact rows a later glob reversed | not measured | not measured | 85 found, 0 left (`build.py` fails on one) | same |
@@ -34,8 +34,8 @@ Rows per act after the pacing overlay (`pacing.py report`):
 
 | Act | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rows | 1346 | 1278 | 1066 | 1066 | 877 | 752 | 325 | 422 | 543 | 340 | 129 |
-| Rows per skill level | 336 | 256 | 213 | 152 | 110 | 94 | 41 | 47 | 54 | 34 | 5 (valley) |
+| Rows | 1346 | 1278 | 1066 | 1066 | 877 | 752 | 325 | 422 | 543 | 347 | 136 |
+| Rows per skill level | 336 | 256 | 213 | 152 | 110 | 94 | 41 | 47 | 54 | 35 | 5 (valley) |
 
 The shape has not changed: the front half is crowded and mostly made of other mods' content; the back half (Acts
 6-10) is thin, and most of its unbuilt ladder cells are ours to make. That is phase 4, and no audit can do it.
@@ -48,9 +48,10 @@ The shape has not changed: the front half is crowded and mostly made of other mo
 - **1. Close the holes: done**, except five tree seeds with no row and the hook rows collected in #1528 (each to be
   confirmed built or filed).
 - **2. Collapse what repeats: done for Make and Survive (one kitchen, #1384), Build (decor sets whole, 27 look-alikes
-  one), Power (#1385) and Materials (#1386).** Left: the kitchen's duplicate dishes and the 208 warnings (#1590), the
-  Chipped bench's one recipe per input (#1591), Store, Move, Fight and Magic, and the calls marked **Ian** in the
-  design-calls file (with #1391, #1530 and #1591).
+  one), Power (#1385) and Materials (#1386).** Ian answered the calls by card: the oven came back, chip, belt and
+  spreader tiers stay as each act's grade, both sprinklers stay, Chipped's wood looks stay vanilla-only (the table at
+  the end of the design-calls file). Left: the kitchen's duplicate dishes and the 208 warnings (#1590), the Chipped
+  bench's one recipe per input (#1591), Store, Move, Fight and Magic, and #1391's four material calls.
 - **3. Stitch the seams: done.** Matrix, weave, and every act tab from 2 to 9 moves every built pillar (#1376, #1407);
   Act 8's fifteenth node and Act 10 wait on ids (#1408). Roads: #1390 (the Dark Realm and built roads remain).
 - **4. Fill the back half: not started.** New content for Acts 6-10 (#1380, #1389); Store has no verb at Act 6 (#1589).
