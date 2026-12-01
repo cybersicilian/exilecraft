@@ -4,7 +4,7 @@ Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over its 60 KB budg
 made compatible with all metals; tinkers; etc." Every call below is a default by the content rules, and each can be
 reversed by the line that names it. In-world checks: [#1493](https://github.com/cybersicilian/exilecraft/issues/1493).
 Metals left out: [#1494](https://github.com/cybersicilian/exilecraft/issues/1494) (done: see "Every metal melts" below),
-and the next wave, [#1519](https://github.com/cybersicilian/exilecraft/issues/1519).
+and the next wave, [#1519](https://github.com/cybersicilian/exilecraft/issues/1519) (done: see "The rest melt" below).
 
 **Decided (Ian, 2026-12-01, #1494):** fluid alloying is allowed, in the smeltery and in Create's mixer, with every
 alloy gated by its act; every kept metal gets a molten form (the forged metals, and aluminium, tungsten and osmium's
@@ -35,9 +35,10 @@ system with its own fluids (DESIGN-CALLS call 1); this one brings no fluids and 
    into cast iron) and nethersteel, and Oritech's molten adamant, energite and duratium. The pour reads
    `#c:molten_<metal>`, so Big Cannons' molten steel and bronze, already merged into those tags, pour too.
 2. **Every metal, from the pack's own lists.** The generator takes every `#c:molten_<metal>` tag and Tinkers
-   ingot-cast metal that has a `#c:ingots/<metal>` tag and a molten fluid the ledgers keep: 42 metals today (table
+   ingot-cast metal that has a `#c:ingots/<metal>` tag and a molten fluid the ledgers keep: 53 metals today (table
    below). It reads the ledgers and tags, not a list of its own, so a fluid unhidden or added later gets its recipes
-   on the next run (#1494 added twelve that way).
+   on the next run (#1494 added twelve that way, #1519 eleven). It reads Tinkers' recipes as the pack runs them: the
+   jar's, then the pack's overrides of the same ids and Exile Tinkers' own alloys.
 3. **Heat by act.** The mixer melts on Heated (the coal burner, Act 1) below Act 4 and on Superheated (Blazing, Act 4)
    from Act 4. This is the heat ladder Big Cannons' basin melt already follows (steel and nethersteel superheated), so
    the foundry lid and the mixer, two machines on the same melt, ask the same heat.
@@ -95,6 +96,8 @@ undo; the same for every row. Act is the fluid's act in the ledger.
 | Scorchsteel | 4 | superheated mixer: ingot | `exile_tinkers:molten_scorchsteel` | `exile_frontier:scorchsteel_ingot` |
 | Steel | 4 | superheated mixer: ingot, nugget, block | `tconstruct:molten_steel` | `alloyed:steel_ingot` |
 | Steeleaf | 4 | superheated mixer: ingot, block | `tconstruct:molten_steeleaf` | `twilightforest:steeleaf_ingot` |
+| Cloggrum | 4 | superheated mixer: ingot, nugget, block | `exile_tinkers:molten_cloggrum` | `undergarden:cloggrum_ingot` |
+| Rogdorium | 4 | superheated mixer: ingot, nugget, block | `exile_tinkers:molten_rogdorium` | `undergarden:rogdorium` |
 | Cinderite | 5 | superheated mixer: ingot | `exile_tinkers:molten_cinderite` | `exile_frontier:cinderite_ingot` |
 | Cinderslime | 5 | superheated mixer: ingot, nugget, block | `tconstruct:molten_cinderslime` | `tconstruct:cinderslime_ingot` |
 | Cobalt | 5 | superheated mixer: ingot, nugget, block | `tconstruct:molten_cobalt` | `tconstruct:cobalt_ingot` |
@@ -105,24 +108,33 @@ undo; the same for every row. Act is the fluid's act in the ledger.
 | Netherite | 5 | superheated mixer: ingot, nugget, block | `tconstruct:molten_netherite` | `minecraft:netherite_ingot` |
 | Nethersteel | 5 | superheated mixer: ingot, nugget, block | `createbigcannons:molten_nethersteel` | `createbigcannons:nethersteel_ingot` |
 | Queen's slime | 5 | superheated mixer: ingot, nugget, block | `tconstruct:molten_queens_slime` | `tconstruct:queens_slime_ingot` |
+| Lithium | 5 | superheated mixer: ingot, nugget, block | `exile_tinkers:molten_lithium` | `chemlib:lithium_ingot` |
+| Pyrium | 5 | superheated mixer: ingot | `exile_tinkers:molten_pyrium` | `irons_spellbooks:pyrium_ingot` |
+| Wrought iron | 5 | superheated mixer: bar | `exile_tinkers:molten_wrought_iron` | `twilightforest:wrought_iron_bar` |
 | Elementium | 6 | superheated mixer: ingot, nugget, block | `exile_tinkers:molten_elementium` | `botania:elementium_ingot` |
 | Terrasteel | 6 | superheated mixer: ingot, nugget, block | `exile_tinkers:molten_terrasteel` | `botania:terrasteel_ingot` |
 | Adamant | 7 | superheated mixer: ingot, block | `oritech:still_molten_adamant` | `oritech:adamant_ingot` |
 | Energite | 7 | superheated mixer: ingot, block | `oritech:still_molten_energite` | `oritech:energite_ingot` |
 | Nickel | 7 | superheated mixer: ingot, nugget, block | `tconstruct:molten_nickel` | `chemlib:nickel_ingot` |
+| Refined radiance | 7 | superheated mixer: ingot | `exile_tinkers:molten_refined_radiance` | `create:refined_radiance` |
 | Duratium | 8 | superheated mixer: ingot, block | `oritech:still_molten_duratium` | `oritech:duratium_ingot` |
 | Enderite | 8 | superheated mixer: ingot | `exile_tinkers:molten_enderite` | `exile_wilderness:enderite_ingot` |
+| Gaia | 8 | superheated mixer: ingot | `exile_tinkers:molten_gaia` | `botania:gaia_ingot` |
 | Osmium | 8 | superheated mixer: ingot, nugget, block | `tconstruct:molten_osmium` | `chemlib:osmium_ingot` |
 | Platinum | 8 | superheated mixer: ingot, nugget, block | `tconstruct:molten_platinum` | `chemlib:platinum_ingot` |
+| Shadow steel | 8 | superheated mixer: ingot | `exile_tinkers:molten_shadow_steel` | `create:shadow_steel` |
 | Uranium | 8 | superheated mixer: ingot, nugget, block | `tconstruct:molten_uranium` | `chemlib:uranium_ingot` |
 | Aluminium | 9 | superheated mixer: ingot, nugget, block | `tconstruct:molten_aluminum` | `chemlib:aluminum_ingot` |
+| Prometheum | 9 | superheated mixer: ingot | `exile_tinkers:molten_prometheum` | `oritech:prometheum_ingot` |
+| Titanium | 9 | superheated mixer: ingot, nugget, block | `exile_tinkers:molten_titanium` | `chemlib:titanium_ingot` |
+| Titanium alloy | 9 | superheated mixer: ingot, nugget, block | `exile_tinkers:molten_titanium_alloy` | `rocketnautics:titanium_alloy` |
 | Tungsten | 9 | superheated mixer: ingot, nugget, block | `tconstruct:molten_tungsten` | `chemlib:tungsten_ingot` |
 
 **Not covered** (no molten fluid the pack keeps): invar and biosteel (merged into steel); bendalloy, cadmium, chromium,
 constantan, duralumin, enderium, lumium, nicrosil, pewter, refined glowstone, refined obsidian and signalum (Tinkers
 compat fluids for metals the pack doesn't make); knightslime (cut) and dawnstone (not in the pack); plastic (not a
-metal). Kept metals with an ingot and no molten fluid yet (cloggrum, ironwood, fiery, wrought iron, pyrium, gaia,
-lithium, titanium, prometheum and others) are the next wave, #1519. The generator's report
+metal). Fiery melts in the smeltery only (see "The rest melt" below). Ironwood has no fluid of its own (below).
+Starsteel and verdigris alloy get theirs when their ingots exist (#934). The generator's report
 (`fit_wave_1201_molten.json`) lists each with its reason.
 
 ## Every metal melts (#1494, Ian, 2026-12-01)
@@ -166,21 +178,63 @@ lithium, titanium, prometheum and others) are the next wave, #1519. The generato
    these recipes read. No new art (tinted Tinkers texture). Fluids above 1000 (cinderite, terrasteel at the edge,
    enderite) need the foundry's blazing fuel, which arrives with their acts.
 
+## The rest melt (#1519, 2026-12-01)
+
+Every kept metal with a `#c:ingots` tag and no molten fluid, checked against the ledgers and Almost Unified, gets one
+the same way: a row in `molten_metals.json`, `gen_molten.py`, a fluid row in the gear ledger, then
+`fit_wave_1201_molten.py`. Eleven more fluids; Create's melt and pour pick them up from their tags (53 metals now).
+
+| Metal | Act | Smeltery heat | Forms | Source of the ingot |
+| --- | --- | --- | --- | --- |
+| Cloggrum | 4 | 850 | ingot, nugget, block | Undergarden ore |
+| Rogdorium | 4 | 900 | ingot, nugget, block | Undergarden ore (tagged an ingot, with nugget and block: a metal) |
+| Lithium | 5 | 200 | ingot | Smelted lithium dust (brine, later spodumene) |
+| Pyrium | 5 | 1100 | ingot | The Tyros vault's loot |
+| Wrought iron | 5 | 850 | bar | Two iron ingots and a nugget at the forge |
+| Refined radiance | 7 | 1000 | ingot | Chromatic Return's mixer |
+| Gaia | 8 | 1300 | ingot | Botania: terrasteel and gaia spirits |
+| Shadow steel | 8 | 1100 | ingot | Chromatic Return's mixer |
+| Prometheum | 9 | 1400 | ingot | Oritech's atomic forge |
+| Titanium | 9 | 1000 | ingot, nugget, block | ChemLib (Act 9) |
+| Titanium alloy | 9 | 1050 | ingot, nugget, block | Alloy: three titanium and a netherite scrap make four |
+
+1. **Lithium casts ingots only.** ChemLib's lithium nugget and block are hidden (no source), so the table's `forms`
+   keeps the casting table from making them. Lithium's heat is low, as tin's and lead's are (it melts near 180 C).
+2. **Create's metals melt too.** Refined radiance and shadow steel are tagged ingots, so every-metal-melts covers
+   them; melting gives nothing the mixer didn't (it recycles), and their casings stay item application.
+3. **Titanium alloy is the one alloy** (gated as in "Alloys by act" below): a Tinkers smeltery alloy written from its row
+   (`exile_tinkers:smeltery/alloys/titanium_alloy`: 270 mB titanium and 90 mB molten debris make 360, Rocketnautics'
+   three-plus-one-for-four), which alloys only with the Keeper's Crucible, and the same on Create's mixer, superheated.
+   Its inputs arrive at Act 9, its act, so neither opens early.
+4. **Fiery: Tinkers' fluid, tagged.** Tinkers' fiery liquid is already fiery's molten form, so Exile Tinkers tags it
+   `#c:molten_fiery` (the table's `reused` row) and adds no fluid. It is not 90 mB an ingot: 250 mB cast over an iron
+   ingot, melting back into both, and the casting table is the fiery ingot's one way (twilight ledger, Smithing 30),
+   so Create has no mold pour for it.
+5. **Ironwood: no fluid of its own.** Tinkers already melts ironwood into 90 mB molten iron with 10 mB gold (it is
+   liveroot, raw iron and gold at the forge), so its molten form is iron's; a second fluid would be a second melt for
+   one ingot.
+6. **Starsteel and verdigris alloy** get theirs once their ingots exist (#934): a row each.
+7. **Cinderslime opens at Act 5** (its act). Its smeltery alloy had only Act 4 inputs (gold, ichor, scorched stone),
+   so the pack's override of `tconstruct:smeltery/alloys/molten_cinderslime`
+   (`datapacks/exile-progression/data/tconstruct/recipe/smeltery/alloys/`) adds 10 mB molten cobalt, the Nether's
+   Act 5 metal that its sibling alloys (manyullyn, hepatizon, queen's slime) already take. A soft gate, by its input,
+   as the pack gates acts: no unlock. Create's mixer alloy follows (superheated, opens at 5).
+
 ## Alloys by act
 
 Ian (2026-12-01): fluid alloying is allowed, in both the smeltery and Create's mixer, but no alloy may open before its
 act. Two machines, two gates:
 
 - **Tinkers' smeltery** alloys only with the Keeper's Crucible in its shell (#930), the Foundry Keeper's drop at
-  Act 4, so no smeltery alloy opens before Act 4. Every kept Tinkers alloy is at or after Act 4 that way, except
-  cinderslime (Act 5, whose inputs all arrive at Act 4: open in #1519).
+  Act 4, so no smeltery alloy opens before Act 4. Every kept Tinkers alloy is at or after Act 4 that way, and
+  cinderslime (Act 5) takes 10 mB molten cobalt so it waits for Act 5 (#1519).
 - **Create's mixer** (`molten_metals:alloying/<alloy>`, generated): heated (the coal burner, Act 1) only when the alloy
   is below Act 4 and its inputs already come at its act; otherwise superheated (Blazing, Act 4); if its inputs and
   superheat still come before its act, no Create recipe. Tinkers' ratios, Tinkers' fluids.
 
 | Alloy | Act | Inputs (mB) | Makes (mB) | Smeltery (crucible) | Create mixer | Opens |
 | --- | --- | --- | --- | --- | --- | --- |
-| Brass | 1 | copper 90, zinc 90 | 180 | Act 4 | heated | 1 |
+| Brass | 1 | copper 180, zinc 90 (the pack's 2:1) | 270 | Act 4 | heated | 1 |
 | Slimesteel | 1 | iron 90, sky slime 250, seared stone 250 | 180 | Act 4 | heated | 1 |
 | Electrum | 2 | gold 90, silver 90 | 180 | Act 4 | heated | 2 |
 | Rose gold | 2 | copper 90, gold 90 | 180 | Act 4 | heated | 2 |
@@ -190,7 +244,8 @@ act. Two machines, two gates:
 | Manyullyn | 5 | cobalt 270, molten debris 90 | 360 | Act 5 | superheated | 5 |
 | Netherite | 5 | molten debris 40, gold 40 | 10 | Act 5 | superheated | 5 |
 | Queen's slime | 5 | cobalt 90, gold 90, magma 250 | 180 | Act 5 | superheated | 5 |
-| Cinderslime | 5 | gold 90, ichor 250, scorched stone 250 | 180 | Act 4 (#1519) | none: inputs and superheat by Act 4 | - |
+| Cinderslime | 5 | gold 90, ichor 250, scorched stone 250, cobalt 10 | 180 | Act 5 | superheated | 5 |
+| Titanium alloy | 9 | titanium 270, molten debris 90 | 360 | Act 9 | superheated | 9 |
 
 The item alloys stay as they were: Create's mixer makes brass (Act 1) and bronze (Act 3, Smithing 15) from ingots, so
 the bronze ingot still arrives at Act 3 and only its fluid route waits for Act 4. The smeltery's removed alloys
@@ -204,6 +259,8 @@ removed: their metals aren't in the pack.
   Unified leaving the filled mold alone, and a regeneration (`tools/progression/regen.sh`) once the jars are in
   pack-run, so the cuts reach the hidden tag and cuts.md (the hidden tag and `progression/gear.json` were edited by
   hand for this change).
-- **The remaining kept metals, and cinderslime's act** (#1519). **Osmium's verb** (#1507).
+- **A regeneration for #1519's fluids** (#1519, left open for it): `tools/progression/regen.sh` once the new
+  exile-tinkers jar is in pack-run, so the content index, the generated progression JSON, the map and the hidden tag
+  list the eleven new fluids and their buckets. **Osmium's verb** (#1507).
 - **The materials row of the family table** in `docs/progression/README.md` should list `molten_metals` (left to the
   merge: the README is shared by every lane).

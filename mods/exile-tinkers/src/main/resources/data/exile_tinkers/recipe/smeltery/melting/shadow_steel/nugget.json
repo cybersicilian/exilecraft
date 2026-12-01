@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/shadow_steel"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:nuggets/shadow_steel"
+  },
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_shadow_steel"
+  },
+  "temperature": 1100,
+  "time": 23
+}

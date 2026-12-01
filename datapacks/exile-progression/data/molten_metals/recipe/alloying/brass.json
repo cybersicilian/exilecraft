@@ -5,7 +5,7 @@
     {
       "type": "neoforge:tag",
       "tag": "c:molten_copper",
-      "amount": 90
+      "amount": 180
     },
     {
       "type": "neoforge:tag",
@@ -16,7 +16,7 @@
   "results": [
     {
       "id": "tconstruct:molten_brass",
-      "amount": 180
+      "amount": 270
     }
   ],
   "neoforge:conditions": [

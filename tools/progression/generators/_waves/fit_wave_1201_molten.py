@@ -25,8 +25,10 @@ The calls are in docs/progression/design-calls-mod-wave-1201-d.md. In short:
     (exile_tinkers:filled_ingot_mold, the fluid in a component, tinted by dyed_color); fan splashing quenches it into
     the ingot and the mold comes back; an item drain empties it again.
   - Coverage: every metal with a #c:molten_<metal> tag (or a Tinkers ingot cast), a #c:ingots tag and a molten fluid
-    the ledgers keep, Exile Tinkers' own molten metals among them (#1494). A metal with no kept molten fluid is
+    the ledgers keep, Exile Tinkers' own molten metals among them (#1494, #1519). A metal with no kept molten fluid is
     listed in the report with the reason. In-world checks: #1493.
+  - Tinkers' recipes are read as the pack runs them: the jar's, then the pack datapack's overrides of the same ids
+    (brass at 2:1, cinderslime with cobalt) and Exile Tinkers' own smeltery alloys (titanium alloy, #1519).
 """
 import csv, glob, io, json, os, sys, zipfile
 
@@ -51,6 +53,12 @@ MERGED = {"pig_iron"}  # Tinkers' pig iron is cast iron now (gear ledger)
 # The port's fluids for metals the pack doesn't have (Etcetera's bismuth, Caverns & Chasms' necromium). Its mercury
 # recipes name a fluid it never registers; they go with the rest.
 PORT_FLUIDS = {"bismuth": None, "necromium": None}
+# Metals whose molten form is not 90 mB an ingot stay the smeltery's: no Create melt or mold pour (#1519).
+SMELTERY_ONLY = {"fiery": "its molten form is Tinkers' fiery liquid (#c:molten_fiery): 250 mB cast over an iron ingot, "
+                          "melting back into both, and the casting table is its one way (twilight ledger); no 90 mB pour"}
+# Where the pack overrides or adds Tinkers recipes: {namespace: recipe folder}.
+TC_DATA = {"tconstruct": os.path.join(w.DP, "tconstruct/recipe"),
+           ET: os.path.join(w.ROOT, "mods/exile-tinkers/src/main/resources/data/exile_tinkers/recipe")}
 COND = lambda *mods: [{"type": "neoforge:mod_loaded", "modid": m}  # noqa: E731
                       for m in dict.fromkeys((NS, ET, "create") + mods)]
 
@@ -138,11 +146,25 @@ def still_texture(z, fluid):
     return f"assets/{ns}/textures/fluid/{path}_still.png"
 
 
+def tinkers_recipes(idx):
+    """Tinkers' recipes as the pack runs them: the jar's (content index), overlaid by the pack's files of the same ids
+    and Exile Tinkers' own; a file disabled by a neoforge:false condition removes its recipe."""
+    tc = dict(json.load(open(os.path.join(idx, next(f for f in os.listdir(idx) if f.startswith("NeoTinkers"))),
+                             encoding="utf-8"))["recipes"])
+    for ns, base in TC_DATA.items():
+        for f in sorted(glob.glob(os.path.join(base, "**/*.json"), recursive=True)):
+            rid, r = f"{ns}:{os.path.relpath(f, base)[:-5]}", json.load(open(f, encoding="utf-8"))
+            if any(c.get("type") == "neoforge:false" for c in r.get("neoforge:conditions", [])):
+                tc.pop(rid, None)
+            else:
+                tc[rid] = r
+    return tc
+
+
 # ------------------------------------------------------------------------------------------------------------- metals
 def metals(idx, tags, mods):
     """Every metal the pack melts: a kept molten fluid and a #c:ingots tag. Returns (covered, uncovered)."""
-    tc = json.load(open(os.path.join(idx, next(f for f in os.listdir(idx) if f.startswith("NeoTinkers"))),
-                       encoding="utf-8"))["recipes"]
+    tc = tinkers_recipes(idx)
     tinkers = {k.split("/")[3] for k in tc if k.startswith("tconstruct:smeltery/casting/metal/")
                and k.endswith("/ingot_sand_cast")}
     names = tinkers | set(EXTRA) | {k[len("c:fluid/molten_"):] for k in tags if k.startswith("c:fluid/molten_")}
@@ -153,6 +175,9 @@ def metals(idx, tags, mods):
         ingots = tags.get(f"c:item/ingots/{m}", set())
         if not ingots and m not in tinkers:
             continue  # glass, clay, gems, slime: not a metal
+        if m in SMELTERY_ONLY:
+            uncovered.append({"metal": m, "why": SMELTERY_ONLY[m]})
+            continue
         fl = sorted(x for x in tags.get(f"c:fluid/molten_{m}", ()) if not x.startswith("#")) + sorted(
             y for x in tags.get(f"c:fluid/molten_{m}", ()) if x.startswith("#")
             for y in tags.get(x[1:].replace(":", ":fluid/", 1), ()))
@@ -195,8 +220,7 @@ def alloys(idx, tags, cov):
     tag has in the ledgers. Heated (Act 1) if the alloy is below Act 4 and its inputs arrive no earlier than it;
     else superheated (Act 4); if the inputs and superheat both still come before the alloy's act, no Create recipe.
     Returns (made, skipped)."""
-    tc = json.load(open(os.path.join(idx, next(f for f in os.listdir(idx) if f.startswith("NeoTinkers"))),
-                       encoding="utf-8"))["recipes"]
+    tc = tinkers_recipes(idx)
     removed = set(json.load(open(os.path.join(w.DP, "exile_core/exile/recipe_rules/progression/tconstruct.json"),
                                  encoding="utf-8"))["remove"])
     rows, by_fluid, by_tag = ledger_fluids(molten_only=False),{c["fluid"]: c for c in cov}, {c["tag"]: c for c in cov}

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/prometheum"
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "cooling_time": 233,
+  "fluid": {
+    "amount": 810,
+    "tag": "c:molten_prometheum"
+  },
+  "result": {
+    "tag": "c:storage_blocks/prometheum"
+  }
+}

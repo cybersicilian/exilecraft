@@ -21,14 +21,15 @@ import slimeknights.mantle.registration.deferred.FluidDeferredRegister;
 import slimeknights.mantle.registration.object.FlowingFluidObject;
 
 /**
- * A molten fluid for every pack metal that has an ingot and none of its own (#1494): bellbronze, scorchsteel,
- * cinderite, enderite, the Undergarden's and Botania's metals. One row of {@code /exile_tinkers/molten_metals.json} is
+ * A molten fluid for every pack metal that has an ingot and none of its own (#1494, #1519): bellbronze, scorchsteel,
+ * cinderite, enderite, the Undergarden's, Botania's and Create's metals, pyrium, wrought iron, lithium, titanium and its
+ * alloy, prometheum. One row of {@code /exile_tinkers/molten_metals.json} is
  * one fluid, registered the way Tinkers registers its own (Mantle's fluid register: still and flowing fluid, a burning
  * fluid block, a bucket, the {@code c:molten_<metal>} common tag, and a texture from {@code mantle/fluid_texture}: Tinkers'
  * molten texture tinted). The smeltery melting and casting recipes, tags, models and lang are data, written by
  * {@code mods/exile-tinkers/tools/gen_molten.py} from the same table; Create's melt and pour pick the fluids up from
  * their tags ({@code fit_wave_1201_molten.py}). The fluids cast ingots, nuggets and blocks only: tool parts of these
- * metals stay the anvil's (forging), and none of them alloys as a fluid.
+ * metals stay the anvil's (forging). Only titanium alloy alloys as a fluid (its table row names the smeltery alloy).
  */
 public final class MoltenMetals {
     private static final FluidDeferredRegister FLUIDS = new FluidDeferredRegister(ExileTinkers.MODID);
