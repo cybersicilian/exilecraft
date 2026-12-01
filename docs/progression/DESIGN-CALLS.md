@@ -2809,6 +2809,35 @@ written at every server start) names the cost per mod. Defaults applied; each is
 24. **Perf runs load the data packs a player has** (`pack/tools/boot-client.sh`): Exile Lens carries only exile-ores and
     exile-world, so test worlds lacked exile-progression and generated MineTorio's ore patches (5% of the worldgen
     workers) that the pack switches off. The client script now mirrors `datapacks/*` into Moonlight's global data packs.
+25. **Perf tours turn Dynamic FPS off** (`pack/tools/boot-client.sh`, #1333). 9 of 12 stops of the 1 Dec after-run sat
+    at a flat ~14.8 fps median at any profile: the test window was unfocused and Dynamic FPS throttled it. Tours write
+    `dynamic_fps.json` `{"enabled": false}` (`CLIENT_DYNFPS=1` keeps it), and each `@perf` row now ends in
+    `unfocused_pct`; a row above 0 measured the throttle, not the pack.
+26. **G1 flags for a near-full 8 GB heap** (`pack/tools/client-launch.py`, `boot-test.sh`, `pack/README.md`, #1333).
+    The live set after full and mixed GCs is 5.0-6.3 GB; under G1's default 10% reserve, young GCs ran out of to-space
+    and ended in two 1.0-1.7 s full GCs a session. Now `-Xms8G -Xmx8G -XX:+UseG1GC -XX:MaxGCPauseMillis=50
+    -XX:G1ReservePercent=15 -XX:+AlwaysPreTouch -XX:+ExplicitGCInvokesConcurrent -XX:MetaspaceSize=1G` beside the three
+    flags we had. Young pauses are card scanning and class-loader roots, not copying, so young sizing stays default.
+    ZGC (no compressed pointers: the live set outgrows 8 GB) and community flag sets (a young gen that does not fit)
+    are ruled out. Undo: the flag lists.
+27. **Optimization-mod configs** (#1333). Spark's background profiler is off (the pack forces its thread-dump `java`
+    engine, which stalls the JVM briefly all session; `/spark profiler` still works). ModernFix
+    `mixin.perf.faster_item_rendering` is on (GUI item panels; #1361's boot checks it). Dynamic FPS gets a first-launch
+    config (`defaultoptions/extra`): 10 fps unfocused instead of 1, 0 minimized, sound kept, no runtime native
+    download. The rest (Sodium, EntityCulling, ImmediatelyFast, MoreCulling, Lithium) are already best at defaults.
+    New mods to try are #1396; content-visible choices (Weather2 density, Clumps, Cull Leaves) are Ian's, #1397.
+28. **Our client costs** (exile-core, exile-commons, #1333). Vanilla's ambient-particle roll skips its zoomed biome
+    lookup where the chunk sections' biome palettes hold no biome with ambient particles (`QuietAmbientBiomeMixin`;
+    6% of the render thread idle). Contextual keys run their arbiter only when a binding changes. Folk keep their look
+    per entity. `Sky.precipitating` and the rain hook test storms before the biome. Same results everywhere.
+29. **Third-party client costs** (Exile Compat `PARCOOL_X_SABLE_METHOD_CACHE`, `IRONS_CURIO_EQUIPPED_CACHE`). ParCool x
+    Sable looked methods up by reflection, throwing on each miss, every tick (8% of the render thread idle): each
+    lookup now happens once. Iron's Spells' invisibility-ring check walked Curios for every entity drawn: kept per
+    tick on the client. Ars Nouveau's second sky pass is #1393. Undo: drop the enum entries.
+30. **Landmark and pylon worldgen** (exile-wilderness). `LandmarkStructure.findGenerationPoint` reads a height only
+    where it can change the pick (`SiteSearch`, 38% fewer scans; `SiteSearchTest` checks 4,000 terrains against the
+    old search: identical picks). Relay pylon lines skip pylons outside the chunk being built. MineTorio's resource
+    patches are the bigger worldgen cost (8-13%), #1392.
 
 ## Ship and rail mods (30 Nov 2026)
 
