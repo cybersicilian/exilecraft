@@ -1,6 +1,8 @@
 {
   "family": "exile_core:alpine_birch",
   "leaves_properties": "exile_core:alpine_birch",
+  "generate_seed": true,
+  "generate_sapling": true,
   "primitive_sapling": "meadow:alpine_birch_sapling",
   "lang_overrides": {
     "species": "Alpine Birch",

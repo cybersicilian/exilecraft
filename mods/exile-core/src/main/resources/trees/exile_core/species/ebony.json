@@ -1,6 +1,8 @@
 {
   "family": "exile_core:ebony",
   "leaves_properties": "exile_core:ebony",
+  "generate_seed": true,
+  "generate_sapling": true,
   "primitive_sapling": "bloomingnature:ebony_sapling",
   "lang_overrides": {
     "species": "Ebony",

@@ -1,6 +1,8 @@
 {
   "family": "exile_core:meadow_pine",
   "leaves_properties": "exile_core:meadow_pine",
+  "generate_seed": true,
+  "generate_sapling": true,
   "primitive_sapling": "meadow:pine_sapling",
   "lang_overrides": {
     "species": "Pine",
