@@ -4,7 +4,11 @@ import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -39,9 +43,28 @@ public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T,
         addLayer(new BackLayer<>(this, context.getItemRenderer()));
     }
 
+    /**
+     * The person's look. Asked four times a frame per person (texture and three layers) and the same until their trade
+     * or town changes, so the last answer is kept per entity and checked against the inputs it was picked from.
+     */
     static Looks.Look look(Wearer e) {
-        return LooksLoader.current().pick(e.lookSeed(), e.outfit(), e.village());
+        Looks looks = LooksLoader.current();
+        UUID seed = e.lookSeed();
+        String outfit = e.outfit(), village = e.village();
+        Picked last = PICKED.get(e);
+        if (last != null && last.looks == looks && last.seed.equals(seed) && Objects.equals(last.outfit, outfit)
+                && Objects.equals(last.village, village)) {
+            return last.look;
+        }
+        Looks.Look look = looks.pick(seed, outfit, village);
+        PICKED.put(e, new Picked(looks, seed, outfit, village, look));
+        return look;
     }
+
+    /** One entity's last look and what it was picked from; weak keys, so unloaded people are dropped. */
+    private record Picked(Looks looks, UUID seed, String outfit, String village, Looks.Look look) {}
+
+    private static final Map<Wearer, Picked> PICKED = new WeakHashMap<>();
 
     static boolean slim(Wearer e) {
         return e.skin().isPresent() ? e.slimSkin() : Looks.female(e.lookSeed());
