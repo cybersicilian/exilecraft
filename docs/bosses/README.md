@@ -133,6 +133,11 @@ merge when the second is built), SplitPool (Matriarch), Toll (Ring, plus the Cho
 8. **The Reaches, one per release**, as the design doc plans, then the Hollow Star, the
    Echoes and the Archon.
 
+Every boss, when its fight lands, also gets its **relic**: one boss-only gun part whose effect echoes the boss's
+signature verb and whose flavour line is its lesson in five words or fewer. Add a row to `RELICS` in
+`mods/exile-tinkers/tools/gen_gun_forms.py` and re-run it (docs/gun-forms.md, Relics). The built four have theirs:
+Last Toll, Quenchbore, Damper and Leeward (#729).
+
 ## Open questions for Ian
 
 **Defaults applied 2026-11-29 (#566), Ian to confirm.** Agents settle these with defaults (AGENTS.md, "Boot tests
