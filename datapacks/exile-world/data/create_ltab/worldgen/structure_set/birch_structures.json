@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 547.6 attempts on the ball at spacing 30: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_ltab"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "create_ltab:birch_structures",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 77929767,
+    "spacing": 30,
+    "separation": 2,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:create_ltab-4.1.1.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spacing": 30,
+      "separation": 2,
+      "salt": 77929767
+    }
+  }
+}

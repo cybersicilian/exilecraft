@@ -1,0 +1,83 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 1,478.5 attempts on the ball at spacing 1: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bettermineshafts"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "bettermineshafts:mineshaft_acacia",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_desert",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_ice",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_jungle",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_lush",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_mesa",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_mushroom",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_oak",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_red_desert",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_spruce",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_spruce_snowy",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_overgrown",
+      "weight": 1
+    },
+    {
+      "structure": "bettermineshafts:mineshaft_dripstone",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 593751784,
+    "spacing": 1,
+    "separation": 0,
+    "frequency_reduction_method": "legacy_type_3",
+    "frequency": 0.003,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 593751784,
+      "spacing": 1,
+      "separation": 0,
+      "frequency_reduction_method": "legacy_type_3",
+      "frequency": 0.003
+    }
+  }
+}

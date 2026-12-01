@@ -1,0 +1,39 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 2,190.4 attempts on the ball at spacing 15: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spawn"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "spawn:cold_island",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 10387313,
+    "spacing": 15,
+    "separation": 5,
+    "exclusion_zone": {
+      "other_set": "minecraft:ocean_monuments",
+      "chunk_count": 6
+    },
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:spawn-4.0.8-1.21.1.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 10387313,
+      "separation": 5,
+      "spacing": 15,
+      "exclusion_zone": {
+        "other_set": "minecraft:ocean_monuments",
+        "chunk_count": 6
+      }
+    }
+  }
+}

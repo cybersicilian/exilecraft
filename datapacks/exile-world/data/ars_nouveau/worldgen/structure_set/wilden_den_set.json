@@ -1,0 +1,47 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 380.3 attempts on the ball at spacing 36: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "ars_nouveau:hunter_wilden_den",
+      "weight": 1
+    },
+    {
+      "structure": "ars_nouveau:guardian_wilden_den",
+      "weight": 25
+    },
+    {
+      "structure": "ars_nouveau:stalker_wilden_den",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 1224466880,
+    "spacing": 36,
+    "separation": 10,
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:ars_nouveau-1.21.1-5.13.5.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 1224466880,
+      "spacing": 36,
+      "separation": 10,
+      "exclusion_zone": {
+        "chunk_count": 10,
+        "other_set": "minecraft:villages"
+      }
+    }
+  }
+}

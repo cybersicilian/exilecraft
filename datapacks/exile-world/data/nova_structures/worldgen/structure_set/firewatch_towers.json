@@ -1,0 +1,71 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 197.1 attempts on the ball at spacing 50: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mr_dungeons_andtaverns"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "nova_structures:firewatch_tower_birch",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:firewatch_tower_cherry",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:firewatch_tower_dark_oak",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:firewatch_tower_forest",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:firewatch_tower_jungle",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:firewatch_tower_savanna",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:firewatch_tower_mangrove",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:firewatch_tower_swamp",
+      "weight": 1
+    },
+    {
+      "structure": "nova_structures:firewatch_tower_taiga",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 123,
+    "spacing": 50,
+    "separation": 15,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    },
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:dungeons-and-taverns-v4.4.4.jar",
+    "placement": {
+      "exclusion_zone": {
+        "other_set": "minecraft:villages",
+        "chunk_count": 10
+      },
+      "spacing": 50,
+      "separation": 15,
+      "salt": 123,
+      "type": "minecraft:random_spread"
+    }
+  }
+}

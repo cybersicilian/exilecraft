@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 788.5 attempts on the ball at spacing 25: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bloomingnature"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "bloomingnature:little_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 66293,
+    "spacing": 25,
+    "separation": 22,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:letsdo-bloomingnature-neoforge-1.1.13.jar",
+    "placement": {
+      "salt": 66293,
+      "spacing": 25,
+      "separation": 22,
+      "type": "minecraft:random_spread"
+    }
+  }
+}
