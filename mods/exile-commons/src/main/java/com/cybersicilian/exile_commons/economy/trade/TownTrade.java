@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.economy.trade;
 
 import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.economy.CommodityKind;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.economy.Treasury;
@@ -26,6 +27,11 @@ import java.util.function.ToDoubleFunction;
  *
  * <p>Coins only move between treasuries: buyer to seller, and the toll from seller to the toll keeper. None are
  * made. Goods are conserved too, apart from what the road loses.
+ *
+ * <p>A buyer short of coins still gets what it needs to live (food and staples, {@link #onCredit}) on the link's
+ * tab ({@link Transport.Link#owed}): no coins move, the debt is written down, and the debtor pays it off from its
+ * treasury before the next day's trade. Every town starts with an empty treasury, so without the tab neighbours no
+ * player has spent in would never feed each other. Other goods are for coin only.
  */
 public final class TownTrade {
     /** One town at a link's end: its id, its market and the stock it wants of each good (0 = not wanted). */
@@ -51,8 +57,12 @@ public final class TownTrade {
         }
     }
 
-    /** One good that went one way along a link today: units sent, units that arrived, coins paid and toll. */
-    public record Shipment(UUID from, UUID to, String commodity, int units, double received, long paid, long toll) {
+    /**
+     * One good that went one way along a link today: units sent, units that arrived, the price, the part of it put on
+     * the tab rather than paid in coin, and the toll.
+     */
+    public record Shipment(UUID from, UUID to, String commodity, int units, double received, long paid, long owed,
+                           long toll) {
     }
 
     private TownTrade() {
@@ -63,6 +73,7 @@ public final class TownTrade {
         if (!link.inRange()) {
             return List.of();
         }
+        payTab(link, a, b);
         double keep = 1 - link.built.loss;
         int cargo = (int) Math.floor(link.built.cargoPerDay);
         Map<String, Tally> tallies = new LinkedHashMap<>();
@@ -76,19 +87,50 @@ public final class TownTrade {
                 break;
             }
             Offer sold = best;
-            settle(sold, keep, terms);
+            settle(link, sold, keep, terms);
             tallies.computeIfAbsent(sold.seller.id + ">" + sold.good.id(),
-                    k -> new Tally(sold.seller.id, sold.buyer.id, sold.good.id())).add(keep, sold.price, terms.tollPerUnit());
+                    k -> new Tally(sold.seller.id, sold.buyer.id, sold.good.id())).add(keep, sold, terms.tollPerUnit());
         }
         List<Shipment> out = new ArrayList<>(tallies.size());
         for (Tally t : tallies.values()) {
-            out.add(new Shipment(t.from, t.to, t.good, t.units, t.received, t.paid, t.toll));
+            out.add(new Shipment(t.from, t.to, t.good, t.units, t.received, t.paid, t.owed, t.toll));
         }
         return out;
     }
 
-    /** One unit of a good on offer from seller to buyer: the gap is what it is worth to the buyer over the ask. */
-    private record Offer(Commodity good, Stall seller, Stall buyer, long price, long gap) {
+    /** Goods a town may take on the tab when it has no coins: what its people eat and the staples they live on. */
+    public static boolean onCredit(Commodity c) {
+        return c.food() || c.kind() == CommodityKind.STAPLE;
+    }
+
+    /** The debtor end pays what it can of the tab, coin from its treasury to the creditor's. */
+    static void payTab(Transport.Link link, Stall a, Stall b) {
+        if (link.owed == 0) {
+            return;
+        }
+        Stall debtor = link.owed > 0 ? end(link.b, a, b) : end(link.a, a, b);
+        Stall creditor = debtor == a ? b : a;
+        long paid = Math.min(Math.abs(link.owed), debtor.market.treasury());
+        debtor.market.addTreasury(-paid);
+        creditor.market.addTreasury(paid);
+        link.owed -= Long.signum(link.owed) * paid;
+    }
+
+    private static Stall end(UUID id, Stall a, Stall b) {
+        if (a.id.equals(id)) {
+            return a;
+        }
+        if (b.id.equals(id)) {
+            return b;
+        }
+        throw new IllegalArgumentException("stall " + id + " is not at either end of this link");
+    }
+
+    /**
+     * One unit of a good on offer from seller to buyer: the gap is what it is worth to the buyer over the ask; on
+     * credit when the buyer can't pay it in coin.
+     */
+    private record Offer(Commodity good, Stall seller, Stall buyer, long price, long gap, boolean credit) {
     }
 
     /** The unit the seller would sell and the buyer would buy, or null when either side says no. */
@@ -105,10 +147,14 @@ public final class TownTrade {
         long ask = seller.market.price(c, sellerTarget);
         long worth = (long) Math.floor(buyer.market.price(c, buyerTarget) * keep);
         long price = (ask + worth) / 2;
-        if (worth <= ask || price - terms.tollPerUnit() < ask || price > buyer.market.treasury()) {
-            return null; // no gap worth the road, or the buyer can't pay
+        if (worth <= ask || price - terms.tollPerUnit() < ask) {
+            return null; // no gap worth the road
         }
-        return new Offer(c, seller, buyer, price, worth - ask);
+        boolean credit = price > buyer.market.treasury();
+        if (credit && (!onCredit(c) || seller.market.treasury() < terms.tollPerUnit())) {
+            return null; // the buyer can't pay, and this good isn't one a neighbour sends on the tab
+        }
+        return new Offer(c, seller, buyer, price, worth - ask, credit);
     }
 
     /** The wider gap wins; ties keep the first found, so the order of goods and ends breaks them. */
@@ -116,11 +162,16 @@ public final class TownTrade {
         return next != null && (best == null || next.gap > best.gap) ? next : best;
     }
 
-    private static void settle(Offer o, double keep, Terms terms) {
+    private static void settle(Transport.Link link, Offer o, double keep, Terms terms) {
         o.seller.market.addStock(o.good.id(), -1);
         o.buyer.market.addStock(o.good.id(), keep);
-        o.buyer.market.addTreasury(-o.price);
-        o.seller.market.addTreasury(o.price - terms.tollPerUnit());
+        if (o.credit) {
+            link.owed += o.seller.id.equals(link.a) ? o.price : -o.price;
+            o.seller.market.addTreasury(-terms.tollPerUnit());
+        } else {
+            o.buyer.market.addTreasury(-o.price);
+            o.seller.market.addTreasury(o.price - terms.tollPerUnit());
+        }
         if (terms.tollPerUnit() > 0) {
             terms.keeper().addTreasury(terms.tollPerUnit());
         }
@@ -133,6 +184,7 @@ public final class TownTrade {
         int units;
         double received;
         long paid;
+        long owed;
         long toll;
 
         Tally(UUID from, UUID to, String good) {
@@ -141,10 +193,11 @@ public final class TownTrade {
             this.good = good;
         }
 
-        void add(double keep, long price, long tollPerUnit) {
+        void add(double keep, Offer o, long tollPerUnit) {
             units++;
             received += keep;
-            paid += price;
+            paid += o.price;
+            owed += o.credit ? o.price : 0;
             toll += tollPerUnit;
         }
     }

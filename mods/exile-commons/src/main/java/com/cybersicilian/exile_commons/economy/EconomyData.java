@@ -19,6 +19,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** Datapack tables in data/<namespace>/exile/economy/*.json. Later files replace rows by id. */
 public final class EconomyData extends SimpleJsonResourceReloadListener {
@@ -96,7 +97,14 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
         return Optional.ofNullable(tags.get(commodity));
     }
 
+    /** Emeralds are never a good: no trade, shop or price takes or gives them (progression README rule 8). */
+    private static final TagKey<Item> EMERALDS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("c", "gems/emerald"));
+
     public static Optional<Commodity> commodityFor(ItemStack stack) {
+        if (stack.is(EMERALDS) || stack.is(Items.EMERALD)) {
+            return Optional.empty();
+        }
         return tags.entrySet().stream().sorted(Map.Entry.comparingByKey())
                 .filter(e -> stack.is(e.getValue())).map(e -> DailyTick.goods.get(e.getKey()).orElse(null))
                 .filter(java.util.Objects::nonNull).findFirst();

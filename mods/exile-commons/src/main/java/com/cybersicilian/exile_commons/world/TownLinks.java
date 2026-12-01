@@ -77,6 +77,7 @@ public final class TownLinks {
             c.putString("built", l.built.name());
             if (l.building != null) c.putString("building", l.building.name());
             c.putDouble("laid", l.laid);
+            if (l.owed != 0) c.putLong("owed", l.owed);
             list.add(c);
         }
         return list;
@@ -90,6 +91,7 @@ public final class TownLinks {
             l.built = kind(c.getString("built"), Transport.Kind.TRAIL);
             l.building = c.contains("building") ? kind(c.getString("building"), null) : null;
             l.laid = c.getDouble("laid");
+            l.owed = c.getLong("owed");
             into.put(key(l.a, l.b), l);
         }
     }

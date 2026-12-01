@@ -19,6 +19,8 @@ import java.util.Set;
  * <p>Cheap staples come from the land each day ({@link Staples#gather}), so their stock sits above target, their
  * price falls, and the town has a surplus to sell down its links. A regional good whose land the town lacks, and
  * every people's good, it can only buy. Those gaps are what town trade ({@link TownTrade}) and players fill.
+ *
+ * <p>Not yet called in game: sampling a town's land, the daily gather and {@code canMake} on production are #1459.
  */
 public final class RegionalStaples {
     /** Most staples a town gets cheap, and the fewest. */
@@ -105,7 +107,7 @@ public final class RegionalStaples {
                 new Source("fuel", Set.of("c:is_swamp"), Set.of("c:ores/coal")),
                 new Source("ore", Set.of("c:is_mountain"), Set.of("c:ores/iron", "c:ores/copper", "c:ores/gold",
                         "c:ores/tin", "c:ores/zinc", "c:ores/lead", "c:ores/silver", "c:ores/nickel")),
-                new Source("gems", Set.of(), Set.of("c:ores/diamond", "c:ores/emerald", "c:ores/lapis",
+                new Source("gems", Set.of(), Set.of("c:ores/diamond", "c:ores/lapis",
                         "c:ores/amethyst", "c:ores/ruby", "c:ores/sapphire", "c:ores/quartz"))));
     }
 

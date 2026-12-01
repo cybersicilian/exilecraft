@@ -13,9 +13,12 @@ import com.cybersicilian.exile_commons.economy.trade.TownTrade.Stall;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade.Terms;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Transport.Kind;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -171,11 +174,56 @@ class TownTradeTest {
     }
 
     @Test
-    void aBuyerWithNoCoinsBuysNothing() {
+    void neighboursWithEmptyTreasuriesStillFeedEachOtherOnTheTab() {
+        // every town starts with treasury 0 (SettlementData.found): a fresh world's towns must still trade food
         Stall a = stall(new Market(0), 2);
         Stall b = stall(new Market(0), 50);
         a.market().setStock("grain", 100);
-        assertTrue(TownTrade.haul(link(a, b, Kind.ROAD), a, b, GOODS, Terms.FREE).isEmpty());
-        assertEquals(100, a.market().stock("grain"), 1e-9);
+        a.market().setStock("ingots", 100);
+        Transport.Link road = link(a, b, Kind.ROAD);
+        List<Shipment> moved = TownTrade.haul(road, a, b, GOODS, Terms.FREE);
+        double grain = moved.stream().filter(s -> s.commodity().equals("grain")).mapToDouble(Shipment::received).sum();
+        assertTrue(grain > 0, "grain reaches the short town with no coins on either side");
+        assertTrue(moved.stream().noneMatch(s -> s.commodity().equals("ingots")), "only food and staples go on credit");
+        long owed = moved.stream().mapToLong(Shipment::owed).sum();
+        assertEquals(moved.stream().mapToLong(Shipment::paid).sum(), owed, "nothing was paid in coin");
+        assertEquals(owed, road.owed, "b owes a for all of it");
+        assertEquals(0, a.market().treasury() + b.market().treasury(), "no coin made");
+
+        // b earns coins later and pays the tab down before it trades again
+        b.market().addTreasury(owed / 2);
+        a.market().setStock("grain", 0);
+        TownTrade.haul(road, a, b, GOODS, Terms.FREE);
+        assertEquals(owed / 2, a.market().treasury());
+        assertEquals(0, b.market().treasury());
+        assertEquals(owed - owed / 2, road.owed);
+    }
+
+    @Test
+    void theTabFollowsTheLinksEndsWhicheverWayRoundTheStallsArePassed() {
+        Stall a = stall(new Market(0), 50);
+        Stall b = stall(new Market(0), 2);
+        b.market().setStock("grain", 100);
+        Transport.Link road = link(a, b, Kind.ROAD);
+        TownTrade.haul(road, b, a, GOODS, Terms.FREE);
+        assertTrue(road.owed < 0, "a, the link's first end, owes b");
+        a.market().addTreasury(-road.owed);
+        long debt = -road.owed;
+        TownTrade.haul(road, a, b, GOODS, Terms.FREE);
+        assertTrue(b.market().treasury() >= debt, "b was paid");
+    }
+
+    @Test
+    void emeraldsAreNeverAGood() throws Exception {
+        // README rule 8: no trade, shop or price takes or gives emeralds
+        try (Stream<Path> files = Files.list(Path.of("src/main/resources/data/exile_commons/tags/item/commodities"))) {
+            for (Path f : files.toList()) {
+                String text = Files.readString(f);
+                assertFalse(text.contains("emerald") || text.contains("\"#c:gems\""), f + " takes emeralds");
+            }
+        }
+        RegionalStaples.Staples emeraldHill = RegionalStaples.defaults()
+                .of(new RegionalStaples.Land(Set.of(), Set.of("c:ores/emerald")), GOODS);
+        assertFalse(emeraldHill.cheap().contains("gems"), "emerald ore is no source of gems");
     }
 }

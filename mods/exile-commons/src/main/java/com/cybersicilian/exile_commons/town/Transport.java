@@ -62,6 +62,11 @@ public final class Transport {
         public Kind building;
         /** Blocks of {@link #building} laid so far, from town a outward. */
         public double laid;
+        /**
+         * The tab between the two towns: copper town b owes town a for staples sent on credit (negative when a owes
+         * b). Paid down from the debtor's treasury before each day's trade (economy.trade.TownTrade, #1422).
+         */
+        public long owed;
 
         public Link(UUID a, UUID b, int length) {
             this.a = a;
