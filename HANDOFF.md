@@ -55,7 +55,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `docs/inspiration/`: idea and mod waves that wait for Ian's verdicts before they move into the design document (2026-11-29: 11 game ideas and about 30 mods checked against Modrinth, #274).
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
-- Ian's local checkout: `~/Documents/Projects/exilecraft`. Modlab workspace: `~/Documents/Projects/modlab`.
+- Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
 
@@ -229,6 +229,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 ## Decisions
 
+- 2026-11-30 (Ian: "Yes, rename it"): the repository is `cybersicilian/exilecraft` (old GitHub links redirect; the wiki moved to https://cybersicilian.github.io/exilecraft/), the checkout is `~/Documents/Projects/exilecraft` with the old path left as a symlink, Claude's project memory is shared between both paths (symlinked), and the journal project keeps its id `friendsgiving-mc-27` with aliases @exilecraft and @bc27 (Composite has no rename). The sibling folders `friendsgiving-mc-27-pack` and `-screens` keep their names.
 - 2026-11-30 (Ian: "rename and rebrand this pack"): the pack is **Exilecraft**, subtitle **BC27** (in place of "Friendsgiving 2027"), motto *Iacta tenebris est* ("into shadow we are cast"). Player-facing name, window titles, Video Settings page, data pack and mod descriptions, docs and fork comments say Exilecraft; the title screen, loading screens and splashes were redrawn dark to match the motto (`pack/tools/title-art/`), and the logo animates through the tech ladder (stone, brass, copper and electricity, laser; `pack/tools/title-logo-anim.py`, Ian: "make exilecraft animated showing the technology transitions"). Kept on purpose: the repository slug and local folder `exilecraft` (issue links, worktrees, the journal project), Gradle's `rootProject.name`, dated history in `docs/handoff/` and `docs/journal/`, and in-world holiday content (the Hosting skill's "Friendsgiving" feast perk, the turkey and feast-table notes).
 - 2026-11-30 (Ian: "move the Factorio stuff into the normal crafting"): engine buildings (miner, burner, poles, container, constructor, splitter, merger, lane belts) are crafted at the bench; the build gun spends the crafted building and refunds it. DESIGN-CALLS § factory engine, call 8 (#1141).
 - 2026-11-30 (Ian: the advancement composition was "hideous color pairing"): tab backgrounds are our own generated grounds in one family (one lightness, low saturation, hue per tab), never vanilla block textures; the node frames stay the loudest thing. DESIGN-CALLS § Progression on advancements.
