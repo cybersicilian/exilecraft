@@ -50,6 +50,9 @@ TINTS = {"oritech:still_molten_adamant": 0x66A0CB, "oritech:still_molten_duratiu
          "oritech:still_molten_energite": 0xE04CFF, "oritech:still_molten_biosteel": 0x25582D}
 PREFER = ("tconstruct:", ET + ":", "createbigcannons:", "oritech:")  # whose fluid a melt makes, when a tag holds several
 MERGED = {"pig_iron"}  # Tinkers' pig iron is cast iron now (gear ledger)
+# Acts of the port's own six ingots, which merge into the pack's (wave 1201-d coverage table).
+PORT_INGOT_ACT = {"tin": 1, "lead": 2, "silver": 2, "electrum": 2, "bronze": 3, "steel": 4}
+
 # The port's fluids for metals the pack doesn't have (Etcetera's bismuth, Caverns & Chasms' necromium). Its mercury
 # recipes name a fluid it never registers; they go with the rest.
 PORT_FLUIDS = {"bismuth": None, "necromium": None}
@@ -365,7 +368,7 @@ def rows_for(cov, made, jar):
                       "quenches it into the ingot and the mold comes back (an item drain pours it out again). It casts "
                       "ingots only, so the gold casts (Act 2) keep every part shape. Recipe reads #c: tags (rule 7)"))
     rows.append(w.row(ET, FILLED, "Filled Ingot Mold", "item", 1, "A spout fills an ingot mold with 90 mB of a molten "
-                      "metal", station="create:spout", change="keep", mech="code", notes="Keep: the one filled mold "
+                      "metal", station="create:spout", change="keep", mech="none", notes="Keep: the one filled mold "
                       "for every metal (the fluid it holds is a component, tinted by dyed_color); replaces the port's "
                       "28 per-metal filled molds, which covered its fourteen fluids only"))
     for c in cov:
@@ -399,11 +402,11 @@ def rows_for(cov, made, jar):
             rows.append(w.cut_row(NS, i, name, kind, MOLD, "a mold that cracks one pour in five is the iron mold "
                                   "with a worse number (rule 2); clay's vessels stay the pit kiln's"))
         elif path.startswith("slag"):
-            rows.append(w.cut_row(NS, i, name, kind, "", "slag is cut pack-wide (frameworks); nothing here melts raw "
-                                  "ore, so nothing makes it"))
+            rows.append(w.row(NS, i, name, kind, 0, "Never made", change="hide", mech="datapack",
+                              notes="slag is cut pack-wide (frameworks); nothing here melts raw ore, so nothing makes it"))
         elif path.endswith("_ingot"):
             m = path[: -len("_ingot")]
-            rows.append(w.row(NS, i, name, kind, "-", "Merged", change="merge", mech="datapack", rb=f"#c:ingots/{m}",
+            rows.append(w.row(NS, i, name, kind, PORT_INGOT_ACT[m], "Merged", change="merge", mech="datapack", rb=f"#c:ingots/{m}",
                               notes="Almost Unified picks the one item (molten_metals is in no priority list)"))
     for path, (name, kind) in sorted(items.items()):
         if kind != "fluid":
@@ -412,8 +415,10 @@ def rows_for(cov, made, jar):
         rb = PORT_FLUIDS.get(metal, f"#c:molten_{metal} (Tinkers' {name.lower()})")
         why = (f"one molten fluid per metal: Tinkers' at 90 mB an ingot (the port's is 144); every recipe that made "
                f"it is removed") if rb else f"{name}: a metal the pack doesn't have; every recipe that made it is removed"
-        rows.append(w.cut_row(NS, f"{NS}:{path}", name, "fluid", rb or "", why))
-        rows.append(w.cut_row(NS, f"{NS}:{path}_bucket", f"{name} Bucket", "item", rb or "", why))
+        for iid, nm, k in ((f"{NS}:{path}", name, "fluid"), (f"{NS}:{path}_bucket", f"{name} Bucket", "item")):
+            # a metal the pack doesn't have has no owner: hidden, as Tinkers' own unused fluids are (gear ledger)
+            rows.append(w.cut_row(NS, iid, nm, k, rb, why) if rb else
+                        w.row(NS, iid, nm, k, 9, "A metal the pack doesn't have", change="hide", mech="datapack", notes=why))
     return rows
 
 

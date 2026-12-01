@@ -8628,6 +8628,11 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:bayberry_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:bayberry_fruit",
       "act": 0,
       "change": "keep"
@@ -8650,10 +8655,45 @@
       "level": 1
     },
     {
+      "id": "exile_core:blood_mushroom_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:blood_mushroom_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:blood_mushroom_cap_center",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:blood_mushroom_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:blood_mushroom_seed",
       "act": 4,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:blood_slime_wart",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bloodshroom_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:bloodshroom_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:bloodshroom_seed",
@@ -8688,7 +8728,17 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:canopy_brown_mushroom_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:canopy_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:canopy_red_mushroom_sapling",
       "act": 0,
       "change": "keep"
     },
@@ -8802,6 +8852,26 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:crystal_crabapple_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:crystal_crabapple_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:crystal_crabapple_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:crystal_crabapple_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crystal_crabapple_seed",
       "act": 1,
       "change": "keep",
@@ -8876,6 +8946,16 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:dead_canopy_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:durian_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:durian_fruit",
       "act": 0,
       "change": "keep"
@@ -8887,6 +8967,11 @@
     },
     {
       "id": "exile_core:durian_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:earth_slime_leaves",
       "act": 0,
       "change": "keep"
     },
@@ -8938,6 +9023,21 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:ender_slime_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:enderbark_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:enderbark_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:enderbark_seed",
       "act": 8,
       "change": "keep",
@@ -8963,6 +9063,11 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:fig_branch",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_core:fig_fruit",
@@ -9158,6 +9263,16 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:greenheart_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:greenheart_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:greenheart_seed",
       "act": 0,
       "change": "keep",
@@ -9216,6 +9331,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:hawthorn_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:hazelnut_leaves",
       "act": 0,
       "change": "keep"
@@ -9232,16 +9352,66 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:ichor_slime_wart",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ichorshroom_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ichorshroom_seed",
       "act": 4,
       "change": "keep",
       "skill": "farming"
     },
     {
+      "id": "exile_core:indigo_mushroom_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:indigo_mushroom_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:indigo_mushroom_cap_center",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:indigo_mushroom_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:indigo_mushroom_seed",
       "act": 4,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:ink_mushroom_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:ink_mushroom_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ink_mushroom_cap_center",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ink_mushroom_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:ink_mushroom_seed",
@@ -9328,6 +9498,11 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:lychee_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:lychee_fruit",
       "act": 0,
       "change": "keep"
@@ -9366,6 +9541,11 @@
       "level": 1
     },
     {
+      "id": "exile_core:mango_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:mango_fruit",
       "act": 0,
       "change": "keep"
@@ -9379,6 +9559,11 @@
       "id": "exile_core:mango_sapling",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:mangosteen_branch",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_core:mangosteen_fruit",
@@ -9443,6 +9628,11 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:mature_redwood_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:meadow_pine_branch",
       "act": 0,
       "change": "hide"
@@ -9462,6 +9652,26 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:mushgloom_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:mushgloom_cap",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mushgloom_cap_center",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mushgloom_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:mushgloom_seed",
@@ -9557,6 +9767,11 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:peach_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:peach_fruit",
       "act": 0,
       "change": "keep"
@@ -9586,6 +9801,11 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:pear_branch",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "exile_core:pear_fruit",
@@ -9648,6 +9868,26 @@
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:puff_mushroom_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:puff_mushroom_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:puff_mushroom_cap_center",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:puff_mushroom_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:puff_mushroom_seed",
@@ -9758,6 +9998,26 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:redwood_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:redwood_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:redwood_root",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:redwood_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_aether_dirt",
       "act": 0,
       "change": "keep"
@@ -9769,6 +10029,31 @@
     },
     {
       "id": "exile_core:rooty_ashen_deepturf_block",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_blood_earth_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_blood_ender_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_blood_ichor_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_blood_sky_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_blood_vanilla_slime_grass",
       "act": 0,
       "change": "keep"
     },
@@ -9788,6 +10073,36 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rooty_earth_earth_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_earth_ender_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_earth_ichor_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_earth_sky_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_earth_slime_dirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_earth_vanilla_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_echo_soil",
       "act": 0,
       "change": "keep"
@@ -9798,7 +10113,97 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:rooty_ender_earth_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ender_ender_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ender_ichor_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ender_sky_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ender_slime_dirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ender_vanilla_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:rooty_frozen_deepturf_block",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ichor_earth_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ichor_ender_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ichor_ichor_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ichor_sky_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ichor_slime_dirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_ichor_vanilla_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sky_earth_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sky_ender_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sky_ichor_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sky_sky_slime_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sky_slime_dirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rooty_sky_vanilla_slime_grass",
       "act": 0,
       "change": "keep"
     },
@@ -9844,6 +10249,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:sky_slime_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:skyroot_branch",
       "act": 0,
       "change": "hide"
@@ -9863,6 +10273,16 @@
       "act": 5,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:slime_skyroot_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:slime_skyroot_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:slime_skyroot_seed",
@@ -9918,6 +10338,16 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_bayberry_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_bloodshroom_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_blue_archwood_branch",
       "act": 0,
       "change": "hide"
@@ -9943,6 +10373,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_crystal_crabapple_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_cypress_branch",
       "act": 0,
       "change": "hide"
@@ -9958,6 +10393,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_durian_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_ebony_branch",
       "act": 0,
       "change": "hide"
@@ -9968,7 +10408,17 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_enderbark_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_fan_palm_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_fig_branch",
       "act": 0,
       "change": "hide"
     },
@@ -9993,12 +10443,37 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_greenheart_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_grongle_branch",
       "act": 0,
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_hawthorn_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_larch_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_lychee_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_mango_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_mangosteen_branch",
       "act": 0,
       "change": "hide"
     },
@@ -10028,6 +10503,16 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_peach_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_pear_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_purple_archwood_branch",
       "act": 0,
       "change": "hide"
@@ -10038,12 +10523,22 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:stripped_redwood_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:stripped_rotten_branch",
       "act": 0,
       "change": "hide"
     },
     {
       "id": "exile_core:stripped_skyroot_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_slime_skyroot_branch",
       "act": 0,
       "change": "hide"
     },
@@ -10139,11 +10634,6 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:thieves_mango_fruit",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:thieves_mango_leaves",
       "act": 0,
       "change": "keep"
@@ -10218,6 +10708,26 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:veil_mushroom_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:veil_mushroom_cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:veil_mushroom_cap_center",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:veil_mushroom_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:veil_mushroom_seed",
       "act": 4,
       "change": "keep",
@@ -10261,10 +10771,20 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_bayberry_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_bayberry_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_durian_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:wild_durian_seed",
@@ -10273,10 +10793,20 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_fig_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_fig_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_hawthorn_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:wild_hawthorn_seed",
@@ -10285,10 +10815,20 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_lychee_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_lychee_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_mango_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:wild_mango_seed",
@@ -10297,16 +10837,31 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_mangosteen_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_mangosteen_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
     },
     {
+      "id": "exile_core:wild_peach_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:wild_peach_seed",
       "act": 0,
       "change": "keep",
       "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_pear_sapling",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:wild_pear_seed",
