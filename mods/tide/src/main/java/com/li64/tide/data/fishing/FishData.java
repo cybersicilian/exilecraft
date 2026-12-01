@@ -211,7 +211,8 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
     @Override
     public boolean shouldKeep(FishingContext context) {
         // Friendsgiving fork (FORK.md, change 1): another mod may veto this fish for the angler.
-        if (context.hook() != null && !CatchGates.allowsFish(context.hook().getPlayerOwner(), fish().value())) return false;
+        // Friendsgiving fork (FORK.md, change 10): a hookless catch (a rod left in a holder) is gated for its angler too.
+        if (!CatchGates.allowsFish(context.hook() != null ? context.hook().getPlayerOwner() : CatchGates.hooklessAngler(), fish().value())) return false;
         return conditions().stream().allMatch(condition -> condition.test(context));
     }
 

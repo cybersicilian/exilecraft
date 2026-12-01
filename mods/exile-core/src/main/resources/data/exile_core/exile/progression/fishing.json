@@ -1010,6 +1010,13 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:rod_holder",
+      "act": 9,
+      "change": "keep",
+      "skill": "fishing",
+      "level": 70
+    },
+    {
       "id": "mint_lib:template_spawn_egg",
       "act": 0,
       "change": "hide"

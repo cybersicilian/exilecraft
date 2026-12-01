@@ -732,6 +732,14 @@ Defaults taken:
    the angler looks at, up to 24 blocks off, whatever the charge (looking at nothing in reach casts as Tide does). The
    fish to target is the species held in the other hand (one caught before): it bites four times as often, still
    only where its water's gates let it bite. Both are Tide fork hooks (change 9) fed by Core.
+3. **Night lines (#1152).** The rod holder (`exile_core:rod_holder`, two sticks and string, placed only with Night
+   Lines) takes any rod (vanilla-style or `#tide:casts_tide_hook`, so the Tinkers rod) when there is water in front of
+   it, level or one down. Once a night, in the hour before sunrise (22000 to 23000, so night fish still bite at "dawn"),
+   a baited line rolls one Tide fish for its setter: their catch gates and luck, the rod's bait used, the rod worn by
+   one, one fish taken from the chunk's trap stock (shared with Fish Traps; an empty stock catches nothing). The catch
+   waits on the line; use the holder empty-handed to take it, again to take the rod. The setter must be on the server
+   at that hour (an offline setter's gates can't be read), and the chunk loaded. A line is a machine like a trap: it
+   trains no one. The holder reuses vanilla's stripped spruce and dark oak textures, so it has no new art.
 
 ## The Drowned Muster (#1240)
 Defaults for the 14th invasion (`legends/invasions/drowned_muster.json`):

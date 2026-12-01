@@ -1,0 +1,110 @@
+package com.cybersicilian.exile_core.fishing;
+
+import com.cybersicilian.exile.rules.FishingRules;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** A rod holder's line ({@link NightLines}): the rod set in it, who set it, the night last fished and the catch waiting. */
+public final class RodHolderBlockEntity extends BlockEntity {
+    private static final int CHECK_TICKS = 100;
+    private ItemStack rod = ItemStack.EMPTY;
+    private Optional<UUID> setter = Optional.empty();
+    private long fishedDay = -1;
+    private final List<ItemStack> caught = new ArrayList<>();
+
+    public RodHolderBlockEntity(BlockPos pos, BlockState state) {
+        super(Tackle.ROD_HOLDER_BE.get(), pos, state);
+    }
+
+    public ItemStack rod() { return rod; }
+
+    /** Sets {@code stack} (one rod) in the holder for {@code by}. */
+    void set(ItemStack stack, ServerPlayer by) {
+        rod = stack;
+        setter = Optional.of(by.getUUID());
+        changed();
+    }
+
+    /** Everything on the line, the catch first: the catch alone when there is one, else the rod. */
+    List<ItemStack> takeOne() {
+        List<ItemStack> out = new ArrayList<>(caught);
+        if (caught.isEmpty() && !rod.isEmpty()) {
+            out.add(rod);
+            rod = ItemStack.EMPTY;
+            setter = Optional.empty();
+        }
+        caught.clear();
+        changed();
+        return out;
+    }
+
+    /** All the holder keeps, for when it is broken. */
+    List<ItemStack> contents() {
+        List<ItemStack> out = new ArrayList<>(caught);
+        if (!rod.isEmpty()) out.add(rod);
+        return out;
+    }
+
+    public List<ItemStack> caught() { return List.copyOf(caught); }
+
+    static void tick(Level level, BlockPos pos, BlockState state, RodHolderBlockEntity be) {
+        if (!(level instanceof ServerLevel sl) || level.getGameTime() % CHECK_TICKS != 0) return;
+        be.fish(sl, state);
+    }
+
+    /** One try a night, in the hour before sunrise, while the line is baited and empty. */
+    void fish(ServerLevel level, BlockState state) {
+        long day = Math.floorDiv(level.getDayTime(), 24000L);
+        if (rod.isEmpty() || !caught.isEmpty() || day == fishedDay || !FishingRules.nightLineHour(level.getDayTime())) return;
+        fishedDay = day;
+        setChanged();
+        ServerPlayer by = setter.map(id -> level.getServer().getPlayerList().getPlayer(id)).orElse(null);
+        BlockPos water = NightLines.water(level, worldPosition, state.getValue(RodHolderBlock.FACING));
+        if (by == null || water == null) return;
+        caught.addAll(NightLines.haul(level, water, by, rod));
+        if (rod.isEmpty()) rod = ItemStack.EMPTY; // worn through on that catch
+        changed();
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            BlockState s = getBlockState();
+            if (s.getValue(RodHolderBlock.HAS_ROD) == rod.isEmpty()) level.setBlockAndUpdate(worldPosition, s.setValue(RodHolderBlock.HAS_ROD, !rod.isEmpty()));
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (!rod.isEmpty()) tag.put("rod", rod.save(registries));
+        setter.ifPresent(id -> tag.putUUID("setter", id));
+        tag.putLong("fished_day", fishedDay);
+        ListTag list = new ListTag();
+        for (ItemStack s : caught) list.add(s.save(registries));
+        tag.put("caught", list);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        rod = ItemStack.parseOptional(registries, tag.getCompound("rod"));
+        setter = tag.hasUUID("setter") ? Optional.of(tag.getUUID("setter")) : Optional.empty();
+        fishedDay = tag.contains("fished_day") ? tag.getLong("fished_day") : -1;
+        caught.clear();
+        for (Tag t : tag.getList("caught", Tag.TAG_COMPOUND)) ItemStack.parse(registries, t).ifPresent(caught::add);
+    }
+}

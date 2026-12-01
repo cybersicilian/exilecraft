@@ -147,6 +147,15 @@ public final class FishingRules {
         return (int) Math.min(TRAP_STOCK, Math.max(0, was) + back);
     }
 
+    /** Day times (mod 24000) of the hour before sunrise, when a night line rolls its catch (Night Lines, Angler 70, #1152). */
+    public static final long NIGHT_LINE_FROM = 22000, NIGHT_LINE_UNTIL = 23000;
+
+    /** Whether a night line rolls at {@code dayTime}: in the hour before sunrise, so night fish still bite. */
+    public static boolean nightLineHour(long dayTime) {
+        long t = Math.floorMod(dayTime, 24000L);
+        return t >= NIGHT_LINE_FROM && t < NIGHT_LINE_UNTIL;
+    }
+
     /** The water a Tide fishing medium stands for, by its id's path ({@code lava}, {@code void}); anything else is RIVER. */
     public static Water forMedium(String path) {
         return switch (path) {

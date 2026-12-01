@@ -130,4 +130,13 @@ class FishingRulesTest {
         assertEquals(FishingRules.TRAP_STOCK, FishingRules.trapStock(2, 1_000_000), "never above the stock");
         assertEquals(3, FishingRules.trapStock(3, -50), "time running back adds nothing");
     }
+
+    @Test
+    void aNightLineRollsInTheHourBeforeSunrise() {
+        assertTrue(FishingRules.nightLineHour(22_500));
+        assertTrue(FishingRules.nightLineHour(5 * 24_000L + 22_000), "any day");
+        assertFalse(FishingRules.nightLineHour(23_000), "sunrise is too late");
+        assertFalse(FishingRules.nightLineHour(18_000), "midnight is too early");
+        assertFalse(FishingRules.nightLineHour(6_000), "never by day");
+    }
 }

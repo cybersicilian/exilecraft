@@ -4,13 +4,17 @@ import com.li64.tide.Tide;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiPredicate;
+import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.function.ToDoubleBiFunction;
 import java.util.function.ToIntFunction;
 
@@ -31,6 +35,8 @@ import java.util.function.ToIntFunction;
  *   on, or null for Tide's own cast; asked once at cast.</li>
  *   <li>{@code "target_weight"} (FORK.md, change 9): a {@code ToDoubleBiFunction<Player, Item>}, a factor on a fish's
  *   bite weight for this player's hook (1 leaves it as Tide has it).</li>
+ *   <li>{@code "catch_roller"} (FORK.md, change 10): a {@code Consumer<Function<LootParams, List<ItemStack>>>}, handed
+ *   {@link UnattendedCatch#roll} at once, for a line fished with no hook (a rod left in a holder).</li>
  * </ul>
  * Only JDK and Minecraft types cross the boundary, so neither mod compiles against the other.
  */
@@ -41,6 +47,7 @@ public final class CatchGates {
     public static final String LURE_BONUS = "lure_bonus";
     public static final String CAST_AIM = "cast_aim";
     public static final String TARGET_WEIGHT = "target_weight";
+    public static final String CATCH_ROLLER = "catch_roller";
     /** Tide's hook in flight: it falls this much a tick and keeps {@link #DRAG} of its speed ({@code TideFishingHook.tick}). */
     private static final double GRAVITY = 0.03, DRAG = 0.92;
 
@@ -50,6 +57,8 @@ public final class CatchGates {
     private static final List<ToIntFunction<Player>> LURE = new CopyOnWriteArrayList<>();
     private static final List<Function<Player, Vec3>> AIM = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleBiFunction<Player, Item>> TARGET = new CopyOnWriteArrayList<>();
+    /** The angler of a catch picked with no hook ({@link UnattendedCatch}), so their gates still apply. */
+    private static final ThreadLocal<Player> ANGLER = new ThreadLocal<>();
 
     private CatchGates() {}
 
@@ -66,6 +75,11 @@ public final class CatchGates {
         }
         if (method.equals(TARGET_WEIGHT) && gate instanceof ToDoubleBiFunction<?, ?> target) {
             TARGET.add((ToDoubleBiFunction<Player, Item>) target);
+            return;
+        }
+        if (method.equals(CATCH_ROLLER) && gate instanceof Consumer<?> sink) {
+            Function<LootParams, List<ItemStack>> roller = UnattendedCatch::roll;
+            ((Consumer<Function<LootParams, List<ItemStack>>>) sink).accept(roller);
             return;
         }
         if (!(gate instanceof BiPredicate<?, ?> predicate)) {
@@ -94,6 +108,21 @@ public final class CatchGates {
     /** Extra lure-speed levels for {@code player}'s hook at cast (FORK.md, change 4); 0 with no bonus registered. */
     public static int lureBonus(Player player) {
         return sum(LURE, player);
+    }
+
+    /** Runs {@code pick} with {@code angler} as the angler of a hookless catch (FORK.md, change 10). */
+    static <T> T asAngler(@Nullable Player angler, Supplier<T> pick) {
+        ANGLER.set(angler);
+        try {
+            return pick.get();
+        } finally {
+            ANGLER.remove();
+        }
+    }
+
+    /** The angler whose catch is being picked with no hook, or null. */
+    public static @Nullable Player hooklessAngler() {
+        return ANGLER.get();
     }
 
     /** Where {@code player}'s cast should land (FORK.md, change 9); null for Tide's own cast. */

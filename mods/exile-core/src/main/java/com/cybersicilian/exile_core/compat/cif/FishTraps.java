@@ -110,20 +110,13 @@ public final class FishTraps {
         return FishingNetCatchProviders.getCatch(net.buildFishingCatchContext(null, level, pos));
     }
 
-    /** Takes one fish from the trap stock of {@code pos}'s chunk; false when there is none left. */
+    /** Takes one fish from the trap stock of {@code pos}'s chunk ({@link TrapWater#take}). */
     static boolean takeFish(ServerLevel level, BlockPos pos) {
-        LevelChunk c = level.getChunkAt(pos);
-        TrapWater w = c.getData(CompatAttachments.TRAP_WATER);
-        long now = level.getGameTime();
-        int stock = w.stockAt(now);
-        if (stock <= 0) return false;
-        c.setData(CompatAttachments.TRAP_WATER, new TrapWater(w.nets(), stock - 1, now));
-        c.setUnsaved(true);
-        return true;
+        return TrapWater.take(level, pos);
     }
 
     /** The fish left for traps in {@code pos}'s chunk. */
     public static int stock(ServerLevel level, BlockPos pos) {
-        return level.getChunkAt(pos).getData(CompatAttachments.TRAP_WATER).stockAt(level.getGameTime());
+        return TrapWater.stock(level, pos);
     }
 }

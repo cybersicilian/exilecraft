@@ -90,6 +90,13 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
    (`CatchGates.aimedVelocity`) in place of the charge; `FishData.weight` multiplies in the factor when a hook fishes.
    Exile Core's Fly Casting (#1150) sends both.
 
+10. **Catches with no hook.** `compat/UnattendedCatch.roll` picks one fish for a line nobody holds (a rod in a holder):
+    the caller passes Minecraft's `LootParams` (level, `ORIGIN` in the water, the baited rod as `TOOL`, the angler as
+    `THIS_ENTITY`), and Tide picks from its fish tables for that spot and hour, through the angler's catch gates
+    (`CatchGates.asAngler`; `FishData.shouldKeep` reads that angler when there is no hook), then uses the rod's bait.
+    Another mod gets the roller by sending `"catch_roller"` a `Consumer<Function<LootParams, List<ItemStack>>>`.
+    Exile Core's Night Lines (#1152) uses it.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack

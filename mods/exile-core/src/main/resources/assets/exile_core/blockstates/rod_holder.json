@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,has_rod=false": {
+      "model": "exile_core:block/rod_holder"
+    },
+    "facing=north,has_rod=true": {
+      "model": "exile_core:block/rod_holder_set"
+    },
+    "facing=east,has_rod=false": {
+      "model": "exile_core:block/rod_holder",
+      "y": 90
+    },
+    "facing=east,has_rod=true": {
+      "model": "exile_core:block/rod_holder_set",
+      "y": 90
+    },
+    "facing=south,has_rod=false": {
+      "model": "exile_core:block/rod_holder",
+      "y": 180
+    },
+    "facing=south,has_rod=true": {
+      "model": "exile_core:block/rod_holder_set",
+      "y": 180
+    },
+    "facing=west,has_rod=false": {
+      "model": "exile_core:block/rod_holder",
+      "y": 270
+    },
+    "facing=west,has_rod=true": {
+      "model": "exile_core:block/rod_holder_set",
+      "y": 270
+    }
+  }
+}

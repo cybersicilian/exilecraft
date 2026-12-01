@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.fishing.FlyCasting;
+import com.cybersicilian.exile_core.fishing.NightLines;
 import com.cybersicilian.exile_core.fishing.Tackle;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -46,7 +47,8 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
  * predicates over InterModComms: a fish from a water the angler has not opened never bites, and a hook cast into lava
  * or the void before then works like a plain hook. At cast, the hook also takes the angler's Fishing bonuses as luck
  * ({@code fishing.power}) and lure speed ({@code fishing.bite_speed}, #353), and Fly Casting's aim and target
- * ({@code fishing/FlyCasting}, #1150). Only JDK and Minecraft types cross, so
+ * ({@code fishing/FlyCasting}, #1150); Tide hands back its hookless catch roller for Night Lines ({@code fishing/NightLines},
+ * #1152). Only JDK and Minecraft types cross, so
  * neither mod compiles against the other.
  */
 public final class Fishing {
@@ -123,6 +125,7 @@ public final class Fishing {
         ToDoubleBiFunction<Player, Item> target = FlyCasting::weight;
         InterModComms.sendTo(TIDE, "cast_aim", () -> aim);
         InterModComms.sendTo(TIDE, "target_weight", () -> target);
+        InterModComms.sendTo(TIDE, "catch_roller", NightLines::sink);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }
