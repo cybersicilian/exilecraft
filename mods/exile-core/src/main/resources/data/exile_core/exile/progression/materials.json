@@ -865,8 +865,9 @@
     },
     {
       "id": "chemlib:aluminum_hydroxide_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "recipe",
+      "station": "oritech:centrifuge_block"
     },
     {
       "id": "chemlib:aluminum_ingot",
@@ -900,8 +901,9 @@
     },
     {
       "id": "chemlib:aluminum_oxide_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "recipe",
+      "station": "minecraft:furnace"
     },
     {
       "id": "chemlib:aluminum_plate",
@@ -1714,7 +1716,7 @@
     },
     {
       "id": "chemlib:chromium",
-      "act": 8,
+      "act": 7,
       "change": "hide"
     },
     {
@@ -1744,8 +1746,9 @@
     },
     {
       "id": "chemlib:chromium_oxide_dust",
-      "act": 0,
-      "change": "hide"
+      "act": 7,
+      "change": "recipe",
+      "station": "create:encased_fan"
     },
     {
       "id": "chemlib:chromium_plate",
@@ -6564,6 +6567,12 @@
       "change": "merge"
     },
     {
+      "id": "exile_core:ultramarine",
+      "act": 7,
+      "change": "recipe",
+      "station": "create:mechanical_mixer"
+    },
+    {
       "id": "exile_tinkers:filled_ingot_mold",
       "act": 1,
       "change": "keep",
@@ -6599,13 +6608,13 @@
     },
     {
       "id": "molten_metals:molten_bismuth",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "molten_metals:molten_bismuth_bucket",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "molten_metals:molten_bismuth_ceramic_ingot_mold",
@@ -6759,13 +6768,13 @@
     },
     {
       "id": "molten_metals:molten_necromium",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "molten_metals:molten_necromium_bucket",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "molten_metals:molten_necromium_ceramic_ingot_mold",
@@ -6884,18 +6893,18 @@
     },
     {
       "id": "molten_metals:slag",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "molten_metals:slag_block",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "molten_metals:slag_nugget",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "molten_metals:steel_ingot",

@@ -829,7 +829,7 @@
    "material": "Amethyst",
    "act": 2,
    "acts": "2",
-   "role": "Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); grows faster under AE2's growth accelerator from Act 7 (#1527)",
+   "role": "Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks); AE2's growth accelerator already speeds budding amethyst (Act 7)",
    "where": "machine, gear",
    "status": "ok"
   },
@@ -1237,7 +1237,7 @@
    "material": "Emerald",
    "act": 2,
    "acts": "2",
-   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds (gemstones.md). Grown by flux from beryl and chromium from Act 8 (#1527). Never money (rule 8)",
+   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds (gemstones.md). Grown by flux from beryl and chromium from Act 7 (#1527). Never money (rule 8)",
    "where": "gear, world",
    "status": "ok (Ian, 2026-11-29)"
   },
@@ -1245,7 +1245,7 @@
    "material": "Ruby (red corundum)",
    "act": 2,
    "acts": "2",
-   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8 (#1527). Also the Warlord socket gem",
+   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 7, doped with chromium oxide from nickel ore (#1527). Also the Warlord socket gem",
    "where": "machine, gear",
    "status": "ok (Ian, 2026-12-01)"
   },
@@ -1255,6 +1255,22 @@
    "acts": "2",
    "role": "The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516); the glass takes blue corundum or white corundum grown from alumina from Act 7 (#1527). Also the Guardian socket gem",
    "where": "machine, gear",
+   "status": "ok (Ian, 2026-12-01)"
+  },
+  {
+   "material": "Chromium oxide",
+   "act": 7,
+   "acts": "7",
+   "role": "The dopant: a pinch turns grown corundum into ruby and grown beryl into emerald. Washed out of nickel ore's chromite (#1527)",
+   "where": "machine",
+   "status": "ok (Ian, 2026-12-01)"
+  },
+  {
+   "material": "Alumina",
+   "act": 7,
+   "acts": "7",
+   "role": "The gem lab's feed: alum spun clean and calcined, grown into corundum, pressed into jade, fired into ultramarine (#1527). Not aluminium metal (Act 9)",
+   "where": "machine",
    "status": "ok (Ian, 2026-12-01)"
   },
   {
@@ -1711,6 +1727,11 @@
      "to": "naturalist:animals",
      "via": "part",
      "what": "blubber and game cuts render to fat on the cutting board"
+    },
+    {
+     "to": "dropthemeat:meat",
+     "via": "hook",
+     "what": "the butchery hands out its five cuts (game, predator, small game, fowl, reptile) through loot modifiers, for every pack animal with no meat of its own"
     }
    ]
   },
@@ -2186,6 +2207,16 @@
      "what": "scored as furniture (exile/furniture/butterflies.json)"
     },
     {
+     "to": "exile_tinkers:assembly",
+     "via": "part",
+     "what": "silk moth silk in the Hexalia prefabs"
+    },
+    {
+     "to": "hexalia:herbcraft",
+     "via": "part",
+     "what": "silk moth silk (Hexalia's own silk merged into it) in the silk idol"
+    },
+    {
      "to": "supplementaries:jars",
      "via": "host",
      "what": "Bok's butterflies, moths and caterpillars are jar-catchable"
@@ -2293,6 +2324,13 @@
      "what": "wood ash (#c:dusts/ash) leaches to lye",
      "known": true,
      "optional": true
+    },
+    {
+     "from": "exile_wilderness:ores",
+     "via": "drop",
+     "what": "cassiterite breaks into ChemLib's tin oxide dust, smelted to tin",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
@@ -2370,6 +2408,21 @@
      "to": "exile_core:alchemy",
      "via": "material",
      "what": "elements and compounds as reagents"
+    },
+    {
+     "to": "exile_core:chemistry",
+     "via": "material",
+     "what": "what it isolates are ChemLib's elements and compounds (sulfur, quicklime, the salts)"
+    },
+    {
+     "to": "exile_tinkers:modifiers",
+     "via": "material",
+     "what": "lead in the Lead Lined modifier"
+    },
+    {
+     "to": "exile_tinkers:molten",
+     "via": "material",
+     "what": "lithium and titanium"
     },
     {
      "to": "manifold:machines",
@@ -4038,20 +4091,20 @@
      "from": "exile_core:taxonomy",
      "via": "gate",
      "what": "Systema class and order pick the cut",
-     "known": false,
+     "known": true,
      "optional": false
     },
     {
-     "from": "amcdelight:butchery",
-     "via": "part",
-     "what": "the five cuts (game, predator, small game, fowl, reptile)",
-     "known": false,
+     "from": "amcdelight:dishes",
+     "via": "hook",
+     "what": "the butchery hands out its five cuts (game, predator, small game, fowl, reptile) through loot modifiers, for every pack animal with no meat of its own",
+     "known": true,
      "optional": false
     },
     {
      "from": "farmersdelight:kitchen",
-     "via": "part",
-     "what": "cutting board: minced beef, mutton chops, chicken cuts",
+     "via": "gate",
+     "what": "the cutting board, where its meats are cut",
      "known": true,
      "optional": false
     },
@@ -4063,7 +4116,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "farmersdelight:kitchen",
+     "via": "part",
+     "what": "its raw meats cut on the board into minced beef, mutton chops, chicken cuts and bacon"
+    }
+   ]
   },
   {
    "id": "dtquark:trees",
@@ -4757,6 +4816,59 @@
    ]
   },
   {
+   "id": "exile_core:chemistry",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "The Chemist's lab: bench, leaching tub, roasting hearth and retort",
+   "pillar": "make",
+   "act": 0,
+   "role": "Hand chemistry from Act 0 at one skeuomorphic station (#1120, chemistry-early.md): each tool around the bench does one verb (the leaching tub soaks ash, bark and pyrite, the hearth roasts ore and lime, the retort distils from Act 1), and the salts and ink it makes feed scribing and ritual magic. It trains Chemistry.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:fire",
+     "via": "power",
+     "what": "a lit fire under the hearth and the retort",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "chemlib:elements",
+     "via": "material",
+     "what": "what it isolates are ChemLib's elements and compounds (sulfur, quicklime, the salts)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Chemistry",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "its pieces are made on the crafting stump",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "hexalia:herbcraft",
+     "via": "part",
+     "what": "each element node takes the lab's salt of its element: sulfur, quicklime, saltpeter and salt"
+    },
+    {
+     "to": "irons_spellbooks:scribing",
+     "via": "gate",
+     "what": "common ink is iron-gall ink made in the leaching tub at the Chemist's bench (#1124)"
+    }
+   ]
+  },
+  {
    "id": "exile_core:climate",
    "family": "exile",
    "mod": "exile_core",
@@ -4907,6 +5019,11 @@
      "to": "exile_core:pottery",
      "via": "power",
      "what": "kiln heat"
+    },
+    {
+     "to": "exile_core:chemistry",
+     "via": "power",
+     "what": "a lit fire under the hearth and the retort"
     },
     {
      "to": "exile_legends:hazards",
@@ -5895,6 +6012,16 @@
      "what": "Engineering 15"
     },
     {
+     "to": "exile_core:chemistry",
+     "via": "gate",
+     "what": "Chemistry"
+    },
+    {
+     "to": "exile_tinkers:assembly",
+     "via": "gate",
+     "what": "Smithing"
+    },
+    {
      "to": "exile_genomics:crop_genetics",
      "via": "gate",
      "what": "Farming 30 for carried alleles and vigor, 60 for true-bred"
@@ -6060,6 +6187,11 @@
      "what": "Farming 10 to graft; picking trains Farming"
     },
     {
+     "to": "farmers_spell:gluttony",
+     "via": "gate",
+     "what": "Cooking 15, Channeling"
+    },
+    {
      "to": "tconstruct:tools",
      "via": "gate",
      "what": "Smithing sets each tool's level"
@@ -6203,11 +6335,6 @@
      "to": "wildernature:wildlife",
      "via": "gate",
      "what": "Exploration"
-    },
-    {
-     "to": "farmers_spell:gluttony",
-     "via": "gate",
-     "what": "Cooking 15, Channeling"
     },
     {
      "to": "irons_spellbooks:spells",
@@ -6763,6 +6890,11 @@
      "what": "the stations they work, through the Workable contract"
     },
     {
+     "to": "exile_core:chemistry",
+     "via": "gate",
+     "what": "its pieces are made on the crafting stump"
+    },
+    {
      "to": "manifold:grid_interface",
      "via": "gate",
      "what": "the engineering bench"
@@ -7306,6 +7438,30 @@
    ]
   },
   {
+   "id": "exile_core:taxonomy",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "The Systema: a scientific name for every creature and plant",
+   "pillar": "explore",
+   "act": 0,
+   "role": "One table of names for the living world (docs/bestiary.md): every creature in the pack has a genus and species, with its class, order and family behind them, so kin across mods share a genus, and each plant has its flora species. Other systems read it by name alone: bestiary pages, the butchery cut, the species check on food.",
+   "gap": "",
+   "takes": [],
+   "feeds": [
+    {
+     "to": "exile_frontier:bestiary",
+     "via": "hook",
+     "what": "a page's scientific name, kin and weaknesses come from the Systema"
+    },
+    {
+     "to": "dropthemeat:meat",
+     "via": "gate",
+     "what": "Systema class and order pick the cut"
+    }
+   ]
+  },
+  {
    "id": "exile_frontier:bestiary",
    "family": "exile",
    "mod": "exile_frontier",
@@ -7467,6 +7623,13 @@
      "from": "mobs_of_mythology:mobs",
      "via": "host",
      "what": "a bestiary page per mob, weaknesses from the Systema",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:taxonomy",
+     "via": "hook",
+     "what": "a page's scientific name, kin and weaknesses come from the Systema",
      "known": true,
      "optional": false
     }
@@ -7703,6 +7866,48 @@
    ]
   },
   {
+   "id": "exile_tinkers:assembly",
+   "family": "exile",
+   "mod": "exile_tinkers",
+   "modName": "Exile Tinkers",
+   "name": "The assembly bench: tools, prefabs and looks",
+   "pillar": "fight",
+   "act": 0,
+   "role": "Where gear is put together in the world: parts are laid out on a bench and assembled on a plan. A prefab is another mod's gear rebuilt as a real Tinkers item on a fixed plan of parts and fittings, born with its set's gimmick, with fewer slots, modifiable and graded like any Tinkers piece (rule 6, #1007); a look template redraws armour with another set's model.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "tconstruct:tools",
+     "via": "part",
+     "what": "Tinkers parts: blades, handles, plating and maille",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "hexalia:herbcraft",
+     "via": "part",
+     "what": "Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "butterflies:bugs",
+     "via": "part",
+     "what": "silk moth silk in the Hexalia prefabs",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Smithing",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "exile_tinkers:modifiers",
    "family": "exile",
    "mod": "exile_tinkers",
@@ -7754,6 +7959,13 @@
      "what": "corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347",
      "known": true,
      "optional": true
+    },
+    {
+     "from": "chemlib:elements",
+     "via": "material",
+     "what": "lead in the Lead Lined modifier",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
@@ -8273,6 +8485,13 @@
      "what": "wheat flour and dough in pie crust, pasta and cookies",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "dropthemeat:meat",
+     "via": "part",
+     "what": "its raw meats cut on the board into minced beef, mutton chops, chicken cuts and bacon",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
@@ -8288,8 +8507,8 @@
     },
     {
      "to": "dropthemeat:meat",
-     "via": "part",
-     "what": "cutting board: minced beef, mutton chops, chicken cuts"
+     "via": "gate",
+     "what": "the cutting board, where its meats are cut"
     },
     {
      "to": "seeddelight:forage",
@@ -8412,6 +8631,11 @@
      "what": "cooking pot and cutting board"
     },
     {
+     "to": "farmers_spell:gluttony",
+     "via": "part",
+     "what": "the cooking pot, dough and sauces"
+    },
+    {
      "to": "farm_and_charm:kitchen",
      "via": "gate",
      "what": "its pot dishes cook in Farmer's Delight's cooking pot (one pot)"
@@ -8430,11 +8654,6 @@
      "to": "candlelight:dining",
      "via": "gate",
      "what": "its pot dishes cook in Farmer's Delight's cooking pot (one pot)"
-    },
-    {
-     "to": "farmers_spell:gluttony",
-     "via": "part",
-     "what": "the cooking pot, dough and sauces"
     },
     {
      "to": "paraglider:updrafts",
@@ -9133,34 +9352,38 @@
    "takes": [
     {
      "from": "exile_core:alchemy",
-     "via": "part",
-     "what": "herbs walk the map; Hexalia's effects are brews",
+     "via": "hook",
+     "what": "Hexalia's brew effects are Core brews on the Alchemy map; its own small cauldron is cut (rule 1)",
      "known": true,
      "optional": false
     },
     {
-     "from": "exile_core:chemists_bench",
+     "from": "exile_core:chemistry",
      "via": "part",
-     "what": "element nodes take the lab's sulfur, sea salt, saltpeter, quicklime",
-     "known": false,
+     "what": "each element node takes the lab's salt of its element: sulfur, quicklime, saltpeter and salt",
+     "known": true,
      "optional": false
     },
     {
-     "from": "butterflies:silk",
+     "from": "butterflies:bugs",
      "via": "part",
-     "what": "silk for the cobweb and the silk idol",
-     "known": false,
-     "optional": false
-    },
-    {
-     "from": "exile_tinkers:assembly",
-     "via": "part",
-     "what": "Hexalia's gear: twenty Tinkers prefabs built from its nodes, herbs and silk (the athame bleeds resin and carves the ritual brazier)",
-     "known": false,
+     "what": "silk moth silk (Hexalia's own silk merged into it) in the silk idol",
+     "known": true,
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_core:alchemy",
+     "via": "material",
+     "what": "its wild herbs are alchemy ingredients, each with its own path on the map; Hexalia's draughts and five new brews are keyed by them (alchemy_hexalia.py)"
+    },
+    {
+     "to": "exile_tinkers:assembly",
+     "via": "part",
+     "what": "Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497)"
+    }
+   ]
   },
   {
    "id": "horseman:riding",
@@ -11115,6 +11338,11 @@
      "to": "exile_tinkers:act0_tools",
      "via": "material",
      "what": "flint, stone"
+    },
+    {
+     "to": "exile_wilderness:ores",
+     "via": "place",
+     "what": "stone, deepslate and the outer End's end stone"
     },
     {
      "to": "satiscraftory:scanner",
@@ -13211,6 +13439,11 @@
      "what": "the modifier system"
     },
     {
+     "to": "exile_tinkers:assembly",
+     "via": "part",
+     "what": "Tinkers parts: blades, handles, plating and maille"
+    },
+    {
      "to": "farmersdelight:kitchen",
      "via": "gate",
      "what": "the Tinkers dagger is the knife on the cutting board"
@@ -14953,6 +15186,13 @@
      "what": "certus quartz in refined radiance (Act 7); the same hand-off is in the weave",
      "known": true,
      "optional": true
+    },
+    {
+     "from": "exile_wilderness:ores",
+     "via": "material",
+     "what": "cassiterite ore crushes on the wheels to crushed raw tin, like its Act 1 siblings (rule 3)",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
@@ -15723,6 +15963,11 @@
      "to": "minetorio:turrets",
      "via": "material",
      "what": "copper wire in the laser turret"
+    },
+    {
+     "to": "tconstruct:smeltery",
+     "via": "material",
+     "what": "electrum (#c:ingots/electrum is Crafts & Additions' ingot) melts to molten electrum; diamond grit melts to molten diamond"
     },
     {
      "to": "immersiveengineering:wires",
@@ -16645,6 +16890,13 @@
      "what": "mucus (eel slime) and shell fragments (quicklime) in the roster",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "hexalia:herbcraft",
+     "via": "material",
+     "what": "its wild herbs are alchemy ingredients, each with its own path on the map; Hexalia's draughts and five new brews are keyed by them (alchemy_hexalia.py)",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
@@ -16660,8 +16912,8 @@
     },
     {
      "to": "hexalia:herbcraft",
-     "via": "part",
-     "what": "herbs walk the map; Hexalia's effects are brews"
+     "via": "hook",
+     "what": "Hexalia's brew effects are Core brews on the Alchemy map; its own small cauldron is cut (rule 1)"
     }
    ]
   },
@@ -16780,6 +17032,11 @@
      "to": "exile_legends:chronicle",
      "via": "hook",
      "what": "boss kills"
+    },
+    {
+     "to": "exile_tinkers:molten",
+     "via": "material",
+     "what": "bellbronze, scorchsteel and cinderite, the boss metals"
     },
     {
      "to": "tconstruct:foundry",
@@ -16954,6 +17211,100 @@
      "to": "cgs:heavy_guns",
      "via": "gate",
      "what": "the assembly bench lays the gun plan"
+    }
+   ]
+  },
+  {
+   "id": "exile_tinkers:molten",
+   "family": "exile",
+   "mod": "exile_tinkers",
+   "modName": "Exile Tinkers",
+   "name": "Molten pack metals and the filled ingot mold",
+   "pillar": "make",
+   "act": 1,
+   "role": "A molten fluid for every pack metal Tinkers has none for (#1494: bellbronze, scorchsteel, cinderite, manasteel, terrasteel, elementium, froststeel, lithium, titanium and the rest), at Tinkers' units, so each melts and casts in the smeltery like Tinkers' own; and the one filled ingot mold, which holds whichever metal a spout poured into it.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "tconstruct:smeltery",
+     "via": "gate",
+     "what": "melted and cast in the smeltery at Tinkers' temperatures and units (90, 10 and 810 mB)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "molten_metals:pour",
+     "via": "part",
+     "what": "the iron ingot mold: filled by a spout it becomes the filled mold",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_frontier:bosses",
+     "via": "material",
+     "what": "bellbronze, scorchsteel and cinderite, the boss metals",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "chemlib:elements",
+     "via": "material",
+     "what": "lithium and titanium",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "botania:materials",
+     "via": "material",
+     "what": "manasteel, elementium, terrasteel and Gaia ingots (Acts 4-8)",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "rocketnautics:alloy",
+     "via": "material",
+     "what": "titanium alloy (Act 9)",
+     "known": true,
+     "optional": true
+    }
+   ],
+   "feeds": [
+    {
+     "to": "molten_metals:pour",
+     "via": "fluid",
+     "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes"
+    }
+   ]
+  },
+  {
+   "id": "exile_wilderness:ores",
+   "family": "exile",
+   "mod": "exile_wilderness",
+   "modName": "Exile Wilderness",
+   "name": "Cassiterite, echo ore and enderite ore",
+   "pillar": "explore",
+   "act": 1,
+   "role": "The pack's own ores, placed by exile-ores: cassiterite in stone, the one tin source (Act 1), echo ore in sculk-veined deepslate (Act 6) and enderite ore in the outer End's end stone (Act 8).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "stone, deepslate and the outer End's end stone",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "create:processing",
+     "via": "material",
+     "what": "cassiterite ore crushes on the wheels to crushed raw tin, like its Act 1 siblings (rule 3)"
+    },
+    {
+     "to": "chemlib:elements",
+     "via": "drop",
+     "what": "cassiterite breaks into ChemLib's tin oxide dust, smelted to tin"
     }
    ]
   },
@@ -17244,6 +17595,13 @@
      "from": "exile_core:stations",
      "via": "gate",
      "what": "both blocks are pieces of the Arcana bench",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:chemistry",
+     "via": "gate",
+     "what": "common ink is iron-gall ink made in the leaching tub at the Chemist's bench (#1124)",
      "known": true,
      "optional": false
     }
@@ -17643,9 +18001,22 @@
      "what": "molten adamant, energite and duratium (Act 7-8)",
      "known": true,
      "optional": true
+    },
+    {
+     "from": "exile_tinkers:molten",
+     "via": "fluid",
+     "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes",
+     "known": true,
+     "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_tinkers:molten",
+     "via": "part",
+     "what": "the iron ingot mold: filled by a spout it becomes the filled mold"
+    }
+   ]
   },
   {
    "id": "mowziesmobs:creatures",
@@ -18357,6 +18728,13 @@
      "what": "cobalt, rose gold, amethyst bronze and the Nether alloys grow as resource crops (Acts 7-8)",
      "known": true,
      "optional": true
+    },
+    {
+     "from": "createaddition:rolling",
+     "via": "material",
+     "what": "electrum (#c:ingots/electrum is Crafts & Additions' ingot) melts to molten electrum; diamond grit melts to molten diamond",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
@@ -18364,6 +18742,11 @@
      "to": "exile_frontier:reach_gates",
      "via": "gate",
      "what": "the Mega Foundry's foundry gate (the Kiln)"
+    },
+    {
+     "to": "exile_tinkers:molten",
+     "via": "gate",
+     "what": "melted and cast in the smeltery at Tinkers' temperatures and units (90, 10 and 810 mB)"
     },
     {
      "to": "minetorio:capsules",
@@ -22410,7 +22793,7 @@
   },
   {
    "id": "farmers_spell:gluttony",
-   "family": "magic",
+   "family": "food",
    "mod": "farmers_spell",
    "modName": "Farmer's Spell 'n Spell Book",
    "name": "The School of Gluttony and the arcane kitchen",
@@ -23421,6 +23804,11 @@
      "to": "botania:gaia",
      "via": "part",
      "what": "elementium and pixie dust in the Gaia pylons"
+    },
+    {
+     "to": "exile_tinkers:molten",
+     "via": "material",
+     "what": "manasteel, elementium, terrasteel and Gaia ingots (Acts 4-8)"
     }
    ]
   },
@@ -29482,6 +29870,11 @@
    ],
    "feeds": [
     {
+     "to": "exile_tinkers:molten",
+     "via": "material",
+     "what": "titanium alloy (Act 9)"
+    },
+    {
      "to": "rocketnautics:rockets",
      "via": "part",
      "what": "titanium alloy and resilient casing in every thruster"
@@ -31405,28 +31798,28 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 509,
-   "links": 1732,
+   "subsystems": 514,
+   "links": 1760,
    "mods": 262
   },
   "ledger": {
-   "rows": 23588,
+   "rows": 23704,
    "byChange": {
-    "keep": 10957,
-    "loot": 526,
-    "cut": 5589,
-    "hide": 2375,
-    "hook": 549,
+    "keep": 11018,
+    "loot": 531,
+    "cut": 5593,
+    "hide": 2389,
+    "hook": 568,
     "merge": 875,
     "retag": 50,
-    "recipe": 1602,
+    "recipe": 1611,
     "config": 85,
     "gate": 830,
-    "worldgen": 150
+    "worldgen": 154
    },
    "byActChange": {
     "1": {
-     "keep": 2080,
+     "keep": 2083,
      "hook": 74,
      "merge": 234,
      "hide": 408,
@@ -31439,79 +31832,79 @@
      "cut": 1
     },
     "2": {
-     "loot": 67,
+     "loot": 68,
      "merge": 74,
-     "keep": 1161,
-     "hook": 32,
+     "keep": 1186,
+     "hook": 38,
      "recipe": 118,
      "hide": 40,
-     "worldgen": 14,
+     "worldgen": 15,
      "config": 13,
      "gate": 47,
      "retag": 1
     },
     "4": {
-     "loot": 142,
+     "loot": 143,
      "merge": 93,
      "recipe": 202,
-     "keep": 1020,
-     "worldgen": 13,
-     "hook": 27,
+     "keep": 1028,
+     "worldgen": 14,
+     "hook": 29,
      "hide": 94,
      "gate": 116,
      "config": 14,
      "retag": 1
     },
     "5": {
-     "loot": 83,
-     "keep": 664,
+     "loot": 84,
+     "keep": 673,
      "hide": 151,
      "retag": 3,
      "recipe": 90,
      "config": 13,
      "gate": 85,
-     "hook": 35,
-     "worldgen": 20,
+     "hook": 37,
+     "worldgen": 21,
      "merge": 23
     },
     "8": {
-     "loot": 25,
-     "keep": 411,
+     "loot": 26,
+     "keep": 420,
      "recipe": 56,
      "gate": 142,
-     "hide": 139,
+     "hide": 138,
      "worldgen": 23,
      "config": 6,
      "merge": 78,
-     "hook": 68,
+     "hook": 70,
      "retag": 2,
      "cut": 4
     },
     "cut": {
-     "cut": 5577
+     "cut": 5581
     },
     "0": {
-     "hide": 1158,
-     "hook": 67,
+     "hide": 1168,
+     "hook": 72,
      "keep": 3778,
      "merge": 199,
      "loot": 51,
      "config": 23,
-     "recipe": 409,
+     "recipe": 410,
      "cut": 4,
      "gate": 9,
      "retag": 14,
      "worldgen": 25
     },
     "3": {
-     "keep": 997,
+     "keep": 1004,
      "merge": 60,
-     "hook": 45,
+     "hook": 47,
      "recipe": 150,
      "gate": 112,
      "hide": 203,
-     "loot": 41,
-     "worldgen": 18,
+     "loot": 42,
+     "worldgen": 19,
      "config": 10,
      "cut": 1,
      "retag": 10
@@ -31531,8 +31924,8 @@
     "7": {
      "keep": 374,
      "loot": 35,
-     "hide": 135,
-     "recipe": 92,
+     "hide": 136,
+     "recipe": 100,
      "worldgen": 4,
      "gate": 46,
      "config": 1,
@@ -31546,7 +31939,7 @@
      "recipe": 43,
      "keep": 151,
      "retag": 1,
-     "hide": 39,
+     "hide": 43,
      "gate": 141,
      "merge": 31
     },
@@ -31684,7 +32077,7 @@
      "2": 1
     },
     "fauna": {
-     "0": 277,
+     "0": 278,
      "1": 138,
      "5": 30,
      "3": 136,
@@ -31721,7 +32114,7 @@
      "9": 1
     },
     "frameworks": {
-     "0": 13,
+     "0": 19,
      "3": 7,
      "1": 10,
      "7": 6,
@@ -31757,6 +32150,15 @@
      "5": 4,
      "0": 10,
      "1": 11
+    },
+    "hunt": {
+     "2": 33,
+     "5": 13,
+     "3": 11,
+     "4": 12,
+     "8": 12,
+     "1": 3,
+     "0": 6
     },
     "immersive-engineering": {
      "5": 6,
@@ -31803,11 +32205,11 @@
      "9": 1
     },
     "materials": {
-     "0": 44,
+     "0": 47,
      "3": 41,
-     "9": 50,
-     "7": 50,
-     "8": 36,
+     "9": 54,
+     "7": 59,
+     "8": 35,
      "5": 42,
      "2": 53,
      "1": 135,

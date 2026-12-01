@@ -13,6 +13,9 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 
 | Consumer | Supplier | Recipes | Example parts |
 | --- | --- | --- | --- |
+| exile_core | aquamirae | 6 | `aquamirae:esca`, `aquamirae:jellyfish_jelly`, `aquamirae:luminescent_bubble` |
+| exile_core | crittersandcompanions | 4 | `crittersandcompanions:dragonfly_wing`, `crittersandcompanions:sea_bunny_slime_bottle` |
+| hexalia | chemlib | 3 | `chemlib:calcium_oxide_dust`, `chemlib:sodium_chloride_dust`, `chemlib:sulfur_dust` |
 
 ## Excluded
 

@@ -9274,10 +9274,6 @@
       "required": false
     },
     {
-      "id": "chemlib:aluminum_hydroxide_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:aluminum_nitrate",
       "required": false
     },
@@ -9287,10 +9283,6 @@
     },
     {
       "id": "chemlib:aluminum_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:aluminum_oxide_dust",
       "required": false
     },
     {
@@ -9939,10 +9931,6 @@
     },
     {
       "id": "chemlib:chromium_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:chromium_oxide_dust",
       "required": false
     },
     {
@@ -40387,6 +40375,74 @@
     },
     {
       "id": "molten_metals:unfired_ceramic_ingot_mold",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:diamond_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:diamond_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:entity_marker",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:foundry_placeholder",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:golden_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:golden_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:great_sword",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:guidebook",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:iron_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:iron_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:netherite_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:netherite_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:stone_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:stone_spear",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:test_sword",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:wooden_mace",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:wooden_spear",
       "required": false
     },
     {
