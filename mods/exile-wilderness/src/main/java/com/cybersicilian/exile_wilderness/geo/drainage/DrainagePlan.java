@@ -14,7 +14,8 @@ import java.util.Arrays;
  *   reaches {@code streamArea} carries a stream, wider the more it carries.</li>
  *   <li><b>Lakes</b>: a basin (cells the flood had to fill) holds a lake when a stream runs through it or it is deep
  *   and wide enough, standing at its brim unless that is more than {@code lakeMaxDepth} over its floor or would cover
- *   more than {@code lakeMaxCells}. Sea-level water shut in by land stays at sea level.</li>
+ *   more than {@code lakeMaxCells}. Sea-level water shut in by land stays at sea level. Each lake drains out at one
+ *   outlet, and the dry ground of its basin runs into it ({@link LakeOutlets}).</li>
  *   <li><b>Levels</b>: a wet cell's water top is its fill, never above a lake capped upstream, never above anything
  *   upstream of it, so water only ever runs level or down.</li>
  * </ul>
@@ -95,6 +96,18 @@ public final class DrainagePlan {
             }
         }
 
+        // Each lake drains out at one outlet; gather the rain again along the routes that leaves (#1625).
+        int[] heads = LakeOutlets.route(g, parent, order, basin,
+                k -> lake[k] != DRY && (g.top(k) < lake[k] || g.water(k)));
+        Arrays.fill(acc, 0f);
+        for (int cell : heads) {
+            if (parent[cell] == PriorityFlood.SEA) {
+                continue;
+            }
+            acc[cell] += rain == null ? 1f : (float) Math.max(c.dryFloor(), rain[cell]);
+            acc[parent[cell]] += acc[cell];
+        }
+
         int[] level = new int[n];
         Arrays.fill(level, DRY);
         int[] inflow = new int[n];
@@ -104,8 +117,7 @@ public final class DrainagePlan {
         int lakeCells = 0;
         int wet = 0;
         int buried = 0;
-        for (int k = order.length - 1; k >= 0; k--) {
-            int cell = order[k];
+        for (int cell : heads) {
             if (parent[cell] == PriorityFlood.SEA || fill[cell] <= sea) {
                 continue; // open sea, or water already level with it
             }

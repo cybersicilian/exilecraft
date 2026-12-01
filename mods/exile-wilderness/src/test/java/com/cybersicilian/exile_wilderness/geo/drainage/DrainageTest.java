@@ -115,6 +115,38 @@ class DrainageTest {
         assertDrains(plan);
     }
 
+    /**
+     * A lake below its brim pours out along one line, not a sheet: one pool cell leaves the pool, and every other wet
+     * cell lies on that outlet's way to the sea (#1625). The flood crosses the crater's dry shelf in parallel lines,
+     * which each used to carry water.
+     */
+    @Test
+    void aLakeBelowItsBrimPoursOutAlongOneLine() {
+        DrainageGrid g = grid(400, 16, DrainageTest::crater);
+        DrainagePlan plan = DrainagePlan.solve(g, null, config(1e9, 4));
+        java.util.function.IntPredicate pool = k -> plan.lake(k) != DrainagePlan.DRY && g.top(k) < plan.lake(k);
+        int outlet = -1;
+        int exits = 0;
+        for (int k = 0; k < g.cells(); k++) {
+            if (pool.test(k) && !pool.test(plan.parent(k))) {
+                exits++;
+                outlet = k;
+            }
+        }
+        assertEquals(1, exits, "cells leaving the pool");
+        java.util.Set<Integer> way = new java.util.HashSet<>();
+        for (int c = outlet; !plan.sea(c); c = plan.parent(c)) {
+            way.add(c);
+        }
+        for (int k = 0; k < g.cells(); k++) {
+            if (plan.wet(k) && !pool.test(k) && !plan.sea(k)) {
+                assertTrue(way.contains(k), "wet cell " + k + " off the outlet's way");
+            }
+        }
+        assertTrue(plan.stats.buriedCells() > 0, "the outflow still tunnels through the rim");
+        assertDrains(plan);
+    }
+
     @Test
     void seaWaterShutInByLandKeepsSeaLevelAndDrainsUnderIt() {
         // A pool below sea level in the middle of a high plateau.
