@@ -1172,3 +1172,33 @@ Defaults taken (no card) for Terra Curio's 181 ids (`ledger/accessories.csv`): 2
 5. **The crystal-wood tree** keeps its wood set (Logging 1, carpentry bench) and its cabinet (Construction 5) as one
    more wood. The sniffer eggshell knife is cut with the knives. The eggshell slice, the cherry-blossom block and the
    spoon's and basket's model states are hidden.
+
+## Twilight Delight into the food family (#1296)
+
+1. **It cooks the Twilight Forest's larder, and each dish sits in the act of its zone.** The fallback is Act 4 (the
+   portal opens after the Foundry Keeper), kitchen, Cooking 22. The dishes of the Labyrinth, the Hydra and the Knight
+   Phantoms (meef, minoshroom tomahawk, hydra, maze wafers, phantom bones) are Act 5, Cooking 30. The dishes of the
+   Ur-Ghast, the yetis and the Snow Queen (ghast, experiments 110 and 113, yeti, glacier, aurora, fragile snowflake)
+   are Act 6, Cooking 38. Nutrition is in `exile/foods/twilightdelight.json`, read from the recipes by
+   `dish_stats.Kitchen`. The drops are set by hand, and the lily-chicken and ghastling-mousse feasts are held to a
+   feast's size. Eat effects are stripped.
+2. **The ironwood tree is cut (rule 5).** Its log drops raw ironwood and its leaves drop steeleaf ingots, which makes
+   it an infinite metal farm at Act 4. The log and sapling point at raw ironwood and the leaves at the steeleaf ingot.
+   Disabling the sapling's sources is #1298.
+3. **Dishes that need what the pack cuts are cut, each with a kept sibling.**
+   - The oreberry jellies and the raw-metal ice cream need oreberries; the raspberry jelly stands in.
+   - Glacier ice tea needs arctic fur; the glacier popsicle stands in.
+   - The chaos ink drinks need a scepter; the Lich's chaos stew stays.
+   - Delicious in Maze is served in a phantom helmet; the Tomb of the Phantom stands in.
+   - Naga chips need the diamond minotaur axe; the raw naga piece stands in.
+   - The Twilight Spring (iced water with ironwood) has no use.
+
+   The trophy recipes lose their cut results. The alpha yeti's trophy (fur, ice bombs) and the phantom-armour salvage
+   are removed. The knight phantom's trophy now gives only phantom bones, and the Snow Queen's trophy no longer gives a
+   glass sword (`recipe_rules/twilightdelight.json`, `data/twilightdelight/recipe/cutting`).
+4. **Thirteen ice creams and milkshakes are hidden, not cut.** Their recipes need Neapolitan, which the pack lacks.
+   Re-routing them onto Trail&Tales' ice bucket is #1298.
+5. **One stove, one pot, one knife, no extra gear.** The maze stove and the fiery cooking pot are cut for Farmer's
+   Delight's. The five knives are cut for the Tinkers dagger. The antler bow is cut for the Tinkers longbow, and the
+   teardrop and wrought-iron swords for the Tinkers sword (the gear family may make prefabs of them). The guide book
+   is hidden. The Twilight rich soil is a `hook` for Exile Core's soil nitrogen, as Farmer's Delight's is.

@@ -53482,6 +53482,186 @@
       "required": false
     },
     {
+      "id": "twilightdelight:antler_bow",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_0",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_1",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_2",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:aurora_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:aurora_milkshake",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:book",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage1",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage2",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage3",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:copper_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:delicious_in_maze",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:essence_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:fiery_cooking_pot",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:fiery_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:glacier_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:glacier_ice_tea",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:glacier_milkshake",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:gold_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ice_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:iron_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_leaves",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_log",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:knightmetal_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:maze_stove",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:naga_chip",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:nether_berry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:overworld_berry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:phytochemical_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:phytochemical_milkshake",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:plate_of_delicious_in_maze",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:rainbow_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:raw_metal_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:refreshing_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:steeleaf_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:teardrop_sword",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:torchberry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:torchberry_milkshake",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:twilight_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:twilight_spring",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:wrought_iron_sword",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:wrought_iron_sword_base",
+      "required": false
+    },
+    {
       "id": "twilightforest:adherent_spawn_egg",
       "required": false
     },

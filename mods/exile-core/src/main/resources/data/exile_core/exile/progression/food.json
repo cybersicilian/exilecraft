@@ -24870,6 +24870,1946 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "twilightdelight:antler",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:antler_bow",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_0",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_1",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_2",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:antler_wine",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_cake_slice",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:aurora_milkshake",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:aurora_pie",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_pie_slice",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_snowflake_cheese_sandwich",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_snowflake_crystal_dumplings",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_snowflake_ricecake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:aurora_snowflake_yogurt",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:berry_stick",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:black_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:black_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:black_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:black_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:blackberry_jelly",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:blightberry_jelly",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:blue_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:blue_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:blue_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:blue_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:blueberry_jelly",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:book",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:borer_tear_soup",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:bowl_of_chaos_stew",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:bowl_of_ghastling_mousse_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:bowl_of_yeti_borscht",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:brown_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:brown_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:brown_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:brown_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:canopy_cabinet",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage1",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage2",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage3",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:chaos_stew_block",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:chocolate_113",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:chocolate_wafer",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_helmet_crab_claw",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_insect",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_meef_slice",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_naga_meat",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_naga_piece",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_tomahawk_smeak",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_tomahawk_smeaxe",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_venison_rib",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_yeti_meat",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cooked_yeti_meat_slice",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:copper_berry_jelly",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:crab_claw_pasta",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cyan_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cyan_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cyan_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:cyan_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:dark_cabinet",
+      "act": 5,
+      "change": "keep",
+      "skill": "construction",
+      "level": 30,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "twilightdelight:deadbug_stick",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:delicious_in_maze",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:duskberry_jelly",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:essence_berry_jelly",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:experiment_110",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:experiment_113",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:fiddlehead_clump",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming",
+      "level": 22
+    },
+    {
+      "id": "twilightdelight:fiddlehead_clump_upper",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming",
+      "level": 22
+    },
+    {
+      "id": "twilightdelight:fiery_blood_curd",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:fiery_cooking_pot",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:fiery_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:fiery_snakes_block",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:fragile_snowflake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:fried_hydra_chop",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:fried_insect",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:ghast_brain_salad",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:ghast_burger",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:ghast_tentacle_salad",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:ghastling_mousse_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glacier_apple",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glacier_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glacier_cake_slice",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glacier_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:glacier_ice_tea",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:glacier_milkshake",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:glacier_popsicle",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glow_113",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glow_venison_rib_with_pasta",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glowing_curry_rice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:glowstew",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:gold_berry_jelly",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:gray_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:gray_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:gray_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:gray_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:green_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:green_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:green_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:green_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:grilled_ghast",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:grilled_tomahawk_smeak",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:helmet_crab_claw",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:honey_113",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:hydra_burger",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:hydra_piece",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:hydra_skewer",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:hydra_stew",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:hydra_stuffed_potato",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:ice_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:insect_roll",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:iron_berry_jelly",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:ironwood_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:ironwood_leaves",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:ironwood_log",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:ironwood_sapling",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:jack_phantom",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:knightmetal_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:light_blue_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:light_blue_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:light_blue_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:light_blue_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:light_gray_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:light_gray_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:light_gray_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:light_gray_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:lily_chicken_block",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:lime_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:lime_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:lime_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:lime_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:liveroot_pork_fried_rice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:liveroot_venison_noodle_soup",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:magenta_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:magenta_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:magenta_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:magenta_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:magic_cake_scroll",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:maloberry_jelly",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:mangrove_cabinet",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "twilightdelight:maze_slime_wafer",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:maze_stove",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:meef_wellington_block",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:meef_wrap",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:milky_113",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:mining_cabinet",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "twilightdelight:mushgloom_colony",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming",
+      "level": 22
+    },
+    {
+      "id": "twilightdelight:mushgloom_meef_pasta",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:mushgloom_sauce",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:naga_chip",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:naga_meatball_congee",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:naga_skewers",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:naga_stew",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:nether_berry_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:omazeo",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:orange_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:orange_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:orange_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:orange_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:overworld_berry_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:phantom_bone",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:phantom_bone_broth",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:phantom_energy_bar",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:phytochemical_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:phytochemical_cake_slice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:phytochemical_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:phytochemical_juice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:phytochemical_milkshake",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:pink_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:pink_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:pink_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:pink_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:plate_of_delicious_in_maze",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:plate_of_fiery_snakes",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:plate_of_lily_chicken",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:plate_of_meef_wellington",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:plate_of_saucy_grilled_naga",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:purple_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:purple_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:purple_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:purple_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:rainbow_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:raspberry_jelly",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_insect",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_meef_slice",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_metal_ice_cream",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:raw_naga_meat",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_naga_piece",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_tomahawk_smeak",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_tomahawk_smeaxe",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_venison_rib",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_yeti_meat",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:raw_yeti_meat_slice",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:red_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:red_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:red_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:red_thread_pasta",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:red_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:redcanp",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:refreshing_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:regret_soup",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:saucy_grilled_naga_block",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:skyberry_jelly",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:slime_wafer",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:sorting_cabinet",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "twilightdelight:steeleaf_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:stingberry_jelly",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:stuffed_crab_claw",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:tear_drink",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:teardrop_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:thickcut_ghast_fries",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:thorn_rose_tea",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:thousand_plant_stew",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:time_cabinet",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "twilightdelight:tomato_sauce_113",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:tomb_of_the_phantom",
+      "act": 5,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberries_crate",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberry_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberry_cake_slice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberry_cookie",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberry_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:torchberry_juice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberry_milkshake",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:torchberry_pie",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberry_pie_slice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:torchberry_venison_sandwich",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:transformation_cabinet",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "twilightdelight:twilight_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:twilight_cake_slice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:twilight_ice_cream",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "twilightdelight:twilight_oak_cabinet",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "twilightdelight:twilight_rich_soil",
+      "act": 4,
+      "change": "hook",
+      "skill": "farming",
+      "level": 22
+    },
+    {
+      "id": "twilightdelight:twilight_rich_soil_farmland",
+      "act": 4,
+      "change": "hook",
+      "skill": "farming",
+      "level": 22
+    },
+    {
+      "id": "twilightdelight:twilight_salad",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:twilight_spring",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:velvet_antler_slice",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:velvet_antler_stewed_chicken_soup",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:white_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:white_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:white_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:white_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:witchcraft_bone",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:witchcraft_bone_broth",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:witchcraft_bone_meal",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:wrought_iron_sword",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:wrought_iron_sword_base",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightdelight:yellow_aurora_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:yellow_glacier_candle_cake",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:yellow_phytochemical_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:yellow_torchberry_candle_cake",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:yeti_borscht",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:yeti_meat_stew",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:yeti_pemmican",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:yeti_shredded_meat_hand_pulled_rice",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "twilightdelight:yeti_wrap",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
       "id": "ubesdelight:arroz_caldo",
       "act": 1,
       "change": "keep",
