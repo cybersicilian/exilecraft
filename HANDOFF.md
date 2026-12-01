@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 15:02 MST, by local-agent-mode-eng-journal: The overworld is a sphere of radius 3,189 (Ian, 2026-12-01; #1598, 5d2b72fb): the map is its azimuthal-equidistant projection round the Foundry, the rim at pi x 3,189 = 10,019 is the south pole, and sailing past it brin… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 15:06 MST, by local-agent-mode-eng-journal: Seas by shape and named islands and lands (#1602), Exile Wilderness geo/: SeaShape reads a sea region as a sea, bay, strait or the open deeps (RegionKind BAY, STRAIT, DEEPS; kind.water()), each with forms per voice, plu… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -269,6 +269,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 15:06 MST** · local-agent-mode-eng-journal · `h-eba47e` — Seas by shape and named islands and lands (#1602), Exile Wilderness geo/: SeaShape reads a sea region as a sea, bay, strait or the open deeps (RegionKind BAY, STRAIT, DEEPS; kind.water()), each with forms per voice, plus more sea forms; Regions.stem redraws a… **Next:** #1604 (one game slot): look at islands, sea kinds and land discovery in a world. **Issues:** opened #1602, #1603, #1604, #1605; closed #1602.
+- **2026-12-01 15:06 MST** · local-agent-mode-eng-journal · `h-5c3831` — Merged every finished branch and worktree into main (realms rules core d1423c9d, #1419; the rest were already there) and made main load as a whole pack. **Next:** Ian plays the installed profile. **Issues:** opened #1544.
 - **2026-12-01 15:02 MST** · local-agent-mode-eng-journal · `h-56a99e` — The overworld is a sphere of radius 3,189 (Ian, 2026-12-01; #1598, 5d2b72fb): the map is its azimuthal-equidistant projection round the Foundry, the rim at pi x 3,189 = 10,019 is the south pole, and sailing past it brings you back in on the opposite bearing h… **Next:** #1551 (one game slot): in a fresh world, sail, swim and fly past 10,019 on a few bearings and check you come in on the opposite one heading for the Foundry with no chunk wait; the coast falls to sea… **Issues:** opened #1598, #1599, #1600.
 <!-- /composite:deltas -->
 
