@@ -1,14 +1,20 @@
 {
-  "parent": "exile_frontier:foundry_keeper/keeper",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "parent": "exile_frontier:warden/gimbal",
   "display": {
     "icon": {
-      "id": "minecraft:obsidian"
+      "id": "minecraft:glowstone"
     },
     "title": {
-      "translate": "exile_frontier.adv.foundry_keeper.nether"
+      "translate": "exile_frontier.adv.warden.aether"
     },
     "description": {
-      "translate": "exile_frontier.adv.foundry_keeper.nether.desc"
+      "translate": "exile_frontier.adv.warden.aether.desc"
     },
     "frame": "goal",
     "show_toast": true,
@@ -19,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:where",
       "conditions": {
-        "dimension": "minecraft:the_nether"
+        "dimension": "aether:the_aether"
       }
     }
   },

@@ -23,11 +23,23 @@
         "match": "descent|cast_lock|keeper_seal",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/gearwork_heart"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

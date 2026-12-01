@@ -5,16 +5,16 @@
       "modid": "alexsmobs"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/outer_end",
+  "parent": "exile_frontier:above_the_sky/outer_end",
   "display": {
     "icon": {
       "id": "alexsmobs:void_worm_eye"
     },
     "title": {
-      "translate": "exile_frontier.adv.ender_dragon.void_worm"
+      "translate": "exile_frontier.adv.above_the_sky.void_worm"
     },
     "description": {
-      "translate": "exile_frontier.adv.ender_dragon.void_worm.desc"
+      "translate": "exile_frontier.adv.above_the_sky.void_worm.desc"
     },
     "frame": "challenge",
     "show_toast": true,

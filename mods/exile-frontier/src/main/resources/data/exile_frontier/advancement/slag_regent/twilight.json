@@ -5,16 +5,16 @@
       "modid": "twilightforest"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/root",
+  "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
       "id": "twilightforest:naga_scale"
     },
     "title": {
-      "translate": "exile_frontier.adv.foundry_keeper.twilight"
+      "translate": "exile_frontier.adv.slag_regent.twilight"
     },
     "description": {
-      "translate": "exile_frontier.adv.foundry_keeper.twilight.desc"
+      "translate": "exile_frontier.adv.slag_regent.twilight.desc"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -34,6 +34,15 @@
         "match": "twilightforest:naga",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/scorchsteel"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -42,6 +51,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

@@ -21,7 +21,10 @@
       "conditions": {
         "advancements": [
           "exile_frontier:slag_regent/root",
+          "exile_frontier:slag_regent/scorchsteel",
+          "exile_frontier:slag_regent/kindled",
           "exile_frontier:slag_regent/regent",
+          "exile_frontier:slag_regent/lens",
           "exile_frontier:slag_regent/orrery"
         ],
         "any": false

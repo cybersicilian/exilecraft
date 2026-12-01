@@ -273,6 +273,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:gearwork_heart",
+      "act": 3,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "act": -1,
       "change": "cut"
@@ -290,7 +295,7 @@
     {
       "id": "exile_frontier:kindled_crucible",
       "act": 5,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "exile_frontier:mossy_forge_bricks",
@@ -373,9 +378,14 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:splinter_core",
+      "act": 2,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:storm_lens",
       "act": 5,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "exile_frontier:tolling_ring_spawn_egg",

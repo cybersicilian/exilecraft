@@ -1,0 +1,33 @@
+{
+  "parent": "exile_frontier:ender_dragon/nether_star",
+  "display": {
+    "icon": {
+      "id": "minecraft:beacon"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.beacon"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.beacon.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "minecraft:beacon",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -3608,7 +3608,7 @@ Ian asked for a node map of Act 0 ending in a first capstone ([acts/act-0-landfa
 then: "The boss fight should be the culmination of the act, not the start of the next act."
 
 1. **An act ends on its boss.** The kill is the act tab's last required node (challenge frame); the boss's drop heads
-   the next tab. Applied to Acts 0-1 (Bellbronze now opens Act 2); Acts 2-10 are #1326.
+   the next tab. Applied to Acts 0-1 (Bellbronze now opens Act 2), then Acts 2-9 (#1326, [design-calls-sweep-1130.md](design-calls-sweep-1130.md)).
 2. **Act 0's capstone is the first machine** (`turning`, "The wheel turns", challenge frame), since Act 0 has no boss.
    The Cracked Tuning Fork moved to Act 1: its recipe takes brass (iron without Create), so the Ring comes after the
    smeltery and the press, both now required.

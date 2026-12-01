@@ -5,16 +5,16 @@
       "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:wither/wither_falls",
+  "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
       "id": "ae2:certus_quartz_crystal"
     },
     "title": {
-      "translate": "exile_frontier.adv.wither.network"
+      "translate": "exile_frontier.adv.wither.certus"
     },
     "description": {
-      "translate": "exile_frontier.adv.wither.network.desc"
+      "translate": "exile_frontier.adv.wither.certus.desc"
     },
     "frame": "goal",
     "show_toast": true,
@@ -36,20 +36,13 @@
         "count": 1
       }
     },
-    "c2": {
-      "trigger": "exile_core:hint",
+    "after": {
+      "trigger": "exile_core:earned",
       "conditions": {
-        "trigger": "place",
-        "match": "ae2:controller",
-        "count": 1
-      }
-    },
-    "c3": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "ae2:drive",
-        "count": 1
+        "advancements": [
+          "exile_frontier:wither/heart_of_the_deep"
+        ],
+        "any": false
       }
     }
   },
@@ -61,10 +54,7 @@
       "c1"
     ],
     [
-      "c2"
-    ],
-    [
-      "c3"
+      "after"
     ]
   ]
 }

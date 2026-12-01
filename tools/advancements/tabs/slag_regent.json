@@ -7,82 +7,101 @@
   "icon": "exile_frontier:kindled_crucible",
   "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
   "nodes": {
-    "regent": {
-      "after": [
-        "exile_frontier:foundry_keeper/scorchsteel"
-      ],
-      "frame": "challenge",
-      "icon": "exile_frontier:kindled_crucible",
-      "title": "The Slag Regent",
-      "description": "Past the Foundry the Nether forges still burn, kept hot by an overseer made of their own slag. A crucible kindled in that heat would call it.",
+    "scorchsteel": {
+      "frame": "goal",
+      "icon": "exile_frontier:scorchsteel_ingot",
+      "title": "Scorchsteel",
+      "description": "Steel the Keeper's furnaces made, harder than anything I've cast myself. And the crucible it tended is still warm.",
       "criteria": [
         {
           "kind": "have",
-          "match": "exile_frontier:kindled_crucible"
-        },
-        {
-          "kind": "kill",
-          "match": "exile_frontier:slag_regent"
+          "match": "exile_frontier:keepers_crucible"
         },
         {
           "kind": "have",
-          "match": "exile_frontier:cinderite_ingot"
+          "match": "exile_frontier:scorchsteel_ingot"
         }
       ]
     },
-    "orrery": {
-      "after": [
-        "exile_frontier:foundry_keeper/keeper"
-      ],
-      "frame": "challenge",
-      "icon": "exile_frontier:storm_lens",
-      "title": "The Gale Orrery",
-      "description": "In thunderstorms on the high peaks a brass orrery spins wild, reading stars that already fell. A lens held up to the lightning would bring it in close.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_frontier:storm_lens"
-        },
-        {
-          "kind": "kill",
-          "match": "exile_frontier:gale_orrery"
-        },
-        {
-          "kind": "have",
-          "match": "exile_frontier:orrery_gimbal"
-        }
-      ]
-    },
-    "aether": {
-      "parent": "orrery",
+    "nether": {
       "frame": "goal",
       "required": false,
-      "icon": "minecraft:glowstone",
-      "title": "Above the clouds",
-      "description": "The storm cleared, and past where it was there's another sky. Something bright and still, framed like a door, might open onto it.",
+      "icon": "minecraft:obsidian",
+      "title": "Into the Nether",
+      "description": "The Keeper's fall cracked something open. Past a frame of black glass, lit, there's somewhere hotter than the foundry.",
       "criteria": [
         {
           "kind": "dimension",
-          "match": "aether:the_aether"
+          "match": "minecraft:the_nether"
+        }
+      ],
+      "after": [
+        "scorchsteel"
+      ]
+    },
+    "foundry": {
+      "parent": "nether",
+      "frame": "goal",
+      "required": false,
+      "icon": "tconstruct:foundry_controller",
+      "title": "A hotter foundry",
+      "description": "The smeltery can't get hot enough for what's down here. Scorched brick round a fiercer controller might melt it, and mix metals the smeltery can't.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:foundry_controller"
         }
       ]
     },
-    "aether_dungeons": {
-      "parent": "aether",
-      "frame": "challenge",
+    "fortress": {
+      "parent": "nether",
       "required": false,
-      "icon": "aether:sentry_stone",
-      "title": "The Slider",
-      "description": "A bronze vault in the clouds, and in it a block of stone that moves when I'm not looking, hard and fast.",
+      "icon": "minecraft:nether_bricks",
+      "title": "Black brick halls",
+      "description": "Out over the lava there are bridges of dark brick that nobody here built. Whoever did left their dead on guard.",
       "criteria": [
         {
-          "kind": "kill",
-          "match": "aether:slider"
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "minecraft:fortress"
+                  }
+                }
+              }
+            ]
+          }
         }
+      ]
+    },
+    "twilight": {
+      "frame": "challenge",
+      "hidden": true,
+      "required": false,
+      "icon": "twilightforest:naga_scale",
+      "title": "The Naga",
+      "description": "A pool ringed with flowers opened onto a forest of endless dusk. Something long and scaled guards a courtyard there.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "twilightforest:twilight_forest"
+        },
+        {
+          "kind": "kill",
+          "match": "twilightforest:naga"
+        }
+      ],
+      "after": [
+        "scorchsteel"
       ]
     },
     "rails": {
-      "parent": "regent",
       "required": false,
       "icon": "create:track_station",
       "title": "Running a line",
@@ -114,6 +133,60 @@
           "match": "irons_spellbooks:dead_king"
         }
       ]
+    },
+    "kindled": {
+      "after": [
+        "nether"
+      ],
+      "icon": "exile_frontier:kindled_crucible",
+      "title": "A kindled crucible",
+      "description": "The Keeper's crucible, packed with magma cream and a bead of cobalt from the Nether's veins, glows again. Somewhere past the Foundry a great furnace has gone cold.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:kindled_crucible"
+        }
+      ]
+    },
+    "regent": {
+      "frame": "challenge",
+      "icon": "exile_frontier:kindled_crucible",
+      "title": "The Slag Regent",
+      "description": "Past the Foundry the Nether forges still burn, kept hot by an overseer made of their own slag. Used at the cold furnace's mouth, the kindled crucible wakes it.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:slag_regent"
+        }
+      ],
+      "parent": "kindled"
+    },
+    "lens": {
+      "after": [
+        "nether"
+      ],
+      "icon": "exile_frontier:storm_lens",
+      "title": "A storm lens",
+      "description": "Glass in a cobalt frame round a lightning rod. Held up in a storm, high enough, it would draw the lightning down to one point.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:storm_lens"
+        }
+      ]
+    },
+    "orrery": {
+      "frame": "challenge",
+      "icon": "exile_frontier:storm_lens",
+      "title": "The Gale Orrery",
+      "description": "In thunderstorms on the high peaks a brass orrery spins wild, reading stars that already fell. The lens held to the lightning brings it in close.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:gale_orrery"
+        }
+      ],
+      "parent": "lens"
     }
   }
 }

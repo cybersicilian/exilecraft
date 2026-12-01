@@ -21,9 +21,12 @@
       "conditions": {
         "advancements": [
           "exile_frontier:ender_dragon/root",
+          "exile_frontier:ender_dragon/nether_star",
+          "exile_frontier:ender_dragon/beacon",
+          "exile_frontier:ender_dragon/network",
           "exile_frontier:ender_dragon/eyes",
-          "exile_frontier:ender_dragon/dragon_falls",
-          "exile_frontier:ender_dragon/outer_end"
+          "exile_frontier:ender_dragon/shipyard",
+          "exile_frontier:ender_dragon/dragon_falls"
         ],
         "any": false
       }

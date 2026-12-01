@@ -28,6 +28,17 @@
         "match": "minecraft:ender_dragon",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/beacon",
+          "exile_frontier:ender_dragon/network",
+          "exile_frontier:ender_dragon/shipyard"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -36,6 +47,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

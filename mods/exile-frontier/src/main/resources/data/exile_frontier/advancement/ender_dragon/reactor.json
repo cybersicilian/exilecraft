@@ -5,7 +5,7 @@
       "modid": "oritech"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/dragon_falls",
+  "parent": "exile_frontier:ender_dragon/root",
   "display": {
     "icon": {
       "id": "oritech:reactor_controller"

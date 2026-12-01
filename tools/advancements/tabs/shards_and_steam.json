@@ -120,6 +120,27 @@
           "trigger": "minecraft:hero_of_the_village"
         }
       ]
+    },
+    "matriarch": {
+      "parent": "steam",
+      "after": [
+        "steam",
+        "grey_metals",
+        "heart_of_the_sea"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:splinter_core"
+      ],
+      "icon": "exile_frontier:splinter_core",
+      "title": "The Splinter Matriarch",
+      "description": "Hearts of violet glass chime in the Dissonance, down in their hollows. Break the third and something answers, dropping on a line of silk to string its web across the bowl.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:splinter_matriarch"
+        }
+      ]
     }
   }
 }

@@ -4,7 +4,7 @@
   "pattern": [ " G ", "CRC", " C " ],
   "key": {
     "G": { "item": "minecraft:glass" },
-    "C": { "item": "minecraft:copper_ingot" },
+    "C": { "tag": "c:ingots/cobalt" },
     "R": { "item": "minecraft:lightning_rod" }
   },
   "result": { "id": "exile_frontier:storm_lens", "count": 1 }

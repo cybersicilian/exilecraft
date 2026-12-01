@@ -5,7 +5,7 @@
       "modid": "oritech"
     }
   ],
-  "parent": "exile_frontier:wither/wither_falls",
+  "parent": "exile_frontier:wither/root",
   "display": {
     "icon": {
       "id": "oritech:powered_furnace_block"
@@ -29,11 +29,23 @@
         "match": "oritech:powered_furnace_block|oritech:pulverizer_block|oritech:centrifuge_block|oritech:assembler_block|oritech:foundry_block",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/heart_of_the_deep"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "deeperdarker"
+    }
+  ],
+  "parent": "exile_frontier:wither/root",
+  "display": {
+    "icon": {
+      "id": "deeperdarker:heart_of_the_deep"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.heart_of_the_deep"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.heart_of_the_deep.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "deeperdarker:heart_of_the_deep",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

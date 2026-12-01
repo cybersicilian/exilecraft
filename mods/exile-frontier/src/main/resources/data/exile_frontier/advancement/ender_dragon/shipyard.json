@@ -5,7 +5,7 @@
       "modid": "celestech"
     }
   ],
-  "parent": "exile_frontier:ender_dragon/dragon_falls",
+  "parent": "exile_frontier:ender_dragon/root",
   "display": {
     "icon": {
       "id": "celestech:rocket_shipyard"
@@ -36,6 +36,15 @@
         "match": "celestech:mission_tablet",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/nether_star"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -44,6 +53,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

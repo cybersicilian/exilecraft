@@ -2,15 +2,23 @@
   "root": "exile_frontier:slag_regent/root",
   "act": 5,
   "nodes": [
-    "exile_frontier:slag_regent/regent",
-    "exile_frontier:slag_regent/orrery",
-    "exile_frontier:slag_regent/aether",
-    "exile_frontier:slag_regent/aether_dungeons",
+    "exile_frontier:slag_regent/scorchsteel",
+    "exile_frontier:slag_regent/nether",
+    "exile_frontier:slag_regent/foundry",
+    "exile_frontier:slag_regent/fortress",
+    "exile_frontier:slag_regent/twilight",
     "exile_frontier:slag_regent/rails",
-    "exile_frontier:slag_regent/dead_king"
+    "exile_frontier:slag_regent/dead_king",
+    "exile_frontier:slag_regent/kindled",
+    "exile_frontier:slag_regent/regent",
+    "exile_frontier:slag_regent/lens",
+    "exile_frontier:slag_regent/orrery"
   ],
   "required": [
+    "exile_frontier:slag_regent/scorchsteel",
+    "exile_frontier:slag_regent/kindled",
     "exile_frontier:slag_regent/regent",
+    "exile_frontier:slag_regent/lens",
     "exile_frontier:slag_regent/orrery"
   ],
   "notes": {},

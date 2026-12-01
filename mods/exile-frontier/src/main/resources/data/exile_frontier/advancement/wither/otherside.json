@@ -5,16 +5,16 @@
       "modid": "deeperdarker"
     }
   ],
-  "parent": "exile_frontier:warden/warden_falls",
+  "parent": "exile_frontier:wither/heart_of_the_deep",
   "display": {
     "icon": {
       "id": "deeperdarker:heart_of_the_deep"
     },
     "title": {
-      "translate": "exile_frontier.adv.warden.otherside"
+      "translate": "exile_frontier.adv.wither.otherside"
     },
     "description": {
-      "translate": "exile_frontier.adv.warden.otherside.desc"
+      "translate": "exile_frontier.adv.wither.otherside.desc"
     },
     "frame": "goal",
     "show_toast": true,

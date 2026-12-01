@@ -43,7 +43,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/wither_falls"
+          "exile_frontier:ender_dragon/nether_star"
         ],
         "any": false
       }

@@ -3,13 +3,39 @@
   "mod": "exile_frontier",
   "act": 7,
   "title": "The Wither",
-  "description": "A star from the Nether over a beacon, and a network that knows where everything is.",
+  "description": "The deep city's heart still beats, certus grows in the pool, and in the Nether three skulls wait for the sand.",
   "icon": "minecraft:wither_skeleton_skull",
   "background": "exile_core:textures/gui/advancements/backgrounds/wither.png",
   "nodes": {
+    "heart_of_the_deep": {
+      "frame": "goal",
+      "icon": "deeperdarker:heart_of_the_deep",
+      "title": "The Heart of the Deep",
+      "description": "The Warden left something that still beats, slow and loud, the only sound in the city.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "deeperdarker:heart_of_the_deep"
+        }
+      ]
+    },
+    "otherside": {
+      "parent": "heart_of_the_deep",
+      "frame": "goal",
+      "required": false,
+      "icon": "deeperdarker:heart_of_the_deep",
+      "title": "The Otherside",
+      "description": "Set in the frame at the city's heart, the Warden's heart might open what the city was built to keep shut.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "deeperdarker:otherside"
+        }
+      ]
+    },
     "three_skulls": {
       "after": [
-        "exile_frontier:warden/warden_falls"
+        "heart_of_the_deep"
       ],
       "icon": "minecraft:wither_skeleton_skull",
       "title": "Three Skulls",
@@ -27,42 +53,13 @@
         }
       ]
     },
-    "wither_falls": {
-      "parent": "three_skulls",
-      "frame": "challenge",
-      "icon": "minecraft:wither_skeleton_skull",
-      "title": "The Wither",
-      "description": "Three heads on a body of sand that screams. It breaks stone, it rots what it touches, and it doesn't stop.",
-      "criteria": [
-        {
-          "kind": "kill",
-          "match": "minecraft:wither"
-        },
-        {
-          "kind": "have",
-          "match": "minecraft:nether_star"
-        }
-      ]
-    },
-    "beacon": {
-      "parent": "wither_falls",
-      "frame": "goal",
-      "icon": "minecraft:beacon",
-      "title": "A Light Upward",
-      "description": "Glass, obsidian and the star. On a stepped base of metal it should throw light straight into the sky.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "minecraft:beacon"
-        }
-      ]
-    },
-    "network": {
-      "parent": "wither_falls",
+    "certus": {
+      "after": [
+        "heart_of_the_deep"
+      ],
       "frame": "goal",
       "icon": "ae2:certus_quartz_crystal",
-      "title": "The Network",
+      "title": "Certus",
       "description": "Certus grows in a pool of liquid Resonance like frost on glass. Charged and mixed with redstone, it turns purple and starts to carry more than power.",
       "criteria": [
         {
@@ -72,24 +69,10 @@
         {
           "kind": "have",
           "match": "ae2:fluix_crystal"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "ae2:controller"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "ae2:drive"
         }
-      ],
-      "flags": [
-        "me_network"
       ]
     },
     "current": {
-      "parent": "wither_falls",
       "frame": "goal",
       "required": false,
       "icon": "oritech:powered_furnace_block",
@@ -101,6 +84,9 @@
           "trigger": "place",
           "match": "oritech:powered_furnace_block|oritech:pulverizer_block|oritech:centrifuge_block|oritech:assembler_block|oritech:foundry_block"
         }
+      ],
+      "after": [
+        "heart_of_the_deep"
       ]
     },
     "refinery": {
@@ -182,6 +168,22 @@
           "kind": "kill",
           "match": "aether:sun_spirit"
         }
+      ]
+    },
+    "wither_falls": {
+      "parent": "three_skulls",
+      "frame": "challenge",
+      "icon": "minecraft:wither_skeleton_skull",
+      "title": "The Wither",
+      "description": "Three heads on a body of sand that screams. It breaks stone, it rots what it touches, and it doesn't stop.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "minecraft:wither"
+        }
+      ],
+      "after": [
+        "certus"
       ]
     }
   }

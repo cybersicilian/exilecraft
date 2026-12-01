@@ -1,14 +1,14 @@
 {
-  "parent": "exile_frontier:wither/wither_falls",
+  "parent": "exile_frontier:warden/root",
   "display": {
     "icon": {
-      "id": "minecraft:beacon"
+      "id": "exile_frontier:cinderite_ingot"
     },
     "title": {
-      "translate": "exile_frontier.adv.wither.beacon"
+      "translate": "exile_frontier.adv.warden.cinderite"
     },
     "description": {
-      "translate": "exile_frontier.adv.wither.beacon.desc"
+      "translate": "exile_frontier.adv.warden.cinderite.desc"
     },
     "frame": "goal",
     "show_toast": true,
@@ -17,10 +17,9 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:hint",
+      "trigger": "exile_core:holding",
       "conditions": {
-        "trigger": "place",
-        "match": "minecraft:beacon",
+        "match": "exile_frontier:cinderite_ingot",
         "count": 1
       }
     }

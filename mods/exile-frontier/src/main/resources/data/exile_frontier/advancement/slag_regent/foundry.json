@@ -2,19 +2,19 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "aether"
+      "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:slag_regent/orrery",
+  "parent": "exile_frontier:slag_regent/nether",
   "display": {
     "icon": {
-      "id": "minecraft:glowstone"
+      "id": "tconstruct:foundry_controller"
     },
     "title": {
-      "translate": "exile_frontier.adv.slag_regent.aether"
+      "translate": "exile_frontier.adv.slag_regent.foundry"
     },
     "description": {
-      "translate": "exile_frontier.adv.slag_regent.aether.desc"
+      "translate": "exile_frontier.adv.slag_regent.foundry.desc"
     },
     "frame": "goal",
     "show_toast": true,
@@ -23,9 +23,11 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:where",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "dimension": "aether:the_aether"
+        "trigger": "place",
+        "match": "tconstruct:foundry_controller",
+        "count": 1
       }
     }
   },

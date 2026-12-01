@@ -2,23 +2,19 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "alloyed"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "tconstruct"
+      "modid": "ae2"
     }
   ],
-  "parent": "exile_frontier:foundry_keeper/nether",
+  "parent": "exile_frontier:ender_dragon/nether_star",
   "display": {
     "icon": {
-      "id": "tconstruct:foundry_controller"
+      "id": "ae2:certus_quartz_crystal"
     },
     "title": {
-      "translate": "exile_frontier.adv.foundry_keeper.foundry"
+      "translate": "exile_frontier.adv.ender_dragon.network"
     },
     "description": {
-      "translate": "exile_frontier.adv.foundry_keeper.foundry.desc"
+      "translate": "exile_frontier.adv.ender_dragon.network.desc"
     },
     "frame": "goal",
     "show_toast": true,
@@ -30,14 +26,15 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "tconstruct:foundry_controller",
+        "match": "ae2:controller",
         "count": 1
       }
     },
     "c1": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "alloyed:steel_ingot",
+        "trigger": "place",
+        "match": "ae2:drive",
         "count": 1
       }
     }

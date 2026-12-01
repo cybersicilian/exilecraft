@@ -41,7 +41,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:wither/network"
+          "exile_frontier:ender_dragon/network"
         ],
         "any": false
       }

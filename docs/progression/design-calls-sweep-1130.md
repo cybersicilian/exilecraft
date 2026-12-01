@@ -1846,3 +1846,39 @@ logs the mB drawn loaded and replayed; if a pump stalls on the 250 mB/t cap, rai
    own; one step leaving tailings is enough. Ore crushing in the other compat folders (Silent Gems, Elementary Ores,
    Thermal) and Oritech's pulverizer don't leave tailings yet; they take the same output if wanted.
 4. **Act 1, Engineering 5 at the crushing wheels**, as the crushed ores' rows.
+
+## Acts 2-9 end on their bosses (#1326; lane acttabs90)
+
+Ian: "The boss fight should be the culmination of the act, not the start of the next act." Acts 0-1 already followed
+it; every act tab from 2 to 9 now has the same shape: the act's work, then the boss's summoner where one is made, then
+the kill as the last required node (challenge frame); the boss's drop heads the next tab. The act table's "Opens with"
+column in [README.md](README.md) now reads as the previous act's boss drop.
+
+1. **Bosses come from the ladder** (`docs/bosses/README.md`, `boss_ladder/frontier.json`): 2 Splinter Matriarch,
+   3 Mossback Engine, 4 Foundry Keeper, 5 Slag Regent and Gale Orrery, 6 Warden, 7 Wither, 8 Ender Dragon, 9 the
+   Siege Loom, Cannon Walker and Drill Abbot. Act 10 has no tab yet (its Reach bosses and the Hollow Star are unbuilt): #1349.
+2. **An unbuilt boss's node loads once its core exists.** New tab field `exists` (`tools/advancements/gen.py`) writes
+   `neoforge:item_exists` conditions; a dropped node counts as met (`EarnedTrigger`), so an unbuilt boss never blocks
+   the act chain. The cores are keyed by the ids their plans name: `exile_frontier:splinter_core`, `gearwork_heart`,
+   `loom_core`, `walker_core`, `abbot_core`; build them under those ids or edit the tabs. Ledger rows (`hook`) record
+   the five unbuilt bosses and the two cores that head tabs.
+3. **What moved.** Act 4 builds steel and the Foundry before the Keeper; the Nether, the Tinkers foundry, fortresses
+   and the Naga follow the Keeper (the Descent opens on its fall), so they head Act 5 with Scorchsteel and the Keeper's
+   Crucible. The Aether follows the Orrery (its portal opens on the kill), so it moved to Act 6 with the Valkyrie
+   Queen. The Otherside follows the Warden (its heart lights it): Act 7. The beacon and the AE2 controller need the
+   Nether Star: Act 8; certus and fluix (no star) stay Act 7 work. The outer End follows the Dragon (gateways): Act 9.
+4. **More required act work before a boss** (defaults): Act 3 bronze (the Mossback's summon needs it), Act 4 steel,
+   Act 5 the Kindled Crucible and the Storm Lens, Act 7 certus and fluix, Act 8 the beacon, the network and the rocket
+   shipyard. The Elder Guardian stays Act 3's required mini-boss (the ledger has it there), before the Mossback.
+5. **Summoners take their act's materials.** The Kindled Crucible adds a cobalt ingot and the Storm Lens's copper is
+   now cobalt (`#c:ingots/cobalt`, Act 5): both were Act 0-4 materials, so either fight could open Act 5. The
+   Mossback plan's brass hand is a bronze ingot (Act 3). Checked and left: the Tuning Fork (brass, Act 1), the
+   Discord Hearts (found in the Act 2 Dissonance), the Sculk Tuning Bell plan (echo shards, Act 6), the war engines'
+   summons (Resonant motes, Act 8-9). Found, not made, so a place or act lock is the gate: the Keeper (the Archivist,
+   the Foundry), the Wither (vanilla skulls, Act 4, on the Tithe Court the plan adds; its Q1 is Ian's), the Dragon
+   (the End, locked until Act 8).
+6. **Heads for vanilla bosses** are what they drop today: Deeper and Darker's Heart of the Deep (Warden), the Nether
+   Star (Wither), dragon's breath (the Dragon; its egg is one per world, and the planned Seal Shard isn't built).
+7. **Stale plan lines, left for their bosses' work:** the Gearwork Heart "opens first electricity" and the three war
+   engines' cores "open the CelesTech space tier", but electricity and space are now their acts' work before the
+   fights. What each core opens in the next act is for the boss plans (#13).

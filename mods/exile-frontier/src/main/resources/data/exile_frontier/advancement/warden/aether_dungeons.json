@@ -5,16 +5,16 @@
       "modid": "aether"
     }
   ],
-  "parent": "exile_frontier:slag_regent/aether",
+  "parent": "exile_frontier:warden/aether",
   "display": {
     "icon": {
       "id": "aether:sentry_stone"
     },
     "title": {
-      "translate": "exile_frontier.adv.slag_regent.aether_dungeons"
+      "translate": "exile_frontier.adv.warden.aether_dungeons"
     },
     "description": {
-      "translate": "exile_frontier.adv.slag_regent.aether_dungeons.desc"
+      "translate": "exile_frontier.adv.warden.aether_dungeons.desc"
     },
     "frame": "challenge",
     "show_toast": true,

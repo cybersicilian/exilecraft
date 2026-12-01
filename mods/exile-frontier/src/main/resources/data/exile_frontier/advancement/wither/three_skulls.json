@@ -34,7 +34,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:warden/warden_falls"
+          "exile_frontier:wither/heart_of_the_deep"
         ],
         "any": false
       }

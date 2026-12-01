@@ -7,6 +7,21 @@
   "icon": "exile_frontier:keepers_crucible",
   "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
   "nodes": {
+    "gearwork_heart": {
+      "frame": "goal",
+      "exists": [
+        "exile_frontier:gearwork_heart"
+      ],
+      "icon": "exile_frontier:gearwork_heart",
+      "title": "The Gearwork Heart",
+      "description": "The Engine's heart still turns over in my hand: brass wheels in a cage of moss, running on nothing I can see.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:gearwork_heart"
+        }
+      ]
+    },
     "sealed_door": {
       "hidden": true,
       "icon": "exile_frontier:descent_gate",
@@ -21,99 +36,27 @@
       ],
       "notes": [
         "exile_frontier:descent_sealed"
+      ],
+      "after": [
+        "gearwork_heart"
       ]
     },
-    "keeper": {
-      "parent": "sealed_door",
-      "frame": "challenge",
-      "icon": "exile_frontier:keepers_crucible",
-      "title": "The Keeper",
-      "description": "It's cast iron and it still works, tending ledgers no one reads. It holds the Archivist in chains, and the key to every door down here.",
-      "criteria": [
-        {
-          "kind": "kill",
-          "match": "exile_frontier:foundry_keeper"
-        },
-        {
-          "kind": "have",
-          "match": "exile_frontier:keepers_crucible"
-        }
-      ]
-    },
-    "scorchsteel": {
-      "parent": "keeper",
+    "steel": {
+      "after": [
+        "gearwork_heart"
+      ],
       "frame": "goal",
-      "icon": "exile_frontier:scorchsteel_ingot",
-      "title": "Scorchsteel",
-      "description": "Steel that the Keeper's furnaces made, harder than anything I've cast myself.",
+      "icon": "alloyed:steel_ingot",
+      "title": "Steel",
+      "description": "Iron packed with coke in a brick furnace hot enough comes out harder, and keeps an edge where iron folds.",
       "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_frontier:scorchsteel_ingot"
-        }
-      ]
-    },
-    "nether": {
-      "parent": "keeper",
-      "frame": "goal",
-      "required": false,
-      "icon": "minecraft:obsidian",
-      "title": "Into the Nether",
-      "description": "The Keeper's fall cracked something open. Past a frame of black glass, lit, there's somewhere hotter than the foundry.",
-      "criteria": [
-        {
-          "kind": "dimension",
-          "match": "minecraft:the_nether"
-        }
-      ]
-    },
-    "foundry": {
-      "parent": "nether",
-      "frame": "goal",
-      "required": false,
-      "icon": "tconstruct:foundry_controller",
-      "title": "A hotter foundry",
-      "description": "The smeltery can't get hot enough for what's down here. Scorched brick round a fiercer controller might melt it, and mix metals the smeltery can't.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "tconstruct:foundry_controller"
-        },
         {
           "kind": "have",
           "match": "alloyed:steel_ingot"
         }
       ]
     },
-    "fortress": {
-      "parent": "nether",
-      "required": false,
-      "icon": "minecraft:nether_bricks",
-      "title": "Black brick halls",
-      "description": "Out over the lava there are bridges of dark brick that nobody here built. Whoever did left their dead on guard.",
-      "criteria": [
-        {
-          "kind": "raw",
-          "trigger": "minecraft:location",
-          "conditions": {
-            "player": [
-              {
-                "condition": "minecraft:entity_properties",
-                "entity": "this",
-                "predicate": {
-                  "location": {
-                    "structures": "minecraft:fortress"
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ]
-    },
     "frogport": {
-      "parent": "keeper",
       "required": false,
       "icon": "create:package_frogport",
       "title": "Parcel post",
@@ -133,6 +76,9 @@
           "kind": "have",
           "match": "create:cardboard_package_*"
         }
+      ],
+      "after": [
+        "gearwork_heart"
       ]
     },
     "pylons": {
@@ -157,7 +103,6 @@
       ]
     },
     "balloon": {
-      "parent": "keeper",
       "required": false,
       "icon": "aeronautics:adjustable_burner",
       "title": "Hot air",
@@ -173,24 +118,25 @@
           "trigger": "place",
           "match": "aeronautics:adjustable_burner"
         }
+      ],
+      "after": [
+        "gearwork_heart"
       ]
     },
-    "twilight": {
+    "keeper": {
+      "parent": "sealed_door",
       "frame": "challenge",
-      "hidden": true,
-      "required": false,
-      "icon": "twilightforest:naga_scale",
-      "title": "The Naga",
-      "description": "A pool ringed with flowers opened onto a forest of endless dusk. Something long and scaled guards a courtyard there.",
+      "icon": "exile_frontier:keepers_crucible",
+      "title": "The Keeper",
+      "description": "It's cast iron and it still works, tending ledgers no one reads. The bound Archivist says it wakes at its bench at night. It holds him in chains, and the key to every door down here.",
       "criteria": [
         {
-          "kind": "dimension",
-          "match": "twilightforest:twilight_forest"
-        },
-        {
           "kind": "kill",
-          "match": "twilightforest:naga"
+          "match": "exile_frontier:foundry_keeper"
         }
+      ],
+      "after": [
+        "steel"
       ]
     }
   }

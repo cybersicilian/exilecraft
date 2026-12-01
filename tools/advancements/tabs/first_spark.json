@@ -7,9 +7,24 @@
   "icon": "minecraft:lightning_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
   "nodes": {
+    "splinter_core": {
+      "frame": "goal",
+      "exists": [
+        "exile_frontier:splinter_core"
+      ],
+      "icon": "exile_frontier:splinter_core",
+      "title": "The Splinter Core",
+      "description": "She left a core that hums on one note, and splinters of glass that part silk like water.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:splinter_core"
+        }
+      ]
+    },
     "spark": {
       "after": [
-        "exile_frontier:shards_and_steam/steam"
+        "splinter_core"
       ],
       "frame": "goal",
       "icon": "createaddition:capacitor",
@@ -32,7 +47,7 @@
     },
     "drawers": {
       "after": [
-        "exile_frontier:shards_and_steam/steam"
+        "splinter_core"
       ],
       "frame": "goal",
       "icon": "storagedrawers:oak_full_drawers_1",
@@ -52,7 +67,7 @@
     },
     "monument": {
       "after": [
-        "exile_frontier:shards_and_steam/heart_of_the_sea"
+        "splinter_core"
       ],
       "frame": "challenge",
       "icon": "minecraft:prismarine_shard",
@@ -101,10 +116,10 @@
     "bronze": {
       "parent": "spark",
       "frame": "goal",
-      "required": false,
+      "required": true,
       "icon": "alloyed:bronze_ingot",
       "title": "Bronze",
-      "description": "Copper alone is soft. With tin in the melt it would hold an edge and ring when struck.",
+      "description": "Copper alone is soft. With tin in the melt it would hold an edge and ring when struck. Something in the Verdigris Wilds is waiting for a bronze part.",
       "criteria": [
         {
           "kind": "have",
@@ -165,6 +180,27 @@
         {
           "kind": "have",
           "match": "createbigcannons:solid_shot"
+        }
+      ]
+    },
+    "mossback": {
+      "after": [
+        "spark",
+        "drawers",
+        "monument",
+        "bronze"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:gearwork_heart"
+      ],
+      "icon": "exile_frontier:gearwork_heart",
+      "title": "The Mossback Engine",
+      "description": "The moss-grown boulder in the sunken shrine is a machine, curled up asleep. Fit the frame on the plinth with cogs, a shaft and bronze, crank it, and it uncurls.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:mossback_engine"
         }
       ]
     }
