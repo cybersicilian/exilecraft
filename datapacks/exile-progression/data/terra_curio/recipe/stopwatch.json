@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "iri",
+    "iii"
+  ],
+  "key": {
+    "c": {
+      "item": "minecraft:chain"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "terra_curio:stopwatch"
+  }
+}

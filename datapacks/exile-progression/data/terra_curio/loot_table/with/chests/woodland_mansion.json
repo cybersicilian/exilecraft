@@ -10,13 +10,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:star_cloak",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -65,14 +59,9 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:star_cloak",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "conditions": [

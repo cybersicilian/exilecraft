@@ -1,0 +1,22 @@
+{
+  "_comment": "#1298: the ironwood tree is cut (rule 5: its log and leaves drop ironwood and steeleaf, an infinite metal farm at Act 4). A darkwood sapling that rich soil turns into an ironwood sapling gives the darkwood sapling back when broken, and grows a darkwood tree (worldgen/configured_feature/tree/ironwood_tree.json).",
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:darkwood_sapling"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "twilightdelight:blocks/ironwood_sapling"
+}

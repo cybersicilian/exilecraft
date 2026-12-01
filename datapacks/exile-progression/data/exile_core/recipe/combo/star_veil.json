@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "artifacts"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terra_curio"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/star_veil",
+  "parts": [
+    "terra_curio:star_cloak",
+    "artifacts:cross_necklace"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:silver_coin"
+    },
+    {
+      "tag": "c:ingots/electrum"
+    }
+  ]
+}

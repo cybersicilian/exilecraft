@@ -7,23 +7,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.4
-            }
-          ]
+          "name": "create:andesite_alloy"
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:shiny_red_balloon",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -70,7 +59,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
+          "name": "artifacts:running_shoes",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -79,14 +68,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:shiny_red_balloon",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.2
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "conditions": [
@@ -133,7 +117,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
+          "name": "artifacts:running_shoes",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -143,7 +127,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:shiny_red_balloon",
+          "name": "artifacts:bunny_hoppers",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -229,7 +213,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
+          "name": "artifacts:running_shoes",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -239,7 +223,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:shiny_red_balloon",
+          "name": "artifacts:bunny_hoppers",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -354,7 +338,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:hermes_boots",
+          "name": "artifacts:running_shoes",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -364,7 +348,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:shiny_red_balloon",
+          "name": "artifacts:bunny_hoppers",
           "conditions": [
             {
               "condition": "minecraft:random_chance",

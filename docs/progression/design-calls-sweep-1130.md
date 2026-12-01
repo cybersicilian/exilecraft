@@ -1184,7 +1184,7 @@ Defaults taken (no card) for Terra Curio's 181 ids (`ledger/accessories.csv`): 2
    feast's size. Eat effects are stripped.
 2. **The ironwood tree is cut (rule 5).** Its log drops raw ironwood and its leaves drop steeleaf ingots, which makes
    it an infinite metal farm at Act 4. The log and sapling point at raw ironwood and the leaves at the steeleaf ingot.
-   Disabling the sapling's sources is #1298.
+   Its sapling's source is switched off by data (#1298, below).
 3. **Dishes that need what the pack cuts are cut, each with a kept sibling.**
    - The oreberry jellies and the raw-metal ice cream need oreberries; the raspberry jelly stands in.
    - Glacier ice tea needs arctic fur; the glacier popsicle stands in.
@@ -1197,7 +1197,7 @@ Defaults taken (no card) for Terra Curio's 181 ids (`ledger/accessories.csv`): 2
    are removed. The knight phantom's trophy now gives only phantom bones, and the Snow Queen's trophy no longer gives a
    glass sword (`recipe_rules/twilightdelight.json`, `data/twilightdelight/recipe/cutting`).
 4. **Thirteen ice creams and milkshakes are hidden, not cut.** Their recipes need Neapolitan, which the pack lacks.
-   Re-routing them onto Trail&Tales' ice bucket is #1298.
+   Re-routing them onto Trail&Tales' ice bucket is Ian's call (#1302).
 5. **One stove, one pot, one knife, no extra gear.** The maze stove and the fiery cooking pot are cut for Farmer's
    Delight's. The five knives are cut for the Tinkers dagger. The antler bow is cut for the Tinkers longbow, and the
    teardrop and wrought-iron swords for the Tinkers sword (the gear family may make prefabs of them). The guide book
@@ -1293,3 +1293,38 @@ Defaults taken for the Deep's last two designed roads (gear and knowledge); neit
 7. **An unpainted facade just knocks**: its tooltip already says it wants paint.
 8. **The audit skips test sources** (`src/test`, `*GameTest.java`): they put nothing in front of a player, and a GameTest
    driving a wrapper counted as its caller.
+
+## Terra Curio, Trail&Tales Delight and Twilight Delight fitted to the data pack (#1298)
+
+1. **Fourteen Terra Curio combinations are crafting-stump recipes** (`data/exile_core/recipe/combo/`, 27 now), costed
+   by the act of their latest part: Act 1 a copper coin and a brass plate (Sweetheart Necklace, GPS, R.E.K. 3000),
+   Act 2 a silver coin and electrum (Bee Cloak, Star Veil, Amphibian Boots), Act 3 silver and bronze (Moon Shell,
+   Angler's Almanac), Act 4 silver and Scorchsteel (Obsidian Horseshoe, Obsidian Shield), Act 6 a gold coin and an
+   echo shard (Goblin Tech, PDA), Act 8 a diamond chip and platinum (Hero Shield, Frozen Shield). The PDA chains the
+   Angler's Almanac, Goblin Tech, R.E.K. 3000 and GPS combinations. Acts 6 and 8 had no tier part yet: the echo shard
+   is the Warden's act's own find and platinum is the Void Age's metal. Terra Curio's 14 items are cut, each
+   `replaced_by` its combination, and its `terra_curio:workshop` recipe type is removed
+   (`recipe_rules/terra_curio.json`).
+   - **The GPS is the pocket watch and depth meter only.** The ledger had the survey chain's brass compass as a third
+     part, but it is a survey tool, not a worn readout: fused, it would do nothing and be lost to the survey chain.
+   - **Terraria's Fish Finder is the Angler's Almanac**, since its host is Tide's own Fish Finder (the same name would
+     read as the plain gauge). The others keep Terraria's names; the Ambhipian Boots are spelled Amphibian.
+2. **Merged items drop their owner; cut ones drop nothing.** The structure loot rules (`gen_loot.py`, which
+   `structure_loot.py` uses) now read the ledger's merges for the mods in `LOOT_MERGE_MODS` (Terra Curio only) and roll
+   the owner, which then meets the act rules like any item. Other mods' merges are left out until checked as loot: a
+   gold backpack merged into the diamond one would make a chest richer. Terra Curio's 22 chest tables, its archaeology
+   table and the desert well (Trail&Tales' mud stove and pottery pot) were rebuilt. Its mob and villager-gift tables
+   are kept by hand (`data/terra_curio/loot_table/with/entities`, `.../gameplay`): a cut item becomes an empty entry
+   with the same odds, a merged one its owner when the owner's act is no later than the mob's, else empty (bat's
+   compass and depth meter, cave spider's bezoar, frog's leg, witch's vitamins). Twilight Delight's eight tower loot
+   modifiers that added the cut wrought iron sword are switched off.
+3. **Kept recipes on pack materials (rule 7).** Stopwatch, DPS meter and ice skates (Artifacts' running shoes for the
+   merged Hermes boots), the ice bucket (any planks and wooden trapdoor round blue ice), the big wooden spoon and the
+   bamboo basket (any wool) take tags; the ledger puts them at the workbench (the basket at the carpentry bench). Terra
+   Curio's six metal watches and obsidian skull recipes are removed: they made the merged duplicates.
+4. **The ironwood tree can't grow.** Twilight rich soil turns a darkwood sapling into an ironwood sapling in code
+   (`RichSoilUtil.convertIronwood`, no config). Data closes it: the `twilightdelight:tree/ironwood_tree` feature is
+   Twilight Forest's homegrown darkwood tree, and the ironwood sapling breaks into a darkwood sapling, so no ironwood
+   log or leaves ever exist. Twilight Delight's grid recipe for raw ironwood (liveroot, iron ingot, gold nugget) is
+   removed: it skipped Twilight Forest's own at the forge.
+5. **Twilight Delight's ice creams stay hidden** for now: re-routing them onto the ice bucket is Ian's call (#1302).

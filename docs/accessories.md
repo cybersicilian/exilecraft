@@ -73,7 +73,8 @@ combination and listing its parts in the tooltip. Combinations chain: a part can
 
 The cost is a coin of the act and a part from the tier both came from (Act 1 brass plate, Act 2 electrum, Act 3
 bronze, Act 4 Scorchsteel, Act 5 cobalt). The name goes in Exile Core's lang as `combo.exile_core.combo.<name>`.
-Recipes: `datapacks/exile-progression/data/exile_core/recipe/combo/` (13 so far).
+Recipes: `datapacks/exile-progression/data/exile_core/recipe/combo/` (27 so far: 14 are Terra Curio's, #1298). Acts 6 and
+8 cost a gold coin and an echo shard, and a diamond chip and platinum.
 
 How the parts keep working: each part of a worn combined accessory is worn as a mirror in a hidden Curios slot
 (`fused`: no screen shows it, only mirrors fit it, and it is destroyed on death, never dropped). Every mod that looks
@@ -90,7 +91,7 @@ Rings, pendants and circlets are accessories the player builds from Tinkers part
 Artifacts (MIT) gives about 45 Terraria-style accessories found in loot, campsites and mimics; their acts, cuts and
 gates are `docs/progression/ledger/accessories.csv`. Cut: Everlasting Beef and Eternal Steak (infinite food), Golden
 Hook (vanilla XP), Pickaxe Heater (skips ore processing). Terra Curio (LGPL) adds Terraria's own: 24 kept for
-its verbs, its duplicates of Artifacts and Tide merged, its stat-only ones cut and its workshop combinations moving to the
+its verbs, its duplicates of Artifacts and Tide merged, its stat-only ones cut and its workshop combinations made on the
 stump (`accessories.csv`, `docs/progression/design-calls-sweep-1130.md`, #1296, #1298). The pack's other mods add about 120 more (Botania, Ars, Iron's,
 Neo Vitae, Twilight, ParCool, Create).
 

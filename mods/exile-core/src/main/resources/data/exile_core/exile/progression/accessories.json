@@ -2038,9 +2038,8 @@
     },
     {
       "id": "terra_curio:ambhipian_boots",
-      "act": 2,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:ancient_chisel",
@@ -2099,9 +2098,8 @@
     },
     {
       "id": "terra_curio:bee_cloak",
-      "act": 2,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:berserkers_glove",
@@ -2251,7 +2249,8 @@
     {
       "id": "terra_curio:dps_meter",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "terra_curio:dunerider_boots",
@@ -2315,9 +2314,8 @@
     },
     {
       "id": "terra_curio:fish_finder",
-      "act": 3,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:fishermans_pocket_guide",
@@ -2381,9 +2379,8 @@
     },
     {
       "id": "terra_curio:frozen_shield",
-      "act": 8,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:frozen_turtle_shell",
@@ -2392,9 +2389,8 @@
     },
     {
       "id": "terra_curio:goblin_tech",
-      "act": 6,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:gold_watch",
@@ -2403,9 +2399,8 @@
     },
     {
       "id": "terra_curio:gps",
-      "act": 1,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:gravity_globe",
@@ -2439,9 +2434,8 @@
     },
     {
       "id": "terra_curio:hero_shield",
-      "act": 8,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:hive_pack",
@@ -2466,7 +2460,8 @@
     {
       "id": "terra_curio:ice_skates",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "terra_curio:icon",
@@ -2575,9 +2570,8 @@
     },
     {
       "id": "terra_curio:moon_shell",
-      "act": 3,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:moon_stone",
@@ -2596,9 +2590,8 @@
     },
     {
       "id": "terra_curio:obsidian_horseshoe",
-      "act": 4,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:obsidian_rose",
@@ -2607,9 +2600,8 @@
     },
     {
       "id": "terra_curio:obsidian_shield",
-      "act": 4,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:obsidian_skull",
@@ -2638,9 +2630,8 @@
     },
     {
       "id": "terra_curio:pda",
-      "act": 6,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:pink_horseshoe_balloon",
@@ -2684,9 +2675,8 @@
     },
     {
       "id": "terra_curio:rek_3000",
-      "act": 1,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:rifle_scope",
@@ -2810,9 +2800,8 @@
     },
     {
       "id": "terra_curio:star_veil",
-      "act": 2,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:step_stool",
@@ -2827,7 +2816,8 @@
     {
       "id": "terra_curio:stopwatch",
       "act": 1,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "terra_curio:sun_stone",
@@ -2836,9 +2826,8 @@
     },
     {
       "id": "terra_curio:sweetheart_necklace",
-      "act": 1,
-      "change": "hook",
-      "station": "exile_core:crafting_stump"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "terra_curio:tabi",

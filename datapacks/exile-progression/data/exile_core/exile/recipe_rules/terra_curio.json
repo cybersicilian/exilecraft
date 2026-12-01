@@ -1,0 +1,15 @@
+{
+  "_comment": "#1298: the Tinkerer's Workshop is cut (one mod per job): its combinations are the crafting stump's (data/exile_core/recipe/combo/), so its recipe type goes. The six metal watches and the obsidian skull are merged into Tide's pocket watch and Artifacts' obsidian skull; their shaped recipes would still make the hidden duplicates, so they go too.",
+  "remove": [
+    "terra_curio:copper_watch",
+    "terra_curio:gold_watch",
+    "terra_curio:obsidian_skull",
+    "terra_curio:platinum_watch",
+    "terra_curio:silver_watch",
+    "terra_curio:tin_watch",
+    "terra_curio:tungsten_watch"
+  ],
+  "remove_types": [
+    "terra_curio:workshop"
+  ]
+}

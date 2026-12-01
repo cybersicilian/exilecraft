@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling/frontier/hardlands/outlands Act 1).",
   "type": "minecraft:archaeology",
   "pools": [
     {
@@ -7,7 +7,37 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:ancient_chisel"
+          "name": "create:andesite_alloy"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "artifacts:digging_claws"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling",
+            "frontier",
+            "hardlands",
+            "outlands"
+          ],
+          "default": false
         }
       ]
     }

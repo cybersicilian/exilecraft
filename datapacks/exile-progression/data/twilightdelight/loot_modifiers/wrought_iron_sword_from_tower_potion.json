@@ -1,0 +1,17 @@
+{
+  "_comment": "#1298: the wrought iron sword is cut (rule 6: the Tinkers sword); the tower chest no longer gets it.",
+  "type": "twilightdelight:random_count",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "twilightforest:chests/tower_potion"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "item": "twilightdelight:wrought_iron_sword",
+  "max": 1,
+  "min": 1
+}

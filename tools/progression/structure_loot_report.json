@@ -10,7 +10,7 @@
    "the Twilight Forest": 44
   },
   "hand_made_bases": 70,
-  "graded_by_ring": 801
+  "graded_by_ring": 802
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -8471,9 +8471,13 @@
    "acts": [
     0,
     2,
-    5
+    3,
+    5,
+    7
    ],
    "changes": [
+    "cut trailandtales_delight:mud_stove",
+    "cut trailandtales_delight:pottery_cooking_pot",
     "emerald->coin",
     "late minecraft:arms_up_pottery_sherd",
     "late minecraft:brewer_pottery_sherd"
@@ -17405,9 +17409,13 @@
    "kind": "archaeology",
    "tier": null,
    "acts": [
-    0
+    0,
+    1
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:digging_claws",
+    "merge terra_curio:ancient_chisel"
+   ]
   },
   "terra_curio:with/chests/abandoned_mineshaft": {
    "from": "terra_curio-1.1.1.jar",
@@ -17422,7 +17430,12 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:cloud_in_a_bottle",
+    "late artifacts:pocket_piston",
+    "merge terra_curio:cloud_in_a_bottle",
+    "merge terra_curio:titan_glove"
+   ]
   },
   "terra_curio:with/chests/ancient_city": {
    "from": "terra_curio-1.1.1.jar",
@@ -17437,7 +17450,13 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:antidote_vessel",
+    "late artifacts:universal_attractor",
+    "late terra_curio:lucky_horseshoe",
+    "merge terra_curio:blindfold",
+    "merge terra_curio:treasure_magnet"
+   ]
   },
   "terra_curio:with/chests/ancient_city_ice_box": {
    "from": "terra_curio-1.1.1.jar",
@@ -17452,7 +17471,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:antidote_vessel",
+    "merge terra_curio:blindfold"
+   ]
   },
   "terra_curio:with/chests/bastion_treasure": {
    "from": "terra_curio-1.1.1.jar",
@@ -17463,7 +17485,9 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "merge terra_curio:obsidian_rose"
+   ]
   },
   "terra_curio:with/chests/desert_pyramid": {
    "from": "terra_curio-1.1.1.jar",
@@ -17478,7 +17502,15 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:extendo_grip",
+    "cut terra_curio:flying_carpet",
+    "late artifacts:cloud_in_a_bottle",
+    "late artifacts:universal_attractor",
+    "late terra_curio:lucky_horseshoe",
+    "merge terra_curio:sandstorm_in_a_bottle",
+    "merge terra_curio:treasure_magnet"
+   ]
   },
   "terra_curio:with/chests/end_city_treasure": {
    "from": "terra_curio-1.1.1.jar",
@@ -17489,7 +17521,10 @@
    "acts": [
     8
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:magiluminescence",
+    "merge terra_curio:treasure_magnet"
+   ]
   },
   "terra_curio:with/chests/igloo_chest": {
    "from": "terra_curio-1.1.1.jar",
@@ -17504,7 +17539,11 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:blizzard_in_a_bottle",
+    "late artifacts:running_shoes",
+    "merge terra_curio:flurry_boots"
+   ]
   },
   "terra_curio:with/chests/jungle_temple": {
    "from": "terra_curio-1.1.1.jar",
@@ -17519,7 +17558,14 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:eye_of_the_golem",
+    "late artifacts:feral_claws",
+    "late artifacts:universal_attractor",
+    "late terra_curio:lucky_horseshoe",
+    "merge terra_curio:feral_claws",
+    "merge terra_curio:treasure_magnet"
+   ]
   },
   "terra_curio:with/chests/nether_bridge": {
    "from": "terra_curio-1.1.1.jar",
@@ -17530,7 +17576,9 @@
    "acts": [
     4
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:tabi"
+   ]
   },
   "terra_curio:with/chests/shipwreck_supply": {
    "from": "terra_curio-1.1.1.jar",
@@ -17545,7 +17593,15 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:aglet",
+    "late artifacts:cloud_in_a_bottle",
+    "late artifacts:flippers",
+    "late artifacts:running_shoes",
+    "merge terra_curio:flipper",
+    "merge terra_curio:sailfish_boots",
+    "merge terra_curio:tsunami_in_a_bottle"
+   ]
   },
   "terra_curio:with/chests/shipwreck_treasure": {
    "from": "terra_curio-1.1.1.jar",
@@ -17560,7 +17616,15 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:aglet",
+    "late artifacts:cloud_in_a_bottle",
+    "late artifacts:flippers",
+    "late artifacts:running_shoes",
+    "merge terra_curio:flipper",
+    "merge terra_curio:sailfish_boots",
+    "merge terra_curio:tsunami_in_a_bottle"
+   ]
   },
   "terra_curio:with/chests/simple_dungeon": {
    "from": "terra_curio-1.1.1.jar",
@@ -17575,7 +17639,14 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:shackle",
+    "late artifacts:cloud_in_a_bottle",
+    "late artifacts:panic_necklace",
+    "late terra_curio:putrid_scent",
+    "merge terra_curio:cloud_in_a_bottle",
+    "merge terra_curio:panic_necklace"
+   ]
   },
   "terra_curio:with/chests/stronghold_corridor": {
    "from": "terra_curio-1.1.1.jar",
@@ -17590,7 +17661,11 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:antidote_vessel",
+    "merge terra_curio:flashlight",
+    "merge terra_curio:shot_put"
+   ]
   },
   "terra_curio:with/chests/stronghold_crossing": {
    "from": "terra_curio-1.1.1.jar",
@@ -17605,7 +17680,11 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:antidote_vessel",
+    "merge terra_curio:flashlight",
+    "merge terra_curio:shot_put"
+   ]
   },
   "terra_curio:with/chests/stronghold_library": {
    "from": "terra_curio-1.1.1.jar",
@@ -17620,7 +17699,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:antidote_vessel",
+    "merge terra_curio:trifold_map"
+   ]
   },
   "terra_curio:with/chests/underwater_ruin_big": {
    "from": "terra_curio-1.1.1.jar",
@@ -17635,7 +17717,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:aqua_dashers",
+    "merge terra_curio:water_walking_boots"
+   ]
   },
   "terra_curio:with/chests/underwater_ruin_small": {
    "from": "terra_curio-1.1.1.jar",
@@ -17650,7 +17735,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:aqua_dashers",
+    "merge terra_curio:water_walking_boots"
+   ]
   },
   "terra_curio:with/chests/village/village_armorer": {
    "from": "terra_curio-1.1.1.jar",
@@ -17665,7 +17753,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:running_shoes",
+    "merge terra_curio:hermes_boots"
+   ]
   },
   "terra_curio:with/chests/village/village_fisher": {
    "from": "terra_curio-1.1.1.jar",
@@ -17680,7 +17771,15 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:angler_earring",
+    "late tide:fish_finder",
+    "late tide:lunar_calendar",
+    "late tide:weather_radio",
+    "merge terra_curio:fishermans_pocket_guide",
+    "merge terra_curio:sextant",
+    "merge terra_curio:weather_radio"
+   ]
   },
   "terra_curio:with/chests/village/village_plains_house": {
    "from": "terra_curio-1.1.1.jar",
@@ -17695,7 +17794,12 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late artifacts:bunny_hoppers",
+    "late artifacts:running_shoes",
+    "merge terra_curio:hermes_boots",
+    "merge terra_curio:shiny_red_balloon"
+   ]
   },
   "terra_curio:with/chests/village/village_toolsmith": {
    "from": "terra_curio-1.1.1.jar",
@@ -17710,7 +17814,12 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "cut terra_curio:brick_layer",
+    "cut terra_curio:portable_cement_mixer",
+    "cut terra_curio:toolbelt",
+    "cut terra_curio:toolbox"
+   ]
   },
   "terra_curio:with/chests/woodland_mansion": {
    "from": "terra_curio-1.1.1.jar",
@@ -17725,7 +17834,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late terra_curio:star_cloak"
+   ]
   },
   "terralith:desert_outpost": {
    "from": "Terralith_1.21.1_v2.6.2_Neoforge.jar",

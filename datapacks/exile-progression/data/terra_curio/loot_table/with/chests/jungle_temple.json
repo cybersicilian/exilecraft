@@ -7,7 +7,45 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:eye_of_the_golem"
+          "name": "create:andesite_alloy"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -25,55 +63,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:feral_claws"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:lucky_horseshoe",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.02
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.02
-            }
-          ]
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -119,8 +109,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:eye_of_the_golem"
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "conditions": [
@@ -138,7 +129,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:feral_claws"
+          "name": "artifacts:feral_claws"
         }
       ],
       "conditions": [
@@ -155,14 +146,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:lucky_horseshoe",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.02
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true
         }
       ],
       "conditions": [
@@ -179,14 +165,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.02
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
+          "expand": true
         }
       ],
       "conditions": [
@@ -232,8 +213,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:eye_of_the_golem"
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         }
       ],
       "conditions": [
@@ -251,7 +233,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:feral_claws"
+          "name": "artifacts:feral_claws"
         }
       ],
       "conditions": [
@@ -293,7 +275,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -379,7 +361,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:eye_of_the_golem"
+          "name": "minecraft:netherite_scrap"
         }
       ],
       "conditions": [
@@ -397,7 +379,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:feral_claws"
+          "name": "artifacts:feral_claws"
         }
       ],
       "conditions": [
@@ -439,7 +421,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -553,8 +535,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:eye_of_the_golem"
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         }
       ],
       "conditions": [
@@ -572,7 +555,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:feral_claws"
+          "name": "artifacts:feral_claws"
         }
       ],
       "conditions": [
@@ -614,7 +597,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
