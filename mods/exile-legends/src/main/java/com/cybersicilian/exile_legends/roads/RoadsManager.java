@@ -219,9 +219,11 @@ public final class RoadsManager {
         double now = now(server);
         boolean dirty = data.travelers.removeIf(t -> t.status != Traveler.Status.ON_ROAD);
         List<Traveler> next = new ArrayList<>();
+        SettlementData towns = SettlementData.get(server);
         for (Traveler t : List.copyOf(data.travelers)) {
             ServerLevel level = level(server, t.dimension);
             if (level == null) continue;
+            if (t.route == null && !t.isStay()) t.route = RoadLinks.route(towns, t.from, t.to); // walk the town road
             UUID walkerId = WALKERS.get(t.id);
             Entity walker = walkerId == null ? null : level.getEntity(walkerId);
             if (walker instanceof TravelerEntity w && w.isAlive()) {

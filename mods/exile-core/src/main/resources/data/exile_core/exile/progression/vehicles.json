@@ -13183,6 +13183,19 @@
       "skill": "engineering",
       "level": 15,
       "station": "exile:workbench"
+    },
+    {
+      "id": "via_romana:charting_map",
+      "act": 1,
+      "change": "recipe",
+      "skill": "exploration",
+      "level": 5,
+      "station": "exile:survey_desk"
+    },
+    {
+      "id": "via_romana:warp_block",
+      "act": 0,
+      "change": "keep"
     }
   ]
 }

@@ -10,9 +10,11 @@ import java.util.UUID;
 
 /**
  * Links between towns, which townspeople build themselves (Ian, 28 Nov 2026): trails wear in on their own,
- * builders lay roads, river towns run boats, and better tech brings rails and then Create trains. Each kind
- * reaches further, carries more and loses less. The world glue finds the path and has builders walk out and
- * place blocks at {@link Link#nextBlock()}; this class decides what gets built, how fast, and what it costs.
+ * builders lay roads, river towns run boats, and cities with stations run Create trains. Each kind reaches further,
+ * carries more and loses less. Roads are Via Romana roads (Ian, 1 Dec 2026): the world glue (RoadWorks) lays them
+ * along {@link Link#route} as {@link Link#nextBlock()} advances and charts the finished road so players can travel
+ * it, and a road a player charts between two towns counts as theirs ({@link #charted}). Towns no longer lay
+ * minecart rails. This class decides what gets built, how fast, and what it costs.
  */
 public final class Transport {
     /** A kind of link, from worst to best. */
@@ -21,7 +23,6 @@ public final class Transport {
         TRAIL(Tier.HAMLET,    0, null,              384,   8,        0.15,  0,                  Map.of()),
         ROAD(Tier.VILLAGE,    0, null,              768,   32,       0.05,  24,                 Map.of("stone", 0.5)),
         RIVER(Tier.VILLAGE,   0, "dock",            1024,  48,       0.05,  0,                  Map.of()),
-        RAIL(Tier.TOWN,       3, null,              1536,  96,       0.02,  16,                 Map.of("ingots", 0.1, "timber", 0.2)),
         TRAIN(Tier.CITY,      5, "train_station",   4096,  256,      0.0,   12,                 Map.of("ingots", 0.25, "create_parts", 0.02));
 
         public final Tier minTier;
@@ -64,6 +65,12 @@ public final class Transport {
         public Kind building;
         /** Blocks of {@link #building} laid so far, from town a outward. */
         public double laid;
+        /** The line the road takes on the ground, from town a to town b; null until the world glue sets one. */
+        public Route route;
+        /** Route points whose road blocks are in the world (the glue lays only in loaded chunks, so gaps fill later). */
+        public final java.util.BitSet paved = new java.util.BitSet();
+        /** The finished road is charted as a Via Romana road, with a signpost at each town. */
+        public boolean charted;
 
         public Link(UUID a, UUID b, int length) {
             this.a = a;
@@ -177,6 +184,21 @@ public final class Transport {
             link.laid = 0;
         }
         return blocks;
+    }
+
+    /**
+     * A road someone charted end to end between the two towns (a player with Via Romana's charting map): the link
+     * is a road from today, along that route, and its builders stop laying one of their own.
+     */
+    public static void charted(Link link, Route route) {
+        link.route = route;
+        link.charted = true;
+        link.paved.set(0, route.size());
+        if (link.built.ordinal() < Kind.ROAD.ordinal()) link.built = Kind.ROAD;
+        if (link.building != null && link.building.ordinal() <= Kind.ROAD.ordinal()) {
+            link.building = null;
+            link.laid = 0;
+        }
     }
 
     /** Move surplus stock toward a town below its target, sharing the link's daily cargo capacity. */

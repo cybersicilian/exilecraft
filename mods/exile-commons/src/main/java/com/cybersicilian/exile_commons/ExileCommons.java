@@ -51,6 +51,7 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 event.addListener(new com.cybersicilian.exile_commons.commission.Commissions()));
         if (net.neoforged.fml.ModList.get().isLoaded("exposure")) com.cybersicilian.exile_commons.compat.ExposureSurveys.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("via_romana")) com.cybersicilian.exile_commons.compat.ViaRomanaRoads.init();
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onJoin);
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);

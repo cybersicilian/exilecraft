@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ import net.minecraft.nbt.Tag;
  * Other mods read them through {@link SettlementData#links()} (Legends' roads send travelers along the ones in range).
  */
 public final class TownLinks {
-    /** The act that gates rails and trains; Commons has no act source yet, so links stop at roads and rivers. */
+    /** The act that gates trains; Commons has no act source yet, so links stop at roads and rivers. */
     static final int ACT = 0;
     /** The profession whose people lay roads. */
     static final String BUILDER = "builder";
@@ -72,6 +73,9 @@ public final class TownLinks {
             c.putString("built", l.built.name());
             if (l.building != null) c.putString("building", l.building.name());
             c.putDouble("laid", l.laid);
+            if (l.route != null) c.putIntArray("route", l.route.flat());
+            if (!l.paved.isEmpty()) c.putLongArray("paved", l.paved.toLongArray());
+            if (l.charted) c.putBoolean("charted", true);
             list.add(c);
         }
         return list;
@@ -85,11 +89,17 @@ public final class TownLinks {
             l.built = kind(c.getString("built"), Transport.Kind.TRAIL);
             l.building = c.contains("building") ? kind(c.getString("building"), null) : null;
             l.laid = c.getDouble("laid");
+            l.route = Route.fromFlat(c.getIntArray("route"));
+            if (l.route != null) {
+                l.paved.or(java.util.BitSet.valueOf(c.getLongArray("paved")));
+                l.charted = c.getBoolean("charted");
+            }
             into.put(key(l.a, l.b), l);
         }
     }
 
     private static Transport.Kind kind(String name, Transport.Kind fallback) {
+        if ("RAIL".equals(name)) return Transport.Kind.ROAD; // towns lay no rails since 1 Dec 2026: a rail link is a road
         for (Transport.Kind k : Transport.Kind.values()) if (k.name().equals(name)) return k;
         return fallback;
     }

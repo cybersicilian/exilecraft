@@ -100,4 +100,17 @@ class RoadsTest {
         assertEquals(60, RoadPlanner.guideFee(1000));
         assertEquals(5, RoadPlanner.guideFee(10));
     }
+
+    /** A traveler on a town road walks the road's bends, not the straight line between the towns (1 Dec 2026). */
+    @Test
+    void travelersWalkTheRoadsBends() {
+        Traveler t = new Traveler(UUID.randomUUID(), Traveler.Role.PEDDLER, UUID.randomUUID(), UUID.randomUUID(), "A", "B",
+                "minecraft:overworld", 0, 0, 100, 100, 0, 1);
+        assertEquals(50, t.x(0.5), 1e-9, "no road: the straight line");
+        assertEquals(50, t.z(0.5), 1e-9);
+        t.route = com.cybersicilian.exile_commons.town.Route.of(List.of(new int[] {0, 0}, new int[] {100, 0}, new int[] {100, 100}));
+        assertEquals(100, t.x(0.5), 1e-9, "halfway is the bend");
+        assertEquals(0, t.z(0.5), 1e-9);
+        assertEquals(0.75, t.fractionAt(100, 50), 1e-9);
+    }
 }

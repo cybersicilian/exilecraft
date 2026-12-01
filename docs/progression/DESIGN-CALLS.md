@@ -4577,3 +4577,23 @@ strap on logs, a strap block takes its place so rails turn up only where the pla
   them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
   Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
   loot tables are left alone: they are mining loot with a use.
+
+## Via Romana is the road system; towns lay no rails (#1462; 2026-12-01)
+
+Ian: "ditch the rail track paths, and use [Via Romana] as the general road system, and for the emergent road system
+as well that traders follow." Calls made with defaults:
+
+1. **Rails out, trains stay.** The town link kind `RAIL` (towns laying minecart track at Act 3) is cut. Create trains
+   between cities with stations (`TRAIN`, Act 5) stay: they are a different system, and players build their own
+   railways with Create. Old saves read a rail link as a road. Rails no longer count as road blocks for Via Romana.
+2. **One road system for players and towns.** Players chart roads they built with Via Romana's charting map and
+   fast-travel only between signposts a charted road joins. A town's finished road is charted onto the same network
+   with a signpost at each town, so town roads are fast-travel roads too. A road a player charts between two towns
+   becomes those towns' road at once: building the road for them is one way to link two towns (many roads).
+3. **Roads are laid where you can see them.** Builders pave the link's route three blocks wide with Macaw's
+   cobblestone paving (stone, which they already pay for), only over soil, sand and gravel, in loaded chunks; gaps
+   fill when their chunks load. Routes are straight lines between town centres for now (#1463).
+4. **Traders walk the road.** Peddlers, merchants and refugees follow the link's route, out of sight and as walkers,
+   instead of the straight line.
+5. **Charting map at the survey desk, Exploration 5, Act 1**, with the vanilla map it is made from. The warp block
+   stays creative-only; Traveller's Fatigue is the cost of a fast travel.

@@ -5594,6 +5594,11 @@
      "what": "Construction, Farming"
     },
     {
+     "to": "via_romana:roads",
+     "via": "gate",
+     "what": "Exploration 5"
+    },
+    {
      "to": "neovitae:blood",
      "via": "gate",
      "what": "Arcana 30"
@@ -6256,6 +6261,11 @@
      "to": "astikorcartsredux:carts",
      "via": "gate",
      "what": "exile:carpentry_bench"
+    },
+    {
+     "to": "via_romana:roads",
+     "via": "gate",
+     "what": "exile:survey_desk"
     },
     {
      "to": "neovitae:blood",
@@ -14130,6 +14140,11 @@
      "to": "paraglider:spirit_orbs",
      "via": "hook",
      "what": "statues in towns and tended wayside shrines (issue)"
+    },
+    {
+     "to": "via_romana:roads",
+     "via": "hook",
+     "what": "town roads are charted with a signpost at each town; a road charted between two towns becomes their link (RoadWorks)"
     }
    ]
   },
@@ -15895,6 +15910,41 @@
      "what": "a bestiary page per mob, weaknesses from the Systema"
     }
    ]
+  },
+  {
+   "id": "via_romana:roads",
+   "family": "vehicles",
+   "mod": "via_romana",
+   "modName": "Via Romana",
+   "name": "Charted roads, signpost fast travel and the road map",
+   "pillar": "move",
+   "act": 1,
+   "role": "The pack's road system (Ian, 1 Dec 2026): chart a road you built with the charting map, link signposts, and fast-travel between them only along roads; towns' own roads are charted onto it and traders walk them.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:survey_desk",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Exploration 5",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_commons:towns",
+     "via": "hook",
+     "what": "town roads are charted with a signpost at each town; a road charted between two towns becomes their link (RoadWorks)",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "accdelight:dishes",
@@ -27410,32 +27460,32 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 478,
-   "links": 1445,
-   "mods": 239
+   "subsystems": 479,
+   "links": 1448,
+   "mods": 240
   },
   "ledger": {
-   "rows": 22919,
+   "rows": 22923,
    "byChange": {
-    "keep": 10594,
+    "keep": 10597,
     "loot": 525,
     "cut": 5457,
     "hide": 2346,
     "hook": 546,
     "merge": 842,
     "retag": 50,
-    "recipe": 1478,
+    "recipe": 1479,
     "config": 85,
     "gate": 839,
     "worldgen": 157
    },
    "byActChange": {
     "1": {
-     "keep": 2007,
+     "keep": 2009,
      "hook": 81,
      "merge": 218,
      "hide": 400,
-     "recipe": 352,
+     "recipe": 353,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
@@ -27498,7 +27548,7 @@
     "0": {
      "hide": 1147,
      "hook": 67,
-     "keep": 3535,
+     "keep": 3536,
      "merge": 192,
      "loot": 49,
      "config": 23,
@@ -27878,12 +27928,12 @@
      "5": 21
     },
     "vehicles": {
-     "0": 41,
+     "0": 42,
      "3": 88,
      "4": 74,
      "5": 34,
      "8": 17,
-     "1": 23,
+     "1": 26,
      "7": 5,
      "9": 4
     },
