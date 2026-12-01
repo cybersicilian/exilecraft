@@ -58,10 +58,11 @@ public final class Geography {
     private final Executor executor;
     private final WaterIndex water;
     private final Map<Region.Key, CompletableFuture<Region>> regionCache = new ConcurrentHashMap<>();
+    private final Set<Long> pendingKeys = ConcurrentHashMap.newKeySet();
 
     public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor) {
         this.seed = seed;
-        this.regions = new Regions(seed, cells, config.regionSize(), config.regionGrid());
+        this.regions = new Regions(seed, cells, terrain, config.regionSize(), config.regionGrid());
         this.terrain = terrain;
         this.voices = voices;
         this.config = config;
@@ -85,9 +86,35 @@ public final class Geography {
         return region(regions.keyAt(x, z));
     }
 
+    /**
+     * The region key here if it is known, else empty while it is worked out on the executor: for callers on the
+     * server thread (a player walking, a map inking), since the first key in new country reads a lot of terrain.
+     */
+    public Optional<Region.Key> keyNow(int x, int z) {
+        Region.Key k = regions.known(x, z);
+        if (k != null) {
+            return Optional.of(k);
+        }
+        long cell = regions.cells().cellAt(x, z);
+        if (pendingKeys.add(cell)) {
+            executor.execute(() -> {
+                try {
+                    regions.keyAt(x, z);
+                } finally {
+                    pendingKeys.remove(cell);
+                }
+            });
+        }
+        return Optional.ofNullable(regions.known(x, z)); // a direct executor has it already
+    }
+
     /** The region here if it is known, else empty while it is worked out. */
     public Optional<Region> regionNow(int x, int z) {
-        CompletableFuture<Region> f = regionFuture(regions.keyAt(x, z), executor);
+        Optional<Region.Key> key = keyNow(x, z);
+        if (key.isEmpty()) {
+            return Optional.empty();
+        }
+        CompletableFuture<Region> f = regionFuture(key.get(), executor);
         try {
             return Optional.ofNullable(f.getNow(null));
         } catch (RuntimeException failed) {
