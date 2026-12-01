@@ -1,0 +1,12 @@
+{
+  "type": "apotheosis:gems",
+  "conditions": [],
+  "entries": [
+    {
+      "chance": 0.05,
+      "pattern": {
+        "path_regex": "(gameplay/trash_bag|gameplay/squirrel_gifts|gameplay/seashell|gameplay/fishing_net|blocks/ancient_vase|boon_stone_drops)"
+      }
+    }
+  ]
+}

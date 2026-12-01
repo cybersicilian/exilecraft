@@ -52,6 +52,7 @@
     "paraglider:exile/frontier_structures",
     "paraglider:exile/mowzies_structures",
     "paraglider:exile/act_bosses",
-    "paraglider:exile/twilight_bosses"
+    "paraglider:exile/twilight_bosses",
+    "exile_core:gem_finds"
   ]
 }

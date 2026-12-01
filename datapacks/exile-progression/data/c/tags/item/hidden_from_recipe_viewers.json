@@ -33726,6 +33726,14 @@
       "required": false
     },
     {
+      "id": "light_bulb_addon_create_crafts_and__addions:utility_pole",
+      "required": false
+    },
+    {
+      "id": "light_bulb_addon_create_crafts_and__addions:utility_pole_top",
+      "required": false
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:valve_actuator",
       "required": false
     },

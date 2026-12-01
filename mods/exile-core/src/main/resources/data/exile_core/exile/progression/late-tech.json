@@ -126,10 +126,9 @@
     {
       "id": "celestech:capacity_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hook",
       "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "level": 55
     },
     {
       "id": "celestech:capacity_chip_2",
@@ -401,10 +400,9 @@
     {
       "id": "celestech:efficiency_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hook",
       "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "level": 55
     },
     {
       "id": "celestech:efficiency_chip_2",
@@ -2537,10 +2535,9 @@
     {
       "id": "celestech:speed_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hook",
       "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "level": 55
     },
     {
       "id": "celestech:speed_chip_2",
@@ -2904,10 +2901,9 @@
     {
       "id": "celestech:yield_chip_1",
       "act": 8,
-      "change": "gate",
+      "change": "hook",
       "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "level": 55
     },
     {
       "id": "celestech:yield_chip_2",
