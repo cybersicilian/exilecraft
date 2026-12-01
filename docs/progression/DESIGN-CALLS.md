@@ -2276,7 +2276,13 @@ cut or moved rows in the ledger; check_holes adds no hole.
 **Trophies already hanging when a town is founded ward it.** Founding looks once at the block entities of the town's
 loaded chunks (heads and banners are block entities, so no block-by-block scan; nothing ticks). They are not museum
 donations: only hanging one in a museum is. A trophy in a chunk not loaded at the founding still needs re-hanging.
-Trophies on stands (Supplementaries pedestals and statues, Mannequins) are still open in #367.
+
+**A trophy held by a stand is mounted where the stand is.** Supplementaries' pedestal and statue and Mannequins'
+mannequin and statue are `#exile_core:hunt/trophy_stands`; a trophy one of them holds wards and exhibits like a placed
+head or banner, and counts at a founding. A stand is read without knowing its mod: a container directly, anything else
+through its saved items (Exile Core `hunt/TrophyStands`). Stands take items by a right click or their own menu, so
+using one looks at it again the tick after and when its menu closes (`TrophyWard.recheck`); breaking either half of a
+mannequin takes its trophy down. A pelt rug on a pedestal still only exhibits. Adding a stand is one tag line.
 
 ## Commons and Command, wave 3 (#909, #754, #898, #899, #486, #682)
 

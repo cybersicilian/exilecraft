@@ -1,0 +1,8 @@
+{
+  "values": [
+    { "id": "supplementaries:pedestal", "required": false },
+    { "id": "supplementaries:statue", "required": false },
+    { "id": "mannequins:mannequin", "required": false },
+    { "id": "mannequins:statue", "required": false }
+  ]
+}
