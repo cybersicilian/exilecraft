@@ -134,7 +134,7 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   consumer re-registered each tick, which lags a tick and does). The store belongs to the
   network (`ForeignLines.energyBuffer`, saved under `adapters`; a block entity saved before that seeds it once from
   its own `StoredFe`), so it stays on the grid while its chunk is unloaded and leaves only when the block is broken.
-  No GUI; the model is a placeholder (the producer's), and like every Manifold block it has no loot table yet.
+  No GUI. Its model and loot are its own (see Art and Drops below).
 - **Item edge.** The container exposes `Capabilities.ItemHandler.BLOCK` (`container/ContainerItemHandler`): hoppers,
   Create funnels and AE2 insert into it and extract from it. Each way moves one item a tick, as the container's own
   output does, from a `rules/TransferBudget` refilled by game time (a burst of 20), so the rate holds for any caller
@@ -188,6 +188,8 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   `build.gradle`, as `mods/exile-compat`); no visuals yet (#1147).
 
 - **Drops (#1260).** Every placed Manifold block has a self-drop loot table (`data/manifold/loot_table/blocks/`); the multiblock filler drops nothing. `MultiblockDemolition.demolishFromFiller` now calls `destroyBlock(controller, true)`, so breaking a multiblock through a filler drops the controller; build-gun demolition takes its own path (refund, no drop).
+  Every Manifold block is `requiresCorrectToolForDrops`, so the drops also need `data/minecraft/tags/block/mineable/pickaxe.json`, which lists the eight kept blocks (without it no tool was correct and nothing dropped).
+- **Art (#1260).** `manifold:grid_interface` has its own model (`cube_bottom_top`, no facing) and textures, drawn by `python3 tools/textures/fe_machines.py`: a transformer, two copper coils banded in plastic on a laminated nickel core on the sides, two plastic bushings round copper studs on the top (the terminal face), a riveted steel base. Original, by the pack's pixel rules (`tools/textures/README.md`).
 
 ## Known gaps (to check in a dev client)
 

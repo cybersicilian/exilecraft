@@ -151,4 +151,7 @@ fork").
   rows (`factory-sim.csv`, from `gen_minetorio.py`) and `pack/config/jd_resource_nodes.json`.
 - **Done 2026-11-30, unrun:** placement in the act rings (#1221, change 7).
 - **Done 2026-11-30, unrun:** Mining XP on a node harvest (#1222 part 1, change 8).
-- **Art** for the node pressurizer (#1222) (vanilla-style original, not a recolour).
+- **Done 2026-11-30:** art for the node pressurizer (#1222 part 2). Its own textures replace the borrowed blast
+  furnace ones, drawn by `python3 tools/textures/fe_machines.py`: a riveted steel pressure housing whose every side
+  carries a copper pipe stub on a bolted flange (it works on every face), a brass-bezelled pressure gauge with its
+  needle in the red on the lid, a ribbed steel foot below. Original, by the pack's pixel rules (`tools/textures/README.md`).

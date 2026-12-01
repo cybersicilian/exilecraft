@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "manifold:producer",
+    "manifold:power_producer",
+    "manifold:grid_interface",
+    "manifold:consumer",
+    "manifold:machine",
+    "manifold:container",
+    "manifold:splitter",
+    "manifold:merger"
+  ]
+}

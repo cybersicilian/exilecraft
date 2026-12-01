@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "manifold:block/producer"
+      "model": "manifold:block/grid_interface"
     }
   }
 }
