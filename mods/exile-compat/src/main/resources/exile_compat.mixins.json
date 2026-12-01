@@ -30,6 +30,7 @@
   ],
   "client": [
     "weather2.LeafColorMixin",
+    "moreculling.LazyCullShapesMixin",
     "electricity.BlockTextureSamplerMixin",
     "electricity.BlockTextureSamplerAccess"
   ],

@@ -2685,6 +2685,14 @@ written at every server start) names the cost per mod. Defaults applied; each is
    4,096 per server run), and a block draws in its map colour until its colours arrive. Undo: drop the enum entry.
 10. **Iris's resource-path rule without its injects** (Exile Compat `IRIS_RESOURCE_PATHS`): same rule (capitals allowed,
     `DUMMY` refused), no callback object per character of every path checked (22 GB of garbage in 20 minutes).
+11. **More Culling fills cull shapes on first use** (Exile Compat `MORE_CULLING_LAZY_SHAPES`). Its reload pass asked
+    all 2.27 million block states for their models, which made ModernFix bake every model (about 1.5 GB of quads) and
+    pin each one softly to its state; joining a world then ran 84 to 104 back-to-back full collections. Each state now
+    fills its six face shapes the first time something culls against it: same culling, two full collections at join.
+12. **Structure templates expire and DataFixerUpper's caches are emptied** (Exile Core `TemplateExpiry`,
+    `DfuCacheTrim`): templates go two minutes after their last use, and DFU's rewrite and memo caches are emptied
+    once the server has started and then every minute (they refill at about 180,000 rewrites a minute while old
+    templates are upgraded). Together they took the in-world live set from 7.40 GB to 5.95 GB.
 
 ## Ship and rail mods (30 Nov 2026)
 
