@@ -1730,3 +1730,27 @@ aether beside its twins. coverage.md lists every `exile_*` namespace as an `(exi
 5. **Holes found are rowed with their issue in the gate**: the Ember, Gimbal and Cinderite have no reader (#1337), no
    breach leads into the Quiet (#1338), the storehouse has no recipe (#1339), tailings have no source (#1340), and the
    engineering bench is an Act 5 build named on Act 1-3 rows (#1341).
+
+## Breakers on the FE network (#1117; lane breakers87)
+
+Satisfactory's fuses (`docs/progression/design-calls-factory-games.md` row 11, Act 7). Code: `exile_core.wiring.BreakerBlock`
+and `BreakerBlockEntity`; numbers in exile-rules `power.Breaker` (unit-tested).
+
+1. **A block in the line, not a property of the network.** FE carriers (Exile wires, Oritech cables) have no network
+   object to watch, so the breaker is an in-line block: the line comes in on top, the load goes out underneath (as a
+   panel breaker is wired), the handle faces whoever placed it. Any FE carrier works on either side; a line without a
+   breaker behaves as before, so nothing existing changes.
+2. **What trips it.** A tick is short when current flowed, the load took all of it and still wanted more. Strain rises
+   one a short tick and eases one a fed tick; 200 (ten seconds of steady overload) trips it, so a machine filling its
+   buffer at start-up or a load short half the time rides through. It passes at most 10,000 FE a tick (one wire
+   connection), so a load above that trips it too. A dead line (no current at all) never trips it: nothing to overload,
+   and solar at night doesn't need a walk to the panel every morning.
+3. **Storage.** A battery above the breaker discharges through it, so it counts as supply ("more than it supplies plus
+   storage"). Storage directly below doesn't count as load (it would always want more): batteries go on the line side.
+4. **Reset.** Right-click the handle: a tripped breaker closes with its strain cleared; a closed one opens by hand (an
+   isolator). Feedback is diegetic only: sparks past half strain, a loud clack with sparks and smoke when it trips, the
+   handle and a red or green sight window on the block. No redstone output (lean; the wires already stop on a signal).
+5. **Recipe.** 3x3 at the engineering bench, Engineering 46 (Act 7, the resonance coil's level): two steel plates,
+   two copper wires, a plastic plate, a lever and two more steel plates.
+6. **Tests** (not run: agent test runs are on hold): `BreakerTest` (exile-rules, passes); GameTests in
+   `BreakerGameTest`: `anOverloadTripsItAndThrowingTheHandleResetsIt`, `aLineThatKeepsUpOrIsDeadNeverTripsIt`.

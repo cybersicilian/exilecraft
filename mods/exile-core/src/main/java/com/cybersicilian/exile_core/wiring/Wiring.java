@@ -12,6 +12,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -61,6 +62,14 @@ public final class Wiring {
     public static final Supplier<BlockEntityType<WireBundleBlockEntity>> BUNDLE_BE = BLOCK_ENTITIES.register("wire_bundle",
             () -> BlockEntityType.Builder.of(WireBundleBlockEntity::new, BUNDLE.get()).build(null));
 
+    /** The breaker on an FE line (#1117): trips on a steady overload until a player throws it back. */
+    public static final DeferredBlock<BreakerBlock> BREAKER = BLOCKS.registerBlock("breaker", BreakerBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6f).sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> BREAKER_ITEM = ITEMS.registerSimpleBlockItem(BREAKER);
+    public static final Supplier<BlockEntityType<BreakerBlockEntity>> BREAKER_BE = BLOCK_ENTITIES.register("breaker",
+            () -> BlockEntityType.Builder.of(BreakerBlockEntity::new, BREAKER.get()).build(null));
+
     /** The block a facade is painted as. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> FACADE_PAINT =
             COMPONENTS.registerComponentType("facade_paint", b -> b.persistent(BuiltInRegistries.BLOCK.byNameCodec())
@@ -96,8 +105,10 @@ public final class Wiring {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         SERIALIZERS.register(modBus);
-        modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(
-                Capabilities.EnergyStorage.BLOCK, BUNDLE_BE.get(), WireBundleBlockEntity::energyFace));
+        modBus.addListener((RegisterCapabilitiesEvent e) -> {
+            e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BUNDLE_BE.get(), WireBundleBlockEntity::energyFace);
+            e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BREAKER_BE.get(), BreakerBlockEntity::energyFace);
+        });
         if (!FMLEnvironment.production) modBus.addListener(TestBatteries::register);
         modBus.addListener(Wiring::creativeTabs);
         NeoForge.EVENT_BUS.addListener(WireWrench::onUse);
@@ -108,6 +119,7 @@ public final class Wiring {
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             WIRES.values().forEach(e::accept);
             FACADES.values().forEach(e::accept);
+            e.accept(BREAKER_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             e.accept(BINDER_COMPOSITE);
             e.accept(BINDER);

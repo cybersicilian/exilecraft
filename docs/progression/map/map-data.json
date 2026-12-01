@@ -27370,7 +27370,7 @@
    "mods": 237
   },
   "ledger": {
-   "rows": 22240,
+   "rows": 22241,
    "byChange": {
     "keep": 10283,
     "loot": 525,
@@ -27379,7 +27379,7 @@
     "hook": 528,
     "merge": 819,
     "retag": 50,
-    "recipe": 1462,
+    "recipe": 1463,
     "config": 85,
     "gate": 824,
     "worldgen": 158
@@ -27491,7 +27491,7 @@
      "keep": 370,
      "loot": 35,
      "hide": 127,
-     "recipe": 79,
+     "recipe": 80,
      "worldgen": 4,
      "gate": 26,
      "config": 1,
@@ -27868,6 +27868,7 @@
     "wiring": {
      "3": 10,
      "4": 2,
+     "7": 1,
      "0": 1
     }
    }

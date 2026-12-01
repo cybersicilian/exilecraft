@@ -22236,6 +22236,7 @@
 ["wiring","exile_core:transparent_conduit_facade","Transparent Conduit Facade","item",3,"binder and clear glass","keep","engineering","15","exile:engineering_bench",""],
 ["wiring","exile_core:hardened_conduit_facade","Hardened Conduit Facade","item",4,"obsidian dust (Act 4): blast-proof","keep","engineering","22","exile:engineering_bench",""],
 ["wiring","exile_core:transparent_hardened_conduit_facade","Transparent Hardened Conduit Facade","item",4,"obsidian dust (Act 4) and clear glass","keep","engineering","22","exile:engineering_bench",""],
+["wiring","exile_core:breaker","Breaker","block",7,"Engineering 46; steel and plastic plates, copper wire and a lever","recipe","engineering","46","exile:engineering_bench",""],
 ["wiring","mechanic:painting","Facade painting","mechanic",3,"a facade and any block at the bench","recipe","engineering","15","exile:engineering_bench",""],
 ["wiring","mechanic:wire_reveal","Seeing wires behind facades","mechanic",0,"hold a wrench (#c:tools/wrench) or wear goggles (the wiring lens, #408)","hook","","","",""],
 ["wiring","enderio:*","Ender IO","item",null,"none","cut","","","","exile_core:red_wire, exile_core:conduit_facade (Exile Core wiring)"]

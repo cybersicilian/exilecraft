@@ -10,6 +10,9 @@ helpers (plate, bands, rivet), so they sit with the steel family the laser grid 
   The sides are two copper coils wound on a laminated nickel core (yoke above and below, centre limb between), each
   coil bound with a plastic band; the top is the terminal face, two plastic bushings with stacked sheds round copper
   studs, joined by nothing (input and output stay apart); the bottom a riveted steel base.
+- Breaker (`exile_core:breaker`, #1117): a riveted steel box. The front is a sunk panel with a dark slot and a
+  plastic handle in it, up when closed and down when tripped, under a sight window that shows green when it passes
+  current and red when it has tripped; the top (line) and bottom (load) each carry one terminal bushing.
 
     python3 tools/textures/fe_machines.py                # write the textures
     python3 tools/textures/fe_machines.py --sheet <png>  # also a review sheet: 8x, 3x3 tiled, the block beside vanilla
@@ -38,6 +41,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 NODES = ROOT / "mods/resource-nodes/src/main/resources/assets/jd_resource_nodes/textures/block"
 MANIFOLD = ROOT / "mods/manifold/src/main/resources/assets/manifold/textures/block"
+CORE = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/textures/block"
 Mask = np.ndarray
 
 
@@ -205,6 +209,51 @@ def grid_interface_bottom() -> Canvas:
     return c
 
 
+# ---------------------------------------------------------------- breaker
+
+# The handle in its slot: a plastic grip lit from the top, its underside in shadow, a steel stem down into the slot.
+HANDLE = [
+    "HHHHHH",
+    "hmmmmd",
+    "dddddd",
+    "..ss..",
+]
+HANDLE_KEY: Legend = {"H": ("plastic", 6), "h": ("plastic", 5), "m": ("plastic", 4), "d": ("plastic", 1),
+                      "s": ("steel", 5)}
+
+
+def breaker_front(tripped: bool) -> Canvas:
+    label, seam = inset_panel(1)
+    c = plate("steel", label, seam, clumps(1501, [3, 4, 5], [2, 6, 2], grain=2), sink=label == 2)
+    for x, y in ((1, 1), (13, 1), (1, 13), (13, 13)):
+        rivet(c, x, y)
+    window = (XX >= 6) & (XX <= 9) & (YY >= 3) & (YY <= 4)
+    c.set(window, 3, "prometheum" if tripped else "foliage")
+    c.idx[window & (YY == 3) & (XX == 6)] = 6 if tripped else 5  # a glint on the glass
+    c.set(((XX == 5) | (XX == 10)) & (YY >= 2) & (YY <= 5) | ((YY == 2) | (YY == 5)) & (XX >= 5) & (XX <= 10), 1, "steel")
+    slot = (XX >= 7) & (XX <= 8) & (YY >= 7) & (YY <= 13)
+    c.set(slot, 0, "steel")
+    c.idx[slot & (XX == 8)] = 1
+    if tripped:
+        decal(c, HANDLE[::-1][:1] + HANDLE[:3], 5, 10, HANDLE_KEY)
+    else:
+        decal(c, HANDLE, 5, 7, HANDLE_KEY)
+    return c
+
+
+def breaker_side() -> Canvas:
+    return housing(1511)
+
+
+def breaker_terminal(seed: int) -> Canvas:
+    label, seam = inset_panel(1)
+    c = plate("steel", label, seam, clumps(seed, [3, 4, 5], [2, 6, 2], grain=2), sink=label == 2)
+    for x, y in ((1, 1), (13, 1), (1, 13), (13, 13)):
+        rivet(c, x, y)
+    bushing(c, 7.5, 7.5)
+    return c
+
+
 DESIGNS: dict[str, tuple[Path, Callable[[], Canvas]]] = {
     "node_pressurizer_side": (NODES, node_pressurizer_side),
     "node_pressurizer_top": (NODES, node_pressurizer_top),
@@ -212,8 +261,14 @@ DESIGNS: dict[str, tuple[Path, Callable[[], Canvas]]] = {
     "grid_interface_side": (MANIFOLD, grid_interface_side),
     "grid_interface_top": (MANIFOLD, grid_interface_top),
     "grid_interface_bottom": (MANIFOLD, grid_interface_bottom),
+    "breaker_front": (CORE, lambda: breaker_front(False)),
+    "breaker_front_tripped": (CORE, lambda: breaker_front(True)),
+    "breaker_side": (CORE, breaker_side),
+    "breaker_top": (CORE, lambda: breaker_terminal(1521)),
+    "breaker_bottom": (CORE, lambda: breaker_terminal(1531)),
 }
-BLOCKS = {"node_pressurizer": "block/blast_furnace", "grid_interface": "block/smithing_table"}  # name -> vanilla compare
+# name -> vanilla compare
+BLOCKS = {"node_pressurizer": "block/blast_furnace", "grid_interface": "block/smithing_table", "breaker": "block/smoker"}
 
 
 # ---------------------------------------------------------------- review sheet
@@ -240,9 +295,11 @@ def sheet(made: dict[str, Image.Image], path: Path) -> None:
         top, side = made[f"{block}_top"], made[f"{block}_side"]
         vtop = jar.texture(vanilla + "_top")
         vside = jar.texture(vanilla + ("_side" if block == "node_pressurizer" else "_front"))
+        if block == "breaker":
+            side = made["breaker_front"]
         row = [(n, made[n]) for n in made if n.startswith(block)]
         rows.append(row + [("block", iso(top, side)), ("vanilla", iso(vtop, vside))])
-    w = 8 + 6 * 152
+    w = 8 + max(len(r) for r in rows) * 152
     out = Image.new("RGBA", (w, 8 + len(rows) * 2 * 152), (46, 40, 34, 255))
     d = ImageDraw.Draw(out)
     for i, row in enumerate(rows):
@@ -251,7 +308,7 @@ def sheet(made: dict[str, Image.Image], path: Path) -> None:
         for name, im in row:
             big = im if im.width == 128 else im.resize((128, 128), Image.NEAREST)
             out.alpha_composite(big, (x, y))
-            d.text((x, y + 130), name.replace("node_pressurizer_", "").replace("grid_interface_", ""),
+            d.text((x, y + 130), name.replace("node_pressurizer_", "").replace("grid_interface_", "").replace("breaker_", ""),
                    fill=(220, 220, 220, 255))
             x += 152
         x = 8
