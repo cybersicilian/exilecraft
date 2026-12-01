@@ -623,3 +623,27 @@ Default calls (sweep lane, not Ian's). Each line is one check in `compat/Thump` 
 7. **Rattle Test (15)** plays a chain rattle to the player alone, its pitch rising linearly from 0.5 (still) to 2.0 at
    Create's `maxRotationSpeed` (`ThumpRules.rattlePitch`, theoretical speed so a stalled machine still reads). No
    number is shown: you hear it.
+
+## Faction standing per town (#1239)
+
+Ian's calls (DESIGN-CALLS.md § Mob uses and factions): reputation by trade and gifts, not a truce; −100..100;
+hostile below −25, wary, friendly from 25, allied from 60; the Hush, the Gleaning and the Cinder Host locked. Defaults
+taken (exile-rules `FactionStanding.Tuning.DEFAULTS`, Legends `factions/`):
+
+1. **Amounts:** a gift +5, a trade +2, a member killed −10, a resident or recruit −30. A wary town reaches friendly in
+   five gifts and allied in twelve; three kills undo a friendship.
+2. **Three gifts a day** per town and faction; a fourth is refused (Cue "no") and kept. Standing is earned over visits,
+   not bought with one stack.
+3. **A gift goes to the nearest town in the dimension**, however far: there is no "home town" per player, and towns
+   are shared on the co-op server. With no town in the dimension the gift is refused.
+4. **Only a player's kill counts** (directly or by their projectile), on the town's ground or within 32 blocks of it.
+   Raiders and invaders are exempt: their deaths are war, so beating a band never sours a wary town.
+5. **Wary members ignore any non-monster** near the town (players, townsfolk, golems) unless it struck them; they still
+   fight monsters. Raiders and invaders never stand down.
+6. **The Hollowed and the biters are locked** too: neither is one of Ian's four friendly sides (the Hollowed's way in is
+   the defector, #557; biters answer smoke).
+7. **Umvuthana start at −50**; Umvuthi's fall lifts every town to at least 0 (wary), never lowers.
+8. **The Chronicle notes tier steps** (major), and the herald a kill once a day per town and faction (minor), not every
+   point of change.
+9. **Iron's magehunter vindicator** joins the Hollowed Muster's third (one) and fourth (two) waves as a breacher.
+10. **A returning raid leader** whose force a town is now friendly with doesn't come (`/legends raid` says it is spared).
