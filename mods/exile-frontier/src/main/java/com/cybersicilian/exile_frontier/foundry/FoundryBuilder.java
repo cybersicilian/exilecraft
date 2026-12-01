@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.foundry;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.mixin.ChunkAccessAccessor;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import com.cybersicilian.exile_core.world.DropFreeBuild;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -706,6 +707,11 @@ public final class FoundryBuilder {
 
     /** A sealed blackstone pocket in the Nether with the Ascent gate, so the Descent always lands somewhere safe. */
     public static BlockPos buildNetherLanding(ServerLevel nether, BlockPos at) {
+        DropFreeBuild.run(nether, () -> carveNetherLanding(nether, at)); // crimson roots and the like, broken quietly
+        return at;
+    }
+
+    private static void carveNetherLanding(ServerLevel nether, BlockPos at) {
         for (int x = -4; x <= 4; x++) {
             for (int z = -4; z <= 4; z++) {
                 for (int dy = -1; dy <= 5; dy++) {
@@ -737,6 +743,5 @@ public final class FoundryBuilder {
             nether.setBlock(at.offset(p[0], 4, p[1]), Blocks.CHAIN.defaultBlockState(), Block.UPDATE_CLIENTS);
             nether.setBlock(at.offset(p[0], 3, p[1]), hanging(Blocks.SOUL_LANTERN), Block.UPDATE_CLIENTS);
         }
-        return at;
     }
 }
