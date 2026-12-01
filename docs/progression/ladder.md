@@ -302,7 +302,7 @@ Each live row of the role table and the cells that use it.
 
 | Act | Verb | Materials | Gate | Delivered by | Status |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Range the rings: the overworld's biomes, Create ruins, old railway lines and per-player loot, in a finite world whose sources run dry so you have to move on. |  | Landfall (start) | `terralith:biomes`, `tectonic:terrain`, `minecraft:structures`, `create_ltab:ruins`, `createtranscontinental:network`, `lootr:per_player_loot`, `exile_core:finite` | ● built |
+| 0 | Range the rings: the overworld's biomes, Create ruins and per-player loot, in a finite world whose sources run dry so you have to move on. |  | Landfall (start) | `terralith:biomes`, `tectonic:terrain`, `minecraft:structures`, `create_ltab:ruins`, `lootr:per_player_loot`, `exile_core:finite` | ● built |
 | 1 | Find fallen stars: Starfall craters of sky stone hold Starglass and the inscriber presses, while dungeons and mineshafts open under every ring. |  | The Tolling Ring (Act 1) | `ae2:meteorites`, `betterdungeons:dungeons`, `bettermineshafts:mineshafts`, `nova_structures:structures` | ● built |
 | 2 | Go deep by map: cave tablets become maps to Alex's Caves, where depth is progression, starting with the Primordial Caves. _The sea's islands and the first mage towers open at the same act._ |  | Splinter Matriarch (Act 2) | `alexscaves:caves`, `spawn:islands`, `irons_spellbooks:mages` | ● built |
 | 3 | Raid the frozen sea: the Ice Maze's pirate ships and outposts in the deep frozen oceans, reached by the first powered boats. _Alex's Magnetic Caves (Act 3) come by the Act 2 cave maps._ |  | Mossback Engine (Act 3) | `aquamirae:ice_maze`, `betterjungletemples:jungle_temples` | ● built |

@@ -1294,11 +1294,6 @@ hash = "5ad3b96c8dc48db10264f815291c9da51ca4b649f0591df3b5e9f6652925cfce"
 metafile = true
 
 [[files]]
-file = "mods/create-transcontinental.pw.toml"
-hash = "607ae25240feec6fe72c583f11d23879a24573dada59c31cb8202f8fc678c9b6"
-metafile = true
-
-[[files]]
 file = "mods/create-ultimate-factory.pw.toml"
 hash = "34d808989e71221b8e01a44bc8031f20af1c94981acb0cba4669e0e58be69629"
 metafile = true

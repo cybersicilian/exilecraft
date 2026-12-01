@@ -3354,34 +3354,6 @@
    ]
   },
   {
-   "id": "createtranscontinental:network",
-   "family": "vehicles",
-   "mod": "createtranscontinental",
-   "modName": "Create: Transcontinental",
-   "name": "Old railway lines laid by world generation",
-   "pillar": "explore",
-   "act": 0,
-   "role": "The world comes with railway lines: Create track snaking between nodes about 512 blocks apart, over viaducts and through tunnels, walkable from the start and ridden once trains open (Act 5).",
-   "gap": "",
-   "takes": [
-    {
-     "from": "minecraft:terrain",
-     "via": "place",
-     "what": "laid across the Overworld's terrain (Terralith and Tectonic)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:trains",
-     "via": "host",
-     "what": "its lines are Create track, so a Create train runs on them",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
-  },
-  {
    "id": "creeperoverhaul:creepers",
    "family": "fauna",
    "mod": "creeperoverhaul",
@@ -9640,11 +9612,6 @@
      "to": "ballastmod:ballast",
      "via": "material",
      "what": "cobblestone"
-    },
-    {
-     "to": "createtranscontinental:network",
-     "via": "place",
-     "what": "laid across the Overworld's terrain (Terralith and Tectonic)"
     },
     {
      "to": "superbwarfare:fortifications",
@@ -21923,11 +21890,6 @@
      "to": "createrailwaysnavigator:navigator",
      "via": "part",
      "what": "railway casing, display board, precision mechanism"
-    },
-    {
-     "to": "createtranscontinental:network",
-     "via": "host",
-     "what": "its lines are Create track, so a Create train runs on them"
     }
    ]
   },
@@ -25974,7 +25936,7 @@
   },
   "explore": {
    "0": {
-    "verb": "Range the rings: the overworld's biomes, Create ruins, old railway lines and per-player loot, in a finite world whose sources run dry so you have to move on.",
+    "verb": "Range the rings: the overworld's biomes, Create ruins and per-player loot, in a finite world whose sources run dry so you have to move on.",
     "materials": [],
     "gate": "Landfall (start)",
     "status": "built",
@@ -27460,16 +27422,16 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 479,
-   "links": 1448,
-   "mods": 240
+   "subsystems": 478,
+   "links": 1446,
+   "mods": 239
   },
   "ledger": {
    "rows": 22924,
    "byChange": {
-    "keep": 10598,
+    "keep": 10597,
     "loot": 525,
-    "cut": 5457,
+    "cut": 5458,
     "hide": 2346,
     "hook": 546,
     "merge": 842,
@@ -27543,12 +27505,12 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5445
+     "cut": 5446
     },
     "0": {
      "hide": 1147,
      "hook": 67,
-     "keep": 3537,
+     "keep": 3536,
      "merge": 192,
      "loot": 49,
      "config": 23,
@@ -27928,7 +27890,7 @@
      "5": 21
     },
     "vehicles": {
-     "0": 42,
+     "0": 41,
      "3": 88,
      "4": 74,
      "5": 34,

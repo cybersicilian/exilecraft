@@ -4661,3 +4661,22 @@ Flay Mind is villager-mind grinding. It is also only an alpha (`0.12.0-devel-pre
    tag), invertible; only cards that play are paid for; Repeat caps at 5 and pays each time; each logic card is +1
    circle. A deck you wrote that branches or repeats trains Programming as well as Channeling (skills may be
    asymmetric). A sentry with logic cards is the "spell circle"; no new block.
+
+## No infinite railway; town roads meander (#1463; 2026-12-01)
+
+Ian: "Let's get rid of the infinite railway too, and let's also have roads meander around the terrain." Calls made
+with defaults:
+
+1. **Create: Transcontinental is cut** (reverses "Ship and rail mods (30 Nov 2026)" call 1). World generation no
+   longer lays Create track between nodes across the world. Roads are the world's travel network (Via Romana, #1462);
+   players lay their own railways with Create at Act 5. Its ledger row is a cut, its loot table and loot base are
+   gone, and it moves to the matrix's excluded list. Worlds generated with it keep the track already placed.
+2. **Town roads are planned on the terrain** (`town/RoutePlanner`): A* over 8-block cells, where a climb costs the
+   square of its rise (roads take valleys and go round hills) and a water cell costs about 50 blocks of road (roads
+   skirt lakes and cross rivers where they are narrow). The planner reads the terrain generator's base heights off the
+   server thread, so planning loads no chunks; player builds aren't seen, and paving skips what it can't pave.
+3. **They meander on flat land too**: the planned line swings sideways in long bends (about 160 blocks per bend, at
+   most 18 blocks or 5% of the road's length), fading to nothing at each town. A bend shrinks where it would reach
+   water or climb more than 3 blocks off the planned line.
+4. **Plank bridges where a road must cross water**: spruce planks at the water's surface, three wide. Via Romana
+   counts planks as road, so the road stays charted across. Macaw's Bridges stays a player's choice.
