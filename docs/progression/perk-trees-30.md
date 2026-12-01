@@ -161,8 +161,9 @@ masterwork lock never misfires. Flat bonus: +2 quality grades on gun parts; 30% 
 
 Keeps Resonance machines, focus crystals and spellcraft writing (circles, unravelling, copying). Enchanting and
 sockets leave. Fixed unlocks change at 45 (ring 5 only; Apothic tiers go to Enchanting) and 60 (read a found wand's
-deck without unravelling it; enchantment affinities go to Enchanting). Flat bonus: +30% Resonance machine output; +30%
-crystal growth speed (the enchanting cost goes to Enchanting).
+deck without unravelling it; enchantment affinities go to Enchanting). Flat bonus: +30% Resonance Coil output (more
+FE from each mB of a coil you build); 30% chance of one more shard from a crystal cluster you break (the enchanting cost
+goes to Enchanting, #1266).
 
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |

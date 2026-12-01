@@ -2,16 +2,8 @@
   "buildingItemId": "satiscraftory:belt_mk3",
   "inputs": [
     {
-      "amount": 1,
-      "tag": "c:ingots/prometheum"
-    },
-    {
-      "amount": 2,
-      "tag": "c:plates/titanium"
-    },
-    {
-      "amount": 4,
-      "tag": "c:plates/plastic"
+      "amount": 16,
+      "itemId": "satiscraftory:belt_mk3"
     }
   ]
 }

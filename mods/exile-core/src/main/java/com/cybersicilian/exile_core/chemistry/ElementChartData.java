@@ -100,11 +100,14 @@ public final class ElementChartData extends SimpleJsonResourceReloadListener {
         return null;
     }
 
-    /** Where a salt ingredient lands fully ground from the centre, or null when the brew tables don't have it. */
+    /**
+     * Where a salt ingredient lands on the plan, fully ground from the centre, or null when the brew tables don't have
+     * it. Fog clears by plan position, so a salt's rise or sink (#1219) doesn't move its patch.
+     */
     @Nullable
     public static Vec2 landing(String salt) {
         AlchemyIngredient i = AlchemyTables.ingredient(salt);
-        return i == null ? null : i.end();
+        return i == null ? null : i.end().flat();
     }
 
     @Override

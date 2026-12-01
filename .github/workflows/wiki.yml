@@ -1,5 +1,5 @@
 # Builds the Starfall Wiki from the repository and publishes it to GitHub Pages,
-# served at https://cybersicilian.github.io/friendsgiving-mc-27/, or at the custom domain in the
+# served at https://cybersicilian.github.io/exilecraft/, or at the custom domain in the
 # repository variable WIKI_DOMAIN when one is set (tools/wiki/README.md).
 name: Starfall Wiki
 

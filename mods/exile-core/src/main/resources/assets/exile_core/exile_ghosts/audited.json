@@ -1,0 +1,14 @@
+{
+  "_doc": "Mods whose screens were audited for #277 and need no ghost: each filtered slot already draws its own empty-slot picture, or takes anything. Per-mod notes for the mods that did need one are in their own files here.",
+  "slots": [],
+  "_audit": {
+    "Applied Energistics 2 19.2.20": "Every restricted slot (cells, presses, ingots, patterns, upgrades, fuel, chargeable tools, boosters, singularities) draws its own icon (RestrictedInputSlot.PlacableItemType).",
+    "Sophisticated Backpacks 3.26 / Core 1.5": "Upgrade slots and the battery, tank and alchemy upgrades' slots set their own backgrounds.",
+    "Farmer's Delight 1.3.4": "The cooking pot's container slot draws its own bowl.",
+    "Storage Drawers 13.11.4": "Upgrade slots draw their own arrows.",
+    "Tom's Simple Storage 2.4.2": "Terminals draw their own slot icons; filters are ghost filters.",
+    "Twilight Forest 4.8": "The uncrafting table takes any crafted item.",
+    "Quark 4.1": "Matrix enchanting is off in the pack (quark-common.toml); its crate and backpack take anything.",
+    "Exile Tinkers": "compat/client/TinkersGhostIcons (solid fuel); Tinkers draws its own elsewhere (#226)."
+  }
+}

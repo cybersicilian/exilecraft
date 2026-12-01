@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "combat",
+  "key": {
+    "C": {
+      "item": "createaddition:capacitor"
+    },
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    " IGI ",
+    "WCCCW",
+    "IIIII"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:laser_turret"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
+}

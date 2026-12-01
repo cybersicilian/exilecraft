@@ -1,0 +1,16 @@
+{
+  "jei.light_bulb_addon_create_crafts_and__addions.info.flare_stack": "Flare stack: burns diesel, biodiesel, gasoline, kerosene, naphtha, LPG, ethanol, crude oil, heavy oil and plant oil (up to 100 mB/t). Pipe or bucket the fuel into the base and stack flare stack pipes on top - the flame burns at the tip. Oil and diesel make thick soot, ethanol and gas hardly any. Power at the base: flame out. Comparator: fill level.",
+  "light_bulb_addon_create_crafts_and__addions.ponder.computer.text_7": "The computer can also read and output power on every side",
+  "light_bulb_addon_create_crafts_and__addions.ponder.electric_valve.text_4": "Power closes it - the display says CLOSED and nothing flows any more",
+  "light_bulb_addon_create_crafts_and__addions.ponder.flare_stack.text_5": "Power closes the valve: the flame goes out. A comparator reads the fill level",
+  "light_bulb_addon_create_crafts_and__addions.ponder.switches.text_3": "The emergency stop cuts everything behind it immediately and emits power",
+  "message.light_bulb_addon_create_crafts_and__addions.blast_door.redstone": "This door is controlled by power",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.alarm_lamp.redstone": "Activated by power (needs power)",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.blast_door.use": "Right-click or power at any part of the door opens and closes it",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.emergency_stop.info": "Goes into the cable line: right-click instantly cuts everything behind it and gives power",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.flare_stack.redstone": "Power closes the valve (flame out) · comparator: fill level",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.mast_lightning_rod.redstone": "Gives a short power when struck (like a lightning rod)",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.network_monitor.redstone": "Emits power when there is a fault",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.street_lamp": "Put it on a pole, fence or wall. Turns on at dusk by itself (or with power)",
+  "tooltip.light_bulb_addon_create_crafts_and__addions.traffic_light": "Cycles red - red/yellow - green - yellow. Power keeps it red"
+}

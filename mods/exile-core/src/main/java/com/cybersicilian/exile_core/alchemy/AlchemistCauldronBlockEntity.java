@@ -12,7 +12,9 @@ import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
 import com.cybersicilian.exile.rules.alchemy.AlchemyStep;
 import com.cybersicilian.exile.rules.alchemy.AlchemyXp;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
+import com.cybersicilian.exile.rules.alchemy.AlchemySolver;
 import com.cybersicilian.exile.rules.alchemy.Vec2;
+import com.cybersicilian.exile.rules.alchemy.Vec3;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -238,10 +240,23 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             case NOTHING -> Component.translatable("exile_core.alchemy.heat_nothing");
             case HEATING -> Component.translatable("exile_core.alchemy.heating",
                     Component.translatable("exile_core.alchemy.effect." + r.nodeId()), r.progress(), AlchemyEffects.CFG.heatPumps());
-            case BREWED -> Component.translatable("exile_core.alchemy.brewed", Component.translatable("exile_core.alchemy.effect." + r.nodeId()));
+            case BREWED -> r.blended().isEmpty()
+                    ? Component.translatable("exile_core.alchemy.brewed", Component.translatable("exile_core.alchemy.effect." + r.nodeId()))
+                    : Component.translatable("exile_core.alchemy.brewed_blend", Component.translatable("exile_core.alchemy.effect." + r.nodeId()),
+                            blendNames(r.blended()));
             case FULL -> Component.translatable("exile_core.alchemy.full");
             case SLUDGE -> Component.translatable("exile_core.alchemy.sludged");
         };
+    }
+
+    /** The blended effects' names, joined for the bellows' message. */
+    private static Component blendNames(List<String> ids) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        for (int i = 0; i < ids.size(); i++) {
+            if (i > 0) out.append(", ");
+            out.append(Component.translatable("exile_core.alchemy.effect." + ids.get(i)));
+        }
+        return out;
     }
 
     /** What container this brew bottles into, or null when nothing is brewed. */
@@ -319,9 +334,10 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     /**
      * Repeats a recipe by hand, from a card or from the player's memory (#1220): takes its ingredients and salts from
      * the inventory, then from the apothecary's shelves ({@link Apothecary}, #1184), and replays its steps. Null when
-     * it brewed; otherwise why not.
+     * it brewed; otherwise why not. A card that no longer makes what it says is re-solved first ({@link #resolved}).
      */
-    public Component repeat(ServerPlayer player, AlchemyRecipeCard rc) {
+    public Component repeat(ServerPlayer player, AlchemyRecipeCard card) {
+        AlchemyRecipeCard rc = card.mapId().equals(mapId) ? resolved(player, card) : card;
         if (!hasLiquid()) return Component.translatable("exile_core.alchemy.no_base");
         if (!rc.mapId().equals(mapId)) return Component.translatable("exile_core.alchemy.card_wrong_base",
                 Component.translatable("exile_core.alchemy.map." + rc.mapId()));
@@ -340,6 +356,17 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         fromCard = true;
         changed();
         return cauldron.result().isPresent() ? null : Component.translatable("exile_core.alchemy.card_failed");
+    }
+
+    /**
+     * The recipe to follow here: the card itself if it still makes what it says on this pot, else the card re-solved
+     * (#1219, design call 7: paths changed when reagents began to move the brew up or down, and a discovery is never
+     * lost). The re-solved card may ask for other herbs, so it is what the inventory is checked against.
+     */
+    public AlchemyRecipeCard resolved(ServerPlayer player, AlchemyRecipeCard rc) {
+        AlchemyTables.MapEntry entry = AlchemyTables.map(rc.mapId());
+        if (entry == null) return rc;
+        return AlchemySolver.resolve(rc, map(entry), AlchemyEffects.CFG, AlchemyPlayers.brewer(player), AlchemyTables.ingredientRules());
     }
 
     /** A dropped item counts once every half second, so a dropped stack goes in one at a time. */
@@ -384,7 +411,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         ListTag els = new ListTag();
         for (String e : viewerElements) els.add(StringTag.valueOf(e));
         tag.put("viewElements", els);
-        tag.put("viewPatches", points(viewerPatches));
+        tag.put("viewPatches", plan(viewerPatches));
     }
 
     @Override
@@ -445,9 +472,11 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         v.putBoolean("fresh", c.isEmpty() && !bottling());
         v.putFloat("inner", (float) map.innerRadius());
         v.putFloat("outer", (float) map.outerRadius());
+        v.putFloat("depth", (float) map.depth());
         v.putFloat("clear", (float) AlchemyFog.clearRadius(map, viewerLevel));
         v.putFloat("mx", (float) c.marker().x());
         v.putFloat("my", (float) c.marker().y());
+        v.putFloat("mz", (float) c.marker().z());
         v.putBoolean("sludge", c.isSludge());
         v.putBoolean("bottling", bottling());
         v.putInt("heat", c.heatProgress());
@@ -460,12 +489,14 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             // level clears its ring, the marker comes within reach of it, or it has been brewed here. Far regions
             // stay blank until you've used their reagent.
             boolean brewed = c.brewed(n.id());
-            boolean known = brewed || AlchemyFog.visible(map, n.pos(), viewerLevel, viewerElements, viewerPatches, patchRadius)
+            Vec2 plan = n.pos().flat();   // fog clears by plan position; depth shows once the node is known
+            boolean known = brewed || AlchemyFog.visible(map, plan, viewerLevel, viewerElements, viewerPatches, patchRadius)
                     || n.pos().distance(c.marker()) <= REVEAL_RADIUS;
-            if (!known && AlchemyFog.ringOf(map, n.pos()) == 0) continue;
+            if (!known && AlchemyFog.ringOf(map, plan) == 0) continue;
             nodeIds.add(StringTag.valueOf(known ? n.id() : ""));
             nodes.add(c100(n.pos().x()));
             nodes.add(c100(n.pos().y()));
+            nodes.add(known ? c100(n.pos().z()) : 0);
             nodes.add(c100(n.catchRadius() * c.brewer().catchMultiplier()));
             nodes.add(known ? n.kind().ordinal() : UNKNOWN_KIND);
             nodes.add(c.brewed(n.id()) ? 1 : n.id().equals(c.heatingNode()) ? 2 : 0);
@@ -474,10 +505,12 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         v.put("node_ids", nodeIds);
         List<Integer> curdles = new ArrayList<>();
         for (AlchemyMap.Curdle k : map.curdles()) {
-            if (!AlchemyFog.visible(map, k.centre(), viewerLevel, viewerElements, viewerPatches, patchRadius)) continue;
+            if (!AlchemyFog.visible(map, k.centre().flat(), viewerLevel, viewerElements, viewerPatches, patchRadius)) continue;
             curdles.add(c100(k.centre().x()));
             curdles.add(c100(k.centre().y()));
+            curdles.add(c100(k.centre().z()));
             curdles.add(c100(k.radius()));
+            curdles.add(1);   // every patch spoils every brew now (no reagent keys); the client still reads a flag
         }
         v.put("curdles", new IntArrayTag(curdles));
         List<Integer> far = new ArrayList<>();
@@ -492,7 +525,18 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         return v;
     }
 
-    private static IntArrayTag points(List<Vec2> pts) {
+    private static IntArrayTag points(List<Vec3> pts) {
+        List<Integer> out = new ArrayList<>();
+        for (Vec3 p : pts) {
+            out.add(c100(p.x()));
+            out.add(c100(p.y()));
+            out.add(c100(p.z()));
+        }
+        return new IntArrayTag(out);
+    }
+
+    /** Fog patches, on the plan: x, y per patch. */
+    private static IntArrayTag plan(List<Vec2> pts) {
         List<Integer> out = new ArrayList<>();
         for (Vec2 p : pts) {
             out.add(c100(p.x()));

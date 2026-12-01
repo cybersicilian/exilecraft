@@ -9,7 +9,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_core:landfall/edge",
+  "parent": "exile_core:landfall/stump",
   "display": {
     "icon": {
       "id": "tconstruct:hand_axe"
@@ -44,7 +44,9 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/twist"
+          "exile_core:landfall/stump",
+          "exile_core:landfall/twist",
+          "exile_core:landfall/edge"
         ],
         "any": false
       }

@@ -1,4 +1,4 @@
-# Friendsgiving 2027: only the keys the pack changes; NeoForge fills in the rest with Iron's Spells' defaults.
+# Exilecraft: only the keys the pack changes; NeoForge fills in the rest with Iron's Spells' defaults.
 # Owner: the magic family (docs/progression/families/magic.md). Iron's Spells is the one magic engine (#89).
 [Misc]
 	# One brewing system: potions are Exile Core alchemy's (the cauldron map, #63), not a second cauldron.

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.compat.create;
 
+import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.compat.CreateBreaks;
 import com.cybersicilian.exile_core.compat.FlickerSettle;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -17,6 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *   <li>Overclock (#1274): an overclocked block's stress impact is twice Create's. Covers every machine that uses
  *       {@code KineticBlockEntity}'s own {@code calculateStressApplied} (or calls it); an override that skips it is not
  *       doubled.</li>
+ *   <li>Drive shards and echo cores (#1116): a boosted block's stress impact is Create's times the boost's power
+ *       ({@link MachineBoosts}), on top of Overclock's doubling.</li>
  *   <li>Kick Start (#1280): while its network is kicked, a member hears the network's capacity as at least its stress,
  *       so it isn't overstressed. The capacity is what it saves and sends, so the client agrees.</li>
  *   <li>Jiggle the Handle (#1280): {@link FlickerSettle} clears the flicker tally.</li>
@@ -30,8 +33,10 @@ abstract class KineticStressMixin implements FlickerSettle {
     @Inject(method = "calculateStressApplied", at = @At("RETURN"), cancellable = true)
     private void exile$overclock(CallbackInfoReturnable<Float> cir) {
         KineticBlockEntity self = (KineticBlockEntity) (Object) this;
-        if (!CreateBreaks.overclocked(self.getLevel(), self.getBlockPos())) return;
-        lastStressApplied = cir.getReturnValueF() * 2;
+        double factor = MachineBoosts.get(self).power();   // drive shards and echo cores draw more (#1116)
+        if (CreateBreaks.overclocked(self.getLevel(), self.getBlockPos())) factor *= 2;
+        if (factor == 1) return;
+        lastStressApplied = (float) (cir.getReturnValueF() * factor);
         cir.setReturnValue(lastStressApplied);
     }
 

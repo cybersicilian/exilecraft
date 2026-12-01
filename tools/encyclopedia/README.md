@@ -1,6 +1,6 @@
 # The Artificer's Compendium
 
-The Friendsgiving 2027 design document, bound as a skeuomorphic leather encyclopaedia: cover, marbled endpapers, frontispiece, contents, chapters with thumb tabs, page turns, a ribbon bookmark, find, and an index.
+The Exilecraft design document, bound as a skeuomorphic leather encyclopaedia: cover, marbled endpapers, frontispiece, contents, chapters with thumb tabs, page turns, a ribbon bookmark, find, and an index.
 
 - Published: https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m
 - Source: the design document https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm (Claude Docs id `8ce97c63-1e47-4f6c-80a4-9b5d229949ba`)

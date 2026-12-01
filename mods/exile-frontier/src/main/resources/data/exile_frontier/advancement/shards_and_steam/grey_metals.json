@@ -40,7 +40,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/bellbronze"
+          "exile_frontier:shards_and_steam/bellbronze"
         ],
         "any": false
       }

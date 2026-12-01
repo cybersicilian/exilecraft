@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:biodiesel",
+      "amount": 250
+    },
+    {
+      "tag": "c:slime_balls"
+    }
+  ],
+  "results": [
+    {
+      "id": "minetorio:light_oil",
+      "amount": 250
+    }
+  ]
+}

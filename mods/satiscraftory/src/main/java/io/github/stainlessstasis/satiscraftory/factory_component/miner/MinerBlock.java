@@ -7,18 +7,21 @@ import io.github.stainlessstasis.manifold.multiblock.Multiblock;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockShape;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.registry.block.MultiblockUnfilledSets;
-import com.jamming_dino.jd_resource_nodes.api.NodeStrainAccess;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import io.github.stainlessstasis.manifold.util.MessageUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.GlobalPos;
+import net.minecraft.core.SectionPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -29,7 +32,6 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.NotNull;
 
 public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> {
-    public static final int NODE_SEARCH_RADIUS = 5;
     public static final MultiblockShape MULTIBLOCK_SHAPE = new MultiblockShape(3, 7, 8, new BlockPos(1, 0, 0), MultiblockUnfilledSets.MINER);
 
     public MinerBlock(Properties properties, long intervalTicks) {
@@ -44,58 +46,59 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
                 : null;
     }
 
-    @Override
-    protected boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
-        return findNearbyResourceNode(level, pos, null) != null;
-    }
-
+    /**
+     * A miner goes on ground worth mining (#1271): its scanner reads the column under the drill, and lean ground or a
+     * column another miner already reads is refused with the count, so the player moves on rather than guesses.
+     */
     @Override
     public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+        if (state == null) return null;
         Level level = context.getLevel();
-        BlockPos anchor = context.getClickedPos();
-
-        if (findNearbyResourceNode(level, anchor, null) == null) {
-            MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".invalid_placement_for_miner");
+        BlockPos drill = MinerBlockEntity.drillHead(context.getClickedPos(), state.getValue(BlockStateProperties.HORIZONTAL_FACING));
+        GroundScan.Result scan = GroundScan.scan(level, drill);
+        if (!scan.minable()) {
+            MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".miner.too_lean", scan.ore(), OreRichness.MIN_ORE);
             return null;
         }
-
-        // #1141: one miner per Resource Nodes node; the links are server state, so the client defers to the server.
-        if (level instanceof ServerLevel serverLevel
-                && findNearbyResourceNode(level, anchor, MinerNodeLinks.get(serverLevel)) == null) {
-            MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".node_already_occupied");
+        if (minerReadingNear(level, drill)) {
+            MessageUtil.warnPlayer(context, Satiscraftory.MODID + ".miner.ground_taken");
             return null;
         }
+        return state;
+    }
 
-        return super.getStateForPlacement(context);
+    /** Tells the placer what the scan found and what it is worth. */
+    @Override
+    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,
+                            @Nullable LivingEntity placer, @NotNull ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!(level instanceof ServerLevel) || !(placer instanceof Player player)) return;
+        if (!(level.getBlockEntity(pos) instanceof MinerBlockEntity miner) || miner.getOreKind() == null) return;
+        int ore = miner.getOreCount(); // scanned as the miner loaded
+        player.displayClientMessage(Component.translatable(Satiscraftory.MODID + ".miner.scan", ore,
+                miner.getOreKind(), Math.round(OreRichness.itemsPerMinute(ore))), true);
+    }
+
+    /** Whether a loaded miner's column overlaps the one centred on {@code drill}: one miner to a patch of ground. */
+    private static boolean minerReadingNear(Level level, BlockPos drill) {
+        int reach = 2 * GroundScan.RADIUS + 1;
+        for (int cx = SectionPos.blockToSectionCoord(drill.getX() - reach - 8); cx <= SectionPos.blockToSectionCoord(drill.getX() + reach + 8); cx++) {
+            for (int cz = SectionPos.blockToSectionCoord(drill.getZ() - reach - 8); cz <= SectionPos.blockToSectionCoord(drill.getZ() + reach + 8); cz++) {
+                if (!level.hasChunk(cx, cz) || !(level.getChunk(cx, cz) instanceof LevelChunk chunk)) continue;
+                for (BlockEntity be : chunk.getBlockEntities().values()) {
+                    if (!(be instanceof MinerBlockEntity other)) continue;
+                    BlockPos head = other.drillHead();
+                    if (Math.abs(head.getX() - drill.getX()) < reach && Math.abs(head.getZ() - drill.getZ()) < reach) return true;
+                }
+            }
+        }
+        return false;
     }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new MinerBlockEntity(SCBlockEntities.MINER.get(), pos, state);
-    }
-
-    /**
-     * The nearest Resource Nodes node within {@link #NODE_SEARCH_RADIUS} (#1141: one node system; Satiscraftory's own
-     * nodes no longer count). With {@code links}, only a node no other miner mines.
-     */
-    public static @Nullable BlockPos findNearbyResourceNode(LevelReader level, BlockPos pos, @Nullable MinerNodeLinks links) {
-        BlockPos min = pos.offset(-NODE_SEARCH_RADIUS, -NODE_SEARCH_RADIUS, -NODE_SEARCH_RADIUS);
-        BlockPos max = pos.offset(NODE_SEARCH_RADIUS, NODE_SEARCH_RADIUS, NODE_SEARCH_RADIUS);
-        BlockPos nearest = null;
-        for (BlockPos candidate : BlockPos.betweenClosed(min, max)) {
-            if (!NodeStrainAccess.isNodeBlock(level.getBlockState(candidate))) continue;
-            if (nearest != null && candidate.distSqr(pos) >= nearest.distSqr(pos)) continue;
-            if (links != null && level instanceof ServerLevel serverLevel
-                    && links.isTaken(GlobalPos.of(serverLevel.dimension(), candidate), GlobalPos.of(serverLevel.dimension(), pos))) continue;
-            nearest = candidate.immutable();
-        }
-        return nearest;
-    }
-
-    @Override
-    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
-        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
-        MinerNodeLinks.get(level).remove(GlobalPos.of(level.dimension(), pos));
     }
 
     @Override

@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (decor family ledger). Macaw's pieces that duplicate Handcrafted are hidden in the pack
+# Exilecraft (decor family ledger). Macaw's pieces that duplicate Handcrafted are hidden in the pack
 # (design audit: Handcrafted first, Macaw's only for pieces it lacks), so Every Compat must not generate them for
 # modded woods (Twilight, Garnished, Quark, Tinkers, our redwood). Every other wood module stays on (#88).
 [entries.wood_type.mcwfurnitures]

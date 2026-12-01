@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.tolling_ring.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/amethyst_block.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false
@@ -28,12 +28,15 @@
           "exile_core:landfall/edge",
           "exile_core:landfall/bound",
           "exile_core:landfall/fire",
+          "exile_core:landfall/charcoal",
           "exile_core:landfall/first_night",
           "exile_core:landfall/keep",
           "exile_core:landfall/hunt",
           "exile_core:landfall/clay",
           "exile_core:landfall/table",
-          "exile_core:landfall/copper"
+          "exile_core:landfall/copper",
+          "exile_core:landfall/turning",
+          "exile_core:landfall/roof"
         ],
         "any": false
       }

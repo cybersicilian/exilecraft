@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "combat",
+  "pattern": [
+    "STS",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "G": {
+      "tag": "c:gunpowders"
+    }
+  },
+  "result": {
+    "id": "minetorio:artillery_shell",
+    "count": 1
+  }
+}

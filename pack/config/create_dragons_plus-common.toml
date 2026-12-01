@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (create-core): only the keys the pack changes.
+# Exilecraft (create-core): only the keys the pack changes.
 [features]
 	[features.fluid]
 		# Dripstone would make dragon's breath (an End material, Act 8) infinite.

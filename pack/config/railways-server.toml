@@ -1,4 +1,4 @@
-# Friendsgiving 2027: only the keys the pack changes; NeoForge fills in the rest with Steam 'n' Rails' defaults.
+# Exilecraft: only the keys the pack changes; NeoForge fills in the rest with Steam 'n' Rails' defaults.
 # Owner: vehicles family (docs/progression/families/vehicles.md).
 [realism]
 	# Trains burn fuel (Ian's rule: vehicle fuel comes from the one fuel table, exile/fuels). Solid fuel in a

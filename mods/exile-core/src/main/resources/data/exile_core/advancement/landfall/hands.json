@@ -43,6 +43,15 @@
         "match": "exile_tinkers:loose_*",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/awake"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -54,6 +63,9 @@
     ],
     [
       "c2"
+    ],
+    [
+      "after"
     ]
   ]
 }

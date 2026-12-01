@@ -71,7 +71,7 @@ final class Persisted {
     record Machine(GlobalPos pos, ResourceLocation recipeId, int bufferMultiplier, boolean crafting, boolean stalled,
                    long craftCompletionTick, int[] inputCounts, int[] outputCounts,
                    Map<Direction, Integer> inputFaces, Map<Direction, Integer> outputFaces,
-                   Map<Integer, GlobalPos> outputPos, boolean powered, long pausedRemainingTicks) {
+                   Map<Integer, GlobalPos> outputPos, boolean powered, long pausedRemainingTicks, double pace) {
         static final Codec<Machine> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Machine::pos),
                 ResourceLocation.CODEC.fieldOf("recipeId").forGetter(Machine::recipeId),
@@ -86,7 +86,8 @@ final class Persisted {
                 Codec.unboundedMap(Codec.STRING.xmap(Integer::parseInt, String::valueOf), GlobalPos.CODEC)
                         .optionalFieldOf("outputPos", Map.of()).forGetter(Machine::outputPos),
                 Codec.BOOL.optionalFieldOf("powered", true).forGetter(Machine::powered),
-                Codec.LONG.optionalFieldOf("pausedRemainingTicks", -1L).forGetter(Machine::pausedRemainingTicks)
+                Codec.LONG.optionalFieldOf("pausedRemainingTicks", -1L).forGetter(Machine::pausedRemainingTicks),
+                Codec.DOUBLE.optionalFieldOf("pace", 0.0).forGetter(Machine::pace)
         ).apply(i, Machine::new));
     }
 

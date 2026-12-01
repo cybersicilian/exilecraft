@@ -1049,16 +1049,28 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
    Serene Seasons (each tree sets fruit in one season) and Terralith biomes. Twelve trees, three bushes, hamimelon and
    pineapple. Pam's HarvestCraft 2 Trees was the other candidate: 50 trees, all rights reserved, its own food line
    beside Farmer's Delight (rule 1). No mod on Modrinth does grafting, so grafting is ours.
-2. **Grafting is the way to a fruit tree.** Leaves drop no sapling. A sapling is grafted at the workbench: the scion (the
-   tree's leaves, taken with shears or Silk Touch), a Dynamic Trees seed of the tree's own wood (the rootstock: oak,
-   birch, spruce or jungle) and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
+2. **Grafting is the way to a fruit tree.** A fruit tree drops its rootstock's seed, never its own (a grafted tree
+   doesn't come true from seed). The tree's own seed is grafted at the workbench: the scion (the tree's leaves, taken
+   with shears or Silk Touch), a Dynamic Trees seed of the tree's own wood (the rootstock: oak, birch, spruce or jungle)
+   and straw to bind it. A wild tree is the first scion; your own orchard gives the rest.
    Chest finds and the sniffer's durian stay as rare finds. Verb: graft.
 3. **Grafting opens at Act 2, Farming 10**, not the design doc's 45: on the act table 45 is Act 7, which would keep
    orchards out of most of the game. Wild fruit is picked from Act 0, and the Orchardist branch's early nodes work on wild
    trees. `docs/handoff/design-doc/04-skills-and-perks.md` moved to match.
-4. **Fruit trees are the one tree Dynamic Trees doesn't grow.** Dynamic Trees still owns forests and felling;
-   `replaceVanillaSaplings` only catches vanilla saplings, so a grafted sapling grows Fruits Delight's small static tree
-   on a vanilla log. Kept: an orchard is planted and tended, not a forest.
+4. **Ian, 30 Nov 2026: Dynamic Trees everywhere, orchards too.** (Was: fruit trees are the one tree Dynamic Trees
+   doesn't grow.) Each fruit tree is a Dynamic Trees species of its rootstock's family with its own leaves
+   (`tools/progression/generators/nature/dt_woods/fruitsdelight.json`, #812): it grows, fells and reseeds like any tree,
+   and its fruit hangs under the leaves as a Dynamic Trees fruit block (`exile_core:<fruit>_fruit`, like the apple oak's
+   apples) that ripens in the tree's Serene Seasons season (`seasonal_offsets`) and is picked for Farming XP. A graft
+   (`fruitsdelight:graft/*`, same inputs, Farming 10, Farming XP) makes the species' seed, `exile_core:<fruit>_seed`;
+   Fruits Delight's saplings are hidden, and one found in a chest plants as the Dynamic Trees tree. Wild fruit trees
+   grow in the biomes Fruits Delight named for each (`trees/exile_core/world_gen/default.json`). The same holds for
+   Cultural Delights' lemon (#661) and avocado, Expanded Delight's cinnamon (its bark: felled cinnamon logs cut to
+   sticks), Garnished's nut trees (#1235: nuts drop from the leaves; a planted cracked nut grows its own nut's tree) and
+   Fish of Thieves' mango. Two calls made with it: **Fish of Thieves' banana stays static** (a herb on a soft stem, not
+   a tree; `exile_core:banana_plants_*` places it on its tropical island and in sparse jungle, and it is in
+   `#dynamictrees:feature_canceller_exclusions`), and **its mango stays its own item** beside Fruits Delight's (whether
+   they merge is a ledger call). Vinery's apple and dark cherry trees were already cut and hidden: nothing to do.
 5. **Its apple tree is cut** (rule 1): Dynamic Trees' apple oak is the apple tree. Its sapling, pot and leaves are hidden
    and its worldgen is off. Its apple jam and jelly stay.
 6. **The durian helmet is cut** (no non-Tinkers armour). Cutting a durian gives flesh and shell, no sapling.
@@ -1985,6 +1997,13 @@ Defaults applied: the rubber tree is a jungle log under vanilla jungle leaves (n
 in `#minecraft:jungle_logs`, so it saws to jungle planks); tapped with a bowl (Act 0, no tap block); no sapling, so
 rubber is wild-only and finite early, as rule 5 asks. The latex-to-rubber recipe stays the materials hook (#54).
 
+Dynamic Trees everywhere (Ian, 30 Nov 2026, #812): the rubber tree is a Dynamic Trees species, rubber log under jungle
+leaves (`dt_woods/exile_wilderness.json`). It drops jungle seeds, not its own (its seed is hidden), so it stays
+wild-only. A living tree is tapped at tap points: Dynamic Trees pods (`exile_core:latex_tap`, like cocoa on a jungle
+trunk) on a trunk of radius 3 or more, which fill over their ages and show the latex drip when full. A bowl at a full
+one takes a bowl of latex and empties it (`RubberTapping`, `#exile_wilderness:latex_taps`); nothing else harvests it.
+Felled rubber logs, placed, weep and are tapped as before.
+
 ## Immersive Engineering (#329)
 
 Ian approved IE on 2026-11-29 for Acts 4 to 6: its coke oven, blast furnace, excavator and core samples, and wire
@@ -2685,6 +2704,31 @@ written at every server start) names the cost per mod. Defaults applied; each is
    4,096 per server run), and a block draws in its map colour until its colours arrive. Undo: drop the enum entry.
 10. **Iris's resource-path rule without its injects** (Exile Compat `IRIS_RESOURCE_PATHS`): same rule (capitals allowed,
     `DUMMY` refused), no callback object per character of every path checked (22 GB of garbage in 20 minutes).
+11. **More Culling fills cull shapes on first use** (Exile Compat `MORE_CULLING_LAZY_SHAPES`). Its reload pass asked
+    all 2.27 million block states for their models, which made ModernFix bake every model (about 1.5 GB of quads) and
+    pin each one softly to its state; joining a world then ran 84 to 104 back-to-back full collections. Each state now
+    fills its six face shapes the first time something culls against it: same culling, two full collections at join.
+12. **Structure templates expire and DataFixerUpper's caches are emptied** (Exile Core `TemplateExpiry`,
+    `DfuCacheTrim`): templates go two minutes after their last use, and DFU's rewrite and memo caches are emptied
+    once the server has started and then every minute (they refill at about 180,000 rewrites a minute while old
+    templates are upgraded). Together they took the in-world live set from 7.40 GB to 5.95 GB.
+13. **A dedicated server pregenerates around spawn through Chunky** (Exile Core `SpawnPregen`, #1317). World
+    generation in 1.21.1 runs through one serial queue, so fast flight and teleports into new land outrun it and the
+    server waits on each missing chunk. Of #1317's three roads, pregeneration needs nothing new (Chunky ships
+    server-side) and fits the group's one shared world: the first start queues 1,536 blocks around spawn (about
+    37,000 chunks), later starts resume it. Singleplayer is left alone. A parallel chunk system (Moonrise or a C2ME
+    port) stays in #1317 for later, because it needs a compat pass over the pack's ChunkMap mixins. Undo: delete
+    `exile_spawn_pregen` from the world folder to queue it again, or drop the `init` call.
+14. **Create Cosmonautics' sun redraws five times a second** (Exile Compat `COSMONAUTICS_STAR_PLASMA`, FPS pass of
+    30 Nov). It rebuilt its 64x64 star plasma texture every game tick from about 90,000 noise samples on the render
+    thread, 22% of that thread in the 30 Nov smoothness run. It now reads the game time in 4-tick steps: same
+    animation speed, coarser steps, on a texture already drawn in 12 flat bands. Undo: drop the enum entry.
+15. **Resting butterflies look for a perch once a second** (Exile Compat `BUTTERFLY_REST_SEARCH`). Bok's Butterflies
+    zeroed vanilla's search countdown on every call, so each resting butterfly scanned its whole block box every
+    tick: 8% of the integrated server's tick (butterflies 16% in all). The countdown is capped at 20 ticks instead.
+    Undo: drop the enum entry.
+16. **Contextual keys compile each glob once** (`IdPattern`): the per-tick key arbitration compiled a regex per glob
+    per binding, 1.6% of the render thread; the compiled patterns are now shared.
 
 ## Ship and rail mods (30 Nov 2026)
 
@@ -3166,16 +3210,16 @@ have some of them be factions that tie into base defense and the empire building
 
 1. **Ian's call: factions turn friendly by reputation, not a truce.** Each town holds a standing with each invasion
    force, raised by trade and gifts of its wants, lowered by kills on the town's land. Friendly (25): no bands or
-   muster there, and a member moves in. Allied (60): its fighters can join squads, paid in its wants ([#1239](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1239)).
+   muster there, and a member moves in. Allied (60): its fighters can join squads, paid in its wants ([#1239](https://github.com/cybersicilian/exilecraft/issues/1239)).
 2. **Ian's call: all four friendly sides.** The Deep Ones, the Umvuthana, the kobolds, and the piglin prisoner as the
    Cinder Host's resident. The Hush, the Gleaning and the Cinder Host stay locked hostile (default).
 3. **Ian's call: the Drowned Muster** is the 14th invasion: Deep Ones from the water at seaside towns, Act 4
-   ([#1240](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1240)).
+   ([#1240](https://github.com/cybersicilian/exilecraft/issues/1240)).
 4. **Ian's call: pelts tan to leather or dry into rugs**; one rug tinted from the spawn egg for every species, and
-   own art for the big five (tiger, snow leopard, gorilla, elephant, rhinoceros) ([#1236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1236)).
+   own art for the big five (tiger, snow leopard, gorilla, elephant, rhinoceros) ([#1236](https://github.com/cybersicilian/exilecraft/issues/1236)).
 5. **Defaults:** drops reuse the mod's own item where one exists, new items only where none does (four: snapper scute,
-   basilisk eye, hanger silk, grave dust) ([#1237](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1237)); jobs only code shows get a `verb:` row after a check,
-   critters go to `#exile_core:gildable` ([#1238](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1238)); a dozen odd ones are left as leads (doc § 5).
+   basilisk eye, hanger silk, grave dust) ([#1237](https://github.com/cybersicilian/exilecraft/issues/1237)); jobs only code shows get a `verb:` row after a check,
+   critters go to `#exile_core:gildable` ([#1238](https://github.com/cybersicilian/exilecraft/issues/1238)); a dozen odd ones are left as leads (doc § 5).
 
 ## Accessory slots: only the pack's kinds (30 Nov 2026)
 
@@ -3183,7 +3227,8 @@ have some of them be factions that tie into base defense and the empire building
    and a shield slot. The Accessories mod's own twelve per-kind slots, the Aether's and Neo Vitae's sentient armour
    sockets go; any kind a mod adds later is filtered off the player too (`Accessories.PLAYER_SLOTS`, Exile Compat's
    `accessories.PlayerSlots`). Mobs keep theirs.
-2. **Ian's call:** the back slot (pack or wings), Iron's spellbook slot and the Linked Typewriter slot stay as their
+2. **Ian's call:** the back slot (pack or wings), Iron's spellbook slot and the Linked Typewriter slot (cut on 30 Nov
+   with its compat mod; Ian: no point to it) stay as their
    own slots, since their mods read only those.
 3. **Ian's call:** a shield in the shield slot blocks as if held when the off hand is empty (drawn into the off hand
    for the block, back afterwards). Default applied: any item that can shield-block fits; the main hand's own use
@@ -3255,7 +3300,7 @@ we can save on those resources (and then everything that in turn generates from 
    cherry. Default: an original counts as out when cut, or hidden with a `replaced_by`. A hide with no replacement
    stays: Dynamic Trees branches are hidden because they are world blocks, and blacklisting them would strip
    dynamic trees from modded woods; Iron's wisewood is structure-only but obtainable, so its furniture stays.
-4. **Left for follow-ups** ([#1106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1106)): mods with a few live ids among many cut ones (Ender IO keeps its conduits,
+4. **Left for follow-ups** ([#1106](https://github.com/cybersicilian/exilecraft/issues/1106)): mods with a few live ids among many cut ones (Ender IO keeps its conduits,
    Create Stuff Additions its brass cube, New Age its solar plate); per-mod config switches that might unregister
    hidden blocks rather than hide them (each needs a boot to confirm). Macaw's classic trapdoor is blacklisted for
    modded woods by hand though the ledger now keeps it (`recipe`): a logical-completion gap for the decor family.
@@ -3268,17 +3313,17 @@ we can save on those resources (and then everything that in turn generates from 
    `config/neovitae/materials.json` at mod construction, so its diamond, emerald, lapis, quartz and amethyst
    fragments, gravels and dusts (15 cut ids) are no longer registered. Its other materials stay, because its code
    holds them by name. Ender IO goes once Exile Core has its own wires: Ian chose "rebuild wires, drop it"
-   ([#1230](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1230)).
+   ([#1230](https://github.com/cybersicilian/exilecraft/issues/1230)).
 6. **What stays loaded, and why.** A code survey (javap) checked every other mod with a large cut set for a config
    switch that skips registration. None has one. Quark (Zeta registers disabled modules), Supplementaries and
    Amendments, Botania, Ars Nouveau, Copycats and Diesel Generators only hide content. Aether, Twilight Forest, TFMG,
    Immersive Engineering, Iron's Spells, Superb Warfare, Goety, Deeper Darker, Legendary Monsters, Oritech and Create
    Alloyed have no switch at all. Each also carries live progression content, so the jar stays, and their cut ids stay
    registered but hidden, with no recipe. The one code-only lever is a Mystical Agriculture plugin that stops
-   registering cut crops ([#1231](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1231)). Railways'
+   registering cut crops ([#1231](https://github.com/cybersicilian/exilecraft/issues/1231)). Railways'
    compat tracks for absent mods are already unregistered (`registerMissingTracks = false`), so the census
    over-counts them. Macaw's classic trapdoor gap is now
-   [#1232](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1232).
+   [#1232](https://github.com/cybersicilian/exilecraft/issues/1232).
 7. **Cut ids in kept mods are not registered (Ian, 30 Nov 2026: "every kept mod", then "enable all 120 now").**
    Since no mod has a switch, Exile Compat refuses them itself (`UNLOAD_CUT_IDS`): a mixin on NeoForge's
    `RegisterEvent` skips every block and item the ledger cuts or merges in a namespace listed as enabled in
@@ -3287,7 +3332,7 @@ we can save on those resources (and then everything that in turn generates from 
    generates the lists (6,208 ids in 120 namespaces); `enabled` is kept by hand. It is in Exile Compat, not Exile Core,
    because it patches other mods (Ian). Hidden ids stay registered: they can be intermediates or world blocks. All 120
    are on untested, under the test hold: Ian's boot settles which come back out
-   ([#1231](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1231)).
+   ([#1231](https://github.com/cybersicilian/exilecraft/issues/1231)).
 
 ## Terraria and its mods (audit, 30 Nov 2026, #1183)
 
@@ -3444,11 +3489,10 @@ Ian: "Something is generating non-dynamic trees in the world. This is a failure 
    (`trees/exile_core/world_gen/default.json`): Blooming Nature's aspen as birch, larch, fir and cypress as spruce,
    baobab as acacia, fan palm and ebony as jungle, swamp cypress as swamp oak; the hazel coppice's standards as oak; the
    verdigris wilds' azalea grove as Dynamic Trees' azalea. Blooming Nature's own woods come back with their species.
-3. **Kept static trees are a tag, each with a reason** (`#dynamictrees:feature_canceller_exclusions`): the wild fruit
-   trees (Fruits Delight, Cultural Delights' lemon; the orchard call and #661), the crop trees under that call
-   (Expanded Delight's cinnamon, Garnished's nut trees: their only source), the rubber tree (#7) and Ars Nouveau's
-   archwood forest (its only archwood until #812). Dynamic Trees' vanilla canceller had been removing the fruit and crop
-   trees and rubber from vanilla biomes too, since they use `minecraft:tree`; the tag brings them back as designed.
+3. **Kept static trees are a tag, each with a reason** (`#dynamictrees:feature_canceller_exclusions`): Ars Nouveau's
+   archwood forest (its only archwood until #812) and Fish of Thieves' banana plants (a herb, not a tree). The fruit,
+   lemon, cinnamon, nut and rubber trees it kept until 30 Nov 2026 are Dynamic Trees species now ("fruit trees and
+   grafting", point 4).
 4. **Checked twice:** `tools/pack-audit/static_trees.py` (offline, CI when a pack-run is present) and
    `StaticTreesGameTest` (`-PwithDynamicTrees`). Autumnity's maple has its own feature type and stays static in the
    maple forest until #1023; our redwoods are not tree features (#71).
@@ -3553,6 +3597,30 @@ progression system." Guide: [advancements.md](advancements.md).
    residents, invasions #422) are left out until it lands. `ender_dragon/eyes` checks standing in a stronghold
    (vanilla's `follow_ender_eye` is stripped). An advancement the server doesn't know (its mod missing) never blocks
    an `after` or an act's opening, as a missing lead never blocked.
+- **Tab grounds are ours, one family.** Ian, 30 Nov 2026: the advancement composition was "hideous color pairing"
+   (vanilla block textures as tab backgrounds: honeycomb, redstone, purpur, prismarine, amethyst, bookshelf). Every tab
+   now has a generated 16x16 ground at one lightness and low saturation (acts L 0.20 S 0.16 speckled stone, trades
+   L 0.24 S 0.20 grained hide); the hue alone marks the tab. Palette in `tools/advancements/grounds.py`.
+
+## Act 0's capstone; acts end on their bosses; amethyst from Act 0 (#1321, #1326, 30 Nov 2026)
+
+Ian asked for a node map of Act 0 ending in a first capstone ([acts/act-0-landfall.md](acts/act-0-landfall.md)),
+then: "The boss fight should be the culmination of the act, not the start of the next act."
+
+1. **An act ends on its boss.** The kill is the act tab's last required node (challenge frame); the boss's drop heads
+   the next tab. Applied to Acts 0-1 (Bellbronze now opens Act 2), then Acts 2-9 (#1326, [design-calls-sweep-1130.md](design-calls-sweep-1130.md)).
+2. **Act 0's capstone is the first machine** (`turning`, "The wheel turns", challenge frame), since Act 0 has no boss.
+   The Cracked Tuning Fork moved to Act 1: its recipe takes brass (iron without Create), so the Ring comes after the
+   smeltery and the press, both now required.
+3. **More Act 0 content** (Ian: "more optional content ... as well as some other mandatory nodes"). Required:
+   `charcoal`, and `roof` now required. Optional: `first_kill`, `camp` (hidden), `lore` (hidden), `hum` (now optional),
+   `glide`. Act 1's duplicate `glider` went.
+4. **Amethyst shards from Act 0, by three roads** (Ian: fixes 1 and 2 "both, but I'd also like to be able to trade
+   for it"): one in every cold camp pack, geode shards and clusters at Act 0 (Mining 1), and the Peddler's wares.
+   Defaults applied: one shard per camp, 16 copper each, two a day; budding amethyst and blocks stay Act 2.
+5. **Landfall is a sequence in game** (Ian: "make it a proper node sequence in Minecraft as well", then "Both": layout
+   and order). New tab option `sequence: true` in `tools/advancements/gen.py`: every node also waits on its parent.
+   Landfall's tree is one column per stage (head, then its tasks), ending on The wheel turns.
 
 ## The factory engine's performance, units, nodes and biters (#1143, #35, #1144, #1221, #1146; 30 Nov 2026)
 
@@ -3572,7 +3640,7 @@ this". Defaults, built:
    (`adapterLineRadius`) replay as one line. A line replays only what it was measured doing, limited by its inputs:
    one that gives the engine items must take items or FE from it, so a source with no engine input (a cobble
    generator, a farm) never replays unloaded (#1144).
-6. **Nodes.** Each pack ore gets a Resource Nodes node in its act ring, one per ore at 1 in 256 chunks
+6. **Nodes** (superseded 2026-11-30: Resource Nodes was cut; see "Resource Nodes cut; Satiscraftory miners read real ore" below). Each pack ore gets a Resource Nodes node in its act ring, one per ore at 1 in 256 chunks
    (`datapacks/exile-ores`); lead's node is in the Settling (Act 2) with tin and gold. Upstream's ore replacement is
    off. A Satiscraftory miner on a node runs at the node's refill rate, about 4 items a minute on a fresh normal node,
    so a node is a slow, endless trickle rather than a mine; the pressurizer and purer nodes are the way up. **Ian's
@@ -3583,4 +3651,246 @@ this". Defaults, built:
    (after the Wither, pressure 0.25) is their invasion. Worms (stationary nests) and flyers (Storm Night's verb) are
    left out. Leaves wither at pressure 0.5, and withered leaves absorb 0.4 air a minute against living leaves' 1.5,
    so a dying forest stops cleaning the air. The three lines are defaults to tune in play (#1146).
+8. **Engine buildings are crafted, not conjured** (Ian, 2026-11-30: "move the Factorio stuff into the normal
+   crafting"). The build gun no longer turns raw materials into a building: each building has a bench recipe in its
+   act's materials, and its building cost is one of itself (lane belts one a block). The gun stays as the reach and
+   lane tool. Recipes are defaults by material role; the materials family may revise them (#1141).
 
+
+## The overworld's wild woods are Dynamic Trees (#812, #581; 30 Nov 2026)
+
+Ian: "dynamic trees EVERYWHERE". Defaults, built (species in `tools/progression/generators/nature/dt_woods/*.json`,
+populators in `trees/exile_core/world_gen/default.json`):
+
+1. **Every wild wood has its own species.** Blooming Nature's ten (aspen, baobab, chestnut, cypress, ebony, fan palm,
+   fir, larch with a golden crown, swamp cypress, swamp oak) replace the stand-ins in its biomes and are spliced into
+   the vanilla biomes it added trees to; Ars Nouveau's four archwoods (the archwood forest, and a rare splice for its
+   rare mix, so its dense mix is no longer a kept static tree); Alpine Whispers' arolla pine (groves, snowy plains);
+   Meadow's pines and alpine birch (the meadow); Goety's pine and windswept tree (hills and mountains), and its marsh
+   and rotten trees for their saplings. Numbers start from Dynamic Trees' nearest vanilla wood (rule 10).
+2. **Palms are Dynamic Trees' palm type, one per wood.** Beachparty's palm is the beach palm (Crabber's palm stays off,
+   merged); Fish of Thieves' coconut palm is its own wood, on its tropical island and one beach palm in four; Spawn's
+   date palm grows on its islands (its own feature type, removed by a biome modifier); Blooming Nature's fan palm in
+   the desert oasis. Fronds are drawn from each mod's leaves texture until they get frond art.
+3. **Fruit that grew on the trunk drops from the leaves**, 1 in 20 and from felled crowns: Ars' four pods, Crabber's
+   coconut (from Beachparty's palm), Fish of Thieves' coconut, Spawn's dates. Each stays its tree's fruit.
+4. **What stays out, with why.** Alex's Caves' pewen, ancient, thornwood and licoroot trees stay static: they grow on
+   cave floors, which no Dynamic Trees populator reaches. Goety's haunted tree (leafless, sapling only) and its chorus
+   woods (the End) get no species. Species' birted birch becomes Dynamic Trees' birch, so wild birches no longer carry
+   birt dwellings (follow-up). Fish of Thieves' banana and mango are fruit plants, the orchard's. Blooming Nature's
+   river trees are not replaced: Dynamic Trees leaves rivers bare.
+5. **One chestnut tree** (rule 1). Blooming Nature's chestnut and Garnished's chestnut nut tree were two chestnut
+   trees; Blooming Nature's is the one. Its leaves bear Garnished's chestnuts (one leaf in four, as Garnished's own
+   per-nut trees), and Garnished's chestnut sapling (a planted cracked chestnut) grows it. Garnished's other eight nuts
+   keep their own species on the nut wood.
+6. **One in-game check for every world.** `StaticTreesGameTest` now covers the Twilight Forest, the Aether, the
+   Undergarden and the Otherside beside the overworld, and nothing is tracked as waiting any more (Autumnity's maple
+   is a species, #1023).
+
+## Dynamic Trees in the other dimensions (#812, 30 Nov 2026)
+
+Ian: "dynamic trees EVERYWHERE", the Twilight Forest, the Aether, the Undergarden and Tinkers' slime islands included.
+
+1. **Every other dimension's woods are Exile Core species** (`tools/progression/generators/nature/dt_woods/`):
+   Twilight oak (with rainbow oak, swamp oak, large and giant oak on its branches), canopy (giant canopy, the spooky
+   forest's dead canopy), Twilight mangrove and darkwood; the Aether's skyroot and golden oak; the Undergarden's
+   smogstem, wigglewood and grongle (and their bushes); the Otherside's echo tree. Their static trees are removed by
+   `remove_static_trees/<mod>.json` biome modifiers (TF's giant trees are their own feature types, which no Dynamic
+   Trees canceller sees) and the biomes grow them through `trees/exile_core/world_gen/default.json`. Modded ground
+   is Dynamic Trees soil (Aether grass and dirt, deepturf and deepsoil, echo soil). Leaves without a sky need no light.
+2. **Golden oak keeps the Aether's felling:** its branches drop skyroot logs and, felled with a golden amber
+   harvester, 1-2 golden amber a log. The harvester tag holds only cut axes (#1307).
+3. **Kept static, each with a reason:** the magic trees (never generate; each grows a core block a branch cannot
+   host); huge mushrooms in TF and the Undergarden (mushrooms, not wood, as everywhere outside Dynamic Trees+'s two
+   biomes; #1306); the Aether's holiday tree (seasonal, presents), crystal island tree and gold dungeon golden oaks
+   (built by their feature or dungeon); TF hollow stumps (a log decoration); Tinkers' slime island trees (placed by the
+   island structure, which no biome rule reaches; #1305). The tree-typed ones are in
+   `#dynamictrees:feature_canceller_exclusions`.
+4. **Checked by** `tools/pack-audit/static_trees.py`, which now audits the Twilight Forest, Aether, Undergarden and
+   Otherside biomes too, counts trunk-provider giants as trees, and follows inline placed features to their configured
+   trees (it had missed the Aether's skyroot that way). Playtest points (TF structures, the dark forest canopy,
+   densities): #1308.
+## MineTorio's bot network and base defence return (2026-11-30)
+
+Ian kept MineTorio, narrowed: "keep the biter raids and nests, especially played up for horror, and parts of the
+logistics systems and base defense systems" (#1146). Twenty-one ids came back from the cut list. Rows are in
+`ledger/factory-sim.csv`. The audit is in `families/factory-sim.md` § "Bot network and base defence". In-game checks:
+#1335. Ian's questions: #1336. Calls 1, 2, 4 and 9 below are those questions. Each default stands unless he
+overrules it.
+
+1. **No poles; FE goes straight into each machine.** Read from the jar: every MineTorio machine block (the radar,
+   roboport, laser turret and dimension gate among them) registers NeoForge's energy capability, and it only takes FE
+   in. So the energy wires power them directly. Poles and substations stay cut: a pole also gives FE out, which would
+   make it a wireless FE carrier beside the wires (rule 1). `joulesPerFe = 100` puts MineTorio on the pack's unit
+   (1 FE = 100 J, 1 FE/t = 2 kW). Its default of 50 would make every Factorio watt cost twice the pack's rate.
+   **Ian's call** (#1336) if he wants the small and medium poles back as a MineTorio-only area feed.
+2. **The radar's verb is finding nests.** It marks every biter nest within 7 chunks on MineTorio's map (its own help
+   text). The worn radar (`terra_curio`) shows enemies near you. Create Things and Misc's radar tracks a contraption's
+   targets. The cost: it reads one uncharted chunk every 10 s out to 7 chunks (`ServerLevel.getChunk`), which
+   generates that terrain but keeps none of it loaded. Act 4, nether quartz as its pulse. **Ian's call** (#1336):
+   keep it, or cut it as a third radar.
+3. **The flamethrower burns oils the pack makes for it.** The jar hard-codes its fuel to MineTorio's crude, heavy and
+   light oil (`FlamethrowerTurretBlockEntity.burns`), and nothing in the pack makes those, so two Create mixing
+   recipes do. One is the farm road: biodiesel thickened with a slimeball in a heated mixer gives light oil (Act 5,
+   `minetorio:mixing/light_oil_from_biodiesel`). The other is the well road: the pack's crude (`#c:crude_oil`, Act 7)
+   gives MineTorio crude, `minetorio:mixing/crude_oil_from_oil`. Light oil is the strongest of its three fuels, so
+   the farm road is a real choice, not a stopgap. Heavy oil has no road, since a third oil would add nothing new.
+4. **Construction robots only repair.** Blueprints, planners and ghosts stay cut (Create schematics are the blueprint
+   road), so a construction robot flies repair packs to whatever biters cracked within 55 blocks of its roboport.
+   **Ian's call** (#1336) if he wants MineTorio's blueprints back.
+5. **The robots' bodies are in their own recipes.** The flying robot frame stays cut. Each robot is propellers, a
+   lithium cell (lithium's role: the light cell), a precision mechanism and its tool: a brass hand for the logistic
+   robot, super glue for the construction robot. One intermediate fewer.
+6. **Logistic chests are a chest, an electron tube and Factorio's dye.** Red is the passive provider, purple the
+   active provider, yellow storage, blue the requester and green the buffer. Funnels and hoppers reach them too (item
+   handler), so robots and Create lines can share a chest.
+7. **The defences' acts follow the biters'.** Small biters come at Act 3, so walls, gates, the gun turret, firearm
+   magazines, land mines and repair packs are Act 3. The radar is Act 4. The flamethrower turret and piercing
+   magazines are Act 5, with the chargers and burrowers. The bot network and laser turret are Act 6, the thinnest act
+   per level (39 rows a level). Artillery is Act 7, with the biter dimension and its nests. Engineering levels follow
+   the act ladder (15, 22, 30, 38, 46); walls, gates and repair packs train Construction.
+8. **One verb each beside the pack's defences.** The MineTorio wall is the one biters damage and robots mend (their
+   structure damage lands only on MineTorio walls, gates and machines). The gun turret turns a magazine supply line
+   into guns: beside the arrow turret (racks), the coin turret (money) and the guardian beam turrets (held beams). The
+   land mine fires only under a hostile; the claymore is directional. The laser turret runs on the grid with no ammo.
+   The artillery turret hunts nests on its own out to 224 blocks; Create Big Cannons are built and aimed by hand.
+9. **Two magazines.** The firearm magazine is lead bullets (lead's role) in an iron case. The piercing magazine wraps
+   it in steel, and its verb is getting through a big biter's flat armour. Uranium rounds stay cut, since they'd only
+   be a bigger number (rule 2). **Ian's call** (#1336).
+10. **Turret XP is inert.** MineTorio turrets store their kills' XP and offer it to players. Exile Core's
+    `VanillaXpRemoval` cancels the change, so the screen gives nothing (rule 8). No hook is needed, but #1335 checks it.
+
+## Biters played for horror (2026-11-30)
+
+Ian, 2026-11-30: "keep the biter raids and nests, especially played up for horror", with all four touches. Each is a
+small addition on systems the pack already has (the raid framework, Exile Core's air and withering, the act gates);
+nothing new to craft, no new art, MineTorio's own sounds. Hooks in
+[factory-sim.md](families/factory-sim.md) § "Biters through the raids"; checks in #1327; Ian's open choices in #1328.
+
+1. **Waves come at night; dread is heard and seen in the fog.** Bands already roll only at night and leave at first
+   light; Smog Night is now `dark_only`, so its waves stop at first light and the wave then on the field is its last
+   (the Long Toll's dawn rule, reused). The fog and the chittering are client-only, read from the biters the client
+   already tracks (`#exile_legends:dread`): 3 biters within 48 blocks start the fog, 9 make it solid at 18 blocks, a
+   dried red-brown; a pack 20 to 96 blocks off and out of sight chitters from its direction. Nest guards count, so a
+   hive is felt before it is seen. No packets, no server cost.
+2. **Nests creep toward the factory, and stop at its edge.** Exile Core's pollution step blights 3 columns a nest
+   per 30 s (radius 10: withered crowns, coarse dirt, dead bushes) and creeps a new nest 20 blocks toward the
+   strongest polluter within 8 chunks about once in 20 minutes. It halts 48 blocks short: nests besiege a factory and
+   never found inside it, so the siege is a front a defence can meet, not a spawner in the yard (fair horror). Never
+   within 3000 of spawn (the Frontier ring, as `nestMinDistanceFromSpawn`), 32 of a player, or past 6 nests within 48
+   blocks. MineTorio's own random expansion stays on at its defaults (NORMAL, 30 minutes), pinned in the config.
+3. **Burrowers erupt through earth, never through concrete.** Over heavy smoke (0.4) from Act 5, a third of a biter
+   band, and Smog Night's wave-2 burrowers, come up 6 to 24 blocks from the polluter inside the town after a 3 s
+   tremor (dust, knocking, chittering below): the tell is the fairness. Only through earth (`#exile_legends:burrowable`),
+   so never onto a roof or through a built floor, and never through MineTorio's concrete even buried two blocks down.
+   Concrete stays the verb that stops burrowers outright: open yards between machines, and the marching burrowers'
+   own tunnels. Whether only concrete should stop eruptions is Ian's (#1328; one tag to empty).
+4. **The biter dimension is a midnight hive that hunts.** Its biomes are the Overworld's, so nothing is a biome
+   override: the pack data pack pins its dimension type at midnight (`fixed_time` 18000, #1328 for the alternative),
+   and the client gives its effects id (never registered by MineTorio) a hive sky: no clouds, fog solid at 40 blocks,
+   the colour of old blood, biter and worm calls all round. After a 2-minute grace the hive hears the player: a Queen
+   or Overmind with nothing to fight within 48 blocks (growing 8 a minute to 160) screeches and comes; crouching
+   halves the range. The bosses' own fights are unchanged (fair: their tells and bars), and the screech says one is
+   coming and from where. Leaving resets the grace.
+5. **Lean by data.** Eruptions are an `eruption` block on a raid force or invasion (and an `erupter` group role),
+   night-only is `dark_only`, the blight and creep are `nests`/`blights` rows beside the withering table, and every
+   MineTorio id is a `required: false` tag entry or a row dropped when unregistered, so the pack runs the same without
+   MineTorio. Erupters waiting to come up live in memory only (a restart drops them; the band fights on).
+## Resource Nodes cut; Satiscraftory miners read real ore (2026-11-30)
+
+Ian, 2026-11-30: "Universally, I don't like the ore system in the vision of the mod I have" (Resource Nodes and its
+node pressurizer cut); of Satiscraftory, "I like that quite a bit and want to also preserve it, though the infinite
+ore patches will have to be tweaked", with "resource scanners on [the buildings] (and also as a map filter) that
+dictates throughput" and "some sort of world generation cue to indicate it far enough out". Defaults applied (#1271):
+
+1. **No node blocks; a miner scans the real ground.** It counts ore by `#c:ores/<kind>` tag in a 13 by 13 column under
+   its drill head, down to the bottom of the world, and mines the commonest kind (the ore block's own drop). Option:
+   let the player pick the kind (the scanner's radial) instead of the commonest.
+2. **Throughput is the count.** One item a minute per 3 ore blocks, at most 120 a minute (Satisfactory's Mk1 on a pure
+   node); under 6 ore the miner can't be placed. Ordinary iron ground gives about 15 a minute, a deposit 60-120. Tuning
+   numbers in `OreRichness`; don't block on balance.
+3. **The vein does not drain (Ian's call to flip).** A miner removes no blocks and runs forever on its cached scan
+   (rescanned once a day while loaded, so ground a player digs out counts). Its scarcity is that rich ground is far
+   out. Option: **the vein drains** — an abstract reserve proportional to the ore count (say 50 items per ore block),
+   kept per miner on the engine's run meter, so a deposit is a mine that ends (rule 5, finite early) and a miner must
+   move. That needs a reserve account per miner (saved data, as the cut node strain had), about a hundred lines.
+4. **One miner to a patch.** A miner whose column overlaps a loaded miner's column is refused, so two miners can't
+   double one deposit.
+5. **Deposits from the Frontier out, with a tell.** One chunk in 128 per ore (11 ores), 4-6 veins of size 24 at the
+   ore's own depths, held to the Frontier ring or the ore's own ring if farther (diamond: Hardlands; nickel: Outlands);
+   the tell is a host-rock boulder with the ore showing through, sunk into the ground. All pack blocks (cobblestone,
+   stone, cobbled deepslate, deepslate, the ore), so no new art. The Nether gets none (its heightmap is the roof).
+6. **The map filter is the scanner's own HUD map** (per-chunk counts from loaded chunks only, 16 chunks each way, rich
+   = at least twice the median and 24 blocks). No pack map has an overlay API; a filter on the Wilderness minimap is
+   #1329. `/findnode` is gone with the nodes.
+7. **Satiscraftory's own node blocks stay registered** (no items, not generated) for old dev worlds; nothing places
+   them. They can go once no world needs them.
+
+## Resource Nodes' late dependents, rehomed (2026-11-30)
+
+Two pieces landed on main while Resource Nodes was being cut, and both read its nodes. Defaults, built (compiled, not run):
+
+1. **The kobold delver digs real ore** (#1283, `exile_legends.factions.Delvers`). Once a day it digs up to four blocks
+   of `#c:ores` from the town's ground (96 blocks of its centre, nearest columns first, loaded chunks only; sections
+   whose palette holds no ore are skipped), puts their drops in the town's stores and leaves the host rock (stone,
+   deepslate or netherrack). So a delver wears the ground down as a player would, finite like any hand mine; full
+   stores stop it with the block left in place. Iron gives 4-8 raw iron a day, close to the node's 8.
+2. **Act 3 drive shards come from real ore far out** (#1116). Any Overworld ore block (`gen_ores.py`'s ore table, lead
+   included) broken in the Frontier ring or beyond, by hand or by a Create drill, adds a drive shard one time in 50
+   (`exile_ores:drive_shard_from_ore`, a loot modifier gated by `exile_wilderness:ring`). Same odds as the node rule,
+   same "mining is where the slugs hide"; a Satiscraftory miner rolls no loot table, so it finds none.
+
+## Foxfire Hollows: the glowing mushroom caves (2026-11-30)
+
+Ian: "a glowing mushroom biome a la Terraria". On his card: a deep cave biome; "this should be the replacement for
+Mycelium Islands. Mooshrooms should be Spore Cows etc."; and all four verbs offered (Alchemy reagent, living light,
+glowing critter, spore hazard). Built in Exile Wilderness (`docs/biomes.md`, "Foxfire Hollows").
+
+1. **Where.** A cave biome from about y 0 down under mild, fairly wet inland ground, overlaid on vanilla's points in
+   our TerraBlender region. Caves pass the rings, so depth and deepslate are the gate (as Alex's Caves).
+2. **Mushroom fields retired.** The ring data gained `retired`: a retired biome is swapped for its climate stand-in in
+   every ring. Mushroom fields left the Outlands' land and guaranteed lists; nothing gated on them but the mooshroom,
+   which now lives in the hollows. The hollows carry `c:is_mushroom`, so mushroom-keyed content follows.
+3. **One verb each.** Foxfire: a light that grows (spreads in the dark, huge caps from bone meal), and an Alchemy
+   road east to the light and sight brews; it is not in `c:mushrooms`, so it never stands in for a food mushroom.
+   Spore Cow: renewable foxfire (shearing). Glowworm: the jar critter and the best-luck Tide bait (luck 3). Spore air:
+   lung sickness below y -24 (respirators, clearbreath), the hollows' teeth; no new sickness.
+4. **Lean.** One block family (foxfire, its cap); stems are vanilla mushroom stems, floors vanilla mycelium, the cow
+   vanilla's mooshroom renamed and retextured (two mixins put foxfire on its back and in its shear drops).
+5. **Untested.** Compiled only; Ian boots. The climate box (how common the hollows are) and underground Spore Cow
+   spawning are the things to watch.
+
+## The flint knife works bare; work shows what it makes (2026-11-30)
+
+Ian, playing Act 0: sticks wouldn't whittle and there was no way to a tool handle. Whittling needs a knife in the
+other hand, the only knives were daggers and swords, and a dagger needs a handle: a loop. The walkthrough and four
+hints still said "two sticks stacked make a handle", a recipe that no longer exists (#390 made handles whittled).
+Ian: "I should be able to knap a flint knife by itself", and "knapping ... doesn't tell me what I'm knapping, just
+shows an outline".
+
+1. **A bare knapped blade is a knife.** `#exile_tinkers:bare_blades` (the small blade) sits in
+   `#exile_tinkers:fibre_cutters`, and through it the carving knives: it cuts fibre 3 in 4 and whittles. Its one verb:
+   the knife you have before any tool. It is not in `#c:tools/knife` (cutting board), which stays the dagger's.
+2. **Finite early.** A bare blade wears through hammerstone wear (`HammerWear.wear`): the first cut splits one off the
+   stack and gives it a durability bar, 96 cuts, then it snaps. Grass cutting doesn't wear it (vanilla only wears
+   damageable tools). Balance is a default, not settled.
+3. **Show, don't tell.** Knapping, carving and the forge's anvil draw the finished part, in the work's material, small
+   and turning above the work (`act0/client/TargetGhost`, synced by `act0/WorkTarget`). No text: the diegetic rule.
+   A Jade line naming the part would be the fallback if the ghost doesn't read.
+4. **Guidance.** Walkthrough steps 8 to 9, the first-stump, knapping-stone and tool-head hints, survivalist guide 4 and
+   the Landfall "edge" advancement now say how a handle is whittled. Compiled only; Ian boots.
+
+## Oil springs show a tar seep, not a pillar (2026-11-30)
+
+Ian: "oil spouts look like shit". Oritech's oil spring (`OilSpringFeature`, upstream jar and fork alike) stands a
+column of still oil, 13 blocks or more, on the ground over each reservoir when `easyFindFeatures` is on.
+
+1. **Skeuomorphic first.** The reservoir still reaches the surface, as a seep: a small pool (radius 1 or 2, ragged)
+   sunk flush into the ground on the open shaft, ringed by grass dead to coarse dirt and a few dead bushes. Vanilla
+   blocks only, no new art. A black pool in dead ground reads from a distance, so springs stay findable.
+2. **Where.** `world/Seeps` (any feature that leaves a fluid column can call it) and
+   `mixin/compat/oritech/OilSpringSeepMixin` (TAIL of `placeStructure`), gated on Oritech by `CompatMixinPlugin`.
+   Exile Core, not the fork, because the fork doesn't ship yet (#267).
+3. **Unchanged.** Oritech's reservoir and shaft, so a pump on the pool still drains the spring; `easyFindFeatures`
+   stays on so bedrock ore nodes keep their boulders. New chunks only: springs already generated keep their pillar.
+   Compiled only; Ian boots.

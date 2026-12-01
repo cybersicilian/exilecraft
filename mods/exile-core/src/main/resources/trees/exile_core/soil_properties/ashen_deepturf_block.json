@@ -1,0 +1,7 @@
+{
+  "only_if_loaded": "undergarden",
+  "primitive_soil": "undergarden:ashen_deepturf_block",
+  "acceptable_soils": [
+    "dirt_like"
+  ]
+}

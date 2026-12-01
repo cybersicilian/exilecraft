@@ -1,0 +1,12 @@
+{
+  "only_if_loaded": "twilightforest",
+  "common_species": "exile_core:canopy",
+  "common_leaves": "exile_core:canopy",
+  "primitive_log": "twilightforest:canopy_log",
+  "max_branch_radius": 24,
+  "lang_overrides": {
+    "branch": "Canopy Tree"
+  },
+  "primitive_stripped_log": "twilightforest:stripped_canopy_log",
+  "generate_surface_root": true
+}

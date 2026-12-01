@@ -1,4 +1,4 @@
-# Friendsgiving 2027 design bible
+# Exilecraft design bible
 
 Nov 28, 2026 · @Ian
 
@@ -12,7 +12,7 @@ Three rules hold for everything:
 2. **Every piece has an input and an output.** It takes something from an earlier act and gives something a later act needs. A dead end gets cut or wired up.
 3. **Every piece follows the style guide.** It needs a name, a look and a line of item text in the pack's voice. Third-party content gets renamed and retextured through resource packs, or through our forks.
 
-Who owns what: the boss and biome roster, the four Reaches and town folk belong to the [Terraria-track thread](#cmsg_01AZSPaERnumVnx9knty95JWEzYhVgV6kPzL6nDYwNonRo). Villages, the economy and coins belong to the villages thread. This bible holds the map they hang on, the numbers and the style. The code lives in the pack repo, cybersicilian/friendsgiving-mc-27, on branch `user/Ian`.
+Who owns what: the boss and biome roster, the four Reaches and town folk belong to the [Terraria-track thread](#cmsg_01AZSPaERnumVnx9knty95JWEzYhVgV6kPzL6nDYwNonRo). Villages, the economy and coins belong to the villages thread. This bible holds the map they hang on, the numbers and the style. The code lives in the pack repo, cybersicilian/exilecraft, on branch `user/Ian`.
 
 ## The one-mod rule
 

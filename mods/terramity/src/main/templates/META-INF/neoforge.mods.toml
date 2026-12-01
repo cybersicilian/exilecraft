@@ -7,9 +7,9 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-credits="Terramity by Aurukel (gem tools art: Zphen). Trimmed port for Friendsgiving 2027, used with the author's permission."
+credits="Terramity by Aurukel (gem tools art: Zphen). Trimmed port for Exilecraft, used with the author's permission."
 description='''
-A trimmed NeoForge 1.21.1 port of Terramity 0.9.8 for Friendsgiving 2027: fairies, gnomes and Gob, the Trial Spire,
+A trimmed NeoForge 1.21.1 port of Terramity 0.9.8 for Exilecraft: fairies, gnomes and Gob, the Trial Spire,
 the Scorched Caves, moonstone, the Chthonic dungeon and the sniffer bosses. Gear, accessories, guns and metals are left out.
 '''
 

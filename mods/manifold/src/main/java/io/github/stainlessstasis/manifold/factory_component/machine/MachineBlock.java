@@ -56,6 +56,7 @@ public class MachineBlock extends AbstractDirectionalFactoryBlock {
             return InteractionResult.PASS;
         }
 
+        if (player instanceof ServerPlayer sp) machineBE.retune(MachinePace.of(sp));
         io.github.stainlessstasis.manifold.port.MenuDataProvider.open(player, machineBE);
         return InteractionResult.CONSUME;
     }
@@ -67,6 +68,7 @@ public class MachineBlock extends AbstractDirectionalFactoryBlock {
 
         if (!(level instanceof ServerLevel)) return;
         if (!(placer instanceof ServerPlayer player)) return;
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity built) built.retune(MachinePace.of(player));
 
         ResourceLocation presetRecipeId = PlacementRecipePresets.get(player.getUUID());
         if (presetRecipeId == null) return;

@@ -1,0 +1,1094 @@
+{
+ "effects": {
+  "life_flask_1": {
+   "terraria": "Lesser Healing Potion",
+   "wave": 1,
+   "was": "water"
+  },
+  "life_flask_2": {
+   "terraria": "Healing Potion",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "life_flask_3": {
+   "terraria": "Greater Healing Potion",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "life_flask_4": {
+   "terraria": "Super Healing Potion",
+   "wave": 1,
+   "was": "resonant"
+  },
+  "mana_flask_1": {
+   "terraria": "Lesser Mana Potion",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "mana_flask_2": {
+   "terraria": "Mana Potion",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "mana_flask_3": {
+   "terraria": "Greater Mana Potion",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "mana_flask_4": {
+   "terraria": "Super Mana Potion",
+   "wave": 1,
+   "was": "resonant"
+  },
+  "twin_flask": {
+   "terraria": "Restoration Potion",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "fury": {
+   "terraria": "Wrath",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "keen": {
+   "terraria": "Rage",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "iron": {
+   "terraria": "Ironskin",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "steadfast": {
+   "terraria": "Endurance",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "mending": {
+   "terraria": "Regeneration",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "vigor": {
+   "terraria": "Lifeforce",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "arcane": {
+   "terraria": "Magic Power",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "flow": {
+   "terraria": "Mana Regeneration",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "fletch": {
+   "terraria": "Archery",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "thrift": {
+   "terraria": "Ammo Reservation",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "legion": {
+   "terraria": "Summoning",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "heft": {
+   "terraria": "Titan",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "bramble": {
+   "terraria": "Thorns",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "smolder": {
+   "terraria": "Inferno",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "hares_draught": {
+   "terraria": "Swiftness",
+   "wave": 1,
+   "was": "water"
+  },
+  "thistledown_draught": {
+   "terraria": "Featherfall",
+   "wave": 1,
+   "was": "water"
+  },
+  "owl_eye_draught": {
+   "terraria": "Night Owl",
+   "wave": 1,
+   "was": "water"
+  },
+  "lantern_draught": {
+   "terraria": "Shine",
+   "wave": 1,
+   "was": "water"
+  },
+  "prospectors_draught": {
+   "terraria": "Spelunker",
+   "wave": 1,
+   "was": "water"
+  },
+  "trackers_draught": {
+   "terraria": "Hunter",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "wary_draught": {
+   "terraria": "Dangersense",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "quarry_draught": {
+   "terraria": "Mining",
+   "wave": 1,
+   "was": "water"
+  },
+  "masons_draught": {
+   "terraria": "Builder",
+   "wave": 1,
+   "was": "water"
+  },
+  "kelp_draught": {
+   "terraria": "Gills",
+   "wave": 1,
+   "was": "water"
+  },
+  "otter_draught": {
+   "terraria": "Flipper",
+   "wave": 1,
+   "was": "water"
+  },
+  "striders_draught": {
+   "terraria": "Water Walking",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "ember_hide_draught": {
+   "terraria": "Obsidian Skin",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "hearthblood_draught": {
+   "terraria": "Warmth",
+   "wave": 1,
+   "was": "water"
+  },
+  "tensile_draught": {
+   "terraria": "Gravitation",
+   "wave": 1,
+   "was": "resonant"
+  },
+  "veil_draught": {
+   "terraria": "Invisibility",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "anglers_draught": {
+   "terraria": "Fishing",
+   "wave": 1,
+   "was": "water"
+  },
+  "sounding_draught": {
+   "terraria": "Sonar",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "wreckers_draught": {
+   "terraria": "Crate",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "lure_draught": {
+   "terraria": "Battle",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "hush_draught": {
+   "terraria": "Calming",
+   "wave": 1,
+   "was": "water"
+  },
+  "magnet_draught": {
+   "terraria": "Heartreach",
+   "wave": 1,
+   "was": "water"
+  },
+  "fortune_draught_1": {
+   "terraria": "Lesser Luck Potion",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "fortune_draught_2": {
+   "terraria": "Luck Potion",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "fortune_draught_3": {
+   "terraria": "Greater Luck Potion",
+   "wave": 1,
+   "was": "resonant"
+  },
+  "survey_draught": {
+   "terraria": "Biome Sight",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "homing_draught": {
+   "terraria": "Recall",
+   "wave": 1,
+   "was": "resonant"
+  },
+  "scatter_draught": {
+   "terraria": "Teleportation",
+   "wave": 1,
+   "was": "resonant"
+  },
+  "tether_draught": {
+   "terraria": "Wormhole",
+   "wave": 1,
+   "was": "resonant"
+  },
+  "round_trip_draught": {
+   "terraria": "Potion of Return",
+   "wave": 1,
+   "was": "resonant"
+  },
+  "fondness_draught": {
+   "terraria": "Love",
+   "wave": 1,
+   "was": "water"
+  },
+  "musk_draught": {
+   "terraria": "Stink",
+   "wave": 1,
+   "was": "tincture"
+  },
+  "fire_oil": {
+   "terraria": "Flask of Fire",
+   "wave": 1,
+   "was": "oil"
+  },
+  "bane_oil": {
+   "terraria": "Flask of Poison",
+   "wave": 1,
+   "was": "oil"
+  },
+  "black_bane": {
+   "terraria": "Flask of Venom",
+   "wave": 1,
+   "was": "oil"
+  },
+  "dissonant_pitch": {
+   "terraria": "Flask of Cursed Flames",
+   "wave": 1,
+   "was": "oil"
+  },
+  "rot_oil": {
+   "terraria": "Flask of Ichor",
+   "wave": 1,
+   "was": "oil"
+  },
+  "gilt_oil": {
+   "terraria": "Flask of Gold",
+   "wave": 1,
+   "was": "oil"
+  },
+  "static_oil": {
+   "terraria": "Flask of Nanites",
+   "wave": 1,
+   "was": "oil"
+  },
+  "festival_oil": {
+   "terraria": "Flask of Party",
+   "wave": 1,
+   "was": "oil"
+  },
+  "turnabout_draught": {
+   "terraria": "Genderchange Potion",
+   "wave": 2,
+   "was": "milk"
+  },
+  "ruddle": {
+   "terraria": "Red Potion",
+   "wave": 2,
+   "was": "tincture"
+  },
+  "purging_draught": {
+   "wave": 2,
+   "was": "water"
+  },
+  "vigil_draught": {
+   "wave": 2,
+   "was": "water"
+  },
+  "clearbreath_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "earthing_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "springheel_draught": {
+   "wave": 2,
+   "was": "water"
+  },
+  "goatstep_draught": {
+   "wave": 2,
+   "was": "water"
+  },
+  "surefoot_draught": {
+   "wave": 2,
+   "was": "water"
+  },
+  "prowlers_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "moonstep_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "shrinking_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "growing_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "stillwing_draught": {
+   "wave": 2,
+   "was": "water"
+  },
+  "dowsing_draught": {
+   "wave": 2,
+   "was": "water"
+  },
+  "weatherglass_draught": {
+   "wave": 2,
+   "was": "water"
+  },
+  "lodestar_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "mothlight_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "hive_draught": {
+   "wave": 2,
+   "was": "milk"
+  },
+  "quench": {
+   "wave": 2,
+   "was": "water"
+  },
+  "bats_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "empath_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "starwatch_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "bloodhound_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "coaxing_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "silvertongue_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "scholars_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "stainwash_draught": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "quickhand": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "lunge": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "bulwark": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "draw": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "second_wind": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "adrenal": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "bloodrage": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "bark": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "ward": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "focus": {
+   "wave": 2,
+   "was": "tincture"
+  },
+  "saltblood_draught": {
+   "wave": 2,
+   "was": "brine"
+  },
+  "chum": {
+   "wave": 2,
+   "was": "brine"
+  },
+  "tailwind_draught": {
+   "wave": 2,
+   "was": "brine"
+  },
+  "coral_bloom": {
+   "wave": 2,
+   "was": "brine"
+  },
+  "inkcloud": {
+   "wave": 2,
+   "was": "brine"
+  },
+  "sidestep_draught": {
+   "wave": 1,
+   "was": "brine"
+  },
+  "divers_draught": {
+   "wave": 2,
+   "was": "brine"
+  },
+  "broody_tonic": {
+   "wave": 2,
+   "was": "milk"
+  },
+  "fattening_tonic": {
+   "wave": 2,
+   "was": "milk"
+  },
+  "placid_tonic": {
+   "wave": 2,
+   "was": "milk"
+  },
+  "molting_tonic": {
+   "wave": 2,
+   "was": "milk"
+  },
+  "bellwether_tonic": {
+   "wave": 2,
+   "was": "milk"
+  },
+  "mire_curse": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "gloom_curse": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "ooze_curse": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "web_curse": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "swarm_curse": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "gust_curse": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "levity_curse": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "binding_curse": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "lichs_draught": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "soulsight_draught": {
+   "wave": 2,
+   "was": "gravewater"
+  },
+  "rime_oil": {
+   "wave": 2,
+   "was": "oil"
+  },
+  "numbing_oil": {
+   "wave": 2,
+   "was": "oil"
+  },
+  "sapping_oil": {
+   "wave": 2,
+   "was": "oil"
+  },
+  "hooked_oil": {
+   "wave": 2,
+   "was": "oil"
+  },
+  "shatter_oil": {
+   "wave": 2,
+   "was": "oil"
+  },
+  "tracer_oil": {
+   "wave": 2,
+   "was": "oil"
+  },
+  "silver_oil": {
+   "wave": 2,
+   "was": "oil"
+  },
+  "sleep_oil": {
+   "wave": 2,
+   "was": "oil"
+  },
+  "rainmaker": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "stormproof_draught": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "clearsight_draught": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "mirage_draught": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "kindle_draught": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "ashen": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "starfire": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "recoil": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "stride_draught": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "anchor_draught": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "attune_draught": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "overflow": {
+   "wave": 2,
+   "was": "resonant"
+  },
+  "iodine_draught": {
+   "wave": 1,
+   "was": "brine"
+  },
+  "burgeoning_tonic": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "gigas_tonic": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "depletion_tonic": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "harvest_tonic": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "dwarfing_tonic": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "grafting_tonic": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "stunting_tonic": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "debarking_tonic": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "wolfsbane_draught": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "sanguine_draught": {
+   "wave": 1,
+   "was": "gravewater"
+  },
+  "dawn_draught": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "pheromone_draught": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "pronking_draught": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "clinging_draught": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "blink_draught": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "lavasight_draught": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "leech": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "brawn": {
+   "wave": 1,
+   "was": "tincture"
+  },
+  "dread_curse": {
+   "wave": 1,
+   "was": "gravewater"
+  },
+  "wither_curse": {
+   "wave": 1,
+   "was": "gravewater"
+  },
+  "sting_oil": {
+   "wave": 1,
+   "was": "oil"
+  },
+  "sludge": {
+   "terraria": "Strange Brew",
+   "wave": 1
+  }
+ },
+ "ingredients": {
+  "autumn_crocus": {
+   "name": "Autumn crocus",
+   "group": "Poisons"
+  },
+  "mint": {
+   "name": "Mint",
+   "group": "Common herb"
+  },
+  "agave": {
+   "name": "Agave",
+   "group": "Common herb"
+  },
+  "grain": {
+   "group": "Core",
+   "new": true
+  },
+  "apple": {
+   "group": "Core",
+   "new": true
+  },
+  "sugar": {
+   "group": "Core"
+  },
+  "red_cap": {
+   "group": "Core",
+   "new": true
+  },
+  "rotten_flesh": {
+   "group": "Core",
+   "new": true
+  },
+  "wood_ash": {
+   "group": "Core",
+   "new": true
+  },
+  "coal": {
+   "group": "Core",
+   "new": true
+  },
+  "egg": {
+   "group": "Core",
+   "new": true
+  },
+  "sunwort": {
+   "group": "Keystone herb",
+   "herb": [
+    "Temperate meadows",
+    "At noon in full sun",
+    0
+   ]
+  },
+  "nightlace": {
+   "group": "Keystone herb",
+   "herb": [
+    "Warm, wet forests and swamps",
+    "At night",
+    1
+   ]
+  },
+  "flickerroot": {
+   "group": "Keystone herb",
+   "herb": [
+    "Caves, on moss",
+    "Blinks bloom/bud every few minutes",
+    1
+   ]
+  },
+  "rainleaf": {
+   "group": "Keystone herb",
+   "herb": [
+    "Deserts and savanna",
+    "While it rains",
+    1
+   ]
+  },
+  "frostspine": {
+   "group": "Keystone herb",
+   "herb": [
+    "Snow and taiga",
+    "The morning after a frost",
+    1
+   ]
+  },
+  "gravebell": {
+   "group": "Keystone herb",
+   "herb": [
+    "Edges of the Dissonance",
+    "Under a full moon",
+    2
+   ]
+  },
+  "cinderbloom": {
+   "group": "Keystone herb",
+   "herb": [
+    "Near lava in the Nether",
+    "By day, beside lava",
+    4
+   ]
+  },
+  "yarrow": {
+   "group": "Common herb"
+  },
+  "meadowsweet": {
+   "group": "Common herb"
+  },
+  "rabbit_foot": {
+   "group": "Movement and the body"
+  },
+  "chicken_feather": {
+   "group": "Movement and the body"
+  },
+  "cactus": {
+   "group": "Movement and the body"
+  },
+  "deer_sinew": {
+   "group": "Movement and the body"
+  },
+  "cogvine": {
+   "group": "Movement and the body"
+  },
+  "steam_toad_oil": {
+   "group": "Movement and the body"
+  },
+  "glow_berries": {
+   "group": "Senses and light"
+  },
+  "glow_ink": {
+   "group": "Senses and light"
+  },
+  "starmoss": {
+   "group": "Senses and light"
+  },
+  "blind_cave_fish_eye": {
+   "group": "Senses and light"
+  },
+  "kelp": {
+   "group": "Water and air"
+  },
+  "salmon_roe": {
+   "group": "Water and air"
+  },
+  "eel_slime": {
+   "group": "Water and air"
+  },
+  "ember_pepper": {
+   "group": "Fire and cold"
+  },
+  "lava_eel_fire_oil": {
+   "group": "Fire and cold"
+  },
+  "blaze_powder": {
+   "group": "Fire and cold"
+  },
+  "polar_bear_fat": {
+   "group": "Fire and cold"
+  },
+  "lichen": {
+   "group": "Fire and cold"
+  },
+  "scorpion_venom": {
+   "group": "Poisons"
+  },
+  "pitcher_plant_fluid": {
+   "group": "Poisons"
+  },
+  "copperleaf": {
+   "group": "Poisons"
+  },
+  "mercury": {
+   "group": "Poisons"
+  },
+  "arsenic": {
+   "group": "Poisons"
+  },
+  "truffle": {
+   "group": "Mind and luck"
+  },
+  "pearl": {
+   "group": "Mind and luck"
+  },
+  "chime_lily": {
+   "group": "Mind and luck"
+  },
+  "sculk_bloom": {
+   "group": "Mind and luck"
+  },
+  "coffee_beans": {
+   "group": "Mind and luck"
+  },
+  "bone_ash": {
+   "group": "Core"
+  },
+  "quicklime": {
+   "group": "Earth and building"
+  },
+  "crater_beetle_shell": {
+   "group": "Earth and building"
+  },
+  "armadillo_scute": {
+   "group": "Earth and building"
+  },
+  "honey": {
+   "group": "Other secondaries"
+  },
+  "goat_horn": {
+   "group": "Other secondaries"
+  },
+  "reed": {
+   "group": "Other secondaries"
+  },
+  "bramble_berries": {
+   "group": "Other secondaries"
+  },
+  "earthworm": {
+   "group": "Other secondaries"
+  },
+  "raw_meat": {
+   "group": "Other secondaries"
+  },
+  "goat_milk": {
+   "group": "Other secondaries"
+  },
+  "magnetite_dust": {
+   "group": "Core"
+  },
+  "four_leaf_clover": {
+   "group": "Mind and luck"
+  },
+  "gold_dust": {
+   "group": "Other secondaries"
+  },
+  "dyes": {
+   "group": "Other secondaries"
+  },
+  "shardglass_dust": {
+   "group": "Other secondaries"
+  },
+  "charcoal": {
+   "group": "Element salts"
+  },
+  "sulfur": {
+   "group": "Element salts"
+  },
+  "potash": {
+   "group": "Element salts"
+  },
+  "green_vitriol": {
+   "group": "Element salts"
+  },
+  "litharge": {
+   "group": "Element salts"
+  },
+  "phosphorus": {
+   "group": "Element salts"
+  },
+  "verdigris": {
+   "group": "Element salts"
+  },
+  "fallen_star": {
+   "group": "Senses and light"
+  },
+  "iodine": {
+   "group": "Element salts",
+   "new": true
+  },
+  "resonium_reagent": {
+   "group": "Far-region reagent"
+  },
+  "fulgurium_reagent": {
+   "group": "Far-region reagent"
+  },
+  "tensium_reagent": {
+   "group": "Far-region reagent"
+  },
+  "nullium_reagent": {
+   "group": "Far-region reagent"
+  },
+  "pyrrhium_reagent": {
+   "group": "Far-region reagent"
+  },
+  "prismium_reagent": {
+   "group": "Far-region reagent"
+  },
+  "nautilus_shell": {
+   "group": "Water and air"
+  },
+  "ink_sac": {
+   "group": "Senses and light"
+  },
+  "phantom_membrane": {
+   "group": "Water and air"
+  },
+  "silver_dust": {
+   "group": "Earth and building"
+  },
+  "spider_silk": {
+   "group": "Movement and the body"
+  },
+  "crab_shell": {
+   "group": "Creature parts"
+  },
+  "soul_bead": {
+   "group": "Creature parts"
+  },
+  "cockroach": {
+   "group": "Creature parts"
+  },
+  "dropbear_claw": {
+   "group": "Creature parts"
+  },
+  "gazelle_horn": {
+   "group": "Creature parts"
+  },
+  "tarantula_hawk_wing": {
+   "group": "Creature parts"
+  },
+  "mosquito_blood": {
+   "group": "Creature parts"
+  },
+  "warped_muscle": {
+   "group": "Creature parts"
+  },
+  "bone_serpent_tooth": {
+   "group": "Creature parts"
+  },
+  "bear_dust": {
+   "group": "Creature parts"
+  },
+  "withering_dust": {
+   "group": "Creature parts"
+  },
+  "enderman_tooth": {
+   "group": "Creature parts"
+  },
+  "crab_claw": {
+   "group": "Creature parts"
+  },
+  "barnacle_tooth": {
+   "group": "Creature parts"
+  },
+  "penguin_feather": {
+   "group": "Creature parts"
+  },
+  "exanimate_essence": {
+   "group": "Creature parts"
+  },
+  "carbuncle_flesh": {
+   "name": "Carbuncle flesh",
+   "group": "Echo specimens"
+  },
+  "composer_organ": {
+   "name": "Composer organ",
+   "group": "Echo specimens"
+  },
+  "foxfire": {
+   "name": "Foxfire",
+   "group": "Common herb",
+   "new": true
+  }
+ }
+}

@@ -6,7 +6,7 @@ metadata:
   modified: 2026-11-28T20:39:16.560Z
 ---
 
-Thread "Build world generation, structures and villages" (started 2026-11-28). Spec: docs/worldgen.md in the pack repo; draft PR #46 (claude/project-thread-5lv2ty -> user/Ian). See [[friendsgiving-mc-27]], [[villages-economy]], [[terraria-track]].
+Thread "Build world generation, structures and villages" (started 2026-11-28). Spec: docs/worldgen.md in the pack repo; draft PR #46 (claude/project-thread-5lv2ty -> user/Ian). See [[exilecraft]], [[villages-economy]], [[terraria-track]].
 
 Ian 2026-11-28:
 - "Shit's ugly": make things pretty before adding more. So worldgen is judged by eye first; every worldgen change lands with an Exile Lens screenshot tour (mods/exile-lens, dev-only, `../../gradlew runClient -PlensTour=survey`, shots in run/screenshots).

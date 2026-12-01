@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Terramity (Aurukel), trimmed and ported to NeoForge 1.21.1 for Friendsgiving 2027 with the author's permission.
+ * Terramity (Aurukel), trimmed and ported to NeoForge 1.21.1 for Exilecraft with the author's permission.
  * What is kept and cut is in FORK.md; the plan is issue #668.
  */
 @Mod(Terramity.MOD_ID)

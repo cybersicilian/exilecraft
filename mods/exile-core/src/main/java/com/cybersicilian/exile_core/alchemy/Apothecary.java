@@ -6,7 +6,6 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyXp;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.campfire.DryingRackTakes;
-import com.cybersicilian.exile_core.workshop.WorkshopDomains;
 import com.cybersicilian.exile_core.workshop.WorkshopScanner;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -41,8 +40,7 @@ public final class Apothecary {
 
     /** The room around {@code at}, a cauldron or any block of the room (the block at {@code at} itself is not listed). */
     public static Workshop.Layout room(Level level, BlockPos at) {
-        WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(DOMAIN);
-        return WorkshopScanner.scan(level, at, d.prefix(), s -> false, d.maxBlocks(), false);
+        return WorkshopScanner.room(level, at, DOMAIN);
     }
 
     /** The reagent shelves a cauldron reaches: every storage block of its room. */

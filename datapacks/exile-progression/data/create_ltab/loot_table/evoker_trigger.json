@@ -564,14 +564,15 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:polished_rose_quartz",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 7,
-          "quality": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 6
               }
@@ -955,14 +956,15 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:polished_rose_quartz",
+          "type": "minecraft:tag",
+          "name": "c:ingots/amethyst_bronze",
+          "expand": true,
           "weight": 7,
-          "quality": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 6
               }

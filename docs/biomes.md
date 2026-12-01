@@ -135,6 +135,27 @@ pack animals as the biggest one. Wolves follow the herds.
 wood, banded inside. Palette: rust, cream, opal glints. Petrified wood (new) is a stone family with a wood grain, so
 it gets the full stone set; breaking a trunk's heart can give opal or agate specimens. Vultures, lizards.
 
+## Foxfire Hollows: the glowing mushroom caves (built 2026-11-30)
+
+Ian (2026-11-30): "a glowing mushroom biome a la Terraria", as a deep cave biome that **replaces mushroom fields**, with
+mooshrooms as Spore Cows. It overrides this file's "Not taken" line on cave and glowing biomes. Like Alex's Caves, a
+cave biome can't be tied to a ring, so depth is its gate: it lies from about y 0 down, under mild, fairly wet inland
+ground (TerraBlender overlay in `TerraBlenderCompat`, outside the lush caves' and dripstone caves' slots).
+
+| Piece | What it does | Plugs into |
+|---|---|---|
+| **Foxfire** (glowing mushroom, light 10) | A living light: spreads by itself in the dark, bone meal grows a huge cap, so a cave is lit without fuel | Lighting, Alchemy (an ingredient heading east to the light and sight brews) |
+| **Foxfire cap** (huge mushroom, light 13) | The hollows' canopy; breaks into foxfire | Building, decor |
+| **Mycelium** floors | The hollows are now mycelium's only home | Mushroom farming, Spore Cow spawns |
+| **Spore Cow** (the mooshroom renamed) | Red ones carry and shed foxfire; milked with a bowl for stew as before | Husbandry: a renewable foxfire source |
+| **Glowworm** (*Arachnocampa luminosa*) | Hangs glowing threads from the ceilings; caught alive in a jar it is a terrarium critter; killed it gives a glowworm | Collecting (#314), fishing: the best-luck bait in Tide |
+| **Spore air** | Below y -24, lung sickness in about 11 minutes | Respirators, the clearbreath draught, a good home's bed (Exile Core sickness) |
+
+Mushroom fields are retired from the overworld (the ring data's `retired` list): every mushroom island becomes the
+climate's nearest land biome. The hollows carry `c:is_mushroom`, so mushroom content keyed to it (Tide's mushroom fish,
+mushroom creepers) follows them underground. Data: `mods/exile-wilderness/tools/gen_hollows.py`; art:
+`tools/textures/designs_hollows.py` (families `foxfire_hollows`, `spore_cow`).
+
 ## Microbiomes: small places inside the biomes
 
 Draft for Ian, 2026-11-29 ("we'll of course need microbiomes like volcanoes, calderas, basins"). A microbiome is a
@@ -205,5 +226,5 @@ seconds. The look reads only the top block of every other column, so a hunter or
 Maple forests and pumpkin fields came in with Autumnity (Ian, 2026-11-29) and sit in the Settling.
 Kinds of place in both catalogues that we already have, or that break the look: lavender and flower fields (Terralith), cherry and blossom groves (vanilla,
 Terralith), redwoods (ours), volcanic biomes and calderas (Terralith's are whole biomes; small cones and craters are microbiomes, above), floating and crystal biomes, and glowing or
-candy-coloured forests (vanilla-plus rule). Cave biomes: Terralith already has eleven, and caves follow the terrain
+candy-coloured forests (vanilla-plus rule; the Foxfire Hollows below ground are Ian's exception, 2026-11-30). Cave biomes: Terralith already has eleven, and caves follow the terrain
 in every ring, so a cave biome of ours couldn't be tied to an act.

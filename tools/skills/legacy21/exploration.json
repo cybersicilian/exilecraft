@@ -14,9 +14,9 @@
       "text": "bestiary fill speed"
     },
     {
-      "stat": "exploration.survey_radius",
+      "stat": "exploration.finds",
       "at99": 0.5,
-      "text": "survey reveal radius"
+      "text": "chance a chest you open first holds one more of a find"
     }
   ],
   "unlocks": [

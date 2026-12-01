@@ -21,6 +21,10 @@
     {
       "chance": 0.75,
       "id": "create:crushed_raw_aluminum"
+    },
+    {
+      "chance": 0.25,
+      "id": "exile_core:tailings"
     }
   ],
   "type": "create:crushing"

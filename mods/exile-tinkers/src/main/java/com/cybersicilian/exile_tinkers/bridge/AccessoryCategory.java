@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -50,8 +51,17 @@ public final class AccessoryCategory {
     private AccessoryCategory() {
     }
 
+    /**
+     * Worn armour and heads fit the Curios pool too, but they roll as armour in Apotheosis' own categories; claiming them
+     * here gave them accessory affixes and logged a failed loot rule every few seconds for player heads (#1320).
+     */
     static boolean isAccessory(ItemStack stack) {
-        return (AccessoryPool.fits(stack) || stack.is(ACCESSORIES)) && !stack.is(NO_AFFIXES);
+        return (AccessoryPool.fits(stack) || stack.is(ACCESSORIES)) && !stack.is(NO_AFFIXES) && !isArmour(stack);
+    }
+
+    private static boolean isArmour(ItemStack stack) {
+        Equipable worn = Equipable.get(stack);
+        return worn != null && worn.getEquipmentSlot().isArmor();
     }
 
     public static void register(RegisterEvent event) {

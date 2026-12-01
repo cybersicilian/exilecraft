@@ -1,5 +1,8 @@
 {
   "exile_core:wire_bundle": {
     "build": 1
+  },
+  "exile_core:electric_heater": {
+    "build": 8
   }
 }

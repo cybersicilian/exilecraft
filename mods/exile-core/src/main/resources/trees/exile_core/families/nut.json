@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "garnished",
+  "common_species": "exile_core:nut",
+  "common_leaves": "exile_core:nut",
+  "primitive_log": "garnished:nut_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Nut Tree"
+  },
+  "primitive_stripped_log": "garnished:stripped_nut_log"
+}

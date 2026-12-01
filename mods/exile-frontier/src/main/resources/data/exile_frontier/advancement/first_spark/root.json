@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.first_spark.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/redstone_block.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false
@@ -21,9 +21,11 @@
       "conditions": {
         "advancements": [
           "exile_frontier:shards_and_steam/root",
+          "exile_frontier:shards_and_steam/bellbronze",
           "exile_frontier:shards_and_steam/steam",
           "exile_frontier:shards_and_steam/grey_metals",
-          "exile_frontier:shards_and_steam/heart_of_the_sea"
+          "exile_frontier:shards_and_steam/heart_of_the_sea",
+          "exile_frontier:shards_and_steam/matriarch"
         ],
         "any": false
       }

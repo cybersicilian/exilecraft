@@ -2,24 +2,23 @@
   "root": "exile_frontier:wither/root",
   "act": 7,
   "nodes": [
+    "exile_frontier:wither/heart_of_the_deep",
+    "exile_frontier:wither/otherside",
     "exile_frontier:wither/three_skulls",
-    "exile_frontier:wither/wither_falls",
-    "exile_frontier:wither/beacon",
-    "exile_frontier:wither/network",
+    "exile_frontier:wither/certus",
     "exile_frontier:wither/current",
     "exile_frontier:wither/refinery",
     "exile_frontier:wither/catenary",
     "exile_frontier:wither/lost_castle",
-    "exile_frontier:wither/sun_spirit"
+    "exile_frontier:wither/sun_spirit",
+    "exile_frontier:wither/wither_falls"
   ],
   "required": [
+    "exile_frontier:wither/heart_of_the_deep",
     "exile_frontier:wither/three_skulls",
-    "exile_frontier:wither/wither_falls",
-    "exile_frontier:wither/beacon",
-    "exile_frontier:wither/network"
+    "exile_frontier:wither/certus",
+    "exile_frontier:wither/wither_falls"
   ],
   "notes": {},
-  "flags": {
-    "me_network": "exile_frontier:wither/network"
-  }
+  "flags": {}
 }

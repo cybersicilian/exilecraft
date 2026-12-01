@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "ars_nouveau",
+  "common_species": "exile_core:purple_archwood",
+  "common_leaves": "exile_core:purple_archwood",
+  "primitive_log": "ars_nouveau:purple_archwood_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Vexing Archwood"
+  },
+  "primitive_stripped_log": "ars_nouveau:stripped_purple_archwood_log"
+}

@@ -25,6 +25,13 @@ def rid_from(path, base, kind):
     return ns + ":" + "/".join(rel[1 + len(k):])[:-5]
 
 
+def our_resources():
+    """Resource roots of the mods built from this repository: mods/<mod>/src/{main,generated}/resources, and one level
+    deeper for a multi-loader fork (mods/oritech/common/...)."""
+    return sorted(p for depth in ("*", "*/*") for kind in ("main", "generated")
+                  for p in glob.glob(os.path.join(ROOT, "mods", depth, "src", kind, "resources")))
+
+
 def load(idxdir):
     items, tags, recipes = set(), defaultdict(set), {}
     def walk(d):
@@ -49,12 +56,21 @@ def load(idxdir):
     idx = build.load_index(idxdir)
     for ids in idx["ids"].values():
         items |= ids
-    # our mods: item models and tags
-    for p in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/assets/*/models/item/*.json")):
-        ns = p.split(os.sep)[-4]
-        items.add(ns + ":" + os.path.basename(p)[:-5])
-    for p in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/assets/*/blockstates/*.json")):
-        items.add(p.split(os.sep)[-3] + ":" + os.path.basename(p)[:-5])
+    # our mods: item models, block states and names, so a mod the index doesn't hold yet (a fork, #1348) still counts
+    for root in our_resources():
+        for p in glob.glob(os.path.join(root, "assets/*/models/item/*.json")):
+            items.add(p.split(os.sep)[-4] + ":" + os.path.basename(p)[:-5])
+        for p in glob.glob(os.path.join(root, "assets/*/blockstates/*.json")):
+            items.add(p.split(os.sep)[-3] + ":" + os.path.basename(p)[:-5])
+        for p in glob.glob(os.path.join(root, "assets/*/lang/en_us.json")):
+            try:
+                keys = json.load(open(p, encoding="utf-8"))
+            except Exception:
+                continue
+            for k in keys:
+                q = k.split(".")
+                if q[0] in ("item", "block") and len(q) == 3:
+                    items.add(q[1] + ":" + q[2])
     for java in glob.glob(os.path.join(ROOT, "mods/*/src/main/java/**/*.java"), recursive=True):
         txt = open(java, errors="replace").read()
         m = re.search(r'MODID\s*=\s*"([a-z_]+)"', txt)

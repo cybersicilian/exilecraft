@@ -37,6 +37,7 @@ public final class ExilePower {
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, PowerConfig.SPEC, "exile_core-power.toml");
         ResonanceCoil.init(modBus);
+        GeothermalVents.init(modBus);
         NeoForge.EVENT_BUS.addListener(ExilePower::sickness);
         NeoForge.EVENT_BUS.addListener(ExilePower::tooltip);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> audit());

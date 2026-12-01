@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "minecraft:stone_bricks"
+    },
+    "C": {
+      "tag": "c:concretes"
+    }
+  },
+  "result": {
+    "id": "minetorio:stone_wall",
+    "count": 4
+  }
+}

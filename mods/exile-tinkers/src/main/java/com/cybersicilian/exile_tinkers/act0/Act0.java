@@ -68,6 +68,11 @@ public final class Act0 {
     public static final TagKey<Item> CARVING_STOCK = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_stock"));
     /** What whittles and carves: any knife or blade. */
     public static final TagKey<Item> CARVING_KNIVES = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_knives"));
+    /**
+     * Knapped blades held bare, with no handle: a knife on their own (they cut fibre and whittle the first handle), worn
+     * like a hammerstone ({@link com.cybersicilian.exile_tinkers.act0.knapping.HammerWear#BLADE_USES}).
+     */
+    public static final TagKey<Item> BARE_BLADES = TagKey.create(Registries.ITEM, ExileTinkers.id("bare_blades"));
     /** Every loose rock item. */
     public static final TagKey<Item> LOOSE_ROCKS = TagKey.create(Registries.ITEM, ExileTinkers.id("loose_rocks"));
 

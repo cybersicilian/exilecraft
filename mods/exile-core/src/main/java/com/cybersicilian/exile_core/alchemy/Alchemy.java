@@ -58,6 +58,9 @@ public final class Alchemy {
             e.accept(AlchemyRegistry.SALTPETER);
             e.accept(AlchemyRegistry.ALUM);
             e.accept(AlchemyRegistry.GILT);
+            AlchemyRegistry.HERB_BLOOMS.values().forEach(e::accept);
+        } else if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            AlchemyRegistry.HERBS.values().forEach(e::accept);
         }
     }
 }

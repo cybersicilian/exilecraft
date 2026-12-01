@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:workshop/carpenter/bench",
+    "#exile_core:workshop/carpenter/grid",
+    "#exile_core:workshop/carpenter/storage"
+  ]
+}

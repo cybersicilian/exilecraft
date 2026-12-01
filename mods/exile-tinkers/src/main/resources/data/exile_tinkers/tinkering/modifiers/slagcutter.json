@@ -1,0 +1,15 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tconstruct:conditional_mining_speed",
+      "blocks": {
+        "type": "mantle:tag",
+        "tag": "exile_frontier:foundry_stone"
+      },
+      "each_level": 6.0,
+      "percent": false,
+      "require_effective": true
+    }
+  ]
+}

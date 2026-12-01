@@ -251,18 +251,18 @@ public class TideLanguageProvider extends FabricLanguageProvider {
         fishTranslation(TideFish.MAHI_MAHI, "Mahi-Mahi", builder);
         fishTranslation(TideFish.GREAT_WHITE_SHARK, "Great White Shark", builder);
         fishTranslation(TideFish.BULL_SHARK, "Bull Shark", builder);
-        fishTranslation(TideFish.NEPTUNE_KOI, "Moonless Koi", builder); // Friendsgiving fork (FORK.md, change 6)
-        fishTranslation(TideFish.PLUTO_SNAIL, "Crescent Snail", builder); // Friendsgiving fork (FORK.md, change 6)
+        fishTranslation(TideFish.NEPTUNE_KOI, "Moonless Koi", builder); // Exilecraft fork (FORK.md, change 6)
+        fishTranslation(TideFish.PLUTO_SNAIL, "Crescent Snail", builder); // Exilecraft fork (FORK.md, change 6)
         fishTranslation(TideFish.SUN_EMBLEM, "Sun Emblem", builder);
-        fishTranslation(TideFish.MARSTILUS, "Rustilus", builder); // Friendsgiving fork (FORK.md, change 6)
-        fishTranslation(TideFish.SATURN_CUTTLEFISH, "Halo Cuttlefish", builder); // Friendsgiving fork (FORK.md, change 6)
-        fishTranslation(TideFish.URANIAS_PISCES, "Heavenfish", builder); // Friendsgiving fork (FORK.md, change 6)
+        fishTranslation(TideFish.MARSTILUS, "Rustilus", builder); // Exilecraft fork (FORK.md, change 6)
+        fishTranslation(TideFish.SATURN_CUTTLEFISH, "Halo Cuttlefish", builder); // Exilecraft fork (FORK.md, change 6)
+        fishTranslation(TideFish.URANIAS_PISCES, "Heavenfish", builder); // Exilecraft fork (FORK.md, change 6)
 
         fishTranslation(TideFish.CAVE_EEL, "Cave Eel", builder);
         fishTranslation(TideFish.CRYSTAL_SHRIMP, "Crystal Shrimp", builder);
         fishTranslation(TideFish.IRON_TETRA, "Iron Tetra", builder);
         fishTranslation(TideFish.GLOWFISH, "Glowfish", builder);
-        fishTranslation(TideFish.ANGLERFISH, "Cave Anglerfish", builder); // Friendsgiving fork (FORK.md, change 6)
+        fishTranslation(TideFish.ANGLERFISH, "Cave Anglerfish", builder); // Exilecraft fork (FORK.md, change 6)
         fishTranslation(TideFish.CAVE_CRAWLER, "Cave Crawler", builder);
         fishTranslation(TideFish.GILDED_MINNOW, "Gilded Minnow", builder);
         fishTranslation(TideFish.ABYSS_ANGLER, "Abyss Angler", builder);
@@ -295,7 +295,7 @@ public class TideLanguageProvider extends FabricLanguageProvider {
         fishTranslation(TideFish.ENDERGAZER, "Endergazer", builder);
         fishTranslation(TideFish.VIOLET_CARP, "Violet Carp", builder);
         fishTranslation(TideFish.CHORUS_COD, "Chorus Cod", builder);
-        fishTranslation(TideFish.RED_40, "Void Skitter", builder); // Friendsgiving fork (FORK.md, change 6)
+        fishTranslation(TideFish.RED_40, "Void Skitter", builder); // Exilecraft fork (FORK.md, change 6)
         fishTranslation(TideFish.DUTCHMAN_SOCK, "Flying Dutchman's Sock", builder);
         fishTranslation(TideFish.ELYTROUT, "Elytrout", builder);
         fishTranslation(TideFish.MANTYVERN, "Mantyvern", builder);
@@ -385,7 +385,7 @@ public class TideLanguageProvider extends FabricLanguageProvider {
         builder.add("item.tide.climate_gauge.desc_0", "Displays biome temperature");
         builder.add("item.tide.climate_gauge.desc_1", "Unaffected by weather or seasonal changes");
         builder.add("item.tide.depth_meter.desc", "Displays the depth below sea level");
-        builder.add("item.tide.depth_meter.band", "%s, Deep band %s"); // Friendsgiving fork (FORK.md, change 12)
+        builder.add("item.tide.depth_meter.band", "%s, Deep band %s"); // Exilecraft fork (FORK.md, change 12)
         builder.add("item.tide.weather_radio.desc", "Displays upcoming weather conditions");
         builder.add("item.tide.weather_radio.forecast", "%s in %s");
         builder.add("item.tide.weather_radio.forecast.seconds", "%s seconds");

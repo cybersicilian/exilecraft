@@ -60,7 +60,8 @@ STATS = {
     "husbandry": [("husbandry.yield", "animal yield"), ("husbandry.breeding", "breeding success")],
     "foraging": [("foraging.yield", "forage"), ("foraging.net_catch", "net catch chance")],
     "hunting": [("hunting.yield", "hide and meat from game"), ("hunting.notice", "game notices you later")],
-    "arcana": [("arcana.resonance_output", "Resonance machine output"), ("arcana.crystal_growth", "crystal growth speed")],
+    "arcana": [("arcana.resonance_output", "Resonance Coil output: more FE from each mB of a coil you build"),
+               ("arcana.crystal_yield", "chance of one more shard from a crystal cluster you break")],   # #1266
     "farming": [("farming.yield", "crop and animal yield"), ("farming.breeding", "crop breeding success")],
 }
 STATIONS = {

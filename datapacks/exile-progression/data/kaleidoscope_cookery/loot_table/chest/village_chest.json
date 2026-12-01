@@ -19,7 +19,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato",
+          "name": "farmersdelight:tomato",
           "weight": 10
         },
         {
@@ -35,7 +35,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:red_chili",
+          "name": "expandeddelight:chili_pepper",
           "weight": 10
         },
         {
@@ -66,7 +66,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato_seed",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 10
         },
         {
@@ -82,7 +82,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:chili_seed",
+          "name": "expandeddelight:chili_pepper_seeds",
           "weight": 10
         },
         {
@@ -98,7 +98,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:lettuce_seed",
+          "name": "farm_and_charm:lettuce_seeds",
           "weight": 10
         },
         {
@@ -114,7 +114,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "weight": 10
         },
         {
@@ -130,7 +130,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:rice_panicle",
+          "name": "farmersdelight:rice_panicle",
           "weight": 8
         },
         {
@@ -146,7 +146,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:straw_block",
+          "name": "farmersdelight:straw_bale",
           "weight": 8
         },
         {
@@ -227,7 +227,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato",
+          "name": "farmersdelight:tomato",
           "weight": 10
         },
         {
@@ -243,7 +243,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:red_chili",
+          "name": "expandeddelight:chili_pepper",
           "weight": 10
         },
         {
@@ -275,7 +275,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato_seed",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 10
         },
         {
@@ -291,7 +291,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:chili_seed",
+          "name": "expandeddelight:chili_pepper_seeds",
           "weight": 10
         },
         {
@@ -307,7 +307,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:lettuce_seed",
+          "name": "farm_and_charm:lettuce_seeds",
           "weight": 10
         },
         {
@@ -323,7 +323,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "weight": 10
         },
         {
@@ -339,7 +339,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:rice_panicle",
+          "name": "farmersdelight:rice_panicle",
           "weight": 8
         },
         {
@@ -355,7 +355,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:straw_block",
+          "name": "farmersdelight:straw_bale",
           "weight": 8
         },
         {
@@ -441,7 +441,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato",
+          "name": "farmersdelight:tomato",
           "weight": 10
         },
         {
@@ -457,7 +457,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:red_chili",
+          "name": "expandeddelight:chili_pepper",
           "weight": 10
         },
         {
@@ -489,7 +489,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato_seed",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 10
         },
         {
@@ -505,7 +505,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:chili_seed",
+          "name": "expandeddelight:chili_pepper_seeds",
           "weight": 10
         },
         {
@@ -521,7 +521,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:lettuce_seed",
+          "name": "farm_and_charm:lettuce_seeds",
           "weight": 10
         },
         {
@@ -537,7 +537,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "weight": 10
         },
         {
@@ -553,7 +553,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:rice_panicle",
+          "name": "farmersdelight:rice_panicle",
           "weight": 8
         },
         {
@@ -569,7 +569,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:straw_block",
+          "name": "farmersdelight:straw_bale",
           "weight": 8
         },
         {
@@ -688,7 +688,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato",
+          "name": "farmersdelight:tomato",
           "weight": 10
         },
         {
@@ -704,7 +704,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:red_chili",
+          "name": "expandeddelight:chili_pepper",
           "weight": 10
         },
         {
@@ -736,7 +736,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato_seed",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 10
         },
         {
@@ -752,7 +752,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:chili_seed",
+          "name": "expandeddelight:chili_pepper_seeds",
           "weight": 10
         },
         {
@@ -768,7 +768,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:lettuce_seed",
+          "name": "farm_and_charm:lettuce_seeds",
           "weight": 10
         },
         {
@@ -784,7 +784,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "weight": 10
         },
         {
@@ -800,7 +800,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:rice_panicle",
+          "name": "farmersdelight:rice_panicle",
           "weight": 8
         },
         {
@@ -816,7 +816,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:straw_block",
+          "name": "farmersdelight:straw_bale",
           "weight": 8
         },
         {
@@ -963,7 +963,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato",
+          "name": "farmersdelight:tomato",
           "weight": 10
         },
         {
@@ -979,7 +979,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:red_chili",
+          "name": "expandeddelight:chili_pepper",
           "weight": 10
         },
         {
@@ -1011,7 +1011,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:tomato_seed",
+          "name": "farmersdelight:tomato_seeds",
           "weight": 10
         },
         {
@@ -1027,7 +1027,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:chili_seed",
+          "name": "expandeddelight:chili_pepper_seeds",
           "weight": 10
         },
         {
@@ -1043,7 +1043,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:lettuce_seed",
+          "name": "farm_and_charm:lettuce_seeds",
           "weight": 10
         },
         {
@@ -1059,7 +1059,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "weight": 10
         },
         {
@@ -1075,7 +1075,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:rice_panicle",
+          "name": "farmersdelight:rice_panicle",
           "weight": 8
         },
         {
@@ -1091,7 +1091,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "kaleidoscope_cookery:straw_block",
+          "name": "farmersdelight:straw_bale",
           "weight": 8
         },
         {

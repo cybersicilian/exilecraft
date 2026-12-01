@@ -417,3 +417,4 @@ superbwarfare,mob:superbwarfare:senpai,Beast Senpai,mob,-,cut,,,,cut,datapack,no
 superbwarfare,mob:superbwarfare:steel_coil,Steel Coil,mob,-,cut,,,,cut,datapack,nothing,joke mob; biome modifier off
 superbwarfare,mechanic:mobs_with_guns,Mobs spawn with guns,mechanic,-,cut,,,,cut,datapack,Legends raid roles (gunners),sbw/mob_guns/skeleton.json probability 0
 superbwarfare,loot:superbwarfare:chest_loot,Blueprints and material packs in chests,loot,0,-,,,,loot,datapack,Exile Tinkers gun plans,its four loot modifiers at chance 0
+exile_command,exile_command:command_post,Command Post,block,1,"Paper, a map and planks on the stump",,,,keep,none,,"verb: commands a town's defence: from a post high in a town, a tactical view directs the townspeople anywhere in its line of sight"

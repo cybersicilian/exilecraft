@@ -22,7 +22,7 @@ For each recipe the generator writes
   - the item's ledger row: station set to the ring's station, notes gain `ring N recipe (#700)`.
 
 The ring (max of width and height) follows the item's act (ledger): Acts 2-4 ring 4, 5-7 ring 5, 8+ ring 6.
---check fails on: a pattern over 6x6 or ragged, unused or missing keys, a ring that doesn't match the act, an item or
+--check fails on (without an index, as in CI, only the checks that need none run): a pattern over 6x6 or ragged, unused or missing keys, a ring that doesn't match the act, an item or
 tag the index doesn't know, an ingredient whose act (a tag: its earliest member) is later than the item's or unknown,
 a cut/hidden/merged item, an override id the recipe rules remove, an override of an id no jar has, a written file or
 ledger row that differs from what the specs make. It warns when another crafting recipe still makes the item or the
@@ -32,7 +32,7 @@ import csv, glob, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import recipe_rules  # noqa: E402
+import build, recipe_rules  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SPECS = os.path.join(HERE, "big_recipes")
@@ -241,8 +241,17 @@ def write(specs):
 # ---- check ----------------------------------------------------------------------------------------------------------
 
 def jar_recipes(idxdir, ids):
-    """The jars' own JSON (before the data pack) for these recipe ids."""
+    """The jars' own JSON (before the data pack) for these recipe ids, and our forks' (mods/oritech, read from the
+    repository, so an index built before a fork's change still sees it)."""
+    import world
     out = {}
+    for root in world.our_resources():
+        base = os.path.join(root, "data")
+        for p in glob.glob(os.path.join(base, "*/recipe/**/*.json"), recursive=True):
+            rid = world.rid_from(p, base, "recipe")
+            if rid in ids:
+                with open(p, encoding="utf-8") as fh:
+                    out[rid] = json.load(fh)
 
     def walk(d):
         for rid, j in d.get("recipes", {}).items():
@@ -257,11 +266,34 @@ def jar_recipes(idxdir, ids):
 
 
 def check(specs, idxdir):
+    """Without a content index (CI) only what needs none is checked: shapes, rings against the ledger's exact rows,
+    the recipe rules, the written files and the ledger rows."""
     import world
-    w = world.load(idxdir)
+    have = os.path.isdir(idxdir)
+    if have:
+        w = world.load(idxdir)
+    else:
+        last = {}
+        for row in build.read_rows()[0]:
+            last[row["item"]] = row
+        w = world.SimpleNamespace(items=set(), last=last, recipes={})
+        print(f"NOTE no content index at {idxdir}: item, ingredient and jar recipe checks skipped")
     rules = recipe_rules.load()
-    jars = jar_recipes(idxdir, {r.get("id") for r in specs})
+    jars = jar_recipes(idxdir, {r.get("id") for r in specs}) if have else {}
     errors, warns = [], []
+    # A partial index (index_pack.sh's missing.txt, #1250) lacks some pack jars: a namespace it has no ids for can't
+    # be checked against it, so those checks become one NOTE per namespace, as build.py does for its rows.
+    idx = (build.load_index(idxdir) if have else None) or {"missing": []}
+    indexed = {i.split(":")[0] for i in w.items}
+    unseen = {}
+
+    def gap(x, msg):
+        """An error, unless x's namespace is one a partial index lacks."""
+        ns = x.lstrip("#").split(":")[0]
+        if idx["missing"] and ns not in indexed and not x.startswith("#"):
+            unseen.setdefault(ns, []).append(msg)
+        else:
+            errors.append(msg)
 
     def act_of(i):
         r = w.last.get(i)
@@ -327,26 +359,28 @@ def check(specs, idxdir):
         n, want = ring_of(pat), ring_for_act(act)
         if n != want:
             errors.append(f"{where}: ring {n}, but Act {act} wants ring {want}")
+        over = build_override(r)
+        if rules.removes(r["id"], over):
+            errors.append(f"{where}: the recipe rules remove {r['id']}: write it under a new id")
+        for x in r.get("remove", []):
+            if x == r["id"]:
+                errors.append(f"{where}: removes its own override {x}")
+        if not have:
+            continue
         if r["item"] not in w.items:
-            errors.append(f"{where}: unknown item")
+            gap(r["item"], f"{where}: unknown item")
         for k, v in key.items():
             for x in labels(v):
                 a, known = label_act(x)
                 if not known:
-                    errors.append(f"{where}: {k} = {x} is not in the index (or the tag is empty)")
+                    gap(x, f"{where}: {k} = {x} is not in the index (or the tag is empty)")
                 elif a is None:
                     errors.append(f"{where}: {k} = {x} has no ledger act")
                 elif a > act:
                     errors.append(f"{where}: {k} = {x} is Act {a}, after the item's Act {act}")
-        over = build_override(r)
-        if rules.removes(r["id"], over):
-            errors.append(f"{where}: the recipe rules remove {r['id']}: write it under a new id")
         jar = jars.get(r["id"])
         if jar is None and not r.get("new"):
-            errors.append(f"{where}: no jar recipe {r['id']} to override (set \"new\": true if meant)")
-        for x in r.get("remove", []):
-            if x == r["id"]:
-                errors.append(f"{where}: removes its own override {x}")
+            gap(r["item"], f"{where}: no jar recipe {r['id']} to override (set \"new\": true if meant)")
         # other crafting recipes that still make it
         removed = set(r.get("remove", []))
         for rid, typ in makers.get(r["item"], ()):
@@ -368,6 +402,9 @@ def check(specs, idxdir):
         errors.append(f"ledger row not updated: {d}: run tools/progression/big_recipes.py")
     for m in sorted(set(r["item"] for r in specs) - found):
         warns.append(f"no exact ledger row for {m}")
+    for ns, ms in sorted(unseen.items()):
+        print(f"NOTE partial index: it has no {ns} ids (it lacks {', '.join(idx['missing'])}), so {len(ms)} checks "
+              f"on {ns} items weren't made, first: {ms[0]}")
     for x in warns:
         print("WARN", x)
     for x in errors:

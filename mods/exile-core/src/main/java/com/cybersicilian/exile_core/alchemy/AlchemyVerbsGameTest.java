@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.monster.Zombie;
 import net.neoforged.neoforge.common.NeoForge;
@@ -139,6 +140,21 @@ public final class AlchemyVerbsGameTest {
         h.assertFalse(teleportRefused(zombie), "a free zombie can teleport");
         AlchemyEffects.applyOne(zombie, AlchemyTables.effect(DraughtVerbs.BINDING), 1, plain, false, true);
         h.assertTrue(teleportRefused(zombie), "a binding curse holds a struck creature");
+        h.succeed();
+    }
+
+    /** #1029: turnabout readies a breeder resting after a birth; a calf stays a calf. */
+    @GameTest(template = "empty")
+    public static void turnaboutReadiesARestingBreeder(GameTestHelper h) {
+        Cow cow = h.spawnWithNoFreeWill(EntityType.COW, 1, 2, 1);
+        Cow calf = h.spawnWithNoFreeWill(EntityType.COW, 3, 2, 3);
+        cow.setAge(6000);
+        calf.setAge(-24000);
+        AlchemyFinish.Stats plain = AlchemyFinish.stats(List.of(), false);
+        AlchemyEffects.applyOne(cow, AlchemyTables.effect("turnabout_draught"), 1, plain, false, true);
+        AlchemyEffects.applyOne(calf, AlchemyTables.effect("turnabout_draught"), 1, plain, false, true);
+        h.assertTrue(cow.getAge() == 0, "a turnabout tonic ends the cow's rest after breeding");
+        h.assertTrue(calf.isBaby(), "a turnabout tonic doesn't grow a calf");
         h.succeed();
     }
 }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "amendments:dye_cauldron",
+      "required": false
+    }
+  ]
+}

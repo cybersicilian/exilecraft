@@ -7,6 +7,7 @@ import com.cybersicilian.exile_command.logic.Territory;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
+import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.squad.SquadEdits;
@@ -15,6 +16,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -22,6 +24,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -76,15 +79,16 @@ public final class CommandNetwork {
 
     /**
      * Client to server: an order for these units (entity ids), at a block or on an entity. {@code queue} adds a
-     * move after the units' current waypoints; {@code stance} is the new stance for a STANCE command.
+     * move after the units' current waypoints; {@code stance} is the new stance for a STANCE command; {@code facing}
+     * is the way the view's camera looks (a shield wall lines up square to it).
      */
     public record Command(List<Integer> units, OrderKind kind, BlockPos target, int targetEntity, boolean queue,
-                          Stance stance) implements CustomPacketPayload {
+                          Stance stance, Direction facing) implements CustomPacketPayload {
         public static final Type<Command> TYPE = new Type<>(ExileCommand.id("command"));
-        public static final StreamCodec<ByteBuf, Command> CODEC = StreamCodec.composite(
+        public static final StreamCodec<ByteBuf, Command> CODEC = NeoForgeStreamCodecs.composite(
                 ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256)), Command::units, OrderKind.STREAM_CODEC, Command::kind,
                 BlockPos.STREAM_CODEC, Command::target, ByteBufCodecs.VAR_INT, Command::targetEntity,
-                ByteBufCodecs.BOOL, Command::queue, STANCE, Command::stance, Command::new);
+                ByteBufCodecs.BOOL, Command::queue, STANCE, Command::stance, Direction.STREAM_CODEC, Command::facing, Command::new);
 
         @Override
         public Type<Command> type() {
@@ -176,7 +180,7 @@ public final class CommandNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("4")
+        event.registrar("5")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))
@@ -202,8 +206,9 @@ public final class CommandNetwork {
     private static void command(ServerPlayer player, Command msg) {
         Sessions.Session s = Sessions.get(player);
         if (s == null || msg.units().isEmpty()) return;
-        int n = Orders.issue(player.serverLevel(), s.post(), s.range(), player, msg.units(), msg.kind(), msg.target(),
-                msg.targetEntity(), msg.queue(), msg.stance());
-        if (n == 0) Cue.no(player);
+        int n = Orders.issue(player.serverLevel(), PostRules.lookout(player.serverLevel(), player, s.post(), s.range()), player,
+                msg.units(), msg.kind(), msg.target(), msg.targetEntity(), msg.queue(), msg.stance(), msg.facing());
+        if (n == 0 && msg.kind().onGround()) Cue.no(player, msg.target()); // knocked out at the spot, under the camera
+        else if (n == 0) Cue.no(player);
     }
 }

@@ -1,0 +1,5 @@
+{
+  "info.goety.ice_bouquet_trap_extra": "Requires a pulse of power to activate.",
+  "info.goety.sculk_converter_extra": "Requires a pulse of power to activate. Can be enchanted with Potency.",
+  "info.goety.wind_blower": "Pushes entities away from it depending on its orientation. The distance equals the power it receives."
+}

@@ -5,7 +5,7 @@
       "modid": "enhancedcelestials"
     }
   ],
-  "parent": "exile_core:landfall/first_night",
+  "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
       "id": "minecraft:clock"
@@ -29,11 +29,23 @@
         "match": "enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fire"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

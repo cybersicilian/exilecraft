@@ -9,7 +9,7 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 credits="Design after SoLegendary's Reign of Nether (camera feel, box select, formation spread)."
 description='''
-The Command Post: from a high room in town, direct your townspeople in a tactical view, anywhere you can see. Friendsgiving 2027.
+The Command Post: from a high room in town, direct your townspeople in a tactical view, anywhere you can see. Exilecraft.
 '''
 
 [[dependencies.${mod_id}]]

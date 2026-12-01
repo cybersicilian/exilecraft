@@ -1,0 +1,5 @@
+{
+  "only_if_loaded": "twilightforest",
+  "primitive_leaves": "twilightforest:mangrove_leaves",
+  "smother": 4
+}

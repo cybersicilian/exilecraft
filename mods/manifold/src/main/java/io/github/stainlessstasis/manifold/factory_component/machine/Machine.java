@@ -35,6 +35,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     private long pausedRemainingTicks = -1; // -1 = not paused
     private int measuredWindow = 0; // ticks between steps while measured, 0 while live
     private RunMeter meter = RunMeter.NONE;
+    private double pace = 0; // how much faster than the recipe's time it runs (MachinePace), 0 at the recipe's time
 
     public Machine(MachineRecipe recipe, Scheduler scheduler, List<Port> initialOutputPorts) {
         this(recipe, scheduler, initialOutputPorts, 8);
@@ -81,9 +82,23 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
         return machine;
     }
 
-    /** Told the recipe's duration each time a craft completes, under the recipe's machine type (its kind). */
+    /** Told the craft's time each time a craft completes, under the recipe's machine type (its kind). */
     public void setRunMeter(RunMeter meter) {
         this.meter = meter;
+    }
+
+    /** Its builder's pace ({@link MachinePace}); takes effect from the next craft. */
+    public void setPace(double pace) {
+        this.pace = Math.max(0, pace);
+    }
+
+    public double getPace() {
+        return pace;
+    }
+
+    /** One craft's time at this machine's pace. */
+    public long durationTicks() {
+        return MachinePace.ticks(recipe.durationTicks(), pace);
     }
 
     public void assignInputFace(Direction face, int slotIndex) {
@@ -154,7 +169,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
 
     /** Batches a measured machine's buffers hold beyond {@link #bufferMultiplier}: one window of crafting. */
     private int stretchBatches() {
-        return ClockSettings.perWindow(measuredWindow, recipe.durationTicks());
+        return ClockSettings.perWindow(measuredWindow, durationTicks());
     }
 
     public void setPowered(boolean powered) {
@@ -207,13 +222,13 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
         }
 
         crafting = true;
-        craftCompletionTick = scheduler.getCurrentTick() + recipe.durationTicks();
+        craftCompletionTick = scheduler.getCurrentTick() + durationTicks();
         craftTask = scheduler.schedule(craftCompletionTick, this::finishCrafting);
     }
 
     private void finishCrafting() {
         craftTask = null;
-        meter.ran(recipe.machineType(), recipe.durationTicks());
+        meter.ran(recipe.machineType(), durationTicks());
         if (!tryDepositOutputs()) {
             stalled = true;
             return;

@@ -220,12 +220,14 @@ public final class InvasionManager {
             end(server, data, InvasionPlan.Step.LOST, day);
             return;
         }
-        // A summoned night climbs till dawn at most (#1171): the wave on the field at first light is its last.
-        if (def.get().when() == InvasionDefinition.When.SUMMONED && a.stopAt < 0 && !level.isNight()) a.stopAt = a.wavesSent;
+        // A summoned night climbs till dawn at most (#1171), and a dark-only one (Smog Night's biters) comes only in the
+        // dark: the wave on the field at first light is its last.
+        if (def.get().stopsAtDawn() && a.stopAt < 0 && !level.isNight()) a.stopAt = a.wavesSent;
         long now = level.getGameTime();
         int last = InvasionPlan.lastWave(def.get().waveCount(), a.stopAt);
         InvasionPlan.Step step = InvasionPlan.step(a.wavesSent, last, a.fieldPoints(),
-                a.lastWavePoints, now - a.lastWaveTick, a.alive.size(), a.killedPoints, a.sentPoints, day, a.startDay);
+                a.lastWavePoints, now - a.lastWaveTick, a.alive.size() + com.cybersicilian.exile_legends.raids.Eruptions.pending(a.runId),
+                a.killedPoints, a.sentPoints, day, a.startDay);
         switch (step) {
             case NEXT_WAVE -> sendWave(level, a, def.get(), center, now);
             case WON, LOST, FADED -> {
@@ -261,7 +263,17 @@ public final class InvasionManager {
         InvasionDefinition.Wave wave = def.wave(w);
         boolean landers = wave.groups().stream().anyMatch(g -> g.role() == InvasionDefinition.Role.LANDER);
         List<BlockPos> shore = landers ? InvasionSpawner.landings(level, center) : List.of();
+        // Erupters come up out of the ground inside a town over the eruption's line (biters played for horror).
+        boolean erupt = def.eruption().map(e -> e.erupts(ExileServices.pollution().pressure(level, center, RaidManager.AIR_RADIUS)))
+                .orElse(false);
+        BlockPos goal = new BlockPos(a.targetX, a.targetY, a.targetZ);
         for (InvasionDefinition.Group g : wave.groups()) {
+            if (erupt && g.role() == InvasionDefinition.Role.ERUPTER) {
+                for (int i = 0; i < InvasionPlan.count(g.count(), players); i++) {
+                    InvasionSpawner.erupt(level, a, g, w, goal, center, at.get(), def.eruption().get());
+                }
+                continue;
+            }
             for (int i = 0; i < InvasionPlan.count(g.count(), players); i++) {
                 boolean ashore = g.role() == InvasionDefinition.Role.LANDER && !shore.isEmpty();
                 Mob m = InvasionSpawner.spawn(level, ashore ? shore.get(RNG.nextInt(shore.size())) : at.get(), g, a.runId);

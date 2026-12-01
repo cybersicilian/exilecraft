@@ -391,7 +391,7 @@ for p, n in [("super_experience_block", "Block of Super Experience"), ("super_ex
 r(CEI, c("enchanting_template"), "Enchanting Template", "item", 4, "spout: brass sheet + 250 mB Liquid Resonance", "recipe",
   station="create:spout", skill="arcana", mech="datapack", notes="was pressed from an experience block (cut)")
 r(CEI, c("blaze_enchanter"), "Blaze Enchanter", "block", 4, "a blaze burner (Act 4), enchanting table; Engineering 22", "hook",
-  station="exile:engineering_bench", skill="engineering", mech="core-hook",
+  station="exile:workbench", skill="engineering", mech="core-hook",
   rep="Apothic enchantments become Tinkers modifiers through the bridge (Exile Tinkers, #81)", notes="The automated way to enchant; by hand is the Apothic table")
 r(CEI, c("blaze_forger"), "Blaze Forger", "block", 5, "a blaze burner and anvil; Engineering 30", "hook", station="exile:engineering_bench",
   skill="engineering", mech="core-hook", rep="Tinkers modifier worktable through the bridge (#81)",
@@ -425,7 +425,7 @@ r(CEI, "mechanic:deployer_xp", "Deployer and crushing-wheel XP", "mechanic", "-"
   rep="Liquid Resonance from machines", notes="deployerKillDropXp/MineDropXp/CollectXp/MendItem and crushingWheelKillDropXp false")
 r(CEI, "mechanic:bulk_salvaging", "Bulk salvaging (fan through infused dragon's breath)", "mechanic", 8, "dragon's breath", "keep", mech="none")
 r(CEI, "recipe:create_enchantment_industry:grinding/*", "Grinding XP items into fluid", "recipe", "-", "", "cut", mech="datapack",
-  rep="create_enchantment_industry:mixing/liquid_resonance", notes="experience nuggets and blocks are cut (create-core asked)")
+  rep="create_enchantment_industry:experience (the interim mixing/liquid_resonance recipe)", notes="experience nuggets and blocks are cut (create-core asked)")
 
 # ======================================================================= Patchouli, GuideME
 r("patchouli", "patchouli:*", "Patchouli guide books", "item", 0, "-", "hide", mech="datapack", rep="The Ledger (#51)",

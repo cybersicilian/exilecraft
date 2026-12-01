@@ -1,0 +1,23 @@
+{
+  "family": "exile_core:cypress",
+  "leaves_properties": "exile_core:cypress",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "bloomingnature:cypress_sapling",
+  "lang_overrides": {
+    "species": "Cypress",
+    "seed": "Cypress Cone"
+  },
+  "_comment": "Tall and narrow: low tapering, strong upward growth, Dynamic Trees' conifer kit.",
+  "tapering": 0.2,
+  "signal_energy": 20.0,
+  "up_probability": 8,
+  "lowest_branch_height": 2,
+  "growth_rate": 0.9,
+  "growth_logic_kit": "dynamictrees:conifer",
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.5,
+  "features": [
+    "conifer_topper"
+  ]
+}

@@ -67,6 +67,17 @@ public final class LedgerClient {
         open();
     }
 
+    /** The Bestiary the server last sent with the Ledger's pages; empty until it has sent any. */
+    public static com.cybersicilian.exile_core.bestiary.BestiaryView bestiary() {
+        LedgerView view = latest;
+        return view == null ? com.cybersicilian.exile_core.bestiary.BestiaryView.EMPTY : view.bestiary();
+    }
+
+    /** Asks the server for the Ledger's pages without opening the book, for in-world devices that show them. */
+    public static void requestPages() {
+        PacketDistributor.sendToServer(new Ledger.Open());
+    }
+
     /** Called when the Ledger shows its Places page. */
     static void placesRead() { LedgerHud.placesRead(); }
 

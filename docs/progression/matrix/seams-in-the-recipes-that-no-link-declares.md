@@ -204,6 +204,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `integrated_api` | aether | Library for Integrated Aether's structures; no content of its own. |
 | `irons_lib` | magic | Library for Iron's Spells; its two blocks are Patreon cosmetics and cut. |
 | `irons_patreon_lib` | magic | Iron's Patreon cosmetics inside Iron's Lib; both blocks cut. |
+| `jd_resource_nodes` | factory-sim | Cut with its mod (Ian, 2026-11-30: "Universally, I don't like the ore system in the vision of the mod I have"); its ledger rows stay as cuts. Satiscraftory's miners read real ore instead (#1271). |
 | `lithostitched` | bosses | World generation library; no content. |
 | `mantle` | gear | Neo Mantle: library for Neo Tinkers'; no content. |
 | `mechanicals` | create-core | Library (Mechanicals Lib) for Create Mechanical Extruder; its one item is hidden. |

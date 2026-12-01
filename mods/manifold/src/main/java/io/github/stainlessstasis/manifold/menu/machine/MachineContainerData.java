@@ -19,7 +19,7 @@ public class MachineContainerData implements ContainerData {
     public int get(int index) {
         return switch (index) {
             case MachineMenu.DATA_PROGRESS -> computeProgress();
-            case MachineMenu.DATA_DURATION -> (int) Math.min(machine.getRecipe().durationTicks(), Integer.MAX_VALUE);
+            case MachineMenu.DATA_DURATION -> (int) Math.min(machine.durationTicks(), Integer.MAX_VALUE);
             case MachineMenu.DATA_FLAGS    -> computeFlags();
             default -> throw new IllegalArgumentException("Unknown ContainerData index: " + index);
         };
@@ -35,11 +35,11 @@ public class MachineContainerData implements ContainerData {
 
     private int computeProgress() {
         if (machine.isStalled()) {
-            return (int) Math.min(machine.getRecipe().durationTicks(), Integer.MAX_VALUE);
+            return (int) Math.min(machine.durationTicks(), Integer.MAX_VALUE);
         }
         if (!machine.isCrafting()) return 0;
 
-        long duration = machine.getRecipe().durationTicks();
+        long duration = machine.durationTicks();
 
         if (!machine.isPowered()) {
             long pausedRemaining = machine.getPausedRemainingTicks();

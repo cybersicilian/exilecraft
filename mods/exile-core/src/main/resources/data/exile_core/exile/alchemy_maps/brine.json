@@ -9,11 +9,39 @@
   ],
   "nodes": [
     {
+      "id": "striders_draught",
+      "kind": "draught",
+      "x": -1.91,
+      "y": 8.28,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 12
+    },
+    {
+      "id": "sounding_draught",
+      "kind": "draught",
+      "x": 6.75,
+      "y": 4.95,
+      "z": -2.5,
+      "radius": 1.5,
+      "xp": 12
+    },
+    {
+      "id": "wreckers_draught",
+      "kind": "draught",
+      "x": 0.0,
+      "y": 8.5,
+      "z": -3.0,
+      "radius": 1.5,
+      "xp": 15
+    },
+    {
       "id": "saltblood_draught",
       "kind": "draught",
-      "x": 1.12,
-      "y": 4.88,
-      "radius": 1.0,
+      "x": 0.75,
+      "y": 5.25,
+      "z": 2.0,
+      "radius": 1.5,
       "xp": 9
     },
     {
@@ -21,23 +49,26 @@
       "kind": "draught",
       "x": 3.75,
       "y": 0.75,
-      "radius": 1.0,
+      "z": 2.0,
+      "radius": 1.5,
       "xp": 9
     },
     {
       "id": "tailwind_draught",
       "kind": "draught",
-      "x": 0.01,
-      "y": 6.86,
-      "radius": 1.0,
+      "x": 0.0,
+      "y": 6.0,
+      "z": -3.0,
+      "radius": 1.5,
       "xp": 15
     },
     {
       "id": "coral_bloom",
       "kind": "draught",
-      "x": -1.11,
-      "y": 5.06,
-      "radius": 1.0,
+      "x": -0.75,
+      "y": 3.75,
+      "z": 2.0,
+      "radius": 1.5,
       "xp": 12
     },
     {
@@ -45,7 +76,8 @@
       "kind": "draught",
       "x": -3.75,
       "y": 0.75,
-      "radius": 1.0,
+      "z": 2.0,
+      "radius": 1.5,
       "xp": 12
     },
     {
@@ -53,23 +85,26 @@
       "kind": "draught",
       "x": 5.25,
       "y": 6.0,
-      "radius": 1.0,
+      "z": 2.0,
+      "radius": 1.5,
       "xp": 9
     },
     {
       "id": "divers_draught",
       "kind": "draught",
-      "x": -2.3,
-      "y": 6.91,
-      "radius": 1.0,
+      "x": -2.25,
+      "y": 6.75,
+      "z": -3.5,
+      "radius": 1.5,
       "xp": 18
     },
     {
       "id": "iodine_draught",
       "kind": "draught",
-      "x": -2.97,
-      "y": 4.05,
-      "radius": 1.0,
+      "x": -1.5,
+      "y": 3.0,
+      "z": -2.5,
+      "radius": 1.5,
       "xp": 30
     }
   ],
@@ -77,16 +112,19 @@
     {
       "x": -5,
       "y": -5,
+      "z": 0,
       "radius": 1.4
     },
     {
       "x": -7.5,
       "y": -2,
+      "z": 0,
       "radius": 1.1
     },
     {
       "x": 2,
       "y": -7.5,
+      "z": 0,
       "radius": 1.0
     }
   ],

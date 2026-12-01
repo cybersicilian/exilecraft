@@ -60,8 +60,10 @@ applied when the worker holds that node. `yield_stat` is a skill bonus: the chan
 | kitchen | Cook's Table | the kitchen's appliances (docs/kitchen-by-hand.md) | Cooking |
 | lab | Chemist's Bench | `tub` (leaching tub), `hearth` (roasting hearth), `retort`, `cupel` (cupel hearth), `heat`, `storage`, `vent` (a chimney or hood) | Chemistry (docs/progression/chemistry-early.md) |
 | apothecary | none: the alchemist cauldron is the hub | `cauldron`, `rack` (Twilight Forest's drying racks), `bench` (the Alchemy bench), `storage` (the reagent shelves) | Alchemy |
+| carpenter | none: Chipped's carpenter's table is the hub | `bench` (the carpenter's table), `grid` (the crafting stumps and the workbench), `storage` | Construction |
+| textile | none: the vanilla loom is the hub | `loom`, `vat` (Amendments' dye cauldron), `bench` (Chipped's loom table, Let's Do's sewing kit), `storage` | Tailoring |
 
-The Arcana study, the smithy, the carpenter's shop and the textile room fit the same rule when they come.
+The Arcana study and the smithy fit the same rule when they come.
 
 **The apothecary** (#1184, `alchemy/Apothecary`) is a room with no table and no workshop recipes. Its cauldron, rack
 and bench stay hands-on stations, worked as before; the room only joins them by the same tags and flood fill
@@ -69,6 +71,17 @@ and bench stay hands-on stations, worked as before; the room only joins them by 
 takes what the pack lacks off the room's shelves, and herbs a rack in the room dried (item tag
 `exile_core:workshop/apothecary/dried`) pay Alchemy XP when taken, as much as a finish at the bench. Herbs hung up
 already dry pay nothing. There is no still: Ian kept it cut (#762, #1082), and tincture fills from Create's ethanol.
+
+**The carpenter's shop** (#1187, `crafting/CarpenterShop`) is a room with no table of Core's and no workshop recipes,
+around Chipped's carpenter's table. The stumps and the workbench join it by tag, and so do chests, barrels and cabinets.
+Its one help: at a stump or workbench in a shop, the recipe rack reads every shelf of the room, however far along the
+wall, as well as the storage in the station's reach. Furniture and planks are made where and as before, and
+Construction is paid per ingredient by the station, as before.
+
+**The textile room** (#1188, `workshop/TextileRoom`) is a room with no table and no workshop recipes, around the vanilla
+loom (each pattern woven pays Tailoring, as before). Amendments' dye cauldron, Chipped's loom table, Let's Do's sewing
+kit and storage join it by tag. Its one help: an item dyed by hand at a dye vat in a room with a loom pays Tailoring
+XP (the act `exile_core:dye_vat`, through `mixin/DyeVatMixin`). Mixing dye into the water pays nothing.
 
 ## Reuse and limits
 

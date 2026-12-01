@@ -23,12 +23,29 @@ public final class ResonancePower {
      * has room for whole. A full buffer burns nothing, so Resonance is never wasted.
      */
     public static int burn(int tankMb, int energy, int capacity) {
-        int room = Math.max(0, capacity - energy) / FE_PER_MB;
+        return burn(tankMb, energy, capacity, FE_PER_MB);
+    }
+
+    /** {@link #burn(int, int, int)} for a coil making {@code fePerMb} from each mB ({@link #fePerMb}). */
+    public static int burn(int tankMb, int energy, int capacity, int fePerMb) {
+        int room = Math.max(0, capacity - energy) / Math.max(1, fePerMb);
         return Math.max(0, Math.min(MAX_MB_PER_TICK, Math.min(tankMb, room)));
     }
 
     /** FE that {@code mb} of Resonance makes. */
     public static int fe(int mb) {
-        return Math.max(0, mb) * FE_PER_MB;
+        return fe(mb, FE_PER_MB);
+    }
+
+    public static int fe(int mb, int fePerMb) {
+        return Math.max(0, mb) * Math.max(0, fePerMb);
+    }
+
+    /**
+     * FE each mB makes in a coil whose builder's Arcana draws {@code output} more from it ({@code arcana.resonance_output},
+     * #1266): 50 at 0, 65 at Arcana 99's 0.3. The tick limit stays, so a coil burns no faster, it only gives more.
+     */
+    public static int fePerMb(double output) {
+        return (int) Math.round(FE_PER_MB * (1 + Math.max(0, output)));
     }
 }

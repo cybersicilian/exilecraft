@@ -90,6 +90,11 @@ public final class RaidsInit {
         // Leaders as barred minibosses: grace from big hits, and a stack-fed leader's half damage (#1166).
         game.addListener(InvasionLeader::onIncomingDamage);
         game.addListener(InvasionLeader::onDamage);
+        // Biters played for horror: burrowers erupt inside a smoky town, and the biter dimension's hive hunts.
+        game.addListener(Eruptions::onServerTick);
+        game.addListener(Eruptions::onStopping);
+        game.addListener(DreadHunt::onServerTick);
+        game.addListener(DreadHunt::onStopping);
     }
 
     /** Raid leader names: data/&lt;ns&gt;/legends/raids/*.json with "first" and "second" lists, merged. */

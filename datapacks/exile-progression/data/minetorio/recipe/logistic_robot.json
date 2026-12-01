@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "IMI",
+    " H "
+  ],
+  "key": {
+    "P": {
+      "item": "create:propeller"
+    },
+    "L": {
+      "tag": "c:ingots/lithium"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "H": {
+      "item": "create:brass_hand"
+    }
+  },
+  "result": {
+    "id": "minetorio:logistic_robot",
+    "count": 1
+  }
+}

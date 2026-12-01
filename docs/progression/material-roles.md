@@ -96,6 +96,7 @@ Status key:
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
 | Regalium (Undergarden) | 4 | The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617) | world | ok |
 | Cobalt | 5 | Light, fast heads | gear | ok |
+| Cinderite | 5 | Slagcutter: cuts Foundry stone faster than any other head (cobalt and its alloys only pass the breaker line); the Slag Regent's metal, and its Ember fires cobalt into more (#65, #1337) | gear | ok |
 | Manyullyn | 5 | Insatiable: each hit in a fight hits harder than the last | gear | ok (C1 applied) |
 | Hepatizon | 5 | Recurrent: a hit taken raises its protection for a while (armor); Momentum on tools (Tinkers' own) | gear | ok (C2 applied) |
 | Netherite | 5 | The upgrade on a thing you already have: only the Tinkers netherite modifier, never a head or armor | gear | ok (C7 applied) |

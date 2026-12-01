@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (decor family ledger, docs/progression/families/decor.md).
+# Exilecraft (decor family ledger, docs/progression/families/decor.md).
 # One way to give a block another block's look: FramedBlocks' shapes. Copycats+ keeps only the copycats that are
 # working Create parts (cogwheels, shaft, fluid pipe) or walk-through (ghost block), which FramedBlocks can't do.
 [features]

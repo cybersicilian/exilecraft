@@ -4,7 +4,7 @@
   "title": "The Kitchen",
   "description": "A pot over the fire was the start. A proper kitchen keeps, ferments and feasts.",
   "icon": "farmersdelight:skillet",
-  "background": "minecraft:textures/block/bricks.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/kitchen.png",
   "opens": [
     {
       "kind": "advancement",

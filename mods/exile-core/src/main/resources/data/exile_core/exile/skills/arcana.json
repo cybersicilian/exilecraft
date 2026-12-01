@@ -11,12 +11,12 @@
     {
       "stat": "arcana.resonance_output",
       "at99": 0.3,
-      "text": "Resonance machine output"
+      "text": "Resonance Coil output: more FE from each mB of a coil you build"
     },
     {
-      "stat": "arcana.crystal_growth",
+      "stat": "arcana.crystal_yield",
       "at99": 0.3,
-      "text": "crystal growth speed"
+      "text": "chance of one more shard from a crystal cluster you break"
     }
   ],
   "unlocks": [

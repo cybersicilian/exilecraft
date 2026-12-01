@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.foundry_keeper.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/polished_blackstone_bricks.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false
@@ -21,9 +21,12 @@
       "conditions": {
         "advancements": [
           "exile_frontier:first_spark/root",
+          "exile_frontier:first_spark/splinter_core",
           "exile_frontier:first_spark/spark",
           "exile_frontier:first_spark/drawers",
-          "exile_frontier:first_spark/monument"
+          "exile_frontier:first_spark/monument",
+          "exile_frontier:first_spark/bronze",
+          "exile_frontier:first_spark/mossback"
         ],
         "any": false
       }

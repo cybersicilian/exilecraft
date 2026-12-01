@@ -1,4 +1,4 @@
-# Friendsgiving 2027: the world's pace (docs/pacing.md). Only changed keys; GlitchCore fills the rest.
+# Exilecraft: the world's pace (docs/pacing.md). Only changed keys; GlitchCore fills the rest.
 [time_settings]
 	# Crops grow three times slower (Exile Core's pace table), so a sub-season runs 14 days instead of 8:
 	# a 42-day season holds about ten slow wheat harvests, and a year is 168 days.

@@ -1,0 +1,6 @@
+{
+  "only_if_loaded": "alpinewhispers",
+  "primitive_leaves": "alpinewhispers:arolla_pine_leaves",
+  "cell_kit": "dynamictrees:conifer",
+  "smother": 3
+}

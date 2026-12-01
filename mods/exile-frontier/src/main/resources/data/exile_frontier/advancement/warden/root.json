@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.warden.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false
@@ -21,7 +21,10 @@
       "conditions": {
         "advancements": [
           "exile_frontier:slag_regent/root",
+          "exile_frontier:slag_regent/scorchsteel",
+          "exile_frontier:slag_regent/kindled",
           "exile_frontier:slag_regent/regent",
+          "exile_frontier:slag_regent/lens",
           "exile_frontier:slag_regent/orrery"
         ],
         "any": false

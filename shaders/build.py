@@ -162,8 +162,10 @@ def expand(path, base, seen=None):
 
 
 def lint():
-    """Iris rules glslangValidator can't see. A boolean option is listed in the menu only if some file tests it with
-    #ifdef/#ifndef (Iris ignores "#if defined"); a custom uniform must read uniform.<type>.<name> = <expression>."""
+    """Iris rules glslangValidator can't see. A boolean option is listed in the menu only if some file tests it on a
+    bare "#ifdef NAME" or "#ifndef NAME" line: Iris 1.8 (OptionAnnotatedSource.parseIfdef) trims the line, then wants
+    the directive, whitespace, the name and the end of the line, so "#if defined", "# ifdef" and a trailing comment
+    all go unseen (#1101). A custom uniform must read uniform.<type>.<name> = <expression>."""
     problems = []
     settings = open(os.path.join(SHADERS, "lib", "settings.glsl")).read()
     bools = re.findall(r"^\s*(?://)?#define\s+([A-Z_][A-Z0-9_]*)\s*(?://.*)?$", settings, re.M)
@@ -171,12 +173,13 @@ def lint():
     for dp, _, fns in os.walk(SHADERS):
         for fn in fns:
             if fn.endswith(".glsl"):
-                srcs += open(os.path.join(dp, fn)).read()
+                srcs += open(os.path.join(dp, fn)).read() + "\n"
     for name in bools:
         if name == "SHADOW_DISTORT":
             continue
-        if not re.search(rf"^\s*#\s*ifn?def\s+{name}\b", srcs, re.M):
-            problems.append(f"option {name}: no #ifdef/#ifndef {name} anywhere, so Iris won't list it")
+        if not re.search(rf"^[ \t]*#ifn?def[ \t]+{name}[ \t]*$", srcs, re.M):
+            problems.append(f"option {name}: no bare #ifdef/#ifndef {name} line anywhere (no trailing comment), "
+                            "so Iris won't list it")
     for line in open(os.path.join(SHADERS, "shaders.properties")):
         if line.startswith("uniform.") and not re.match(r"uniform\.(float|int|bool|vec2|vec3|vec4)\.\w+\s*=", line):
             problems.append(f"custom uniform ignored by Iris (want uniform.<type>.<name> = ...): {line.strip()[:70]}")

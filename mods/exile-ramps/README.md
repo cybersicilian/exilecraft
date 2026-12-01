@@ -1,6 +1,6 @@
 # Exile Ramps
 
-Eco-style ramps for the Friendsgiving 2027 pack (NeoForge 21.1, Minecraft 1.21.1): four-block slopes that mounts,
+Eco-style ramps for the Exilecraft pack (NeoForge 21.1, Minecraft 1.21.1): four-block slopes that mounts,
 carts and walkers ride up without jumping. Stands alone; needs no other Exile mod.
 
 - **Any stairs makes a ramp.** One block and item, `exile_ramps:ramp`, whose material is the stairs it was made from

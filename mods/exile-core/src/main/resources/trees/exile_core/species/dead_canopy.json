@@ -1,0 +1,15 @@
+{
+  "family": "exile_core:canopy",
+  "leaves_properties": "dynamictrees:bare",
+  "generate_seed": false,
+  "generate_sapling": false,
+  "lang_overrides": {
+    "species": "Dead Canopy Tree",
+    "seed": "Dead Canopy Tree Seed"
+  },
+  "tapering": 0.25,
+  "signal_energy": 20.0,
+  "up_probability": 6,
+  "lowest_branch_height": 8,
+  "does_rot": false
+}

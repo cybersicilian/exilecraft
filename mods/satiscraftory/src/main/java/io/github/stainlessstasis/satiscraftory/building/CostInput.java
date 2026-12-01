@@ -21,7 +21,7 @@ import java.util.List;
 
 /**
  * One input of a building cost: {@code {"itemId": ..., "amount": n}} (upstream's form, still valid) or, from
- * Friendsgiving 2027, {@code {"tag": "c:plates/steel", "amount": n}}, so a cost names the pack's materials and any
+ * Exilecraft, {@code {"tag": "c:plates/steel", "amount": n}}, so a cost names the pack's materials and any
  * item of the tag pays it (#1141). Refunds are concrete items: a tag refunds its first item.
  */
 public record CostInput(ResourceLocation id, boolean tag, int amount) {

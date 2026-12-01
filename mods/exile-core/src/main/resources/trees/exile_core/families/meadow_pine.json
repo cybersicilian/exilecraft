@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "meadow",
+  "common_species": "exile_core:meadow_pine",
+  "common_leaves": "exile_core:meadow_pine",
+  "primitive_log": "meadow:pine_log",
+  "max_branch_radius": 16,
+  "lang_overrides": {
+    "branch": "Pine"
+  },
+  "primitive_stripped_log": "meadow:stripped_pine_log"
+}

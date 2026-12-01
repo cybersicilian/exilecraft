@@ -1,0 +1,61 @@
+package com.cybersicilian.exile_core.power;
+
+import com.cybersicilian.exile_core.cue.Cue;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The vent cap (#1118): a steel hood bolted over a {@link GeothermalVents#VENTS geothermal vent}. Set on a vent, it
+ * is a boiler heater as hot as a seething blaze burner ({@link #HEAT}) that never needs feeding, so a Create tank on it
+ * raises steam for the steam engines with no fuel; anywhere else it is a cold lid. Create reads it through its boiler
+ * heater registry (registered in {@code compat.CreateCompat}). It is the Act 7 gate: vents lie in the Nether from Act 4,
+ * but the cap is made from nickel at the engineering bench.
+ */
+public final class VentCapBlock extends Block {
+    /** Create's heat level for a seething blaze burner; a boiler reads -1 as no heat at all. */
+    public static final float HEAT = 2, NO_HEAT = -1;
+
+    public VentCapBlock(Properties props) {
+        super(props);
+    }
+
+    public static boolean vented(BlockGetter level, BlockPos cap) {
+        return level.getBlockState(cap.below()).is(GeothermalVents.VENTS);
+    }
+
+    /** The heat a boiler above the cap at {@code cap} reads. */
+    public static float heat(BlockGetter level, BlockPos cap) {
+        return vented(level, cap) ? HEAT : NO_HEAT;
+    }
+
+    /** On a vent it settles with a hiss and a gout of steam; anywhere else the knock, and a ghost of the vent it wants. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        if (!(level instanceof ServerLevel sl)) return;
+        if (vented(level, pos)) {
+            Cue.burst(sl, Vec3.atCenterOf(pos).add(0, 0.6, 0), SoundEvents.FIRE_EXTINGUISH, 0.8f, 0.7f, ParticleTypes.CLOUD, 16);
+        } else if (placer instanceof ServerPlayer p) {
+            Cue.want(p, pos, GeothermalVents.VENT_ITEM.get());
+        }
+    }
+
+    /** A capped vent leaks steam from under the hood's skirt, so a working cap is seen from across the cavern. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (!vented(level, pos) || random.nextInt(3) != 0) return;
+        double a = random.nextDouble() * Math.PI * 2;
+        level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5 + Math.cos(a) * 0.55, pos.getY() + 0.1,
+                pos.getZ() + 0.5 + Math.sin(a) * 0.55, Math.cos(a) * 0.02, 0.04, Math.sin(a) * 0.02);
+    }
+}

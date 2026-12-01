@@ -20,7 +20,7 @@ import rearth.oritech.client.ui.OritechScreenHandler;
 import rearth.oritech.init.recipes.OritechRecipeType;
 
 /**
- * Friendsgiving 2027 pack change (#277): ghost icons. An empty machine slot that waits for one kind of item shows a
+ * Exilecraft pack change (#277): ghost icons. An empty machine slot that waits for one kind of item shows a
  * faint picture of what goes there, drawn by Exile Core's {@code ui.client.GhostIcons} (the pack-wide rule, so solid
  * fuel looks the same in every screen). A machine names its slots' ghosts in
  * {@link ScreenProvider#getGhostItems(int)}. Exile Core is a soft dependency found by reflection, as in {@link Cues},
@@ -84,6 +84,21 @@ public final class Ghosts {
             var inputs = recipe.value().getInputs();
             if (inputs.isEmpty()) continue;
             for (ItemStack s : inputs.get(0).getItems()) out.putIfAbsent(s.getItem(), s.copyWithCount(1));
+        }
+        return List.copyOf(out.values());
+    }
+
+    /** One filled bucket of each fluid a recipe type burns, in recipe order (a fluid generator's container slot). */
+    public static List<ItemStack> filledBy(@Nullable Level level, OritechRecipeType type) {
+        if (level == null) return List.of();
+        Map<Item, ItemStack> out = new LinkedHashMap<>();
+        for (var recipe : level.getRecipeManager().getAllRecipesFor(type)) {
+            var fluid = recipe.value().getFluidInput();
+            if (fluid == null || fluid.isEmpty()) continue;
+            for (var stack : fluid.getFluidStacks()) {
+                Item bucket = stack.getFluid().getBucket();
+                if (bucket != Items.AIR) out.putIfAbsent(bucket, new ItemStack(bucket));
+            }
         }
         return List.copyOf(out.values());
     }

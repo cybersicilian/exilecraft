@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.order;
 
+import com.cybersicilian.exile.rules.command.ShieldWall;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.compat.CommonsRoles;
 import com.cybersicilian.exile_command.compat.CoreWork;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -47,7 +49,18 @@ public final class Orders {
      */
     public static int issue(ServerLevel level, BlockPos post, int range, Player player, List<Integer> ids,
                             OrderKind kind, BlockPos target, int targetEntity, boolean queue, @Nullable Stance stance) {
-        Lookout look = PostRules.lookout(level, player, post, range);
+        return issue(level, PostRules.lookout(level, player, post, range), player, ids, kind, target, targetEntity, queue,
+                stance, Direction.NORTH);
+    }
+
+    /**
+     * {@link #issue} as seen by {@code look} (what the commander reaches from the post). {@code facing} is the way the
+     * commander's camera looks, which a SHIELD_WALL lines up square to; a VOLLEY is taken by the units holding a bow
+     * or crossbow, the rest holding where they stand, and is refused when none does; a SHIELD_WALL needs at least one
+     * unit with a shield in its off hand. Returns how many units took the order (for a volley, the archers).
+     */
+    public static int issue(ServerLevel level, Lookout look, Player player, List<Integer> ids, OrderKind kind,
+                            BlockPos target, int targetEntity, boolean queue, @Nullable Stance stance, Direction facing) {
         List<PathfinderMob> units = units(level, look, player, ids);
         if (units.isEmpty()) return 0;
         switch (kind) {
@@ -74,6 +87,18 @@ public final class Orders {
                 Vec3 to = Vec3.atCenterOf(target);
                 if (!look.reaches(level, to)) return 0;
                 spread(level, units, kind, target, queue, player);
+            }
+            case VOLLEY -> {
+                if (!look.reaches(level, Vec3.atCenterOf(target))) return 0;
+                List<PathfinderMob> archers = units.stream().filter(u -> !Combat.rangedWeapon(u).isEmpty()).toList();
+                if (archers.isEmpty()) return 0;
+                units.forEach(u -> put(u, (archers.contains(u) ? Order.volley(u.blockPosition(), target)
+                        : Order.hold(u.blockPosition())).withStance(stanceOf(u)), player));
+                return archers.size();
+            }
+            case SHIELD_WALL -> {
+                if (!look.reaches(level, Vec3.atCenterOf(target))) return 0;
+                return wall(level, units, target, facing.getAxis().isHorizontal() ? facing : Direction.NORTH, player);
             }
         }
         return units.size();
@@ -122,6 +147,34 @@ public final class Orders {
             else if (kind == OrderKind.PATROL) next = Order.patrol(u.blockPosition(), to).withStance(stanceOf(u));
             else next = Order.of(kind, to).withStance(stanceOf(u));
             put(u, next, player);
+        }
+    }
+
+    /**
+     * Shield bearers into a line through {@code at} square to {@code facing}, shields toward it; the rest hold in
+     * ranks behind ({@link ShieldWall#layout}). Each group takes its slots matched in reading order, as a move does.
+     */
+    private static int wall(ServerLevel level, List<PathfinderMob> units, BlockPos at, Direction facing, Player player) {
+        List<PathfinderMob> front = units.stream().filter(Combat::shielded).toList();
+        if (front.isEmpty()) return 0;
+        List<PathfinderMob> back = units.stream().filter(u -> !front.contains(u)).toList();
+        List<int[]> slots = ShieldWall.layout(front.size(), back.size(), facing.getStepX(), facing.getStepZ());
+        rank(level, front, slots.subList(0, front.size()), at, facing, player);
+        rank(level, back, slots.subList(front.size(), slots.size()), at, null, player);
+        return units.size();
+    }
+
+    /** One rank of a wall: bearers (a {@code facing}) take wall orders, the others hold their slots. */
+    private static void rank(ServerLevel level, List<PathfinderMob> group, List<int[]> slots, BlockPos at,
+                             @Nullable Direction facing, Player player) {
+        if (group.isEmpty()) return;
+        int[] slot = Formation.assign(group.stream().map(u -> new double[] {u.getX(), u.getZ()}).toList(), slots);
+        for (int i = 0; i < group.size(); i++) {
+            PathfinderMob u = group.get(i);
+            int[] o = slots.get(slot[i]);
+            BlockPos to = standAt(level, at.offset(o[0], 0, o[1]));
+            Order next = facing == null ? Order.hold(to) : Order.wall(to, to.relative(facing, ShieldWall.FACE_AHEAD));
+            put(u, next.withStance(stanceOf(u)), player);
         }
     }
 

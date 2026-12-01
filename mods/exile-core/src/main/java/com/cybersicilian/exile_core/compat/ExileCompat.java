@@ -54,6 +54,7 @@ public final class ExileCompat {
         if (mods.isLoaded(AE2)) Ae2Compat.init(game);
         if (mods.isLoaded(ORITECH)) OritechCompat.init(game);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
+        if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesAddon.setup(modBus);   // species for every other wood (#812)
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();

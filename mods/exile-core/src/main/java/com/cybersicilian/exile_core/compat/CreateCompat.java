@@ -1,6 +1,13 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile_core.boost.MachineBoosts;
+import com.cybersicilian.exile_core.power.ElectricHeater;
+import com.cybersicilian.exile_core.power.GeothermalVents;
+import com.cybersicilian.exile_core.power.VentCapBlock;
+import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
@@ -25,8 +32,25 @@ final class CreateCompat {
         Diagnose.init(modBus);
         GogglesItem.addIsWearingPredicate(Diagnose::reads);
         MachineWrench.init(game);
+        // Drive shards and echo cores (#1116): any kinetic block that draws stress is a machine; it is rushed by extra
+        // ticks (Create has no speed multiplier), its stress is scaled in KineticStressMixin.
+        MachineBoosts.addAdapter(new MachineBoosts.Adapter() {
+            @Override public boolean accepts(BlockEntity be) { return be instanceof KineticBlockEntity k && k.calculateStressApplied() > 0; }
+            @Override public boolean extraTicks() { return true; }
+            @Override public void changed(BlockEntity be) { MachineWrench.refreshStress(be.getLevel(), be.getBlockPos()); }
+        });
         Thump.init(game);
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(MachineWrenchGameTest.class));
+        // Geothermal vents (#1118): a vent cap on a vent is a boiler heater that needs no fuel.
+        BoilerHeater capHeat = (level, pos, state) -> VentCapBlock.heat(level, pos);
+        BoilerHeater.REGISTRY.registerProvider(block -> block == GeothermalVents.CAP.get() ? capHeat : null);
+        // The Electric Heater (#1343) carries Create's heat property, so it registers only with Create; never a boiler heater.
+        ElectricHeater.init(modBus);
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(MachineWrenchGameTest.class);
+            e.register(CreateBoostGameTest.class);
+            e.register(VentCapGameTest.class);
+            e.register(ElectricHeaterGameTest.class);
+        });
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
     }
 }

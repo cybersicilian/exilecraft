@@ -27,7 +27,8 @@ import net.minecraft.world.level.block.Block;
  *                "exile_core:lined_landfill": { "capacity": 512, "lined": true } } }</pre>
  * A source row is an item or {@code #tag} and how many garbage items finishing it (eating, drinking) leaves. A sink
  * row is a block that takes garbage (and tailings, if {@code lined}) up to {@code capacity} items. Files merge.
- * Ore-processing hooks (tailings from crushing and washing) are later rows of the same shape with another trigger.
+ * Tailings are not rows here: crushing ore on Create's wheels leaves them as a recipe output (the pack's ore crushing
+ * recipes in {@code datapacks/exile-progression/data/create/recipe/crushing}), shown where the recipe is looked up.
  */
 public final class GarbageTable extends SimpleJsonResourceReloadListener {
     public static final GarbageTable INSTANCE = new GarbageTable();

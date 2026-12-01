@@ -99,7 +99,7 @@ public final class ElementChartGameTest {
         helper.assertTrue(ChemistsChart.fogPatches(p).isEmpty(), "nothing isolated, no patch");
         ElementChartData.chart().isolate(ExileXp.of(p).progress(), "K");
         List<Vec2> patches = ChemistsChart.fogPatches(p);
-        Vec2 potash = AlchemyTables.ingredient("potash").end();
+        Vec2 potash = AlchemyTables.ingredient("potash").end().flat();
         helper.assertTrue(patches.equals(List.of(potash)), "potassium clears the patch where potash lands: " + patches);
         AlchemyTables.MapEntry water = AlchemyTables.map("water");
         helper.assertTrue(water != null, "the water base is loaded");

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:crude_oil",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minetorio:crude_oil",
+      "amount": 250
+    }
+  ]
+}

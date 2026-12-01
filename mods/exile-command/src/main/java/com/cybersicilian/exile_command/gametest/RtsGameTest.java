@@ -2,9 +2,14 @@ package com.cybersicilian.exile_command.gametest;
 
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.logic.Footprint;
 import com.cybersicilian.exile_command.logic.Stance;
+import com.cybersicilian.exile_command.logic.Territory;
+import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
+import com.cybersicilian.exile_command.order.Sight;
+import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
@@ -12,19 +17,30 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The RTS orders (queued moves, attack-move, stances) and role changes from a post, on a tagged iron golem. */
+/**
+ * The RTS orders (queued moves, attack-move, stances, volley, shield wall) and role changes from a post, on a tagged
+ * iron golem or an enlisted skeleton or husk.
+ */
 @GameTestHolder(ExileCommand.MODID)
 @PrefixGameTestTemplate(false)
 public final class RtsGameTest {
@@ -144,5 +160,85 @@ public final class RtsGameTest {
         } finally {
             Sessions.forget(p.getUUID());
         }
+    }
+
+    // --- drill (#1048) ---
+
+    /** A mob enlisted as a unit, holding {@code main} and {@code off}, with a helmet against the sun. */
+    private static <T extends PathfinderMob> T enlisted(GameTestHelper h, EntityType<T> type, BlockPos rel, ItemStack main, ItemStack off) {
+        T m = h.spawn(type, rel);
+        m.setItemSlot(EquipmentSlot.MAINHAND, main);
+        m.setItemSlot(EquipmentSlot.OFFHAND, off);
+        m.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+        Roles.enlist(m, RoleKind.CIVILIAN);
+        return m;
+    }
+
+    private static int drill(GameTestHelper h, Lookout look, Player p, int unit, OrderKind kind, BlockPos targetRel, Direction facing) {
+        return Orders.issue(h.getLevel(), look, p, List.of(unit), kind, h.absolutePos(targetRel), -1, false, null, facing);
+    }
+
+    /** A volley at bare ground: the archer's arrows come down within 3 blocks of the spot, with no mob there. */
+    @GameTest(template = "field", timeoutTicks = 200)
+    public static void volleyRainsOnAnEmptySpot(GameTestHelper h) {
+        floor(h);
+        Skeleton archer = enlisted(h, EntityType.SKELETON, new BlockPos(1, 1, 2), new ItemStack(Items.BOW), ItemStack.EMPTY);
+        Player p = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos spot = new BlockPos(9, 1, 9);
+        if (order(h, p, archer.getId(), OrderKind.VOLLEY, spot, false, null) != 1) {
+            h.fail("The archer refused a volley");
+            return;
+        }
+        Vec3 at = h.absoluteVec(spot.getBottomCenter());
+        h.succeedWhen(() -> h.assertTrue(!h.getLevel().getEntitiesOfClass(AbstractArrow.class, new AABB(at, at).inflate(3, 1.5, 3),
+                a -> a.getOwner() == archer).isEmpty(), "no arrow came down within 3 blocks of the spot"));
+    }
+
+    /** A shielded unit in a wall facing a skeleton blocks its arrows: shots land and its health stays full. */
+    @GameTest(template = "field", timeoutTicks = 300)
+    public static void shieldWallBlocksAnArrow(GameTestHelper h) {
+        floor(h);
+        Husk bearer = enlisted(h, EntityType.HUSK, new BlockPos(3, 1, 3), ItemStack.EMPTY, new ItemStack(Items.SHIELD));
+        Skeleton shooter = h.spawnWithNoFreeWill(EntityType.SKELETON, new BlockPos(6, 1, 10));
+        shooter.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+        shooter.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+        Player p = h.makeMockPlayer(GameType.SURVIVAL);
+        Lookout look = PostRules.lookout(h.getLevel(), p, h.absolutePos(POST), RANGE);
+        if (drill(h, look, p, bearer.getId(), OrderKind.SHIELD_WALL, new BlockPos(6, 1, 5), Direction.SOUTH) != 1) {
+            h.fail("The shield bearer refused a shield wall");
+            return;
+        }
+        long[] lastShot = {-1};
+        int[] shots = {0};
+        h.onEachTick(() -> {
+            if (shots[0] < 3 && bearer.isBlocking() && h.getTick() - lastShot[0] >= 20) {
+                shooter.performRangedAttack(bearer, 1.0F);
+                shots[0]++;
+                lastShot[0] = h.getTick();
+            }
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(shots[0] >= 3 && h.getTick() - lastShot[0] > 30, "waiting on the wall: blocking " + bearer.isBlocking());
+            h.assertTrue(bearer.getHealth() >= bearer.getMaxHealth(), "an arrow got past the shield: " + bearer.getHealth());
+            h.assertTrue(bearer.getData(CommandRegistries.ORDER).kind() == OrderKind.SHIELD_WALL, "the wall broke");
+        });
+    }
+
+    /** A volley at a spot off the town's land orders nobody; on the land it takes. */
+    @GameTest(template = "field")
+    public static void volleyRefusedOffTheTownsLand(GameTestHelper h) {
+        floor(h);
+        Skeleton archer = enlisted(h, EntityType.SKELETON, new BlockPos(2, 1, 2), new ItemStack(Items.BOW), ItemStack.EMPTY);
+        Player p = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos c = h.absolutePos(new BlockPos(2, 0, 2));
+        Lookout fenced = new Lookout(Sight.eye(h.absolutePos(POST)), Footprint.NONE, RANGE, new Territory(c.getX(), c.getZ(), 4));
+        int off = drill(h, fenced, p, archer.getId(), OrderKind.VOLLEY, new BlockPos(10, 1, 10), Direction.NORTH);
+        if (off != 0 || archer.hasData(CommandRegistries.ORDER)) {
+            h.fail("A volley off the town's land was taken");
+            return;
+        }
+        int on = drill(h, fenced, p, archer.getId(), OrderKind.VOLLEY, new BlockPos(4, 1, 4), Direction.NORTH);
+        if (on != 1 || archer.getData(CommandRegistries.ORDER).kind() != OrderKind.VOLLEY) h.fail("A volley on the land was refused: " + on);
+        else h.succeed();
     }
 }

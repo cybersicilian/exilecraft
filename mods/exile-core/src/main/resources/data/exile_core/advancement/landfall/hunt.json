@@ -5,7 +5,7 @@
       "modid": "exile_tinkers"
     }
   ],
-  "parent": "exile_core:landfall/edge",
+  "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
       "id": "minecraft:leather"
@@ -42,6 +42,15 @@
         "match": "exile_core:hide_sack",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fire"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -53,6 +62,9 @@
     ],
     [
       "c2"
+    ],
+    [
+      "after"
     ]
   ]
 }

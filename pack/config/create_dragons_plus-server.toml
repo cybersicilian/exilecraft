@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (create-core): only the keys the pack changes.
+# Exilecraft (create-core): only the keys the pack changes.
 # Dye fluid colouring items and mobs on contact is a second bulk dyer; fan colouring and Garnished's dye blowing stay.
 [dyeFluid]
 	dyeFluidBlockContactColorsItems = false

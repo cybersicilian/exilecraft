@@ -33,6 +33,7 @@ public record UnitState(int id, RoleKind role, Task task, float health, float ma
         Order order = o.get();
         List<BlockPos> path = new ArrayList<>();
         path.add(order.post());
+        order.aim().ifPresent(path::add); // a volley's spot, a wall bearer's facing: drawn as a line out from its post
         order.from().ifPresent(path::add);
         path.addAll(order.queue());
         return new UnitState(id, role, task, health, max, Optional.of(order.kind()), order.stance(),

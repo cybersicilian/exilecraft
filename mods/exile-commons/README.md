@@ -1,6 +1,6 @@
 # Exile Commons
 
-Settlements with a living market, for the Friendsgiving 2027 pack (NeoForge 21.1, Minecraft 1.21.1).
+Settlements with a living market, for the Exilecraft pack (NeoForge 21.1, Minecraft 1.21.1).
 Design: the pack plan's "Villages and the economy" section.
 
 - **Logic, no Minecraft types** (unit-tested with plain JUnit):

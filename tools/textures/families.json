@@ -18,6 +18,11 @@
   "hazel_wood": ["5e4b33", "7a6446", "958060", "ad9876", "c2ae8b", "d3c19f", "e0d1b2"],
   "rush": ["24331c", "324626", "435b2f", "577139", "6d8746", "869d58"],
   "rush_seed": ["3a2614", "553a1e", "72502a", "8c6838"],
+  "foxfire": ["0d3b47", "176a78", "1f9aa3", "3cc8c4", "86eedc", "d6fff3"],
+  "foxfire_stem": ["4f5d63", "7f9196", "b3c4c4", "dde9e4"],
+  "foxfire_skin": ["0c1c2c", "13283c", "1a344c", "22415a", "2b4f68"],
+  "glowworm_silk": ["5f7f88", "8fb1b8", "b8d6da", "e2f3f2"],
+  "spore_hide": ["13293a", "1a3a4e", "214d63", "2a6378", "357b8d", "4594a2"],
   "stake": ["211b17", "302822", "41372e", "554a3e", "6b5f50"],
   "withy_bark": ["2a1f16", "3c2d1f", "52402a", "685335", "7d6641", "937a50", "a88f62"],
   "withy": ["2a2616", "3d3720", "524a2b", "676036", "7e7746", "968f5a"],
@@ -40,7 +45,10 @@
   "parchment": ["3a2a1c", "5e4a32", "8a7352", "ac966e", "b9a47c", "d6c49a", "eedfb8"],
   "ink": ["140c07", "1e120a", "2b1c12"],
   "brass": ["3e2c10", "5a4119", "7a5a22", "99752f", "b8913e", "d2ae5c", "e8cc80"],
-  "copper": ["3d1d0e", "6b3418", "8e4a22", "a95c2b", "c87538", "e39a5a", "f8c79a"]
+  "copper": ["3d1d0e", "6b3418", "8e4a22", "a95c2b", "c87538", "e39a5a", "f8c79a"],
+  "foliage": ["1d3319", "2a4722", "3a5d2c", "4d7437", "638b45", "7ba257"],
+  "rope": ["3b301a", "5b4b2a", "7f6a3d", "9c8550", "b9a062", "d6c083"],
+  "biomass": ["252a11", "363d18", "4a5220", "5e6829", "757f35", "8c9542"]
  },
  "elsewhere": [
   {"glob": "mods/exile-commons/*/textures/block/*_pile_*.png", "by": "tools/textures/coins.py (coin piles, #225)"},
@@ -53,7 +61,8 @@
   {"glob": "mods/exile-core/*/textures/block/charcoal_pile.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-core/*/textures/block/crafting_stump_inlay.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-compat/*/textures/block/snuffed/**", "by": "tools/extinguish/gen_snuffed.py (#639): each burning block's own texture with its flame charred, so it keeps that block's UV layout"},
-  {"glob": "mods/exile-frontier/*/textures/block/descent_gate_*.png", "by": "tools/textures/frontier_relics.py (#801), run by frontier_items.py"}
+  {"glob": "mods/exile-frontier/*/textures/block/descent_gate_*.png", "by": "tools/textures/frontier_relics.py (#801), run by frontier_items.py"},
+  {"glob": "mods/exile-core/*/textures/block/herb/*.png", "by": "tools/textures/keystone_herbs.py (#1310): the keystone herbs in bud and bloom"}
  ],
  "families": [
   {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "blocks": {"loot": "breaker:#exile_frontier:foundry_breakers", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["exile_frontier:foundry_stone", "minecraft:mineable/pickaxe", "minecraft:wither_immune", "minecraft:dragon_immune"], "shapes": {"cobbled_foundry_stone": "cobbled_foundry_stone", "polished_foundry_stone": "polished_foundry_stone", "foundry_bricks": "foundry_brick", "foundry_tiles": "foundry_tile"}, "drops": {"foundry_stone": "cobbled_foundry_stone"}, "smelting": {"cobbled_foundry_stone": "foundry_stone"}, "mossy": {"mossy_foundry_bricks": "foundry_bricks"}, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "foundry", "stairs_of": "foundry_brick", "chisel_variants": "chiseled_foundry_stone"}}, "members": [
@@ -85,6 +94,10 @@
    {"out": "block/forge_pillar", "block": "forge_pillar", "draw": "forge_pillar", "compare": "block/purpur_pillar", "role": "pillar", "kind": "pillar", "end": "block/forge_pillar_top", "glow_model": false},
    {"out": "block/forge_pillar_top", "draw": "forge_pillar_top", "compare": "block/purpur_pillar_top"},
    {"out": "block/cut_forge_stone", "block": "cut_forge_stone", "draw": "cut_forge_stone", "compare": "block/smooth_stone", "role": "create_cut"}
+  ]},
+  {"name": "geothermal", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "stone", "members": [
+   {"out": "block/geothermal_vent", "draw": "geothermal_vent", "compare": "block/magma"},
+   {"out": "block/geothermal_vent_side", "draw": "geothermal_vent_side", "compare": "block/basalt_side"}
   ]},
   {"name": "kilns", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "stone", "members": [
     {"out": "block/kiln_hatch_front", "draw": "kiln_hatch_front", "compare": "block/furnace_front"},
@@ -151,11 +164,26 @@
    {"out": "item/withy", "draw": "withy", "compare": "item/stick", "pbr": "none"},
    {"out": "block/rushlight", "draw": "rushlight", "compare": "block/torch", "pbr": "none"}
   ]},
+  {"name": "foxfire_hollows", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "members": [
+   {"out": "block/foxfire", "draw": "foxfire", "compare": "block/red_mushroom"},
+   {"out": "block/foxfire_cap", "draw": "foxfire_cap", "compare": "block/red_mushroom_block"},
+   {"out": "item/glowworm", "draw": "glowworm", "compare": "item/glow_ink_sac"},
+   {"out": "entity/glowworm", "draw": "glowworm_entity", "compare": "item/glow_berries"}
+  ]},
+  {"name": "spore_cow", "namespace": "minecraft", "root": "mods/exile-wilderness/src/main/resources", "pbr": "none", "members": [
+   {"out": "entity/cow/red_mooshroom", "from": "entity/cow/red_mooshroom", "max_dist": 70, "regions": [{"like": "block/red_mushroom_block", "ramp": "spore_hide"}]}
+  ]},
   {"name": "command_post", "namespace": "exile_command", "root": "mods/exile-command/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/command_post_top", "draw": "command_post_top", "compare": "block/cartography_table_top"},
    {"out": "block/command_post_apron", "draw": "command_post_apron", "compare": "block/oak_planks"},
    {"out": "block/command_post_leg", "draw": "command_post_leg", "compare": "block/oak_log"},
    {"out": "block/command_post_brass", "draw": "command_post_brass", "compare": "block/copper_block"}
+  ]},
+  {"name": "palm_fronds", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "leaves", "_doc": "The Dynamic Trees palms' frond sprites (#1313; designs_palms.py): rows 0-3 one frond, rows 4-15 the crown's tuft. Named by tools/progression/generators/nature/dt_woods/*.json leaves.<id>.frond.", "members": [
+   {"out": "block/palm_frond", "draw": "palm_frond", "compare": "block/jungle_leaves"},
+   {"out": "block/coconut_palm_frond", "draw": "coconut_palm_frond", "compare": "block/jungle_leaves"},
+   {"out": "block/date_palm_frond", "draw": "date_palm_frond", "compare": "block/acacia_leaves"},
+   {"out": "block/fan_palm_frond", "draw": "fan_palm_frond", "compare": "block/acacia_leaves"}
   ]}
  ]
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/twist",
+  "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
       "id": "exile_core:stick_post"
@@ -30,6 +30,15 @@
         "match": "exile_core:basket|exile_core:*_crate|exile_core:hide_sack|exile_core:crock|exile_core:storage_jar",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fire"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -38,6 +47,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

@@ -8,14 +8,14 @@ import org.junit.jupiter.api.Test;
 class AccessorySlotsTest {
     @Test
     void playersKeepThePoolTheirOwnSlotsAmmoAndShield() {
-        for (String kept : new String[] {"curio", "back", "spellbook", "linked_typewriter", "ammo", "bullets", "shield", "fused"})
+        for (String kept : new String[] {"curio", "back", "spellbook", "ammo", "bullets", "shield", "fused"})
             assertTrue(Accessories.playerHas(kept), kept);
     }
 
     @Test
     void everyPerKindSlotGoes() {
         for (String cut : new String[] {"ring", "necklace", "hat", "face", "hand", "wrist", "belt", "anklet", "shoes",
-                "charm", "cape", "aether:shield_slot", "sentient_armour_socket", "head", "body"})
+                "charm", "cape", "aether:shield_slot", "sentient_armour_socket", "head", "body", "linked_typewriter"})
             assertFalse(Accessories.playerHas(cut), cut);
     }
 
@@ -24,7 +24,7 @@ class AccessorySlotsTest {
         for (String taken : new String[] {"curio", "ring", "necklace", "hat", "hand", "charm", "cape", "belt", "atlas",
                 "informational", "aether:gloves_slot", "aether:shield_slot", "aether:pendant_slot"})
             assertTrue(Accessories.poolTakes(taken), taken);
-        for (String apart : new String[] {"back", "ammo", "bullets", "shield", "spellbook", "linked_typewriter", "fused"})
+        for (String apart : new String[] {"back", "ammo", "bullets", "shield", "spellbook", "fused"})
             assertFalse(Accessories.poolTakes(apart), apart);
     }
 

@@ -90,6 +90,13 @@ biome and adds its own, one per row below. Mods' own ore generation is switched 
 the rest by config as each mod joins in #4). `datapacks/tools/check_ores.py` fails if any ore block is placed twice
 or if a vanilla ore feature is still active. Numbers are first drafts, to tune on the tour.
 
+**Rich deposits (#1271).** Beside the plain veins, `exile_ores:deposit_<ore>` (Exile Wilderness's
+`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 128 per ore, only
+in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
+with the ore showing through. They are what a Satiscraftory miner is worth placing on (its throughput is the ore it
+scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
+was cut (Ian, 2026-11-30).
+
 | Ore | Act | Height (blocks) | Vein size | Veins per chunk | Why there |
 |---|---|---|---|---|---|
 | Coal | 0 | 0 to 192, peak 96 | 17 | 18 | Fuel for the first fires and boilers; burning it pollutes |
@@ -126,6 +133,19 @@ ores only the End and CelesTech's asteroid rockets return (Act 8); second-wave h
 drill carbide as boss and hangar loot only (Act 9); each Reach has one exotic found only there (spring steel, kiln
 glass, charged copper, starlit crystal; Act 10); and the maps and bosses give exotic materials that never generate in
 the world. Create: Ore Excavation's endless veins and the asteroid rockets mine only their own rung's metals.
+
+**Geothermal vents (#1118).** Exile Core's `exile_core:geothermal_vent`, Satisfactory's geyser as a site: a glowing
+fissure set into the floor that breathes steam, can't be broken, pushed or carried, and drops nothing. Placed by
+`data/exile_core/worldgen` (`simple_block`, scanning down from air onto `#exile_core:geothermal_vent_ground`, Nether stone
+or deepslate and sculk, never a structure's bricks) in `underground_decoration`:
+
+| Where | Rarity | Tries | Height | Ring |
+| --- | --- | --- | --- | --- |
+| Every Nether biome (`#minecraft:is_nether`) | 1 chunk in 16 | 4 | 8 above the floor to 16 below the roof | none (the Nether has no rings) |
+| The deep dark (`minecraft:deep_dark`) | 1 chunk in 4 | 4 | -60 to 0 | Outlands (Act 7) out |
+
+A vent does nothing alone: the Act 7 vent cap (nickel, engineering bench) set on it heats a Create boiler with no fuel,
+so Nether vents seen from Act 4 are a promise, like the deep diamond below.
 
 Mining tier still gates use: a Tinkers tool mines its own act's tier and below (design bible, content spec), so a
 deep diamond seen early is only a promise.
@@ -387,7 +407,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   | Settling | 1,200 to 3,000 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; Autumnity's maple forest and pumpkin fields (Blueprint biome slice); windswept hills. |
   | Frontier | 3,000 to 5,400 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
   | Hardlands | 5,400 to 7,800 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
-  | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
+  | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera (mushroom fields retired 2026-11-30: the Foxfire Hollows replace them underground). |
   | Border | 10,000 | | A square world border round the Foundry (`world_border`). |
 
 - **Blooming Nature's sub-biomes take their parent's ring** (#581). Biolith places each inside a vanilla parent's
@@ -424,7 +444,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   birch forest and Hazel Coppice (birch, withies); dark forest, swamp, taiga and savanna (Lantern, Hedge House, Observatory,
   woods); jungle, mangrove swamp, desert, badlands, cherry grove, jagged peaks, Verdigris Wilds and redwood grove
   (cocoa, Foliaath, mud, Reliquary, red sand, goats, woods); snowy plains and taiga, ice spikes, windswept savanna,
-  frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); mushroom fields and amethyst
+  frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); amethyst
   canyon (mycelium, mooshrooms, amethyst trees). Sedgemere, Chalk Downs and flower forest left the Wake's list (#638):
   nothing they hold is found only there.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets a square border of

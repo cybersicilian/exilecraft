@@ -19,7 +19,7 @@
    "act": 1,
    "name": "The Tolling Ring",
    "age": "Brass Age",
-   "opens": "Cracked Tuning Fork at night",
+   "opens": "The wheel turns (Act 0's capstone: the first water wheel and millstone)",
    "materials": "iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop)",
    "coin": "Copper",
    "skill": 5,
@@ -34,7 +34,7 @@
    "act": 2,
    "name": "Splinter Matriarch",
    "age": "Silver Age",
-   "opens": "three Discord Hearts",
+   "opens": "Bellbronze and the Tuned Core (the Tolling Ring's drop)",
    "materials": "Shardglass, lead, silver, rose gold, electrum",
    "coin": "Silver",
    "skill": 10,
@@ -49,7 +49,7 @@
    "act": 3,
    "name": "Mossback Engine",
    "age": "Electric Age",
-   "opens": "shrine heart repaired",
+   "opens": "the Splinter Core (the Splinter Matriarch's drop)",
    "materials": "Verdigris, bronze, Resonium (refined), amethyst bronze",
    "coin": "Silver",
    "skill": 15,
@@ -64,7 +64,7 @@
    "act": 4,
    "name": "Foundry Keeper",
    "age": "Steel Age",
-   "opens": "the Sunken Foundry",
+   "opens": "the Gearwork Heart (the Mossback Engine's drop)",
    "materials": "Nether metals, steel, Scorchsteel, obsidian, blaze heat",
    "coin": "Silver",
    "skill": 22,
@@ -79,7 +79,7 @@
    "act": 5,
    "name": "Overworld bosses",
    "age": "Alloy Age",
-   "opens": "their structures",
+   "opens": "Scorchsteel and the Keeper's Crucible (the Foundry Keeper's drop)",
    "materials": "cobalt, Nether alloys, netherite, manyullyn, hepatizon",
    "coin": "Gold",
    "skill": 30,
@@ -94,7 +94,7 @@
    "act": 6,
    "name": "The Warden",
    "age": "Echo Age",
-   "opens": "Sculk Tuning Bell",
+   "opens": "Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops)",
    "materials": "echo-bearing ores",
    "coin": "Gold",
    "skill": 38,
@@ -109,7 +109,7 @@
    "act": 7,
    "name": "The Wither",
    "age": "Silicon Age",
-   "opens": "fortress altar",
+   "opens": "the Heart of the Deep (the Warden's drop)",
    "materials": "Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources",
    "coin": "Gold",
    "skill": 46,
@@ -124,7 +124,7 @@
    "act": 8,
    "name": "The Ender Dragon (Hardmode)",
    "age": "Void Age",
-   "opens": "the End",
+   "opens": "the Nether Star (the Wither's drop)",
    "materials": "End and asteroid ores, platinum",
    "coin": "Platinum",
    "skill": 55,
@@ -139,7 +139,7 @@
    "act": 9,
    "name": "Second wave",
    "age": "Orbital Age",
-   "opens": "Second Starfall",
+   "opens": "the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall",
    "materials": "space metals, prometheum",
    "coin": "Platinum",
    "skill": 65,
@@ -154,7 +154,7 @@
    "act": 10,
    "name": "The final act: the four Reaches and the Dark Realm",
    "age": "Starfire Age",
-   "opens": "each Reach's tech gate; then the four keys from the Stellar Cannon",
+   "opens": "the Loom, Walker and Abbot Cores (the three war engines' drops)",
    "materials": "Tensium, Pyrrhium, Fulgurium, Prismium; Nullium",
    "coin": "Platinum",
    "skill": 75,
@@ -1025,6 +1025,14 @@
    "act": 5,
    "acts": "5",
    "role": "Light, fast heads",
+   "where": "gear",
+   "status": "ok"
+  },
+  {
+   "material": "Cinderite",
+   "act": 5,
+   "acts": "5",
+   "role": "Slagcutter: cuts Foundry stone faster than any other head (cobalt and its alloys only pass the breaker line); the Slag Regent's metal, and its Ember fires cobalt into more (#65, #1337)",
    "where": "gear",
    "status": "ok"
   },
@@ -4081,11 +4089,6 @@
      "what": "the hose pulley's infinite sources wait for Act 7"
     },
     {
-     "to": "jd_resource_nodes:nodes",
-     "via": "hook",
-     "what": "NodeStrain is the finite rule"
-    },
-    {
      "to": "oritech:oil",
      "via": "gate",
      "what": "oil springs are finite wells"
@@ -5011,12 +5014,12 @@
      "what": "Engineering 15"
     },
     {
-     "to": "manifold:grid_interface",
+     "to": "exile_core:heater",
      "via": "gate",
-     "what": "Engineering 46"
+     "what": "Engineering 15"
     },
     {
-     "to": "jd_resource_nodes:pressurizer",
+     "to": "manifold:grid_interface",
      "via": "gate",
      "what": "Engineering 46"
     },
@@ -5810,6 +5813,11 @@
      "what": "the engineering bench"
     },
     {
+     "to": "exile_core:heater",
+     "via": "gate",
+     "what": "the workbench (ring 4)"
+    },
+    {
      "to": "exile_core:facades",
      "via": "gate",
      "what": "facade painting at the engineering bench"
@@ -5833,11 +5841,6 @@
      "to": "satiscraftory:build_gun",
      "via": "gate",
      "what": "the workbench"
-    },
-    {
-     "to": "jd_resource_nodes:pressurizer",
-     "via": "gate",
-     "what": "the engineering bench"
     },
     {
      "to": "minetorio:dimension",
@@ -7894,57 +7897,6 @@
    "feeds": []
   },
   {
-   "id": "jd_resource_nodes:nodes",
-   "family": "factory-sim",
-   "mod": "jd_resource_nodes",
-   "modName": "Resource Nodes",
-   "name": "Depleting resource nodes",
-   "pillar": "explore",
-   "act": 0,
-   "role": "Each ring's ores as nodes of three purities: a node's reserve depletes with strain, refills slower, then is spent, so an early node is a rich vein that ends (rule 5, finite early).",
-   "gap": "",
-   "takes": [
-    {
-     "from": "minecraft:terrain",
-     "via": "place",
-     "what": "pack and vanilla ores become nodes (tin, zinc, nickel, lead beside copper, iron and coal)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:finite",
-     "via": "hook",
-     "what": "NodeStrain is the finite rule",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "jd_resource_nodes:pressurizer",
-     "via": "hook",
-     "what": "strain relief from Act 7 makes a node infinite on power",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "satiscraftory:scanner",
-     "via": "place",
-     "what": "the nodes it finds"
-    },
-    {
-     "to": "satiscraftory:miner",
-     "via": "place",
-     "what": "sits on a node, one miner per node"
-    },
-    {
-     "to": "jd_resource_nodes:pressurizer",
-     "via": "place",
-     "what": "sits beside the node it relieves"
-    }
-   ]
-  },
-  {
    "id": "lilis_lucky_lures:fish_meals",
    "family": "letsdo",
    "mod": "lilis_lucky_lures",
@@ -9400,9 +9352,14 @@
      "what": "flint, stone"
     },
     {
-     "to": "jd_resource_nodes:nodes",
+     "to": "satiscraftory:scanner",
      "via": "place",
-     "what": "pack and vanilla ores become nodes (tin, zinc, nickel, lead beside copper, iron and coal)"
+     "what": "the ores and rich deposits it reads"
+    },
+    {
+     "to": "satiscraftory:miner",
+     "via": "place",
+     "what": "sits on ore-rich ground, one miner to a patch; deposits from the Frontier ring out"
     },
     {
      "to": "minetorio:floors",
@@ -12428,7 +12385,7 @@
    "id": "clay:warband",
    "family": "magic",
    "mod": "clay",
-   "modName": "Clay Soldiers (Friendsgiving port)",
+   "modName": "Clay Soldiers (Exilecraft port)",
    "name": "The warband",
    "pillar": "fight",
    "act": 1,
@@ -12612,11 +12569,6 @@
      "what": "lava for hydraulic compacting"
     },
     {
-     "to": "jd_resource_nodes:pressurizer",
-     "via": "part",
-     "what": "a Create mechanical pump and pipes"
-    },
-    {
      "to": "oritech:oil",
      "via": "part",
      "what": "the refinery module takes a Create fluid tank"
@@ -12655,6 +12607,13 @@
      "what": "rotation",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "exile_core:heater",
+     "via": "power",
+     "what": "Heated from a wire under a basin or in a fan's air, no fuel (#1343)",
+     "known": true,
+     "optional": true
     },
     {
      "from": "create:burner",
@@ -13443,6 +13402,11 @@
      "to": "exile_core:wiring",
      "via": "material",
      "what": "copper wire (#c:wires/copper)"
+    },
+    {
+     "to": "exile_core:heater",
+     "via": "part",
+     "what": "two copper spools, the coil"
     },
     {
      "to": "satiscraftory:power",
@@ -15214,13 +15178,13 @@
    "name": "Resource scanner",
    "pillar": "explore",
    "act": 1,
-   "role": "Sweeps the ground for resource nodes and shows each one's purity (the V-key scanner is off).",
+   "role": "Counts one kind of ore per loaded chunk round you and draws it as a top-down richness map, marking the chunks that stand out (a deposit under its surface tell) on its bearing bar.",
    "gap": "",
    "takes": [
     {
-     "from": "jd_resource_nodes:nodes",
+     "from": "minecraft:terrain",
      "via": "place",
-     "what": "the nodes it finds",
+     "what": "the ores and rich deposits it reads",
      "known": true,
      "optional": false
     },
@@ -15756,6 +15720,11 @@
      "to": "create_new_age:solar",
      "via": "material",
      "what": "nickel plates"
+    },
+    {
+     "to": "exile_core:heater",
+     "via": "part",
+     "what": "fireproof bricks, the lining"
     },
     {
      "to": "alloyed:alloys",
@@ -18537,11 +18506,6 @@
      "what": "FE from the first electricity"
     },
     {
-     "to": "jd_resource_nodes:pressurizer",
-     "via": "part",
-     "what": "Crafts & Additions capacitors"
-    },
-    {
      "to": "immersiveengineering:wires",
      "via": "power",
      "what": "the alternator's charge rides the wire"
@@ -18920,6 +18884,68 @@
    "feeds": []
   },
   {
+   "id": "exile_core:heater",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Electric Heater",
+   "pillar": "power",
+   "act": 3,
+   "role": "Heat from a wire (exile_core:electric_heater, #1343): it goes where a Create burner goes and gives Heated while a basin on it or a fan's air through it uses the heat, so a heat line needs no fuel and is switched by its wire; a laser beam on it gives Superheated (#1344); never a boiler heater.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:wiring",
+     "via": "power",
+     "what": "25 FE/t (a burner's 50 kW) while its heat is used",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "power",
+     "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "createaddition:rolling",
+     "via": "part",
+     "what": "two copper spools, the coil",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "tfmg:industry",
+     "via": "part",
+     "what": "fireproof bricks, the lining",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the workbench (ring 4)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 15",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "create:processing",
+     "via": "power",
+     "what": "Heated from a wire under a basin or in a fan's air, no fuel (#1343)"
+    }
+   ]
+  },
+  {
    "id": "exile_core:wiring",
    "family": "exile",
    "mod": "exile_core",
@@ -18976,6 +19002,11 @@
      "to": "createaddition:power",
      "via": "carry",
      "what": "energy wires carry FE inside a base"
+    },
+    {
+     "to": "exile_core:heater",
+     "via": "power",
+     "what": "25 FE/t (a burner's 50 kW) while its heat is used"
     },
     {
      "to": "exile_core:facades",
@@ -22829,16 +22860,16 @@
    "family": "factory-sim",
    "mod": "satiscraftory",
    "modName": "Satiscraftory",
-   "name": "Miner on a node",
+   "name": "Miner on rich ground",
    "pillar": "make",
    "act": 6,
-   "role": "Mines a resource node into the engine at the node's own refill rate, unloaded too, and settles strain with it: simulated extraction, not a faster drill.",
+   "role": "Reads the real ore in the column under it and mines the commonest kind into the engine at a pace set by how much there is, unloaded too, removing nothing: simulated extraction, and rich ground lies far out.",
    "gap": "",
    "takes": [
     {
-     "from": "jd_resource_nodes:nodes",
+     "from": "minecraft:terrain",
      "via": "place",
-     "what": "sits on a node, one miner per node",
+     "what": "sits on ore-rich ground, one miner to a patch; deposits from the Frontier ring out",
      "known": true,
      "optional": false
     },
@@ -23467,75 +23498,6 @@
    ]
   },
   {
-   "id": "jd_resource_nodes:pressurizer",
-   "family": "factory-sim",
-   "mod": "jd_resource_nodes",
-   "modName": "Resource Nodes",
-   "name": "Node pressurizer",
-   "pillar": "make",
-   "act": 7,
-   "role": "Burns power beside a node or spent node to take strain off: at its rated draw a node holds at its pure rate, so a node becomes infinite only by spending power.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "jd_resource_nodes:nodes",
-     "via": "place",
-     "what": "sits beside the node it relieves",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:power",
-     "via": "power",
-     "what": "FE at its rated draw",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:machines",
-     "via": "part",
-     "what": "an Oritech motor drives its pump",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "createaddition:power",
-     "via": "part",
-     "what": "Crafts & Additions capacitors",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:fluids",
-     "via": "part",
-     "what": "a Create mechanical pump and pipes",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "the engineering bench",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "jd_resource_nodes:nodes",
-     "via": "hook",
-     "what": "strain relief from Act 7 makes a node infinite on power"
-    }
-   ]
-  },
-  {
    "id": "manifold:grid_interface",
    "family": "factory-sim",
    "mod": "manifold",
@@ -23877,14 +23839,14 @@
      "what": "refined diesel from Oritech's refinery (ruling R1)"
     },
     {
+     "to": "exile_core:heater",
+     "via": "power",
+     "what": "an Enderic Laser's beam of 100 FE/t gives Superheated (Act 7, #1344)"
+    },
+    {
      "to": "satiscraftory:lanes",
      "via": "material",
      "what": "plastic in every lane belt"
-    },
-    {
-     "to": "jd_resource_nodes:pressurizer",
-     "via": "part",
-     "what": "an Oritech motor drives its pump"
     },
     {
      "to": "minetorio:capsules",
@@ -24048,11 +24010,6 @@
      "to": "manifold:grid_interface",
      "via": "power",
      "what": "FE from the Act 7 network"
-    },
-    {
-     "to": "jd_resource_nodes:pressurizer",
-     "via": "power",
-     "what": "FE at its rated draw"
     },
     {
      "to": "oritech:machines",
@@ -27365,32 +27322,32 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 477,
-   "links": 1443,
-   "mods": 237
+   "subsystems": 476,
+   "links": 1440,
+   "mods": 236
   },
   "ledger": {
-   "rows": 22031,
+   "rows": 22326,
    "byChange": {
-    "keep": 10122,
+    "keep": 10345,
     "loot": 525,
-    "cut": 5351,
-    "hide": 2110,
-    "hook": 526,
+    "cut": 5331,
+    "hide": 2153,
+    "hook": 546,
     "merge": 819,
     "retag": 50,
-    "recipe": 1461,
+    "recipe": 1491,
     "config": 85,
     "gate": 824,
-    "worldgen": 158
+    "worldgen": 157
    },
    "byActChange": {
     "1": {
-     "keep": 1894,
+     "keep": 1945,
      "hook": 81,
      "merge": 217,
-     "hide": 399,
-     "recipe": 398,
+     "hide": 400,
+     "recipe": 399,
      "loot": 50,
      "worldgen": 27,
      "retag": 14,
@@ -27401,10 +27358,10 @@
     "2": {
      "loot": 48,
      "merge": 71,
-     "keep": 813,
+     "keep": 827,
      "recipe": 59,
-     "hook": 31,
-     "hide": 26,
+     "hook": 33,
+     "hide": 38,
      "worldgen": 14,
      "config": 13,
      "gate": 47
@@ -27412,21 +27369,21 @@
     "4": {
      "loot": 142,
      "merge": 87,
-     "recipe": 190,
-     "keep": 963,
+     "recipe": 192,
+     "keep": 981,
      "worldgen": 13,
      "hook": 29,
+     "hide": 92,
      "gate": 120,
-     "hide": 88,
-     "config": 13,
+     "config": 14,
      "retag": 1
     },
     "5": {
      "loot": 85,
-     "keep": 578,
-     "hide": 150,
+     "keep": 638,
+     "hide": 149,
      "retag": 3,
-     "recipe": 55,
+     "recipe": 61,
      "config": 13,
      "gate": 85,
      "hook": 36,
@@ -27435,7 +27392,7 @@
     },
     "8": {
      "loot": 25,
-     "keep": 443,
+     "keep": 445,
      "recipe": 43,
      "gate": 145,
      "hide": 138,
@@ -27447,28 +27404,28 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5339
+     "cut": 5319
     },
     "0": {
-     "hide": 937,
+     "hide": 959,
      "hook": 59,
-     "keep": 3640,
+     "keep": 3707,
      "merge": 191,
      "loot": 74,
-     "config": 24,
+     "config": 23,
      "recipe": 410,
      "cut": 4,
      "gate": 9,
      "retag": 14,
-     "worldgen": 38
+     "worldgen": 37
     },
     "3": {
-     "keep": 984,
+     "keep": 988,
      "merge": 59,
-     "hook": 30,
-     "recipe": 147,
+     "hook": 32,
+     "recipe": 154,
      "gate": 112,
-     "hide": 201,
+     "hide": 203,
      "loot": 38,
      "worldgen": 17,
      "config": 10,
@@ -27476,22 +27433,22 @@
      "retag": 10
     },
     "6": {
-     "keep": 308,
+     "keep": 310,
      "retag": 1,
      "loot": 28,
-     "recipe": 32,
+     "recipe": 41,
      "worldgen": 6,
      "hide": 7,
      "gate": 22,
-     "hook": 17,
+     "hook": 18,
      "merge": 1,
      "config": 1
     },
     "7": {
-     "keep": 369,
+     "keep": 373,
      "loot": 35,
-     "hide": 124,
-     "recipe": 79,
+     "hide": 127,
+     "recipe": 84,
      "worldgen": 4,
      "gate": 26,
      "config": 1,
@@ -27501,24 +27458,24 @@
      "retag": 4
     },
     "9": {
+     "hook": 82,
      "recipe": 32,
-     "keep": 130,
+     "keep": 131,
      "retag": 1,
      "hide": 39,
      "gate": 143,
-     "merge": 22,
-     "hook": 76
+     "merge": 22
     },
     "10": {
+     "hook": 65,
      "gate": 38,
      "hide": 1,
-     "hook": 56,
      "recipe": 16
     }
    },
    "byFamilyAct": {
     "accessories": {
-     "1": 58,
+     "1": 59,
      "2": 40,
      "4": 8,
      "5": 3,
@@ -27530,7 +27487,8 @@
     "aether": {
      "5": 88,
      "6": 15,
-     "7": 13
+     "7": 13,
+     "0": 1
     },
     "ars": {
      "3": 137,
@@ -27550,15 +27508,17 @@
      "6": 1
     },
     "bosses": {
-     "5": 60,
-     "0": 195,
-     "3": 76,
-     "1": 63,
+     "5": 113,
+     "0": 202,
+     "3": 78,
+     "1": 68,
      "6": 8,
-     "4": 45,
-     "2": 25,
+     "4": 51,
+     "2": 27,
      "8": 31,
-     "7": 20
+     "7": 20,
+     "9": 6,
+     "10": 9
     },
     "botania": {
      "3": 83,
@@ -27571,39 +27531,39 @@
      "9": 1
     },
     "brewing": {
-     "1": 30,
+     "1": 31,
      "4": 9,
      "2": 1,
      "7": 1,
-     "0": 1
+     "0": 9
     },
     "computers": {
      "3": 40,
      "4": 13
     },
     "create-core": {
-     "0": 230,
-     "1": 276,
-     "2": 151,
+     "0": 237,
+     "1": 278,
+     "2": 153,
      "4": 100,
-     "5": 29,
+     "5": 31,
      "3": 13,
      "7": 13,
-     "8": 8,
+     "8": 10,
      "6": 5
     },
     "create-power": {
-     "3": 46,
+     "3": 47,
      "5": 3,
-     "1": 54,
-     "2": 4,
+     "1": 51,
+     "2": 7,
      "0": 3,
      "6": 1,
      "4": 19,
-     "7": 12
+     "7": 15
     },
     "decor": {
-     "0": 1190,
+     "0": 1191,
      "2": 26,
      "4": 303,
      "5": 28,
@@ -27622,22 +27582,22 @@
      "8": 42
     },
     "factory-sim": {
-     "7": 52,
-     "4": 16,
+     "7": 55,
+     "4": 18,
      "1": 20,
-     "6": 18,
-     "3": 17,
-     "0": 14,
-     "5": 12,
+     "6": 29,
+     "3": 24,
+     "0": 10,
+     "5": 15,
      "8": 4,
      "9": 3,
      "2": 1
     },
     "fauna": {
-     "0": 267,
-     "1": 136,
+     "0": 270,
+     "1": 138,
      "5": 29,
-     "3": 131,
+     "3": 134,
      "8": 13,
      "2": 67,
      "4": 4,
@@ -27659,13 +27619,14 @@
      "9": 1
     },
     "food": {
-     "1": 532,
-     "3": 510,
+     "1": 533,
+     "3": 509,
      "0": 375,
      "4": 106,
      "8": 64,
-     "2": 201,
+     "2": 213,
      "6": 37,
+     "7": 1,
      "5": 76,
      "9": 1
     },
@@ -27678,16 +27639,16 @@
      "8": 3
     },
     "gear": {
-     "1": 144,
-     "0": 264,
-     "4": 81,
+     "1": 152,
+     "0": 285,
+     "4": 82,
      "8": 39,
-     "3": 52,
-     "2": 43,
-     "5": 45,
+     "3": 53,
+     "2": 47,
+     "5": 46,
      "6": 17,
-     "7": 3,
-     "9": 19,
+     "7": 7,
+     "9": 20,
      "10": 1
     },
     "goety": {
@@ -27753,21 +27714,21 @@
      "9": 39,
      "7": 42,
      "8": 19,
-     "5": 12,
-     "2": 36,
+     "5": 11,
+     "2": 38,
      "1": 114,
      "4": 26
     },
     "nature": {
-     "0": 141,
-     "4": 25,
-     "1": 56,
+     "0": 180,
+     "4": 40,
+     "1": 93,
      "8": 256,
-     "2": 47,
-     "3": 19,
+     "2": 50,
+     "3": 21,
      "7": 224,
-     "5": 3,
-     "6": 1,
+     "5": 9,
+     "6": 2,
      "9": 32
     },
     "nether": {
@@ -27793,7 +27754,7 @@
     "storage": {
      "7": 100,
      "1": 30,
-     "0": 11,
+     "0": 13,
      "8": 44,
      "9": 25,
      "3": 29,
@@ -27815,8 +27776,8 @@
      "0": 1
     },
     "vanilla": {
-     "0": 355,
-     "1": 242,
+     "0": 357,
+     "1": 240,
      "4": 76,
      "3": 40,
      "2": 39,
@@ -27836,19 +27797,19 @@
      "9": 4
     },
     "vitae": {
-     "5": 17,
+     "5": 18,
      "7": 42,
      "0": 15,
      "8": 8,
      "3": 6,
+     "4": 5,
      "6": 8,
-     "9": 2,
-     "4": 4
+     "9": 2
     },
     "warfare": {
      "9": 70,
      "4": 32,
-     "1": 2,
+     "1": 3,
      "3": 13,
      "5": 9,
      "7": 8,
@@ -27867,6 +27828,7 @@
     "wiring": {
      "3": 10,
      "4": 2,
+     "7": 1,
      "0": 1
     }
    }

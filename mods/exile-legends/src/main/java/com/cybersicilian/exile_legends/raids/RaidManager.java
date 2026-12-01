@@ -199,7 +199,10 @@ public final class RaidManager {
 
         Mob chief = spawnLeader(level, muster, leader, data, false, force, act);
         if (chief == null) return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
-        for (RaidDirector.Role role : roles) {
+        // Over a heavily polluted town part of the band comes up out of the ground inside it (biters played for horror).
+        int erupting = force.map(f -> f.erupting(roles.size(), threat.pollution(), act)).orElse(0);
+        for (int i = 0; i < erupting; i++) erupt(server, level, raid, force.get(), act, leader.trick, goal, town.center, muster);
+        for (RaidDirector.Role role : roles.subList(0, roles.size() - erupting)) {
             BlockPos at = surface(level, muster.offset(RNG.nextInt(7) - 3, 0, RNG.nextInt(7) - 3));
             Mob m = spawnRaider(level, at, role, leader.trick, force, act);
             if (m == null) continue;
@@ -217,6 +220,28 @@ public final class RaidManager {
         ChronicleData.record(level, returning ? "raid_returned" : "raid_begun", muster, args, List.of(), true);
         level.playSound(null, muster, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 64F, 1F);
         return Optional.empty();
+    }
+
+    /**
+     * Queues one of the force's sappers (MineTorio's burrowers) to burst up near the band's goal ({@link Eruptions});
+     * it joins the band when it comes up, and is dropped if the raid has ended by then.
+     */
+    private static void erupt(MinecraftServer server, ServerLevel level, RaidData.Active raid, RaidForce force, int act,
+                              Trick trick, BlockPos goal, BlockPos center, BlockPos muster) {
+        Optional<String> entity = force.raider(RaidDirector.Role.SAPPER, act, RNG);
+        if (entity.isEmpty() || force.eruption().isEmpty()) return;
+        UUID id = raid.id;
+        Eruptions.schedule(level, id, entity.get(), goal, center, muster, force.eruption().get(), () -> {
+            RaidData d = RaidData.get(server);
+            return d.active != null && d.active.id.equals(id);
+        }, m -> {
+            RaidData d = RaidData.get(server);
+            m.getPersistentData().putUUID(RAID_TAG, id);
+            ward(m, trick);
+            d.active.band.add(m.getUUID());
+            d.active.bandTotal++;
+            d.setDirty();
+        });
     }
 
     /** A ticking spot on the surface {@link #MUSTER} blocks out from the centre, tried in eight directions. */
@@ -327,7 +352,9 @@ public final class RaidManager {
         boolean dawn = !server.overworld().isNight() || day > raid.startDay + 1;
         RaidDirector.End end = RaidDirector.check(leaderAlive, chief != null && chief.isAlive(),
                 Math.max(0, raid.bandTotal - raid.bandDead), raid.bandTotal, dawn);
-        if (end == RaidDirector.End.NONE && chief == null && loadedAlive == 0) end = RaidDirector.End.BAND_FADED;
+        if (end == RaidDirector.End.NONE && chief == null && loadedAlive == 0 && Eruptions.pending(raid.id) == 0) {
+            end = RaidDirector.End.BAND_FADED;
+        }
         switch (end) {
             case NONE -> {
             }

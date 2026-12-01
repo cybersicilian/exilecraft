@@ -203,41 +203,78 @@ for n, c in feats:
 # Create places its own zinc and striated stone; switch its ore modifiers off (same path wins).
 for f in ["zinc_ore", "striated_ores_overworld"]:
     w(f"create/neoforge/biome_modifier/{f}.json", {"type": "neoforge:none"})
-# Resource nodes (#1221): each act ring's own ores become Resource Nodes' nodes there and farther out, never nearer
-# spawn. One placed feature per ore: in one chunk in NODE_RARITY, jd_resource_nodes:ore_node turns one block of that
-# ore in the chunk into its node (purity by the pack's 60/30/10 weights, pack/config/jd_resource_nodes.json), held to
-# its act's ring by Exile Wilderness's exile_wilderness:ring filter. Upstream's global 1-in-1000 replacement is off in
-# the pack config. The Nether is one act (4-5) as a whole dimension, so its nodes take no ring. Only ores that have a
-# node (built in, or a custom node in the pack config) are listed; emerald nodes are cut (rule 8). Lead is TFMG's own
-# placement (not in ORES yet), Act 2.
+# Rich deposits (#1271; Resource Nodes was cut, Ian 2026-11-30: "Universally, I don't like the ore system in the vision
+# of the mod I have"). A Satiscraftory miner reads the real ore under it, so ordinary ground is a trickle and a deposit
+# is a mine. A deposit forms only far out: in the Frontier ring or beyond, or the ore's own act ring if that is farther
+# (exile_wilderness:ring), in one chunk in DEPOSIT_RARITY for each ore. exile_wilderness:deposit puts several veins of
+# the ore at its own depths and a tell on the ground above: a boulder of the host rock with the ore showing through, so
+# rich ground can be read from the surface. The Nether has none (its heightmap is the roof).
 RING_OF_ACT = {0: "wake", 1: "settling", 2: "settling", 3: "frontier", 4: "frontier", 5: "hardlands", 6: "hardlands",
                7: "outlands", 8: "outlands", 9: "outlands"}
-NODE_RARITY = 256  # one try per 256 chunks for each ore: a node of it every 250-odd blocks in its rings
-NODE_ORES = ["coal", "copper", "iron", "zinc", "redstone", "tin", "gold", "lapis", "diamond", "nickel"]
-NODE_NETHER = ["nether_quartz", "nether_gold", "ancient_debris"]
-NODE_EXTRA = [("lead", 2, ["tfmg:lead_ore", "tfmg:deepslate_lead_ore"], "tfmg")]
-ore_rows = {n: (a, [b for b in (s_, d) if b], c) for n, a, s_, d, lo, hi, sz, ct, air, c in ORES}
-ore_rows.update({n: (a, [b], c) for n, a, b, tg, lo, hi, sz, ct, air, c in NETHER})
-ore_rows.update({n: (a, bl, c) for n, a, bl, c in NODE_EXTRA})
-nodes = []
-for name in NODE_ORES + [n for n, *_ in NODE_EXTRA] + NODE_NETHER:
-    act, blocks, cond = ore_rows[name]
-    nether = name in NODE_NETHER
-    c = [{"type": "neoforge:mod_loaded", "modid": m} for m in
-         dict.fromkeys(["jd_resource_nodes"] + ([] if nether else ["exile_wilderness"]) + ([cond] if cond else []))]
-    ring = None if nether else RING_OF_ACT[act]
-    placement = [{"type": "minecraft:rarity_filter", "chance": NODE_RARITY}]
-    if ring:
-        placement.append({"type": "exile_wilderness:ring", "from": ring})
-    w(f"exile_ores/worldgen/configured_feature/node_{name}.json", {"neoforge:conditions": c,
-      "type": "jd_resource_nodes:ore_node", "config": {"ores": blocks}})
-    w(f"exile_ores/worldgen/placed_feature/node_{name}.json", {"neoforge:conditions": c,
-      "feature": f"exile_ores:node_{name}", "placement": placement})
-    w(f"exile_ores/neoforge/biome_modifier/add_node_{name}.json", {"neoforge:conditions": c,
-      "type": "neoforge:add_features", "biomes": "#minecraft:is_nether" if nether else "#minecraft:is_overworld",
-      "features": f"exile_ores:node_{name}", "step": "top_layer_modification"})
-    nodes.append({"name": name, "act": act, "ring": ring or "the_nether", "blocks": blocks, "rarity": NODE_RARITY,
-                  "requires_mod": cond})
+RING_ORDER = ["wake", "settling", "frontier", "hardlands", "outlands"]
+DEPOSIT_FROM = "frontier"   # never nearer spawn than this
+DEPOSIT_RARITY = 128        # one try per 128 chunks for each ore
+DEPOSIT_VEINS = {"type": "minecraft:uniform", "min_inclusive": 4, "max_inclusive": 6}
+DEPOSIT_SIZE, DEPOSIT_SPREAD = 24, 6
+DEPOSIT_ORES = ["coal", "copper", "iron", "zinc", "redstone", "tin", "gold", "lapis", "diamond", "nickel"]
+# Lead is TFMG's own placement (not in ORES), Act 2; its depths are TFMG's band.
+DEPOSIT_EXTRA = [("lead", 2, "tfmg:lead_ore", "tfmg:deepslate_lead_ore", -16, 64, "tfmg")]
+STONE_TELL = [("minecraft:cobblestone", 5), ("minecraft:stone", 3)]
+DEEP_TELL = [("minecraft:cobbled_deepslate", 5), ("minecraft:deepslate", 3)]
+
+
+def deposit_ring(act):
+    own = RING_OF_ACT[act]
+    return max(own, DEPOSIT_FROM, key=RING_ORDER.index)
+
+
+deposit_rows = {n: (a, s_, d, lo, hi, c) for n, a, s_, d, lo, hi, sz, ct, air, c in ORES}
+deposit_rows.update({n: (a, s_, d, lo, hi, c) for n, a, s_, d, lo, hi, c in DEPOSIT_EXTRA})
+deposits = []
+for name in DEPOSIT_ORES + [n for n, *_ in DEPOSIT_EXTRA]:
+    act, stone, deep, lo, hi, cond = deposit_rows[name]
+    ring = deposit_ring(act)
+    targets = []
+    if stone:
+        targets.append({"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"}, "state": {"Name": stone}})
+    if deep:
+        targets.append({"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"}, "state": {"Name": deep}})
+    tell = (STONE_TELL if stone else DEEP_TELL) + [(stone or deep, 2 if stone else 1)]
+    c = [{"type": "neoforge:mod_loaded", "modid": m} for m in dict.fromkeys(["exile_wilderness"] + ([cond] if cond else []))]
+    w(f"exile_ores/worldgen/configured_feature/deposit_{name}.json", {"neoforge:conditions": c,
+      "type": "exile_wilderness:deposit", "config": {
+          "targets": targets, "veins": DEPOSIT_VEINS, "size": DEPOSIT_SIZE, "spread": DEPOSIT_SPREAD,
+          "min_y": lo, "max_y": hi, "tell_radius": 1,
+          "tell": {"type": "minecraft:weighted_state_provider",
+                   "entries": [{"weight": wt, "data": {"Name": b}} for b, wt in tell]}}})
+    w(f"exile_ores/worldgen/placed_feature/deposit_{name}.json", {"neoforge:conditions": c,
+      "feature": f"exile_ores:deposit_{name}", "placement": [
+          {"type": "minecraft:rarity_filter", "chance": DEPOSIT_RARITY},
+          {"type": "minecraft:in_square"},
+          {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG"},
+          {"type": "exile_wilderness:ring", "from": ring},
+          {"type": "minecraft:biome"}]})
+    w(f"exile_ores/neoforge/biome_modifier/add_deposit_{name}.json", {"neoforge:conditions": c,
+      "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
+      "features": f"exile_ores:deposit_{name}", "step": "underground_ores"})
+    deposits.append({"name": name, "act": act, "ring": ring, "blocks": [b for b in (stone, deep) if b],
+                     "min_y": lo, "max_y": hi, "rarity": DEPOSIT_RARITY, "requires_mod": cond})
+# Act 3 drive shards come from mining real ore far out (#1116, #1271). They came from Resource Node harvests until
+# Resource Nodes was cut (Ian, 2026-11-30); now any Overworld ore block broken in the Frontier ring or beyond, by hand
+# or by a Create drill, turns one up one time in SHARD_ODDS. exile_wilderness:ring reads the block's own position.
+SHARD_ODDS = 50
+shard_ores = sorted({b for n, a, s_, d, *_ in ORES for b in (s_, d) if b} | {b for _, _, s_, d, *_ in DEPOSIT_EXTRA for b in (s_, d) if b})
+w("exile_ores/loot_table/drive_shard_from_ore.json", {"type": "minecraft:block", "pools": [{"rolls": 1,
+  "entries": [{"type": "minecraft:item", "name": "exile_core:drive_shard"}],
+  "conditions": [{"condition": "minecraft:random_chance", "chance": round(1 / SHARD_ODDS, 6)}]}]})
+w("exile_ores/loot_modifiers/drive_shard_from_ore.json", {
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_core"}, {"type": "neoforge:mod_loaded", "modid": "exile_wilderness"}],
+  "type": "neoforge:add_table", "table": "exile_ores:drive_shard_from_ore",
+  "conditions": [
+    {"condition": "minecraft:any_of", "terms": [
+        {"condition": "neoforge:loot_table_id", "loot_table_id": b.replace(":", ":blocks/", 1)} for b in shard_ores]},
+    {"condition": "exile_wilderness:ring", "rings": RING_ORDER[RING_ORDER.index("frontier"):], "default": False}]})
+w("neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": ["exile_ores:drive_shard_from_ore"]})
 # The table, for tests and the Ledger later.
 w("exile_ores/ore_table.json", {"_comment": "Generated by datapacks/tools/gen_ores.py. One row per ore; act = the act whose tier mines it.",
   "ores": [{"name": n, "act": a, "blocks": [b for b in (s, d) if b], "min_y": lo, "max_y": hi, "size": sz, "count": ct, "requires_mod": c,
@@ -249,5 +286,5 @@ w("exile_ores/ore_table.json", {"_comment": "Generated by datapacks/tools/gen_or
              for n, a, cf, pl, bi, st, bl, dim, lo, hi, mod in SPECIAL],
   "stones": [{"name": n, "act": a, "block": b, "min_y": lo, "max_y": hi, "size": sz, "count": ct, "biomes": bi, "requires_mod": c}
              for n, a, b, lo, hi, sz, ct, bi, c in STONES],
-  "nodes": nodes,
+  "deposits": deposits,
   "removed_vanilla_features": [f"minecraft:{v}" for v in VANILLA + VANILLA_NETHER]})

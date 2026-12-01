@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "alpinewhispers:block/stripped_arolla_pine_log",
+    "rings": "alpinewhispers:block/stripped_arolla_pine_log_top"
+  }
+}

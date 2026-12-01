@@ -201,28 +201,27 @@
           "weight": 5
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 4
+              }
             }
-          ],
-          "name": "minecraft:cookie"
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:poisonous_potato"
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 3,
           "functions": [
             {
@@ -299,8 +298,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
           "functions": [
             {
               "function": "minecraft:set_count",

@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "goety",
+  "common_species": "exile_core:rotten",
+  "common_leaves": "exile_core:rotten",
+  "primitive_log": "goety:rotten_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Rotten Tree"
+  },
+  "primitive_stripped_log": "goety:stripped_rotten_log"
+}

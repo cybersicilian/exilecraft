@@ -64,6 +64,9 @@ class FactionTest {
         Faction.Envoy crane = f.get("umvuthana").envoy().orElseThrow();
         assertEquals("mowziesmobs:umvuthana_crane", crane.entity());
         assertEquals("medic", crane.role(), "the crane is the town's second medic");
+        Faction.Envoy delver = f.get("kobolds").envoy().orElseThrow();
+        assertEquals("mobs_of_mythology:kobold", delver.entity());
+        assertTrue(delver.delves(), "the kobold envoy digs the town's node (#1283)");
         for (Faction x : f.values()) {
             if (x.envoy().isEmpty()) continue;
             Faction.Envoy e = x.envoy().get();
@@ -76,7 +79,8 @@ class FactionTest {
             JsonObject arrival = o.getAsJsonObject("arrival");
             assertEquals("faction", arrival.get("kind").getAsString(), e.resident());
             assertEquals(x.id(), arrival.get("flag").getAsString(), e.resident() + " should wait on its own faction");
-            assertFalse(o.getAsJsonArray("wares").isEmpty(), e.resident() + " should sell the faction's goods");
+            assertEquals(e.delves(), o.getAsJsonArray("wares").isEmpty(),
+                    e.resident() + (e.delves() ? " digs, so keeps no shop" : " should sell the faction's goods"));
             o.getAsJsonArray("wares").forEach(w -> assertTrue(w.getAsJsonObject().has("copper"), "priced in coin, not emeralds"));
         }
     }
@@ -90,6 +94,10 @@ class FactionTest {
                 JsonParser.parseString(base.formatted("a:z", "")).getAsJsonObject()));
         assertThrows(IllegalArgumentException.class, () -> Faction.parse("x:y",
                 JsonParser.parseString(base.formatted("a:b", ", \"locked\": true")).getAsJsonObject()));
+        String work = "{\"members\": [\"a:b\"], \"wants\": [\"a:c\"], \"envoy\": {\"entity\": \"a:b\", \"resident\": \"x:e\", \"work\": \"%s\"}}";
+        assertTrue(Faction.parse("x:y", JsonParser.parseString(work.formatted("delve")).getAsJsonObject()).envoy().orElseThrow().delves());
+        assertThrows(IllegalArgumentException.class, () -> Faction.parse("x:y",
+                JsonParser.parseString(work.formatted("juggle")).getAsJsonObject()), "an unknown work is a typo");
     }
 
     /** #1282: knights for the Deep Ones, raptors for the Umvuthana, none for the kobolds (they dig, not fight). */

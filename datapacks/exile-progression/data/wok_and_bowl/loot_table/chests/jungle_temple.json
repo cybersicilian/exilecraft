@@ -27,7 +27,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "wok_and_bowl:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -125,7 +125,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "wok_and_bowl:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -222,7 +222,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "wok_and_bowl:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -351,7 +351,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "wok_and_bowl:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -509,7 +509,7 @@
         {
           "type": "minecraft:item",
           "weight": 2,
-          "name": "wok_and_bowl:wild_rice",
+          "name": "farmersdelight:wild_rice",
           "functions": [
             {
               "function": "minecraft:set_count",

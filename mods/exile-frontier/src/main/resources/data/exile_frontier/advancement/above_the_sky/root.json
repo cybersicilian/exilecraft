@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.above_the_sky.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/obsidian.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/above_the_sky.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false
@@ -21,9 +21,12 @@
       "conditions": {
         "advancements": [
           "exile_frontier:ender_dragon/root",
+          "exile_frontier:ender_dragon/nether_star",
+          "exile_frontier:ender_dragon/beacon",
+          "exile_frontier:ender_dragon/network",
           "exile_frontier:ender_dragon/eyes",
-          "exile_frontier:ender_dragon/dragon_falls",
-          "exile_frontier:ender_dragon/outer_end"
+          "exile_frontier:ender_dragon/shipyard",
+          "exile_frontier:ender_dragon/dragon_falls"
         ],
         "any": false
       }

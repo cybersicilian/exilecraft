@@ -9,6 +9,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -41,6 +42,17 @@ public final class WildClient {
     @SubscribeEvent
     static void mapLabels(RegisterMapDecorationRenderersEvent event) {
         MapLabels.register(event);
+    }
+
+    /** The Foxfire Hollows' glowworm. */
+    @SubscribeEvent
+    static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.GLOWWORM.get(), GlowwormRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(GlowwormRenderer.LAYER, GlowwormRenderer.Model::createBodyLayer);
     }
 
     @SubscribeEvent

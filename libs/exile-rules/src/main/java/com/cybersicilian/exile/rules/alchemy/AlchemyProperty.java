@@ -16,8 +16,8 @@ public enum AlchemyProperty {
 
     public Vec2 heading() { return heading; }
 
-    /** A path leg of {@code length} map units in this property's direction. */
-    public Vec2 leg(double length) { return heading.scale(length); }
+    /** A path leg of {@code length} map units in this property's direction, on the plan (no rise or sink). */
+    public Vec3 leg(double length) { return Vec3.of(heading.scale(length), 0); }
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
 

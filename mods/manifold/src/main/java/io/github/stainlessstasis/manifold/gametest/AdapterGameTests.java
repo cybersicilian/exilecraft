@@ -59,6 +59,8 @@ public final class AdapterGameTests {
     private static final ResourceLocation IRON_INGOT = ResourceLocation.withDefaultNamespace("iron_ingot");
     private static final ResourceLocation WATER = ResourceLocation.withDefaultNamespace("water");
     private static final ResourceLocation CLAY_BALL = ResourceLocation.withDefaultNamespace("clay_ball");
+    private static final ResourceLocation DIRT = ResourceLocation.withDefaultNamespace("dirt");
+    private static final ResourceLocation MUD = ResourceLocation.withDefaultNamespace("mud");
     private static final int MB_PER_CRAFT = 250, CRAFT_TICKS = 20;
     private static final int MEASURE_TICKS = 1_200;
     private static final BlockPos MOTOR = new BlockPos(2, 3, 1), PRESS = new BlockPos(2, 3, 2), DEPOT = new BlockPos(2, 1, 2);
@@ -182,6 +184,101 @@ public final class AdapterGameTests {
                             clay[0], clay[2] - clay[1], clay[3] - clay[2], left);
                     if (clay[3] - clay[2] < 1 || clay[3] - clay[2] > 3) helper.fail((clay[3] - clay[2]) + " clay from 500 mB of water");
                     if (left > MB_PER_CRAFT / CRAFT_TICKS) helper.fail(left + " mB left: the replay was not limited by the water");
+                })
+                .thenSucceed();
+    }
+
+    /**
+     * The fluid edge under a real Create mixer (#1279, {@code -PwithCreate}): a pump draws water from container A's tank
+     * into a basin, a hopper feeds it dirt from container D, the mixer makes mud (Create's {@code mud_by_mixing}, 250 mB
+     * a craft) and the basin spouts it onto a depot that a hopper empties into container B. The water counted out of A
+     * loaded must match what the unloaded replay draws, and the replay must stop when A runs dry.
+     *
+     * <pre>
+     *  y5                                   motor(3,5,2), down
+     *  y4                                   mixer(3,4,2)
+     *  y3   motor(1,3,2), east -> cog(2,3,2), x axis        container D(3,3,1), dirt
+     *  y2   container A(1,2,2) -> pump(2,2,2), east -> basin(3,2,2), spout east <- hopper(3,2,1), from D
+     *  y1                                                    depot(4,1,2)
+     *  y0                                   container B(3,0,2) <- hopper(4,0,2), from the depot
+     * </pre>
+     */
+    @GameTest(template = "empty_5x6x5", batch = "manifold_create_mixer", timeoutTicks = 6_000)
+    public static void aCreateMixerLineDrawsTheWaterItCountedUntilTheTankRunsDry(GameTestHelper helper) {
+        BlockState motor = createBlock("creative_motor"), cog = createBlock("cogwheel"), pump = createBlock("mechanical_pump"),
+                mixer = createBlock("mechanical_mixer"), basin = createBlock("basin"), depot = createBlock("depot");
+        if (motor == null || cog == null || pump == null || mixer == null || basin == null || depot == null) {
+            Manifold.LOGGER.info("Create is not loaded; the mixer GameTest is skipped (run with -PwithCreate)");
+            helper.succeed();
+            return;
+        }
+        BlockPos waterAt = new BlockPos(1, 2, 2), dirtAt = new BlockPos(3, 3, 1), mudAt = new BlockPos(3, 0, 2);
+        Map<BlockPos, BlockState> line = Map.of(
+                new BlockPos(1, 3, 2), with(motor, "facing", "east"), new BlockPos(2, 3, 2), with(cog, "axis", "x"),
+                new BlockPos(2, 2, 2), with(pump, "facing", "east"), new BlockPos(3, 2, 2), with(basin, "facing", "east"),
+                new BlockPos(3, 4, 2), mixer, new BlockPos(3, 5, 2), with(motor, "facing", "down"),
+                new BlockPos(4, 1, 2), depot,
+                new BlockPos(3, 2, 1), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.SOUTH),
+                new BlockPos(4, 0, 2), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.WEST));
+        ServerLevel level = helper.getLevel();
+        FactoryNetwork network = FactoryNetwork.get(level);
+        for (BlockPos edge : List.of(waterAt, dirtAt, mudAt)) helper.setBlock(edge, engineContainer());
+        line.forEach(helper::setBlock);
+        List<GlobalPos> edges = List.of(at(level, helper.absolutePos(waterAt)), at(level, helper.absolutePos(dirtAt)),
+                at(level, helper.absolutePos(mudAt)));
+        int[] water = new int[4], mud = new int[6]; // loaded start/end, replay start/end; then dry start/end (mud only)
+
+        helper.startSequence()
+                .thenIdle(2)
+                .thenExecute(() -> {
+                    tank(helper, waterAt).set(WATER, ContainerTank.CAPACITY_MB);
+                    container(helper, dirtAt).put(DIRT, 27 * 64);
+                })
+                .thenIdle(600) // the basin's water tank and dirt slot fill, so A and D then give only what the mixer uses
+                .thenExecute(() -> {
+                    water[0] = tank(helper, waterAt).countOf(WATER);
+                    mud[0] = container(helper, mudAt).countOf(MUD);
+                })
+                .thenIdle(MEASURE_TICKS)
+                .thenExecute(() -> {
+                    water[1] = tank(helper, waterAt).countOf(WATER);
+                    mud[1] = container(helper, mudAt).countOf(MUD);
+                    if (water[0] - water[1] <= 0 || mud[1] - mud[0] <= 0) {
+                        helper.fail("the mixer line drew " + (water[0] - water[1]) + " mB and made " + (mud[1] - mud[0]) + " mud loaded");
+                    }
+                    network.getAdapters().simulateUnload(edges); // the records freeze on this tick's engine pass
+                })
+                .thenIdle(1)
+                .thenExecute(() -> {
+                    line.keySet().forEach(foreign -> helper.setBlock(foreign, Blocks.AIR.defaultBlockState()));
+                    tank(helper, waterAt).set(WATER, ContainerTank.CAPACITY_MB);
+                    water[2] = ContainerTank.CAPACITY_MB;
+                    mud[2] = container(helper, mudAt).countOf(MUD);
+                })
+                .thenIdle(MEASURE_TICKS)
+                .thenExecute(() -> {
+                    water[3] = tank(helper, waterAt).countOf(WATER);
+                    mud[3] = container(helper, mudAt).countOf(MUD);
+                    int counted = water[0] - water[1], replayed = water[2] - water[3], madeLoaded = mud[1] - mud[0];
+                    Manifold.LOGGER.info("[adapters] Create mixer line: {} mB / {} mud loaded, {} mB / {} mud replayed in {} ticks",
+                            counted, madeLoaded, replayed, mud[3] - mud[2], MEASURE_TICKS);
+                    if (Math.abs(replayed - counted) > 0.2 * counted + MB_PER_CRAFT) {
+                        helper.fail("replayed " + replayed + " mB of water; the mixer drew " + counted + " mB loaded");
+                    }
+                    if (Math.abs(mud[3] - mud[2] - madeLoaded) > 0.2 * madeLoaded + 1) {
+                        helper.fail("replayed " + (mud[3] - mud[2]) + " mud; the mixer made " + madeLoaded + " loaded");
+                    }
+                    tank(helper, waterAt).set(WATER, 2 * MB_PER_CRAFT);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(tank(helper, waterAt).countOf(WATER) < MB_PER_CRAFT / 10, "A still holds water"))
+                .thenExecute(() -> mud[4] = container(helper, mudAt).countOf(MUD))
+                .thenIdle(400)
+                .thenExecute(() -> {
+                    mud[5] = container(helper, mudAt).countOf(MUD);
+                    network.getAdapters().clearSimulatedUnload();
+                    int fromLast = mud[5] - mud[3];
+                    if (fromLast < 1 || fromLast > 3) helper.fail(fromLast + " mud from the last 500 mB of water");
+                    if (mud[5] - mud[4] > 1) helper.fail("the replay kept making mud after A ran dry: " + (mud[5] - mud[4]));
                 })
                 .thenSucceed();
     }

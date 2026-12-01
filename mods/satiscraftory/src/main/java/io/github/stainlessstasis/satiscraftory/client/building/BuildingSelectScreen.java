@@ -151,7 +151,7 @@ public class BuildingSelectScreen extends Screen {
 
         GuiRenderUtils.centeredText(graphics, this.font, Component.translatable(buildingEntry.blockItem().getDescriptionId()),
                 centerX, previewY + previewHeight - 24, TEXT_COLOR);
-        // Friendsgiving 2027 (#1141): no tier line; tier unlocks are cut.
+        // Exilecraft (#1141): no tier line; tier unlocks are cut.
     }
 
     private void renderTooltip(GuiGraphics graphics, BuildingCatalog.BuildingEntry entry, int mouseX, int mouseY) {

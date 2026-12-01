@@ -1,6 +1,6 @@
 # Boss plans
 
-This folder holds one plan per boss on Friendsgiving 2027's ladder, from the Tolling Ring to the Archon. Every plan follows
+This folder holds one plan per boss on Exilecraft's ladder, from the Tolling Ring to the Archon. Every plan follows
 [BRIEF.md](BRIEF.md): where the roster comes from, the eleven rules (ours not borrowed, one signature verb, a set
 piece, fair from the player's side, no cheese, Resonance modes, box models, server-driven animation, the pack's drop
 rules, four players scaled, planning only), and the section order. This README is the index and the cross-boss
@@ -13,6 +13,10 @@ Rungs are acts. The pack has eleven acts, 0 to 10 (Act 11 folded into Act 10, #5
 has none. Act 10 holds everything after rung 9: the four Reach bosses in any order, the Hollow Star in the Dark Realm,
 then two post-finale tiers that change no act, *Afterlight* (the optional Echoes and the Archon) and the *Recurrence*
 (the boss rush).
+
+In game the ladder is the Wake Hall's Reckoning Board (`mods/exile-frontier/.../wake/`), read from
+`data/exile_frontier/exile/boss_ladder/frontier.json`: a new rung boss shows up on it once its entity is registered,
+so add its row there (main rungs only; side bosses stay off the board).
 
 Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on `claude/frontier-art-14`, not merged);
 **drafted** = an issue carried a draft; **new** = first written in this pass. *Side* = no roster row yet (see questions).

@@ -1,0 +1,50 @@
+{
+  "family": "exile_core:canopy",
+  "leaves_properties": "exile_core:canopy",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "lang_overrides": {
+    "species": "Giant Canopy Tree",
+    "seed": "Giant Canopy Seed"
+  },
+  "tapering": 0.17,
+  "signal_energy": 35.0,
+  "up_probability": 10,
+  "lowest_branch_height": 12,
+  "growth_rate": 0.8,
+  "soil_longevity": 14,
+  "max_branch_radius": 24,
+  "world_gen_leaf_map_height": 40,
+  "growth_logic_kit": {
+    "name": "dynamictrees:jungle",
+    "properties": {
+      "canopy_height": 25,
+      "branch_out_chance": 3
+    }
+  },
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.5,
+  "sapling_shape": "fat_sapling",
+  "features": [
+    {
+      "name": "mound",
+      "properties": {
+        "mound_cutoff_radius": 999
+      }
+    },
+    {
+      "name": "roots",
+      "properties": {
+        "min_trunk_radius": 9,
+        "scale_factor": 20
+      }
+    },
+    {
+      "name": "clear_volume",
+      "properties": {
+        "height": 20
+      }
+    },
+    "bottom_flare"
+  ]
+}

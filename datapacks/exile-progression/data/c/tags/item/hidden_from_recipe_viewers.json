@@ -9274,10 +9274,6 @@
       "required": false
     },
     {
-      "id": "chemlib:arsenic_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:arsenic_sulfide",
       "required": false
     },
@@ -10383,10 +10379,6 @@
     },
     {
       "id": "chemlib:iodine",
-      "required": false
-    },
-    {
-      "id": "chemlib:iodine_dust",
       "required": false
     },
     {
@@ -19710,6 +19702,10 @@
       "required": false
     },
     {
+      "id": "culturaldelights:avocado_sapling",
+      "required": false
+    },
+    {
       "id": "culturaldelights:bamboo_mat",
       "required": false
     },
@@ -19787,6 +19783,10 @@
     },
     {
       "id": "culturaldelights:glow_wine",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemon_sapling",
       "required": false
     },
     {
@@ -22574,7 +22574,35 @@
       "required": false
     },
     {
+      "id": "exile_compat:snuffed",
+      "required": false
+    },
+    {
+      "id": "exile_core:clay_forming",
+      "required": false
+    },
+    {
+      "id": "exile_core:core_regulator",
+      "required": false
+    },
+    {
       "id": "exile_core:factory_wall",
+      "required": false
+    },
+    {
+      "id": "exile_core:hunt_banner",
+      "required": false
+    },
+    {
+      "id": "exile_core:optic_lens",
+      "required": false
+    },
+    {
+      "id": "exile_core:resonance_cell_charged",
+      "required": false
+    },
+    {
+      "id": "exile_core:rubber_seed",
       "required": false
     },
     {
@@ -22582,11 +22610,107 @@
       "required": false
     },
     {
+      "id": "exile_core:servo",
+      "required": false
+    },
+    {
+      "id": "exile_core:test_wand",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:ascent_gate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cast_lock",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cryopod",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:descent_gate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:foundry_keeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gale_orrery_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "required": false
     },
     {
+      "id": "exile_frontier:keeper_seal",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:resident_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:resonance_panel",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:slag_regent_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:tolling_ring_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_legends:rat_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:breach",
+      "required": false
+    },
+    {
+      "id": "exile_scp:carbuncle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:composer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:assembly",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:carving",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/spear/blocking",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/spear/broken",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/warhammer/blocking",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/warhammer/broken",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:workpiece",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cinnamon_sapling",
       "required": false
     },
     {
@@ -23290,6 +23414,10 @@
       "required": false
     },
     {
+      "id": "fruitsdelight:bayberry_sapling",
+      "required": false
+    },
+    {
       "id": "fruitsdelight:cranberry",
       "required": false
     },
@@ -23303,6 +23431,50 @@
     },
     {
       "id": "fruitsdelight:durian_helmet",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:durian_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:fig_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lychee_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mangosteen_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:peach_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:persimmon_sapling",
       "required": false
     },
     {
@@ -29546,34 +29718,6 @@
       "required": false
     },
     {
-      "id": "jd_resource_nodes:node_configurator",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_deepslate_emerald_impure",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_deepslate_emerald_normal",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_deepslate_emerald_pure",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_emerald_impure",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_emerald_normal",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_emerald_pure",
-      "required": false
-    },
-    {
       "id": "kaleidoscope_cookery:chili_crop",
       "required": false
     },
@@ -35710,18 +35854,6 @@
       "required": false
     },
     {
-      "id": "minetorio:artillery_shell",
-      "required": false
-    },
-    {
-      "id": "minetorio:artillery_targeting_remote",
-      "required": false
-    },
-    {
-      "id": "minetorio:artillery_turret",
-      "required": false
-    },
-    {
       "id": "minetorio:artillery_wagon",
       "required": false
     },
@@ -35898,10 +36030,6 @@
       "required": false
     },
     {
-      "id": "minetorio:construction_robot",
-      "required": false
-    },
-    {
       "id": "minetorio:copper_cable",
       "required": false
     },
@@ -36046,19 +36174,11 @@
       "required": false
     },
     {
-      "id": "minetorio:firearm_magazine",
-      "required": false
-    },
-    {
       "id": "minetorio:flamethrower",
       "required": false
     },
     {
       "id": "minetorio:flamethrower_ammo",
-      "required": false
-    },
-    {
-      "id": "minetorio:flamethrower_turret",
       "required": false
     },
     {
@@ -36071,10 +36191,6 @@
     },
     {
       "id": "minetorio:fusion_reactor_equipment",
-      "required": false
-    },
-    {
-      "id": "minetorio:gate",
       "required": false
     },
     {
@@ -36091,10 +36207,6 @@
     },
     {
       "id": "minetorio:guide_book",
-      "required": false
-    },
-    {
-      "id": "minetorio:gun_turret",
       "required": false
     },
     {
@@ -36150,15 +36262,7 @@
       "required": false
     },
     {
-      "id": "minetorio:land_mine",
-      "required": false
-    },
-    {
       "id": "minetorio:landfill",
-      "required": false
-    },
-    {
-      "id": "minetorio:laser_turret",
       "required": false
     },
     {
@@ -36171,30 +36275,6 @@
     },
     {
       "id": "minetorio:locomotive",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_active_provider",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_buffer",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_passive_provider",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_requester",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_storage",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_robot",
       "required": false
     },
     {
@@ -36290,10 +36370,6 @@
       "required": false
     },
     {
-      "id": "minetorio:piercing_rounds_magazine",
-      "required": false
-    },
-    {
       "id": "minetorio:piercing_shotgun_shell",
       "required": false
     },
@@ -36362,10 +36438,6 @@
       "required": false
     },
     {
-      "id": "minetorio:radar",
-      "required": false
-    },
-    {
       "id": "minetorio:rail",
       "required": false
     },
@@ -36379,14 +36451,6 @@
     },
     {
       "id": "minetorio:rail_signal",
-      "required": false
-    },
-    {
-      "id": "minetorio:repair_pack",
-      "required": false
-    },
-    {
-      "id": "minetorio:roboport",
       "required": false
     },
     {
@@ -36527,10 +36591,6 @@
     },
     {
       "id": "minetorio:stone_furnace",
-      "required": false
-    },
-    {
-      "id": "minetorio:stone_wall",
       "required": false
     },
     {

@@ -24,7 +24,6 @@ key_key.apotheosis.toggle_attribute_bonuses:key.keyboard.k:CONTROL
 key_key.apotheosis.toggle_radial_mining:key.keyboard.o:CONTROL
 key_key.attack:key.mouse.left:NONE
 key_key.back:key.keyboard.s:NONE
-key_key.cacl.remote_use:key.keyboard.y:NONE
 key_key.celestech.ensamblador_bajar:key.keyboard.page.down:NONE
 key_key.celestech.ensamblador_biblioteca:key.keyboard.v:NONE
 key_key.celestech.ensamblador_girar:key.keyboard.r:NONE

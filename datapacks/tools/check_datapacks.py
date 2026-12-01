@@ -5,7 +5,8 @@
 Fails (exit 1) when: a JSON file doesn't parse; a placed feature or biome modifier names a feature that doesn't
 exist (unless it is switched off with a count of 0, or it is the mod's own feature named by an override of that mod's
 own biome modifier, which the checker can't see in the jar); an ore block is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed in its dimension; or
-ore_table.json disagrees with the features (regenerate with gen_ores.py); or one of our recipes makes an item the
+ore_table.json disagrees with the features (regenerate with gen_ores.py); or a rich deposit is not held to the Frontier
+ring or beyond (#1271); or one of our recipes makes an item the
 ledger cuts (its result is in a recipe rule's remove_outputs, such as the generated ledger_cuts.json, #922).
 """
 import json, pathlib, sys
@@ -131,6 +132,27 @@ if table.exists():
     table_blocks = {b for row in t["ores"] for b in row["blocks"]} | {row["block"] for row in t.get("stones", [])}
     if table_blocks != set(ore_blocks):
         errors.append(f"ore_table.json and the features disagree: {sorted(table_blocks ^ set(ore_blocks))}")
+    # Rich deposits (#1271) form only far out: the Frontier ring or beyond, never nearer spawn than the ore's own act
+    # ring, and only of ores the table places, so a deposit is never the first sight of an ore.
+    rings = ["wake", "settling", "frontier", "hardlands", "outlands"]
+    ore_acts = {row["name"]: row["act"] for row in t["ores"]}
+    for row in t.get("deposits", []):
+        name = f"exile_ores:deposit_{row['name']}"
+        pf, cf = placed.get(name), configured.get(name)
+        if not pf or not cf or cf.get("type") != "exile_wilderness:deposit":
+            errors.append(f"deposit {row['name']} has no exile_wilderness:deposit feature")
+            continue
+        held = [m.get("from") for m in pf.get("placement", []) if m.get("type") == "exile_wilderness:ring"]
+        if len(held) != 1 or held[0] not in rings or rings.index(held[0]) < rings.index("frontier"):
+            errors.append(f"deposit {row['name']} must be held to the Frontier ring or beyond, not {held}")
+        elif held[0] != row["ring"]:
+            errors.append(f"deposit {row['name']} ring disagrees with ore_table.json ({held[0]} vs {row['ring']})")
+        blocks = {tg["state"]["Name"] for tg in cf["config"]["targets"]}
+        if row["name"] in ore_acts and not blocks <= table_blocks:
+            errors.append(f"deposit {row['name']} places ore the table doesn't: {sorted(blocks - table_blocks)}")
+        if f"exile_ores:deposit_{row['name']}" not in {f for p_, d in docs.items() if d and "biome_modifier" in p_.as_posix()
+                                                         for f in ([d.get("features")] if isinstance(d.get("features"), str) else d.get("features") or [])}:
+            errors.append(f"deposit {row['name']} has no biome modifier")
 
 # Our recipes never make a cut item (#922): Core would drop them at load by output (ledger_cuts.json, #607), so one
 # here is a recipe that silently does nothing. Exact ids only; keep rules win, as in Core's RecipeRules.

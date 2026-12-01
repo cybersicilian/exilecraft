@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/keep",
+  "parent": "exile_core:landfall/fire",
   "display": {
     "icon": {
       "id": "minecraft:red_bed"
@@ -22,11 +22,24 @@
         "trigger": "exile_core:room",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fire",
+          "exile_core:landfall/keep"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
     [
       "c0"
+    ],
+    [
+      "after"
     ]
   ]
 }

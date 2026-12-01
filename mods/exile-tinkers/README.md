@@ -1,6 +1,6 @@
 # Exile Tinkers
 
-The pack's gear layer (NeoForge 1.21.1, issue #6). Every tool, weapon and armor piece in Friendsgiving 2027 is a
+The pack's gear layer (NeoForge 1.21.1, issue #6). Every tool, weapon and armor piece in Exilecraft is a
 Neo Tinkers' Construct build; Apotheosis adds the loot layer (rarity, affixes, gems) on top. This mod holds the seam
 between the two, the pack's own tool types and modifiers, and the Frontier hook for Foundry stone.
 
@@ -32,8 +32,8 @@ rarity. Everything that crosses is data.
   (`modifier/SmashModifier`) is the fall-scaled hit: land a blow after a 1.5-block fall for extra damage per block
   (capped at +15), no fall damage, and a shove to everything near the target. Tinkers' sledge hammer stays the mining tool.
 - **Wings**: Tinkers' own `wings` modifier on chestplates is the pack's flight (Act 8). Its recipe is overridden to a
-  wing membrane (`exile_tinkers:wing_membrane`, from the End ship's frame, now a Lootr chest) between phantom
-  membranes and cobalt; slime wings cast over a membrane (no vanilla elytra in the pack, #936).
+  wing membrane (`exile_tinkers:wing_membrane`, from the End ship's frame, now a Lootr chest), the Gale Orrery's
+  Gimbal and two phantom membranes (#1337); slime wings cast over a membrane (no vanilla elytra in the pack, #936).
 - **One handle**: Tinkers' tough handle is merged into the tool handle (`tools/gen_one_handle.py`, rerun against the
   jar's data after a Tinkers update). Every tool that took a tough handle takes a tool handle in that slot, so the
   cleaver, excavator and scythe take 2 tool handles; a heavier grip is always "takes 2 handles", never another part.
@@ -46,7 +46,10 @@ rarity. Everything that crosses is data.
 - `#exile_tinkers:foundry_breakers` (`tinkering/tags/materials`): the head materials that cut Foundry stone
   (`compat/FoundryBreakers`, registered with Exile Frontier's `FoundryStone.registerBreaker` when Frontier is
   loaded). Ian's rule for #65: the first Nether-side Tinkers metal, which in the materials table is cobalt (Act 5);
-  the tag holds cobalt and the alloys made from it. Scorchsteel is deliberately not in it.
+  the tag holds Cinderite, cobalt and the alloys made from it. Scorchsteel is deliberately not in it.
+- **Cinderite** (Frontier's ingot from the Slag Regent, or its Ember firing four cobalt ingots, #1337) is a Tinkers
+  material here (tier 3, head/handle/binding, forged at a seething blaze), loaded only when Frontier is present. Its
+  head trait `slagcutter` (data) mines Foundry stone faster: the metal that cuts the Foundry, where cobalt only passes.
 - **Bellbronze** and **Scorchsteel** (Frontier's ingots) are Tinkers materials here (tier 2 and 3, head/handle/
   binding/limb/grip), loaded only when Frontier is present. Bellbronze's head trait is `tolling` (hits ring and make
   nearby hostiles glow); Scorchsteel's is Tinkers' `scorching`.

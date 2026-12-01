@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/cybersicilian/friendsgiving-mc-27/issues"
+issueTrackerURL="https://github.com/cybersicilian/exilecraft/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 description='''
-The Friendsgiving 2027 pack's frontier: town folk who move into rooms you build, summonable progression bosses,
+The Exilecraft pack's frontier: town folk who move into rooms you build, summonable progression bosses,
 Frontier biomes, and the Sunken Foundry at the world's center.
 '''
 

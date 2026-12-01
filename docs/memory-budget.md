@@ -57,6 +57,9 @@ adding a GC log and a JFR recording (`jfr view allocation-by-site`), and `jcmd <
 | Before the cuts | 6.5 to 7.7 GB | at the cap | about 3.5 s every 4 s |
 | After the first cuts (Every Compat trimmed, Distant Horizons and Diagonal Walls/Windows out, swinging doors lazy) | 3.7 GB | 5.0 to 5.6 GB, growing to about 6.1 GB | 2 to 5 s, every few minutes |
 | After the garbage cuts below (30 Nov, 16:33, Every Compat pruning off for the run) | 5.56 GB | 7.1 to 7.8 GB at world creation, 7.40 GB by histogram in play | about 40 in a row at world creation and join (about 1 s each, 1.5 s apart, "Can't keep up" up to 33 s); then one 2.0 s; then 7 minutes of play with no pause over 56 ms |
+| Plus `TemplateExpiry` and the wider DFU trim (30 Nov, 18:04) | | 5.95 GB by histogram at idle (was 7.40) | still 84 at world creation and join; none over 200 ms in 11 minutes of idle |
+| Plus More Culling's lazy cull shapes (30 Nov, 19:12) | | heap back to 5.36 GB after the join's full collection | 2 at join (0.9 s), 1 in the flight (0.8 s); the run was killed from outside at 19:20, before the idle |
+| All of the above, full run (30 Nov, 19:26, `run-full`) | | 5.78 GB by histogram at idle | none at join (EMI's 151 s reload had young pauses of 0.23 and 0.45 s); 1 in the flight (1.7 s, inside a worldgen stall); 1 in the idle (1.1 s, when the tour opened the creative inventory); otherwise young pauses of 10 to 45 ms |
 
 The second row ran on a machine at load average about 62, so its lag numbers are pessimistic. The garbage cuts
 (DESIGN-CALLS § "The 8 GB client budget", items 8 to 10) remove the largest allocation sources JFR found:
@@ -79,6 +82,28 @@ compiled and not yet measured:
   everything once the server has started (spawn generation fills the caches hardest).
 - `TemplateExpiry` swaps the server's template map, before any level loads, for one that drops a template two minutes
   after its last use, swept every 30 s.
+
+Both are now measured (fourth row): the in-world live set fell to 5.95 GB, but the string of full collections at join
+stayed. A histogram taken during it found the cause: 13.8 million `BakedQuad`s and their vertex arrays, about 1.5 GB of
+block models. JFR traced them to More Culling, whose reload pass asks every block state for its model so it can cache
+cull shapes; under ModernFix's on-demand models that bakes all 2.27 million, and ModernFix pins each to its state through
+a soft reference that a full 8 GB heap never lets go. Exile Compat's `MORE_CULLING_LAZY_SHAPES` now fills a state's cull
+shapes the first time a face is culled against it (fifth row: two full collections at join instead of 84 to 104).
+Turning off JEI's search modes alone made no difference and was dropped; JEI's whole GUI is off instead (#1263).
+What is left at join is server lag of up to 19 s while the integrated server raises simulation distance and loads the
+spawn area on a loaded machine: no GC pause, and spread over many callers.
+
+The sixth row is the measured state with every fix in (load average about 38 from other sessions). Joining ran no full
+collection. In the idle the heap cycled between 5.7 and 7.7 GB on young collections of 10 to 45 ms. The one idle full
+collection came when the tour switched to creative and opened the inventory: vanilla then builds its creative search
+trees, about 0.6 GB of suffix arrays at once, and that burst outran G1's concurrent marking (an evacuation failure, then
+the full collection). A survival player never builds them. Two things are still not smooth, and neither is the heap:
+the flight stalls whenever world generation falls behind, because 1.21.1 generates through one serial queue (#1317);
+and the integrated server fell about 2 s behind every 80 s at idle, spread over ordinary tick work (butterflies, Enhanced
+Celestials, natural spawning), which is CPU on a shared machine, not memory. The run ended at 19:44 when Seamless Loading
+Screen crashed the client on leaving the world (#1319); Apotheosis also logged an affix error every 2 s (#1320).
+What still holds the 5.78 GB is unchanged from the third row apart from the cuts: `byte[]` 1.07 GB, EMI's
+`ItemEmiStack` 300 MB (#1263) and the 2.27 million block states.
 
 The same run also had one 174 s server stall, on the fourth leg. That one comes from how the tour moves: it teleports 64
 blocks every 4 s, and once world generation (YUNG's jigsaw structures sample terrain height for every piece) fell behind

@@ -24,7 +24,11 @@ final class TestBatteries {
 
     /** A battery of {@code capacity} FE holding {@code stored}, at absolute {@code pos}; place a lodestone there. */
     static EnergyStorage put(BlockPos pos, int capacity, int stored) {
-        EnergyStorage b = new EnergyStorage(capacity, capacity, capacity, stored);
+        return put(pos, new EnergyStorage(capacity, capacity, capacity, stored));
+    }
+
+    /** Any storage at absolute {@code pos} (a slow battery, a machine that only takes); place a lodestone there. */
+    static EnergyStorage put(BlockPos pos, EnergyStorage b) {
         AT.put(pos.immutable(), b);
         return b;
     }

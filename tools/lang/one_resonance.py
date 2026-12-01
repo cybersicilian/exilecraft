@@ -15,8 +15,13 @@ FIXED holds the screens that charge Resonance by the level since #142 (Exile Tin
 1 level per R, so a level count on them is an R count): the enchanting table, the anvil, Apothic Enchanting's tooltips
 and Apotheosis' augmenting (#738). Vanilla ships no en_us.json in a jar, so these are written as set here, not read.
 The raw-XP lines show the XP points the screen thinks it takes, which are not what is charged, so they read empty.
+Every string also gets tools/lang/power_words.py's rewording (power, not redstone signals, #1352), so this pack and
+that one never override the same key.
 """
 import glob, json, os, re, sys, zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import power_words  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 PACK = os.path.join(ROOT, "mods/exile-core/src/main/resources/resourcepacks/one_resonance")
@@ -83,6 +88,7 @@ def renamed(ns, lang):
         new = text
         for pat, rep in RULES[ns]:
             new = re.sub(pat, rep, new)
+        new = power_words.HAND.get(ns, {}).get(key) or power_words.rewrite(new)  # power, not redstone signals (#1352)
         new = NAMES.get(ns, {}).get(key, new)
         if new != text:
             out[key] = new

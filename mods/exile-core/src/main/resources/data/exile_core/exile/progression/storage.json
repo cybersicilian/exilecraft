@@ -288,7 +288,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "ae2:capacity_card",
@@ -788,7 +788,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "ae2:entropy_manipulator",
@@ -1472,7 +1472,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "ae2:magenta_covered_cable",
@@ -2241,7 +2241,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "ae2:singularity",
@@ -2851,6 +2851,16 @@
     },
     {
       "id": "exile_core:set_down_brews",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:storehouse_controller",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:storehouse_rack",
       "act": 0,
       "change": "keep"
     },

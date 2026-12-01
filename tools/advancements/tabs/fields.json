@@ -4,7 +4,7 @@
   "title": "The Fields",
   "description": "Wild plants feed me today. Fields would feed a town.",
   "icon": "minecraft:wheat_seeds",
-  "background": "minecraft:textures/block/farmland.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/fields.png",
   "opens": [
     {
       "kind": "hint",

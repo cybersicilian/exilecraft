@@ -207,7 +207,7 @@ quark,quark:carrot_crate,Quark carrot crate,block,-,Cut: one crate per crop,,,,c
 quark,quark:beetroot_crate,Quark beetroot crate,block,-,Cut: one crate per crop,,,,cut,config,farmersdelight:beetroot_crate,
 quark,quark:iron_ladder,Quark iron ladder,block,-,Cut: one iron ladder,,,,cut,config,twilightforest:iron_ladder,Twilight's is made in the overworld from iron bars and nuggets (Act 1)
 quark,recipe:quark:tweaks/crafting/utility/misc/dispenser_bow,Dispenser from a bow,recipe,-,Removed: uses a vanilla bow,,,,cut,datapack,the vanilla dispenser recipe,
-quark,recipe:quark:oddities/crafting/tiny_potato_no_heart,Tiny potato from diamond or emerald,recipe,-,Removed: emeralds and Act 6 diamonds,,,,cut,datapack,recipe:quark:oddities/crafting/tiny_potato_heart,
+quark,recipe:quark:oddities/crafting/tiny_potato_no_heart,Tiny potato from diamond or emerald,recipe,-,Removed: emeralds and Act 6 diamonds,,,,cut,datapack,"quark:tiny_potato (the heart recipe, recipe:quark:oddities/crafting/tiny_potato_heart, stays)",
 quark,mob:quark:crab,Crab,mob,0,Beaches,,,,keep,none,,Fauna: drops crab legs (food) and shells. Bestiary entry owed (#18)
 quark,mob:quark:shiba,Shiba,mob,0,Mountains; tamed with bones,,,,keep,none,,Pet: fetches items
 quark,mob:quark:stoneling,Stoneling,mob,1,Caves below y 0,,,,loot,datapack,,"Carry loot: no diamonds, emeralds (copper coins instead), lapis, gold, golden apples or horse armor. No pathfinder quill drop"

@@ -1,0 +1,9 @@
+{
+  "_note": "The carpenter's shop (#1187, docs/workshops.md): Construction's room has no table. Its hub is Chipped's carpenter's table (bench), worked as before; the room is what touches it, or touches a block that does, by the tags workshop/carpenter/*: the crafting stumps and the workbench (grid) and the shared chests, barrels and cabinets (storage). At a stump or workbench in a shop, the recipe rack reads every shelf of the room, however far along the wall, besides the storage in the station's reach. No workshop recipes, no heat kind: planks stay at the stump (the Act 0 guard), furniture at the stump and workbench, so nothing new is required.",
+  "skill": "construction",
+  "skills": [
+    "construction"
+  ],
+  "heat": false,
+  "max_blocks": 48
+}

@@ -192,7 +192,7 @@ public final class MachineWrench {
     }
 
     /** Tells the block's network its stress impact changed (Overclock doubles it). */
-    static void refreshStress(Level level, BlockPos pos) {
+    public static void refreshStress(Level level, BlockPos pos) {
         if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof KineticBlockEntity k && k.hasNetwork()) {
             k.getOrCreateNetwork().updateStressFor(k, k.calculateStressApplied());
         }

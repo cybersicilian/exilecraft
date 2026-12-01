@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (gear family): Ultimine's range comes from the Mining skill (skills-and-perks.md).
+# Exilecraft (gear family): Ultimine's range comes from the Mining skill (skills-and-perks.md).
 # Exile Core adds to ftbultimine:max_blocks_modifier by Mining level (10 = 3 ... 99 = 64; rules UltimineRange, #932).
 {
 	costs_limits: {

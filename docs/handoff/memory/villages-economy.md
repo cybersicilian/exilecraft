@@ -9,7 +9,7 @@ metadata:
 Ian 2026-11-28: Eco/RuneScape-style village economy shaping villager behavior, tied to skills, meals, housing.
 
 Design in plan doc section "Villages and the economy":
-- New mod Exile Commons (working name), depends on Exile Core (skills, meals/nutrition, room scanner); see [[friendsgiving-mc-27]].
+- New mod Exile Commons (working name), depends on Exile Core (skills, meals/nutrition, room scanner); see [[exilecraft]].
 - One population: villagers + Exile Frontier town folk share one settlement ledger and mood ([[terraria-track]]).
 - Agreed with Frontier thread 2026-11-28: Commons exposes settlement-for-room, register-resident, resident-terms (price multiplier + mood). Frontier dropped its own +/-20% price rule; flat prices until Commons ships.
 - Prices = base x clamp((target/stock)^0.6, 0.25, 4), target 4 days of use.

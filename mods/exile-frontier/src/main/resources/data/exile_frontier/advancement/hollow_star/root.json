@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.root"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.root.desc"
+    },
+    "frame": "task",
+    "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root",
+          "exile_frontier:above_the_sky/dragons_breath",
+          "exile_frontier:above_the_sky/orbit",
+          "exile_frontier:above_the_sky/moon",
+          "exile_frontier:above_the_sky/star_radar",
+          "exile_frontier:above_the_sky/spatial",
+          "exile_frontier:above_the_sky/siege_loom",
+          "exile_frontier:above_the_sky/cannon_walker",
+          "exile_frontier:above_the_sky/drill_abbot"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

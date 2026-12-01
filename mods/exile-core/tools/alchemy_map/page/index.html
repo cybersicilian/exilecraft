@@ -1,0 +1,156 @@
+<title>Exile Alchemy Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: an alchemist's chart. The brew map is the hero (chart or 3D cauldron left, reading panel right), the roster's tables below */
+:root{
+  --bg:#eef2ee; --paper:#f8faf7; --ink:#1c2a27; --muted:#5b6c67; --rule:#cdd8d3;
+  --verdigris:#2f7d6d; --flask:#b0384f; --draught:#2f7d6d; --coating:#b7791f; --proposed:#6a4fb3; --fresh:#2a62b8;
+  --curdle:#3b3242; --chart:#e3ebe6; --chart-line:#c3d1ca; --far:#d9cfe9; --deep:#b9cdd0;
+  --f-body:"Alegreya",Georgia,"Times New Roman",serif; --f-label:"Alegreya Sans SC","Gill Sans","Trebuchet MS",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111a18; --paper:#16211f; --ink:#e4ece8; --muted:#97aaa4; --rule:#2a3a36;
+  --verdigris:#5fbfa9; --flask:#e1687f; --draught:#5fbfa9; --coating:#e0a547; --proposed:#a68ef0; --fresh:#7fb0f0;
+  --curdle:#05070a; --chart:#1a2826; --chart-line:#2c3f3b; --far:#2a2440; --deep:#0c1514; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111a18; --paper:#16211f; --ink:#e4ece8; --muted:#97aaa4; --rule:#2a3a36;
+  --verdigris:#5fbfa9; --flask:#e1687f; --draught:#5fbfa9; --coating:#e0a547; --proposed:#a68ef0; --fresh:#7fb0f0;
+  --curdle:#05070a; --chart:#1a2826; --chart-line:#2c3f3b; --far:#2a2440; --deep:#0c1514; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-label);font-weight:700;letter-spacing:.02em;text-wrap:balance;margin:0}
+h1{font-size:2.3rem;line-height:1.1}
+h2{font-size:1.45rem;border-bottom:1px solid var(--rule);padding-bottom:6px}
+h3{font-size:1.05rem}
+p{margin:0;max-width:68ch}
+.lede{display:grid;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-label);font-size:.95rem;color:var(--muted)}
+.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
+.compass{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.chartrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.chartrow{grid-template-columns:1fr}}
+.chartbox{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px;display:grid;gap:10px;min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tab{font-family:var(--f-label);font-size:.95rem;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:4px;padding:4px 10px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--verdigris);color:var(--paper);border-color:var(--verdigris)}
+.view .tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tab:focus-visible,.toggle input:focus-visible,tr[tabindex]:focus-visible,canvas:focus-visible{outline:2px solid var(--proposed);outline-offset:2px}
+.toggle{font-family:var(--f-label);font-size:.9rem;color:var(--muted);display:flex;gap:4px;align-items:center}
+.spacer{flex:1}
+svg.map,canvas.cauldron{width:100%;height:auto;display:block;max-width:100%;aspect-ratio:1/1}
+canvas.cauldron{cursor:grab;touch-action:none;border-radius:4px}
+canvas.cauldron.drag{cursor:grabbing}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--f-label);font-size:.85rem;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.hint{font-size:.9rem;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px;display:grid;gap:12px;min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.panel .kind{font-family:var(--f-label);font-size:.85rem;letter-spacing:.06em}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.95rem}
+.panel dt{font-family:var(--f-label);color:var(--muted)}
+.panel dd{margin:0}
+.pill{display:inline-block;font-family:var(--f-label);font-size:.78rem;border-radius:999px;padding:1px 8px;border:1px solid currentColor}
+.k-flask{color:var(--flask)} .k-draught{color:var(--draught)} .k-coating{color:var(--coating)} .k-prop{color:var(--proposed)} .k-fresh{color:var(--fresh)}
+.tablebox{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--f-label);font-weight:700;color:var(--muted);position:sticky;top:0;background:var(--paper)}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+tr[tabindex]{cursor:pointer} tr[tabindex]:hover td{background:var(--chart)}
+.mono{font-family:var(--f-mono);font-size:.8rem}
+.muted{color:var(--muted)}
+.section{display:grid;gap:14px}
+.notes{display:grid;gap:8px;padding-left:1.1em;margin:0;max-width:80ch}
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter input[type=search]{font:inherit;font-size:.95rem;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);min-width:0;width:16rem;max-width:100%}
+.grp td{font-family:var(--f-label);font-weight:700;background:var(--chart);color:var(--ink)}
+.up{color:var(--verdigris)} .down{color:var(--flask)}
+@media (prefers-reduced-motion:no-preference){.node{transition:r .15s}}
+</style>
+<div class="wrap">
+<header class="lede">
+  <h1>Exile Alchemy Map</h1>
+  <p>The cauldron's surface is the recipe. North is restorative, east stimulant, south toxic, west volatile; every ingredient's path heads toward its properties, so the chemistry is the map. Grind to lengthen a path, stir to follow it, ladle back toward the centre, salt to rotate, and pump the bellows on a node to brew it. Every node is read from Exile Core's tables as of 1 December.</p>
+  <p>The cauldron has depth (#1219). Herbs and creatures steer across the surface; reagents lift or sink the brew: light ash, lime and char lift it, metals and their salts sink it, and the six fantasy elements carry it furthest, out toward their regions. Every potion is a field around its point, and only position decides what brews: any recipe that gets there makes it, and between two fields the brew takes weaker versions of both. Ten core ingredients, one even step each, get you into the neighbourhood. Depth clamps to half the inner radius of each base.</p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section class="chartrow" aria-label="Brew map">
+  <div class="chartbox">
+    <div class="controls" role="group" aria-label="Base" id="tabs"></div>
+    <div class="controls">
+      <div class="controls view" role="group" aria-label="View">
+        <button class="tab" id="v3d" data-view="3d" aria-pressed="true">3D cauldron</button>
+        <button class="tab" id="v2d" data-view="2d" aria-pressed="false">Flat chart</button>
+      </div>
+      <span class="spacer"></span>
+      <label class="toggle"><input type="checkbox" id="showprop" checked> Ring newer brews</label>
+      <label class="toggle"><input type="checkbox" id="showlabels"> Labels</label>
+    </div>
+    <span class="hint" id="basenote"></span>
+    <div id="pane3d">
+      <canvas class="cauldron" id="cv" tabindex="0" aria-label="3D brew map for the selected base. Drag or use the arrow keys to turn it; click a globule to read it."></canvas>
+    </div>
+    <div id="pane2d" hidden><svg class="map" id="map" role="img" aria-label="Brew map for the selected base"></svg></div>
+    <div class="controls" id="ctl3d">
+      <div class="controls view" role="group" aria-label="Camera">
+        <button class="tab" data-cam="tilt" aria-pressed="true">Tilted</button>
+        <button class="tab" data-cam="side" aria-pressed="false">Side on</button>
+        <button class="tab" data-cam="top" aria-pressed="false">From above</button>
+      </div>
+      <span class="spacer"></span>
+      <label class="toggle"><input type="checkbox" id="spin" checked> Turn slowly</label>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--flask)"></span>Flask or flask property</span>
+      <span><span class="dot" style="background:var(--draught)"></span>Draught, tonic or curse</span>
+      <span><span class="dot" style="background:var(--coating)"></span>Coating</span>
+      <span><span class="dot" style="border:2px dashed var(--proposed)"></span>Wave 2</span>
+      <span><span class="dot" style="border:2px solid var(--fresh)"></span>New since the last map</span>
+      <span><span class="dot" style="background:var(--curdle)"></span>Curdle (spoils to sludge)</span>
+    </div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</section>
+
+<section class="section">
+  <h2>Reagent depth</h2>
+  <p>These legs are walked when the ingredient is fully ground. Reagents move only up or down, except the six fantasy reagents, which also carry the brew 18 units toward their far region; the element salts from the Chemist's lab keep their heading across the surface and add a vertical leg. A brew's depth is the sum of its legs, so any reagents that add up to the same depth reach the same potion, and two can cancel: the Round-trip draught pairs Nullium with Resonium and sits on the surface. Salt turns the brew about the vertical axis and leaves depth alone.</p>
+  <div class="tablebox"><table><thead><tr><th>Reagent</th><th>Stands in now</th><th class="num">Vertical leg</th><th>Why it moves that way</th><th>Brews it moves</th></tr></thead><tbody id="rt"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>Terraria coverage</h2>
+  <p>Every Terraria potion, flask and teleport brew has a counterpart; none is dropped. Players never see the Terraria names. Click a row to find it on the map.</p>
+  <div class="filter"><input type="search" id="tq" placeholder="Filter: name, ingredient, act…" aria-label="Filter the Terraria table"><span class="muted" id="tcount"></span></div>
+  <div class="tablebox"><table id="tt"><thead><tr><th>Terraria</th><th>Ours</th><th>Kind</th><th>What it does</th><th>Key ingredients</th><th>Base</th><th class="num">Act</th><th>In game</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>Every brew</h2>
+  <p id="allnote">Grouped by base. "Works now" means Exile Core handles the effect. "Recorded" means the brew is drunk and timed, and waits for the system that reads it. "Needs its system" is an instant action that cues a refusal until then.</p>
+  <div class="filter"><input type="search" id="aq" placeholder="Filter all brews…" aria-label="Filter all brews"><label class="toggle"><input type="checkbox" id="onlynew"> New since the last map only</label><span class="muted" id="acount"></span></div>
+  <div class="tablebox"><table id="at"><thead><tr><th>Brew</th><th>Kind</th><th>What it does</th><th>Key ingredients</th><th class="num">Depth</th><th class="num">Act</th><th>In game</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>Ingredients</h2>
+  <p>Most ingredients are still vanilla or other-mod stand-ins until the flora, fauna and chemistry threads add the real species and reagents (#1127). The path is where a fully ground ingredient takes the marker from the centre; depth is its vertical leg. Mob drops from Alex's Mobs, Friends and Foes, Ender Zoology, Enderman Overhaul, Twilight Forest and Quark now have jobs here (#1133, #972).</p>
+  <div class="filter"><input type="search" id="iq" placeholder="Filter ingredients…" aria-label="Filter the ingredient table"><span class="muted" id="icount"></span></div>
+  <div class="tablebox"><table id="it"><thead><tr><th>Ingredient</th><th>Stands in now</th><th>Path heads</th><th class="num">Reach</th><th class="num">Depth</th><th>Grows / blooms</th><th>Used in</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>Finishes at the bench</h2>
+  <div class="tablebox"><table><thead><tr><th>Finish</th><th>Added ingredient (design)</th><th>Stands in now</th><th>Effect</th><th>Trade-off</th><th class="num">Act</th></tr></thead><tbody id="ft"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What's left</h2>
+  <ul class="notes" id="left"></ul>
+</section>
+</div>
+<script src="data.js"></script>
+<script src="view3d.js"></script>
+<script src="app.js"></script>

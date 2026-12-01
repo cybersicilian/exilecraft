@@ -1,0 +1,273 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:almond_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:alpine_birch_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:arolla_pine_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:aspen_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:avocado_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:baobab_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:bayberry_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:blue_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:canopy_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:cashew_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:chestnut_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:cinnamon_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:coconut_palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:cypress_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:darkwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:date_palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:durian_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:ebony_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:echo_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:fan_palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:fig_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:fir_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:goety_pine_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:golden_larch_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:golden_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:green_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:grongle_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:hawberry_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:hazelnut_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:kiwi_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:larch_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:lemon_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:lychee_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:macadamia_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:mango_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:mangosteen_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:maple_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:marsh_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:meadow_pine_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:nut_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:orange_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:orange_maple_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:peach_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:peanut_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:pear_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:pecan_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:persimmon_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:pistachio_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:purple_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:rainbow_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:red_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:red_maple_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:rotten_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:rubber_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:skyroot_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:smogstem_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:swamp_cypress_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:swamp_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:thieves_mango_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_mangrove_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:walnut_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:wigglewood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:windswept_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:yellow_maple_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:yellow_meadow_pine_leaves",
+      "required": false
+    }
+  ]
+}

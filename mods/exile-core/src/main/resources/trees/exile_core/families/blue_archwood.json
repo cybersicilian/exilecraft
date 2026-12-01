@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "ars_nouveau",
+  "common_species": "exile_core:blue_archwood",
+  "common_leaves": "exile_core:blue_archwood",
+  "primitive_log": "ars_nouveau:blue_archwood_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Cascading Archwood"
+  },
+  "primitive_stripped_log": "ars_nouveau:stripped_blue_archwood_log"
+}

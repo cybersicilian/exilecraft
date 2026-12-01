@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.world.DropFreeBuild;
 import java.util.Comparator;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -65,6 +66,7 @@ public final class FoundryWorld {
                 buildFoundry(server, town);
             }
         }
+        WakeDevices.retrofit(server, town); // a hall built before the Specimen Glass and the Reckoning Board
         prepareNetherLanding(server, town);
     }
 
@@ -104,16 +106,19 @@ public final class FoundryWorld {
         long started = Util.getMillis();
         ExileFrontier.LOG.info("Building the Sunken Foundry at the world's center");
         overworld.getChunk(0, 0); // make sure the center is generated before reading its height
-        FoundryBuilder.Layout layout = new FoundryBuilder(overworld).build();
+        // Carving the hall and its grove breaks the plants around them; none of that may litter the spawn.
+        FoundryBuilder.Layout layout = DropFreeBuild.run(overworld, () -> new FoundryBuilder(overworld).build());
         town.recordFoundry(layout.keeper(), layout.descent());
         town.recordSeals(layout.seals(), layout.top(), layout.bottom());
         CryoData.get(server).recordPods(layout.pods());
+        WakeDevices.built(town);
         // The Wake Hall is where the world starts and where you come back to without a bed.
         overworld.setDefaultSpawnPos(layout.spawn(), 180.0F);
         overworld.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, server);
         seat(overworld, BoundCaptives.ARCHIVIST, layout.archivist());
         seat(overworld, BoundCaptives.MECHANIST, layout.mechanist());
-        WakeGrove.ensure(overworld, new BlockPos(0, layout.spawn().getY(), FoundryBuilder.WAKE_R));
+        DropFreeBuild.run(overworld,
+                () -> WakeGrove.ensure(overworld, new BlockPos(0, layout.spawn().getY(), FoundryBuilder.WAKE_R)));
         ExileFrontier.LOG.info("Built the Sunken Foundry in {} ms", Util.getMillis() - started);
     }
 

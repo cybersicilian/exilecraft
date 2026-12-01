@@ -32,7 +32,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:ender_dragon/dragon_falls"
+          "exile_frontier:above_the_sky/dragons_breath"
         ],
         "any": false
       }

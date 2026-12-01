@@ -15,6 +15,8 @@ public final class WildFeatures {
     public static final DeferredHolder<Feature<?>, RedwoodFeature> REDWOOD = FEATURES.register("redwood", RedwoodFeature::new);
     /** The microbiomes' one feature (#503): a landform drawn from data (LandformConfig). */
     public static final DeferredHolder<Feature<?>, LandformFeature> LANDFORM = FEATURES.register("landform", LandformFeature::new);
+    /** A rich ore deposit under its surface tell (#1271): what a Satiscraftory miner is worth placing on. */
+    public static final DeferredHolder<Feature<?>, DepositFeature> DEPOSIT = FEATURES.register("deposit", DepositFeature::new);
 
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENTS =
             DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, ExileWilderness.MODID);

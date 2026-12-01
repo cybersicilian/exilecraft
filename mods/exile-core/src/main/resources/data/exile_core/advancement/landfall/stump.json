@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/hands",
+  "parent": "exile_core:landfall/first_night",
   "display": {
     "icon": {
       "id": "exile_core:oak_crafting_stump"
@@ -30,6 +30,16 @@
         "match": "minecraft:stick",
         "count": 4
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/hands",
+          "exile_core:landfall/first_night"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -38,6 +48,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

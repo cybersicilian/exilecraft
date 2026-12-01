@@ -6,7 +6,8 @@
     { "item": "minecraft:magma_cream" },
     { "item": "minecraft:magma_cream" },
     { "item": "minecraft:magma_cream" },
-    { "item": "minecraft:magma_cream" }
+    { "item": "minecraft:magma_cream" },
+    { "tag": "c:ingots/cobalt" }
   ],
   "result": { "id": "exile_frontier:kindled_crucible", "count": 1 }
 }

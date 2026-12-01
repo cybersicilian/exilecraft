@@ -3,13 +3,61 @@
   "mod": "exile_frontier",
   "act": 8,
   "title": "The Ender Dragon",
-  "description": "The Dragon is dead and the outer islands are open. The world is harder for it.",
+  "description": "A star over the beacon, rockets bound for the rocks in the sky, and at the end of everything a dragon circling an island.",
   "icon": "minecraft:dragon_egg",
-  "background": "minecraft:textures/block/end_stone.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
   "nodes": {
+    "nether_star": {
+      "frame": "goal",
+      "icon": "minecraft:nether_star",
+      "title": "The Star",
+      "description": "It fell out of the Wither still burning, a star the size of my fist. Everything that runs for ever starts with one.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:nether_star"
+        }
+      ]
+    },
+    "beacon": {
+      "parent": "nether_star",
+      "frame": "goal",
+      "icon": "minecraft:beacon",
+      "title": "A Light Upward",
+      "description": "Glass, obsidian and the star. On a stepped base of metal it should throw light straight into the sky.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:beacon"
+        }
+      ]
+    },
+    "network": {
+      "parent": "nether_star",
+      "frame": "goal",
+      "icon": "ae2:certus_quartz_crystal",
+      "title": "The Network",
+      "description": "The star at its heart, a controller hums, and drives full of cells hold more than any room of chests. The network knows where everything is.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:controller"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "ae2:drive"
+        }
+      ],
+      "flags": [
+        "me_network"
+      ]
+    },
     "eyes": {
       "after": [
-        "exile_frontier:wither/wither_falls"
+        "nether_star"
       ],
       "icon": "minecraft:ender_eye",
       "title": "Eyes in the Frame",
@@ -39,6 +87,60 @@
         }
       ]
     },
+    "shipyard": {
+      "frame": "goal",
+      "required": true,
+      "icon": "celestech:rocket_shipyard",
+      "title": "A shipyard",
+      "description": "There are rocks in the sky worth mining and no one to fly to them. A yard for small rockets, and a tablet to plan where they go, would send them up without me.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "celestech:rocket_shipyard"
+        },
+        {
+          "kind": "have",
+          "match": "celestech:mission_tablet"
+        }
+      ],
+      "after": [
+        "nether_star"
+      ]
+    },
+    "reactor": {
+      "after": [
+        "exile_frontier:wither/current"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "oritech:reactor_controller",
+      "title": "Fission",
+      "description": "Some ore stays warm in my hand. Packed into rods behind thick walls, it would give more power than any engine, and punish carelessness.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "oritech:reactor_controller"
+        }
+      ]
+    },
+    "airship": {
+      "after": [
+        "exile_frontier:foundry_keeper/balloon"
+      ],
+      "required": false,
+      "icon": "aeronautics:levitite",
+      "title": "Airship",
+      "description": "Hot air sinks when the burner dies. A stone that floats on its own would hold a ship up with nothing burning.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "aeronautics:levitite|aeronautics:pearlescent_levitite"
+        }
+      ]
+    },
     "dragon_falls": {
       "parent": "eyes",
       "frame": "challenge",
@@ -57,91 +159,11 @@
       ],
       "flags": [
         "hardmode"
-      ]
-    },
-    "outer_end": {
-      "parent": "dragon_falls",
-      "icon": "minecraft:shulker_shell",
-      "title": "The Outer Islands",
-      "description": "Past the gateway, cities of purple stone float over the void, kept by shells that pin you to the air.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "minecraft:shulker_shell",
-          "count": 2
-        },
-        {
-          "kind": "have",
-          "match": "minecraft:dragon_breath"
-        }
-      ]
-    },
-    "void_worm": {
-      "parent": "outer_end",
-      "frame": "challenge",
-      "required": false,
-      "icon": "alexsmobs:void_worm_eye",
-      "title": "The Void Worm",
-      "description": "Out past the islands something long moves through the empty dark, and it comes back through holes it tears in the air.",
-      "criteria": [
-        {
-          "kind": "kill",
-          "match": "alexsmobs:void_worm"
-        }
-      ]
-    },
-    "shipyard": {
-      "parent": "dragon_falls",
-      "frame": "goal",
-      "required": false,
-      "icon": "celestech:rocket_shipyard",
-      "title": "A shipyard",
-      "description": "There are rocks in the sky worth mining and no one to fly to them. A yard for small rockets, and a tablet to plan where they go, would send them up without me.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "celestech:rocket_shipyard"
-        },
-        {
-          "kind": "have",
-          "match": "celestech:mission_tablet"
-        }
-      ]
-    },
-    "reactor": {
-      "parent": "dragon_falls",
-      "after": [
-        "exile_frontier:wither/current"
       ],
-      "frame": "goal",
-      "required": false,
-      "icon": "oritech:reactor_controller",
-      "title": "Fission",
-      "description": "Some ore stays warm in my hand. Packed into rods behind thick walls, it would give more power than any engine, and punish carelessness.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "oritech:reactor_controller"
-        }
-      ]
-    },
-    "airship": {
-      "parent": "dragon_falls",
       "after": [
-        "exile_frontier:foundry_keeper/balloon"
-      ],
-      "required": false,
-      "icon": "aeronautics:levitite",
-      "title": "Airship",
-      "description": "Hot air sinks when the burner dies. A stone that floats on its own would hold a ship up with nothing burning.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "aeronautics:levitite|aeronautics:pearlescent_levitite"
-        }
+        "beacon",
+        "network",
+        "shipyard"
       ]
     }
   }

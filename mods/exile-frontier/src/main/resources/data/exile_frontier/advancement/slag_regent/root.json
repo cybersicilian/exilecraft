@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.slag_regent.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/basalt_side.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false
@@ -21,9 +21,10 @@
       "conditions": {
         "advancements": [
           "exile_frontier:foundry_keeper/root",
+          "exile_frontier:foundry_keeper/gearwork_heart",
           "exile_frontier:foundry_keeper/sealed_door",
-          "exile_frontier:foundry_keeper/keeper",
-          "exile_frontier:foundry_keeper/scorchsteel"
+          "exile_frontier:foundry_keeper/steel",
+          "exile_frontier:foundry_keeper/keeper"
         ],
         "any": false
       }

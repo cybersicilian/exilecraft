@@ -1,0 +1,6 @@
+{
+  "only_if_loaded": "goety",
+  "primitive_leaves": "goety:windswept_leaves",
+  "cell_kit": "dynamictrees:acacia",
+  "smother": 2
+}

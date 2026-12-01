@@ -40,6 +40,7 @@ playthrough to say (grep `Dropped action-bar text` in `logs/latest.log`); those 
 | `Cue.glance(player, pos, Gauge, share, holds...)` | how far along | a brass dial over the block, filled to `share`, tinted by `Gauge` (HEAT, FILL, FUEL, WATER, PROGRESS...), the held item in its face |
 | `Cue.mark(player, pos)` | point at a spot | a silent dust puff (a kiln's unlined side, the cold hearth under a crucible) |
 | `Cue.done(level, pos)` / `Cue.took` / `Cue.burst` | it worked | shared sounds and motes for everyone near |
+| `Cue.stirred(level, pos)` | a vessel was stirred | a paddle-through-water slosh and splashes over it, for everyone near |
 | `Cue.spent(player)` | out of calories | the calorie bar shudders |
 | `Cue.of(tag)` | a ghost of "anything in this tag" | up to eight tag members, cycling |
 

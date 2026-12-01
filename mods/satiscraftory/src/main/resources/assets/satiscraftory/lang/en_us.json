@@ -31,10 +31,11 @@
   "key.category.satiscraftory.building": "Satiscraftory Building",
   "key.satiscraftory.open_build_menu": "Open Build Menu",
 
-  "satiscraftory.invalid_placement_for_miner": "Miner must be placed on a Resource Node",
-  "satiscraftory.node_already_occupied": "This node is already occupied by another Miner",
+  "satiscraftory.miner.too_lean": "Too lean to mine: the scanner reads %s ore below (a miner needs %s). Rich ground lies far out, under rocks stained with ore",
+  "satiscraftory.miner.ground_taken": "Another Miner already reads this ground",
+  "satiscraftory.miner.scan": "Scanned %s %s ore below: %s a minute",
 
-  "satiscraftory.build_gun.missing_materials": "Missing materials for %s",
+  "satiscraftory.build_gun.missing_materials": "Not enough %s to place: craft it at the bench",
   "satiscraftory.build_gun.currently_building": "Currently building:",
   "satiscraftory.build_gun.mark_for_demolition": "Click to mark for demolition:",
   "satiscraftory.build_gun.marked_for_demolition": "Marked for demolition (%s/%s):",
@@ -60,5 +61,5 @@
   "satiscraftory.configuration.demolitionRefundPercent": "Demolition Refund Percent",
   "satiscraftory.configuration.generateResourceNodes": "Generate Resource Nodes",
   "satiscraftory.configuration.resourceScannerRange": "Resource Scanner Range",
-  "satiscraftory.resource_scanner.no_nodes_found": "No known %s nodes within range"
+  "satiscraftory.resource_scanner.no_ore_found": "No %s in the ground within range"
 }

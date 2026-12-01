@@ -1,6 +1,6 @@
 # Exile Command
 
-The Command Post, for the Friendsgiving 2027 pack (NeoForge 21.1, Minecraft 1.21.1). From a post high in a town, a
+The Command Post, for the Exilecraft pack (NeoForge 21.1, Minecraft 1.21.1). From a post high in a town, a
 player opens a tactical view and directs their townspeople anywhere the post can see. Design:
 [docs/invasions-and-command.md](../../docs/invasions-and-command.md).
 
@@ -29,13 +29,15 @@ player opens a tactical view and directs their townspeople anywhere the post can
   | Right click | Move to the ground, or attack a hostile; **shift** queues the move after the current waypoints |
   | A, then left click | Attack-move: walk there, fighting hostiles met within 8 blocks, then carry on |
   | P, then left click | Patrol between where the unit stands and there, fighting what it meets |
+  | F, then left click | Volley (#1048): units with a bow or crossbow loose together at the spot every 30 ticks in a high arc, walking nearer first if it is over 24 blocks off; the rest hold. Refused with none, or off the town's land |
+  | B, then left click | Shield wall (#1048): units with an off-hand shield line up through the spot square to the camera's facing (shoulder to shoulder), raise shields that way and hold without chasing; the rest hold in ranks a block behind. Losing the shield or a new order breaks it |
   | V | Step the selection's stance: aggressive (chases within 16), defensive (6, the old hold), passive (never fights) |
   | H / R | Hold where it stands / release to its own routine |
   | Ctrl+1-9 / 1-9 | Make or refill the town's squad N from the selection / select squad N in sight (twice quickly: look at it) |
   | Right click an in crate | With one squad selected: that Work Crate (chalked "in") becomes the squad's supply |
   | . / Ctrl+A | Select the next idle unit and look at it / select every unit in sight |
   | Tab | The roster |
-  | Esc | Cancel an armed A or P, else leave |
+  | Esc | Cancel an armed A, P, F or B, else leave |
 
   Paths: each ordered unit's waypoints are drawn as a dotted line. A unit last ordered by another commander has an
   orange ring. A unit in sight that is hurt shows a pulsing red ring, or a red arrow at the screen's edge pointing
@@ -120,12 +122,19 @@ Ours, not theirs: the fog is the post's line of sight, not a match's explored ma
 camera (ours is perspective, since Sodium and Iris cull and shade from the projection), factions, buildings,
 resources, the minimap, production and the match flow.
 
+The volley and shield-wall orders and the town's squads with upkeep are ideas from talhanation's
+[Villager Recruits](https://www.curseforge.com/minecraft/mc-mods/recruits) (All Rights Reserved), which Ian named as
+the RTS mode's inspiration (docs/invasions-and-command.md § "From Villager Recruits"). None of its code is used; ours
+gives the orders only from the post, on the town's land.
+
 ## Build and test
 
 From the repo root: `./gradlew :exile-command:build` (JUnit: formation, selection box, elevation, double tap,
-the waypoint queue, stances) and `./gradlew :exile-command:runGameTestServer` (the elevation rule, no orders through a
+the waypoint queue, stances; the volley arc and beat and the wall's line are `exile-rules` `command/Volley` and
+`ShieldWall`, tested there) and `./gradlew :exile-command:runGameTestServer` (the elevation rule, no orders through a
 wall, move, attack, orders outlasting the session and a reload, two commanders on one post, release; `RtsGameTest`:
-queued waypoints in order, attack-move fighting on the way, passive never striking, role changes needing a session;
+queued waypoints in order, attack-move fighting on the way, passive never striking, role changes needing a session,
+a volley raining on an empty spot, a shield wall blocking a skeleton's arrows, a volley refused off the town's land;
 plus the roles' own tests). Core and Commons are on the dev
 runtime classpath.
 
