@@ -40,7 +40,12 @@ from jsDelivr through the import map. There are no other dependencies.
 | `js/paint.js`, `js/ink.js` | the map texture: wash, hillshade, water-lines and marks sized on the ball | display only | none |
 | `js/scene.js`, `js/furniture.js`, `js/ui.js`, `js/main.js`, `globe.html` | the 3D view, the brass stand, the panels and the page | display only | none |
 
-What is stand-in rather than exact is listed in the page's "What is exact and what is simulated" section. The ore
+What is stand-in rather than exact is listed in the page's "What is exact and what is simulated" section. The
+terrain stand-in is tuned (`CONTINENTS` in `js/terrain.js`) to the 2026-12-01 export of the real generator
+(`pack-run/worldmap/site/worldmap.json`): about 60% of the ball is sea, ring by ring as in the game, and land heights
+match its spread. Each seed's sea offset is set from 4,000 even points on the ball. `js/drainage.js` gives each lake
+one outlet (`oneOutlet`). The pack's `DrainagePlan` still lacks this (#1625), so there a lake below its brim pours out
+as a sheet of parallel streams. The ore
 rows are copied from `ore_table.json`, so update `js/ores.js` when `datapacks/tools/gen_ores.py` changes.
 
 ## Rules for editing
