@@ -97,8 +97,13 @@ final class Succession {
         contest(x, h, heir, ev, busy);
     }
 
+    /**
+     * Only an independent title is contested by war: its top after the fold is itself, held by the heir's house, so
+     * the war is never moot. A claim on a vassal title waits for {@link Wars} to press it against the realm's house.
+     */
     private static void contest(Ctx x, Holding h, Person heir, HeirSucceeded ev, Set<HouseId> busy) {
         Index ix = x.ix;
+        if (h.liege().isPresent() || busy.contains(heir.house())) return;
         long backing = ix.power(ix.top(h));
         HouseId best = null;
         long bestPower = -1;
@@ -106,7 +111,9 @@ final class Succession {
             if (!c.on().equals(h.id()) || c.house().equals(heir.house()) || busy.contains(c.house())) continue;
             Optional<Person> ruler = ix.ruler(c.house());
             Optional<Holding> realm = ix.realm(c.house());
-            if (ruler.isEmpty() || realm.isEmpty() || !ruler.get().has(TraitTag.AMBITIOUS)) continue;
+            // A claimant whose own ruler is dead is itself mid-succession and may not hold its realm after the fold.
+            if (ruler.isEmpty() || realm.isEmpty() || !ruler.get().alive()) continue;
+            if (!ruler.get().has(TraitTag.AMBITIOUS)) continue;
             if (x.player(c.house()) || x.rel().warOf(c.house()).isPresent()) continue;
             if (x.rel().allied(c.house(), heir.house())) continue;
             long p = ix.power(realm.get());
@@ -137,11 +144,13 @@ final class Succession {
                     liegeHolder, h.liege(), 0, h.titheRatePermille(), 60, Why.LIEGE_TOOK));
         } else if (h.rank() == Rank.BARONY) {
             Culture cu = ix.culture(h.culture());
-            House house = new House(new HouseId(x.newId()), cu.id(), "house." + cu.names().houses()
-                    .get(x.pick(h.id().v(), 3, Math.max(1, cu.names().houses().size()))),
+            String key = cu.names().houseKey(x.pick(h.id().v(), 3, Math.max(1, cu.names().houses().size())),
+                    houseKeys(x));
+            House house = new House(new HouseId(x.newId()), cu.id(), key,
                     Double.doubleToLongBits(x.roll(h.id().v(), 4)), false, x.turn, 0);
             Person.Sex sex = x.roll(h.id().v(), 5) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
-            Person founder = new Person(new PersonId(x.newId()), house.id(),
+            PersonId fid = new PersonId(x.newId());
+            Person founder = new Person(fid, house.id(), x.given(cu, fid.v()),
                     x.turn - x.t.adultTurns() - x.pick(h.id().v(), 6, 40), 0, sex, Optional.empty(), Optional.empty(),
                     Optional.empty(), EnumSet.of(Vitals.rolled(x, cu, h.id().v())), List.of(), Optional.empty());
             x.emit(new HouseRaised(x.head(40, seat, house.id().v(), founder.id().v()), house, founder));
@@ -158,6 +167,14 @@ final class Succession {
                     .ifPresent(s -> x.claim(s.house(), h.id(), Claim.Kind.MARRIAGE, 1, x.events()
                             .get(x.events().size() - 1).cause()));
         }
+    }
+
+    /** Every house name in use, ended houses and those raised earlier this step included. */
+    private static Set<String> houseKeys(Ctx x) {
+        Set<String> used = new HashSet<>();
+        for (House h : x.ix.s.houses()) used.add(h.nameKey());
+        for (var e : x.events()) if (e instanceof HouseRaised r) used.add(r.house().nameKey());
+        return used;
     }
 
     private static void endHouses(Ctx x) {

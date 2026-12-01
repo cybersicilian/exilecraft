@@ -88,7 +88,8 @@ final class Vitals {
         inherit(x, f, 4, traits);
         traits.add(rolled(x, cu, m.id().v()));
         Person.Sex sex = x.roll(m.id().v(), 6) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
-        Person child = new Person(new PersonId(x.newId()), house, x.turn, 0, sex, Optional.of(m.id()),
+        PersonId cid = new PersonId(x.newId());
+        Person child = new Person(cid, house, x.given(cu, cid.v()), x.turn, 0, sex, Optional.of(m.id()),
                 Optional.of(f.id()), Optional.empty(), traits, List.of(), Optional.empty());
         x.emit(new PersonBorn(x.head(5, home(ix, house), child.id().v(), m.id().v(), f.id().v()), child));
     }
@@ -102,7 +103,8 @@ final class Vitals {
         if (adults >= 3 || adults == 0) return;
         Set<TraitTag> traits = EnumSet.of(rolled(x, cu, h.id().v()));
         Person.Sex sex = x.roll(h.id().v(), 9) < 0.5 ? Person.Sex.FEMALE : Person.Sex.MALE;
-        Person p = new Person(new PersonId(x.newId()), h.id(), x.turn - x.t.adultTurns(), 0, sex, Optional.empty(),
+        PersonId pid = new PersonId(x.newId());
+        Person p = new Person(pid, h.id(), x.given(cu, pid.v()), x.turn - x.t.adultTurns(), 0, sex, Optional.empty(),
                 Optional.empty(), Optional.empty(), traits, List.of(), Optional.empty());
         x.emit(new PersonBorn(x.head(5, LandId.NONE, p.id().v(), h.id().v()), p));
     }

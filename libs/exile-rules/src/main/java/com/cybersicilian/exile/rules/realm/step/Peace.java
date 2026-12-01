@@ -21,8 +21,9 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * A war's season: settle at |score| ≥ 100; white peace with an 8-turn truce when both sides' levies fall below 40% of
- * their start (55% with Starwatch witnessing) or the war outlasts its people's patience; otherwise one siege.
+ * A war's season: settle at |score| ≥ 100; white peace with an 8-turn truce when, after its first season, both sides'
+ * levies fall below 40% of their start (55% with Starwatch witnessing), or the war outlasts its people's patience, or
+ * it is moot (its goal gone, the attacker landless, the goal's realm no longer the defender's); otherwise one siege.
  * Terms, in order: cede the goal, tribute, surrender an artifact.
  */
 final class Peace {
@@ -50,7 +51,9 @@ final class Peace {
         int thr = witness.isPresent() ? x.t.witnessPermille() : x.t.exhaustPermille();
         long la = ra.map(ix::levy).orElse(0L);
         long ld = ix.realm(w.defender()).map(ix::levy).orElse(0L);
-        boolean spent = la * 1000 < (long) w.levyStartA() * thr && ld * 1000 < (long) w.levyStartD() * thr;
+        // A war is spent only after a season of fighting: levies lost to the same season's revolts are not exhaustion.
+        boolean spent = x.turn > w.startTurn() && la * 1000 < (long) w.levyStartA() * thr
+                && ld * 1000 < (long) w.levyStartD() * thr;
         boolean old = x.turn - w.startTurn() > ix.cultureOf(w.attacker()).maxWarTurns();
         if (spent || old) {
             make(x, w, Side.NONE, witness);
@@ -89,7 +92,7 @@ final class Peace {
             Optional<TownView> pay = ix.realm(loser).flatMap(ix::seatTown);
             Optional<TownView> get = ix.realm(victor).flatMap(ix::seatTown);
             if (winner == Side.DEFENDER && pay.isPresent() && get.isPresent() && !pay.equals(get)) {
-                tribute = Math.max(0, pay.get().treasuryCopper() / 4);
+                tribute = x.purse(pay.get()) / 4;
                 if (tribute > 0) {
                     terms.add(Term.TRIBUTE);
                     from = Optional.of(pay.get().id());

@@ -5,6 +5,9 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.*;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.step.Telling;
+import com.cybersicilian.exile.rules.realm.world.TownView;
+import com.cybersicilian.exile.rules.realm.world.WorldView;
 
 import java.util.*;
 
@@ -66,6 +69,39 @@ final class Invariants {
         for (Grudge g : s.grudges()) {
             cited(g.cause(), "grudge" + at);
             assertTrue(g.heat() > 0 && g.heat() <= 100, "heat bounds" + at);
+        }
+    }
+
+    /**
+     * One season's money and wars: draws on a town never sum past the treasury it began with (coins only move), and
+     * no war ends in white peace the season it was declared (a war declared moot is no war), and the Unbowed are
+     * named only for a contest the defender won.
+     */
+    void season(WorldView w, List<RealmEvent> events, int turn) {
+        Map<Integer, Long> drawn = new HashMap<>();
+        Set<Integer> declared = new HashSet<>();
+        boolean defended = false;
+        for (RealmEvent e : events) {
+            switch (e) {
+                case RealmEvent.TitheMoved t -> drawn.merge(t.fromTown().v(), t.copper(), Long::sum);
+                case RealmEvent.SiegeSettled st -> {
+                    if (st.lootTo().isPresent()) drawn.merge(st.town().v(), st.lootCopper(), Long::sum);
+                }
+                case RealmEvent.PeaceMade p -> {
+                    p.tributeFrom().ifPresent(f -> drawn.merge(f.v(), p.tributeCopper(), Long::sum));
+                    defended |= p.casus() == War.Casus.CONTEST && p.winner() == RealmEvent.Side.DEFENDER;
+                    assertFalse(declared.contains(p.war().v()) && p.winner() == RealmEvent.Side.NONE,
+                            p.casus() + " war " + p.war().v() + " white-peaced the turn it began, turn " + turn);
+                }
+                case RealmEvent.WarDeclared d -> declared.add(d.war().id().v());
+                case RealmEvent.EpithetEarned ep -> assertTrue(defended || !ep.epithet().equals(
+                        Telling.UNBOWED), "Unbowed without a won defence, turn " + turn);
+                default -> { }
+            }
+        }
+        for (TownView t : w.towns()) {
+            assertTrue(drawn.getOrDefault(t.id().v(), 0L) <= t.treasuryCopper(),
+                    "town " + t.id().v() + " paid out more than its treasury at turn " + turn);
         }
     }
 

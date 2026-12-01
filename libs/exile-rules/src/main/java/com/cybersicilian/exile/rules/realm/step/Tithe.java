@@ -10,7 +10,10 @@ import com.cybersicilian.exile.rules.realm.world.TownView;
 
 import java.util.Optional;
 
-/** Step 2: each vassal's seat sends its liege's seat a share of its income. Coins only move; none are made. */
+/**
+ * Step 2: each vassal's seat sends its liege's seat a share of its income. Coins only move; none are made: the tithe
+ * draws on the season's {@link Purses}, so it never takes more than the seat has left.
+ */
 final class Tithe {
     private Tithe() {
     }
@@ -23,7 +26,7 @@ final class Tithe {
             Optional<TownView> from = ix.seatTown(v);
             Optional<TownView> to = ix.seatTown(l);
             if (from.isEmpty() || to.isEmpty() || from.get().id().equals(to.get().id())) continue;
-            long copper = Math.min(from.get().treasuryCopper(),
+            long copper = Math.min(x.purse(from.get()),
                     from.get().incomeCopper() * v.titheRatePermille() / 1000);
             if (copper <= 0) continue;
             x.emit(new TitheMoved(x.head(0, from.get().land(), v.id().v(), l.id().v()), v.id(), l.id(),

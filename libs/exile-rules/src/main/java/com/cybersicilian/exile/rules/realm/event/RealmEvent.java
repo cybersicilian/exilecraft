@@ -26,6 +26,11 @@ import java.util.Optional;
  * state from the events alone. Opinion, heat and lineage drift ride in one quiet {@link Drifted} per step (salience
  * 0, never told), which keeps the fold exact without making drift noisy. {@link HouseRaised} (a reeve's family takes
  * a masterless seat) is the one kind beyond the spec's list.
+ *
+ * <p>Money: {@link TitheMoved}, {@link SiegeSettled} loot and {@link PeaceMade} tribute name a copper amount that is
+ * a ceiling. The core prices each from what the paying town has left this season (its frozen treasury less earlier
+ * draws), so a season's draws never sum past the treasury it was given. The glue moves each atomically as
+ * {@code min(amount, balance)} and credits only what it debited, so coins are never made.
  */
 public sealed interface RealmEvent {
     Head head();
@@ -59,6 +64,7 @@ public sealed interface RealmEvent {
 
     record HeatDrift(GrudgeId id, int heat) {}
 
+    /** Up to {@code copper} moves from {@code fromTown} to {@code toTown}; see the money note above. */
     record TitheMoved(Head head, HoldingId from, HoldingId to, TownId fromTown, TownId toTown, long copper) implements RealmEvent {}
 
     record PersonBorn(Head head, Person person) implements RealmEvent {}
@@ -102,10 +108,12 @@ public sealed interface RealmEvent {
 
     record SiegeRaised(Head head, PendingSiege siege) implements RealmEvent {}
 
-    /** {@code score} is the war's score after this siege; loot moves from the town to {@code lootTo}. */
+    /** {@code score} is the war's score after this siege; up to {@code lootCopper} moves from the town to
+     * {@code lootTo}. */
     record SiegeSettled(Head head, WarId war, TownId town, Outcome outcome, long lootCopper, Optional<TownId> lootTo,
                         int dead, int score, Optional<PersonId> victor) implements RealmEvent {}
 
+    /** Up to {@code tributeCopper} moves from {@code tributeFrom} to {@code tributeTo}; see the money note above. */
     record PeaceMade(Head head, WarId war, War.Casus casus, Side winner, List<Term> terms, long tributeCopper,
                      Optional<TownId> tributeFrom, Optional<TownId> tributeTo, int truceUntil) implements RealmEvent {}
 

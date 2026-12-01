@@ -126,10 +126,14 @@ final class Unrest {
         Revolted r = x.emit(new Revolted(x.head(Ctx.sal(55, v.rank()), ix.seat(v), vh.v(), v.id().v(), l.id().v()),
                 v.id(), l.id(), to.map(Holding::id), rate));
         Holding top = ix.top(l);
-        if (busy.contains(lh) || x.player(lh) || x.rel().warOf(lh).isPresent()) return;
+        // After the fold the rebel's top is the new liege's realm (its holder is untouched this step), or itself.
+        HouseId foe = to.flatMap(ix::houseOf).orElse(vh);
+        if (busy.contains(lh) || busy.contains(foe) || x.player(lh) || x.rel().warOf(lh).isPresent()) return;
+        if (x.rel().warOf(foe).isPresent()) return;
         if (ix.power(top) * 2 >= rebels * 3) {
             busy.add(lh);
-            Wars.declare(x, lh, vh, v, War.Casus.REVOLT, r.cause());
+            busy.add(foe);
+            Wars.declare(x, lh, foe, v, War.Casus.REVOLT, r.cause());
         }
     }
 

@@ -143,13 +143,17 @@ public final class Wars {
         return out;
     }
 
-    /** Declares a war if the two houses are open to one; {@code cause} null means the declaration is its own cause. */
+    /**
+     * Declares a war if the two houses are open to one; {@code cause} null means the declaration is its own cause. The
+     * attacker's allies answer first; a defender's ally bound to any of them stays home, so no two houses on opposite
+     * sides are ever allied.
+     */
     static void declare(Ctx x, HouseId a, HouseId d, Holding goal, War.Casus casus, Cause cause) {
         Index ix = x.ix;
         if (!open(x.rel(), a, d) || ix.realm(a).isEmpty()) return;
         List<HouseId> alliesA = alliesOf(x, a, d);
         List<HouseId> alliesD = new ArrayList<>(alliesOf(x, d, a));
-        alliesD.removeAll(alliesA);
+        alliesD.removeIf(o -> alliesA.contains(o) || alliesA.stream().anyMatch(y -> x.rel().allied(o, y)));
         long levyA = ix.realm(a).map(ix::levy).orElse(0L);
         long levyD = ix.realm(d).map(ix::levy).orElse(0L);
         for (HouseId h : alliesA) levyA += ix.realm(h).map(ix::levy).orElse(0L);

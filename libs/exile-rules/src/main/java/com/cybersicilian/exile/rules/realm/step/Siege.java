@@ -106,7 +106,7 @@ public final class Siege {
             if (ac.sacks()) {
                 Optional<TownView> home = ix.seatTown(realmA).filter(h -> !h.id().equals(t.id()));
                 if (home.isPresent()) {
-                    loot = Math.max(0, t.treasuryCopper() / 2);
+                    loot = x.purse(t) / 2;
                     lootTo = Optional.of(home.get().id());
                 }
                 dead = t.population() * 15 / 100;

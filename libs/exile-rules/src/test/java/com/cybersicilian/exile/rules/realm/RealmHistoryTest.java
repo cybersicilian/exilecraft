@@ -42,6 +42,7 @@ class RealmHistoryTest {
             if (checkEveryTurn) {
                 assertEquals(r.next(), Apply.fold(prev[0], r.events()), "fold == next at turn " + r.baseTurn());
                 inv.check(r.next(), r.events(), f.config());
+                inv.season(w, r.events(), r.baseTurn());
             }
             prev[0] = r.next();
             Set<Integer> kingdoms = new HashSet<>();
@@ -56,7 +57,8 @@ class RealmHistoryTest {
 
     @Test
     void historyIsLawfulEveryTurn() {
-        for (long seed = 1; seed <= 4; seed++) run(seed, 60, true);
+        // Seed 8 once had a defender's ally allied to an attacker's ally (#1419 review).
+        for (long seed : new long[]{1, 2, 3, 4, 8}) run(seed, 60, true);
     }
 
     @Test

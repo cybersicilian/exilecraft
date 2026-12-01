@@ -40,7 +40,8 @@ final class Hand {
     }
 
     Person person(HouseId house, int bornTurn, Person.Sex sex, Person mother, Person father, TraitTag... traits) {
-        Person p = new Person(new PersonId(next++), house, bornTurn, 0, sex,
+        PersonId id = new PersonId(next++);
+        Person p = new Person(id, house, "Test" + id.v(), bornTurn, 0, sex,
                 Optional.ofNullable(mother).map(Person::id), Optional.ofNullable(father).map(Person::id),
                 Optional.empty(), traits.length == 0 ? Set.of() : EnumSet.copyOf(Arrays.asList(traits)), List.of(),
                 Optional.empty());

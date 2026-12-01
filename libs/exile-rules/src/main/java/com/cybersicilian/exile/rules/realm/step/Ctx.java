@@ -19,7 +19,9 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
 import com.cybersicilian.exile.rules.realm.model.Rank;
+import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.world.PlayerOrder;
+import com.cybersicilian.exile.rules.realm.world.TownView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,18 +38,28 @@ public final class Ctx {
     public final TurnConfig c;
     public final Tuning t;
     public final List<RealmEvent> prior;
+    private final Purses purses;
     private final List<RealmEvent> out = new ArrayList<>();
     private long next;
 
-    /** {@code next} is the first free id: the frozen state's, or past the ids earlier steps used on news alone. */
-    public Ctx(Index ix, Step step, List<RealmEvent> prior, long next) {
+    /**
+     * {@code next} is the first free id: the frozen state's, or past the ids earlier steps used on news alone.
+     * {@code purses} is the season's, shared by every step, so money is priced from what earlier draws left.
+     */
+    public Ctx(Index ix, Step step, List<RealmEvent> prior, long next, Purses purses) {
         this.ix = ix;
         this.step = step;
         this.turn = ix.turn();
         this.c = ix.c;
         this.t = ix.c.tuning();
         this.prior = prior;
+        this.purses = purses;
         this.next = Math.max(next, ix.s.nextId());
+    }
+
+    /** What a town can still pay this season. */
+    public long purse(TownView town) {
+        return purses.left(town);
     }
 
     /** The first id this step left unused. */
@@ -80,6 +92,7 @@ public final class Ctx {
 
     public <E extends RealmEvent> E emit(E e) {
         out.add(e);
+        purses.record(e);
         return e;
     }
 
@@ -93,6 +106,11 @@ public final class Ctx {
 
     public int pick(long subject, int salt, int n) {
         return Dice.pick(c.seed(), turn, step.ordinal(), subject, salt, n);
+    }
+
+    /** A seeded given name from the people's stock, for a person born or raised this season. */
+    public String given(Culture cu, long subject) {
+        return cu.names().givenAt(pick(subject, 8, Math.max(1, cu.names().given().size())));
     }
 
     public boolean player(HouseId h) {

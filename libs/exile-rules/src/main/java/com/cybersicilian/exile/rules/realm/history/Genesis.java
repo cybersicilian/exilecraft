@@ -16,8 +16,9 @@ import com.cybersicilian.exile.rules.realm.world.WorldView;
 import java.util.*;
 
 /**
- * The first page of history: the fixed de jure map, then founding houses, each a ruling couple with a few children
- * holding one barony (landless peoples get a small order and no land), and the towns on their seats.
+ * The first page of history: the fixed de jure map, then founding houses (no two of one name), each a named ruling
+ * couple with a few named children holding one barony (landless peoples get a small order and no land), and the
+ * towns on their seats.
  */
 public final class Genesis {
     private static final int STEP = 97;
@@ -36,11 +37,13 @@ public final class Genesis {
         List<Holding> holdings = new ArrayList<>();
         List<House> houses = new ArrayList<>();
         List<Person> people = new ArrayList<>();
+        Set<String> used = new HashSet<>();
         for (Founder f : founders) {
             Culture cu = c.culture(f.culture());
             HouseId hid = new HouseId(next[0]++);
-            List<String> names = cu.names().houses();
-            String key = "house." + names.get(Dice.pick(seed, 0, STEP, hid.v(), 1, Math.max(1, names.size())));
+            int pick = Dice.pick(seed, 0, STEP, hid.v(), 1, Math.max(1, cu.names().houses().size()));
+            String key = cu.names().houseKey(pick, used);
+            used.add(key);
             houses.add(new House(hid, cu.id(), key, Dice.hash(seed, hid.v(), 0, STEP), false, 0, 0));
             if (!cu.landed()) {
                 for (int i = 0; i < 3; i++) people.add(person(next, hid, -100 - 8 * i, i % 2 == 0, cu, seed));
@@ -59,8 +62,9 @@ public final class Genesis {
             for (int k = 0; k < kids; k++) {
                 Person child = person(next, hid, -Math.max(4, age - 80 - 12 * k), Dice.roll(seed, k, STEP, hid.v(), 5) < 0.5,
                         cu, seed);
-                people.add(new Person(child.id(), hid, child.bornTurn(), 0, child.sex(), Optional.of(mother.id()),
-                        Optional.of(father.id()), Optional.empty(), child.traits(), List.of(), Optional.empty()));
+                people.add(new Person(child.id(), hid, child.given(), child.bornTurn(), 0, child.sex(),
+                        Optional.of(mother.id()), Optional.of(father.id()), Optional.empty(), child.traits(), List.of(),
+                        Optional.empty()));
             }
             holdings.add(new Holding(new HoldingId(next[0]++), Rank.BARONY, List.of(f.seat()), Optional.empty(),
                     Optional.of(ruler.id()), cu.id(), 0, 0, 0, 100, false, 0));
@@ -83,7 +87,8 @@ public final class Genesis {
                 }
             }
         }
-        return new Person(id, house, born, 0, female ? Person.Sex.FEMALE : Person.Sex.MALE, Optional.empty(),
+        String given = cu.names().givenAt(Dice.pick(seed, 0, STEP, id.v(), 12, Math.max(1, cu.names().given().size())));
+        return new Person(id, house, given, born, 0, female ? Person.Sex.FEMALE : Person.Sex.MALE, Optional.empty(),
                 Optional.empty(), Optional.empty(), traits, List.of(), Optional.empty());
     }
 

@@ -54,15 +54,23 @@ final class Annals {
     String who(PersonId id) {
         Person p = people.get(id.v());
         if (p == null) return "someone";
-        Culture cu = culture(houses.get(p.house().v()).culture());
-        List<String> given = cu.names().given();
-        String name = given.get(Math.floorMod(id.v() * 31 + 7, given.size()));
+        String name = p.given().isEmpty() ? "someone" : p.given();
         return name + " of " + house(p.house()) + p.epithetKey().map(e -> " " + e.replace("epithet.", "")
                 .replace('_', ' ')).orElse("");
     }
 
     String house(HouseId id) {
-        return houses.get(id.v()).nameKey().replace("house.", "");
+        String[] key = houses.get(id.v()).nameKey().replace("house.", "").split("\\.");
+        return key.length == 1 ? key[0] : key[0] + " the " + ordinal(Integer.parseInt(key[1]));
+    }
+
+    private static String ordinal(int n) {
+        return n + (n % 100 / 10 == 1 ? "th" : switch (n % 10) {
+            case 1 -> "st";
+            case 2 -> "nd";
+            case 3 -> "rd";
+            default -> "th";
+        });
     }
 
     String holding(HoldingId id) {

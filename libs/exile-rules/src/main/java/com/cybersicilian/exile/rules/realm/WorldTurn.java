@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.realm.event.Ledger;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.step.Ctx;
+import com.cybersicilian.exile.rules.realm.step.Purses;
 import com.cybersicilian.exile.rules.realm.step.Step;
 import com.cybersicilian.exile.rules.realm.step.Telling;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
@@ -34,8 +35,9 @@ public final class WorldTurn {
         List<RealmEvent> all = new ArrayList<>();
         Index ix = new Index(cur, w, geo, c);
         long next = s.nextId();
+        Purses purses = new Purses();
         for (Step step : Step.values()) {
-            Ctx x = new Ctx(ix, step, all, next);
+            Ctx x = new Ctx(ix, step, all, next, purses);
             step.run(x);
             next = x.nextId();
             for (RealmEvent e : x.events()) led.apply(e);
