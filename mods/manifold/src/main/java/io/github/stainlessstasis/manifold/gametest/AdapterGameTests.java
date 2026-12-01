@@ -6,6 +6,7 @@ import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.container.Container;
 import io.github.stainlessstasis.manifold.factory_component.container.ContainerBlockEntity;
+import io.github.stainlessstasis.manifold.factory_component.container.ContainerTank;
 import io.github.stainlessstasis.manifold.registry.ManifoldBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,14 +16,20 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.util.List;
 import java.util.Map;
@@ -42,11 +49,17 @@ import java.util.TreeMap;
  *  y1   depot(2,1,2) <- hopper(3,1,2), pulling from A
  *  y0   hopper(2,0,2), pulling from the depot -> container B(3,0,2)
  * </pre>
+ *
+ * The fluid edge's line (#1272) needs no other mod: a stand-in for a foreign mixer, test code using only the
+ * containers' capabilities as another mod would, draws water from one container's tank and puts clay into another.
  */
 @GameTestHolder(Manifold.MODID)
 @PrefixGameTestTemplate(false)
 public final class AdapterGameTests {
     private static final ResourceLocation IRON_INGOT = ResourceLocation.withDefaultNamespace("iron_ingot");
+    private static final ResourceLocation WATER = ResourceLocation.withDefaultNamespace("water");
+    private static final ResourceLocation CLAY_BALL = ResourceLocation.withDefaultNamespace("clay_ball");
+    private static final int MB_PER_CRAFT = 250, CRAFT_TICKS = 20;
     private static final int MEASURE_TICKS = 1_200;
     private static final BlockPos MOTOR = new BlockPos(2, 3, 1), PRESS = new BlockPos(2, 3, 2), DEPOT = new BlockPos(2, 1, 2);
     private static final BlockPos FEED_HOPPER = new BlockPos(3, 1, 2), DRAIN_HOPPER = new BlockPos(2, 0, 2);
@@ -112,6 +125,71 @@ public final class AdapterGameTests {
                     }
                 })
                 .thenSucceed();
+    }
+
+    /**
+     * A fluid-fed line: 250 mB of water out of container A's tank and one clay ball into container B each second,
+     * measured loaded; unloaded, the engine replays it from A's water at that rate and stops when the water runs out.
+     */
+    @GameTest(template = "empty_5x3x5", batch = "manifold_fluid_adapters", timeoutTicks = 3_000)
+    public static void aFluidFedLineKeepsProducingUnloadedUntilItsWaterRunsOut(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        FactoryNetwork network = FactoryNetwork.get(level);
+        BlockPos waterAt = new BlockPos(1, 1, 2), clayAt = new BlockPos(3, 1, 2);
+        helper.setBlock(waterAt, engineContainer());
+        helper.setBlock(clayAt, engineContainer());
+        List<GlobalPos> edges = List.of(at(level, helper.absolutePos(waterAt)), at(level, helper.absolutePos(clayAt)));
+        int[] ticks = {0};
+        int[] clay = new int[4]; // loaded end, replay start, ample-water end, dry end
+
+        helper.startSequence()
+                .thenIdle(2)
+                .thenExecute(() -> tank(helper, waterAt).set(WATER, ContainerTank.CAPACITY_MB))
+                .thenExecuteFor(MEASURE_TICKS, () -> { // the stand-in mixer, through capabilities only
+                    if (++ticks[0] % CRAFT_TICKS != 0) return;
+                    IFluidHandler water = level.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(waterAt), null);
+                    IItemHandler out = level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(clayAt), null);
+                    if (water == null || out == null) helper.fail("the container exposes no fluid or item handler");
+                    else if (water.drain(MB_PER_CRAFT, IFluidHandler.FluidAction.EXECUTE).getAmount() != MB_PER_CRAFT) {
+                        helper.fail("the tank gave less than " + MB_PER_CRAFT + " mB of water");
+                    } else if (!ItemHandlerHelper.insertItem(out, new ItemStack(Items.CLAY_BALL), false).isEmpty()) {
+                        helper.fail("the output container refused a clay ball");
+                    }
+                })
+                .thenExecute(() -> {
+                    clay[0] = container(helper, clayAt).countOf(CLAY_BALL);
+                    if (clay[0] != MEASURE_TICKS / CRAFT_TICKS) helper.fail("the stand-in made " + clay[0] + " clay loaded");
+                    network.getAdapters().simulateUnload(edges); // the records freeze on this tick's engine pass
+                })
+                .thenIdle(1)
+                .thenExecute(() -> {
+                    clay[1] = container(helper, clayAt).countOf(CLAY_BALL);
+                    tank(helper, waterAt).set(WATER, ContainerTank.CAPACITY_MB);
+                })
+                .thenIdle(600)
+                .thenExecute(() -> {
+                    clay[2] = container(helper, clayAt).countOf(CLAY_BALL);
+                    int replayed = clay[2] - clay[1]; // one a second for 30 seconds
+                    if (replayed < 24 || replayed > 36) helper.fail("replayed " + replayed + " clay in 600 ticks; the line made 30");
+                    tank(helper, waterAt).set(WATER, 2 * MB_PER_CRAFT);
+                })
+                .thenIdle(400)
+                .thenExecute(() -> {
+                    clay[3] = container(helper, clayAt).countOf(CLAY_BALL);
+                    int left = tank(helper, waterAt).countOf(WATER);
+                    network.getAdapters().clearSimulatedUnload();
+                    Manifold.LOGGER.info("[adapters] fluid line: {} clay loaded, {} replayed with water, {} from 500 mB, {} mB left",
+                            clay[0], clay[2] - clay[1], clay[3] - clay[2], left);
+                    if (clay[3] - clay[2] < 1 || clay[3] - clay[2] > 3) helper.fail((clay[3] - clay[2]) + " clay from 500 mB of water");
+                    if (left > MB_PER_CRAFT / CRAFT_TICKS) helper.fail(left + " mB left: the replay was not limited by the water");
+                })
+                .thenSucceed();
+    }
+
+    private static ContainerTank tank(GameTestHelper helper, BlockPos relative) {
+        ContainerTank tank = ((ContainerBlockEntity) helper.getBlockEntity(relative)).getFluidHandler();
+        if (tank == null) throw new IllegalStateException("the container at " + relative + " has not loaded its tank");
+        return tank;
     }
 
     private static BlockState engineContainer() {

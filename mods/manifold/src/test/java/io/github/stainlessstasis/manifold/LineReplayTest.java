@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** An adapted line's input-limited replay (#1144). */
+/** An adapted line's input-limited replay (#1144), in items, mB (#1272) and FE. */
 class LineReplayTest {
     private static final double TOLERANCE = 1e-9;
 
@@ -116,6 +116,38 @@ class LineReplayTest {
         FakeEngine engine = new FakeEngine(new double[0], new double[] {20_000});
         assertEquals(20, generator.step(20, engine), TOLERANCE);
         assertEquals(256 * 20, engine.given[0], TOLERANCE);
+    }
+
+    @Test
+    void fluidInLimitsItemsOutByTheFluidThere() {
+        // A mixer (#1272): 250 mB of water a second in (12.5 mB a tick), one item a second out.
+        LineReplay mixer = new LineReplay(new double[] {12.5}, new boolean[] {true}, new double[] {0.05}, new boolean[] {true});
+        FakeEngine engine = new FakeEngine(new double[] {125}, new double[] {64});
+        assertEquals(10, mixer.step(20, engine), TOLERANCE, "125 mB is half a step");
+        assertEquals(125, engine.taken[0], TOLERANCE);
+        assertEquals(0, engine.given[0], TOLERANCE, "half an item is carried, not given");
+
+        engine.stock[0] = 1_000;
+        for (int step = 0; step < 10; step++) mixer.step(20, engine);
+        assertEquals(1_125, engine.taken[0], TOLERANCE, "it drew all the water there was");
+        assertEquals(Math.floor(engine.taken[0]), engine.taken[0], TOLERANCE, "in whole mB");
+        assertEquals(4, engine.given[0], TOLERANCE, "1,125 mB at 250 mB an item is four and a half: four given");
+        assertEquals(0, mixer.step(20, engine), TOLERANCE, "dry: nothing more");
+    }
+
+    @Test
+    void fluidOutIsLimitedByTheTanksRoomAndNeedsAnInput() {
+        // A melter: one cobblestone a second in, 250 mB of lava a second out.
+        LineReplay melter = new LineReplay(new double[] {0.05}, new boolean[] {true}, new double[] {12.5}, new boolean[] {true});
+        FakeEngine engine = new FakeEngine(new double[] {64}, new double[] {100});
+        assertEquals(8, melter.step(20, engine), TOLERANCE, "100 mB of room is 8 ticks");
+        assertEquals(100, engine.given[0], TOLERANCE);
+
+        boolean[] fluid = {true};
+        assertFalse(LineReplay.adaptable(new double[0], new double[] {12.5}, fluid), "fluid from nothing (a tank emptied by a pump)");
+        assertTrue(LineReplay.adaptable(new double[] {0.05}, new double[] {12.5}, fluid), "a melter: items in, fluid out");
+        assertTrue(LineReplay.adaptable(new double[] {20}, new double[] {12.5}, fluid), "an FE pump");
+        assertTrue(LineReplay.adaptable(new double[] {12.5}, new double[] {0.05}, new boolean[] {true}), "a mixer: fluid in, items out");
     }
 
     @Test

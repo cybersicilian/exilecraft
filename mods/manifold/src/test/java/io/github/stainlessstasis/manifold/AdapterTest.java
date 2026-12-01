@@ -6,6 +6,7 @@ import io.github.stainlessstasis.manifold.adapter.ForeignLines;
 import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.factory_component.container.Container;
 import io.github.stainlessstasis.manifold.factory_component.container.ContainerItemHandler;
+import io.github.stainlessstasis.manifold.factory_component.container.ContainerTank;
 import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import io.github.stainlessstasis.manifold.rules.ClockStats;
 import net.minecraft.core.BlockPos;
@@ -14,10 +15,15 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import org.junit.jupiter.api.Test;
 
 import java.util.*;
@@ -28,11 +34,13 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Adapters for other mods' machines through the whole network (#1144): a foreign line measured at its edges while it
  * runs replays at that rate once it stops, stops when its input runs dry, survives a save, and 100 adapted lines fit
- * the measured clock's budget.
+ * the measured clock's budget. A fluid-fed line does the same through the container's tank, in mB (#1272).
  */
 class AdapterTest {
     private static final ResourceLocation RAW_IRON = ResourceLocation.withDefaultNamespace("raw_iron");
     private static final ResourceLocation IRON_INGOT = ResourceLocation.withDefaultNamespace("iron_ingot");
+    private static final ResourceLocation WATER = ResourceLocation.withDefaultNamespace("water");
+    private static final ResourceLocation CLAY_BALL = ResourceLocation.withDefaultNamespace("clay_ball");
     private static final Predicate<GlobalPos> NOWHERE = pos -> false;
 
     private static GlobalPos at(int x, int z) {
@@ -98,6 +106,56 @@ class AdapterTest {
     }
 
     @Test
+    void aFluidFedLineReplaysInMbAndStopsWhenTheWaterRunsOut() {
+        FactoryNetwork network = FactoryNetwork.create();
+        GlobalPos inPos = at(0, 0), outPos = at(3, 0);
+        container(network, inPos);
+        Container out = container(network, outPos);
+        long[] now = {0};
+        ForeignLines adapters = network.getAdapters();
+        ContainerTank water = adapters.fluidTank(inPos, () -> now[0]);
+        water.set(WATER, ContainerTank.CAPACITY_MB);
+        ContainerItemHandler outEdge = new ContainerItemHandler(out, () -> now[0], () -> {}, adapters.flowsAt(outPos, () -> now[0]));
+
+        // A minute of a foreign mixer: 250 mB of water out of the engine's tank and one clay ball back every second.
+        for (now[0] = 1; now[0] <= 1_200; now[0]++) {
+            if (now[0] % 20 == 0) {
+                assertEquals(250, water.drain(250, FluidAction.EXECUTE).getAmount());
+                insertAnywhere(outEdge, new ItemStack(Items.CLAY_BALL));
+            }
+            network.tickEngine(now[0], NOWHERE, pos -> true);
+        }
+        assertEquals(ContainerTank.CAPACITY_MB - 60 * 250, water.countOf(WATER));
+        assertEquals(60, out.countOf(CLAY_BALL));
+        assertEquals(1, adapters.lineCount());
+
+        // Unloaded with eight crafts' worth of water: eight clay balls, then nothing from nothing.
+        water.set(WATER, 2_000);
+        for (; now[0] <= 3_000; now[0]++) network.tickEngine(now[0], NOWHERE, NOWHERE);
+        int made = out.countOf(CLAY_BALL) - 60;
+        System.out.printf("[adapters] replayed %d clay balls from 2,000 mB of water%n", made);
+        assertEquals(1, adapters.replayingCount());
+        assertTrue(water.countOf(WATER) < 13, water.countOf(WATER) + " mB left: input-limited, it drew the tank dry");
+        assertTrue(made == 7 || made == 8, made + " clay balls from 2,000 mB at 250 mB each");
+    }
+
+    @Test
+    void theTankHoldsOneFluidAtTheEdgeRate() {
+        ContainerTank tank = new ContainerTank(ContainerTank.CAPACITY_MB);
+        long[] now = {0};
+        tank.bind(() -> now[0], (kind, resource, amount, intoEngine) -> {}, () -> {});
+        FluidStack lots = new FluidStack(Fluids.WATER, 10_000);
+        assertEquals(ContainerTank.MB_PER_TICK * 20, tank.fill(lots, FluidAction.EXECUTE), "a burst of 20 ticks");
+        assertEquals(0, tank.fill(lots, FluidAction.EXECUTE), "then the budget is spent");
+        now[0] = 1;
+        assertEquals(ContainerTank.MB_PER_TICK, tank.fill(lots, FluidAction.SIMULATE), "a tick refills a tick's worth");
+        assertEquals(0, tank.fill(new FluidStack(Fluids.LAVA, 100), FluidAction.EXECUTE), "one fluid at a time");
+        assertTrue(tank.drain(new FluidStack(Fluids.LAVA, 100), FluidAction.EXECUTE).isEmpty());
+        assertEquals(100, tank.drain(100, FluidAction.EXECUTE).getAmount());
+        assertEquals(ContainerTank.MB_PER_TICK * 20 - 100, tank.countOf(WATER));
+    }
+
+    @Test
     void recordsAndFeStoresSurviveASaveAndSavesWithoutThemStillLoad() {
         FactoryNetwork network = FactoryNetwork.create();
         GlobalPos inPos = at(0, 0), outPos = at(2, 0), fePos = at(4, 0);
@@ -105,11 +163,13 @@ class AdapterTest {
         container(network, outPos);
         ForeignLines adapters = network.getAdapters();
         adapters.energyBuffer(fePos, 1_234, () -> 0).setStoredFe(1_234);
+        adapters.fluidTank(inPos, () -> 0).set(WATER, 1_500);
         for (long tick = 1; tick <= 400; tick++) {
             if (tick % 20 == 0) {
-                adapters.record(inPos, RAW_IRON, 1, false, tick);
-                adapters.record(outPos, IRON_INGOT, 1, true, tick);
-                adapters.record(fePos, Flow.FE, 40, false, tick);
+                adapters.record(inPos, Flow.Kind.ITEM, RAW_IRON, 1, false, tick);
+                adapters.record(inPos, Flow.Kind.FLUID, WATER, 250, false, tick);
+                adapters.record(outPos, Flow.Kind.ITEM, IRON_INGOT, 1, true, tick);
+                adapters.record(fePos, Flow.Kind.ENERGY, Flow.FE, 40, false, tick);
             }
             adapters.update(tick, 20, pos -> true);
         }
@@ -122,7 +182,23 @@ class AdapterTest {
         assertEquals(byEdge(before), byEdge(loaded.getAdapters().save()));
         assertEquals(3, loaded.getAdapters().edgeCount());
         assertEquals(1_234, loaded.getAdapters().energyBuffers().get(fePos).storedFe());
+        assertEquals(1_500, loaded.getAdapters().fluidTank(inPos, () -> 0).countOf(WATER), "the tank keeps its water");
         assertFalse(byEdge(before).get(inPos).isEmpty(), "the record was frozen, not empty");
+        assertTrue(byEdge(before).get(inPos).stream().anyMatch(rate -> rate.kind() == Flow.Kind.FLUID), "the fluid rate is a fluid");
+
+        // Saved before the fluid edge: no rate kinds and no tanks. Rates read as items, or energy for manifold:fe.
+        Tag encoded = AdapterData.CODEC.encodeStart(NbtOps.INSTANCE, before).getOrThrow();
+        for (Tag edge : ((CompoundTag) encoded).getList("edges", Tag.TAG_COMPOUND)) {
+            for (Tag rate : ((CompoundTag) edge).getList("rates", Tag.TAG_COMPOUND)) ((CompoundTag) rate).remove("kind");
+        }
+        ((CompoundTag) encoded).remove("tanks");
+        AdapterData legacy = AdapterData.CODEC.parse(NbtOps.INSTANCE, encoded).getOrThrow();
+        assertTrue(legacy.tanks().isEmpty());
+        for (AdapterData.Edge edge : legacy.edges()) {
+            for (AdapterData.Rate rate : edge.rates()) {
+                assertEquals(Flow.FE.equals(rate.resource()) ? Flow.Kind.ENERGY : Flow.Kind.ITEM, rate.kind(), rate.toString());
+            }
+        }
 
         tag.getCompound("network").remove("adapters");
         FactoryNetwork old = FactoryNetwork.FACTORY.deserializer().apply(tag, registries);
@@ -153,8 +229,8 @@ class AdapterTest {
             for (; tick <= 1_200; tick++) { // a minute measured while the foreign lines run
                 if (tick % 10 == 0) {
                     for (GlobalPos[] edge : edges) {
-                        adapters.record(edge[0], RAW_IRON, 1, false, tick);
-                        adapters.record(edge[1], IRON_INGOT, 1, true, tick);
+                        adapters.record(edge[0], Flow.Kind.ITEM, RAW_IRON, 1, false, tick);
+                        adapters.record(edge[1], Flow.Kind.ITEM, IRON_INGOT, 1, true, tick);
                     }
                 }
                 network.tickEngine(tick, NOWHERE, pos -> true);
