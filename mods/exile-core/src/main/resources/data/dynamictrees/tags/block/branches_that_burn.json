@@ -134,6 +134,10 @@
       "required": false
     },
     {
+      "id": "exile_core:redwood_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:rotten_branch",
       "required": false
     },

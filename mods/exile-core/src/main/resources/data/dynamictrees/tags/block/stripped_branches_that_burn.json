@@ -122,6 +122,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_redwood_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_rotten_branch",
       "required": false
     },

@@ -482,7 +482,7 @@ w(f"data/{NS}/worldgen/biome/redwood_grove.json", {
         [],
         ["minecraft:spring_water", "minecraft:spring_lava"],
         ["minecraft:glow_lichen", "minecraft:patch_large_fern",
-         f"{NS}:podzol_floor", f"{NS}:redwood_elder", f"{NS}:redwood_great", f"{NS}:redwood_mature", f"{NS}:redwood_young",
+         f"{NS}:podzol_floor", f"{NS}:redwood_elder", f"{NS}:redwood_great",   # young and mature: Dynamic Trees (#1374)
          "minecraft:patch_grass_taiga", "minecraft:brown_mushroom_normal", "minecraft:red_mushroom_normal",
          "minecraft:patch_berry_common"],
         ["minecraft:freeze_top_layer"]],

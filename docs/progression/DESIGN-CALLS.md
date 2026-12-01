@@ -4245,9 +4245,14 @@ ancient), DT Terralith, DT Plus, and Exile Core's species from `tools/progressio
 4. **Kept static, reasons already recorded:** the Twilight Forest's magic trees (each grows a core block, above),
    Alex's Caves' pewen and thornwood (cave floors, no populator), Goety's haunted tree (leafless, sapling only) and
    chorus woods (the End), great and elder redwoods (Ian's split by size, #71).
-5. **Waiting on a follow-up, kept static meanwhile:** young and mature redwoods (#1374: the redwood sapling's square
-   growth and the grove's features need code, not only data) and Garnished's sepia fungus in soul sand valleys
-   (#1375: the first Nether species, with a soil and a Nether populator nobody has checked in game).
+5. **Waiting on a follow-up, kept static meanwhile:** Garnished's sepia fungus in soul sand valleys (#1375: the first
+   Nether species, with a soil and a Nether populator nobody has checked in game).
+6. **Young and mature redwoods are species (#1374, 2026-12-01).** `exile_core:redwood` (spruce's numbers, a little
+   taller) and `exile_core:mature_redwood` (mega spruce's thick trunk and JoCodes) on the redwood family and leaves.
+   The grove's populator grows them two to one, as its static features did; a single redwood sapling or a 3x3 square
+   grows them through `exile_core:species/redwood` and `species/mature_redwood` (5x5 and 7x7 still grow ours). Neither
+   species has a seed or sapling: the squares stay the one way to plant a redwood, so their leaves drop redwood
+   saplings and they do not claim the sapling as a primitive (Dynamic Trees would grow each sapling alone).
 
 ## Ingredient moves, the rest (#1083, 2026-12-01)
 

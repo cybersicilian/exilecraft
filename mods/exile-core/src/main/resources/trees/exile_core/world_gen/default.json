@@ -88,6 +88,11 @@
     "apply": { "species": "oak", "density": "noise() * 0.4", "chance": 0.8 }
   },
   {
+    "_comment": "The redwood grove's young and mature redwoods (#1374; Ian's split by size, #71), at the grove's old mix of two young to one mature (redwood_young placed 2 a chunk, redwood_mature 1). Its great and elder redwoods stay Exile Wilderness' own features in the biome.",
+    "select": { "names": [ "exile_wilderness:redwood_grove" ] },
+    "apply": { "species": { "random": { "exile_core:redwood": 2, "exile_core:mature_redwood": 1 } }, "density": "noise() * 0.6", "chance": 0.9 }
+  },
+  {
     "_comment": "Ars Nouveau's archwood forest grows its four archwoods as Exile Core's Dynamic Trees (#812); its static mix (ars_nouveau:placed_dense_archwoods) is no longer kept static (feature_canceller_exclusions).",
     "select": { "names": [ "ars_nouveau:archwood_forest" ] },
     "apply": { "species": { "random": { "exile_core:blue_archwood": 1, "exile_core:red_archwood": 1, "exile_core:purple_archwood": 1, "exile_core:green_archwood": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
