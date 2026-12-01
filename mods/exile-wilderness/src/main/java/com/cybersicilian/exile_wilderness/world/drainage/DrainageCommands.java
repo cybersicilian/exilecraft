@@ -195,26 +195,59 @@ final class DrainageCommands {
         return y + 9;
     }
 
-    /** The painted water column nearest a node (a reach bends past its node), or the node itself when none is near. */
+    /**
+     * Mid-channel near a node (a reach bends past its node): of the painted water columns within half the widest stream
+     * of the one nearest the node, the one farthest from dry ground, so a view or a dropped boat is over open water and
+     * not on the bank. The node itself when no water is near.
+     */
     private static double[] snap(Channel ch, double[] node) {
         int x0 = (int) Math.floor(node[0]) - SNAP;
         int z0 = (int) Math.floor(node[1]) - SNAP;
-        Channel.Columns cols = ch.paint(x0, z0, 2 * SNAP + 1, 2 * SNAP + 1);
+        int side = 2 * SNAP + 1;
+        Channel.Columns cols = ch.paint(x0, z0, side, side);
+        int n = side * side;
+        // Steps from each column to dry ground, spreading out from every dry column.
+        int[] dry = new int[n];
+        int[] queue = new int[n];
+        int size = 0;
+        int near = -1;
         double best = Double.MAX_VALUE;
-        double[] out = node;
-        for (int k = 0; k < cols.level.length; k++) {
+        for (int k = 0; k < n; k++) {
             if (cols.level[k] == DrainagePlan.DRY && cols.lake[k] == DrainagePlan.DRY) {
+                queue[size++] = k;
                 continue;
             }
-            int x = x0 + k % cols.w;
-            int z = z0 + k / cols.w;
-            double d = Math.hypot(x - node[0], z - node[1]);
+            dry[k] = -1;
+            double d = Math.hypot(x0 + k % side - node[0], z0 + k / side - node[1]);
             if (d < best) {
                 best = d;
-                out = new double[] {x, z};
+                near = k;
             }
         }
-        return out;
+        if (near < 0) {
+            return node;
+        }
+        for (int h = 0; h < size; h++) {
+            int c = queue[h];
+            for (int d = 0; d < 4; d++) {
+                int i = c % side + (d == 0 ? 1 : d == 1 ? -1 : 0);
+                int j = c / side + (d == 2 ? 1 : d == 3 ? -1 : 0);
+                if (i >= 0 && j >= 0 && i < side && j < side && dry[j * side + i] < 0) {
+                    dry[j * side + i] = dry[c] + 1;
+                    queue[size++] = j * side + i;
+                }
+            }
+        }
+        int reach = (int) Math.ceil(ch.plan().config().maxHalf());
+        int out = near;
+        for (int k = 0; k < n; k++) {
+            int di = k % side - near % side;
+            int dj = k / side - near / side;
+            if (dry[k] > dry[out] && di * di + dj * dj <= reach * reach) {
+                out = k;
+            }
+        }
+        return new double[] {x0 + out % side, z0 + out / side};
     }
 
     private static void visit(CommandSourceStack src, double x, int y, double z, double[] flow, boolean inside) {

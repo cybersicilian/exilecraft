@@ -113,7 +113,7 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   runs there. A mixin on `FlowingFluid.getFlow` hands that heading back, so the renderer draws the flowing texture
   turned downstream, and vanilla's own fluid push carries what floats: on the #1579 boot a dropped stick ran 41 blocks
   down a brook in 12 seconds. Sodium asks the same call but has not been looked at in the pack (#1579). A boat is
-  pushed the same way but is wider than a brook's two blocks of water, so on a small stream it grounds on the bank.
+  pushed the same way; at 4 blocks a brook has room for one, though none has yet been seen afloat on one (#1579).
   Where it steps down, the step spills into a short flowing ramp, and over a drop it falls. Lakes stay still. This is
   the look Streams Reflowing gave (judged from its gallery, not its code).
 - **Banks** (`Banks`). Beside an open stream the land steps down to it a block at a time, one block over the water
@@ -123,7 +123,9 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   across. A lake stands at its brim and spills out over its lowest pass, unless that is more than `lake_max_depth`
   over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim. Either
   way it drains out at one outlet, and the dry ground of its basin runs down into it (`LakeOutlets`, #1625; before,
-  a lake below its brim poured out as a sheet of parallel streams, one per cell on its spill side).
+  a lake below its brim poured out as a sheet of parallel streams, one per cell on its spill side). The outlet's way
+  keeps the flood's route all the way to the next lake or the sea: kept only to the basin's edge, a way that stepped
+  out over a rim cell and back in looped, and seed 2027's plan failed outright (#1579; `LakeOutletsTest`).
   Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
   the land at that level.
 - **Underground.** Where a stream's planned top is more than `tunnel_cover` blocks below the ground it runs in a
@@ -151,13 +153,14 @@ is closed (ARR, obfuscated), so this one is written from its public description,
 - **Looking at it.** `/exile_wilderness drainage` gives the counts; `here` the cell you stand on (catchment, water,
   how far to the sea, the water's name, and the water laid below you with its heading); `nearest
   lake|stream|tunnel|sealed [tp|above]` the closest such place, `tp` to go and look at it, `above` to hang over it
-  looking straight down. The log reports how long the reading took and how far it strays from the ground. The Exile
+  looking straight down, over mid-channel rather than the bank. The log reports how long the reading took and how far it strays from the ground. The Exile
   Lens tour `drainage` visits each kind in every ring; `drainage-look` looks down on a stream in each ring and drops a
   boat and a stick on one to watch them drift (`./gradlew :exile-wilderness:jar :exile-lens:runClient
   -PlensTour=drainage-look`).
-- **Measured** (#1579, seed 2027, this Mac): the first start reads the plan in 58 to 100 s, as busy as the machine is
-  (#1619), and solves it in 0.1 s; the reading is 0.8 blocks off the ground on average, 5 at worst. 10,951 stream cells (350 km) in 1,273
-  courses (65 of them rivers), 739 lakes over 8 km² (308 drain underground), 1,404 cells under ground.
+- **Measured** (#1579, seed 2027, this Mac): the first start reads the plan in 58 to 106 s, as busy as the machine is
+  (#1619), and solves it in 0.2 s; the reading is 0.8 blocks off the ground on average, 5 at worst. 10,579 stream
+  cells (about 340 km) in about 1,270 courses (65 of them rivers), 738 lakes over 8 km² (307 drain underground),
+  15,557 wet cells, 1,038 of them under ground.
 - **Not yet.** Streams have no river biome of their own for fish and spawns (#485); our microbiome pools (kettle
   ponds, spring heads, warm springs, crater lakes) are placed by chance and stand apart from the plan (#1580); the
   first read is slow (#1619); planned lakes in jagged peaks carve dry, so a planned body is only announced where there

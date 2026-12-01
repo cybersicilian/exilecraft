@@ -5081,5 +5081,6 @@ and rivers to have names as well". Calls made with defaults (`docs/worldgen.md` 
    river is still not pushed (#1581).
 7. **Wider streams.** Ian, after the look boot: "streams should be wider too". Half-widths 1.6 at the head (was 0.8),
    1.4 more per square root of 160 cells carried (was 0.9), 8 at most (was 7): about 4 blocks at a headwater, 6 at 160
-   cells, 16 at the widest, deep 2 to 4, so a boat has room to float on a brook.
+   cells, 16 at the widest, deep 2 to 4, so a boat has room on a brook (not yet seen afloat on one: the boot dropped
+   it on the bank, and `nearest` now aims mid-channel).
    Width is laid at carving, so it is set before any world starts.
