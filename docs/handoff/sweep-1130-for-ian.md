@@ -41,6 +41,8 @@ Run through the game slot (`-I tools/game-slot/game-slot.init.gradle`). An issue
 | #1301 wire socket modes | 14f655ab | | `WireGameTest.aSocketShowsItsSidesMode`; click a wired side's modes with a wrench in hand |
 | #1303 overclock mark | 544539f1 | `-PwithIntegratedFarming` | `MachineWrenchGameTest.anOverclockedMachineShowsItsStrain`; a cog past 256 RPM, under, stopped |
 | #1219 3D brew map | d58810c8 | | `AlchemyDepthGameTest` (5: `reagentsWalkOnlyVertically`, `everyNodeSitsAtItsReagentsDepthWithinItsMap`, `everyNodeCanStillBeBrewed`, `anOldRememberedRecipeIsReSolvedOnLogin`, `aLoneReagentRisesOverTheCentre`), `ChemistryReagentsGameTest.elementSaltsAlsoRiseOrSink`; screenshots of a raised node, a sunk node and an overlap |
+| #1029 turnabout | 3d408202 | | `AlchemyVerbsGameTest.turnaboutReadiesARestingBreeder` (coax waits on #1310) |
+| #1048 volley, shield wall | 97956279 | | `RtsGameTest.volleyRainsOnAnEmptySpot`, `shieldWallBlocksAnArrow`, `volleyRefusedOffTheTownsLand` |
 | also | | | `RememberedBrewsGameTest` (4), `CooksTableWorkGameTest.aTownspersonCooksFromCrateToCrate`, `AlchemyBaseFillGameTest`, `StumpWoodsGameTest`, `SkillsGameTest` |
 
 Looks in game: the rod holder's tilt and the legend map icon (#1152, #1153); the grottol mix, Goety's Delight
@@ -83,3 +85,5 @@ feasts and Tide's Fishing 46 lock (#1134); AE2 spatial IO and an Outpost Deed on
 - #1122: 50 XP for isolating an element, 8 for its first flame; any way of getting it counts; which first drops glimpse the other five Starfall elements; Na, N, Sn, Ag and Au clear no fog.
 - #1184: herbs still dry in 2 minutes (Act 0 tea); no apothecary table, the cauldron is the hub.
 - #1301, #1303: copper-in, steel-out, brass-both sockets; a stopped overclocked machine shows nothing.
+- #1029: turnabout readies a resting breeder (no animal sexes exist); keep, cut or rewrite?
+- #1048: wall shields wear like a player's; the wall only blocks; facing snaps to the compass; ranks behind keep their stance; F and B only in the README, not on screen.
