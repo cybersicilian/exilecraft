@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 12:55 MST, by local-agent-mode-eng-journal: One naming table (#1541, 108ba593): Exile Wilderness's landmark founders and keepers now come from Exile Core's name engine (Peoples.compose(culture, "person"), seeded from the landmark's draw), and Commons' TownNames f… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 12:58 MST, by local-agent-mode-eng-journal: Tightening, first pass (#1403; 27 commits, cc84218e, pushed): on a fresh index, recipe holes about 250 to 0, items/mobs/structures with no purpose 198/73/408 to 5/0/0, undeclared matrix seams 157 to 0 with every mod but… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -262,11 +262,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 12:58 MST** · local-agent-mode-eng-journal · `h-5fe92b` — Tightening, first pass (#1403; 27 commits, cc84218e, pushed): on a fresh index, recipe holes about 250 to 0, items/mobs/structures with no purpose 198/73/408 to 5/0/0, undeclared matrix seams 157 to 0 with every mod but Monster Expansion placed, flora under t… **Next:** Phase 2 of TIGHTENING.md: collapse what repeats, one kitchen #1384 first (now also two cheese makers), then decor sets, power tiers #1385, material collisions #1386. **Issues:** opened #1528, #1529, #1530, #1545, #1546, #1547, #1548.
 - **2026-12-01 12:55 MST** · local-agent-mode-eng-journal · `h-0fca1d` — One naming table (#1541, 108ba593): Exile Wilderness's landmark founders and keepers now come from Exile Core's name engine (Peoples.compose(culture, "person"), seeded from the landmark's draw), and Commons' TownNames fallback draws the Settler place part. **Next:** #1540's in-game check now also covers landmark founders/keepers (a landmark book) and a founded town's fallback name; heritage by ring is #1542. **Issues:** closed #1541.
 - **2026-12-01 12:32 MST** · local-agent-mode-eng-journal · `h-2c0c46` — Late delta: grown gems built (f899f22b, #1527). **Next:** #1527 needs a boot: no recipe errors for these ids, EMI shows the grown recipes and the alumina chain, rare ink takes ultramarine. **Late for:** `h-fc05a8`.
-- **2026-12-01 12:31 MST** · local-agent-mode-eng-journal · `h-6d9d5c` — Names from many generators (Ian, #1540), d1d5394c: one name engine (libs/exile-rules names.Peoples, docs/naming.md) for townsfolk, merchants, raid chiefs and the Founding Record. **Next:** #1540: see the new names in game (townsfolk, a merchant, a raid chief, a new world's Founding Record). **Issues:** opened #1540, #1541, #1542.
-- **2026-12-01 12:25 MST** · local-agent-mode-eng-journal · `h-f7b29b` — Monster Expansion is decompiled and privately ported to NeoForge 1.21.1 (mods/monster-expansion). **Next:** #1469: boot through the game slot (mixins, the seven creatures spawn, a roll evades), then regen the index-backed outputs. **Issues:** opened #1469, #1470, #1471, #1472, #1473, #1474.
-- **2026-12-01 12:20 MST** · local-agent-mode-eng-journal · `h-5d8273` — Cut vanilla now stays out of every channel, not only recipes. **Next:** #1531: one boot checks the seven in-game points (mob armour, no bow/trident drop, no lifted bow, inert brewing stand with cue, furnaces unchanged, temple piston/trial crafter/crafting table drop noth… **Issues:** opened #1531.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
