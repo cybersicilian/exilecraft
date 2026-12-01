@@ -30,6 +30,17 @@ class EngineeringLedgerTest {
     }
 
     @Test
+    void aRepairPaysOncePerSpotApartFromItsBuild() {
+        EngineeringLedger l = new EngineeringLedger();
+        l.place("create:cogwheel", 1L, 3);
+        assertEquals(3, l.repair(1L, 3));
+        assertEquals(0, l.repair(1L, 3));
+        assertEquals(3, l.repair(2L, 3));
+        assertEquals(10 * SkillRules.FIRST_MULTIPLIER, l.place("create:mechanical_press", 2L, 10));
+        assertEquals(0, l.repair(3L, 0));
+    }
+
+    @Test
     void zeroBaseXpRecordsNothing() {
         EngineeringLedger l = new EngineeringLedger();
         assertEquals(0, l.place("create:shaft", 1L, 0));

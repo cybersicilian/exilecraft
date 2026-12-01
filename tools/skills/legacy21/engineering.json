@@ -1,7 +1,7 @@
 {
   "skill": "engineering",
   "area": "make",
-  "trained_by": "Building machines and multiblocks, a machine's first run of each recipe, wiring, driving machines",
+  "trained_by": "Building machines and multiblocks, a machine's first run of each recipe, wiring, driving machines, and wrenching broken machines back",
   "stations": "Workbench, engineering bench, grand assembly table",
   "root": {
     "name": "Engineering",
@@ -69,7 +69,7 @@
         {
           "id": "overclock",
           "name": "Overclock",
-          "text": "one machine you wrench runs past Create's speed limit without breaking, for twice its stress",
+          "text": "one machine you wrench off-handed runs past Create's speed limit without breaking, for twice its stress",
           "level": 50
         },
         {

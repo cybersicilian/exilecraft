@@ -36,7 +36,9 @@
     "weathering.ThinIceRainMixin",
     "weathering.SandstormRainMixin",
     "weathering.LeafPileTwinMixin",
-    "cif.FishingNetTrapMixin"
+    "cif.FishingNetTrapMixin",
+    "create.RotationPropagatorMixin",
+    "create.KineticStressMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",

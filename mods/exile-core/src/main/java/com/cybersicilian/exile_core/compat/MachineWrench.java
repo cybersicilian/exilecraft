@@ -1,0 +1,157 @@
+package com.cybersicilian.exile_core.compat;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+
+/**
+ * Engineering's two Mechanic perks on Create's own breaks (#1274), read from {@link CreateBreaks}.
+ * <ul>
+ *   <li><b>Field Repair</b> (30): a wrench click on the spot a machine popped from (the face next to it) puts the
+ *       machine back as it was, taking the parts it dropped from the ground nearby or from your pack, so no new part is
+ *       needed. The first repair at each spot pays Engineering ({@link com.cybersicilian.exile.rules.EngineeringLedger#repair}).
+ *       If the network still spins it too fast, Create pops it again.</li>
+ *   <li><b>Overclock</b> (50): a wrench in the off hand (main hand empty) on a kinetic block marks it, one per player
+ *       (a new mark moves it; the same block again clears it). Create's over-speed pop is skipped where the marked
+ *       block is one of the two meeting, and its stress impact doubles (mixins under {@code mixin.compat.create}).</li>
+ * </ul>
+ */
+public final class MachineWrench {
+    public static final String FIELD_REPAIR = "engineering.field_repair";
+    public static final String OVERCLOCK = "engineering.overclock";
+    /** Engineering XP for a repaired machine machine_xp doesn't list (shafts, cogs). */
+    static final double REPAIR_XP = 2;
+    /** How far from the spot a dropped part may lie and still be picked back up. */
+    static final double PARTS_REACH = 4;
+
+    /** What a put-back did. */
+    public enum PutBack { NOTHING_BROKEN, PARTS_GONE, DONE }
+
+    private MachineWrench() {}
+
+    static void init(IEventBus game) {
+        game.addListener(MachineWrench::onUse);
+        game.addListener((BlockEvent.BreakEvent e) -> {
+            if (e.getLevel() instanceof ServerLevel level) CreateBreaks.get(level).dropOverclockAt(e.getPos());
+        });
+    }
+
+    private static void onUse(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || !(e.getLevel() instanceof ServerLevel level)) return;
+        if (!e.getItemStack().is(Tags.Items.TOOLS_WRENCH)) return;
+        boolean done = e.getHand() == InteractionHand.MAIN_HAND
+                ? fieldRepair(p, level, e.getPos().relative(e.getHitVec().getDirection()))
+                : p.getMainHandItem().isEmpty() && toggleOverclock(p, level, e.getPos());
+        if (!done) return;
+        p.swing(e.getHand(), true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        e.setCanceled(true);
+    }
+
+    /** Field Repair: whether {@code p} wrenched (or tried to wrench) a broken machine back at {@code spot}. */
+    public static boolean fieldRepair(ServerPlayer p, ServerLevel level, BlockPos spot) {
+        if (!ExileSkills.has(p, FIELD_REPAIR)) return false;
+        Optional<BlockState> state = CreateBreaks.get(level).broken(spot, level.getGameTime()).map(CreateBreaks.Broken::state);
+        PutBack r = putBack(p, level, spot);
+        if (r == PutBack.PARTS_GONE) p.displayClientMessage(Component.translatable("message.exile_core.field_repair.parts_gone"), true);
+        if (r == PutBack.DONE) {
+            MachineXpTable.Machine m = MachineXpTable.INSTANCE.get(BuiltInRegistries.BLOCK.getKey(state.orElseThrow().getBlock()));
+            double xp = MachineBuilding.ledger(p).repair(MachineBuilding.positionKey(level, spot), m != null && m.build() > 0 ? m.build() : REPAIR_XP);
+            if (xp > 0) ExileXp.award(p, Skill.ENGINEERING, xp);
+        }
+        return r != PutBack.NOTHING_BROKEN;
+    }
+
+    /**
+     * Puts the machine Create broke at {@code spot} back as it was, taking the parts it would drop from item entities
+     * near the spot, then from {@code p}'s inventory. Nothing changes unless every part is found. Shared with
+     * Percussive Maintenance's thump (#1275).
+     */
+    public static PutBack putBack(ServerPlayer p, ServerLevel level, BlockPos spot) {
+        CreateBreaks breaks = CreateBreaks.get(level);
+        Optional<CreateBreaks.Broken> b = breaks.broken(spot, level.getGameTime());
+        if (b.isEmpty() || !level.getBlockState(spot).canBeReplaced()) return PutBack.NOTHING_BROKEN;
+        BlockState state = b.get().state();
+        if (!takeParts(p, level, spot, Block.getDrops(state, level, spot, null))) return PutBack.PARTS_GONE;
+        breaks.mend(spot);
+        level.setBlockAndUpdate(spot, state);
+        level.playSound(null, spot, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+        return PutBack.DONE;
+    }
+
+    private static boolean takeParts(ServerPlayer p, ServerLevel level, BlockPos spot, List<ItemStack> parts) {
+        Map<Item, Integer> need = new HashMap<>();
+        for (ItemStack s : parts) if (!s.isEmpty()) need.merge(s.getItem(), s.getCount(), Integer::sum);
+        List<ItemEntity> near = level.getEntitiesOfClass(ItemEntity.class, new AABB(spot).inflate(PARTS_REACH), ItemEntity::isAlive);
+        for (Map.Entry<Item, Integer> n : need.entrySet()) {
+            int have = p.getInventory().countItem(n.getKey());
+            for (ItemEntity e : near) if (e.getItem().is(n.getKey())) have += e.getItem().getCount();
+            if (have < n.getValue()) return false;
+        }
+        need.forEach((item, count) -> {
+            int left = count;
+            for (ItemEntity e : near) {
+                if (left == 0 || !e.getItem().is(item)) continue;
+                ItemStack s = e.getItem().copy();
+                int t = Math.min(left, s.getCount());
+                s.shrink(t);
+                left -= t;
+                if (s.isEmpty()) e.discard(); else e.setItem(s);
+            }
+            for (int i = 0; left > 0 && i < p.getInventory().getContainerSize(); i++) {
+                ItemStack s = p.getInventory().getItem(i);
+                if (!s.is(item)) continue;
+                int t = Math.min(left, s.getCount());
+                s.shrink(t);
+                left -= t;
+            }
+        });
+        return true;
+    }
+
+    /** Overclock: marks (or, if it is already marked, clears) the kinetic block at {@code pos} as {@code p}'s one. */
+    public static boolean toggleOverclock(ServerPlayer p, ServerLevel level, BlockPos pos) {
+        if (!ExileSkills.has(p, OVERCLOCK) || !(level.getBlockEntity(pos) instanceof KineticBlockEntity)) return false;
+        CreateBreaks here = CreateBreaks.get(level);
+        boolean clear = here.overclock(p.getUUID()).filter(pos::equals).isPresent();
+        for (ServerLevel l : level.getServer().getAllLevels()) {   // one mark per player, in any dimension
+            CreateBreaks.get(l).setOverclock(p.getUUID(), null).ifPresent(old -> refreshStress(l, old));
+        }
+        if (!clear) here.setOverclock(p.getUUID(), pos);
+        refreshStress(level, pos);
+        p.displayClientMessage(Component.translatable(clear ? "message.exile_core.overclock.off" : "message.exile_core.overclock.on"), true);
+        return true;
+    }
+
+    /** Tells the block's network its stress impact changed (Overclock doubles it). */
+    static void refreshStress(Level level, BlockPos pos) {
+        if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof KineticBlockEntity k && k.hasNetwork()) {
+            k.getOrCreateNetwork().updateStressFor(k, k.calculateStressApplied());
+        }
+    }
+}

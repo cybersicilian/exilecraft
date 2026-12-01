@@ -481,6 +481,20 @@ Ian declined the question card, so the recommended defaults stand. Each is rever
    warband in `trained_by` and its level-1 unlock (#1050, through `TRAINED` and `UNLOCK_EDITS`, which now applies to
    Summoning too), and Engineering's Dual Patterns icon, Create's mechanical crafter (#959, in `legacy21/_icons.json`).
    The Fleetmaster drop (#1154) was already in the inputs.
+2. **#1274, Field Repair and Overclock read Create's pops:** a mixin on `RotationPropagator.propagateNewSource` records
+   every `destroyBlock` pop (over-speed, flicker, opposing directions, two speeds in one network) per level for three
+   days (`compat/CreateBreaks`). Defaults taken:
+   - **Field Repair (30)** is a main-hand wrench click on the face next to the empty spot. It puts the block back with
+     the same state and takes back the parts it dropped, from the ground within four blocks or from your pack. If the
+     parts are gone it refuses, so nothing is duplicated. If the network still overspeeds, Create pops it again. The
+     first repair at each spot pays the machine's `machine_xp` build XP, or 2 for a shaft or cog
+     (`EngineeringLedger.repair`).
+   - **Overclock (50)** is a wrench in the off hand with the main hand empty, so Create's rotate and dismantle clicks
+     stay as they are. One mark per player in any dimension: a new mark moves it, and the same block again clears it.
+     Over-speed is skipped for any pair of blocks that includes the marked one, so the speed-up has to go straight
+     into that machine. Anything it drives past the limit still pops. Flicker and conflicts still pop it. Its stress
+     impact doubles for every machine that uses `KineticBlockEntity`'s own stress lookup.
+   - `trained_by` adds "and wrenching broken machines back". The Overclock text now says "off-handed".
 
 ## Mob drops into existing systems (#1237)
 

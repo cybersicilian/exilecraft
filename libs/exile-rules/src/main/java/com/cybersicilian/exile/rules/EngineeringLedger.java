@@ -12,6 +12,8 @@ import java.util.Set;
  *       The first machine of each kind pays {@link SkillRules#FIRST_MULTIPLIER} times.</li>
  *   <li>The first run of each recipe on a machine you built pays its base XP times the firsts multiplier, once. Later
  *       runs, and machines running on their own, pay nothing.</li>
+ *   <li>Wrenching a broken machine back onto its spot (Field Repair, #1274) pays its base XP once per position, kept
+ *       apart from the position's build payment.</li>
  * </ul>
  */
 public final class EngineeringLedger {
@@ -24,9 +26,19 @@ public final class EngineeringLedger {
 
     /** The XP for placing machine {@code machineId} at {@code positionKey} (any stable key for the block's place). */
     public double place(String machineId, long positionKey, double baseXp) {
-        if (baseXp <= 0 || !paidPositions.add(positionKey)) return 0;
-        while (paidPositions.size() > MAX_POSITIONS) paidPositions.remove(paidPositions.iterator().next());
+        if (!payPosition(positionKey, baseXp)) return 0;
         return machinesBuilt.add(machineId) ? baseXp * SkillRules.FIRST_MULTIPLIER : baseXp;
+    }
+
+    /** The XP for wrenching a broken machine back at {@code positionKey}: {@code baseXp} the first time, then nothing. */
+    public double repair(long positionKey, double baseXp) {
+        return payPosition(~positionKey, baseXp) ? baseXp : 0;   // ~ keeps repairs apart from the spot's build
+    }
+
+    private boolean payPosition(long key, double baseXp) {
+        if (baseXp <= 0 || !paidPositions.add(key)) return false;
+        while (paidPositions.size() > MAX_POSITIONS) paidPositions.remove(paidPositions.iterator().next());
+        return true;
     }
 
     /** The XP for a machine's run of {@code recipeId}: the firsts rule once per recipe, then nothing. */

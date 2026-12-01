@@ -115,6 +115,18 @@ tasks.register('sodiumApi', Copy) {
     }
 }
 
+// Create keeps Ponder (and Catnip inside it) in a jar-in-jar. KineticBlockEntity implements Ponder's VirtualBlockEntity,
+// so code that calls a kinetic block entity's methods (compat/MachineWrench, mixin/compat/create, #1274) compiles
+// against the inner jar, which createPonder unpacks.
+configurations { createOuter { transitive = false } }
+def createPonderJar = layout.buildDirectory.file('create-ponder/ponder-neoforge.jar')
+tasks.register('createPonder', Copy) {
+    from({ zipTree(configurations.createOuter.singleFile).matching { include 'META-INF/jarjar/ponder-neoforge-*.jar' } })
+    into layout.buildDirectory.dir('create-ponder')
+    eachFile { it.path = 'ponder-neoforge.jar' }
+    includeEmptyDirs = false
+}
+
 dependencies {
     // Pack-pinned AstikorCarts, optional for the cart integration GameTest.
     if (project.hasProperty('withAstikor')) localRuntime 'maven.modrinth:mnLFouB0:JtPCk233'
@@ -205,6 +217,8 @@ dependencies {
     // without the pack's data pack Create's recipes skew the congruency audit.
     compileOnly 'maven.modrinth:LNytGWDc:UjX6dr61'
     compileOnly 'maven.modrinth:9k1pAsfR:3WTN4xaW'
+    createOuter 'maven.modrinth:LNytGWDc:UjX6dr61'
+    compileOnly files(createPonderJar).builtBy('createPonder')
     if (project.hasProperty('withIntegratedFarming')) {
         localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'   // Create 6.0.10
         localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9

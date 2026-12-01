@@ -241,7 +241,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
-| Mechanic | Hand Crank: run a small Create machine by hand when power fails | Field Repair: wrench a machine that over-speed or a gear conflict broke back onto its spot, no new part needed | Overclock: one machine you wrench runs past Create's speed limit without breaking, for twice its stress | Tolerances: mechanical crafters can make Smithing-grade parts | Clockmaker: build clockwork automatons that each do one task |
+| Mechanic | Hand Crank: run a small Create machine by hand when power fails | Field Repair: wrench a machine that over-speed or a gear conflict broke back onto its spot, no new part needed | Overclock: one machine you wrench off-handed runs past Create's speed limit without breaking, for twice its stress | Tolerances: mechanical crafters can make Smithing-grade parts | Clockmaker: build clockwork automatons that each do one task |
 | Electrician | Hot Work: rewire live lines without shutting them down | Logic: more gates per wiring block | Substations: link distant grids through one transformer | Insulation: no shocks from live lines | Lightning Tamer: lightning rods that charge your batteries in storms |
 | Architect | Plumb Line: ghost preview for multiblocks | Belt Sense: see throughput on belts and pipes | Dual Patterns: assemblers hold two recipes | Blueprints: copy a built machine room into a blueprint others can build from | Factory Mind: the Ledger plans and shows your production chains |
 
