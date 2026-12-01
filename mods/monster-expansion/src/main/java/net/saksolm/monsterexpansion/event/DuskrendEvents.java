@@ -26,7 +26,7 @@ public class DuskrendEvents {
                return;
             }
 
-            if (event.getSource().isIndirect()) {
+            if (!event.getSource().isDirect()) {
                return;
             }
 

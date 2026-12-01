@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.block;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -36,6 +38,13 @@ import net.saksolm.monsterexpansion.screen.FoundryMenu;
 public class FoundryBlock extends HorizontalDirectionalBlock {
    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
+   public static final MapCodec<FoundryBlock> CODEC = simpleCodec(FoundryBlock::new);
+
+   @Override
+   protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+      return CODEC;
+   }
+
    public FoundryBlock(Properties properties) {
       super(properties);
       this.registerDefaultState((BlockState)((BlockState)this.getStateDefinition().any()).setValue(FACING, Direction.NORTH));
@@ -57,7 +66,7 @@ public class FoundryBlock extends HorizontalDirectionalBlock {
       }
    }
 
-   public void playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
+   public BlockState playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
       if (!pLevel.isClientSide) {
          Direction direction = (Direction)pState.getValue(FACING);
          Direction leftDirection = direction.getCounterClockWise();
@@ -67,7 +76,7 @@ public class FoundryBlock extends HorizontalDirectionalBlock {
          }
       }
 
-      super.playerWillDestroy(pLevel, pPos, pState, pPlayer);
+      return super.playerWillDestroy(pLevel, pPos, pState, pPlayer);
    }
 
    public BlockState updateShape(
@@ -79,10 +88,10 @@ public class FoundryBlock extends HorizontalDirectionalBlock {
          : super.updateShape(pState, pDirection, pNeighborState, pLevel, pCurrentPos, pNeighborPos);
    }
 
-   public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
+   public InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHit) {
       if (!pLevel.isClientSide) {
-         NetworkHooks.openScreen(
-            (ServerPlayer)pPlayer,
+         ((ServerPlayer)pPlayer).openMenu(
+
             new SimpleMenuProvider(
                (containerId, inventory, player) -> new FoundryMenu(containerId, inventory, ContainerLevelAccess.create(pLevel, pPos)),
                Component.translatable("screen.monsterexpansion.foundry")

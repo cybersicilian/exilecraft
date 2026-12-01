@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import net.neoforged.neoforge.fluids.FluidType;
 import com.google.common.collect.ImmutableMap;
 import java.util.List;
 import java.util.Map;
@@ -2713,8 +2714,8 @@ public class LeivekilthEntity extends AbstractLargeMonster<LeivekilthEntity.Abil
    }
 
    @Override
-   public boolean canBreatheUnderwater() {
-      return true;
+   public boolean canDrownInFluidType(FluidType type) {
+      return false;
    }
 
    public LeivekilthPartEntity getHeadPart() {

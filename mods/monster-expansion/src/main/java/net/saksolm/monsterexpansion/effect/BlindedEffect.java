@@ -10,13 +10,15 @@ public class BlindedEffect extends MobEffect {
       super(category, color);
    }
 
-   public void applyEffectTick(LivingEntity entity, int amplifier) {
+   public boolean applyEffectTick(LivingEntity entity, int amplifier) {
       if (entity instanceof Mob mob && mob.getTarget() != null) {
          mob.setTarget(null);
       }
+
+      return true;
    }
 
-   public boolean isDurationEffectTick(int duration, int amplifier) {
+   public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
       return true;
    }
 }

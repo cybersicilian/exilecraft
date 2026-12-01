@@ -1,9 +1,10 @@
 package net.saksolm.monsterexpansion.network;
 
+import net.minecraft.network.chat.ComponentSerialization;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -21,13 +22,13 @@ public class ClientboundMonsterologyPacket implements ModPacket {
       this.entries = entries;
    }
 
-   public static void encode(ClientboundMonsterologyPacket msg, FriendlyByteBuf buf) {
+   public static void encode(ClientboundMonsterologyPacket msg, RegistryFriendlyByteBuf buf) {
       buf.writeInt(msg.entries.size());
 
       for (MonsterologyEntry e : msg.entries) {
          buf.writeResourceLocation(e.refId());
-         buf.writeComponent(e.title());
-         buf.writeComponent(e.type());
+         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, e.title());
+         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, e.type());
          buf.writeInt(e.threatLevel());
          buf.writeInt(e.sortOrder());
          buf.writeBoolean(e.biomeTag() != null);
@@ -49,12 +50,12 @@ public class ClientboundMonsterologyPacket implements ModPacket {
 
          buf.writeInt(e.iceEffectiveness());
          buf.writeInt(e.fireEffectiveness());
-         buf.writeComponent(e.lore());
-         buf.writeComponent(e.fightingTips());
+         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, e.lore());
+         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, e.fightingTips());
          buf.writeInt(e.drops().size());
 
          for (MonsterologyEntry.DropData d : e.drops()) {
-            buf.writeItem(d.item());
+            ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, d.item());
             buf.writeInt(d.rarity());
             buf.writeUtf(d.range());
             buf.writeUtf(d.chance());
@@ -63,14 +64,14 @@ public class ClientboundMonsterologyPacket implements ModPacket {
       }
    }
 
-   public static ClientboundMonsterologyPacket decode(FriendlyByteBuf buf) {
+   public static ClientboundMonsterologyPacket decode(RegistryFriendlyByteBuf buf) {
       int count = buf.readInt();
       List<MonsterologyEntry> entries = new ArrayList<>(count);
 
       for (int i = 0; i < count; i++) {
          ResourceLocation refId = buf.readResourceLocation();
-         Component title = buf.readComponent();
-         Component type = buf.readComponent();
+         Component title = ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf);
+         Component type = ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf);
          int threat = buf.readInt();
          int sort = buf.readInt();
          ResourceLocation biomeTag = buf.readBoolean() ? buf.readResourceLocation() : null;
@@ -80,13 +81,13 @@ public class ClientboundMonsterologyPacket implements ModPacket {
          ResourceLocation hitzones = buf.readBoolean() ? buf.readResourceLocation() : null;
          int iceEffectiveness = buf.readInt();
          int fireEffectiveness = buf.readInt();
-         Component lore = buf.readComponent();
-         Component tips = buf.readComponent();
+         Component lore = ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf);
+         Component tips = ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf);
          int dropCount = buf.readInt();
          List<MonsterologyEntry.DropData> drops = new ArrayList<>(dropCount);
 
          for (int j = 0; j < dropCount; j++) {
-            ItemStack item = buf.readItem();
+            ItemStack item = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
             int rarity = buf.readInt();
             String range = buf.readUtf();
             String chance = buf.readUtf();

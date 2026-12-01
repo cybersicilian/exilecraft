@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import net.neoforged.neoforge.fluids.FluidType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -597,8 +598,14 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
       }
    }
 
-   public boolean canBreatheUnderwater() {
-      return true;
+   @Override
+   public boolean isFood(ItemStack stack) {
+      return stack.is(Items.WHEAT);
+   }
+
+   @Override
+   public boolean canDrownInFluidType(FluidType type) {
+      return false;
    }
 
    public void tick() {
@@ -1653,8 +1660,8 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
       this.applyInputs(forwardInput, strafeInput, 0.0F);
    }
 
-   public EntityDimensions getDimensions(Pose pose) {
-      return this.isSwim() ? EntityDimensions.scalable(0.75F, 1.1F) : super.getDimensions(pose);
+   protected EntityDimensions getDefaultDimensions(Pose pose) {
+      return this.isSwim() ? EntityDimensions.scalable(0.75F, 1.1F) : super.getDefaultDimensions(pose);
    }
 
    private void applyInputs(float forward, float strafe, float vertical) {
@@ -4623,10 +4630,15 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
       return !this.isSwim() ? (double)this.getBbHeight() * 0.77 : (double)this.getBbHeight();
    }
 
+   /** 1.20.1's Entity#getMyRidingOffset, which 1.21 replaced with attachment points: players sat 0.35 lower. */
+   private static double legacyRidingOffset(Entity passenger) {
+      return passenger instanceof Player ? -0.35 : 0.0;
+   }
+
    protected void positionRider(Entity passenger, MoveFunction moveFunc) {
       if (this.hasPassenger(passenger)) {
          double xOffset = 0.0;
-         double yOffset = this.getPassengersRidingOffset() + passenger.getMyRidingOffset();
+         double yOffset = this.getPassengersRidingOffset() + legacyRidingOffset(passenger);
          double zOffset = 0.0;
          if (this.isSwim()) {
             yOffset += 0.5;
@@ -5226,11 +5238,11 @@ public class ArborixEntity extends TamableAnimal implements PlayerRideable, Menu
    }
 
    public SpawnGroupData finalizeSpawn(
-      ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData, @Nullable CompoundTag pDataTag
+      ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData
    ) {
       ArborixVariant variant = (ArborixVariant)Util.getRandom(ArborixVariant.values(), this.random);
       this.setVariant(variant);
-      return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
+      return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData);
    }
 
    public boolean isSaddled() {

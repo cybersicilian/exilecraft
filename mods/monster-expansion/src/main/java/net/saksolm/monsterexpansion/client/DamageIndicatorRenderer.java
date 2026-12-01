@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Post;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -56,7 +56,7 @@ public class DamageIndicatorRenderer {
    }
 
    @SubscribeEvent
-   public static void onRenderGuiOverlay(Post event) {
+   public static void onRenderGuiOverlay(RenderGuiEvent.Post event) {
       if (cachedProjection != null && cachedModelView != null) {
          Minecraft mc = Minecraft.getInstance();
          if (mc.level != null && mc.player != null) {
@@ -65,9 +65,9 @@ public class DamageIndicatorRenderer {
                GuiGraphics guiGraphics = event.getGuiGraphics();
                Font font = mc.font;
                Vec3 camPos = mc.gameRenderer.getMainCamera().getPosition();
-               int screenW = event.getWindow().getGuiScaledWidth();
-               int screenH = event.getWindow().getGuiScaledHeight();
-               float partial = mc.getFrameTime();
+               int screenW = mc.getWindow().getGuiScaledWidth();
+               int screenH = mc.getWindow().getGuiScaledHeight();
+               float partial = event.getPartialTick().getGameTimeDeltaPartialTick(true);
                float shimmerCycle = (float)((double)(System.currentTimeMillis() % 1000L) / 1000.0);
                float shimmerPos = -0.33F + shimmerCycle * 1.6600001F;
 
@@ -307,51 +307,45 @@ public class DamageIndicatorRenderer {
          this.colorFn = colorFn;
       }
 
-      public VertexConsumer vertex(double x, double y, double z) {
-         this.lastX = x;
-         this.delegate.vertex(x, y, z);
+      @Override
+      public VertexConsumer addVertex(float x, float y, float z) {
+         this.lastX = (double)x;
+         this.delegate.addVertex(x, y, z);
          return this;
       }
 
-      public VertexConsumer color(int red, int green, int blue, int alpha) {
+      @Override
+      public VertexConsumer setColor(int red, int green, int blue, int alpha) {
          float t = this.screenRight > this.screenLeft
             ? DamageIndicatorRenderer.clamp01((float)((this.lastX - (double)this.screenLeft) / (double)(this.screenRight - this.screenLeft)))
             : 0.0F;
          int c = this.colorFn.colorAt(t);
-         this.delegate.color(c >> 16 & 0xFF, c >> 8 & 0xFF, c & 0xFF, c >>> 24 & 0xFF);
+         this.delegate.setColor(c >> 16 & 0xFF, c >> 8 & 0xFF, c & 0xFF, c >>> 24 & 0xFF);
          return this;
       }
 
-      public VertexConsumer uv(float u, float v) {
-         this.delegate.uv(u, v);
+      @Override
+      public VertexConsumer setUv(float u, float v) {
+         this.delegate.setUv(u, v);
          return this;
       }
 
-      public VertexConsumer overlayCoords(int u, int v) {
-         this.delegate.overlayCoords(u, v);
+      @Override
+      public VertexConsumer setUv1(int u, int v) {
+         this.delegate.setUv1(u, v);
          return this;
       }
 
-      public VertexConsumer uv2(int u, int v) {
-         this.delegate.uv2(u, v);
+      @Override
+      public VertexConsumer setUv2(int u, int v) {
+         this.delegate.setUv2(u, v);
          return this;
       }
 
-      public VertexConsumer normal(float x, float y, float z) {
-         this.delegate.normal(x, y, z);
+      @Override
+      public VertexConsumer setNormal(float x, float y, float z) {
+         this.delegate.setNormal(x, y, z);
          return this;
-      }
-
-      public void endVertex() {
-         this.delegate.endVertex();
-      }
-
-      public void unsetDefaultColor() {
-         this.delegate.unsetDefaultColor();
-      }
-
-      public void defaultColor(int red, int green, int blue, int alpha) {
-         this.delegate.defaultColor(red, green, blue, alpha);
       }
    }
 }

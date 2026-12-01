@@ -6,7 +6,7 @@ import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -407,9 +407,9 @@ public class QuestOverviewPage implements IPage {
       try {
          Minecraft mc = Minecraft.getInstance();
          if (mc.player != null && mc.player.connection != null) {
-            Advancement advancement = mc.player.connection.getAdvancements().getAdvancements().get(ResourceLocation.parse(advancementId));
-            if (advancement != null && advancement.getDisplay() != null) {
-               return advancement.getDisplay().getTitle().getString();
+            AdvancementHolder advancement = mc.player.connection.getAdvancements().get(ResourceLocation.parse(advancementId));
+            if (advancement != null && advancement.value().display().isPresent()) {
+               return advancement.value().display().get().getTitle().getString();
             }
          }
       } catch (Exception var4) {

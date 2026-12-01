@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.screen;
 
+import net.saksolm.monsterexpansion.screen.util.InventoryEntityRender;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -48,12 +49,11 @@ public class KobekoScreen extends AbstractContainerScreen<KobekoMenu> {
          int scale = 30;
          float mouseXLook = (float)xPos - (float)pMouseX;
          float mouseYLook = (float)(yPos - 50) - (float)pMouseY;
-         InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, xPos, yPos, scale, mouseXLook, mouseYLook, this.kobeko);
+         InventoryEntityRender.renderFollowsMouse(guiGraphics, xPos, yPos, scale, mouseXLook, mouseYLook, this.kobeko);
       }
    }
 
    public void render(GuiGraphics guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
-      this.renderBackground(guiGraphics);
       this.updateButtonStates();
       super.render(guiGraphics, pMouseX, pMouseY, pPartialTick);
       this.renderTooltip(guiGraphics, pMouseX, pMouseY);

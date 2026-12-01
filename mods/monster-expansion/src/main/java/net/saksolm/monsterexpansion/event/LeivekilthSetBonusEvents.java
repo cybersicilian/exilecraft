@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.minecraft.world.level.Level;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleType;
@@ -10,7 +11,14 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.FrostWalkerEnchantment;
+import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FrostedIceBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.EventHooks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -76,7 +84,30 @@ public class LeivekilthSetBonusEvents {
             if (player.onGround() || player.isInWater()) {
                BlockPos playerPos = player.blockPosition();
                int frostWalkerLevel = 2;
-               FrostWalkerEnchantment.onEntityMoved(player, player.level(), playerPos, frostWalkerLevel);
+               freezeWater(player, player.level(), playerPos, frostWalkerLevel);
+            }
+         }
+      }
+   }
+
+   /** 1.20.1's FrostWalkerEnchantment.onEntityMoved, which 1.21 turned into enchantment data; the set bonus keeps level 2. */
+   private static void freezeWater(LivingEntity entity, Level level, BlockPos pos, int enchantmentLevel) {
+      if (!entity.onGround()) {
+         return;
+      }
+      BlockState frostedIce = Blocks.FROSTED_ICE.defaultBlockState();
+      int radius = Math.min(16, 2 + enchantmentLevel);
+      BlockPos.MutableBlockPos above = new BlockPos.MutableBlockPos();
+      for (BlockPos blockPos : BlockPos.betweenClosed(pos.offset(-radius, -1, -radius), pos.offset(radius, -1, radius))) {
+         if (blockPos.closerToCenterThan(entity.position(), (double)radius)) {
+            above.set(blockPos.getX(), blockPos.getY() + 1, blockPos.getZ());
+            if (level.getBlockState(above).isAir()
+               && level.getBlockState(blockPos) == FrostedIceBlock.meltsInto()
+               && frostedIce.canSurvive(level, blockPos)
+               && level.isUnobstructed(frostedIce, blockPos, CollisionContext.empty())
+               && !EventHooks.onBlockPlace(entity, BlockSnapshot.create(level.dimension(), level, blockPos), Direction.UP)) {
+               level.setBlockAndUpdate(blockPos, frostedIce);
+               level.scheduleTick(blockPos, Blocks.FROSTED_ICE, Mth.nextInt(entity.getRandom(), 60, 120));
             }
          }
       }

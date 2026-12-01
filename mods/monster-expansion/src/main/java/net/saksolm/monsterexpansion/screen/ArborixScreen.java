@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.screen;
 
+import net.saksolm.monsterexpansion.screen.util.InventoryEntityRender;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -52,13 +53,12 @@ public class ArborixScreen extends AbstractContainerScreen<ArborixMenu> {
       guiGraphics.blit(TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
       if (this.arborix != null) {
          this.arborix.isInventoryRender = true;
-         InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, x + 50, y + 70, 17, (float)(x + 50) - (float)pMouseX, (float)(y + 70 - 50) - (float)pMouseY, this.arborix);
+         InventoryEntityRender.renderFollowsMouse(guiGraphics, x + 50, y + 70, 17, (float)(x + 50) - (float)pMouseX, (float)(y + 70 - 50) - (float)pMouseY, this.arborix);
          this.arborix.isInventoryRender = false;
       }
    }
 
    public void render(GuiGraphics guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
-      this.renderBackground(guiGraphics);
       this.updateButtonVisuals();
       super.render(guiGraphics, pMouseX, pMouseY, pPartialTick);
       this.renderTooltip(guiGraphics, pMouseX, pMouseY);

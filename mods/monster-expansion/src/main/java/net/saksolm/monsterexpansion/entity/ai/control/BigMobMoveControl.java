@@ -7,7 +7,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl.Operation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -22,8 +21,8 @@ public class BigMobMoveControl extends MoveControl {
    }
 
    public void tick() {
-      if (this.operation == Operation.MOVE_TO) {
-         this.operation = Operation.WAIT;
+      if (this.operation == MoveControl.Operation.MOVE_TO) {
+         this.operation = MoveControl.Operation.WAIT;
          double dx = this.wantedX - this.mob.getX();
          double dy = this.wantedY - this.mob.getY();
          double dz = this.wantedZ - this.mob.getZ();
@@ -74,18 +73,18 @@ public class BigMobMoveControl extends MoveControl {
          BlockPos blockpos = this.mob.blockPosition();
          BlockState blockstate = this.mob.level().getBlockState(blockpos);
          VoxelShape voxelshape = blockstate.getCollisionShape(this.mob.level(), blockpos);
-         if (dy > (double)this.mob.getStepHeight() && dx * dx + dz * dz < (double)Math.max(1.0F, this.mob.getBbWidth())
+         if (dy > (double)this.mob.maxUpStep() && dx * dx + dz * dz < (double)Math.max(1.0F, this.mob.getBbWidth())
             || !voxelshape.isEmpty()
                && this.mob.getY() < voxelshape.max(Axis.Y) + (double)blockpos.getY()
                && !blockstate.is(BlockTags.DOORS)
                && !blockstate.is(BlockTags.FENCES)) {
             this.mob.getJumpControl().jump();
-            this.operation = Operation.JUMPING;
+            this.operation = MoveControl.Operation.JUMPING;
          }
-      } else if (this.operation == Operation.JUMPING) {
+      } else if (this.operation == MoveControl.Operation.JUMPING) {
          this.mob.setSpeed((float)(this.speedModifier * this.mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
          if (this.mob.onGround()) {
-            this.operation = Operation.WAIT;
+            this.operation = MoveControl.Operation.WAIT;
          }
       } else {
          this.mob.setZza(0.0F);

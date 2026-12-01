@@ -301,6 +301,11 @@ public class GuidebookScreen extends Screen {
       this.monsterScrollRow = 0;
    }
 
+   /** 1.21's Screen.render draws a blurred backdrop first; upstream's guidebook (1.20.1) had none. */
+   @Override
+   public void renderBackground(GuiGraphics guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+   }
+
    public void render(GuiGraphics guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
       super.render(guiGraphics, pMouseX, pMouseY, pPartialTick);
       this.leftPos = (this.width - this.currentGuiWidth()) / 2;
@@ -699,7 +704,7 @@ public class GuidebookScreen extends Screen {
       }
    }
 
-   public boolean mouseScrolled(double pMouseX, double pMouseY, double pDelta) {
+   public boolean mouseScrolled(double pMouseX, double pMouseY, double pScrollX, double pDelta) {
       if (this.currentState == GuidebookScreen.GuiState.MONSTER_VIEW && this.selectedMonster != null) {
          IPage currentPage = this.selectedMonster.detailPages.get(this.selectedPageIndex);
          return currentPage.mouseScrolled(pMouseX, pMouseY, pDelta);
@@ -721,7 +726,7 @@ public class GuidebookScreen extends Screen {
                : false;
          }
       } else {
-         return super.mouseScrolled(pMouseX, pMouseY, pDelta);
+         return super.mouseScrolled(pMouseX, pMouseY, pScrollX, pDelta);
       }
    }
 

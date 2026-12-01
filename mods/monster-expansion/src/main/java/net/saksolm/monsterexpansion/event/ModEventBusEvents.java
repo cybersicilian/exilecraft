@@ -2,18 +2,16 @@ package net.saksolm.monsterexpansion.event;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.SpawnPlacements.Type;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.SpawnPlacementRegisterEvent;
-import net.neoforged.neoforge.event.entity.SpawnPlacementRegisterEvent.Operation;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
-import net.saksolm.monsterexpansion.capabilities.IPlayerStun;
 import net.saksolm.monsterexpansion.entity.ModEntities;
 import net.saksolm.monsterexpansion.entity.client.ArborixModel;
 import net.saksolm.monsterexpansion.entity.client.ArborixSaddleModel;
@@ -179,16 +177,11 @@ public class ModEventBusEvents {
    }
 
    @SubscribeEvent
-   public static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
-      event.register((EntityType)ModEntities.RHYZA.get(), Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules, Operation.REPLACE);
-      event.register((EntityType)ModEntities.SKRYTHE.get(), Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, Operation.REPLACE);
-      event.register((EntityType)ModEntities.LEIVEKILTH.get(), Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, Operation.REPLACE);
-      event.register((EntityType)ModEntities.KOBEKO.get(), Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, Operation.REPLACE);
-      event.register((EntityType)ModEntities.IGNATHOS.get(), Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, Operation.REPLACE);
-   }
-
-   @SubscribeEvent
-   public static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
-      event.register(IPlayerStun.class);
+   public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+      event.register((EntityType)ModEntities.RHYZA.get(), SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules, Operation.REPLACE);
+      event.register((EntityType)ModEntities.SKRYTHE.get(), SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, Operation.REPLACE);
+      event.register((EntityType)ModEntities.LEIVEKILTH.get(), SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, Operation.REPLACE);
+      event.register((EntityType)ModEntities.KOBEKO.get(), SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, Operation.REPLACE);
+      event.register((EntityType)ModEntities.IGNATHOS.get(), SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, Operation.REPLACE);
    }
 }

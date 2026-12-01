@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.item;
 
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.Item;
 import java.util.Optional;
 import com.google.common.collect.ImmutableMultimap;
@@ -73,19 +75,14 @@ public class DuskrendItem extends ActionWeaponItem implements ClientExtensionsPr
       return false;
    }
 
-   public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
-      if (slot == EquipmentSlot.MAINHAND) {
-         Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADD_VALUE));
-         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADD_VALUE));
-         return builder.build();
-      } else {
-         return super.getAttributeModifiers(slot, stack);
-      }
+   public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+      return ItemModifiers.weapon(super.getDefaultAttributeModifiers(stack), (double)this.attackDamage, (double)this.attackSpeedModifier)
+         .removeIf(entry -> entry.slot() == EquipmentSlotGroup.MAINHAND && !entry.modifier().id().equals(BASE_ATTACK_DAMAGE_ID) && !entry.modifier().id().equals(BASE_ATTACK_SPEED_ID))
+         .build();
    }
 
    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-      stack.hurtAndBreak(1, attacker, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+      stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
       return true;
    }
 
@@ -112,8 +109,8 @@ public class DuskrendItem extends ActionWeaponItem implements ClientExtensionsPr
                   AnimationAPI.stop(player);
                }
 
-               boolean rightClickHeld = state.getCustomData().getBoolean("RightClickHeld");
-               if (!rightClickHeld && actionDuration < 5L) {
+               boolean chargeHeld = state.getCustomData().getBoolean("RightClickHeld");
+               if (!chargeHeld && actionDuration < 5L) {
                   state.setCurrentAction("IDLE");
                   state.syncToClient();
                   player.getCooldowns().addCooldown(this, 20);

@@ -1122,7 +1122,7 @@ public class GreatSwordActionItem extends ActionWeaponItem {
       state.getCustomData().remove("LeapingSlashHits");
       float lockedYaw = this.getLockedYaw(state);
       AnimationAPI.transitionTo(player, ANIM_LEAPING_SLASH, 60, false, lockedYaw, 5);
-      stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+      stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
    }
 
    private void performSlash(Player player, ItemStack stack, IWeaponActionState state, Level level, long currentTick, int stage) {
@@ -1165,7 +1165,7 @@ public class GreatSwordActionItem extends ActionWeaponItem {
       state.setActionStartTick(currentTick);
       state.setCanAct(false);
       AnimationAPI.transitionTo(player, slashAnim, totalDuration, false, lockedYaw, 10);
-      stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+      stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
    }
 
    private void performTackle(Player player, ItemStack stack, IWeaponActionState state, Level level, long currentTick) {
@@ -1205,7 +1205,7 @@ public class GreatSwordActionItem extends ActionWeaponItem {
       state.getCustomData().putInt("TackleStage", nextStage);
       float lockedYaw = this.getLockedYaw(state);
       AnimationAPI.transitionTo(player, ANIM_TACKLE, 20, false, lockedYaw, 5);
-      stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+      stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
    }
 
    private void finishSlash(Player player, IWeaponActionState state, Level level, int stage) {

@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.block;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -13,6 +15,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class EntityMarkerBlock extends BaseEntityBlock {
+   public static final MapCodec<EntityMarkerBlock> CODEC = simpleCodec(EntityMarkerBlock::new);
+
+   @Override
+   protected MapCodec<? extends BaseEntityBlock> codec() {
+      return CODEC;
+   }
+
    public EntityMarkerBlock(Properties properties) {
       super(properties);
    }

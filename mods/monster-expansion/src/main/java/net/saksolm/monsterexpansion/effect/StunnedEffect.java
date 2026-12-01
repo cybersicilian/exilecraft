@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.effect;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
@@ -19,10 +20,10 @@ public class StunnedEffect extends MobEffect {
 
    public StunnedEffect(MobEffectCategory category, int color) {
       super(category, color);
-      this.addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160890", -1.0, Operation.ADD_MULTIPLIED_TOTAL);
+      this.addAttributeModifier(Attributes.MOVEMENT_SPEED, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "effect.stunned.movement_speed"), -1.0, Operation.ADD_MULTIPLIED_TOTAL);
    }
 
-   public void applyEffectTick(LivingEntity entity, int amplifier) {
+   public boolean applyEffectTick(LivingEntity entity, int amplifier) {
       if (!entity.level().isClientSide()) {
          if (entity.isUsingItem()) {
             entity.stopUsingItem();
@@ -46,6 +47,8 @@ public class StunnedEffect extends MobEffect {
             entity.getPersistentData().putBoolean("StunParticlesActive", false);
          }
       }
+
+      return true;
    }
 
    private void spawnDizzyParticles(LivingEntity entity, int duration) {
@@ -60,7 +63,7 @@ public class StunnedEffect extends MobEffect {
       }
    }
 
-   public boolean isDurationEffectTick(int duration, int amplifier) {
+   public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
       return true;
    }
 }

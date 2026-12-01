@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import java.util.UUID;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -23,8 +24,8 @@ import net.saksolm.monsterexpansion.item.ModItems;
    bus = Bus.GAME
 )
 public class IgnathosSetBonusEvents {
-   private static final UUID BLOCK_REACH_UUID = UUID.fromString("d4e7a2f1-6c3b-4a89-b5d2-1f8e9c0a7b3d");
-   private static final UUID ENTITY_REACH_UUID = UUID.fromString("d4e7a2f1-6c3b-4a89-b5d2-1f8e9c0a7b3e");
+   private static final ResourceLocation BLOCK_REACH_UUID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "ignathos_set_bonus.block_reach");
+   private static final ResourceLocation ENTITY_REACH_UUID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "ignathos_set_bonus.entity_reach");
    private static final double SWEET_ZONE_MIN = 3.5;
    private static final double SWEET_ZONE_MAX = 5.0;
    private static final float PHYSICAL_BONUS = 0.3F;
@@ -57,11 +58,11 @@ public class IgnathosSetBonusEvents {
          AttributeInstance entityReach = player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
          if (isFullSetWorn(player)) {
             if (var4 != null && var4.getModifier(BLOCK_REACH_UUID) == null) {
-               var4.addTransientModifier(new AttributeModifier(BLOCK_REACH_UUID, "Ignathos Set Bonus", 1.0, Operation.ADD_VALUE));
+               var4.addTransientModifier(new AttributeModifier(BLOCK_REACH_UUID, 1.0, Operation.ADD_VALUE));
             }
 
             if (entityReach != null && entityReach.getModifier(ENTITY_REACH_UUID) == null) {
-               entityReach.addTransientModifier(new AttributeModifier(ENTITY_REACH_UUID, "Ignathos Set Bonus", 1.0, Operation.ADD_VALUE));
+               entityReach.addTransientModifier(new AttributeModifier(ENTITY_REACH_UUID, 1.0, Operation.ADD_VALUE));
             }
          } else {
             if (var4 != null) {

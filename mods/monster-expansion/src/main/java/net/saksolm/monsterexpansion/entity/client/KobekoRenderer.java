@@ -10,8 +10,8 @@ import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 import net.saksolm.monsterexpansion.entity.variant.KobekoVariant;
 
 public class KobekoRenderer extends MobRenderer<KobekoEntity, KobekoModel<KobekoEntity>> {
-   private static final Map<KobekoVariant, ResourceLocation> LOCATION_BY_VARIANT = (Map<KobekoVariant, ResourceLocation>)Util.make(
-      Maps.newEnumMap(KobekoVariant.class), map -> {
+   private static final Map<KobekoVariant, ResourceLocation> LOCATION_BY_VARIANT = Util.make(
+      Maps.<KobekoVariant, ResourceLocation>newEnumMap(KobekoVariant.class), map -> {
          map.put(KobekoVariant.BLUE, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/kobeko_blue.png"));
          map.put(KobekoVariant.LIME, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/kobeko_lime.png"));
          map.put(KobekoVariant.STRAWBERRY, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/kobeko_strawberry.png"));

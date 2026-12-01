@@ -1397,7 +1397,7 @@ public class RhyzaEntity extends AbstractLargeMonster<RhyzaEntity.Ability, Rhyza
    public void setToppleForFlashIfAerial() {
    }
 
-   protected void jumpFromGround() {
+   public void jumpFromGround() {
       double jumpStrength = this.getAttributeValue(Attributes.JUMP_STRENGTH);
       Vec3 motion = this.getDeltaMovement();
       this.setDeltaMovement(motion.x, jumpStrength * (double)this.getBlockJumpFactor(), motion.z);

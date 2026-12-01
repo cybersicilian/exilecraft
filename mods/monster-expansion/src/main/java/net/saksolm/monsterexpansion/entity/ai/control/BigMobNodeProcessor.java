@@ -28,11 +28,11 @@ public class BigMobNodeProcessor extends WalkNodeEvaluator {
       this.entityDepth = Mth.floor(width);
    }
 
-   public Target getGoal(double x, double y, double z) {
+   public Target getTarget(double x, double y, double z) {
       this.lineGoalX = x;
       this.lineGoalZ = z;
       this.hasLine = true;
-      return super.getGoal(x, y, z);
+      return super.getTarget(x, y, z);
    }
 
    private void applyLineBias(Node node) {
@@ -53,10 +53,10 @@ public class BigMobNodeProcessor extends WalkNodeEvaluator {
    public int getNeighbors(Node[] neighbors, Node node) {
       int i = 0;
       int stepUp = 0;
-      PathType typeAbove = this.getCachedBlockType(this.mob, node.x, node.y + 1, node.z);
-      PathType typeHere = this.getCachedBlockType(this.mob, node.x, node.y, node.z);
+      PathType typeAbove = this.getCachedPathType(node.x, node.y + 1, node.z);
+      PathType typeHere = this.getCachedPathType(node.x, node.y, node.z);
       if (this.mob.getPathfindingMalus(typeAbove) >= 0.0F && typeHere != PathType.STICKY_HONEY) {
-         stepUp = Mth.floor(Math.max(1.0F, this.mob.getStepHeight()));
+         stepUp = Mth.floor(Math.max(1.0F, this.mob.maxUpStep()));
       }
 
       double floorLevel = this.getFloorLevel(new BlockPos(node.x, node.y, node.z));
@@ -111,12 +111,17 @@ public class BigMobNodeProcessor extends WalkNodeEvaluator {
       return i;
    }
 
+   /** 1.20.1's four-node diagonal check, which 1.21 split into the corner check and the diagonal node's own check. */
+   private boolean isDiagonalValid(Node root, Node xNode, Node zNode, Node diagonal) {
+      return this.isDiagonalValid(root, xNode, zNode) && this.isDiagonalValid(diagonal);
+   }
+
    public Node getStart() {
       this.lineStartX = this.mob.getX();
       this.lineStartZ = this.mob.getZ();
       MutableBlockPos mutablePos = new MutableBlockPos();
       int i = this.mob.getBlockY();
-      BlockState blockstate = this.level.getBlockState(mutablePos.set(this.mob.getX(), (double)i, this.mob.getZ()));
+      BlockState blockstate = this.currentContext.getBlockState(mutablePos.set(this.mob.getX(), (double)i, this.mob.getZ()));
       if (!this.mob.canStandOnFluid(blockstate.getFluidState())) {
          if (this.canFloat() && this.mob.isInWater()) {
             while (true) {
@@ -125,7 +130,7 @@ public class BigMobNodeProcessor extends WalkNodeEvaluator {
                   break;
                }
 
-               blockstate = this.level.getBlockState(mutablePos.set(this.mob.getX(), (double)(++i), this.mob.getZ()));
+               blockstate = this.currentContext.getBlockState(mutablePos.set(this.mob.getX(), (double)(++i), this.mob.getZ()));
             }
          } else if (this.mob.onGround()) {
             i = Mth.floor(this.mob.getY() + 0.5);
@@ -133,7 +138,7 @@ public class BigMobNodeProcessor extends WalkNodeEvaluator {
             BlockPos blockpos = this.mob.blockPosition();
 
             while (
-               (this.level.getBlockState(blockpos).isAir() || this.level.getBlockState(blockpos).isPathfindable(this.level, blockpos, PathComputationType.LAND))
+               (this.currentContext.getBlockState(blockpos).isAir() || this.currentContext.getBlockState(blockpos).isPathfindable(PathComputationType.LAND))
                   && blockpos.getY() > this.mob.level().getMinBuildHeight()
             ) {
                blockpos = blockpos.below();
@@ -143,7 +148,7 @@ public class BigMobNodeProcessor extends WalkNodeEvaluator {
          }
       } else {
          while (this.mob.canStandOnFluid(blockstate.getFluidState())) {
-            blockstate = this.level.getBlockState(mutablePos.set(this.mob.getX(), (double)(++i), this.mob.getZ()));
+            blockstate = this.currentContext.getBlockState(mutablePos.set(this.mob.getX(), (double)(++i), this.mob.getZ()));
          }
 
          i--;

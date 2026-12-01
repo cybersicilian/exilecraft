@@ -30,21 +30,15 @@ public class ModRenderTypes extends RenderType {
       }
    };
    public static final ParticleRenderType DISTORTION_PARTICLE = new ParticleRenderType() {
-      public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
+      public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
          RenderSystem.depthMask(false);
          RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
          RenderSystem.enableBlend();
          RenderSystem.blendFunc(770, 771);
          RenderSystem.setShader(() -> DistortionShader.PARTICLE_INSTANCE);
-         bufferBuilder.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
+         return tesselator.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
       }
 
-      public void end(Tesselator tesselator) {
-         tesselator.end();
-         RenderSystem.defaultBlendFunc();
-         RenderSystem.disableBlend();
-         RenderSystem.depthMask(true);
-      }
 
       @Override
       public String toString() {
@@ -52,7 +46,7 @@ public class ModRenderTypes extends RenderType {
       }
    };
    public static final ParticleRenderType REFRACTION_PARTICLE = new ParticleRenderType() {
-      public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
+      public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
          RenderSystem.depthMask(false);
          RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
          RenderSystem.enableBlend();
@@ -63,15 +57,9 @@ public class ModRenderTypes extends RenderType {
             RenderSystem.setShaderTexture(1, sceneId);
          }
 
-         bufferBuilder.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
+         return tesselator.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
       }
 
-      public void end(Tesselator tesselator) {
-         tesselator.end();
-         RenderSystem.defaultBlendFunc();
-         RenderSystem.disableBlend();
-         RenderSystem.depthMask(true);
-      }
 
       @Override
       public String toString() {
@@ -79,20 +67,14 @@ public class ModRenderTypes extends RenderType {
       }
    };
    public static final ParticleRenderType ADDITIVE_TRANSLUCENT = new ParticleRenderType() {
-      public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
+      public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
          RenderSystem.depthMask(false);
          RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
          RenderSystem.enableBlend();
          RenderSystem.blendFunc(770, 1);
-         bufferBuilder.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
+         return tesselator.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
       }
 
-      public void end(Tesselator tesselator) {
-         tesselator.end();
-         RenderSystem.defaultBlendFunc();
-         RenderSystem.disableBlend();
-         RenderSystem.depthMask(true);
-      }
 
       @Override
       public String toString() {
@@ -100,18 +82,14 @@ public class ModRenderTypes extends RenderType {
       }
    };
    public static final ParticleRenderType TRANSLUCENT_NO_DEPTH_MASK = new ParticleRenderType() {
-      public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
+      public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
          RenderSystem.depthMask(false);
          RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
          RenderSystem.enableBlend();
          RenderSystem.blendFunc(770, 771);
-         bufferBuilder.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
+         return tesselator.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
       }
 
-      public void end(Tesselator tesselator) {
-         tesselator.end();
-         RenderSystem.depthMask(true);
-      }
 
       @Override
       public String toString() {

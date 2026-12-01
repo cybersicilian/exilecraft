@@ -11,8 +11,8 @@ import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 public class KobekoFaintUntargetableEvents {
    @SubscribeEvent
    public static void onTargetSet(LivingChangeTargetEvent event) {
-      if (event.getNewTarget() instanceof KobekoEntity kobekoEntity && kobekoEntity.isFainted()) {
-         event.setNewTarget(null);
+      if (event.getNewAboutToBeSetTarget() instanceof KobekoEntity kobekoEntity && kobekoEntity.isFainted()) {
+         event.setNewAboutToBeSetTarget(null);
       }
    }
 }

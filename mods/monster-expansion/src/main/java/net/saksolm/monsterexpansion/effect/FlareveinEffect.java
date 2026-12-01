@@ -13,7 +13,7 @@ public class FlareveinEffect extends MobEffect {
       super(category, color);
    }
 
-   public void applyEffectTick(LivingEntity entity, int amplifier) {
+   public boolean applyEffectTick(LivingEntity entity, int amplifier) {
       if (!entity.level().isClientSide()) {
          int tickDelay = 40 >> amplifier;
          if (tickDelay > 0 && entity.tickCount % tickDelay == 0) {
@@ -32,9 +32,11 @@ public class FlareveinEffect extends MobEffect {
       }
 
       super.applyEffectTick(entity, amplifier);
+
+      return true;
    }
 
-   public boolean isDurationEffectTick(int duration, int amplifier) {
+   public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
       return true;
    }
 }

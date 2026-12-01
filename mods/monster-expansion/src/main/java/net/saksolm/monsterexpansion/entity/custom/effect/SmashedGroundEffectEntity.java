@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.entity.Entity;
@@ -17,7 +18,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import net.saksolm.monsterexpansion.entity.ModEntities;
 
-public class SmashedGroundEffectEntity extends Entity implements IEntityAdditionalSpawnData {
+public class SmashedGroundEffectEntity extends Entity implements IEntityWithComplexSpawn {
    public int animation_duration;
    public float maxRadius;
    public final List<BlockPos> blocksToAnimate = new ArrayList<>();
@@ -50,10 +51,10 @@ public class SmashedGroundEffectEntity extends Entity implements IEntityAddition
       return this.maxRadius;
    }
 
-   public void writeSpawnData(FriendlyByteBuf buffer) {
+   public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
       buffer.writeInt(this.animation_duration);
       buffer.writeFloat(this.maxRadius);
-      buffer.writeCollection(this.blocksToAnimate, FriendlyByteBuf::writeBlockPos);
+      buffer.writeCollection(this.blocksToAnimate, (buf, pos) -> buf.writeBlockPos(pos));
       buffer.writeVarInt(this.blockStates.size());
 
       for (BlockState state : this.blockStates) {
@@ -61,10 +62,10 @@ public class SmashedGroundEffectEntity extends Entity implements IEntityAddition
       }
    }
 
-   public void readSpawnData(FriendlyByteBuf buffer) {
+   public void readSpawnData(RegistryFriendlyByteBuf buffer) {
       this.animation_duration = buffer.readInt();
       this.maxRadius = buffer.readFloat();
-      this.blocksToAnimate.addAll(buffer.readList(FriendlyByteBuf::readBlockPos));
+      this.blocksToAnimate.addAll(buffer.readList(buf -> buf.readBlockPos()));
       int size = buffer.readVarInt();
 
       for (int i = 0; i < size; i++) {

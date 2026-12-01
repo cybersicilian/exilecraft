@@ -1,5 +1,12 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import net.minecraft.world.item.enchantment.Enchantment;
+import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
+import org.apache.commons.lang3.mutable.MutableFloat;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.core.Holder;
+import java.util.stream.Stream;
+import net.minecraft.resources.ResourceLocation;
 import com.google.common.collect.Multimap;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -119,9 +126,9 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
    protected static final EntityDataAccessor<Float> ROTATION_START_YAW_BODY = SynchedEntityData.defineId(KobekoEntity.class, EntityDataSerializers.FLOAT);
    protected static final EntityDataAccessor<Integer> ROTATION_TICK_COUNT = SynchedEntityData.defineId(KobekoEntity.class, EntityDataSerializers.INT);
    private int ticksWithStagger = 0;
-   private static final UUID WEAPON_SPEED_MODIFIER_ID = UUID.fromString("7E02DB5E-5389-487D-848C-7E026364936B");
-   private static final UUID HELMET_DEFENSE_MODIFIER_ID = UUID.fromString("1f5c5b4a-455d-4b8c-8a2b-7b3a6c5d88d1");
-   private static final UUID CHESTPLATE_DEFENSE_MODIFIER_ID = UUID.fromString("b3c3d5e2-6d8c-4a7d-8e4a-9b4f2a9f1c7e");
+   private static final ResourceLocation WEAPON_SPEED_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "kobeko.weapon_speed");
+   private static final ResourceLocation HELMET_DEFENSE_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "kobeko.helmet_defense");
+   private static final ResourceLocation CHESTPLATE_DEFENSE_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "kobeko.chestplate_defense");
    protected static final EntityDataAccessor<Boolean> HOLDING_WEAPON = SynchedEntityData.defineId(KobekoEntity.class, EntityDataSerializers.BOOLEAN);
    protected static final EntityDataAccessor<Boolean> HEAVY_WEAPON = SynchedEntityData.defineId(KobekoEntity.class, EntityDataSerializers.BOOLEAN);
    protected static final EntityDataAccessor<Byte> TAMED_BEHAVIOR = SynchedEntityData.defineId(KobekoEntity.class, EntityDataSerializers.BYTE);
@@ -652,14 +659,14 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
          ItemStack helmet = this.getHelmetStack();
          if (helmet.getItem() instanceof IKobekoArmor armorItem) {
             defenseAttribute.addTransientModifier(
-               new AttributeModifier(HELMET_DEFENSE_MODIFIER_ID, "Kobeko Helmet Defense", (double)armorItem.getDefense(), Operation.ADD_VALUE)
+               new AttributeModifier(HELMET_DEFENSE_MODIFIER_ID, (double)armorItem.getDefense(), Operation.ADD_VALUE)
             );
          }
 
          ItemStack chestplate = this.getChestplateStack();
          if (chestplate.getItem() instanceof IKobekoArmor armorItem) {
             defenseAttribute.addTransientModifier(
-               new AttributeModifier(CHESTPLATE_DEFENSE_MODIFIER_ID, "Kobeko Chestplate Defense", (double)armorItem.getDefense(), Operation.ADD_VALUE)
+               new AttributeModifier(CHESTPLATE_DEFENSE_MODIFIER_ID, (double)armorItem.getDefense(), Operation.ADD_VALUE)
             );
          }
       }
@@ -688,14 +695,9 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
          if (this.isHoldingWeapon()) {
             ItemStack weapon = this.getWeaponStack();
             if (!weapon.isEmpty()) {
-               double attackSpeedModifier = weapon.getAttributeModifiers(EquipmentSlot.MAINHAND)
-                  .get(Attributes.ATTACK_SPEED)
-                  .stream()
-                  .mapToDouble(a -> a.getAmount())
-                  .findFirst()
-                  .orElse(0.0);
+               double attackSpeedModifier = mainHandModifiers(weapon, Attributes.ATTACK_SPEED).mapToDouble(AttributeModifier::amount).findFirst().orElse(0.0);
                if (attackSpeedModifier < -2.6) {
-                  AttributeModifier speedModifier = new AttributeModifier(WEAPON_SPEED_MODIFIER_ID, "Weapon speed debuff", -0.15, Operation.ADD_MULTIPLIED_BASE);
+                  AttributeModifier speedModifier = new AttributeModifier(WEAPON_SPEED_MODIFIER_ID, -0.15, Operation.ADD_MULTIPLIED_BASE);
                   this.setHeavyWeapon(true);
                   speedAttribute.addPermanentModifier(speedModifier);
                } else {
@@ -744,15 +746,12 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
       ItemStack weapon = this.getWeaponStack();
       float totalDamage = 1.0F;
       if (!weapon.isEmpty()) {
-         Multimap<Attribute, AttributeModifier> modifiers = weapon.getAttributeModifiers(EquipmentSlot.MAINHAND);
-
-         for (AttributeModifier modifier : modifiers.get(Attributes.ATTACK_DAMAGE)) {
-            totalDamage = (float)((double)totalDamage + modifier.getAmount());
-         }
+         totalDamage = (float)((double)totalDamage + mainHandModifiers(weapon, Attributes.ATTACK_DAMAGE).mapToDouble(AttributeModifier::amount).sum());
       }
 
-      if (pTarget instanceof LivingEntity livingTarget) {
-         totalDamage += EnchantmentHelper.getDamageBonus(weapon, livingTarget.getMobType());
+      DamageSource attackSource = this.damageSources().mobAttack(this);
+      if (pTarget instanceof LivingEntity livingTarget && this.level() instanceof ServerLevel serverLevel) {
+         totalDamage = EnchantmentHelper.modifyDamage(serverLevel, weapon, livingTarget, attackSource, totalDamage);
       }
 
       if (this.getCurrentAbility() == KobekoEntity.Ability.HEAVY_ATTACK) {
@@ -769,12 +768,9 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
       }
 
       if (this.distanceToSqr(pTarget) < 25.0) {
-         boolean hasBeenHurt = pTarget.hurt(this.damageSources().mobAttack(this), totalDamage);
-         if (hasBeenHurt) {
-            int fireAspectLevel = EnchantmentHelper.getFireAspect(this);
-            if (fireAspectLevel > 0) {
-               pTarget.setSecondsOnFire(fireAspectLevel * 4);
-            }
+         boolean hasBeenHurt = pTarget.hurt(attackSource, totalDamage);
+         if (hasBeenHurt && this.level() instanceof ServerLevel serverLevel) {
+            EnchantmentHelper.doPostAttackEffects(serverLevel, pTarget, attackSource);
          }
 
          return hasBeenHurt;
@@ -857,7 +853,7 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
 
          if (!this.level().isClientSide) {
             List<ItemStack> armorList = List.of(this.getHelmetStack(), this.getChestplateStack());
-            int protectionValue = EnchantmentHelper.getDamageProtection(armorList, pSource);
+            float protectionValue = this.armorProtection(armorList, pSource);
             if (protectionValue > 0) {
                amount = CombatRules.getDamageAfterMagicAbsorb(amount, (float)protectionValue);
             }
@@ -1745,11 +1741,38 @@ public class KobekoEntity extends TamableAnimal implements MenuProvider, IBehavi
    }
 
    public SpawnGroupData finalizeSpawn(
-      ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData, @Nullable CompoundTag pDataTag
+      ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData
    ) {
       KobekoVariant variant = (KobekoVariant)Util.getRandom(KobekoVariant.values(), this.random);
       this.setVariant(variant);
-      return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
+      return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData);
+   }
+
+   /** The main-hand modifiers of a stack for one attribute (1.20.1's getAttributeModifiers(MAINHAND).get(attribute)). */
+   private static Stream<AttributeModifier> mainHandModifiers(ItemStack stack, Holder<Attribute> attribute) {
+      return stack.getAttributeModifiers()
+         .modifiers()
+         .stream()
+         .filter(entry -> entry.slot().test(EquipmentSlot.MAINHAND) && entry.attribute().is(attribute))
+         .map(ItemAttributeModifiers.Entry::modifier);
+   }
+
+   /** Enchantment protection from the given stacks only (upstream's EnchantmentHelper.getDamageProtection(list, source)). */
+   private float armorProtection(List<ItemStack> stacks, DamageSource source) {
+      MutableFloat protection = new MutableFloat(0.0F);
+      if (this.level() instanceof ServerLevel serverLevel) {
+         for (ItemStack stack : stacks) {
+            for (Entry<Holder<Enchantment>> enchantment : stack.getTagEnchantments().entrySet()) {
+               enchantment.getKey().value().modifyDamageProtection(serverLevel, enchantment.getIntValue(), stack, this, source, protection);
+            }
+         }
+      }
+      return protection.floatValue();
+   }
+
+   @Override
+   public boolean isFood(ItemStack stack) {
+      return stack.is(Items.WHEAT);
    }
 
    public boolean hasGadget(Item item) {

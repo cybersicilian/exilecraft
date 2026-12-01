@@ -201,13 +201,13 @@ public class IgnathosChargeGoal extends Goal {
                   );
                this.ignathos.spawnSmashedGroundEffect(new Vec3(0.0, 0.0, 3.0), 2.0F, 240);
                this.ignathos.spawnGroundEffects(new Vec3(0.0, 0.0, 3.0), 4.0F, 20, 5, 1);
-               AttackDefinition attackDefinition = new AttackDefinition.Builder()
+               AttackDefinition attackDefinition2 = new AttackDefinition.Builder()
                   .damage(2.0F)
                   .knockback(AbstractLargeMonster.KnockbackType.UPWARD, 1.0)
                   .breakShield(100)
                   .stun(45)
                   .build();
-               this.ignathos.dealDamageInOrientedBox(this.ignathos.position(), new Vec3(0.0, 0.0, 3.0), 8.0, 10.0, 8.0, attackDefinition);
+               this.ignathos.dealDamageInOrientedBox(this.ignathos.position(), new Vec3(0.0, 0.0, 3.0), 8.0, 10.0, 8.0, attackDefinition2);
             }
 
             if (this.tickCount <= 15) {

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
@@ -57,13 +58,15 @@ public final class TextFboRenderer {
       target.bindWrite(true);
       Matrix4f savedProj = new Matrix4f(RenderSystem.getProjectionMatrix());
       RenderSystem.setProjectionMatrix(new Matrix4f().ortho(0.0F, (float)w, (float)h, 0.0F, -1000.0F, 1000.0F), VertexSorting.ORTHOGRAPHIC_Z);
-      RenderSystem.getModelViewStack().pushPose();
-      RenderSystem.getModelViewStack().last().pose().identity();
+      RenderSystem.getModelViewStack().pushMatrix();
+      RenderSystem.getModelViewStack().identity();
       RenderSystem.applyModelViewMatrix();
-      BufferSource src = MultiBufferSource.immediate(new BufferBuilder(4096));
-      drawCall.accept(src);
-      src.endBatch();
-      RenderSystem.getModelViewStack().popPose();
+      try (ByteBufferBuilder bytes = new ByteBufferBuilder(4096)) {
+         BufferSource src = MultiBufferSource.immediate(bytes);
+         drawCall.accept(src);
+         src.endBatch();
+      }
+      RenderSystem.getModelViewStack().popMatrix();
       RenderSystem.applyModelViewMatrix();
       RenderSystem.setProjectionMatrix(savedProj, VertexSorting.ORTHOGRAPHIC_Z);
       Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
@@ -91,13 +94,12 @@ public final class TextFboRenderer {
          Matrix4f m = pose.last().pose();
          float x1 = sx + quadW;
          float y1 = sy + quadH;
-         BufferBuilder bb = Tesselator.getInstance().getBuilder();
-         bb.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-         bb.vertex(m, sx, sy, 0.0F).uv(0.0F, 1.0F).endVertex();
-         bb.vertex(m, sx, y1, 0.0F).uv(0.0F, 0.0F).endVertex();
-         bb.vertex(m, x1, y1, 0.0F).uv(1.0F, 0.0F).endVertex();
-         bb.vertex(m, x1, sy, 0.0F).uv(1.0F, 1.0F).endVertex();
-         BufferUploader.drawWithShader(bb.end());
+         BufferBuilder bb = Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+         bb.addVertex(m, sx, sy, 0.0F).setUv(0.0F, 1.0F);
+         bb.addVertex(m, sx, y1, 0.0F).setUv(0.0F, 0.0F);
+         bb.addVertex(m, x1, y1, 0.0F).setUv(1.0F, 0.0F);
+         bb.addVertex(m, x1, sy, 0.0F).setUv(1.0F, 1.0F);
+         BufferUploader.drawWithShader(bb.buildOrThrow());
          RenderSystem.enableDepthTest();
          RenderSystem.disableBlend();
       }

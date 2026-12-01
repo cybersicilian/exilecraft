@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.Map.Entry;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.MinecraftServer;
@@ -17,7 +18,7 @@ public class PetOwnershipSavedData extends SavedData {
    public static PetOwnershipSavedData get(MinecraftServer server) {
       return (PetOwnershipSavedData)server.overworld()
          .getDataStorage()
-         .computeIfAbsent(PetOwnershipSavedData::load, PetOwnershipSavedData::new, "monsterexpansion_pet_ownership");
+         .computeIfAbsent(new SavedData.Factory<>(PetOwnershipSavedData::new, PetOwnershipSavedData::load), "monsterexpansion_pet_ownership");
    }
 
    public UUID getOwnedArborix(UUID playerUUID) {
@@ -70,13 +71,13 @@ public class PetOwnershipSavedData extends SavedData {
       }
    }
 
-   public CompoundTag save(CompoundTag tag) {
+   public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
       tag.put("ArborixOwnership", writeMap(this.arborixOwnership));
       tag.put("KobekoOwnership", writeMap(this.kobekoOwnership));
       return tag;
    }
 
-   public static PetOwnershipSavedData load(CompoundTag tag) {
+   public static PetOwnershipSavedData load(CompoundTag tag, HolderLookup.Provider registries) {
       PetOwnershipSavedData data = new PetOwnershipSavedData();
       readMap(tag.getList("ArborixOwnership", 10), data.arborixOwnership);
       readMap(tag.getList("KobekoOwnership", 10), data.kobekoOwnership);

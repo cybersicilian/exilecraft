@@ -2,9 +2,8 @@ package net.saksolm.monsterexpansion.capabilities;
 
 import java.util.Set;
 import net.minecraft.nbt.CompoundTag;
-import net.neoforged.neoforge.common.util.INBTSerializable;
 
-public interface IPlayerQuestData extends INBTSerializable<CompoundTag> {
+public interface IPlayerQuestData {
    boolean hasCompleted(String var1);
 
    void markCompleted(String var1);

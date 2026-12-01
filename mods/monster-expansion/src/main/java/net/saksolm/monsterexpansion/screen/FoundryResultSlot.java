@@ -1,5 +1,8 @@
 package net.saksolm.monsterexpansion.screen;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.saksolm.monsterexpansion.recipe.FoundryInput;
 import java.util.Optional;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
@@ -26,18 +29,19 @@ public class FoundryResultSlot extends ResultSlot {
 
    public void onTake(Player pPlayer, ItemStack pStack) {
       super.onTake(pPlayer, pStack);
-      Optional<FoundryRecipe> optionalRecipe = this.player
+      FoundryInput input = FoundryInput.of(this.craftSlots);
+      Optional<RecipeHolder<FoundryRecipe>> optionalRecipe = this.player
          .level()
          .getRecipeManager()
-         .getRecipeFor((RecipeType)ModBlocks.FOUNDRY_RECIPE_TYPE.get(), this.craftSlots, this.player.level());
+         .getRecipeFor(ModBlocks.FOUNDRY_RECIPE_TYPE.get(), input, this.player.level());
       if (optionalRecipe.isPresent()) {
-         FoundryRecipe recipe = optionalRecipe.get();
+         FoundryRecipe recipe = optionalRecipe.get().value();
          if (!this.player.level().isClientSide && this.player instanceof ServerPlayer) {
-            ResourceLocation recipeId = recipe.getId();
+            ResourceLocation recipeId = optionalRecipe.get().id();
             FoundryTriggers.FOUNDRY_CRAFTED.trigger((ServerPlayer)this.player, recipeId);
          }
 
-         NonNullList<ItemStack> remainingItems = recipe.getRemainingItems(this.craftSlots);
+         NonNullList<ItemStack> remainingItems = recipe.getRemainingItems(input);
 
          for (int i = 0; i < this.craftSlots.getContainerSize(); i++) {
             ItemStack oldItem = this.craftSlots.getItem(i);
@@ -50,7 +54,7 @@ public class FoundryResultSlot extends ResultSlot {
             ItemStack remaining = (ItemStack)remainingItems.get(ix);
             if (!remaining.isEmpty()) {
                ItemStack oldItem = this.craftSlots.getItem(ix);
-               if (!oldItem.isEmpty() && oldItem.isEdible()) {
+               if (!oldItem.isEmpty() && oldItem.has(DataComponents.FOOD)) {
                   if (!this.player.getInventory().add(remaining)) {
                      this.player.drop(remaining, false);
                   }

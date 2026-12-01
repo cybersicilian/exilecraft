@@ -72,7 +72,7 @@ public class KobekoHornGoal extends Goal {
                this.kobeko.getX(),
                this.kobeko.getY(),
                this.kobeko.getZ(),
-               (SoundEvent)((Reference)SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(1)).get(),
+               SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(1).value(),
                this.kobeko.getSoundSource(),
                2.0F,
                1.0F

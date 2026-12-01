@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.minecraft.resources.ResourceLocation;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -41,7 +42,7 @@ import net.saksolm.monsterexpansion.sounds.ModSounds;
    bus = Bus.GAME
 )
 public class SkrytheSetBonusEvents {
-   private static final UUID KNOCKBACK_RESISTANCE_UUID = UUID.fromString("0a647d95-8857-4148-be26-9a293f0b2f90");
+   private static final ResourceLocation KNOCKBACK_RESISTANCE_UUID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "skrythe_set_bonus.knockback_resistance");
 
    @SubscribeEvent
    public static void onLivingFall(LivingFallEvent event) {
@@ -91,7 +92,7 @@ public class SkrytheSetBonusEvents {
 
          if (isFullSetWorn(player)) {
             if (knockbackResistance.getModifier(KNOCKBACK_RESISTANCE_UUID) == null) {
-               knockbackResistance.addTransientModifier(new AttributeModifier(KNOCKBACK_RESISTANCE_UUID, "Skrythe Set Bonus", 4.0, Operation.ADD_VALUE));
+               knockbackResistance.addTransientModifier(new AttributeModifier(KNOCKBACK_RESISTANCE_UUID, 4.0, Operation.ADD_VALUE));
             }
          } else {
             knockbackResistance.removeModifier(KNOCKBACK_RESISTANCE_UUID);

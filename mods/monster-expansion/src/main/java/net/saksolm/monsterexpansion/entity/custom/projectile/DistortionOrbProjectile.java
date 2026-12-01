@@ -76,7 +76,7 @@ public class DistortionOrbProjectile extends ThrowableProjectile {
 
    public void handleEntityEvent(byte pId) {
       if (pId == 3) {
-         this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE, this.getSoundSource(), 1.5F, 0.8F, false);
+         this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), this.getSoundSource(), 1.5F, 0.8F, false);
          this.level().addParticle((ParticleOptions)ModParticles.SHOCKWAVE.get(), this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
          this.level().addParticle(ParticleTypes.FLASH, this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
       }

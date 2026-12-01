@@ -56,15 +56,15 @@ public class FoundryPlaceholderBlock extends Block {
       pBuilder.add(new Property[]{FACING});
    }
 
-   public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
+   public InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHit) {
       Direction mainBlockDirection = ((Direction)pState.getValue(FACING)).getOpposite();
       BlockPos mainPos = pPos.relative(mainBlockDirection);
       return pLevel.getBlockState(mainPos).is((Block)ModBlocks.FOUNDRY.get())
-         ? pLevel.getBlockState(mainPos).use(pLevel, pPlayer, pHand, pHit)
+         ? pLevel.getBlockState(mainPos).useWithoutItem(pLevel, pPlayer, pHit)
          : InteractionResult.PASS;
    }
 
-   public void playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
+   public BlockState playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
       Direction mainBlockDirection = ((Direction)pState.getValue(FACING)).getOpposite();
       BlockPos mainBlockPos = pPos.relative(mainBlockDirection);
       BlockState mainBlockState = pLevel.getBlockState(mainBlockPos);
@@ -72,6 +72,6 @@ public class FoundryPlaceholderBlock extends Block {
          pLevel.destroyBlock(mainBlockPos, false);
       }
 
-      super.playerWillDestroy(pLevel, pPos, pState, pPlayer);
+      return super.playerWillDestroy(pLevel, pPos, pState, pPlayer);
    }
 }

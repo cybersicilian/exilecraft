@@ -136,8 +136,8 @@ public class BigFlameGlobEntity extends ThrowableProjectile {
    protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
-   protected float getGravity() {
-      return 0.05F;
+   protected double getDefaultGravity() {
+      return 0.05;
    }
 
    public boolean canCollideWith(Entity pEntity) {

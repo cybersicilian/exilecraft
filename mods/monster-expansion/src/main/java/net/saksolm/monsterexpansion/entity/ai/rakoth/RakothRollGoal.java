@@ -163,7 +163,7 @@ public class RakothRollGoal extends Goal {
                         BlockState state = this.rakoth.level().getBlockState(pos);
                         if (!state.isAir()
                            && state.getDestroySpeed(this.rakoth.level(), pos) >= 0.0F
-                           && EventHooks.getMobGriefingEvent(this.rakoth.level(), this.rakoth)) {
+                           && EventHooks.canEntityGrief(this.rakoth.level(), this.rakoth)) {
                            this.rakoth.level().destroyBlock(pos, true, this.rakoth);
                         }
                      }
@@ -193,7 +193,7 @@ public class RakothRollGoal extends Goal {
                      2.0F,
                      1.0F
                   );
-               AttackDefinition attackDefinition = new AttackDefinition.Builder()
+               AttackDefinition attackDefinition2 = new AttackDefinition.Builder()
                   .damage(3.0F)
                   .knockback(AbstractLargeMonster.KnockbackType.UPWARD, 1.0)
                   .ignoreShield()
@@ -205,13 +205,13 @@ public class RakothRollGoal extends Goal {
                this.rakoth.spawnGroundEffects(new Vec3(0.0, 0.0, 2.0), 2.0F, 5, 2, 2);
                this.rakoth.spawnGroundEffects(new Vec3(0.0, 0.0, 6.0), 2.0F, 5, 2, 2);
                this.rakoth.spawnGroundEffects(new Vec3(0.0, 0.0, 10.0), 2.0F, 5, 2, 2);
-               this.rakoth.dealDamageInOrientedBox(this.rakoth.position(), new Vec3(0.0, 0.0, 2.0), 6.0, 10.0, 6.0, attackDefinition);
-               this.rakoth.dealDamageInOrientedBox(this.rakoth.position(), new Vec3(0.0, 0.0, 6.0), 6.0, 10.0, 6.0, attackDefinition);
-               this.rakoth.dealDamageInOrientedBox(this.rakoth.position(), new Vec3(0.0, 0.0, 10.0), 6.0, 10.0, 6.0, attackDefinition);
+               this.rakoth.dealDamageInOrientedBox(this.rakoth.position(), new Vec3(0.0, 0.0, 2.0), 6.0, 10.0, 6.0, attackDefinition2);
+               this.rakoth.dealDamageInOrientedBox(this.rakoth.position(), new Vec3(0.0, 0.0, 6.0), 6.0, 10.0, 6.0, attackDefinition2);
+               this.rakoth.dealDamageInOrientedBox(this.rakoth.position(), new Vec3(0.0, 0.0, 10.0), 6.0, 10.0, 6.0, attackDefinition2);
                if (!this.rakoth.isTailCut()) {
                   this.rakoth.spawnSmashedGroundEffect(new Vec3(0.0, 0.0, 14.0), 2.0F, 240);
                   this.rakoth.spawnGroundEffects(new Vec3(0.0, 0.0, 14.0), 2.0F, 5, 2, 2);
-                  this.rakoth.dealDamageInOrientedBox(this.rakoth.position(), new Vec3(0.0, 0.0, 14.0), 6.0, 10.0, 6.0, attackDefinition);
+                  this.rakoth.dealDamageInOrientedBox(this.rakoth.position(), new Vec3(0.0, 0.0, 14.0), 6.0, 10.0, 6.0, attackDefinition2);
                }
             }
 

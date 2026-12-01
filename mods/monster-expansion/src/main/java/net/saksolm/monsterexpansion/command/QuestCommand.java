@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.command;
 
+import net.minecraft.advancements.AdvancementHolder;
 import java.util.Optional;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -57,9 +58,9 @@ public class QuestCommand {
          CapabilityEvents.persistQuestCompletion(player, questId);
          Set<String> completedAdv = new HashSet<>();
 
-         for (Advancement adv : player.getServer().getAdvancements().getAllAdvancements()) {
+         for (AdvancementHolder adv : player.getServer().getAdvancements().getAllAdvancements()) {
             if (player.getAdvancements().getOrStartProgress(adv).isDone()) {
-               completedAdv.add(adv.getId().toString());
+               completedAdv.add(adv.id().toString());
             }
          }
 

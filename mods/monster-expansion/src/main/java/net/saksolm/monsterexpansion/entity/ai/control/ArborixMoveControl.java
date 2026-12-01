@@ -1,7 +1,6 @@
 package net.saksolm.monsterexpansion.entity.ai.control;
 
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl.Operation;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
@@ -19,7 +18,7 @@ public class ArborixMoveControl extends MoveControl {
    }
 
    public void tick() {
-      if (this.operation != Operation.MOVE_TO) {
+      if (this.operation != MoveControl.Operation.MOVE_TO) {
          this.arborix.resetAiInputs();
          if (!this.arborix.isVehicle()) {
             this.arborix.setHasMomentum(false);

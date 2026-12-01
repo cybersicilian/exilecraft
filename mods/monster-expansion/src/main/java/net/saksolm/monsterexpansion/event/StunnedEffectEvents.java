@@ -75,7 +75,7 @@ public class StunnedEffectEvents {
       }
 
       @SubscribeEvent
-      public static void onPlayerTakeDamage(LivingDamageEvent event) {
+      public static void onPlayerTakeDamage(LivingDamageEvent.Pre event) {
          if (event.getEntity() instanceof Player player && player.hasEffect(ModEffects.STUNNED)) {
             DamageSource source = event.getSource();
             if (source.is(DamageTypes.FALL)) {

@@ -1,47 +1,36 @@
 package net.saksolm.monsterexpansion.recipe;
 
-import com.google.gson.JsonObject;
-import net.minecraft.advancements.critereon.AbstractCriterionTriggerInstance;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
 import net.minecraft.advancements.critereon.ContextAwarePredicate;
-import net.minecraft.advancements.critereon.DeserializationContext;
-import net.minecraft.advancements.critereon.SerializationContext;
+import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.GsonHelper;
 
+/** Advancement trigger monsterexpansion:foundry_crafted, conditions {"recipe_id": "<recipe id>"}. */
 public class FoundryCraftedTrigger extends SimpleCriterionTrigger<FoundryCraftedTrigger.TriggerInstance> {
-   private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "foundry_crafted");
-
-   protected FoundryCraftedTrigger.TriggerInstance createInstance(JsonObject pJson, ContextAwarePredicate pPlayerPredicate, DeserializationContext pContext) {
-      ResourceLocation recipeId = ResourceLocation.parse(GsonHelper.getAsString(pJson, "recipe_id"));
-      return new FoundryCraftedTrigger.TriggerInstance(ID, pPlayerPredicate, recipeId);
+   @Override
+   public Codec<FoundryCraftedTrigger.TriggerInstance> codec() {
+      return FoundryCraftedTrigger.TriggerInstance.CODEC;
    }
 
    public void trigger(ServerPlayer pPlayer, ResourceLocation pRecipeId) {
       this.trigger(pPlayer, instance -> instance.matches(pRecipeId));
    }
 
-   public ResourceLocation getId() {
-      return ID;
-   }
-
-   public static class TriggerInstance extends AbstractCriterionTriggerInstance {
-      private final ResourceLocation recipeId;
-
-      public TriggerInstance(ResourceLocation pCriterion, ContextAwarePredicate pPlayer, ResourceLocation pRecipeId) {
-         super(pCriterion, pPlayer);
-         this.recipeId = pRecipeId;
-      }
+   public record TriggerInstance(Optional<ContextAwarePredicate> player, ResourceLocation recipeId) implements SimpleCriterionTrigger.SimpleInstance {
+      public static final Codec<FoundryCraftedTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
+         instance -> instance.group(
+                  EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(FoundryCraftedTrigger.TriggerInstance::player),
+                  ResourceLocation.CODEC.fieldOf("recipe_id").forGetter(FoundryCraftedTrigger.TriggerInstance::recipeId)
+               )
+               .apply(instance, FoundryCraftedTrigger.TriggerInstance::new)
+      );
 
       public boolean matches(ResourceLocation pRecipeId) {
          return this.recipeId.equals(pRecipeId);
-      }
-
-      public JsonObject serializeToJson(SerializationContext pContext) {
-         JsonObject jsonobject = super.serializeToJson(pContext);
-         jsonobject.addProperty("recipe_id", this.recipeId.toString());
-         return jsonobject;
       }
    }
 }

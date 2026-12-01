@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.saksolm.monsterexpansion.entity.custom.effect.ShockwaveEntity;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 public class ShockwaveRenderer extends EntityRenderer<ShockwaveEntity> {
@@ -36,35 +35,31 @@ public class ShockwaveRenderer extends EntityRenderer<ShockwaveEntity> {
             pPoseStack.mulPose(Axis.XP.rotationDegrees(pitch));
             VertexConsumer vertexConsumer = pBuffer.getBuffer(RenderType.entityTranslucent(TEXTURE));
             Matrix4f matrix = pPoseStack.last().pose();
-            Matrix3f normalMatrix = pPoseStack.last().normal();
-            vertexConsumer.vertex(matrix, -radius, -radius, 0.0F)
-               .color(1.0F, 1.0F, 1.0F, alpha)
-               .uv(0.0F, 0.0F)
-               .overlayCoords(OverlayTexture.NO_OVERLAY)
-               .uv2(pPackedLight)
-               .normal(normalMatrix, 0.0F, 0.0F, 1.0F)
-               .endVertex();
-            vertexConsumer.vertex(matrix, -radius, radius, 0.0F)
-               .color(1.0F, 1.0F, 1.0F, alpha)
-               .uv(0.0F, 1.0F)
-               .overlayCoords(OverlayTexture.NO_OVERLAY)
-               .uv2(pPackedLight)
-               .normal(normalMatrix, 0.0F, 0.0F, 1.0F)
-               .endVertex();
-            vertexConsumer.vertex(matrix, radius, radius, 0.0F)
-               .color(1.0F, 1.0F, 1.0F, alpha)
-               .uv(1.0F, 1.0F)
-               .overlayCoords(OverlayTexture.NO_OVERLAY)
-               .uv2(pPackedLight)
-               .normal(normalMatrix, 0.0F, 0.0F, 1.0F)
-               .endVertex();
-            vertexConsumer.vertex(matrix, radius, -radius, 0.0F)
-               .color(1.0F, 1.0F, 1.0F, alpha)
-               .uv(1.0F, 0.0F)
-               .overlayCoords(OverlayTexture.NO_OVERLAY)
-               .uv2(pPackedLight)
-               .normal(normalMatrix, 0.0F, 0.0F, 1.0F)
-               .endVertex();
+            PoseStack.Pose normalMatrix = pPoseStack.last();
+            vertexConsumer.addVertex(matrix, -radius, -radius, 0.0F)
+               .setColor(1.0F, 1.0F, 1.0F, alpha)
+               .setUv(0.0F, 0.0F)
+               .setOverlay(OverlayTexture.NO_OVERLAY)
+               .setLight(pPackedLight)
+               .setNormal(normalMatrix, 0.0F, 0.0F, 1.0F);
+            vertexConsumer.addVertex(matrix, -radius, radius, 0.0F)
+               .setColor(1.0F, 1.0F, 1.0F, alpha)
+               .setUv(0.0F, 1.0F)
+               .setOverlay(OverlayTexture.NO_OVERLAY)
+               .setLight(pPackedLight)
+               .setNormal(normalMatrix, 0.0F, 0.0F, 1.0F);
+            vertexConsumer.addVertex(matrix, radius, radius, 0.0F)
+               .setColor(1.0F, 1.0F, 1.0F, alpha)
+               .setUv(1.0F, 1.0F)
+               .setOverlay(OverlayTexture.NO_OVERLAY)
+               .setLight(pPackedLight)
+               .setNormal(normalMatrix, 0.0F, 0.0F, 1.0F);
+            vertexConsumer.addVertex(matrix, radius, -radius, 0.0F)
+               .setColor(1.0F, 1.0F, 1.0F, alpha)
+               .setUv(1.0F, 0.0F)
+               .setOverlay(OverlayTexture.NO_OVERLAY)
+               .setLight(pPackedLight)
+               .setNormal(normalMatrix, 0.0F, 0.0F, 1.0F);
             pPoseStack.popPose();
             super.render(pEntity, pEntityYaw, pPartialTick, pPoseStack, pBuffer, pPackedLight);
          }

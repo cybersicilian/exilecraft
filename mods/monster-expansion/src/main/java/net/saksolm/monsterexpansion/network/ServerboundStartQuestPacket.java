@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.network;
 
+import net.minecraft.advancements.AdvancementHolder;
 import java.util.Optional;
 import java.util.ArrayList;
 import java.util.List;
@@ -466,7 +467,7 @@ public class ServerboundStartQuestPacket implements ModPacket {
 
    private static boolean hasAdvancement(ServerPlayer player, String advancementId) {
       try {
-         Advancement adv = player.getServer().getAdvancements().getAdvancement(ResourceLocation.parse(advancementId));
+         AdvancementHolder adv = player.getServer().getAdvancements().get(ResourceLocation.parse(advancementId));
          return adv != null && player.getAdvancements().getOrStartProgress(adv).isDone();
       } catch (Exception var3) {
          return false;

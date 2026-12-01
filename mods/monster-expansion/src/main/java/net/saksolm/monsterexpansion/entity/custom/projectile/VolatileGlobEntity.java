@@ -66,8 +66,8 @@ public class VolatileGlobEntity extends ThrowableProjectile {
    protected void defineSynchedData(SynchedEntityData.Builder builder) {
    }
 
-   protected float getGravity() {
-      return 0.03F;
+   protected double getDefaultGravity() {
+      return 0.03;
    }
 
    public boolean canCollideWith(Entity pEntity) {

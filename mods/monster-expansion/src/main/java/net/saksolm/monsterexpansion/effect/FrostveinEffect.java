@@ -1,6 +1,6 @@
 package net.saksolm.monsterexpansion.effect;
 
-import java.util.UUID;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
@@ -16,30 +16,30 @@ import net.saksolm.monsterexpansion.particles.ModParticles;
 import net.saksolm.monsterexpansion.particles.options.ColorParticleOptions;
 
 public class FrostveinEffect extends MobEffect {
-   private static final UUID MOVEMENT_SPEED_MODIFIER_UUID = UUID.fromString("8f2b4e8d-8a5e-4b0f-8b1a-3e8e1d7a3d0f");
-   private static final UUID ATTACK_SPEED_MODIFIER_UUID = UUID.fromString("c4a3b2e7-8b0c-4e1a-9f2b-8a1d7c3b2e7d");
+   private static final ResourceLocation MOVEMENT_SPEED_MODIFIER_UUID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "effect.frostvein.movement_speed");
+   private static final ResourceLocation ATTACK_SPEED_MODIFIER_UUID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "effect.frostvein.attack_speed");
 
    public FrostveinEffect(MobEffectCategory pCategory, int pColor) {
       super(pCategory, pColor);
    }
 
-   public void addAttributeModifiers(LivingEntity pLivingEntity, AttributeMap pAttributeMap, int pAmplifier) {
+   public void addAttributeModifiers(AttributeMap pAttributeMap, int pAmplifier) {
       int effectiveAmplifier = Math.min(pAmplifier, 3);
       double slowAmount = -0.1 - (double)effectiveAmplifier * 0.2;
       AttributeInstance moveInstance = pAttributeMap.getInstance(Attributes.MOVEMENT_SPEED);
       if (moveInstance != null) {
-         moveInstance.addPermanentModifier(new AttributeModifier(MOVEMENT_SPEED_MODIFIER_UUID, "Frostvein movement slow", slowAmount, Operation.ADD_MULTIPLIED_TOTAL));
+         moveInstance.addOrReplacePermanentModifier(new AttributeModifier(MOVEMENT_SPEED_MODIFIER_UUID, slowAmount, Operation.ADD_MULTIPLIED_TOTAL));
       }
 
       AttributeInstance attackInstance = pAttributeMap.getInstance(Attributes.ATTACK_SPEED);
       if (attackInstance != null) {
-         attackInstance.addPermanentModifier(new AttributeModifier(ATTACK_SPEED_MODIFIER_UUID, "Frostvein attack slow", slowAmount, Operation.ADD_MULTIPLIED_TOTAL));
+         attackInstance.addOrReplacePermanentModifier(new AttributeModifier(ATTACK_SPEED_MODIFIER_UUID, slowAmount, Operation.ADD_MULTIPLIED_TOTAL));
       }
 
-      super.addAttributeModifiers(pLivingEntity, pAttributeMap, pAmplifier);
+      super.addAttributeModifiers(pAttributeMap, pAmplifier);
    }
 
-   public void removeAttributeModifiers(LivingEntity pLivingEntity, AttributeMap pAttributeMap, int pAmplifier) {
+   public void removeAttributeModifiers(AttributeMap pAttributeMap) {
       AttributeInstance moveInstance = pAttributeMap.getInstance(Attributes.MOVEMENT_SPEED);
       AttributeInstance attackInstance = pAttributeMap.getInstance(Attributes.ATTACK_SPEED);
       if (moveInstance != null) {
@@ -50,14 +50,14 @@ public class FrostveinEffect extends MobEffect {
          attackInstance.removeModifier(ATTACK_SPEED_MODIFIER_UUID);
       }
 
-      super.removeAttributeModifiers(pLivingEntity, pAttributeMap, pAmplifier);
+      super.removeAttributeModifiers(pAttributeMap);
    }
 
-   public boolean isDurationEffectTick(int pDuration, int pAmplifier) {
+   public boolean shouldApplyEffectTickThisTick(int pDuration, int pAmplifier) {
       return true;
    }
 
-   public void applyEffectTick(LivingEntity pLivingEntity, int pAmplifier) {
+   public boolean applyEffectTick(LivingEntity pLivingEntity, int pAmplifier) {
       Vec3 velocity = pLivingEntity.getDeltaMovement();
       if (velocity.y > 0.1) {
          int effectiveAmplifier = Math.min(pAmplifier, 3);
@@ -76,5 +76,7 @@ public class FrostveinEffect extends MobEffect {
             pLivingEntity.level().addParticle(options, x, y, z, 0.0, 0.05, 0.0);
          }
       }
+
+      return true;
    }
 }

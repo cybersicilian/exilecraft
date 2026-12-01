@@ -1,9 +1,8 @@
 package net.saksolm.monsterexpansion.capabilities;
 
 import net.minecraft.nbt.CompoundTag;
-import net.neoforged.neoforge.common.util.INBTSerializable;
 
-public interface IPlayerStun extends INBTSerializable<CompoundTag> {
+public interface IPlayerStun {
    int getStunValue();
 
    void setStunValue(int var1);

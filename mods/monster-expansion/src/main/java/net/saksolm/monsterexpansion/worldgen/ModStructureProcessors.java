@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 public class ModStructureProcessors {
    public static final DeferredRegister<StructureProcessorType<?>> PROCESSORS = DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, "monsterexpansion");
    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<EntitySpawnProcessor>> ENTITY_SPAWN_PROCESSOR = PROCESSORS.register(
-      "entity_spawner", () -> () -> EntitySpawnProcessor.CODEC
+      "entity_spawner", () -> (StructureProcessorType<EntitySpawnProcessor>) () -> EntitySpawnProcessor.CODEC
    );
 
    public static void register(IEventBus eventBus) {

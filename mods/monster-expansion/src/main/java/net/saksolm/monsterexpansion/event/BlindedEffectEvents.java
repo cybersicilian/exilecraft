@@ -12,7 +12,7 @@ import net.saksolm.monsterexpansion.effect.ModEffects;
 public class BlindedEffectEvents {
    @SubscribeEvent
    public static void onTargetSet(LivingChangeTargetEvent event) {
-      if (event.getEntity().hasEffect(ModEffects.BLINDED) && event.getNewTarget() != null) {
+      if (event.getEntity().hasEffect(ModEffects.BLINDED) && event.getNewAboutToBeSetTarget() != null) {
          event.setCanceled(true);
       }
    }

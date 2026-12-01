@@ -114,7 +114,7 @@ public final class DistortionFieldHandler {
                   }
 
                   uploadSphereData(sphereData, depthData);
-                  float time = (float)(mc.level.getGameTime() % 20000L) + event.getPartialTick();
+                  float time = (float)(mc.level.getGameTime() % 20000L) + event.getPartialTick().getGameTimeDeltaPartialTick(false);
                   EffectInstance effect = findDistortionEffect();
                   if (effect == null) {
                      logThrottled("DistortionField skipped: distortion pass not found among {} passes", getPasses(postChain).size());
@@ -125,7 +125,7 @@ public final class DistortionFieldHandler {
                   boolean countSet = setUniform(effect, "SphereCount", count);
                   int dataTexId = dataTextureId;
                   effect.setSampler("SphereDataSampler", () -> dataTexId);
-                  postChain.process(event.getPartialTick());
+                  postChain.process(event.getPartialTick().getGameTimeDeltaPartialTick(false));
                   mc.getMainRenderTarget().bindWrite(true);
                   logThrottled("DistortionField applied: count={}/{} registered={} timeSet={} countSet={}", count, 64, active.size(), timeSet, countSet);
                } catch (Exception var23) {

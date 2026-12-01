@@ -42,11 +42,11 @@ public class FlashArrowEntity extends AbstractArrow {
    }
 
    public FlashArrowEntity(Level level, LivingEntity shooter) {
-      super((EntityType)ModEntities.FLASH_ARROW.get(), shooter, level);
+      super(ModEntities.FLASH_ARROW.get(), shooter, level, new ItemStack(ModItems.FLASH_ARROW.get()), null);
    }
 
    @NotNull
-   protected ItemStack getPickupItem() {
+   protected ItemStack getDefaultPickupItem() {
       return new ItemStack((ItemLike)ModItems.FLASH_ARROW.get());
    }
 

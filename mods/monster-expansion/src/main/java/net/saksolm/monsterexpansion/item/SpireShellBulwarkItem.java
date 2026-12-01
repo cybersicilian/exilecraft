@@ -1,5 +1,8 @@
 package net.saksolm.monsterexpansion.item;
 
+import net.saksolm.monsterexpansion.util.StackData;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.Item;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
@@ -113,8 +116,8 @@ public class SpireShellBulwarkItem extends TieredItem implements ClientExtension
             player.stopUsingItem();
          } else {
             if (player.isSprinting()) {
-               if (!pStack.getOrCreateTag().getBoolean("IsCharging")) {
-                  pStack.getOrCreateTag().putBoolean("IsCharging", true);
+               if (!StackData.read(pStack).getBoolean("IsCharging")) {
+                  StackData.update(pStack, tag -> tag.putBoolean("IsCharging", true));
                   if (!pLevel.isClientSide) {
                      boolean isMainHand = player.getUsedItemHand() == InteractionHand.MAIN_HAND;
                      ResourceLocation anim = isMainHand ? CHARGE_ANIM_RIGHT : CHARGE_ANIM_LEFT;
@@ -190,7 +193,7 @@ public class SpireShellBulwarkItem extends TieredItem implements ClientExtension
                      this.triggerCrash(pLevel, player, pStack);
                   }
                }
-            } else if (pStack.getOrCreateTag().getBoolean("IsCharging")) {
+            } else if (StackData.read(pStack).getBoolean("IsCharging")) {
                if (!player.getCooldowns().isOnCooldown(this)) {
                   player.getCooldowns().addCooldown(this, 50);
                }
@@ -203,7 +206,7 @@ public class SpireShellBulwarkItem extends TieredItem implements ClientExtension
    }
 
    private void stopChargeAnimation(Level level, Player player, ItemStack stack) {
-      stack.getOrCreateTag().remove("IsCharging");
+      StackData.update(stack, tag -> tag.remove("IsCharging"));
       if (!level.isClientSide) {
          AnimationAPI.setSpeed(player, 1.0F);
          AnimationAPI.stop(player);
@@ -236,7 +239,7 @@ public class SpireShellBulwarkItem extends TieredItem implements ClientExtension
          ModNetwork.sendToPlayer(new ScreenShakePacket(50, 5.0F, ShakeEasing.IMPACT), serverPlayer);
       }
 
-      stack.hurtAndBreak(2, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
+      stack.hurtAndBreak(2, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
       player.getCooldowns().addCooldown(this, 100);
       player.stopUsingItem();
       player.setDeltaMovement(0.0, 0.0, 0.0);
@@ -245,7 +248,7 @@ public class SpireShellBulwarkItem extends TieredItem implements ClientExtension
 
    public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity, int pTimeLeft) {
       if (pLivingEntity instanceof Player player) {
-         if (pStack.getOrCreateTag().getBoolean("IsCharging")) {
+         if (StackData.read(pStack).getBoolean("IsCharging")) {
             this.stopChargeAnimation(pLevel, player, pStack);
          }
 
@@ -340,20 +343,14 @@ public class SpireShellBulwarkItem extends TieredItem implements ClientExtension
       }
    }
 
-   public boolean canPerformAction(ItemStack stack, ToolAction toolAction) {
+   public boolean canPerformAction(ItemStack stack, ItemAbility toolAction) {
       return toolAction == ItemAbilities.SHIELD_BLOCK;
    }
 
-   public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
-      Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-      builder.putAll(super.getAttributeModifiers(slot, stack));
-      if (slot == EquipmentSlot.MAINHAND) {
-         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, Operation.ADD_VALUE));
-         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)this.attackSpeedModifier, Operation.ADD_VALUE));
-         builder.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(UUID.randomUUID(), "Shield modifier", 0.2, Operation.ADD_VALUE));
-      }
-
-      return builder.build();
+   public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+      return ItemModifiers.weapon(super.getDefaultAttributeModifiers(stack), (double)this.attackDamage, (double)this.attackSpeedModifier)
+         .put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(ItemModifiers.id("spire_shell_bulwark.knockback_resistance"), 0.2, Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+         .build();
    }
 
    public boolean canAttackBlock(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer) {

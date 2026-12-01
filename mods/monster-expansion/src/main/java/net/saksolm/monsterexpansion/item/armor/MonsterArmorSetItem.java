@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.item.armor;
 
+import net.minecraft.core.Holder;
 import net.saksolm.monsterexpansion.item.ClientExtensionsProvider;
 import net.minecraft.world.item.Item;
 import java.util.List;
@@ -25,7 +26,7 @@ public class MonsterArmorSetItem extends MonsterArmorItem implements ClientExten
    private final List<MonsterArmorSetItem.TooltipEntry> tooltipEntries;
 
    public MonsterArmorSetItem(
-      ArmorMaterial material,
+      Holder<ArmorMaterial> material,
       Type type,
       Properties properties,
       int defenseValue,
@@ -43,8 +44,8 @@ public class MonsterArmorSetItem extends MonsterArmorItem implements ClientExten
    }
 
    @Nullable
-   public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-      return this.armorTexture.toString();
+   public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+      return this.armorTexture;
    }
 
    public void appendHoverText(ItemStack pStack, Item.TooltipContext pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {

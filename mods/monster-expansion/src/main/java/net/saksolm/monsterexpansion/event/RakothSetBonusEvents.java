@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.event;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
@@ -31,7 +32,7 @@ import net.saksolm.monsterexpansion.item.ModItems;
 public class RakothSetBonusEvents {
    private static final String SPRINT_TAG = "RakothSprintTicks";
    private static final int ACTIVATION_TIME = 40;
-   private static final UUID STEP_ASSIST_ID = UUID.fromString("a25d84d7-1337-4a0f-9024-0000000abcde");
+   private static final ResourceLocation STEP_ASSIST_ID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "rakoth_set_bonus.step_assist");
 
    @SubscribeEvent
    public static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -40,7 +41,7 @@ public class RakothSetBonusEvents {
          AttributeInstance stepAttribute = player.getAttribute(Attributes.STEP_HEIGHT);
          if (hasFullRakothSet(player)) {
             if (stepAttribute != null && stepAttribute.getModifier(STEP_ASSIST_ID) == null) {
-               stepAttribute.addTransientModifier(new AttributeModifier(STEP_ASSIST_ID, "Rakoth Step Assist", 0.6, Operation.ADD_VALUE));
+               stepAttribute.addTransientModifier(new AttributeModifier(STEP_ASSIST_ID, 0.6, Operation.ADD_VALUE));
             }
 
             if (player.isSprinting()) {
@@ -77,7 +78,7 @@ public class RakothSetBonusEvents {
          && hasFullRakothSet(player)
          && player.getPersistentData().getInt("RakothSprintTicks") >= 40) {
          DamageSource source = event.getSource();
-         if (source.isIndirect() || source.getDirectEntity() instanceof Projectile) {
+         if (!source.isDirect() || source.getDirectEntity() instanceof Projectile) {
             event.setCanceled(true);
             Entity projectile = source.getDirectEntity();
             if (projectile != null) {

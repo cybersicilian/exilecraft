@@ -1,6 +1,6 @@
 package net.saksolm.monsterexpansion.worldgen;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -22,7 +22,7 @@ import net.saksolm.monsterexpansion.block.ModBlocks;
 import org.jetbrains.annotations.Nullable;
 
 public class EntitySpawnProcessor extends StructureProcessor {
-   public static final Codec<EntitySpawnProcessor> CODEC = Codec.unit(EntitySpawnProcessor::new);
+   public static final MapCodec<EntitySpawnProcessor> CODEC = MapCodec.unit(EntitySpawnProcessor::new);
 
    protected StructureProcessorType<?> getType() {
       return (StructureProcessorType<?>)ModStructureProcessors.ENTITY_SPAWN_PROCESSOR.get();

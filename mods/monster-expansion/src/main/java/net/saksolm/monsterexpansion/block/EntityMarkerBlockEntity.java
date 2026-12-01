@@ -1,6 +1,7 @@
 package net.saksolm.monsterexpansion.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -23,13 +24,13 @@ public class EntityMarkerBlockEntity extends BlockEntity {
       this.setChanged();
    }
 
-   protected void saveAdditional(CompoundTag tag) {
-      super.saveAdditional(tag);
+   protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+      super.saveAdditional(tag, registries);
       tag.putString("EntityType", this.entityType);
    }
 
-   public void load(CompoundTag tag) {
-      super.load(tag);
+   protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+      super.loadAdditional(tag, registries);
       if (tag.contains("EntityType")) {
          this.entityType = tag.getString("EntityType");
       }

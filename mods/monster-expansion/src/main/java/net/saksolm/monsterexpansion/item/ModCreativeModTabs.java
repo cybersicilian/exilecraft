@@ -19,7 +19,7 @@ public class ModCreativeModTabs {
             .icon(() -> new ItemStack((ItemLike)ModItems.SKRYTHE_FANG.get()))
             .title(Component.translatable("creativetab.monsterexpansion_tab"))
             .displayItems((itemDisplayParameters, output) -> {
-               for (DeferredHolder<Item, Item> item : ModItems.ITEMS.getEntries()) {
+               for (DeferredHolder<Item, ? extends Item> item : ModItems.ITEMS.getEntries()) {
                   output.accept((ItemLike)item.get());
                }
 

@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.fluids.FluidType;
 import java.util.Optional;
 import com.google.common.collect.Maps;
 import java.util.ArrayList;
@@ -67,10 +69,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.fml.ModList;
 import net.saksolm.monsterexpansion.capabilities.IMonsterWeapon;
 import net.saksolm.monsterexpansion.capabilities.ModCapabilities;
-import net.saksolm.monsterexpansion.compat.EpicFightCompat;
 import net.saksolm.monsterexpansion.effect.ModEffects;
 import net.saksolm.monsterexpansion.entity.ai.HealPunishGoal;
 import net.saksolm.monsterexpansion.entity.ai.HighestThreatTargetGoal;
@@ -227,8 +227,8 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
       }
    }
 
-   public boolean canBreatheUnderwater() {
-      return true;
+   public boolean canDrownInFluidType(FluidType type) {
+      return false;
    }
 
    protected void registerGoals() {
@@ -354,12 +354,17 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
       }
    }
 
+   @Override
+   public boolean isFood(ItemStack stack) {
+      return stack.is(Items.WHEAT);
+   }
+
    protected float walkAnimSpeedScale() {
       return (float)Math.pow((double)this.getEntityScale(), -0.55);
    }
 
-   public EntityDimensions getDimensions(Pose pose) {
-      return super.getDimensions(pose).scale(this.getEntityScale());
+   protected EntityDimensions getDefaultDimensions(Pose pose) {
+      return super.getDefaultDimensions(pose).scale(this.getEntityScale());
    }
 
    protected void rescalePartHitboxes() {
@@ -733,8 +738,8 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
       return (SoundEvent)ModSounds.SKRYTHE_THEME.get();
    }
 
-   public void onRemovedFromWorld() {
-      super.onRemovedFromWorld();
+   public void onRemovedFromLevel() {
+      super.onRemovedFromLevel();
       if (!this.level().isClientSide()) {
          MinecraftServer server = this.level().getServer();
          if (server != null) {
@@ -1260,14 +1265,7 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
          }
 
          ((ICombatData)damageSource).setCombatData(def.getWeaponType(), def.getElementType(), 0.0F);
-         if (ModList.get().isLoaded("epicfight")) {
-            damageSource = EpicFightCompat.createGuardBreakDamageSource(this);
-            if (def.isShieldIgnore()) {
-               damageSource = EpicFightCompat.addGuardPuncture(damageSource);
-            }
-
-            damageSource = EpicFightCompat.addDodgeBypass(damageSource);
-         } else if (def.isShieldIgnore()) {
+         if (def.isShieldIgnore()) {
             target.stopUsingItem();
          }
 

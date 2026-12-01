@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.entity.ai.kobeko;
 
+import java.util.Optional;
+import net.minecraft.core.component.DataComponents;
 import java.util.EnumSet;
 import java.util.List;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -10,7 +12,7 @@ import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.phys.Vec3;
 import net.saksolm.monsterexpansion.entity.custom.KobekoEntity;
 
@@ -102,7 +104,7 @@ public class KobekoHealGoal extends Goal {
       if (this.owner != null && !this.kobeko.level().isClientSide()) {
          ItemStack potionStack = new ItemStack(Items.LINGERING_POTION);
          MobEffectInstance customEffect = new MobEffectInstance(MobEffects.REGENERATION, 20, 4);
-         PotionUtils.setCustomEffects(potionStack, List.of(customEffect));
+         potionStack.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.empty(), Optional.empty(), List.of(customEffect)));
          ThrownPotion thrownPotion = new ThrownPotion(this.kobeko.level(), this.kobeko);
          thrownPotion.setItem(potionStack);
          Vec3 direction = this.owner.position().subtract(this.kobeko.position()).normalize().scale(1.0);

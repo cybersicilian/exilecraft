@@ -26,13 +26,12 @@ final class QuestBannerQuad {
          Matrix4f m = pose.last().pose();
          float x1 = sx + quadW;
          float y1 = sy + quadH;
-         BufferBuilder bb = Tesselator.getInstance().getBuilder();
-         bb.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-         bb.vertex(m, sx, sy, 0.0F).uv(0.0F, 0.0F).endVertex();
-         bb.vertex(m, sx, y1, 0.0F).uv(0.0F, 1.0F).endVertex();
-         bb.vertex(m, x1, y1, 0.0F).uv(1.0F, 1.0F).endVertex();
-         bb.vertex(m, x1, sy, 0.0F).uv(1.0F, 0.0F).endVertex();
-         BufferUploader.drawWithShader(bb.end());
+         BufferBuilder bb = Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+         bb.addVertex(m, sx, sy, 0.0F).setUv(0.0F, 0.0F);
+         bb.addVertex(m, sx, y1, 0.0F).setUv(0.0F, 1.0F);
+         bb.addVertex(m, x1, y1, 0.0F).setUv(1.0F, 1.0F);
+         bb.addVertex(m, x1, sy, 0.0F).setUv(1.0F, 0.0F);
+         BufferUploader.drawWithShader(bb.buildOrThrow());
          RenderSystem.enableDepthTest();
          RenderSystem.disableBlend();
       }

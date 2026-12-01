@@ -132,9 +132,9 @@ public class YellowLightningMarkerRenderer extends EntityRenderer<YellowLightnin
          float x1 = rX * c1 + uX * s1;
          float y1 = rY * c1 + uY * s1;
          float z1 = rZ * c1 + uZ * s1;
-         vc.vertex(mat, 0.0F, 0.0F, 0.0F).color(r * centreAlpha, g * centreAlpha, b * centreAlpha, 1.0F).endVertex();
-         vc.vertex(mat, x0, y0, z0).color(0.0F, 0.0F, 0.0F, 1.0F).endVertex();
-         vc.vertex(mat, x1, y1, z1).color(0.0F, 0.0F, 0.0F, 1.0F).endVertex();
+         vc.addVertex(mat, 0.0F, 0.0F, 0.0F).setColor(r * centreAlpha, g * centreAlpha, b * centreAlpha, 1.0F);
+         vc.addVertex(mat, x0, y0, z0).setColor(0.0F, 0.0F, 0.0F, 1.0F);
+         vc.addVertex(mat, x1, y1, z1).setColor(0.0F, 0.0F, 0.0F, 1.0F);
       }
    }
 
@@ -399,10 +399,10 @@ public class YellowLightningMarkerRenderer extends EntityRenderer<YellowLightnin
          for (int i = 0; i < n - 1; i++) {
             Vector3f p0 = pts.get(i);
             Vector3f p1 = pts.get(i + 1);
-            vc.vertex(mat, p0.x - rx[i], p0.y - ry[i], p0.z - rz[i]).color(r, g, b, a).endVertex();
-            vc.vertex(mat, p0.x + rx[i], p0.y + ry[i], p0.z + rz[i]).color(r, g, b, a).endVertex();
-            vc.vertex(mat, p1.x + rx[i + 1], p1.y + ry[i + 1], p1.z + rz[i + 1]).color(r, g, b, a).endVertex();
-            vc.vertex(mat, p1.x - rx[i + 1], p1.y - ry[i + 1], p1.z - rz[i + 1]).color(r, g, b, a).endVertex();
+            vc.addVertex(mat, p0.x - rx[i], p0.y - ry[i], p0.z - rz[i]).setColor(r, g, b, a);
+            vc.addVertex(mat, p0.x + rx[i], p0.y + ry[i], p0.z + rz[i]).setColor(r, g, b, a);
+            vc.addVertex(mat, p1.x + rx[i + 1], p1.y + ry[i + 1], p1.z + rz[i + 1]).setColor(r, g, b, a);
+            vc.addVertex(mat, p1.x - rx[i + 1], p1.y - ry[i + 1], p1.z - rz[i + 1]).setColor(r, g, b, a);
          }
       }
    }

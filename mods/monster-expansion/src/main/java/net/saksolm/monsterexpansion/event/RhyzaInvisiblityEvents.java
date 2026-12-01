@@ -12,10 +12,10 @@ import net.saksolm.monsterexpansion.entity.custom.RhyzaEntity;
 public class RhyzaInvisiblityEvents {
    @SubscribeEvent
    public static void onMobTarget(LivingChangeTargetEvent event) {
-      LivingEntity newTarget = event.getNewTarget();
+      LivingEntity newTarget = event.getNewAboutToBeSetTarget();
       if (newTarget != null) {
          if (newTarget instanceof RhyzaEntity rhyza && rhyza.isInvisible()) {
-            event.setNewTarget(null);
+            event.setNewAboutToBeSetTarget(null);
          }
       }
    }

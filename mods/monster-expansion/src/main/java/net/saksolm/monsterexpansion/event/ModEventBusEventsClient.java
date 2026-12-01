@@ -6,7 +6,12 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.saksolm.monsterexpansion.item.ClientExtensionsProvider;
+import net.saksolm.monsterexpansion.item.ModItems;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
@@ -124,8 +129,19 @@ public class ModEventBusEventsClient {
    }
 
    @SubscribeEvent
-   public static void onRegisterGuiOverlays(RegisterGuiOverlaysEvent event) {
-      event.registerAboveAll("quest_hud", QuestHudOverlay.INSTANCE);
+   public static void onRegisterGuiOverlays(RegisterGuiLayersEvent event) {
+      event.registerAboveAll(ResourceLocation.fromNamespaceAndPath("monsterexpansion", "quest_hud"), QuestHudOverlay.INSTANCE);
+   }
+
+   /** Forge's Item#initializeClient, registered the NeoForge 1.21.1 way. */
+   @SubscribeEvent
+   public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+      for (DeferredHolder<Item, ? extends Item> entry : ModItems.ITEMS.getEntries()) {
+         Item item = entry.get();
+         if (item instanceof ClientExtensionsProvider provider) {
+            provider.initializeClient(extensions -> event.registerItem(extensions, item));
+         }
+      }
    }
 
    @SubscribeEvent

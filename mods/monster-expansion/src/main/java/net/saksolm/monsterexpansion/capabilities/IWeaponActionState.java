@@ -1,9 +1,8 @@
 package net.saksolm.monsterexpansion.capabilities;
 
 import net.minecraft.nbt.CompoundTag;
-import net.neoforged.neoforge.common.util.INBTSerializable;
 
-public interface IWeaponActionState extends INBTSerializable<CompoundTag> {
+public interface IWeaponActionState {
    String getCurrentAction();
 
    void setCurrentAction(String var1);

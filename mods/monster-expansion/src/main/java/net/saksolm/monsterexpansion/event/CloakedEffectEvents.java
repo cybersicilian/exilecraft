@@ -13,8 +13,8 @@ import net.saksolm.monsterexpansion.effect.ModEffects;
 public class CloakedEffectEvents {
    @SubscribeEvent
    public static void onTargetSet(LivingChangeTargetEvent event) {
-      if (event.getNewTarget() instanceof Player player && player.hasEffect(ModEffects.CLOAKED)) {
-         event.setNewTarget(null);
+      if (event.getNewAboutToBeSetTarget() instanceof Player player && player.hasEffect(ModEffects.CLOAKED)) {
+         event.setNewAboutToBeSetTarget(null);
       }
    }
 }

@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import net.neoforged.neoforge.fluids.FluidType;
 import java.util.Collections;
 import java.util.Optional;
 import java.util.UUID;
@@ -103,7 +104,7 @@ public abstract class LargeMonsterPartEntity<T extends AbstractLargeMonster> ext
       super.tick();
       if (this.tickCount > 10) {
          if (this.parent == null) {
-            ((Optional)this.entityData.get(PARENT_UUID)).ifPresent(uuid -> {
+            ((Optional<UUID>)this.entityData.get(PARENT_UUID)).ifPresent(uuid -> {
                Entity parentEntity = this.level().getPlayerByUUID(uuid);
                if (parentEntity instanceof AbstractLargeMonster) {
                   this.parent = (T)parentEntity;
@@ -161,7 +162,7 @@ public abstract class LargeMonsterPartEntity<T extends AbstractLargeMonster> ext
    }
 
    @NotNull
-   public EntityDimensions getDimensions(@NotNull Pose pPose) {
+   protected EntityDimensions getDefaultDimensions(@NotNull Pose pPose) {
       return EntityDimensions.scalable((Float)this.entityData.get(DATA_WIDTH), (Float)this.entityData.get(DATA_HEIGHT));
    }
 
@@ -184,7 +185,7 @@ public abstract class LargeMonsterPartEntity<T extends AbstractLargeMonster> ext
       }
 
       if (this.lerpHeadSteps > 0) {
-         this.yHeadRot = this.yHeadRot + (float)Mth.wrapDegrees(this.lyHeadRot - (double)this.yHeadRot) / (float)this.lerpHeadSteps;
+         this.yHeadRot = this.yHeadRot + (float)Mth.wrapDegrees(this.lerpYHeadRot - (double)this.yHeadRot) / (float)this.lerpHeadSteps;
          this.lerpHeadSteps--;
       }
    }
@@ -229,7 +230,8 @@ public abstract class LargeMonsterPartEntity<T extends AbstractLargeMonster> ext
       return HumanoidArm.RIGHT;
    }
 
-   public boolean canBreatheUnderwater() {
-      return true;
+   @Override
+   public boolean canDrownInFluidType(FluidType type) {
+      return false;
    }
 }

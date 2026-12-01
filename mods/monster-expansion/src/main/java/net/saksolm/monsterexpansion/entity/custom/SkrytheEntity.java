@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.entity.custom;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import com.google.common.collect.ImmutableMap;
 import java.util.List;
 import java.util.Map;
@@ -3015,8 +3017,10 @@ public class SkrytheEntity extends AbstractLargeMonster<SkrytheEntity.Ability, S
       }
    }
 
-   public double getPassengersRidingOffset() {
-      return super.getPassengersRidingOffset() * 1.25;
+   /** Upstream raised riders to 1.25x 1.20.1's default riding offset (three quarters of the height). */
+   @Override
+   protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float partialTick) {
+      return new Vec3(0.0, (double)dimensions.height() * 0.75 * 1.25, 0.0);
    }
 
    @Override

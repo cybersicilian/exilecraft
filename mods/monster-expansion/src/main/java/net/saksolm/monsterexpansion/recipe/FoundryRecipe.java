@@ -1,48 +1,52 @@
 package net.saksolm.monsterexpansion.recipe;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import java.util.HashMap;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.Container;
-import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 import net.saksolm.monsterexpansion.block.ModBlocks;
 
-public class FoundryRecipe implements Recipe<Container> {
-   private final ResourceLocation id;
+/**
+ * Upstream's 5x5 shaped foundry recipe. On 1.21.1 the recipe id lives on the RecipeHolder, the input is a
+ * {@link FoundryInput} (the whole 5x5 grid, untrimmed), and the JSON format is unchanged: category, key, pattern,
+ * result (result now uses 1.21's "id" instead of "item").
+ */
+public class FoundryRecipe implements Recipe<FoundryInput> {
    private final ItemStack result;
    private final NonNullList<Ingredient> ingredients;
    private final CraftingBookCategory category;
+   private final Map<String, Ingredient> key;
+   private final List<String> pattern;
    private final int width;
    private final int height;
 
-   public FoundryRecipe(ResourceLocation id, ItemStack result, NonNullList<Ingredient> ingredients, CraftingBookCategory category) {
-      this.id = id;
+   public FoundryRecipe(ItemStack result, NonNullList<Ingredient> ingredients, CraftingBookCategory category, Map<String, Ingredient> key, List<String> pattern) {
       this.result = result;
       this.ingredients = ingredients;
       this.category = category;
+      this.key = key;
+      this.pattern = pattern;
       this.width = 5;
       this.height = 5;
    }
 
-   public boolean matches(Container pContainer, Level pLevel) {
-      if (!(pContainer instanceof CraftingContainer)) {
+   public boolean matches(FoundryInput pContainer, Level pLevel) {
+      if (pContainer.size() != 25) {
          return false;
       } else {
          int minRow = 5;
@@ -80,7 +84,7 @@ public class FoundryRecipe implements Recipe<Container> {
       }
    }
 
-   private boolean matchesAt(Container container, int offsetRow, int offsetCol, int minRow, int minCol, int recipeHeight, int recipeWidth) {
+   private boolean matchesAt(FoundryInput container, int offsetRow, int offsetCol, int minRow, int minCol, int recipeHeight, int recipeWidth) {
       for (int row = 0; row < 5; row++) {
          for (int col = 0; col < 5; col++) {
             ItemStack stack = container.getItem(row * 5 + col);
@@ -101,18 +105,18 @@ public class FoundryRecipe implements Recipe<Container> {
       return true;
    }
 
-   public ItemStack assemble(Container pContainer, RegistryAccess pRegistryAccess) {
+   public ItemStack assemble(FoundryInput pContainer, HolderLookup.Provider pRegistries) {
       return this.result.copy();
    }
 
-   public NonNullList<ItemStack> getRemainingItems(Container pContainer) {
-      NonNullList<ItemStack> remainingItems = NonNullList.withSize(pContainer.getContainerSize(), ItemStack.EMPTY);
+   public NonNullList<ItemStack> getRemainingItems(FoundryInput pContainer) {
+      NonNullList<ItemStack> remainingItems = NonNullList.withSize(pContainer.size(), ItemStack.EMPTY);
 
       for (int i = 0; i < remainingItems.size(); i++) {
          ItemStack stack = pContainer.getItem(i);
          if (stack.hasCraftingRemainingItem()) {
             remainingItems.set(i, stack.getCraftingRemainingItem());
-         } else if (!stack.isEmpty() && !stack.isEdible()) {
+         } else if (!stack.isEmpty() && !stack.has(DataComponents.FOOD)) {
             remainingItems.set(i, stack.copyWithCount(stack.getCount() - 1));
          }
       }
@@ -124,12 +128,8 @@ public class FoundryRecipe implements Recipe<Container> {
       return pWidth == this.width && pHeight == this.height;
    }
 
-   public ItemStack getResultItem(RegistryAccess pRegistryAccess) {
+   public ItemStack getResultItem(HolderLookup.Provider pRegistries) {
       return this.result.copy();
-   }
-
-   public ResourceLocation getId() {
-      return this.id;
    }
 
    public RecipeSerializer<?> getSerializer() {
@@ -144,86 +144,97 @@ public class FoundryRecipe implements Recipe<Container> {
       return this.ingredients;
    }
 
-   public static class Serializer implements RecipeSerializer<FoundryRecipe> {
-      public static final FoundryRecipe.Serializer INSTANCE = new FoundryRecipe.Serializer();
+   private static CraftingBookCategory category(String name) {
+      return switch (name) {
+         case "building" -> CraftingBookCategory.BUILDING;
+         case "redstone" -> CraftingBookCategory.REDSTONE;
+         default -> CraftingBookCategory.MISC;
+      };
+   }
 
-      public FoundryRecipe fromJson(ResourceLocation pRecipeId, JsonObject pJson) {
-         String categoryString = GsonHelper.getAsString(pJson, "category", "misc");
-
-         CraftingBookCategory category = switch (categoryString) {
-            case "building" -> CraftingBookCategory.BUILDING;
-            case "redstone" -> CraftingBookCategory.REDSTONE;
-            case "misc" -> CraftingBookCategory.MISC;
-            default -> CraftingBookCategory.MISC;
-         };
-         Map<String, Ingredient> keyMap = new HashMap<>();
-         JsonObject keyJson = GsonHelper.getAsJsonObject(pJson, "key");
-
-         for (Entry<String, JsonElement> entry : keyJson.entrySet()) {
-            String keyString = entry.getKey();
-            if (keyString.length() != 1) {
-               throw new JsonParseException("Invalid key entry '" + keyString + "' - key must be a single character.");
-            }
-
-            keyMap.put(keyString, Ingredient.fromJson(entry.getValue()));
-         }
-
-         NonNullList<Ingredient> ingredients = NonNullList.withSize(25, Ingredient.EMPTY);
-         JsonArray patternJson = GsonHelper.getAsJsonArray(pJson, "pattern");
-         if (patternJson.size() != 5) {
-            throw new JsonParseException("Invalid pattern: expected 5 rows, got " + patternJson.size());
-         } else {
-            int index = 0;
-
-            for (JsonElement element : patternJson) {
-               String rowString = element.getAsString();
-               if (rowString.length() != 5) {
-                  throw new JsonParseException("Invalid pattern: expected 5 characters in row, got " + rowString.length());
-               }
-
-               for (char character : rowString.toCharArray()) {
-                  String charString = String.valueOf(character);
-                  if (charString.equals(" ")) {
-                     ingredients.set(index, Ingredient.EMPTY);
-                  } else {
-                     Ingredient ingredient = keyMap.get(charString);
-                     if (ingredient == null) {
-                        throw new JsonParseException("Pattern references symbol '" + character + "' but it's not defined in the key.");
-                     }
-
-                     ingredients.set(index, ingredient);
-                  }
-
-                  index++;
-               }
-            }
-
-            ItemStack output = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(pJson, "result"));
-            return new FoundryRecipe(pRecipeId, output, ingredients, category);
+   private static DataResult<FoundryRecipe> build(String categoryName, Map<String, Ingredient> key, List<String> pattern, ItemStack result) {
+      for (String symbol : key.keySet()) {
+         if (symbol.length() != 1) {
+            return DataResult.error(() -> "Invalid key entry '" + symbol + "' - key must be a single character.");
          }
       }
+      if (pattern.size() != 5) {
+         return DataResult.error(() -> "Invalid pattern: expected 5 rows, got " + pattern.size());
+      }
+      NonNullList<Ingredient> ingredients = NonNullList.withSize(25, Ingredient.EMPTY);
+      int index = 0;
+      for (String row : pattern) {
+         if (row.length() != 5) {
+            return DataResult.error(() -> "Invalid pattern: expected 5 characters in row, got " + row.length());
+         }
+         for (char character : row.toCharArray()) {
+            String symbol = String.valueOf(character);
+            if (!symbol.equals(" ")) {
+               Ingredient ingredient = key.get(symbol);
+               if (ingredient == null) {
+                  return DataResult.error(() -> "Pattern references symbol '" + character + "' but it's not defined in the key.");
+               }
+               ingredients.set(index, ingredient);
+            }
+            index++;
+         }
+      }
+      return DataResult.success(new FoundryRecipe(result, ingredients, category(categoryName), key, pattern));
+   }
 
-      public FoundryRecipe fromNetwork(ResourceLocation pRecipeId, FriendlyByteBuf pBuffer) {
-         CraftingBookCategory category = (CraftingBookCategory)pBuffer.readEnum(CraftingBookCategory.class);
+   public static class Serializer implements RecipeSerializer<FoundryRecipe> {
+      public static final FoundryRecipe.Serializer INSTANCE = new FoundryRecipe.Serializer();
+      private static final MapCodec<FoundryRecipe> CODEC = RecordCodecBuilder.<RawRecipe>mapCodec(
+            instance -> instance.group(
+                  Codec.STRING.optionalFieldOf("category", "misc").forGetter(RawRecipe::category),
+                  Codec.unboundedMap(Codec.STRING, Ingredient.CODEC_NONEMPTY).fieldOf("key").forGetter(RawRecipe::key),
+                  Codec.STRING.listOf().fieldOf("pattern").forGetter(RawRecipe::pattern),
+                  ItemStack.STRICT_CODEC.fieldOf("result").forGetter(RawRecipe::result)
+               )
+               .apply(instance, RawRecipe::new)
+         )
+         .flatXmap(
+            raw -> FoundryRecipe.build(raw.category(), raw.key(), raw.pattern(), raw.result()),
+            recipe -> DataResult.success(new RawRecipe(recipe.category.getSerializedName(), recipe.key, recipe.pattern, recipe.result))
+         );
+      private static final StreamCodec<RegistryFriendlyByteBuf, FoundryRecipe> STREAM_CODEC = StreamCodec.of(
+         FoundryRecipe.Serializer::toNetwork, FoundryRecipe.Serializer::fromNetwork
+      );
+
+      @Override
+      public MapCodec<FoundryRecipe> codec() {
+         return CODEC;
+      }
+
+      @Override
+      public StreamCodec<RegistryFriendlyByteBuf, FoundryRecipe> streamCodec() {
+         return STREAM_CODEC;
+      }
+
+      private static FoundryRecipe fromNetwork(RegistryFriendlyByteBuf pBuffer) {
+         CraftingBookCategory category = pBuffer.readEnum(CraftingBookCategory.class);
          NonNullList<Ingredient> ingredients = NonNullList.withSize(pBuffer.readVarInt(), Ingredient.EMPTY);
 
          for (int i = 0; i < ingredients.size(); i++) {
-            ingredients.set(i, Ingredient.fromNetwork(pBuffer));
+            ingredients.set(i, Ingredient.CONTENTS_STREAM_CODEC.decode(pBuffer));
          }
 
-         ItemStack output = pBuffer.readItem();
-         return new FoundryRecipe(pRecipeId, output, ingredients, category);
+         ItemStack output = ItemStack.STREAM_CODEC.decode(pBuffer);
+         return new FoundryRecipe(output, ingredients, category, Map.of(), List.of());
       }
 
-      public void toNetwork(FriendlyByteBuf pBuffer, FoundryRecipe pRecipe) {
+      private static void toNetwork(RegistryFriendlyByteBuf pBuffer, FoundryRecipe pRecipe) {
          pBuffer.writeEnum(pRecipe.category);
          pBuffer.writeVarInt(pRecipe.ingredients.size());
 
          for (Ingredient ingredient : pRecipe.ingredients) {
-            ingredient.toNetwork(pBuffer);
+            Ingredient.CONTENTS_STREAM_CODEC.encode(pBuffer, ingredient);
          }
 
-         pBuffer.writeItem(pRecipe.result);
+         ItemStack.STREAM_CODEC.encode(pBuffer, pRecipe.result);
       }
+   }
+
+   private record RawRecipe(String category, Map<String, Ingredient> key, List<String> pattern, ItemStack result) {
    }
 }

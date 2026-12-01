@@ -1,11 +1,11 @@
 package net.saksolm.monsterexpansion.network;
 
+import net.minecraft.world.level.portal.DimensionTransition;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -20,9 +20,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.util.ITeleporter;
 import net.saksolm.monsterexpansion.MonsterExpansion;
 import net.saksolm.monsterexpansion.api.AnimationAPI;
 import net.saksolm.monsterexpansion.data.PetOwnershipSavedData;
@@ -168,14 +167,9 @@ public class ArborixCallPacket implements ModPacket {
             if (entityLevel.dimension() != playerLevel.dimension()) {
                arborix.ejectPassengers();
                if (arborix.changeDimension(
-                  playerLevel,
-                  new ITeleporter() {
-                     public Entity placeEntity(
-                        Entity entity, ServerLevel currentWorld, ServerLevel destWorld, float yaw, Function<Boolean, Entity> repositionEntity
-                     ) {
-                        return repositionEntity.apply(false);
-                     }
-                  }
+                  new DimensionTransition(
+                     playerLevel, arborix.position(), arborix.getDeltaMovement(), arborix.getYRot(), arborix.getXRot(), DimensionTransition.DO_NOTHING
+                  )
                ) instanceof ArborixEntity movedArborix) {
                   arborix = movedArborix;
                }

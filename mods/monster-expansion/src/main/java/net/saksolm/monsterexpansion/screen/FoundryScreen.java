@@ -27,7 +27,6 @@ public class FoundryScreen extends AbstractContainerScreen<FoundryMenu> {
    }
 
    public void render(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
-      this.renderBackground(pGuiGraphics);
       super.render(pGuiGraphics, pMouseX, pMouseY, pPartialTick);
       this.renderTooltip(pGuiGraphics, pMouseX, pMouseY);
    }

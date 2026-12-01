@@ -63,7 +63,7 @@ public class SpireShellEvents {
                      1.0F,
                      0.8F + player.level().random.nextFloat() * 0.4F
                   );
-               activeItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
+               activeItem.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
                event.setCanceled(true);
             }
          }

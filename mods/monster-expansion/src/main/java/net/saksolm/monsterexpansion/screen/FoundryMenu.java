@@ -1,5 +1,7 @@
 package net.saksolm.monsterexpansion.screen;
 
+import net.saksolm.monsterexpansion.recipe.FoundryInput;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.NonNullList;
@@ -115,11 +117,12 @@ public class FoundryMenu extends AbstractContainerMenu {
    ) {
       if (!pLevel.isClientSide) {
          RecipeManager recipeManager = pLevel.getRecipeManager();
-         Optional<FoundryRecipe> optionalRecipe = recipeManager.getRecipeFor((RecipeType)ModBlocks.FOUNDRY_RECIPE_TYPE.get(), pCraftingContainer, pLevel);
+         FoundryInput input = FoundryInput.of(pCraftingContainer);
+         Optional<RecipeHolder<FoundryRecipe>> optionalRecipe = recipeManager.getRecipeFor(ModBlocks.FOUNDRY_RECIPE_TYPE.get(), input, pLevel);
          if (optionalRecipe.isPresent()) {
-            FoundryRecipe foundryRecipe = optionalRecipe.get();
+            RecipeHolder<FoundryRecipe> foundryRecipe = optionalRecipe.get();
             pResultContainer.setRecipeUsed(foundryRecipe);
-            pResultContainer.setItem(0, foundryRecipe.assemble(pCraftingContainer, pLevel.registryAccess()));
+            pResultContainer.setItem(0, foundryRecipe.value().assemble(input, pLevel.registryAccess()));
          } else {
             pResultContainer.setItem(0, ItemStack.EMPTY);
          }

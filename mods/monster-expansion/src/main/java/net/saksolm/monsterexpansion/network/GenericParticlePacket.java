@@ -3,9 +3,8 @@ package net.saksolm.monsterexpansion.network;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -25,9 +24,8 @@ public class GenericParticlePacket implements ModPacket {
       this.force = force;
    }
 
-   public static void encode(GenericParticlePacket message, FriendlyByteBuf buffer) {
-      buffer.writeId(BuiltInRegistries.PARTICLE_TYPE, message.particle.getType());
-      message.particle.writeToNetwork(buffer);
+   public static void encode(GenericParticlePacket message, RegistryFriendlyByteBuf buffer) {
+      ParticleTypes.STREAM_CODEC.encode(buffer, message.particle);
       buffer.writeDouble(message.pos.x);
       buffer.writeDouble(message.pos.y);
       buffer.writeDouble(message.pos.z);
@@ -37,21 +35,12 @@ public class GenericParticlePacket implements ModPacket {
       buffer.writeBoolean(message.force);
    }
 
-   public static GenericParticlePacket decode(FriendlyByteBuf buffer) {
-      ParticleOptions particleOptions = readParticle(buffer);
+   public static GenericParticlePacket decode(RegistryFriendlyByteBuf buffer) {
+      ParticleOptions particleOptions = ParticleTypes.STREAM_CODEC.decode(buffer);
       Vec3 pos = new Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble());
       Vec3 velocity = new Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble());
       boolean force = buffer.readBoolean();
       return new GenericParticlePacket(particleOptions, pos, velocity, force);
-   }
-
-   private static ParticleOptions readParticle(FriendlyByteBuf buffer) {
-      ParticleType<?> particleType = (ParticleType<?>)buffer.readById(BuiltInRegistries.PARTICLE_TYPE);
-      return readParticle(buffer, (ParticleType<ParticleOptions>)particleType);
-   }
-
-   private static <T extends ParticleOptions> T readParticle(FriendlyByteBuf buffer, ParticleType<T> type) {
-      return (T)type.getDeserializer().fromNetwork(type, buffer);
    }
 
    public static void handle(GenericParticlePacket message, Supplier<PacketContext> contextSupplier) {

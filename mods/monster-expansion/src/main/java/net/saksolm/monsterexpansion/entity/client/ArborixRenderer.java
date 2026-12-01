@@ -17,8 +17,8 @@ import net.saksolm.monsterexpansion.entity.variant.ArborixVariant;
 import org.jetbrains.annotations.Nullable;
 
 public class ArborixRenderer extends MobRenderer<ArborixEntity, ArborixModel<ArborixEntity>> {
-   private static final Map<ArborixVariant, ResourceLocation> LOCATION_BY_VARIANT = (Map<ArborixVariant, ResourceLocation>)Util.make(
-      Maps.newEnumMap(ArborixVariant.class), map -> {
+   private static final Map<ArborixVariant, ResourceLocation> LOCATION_BY_VARIANT = Util.make(
+      Maps.<ArborixVariant, ResourceLocation>newEnumMap(ArborixVariant.class), map -> {
          map.put(ArborixVariant.ORANGE, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_orange.png"));
          map.put(ArborixVariant.OCEAN, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_ocean.png"));
          map.put(ArborixVariant.RED, ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/entity/arborix_red.png"));

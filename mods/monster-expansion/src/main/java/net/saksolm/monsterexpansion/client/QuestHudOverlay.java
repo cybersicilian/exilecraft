@@ -3,20 +3,20 @@ package net.saksolm.monsterexpansion.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 import net.saksolm.monsterexpansion.config.ModConfig;
 import net.saksolm.monsterexpansion.network.PartyMemberInfo;
 import net.saksolm.monsterexpansion.network.QuestSyncPacket;
 import net.saksolm.monsterexpansion.quest.QuestStatus;
 import net.saksolm.monsterexpansion.screen.util.TextEffects;
 
-public class QuestHudOverlay implements IGuiOverlay {
+public class QuestHudOverlay implements LayeredDraw.Layer {
    public static final QuestHudOverlay INSTANCE = new QuestHudOverlay();
    private static final ResourceLocation BANNER = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_banner.png");
    private static final ResourceLocation CHECKBOX = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "textures/gui/quest_checkbox.png");
@@ -57,7 +57,12 @@ public class QuestHudOverlay implements IGuiOverlay {
    private static final int NAME_MAX_PX = 80;
    private static final boolean DEBUG_SHOW_OWN_HEALTH = false;
 
-   public void render(ForgeGui gui, GuiGraphics g, float partialTick, int screenWidth, int screenHeight) {
+   @Override
+   public void render(GuiGraphics g, DeltaTracker deltaTracker) {
+      this.render(g, deltaTracker.getGameTimeDeltaPartialTick(true), g.guiWidth(), g.guiHeight());
+   }
+
+   private void render(GuiGraphics g, float partialTick, int screenWidth, int screenHeight) {
       Minecraft mc = Minecraft.getInstance();
       if (!mc.options.hideGui && mc.player != null) {
          if (ClientQuestState.hasActiveQuest()) {

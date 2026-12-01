@@ -4,7 +4,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl.Operation;
 import net.minecraft.world.phys.Vec3;
 import net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster;
 
@@ -17,8 +16,8 @@ public class BigMobFlyController extends MoveControl {
    }
 
    public void tick() {
-      if (this.operation == Operation.MOVE_TO) {
-         this.operation = Operation.WAIT;
+      if (this.operation == MoveControl.Operation.MOVE_TO) {
+         this.operation = MoveControl.Operation.WAIT;
          double dx = this.wantedX - this.mob.getX();
          double dy = this.wantedY - this.mob.getY();
          double dz = this.wantedZ - this.mob.getZ();

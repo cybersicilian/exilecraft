@@ -1,12 +1,13 @@
 package net.saksolm.monsterexpansion.network;
 
+import net.minecraft.network.chat.ComponentSerialization;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Supplier;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -34,13 +35,13 @@ public class ClientboundQuestRegistryPacket implements ModPacket {
       this.events = events;
    }
 
-   public static void encode(ClientboundQuestRegistryPacket msg, FriendlyByteBuf buf) {
+   public static void encode(ClientboundQuestRegistryPacket msg, RegistryFriendlyByteBuf buf) {
       buf.writeInt(msg.monsterRefs.size());
 
       for (Entry<ResourceLocation, MonsterRef> entry : msg.monsterRefs.entrySet()) {
          buf.writeResourceLocation(entry.getKey());
          MonsterRef ref = entry.getValue();
-         buf.writeComponent(ref.name);
+         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, ref.name);
          buf.writeResourceLocation(ref.smallIcon);
          buf.writeResourceLocation(ref.bigIcon);
          buf.writeResourceLocation(ref.entityId);
@@ -53,13 +54,13 @@ public class ClientboundQuestRegistryPacket implements ModPacket {
       writeQuestList(buf, msg.events);
    }
 
-   public static ClientboundQuestRegistryPacket decode(FriendlyByteBuf buf) {
+   public static ClientboundQuestRegistryPacket decode(RegistryFriendlyByteBuf buf) {
       int refCount = buf.readInt();
       Map<ResourceLocation, MonsterRef> refs = new HashMap<>(refCount);
 
       for (int i = 0; i < refCount; i++) {
          ResourceLocation key = buf.readResourceLocation();
-         Component name = buf.readComponent();
+         Component name = ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf);
          ResourceLocation smallIcon = buf.readResourceLocation();
          ResourceLocation bigIcon = buf.readResourceLocation();
          ResourceLocation entityId = buf.readResourceLocation();
@@ -82,19 +83,19 @@ public class ClientboundQuestRegistryPacket implements ModPacket {
       ctx.get().setPacketHandled(true);
    }
 
-   private static void writeQuestList(FriendlyByteBuf buf, List<QuestEntry> quests) {
+   private static void writeQuestList(RegistryFriendlyByteBuf buf, List<QuestEntry> quests) {
       buf.writeInt(quests.size());
 
       for (QuestEntry q : quests) {
          buf.writeUtf(q.id);
-         buf.writeComponent(q.name);
-         buf.writeComponent(q.objective);
+         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, q.name);
+         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, q.objective);
          buf.writeInt(q.difficulty);
          buf.writeInt(q.timeLimit);
          buf.writeInt(q.maxPlayers);
          buf.writeUtf(q.type.name());
          buf.writeBoolean(q.oneTime);
-         buf.writeComponent(q.description);
+         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, q.description);
          buf.writeUtf(q.prerequisiteMode.name());
          buf.writeInt(q.objectives.size());
 
@@ -147,25 +148,25 @@ public class ClientboundQuestRegistryPacket implements ModPacket {
          for (QuestEntry.Prerequisite p : q.prerequisites) {
             buf.writeUtf(p.type().name());
             buf.writeUtf(p.id());
-            buf.writeComponent(p.displayName());
+            ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, p.displayName());
          }
       }
    }
 
-   private static List<QuestEntry> readQuestList(FriendlyByteBuf buf, Map<ResourceLocation, MonsterRef> refs) {
+   private static List<QuestEntry> readQuestList(RegistryFriendlyByteBuf buf, Map<ResourceLocation, MonsterRef> refs) {
       int count = buf.readInt();
       List<QuestEntry> list = new ArrayList<>(count);
 
       for (int i = 0; i < count; i++) {
          String id = buf.readUtf();
-         Component name = buf.readComponent();
-         Component objective = buf.readComponent();
+         Component name = ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf);
+         Component objective = ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf);
          int difficulty = buf.readInt();
          int timeLimit = buf.readInt();
          int maxPlayers = buf.readInt();
          QuestEntry.QuestType type = QuestEntry.QuestType.valueOf(buf.readUtf());
          boolean oneTime = buf.readBoolean();
-         Component description = buf.readComponent();
+         Component description = ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf);
          QuestEntry.PrerequisiteMode prereqMode = QuestEntry.PrerequisiteMode.valueOf(buf.readUtf());
          int objCount = buf.readInt();
          List<MonsterRef> objectives = new ArrayList<>(objCount);
@@ -232,7 +233,7 @@ public class ClientboundQuestRegistryPacket implements ModPacket {
 
          for (int jx = 0; jx < prereqCount; jx++) {
             QuestEntry.PrerequisiteType pType = QuestEntry.PrerequisiteType.valueOf(buf.readUtf());
-            prerequisites.add(new QuestEntry.Prerequisite(pType, buf.readUtf(), buf.readComponent()));
+            prerequisites.add(new QuestEntry.Prerequisite(pType, buf.readUtf(), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf)));
          }
 
          list.add(

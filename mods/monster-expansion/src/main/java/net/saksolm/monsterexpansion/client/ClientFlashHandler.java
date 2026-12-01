@@ -40,8 +40,8 @@ public class ClientFlashHandler {
       if (invertTicks <= 0 && flashTicks > 0) {
          float alpha = (float)flashTicks / 60.0F;
          alpha = Math.min(alpha * 1.2F, 0.85F);
-         int screenWidth = event.getWindow().getGuiScaledWidth();
-         int screenHeight = event.getWindow().getGuiScaledHeight();
+         int screenWidth = Minecraft.getInstance().getWindow().getGuiScaledWidth();
+         int screenHeight = Minecraft.getInstance().getWindow().getGuiScaledHeight();
          GuiGraphics guiGraphics = event.getGuiGraphics();
          int alphaInt = (int)(alpha * 255.0F);
          int color = alphaInt << 24 | 16777215;

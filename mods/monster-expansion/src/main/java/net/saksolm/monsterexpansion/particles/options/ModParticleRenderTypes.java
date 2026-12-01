@@ -14,20 +14,15 @@ import net.minecraft.client.renderer.texture.TextureManager;
 
 public class ModParticleRenderTypes {
    public static final ParticleRenderType ADDITIVE_PARTICLE = new ParticleRenderType() {
-      public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
+      public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
          RenderSystem.enableBlend();
          RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE);
          RenderSystem.depthMask(false);
          RenderSystem.setShader(GameRenderer::getParticleShader);
          RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
-         bufferBuilder.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
+         return tesselator.begin(Mode.QUADS, DefaultVertexFormat.PARTICLE);
       }
 
-      public void end(Tesselator tesselator) {
-         tesselator.end();
-         RenderSystem.depthMask(true);
-         RenderSystem.disableBlend();
-      }
 
       @Override
       public String toString() {

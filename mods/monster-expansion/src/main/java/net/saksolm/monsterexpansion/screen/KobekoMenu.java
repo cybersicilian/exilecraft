@@ -39,7 +39,7 @@ public class KobekoMenu extends AbstractContainerMenu {
       });
       this.addSlot(new Slot(kobeko.inventory, 2, 44, 52) {
          public boolean mayPlace(ItemStack stack) {
-            return !stack.getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE).isEmpty();
+            return stack.getAttributeModifiers().modifiers().stream().anyMatch(e -> e.attribute().is(Attributes.ATTACK_DAMAGE) && e.slot().test(EquipmentSlot.MAINHAND));
          }
       });
       this.addSlot(new Slot(kobeko.inventory, 3, 116, 16));

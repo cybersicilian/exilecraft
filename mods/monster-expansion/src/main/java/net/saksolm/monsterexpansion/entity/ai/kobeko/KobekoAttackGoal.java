@@ -64,10 +64,11 @@ public class KobekoAttackGoal extends Goal {
                double attackSpeedModifier = 0.0;
                ItemStack weapon = this.kobeko.getWeaponStack();
                if (!this.kobeko.getWeaponStack().isEmpty()) {
-                  attackSpeedModifier = weapon.getAttributeModifiers(EquipmentSlot.MAINHAND)
-                     .get(Attributes.ATTACK_SPEED)
+                  attackSpeedModifier = weapon.getAttributeModifiers()
+                     .modifiers()
                      .stream()
-                     .mapToDouble(AttributeModifier::getAmount)
+                     .filter(entry -> entry.slot().test(EquipmentSlot.MAINHAND) && entry.attribute().is(Attributes.ATTACK_SPEED))
+                     .mapToDouble(entry -> entry.modifier().amount())
                      .findFirst()
                      .orElse(0.0);
                }

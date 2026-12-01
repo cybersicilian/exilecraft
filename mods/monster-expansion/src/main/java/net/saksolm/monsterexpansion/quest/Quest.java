@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.quest;
 
+import net.minecraft.advancements.AdvancementHolder;
 import java.util.Optional;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -270,9 +271,9 @@ public abstract class Quest {
                   CapabilityEvents.persistQuestCompletion(player, this.questId);
                   Set<String> completedAdv = new HashSet<>();
 
-                  for (Advancement adv : player.getServer().getAdvancements().getAllAdvancements()) {
+                  for (AdvancementHolder adv : player.getServer().getAdvancements().getAllAdvancements()) {
                      if (player.getAdvancements().getOrStartProgress(adv).isDone()) {
-                        completedAdv.add(adv.getId().toString());
+                        completedAdv.add(adv.id().toString());
                      }
                   }
 

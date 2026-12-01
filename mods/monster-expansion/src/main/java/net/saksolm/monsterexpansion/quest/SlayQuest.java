@@ -1,5 +1,6 @@
 package net.saksolm.monsterexpansion.quest;
 
+import net.minecraft.resources.ResourceLocation;
 import com.mojang.datafixers.util.Pair;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,7 +43,7 @@ import net.saksolm.monsterexpansion.particles.ModParticles;
 import net.saksolm.monsterexpansion.particles.options.ColorParticleOptions;
 
 public class SlayQuest extends Quest {
-   private static final UUID HEALTH_MODIFIER_ID = UUID.fromString("7a3b9c1d-4e5f-6a7b-8c9d-0e1f2a3b4c5d");
+   private static final ResourceLocation HEALTH_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("monsterexpansion", "slay_quest.health_modifier");
    private static final int RECALC_INTERVAL = 40;
    private static final int FORCED_RECALC_INTERVAL = 100;
    private static final int DEVIATION_DIST_SQ = 225;
@@ -299,7 +300,7 @@ public class SlayQuest extends Quest {
             if (count > 1 && e instanceof LivingEntity monster) {
                AttributeInstance attr = monster.getAttribute(Attributes.MAX_HEALTH);
                if (attr != null && attr.getModifier(HEALTH_MODIFIER_ID) == null) {
-                  attr.addTransientModifier(new AttributeModifier(HEALTH_MODIFIER_ID, "quest_party_scale", (double)(count - 1) * 0.5, Operation.ADD_MULTIPLIED_BASE));
+                  attr.addTransientModifier(new AttributeModifier(HEALTH_MODIFIER_ID, (double)(count - 1) * 0.5, Operation.ADD_MULTIPLIED_BASE));
                }
             }
 
@@ -485,7 +486,7 @@ public class SlayQuest extends Quest {
                   float hpRatio = monster.getHealth() / monster.getMaxHealth();
                   attr.removeModifier(HEALTH_MODIFIER_ID);
                   if (count > 1) {
-                     attr.addTransientModifier(new AttributeModifier(HEALTH_MODIFIER_ID, "quest_party_scale", (double)(count - 1) * 0.5, Operation.ADD_MULTIPLIED_BASE));
+                     attr.addTransientModifier(new AttributeModifier(HEALTH_MODIFIER_ID, (double)(count - 1) * 0.5, Operation.ADD_MULTIPLIED_BASE));
                   }
 
                   monster.setHealth(Math.max(1.0F, monster.getMaxHealth() * hpRatio));
@@ -739,8 +740,8 @@ public class SlayQuest extends Quest {
 
    private static int findSafeSpawnY(ServerLevel level, int x, int z, EntityType<? extends LivingEntity> type) {
       EntityDimensions dims = type.getDimensions();
-      int footRadius = Math.max(1, (int)Math.ceil((double)dims.width / 2.0));
-      int entityHeight = (int)Math.ceil((double)dims.height);
+      int footRadius = Math.max(1, (int)Math.ceil((double)dims.width() / 2.0));
+      int entityHeight = (int)Math.ceil((double)dims.height());
       int surfaceY = level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 
       for (int y = surfaceY; y > surfaceY - 32 && y > level.getMinBuildHeight(); y--) {

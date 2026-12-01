@@ -10,7 +10,7 @@ import net.saksolm.monsterexpansion.item.client.TestSwordRenderer;
 
 public class TestSwordItem extends SwordItem implements ClientExtensionsProvider {
    public TestSwordItem() {
-      super(Tiers.DIAMOND, 3, -2.4F, new Properties());
+      super(Tiers.DIAMOND, new Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND, 3, -2.4F)));
    }
 
    @Override
