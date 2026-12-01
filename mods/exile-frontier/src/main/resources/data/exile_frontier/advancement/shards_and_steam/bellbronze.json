@@ -1,0 +1,42 @@
+{
+  "parent": "exile_frontier:shards_and_steam/root",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:bellbronze_ingot"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.bellbronze"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.bellbronze.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_frontier:bellbronze_ingot",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_frontier:tuned_core",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

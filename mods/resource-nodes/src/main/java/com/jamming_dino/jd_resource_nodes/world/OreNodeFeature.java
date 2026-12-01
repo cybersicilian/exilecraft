@@ -32,7 +32,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
  * that ore's node, its purity rolled from the config's weights. Where and how often is the placed feature's business
  * (a rarity filter, a pack's ring or biome filter), so the mod carries no world layout. Built-in and custom nodes
  * both count; a custom node is found by its configured {@code ready_block} id, so it works whatever order the blocks
- * registered in. Friendsgiving fork (FORK.md, change 7); upstream's {@link OreToNodeFeature} is the global 1-in-N rule.
+ * registered in. Exilecraft fork (FORK.md, change 7); upstream's {@link OreToNodeFeature} is the global 1-in-N rule.
  *
  * <pre>{"type": "jd_resource_nodes:ore_node", "config": {"ores": ["minecraft:iron_ore", "#c:ores/tin"]}}</pre>
  */

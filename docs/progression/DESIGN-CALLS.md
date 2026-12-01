@@ -3217,7 +3217,8 @@ have some of them be factions that tie into base defense and the empire building
    and a shield slot. The Accessories mod's own twelve per-kind slots, the Aether's and Neo Vitae's sentient armour
    sockets go; any kind a mod adds later is filtered off the player too (`Accessories.PLAYER_SLOTS`, Exile Compat's
    `accessories.PlayerSlots`). Mobs keep theirs.
-2. **Ian's call:** the back slot (pack or wings), Iron's spellbook slot and the Linked Typewriter slot stay as their
+2. **Ian's call:** the back slot (pack or wings), Iron's spellbook slot and the Linked Typewriter slot (cut on 30 Nov
+   with its compat mod; Ian: no point to it) stay as their
    own slots, since their mods read only those.
 3. **Ian's call:** a shield in the shield slot blocks as if held when the off hand is empty (drawn into the off hand
    for the block, back afterwards). Default applied: any item that can shield-block fits; the main hand's own use
@@ -3591,19 +3592,22 @@ progression system." Guide: [advancements.md](advancements.md).
    now has a generated 16x16 ground at one lightness and low saturation (acts L 0.20 S 0.16 speckled stone, trades
    L 0.24 S 0.20 grained hide); the hue alone marks the tab. Palette in `tools/advancements/grounds.py`.
 
-## Act 0's capstone and amethyst from Act 0 (#1321, 30 Nov 2026)
+## Act 0's capstone; acts end on their bosses; amethyst from Act 0 (#1321, #1326, 30 Nov 2026)
 
-Ian asked for a node map of Act 0's core steps ending in a first capstone
-([acts/act-0-landfall.md](acts/act-0-landfall.md)).
+Ian asked for a node map of Act 0 ending in a first capstone ([acts/act-0-landfall.md](acts/act-0-landfall.md)),
+then: "The boss fight should be the culmination of the act, not the start of the next act."
 
-1. **The capstone is the Cracked Tuning Fork** (`copper_sings`, challenge frame): copper casting, andesite alloy and a
-   shard that hums, the act's three threads. Act 1 opens when it is earned; the Tolling Ring tab's first node is the
-   strike (`exile_frontier:fork_struck`). Default applied: challenge frames cover act capstones as well as bosses.
-2. **Amethyst shards from Act 0, by three roads** (Ian: fixes 1 and 2 "both, but I'd also like to be able to trade
+1. **An act ends on its boss.** The kill is the act tab's last required node (challenge frame); the boss's drop heads
+   the next tab. Applied to Acts 0-1 (Bellbronze now opens Act 2); Acts 2-10 are #1326.
+2. **Act 0's capstone is the first machine** (`turning`, "The wheel turns", challenge frame), since Act 0 has no boss.
+   The Cracked Tuning Fork moved to Act 1: its recipe takes brass (iron without Create), so the Ring comes after the
+   smeltery and the press, both now required.
+3. **More Act 0 content** (Ian: "more optional content ... as well as some other mandatory nodes"). Required:
+   `charcoal`, and `roof` now required. Optional: `first_kill`, `camp` (hidden), `lore` (hidden), `hum` (now optional),
+   `glide`. Act 1's duplicate `glider` went.
+4. **Amethyst shards from Act 0, by three roads** (Ian: fixes 1 and 2 "both, but I'd also like to be able to trade
    for it"): one in every cold camp pack, geode shards and clusters at Act 0 (Mining 1), and the Peddler's wares.
-   Defaults applied: one shard per camp, 16 copper each, two a day at the Peddler; budding amethyst and amethyst
-   blocks stay Act 2.
-3. **`turning` is required.** The first machine is part of Landfall, since the fork needs andesite alloy.
+   Defaults applied: one shard per camp, 16 copper each, two a day; budding amethyst and blocks stay Act 2.
 
 ## The factory engine's performance, units, nodes and biters (#1143, #35, #1144, #1221, #1146; 30 Nov 2026)
 

@@ -38,7 +38,7 @@ def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str 
 </head><body>
 <header class="top"><div class="top-in">
 <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="rail">☰</button>
-<a class="brand" href="index.html"><canvas id="logo" width="16" height="16"></canvas><b>Starfall Wiki<small>Friendsgiving 2027</small></b></a>
+<a class="brand" href="index.html"><canvas id="logo" width="16" height="16"></canvas><b>Starfall Wiki<small>Exilecraft</small></b></a>
 <form class="search" action="search.html" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
 <input id="q" name="q" type="search" placeholder="Search items, mobs, brews…  ( / )" autocomplete="off" aria-label="Search the wiki"><div class="sugg" id="sugg" hidden></div></form>
 <button class="theme-btn" id="theme-btn" type="button">Auto</button>
@@ -220,4 +220,4 @@ def view_missing() -> str:
 
 
 def describe(p: Page) -> str:
-    return first_text(p.get("d") or "") or f'{p["t"]}: {ONE.get(p["k"], p["k"])} in the Friendsgiving 2027 pack.'
+    return first_text(p.get("d") or "") or f'{p["t"]}: {ONE.get(p["k"], p["k"])} in the Exilecraft pack.'

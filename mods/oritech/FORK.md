@@ -1,4 +1,4 @@
-# Oritech, forked for Friendsgiving 2027
+# Oritech, forked for Exilecraft
 
 Upstream: https://github.com/Rearth/oritech, branch `1.21`, commit `ffbbdde` (Oritech 1.2.15, Minecraft 1.21.1,
 NeoForge 21.1.248). Code is CC0 (see `LICENSE.md`). Check the README for assets under other terms before changing

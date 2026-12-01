@@ -4,7 +4,13 @@ Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over its 60 KB budg
 with no note, so each got a default by the content rules (docs/progression/README.md § "Rules every family
 follows"). Each can be reversed by the line that names it. In-world checks are on the consolidated boot, #632.
 
-## 1. Create Aeronautics: Curios Compat: keep, Act 4
+## 1. Create Aeronautics: Curios Compat: cut (reversed by Ian, 30 Nov 2026)
+
+- **Cut.** Ian, on the slot in every player's accessories panel: "I don't know what the fuck is the point of the
+  typewriter". One permanent slot for one ship gadget isn't worth it. The jar, its `linked_typewriter` slot, its
+  Y key and the player-slot overrides are gone. The Linked Typewriter itself stays as Simulated's placed block (sit
+  at it to drive the ship). What follows is the call as first made.
+
 
 - **Verb:** wear the Linked Typewriter and drive a ship's links from anywhere. Press Y ("Use Remote") and the
   typewriter you wear acts as if you had used the placed block. It plugs into what is already here: Simulated's Linked

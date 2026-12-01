@@ -10,7 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.entity.EntityTypeTest;
 
 /**
- * What the rest of the pack may call without reflection (the Friendsgiving owner layer; see FORK.md).
+ * What the rest of the pack may call without reflection (the Exilecraft owner layer; see FORK.md).
  */
 public final class ClaySoldiers {
     /** {@code #clay:soldiers}: every soldier entity type ({@code clay:soldier/<colour>}). Horses are not in it. */

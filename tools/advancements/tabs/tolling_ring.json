@@ -7,56 +7,12 @@
   "icon": "exile_frontier:bell_shard",
   "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
   "nodes": {
-    "night_bells": {
-      "after": [
-        "exile_core:landfall/copper_sings"
-      ],
-      "icon": "exile_frontier:cracked_tuning_fork",
-      "title": "Bells at night",
-      "description": "On clear nights there's ringing from somewhere high and far, like a service no one remembers. Struck under the open sky, the fork answers it.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_frontier:fork_struck"
-        }
-      ]
-    },
-    "ring_falls": {
-      "parent": "night_bells",
-      "frame": "challenge",
-      "icon": "exile_frontier:bell_shard",
-      "title": "The Ring falls",
-      "description": "Rung under an open night sky, the fork calls it down: a crown of cracked bells. Not alone, if I can help it.",
-      "criteria": [
-        {
-          "kind": "kill",
-          "match": "exile_frontier:tolling_ring"
-        }
-      ]
-    },
-    "bellbronze": {
-      "parent": "ring_falls",
-      "frame": "goal",
-      "icon": "exile_frontier:bellbronze_ingot",
-      "title": "Bellbronze",
-      "description": "The broken bells are a metal I don't know, warm to the touch. And the core it rang around is still tuned.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_frontier:bellbronze_ingot"
-        },
-        {
-          "kind": "have",
-          "match": "exile_frontier:tuned_core"
-        }
-      ]
-    },
     "smeltery": {
       "after": [
         "exile_core:landfall/copper"
       ],
       "frame": "goal",
-      "required": false,
+      "required": true,
       "icon": "tconstruct:smeltery_controller",
       "title": "A proper smeltery",
       "description": "My crucible takes a handful at a time. Seared brick round a controller could hold a whole pool of molten metal, enough to cast iron.",
@@ -77,7 +33,7 @@
         "exile_core:landfall/turning"
       ],
       "frame": "goal",
-      "required": false,
+      "required": true,
       "icon": "create:brass_ingot",
       "title": "Press and mixer",
       "description": "Turning shafts could do more than grind. Something heavy coming down, something stirring a basin, and copper and zinc might run together into brass.",
@@ -210,18 +166,6 @@
         }
       ]
     },
-    "glider": {
-      "required": false,
-      "icon": "paraglider:paraglider",
-      "title": "Off the cliff",
-      "description": "Every cliff means the long way down. Cloth stretched on a light frame might let me step off and float instead.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "paraglider:paraglider"
-        }
-      ]
-    },
     "meteor": {
       "hidden": true,
       "required": false,
@@ -236,6 +180,34 @@
         {
           "kind": "have",
           "match": "ae2:calculation_processor_press|ae2:engineering_processor_press|ae2:logic_processor_press|ae2:silicon_press"
+        }
+      ]
+    },
+    "night_bells": {
+      "after": [
+        "smeltery"
+      ],
+      "icon": "exile_frontier:cracked_tuning_fork",
+      "title": "Bells at night",
+      "description": "On clear nights there's ringing from somewhere high and far, like a service no one remembers. A fork of copper and brass, tuned with a shard that hums, might answer it if I strike it under the open sky.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:cracked_tuning_fork"
+        }
+      ],
+      "parent": "press"
+    },
+    "ring_falls": {
+      "parent": "night_bells",
+      "frame": "challenge",
+      "icon": "exile_frontier:bell_shard",
+      "title": "The Ring falls",
+      "description": "Rung under an open night sky, the fork calls it down: a crown of cracked bells. Not alone, if I can help it.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:tolling_ring"
         }
       ]
     }

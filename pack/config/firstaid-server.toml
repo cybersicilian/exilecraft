@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (gear family; issue #80): First Aid New is the body system under Exile Core. Only the keys the pack changes.
+# Exilecraft (gear family; issue #80): First Aid New is the body system under Exile Core. Only the keys the pack changes.
 ["Damage System"]
 	# Only the torso is fatal.
 	causeDeathHead = false

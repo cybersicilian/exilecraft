@@ -20,7 +20,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Friendsgiving fork (FORK.md, change 5): another mod's rod in {@code #tide:casts_tide_hook} (the pack's Tinkers rod)
+ * Exilecraft fork (FORK.md, change 5): another mod's rod in {@code #tide:casts_tide_hook} (the pack's Tinkers rod)
  * casts Tide's hook, so it gets Tide's fish tables, minigame and catch gates. Tide's rod logic is borrowed from one of
  * Tide's own rod items; the hook keeps the foreign stack, so its accessories, bait and durability are that stack's
  * (Tide reads them from item data on any stack). A foreign rod casts at once: its own item owns the use duration, so

@@ -12,7 +12,7 @@ public class ResourceNodesKeys {
     public static final KeyMapping PING_KEY = new KeyMapping(
             "key.jd_resource_nodes.ping", // Lang key
             InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_UNKNOWN, // Friendsgiving fork (FORK.md, change 4): unbound; upstream's default is V
+            GLFW.GLFW_KEY_UNKNOWN, // Exilecraft fork (FORK.md, change 4): unbound; upstream's default is V
             "key.categories.jd_resource_nodes" // Category
     );
 

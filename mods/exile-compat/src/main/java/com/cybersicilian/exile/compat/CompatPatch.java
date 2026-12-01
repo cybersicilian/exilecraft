@@ -53,7 +53,7 @@ public enum CompatPatch {
      */
     CC_TABS_ON_DEMAND(Set.of("StartupTabsMixin", "ItemGroupsMixin"), Set.of(), Mods.CC_TWEAKED),
     /**
-     * The player has only the pack's accessory slot kinds (the pool, back, spellbook, typewriter, arrows, bullets and
+     * The player has only the pack's accessory slot kinds (the pool, back, spellbook, arrows, bullets and
      * shield; Ian, 2026-11-30), whichever mod adds others ({@code accessories.PlayerSlots}); and what the cut kinds
      * held goes in the pool instead ({@code accessories.PoolKinds}).
      */

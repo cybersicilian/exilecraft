@@ -7,7 +7,7 @@
 	#- CACHED_ZIPPED: create a ZIP folder via .minecraft/dynamic-resource-pack-cache
 	#- ALWAYS: Will always generate the assets & will be stored in memory. There will be no cache folder
 	#Allowed Values: NEVER, RUN_ONCE, CACHED, CACHED_ZIPPED, ALWAYS
-	# Friendsgiving 2027 (#1047, 8 GB budget): ALWAYS keeps every generated texture, model and recipe in the heap for
+	# Exilecraft (#1047, 8 GB budget): ALWAYS keeps every generated texture, model and recipe in the heap for
 	# the whole session. CACHED writes them to dynamic-*-pack-cache once and reads them like any pack, as Supplementaries does.
 	dynamic_assets_generation_mode = "CACHED"
 	#Enable Every-Compat to base textures off external Resource Packs rather than mod's default textures.

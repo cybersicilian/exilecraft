@@ -37,7 +37,7 @@ public final class BuildingCatalog {
                 new BuildingEntry(ManifoldItems.MERGER, BuildingCategory.LOGISTICS, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
                 new BuildingEntry(ManifoldItems.MACHINE, BuildingCategory.PRODUCTION, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
                 new BuildingEntry(ManifoldItems.CONTAINER, BuildingCategory.ORGANIZATION, 1, TierUnlock.UNLOCKED_BY_DEFAULT)
-                // Friendsgiving 2027 (#1141): Manifold's consumer (a void sink) is cut, as the AWESOME Sink was.
+                // Exilecraft (#1141): Manifold's consumer (a void sink) is cut, as the AWESOME Sink was.
 
                 // random shit for testing
 //                new BuildingEntry(() -> Items.OAK_DOOR, BuildingCategory.ORGANIZATION, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
@@ -142,7 +142,7 @@ public final class BuildingCatalog {
      * @return Every building (upstream filtered by {@link TierUnlockData}'s tier)
      */
     public static List<BuildingEntry> allForCurrentTier(Level level) {
-        return ENTRIES; // Friendsgiving 2027 (#1141): tier unlocks are cut, every building is in reach.
+        return ENTRIES; // Exilecraft (#1141): tier unlocks are cut, every building is in reach.
     }
 
     public static List<BuildingEntry> allForTierUnlock(TierUnlock unlock) {

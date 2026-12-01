@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/awake",
+  "parent": "exile_core:landfall/camp",
   "display": {
     "icon": {
       "id": "minecraft:amethyst_shard"

@@ -7,9 +7,25 @@
   "icon": "minecraft:amethyst_cluster",
   "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
   "nodes": {
+    "bellbronze": {
+      "frame": "goal",
+      "icon": "exile_frontier:bellbronze_ingot",
+      "title": "Bellbronze",
+      "description": "The broken bells are a metal I don't know, warm to the touch. And the core it rang around is still tuned.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:bellbronze_ingot"
+        },
+        {
+          "kind": "have",
+          "match": "exile_frontier:tuned_core"
+        }
+      ]
+    },
     "steam": {
       "after": [
-        "exile_frontier:tolling_ring/bellbronze"
+        "bellbronze"
       ],
       "frame": "goal",
       "icon": "create:fluid_tank",
@@ -37,7 +53,7 @@
     },
     "grey_metals": {
       "after": [
-        "exile_frontier:tolling_ring/bellbronze"
+        "bellbronze"
       ],
       "icon": "chemlib:lead_ingot",
       "title": "Grey Metals",
@@ -55,7 +71,7 @@
     },
     "heart_of_the_sea": {
       "after": [
-        "exile_frontier:tolling_ring/bellbronze"
+        "bellbronze"
       ],
       "frame": "goal",
       "icon": "minecraft:heart_of_the_sea",
@@ -92,7 +108,7 @@
     },
     "raid": {
       "after": [
-        "exile_frontier:tolling_ring/bellbronze"
+        "bellbronze"
       ],
       "required": false,
       "icon": "minecraft:bell",

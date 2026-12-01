@@ -1,6 +1,6 @@
-# Rebuild the Friendsgiving 2027 project in a new Claude account
+# Rebuild the Exilecraft project in a new Claude account
 
-Written 2026-11-29 for Ian. This file holds everything needed to rebuild the Friendsgiving 2027 Claude project in another claude.ai account: the setup steps, every link, every design rule and decision, the mods, the build and art pipelines, open work, the state of every thread, and text ready to paste into the new project.
+Written 2026-11-29 for Ian. This file holds everything needed to rebuild the Exilecraft Claude project in another claude.ai account: the setup steps, every link, every design rule and decision, the mods, the build and art pipelines, open work, the state of every thread, and text ready to paste into the new project.
 
 It sits beside the repo's working handoff, [`HANDOFF.md`](../HANDOFF.md). That file is the day-to-day entry point for any agent (current state, triage, setup, decisions, deltas). This file covers what the repo alone can't carry: the claude.ai project around it.
 
@@ -22,10 +22,10 @@ It sits beside the repo's working handoff, [`HANDOFF.md`](../HANDOFF.md). That f
 
 ## 1. Set up the new account (in order)
 
-1. **Create a claude.ai project** named "Friendsgiving 2027". Paste the project instructions from section 11.
+1. **Create a claude.ai project** named "Exilecraft". Paste the project instructions from section 11.
 2. **Connect GitHub**: https://claude.ai/connect-github, then install the Claude GitHub App on `cybersicilian/friendsgiving-mc-27` (https://github.com/apps/claude/installations/select_target). Add the repo under Project settings → resources.
 3. **Link the Mac.** Install the Claude desktop app signed in to the new account. In a thread, approve folder access to `~/Documents/Projects`. Approve Remote Control there too. Builds run through it.
-4. **Engineering Journal.** Make sure the eng-journal MCP (Composite, `~/Documents/Projects/composite`) is reachable from the desktop app. Journal project `friendsgiving-mc-27` (alias `@friendsgiving2027`), page "Friendsgiving 2027 design log". Without the MCP, the same commands are `uv run --project ~/Documents/Projects/composite ej ...`.
+4. **Engineering Journal.** Make sure the eng-journal MCP (Composite, `~/Documents/Projects/composite`) is reachable from the desktop app. Journal project `friendsgiving-mc-27` (alias `@friendsgiving2027`), page "Exilecraft design log". Without the MCP, the same commands are `uv run --project ~/Documents/Projects/composite ej ...`.
 5. **Seed memory.** Paste section 12's index as the memory index. Then ask the first thread to write each file in `docs/handoff/memory/` into project memory verbatim (one file per subject; keep the `name:` slugs, since files link with `[[name]]`).
 6. **Done 2026-11-29:** https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm. **Rebuild the design document** as a Claude Doc with the same 9 tabs, from `docs/handoff/design-doc/`. `01-design.md`, `02-whats-in-the-pack.md` and `04-skills-and-perks.md` are clean Markdown. The other six are PDFs, each with a `.txt` text extraction beside it. Then apply the one known stale line: the Design tab still says "level bands 1-100". The character level has **no cap** (PR #237).
 7. **Restore project files.** Unpack the tarball from the Mac into the new project's files (`art/`, `act0/`, `handoff/` ...). The Art Gallery page source is `art/gallery/index.html`.
@@ -47,7 +47,7 @@ It sits beside the repo's working handoff, [`HANDOFF.md`](../HANDOFF.md). That f
 
 ## 3. The pack in one page
 
-Friendsgiving 2027 is a NeoForge 1.21.1 (NeoForge 21.1.267, Java 21) mod pack for a group of about four friends. The group hosts from a client over e4mc. The heart is our own ARPG/skills core mod. Around it are Create and all its addons, AE2, Neo Tinkers' with Apotheosis, Iron's Spells, a Terraria-style boss ladder, and a Dwarf Fortress-style living world, all reshaped to feel like **one mod**.
+Exilecraft is a NeoForge 1.21.1 (NeoForge 21.1.267, Java 21) mod pack for a group of about four friends. The group hosts from a client over e4mc. The heart is our own ARPG/skills core mod. Around it are Create and all its addons, AE2, Neo Tinkers' with Apotheosis, Iron's Spells, a Terraria-style boss ladder, and a Dwarf Fortress-style living world, all reshaped to feel like **one mod**.
 
 Progression runs in 12 acts. Act 0 is by hand (knapping, clay, pit kiln). Acts 1-9 cover the tech and boss tiers. Act 10 is the four Reaches, which give keys. Act 11 is the Dark Realm and the final boss, the Hollow Star. Every mod's content is placed on an act in the progression ledger (`docs/progression/ledger/*.csv`, 8,430 rows).
 
@@ -182,7 +182,7 @@ The cloud can't reach maven.neoforged.net, Modrinth or CurseForge. Everything ex
 - **Layout** (`~/Documents/Projects`):
   - `friendsgiving-mc-27`: main checkout.
   - `fg27-build/`: build worktrees, one per branch, plus `WORKER-BRIEF.md` for build workers.
-  - `fg27-build/instances/fg27-first-look`: **the game instance**, shown in the launcher as "Friendsgiving 2027". The world is "Zazzle".
+  - `fg27-build/instances/fg27-first-look`: **the game instance**, shown in the launcher as "Exilecraft". The world is "Zazzle".
   - `friendsgiving-mc-27-pack/pack-run/`: used by the boot test.
   - `friendsgiving-mc-27-screens`: screenshots.
   - `fg27-art`: the art workspace.
@@ -292,7 +292,7 @@ By area:
 ## 11. Project instructions (paste into the new project)
 
 ```
-Friendsgiving 2027 is a NeoForge 1.21.1 Minecraft mod pack for Ian's friend group. Repo: cybersicilian/friendsgiving-mc-27 (public). Always pull and merge into user/Ian unless told otherwise; agents work on claude/... branches.
+Exilecraft is a NeoForge 1.21.1 Minecraft mod pack for Ian's friend group. Repo: cybersicilian/friendsgiving-mc-27 (public). Always pull and merge into user/Ian unless told otherwise; agents work on claude/... branches.
 
 Read HANDOFF.md at the repo root first and follow its handoff policy (AGENTS.md): keep HANDOFF.md current, every open piece of work gets a GitHub issue, use eng-journal fork_handoff / merge_handoff.
 
@@ -350,7 +350,7 @@ Every prompt assumes the thread reads `HANDOFF.md` and this file first.
 > Continue Exile Legends (#153): compile the whole mod on my Mac, play each feature once in a dev client (commands in its README), then work #171-#177.
 
 **J. Design doc rebuild** (done 2026-11-29: https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm)
-> Rebuild the Friendsgiving 2027 design document as a Claude Doc with 9 tabs from docs/handoff/design-doc/ in the repo (Design, What's in the pack, Materials, Skills and perks, Flora fauna and food, Alchemy, Magic, Living world, By hand). Keep the content verbatim, fix the level cap line (no cap, PR #237), then update project memory with the new link.
+> Rebuild the Exilecraft design document as a Claude Doc with 9 tabs from docs/handoff/design-doc/ in the repo (Design, What's in the pack, Materials, Skills and perks, Flora fauna and food, Alchemy, Magic, Living world, By hand). Keep the content verbatim, fix the level cap line (no cap, PR #237), then update project memory with the new link.
 
 ## 14. What's archived in this PR
 

@@ -18,7 +18,7 @@ public class SatiscraftoryConfig {
 
     public static final ModConfigSpec.BooleanValue GENERATE_RESOURCE_NODES = BUILDER
             .comment("Whether Satiscraftory's own resource nodes (and the iron node near spawn) generate in new chunks. " +
-                    "Off in Friendsgiving 2027: miners mine Resource Nodes' nodes, one node system (#1141). " +
+                    "Off in Exilecraft: miners mine Resource Nodes' nodes, one node system (#1141). " +
                     "Does not affect already generated nodes/chunks. MUST RESTART WORLD TO TAKE EFFECT!")
             .define("generateResourceNodes", false);
 

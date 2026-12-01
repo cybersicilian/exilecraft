@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 description='''
-The Friendsgiving 2027 pack's living world: the Chronicle of what happens, storied items and memorials,
+The Exilecraft pack's living world: the Chronicle of what happens, storied items and memorials,
 townsfolk with likes, memories and ties, graves, travelers on the roads, raid leaders who remember,
 the Founding Record, and the Calling.
 '''

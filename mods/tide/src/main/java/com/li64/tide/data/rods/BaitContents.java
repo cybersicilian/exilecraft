@@ -114,7 +114,7 @@ public class BaitContents {
             if (stack == null || stack.isEmpty()) return;
             int index = findStackIndex(stack);
             if (index == -1) return;
-            // Friendsgiving fork (FORK.md, change 8): bait that takes damage (a lure) wears by one instead of being eaten.
+            // Exilecraft fork (FORK.md, change 8): bait that takes damage (a lure) wears by one instead of being eaten.
             ItemStack bait = this.items.get(index);
             if (bait.isDamageableItem()) {
                 ItemStack worn = bait.copy();

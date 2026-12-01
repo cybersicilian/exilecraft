@@ -22,20 +22,20 @@ public final class Accessories {
     public static final String SHIELD = "shield";
 
     /**
-     * Every slot kind a player has, by its Curios name: the pool, the back (pack or wings), Iron's spellbook and the
-     * Linked Typewriter (their mods read only their own slot), the arrow and bullet rows ({@link Ammo}), the shield, and
-     * the hidden slot a combined accessory's parts are worn in.
+     * Every slot kind a player has, by its Curios name: the pool, the back (pack or wings), Iron's spellbook (its mod
+     * reads only its own slot), the arrow and bullet rows ({@link Ammo}), the shield, and the hidden slot a combined
+     * accessory's parts are worn in. The Linked Typewriter's slot is cut with its compat mod (Ian, 2026-11-30).
      */
     public static final Set<String> PLAYER_SLOTS =
-            Set.of(POOL, "back", "spellbook", "linked_typewriter", "ammo", "bullets", SHIELD, "fused");
+            Set.of(POOL, "back", "spellbook", "ammo", "bullets", SHIELD, "fused");
 
     /**
      * Slot kinds whose items stay out of the pool (Ian, 2026-11-30: the pool takes "any non wing, non ammo,
      * non-shield"): the back (packs and wings), the arrow and bullet rows, the shield, the hidden parts slot, and the
-     * kinds whose mods read only their own slot (Iron's spellbook, the Linked Typewriter, Neo Vitae's sockets), where a
+     * kinds whose mods read only their own slot (Iron's spellbook, Neo Vitae's sockets), where a
      * worn item would do nothing. Blocking shields stay out by what they do, whatever their tags.
      */
-    public static final Set<String> APART = Set.of("back", "spellbook", "linked_typewriter", "ammo", "bullets", SHIELD,
+    public static final Set<String> APART = Set.of("back", "spellbook", "ammo", "bullets", SHIELD,
             "fused", "sentient_armour_socket");
     /** The pool's own names: Curios' and the Accessories Compatibility Layer's ({@code pocket}, or {@code any}). */
     public static final Set<String> POOL_NAMES = Set.of(POOL, "pocket", "any");

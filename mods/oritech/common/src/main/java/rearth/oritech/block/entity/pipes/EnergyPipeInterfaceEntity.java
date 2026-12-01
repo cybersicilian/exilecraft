@@ -82,7 +82,7 @@ public class EnergyPipeInterfaceEntity extends GenericPipeInterfaceEntity implem
             this.cacheHash = targetHash;
         }
 
-        // Friendsgiving fork (#8): also pull from pure sources (storages that can be drained but not filled, e.g.
+        // Exilecraft fork (#8): also pull from pure sources (storages that can be drained but not filled, e.g.
         // other mods' generators that wait to be emptied), so one cable network carries any FE. Storages that take
         // energy too (batteries) are never pulled from, so energy can't bounce between a battery and the network.
         for (var cachedTarget : this.cachedTargets) {

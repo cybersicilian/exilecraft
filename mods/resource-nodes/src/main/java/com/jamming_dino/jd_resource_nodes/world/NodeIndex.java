@@ -18,7 +18,7 @@ import net.minecraft.world.level.saveddata.SavedData;
  * A node's block entity adds itself when it loads (so nodes are known once their chunk has been loaded, and stay known
  * while it is unloaded) and removes itself when it leaves the world other than by unloading. Readers go through
  * {@link com.jamming_dino.jd_resource_nodes.api.NodeFinder}, which also drops entries a loaded chunk no longer holds.
- * Nothing here loads or scans a chunk. Friendsgiving fork (FORK.md, change 9).
+ * Nothing here loads or scans a chunk. Exilecraft fork (FORK.md, change 9).
  */
 public final class NodeIndex extends SavedData {
     private static final String DATA_ID = "jd_resource_nodes_index";

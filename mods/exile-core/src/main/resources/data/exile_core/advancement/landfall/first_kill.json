@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:landfall/first_night",
+  "display": {
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.first_kill"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.first_kill.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:zombie|minecraft:husk|minecraft:skeleton|minecraft:stray|minecraft:spider|minecraft:creeper",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

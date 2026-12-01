@@ -10,7 +10,7 @@ public class DepthMeterItem extends AbstractInformationalItem {
         super(properties, Component.translatable("item.tide.depth_meter.desc"));
     }
 
-    // Friendsgiving fork (FORK.md, change 12): the reading carries a depth hazard's band, "depth;band", when one is there.
+    // Exilecraft fork (FORK.md, change 12): the reading carries a depth hazard's band, "depth;band", when one is there.
     @Override
     public String getResult(ServerLevel level, ServerPlayer player) {
         String depth = Integer.toString(level.getSeaLevel() - player.blockPosition().getY());

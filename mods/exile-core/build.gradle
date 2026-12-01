@@ -317,7 +317,7 @@ dependencies {
     if (project.hasProperty('withCelestech')) localRuntime 'curse.maven:celestech-1797008:9858526'
     // Graphics profiles (client/perf). Iris 1.8.14-beta.1 (project YL57xq9U, version KduFYu4t; LGPL-3.0): only its
     // public api.v0 (shaders on or off). Sodium 0.8.13 (project AANobbMI, version uMOpc5uV; Polyform Shield, compiled
-    // against, never bundled): its options and its config API (the "Friendsgiving" page in Video Settings). Its classes
+    // against, never bundled): its options and its config API (the "Exilecraft" page in Video Settings). Its classes
     // sit in a jar-in-jar, so sodiumApi unpacks it. Soft: only client/perf/SodiumBridge and SodiumPerfPage name Sodium,
     // client/perf/IrisBridge names Iris, each behind ModList.isLoaded.
     compileOnly 'maven.modrinth:YL57xq9U:KduFYu4t'

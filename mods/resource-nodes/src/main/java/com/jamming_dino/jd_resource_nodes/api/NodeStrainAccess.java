@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * shouldn't be specific, but allow creativity"). A magic ritual, a fertilizer, a Create contraption or a machine calls
  * {@link #relieve} with relief in harvests of strain; the node pressurizer is only the first caller, turning FE into
  * relief with {@link NodeStrain#reliefFromPower}. Gates belong to the caller (the pressurizer's Act 7 recipe and
- * skill), never to this API. Server side only; on the client every read is empty. Friendsgiving fork (FORK.md, change 3).
+ * skill), never to this API. Server side only; on the client every read is empty. Exilecraft fork (FORK.md, change 3).
  */
 public final class NodeStrainAccess {
     private NodeStrainAccess() {}
@@ -59,7 +59,7 @@ public final class NodeStrainAccess {
      * A node as a harvester that does not break it sees it: what it yields, its purity and its strain. Empty when
      * there is no node at {@code pos} or the node is disabled. With {@link #rule()} and {@link #baseRefillTicks()} a
      * caller can run the node's rule itself while the node is unloaded (Satiscraftory's miner on the factory engine).
-     * Friendsgiving fork (FORK.md, change 6), with {@link #addStrain}, {@link #isNodeBlock} and {@link #baseRefillTicks}.
+     * Exilecraft fork (FORK.md, change 6), with {@link #addStrain}, {@link #isNodeBlock} and {@link #baseRefillTicks}.
      */
     public record NodeView(ResourceLocation item, Purity purity, double strain) {}
 

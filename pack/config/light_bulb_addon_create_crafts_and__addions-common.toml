@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (create-power family). Only the keys the pack changes.
+# Exilecraft (create-power family). Only the keys the pack changes.
 
 [display]
 	# Show watts, not FE/t: the pack's units are J and W (design.md, Units). 1 FE/t = 2 kW, so 2,000 W per FE/t.

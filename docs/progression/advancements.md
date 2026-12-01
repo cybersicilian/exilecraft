@@ -3,7 +3,8 @@
 Ian, 2026-11-30: "Let's ditch the quest book and all advancements, and then use the advancement system to rework the
 entire progression system." His calls (question cards, same day):
 
-- **Tabs**: one tab per act (Landfall … Above the Sky), each rooted at the act's opening and ending at its boss, plus
+- **Tabs**: one tab per act (Landfall … Above the Sky), each rooted at the act's opening and ending at its boss (the
+  kill is the last required node and the boss's drop heads the next tab; Ian, 2026-11-30, #1326), plus
   **trade tabs** (Kitchen, Fields, Apiary, Critters, Fishing, Alchemy, Spellcraft, Glyphcraft, Botany, the Dark Arts,
   the Library, the Commons), as [leads-plot.md](../leads-plot.md) planned them.
 - **Record only.** Advancements track and guide. The player's act now comes from them, and what already read the act
@@ -82,7 +83,7 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `any`, `frame` (tab) | On the tab: `any` makes one of `opens` enough; `frame` is the root's frame (default `task`). |
 | `parent` | The node it hangs from (default the root); a bare id is this tab's. One parent (vanilla's tree). |
 | `after` | More nodes that must be earned first, as one extra criterion. Bare ids are this tab's. |
-| `frame` | `task` (default), `goal` (a station, a material, a place), `challenge` (a boss, or an act's capstone: Landfall's `copper_sings`). |
+| `frame` | `task` (default), `goal` (a station, a material, a place), `challenge` (a boss, or Act 0's capstone, Landfall's `turning`). |
 | `hidden` | Shown only once earned. Use it for nodes found by stumbling on their subject. |
 | `any` | `true`: any one criterion completes the node (default: all). |
 | `required` | Act tabs: counts toward opening the next act (default `true`). |

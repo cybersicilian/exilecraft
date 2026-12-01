@@ -1,6 +1,6 @@
 # exile-rules
 
-The Friendsgiving 2027 pack's game rules as plain Java, with no Minecraft classes: the skill XP curve, calories and the
+The Exilecraft pack's game rules as plain Java, with no Minecraft classes: the skill XP curve, calories and the
 stomach, the meals x home multiplier, food tiers, shelf lives and preservation, Cooking quality and table effects
 (`Cuisine`, numbers in `FoodConfig`), skills, perks and feats (`Progress`, `Perks`, `Feats`), the kitchen flood fill
 (`Kitchen`), room scoring and the room flood fill, level

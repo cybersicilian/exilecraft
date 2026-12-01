@@ -2,7 +2,7 @@ package com.jamming_dino.jd_resource_nodes.strain;
 
 /**
  * The fork's one rule: a node's throughput depletes with mining, and power takes the strain back off.
- * Pure Java with no Minecraft types, so it is tested with JUnit. Friendsgiving fork (FORK.md, change 1).
+ * Pure Java with no Minecraft types, so it is tested with JUnit. Exilecraft fork (FORK.md, change 1).
  *
  * <ul>
  *   <li>Each harvest adds one strain. A node's reserve (harvests before it is spent) is set by its purity.</li>

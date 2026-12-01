@@ -23,7 +23,7 @@ public class TideFishingManager {
         this.crateSelector = new CrateSelector();
         ImmutableList.Builder<FishingEntry> builder = ImmutableList.builder();
         builder.addAll(TideData.FISHING_LOOT.get().values());
-        builder.addAll(TideData.CREATURES.get().values()); // Friendsgiving fork (FORK.md, change 11)
+        builder.addAll(TideData.CREATURES.get().values()); // Exilecraft fork (FORK.md, change 11)
         builder.add(this.fishSelector);
         builder.add(this.crateSelector);
         this.entries = builder.build();

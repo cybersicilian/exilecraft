@@ -29,7 +29,7 @@ import org.slf4j.Logger;
 
 /**
  * Exile Core: the pack's ARPG heart. Skills and the XP curve, calories and the stomach, the meals x home
- * multiplier, the room scanner, and the removal of vanilla XP (design bible, Friendsgiving 2027).
+ * multiplier, the room scanner, and the removal of vanilla XP (design bible, Exilecraft).
  */
 @Mod(ExileCore.MODID)
 public final class ExileCore {

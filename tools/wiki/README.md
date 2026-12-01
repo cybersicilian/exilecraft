@@ -1,6 +1,6 @@
 # Starfall Wiki
 
-A Terraria-wiki-style site for the Friendsgiving 2027 pack, built as static pages (one HTML file per page, javadoc-style): a page per item, block, mob, boss, place, town folk resident, brew, ingredient, food, material, species, skill, perk, feat and background, with infoboxes, recipe tables ("Crafting" and "Used in"), drop tables, navboxes, categories, search and progression guides. Generated entirely from the repository, so it regenerates as content changes.
+A Terraria-wiki-style site for the Exilecraft pack, built as static pages (one HTML file per page, javadoc-style): a page per item, block, mob, boss, place, town folk resident, brew, ingredient, food, material, species, skill, perk, feat and background, with infoboxes, recipe tables ("Crafting" and "Used in"), drop tables, navboxes, categories, search and progression guides. Generated entirely from the repository, so it regenerates as content changes.
 
 - Published: https://cybersicilian.github.io/friendsgiving-mc-27/ (GitHub Pages, from `main`)
 - Look: the pack's UI kit (dark parchment, brass trim, Resonance blue), Pixelify Sans headings, light and dark themes.

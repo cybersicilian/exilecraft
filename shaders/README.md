@@ -1,6 +1,6 @@
 # Exile Lantern
 
-The pack's own Iris shader pack, written for Friendsgiving 2027 rather than taken off the shelf. It ships as
+The pack's own Iris shader pack, written for Exilecraft rather than taken off the shelf. It ships as
 `pack/shaderpacks/ExileLantern.zip` and is switched on at first launch (Default Options copies
 `pack/config/defaultoptions/extra/config/iris.properties`).
 

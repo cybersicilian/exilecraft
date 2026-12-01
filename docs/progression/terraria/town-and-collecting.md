@@ -2,7 +2,7 @@
 
 **Issues from this slice** (filed 2026-11-30; tracker #1183; summary in [README.md](README.md)): thin spot 1 #1177, 2 #1178, 3 #1179, 4 #1180, 5 #22, 6/7/10-12 #1181, 8-9 #1182; call 5 #1181.
 
-Audit of one Terraria slice (1.4.4 plus the big tModLoader mods) against Friendsgiving 2027, 2026-11-30. Read-only;
+Audit of one Terraria slice (1.4.4 plus the big tModLoader mods) against Exilecraft, 2026-11-30. Read-only;
 every "covered" or "partial" row cites a repo file that was read for this audit. Mechanics only: no Terraria or mod
 names, characters or art go into the pack.
 

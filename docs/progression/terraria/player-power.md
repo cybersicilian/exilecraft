@@ -2,7 +2,7 @@
 
 **Issues from this slice** (filed 2026-11-30; tracker #1183; summary in [README.md](README.md)): thin spot 1 #1173, 2 #1174, 3 #1175, 4 and 6 #542, 5/7/8 #1176, 11 #542 (9 and 10 left for later).
 
-Audit of Terraria 1.4.4, Calamity, Thorium and the other big tModLoader mods against Friendsgiving 2027, 30 Nov 2026.
+Audit of Terraria 1.4.4, Calamity, Thorium and the other big tModLoader mods against Exilecraft, 30 Nov 2026.
 Read-only pass. Mechanics and shapes only: no Terraria or mod names, art or item designs go into the pack.
 
 **Conventions.**

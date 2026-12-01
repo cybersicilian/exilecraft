@@ -1,4 +1,4 @@
-# Friendsgiving 2027: only the keys the pack changes; NeoForge fills in the rest with Superb Warfare's defaults.
+# Exilecraft: only the keys the pack changes; NeoForge fills in the rest with Superb Warfare's defaults.
 # Owner: warfare family (docs/warfare.md). Section and key names read from the 0.8.9.2 jar's config classes; first
 # seen in a world at the post-wave boot (#632).
 [spawn]

@@ -1623,3 +1623,10 @@ Defaults taken for the kobolds' friendly resident (docs/mob-uses-and-factions.md
 4. **It stops while the town is hostile** with the warrens, as an envoy's shop shuts; it stays housed.
 5. **No upkeep.** A resident is housed and fed as a townsperson; recruits' wants-as-upkeep (#1282) are for fighters.
 6. **It digs while its body is loaded** (the town is), as recruits are served; no catch-up for days unloaded.
+
+## Market stall recipe (#1324; lane ledger83)
+
+1. **The stall is made like the other Commons town blocks**: shaped on the stump at Act 0, from a wool awning, two
+   sticks, planks and one copper coin. The coin ties the first stall to the first coin (copper drops from the first
+   hostile mobs), keeps the pattern clear of other mods' wool-and-planks recipes, and spends a coin, never makes one.
+   It drops itself when broken (it had no loot table).

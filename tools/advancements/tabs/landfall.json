@@ -167,6 +167,24 @@
         "fire"
       ]
     },
+    "charcoal": {
+      "parent": "fire",
+      "frame": "goal",
+      "icon": "minecraft:charcoal",
+      "title": "Charcoal",
+      "description": "Wood burned under turf with the air kept out comes back black and light, and burns hotter than the wood ever did. Hot enough, maybe, to melt green stone.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:charcoal_pit|exile_core:charcoal_pile"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:charcoal"
+        }
+      ]
+    },
     "first_night": {
       "parent": "awake",
       "icon": "minecraft:torch",
@@ -180,6 +198,19 @@
       ],
       "notes": [
         "exile_core:first_night"
+      ]
+    },
+    "first_kill": {
+      "parent": "first_night",
+      "required": false,
+      "icon": "minecraft:rotten_flesh",
+      "title": "It stopped moving",
+      "description": "It came out of the dark at me and now it lies still. Whatever it was once, it wasn't one of the eleven.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "minecraft:zombie|minecraft:husk|minecraft:skeleton|minecraft:stray|minecraft:spider|minecraft:creeper"
+        }
       ]
     },
     "keep": {
@@ -342,11 +373,11 @@
     },
     "turning": {
       "parent": "copper",
-      "frame": "goal",
+      "frame": "challenge",
       "required": true,
       "icon": "create:water_wheel",
-      "title": "Turning water",
-      "description": "The river never stops pushing. A wheel set in it would turn all day, and a stone on the end of that would grind what my arms are tired of grinding.",
+      "title": "The wheel turns",
+      "description": "The river never stops pushing. Set a wheel in it and it turns all day, and a millstone on the end of it grinds what my arms are tired of grinding. Nothing here has moved on its own since the pods were sealed.",
       "criteria": [
         {
           "kind": "have",
@@ -362,11 +393,14 @@
           "trigger": "place",
           "match": "create:millstone"
         }
+      ],
+      "after": [
+        "charcoal"
       ]
     },
     "roof": {
       "parent": "keep",
-      "required": false,
+      "required": true,
       "icon": "minecraft:red_bed",
       "title": "A roof",
       "description": "Sleeping under the open sky is how I wake up wet, or not at all. Walls, a door and a bed in a room of their own would make this a home.",
@@ -436,7 +470,7 @@
       ]
     },
     "hum": {
-      "parent": "awake",
+      "parent": "camp",
       "icon": "minecraft:amethyst_shard",
       "title": "A shard that hums",
       "description": "Violet crystal, humming faintly against my palm. The dead camps out on the plains each kept one wrapped at the bottom of a pack, as if it mattered.",
@@ -445,24 +479,8 @@
           "kind": "have",
           "match": "minecraft:amethyst_shard"
         }
-      ]
-    },
-    "copper_sings": {
-      "parent": "turning",
-      "after": [
-        "copper",
-        "hum"
       ],
-      "frame": "challenge",
-      "icon": "exile_frontier:cracked_tuning_fork",
-      "title": "Copper sings",
-      "description": "Mine came out of the mould cracked down the tine, like the ones in the dead camps. It still rings. Copper sings if you strike it right, and something up there is listening.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_frontier:cracked_tuning_fork"
-        }
-      ]
+      "required": false
     },
     "glide": {
       "parent": "dry",
@@ -474,6 +492,47 @@
         {
           "kind": "have",
           "match": "paraglider:paraglider"
+        }
+      ]
+    },
+    "camp": {
+      "parent": "awake",
+      "required": false,
+      "hidden": true,
+      "icon": "minecraft:campfire",
+      "title": "A cold camp",
+      "description": "A dead fire, a lean-to, a bedroll nobody came back for. Someone woke the way I did and got this far.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "exile_wilderness:cold_camp"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lore": {
+      "parent": "camp",
+      "required": false,
+      "hidden": true,
+      "icon": "exile_core:lore_book",
+      "title": "Someone wrote it down",
+      "description": "Pages in a hand I don't know, about things I should remember. The one who wrote them didn't get to finish.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:lore_book"
         }
       ]
     }

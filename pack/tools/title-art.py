@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Friendsgiving 2027 title-screen art for FancyMenu from ChatGPT-generated sources.
+"""Builds the Exilecraft title-screen art for FancyMenu from ChatGPT-generated sources.
 
 Sources live in pack/tools/title-art/: each *_raw.png came from ChatGPT image generation (through `codex exec`, see
 *_prompt.txt beside it). Generation is not deterministic, so the raw PNGs are committed and this step is: rerun it after
@@ -8,7 +8,7 @@ replacing a raw image, then commit the outputs in pack/config/fancymenu/assets/.
 - logo_raw.png: the logo on flat magenta. Magenta is keyed to alpha (with the spill unblended), trimmed, scaled.
 - background_raw.png: the title backdrop, scaled to 1920x1080 with a light vignette; a blurred, darker copy backs the
   loading screens (Drippy's early window and its overlay) so the progress bar reads on it.
-- friendsgiving_splashes.txt (written by hand, not here): the title screen's splash lines, one per line.
+- exilecraft_splashes.txt (written by hand, not here): the title screen's splash lines, one per line.
 
 Usage: python3 pack/tools/title-art.py   (needs Pillow)
 """
@@ -85,8 +85,8 @@ def loading(bg):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    logo().save(OUT / "friendsgiving_logo.png", optimize=True)
+    logo().save(OUT / "exilecraft_logo.png", optimize=True)
     bg = background()
-    bg.save(OUT / "friendsgiving_title.jpg", quality=90, optimize=True)  # a photo-like backdrop: JPG is a fifth the size
-    loading(bg).save(OUT / "friendsgiving_loading.png", optimize=True)
-    print("wrote", *(p.name for p in sorted(OUT.glob("friendsgiving_*.*"))))
+    bg.save(OUT / "exilecraft_title.jpg", quality=90, optimize=True)  # a photo-like backdrop: JPG is a fifth the size
+    loading(bg).save(OUT / "exilecraft_loading.png", optimize=True)
+    print("wrote", *(p.name for p in sorted(OUT.glob("exilecraft_*.*"))))

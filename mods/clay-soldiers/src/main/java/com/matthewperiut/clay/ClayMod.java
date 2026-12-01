@@ -10,7 +10,7 @@ import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 
 /**
- * Clay Soldiers Reborn (matthewperiut, MIT), ported from Architectury to plain NeoForge 1.21.1 for Friendsgiving 2027.
+ * Clay Soldiers Reborn (matthewperiut, MIT), ported from Architectury to plain NeoForge 1.21.1 for Exilecraft.
  * What changed from upstream, and the owner layer this port adds, are in FORK.md.
  */
 @Mod(ClayMod.MOD_ID)

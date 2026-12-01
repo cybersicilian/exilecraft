@@ -104,7 +104,7 @@ public interface ScreenProvider {
     }
     
     /**
-     * Friendsgiving 2027 (#277): what an empty slot of this machine shows while it waits for its one kind of item
+     * Exilecraft (#277): what an empty slot of this machine shows while it waits for its one kind of item
      * (see {@link Ghosts}), or null for a slot that takes anything. Called on the client, by inventory slot index.
      */
     default @Nullable List<ItemStack> getGhostItems(int slot) {

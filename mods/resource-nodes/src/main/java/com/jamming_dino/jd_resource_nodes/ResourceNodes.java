@@ -53,7 +53,7 @@ public class ResourceNodes {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
     public static final DeferredHolder<Feature<?>, OreToNodeFeature> ORE_TO_NODE = FEATURES.register("ore_to_node", OreToNodeFeature::new);
-    // Friendsgiving fork (FORK.md, change 7): one node from the listed ores per placement; data places it (per ring).
+    // Exilecraft fork (FORK.md, change 7): one node from the listed ores per placement; data places it (per ring).
     public static final DeferredHolder<Feature<?>, OreNodeFeature> ORE_NODE = FEATURES.register("ore_node", OreNodeFeature::new);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
@@ -145,7 +145,7 @@ public class ResourceNodes {
                     ).build(null)
             );
 
-    // --- Friendsgiving fork (FORK.md, change 3): the node pressurizer ---
+    // --- Exilecraft fork (FORK.md, change 3): the node pressurizer ---
     public static final DeferredBlock<NodePressurizerBlock> NODE_PRESSURIZER = BLOCKS.register("node_pressurizer",
             () -> new NodePressurizerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)));
     public static final DeferredItem<BlockItem> NODE_PRESSURIZER_ITEM = ITEMS.registerSimpleBlockItem("node_pressurizer", NODE_PRESSURIZER);
@@ -187,7 +187,7 @@ public class ResourceNodes {
         // REGISTER DATAGEN HERE
         modEventBus.addListener(ResourceNodesDataGen::gatherData);
 
-        // Friendsgiving fork (FORK.md, change 3): the pressurizer takes FE on every face.
+        // Exilecraft fork (FORK.md, change 3): the pressurizer takes FE on every face.
         modEventBus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK, NODE_PRESSURIZER_BE.get(), (be, side) -> be.energy()));
 

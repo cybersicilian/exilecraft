@@ -2,7 +2,7 @@ package com.jamming_dino.jd_resource_nodes.strain;
 
 /**
  * Every number the strain rule uses, in one record so they are data (the {@code strain} block of
- * {@code config/jd_resource_nodes.json}). Friendsgiving fork (FORK.md, change 1); Ian, 2026-11-30.
+ * {@code config/jd_resource_nodes.json}). Exilecraft fork (FORK.md, change 1); Ian, 2026-11-30.
  *
  * @param impureReserve harvests an impure node gives before it is spent
  * @param normalReserve harvests a normal node gives before it is spent

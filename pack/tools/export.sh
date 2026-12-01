@@ -13,7 +13,7 @@ set -euo pipefail
 export PATH="$PATH:$HOME/go/bin"  # packwiz
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/pack/pack.toml")"
-OUT="${1:-$ROOT/dist/Friendsgiving-2027-$VERSION.mrpack}"
+OUT="${1:-$ROOT/dist/Exilecraft-BC27-$VERSION.mrpack}"
 TIDE_JAR="$ROOT/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar"
 
 if [ -z "${SKIP_BUILD:-}" ]; then

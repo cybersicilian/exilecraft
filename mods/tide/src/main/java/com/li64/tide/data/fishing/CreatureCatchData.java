@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Friendsgiving fork (FORK.md, change 11): a catch that is a creature, not an item, such as a boss fished up at the
+ * Exilecraft fork (FORK.md, change 11): a catch that is a creature, not an item, such as a boss fished up at the
  * bobber. Files live in {@code data/<namespace>/fishing/creatures/}, beside fish, loot and crates, and join the same
  * weighted pick behind the same conditions (a {@code tide:bait} lure, the water, depth, moon phase and the rest).
  *

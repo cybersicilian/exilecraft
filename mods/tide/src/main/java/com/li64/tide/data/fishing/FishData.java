@@ -204,14 +204,14 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
     @Override
     public double weight(FishingContext context) {
         double w = this.modifyWeight(weight, quality, modifiers, context);
-        // Friendsgiving fork (FORK.md, change 9): another mod may make a fish likelier for this angler (a targeted species).
+        // Exilecraft fork (FORK.md, change 9): another mod may make a fish likelier for this angler (a targeted species).
         return context.hook() == null ? w : w * CatchGates.targetWeight(context.hook().getPlayerOwner(), fish().value());
     }
 
     @Override
     public boolean shouldKeep(FishingContext context) {
-        // Friendsgiving fork (FORK.md, change 1): another mod may veto this fish for the angler.
-        // Friendsgiving fork (FORK.md, change 10): a hookless catch (a rod left in a holder) is gated for its angler too.
+        // Exilecraft fork (FORK.md, change 1): another mod may veto this fish for the angler.
+        // Exilecraft fork (FORK.md, change 10): a hookless catch (a rod left in a holder) is gated for its angler too.
         if (!CatchGates.allowsFish(context.hook() != null ? context.hook().getPlayerOwner() : CatchGates.hooklessAngler(), fish().value())) return false;
         return conditions().stream().allMatch(condition -> condition.test(context));
     }

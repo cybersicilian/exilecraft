@@ -1,4 +1,4 @@
-# Tide 2, forked for Friendsgiving 2027
+# Tide 2, forked for Exilecraft
 
 Upstream: https://github.com/Lightning-64/Tide-2, branch `main`, commit `876b95f` (Tide 2.1.1, released 2026-08-03;
 Minecraft 1.21.1, NeoForge 21.1.233). Licence MPL-2.0 (`LICENSE.txt`): a fork is allowed, the files we change stay
@@ -39,7 +39,7 @@ Tide's fish data) and check the pack changes below still apply.
 
 ## Pack changes
 
-Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the source.
+Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
 
 1. **Catch gates.** `compat/CatchGates` (new) lets another mod veto, per player, which fish can bite and which mediums a
    hook works in. Mods send a `BiPredicate<Player, Item>` (`"fish_gate"`) and a `BiPredicate<Player, ResourceLocation>`

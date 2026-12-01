@@ -12,19 +12,19 @@ layout-meta {
 }
 
 menu_background {
-  image_path = [source:local]/config/fancymenu/assets/friendsgiving_title.jpg
+  image_path = [source:local]/config/fancymenu/assets/exilecraft_title.jpg
   slide = false
   repeat_texture = false
   background_type = image
-  instance_identifier = friendsgiving-title-background
+  instance_identifier = exilecraft-title-background
 }
 
 element {
-  source = [source:local]/config/fancymenu/assets/friendsgiving_logo.png
+  source = [source:local]/config/fancymenu/assets/exilecraft_logo.png
   repeat_texture = false
   nine_slice_texture = false
   element_type = image
-  instance_identifier = friendsgiving-title-logo
+  instance_identifier = exilecraft-title-logo
   appearance_delay = no_delay
   appearance_delay_seconds = 1.0
   fade_in_v2 = no_fading
@@ -33,7 +33,7 @@ element {
   x = -135
   y = 6
   width = 270
-  height = 88
+  height = 72
   stretch_x = false
   stretch_y = false
   stay_on_screen = true
@@ -41,7 +41,7 @@ element {
 }
 
 element {
-  source = [source:local]/config/fancymenu/assets/friendsgiving_splashes.txt
+  source = [source:local]/config/fancymenu/assets/exilecraft_splashes.txt
   source_mode = text_file
   scale = 1.0
   shadow = true
@@ -50,7 +50,7 @@ element {
   refresh = false
   bouncing = true
   element_type = splash_text
-  instance_identifier = friendsgiving-title-splash
+  instance_identifier = exilecraft-title-splash
   appearance_delay = no_delay
   appearance_delay_seconds = 1.0
   fade_in_v2 = no_fading

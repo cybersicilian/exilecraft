@@ -10,7 +10,7 @@ displayName="${mod_name}"
 enumExtensions="META-INF/enumextensions.json"
 authors="${mod_authors}"
 description='''
-The world generation thread's content: redwood groves and giant redwoods first; later the ruins' blocks and village pieces. Friendsgiving 2027.
+The world generation thread's content: redwood groves and giant redwoods first; later the ruins' blocks and village pieces. Exilecraft.
 '''
 
 # Opens BlockEntityType.validBlocks so redwood signs use the vanilla sign block entities and renderers.

@@ -32,7 +32,7 @@ public final class OritechClient {
         
         Oritech.LOGGER.info("Oritech client initialization");
         ModScreens.registerScreens();
-        Ghosts.register(); // Friendsgiving 2027 (#277): ghost icons through Exile Core
+        Ghosts.register(); // Exilecraft (#277): ghost icons through Exile Core
         
         KeyMappingRegistry.register(AUGMENT_SELECTOR);
         

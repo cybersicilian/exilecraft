@@ -1,6 +1,6 @@
 # Exile Command
 
-The Command Post, for the Friendsgiving 2027 pack (NeoForge 21.1, Minecraft 1.21.1). From a post high in a town, a
+The Command Post, for the Exilecraft pack (NeoForge 21.1, Minecraft 1.21.1). From a post high in a town, a
 player opens a tactical view and directs their townspeople anywhere the post can see. Design:
 [docs/invasions-and-command.md](../../docs/invasions-and-command.md).
 

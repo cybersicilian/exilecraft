@@ -8,7 +8,7 @@
 	#- ALWAYS: Will always generate the assets & will be stored in memory. No cache is used. Unintuitively, this is often the fastest method as any disk access will be slow. 
 	#Try and see what works best for you.
 	#Allowed Values: NEVER, RUN_ONCE, CACHED, CACHED_ZIPPED, ALWAYS
-	# Friendsgiving 2027 (#1047, 8 GB budget): ALWAYS keeps every generated texture, model and recipe in the heap for
+	# Exilecraft (#1047, 8 GB budget): ALWAYS keeps every generated texture, model and recipe in the heap for
 	# the whole session. CACHED writes them to dynamic-*-pack-cache once and reads them like any pack, as Supplementaries does.
 	server_assets_generation_mode = "CACHED"
 	#Puts all the added items into a new Every Compat tab instead of their own mod tabs. Be warned that if disabled it could cause some issue with some mods that have custom tabs.

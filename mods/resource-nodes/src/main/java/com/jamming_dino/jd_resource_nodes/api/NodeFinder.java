@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.Block;
 /**
  * Finding nodes, for a scanner, a command or a map: the kinds of node there are, and the nearest known nodes of a kind.
  * "Known" means in the level's node index: every node whose chunk has loaded at least once, kept while it is
- * unloaded. No chunk is loaded or scanned. Friendsgiving fork (FORK.md, change 9).
+ * unloaded. No chunk is loaded or scanned. Exilecraft fork (FORK.md, change 9).
  */
 public final class NodeFinder {
     private NodeFinder() {}

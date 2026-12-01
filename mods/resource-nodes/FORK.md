@@ -1,4 +1,4 @@
-# Resource Nodes, forked for Friendsgiving 2027
+# Resource Nodes, forked for Exilecraft
 
 Upstream: https://github.com/JammingDino/Resource-Nodes, branch `feat/ore-replacement-1.21`, commit `3244eb7`
 (2026-10-26, "fix(scanner): ignore the scan key while it is unbound"): `mod_version=1.1.1`, Minecraft 1.21.1,
@@ -7,7 +7,7 @@ to `.60`) all point at an April commit on `main`, so the branch head is the real
 the 1.21 (NeoForge 21.0) build and `1.20.1-main` the Forge one. Licence Apache-2.0 (`LICENSE.txt`, kept; upstream
 ships no NOTICE file). Upstream's `gradle.properties` said `mod_license=All Rights Reserved`; the fork sets
 `Apache-2.0` to match the licence file. Changed files keep their notices; every change is marked
-`Friendsgiving fork (FORK.md, change N)` in the source. The fork is for the private pack only.
+`Exilecraft fork (FORK.md, change N)` in the source. The fork is for the private pack only.
 
 The fork came in with `git subtree add --squash` (commits "Squashed 'mods/resource-nodes/' content from commit
 3244eb7d" and "Bring in Resource Nodes 1.1.1 ..."), so the base is recorded in history as `git-subtree-split: 3244eb7...`.
@@ -50,7 +50,7 @@ tags into `src/generated/resources`; the fork's lines are in the providers too, 
 
     git subtree pull --prefix mods/resource-nodes https://github.com/JammingDino/Resource-Nodes.git feat/ore-replacement-1.21 --squash
 
-Then rebuild, rerun the tests and the GameTest, and check the changes below still apply (search for "Friendsgiving
+Then rebuild, rerun the tests and the GameTest, and check the changes below still apply (search for "Exilecraft
 fork").
 
 ## Pack changes

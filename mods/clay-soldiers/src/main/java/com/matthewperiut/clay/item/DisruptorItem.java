@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Kills the clay soldiers and horses within 16 blocks (they drop their dolls): the user's own soldiers and unowned
- * ones, never another player's (Friendsgiving port; upstream swept every soldier, and broke every clay block in range
+ * ones, never another player's (Exilecraft port; upstream swept every soldier, and broke every clay block in range
  * when there were none). Clay and terracotta disruptors wear out (32 and 128 uses); the obsidian one never does.
  */
 public class DisruptorItem extends Item {

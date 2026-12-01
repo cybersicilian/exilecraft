@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 description='''
-The Friendsgiving 2027 pack's one genome for everything you breed (#54). Crops first: seeds carry genes, crops
+The Exilecraft pack's one genome for everything you breed (#54). Crops first: seeds carry genes, crops
 planted side by side cross, true-bred lines breed true, and a hybrid of two true lines grows with hybrid vigor that
 saved seed loses. The Breeder's Loupe reads them.
 '''

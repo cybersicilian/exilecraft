@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (decor family ledger, wave 3). Macaw's pieces that Handcrafted replaces are hidden, so Every Compat
+# Exilecraft (decor family ledger, wave 3). Macaw's pieces that Handcrafted replaces are hidden, so Every Compat
 # must not generate them for any wood. Listed here as well as in everycomp-entries.toml so that a server whose entries
 # file was generated before ours still skips them (boot test: 43 template errors). Keep client and server the same.
 [woodtype]
@@ -21,7 +21,7 @@
 [leavestype]
 	#Exclude LeavesType from all of Modules
 	#	The example is same as WoodType's
-	# Friendsgiving 2027 (#1047, 8 GB budget): Dynamic Trees' leaves are tree parts no player holds, and Chipped's
+	# Exilecraft (#1047, 8 GB budget): Dynamic Trees' leaves are tree parts no player holds, and Chipped's
 	# leaves are already Chipped's variants, so Every Compat makes no carvings, hedges or carpets from either.
 	blacklist = ["dtterralith:.*", "dtquark:.*", "dynamictrees:.*", "dtbop:.*", "chipped:.*"]
 
@@ -123,7 +123,7 @@
 	#        "variantvanillablocks"
 	#    ]
 	#
-	# Friendsgiving 2027 (#1047, 8 GB budget): Every Compat's five Chipped modules copied Chipped's variants onto every
+	# Exilecraft (#1047, 8 GB budget): Every Compat's five Chipped modules copied Chipped's variants onto every
 	# modded wood and leaf, about 9,200 blocks (half of everything Every Compat made). Chipped keeps its own variants.
 	blacklist = ["chipped"]
 

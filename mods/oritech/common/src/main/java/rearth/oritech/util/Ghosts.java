@@ -20,7 +20,7 @@ import rearth.oritech.client.ui.OritechScreenHandler;
 import rearth.oritech.init.recipes.OritechRecipeType;
 
 /**
- * Friendsgiving 2027 pack change (#277): ghost icons. An empty machine slot that waits for one kind of item shows a
+ * Exilecraft pack change (#277): ghost icons. An empty machine slot that waits for one kind of item shows a
  * faint picture of what goes there, drawn by Exile Core's {@code ui.client.GhostIcons} (the pack-wide rule, so solid
  * fuel looks the same in every screen). A machine names its slots' ghosts in
  * {@link ScreenProvider#getGhostItems(int)}. Exile Core is a soft dependency found by reflection, as in {@link Cues},
