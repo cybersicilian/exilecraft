@@ -9,22 +9,35 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import net.neoforged.fml.loading.FMLPaths;
 
 /**
  * The player's graphics choice, kept in {@code config/exile_core/graphics.json}: Auto or a fixed tier, the tier in
- * force (Auto's pick after any step-downs) and the machine Auto last looked at. No file means a first launch.
+ * force (Auto's pick after any step-downs), the machine Auto last looked at, and the settings the player set by hand.
+ * No file means a first launch.
  *
  * @param auto        Auto is on: it picked {@code tier} and may step it down
  * @param tier        the tier in force
  * @param detected    what Auto picked from the hardware, before any step-down
  * @param fingerprint the machine Auto looked at ({@link HardwareProbe#fingerprint})
+ * @param applied     every setting's value right after the last profile was applied ({@link PerfSettings})
+ * @param pinned      the settings the player changed since, which Auto leaves alone until a fixed profile is picked
  */
-record PerfState(boolean auto, PerfTier tier, PerfTier detected, String fingerprint) {
+record PerfState(boolean auto, PerfTier tier, PerfTier detected, String fingerprint, Map<String, String> applied,
+                 Set<String> pinned) {
+    PerfState {
+        applied = Map.copyOf(applied);
+        pinned = Set.copyOf(pinned);
+    }
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     /** The file's shape: plain strings, so a hand edit with a bad tier name falls back instead of crashing. */
-    private record Stored(boolean auto, String tier, String detected, String fingerprint) {}
+    private record Stored(boolean auto, String tier, String detected, String fingerprint, Map<String, String> applied,
+                          List<String> pinned) {}
 
     static Path file() {
         return FMLPaths.CONFIGDIR.get().resolve(ExileCore.MODID).resolve("graphics.json");
@@ -39,7 +52,8 @@ record PerfState(boolean auto, PerfTier tier, PerfTier detected, String fingerpr
             PerfTier tier = s == null ? null : PerfTier.byId(s.tier());
             if (tier == null) return null;
             PerfTier detected = PerfTier.byId(s.detected());
-            return new PerfState(s.auto(), tier, detected == null ? tier : detected, s.fingerprint() == null ? "" : s.fingerprint());
+            return new PerfState(s.auto(), tier, detected == null ? tier : detected, s.fingerprint() == null ? "" : s.fingerprint(),
+                    s.applied() == null ? Map.of() : s.applied(), s.pinned() == null ? Set.of() : new TreeSet<>(s.pinned()));
         } catch (IOException | RuntimeException e) {
             ExileCore.LOGGER.warn("Graphics: can't read {} ({}); detecting again", f, e.getMessage());
             return null;
@@ -50,7 +64,7 @@ record PerfState(boolean auto, PerfTier tier, PerfTier detected, String fingerpr
         Path f = file();
         try {
             Files.createDirectories(f.getParent());
-            Files.writeString(f, GSON.toJson(new Stored(auto, tier.id(), detected.id(), fingerprint)), StandardCharsets.UTF_8);
+            Files.writeString(f, GSON.toJson(new Stored(auto, tier.id(), detected.id(), fingerprint, applied, List.copyOf(new TreeSet<>(pinned)))), StandardCharsets.UTF_8);
         } catch (IOException e) {
             ExileCore.LOGGER.warn("Graphics: can't write {}: {}", f, e.getMessage());
         }
