@@ -21,19 +21,17 @@ Low, Medium, High and Ultra. The same choices work as the chat command `/graphic
 | Clouds | off | fast | fancy | fancy |
 | Leaves, weather (Sodium) | fast | default | default | default |
 | Shaders | off | off | off | Exile Lantern, Lantern quality |
-| Auto steps down under | (bottom) | 60 fps | 60 fps | 60 fps |
+| Auto steps down under | 30 fps | 40 fps | 50 fps | 45 fps |
 
 **How Auto picks:**
 1. The GPU decides. The GL renderer string is matched against an ordered list of patterns (Apple M-series Max/Ultra,
-   RTX 3080/4070/5070 and up, RX 6800 and up give Ultra; Apple Pro chips, other RTX cards (2070/2080 and 3060/3070 among them), GTX 1070/1080 and RX x600/x700
+   RTX x070 and up, RX 6800 and up give Ultra; Apple Pro chips, other RTX cards, GTX 1070/1080 and RX x600/x700
    give High; base Apple M chips, Iris Xe, Arc iGPUs, GTX 1060/1650 and RX 580 give Medium; older Intel HD/UHD,
    Vega APUs, MX cards and software renderers give Low). An unknown GPU gets Medium.
 2. The rest of the machine can only lower it. Fewer than 6 CPU threads, a heap under 5.5 GB or under 12 GB of RAM
-   caps the profile at Medium. A framebuffer bigger than 2560x1440 (4K, Retina) caps it at High: the shader pass
-   costs per pixel (#1332).
+   caps the profile at Medium.
 3. In a world, Auto watches the frame rate. When the median fps of a 30-second window stays under the profile's
-   floor for two windows in a row, it drops one profile and shows a toast, and keeps doing so until the floor holds
-   or it reaches Low. Every floor above Low is 60 fps, the pack's target on a mid-range gaming PC. It skips the first minute after joining
+   floor for two windows in a row, it drops one profile and shows a toast. It skips the first minute after joining
    or changing profile, and it only counts frames that are focused, unpaused and with no screen open. The floor is
    never above 85% of the fps cap or vsync rate. Auto never raises the profile; picking Auto again re-detects.
 
