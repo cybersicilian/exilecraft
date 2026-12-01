@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:blood_slime_wart",
+      "required": false
+    },
+    {
+      "id": "exile_core:ichor_slime_wart",
+      "required": false
+    }
+  ]
+}

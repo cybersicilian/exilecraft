@@ -1,0 +1,6 @@
+{
+  "only_if_loaded": "tconstruct",
+  "primitive_leaves": "tconstruct:ender_slime_leaves",
+  "light_requirement": 0,
+  "smother": 6
+}

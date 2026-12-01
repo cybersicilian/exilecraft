@@ -8545,6 +8545,12 @@
       "level": 1
     },
     {
+      "id": "exile_core:bloodshroom_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:blue_archwood_seed",
       "act": 0,
       "change": "keep",
@@ -8621,6 +8627,12 @@
     {
       "id": "exile_core:echo_seed",
       "act": 6,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:enderbark_seed",
+      "act": 8,
       "change": "keep",
       "skill": "farming"
     },
@@ -8729,6 +8741,12 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:greenheart_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:grongle_bush_seed",
       "act": 4,
       "change": "keep",
@@ -8743,6 +8761,12 @@
     {
       "id": "exile_core:hazelnut_seed",
       "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:ichorshroom_seed",
+      "act": 4,
       "change": "keep",
       "skill": "farming"
     },
@@ -8911,6 +8935,12 @@
     {
       "id": "exile_core:skyroot_seed",
       "act": 5,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:slime_skyroot_seed",
+      "act": 1,
       "change": "keep",
       "skill": "farming"
     },

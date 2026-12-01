@@ -30,6 +30,10 @@
       "required": false
     },
     {
+      "id": "exile_core:bloodshroom_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:blue_archwood_seed",
       "required": false
     },
@@ -78,6 +82,10 @@
       "required": false
     },
     {
+      "id": "exile_core:enderbark_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:fan_palm_seed",
       "required": false
     },
@@ -114,6 +122,10 @@
       "required": false
     },
     {
+      "id": "exile_core:greenheart_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:grongle_bush_seed",
       "required": false
     },
@@ -127,6 +139,10 @@
     },
     {
       "id": "exile_core:hazelnut_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:ichorshroom_seed",
       "required": false
     },
     {
@@ -239,6 +255,10 @@
     },
     {
       "id": "exile_core:skyroot_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:slime_skyroot_seed",
       "required": false
     },
     {

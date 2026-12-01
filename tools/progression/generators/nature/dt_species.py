@@ -8,6 +8,7 @@ are unique across files) and writes, under
 mods/exile-core/src/main/resources:
 
     trees/exile_core/{families,leaves_properties,species,soil_properties}/*.json   what Dynamic Trees builds blocks from
+    trees/exile_core/jo_codes/*.txt                                   the shapes world generation grows, per species
     assets/exile_core/{blockstates,models}/...                        branch, stripped branch, surface root, leaves,
                                                                       sapling, seed, rooty soil
     data/exile_core/loot_table/{blocks,trees/...}/*.json              leaves, voluntary seed drops, felled branches
@@ -20,22 +21,26 @@ gives the seed sprite. A wood whose mod has no jar there is written with the con
 World generation (trees/exile_core/world_gen) and the cancellers stay hand-kept: they are choices per biome.
 
 dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynamic Trees JSON as is):
-  families.<id>: mod, log, stripped_log?, type?, burns? (default true), name (the branch's name), extra?, common?
+  families.<id>: mod, log, stripped_log?, type?, burns? (default true; false files the branches as fungus branches,
+                 like crimson), name (the branch's name), extra?, common?
                  (its common species: default the species of the family's own id, else the first by id),
                  log_item? (what felled branches drop, default the log), drops? (loot entries added to the felled
                  branches' table, rolled once a tree: amber, resin); extra.generate_surface_root writes the root's model
   leaves.<id>:   primitive, type?, model? (the primitive's model when its first blockstate variant is not the plain
                  leaves), extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin);
                  type dynamictrees:palm writes the frond blockstate and models, their sprite frond? (default the
-                 leaves texture; ours are drawn by tools/textures/designs_palms.py for the fronds' UV, #1313)
+                 leaves texture; ours are drawn by tools/textures/designs_palms.py for the fronds' UV, #1313);
+                 type dynamictrees:wart (a fungus's cap, like crimson) is the block <id>_wart, which drops its primitive
   species.<id>:  family (ours, or another pack's such as "dynamictrees:oak"; then log? names its log, default
                  minecraft:<name>_log), leaves (ours, or a full id such as dynamictrees:bare), sapling?, name, seed_name?,
                  fruit? (a fruits entry the species hangs from its leaves), season? (spring, summer, autumn or winter:
                  when the fruit sets, as a Serene Seasons offset), seed_drop? (an item id its leaves and voluntary
                  drops give instead of its own seed, or false for none: a grafted tree doesn't come true from seed),
-                 sapling_model? (parent, default dynamictrees:block/smartmodel/sapling), extra?. Every species gets a
-                 seed and sapling (Dynamic Trees gives them only to a family's common species) unless extra turns
-                 generate_seed off
+                 sapling_model? (parent, default dynamictrees:block/smartmodel/sapling), jo_codes? (a species whose
+                 JoCodes, read from the pack run's jars, this one grows from in world generation: Dynamic Trees
+                 generates nothing for a species without codes; roots codes, lines starting *, are left out), extra?.
+                 Every species gets a seed and sapling (Dynamic Trees gives them only to a family's common species)
+                 unless extra turns generate_seed off
   soils.<id>:    primitive, acceptable? (default ["dirt_like"]), extra?: a modded ground trees root in (a rooty block)
   fruits.<id>:   item, sprite? (default the item's own), extra?: a Dynamic Trees fruit block <id>_fruit hanging under
                  the leaves, four ages, the item when ripe (like dynamictrees:apple)
@@ -64,6 +69,7 @@ STICKS = {"type": "minecraft:item", "name": "minecraft:stick", "conditions": [
                   {"function": "minecraft:explosion_decay"}]}
 
 
+WART = "dynamictrees:wart"
 SEASON = {"spring": -1.0, "summer": 0.0, "autumn": 1.0, "winter": 2.0}   # Dynamic Trees fruits peaks mid-summer (1.5)
 FRUIT_SIZES = [(2, 1, 0), (3, 3, 0), (5, 5, 0), (5, 5, 1)]   # width, height, stem per age: dynamictrees:apple's
 
@@ -120,9 +126,19 @@ class Jars:
             except zipfile.BadZipFile:
                 continue
             for n in z.namelist():
-                if n.startswith("assets/") and n.endswith(".json"):
+                if (n.startswith("assets/") and n.endswith(".json")) or (n.startswith("trees/") and n.endswith(".txt")):
                     self.files.setdefault(n, (z, n))
         self.missing = []
+
+    def jo_codes(self, species):
+        """A species' JoCodes from the jars (trees/<ns>/jo_codes/<path>.txt), without roots codes; None when absent."""
+        ns, path = species.split(":", 1)
+        hit = self.files.get(f"trees/{ns}/jo_codes/{path}.txt")
+        if not hit:
+            self.missing.append(species + " (jo codes)")
+            return None
+        lines = hit[0].read(hit[1]).decode().splitlines()
+        return "".join(line.strip() + "\n" for line in lines if line.strip() and not line.startswith("*"))
 
     def json(self, rid, kind):
         ns, path = rid.split(":", 1)
@@ -220,7 +236,9 @@ def build(woods, jars):
 
     fams, leaves, species = woods.get("families", {}), woods.get("leaves", {}), woods.get("species", {})
     tags = {k: [] for k in ("block/leaves", "block/saplings", "block/branches_that_burn", "block/rooty_soil",
-                            "block/stripped_branches_that_burn", "item/seeds", "item/branches_that_burn")}
+                            "block/stripped_branches_that_burn", "item/seeds", "item/branches_that_burn",
+                            "block/fungus_branches", "block/stripped_fungus_branches", "item/fungus_branches",
+                            "block/wart_blocks")}
     for fid, f in sorted(fams.items()):
         mine = [s for s, sp in sorted(species.items()) if sp["family"] == fid]   # the family's namesake, else the first
         common = f.get("common") or (fid if fid in mine else next(iter(mine), None))
@@ -249,10 +267,10 @@ def build(woods, jars):
             if not pre:
                 put(f"assets/{NS}/models/item/{name}.json", {"parent": "dynamictrees:item/branch",
                                                              "textures": {"bark": b, "rings": r}})
-            if f.get("burns", True):
-                tags[f"block/{'stripped_' if pre else ''}branches_that_burn"].append(f"{NS}:{name}")
-                if not pre:
-                    tags["item/branches_that_burn"].append(f"{NS}:{name}")
+            kind = "branches_that_burn" if f.get("burns", True) else "fungus_branches"
+            tags[f"block/{'stripped_' if pre else ''}{kind}"].append(f"{NS}:{name}")
+            if not pre:
+                tags[f"item/{kind}"].append(f"{NS}:{name}")
         if fam.get("generate_surface_root"):
             put(f"assets/{NS}/blockstates/{fid}_root.json", {"variants": {"": {"model": f"{NS}:block/{fid}_root"}}})
             put(f"assets/{NS}/models/block/{fid}_root.json", {"loader": "dynamictrees:surface_root", "textures": {"bark": bark}})
@@ -281,17 +299,22 @@ def build(woods, jars):
         model = model or l["primitive"].replace(":", ":block/", 1)
         if l.get("type") == "dynamictrees:palm":
             out.update(palm_leaves(lid, model, l.get("frond") or leaf_models[lid][1], jars.log_textures(log_of[lid])[0]))
-        elif not l.get("type"):   # other special leaves bring their own state and models through "files"
-            put(f"assets/{NS}/blockstates/{lid}_leaves.json", {"variants": {"": {"model": model}}})
-        tags["block/leaves"].append(f"{NS}:{lid}_leaves")
+        elif l.get("type") in (None, WART):   # other special leaves bring their own state and models through "files"
+            put(f"assets/{NS}/blockstates/{lid}_{'wart' if l.get('type') else 'leaves'}.json", {"variants": {"": {"model": model}}})
         extra = [pool(e) for e in l.get("drops", [])]
         not_sheared = [{"condition": "minecraft:inverted", "term": SHEARS_OR_SILK}]
         seed = seed_entry(seed_of.get(lid))
-        put(f"data/{NS}/loot_table/blocks/{lid}_leaves.json", table(
-            f"blocks/{lid}_leaves",
-            pool({"type": "minecraft:alternatives", "children": [
-                {"type": "minecraft:item", "name": l["primitive"], "conditions": [SHEARS_OR_SILK]}, *([seed] if seed else [])]}),
-            pool(STICKS, conditions=not_sheared), *extra))
+        if l.get("type") == WART:   # a cap block: it drops itself, like Dynamic Trees' crimson wart
+            tags["block/wart_blocks"].append(f"{NS}:{lid}_wart")
+            put(f"data/{NS}/loot_table/blocks/{lid}_wart.json", table(f"blocks/{lid}_wart", pool(
+                {"type": "minecraft:item", "name": l["primitive"]}, conditions=[{"condition": "minecraft:survives_explosion"}]), *extra))
+        else:
+            tags["block/leaves"].append(f"{NS}:{lid}_leaves")
+            put(f"data/{NS}/loot_table/blocks/{lid}_leaves.json", table(
+                f"blocks/{lid}_leaves",
+                pool({"type": "minecraft:alternatives", "children": [
+                    {"type": "minecraft:item", "name": l["primitive"], "conditions": [SHEARS_OR_SILK]}, *([seed] if seed else [])]}),
+                pool(STICKS, conditions=not_sheared), *extra))
         put(f"data/{NS}/loot_table/trees/leaves/{lid}.json",
             table(f"trees/leaves/{lid}", *([pool(seed)] if seed else []), pool(STICKS), *extra))
 
@@ -313,6 +336,9 @@ def build(woods, jars):
         if s.get("season"):
             sp["seasonal_offsets"] = {"fruiting": {"temperate": SEASON[s["season"]], "cold": SEASON[s["season"]]}}
         put(f"trees/{NS}/species/{sid}.json", sp)
+        codes = s.get("jo_codes") and jars.jo_codes(s["jo_codes"])
+        if codes:
+            put(f"trees/{NS}/jo_codes/{sid}.txt", codes)
         if not sp["generate_seed"]:
             continue
         bark, _ = jars.log_textures(log)
@@ -380,6 +406,8 @@ def build(woods, jars):
              "block": f"{NS}:{pid}", "properties": {"age": str(len(ages) - 1)}}]})] if pd.get("item") else [])))
 
     for tag, values in tags.items():   # required: false, so a wood whose mod is absent leaves no broken tag
+        if not values:
+            continue
         put(f"data/dynamictrees/tags/{tag}.json", {"replace": False,
                                                    "values": [{"id": v, "required": False} for v in sorted(values)]})
     for path, obj in woods.get("files", {}).items():
@@ -406,7 +434,7 @@ def main():
     stale = []
     for path, obj in sorted(out.items()):
         full = os.path.join(RES, path)
-        text = json.dumps(obj, indent=2) + "\n"
+        text = obj if isinstance(obj, str) else json.dumps(obj, indent=2) + "\n"
         if os.path.exists(full) and open(full).read() == text:
             continue
         stale.append(path)

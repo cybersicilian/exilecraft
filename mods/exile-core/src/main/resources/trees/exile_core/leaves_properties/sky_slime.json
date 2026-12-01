@@ -1,0 +1,4 @@
+{
+  "only_if_loaded": "tconstruct",
+  "primitive_leaves": "tconstruct:sky_slime_leaves"
+}

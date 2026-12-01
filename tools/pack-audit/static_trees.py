@@ -28,7 +28,8 @@ VANILLA_TREE = re.compile(r"^minecraft:(trees_.*|.*_tree(_.*)?|fancy_oak.*|oak(_
 MOD_TREE_TYPE = re.compile(r"^(?!minecraft:|dynamictrees:|.*coral)[^:]+:(.*_)?tree(_.*)?$")
 KEPT = "dynamictrees:feature_canceller_exclusions"
 # The biomes whose trees must be dynamic, as Dynamic Trees selectors: the overworld, and the dimensions whose woods
-# Exile Core grows (#812). Tinkers' slime islands are structures, not biome features, so no biome check reaches them.
+# Exile Core grows (#812). Tinkers' slime islands are structures, not biome features, so no biome check reaches them:
+# Exile Core overrides their structures to grow Dynamic Trees species (exile_core:species features, #1305).
 AUDITED = [{"tag": "#minecraft:is_overworld"}, {"tag": "#c:is_overworld"}, {"tag": "#twilightforest:in_twilight_forest"},
            {"tag": "#aether:is_aether"}, {"tag": "#undergarden:is_undergarden"}, {"name": "deeperdarker:.*"}]
 # Biomes the cancellers leave alone, as StaticTreesGameTest does: Terralith's floating alpha islands have no Dynamic
