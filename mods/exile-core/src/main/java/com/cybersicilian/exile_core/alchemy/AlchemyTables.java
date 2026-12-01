@@ -274,9 +274,9 @@ public final class AlchemyTables {
             try {
                 for (Map.Entry<String, JsonElement> e : GsonHelper.getAsJsonObject(json.getAsJsonObject(), "finishes").entrySet()) {
                     AlchemyFinish f = AlchemyFinish.byId(e.getKey()).orElseThrow(() -> new IllegalArgumentException("unknown finish " + e.getKey()));
-                    List<String> items = new ArrayList<>();
-                    for (JsonElement i : e.getValue().getAsJsonArray()) items.add(i.getAsString());
-                    FINISHES.computeIfAbsent(f, k -> new ArrayList<>()).addAll(items);
+                    // several files may name the same finishing item (the roster and a material's own file); keep it once
+                    List<String> items = FINISHES.computeIfAbsent(f, k -> new ArrayList<>());
+                    for (JsonElement i : e.getValue().getAsJsonArray()) if (!items.contains(i.getAsString())) items.add(i.getAsString());
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad alchemy finishes {}: {}", file, ex.getMessage());

@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * The {@code area} exposure trigger (#1169): a dose each second while a player stands in a place. A source names a
@@ -123,7 +124,9 @@ public final class AreaExposure {
         boolean lit = area.minLight() > 0 || area.maxLight() < 15;
         int light = lit ? level.getMaxLocalRawBrightness(head) : 0;
         double air = area.minPollution() > 0 ? ExileServices.pollution().pressure(level, feet, 0) : 0;
-        boolean open = area.storm() && level.canSeeSky(head);
+        // open as rain falls (vanilla's isRainingAt): nothing that blocks motion overhead, so any roof, glass included,
+        // keeps a storm off; sky light would pass glass and lags the block change by a tick
+        boolean open = area.storm() && level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, head).getY() <= head.getY();
         boolean storming = open && Sky.thunderingAt(level, feet);
         boolean wet = area.underwater() && level.getFluidState(head).is(FluidTags.WATER);
         return new Area.Here(feet.getY(), light, air, open, storming, roof(level, head, area.shelter()),

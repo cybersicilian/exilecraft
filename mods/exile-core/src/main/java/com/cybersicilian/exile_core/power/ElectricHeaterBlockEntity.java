@@ -94,6 +94,9 @@ public class ElectricHeaterBlockEntity extends BlockEntity {
         HeatLevel was = state.getValue(ElectricHeater.HEAT);
         if (was == heat) return;
         level.setBlock(worldPosition, state.setValue(ElectricHeater.HEAT, heat), Block.UPDATE_ALL);
+        // a basin's mixer or press looks for a recipe only when its contents or speed change, so one loaded before the
+        // heat came up would wait forever: tell it the heat changed (Create's blaze burner does this only when placed)
+        if (level.getBlockEntity(worldPosition.above()) instanceof BasinBlockEntity basin) basin.notifyChangeOfContents();
         Vec3 top = Vec3.atCenterOf(worldPosition).add(0, 0.55, 0);
         if (heat.isAtLeast(was)) {
             Cue.burst(level, top, SoundEvents.FIRECHARGE_USE, 0.5f, heat == HeatLevel.SEETHING ? 1.6f : 1.2f,
