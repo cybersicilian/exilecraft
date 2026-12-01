@@ -333,5 +333,8 @@
   "block.exile_wilderness.potted_starwort": "Potted Starwort",
   "item.exile_wilderness.cochineal": "Cochineal",
   "block.exile_wilderness.ashpetal": "Ashpetal",
-  "block.exile_wilderness.potted_ashpetal": "Potted Ashpetal"
+  "block.exile_wilderness.potted_ashpetal": "Potted Ashpetal",
+  "block.exile_wilderness.mantle_seam": "Mantle Seam",
+  "block.exile_wilderness.core_seam": "Core Seam",
+  "biome.exile_wilderness.core": "The Core"
 }

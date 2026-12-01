@@ -54,11 +54,35 @@ The only ways between the overworld and the underground are the two poles.
 ## Going down
 
 - **Through a floor.** The Undergarden's floor opens onto the Nether's roof, and the Nether's floor onto the Core's
-  roof, wherever a player digs through. Going down at (x, z) comes out at (x/2, z/2) in the layer below, still
-  falling. Going up through a roof at (x, z) comes out at (2x, 2z) in the layer above. Each hole becomes a saved
-  pair, and the far end gets a short 3x3 shaft carved through the roof rock to open air, as the Descent does today.
+  roof, wherever a player digs through. Going down at (x, z) comes out at (x/2, z/2) in the layer below. Going up
+  through a roof at (x, z) comes out at (2x, 2z) in the layer above.
 - **Soft gates, no flags.** The bottom of each floor is a seam rock that takes that layer's pick: Act 4 for the
   Undergarden's floor and endgame for the Nether's floor.
+
+**On plain teleports (built, #1574, #1575).** Exile Wilderness's `world/globe` package:
+
+- **Seams.** `LayerSeamFeature` swaps the bedrock in the bottom and top six layers for seam rock wherever a floor
+  or roof opens onto another layer: the Undergarden's floor, the Nether's roof and floor, and the Core's roof and
+  floor. The overworld's floor and the Undergarden's roof stay bedrock, because the poles are the only ways between
+  them. It runs from the biome modifier `layer_seams` (tag `#exile_wilderness:has_layer_seams`), and the world
+  update `globe_seams` replays it into land generated before it. Mantle seam: `needs_iron_tool` (Act 4). Core seam:
+  `needs_diamond_tool` and `#exile_tinkers:needs_tier_8_tool` (Enderite, Act 8). A wrong pick mines them slowly
+  with no drops, as Exile Tinkers' tier 8 does: a soft gate.
+- **Roof height.** The roof's top is read from the generator's noise settings, not the dimension type, because
+  Amplified Nether raises the Nether's noise to 256 high and keeps vanilla's logical height of 128. The Nether's
+  roof seam is therefore at 250 to 255.
+- **Down.** Anything below a layer's floor (y < min - 1) is moved at the end of that server tick, at half its
+  x and z, into a hollow just under the next layer's roof band.
+- **Up.** A player who breaks the top block of a seamed roof from below climbs to twice their x and z, into a
+  hollow just over the floor band of the layer above.
+- **Through the centre.** Falling through the Core's floor lands at the antipode in the Core (`GlobeMap.antipode`,
+  radius 625), above the floor, with yaw turned to 180 - yaw.
+- **Arrivals.** Each arrival is a 3x3x3 hollow walled in that layer's rock (depthrock, blackstone, stone), with a
+  lantern in one corner. A second crossing to the same spot finds the lantern and reuses the hollow, so it never
+  carves through what a player built. The player digs out from there. Nothing lands in lava or over a drop.
+- **Not yet:** a see-through hole (Exile Portals, #1572) and a hollow that keeps the player falling. GameTests in
+  `GlobeGameTest` cover the seams, each scale and the turn through the centre. `GlobeMapTest` (JUnit) covers the
+  antipode map.
 
 ## Through the centre
 
@@ -81,6 +105,11 @@ bearing. The Wake (0 to 1,200) sits opposite the outer Outlands (8,800 to 10,000
 
 A small dimension for the endgame (Act 10). This plan gives it a disc of 625, a roof the Nether's floor opens onto,
 and a floor at the very centre. The endgame content gets its own plan.
+
+Built (#1575): `exile_wilderness:core`, which is 192 high (-64 to 127), always dark, ultrawarm and without beds. It
+has one fixed biome, `exile_wilderness:core`, which is empty until the endgame plan fills it. Its noise is vanilla's
+cave settings with deepslate for stone and a lava sea at -40. Its world border is 1:16 (`rings/dimensions.json`).
+Nothing but the Nether's floor leads in.
 
 ## Exile Portals
 
