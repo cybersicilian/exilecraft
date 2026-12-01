@@ -95,7 +95,8 @@ vec3 shadeSurface(Surface s, DayState ds, Place pl) {
 #if defined HAS_SUN
     vec3 sunCol = sunlightColor(ds);
     vec3 vis = vec3(skyAccess);
-  #ifdef SHADOWS // #ifdef, not #if defined: Iris only lists a toggle in the menu if some file tests it with #ifdef
+  // Iris lists a toggle only if some file tests it with a bare "#ifdef NAME" line: not "#if defined", no trailing comment.
+  #ifdef SHADOWS
     #ifndef PROGRAM_DH // Distant Horizons land lies past the shadow map
     if ((diffuse > 0.001 || sss > 0.0) && skyAccess > 0.001) vis *= sampleShadow(s.playerPos, worldNormal, saturate(abs(NdotLgeo)), s.screen);
     #endif
