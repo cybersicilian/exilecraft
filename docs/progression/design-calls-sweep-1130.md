@@ -1957,3 +1957,22 @@ The #1326 shape, applied to the last act: `tools/advancements/tabs/hollow_star.j
    tab when they are built.
 5. **Ground:** hue 300 (void violet), new in `grounds.py`, whose noise seeds are now fixed per tab so adding a tab no
    longer redraws every tile after it alphabetically.
+
+## The Act 5 boss rewards get their uses (#1337; lane uses100)
+
+1. **Cinderite is an Exile Tinkers material** (`exile_tinkers:cinderite`: tier 3, head, handle and binding, no
+   armour; forged at a seething blaze on the steel anvil like cobalt). It joins `#exile_tinkers:foundry_breakers`, and
+   its head trait **Slagcutter** (data, Homeground's way) mines Foundry stone faster. Its one verb is the boss plan's:
+   it is the metal that cuts the Foundry. The breaker line is not narrowed: cobalt and its alloys stay in the tag, so
+   the Act 5 stone rule (above, #1325) holds, but they only pass it; Slagcutter is what no other head has.
+2. **The Regent's Ember fires cobalt into Cinderite**: the Ember and four `#c:ingots/cobalt` on the stump make four
+   Cinderite ingots (`exile_frontier:cinderite_ingot_from_ember`). Rule 9's "opens Cinderite" without a new block: the
+   Regent's drop is the first stack and each Ember is four more. The ledger's "and Create's superheated tier" is
+   dropped: superheat is the blaze cake's at Act 4 (create-core.csv), so gating it on an Act 5 core would move a
+   dozen Act 4 rows. Ian may still want an Ember-only heat; that would be its own issue.
+3. **The Orrery Gimbal opens wings**: Tinkers' wings modifier takes the Gimbal in place of its two cobalt ingots
+   (wing membrane, Gimbal, two phantom membranes). The modifier stays Act 8 (the membrane is the End ship's); the
+   Gimbal, kept from Act 5, is the boss gate on armoured flight. Slime wings stay the membrane-only road.
+4. **The Tuned Core** keeps the backpack as its use; the brass tier and Starfall craters it was meant to open stay
+   unread (the issue's done-criteria name only the three Act 5 items).
+

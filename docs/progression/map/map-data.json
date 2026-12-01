@@ -1029,6 +1029,14 @@
    "status": "ok"
   },
   {
+   "material": "Cinderite",
+   "act": 5,
+   "acts": "5",
+   "role": "Slagcutter: cuts Foundry stone faster than any other head (cobalt and its alloys only pass the breaker line); the Slag Regent's metal, and its Ember fires cobalt into more (#65, #1337)",
+   "where": "gear",
+   "status": "ok"
+  },
+  {
    "material": "Manyullyn",
    "act": 5,
    "acts": "5",
