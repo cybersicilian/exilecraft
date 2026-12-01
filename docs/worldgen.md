@@ -473,6 +473,10 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   wall never seen, since players wrap first. A border set with `/worldborder` is left alone, save the land-sized one
   an earlier build set, which the sea outgrows. The overworld has no disc (`DiscBorder` is for the other dimensions,
   below).
+- **The layered globe** (planned, `docs/globe.md`): the Undergarden, the Nether and a new 1:16 Core nest under the
+  overworld as mantle, outer core and inner core. The Foundry's Descent (north pole) and the Rising (due south on the
+  rim) are the only ways between the overworld and the underground, and digging through the Core's floor comes out
+  on the far side.
 - **Every dimension's border is scaled** (Ian, 2026-12-01: "Appropriately scale the other dimensions";
   `DimensionBorders`, data in `data/exile_wilderness/rings/dimensions.json`). Vanilla copies the overworld's border to
   every dimension unscaled; Exile Wilderness listens after that copy and sets each dimension to the overworld's land
