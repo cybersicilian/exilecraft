@@ -227,6 +227,8 @@ def recipe_io(j, world):
             for k, v in o.items():
                 if k in ("neoforge:conditions", "conditions", "type"):
                     continue
+                if k in ("item", "id") and isinstance(v, str):
+                    continue  # read above: walking into it again counted {"result": {"id": x}} twice
                 rec(v, k if k in OUT_KEYS + IN_KEYS else key)
         elif isinstance(o, list):
             for v in o:
