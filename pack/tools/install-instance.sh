@@ -16,8 +16,9 @@ GAME="${1:?usage: install-instance.sh GAME_DIR}"
 TIDE_JAR="$ROOT/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar"
 BOOTSTRAP="$ROOT/pack-run/packwiz-installer-bootstrap.jar"
 
-pgrep -f XstartOnFirstThread >/dev/null && { echo "A Minecraft client is running; close it first." >&2; exit 2; }
 [ -d "$GAME" ] || { echo "No instance at $GAME" >&2; exit 1; }
+GAME="$(cd "$GAME" && pwd)"
+pgrep -f -- "--gameDir $GAME( |\$)" >/dev/null && { echo "This instance's Minecraft is running; close it first." >&2; exit 2; }
 [ -f "$GAME/packwiz-installer-bootstrap.jar" ] || cp "$BOOTSTRAP" "$GAME/"
 
 if [ -z "${SKIP_BUILD:-}" ]; then
