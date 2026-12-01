@@ -77,6 +77,11 @@ public final class Geography {
         return voices;
     }
 
+    /** What the names are read from: ground and height by column. */
+    public Terrain terrain() {
+        return terrain;
+    }
+
     public Region region(Region.Key key) {
         return regionFuture(key, Runnable::run).join();
     }

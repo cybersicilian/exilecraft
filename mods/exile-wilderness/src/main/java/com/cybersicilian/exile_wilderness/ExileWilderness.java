@@ -71,6 +71,8 @@ public final class ExileWilderness {
         modBus.addListener(Places::enqueueImc);
         modBus.addListener(Discoveries::onImc);
         modBus.addListener(PlaceSync::register);
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer::register); // the atlas's region entries (#1452)
+        modBus.addListener(com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns::onImc);
         PlaceMaps.TYPES.register(modBus);
         Atlases.register(modBus);
         NeoForge.EVENT_BUS.addListener(PlaceMaps::onPlayerTick);

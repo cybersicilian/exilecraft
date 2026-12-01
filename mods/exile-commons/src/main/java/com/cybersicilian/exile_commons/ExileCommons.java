@@ -41,6 +41,7 @@ public final class ExileCommons {
         modBus.addListener(RoomViewNetwork::register);
         com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
         modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
+        modBus.addListener(com.cybersicilian.exile_commons.compat.RegionTowns::enqueue); // towns for the atlas's region entries (#1452)
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
                 event.put(CommonsRegistries.TOWNSPERSON.get(), TownspersonEntity.createAttributes().build()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent event) ->

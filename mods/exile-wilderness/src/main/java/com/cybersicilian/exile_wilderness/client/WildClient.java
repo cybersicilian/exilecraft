@@ -29,7 +29,10 @@ public final class WildClient {
     @SubscribeEvent
     static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> Sheets.addWoodType(WildBlocks.REDWOOD_TYPE));
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PlaceSync.clear());
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            PlaceSync.clear();
+            com.cybersicilian.exile_wilderness.world.gazetteer.RegionReport.clear();
+        });
     }
 
     /** The compass bar and location tag at the top of the screen; the atlas's minimap at the bottom right. */
