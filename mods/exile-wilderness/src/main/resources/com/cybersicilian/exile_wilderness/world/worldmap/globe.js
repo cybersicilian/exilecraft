@@ -223,9 +223,11 @@ function paintCap(m, theta) {
 function paintCaps() { if (G.cut > 0 && L[0] && L[0].caps[0].userData.canvas) L[0].caps.forEach((m) => paintCap(m, m.rotation.y)); }
 
 // ---------------------------------------------------------------- the cutaway: a wedge per layer, narrower inward when terraced
+// The cut faces a compass bearing (0 north, −z; 90 east, +x), as the map's readout gives it; the sphere measures from +z.
+const face = () => (180 - G.bearing) * DEG;
 const half = (k) => G.cut / 2 * DEG * (G.terrace ? 1 - k * TERRACE : 1);
 function cut() {
-  const open = G.cut > 0, b = G.bearing * DEG;
+  const open = G.cut > 0, b = face();
   L.forEach((l, k) => {
     const a = half(k), t1 = b - a, t2 = b + a;
     l.planes[0].normal.set(-Math.cos(t1), 0, Math.sin(t1)); l.planes[1].normal.set(Math.cos(t2), 0, -Math.sin(t2));
@@ -237,7 +239,7 @@ function cut() {
 }
 const inWedge = (p, k) => {
   if (G.cut <= 0) return false;
-  const d = ((Math.atan2(p.x, p.z) - G.bearing * DEG) % TAU + TAU * 1.5) % TAU - PI;
+  const d = ((Math.atan2(p.x, p.z) - face()) % TAU + TAU * 1.5) % TAU - PI;
   return Math.abs(d) < half(k);
 };
 
@@ -284,7 +286,7 @@ function labels(w, h) {
   const box = $("#glabels"), cam = T.camera.position, out = [], placed = [];
   meter.font = `700 12px ${css("--f-map")}`;
   if (G.cut > 0) L.forEach((l, k) => {
-    const a = half(k), b = G.bearing * DEG, rad = k ? (l.rin + l.R) / 2 : l.rin + (l.R - l.rin) * .7, phi = .4 * PI;
+    const a = half(k), b = face(), rad = k ? (l.rin + l.R) / 2 : l.rin + (l.R - l.rin) * .7, phi = .4 * PI;
     let best = null;
     for (const [theta, sgn] of [[b - a, 1], [b + a, -1]]) {
       const p = new THREE.Vector3(rad * Math.sin(phi) * Math.sin(theta), rad * Math.cos(phi), rad * Math.sin(phi) * Math.cos(theta));
@@ -317,7 +319,7 @@ function hit(sx, sy) {
     if (disc >= 0) for (const t of [-bq - Math.sqrt(disc), -bq + Math.sqrt(disc)]) {
       if (t > 0 && !inWedge(o.clone().addScaledVector(d, t), k)) { take(t, { k, face: false }); break; }
     }
-    if (G.cut > 0) for (const theta of [G.bearing * DEG - half(k), G.bearing * DEG + half(k)]) {
+    if (G.cut > 0) for (const theta of [face() - half(k), face() + half(k)]) {
       const n = new THREE.Vector3(Math.cos(theta), 0, -Math.sin(theta)), den = n.dot(d); if (Math.abs(den) < 1e-9) continue;
       const t = -n.dot(o) / den, p = o.clone().addScaledVector(d, t), rad = p.length();
       if (p.x * Math.sin(theta) + p.z * Math.cos(theta) >= 0 && rad >= l.rin && rad <= (k ? l.R : l.rout)) take(t, { k, face: true, theta });

@@ -15,11 +15,15 @@ viewer beside it in resources (`viewer.html` and its modules, inlined into one p
 
 ## What the page shows
 
-- **Map (2D).** The overworld disc: biome colours (natural or distinct), relief, region borders and names, rings,
-  peaks, the Boundary Seas. Layers: regions, rings, named lands and waters, settlements, landmarks, structures,
+- **Map (2D).** The overworld disc, the sphere's azimuthal-equidistant map round the Foundry (`docs/globe.md`), cut at
+  the south pole (the rim): biome colours (natural or distinct), relief, region borders and names, rings, peaks, the
+  Boundary Seas, and the graticule (a parallel every 15° of latitude, a meridian every 30°). The readout gives latitude
+  and compass bearing from the Foundry beside x and z, worded as `tools/globe` words them. Layers: regions, rings, named lands and waters, settlements, landmarks, structures,
   and duchies and kingdoms once holdings exist.
 - **Globe (3D).** `docs/globe.md`: each layer's disc read as an azimuthal-equidistant sphere map, the Foundry at the
-  north pole, the rim the south pole. The crust (overworld) carries relief. A wedge cutaway opens it to show the
+  north pole, the rim the south pole, in GlobeMap's frame (`toSphere`, +Y toward the Foundry). Each layer's disc is its
+  pole distance (crust 10,019, Undergarden 2,505, Nether 1,252, Core 626), so the Boundary Seas are on the ball too. The
+  crust (overworld) carries relief. A wedge cutaway, facing a compass bearing, opens it to show the
   mantle (Undergarden), outer core (Nether) and inner core (Core), each a sphere wearing its own sampled map. The cut
   faces show the crust's underground (`volume`) along the cut.
 - **Slice.** Draw a line on the map; the true-scale section under it from the volume: stone, water, lava, ore, air,
@@ -39,7 +43,7 @@ u16 with VOID (65535) for no sample; height grids are signed i16. Sample `(i, j)
 | `dimension`, `seed`, `made`, `millis` | The overworld's id, the seed (a string), when, how long the export took |
 | `step`, `origin`, `size` | The overworld grid |
 | `seaLevel`, `minY`, `maxY`, `border`, `void` | Heights; the land's radius; the VOID index (65535) |
-| `sea` | `{radius, half}`: the Boundary Seas, the land's radius and the half-side of the wrapping square |
+| `sea` | `{radius, half, pole, sphere}`: the Boundary Seas, the land's radius, the pole in whole blocks, the south pole's distance from the Foundry and the sphere's radius (3,189). Nothing past the pole is sampled: the sea wraps over it |
 | `rings` | `[{name, outer}]` |
 | `biomes` | `[{id, name, ground, deep, temperature, downfall, water, grass?, foliage?, modifier}]`, shared by every grid |
 | `regions` | `[{id, title, kind, voice, ring, x, z, peak?}]` |
@@ -48,7 +52,7 @@ u16 with VOID (65535) for no sample; height grids are signed i16. Sample `(i, j)
 | `maps` | `[{dimension, step, origin, size, seaLevel, minY, maxY, ceiling, grids: {biome: u16, height: i16}}]`: the lower layers. With a ceiling, `height` is the floor of the highest open space (down through the roof to the first open block, then on to the first solid one), or -32768 where the column is rock all the way down; the biome is read at the floor, or at sea level where the column is rock |
 | `volume` | The overworld's underground: `{step, origin, size, minY, cellHeight, cells, kinds, cell: u8, bandHeight, bands, biome: u16}`. `cell[(j * size + i) * cells + c]` is an index into `kinds` (`air`, `stone`, `water`, `lava`, `ore`) for the cell `c` up from `minY`, read at the cell's middle with the aquifer and ore veins on (structures and carvers aren't in it). `biome[(j * size + i) * bands + b]` is the biome at band `b`'s middle y. Off the map (past the border or the sea's square): VOID biome, air |
 | `places` | `{kinds: [{id, name, layer, mod}], at: i32, towns: [{name, tier, population, x, z}], skipped: {placement type: sets}}`. `at` holds triples `(x, z, kind)`, the site at its chunk's middle. `layer` is `settlement` (the `#minecraft:village` tag, or village, town, settlement, hamlet or steading in the id), `landmark` (Exile's landmark placement or namespace) or `structure`. Sites are forecast by replaying each structure set's placement (random spread, concentric rings, landmarks; other placement types are counted in `skipped`) and vanilla's weighted draw, a structure kept when the biome at the site's surface (or, for one below the surface, any biome under it) may hold it, so a few may not build. Towns are the settlements that have been founded, from Exile Commons over IMC ("towns") |
-| `names` | `{lands: [{name, size, km2, x, z}], waters: [{name, kind, km2, x, z}]}`: the named geography (#485, #1602), every land and island (`size` its class: Skerry, Isle, Land, …) and every river and lake (`kind` `river` or `lake`), each at the point its name stands on, largest first. Open sea isn't named; seas, bays and straits are regions |
+| `names` | `{lands: [{name, size, km2, x, z}], waters: [{name, kind, km2, x, z}]}`: the named geography (#485, #1602), every land and island (`size` its class: Skerry, Isle, Land, …) and every river and lake (`kind` `river` or `lake`), each at the point its name stands on, largest first. `km2` counts the ball: each sample's square shrinks by `GlobeMap.areaScale` toward the south pole. Open sea isn't named; seas, bays and straits are regions |
 | `holdings` | Absent until Realms 2 (#1420): `{duchies: [{id, name, holder?, baronies: [region index]}], kingdoms: [{id, name, holder?, duchies: [duchy index]}]}` |
 
 ## The viewer's modules

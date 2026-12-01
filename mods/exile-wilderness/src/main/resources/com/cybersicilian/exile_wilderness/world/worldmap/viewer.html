@@ -13,7 +13,7 @@
   --accent: #2a7666; --accent-ink: #ffffff; --void: #222e35; --chip: rgba(247, 249, 247, .92);
   --map-ink: #1c1a15; --map-ink-dim: rgba(28, 26, 21, .55); --map-halo: rgba(250, 247, 238, .9);
   --edge-region: rgba(28, 26, 20, .45); --edge-ring: #f1e3b5; --edge-ring-case: rgba(20, 18, 14, .55);
-  --edge-world: rgba(241, 227, 181, .45); --pick: #ffc93c; --on-void: #f1ece0; --on-void-soft: #e9e4d8;
+  --edge-world: rgba(241, 227, 181, .45); --graticule: rgba(241, 227, 181, .5); --pick: #ffc93c; --on-void: #f1ece0; --on-void-soft: #e9e4d8;
   --edge-kingdom: #7a1f2b; --edge-kingdom-case: rgba(250, 240, 220, .75); --edge-duchy: rgba(122, 31, 43, .7);
   --water-ink: #1f4f7a; --site-settlement: #d9822b; --site-landmark: #6b4fa0; --site-structure: #2f6f9f; --site-town: #b8322a;
   --layer-crust: #7d6a55; --layer-mantle: #5d6b4c; --layer-outer: #b4492a; --layer-inner: #e3b04b;
@@ -166,6 +166,7 @@ tr[aria-selected="true"] { background: color-mix(in srgb, var(--pick) 28%, trans
       <button class="chip" id="l-names" aria-pressed="true">Names</button>
       <button class="chip" id="l-rings" aria-pressed="true">Rings</button>
       <button class="chip" id="l-peaks" aria-pressed="true">Peaks</button>
+      <button class="chip" id="l-graticule" aria-pressed="true" hidden>Graticule</button>
       <span class="seg" role="group" aria-label="Biome colours">
         <button id="m-natural" aria-pressed="true">Natural</button><button id="m-distinct" aria-pressed="false">Distinct</button>
       </span>

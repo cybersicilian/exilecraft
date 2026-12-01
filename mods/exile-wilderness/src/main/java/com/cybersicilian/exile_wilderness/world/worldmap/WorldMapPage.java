@@ -2,8 +2,10 @@ package com.cybersicilian.exile_wilderness.world.worldmap;
 
 import com.cybersicilian.exile_wilderness.geo.Landmass;
 import com.cybersicilian.exile_wilderness.geo.Region;
+import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns;
+import com.cybersicilian.exile_wilderness.world.globe.GlobeMap;
 import com.cybersicilian.exile_wilderness.world.places.LevelTerrain;
 import com.cybersicilian.exile_wilderness.world.rings.RingLayout;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
@@ -82,6 +84,8 @@ public final class WorldMapPage {
             JsonObject s = new JsonObject();
             s.addProperty("radius", sea.radius());
             s.addProperty("half", sea.half());
+            s.addProperty("pole", sea.pole());
+            s.addProperty("sphere", sea.sphere());
             o.add("sea", s);
         }
         JsonArray rings = new JsonArray();
@@ -123,18 +127,19 @@ public final class WorldMapPage {
             o.add("places", places(places));
         }
         if (names != null) {
-            o.add("names", names(names));
+            o.add("names", names(names, sea.on() ? sea.sphere() : 0));
         }
         return o;
     }
 
-    private static JsonObject names(WorldMapNames.Result n) {
+    /** The named lands and waters; with the Boundary Seas, their areas are counted on the ball ({@code sphere} its radius). */
+    private static JsonObject names(WorldMapNames.Result n, double sphere) {
         JsonArray lands = new JsonArray();
         for (Landmass l : n.lands()) {
             JsonObject o = new JsonObject();
             o.addProperty("name", l.name());
             o.addProperty("size", l.size().label());
-            o.addProperty("km2", Math.round(l.samples().length * (double) l.step() * l.step() / 1e4) / 100.0);
+            o.addProperty("km2", km2(l.samples(), l.step(), sphere));
             o.addProperty("x", l.x());
             o.addProperty("z", l.z());
             lands.add(o);
@@ -144,7 +149,7 @@ public final class WorldMapPage {
             JsonObject o = new JsonObject();
             o.addProperty("name", w.name());
             o.addProperty("kind", w.kind().id);
-            o.addProperty("km2", Math.round(w.samples().length * (double) w.step() * w.step() / 1e4) / 100.0);
+            o.addProperty("km2", km2(w.samples(), w.step(), sphere));
             o.addProperty("x", w.x());
             o.addProperty("z", w.z());
             waters.add(o);
@@ -155,9 +160,24 @@ public final class WorldMapPage {
         return o;
     }
 
+    /**
+     * A traced shape's area in km2, to two places. On a sphere (radius {@code sphere}, 0 for a flat map) each grid
+     * sample's square counts the ball it stands for, shrunk by {@link GlobeMap#areaScale} toward the south pole.
+     */
+    private static double km2(long[] samples, int step, double sphere) {
+        double cells = 0;
+        for (long k : samples) {
+            double r = Math.hypot((double) Seeded.unpackX(k) * step, (double) Seeded.unpackZ(k) * step);
+            cells += sphere > 0 ? GlobeMap.areaScale(r, sphere) : 1;
+        }
+        return Math.round(cells * step * step / 1e4) / 100.0;
+    }
+
     private static JsonObject globe(Top top, List<Layer> layers) {
         JsonArray shells = new JsonArray();
-        shells.add(shell("Crust", top.dimension(), 1, top.border(), -1));
+        // The crust's disc runs to the south pole, the rim, not the shore: the Boundary Seas are on the ball too.
+        int crust = top.sea().on() ? (int) Math.round(top.sea().pole()) : top.border();
+        shells.add(shell("Crust", top.dimension(), 1, crust, -1));
         for (int i = 0; i < layers.size(); i++) {
             Layer l = layers.get(i);
             shells.add(shell(l.name(), l.dimension(), l.scale(), l.disc(), i));

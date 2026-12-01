@@ -84,7 +84,7 @@ public final class WorldMapCommand {
         MinecraftServer server = level.getServer();
         RingBiomeSource rings = level.getChunkSource().getGenerator().getBiomeSource() instanceof RingBiomeSource r ? r : null;
         BoundarySea sea = rings == null ? BoundarySea.NONE : rings.sea();
-        // The land's radius; with the Boundary Seas the map runs on to the square where the sea wraps.
+        // The land's radius; with the Boundary Seas the map runs on to the south pole, the rim (docs/globe.md).
         int border = sea.on() ? sea.radius() : (int) Math.min(10_000, level.getWorldBorder().getSize() / 2);
         int radius = radiusArg > 0 ? radiusArg : sea.on() ? sea.half() : border;
         WorldMapBiomes biomes = new WorldMapBiomes();
@@ -103,8 +103,11 @@ public final class WorldMapCommand {
             if (l == null) {
                 continue;
             }
-            int disc = (int) Math.min(border, l.getWorldBorder().getSize() / 2);
-            if (shell.dimension() == GlobeLayers.CORE && disc >= border) {
+            // Each layer is a sphere of its own round the same centre, its disc its pole distance: the crust's over the
+            // layer's scale (Undergarden 2,505, Nether 1,252, Core 626).
+            int disc = sea.on() ? (int) Math.round(sea.pole() / l.dimensionType().coordinateScale())
+                    : (int) Math.min(border, l.getWorldBorder().getSize() / 2);
+            if (!sea.on() && shell.dimension() == GlobeLayers.CORE && disc >= border) {
                 disc = (int) GlobeLayers.CORE_RADIUS;
             }
             // About as many samples across as the crust's, so each layer reads as sharply on its smaller sphere.

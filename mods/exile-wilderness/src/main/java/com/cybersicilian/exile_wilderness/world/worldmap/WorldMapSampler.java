@@ -115,10 +115,13 @@ public final class WorldMapSampler {
         }
     }
 
-    /** Whether (x, z) is on the map: inside the world border and the Boundary Seas' wrapping square. */
+    /**
+     * Whether (x, z) is on the map: inside the world border and, with the Boundary Seas, no farther out than the south
+     * pole, the rim. Past it the sea wraps over the pole, so the square's corners are places no one reaches.
+     */
     static boolean onMap(Source src, BoundarySea sea, int x, int z) {
         return src.border().isWithinBounds(x + 0.5, z + 0.5)
-                && !(sea.on() && (Math.abs(x) > sea.half() || Math.abs(z) > sea.half()));
+                && !(sea.on() && (double) x * x + (double) z * z > sea.pole() * sea.pole());
     }
 
     /** Builds every region the grid met (name, kind, peak), in key order. */

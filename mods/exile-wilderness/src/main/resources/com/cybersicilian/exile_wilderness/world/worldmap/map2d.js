@@ -13,7 +13,7 @@ const cap = WM.cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const css = WM.css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const store = WM.store = { get(k, d) { try { const v = localStorage.getItem("worldmap." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("worldmap." + k, JSON.stringify(v)); } catch { /* per-viewer only */ } } };
-const LAYERS = { relief: true, borders: true, names: true, rings: true, peaks: true, settlements: true, landmarks: true, structures: true, duchies: true, kingdoms: true, lands: true, waters: true };
+const LAYERS = { relief: true, borders: true, names: true, rings: true, peaks: true, graticule: true, settlements: true, landmarks: true, structures: true, duchies: true, kingdoms: true, lands: true, waters: true };
 const S = WM.S = { s: 1, cx: 0, cy: 0, layers: { ...LAYERS, ...store.get("layers", {}) },
   mode: store.get("mode", "natural"), tab: store.get("tab", "regions"), pick: null, sort: {}, q: "", flight: 0 };
 let M = null;
@@ -35,6 +35,7 @@ async function load(d) {
     height: new Int16Array(h.buffer), region: new Uint16Array(r.buffer), ring: k };
   analyse(); colours();
   await Promise.all(WM.emit("load", M));
+  $("#l-graticule").hidden = !WM.pole();
   edges(); paint(); M.ready = true; fit(false); ledger(); facts();
 }
 
@@ -233,6 +234,8 @@ function render() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
   ctx.save(); ctx.translate(w / 2, h / 2); ctx.scale(S.s, S.s); ctx.translate(-S.cx, -S.cy);
   ctx.imageSmoothingEnabled = S.s < 1.5; ctx.drawImage(off, 0, 0);
+  const pole = WM.pole();
+  if (pole && S.layers.graticule) graticule(pole); // under the borders, rings and places
   if (S.layers.borders && S.s > .35) { ctx.lineWidth = 1 / S.s; ctx.strokeStyle = css("--edge-region"); ctx.stroke(M.regionPath); }
   if (S.layers.rings) {
     ctx.lineWidth = 3 / S.s; ctx.strokeStyle = css("--edge-ring-case"); ctx.stroke(M.ringPath);
@@ -243,10 +246,32 @@ function render() {
     ctx.beginPath(); ctx.arc(toGrid(0), toGrid(0), M.d.border / M.step, 0, Math.PI * 2);
     ctx.lineWidth = 1.5 / S.s; ctx.strokeStyle = css("--edge-world"); ctx.stroke();
   }
+  if (pole) { // the south pole: the rim, where a course crosses to the opposite bearing
+    ctx.beginPath(); ctx.arc(toGrid(0), toGrid(0), pole / M.step, 0, Math.PI * 2);
+    ctx.setLineDash([4 / S.s, 4 / S.s]); ctx.lineWidth = 1.2 / S.s; ctx.strokeStyle = css("--edge-world"); ctx.stroke(); ctx.setLineDash([]);
+  }
   if (S.pick) { M.pickPath ||= pickOutline(); ctx.lineWidth = 2.2 / S.s; ctx.strokeStyle = css("--pick"); ctx.stroke(M.pickPath); }
   ctx.restore();
   labels(w, h); scalebar();
 }
+
+// The sphere's graticule (docs/globe.md): a parallel every 15° of latitude, r = pole × (90 − lat) / 180, and a
+// meridian every 30° of bearing, from the 75th parallel out to the pole.
+function graticule(pole) {
+  const c = toGrid(0), R = pole / M.step; ctx.beginPath();
+  for (let lat = 75; lat > -90; lat -= 15) { const r = R * (90 - lat) / 180; ctx.moveTo(c + r, c); ctx.arc(c, c, r, 0, Math.PI * 2); }
+  for (let b = 0; b < 360; b += 30) { const a = b * Math.PI / 180; ctx.moveTo(c + Math.sin(a) * R / 12, c - Math.cos(a) * R / 12); ctx.lineTo(c + Math.sin(a) * R, c - Math.cos(a) * R); }
+  ctx.lineWidth = 1.2 / S.s; ctx.strokeStyle = css("--graticule"); ctx.stroke();
+}
+// The south pole's distance from the Foundry, or 0 for a flat map (no Boundary Seas).
+WM.pole = () => (M.d.sea && (M.d.sea.pole || M.d.sea.half)) || 0;
+const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+// Latitude and bearing on the sphere, worded as tools/globe words them; bearing 0 is north (−z), 90 east (+x).
+const onBall = WM.onBall = (x, z) => {
+  const pole = WM.pole(); if (!pole) return "";
+  const lat = 90 - Math.hypot(x, z) / pole * 180, b = (Math.atan2(x, -z) * 180 / Math.PI + 360) % 360;
+  return `<span>latitude ${Math.abs(lat).toFixed(0)}° ${lat >= 0 ? "N" : "S"} · bearing ${Math.round(b)}° ${COMPASS[Math.round(b / 45) % 8]}</span>`;
+};
 
 // ---------------------------------------------------------------- lettering, the way a survey sheet letters it
 function text(str, x, y, font, fill, halo, boxes, align = "center") {
@@ -312,7 +337,7 @@ const readout = WM.readout = (p) => {
   const b = M.biome[p.k], xy = `<span class="xy">x ${signed(p.x)} · z ${signed(p.z)}${b === M.VOID ? "" : " · y " + M.height[p.k]}</span>`;
   if (b === M.VOID) { el.innerHTML = xy + `<span>${M.d.sea ? "Past here the sea wraps round to the far side" : "The void past the edge of the world"}</span>`; return; }
   const B = M.bio[b], R = M.region[p.k] !== M.VOID ? M.reg[M.region[p.k]] : null, q = M.rin[M.ring[p.k]];
-  el.innerHTML = xy + `<span><i class="sw" style="background:${rgb(B[S.mode === "natural" ? "nat" : "dis"])}"></i>${esc(B.name)}</span>`
+  el.innerHTML = xy + onBall(p.x, p.z) + `<span><i class="sw" style="background:${rgb(B[S.mode === "natural" ? "nat" : "dis"])}"></i>${esc(B.name)}</span>`
     + (R ? `<span><b>${esc(R.title)}</b> · ${esc(R.kind)}</span>` : "") + (q ? `<span>${cap(q.name)}</span>` : "")
     + (M.d.sea && p.x * p.x + p.z * p.z > M.d.sea.radius ** 2 ? "<span>The Boundary Seas</span>" : "")
     + WM.emit("readout", p).join("");
