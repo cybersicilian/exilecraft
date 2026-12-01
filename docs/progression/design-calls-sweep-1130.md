@@ -1425,3 +1425,16 @@ issue's defaults are taken for the rest:
    tags that Almost Unified's loot unification already applies.
 2. **The Chthonian Breach's chest rolls the Nether's act** (Act 4), because the structure generates in
    `#minecraft:is_nether`. Terramity's four hand-scrubbed overworld chests are kept as saved bases and graded by ring.
+
+## Turnabout and coax, the last wave-2 instants (#1029)
+1. **Turnabout readies a resting breeder (default; Ian may override).** The pack has no animal sexes, and none are
+   planned: #316's livestock genome carries yield, temper, hardiness, fertility and coat. So "flips the animal's sex"
+   would never have a target. The tonic keeps its stated job, "a breeding line never stalls", by a verb that exists:
+   splashed on an adult animal resting after breeding (vanilla's breeding cooldown), it is ready to breed again now.
+   Drunk, it does this for every resting adult within reach. It doesn't grow the young (that is the growing tonic's
+   verb) and doesn't put an animal in love (feed still does). `AlchemyInstants`, GameTest
+   `turnaboutReadiesARestingBreeder`.
+2. **Coax stays refused.** Its target is a keystone herb's bloom, and the seven keystone herbs are still vanilla
+   placeholder items (`gen_alchemy.py` `ING`: dandelion, blue orchid, fern and so on) with no bloom condition. Rewriting
+   it to grow plants would duplicate bone meal and the hive draught's bees, so it waits for herb blocks that bloom,
+   tracked in #1310; brewed meanwhile, it cues a refusal.

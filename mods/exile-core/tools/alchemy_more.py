@@ -75,7 +75,7 @@ def add(eff, ing):
 
     # -- completing Terraria
     eff("turnabout_draught", D, 2, ["meadowsweet", "chime_lily"], "Turnabout tonic",
-        "Splashed on a penned or tamed animal: it flips the animal's sex, so a breeding line never stalls (Terraria: Genderchange)",
+        "Splashed on a penned or tamed animal resting after breeding: it is ready to breed again, so a breeding line never stalls (Terraria: Genderchange)",
         instant="turnabout", base="milk")
     eff("ruddle", D, 3, ["gravebell", "cinderbloom"], "Ruddle",
         "Deep in the curdle field: three random draughts at once, outside tolerance, and three banes (Terraria: Red Potion)",

@@ -46,9 +46,8 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 /**
  * The instant draughts that need no other system (alchemy_more.py, #718). Drunk, each acts around the drinker; thrown,
  * a player caught in the splash runs {@link #run} and every other creature runs {@link #creature} on itself, so the
- * animal tonics (broody, molt, bellwether) work splashed on a pen. Instants that belong to a system not built yet
- * (turnabout needs animal sexes, coax the keystone herbs) still cue a refusal from
- * {@link AlchemyEffects#instant}.
+ * animal tonics (broody, molt, bellwether, turnabout) work splashed on a pen. Coax waits for keystone herb blocks
+ * that bloom (#58; the herbs are vanilla placeholders) and still cues a refusal from {@link AlchemyEffects#instant}.
  */
 final class AlchemyInstants {
     private static final int RAINMAKER_TICKS = 20 * 180;
@@ -122,6 +121,11 @@ final class AlchemyInstants {
                 return blink(player);
             }
             case "ruddle" -> ruddle(player);
+            case "turnabout" -> {   // the pack has no animal sexes (#316's genome has none): a resting breeder is ready again
+                boolean any = false;
+                for (Animal a : level.getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r))) any |= creature(a, action, grade);
+                return any;
+            }
             case "broody", "molt" -> {
                 for (Animal a : level.getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r))) creature(a, action, grade);
             }
@@ -151,6 +155,10 @@ final class AlchemyInstants {
                 return molt(a);
             }
             case "bellwether" -> BELLWETHERS.put(a, now + BELLWETHER_TICKS);
+            case "turnabout" -> {
+                if (a.getAge() <= 0) return false;   // a baby (below 0) or already ready to breed (0)
+                a.setAge(0);
+            }
             case "grow_up" -> {
                 if (a.isBaby()) a.setAge(0);
             }
