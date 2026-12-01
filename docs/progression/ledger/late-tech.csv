@@ -637,7 +637,7 @@ celestech,celestech:stellar_lithium,Stellar Lithium,item,9,Engineering 65; star 
 celestech,celestech:stellar_matter,Stellar Matter,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:stellar_ramp,Stellar Ramp,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:stellar_slag,Stellar Slag,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:superconductor,Superconductor,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,keep,none,,"Wave 3, kept: a crafting part of the stellar tier; oritech:superconductor is an energy cable block."
+celestech,celestech:superconductor,Superconductor,item,8,Act material,,,,merge,datapack,oritech:superconductor,"Ian, 2026-12-01 (#1367): one superconductor. Every CelesTech recipe takes Oritech's (merge_item.py); the stellar foundry's copper route is off, so Oritech's Act 8 recipe is the only way."
 celestech,celestech:superconductor_cable,Superconductor Cable,block,-,none,,,,cut,datapack,oritech:superconductor,One-mod rule: the job is already done by oritech:superconductor.
 celestech,celestech:supernova_chamber,Supernova Chamber,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:surveillance_beacon,Surveillance Beacon,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,

@@ -1,0 +1,29 @@
+{
+  "energia": 4000,
+  "entradas": [
+    {
+      "count": 1,
+      "item": "celestech:containment_cell_4"
+    },
+    {
+      "count": 4,
+      "item": "celestech:neutronium"
+    },
+    {
+      "count": 4,
+      "item": "oritech:superconductor"
+    }
+  ],
+  "pasos": [
+    "ensamblar",
+    "soldar",
+    "cargar",
+    "calibrar"
+  ],
+  "salida": {
+    "count": 1,
+    "id": "celestech:containment_cell_5"
+  },
+  "tier": 5,
+  "type": "celestech:fabricador"
+}

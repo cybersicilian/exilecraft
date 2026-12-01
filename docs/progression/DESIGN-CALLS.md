@@ -4145,3 +4145,8 @@ Ian answered the content pass's question cards on 1 Dec 2026.
    `forgery` block of `money.json`, the `COUNTERFEIT` relationship event, the recipe, model, texture and lang. Core's
    `Purse.refuse` stays as a general hook (no consumer today; its GameTest uses its own stand-in), so a later refused
    coin needs no new code. The ledger row goes, since the item no longer exists.
+2. **One superconductor: CelesTech's merges into Oritech's (#1367, item 4).** Ian took the default. The old reason to
+   keep both ("Oritech's is an energy cable block") went with #1104, which made Oritech's a crafting part. All 68
+   CelesTech recipes that took `celestech:superconductor` take `oritech:superconductor` (`merge_item.py`), and the
+   stellar foundry's two-copper route (`celestech:fundicion/superconductor`) is off, so Oritech's Act 8 recipe is the
+   only way to make one: a second, cheaper route at Act 9 would be a second job for the same part.

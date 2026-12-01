@@ -8658,6 +8658,10 @@
       "required": false
     },
     {
+      "id": "celestech:superconductor",
+      "required": false
+    },
+    {
       "id": "celestech:superconductor_cable",
       "required": false
     },

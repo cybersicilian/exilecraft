@@ -1,0 +1,29 @@
+{
+  "energia": 4000,
+  "entradas": [
+    {
+      "count": 1,
+      "item": "celestech:recycling_chip_2"
+    },
+    {
+      "count": 1,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 2,
+      "item": "celestech:iridium_alloy"
+    }
+  ],
+  "pasos": [
+    "ensamblar",
+    "soldar",
+    "cargar",
+    "calibrar"
+  ],
+  "salida": {
+    "count": 1,
+    "id": "celestech:recycling_chip_3"
+  },
+  "tier": 5,
+  "type": "celestech:fabricador"
+}

@@ -1,0 +1,34 @@
+{
+  "energia": 1000,
+  "entradas": [
+    {
+      "count": 4,
+      "item": "celestech:neutronium"
+    },
+    {
+      "count": 8,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 8,
+      "item": "celestech:plasma_conduit"
+    },
+    {
+      "count": 8,
+      "item": "celestech:stellar_diamond"
+    },
+    {
+      "count": 8,
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_impulso_3"
+      }
+    }
+  ],
+  "ticks": 1200,
+  "type": "celestech:implant_table"
+}

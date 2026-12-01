@@ -13583,7 +13583,7 @@
 ["late-tech","celestech:stellar_matter","Stellar Matter","item",9,"Engineering 65; star matter (the stellar tier)","gate","engineering","65","",""],
 ["late-tech","celestech:stellar_ramp","Stellar Ramp","block",9,"Engineering 65; star matter (the stellar tier)","gate","engineering","65","",""],
 ["late-tech","celestech:stellar_slag","Stellar Slag","item",9,"Engineering 65; star matter (the stellar tier)","gate","engineering","65","",""],
-["late-tech","celestech:superconductor","Superconductor","item",9,"Engineering 65; star matter (the stellar tier)","keep","engineering","65","",""],
+["late-tech","celestech:superconductor","Superconductor","item",8,"Act material","merge","","","","oritech:superconductor"],
 ["late-tech","celestech:superconductor_cable","Superconductor Cable","block",null,"none","cut","","","","oritech:superconductor"],
 ["late-tech","celestech:supernova_chamber","Supernova Chamber","block",9,"Engineering 65; star matter (the stellar tier)","gate","engineering","65","",""],
 ["late-tech","celestech:surveillance_beacon","Surveillance Beacon","item",9,"Engineering 65; star matter (the stellar tier)","gate","engineering","65","",""],

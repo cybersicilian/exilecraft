@@ -1,0 +1,38 @@
+{
+  "energia": 400,
+  "entradas": [
+    {
+      "count": 2,
+      "item": "celestech:iridium_alloy"
+    },
+    {
+      "count": 2,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 2,
+      "item": "celestech:stellar_diamond"
+    },
+    {
+      "count": 2,
+      "item": "celestech:plasma_conduit"
+    },
+    {
+      "count": 2,
+      "item": "celestech:battery_cell_1"
+    },
+    {
+      "count": 4,
+      "tag": "c:ingots/lithium"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_nanomedicina_2"
+      }
+    }
+  ],
+  "ticks": 900,
+  "type": "celestech:implant_table"
+}

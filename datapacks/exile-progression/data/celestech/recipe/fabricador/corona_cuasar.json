@@ -1,0 +1,37 @@
+{
+  "energia": 2000,
+  "entradas": [
+    {
+      "count": 4,
+      "item": "celestech:kilonova_gold"
+    },
+    {
+      "count": 2,
+      "item": "celestech:exotic_matter"
+    },
+    {
+      "count": 2,
+      "item": "celestech:quantum_circuit"
+    },
+    {
+      "count": 1,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 1,
+      "item": "celestech:neutronium"
+    }
+  ],
+  "pasos": [
+    "ensamblar",
+    "soldar",
+    "cargar",
+    "calibrar"
+  ],
+  "salida": {
+    "count": 1,
+    "id": "celestech:quasar_crown"
+  },
+  "tier": 5,
+  "type": "celestech:fabricador"
+}

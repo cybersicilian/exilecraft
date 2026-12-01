@@ -1,0 +1,38 @@
+{
+  "energia": 1000,
+  "entradas": [
+    {
+      "count": 4,
+      "item": "celestech:neutronium"
+    },
+    {
+      "count": 8,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 8,
+      "item": "celestech:plasma_conduit"
+    },
+    {
+      "count": 8,
+      "item": "celestech:stellar_diamond"
+    },
+    {
+      "count": 4,
+      "item": "celestech:containment_crystal"
+    },
+    {
+      "count": 4,
+      "tag": "c:plates/steel"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_blindaje_antiexplosion_3"
+      }
+    }
+  ],
+  "ticks": 1200,
+  "type": "celestech:implant_table"
+}
