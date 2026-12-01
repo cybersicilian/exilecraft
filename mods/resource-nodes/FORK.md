@@ -143,6 +143,8 @@ fork").
    resource scanner and `/findnode` read it. GameTests (`gametest/NodePlacementGameTest`, written 2026-11-30, not yet
    run): the ore-node feature turns a listed ore into its node, and a loaded node is found until it leaves the world.
 
+10. **Load order for custom nodes.** Custom nodes resolve their `ready_block` and output while blocks register, so `neoforge.mods.toml` declares optional `ordering="AFTER"` dependencies on the mods whose ores the pack's nodes wrap (Create, Exile Wilderness, Oritech, TFMG, Chemlib). Without it, alphabetical order put `jd_resource_nodes` before `oritech` and `tfmg`, and the nickel and lead nodes fell back to stone.
+
 ## Still to do (follow-ups)
 
 - **Done 2026-11-30:** the pressurizer's recipe (`tools/progression/big_recipes/jd_resource_nodes.json`), the ledger
