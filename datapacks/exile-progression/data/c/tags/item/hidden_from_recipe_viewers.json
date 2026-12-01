@@ -53398,6 +53398,90 @@
       "required": false
     },
     {
+      "id": "trailandtales_delight:bamboo_basket_covered",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:big_wooden_spoon_filled",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cheese_slice",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_blossom",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_curd_block",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_iron_knife",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:crimson_crystal_ingot",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:crimson_crystal_knife",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:curd_block",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cyan_crystal_ingot",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cyan_crystal_knife",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:enchanted_golden_crystal_crabapple",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:mud_stove",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:mud_stove_on",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:pottery_bowl",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:pottery_cooking_pot",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:sniffer_eggshell_knife",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:sniffer_eggshell_slice",
+      "required": false
+    },
+    {
       "id": "twilightforest:adherent_spawn_egg",
       "required": false
     },

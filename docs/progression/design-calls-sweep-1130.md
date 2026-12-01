@@ -1150,3 +1150,25 @@ Defaults taken (no card) for Terra Curio's 181 ids (`ledger/accessories.csv`): 2
    sweetheart necklace, obsidian horseshoe, obsidian shield, hero and frozen shields, moon shell, Ambhipian boots, GPS,
    R.E.K. 3000, Goblin Tech, fish finder, PDA) are `hook` rows for stump combination recipes (#1298); each part works
    alone meanwhile.
+
+## Trail&Tales Delight into the food family (#1296)
+
+1. **Its verb is cooking the 1.20 finds** (cherry blossom, pitcher pods and taro, torchflower seeds, sniffer eggs, the
+   crystal crabapple and lantern fruit) at Act 1 on Farmer's Delight's pot, board and fire, Cooking 5. The golden fruit
+   (golden crystal crabapple, golden lantern fruit) are Act 2, Cooking 10, beside the golden apple. Nutrition is in
+   `exile/foods/trailandtales_delight.json`, read from the recipes by `dish_stats.Kitchen` with produce rows set by
+   hand. Eat effects are stripped (`exile/food_effect_strip/trailandtales_delight.json`).
+2. **One cheese.** Expanded Delight's cask is the cheese verb, so Trail&Tales' cheese wheel and slice merge into it.
+   Its second road, a curd block aged in the dark, is cut (`curd_block`, `cherry_curd_block`), and the cherry cheese
+   wheel and slice merge into the plain ones. Merging rather than cutting them leaves no recipe that makes or needs a
+   cut item.
+3. **One stove, one pot, one knife.** The mud stove and the pottery cooking pot are cut in favour of Farmer's Delight's
+   stove and cooking pot. The four knives and the two fruit "crystal ingots" that make two of them are cut: the
+   Tinkers' dagger is the pack's knife, and fruit is not a metal (rule 7). The enchanted golden crystal crabapple is cut
+   (the enchanted golden apple is the one notch-apple). The pottery bowl merges into the bowl.
+4. **The ice bucket stays** as the pack's churned ice cream: a mix poured in, the bucket kept cold, scooped with the big
+   wooden spoon. The spoon's recipe takes a plank for the wooden shovel the gear family cuts
+   (`datapacks/exile-progression/data/trailandtales_delight/recipe/big_wooden_spoon.json`).
+5. **The crystal-wood tree** keeps its wood set (Logging 1, carpentry bench) and its cabinet (Construction 5) as one
+   more wood. The sniffer eggshell knife is cut with the knives. The eggshell slice, the cherry-blossom block and the
+   spoon's and basket's model states are hidden.

@@ -23967,6 +23967,909 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "trailandtales_delight:ancient_coffee",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:ancient_fruit_salad",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:ancient_popcorn",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:apple_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:apple_ice_cream_mix",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:baked_pitcher_pod",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:baked_torchflower_seeds",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:bamboo_basket",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:bamboo_basket_covered",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "trailandtales_delight:bamboo_basket_with_cherry_blossom",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:bamboo_tube_rice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:bamboo_tube_rice_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:big_wooden_spoon",
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 1,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "trailandtales_delight:big_wooden_spoon_filled",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "trailandtales_delight:bucket_apple_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:bucket_crystal_crabapple_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:bucket_glow_berry_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:bucket_lantern_fruit_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:bucket_milk_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:bucket_rice_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:bucket_sour_crystal_crabapple_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:bucket_sweet_berry_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:budding_crystal_crabapple",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:budding_lantern_fruit",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:candied_crystal_crabapple",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:cheese_slice",
+      "act": 2,
+      "change": "merge"
+    },
+    {
+      "id": "trailandtales_delight:cheese_wheel",
+      "act": 2,
+      "change": "merge"
+    },
+    {
+      "id": "trailandtales_delight:cherry_blossom",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "trailandtales_delight:cherry_cake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:cherry_cake_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:cherry_cheese_pie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:cherry_cheese_pie_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:cherry_cheese_slice",
+      "act": 2,
+      "change": "merge"
+    },
+    {
+      "id": "trailandtales_delight:cherry_cheese_wheel",
+      "act": 2,
+      "change": "merge"
+    },
+    {
+      "id": "trailandtales_delight:cherry_curd_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:cherry_iron_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:cherry_petal",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "trailandtales_delight:cherry_petal_tea",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:cooked_pitcher_taro",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:cooked_sniffer_egg_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:crimson_crystal_ingot",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:crimson_crystal_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_cider",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_freshcut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_ice_cream_mix",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_pie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_pie_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_puree",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_seeds",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:crystal_crabapple_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:crystal_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_sapling",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_boat",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_button",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_cabinet",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_chest_boat",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_door",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_fence",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_fence_gate",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_hanging_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_log",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_planks",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_pressure_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_slab",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_stairs",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_trapdoor",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_wall_hanging_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:crystal_wood_wall_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:curd_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:cyan_crystal_ingot",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:cyan_crystal_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:dried_cherry_petal",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:enchanted_golden_crystal_crabapple",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:fried_sniffer_egg",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:glow_berry_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:glow_berry_ice_cream_mix",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:golden_crystal_crabapple",
+      "act": 2,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:golden_lantern_fruit",
+      "act": 2,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:ice_bucket",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruit",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruit_cheesecake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruit_cheesecake_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruit_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruit_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruit_ice_cream_mix",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruit_seeds",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruits",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:milk_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:milk_ice_cream_mix",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:mixed_crystal_crabapple_salad",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:mud_stove",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:mud_stove_on",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:pitcher_plant",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:pitcher_plant_tea",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:pitcher_taro",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "trailandtales_delight:pitcher_taro_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 1,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "trailandtales_delight:potted_crystal_sapling",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:pottery_bowl",
+      "act": 1,
+      "change": "merge"
+    },
+    {
+      "id": "trailandtales_delight:pottery_cooking_pot",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:raw_bamboo_tube_rice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:rice_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:rice_ice_cream_mix",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:sniffer_egg_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:sniffer_egg_soup_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:sniffer_eggshell",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:sniffer_eggshell_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "trailandtales_delight:sniffer_eggshell_slice",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "trailandtales_delight:sour_crystal_crabapple_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:sour_crystal_crabapple_ice_cream_mix",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:stripped_crystal_wood",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:stripped_crystal_wood_log",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "trailandtales_delight:stuffed_sniffer_egg",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:stuffed_sniffer_egg_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:sweet_berry_ice_cream",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:sweet_berry_ice_cream_mix",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "trailandtales_delight:ice_bucket"
+    },
+    {
+      "id": "trailandtales_delight:torchflower_tea",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "trailandtales_delight:unripe_crystal_crabapple",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "trailandtales_delight:unripe_crystal_crabapple_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
       "id": "ubesdelight:arroz_caldo",
       "act": 1,
       "change": "keep",
