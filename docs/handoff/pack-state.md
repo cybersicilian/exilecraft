@@ -15,6 +15,9 @@
 5. [Merged branches' status (2026-11-29)](pack-state/05-merged-branches-status-2026-11-29.md)
 6. [Moved from HANDOFF.md Current state (2026-11-29, third pass)](pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md)
 7. [Moved from HANDOFF.md Open work (2026-11-29, third pass)](pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md)
+21. [Moved from HANDOFF.md Current state (2026-12-01)](pack-state/21-moved-from-handoffmd-current-state-2026-12-01.md)
+22. [MineTorio and ore changes (2026-11-30)](pack-state/22-minetorio-2026-11-30.md)
+23. [Moved from HANDOFF.md Current state (2026-12-01, second pass)](pack-state/23-moved-from-handoffmd-current-state-2026-12-01-second-pass.md)
 
 
 ## Current state detail, 2026-11-29
