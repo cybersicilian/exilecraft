@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.geo;
 
 import com.cybersicilian.exile_wilderness.geo.Terrain.Ground;
+import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
+import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -63,13 +65,20 @@ public final class Geography {
     private static final int NAMES_CACHE = 512;
 
     public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor) {
+        this(seed, cells, terrain, voices, config, executor, () -> null);
+    }
+
+    /** @param planned the drainage plan's streams and lakes, or null while there is none (geo/drainage/Watercourses) */
+    public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor,
+                     Supplier<Watercourses> planned) {
         this.seed = seed;
         this.regions = new Regions(seed, cells, terrain, config.regionSize(), config.regionGrid());
         this.terrain = terrain;
         this.voices = voices;
         this.config = config;
         this.executor = executor;
-        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor);
+        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor,
+                new PlannedWater(seed, cells, voices, planned));
     }
 
     public Regions regions() {
@@ -181,6 +190,9 @@ public final class Geography {
         long h = Seeded.hash(seed, x >> 4, z >> 4, 0x5E77);
         Set<String> out = new LinkedHashSet<>();
         WaterBody river = nearest(x, z, WaterBody.Kind.RIVER, 96);
+        if (river == null) {
+            river = nearest(x, z, WaterBody.Kind.STREAM, 64); // a village on a brook takes its name as one on a river
+        }
         if (river != null) {
             addForms(out, voices.get(river.voice()), "settlement_river", river.stem(), h);
         }
@@ -300,6 +312,9 @@ public final class Geography {
         }
         if (patterns.stream().anyMatch(p -> p.contains("{river}"))) {
             WaterBody river = nearest(x, z, WaterBody.Kind.RIVER, 64);
+            if (river == null) {
+                river = nearest(x, z, WaterBody.Kind.STREAM, 48);
+            }
             if (river != null) {
                 tokens.put("river", river.name());
             }

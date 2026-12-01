@@ -4,6 +4,9 @@ import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.block.StreamWaterBlock;
+import com.cybersicilian.exile_wilderness.block.WildBlocks;
+import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,14 +25,16 @@ import net.neoforged.neoforge.common.Tags;
  * stands. Per column, from the plan (Channel.Columns) and the ground as it is:
  * <ul>
  *   <li>a lake fills its basin's low ground with still water up to its top;</li>
- *   <li>a stream runs at its planned top, or level with the ground where the ground is lower; with no more than
+ *   <li>a stream runs at its planned top, or level with the ground where the ground is lower, as running water
+ *   (StreamWaterBlock) turned the way the plan runs; with no more than
  *   tunnel_cover blocks over that, the ground is cut open above it, deeper than that it runs in a tunnel with
  *   headroom; under standing water it only deepens the bed;</li>
  *   <li>water is never left against open air or another fluid off the plan: such a neighbour is sealed with the
  *   local ground (a low levee down to the ground under it), so nothing spills when the chunk wakes. Where a stream
  *   steps down to a lower reach, the upper water is set to flow, so the step falls.</li>
  * </ul>
- * A column holding anything not natural ground (a structure) is left alone.
+ * A column holding anything not natural ground (a structure) is left alone. Then {@link Banks} slopes the land beside
+ * open streams down to them.
  */
 final class Carve {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
@@ -39,7 +44,7 @@ final class Carve {
     }
 
     /** The ground a column stands on: its top solid block, and whether water or ice stands over it. */
-    private record Ground(int top, boolean wet) {
+    record Ground(int top, boolean wet) {
         static Ground read(WorldGenLevel level, int x, int z, BlockPos.MutableBlockPos m) {
             int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
             int floor = level.getMinBuildHeight();
@@ -64,6 +69,8 @@ final class Carve {
         final LongOpenHashSet buried = new LongOpenHashSet();
         final LongOpenHashSet surface = new LongOpenHashSet();
         final LongOpenHashSet beds = new LongOpenHashSet();
+        /** The stream's heading at each of its water blocks; water not here (a lake, a pond's fill) is still. */
+        final Long2ByteOpenHashMap headings = new Long2ByteOpenHashMap();
 
         boolean holds(long p) {
             return water.contains(p) || open.contains(p) || buried.contains(p);
@@ -83,19 +90,22 @@ final class Carve {
                 if (cols.level[k] == DrainagePlan.DRY && cols.lake[k] == DrainagePlan.DRY) {
                     continue;
                 }
-                if (column(level, x, z, cols.level[k], Math.max(1, cols.depth[k]), cols.lake[k], config, floorY, work, m)) {
+                if (column(level, x, z, cols.level[k], Math.max(1, cols.depth[k]), cols.lake[k], cols.flow[k], config,
+                        floorY, work, m)) {
                     columns++;
                 }
             }
         }
         if (columns == 0) {
-            return 0;
+            return Banks.slope(level, chunk, cols, config); // a stream just past the chunk may still slope its banks
         }
         letForeignWaterIn(level, cols, work, m);
         for (long p : work.water) {
             BlockState s = level.getBlockState(m.set(p));
             if (!s.is(BlockTags.LOGS)) {
-                level.setBlock(m, WATER, 2);
+                byte heading = work.headings.getOrDefault(p, (byte) -1);
+                level.setBlock(m, heading < 0 ? WATER
+                        : WildBlocks.STREAM_WATER.get().defaultBlockState().setValue(StreamWaterBlock.FLOW, (int) heading), 2);
             }
         }
         for (long p : work.open) {
@@ -112,11 +122,11 @@ final class Carve {
         lay(level, work, m);
         fall(level, cols, work, m);
         freeze(level, work, m);
-        return columns;
+        return columns + Banks.slope(level, chunk, cols, config);
     }
 
-    private static boolean column(WorldGenLevel level, int x, int z, int lvl, int depth, int lake, DrainageConfig config,
-                                  int floorY, Work work, BlockPos.MutableBlockPos m) {
+    private static boolean column(WorldGenLevel level, int x, int z, int lvl, int depth, int lake, byte heading,
+                                  DrainageConfig config, int floorY, Work work, BlockPos.MutableBlockPos m) {
         Ground g = Ground.read(level, x, z, m);
         int top = g.top();
         boolean wet = g.wet();
@@ -146,7 +156,11 @@ final class Carve {
             return true;
         }
         for (int y = bed; y <= waterTop; y++) {
-            work.water.add(BlockPos.asLong(x, y, z));
+            long p = BlockPos.asLong(x, y, z);
+            work.water.add(p);
+            if (heading >= 0) {
+                work.headings.put(p, heading);
+            }
         }
         if (buried) {
             for (int y = waterTop + 1; y <= ceiling; y++) {
@@ -166,7 +180,7 @@ final class Carve {
     }
 
     /** Ground the carving may change: the land itself, plants, snow, ice and water, never what something built. */
-    private static boolean natural(BlockState s) {
+    static boolean natural(BlockState s) {
         return s.isAir() || s.canBeReplaced() || !s.getFluidState().isEmpty()
                 || s.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.ORES)
                 || s.is(Tags.Blocks.GRAVELS) || s.is(Tags.Blocks.SANDS) || s.is(BlockTags.DIRT)

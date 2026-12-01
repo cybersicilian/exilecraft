@@ -71,7 +71,7 @@
     ]
   },
   "discovery_xp": {
-    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks; named landform sites, #1038, from their one-in-N-chunks rarities over the biomes that hold them, small and many, so a fortieth of a region each); refine with a census. ring_step: each ring out is worth that much more. first_bonus: first on the server adds this share.",
+    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks; named landform sites, #1038, from their one-in-N-chunks rarities over the biomes that hold them, small and many, so a fortieth of a region each); refine with a census. The drainage plan's streams, rivers and lakes (geo/drainage/Watercourses) are estimated from seed 2027's plan: 803 courses (30 of them rivers) and 223 lakes over the 299 km2 inside the border. ring_step: each ring out is worth that much more. first_bonus: first on the server adds this share.",
     "level_99_xp": 13034431,
     "budget_multiple": 2.0,
     "first_bonus": 0.5,
@@ -83,11 +83,15 @@
       },
       "river": {
         "weight": 2,
-        "per_km2": 1.7
+        "per_km2": 1.8
+      },
+      "stream": {
+        "weight": 0.25,
+        "per_km2": 2.6
       },
       "lake": {
         "weight": 1,
-        "per_km2": 0.4
+        "per_km2": 1.1
       },
       "peak": {
         "weight": 3,

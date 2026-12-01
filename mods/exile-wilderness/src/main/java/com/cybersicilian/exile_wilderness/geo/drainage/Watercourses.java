@@ -1,0 +1,321 @@
+package com.cybersicilian.exile_wilderness.geo.drainage;
+
+import com.cybersicilian.exile_wilderness.geo.WaterBody.Kind;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * The plan's water cut into bodies that can carry a name, for the place index (geo/WaterIndex).
+ * <ul>
+ *   <li>A <b>course</b> is one stream from its source to where it ends: the sea, a lake, or the bigger stream it joins.
+ *   At every fork the branch that gathers the most rain keeps the course; the others are courses of their own that end
+ *   there. A course that has gathered {@code riverArea} cells of rain by its end is a river, the rest streams.</li>
+ *   <li>A <b>lake</b> is one connected run of cells under the same lake top that the carving floods. Water the terrain
+ *   already had (sea-level water shut in by land) is left to the place index's own trace.</li>
+ * </ul>
+ * A course's id is its last cell, a lake's its first cell in grid order, so ids and names depend only on the plan.
+ * Pure: no Minecraft types.
+ */
+public final class Watercourses {
+    public static final int NONE = -1;
+    /** Points along a course or over a lake, this many blocks apart. */
+    public static final int STEP = 16;
+
+    /** One body: what it is (STREAM, RIVER or LAKE) and its id (a course's last cell, a lake's first). */
+    public record Ref(Kind kind, int id) {
+    }
+
+    /**
+     * A body's shape: where to name it from (its anchor), a point near its middle, points along it every STEP blocks,
+     * and its length in blocks (a course's run; a lake's breadth, roughly).
+     */
+    public record Shape(Ref ref, int anchorX, int anchorZ, int midX, int midZ, int[] xs, int[] zs, int length) {
+    }
+
+    private final Channel channel;
+    private final DrainagePlan plan;
+    private final DrainageGrid grid;
+    private final double riverArea;
+    private final int[] course;
+    private final int[] lake;
+    /** The cell upstream that keeps a cell's course (its main branch), or NONE at the source. */
+    private final int[] upstream;
+
+    private Watercourses(Channel channel, double riverArea, int[] course, int[] lake, int[] upstream) {
+        this.channel = channel;
+        this.plan = channel.plan();
+        this.grid = plan.grid();
+        this.riverArea = riverArea;
+        this.course = course;
+        this.lake = lake;
+        this.upstream = upstream;
+    }
+
+    public static Watercourses of(Channel channel, double riverArea) {
+        DrainagePlan plan = channel.plan();
+        int n = plan.grid().cells();
+        int[] upstream = new int[n];
+        Arrays.fill(upstream, NONE);
+        for (int c = 0; c < n; c++) {
+            int p = plan.parent(c);
+            if (stream(plan, c) && p >= 0 && stream(plan, p)) {
+                int u = upstream[p];
+                if (u == NONE || plan.catchment(c) > plan.catchment(u)) {
+                    upstream[p] = c;
+                }
+            }
+        }
+        int[] course = new int[n];
+        Arrays.fill(course, NONE);
+        int[] path = new int[64];
+        for (int c = 0; c < n; c++) {
+            if (!stream(plan, c) || course[c] != NONE) {
+                continue;
+            }
+            int size = 0;
+            int end;
+            for (int x = c; ; ) {
+                if (size == path.length) {
+                    path = Arrays.copyOf(path, size * 2);
+                }
+                path[size++] = x;
+                int p = plan.parent(x);
+                if (p < 0 || !stream(plan, p) || upstream[p] != x) {
+                    end = x;
+                    break;
+                }
+                if (course[p] != NONE) {
+                    end = course[p];
+                    break;
+                }
+                x = p;
+            }
+            for (int k = 0; k < size; k++) {
+                course[path[k]] = end;
+            }
+        }
+        return new Watercourses(channel, riverArea, course, lakes(plan), upstream);
+    }
+
+    /** True where the plan runs a stream: wet, and not still water in a lake. */
+    private static boolean stream(DrainagePlan plan, int c) {
+        return plan.wet(c) && (plan.lake(c) == DrainagePlan.DRY || plan.level(c) < plan.lake(c));
+    }
+
+    private static boolean flooded(DrainagePlan plan, int c) {
+        return plan.lake(c) != DrainagePlan.DRY && plan.grid().top(c) < plan.lake(c);
+    }
+
+    /** Each flooded cell's lake id, NONE for the rest and for water the terrain already had. */
+    private static int[] lakes(DrainagePlan plan) {
+        DrainageGrid g = plan.grid();
+        int n = g.cells();
+        int[] lake = new int[n];
+        Arrays.fill(lake, NONE);
+        boolean[] seen = new boolean[n];
+        for (int c = 0; c < n; c++) {
+            if (seen[c] || !flooded(plan, c)) {
+                continue;
+            }
+            int[] run = run(plan, c, seen);
+            boolean own = true;
+            for (int k : run) {
+                own &= !g.water(k);
+            }
+            if (own) {
+                for (int k : run) {
+                    lake[k] = c;
+                }
+            }
+        }
+        return lake;
+    }
+
+    /** The flooded cells joined to start under the same lake top. */
+    private static int[] run(DrainagePlan plan, int start, boolean[] seen) {
+        DrainageGrid g = plan.grid();
+        int top = plan.lake(start);
+        ArrayDeque<Integer> queue = new ArrayDeque<>();
+        List<Integer> out = new ArrayList<>();
+        queue.add(start);
+        seen[start] = true;
+        while (!queue.isEmpty()) {
+            int k = queue.poll();
+            out.add(k);
+            int i = g.col(k);
+            int j = g.row(k);
+            for (int dj = -1; dj <= 1; dj++) {
+                for (int di = -1; di <= 1; di++) {
+                    if ((di != 0 || dj != 0) && g.inside(i + di, j + dj)) {
+                        int nb = g.index(i + di, j + dj);
+                        if (!seen[nb] && flooded(plan, nb) && plan.lake(nb) == top) {
+                            seen[nb] = true;
+                            queue.add(nb);
+                        }
+                    }
+                }
+            }
+        }
+        return out.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    public Channel channel() {
+        return channel;
+    }
+
+    private Ref courseRef(int id) {
+        return new Ref(plan.catchment(id) >= riverArea ? Kind.RIVER : Kind.STREAM, id);
+    }
+
+    /** The body a cell's water belongs to, or null for a dry cell. */
+    public Ref of(int cell) {
+        if (cell < 0) {
+            return null;
+        }
+        if (course[cell] != NONE) {
+            return courseRef(course[cell]);
+        }
+        return lake[cell] != NONE ? new Ref(Kind.LAKE, lake[cell]) : null;
+    }
+
+    /** The body whose water is at (x, z) or within margin blocks of it, nearest first; null when there is none. */
+    public Ref at(int x, int z, int margin) {
+        Channel.Columns cols = channel.paint(x - margin, z - margin, 2 * margin + 1, 2 * margin + 1);
+        Ref best = null;
+        int bestD = Integer.MAX_VALUE;
+        for (int dz = -margin; dz <= margin; dz++) {
+            for (int dx = -margin; dx <= margin; dx++) {
+                int d = dx * dx + dz * dz;
+                if (d >= bestD) {
+                    continue;
+                }
+                int k = cols.index(x + dx, z + dz);
+                Ref r = null;
+                if (cols.level[k] != DrainagePlan.DRY && cols.owner[k] >= 0 && course[cols.owner[k]] != NONE) {
+                    r = courseRef(course[cols.owner[k]]);
+                } else if (cols.lake[k] != DrainagePlan.DRY) {
+                    int c = channel.cellAt(x + dx, z + dz);
+                    r = c >= 0 && lake[c] != NONE ? new Ref(Kind.LAKE, lake[c]) : null;
+                }
+                if (r != null) {
+                    best = r;
+                    bestD = d;
+                }
+            }
+        }
+        return best;
+    }
+
+    /** The nearest body of a kind within radius of (x, z), by its cells' nodes; null when there is none. */
+    public Ref nearest(int x, int z, Kind kind, int radius) {
+        Ref best = null;
+        double bestD = (double) radius * radius;
+        for (int c : cellsNear(x, z, radius)) {
+            Ref r = of(c);
+            if (r == null || r.kind() != kind) {
+                continue;
+            }
+            double[] p = channel.node(c);
+            double d = (p[0] - x) * (p[0] - x) + (p[1] - z) * (p[1] - z);
+            if (d <= bestD) {
+                best = r;
+                bestD = d;
+            }
+        }
+        return best;
+    }
+
+    /** Every body with a cell within radius of (cx, cz). */
+    public Set<Ref> within(int cx, int cz, int radius) {
+        Set<Ref> out = new LinkedHashSet<>();
+        for (int c : cellsNear(cx, cz, radius)) {
+            Ref r = of(c);
+            if (r != null) {
+                out.add(r);
+            }
+        }
+        return out;
+    }
+
+    private int[] cellsNear(int x, int z, int radius) {
+        int i0 = Math.max(0, grid.cellOf(x - radius));
+        int i1 = Math.min(grid.size() - 1, grid.cellOf(x + radius));
+        int j0 = Math.max(0, grid.cellOf(z - radius));
+        int j1 = Math.min(grid.size() - 1, grid.cellOf(z + radius));
+        double r2 = (double) radius * radius + (double) grid.cell() * grid.cell();
+        int[] out = new int[Math.max(0, (i1 - i0 + 1) * (j1 - j0 + 1))];
+        int size = 0;
+        for (int j = j0; j <= j1; j++) {
+            for (int i = i0; i <= i1; i++) {
+                double dx = grid.centre(i) - x;
+                double dz = grid.centre(j) - z;
+                if (dx * dx + dz * dz <= r2) {
+                    out[size++] = grid.index(i, j);
+                }
+            }
+        }
+        return Arrays.copyOf(out, size);
+    }
+
+    /** A course's cells from its end up to its source. */
+    public int[] cells(int courseId) {
+        int[] out = new int[16];
+        int size = 0;
+        for (int x = courseId; x != NONE && course[x] == courseId; x = upstream[x]) {
+            if (size == out.length) {
+                out = Arrays.copyOf(out, size * 2);
+            }
+            out[size++] = x;
+        }
+        return Arrays.copyOf(out, size);
+    }
+
+    /** A body's shape: a course traced node to node from its end, a lake by its cells' centres. */
+    public Shape shape(Ref ref) {
+        List<int[]> points = new ArrayList<>();
+        int length;
+        int[] mid;
+        double[] anchor;
+        if (ref.kind() == Kind.LAKE) {
+            int[] run = run(plan, ref.id(), new boolean[grid.cells()]);
+            for (int c : run) {
+                points.add(new int[] {(int) Math.floor(grid.centre(grid.col(c))), (int) Math.floor(grid.centre(grid.row(c)))});
+            }
+            length = (int) Math.round(Math.sqrt(run.length) * grid.cell());
+            mid = points.get(points.size() / 2);
+            anchor = new double[] {grid.centre(grid.col(ref.id())), grid.centre(grid.row(ref.id()))};
+        } else {
+            int[] cells = cells(ref.id());
+            double run = 0;
+            double[] prev = channel.node(cells[0]);
+            points.add(new int[] {(int) Math.floor(prev[0]), (int) Math.floor(prev[1])});
+            double carry = 0;
+            for (int k = 1; k < cells.length; k++) {
+                double[] next = channel.node(cells[k]);
+                double seg = Math.hypot(next[0] - prev[0], next[1] - prev[1]);
+                for (double s = STEP - carry; s <= seg; s += STEP) {
+                    double t = s / seg;
+                    points.add(new int[] {(int) Math.floor(prev[0] + (next[0] - prev[0]) * t),
+                            (int) Math.floor(prev[1] + (next[1] - prev[1]) * t)});
+                }
+                carry = (carry + seg) % STEP;
+                run += seg;
+                prev = next;
+            }
+            length = (int) Math.round(Math.max(run, STEP));
+            mid = points.get(points.size() / 2);
+            anchor = channel.node(ref.id());
+        }
+        int[] xs = new int[points.size()];
+        int[] zs = new int[points.size()];
+        for (int k = 0; k < xs.length; k++) {
+            xs[k] = points.get(k)[0];
+            zs[k] = points.get(k)[1];
+        }
+        return new Shape(ref, (int) Math.floor(anchor[0]), (int) Math.floor(anchor[1]), mid[0], mid[1], xs, zs, length);
+    }
+}

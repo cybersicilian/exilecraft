@@ -5024,3 +5024,27 @@ to go underground", then "rework streams reflowing into this system". Calls made
 6. **Fluids stay finite.** Streams are plain water and vanilla's springs stay off (moved from Streams' data pack).
 7. **Open:** microbiome pools join the plan (#1580); named streams, spring heads and river fish (#485, #1039,
    #1582); generated outputs to regenerate (#1583).
+
+## Streams run and have names (#1582, #1579; 2026-12-01)
+
+Ian, 1 Dec, during the drainage boot check: "I need the streams to look like from the stream mod; and I want streams
+and rivers to have names as well". Calls made with defaults (`docs/worldgen.md` § Water):
+
+1. **Streams are running water.** One new block, `exile_wilderness:stream_water` ("Running Water"): plain water that
+   keeps one of sixteen headings, so the flowing texture points downstream and vanilla's own push carries what floats,
+   a ridden boat included. The look is Streams Reflowing's, judged from its gallery; no code of its was read. A source
+   a bucket takes, plain water where it spreads: fluids stay finite. One verb: *carry*.
+2. **Terraced banks.** The land beside an open stream steps down to it a block at a time, out to 5 blocks, so streams
+   sit about a block below their banks in a small valley, never a slot.
+3. **The plan reads the real ground.** The smooth density strayed 16 blocks on average from the pack's ground; the
+   plan now reads the full density (plan cache version 2). Denser streams: 12 cells of rain make one (was 160), widths
+   from `width_area` 160 so small streams stay narrow.
+4. **Every course and lake has a name.** A course runs from its source to where it ends; the bigger branch keeps it at
+   a fork. Courses that gather 200 cells of rain are rivers, the rest streams (new `stream` forms in voices.json:
+   the Ashbrook, Ash Beck, the Ash Burn); lakes as before. The place index asks the plan first, so toasts, map labels,
+   the gazetteer and village names (a brook when no river is near) all use them. Settler river forms lose "brook" and
+   "Beck" to streams.
+5. **Discovery XP counts streams** at weight 0.25 (`stream`, 2.6 per km²); rivers and lakes' densities rise for the
+   plan's (1.8 and 1.1 per km²), estimated from seed 2027's plan; a census may refine them.
+6. **Currents only for river biomes** now; the plan's streams carry by their water. A boat ridden on a river-biome
+   river is still not pushed (#1581).

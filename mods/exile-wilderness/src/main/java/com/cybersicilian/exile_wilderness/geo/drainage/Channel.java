@@ -21,7 +21,10 @@ public final class Channel {
     private final DrainageConfig config;
     private final long seed;
 
-    /** What the plan asks of each column of a box: its water top and depth if a stream runs there, its lake's top. */
+    /**
+     * What the plan asks of each column of a box: its water top, depth and heading if a stream runs there, its lake's
+     * top.
+     */
     public static final class Columns {
         public final int x0;
         public final int z0;
@@ -30,6 +33,10 @@ public final class Channel {
         public final int[] level;
         public final byte[] depth;
         public final int[] lake;
+        /** Which way the stream runs here, one of {@link #HEADINGS} (0 east, counting toward south), or -1. */
+        public final byte[] flow;
+        /** The plan cell whose water runs here (a reach's first half is its upstream cell's), or -1. */
+        public final int[] owner;
 
         public Columns(int x0, int z0, int w, int h) {
             this.x0 = x0;
@@ -39,7 +46,11 @@ public final class Channel {
             level = new int[w * h];
             depth = new byte[w * h];
             lake = new int[w * h];
+            flow = new byte[w * h];
+            owner = new int[w * h];
             java.util.Arrays.fill(level, DrainagePlan.DRY);
+            java.util.Arrays.fill(flow, (byte) -1);
+            java.util.Arrays.fill(owner, -1);
             java.util.Arrays.fill(lake, DrainagePlan.DRY);
         }
 
@@ -57,6 +68,14 @@ public final class Channel {
             }
             return false;
         }
+    }
+
+    /** How many headings a stream's direction is rounded to. */
+    public static final int HEADINGS = 16;
+
+    /** The heading nearest a direction {x, z} (any length): 0 east (+x), counting toward south (+z). */
+    public static byte heading(double x, double z) {
+        return (byte) Math.floorMod(Math.round(Math.atan2(z, x) / (2 * Math.PI / HEADINGS)), HEADINGS);
     }
 
     public Channel(DrainagePlan plan, long seed) {
@@ -164,11 +183,12 @@ public final class Channel {
             if (plan.parent(u) == c && plan.wet(u)) {
                 fed = true;
                 double half = config.halfWidth(plan.catchment(u));
-                reach(mid(node(u), here), here, end, fromLevel, toLevel, half, halfHere, Seeded.hash(seed, i, j, 0xB0 + d), out);
+                reach(mid(node(u), here), here, end, fromLevel, toLevel, half, halfHere, Seeded.hash(seed, i, j, 0xB0 + d),
+                        u, c, out);
             }
         }
         if (!fed) {
-            reach(here, here, end, fromLevel, toLevel, halfHere, halfHere, Seeded.hash(seed, i, j, 0xBF), out);
+            reach(here, here, end, fromLevel, toLevel, halfHere, halfHere, Seeded.hash(seed, i, j, 0xBF), c, c, out);
         }
     }
 
@@ -176,9 +196,12 @@ public final class Channel {
         return new double[] {(a[0] + b[0]) / 2, (a[1] + b[1]) / 2};
     }
 
-    /** One reach: a Bezier from a through control c to b, sampled every half block onto the columns it covers. */
+    /**
+     * One reach: a Bezier from a through control c to b, sampled every half block onto the columns it covers. Its first
+     * half is the water of ownerIn (the cell flowing in), the rest of ownerOut (the cell it runs through).
+     */
     private void reach(double[] a, double[] c, double[] b, int fromLevel, int toLevel, double fromHalf, double toHalf,
-                       long hash, Columns out) {
+                       long hash, int ownerIn, int ownerOut, Columns out) {
         double len = Math.hypot(c[0] - a[0], c[1] - a[1]) + Math.hypot(b[0] - c[0], b[1] - c[1]);
         int steps = Math.max(2, (int) Math.ceil(len / 0.5));
         double bow = (Seeded.unit(hash) * 2 - 1) * config.bow() * grid.cell();
@@ -191,22 +214,29 @@ public final class Channel {
             double tx = 2 * u * (c[0] - a[0]) + 2 * t * (b[0] - c[0]);
             double tz = 2 * u * (c[1] - a[1]) + 2 * t * (b[1] - c[1]);
             double tl = Math.hypot(tx, tz);
+            byte heading = -1;
             if (tl > 1e-9) {
                 double off = bow * Math.sin(Math.PI * t);
                 px += -tz / tl * off;
                 pz += tx / tl * off;
+                heading = heading(tx, tz);
             }
             int lvl = fromLevel - (int) Math.floor(drop * t);
             double half = fromHalf + (toHalf - fromHalf) * t;
-            stamp(px, pz, half, lvl, (byte) DrainageConfig.depth(half), out);
+            stamp(px, pz, half, lvl, (byte) DrainageConfig.depth(half), heading, t < 0.5 ? ownerIn : ownerOut, out);
         }
     }
 
-    private static void stamp(double px, double pz, double half, int lvl, byte depth, Columns out) {
+    /** Marks the columns within half of a point; where reaches overlap, the lower water (further down) sets the heading. */
+    private static void stamp(double px, double pz, double half, int lvl, byte depth, byte heading, int owner,
+                              Columns out) {
         double r2 = Math.max(half * half, 0.3);
         int r = (int) Math.ceil(Math.max(half, 0.6));
         int cx = (int) Math.floor(px);
         int cz = (int) Math.floor(pz);
+        if (cx + r < out.x0 || cz + r < out.z0 || cx - r >= out.x0 + out.w || cz - r >= out.z0 + out.h) {
+            return; // nowhere near the box
+        }
         for (int dz = -r; dz <= r; dz++) {
             for (int dx = -r; dx <= r; dx++) {
                 double ex = cx + dx + 0.5 - px;
@@ -218,8 +248,12 @@ public final class Channel {
                 if (k < 0) {
                     continue;
                 }
-                if (lvl < out.level[k]) {
+                if (lvl <= out.level[k]) {
                     out.level[k] = lvl;
+                    if (heading >= 0) {
+                        out.flow[k] = heading;
+                    }
+                    out.owner[k] = owner;
                 }
                 if (depth > out.depth[k]) {
                     out.depth[k] = depth;

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import com.google.gson.JsonParser;
 import java.io.InputStream;
@@ -41,13 +42,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Drainage {
     static final ResourceLocation CONFIG = ExileWilderness.id("drainage/overworld.json");
     /** Bump when the plan reads the land differently, so cached readings are dropped. */
-    private static final int VERSION = 1;
+    private static final int VERSION = 2; // 2: the surface from the final density, not the smooth one
 
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ExileWilderness.MODID);
     public static final DeferredHolder<Feature<?>, DrainageFeature> FEATURE = FEATURES.register("drainage", DrainageFeature::new);
 
     /** The overworld's plan drawn at block scale, with how it was had. */
-    public record Planned(Channel channel, DrainageConfig config, long millis, boolean cached) {
+    public record Planned(Channel channel, Watercourses courses, DrainageConfig config, long millis, boolean cached) {
         public DrainagePlan plan() {
             return channel.plan();
         }
@@ -99,6 +100,12 @@ public final class Drainage {
     public static Planned now() {
         CompletableFuture<Optional<Planned>> f = pending;
         return f != null && f.isDone() && !f.isCompletedExceptionally() ? f.join().orElse(null) : null;
+    }
+
+    /** The plan's streams and lakes as bodies to name (the place index asks), or null while there is no plan. */
+    public static Watercourses watercourses() {
+        Planned p = now();
+        return p == null ? null : p.courses();
     }
 
     /** True once a plan has been asked for and is still being worked out. */
@@ -167,7 +174,8 @@ public final class Drainage {
             if (!cached) {
                 compare(grid, land);
             }
-            return Optional.of(new Planned(new Channel(plan, seed), config, ms, cached));
+            Channel channel = new Channel(plan, seed);
+            return Optional.of(new Planned(channel, Watercourses.of(channel, config.riverArea()), config, ms, cached));
         } catch (RuntimeException ex) {
             ExileWilderness.LOGGER.error("Drainage: the plan failed; the overworld keeps the terrain's own water.", ex);
             return Optional.empty();
@@ -199,6 +207,7 @@ public final class Drainage {
     private static void compare(DrainageGrid grid, LandSurface land) {
         int n = 0;
         long sum = 0;
+        long bias = 0;
         int worst = 0;
         int step = Math.max(1, grid.size() / 6);
         for (int j = step / 2; j < grid.size(); j += step) {
@@ -207,15 +216,17 @@ public final class Drainage {
                 if (grid.sink(k)) {
                     continue;
                 }
-                int d = Math.abs(grid.surface()[k] - land.baseHeight((int) grid.centre(i), (int) grid.centre(j)));
+                int signed = grid.surface()[k] - land.baseHeight((int) grid.centre(i), (int) grid.centre(j));
+                int d = Math.abs(signed);
+                bias += signed;
                 sum += d;
                 worst = Math.max(worst, d);
                 n++;
             }
         }
         if (n > 0) {
-            ExileWilderness.LOGGER.info("Drainage: the smooth surface strays from the full terrain by {} blocks on average, {} at worst, over {} columns.",
-                    String.format("%.1f", (double) sum / n), worst, n);
+            ExileWilderness.LOGGER.info("Drainage: the reading strays from the full terrain by {} blocks on average ({} high), {} at worst, over {} columns.",
+                    String.format("%.1f", (double) sum / n), String.format("%+.1f", (double) bias / n), worst, n);
         }
     }
 

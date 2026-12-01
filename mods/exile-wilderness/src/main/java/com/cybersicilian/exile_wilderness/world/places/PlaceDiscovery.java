@@ -102,8 +102,7 @@ public final class PlaceDiscovery {
                 arrive(player, w.kind().id + ":" + w.id(), w.title(), w.kind().id, pos, Component.literal(w.kind().label));
             }
         } else if (g.ground(pos.getX(), pos.getZ()) != Terrain.Ground.RIVER) { // still water or the sea: unnamed, or quick
-            waterId = 0;
-            waterName = "";
+            waterName = ""; // off the water; its id is kept, so wading back across the same brook rings no bell
         }
         // A named landform: found on stepping onto it (again: the bell), named once its region is known.
         LandformSite site = LandformSite.at(player.serverLevel(), pos);

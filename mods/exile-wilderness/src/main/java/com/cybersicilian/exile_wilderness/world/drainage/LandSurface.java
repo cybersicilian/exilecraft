@@ -9,20 +9,27 @@ import net.minecraft.world.level.levelgen.RandomState;
 
 /**
  * The land as the drainage plan reads it, from the terrain noise alone (so from the seed, before anything generates,
- * from any thread): the surface where the noise's smooth initial density first turns solid from the top, as vanilla's
- * aquifers read it (NoiseChunk's preliminary surface level, here found to the block by a coarse scan and a bisection),
- * and the rain a column gets from the climate's humidity. A generator that isn't noise-based falls back to its base
- * height, which is dearer.
+ * from any thread), and the rain a column gets from the climate's humidity. The surface is the top block where the
+ * final density turns solid, as the terrain has it: a coarse scan of the smooth initial density (vanilla's preliminary
+ * surface, which is cheap but strays 16 blocks on average from the real ground in this pack's terrain) says where to
+ * look, then the final density is scanned down from well above that and bisected to the block. A generator that isn't
+ * noise-based falls back to its base height, which is dearer.
  */
 final class LandSurface {
     /** Where vanilla's preliminary surface level counts the initial density as solid. */
     private static final double SOLID = 0.390625;
-    private static final int STEP = 16;
+    /** The smooth scan's step; its answer only says where to start the fine one. */
+    private static final int COARSE = 32;
+    /** How far above the smooth guess the fine scan starts, and how far it climbs again when that is still solid. */
+    private static final int REACH = 80;
+    /** The fine scan's step before bisecting; thinner than any terrain feature that matters to a stream. */
+    private static final int FINE = 8;
 
     private final ChunkGenerator generator;
     private final RandomState random;
     private final LevelHeightAccessor heights;
     private final DensityFunction initial;
+    private final DensityFunction terrain;
     private final DensityFunction humidity;
     private final int minY;
     private final int maxY;
@@ -34,6 +41,7 @@ final class LandSurface {
         this.heights = heights;
         boolean noise = generator instanceof NoiseBasedChunkGenerator;
         this.initial = noise ? random.router().initialDensityWithoutJaggedness() : null;
+        this.terrain = noise ? random.router().finalDensity() : null;
         this.humidity = random.router().vegetation();
         this.minY = generator.getMinY();
         this.maxY = generator.getMinY() + generator.getGenDepth() - 1;
@@ -44,21 +52,28 @@ final class LandSurface {
         return new LandSurface(generator, random, heights);
     }
 
-    /** The top solid block of the column, as the smooth terrain has it. */
+    /** The top solid block of the column, as the terrain has it. */
     int surface(int x, int z) {
         if (initial == null) {
-            return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random) - 1;
+            return baseHeight(x, z);
         }
         int y = maxY;
-        while (y >= minY && !solid(x, y, z)) {
-            y -= STEP;
+        while (y > minY && !smoothSolid(x, y, z)) {
+            y -= COARSE;
         }
-        if (y < minY) {
+        int hi = Math.min(maxY, Math.max(minY, y) + COARSE + REACH);
+        while (hi < maxY && solid(x, hi, z)) {
+            hi = Math.min(maxY, hi + REACH);
+        }
+        int lo = hi;
+        while (lo > minY && !solid(x, lo, z)) {
+            hi = lo;
+            lo -= FINE;
+        }
+        if (lo <= minY) {
             return minY;
         }
-        int lo = y;
-        int hi = Math.min(y + STEP, maxY + 1); // solid at lo, open at hi (or the top of the world)
-        while (hi - lo > 1) {
+        while (hi - lo > 1) { // solid at lo, open at hi
             int mid = (lo + hi) >>> 1;
             if (solid(x, mid, z)) {
                 lo = mid;
@@ -80,7 +95,11 @@ final class LandSurface {
         return (float) Math.max(0, Math.min(1, (h + 1) / 2));
     }
 
-    private boolean solid(int x, int y, int z) {
+    private boolean smoothSolid(int x, int y, int z) {
         return initial.compute(new DensityFunction.SinglePointContext(x, y, z)) > SOLID;
+    }
+
+    private boolean solid(int x, int y, int z) {
+        return terrain.compute(new DensityFunction.SinglePointContext(x, y, z)) > 0;
     }
 }

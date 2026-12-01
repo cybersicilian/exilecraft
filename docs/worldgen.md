@@ -92,14 +92,27 @@ with JUnit tests; data in `data/exile_wilderness/drainage/overworld.json`). It t
 mod planned streams one 768-block watershed at a time, so nothing tied its lakes and dead ends to the sea, and its code
 is closed (ARR, obfuscated), so this one is written from its public description, not its code.
 
-- **The plan.** On the first chunk that asks, the whole disc is read from the terrain noise on a 32-block grid (the
-  smooth initial density, as vanilla's aquifers read the surface, and the climate's humidity for rain), on all but two
-  cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; the asker waits.
+- **The plan.** On the first chunk that asks, the whole disc is read from the terrain noise on a 32-block grid, on all
+  but two cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; the asker
+  waits. The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
+  and a bisection): the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at
+  worst from this pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is
+  the climate's humidity.
   A priority-flood from the sea past the land's circle gives every cell the water top it would stand at with every
   basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
-- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` cells of it
-  has a stream, wider the more it carries (about 3 blocks at its head to 15 at the widest). A stream's water top is its
-  cell's ground less one, so it runs in a shallow bed; it never rises downstream.
+- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (12) cells of
+  it has a stream, about 800 km of them on seed 2027's disc. Width grows with the square root of what it carries over
+  `width_area` (about 2 blocks at its head to 15 at the widest). A stream's water top is its cell's ground less one,
+  so it runs in a shallow bed; it never rises downstream.
+- **Running water** (`StreamWaterBlock`, `StreamFlowMixin`). A stream's water is running water: the same water (a
+  source a bucket takes, plain water where it spreads) whose block keeps one of sixteen headings, the way the plan
+  runs there. A mixin on `FlowingFluid.getFlow` hands that heading back, so the renderer (vanilla's and Sodium's) draws
+  the flowing texture turned downstream, and vanilla's own fluid push carries items, mobs and boats, a ridden one
+  included. Where it steps down, the step spills into a short flowing ramp, and over a drop it falls. Lakes stay
+  still. This is the look Streams Reflowing gave (judged from its gallery, not its code).
+- **Banks** (`Banks`). Beside an open stream the land steps down to it a block at a time, one block over the water
+  beside it and one more for each block out, up to `tunnel_cover` blocks, so a cut through rising ground opens into a
+  small terraced valley rather than a slot. Never under a tree, into anything built, or where it would let a pond out.
 - **Lakes.** A basin holds a lake when a stream runs into it, or when it is at least `lake_depth` deep and `lake_cells`
   across. A lake stands at its brim and spills out over its lowest pass, unless that is more than `lake_max_depth`
   over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim.
@@ -114,17 +127,27 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   gravel, sand on sand, clay in patches. Water is never left against open air, a cave or lava off the plan: those are
   sealed with the local ground, a low levee down to the ground under it. Where a stream steps down, the upper water is
   set to flow, so the step falls. Frozen biomes freeze it. A column holding anything built is left alone.
-- **Currents** (`Currents`). In a stream, items, mobs, an empty boat and a swimming player are carried downstream at
-  `current`; a river runs the way its land drains. Fish and squid hold; lakes are still. A boat someone steers is not
-  pushed yet: its movement is the rider's own game's (#1581).
+- **Currents** (`Currents`). Streams carry what floats in them by their running water. A river biome's water is plain
+  sea-level water, so there items, mobs, an empty boat and a swimming player are pushed the way the land drains, at
+  `current`. Fish and squid hold; lakes are still. A boat someone steers on a river is not pushed yet (#1581).
+- **Names** (`geo/drainage/Watercourses`, `geo/PlannedWater`). Each stream's course is named, from its source to
+  where it ends (the sea, a lake, or the bigger stream it joins; at a fork the branch that gathers the most rain keeps
+  the course), and each lake the carving floods. A course that has gathered `river_area` (200) cells of rain by its
+  end is a river (River Ash, the Ashbourne), the rest streams (the Ashbrook, Ash Beck, the Ash Burn), lakes as before
+  (Ashmere): voices.json's `stream`, `river` and `lake` forms in the voice of the ring where the course ends. The place
+  index asks the plan first (arrival toasts, the location tag, map labels, the gazetteer, `/exile_wilderness places`),
+  then traces river biomes as before; a village by a brook takes its name from the brook when no river is near.
+  Discovery XP counts streams (`stream`, weight 0.25). Seed 2027 has about 800 courses (30 of them rivers) and 220
+  lakes.
 - **Springs stay off.** Vanilla's water and lava springs are no-ops (`data/minecraft/worldgen/configured_feature/
   spring_*.json`, moved from Streams Reflowing's data pack): fluids stay finite.
 - **Looking at it.** `/exile_wilderness drainage` gives the counts; `here` the cell you stand on (catchment, water,
-  how far to the sea); `nearest lake|stream|tunnel|sealed` the closest such place to go and see. The log reports how
-  long the reading took and how far the smooth surface strays from the full terrain.
-- **Not yet.** Streams and lakes have no names (the named rivers are still river biomes) and no river biome of their
-  own for fish and spawns (#485, #1582); our microbiome pools (kettle ponds, spring heads, warm springs, crater lakes)
-  are placed by chance and stand apart from the plan (#1580); not yet booted (#1579).
+  how far to the sea, the water's name); `nearest lake|stream|tunnel|sealed [tp]` the closest such place, `tp` to go
+  and look at it. The log reports how long the reading took and how far the smooth density strays from the ground.
+  The Exile Lens tour `drainage` visits each kind in every ring (`./gradlew :exile-wilderness:jar :exile-lens:runClient
+  -PlensTour=drainage`).
+- **Not yet.** Streams have no river biome of their own for fish and spawns (#485); our microbiome pools (kettle
+  ponds, spring heads, warm springs, crater lakes) are placed by chance and stand apart from the plan (#1580).
 
 ## Ores: one table, keyed to the acts
 
