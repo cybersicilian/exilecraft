@@ -322,7 +322,7 @@ hash = "bb260dc08c64e8251a7513149d2a1f4fd845af980feec63f6d08460bdd98470d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "48144d7f53edc024a4dafbcd8bcf6e3e7c74721c0404faafa5aa8a1c8797eb81"
+hash = "1d0bcbb0f735b3c0efba7b1ce6e1ed8f47f2c1dd589252b4079e4a74eba5f5d6"
 
 [[files]]
 file = "config/exile_compat/unload.json"

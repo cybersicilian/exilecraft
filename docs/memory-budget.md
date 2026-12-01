@@ -152,6 +152,9 @@ What else holds memory, and where it is tracked:
   A forced full collection 7 minutes after Done left **2,536 MB** live (`BlockState` 1.76 M, 197 MB), against 3,696 to
   3,758 MB in the 30 Nov server row above; that gap also holds the other cuts landed since (template expiry, DFU trim,
   launch flags), so it is not all block states. The client, where EMI's cut lands, is not re-measured yet.
+  **Undone the same day:** the Every Compat Handcrafted trim (about 207,000 of those states, roughly 90 MB) came
+  back: Ian, "Consistency and cohesion is a mandatory requirement"; a furniture set is whole for every wood or not in
+  the pack (DESIGN-CALLS item 19). Expect the next census near 1.97 M states.
 - Mixin and ASM data kept after launch, about 130 MB, and eager entity renderers: ModernFix options that need a boot to
   try (#1361).
 - GeckoLib (74 MB) and AzureLib (81 MB) each keep every geo model and animation of their mods for the session

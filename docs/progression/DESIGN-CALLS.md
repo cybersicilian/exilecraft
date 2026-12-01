@@ -2750,11 +2750,11 @@ written at every server start) names the cost per mod. Defaults applied; each is
       `QUARK_POSTS_OUT` keeps Quark from registering them (Quark registers a switched-off module's blocks anyway) and
       counts tag entries for them as present, so `minecraft:mineable/axe` and Quark's other tags still load. Hearth and
       Timber's beams are the wooden post. Undo: drop the enum entry and the config line.
-    - Every Compat makes no Handcrafted bench, couch, fancy bed or table for modded woods: about 1,000 states each,
-      228 blocks, about 207,000 states (`everycomp-hazardous.toml` entry sets). Handcrafted's own vanilla-wood pieces
-      stay, and modded woods keep Handcrafted's other eleven pieces. Chosen as the trim because these four held 76% of
-      Every Compat's Handcrafted states and nearly half of all its states; the next largest, Macaw's doors and roofs
-      for modded woods, are about 35,000 and 25,000 and stay.
+    - ~~Every Compat makes no Handcrafted bench, couch, fancy bed or table for modded woods~~ (about 207,000 states).
+      **Undone the same day** (Ian: "if we're going to gut handcrafted furniture like that, I don't want to. Either keep
+      the consistency pass in, or remove handcrafted"; "Consistency and cohesion is a mandatory requirement"). Every
+      wood has Handcrafted's whole set again. The rule for later heap trims: a family of pieces is whole for every
+      material it covers, or the family goes; never some pieces for some woods.
 20. **One mod per ambient particle** (rule 1; 1 Dec FPS pass, #1333). Falling leaves came from Particular, Blooming
     Nature and Weather2, fireflies from Particular and Blooming Nature (through Satisfy Foundation), needles from Alpine
     Whispers: Blooming Nature's and Satisfy's tickers scanned blocks around the player every client tick (1.6% of the
