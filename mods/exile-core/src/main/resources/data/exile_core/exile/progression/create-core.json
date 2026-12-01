@@ -4881,10 +4881,10 @@
     },
     {
       "id": "create:rose_quartz_tiles",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -5355,10 +5355,10 @@
     },
     {
       "id": "create:small_rose_quartz_tiles",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "construction",
-      "level": 5,
+      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -8018,10 +8018,10 @@
     },
     {
       "id": "create_things_and_misc:brass_sticky_launcher",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {
@@ -8364,10 +8364,10 @@
     },
     {
       "id": "create_things_and_misc:rose_quartz_sheet",
-      "act": 1,
+      "act": 4,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 22,
       "station": "exile:workbench"
     },
     {

@@ -555,3 +555,5 @@ ars_additions,ars_additions:wayfinder/wayfinder_31,,item,0,Not obtainable: a mod
 ars_additions,ars_additions:wayfinder/wayfinder_blank,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
 ars_additions,ars_additions:wither_protection_charm,Charm of Decay's End,item,-,Cut,,,,cut,datapack,the accessory pool (docs/accessories.md),rule 1: a second accessory line of flat buffs
 ars_additions,ars_additions:xp_jar,Jar of Miner's Wisdom,item,-,Cut,,,,cut,datapack,Resonance (Liquid Resonance),rule 8: no vanilla XP
+sauce,sauce:*,Sauce Library ids,item,0,"Library items (Sauce Library, inside Not Enough Glyphs): test and template ids",,,,hide,none,,Nothing in the pack makes or drops them
+starbunclemania,starbunclemania:*,Starbuncle Mania ids,item,0,Not in the pack: ids named by Create Ars Compat's optional data,,,,hide,none,,Starbuncle Mania is not installed

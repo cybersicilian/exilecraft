@@ -180,9 +180,9 @@ megacells,megacells:mega_crafting_*,,,8,Merged into its replacement,,,,merge,dat
 megacells,megacells:mega_energy_cell,Superdense Energy Cell,,8,Merged into its replacement,,,,merge,datapack,ae2:energy_cell,Bigger battery: numbers only
 megacells,megacells:greater_energy_card,Greater Energy Card,,8,Merged into its replacement,,,,merge,datapack,ae2:energy_card,Numbers only
 megacells,megacells:mega_interface,MEGA Interface,,8,Merged into its replacement,,,,merge,datapack,ae2:interface,Bigger interfaces: numbers only (rule 2; ExtendedAE's merged too, 2026-12-01)
-megacells,megacells:cable_mega_interface,MEGA Interface,,8,Merged into its replacement,,,,merge,datapack,extendedae:ex_interface,Bigger interfaces done twice; ExtendedAE keeps them
+megacells,megacells:cable_mega_interface,MEGA Interface,,8,Merged into its replacement,,,,merge,datapack,ae2:interface,Bigger interfaces done twice; ExtendedAE keeps them
 megacells,megacells:mega_pattern_provider,MEGA Pattern Provider,,8,Merged into its replacement,,,,merge,datapack,ae2:pattern_provider,Bigger pattern providers: numbers only (rule 2; ExtendedAE's merged too, 2026-12-01). Was: ExtendedAE keeps them
-megacells,megacells:cable_mega_pattern_provider,MEGA Pattern Provider,,8,Merged into its replacement,,,,merge,datapack,extendedae:ex_pattern_provider,Bigger pattern providers done twice; ExtendedAE keeps them
+megacells,megacells:cable_mega_pattern_provider,MEGA Pattern Provider,,8,Merged into its replacement,,,,merge,datapack,ae2:pattern_provider,Bigger pattern providers done twice; ExtendedAE keeps them
 megacells,megacells:*chemical*,,,8,Hidden: not offered,,,,hide,datapack,,"Needs a mod the pack doesn't have (Mekanism, Botania, Ars, ProjectE) or vanilla XP (removed)"
 megacells,megacells:*mana*,,,8,Hidden: not offered,,,,hide,datapack,,"Needs a mod the pack doesn't have (Mekanism, Botania, Ars, ProjectE) or vanilla XP (removed)"
 megacells,megacells:*source*,,,8,Hidden: not offered,,,,hide,datapack,,"Needs a mod the pack doesn't have (Mekanism, Botania, Ars, ProjectE) or vanilla XP (removed)"
@@ -324,3 +324,6 @@ exile_core,exile_core:storehouse_controller,Storehouse Controller,block,0,"Logs,
 exile_core,exile_core:storehouse_rack,Storehouse Rack,block,0,"Logs, sticks and cordage, at the crafting stump (#1339); a storehouse wall block",,,,keep,none,,verb: packs a storehouse denser: each rack in its walls (up to 8) adds 2 items a cell
 extendedae,extendedae:ex_pattern_provider,Ex Pattern Provider,block,7,Merged into its replacement,,,,merge,datapack,ae2:pattern_provider,"Rule 2 (audit 2026-12-01): more slots, not faster; as ex_drive"
 extendedae,extendedae:ex_interface,Ex Interface,block,7,Merged into its replacement,,,,merge,datapack,ae2:interface,"Rule 2 (audit 2026-12-01): more slots, not faster; as ex_drive"
+merequester,merequester:requester,ME Requester,block,7,"AE2 parts: an interface, crafting accelerator and engineering processor (Act 7)",exile:engineering_bench,engineering,46,keep,none,,"verb: keep stocked: orders autocrafts whenever the network falls below the amount set per item, so a stock refills itself"
+merequester,merequester:requester_terminal,ME Requester Terminal,item,7,"A requester, an illuminated panel and a logic processor",exile:engineering_bench,engineering,46,keep,none,,verb: keep stocked: sets every requester on the network from one terminal
+merequester,merequester:wireless_requester_terminal,Wireless Requester Terminal,item,9,Wireless receiver (Act 9),exile:engineering_bench,engineering,65,keep,none,,"verb: keep stocked, from anywhere (AE2 wireless)"

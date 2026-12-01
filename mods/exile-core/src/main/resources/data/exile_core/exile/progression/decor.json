@@ -103643,6 +103643,34 @@
       "station": "exile_core:crafting_stump"
     },
     {
+      "id": "fishofthieves:great_mouth_pottery_sherd",
+      "act": 1,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 5
+    },
+    {
+      "id": "fishofthieves:kraken_pottery_sherd",
+      "act": 1,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 5
+    },
+    {
+      "id": "fishofthieves:megalodon_pottery_sherd",
+      "act": 1,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 5
+    },
+    {
+      "id": "fishofthieves:stormfish_pottery_sherd",
+      "act": 1,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 5
+    },
+    {
       "id": "framedblocks:error",
       "act": 0,
       "change": "hide"
@@ -139795,6 +139823,558 @@
       "id": "stoneworks:tuff_tiles",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "terramity:accursed_lamp",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:amethyst_block",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:blank_void",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:brimslag",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:chiseled_dungeon_block",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:chiseled_igneostone",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:chiseled_reinforced_blackstone",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:chthonic_crystal_block",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:chthonic_lamp",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:cracked_dungeon_bricks",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:cracked_dungeon_tiles",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:crumbled_dungeon_bricks",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dark_dungeon_block",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_block",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_block_slab",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_block_stairs",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_brick_slab",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_brick_stairs",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_brick_wall",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_bricks",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_glass",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_pillar",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_tile_slab",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_tile_stairs",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:dungeon_tiles",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:fairy_dust",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:fairystone",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:grate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "terramity:igneostone",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_brick_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_brick_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_brick_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_bricks",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_tile_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_tile_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_tiles",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:igneostone_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_brick_slab",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_brick_stairs",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_brick_wall",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_bricks",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_pillar",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_slab",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_stairs",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_tile_slab",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_tile_stairs",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:moonstone_tiles",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:mossy_dungeon_block",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:mossy_dungeon_bricks",
+      "act": 5,
+      "change": "hide"
+    },
+    {
+      "id": "terramity:omen_lamp",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:one_way_stone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:permeable_one_way_stone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:polished_igneostone",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:polished_igneostone_button",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:polished_igneostone_pressure_plate",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:polished_igneostone_slab",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:polished_igneostone_stairs",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:polished_igneostone_wall",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:polished_moonstone",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:polished_moonstone_slab",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:polished_moonstone_stairs",
+      "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 15,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_brick_slab",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_brick_stairs",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_bricks",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_rune_pillar",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_slab",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_stairs",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_tile_slab",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_tile_stairs",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_blackstone_tiles",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_red_nether_brick_slab",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_red_nether_brick_stairs",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:reinforced_red_nether_bricks",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:soul_lamp",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "terramity:stone_tile_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:stone_tile_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "terramity:stone_tiles",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:masonry_table"
     }
   ]
 }

@@ -4328,3 +4328,92 @@ pseudo recipe `exile_core:first_run/<namespace>/<block>`: the arm's first drop-o
 the large water wheel first turned by water, the steam engine's shaft first turning, the schematicannon's first shot,
 the particle collector's first hit and the reactor's first power. A hook on a ticking path keeps a per-block-entity
 flag, so after paying it is one boolean check; if the owner is offline it tries again later.
+
+## Unledgered mods fitted (2026-12-01)
+
+Coverage listed ten mods with ids and no ledger rows. `tools/progression/generators/_waves/fit_unplaced_1201.py`
+(stdlib, `python3 -I ... <index dir>`) writes their rows through `ledger_rows.upsert`, so it can be re-run. Each call
+below is the default taken (rule 10); the numbered follow-ups need issues.
+
+1. **Fish of Thieves' plaques and fish bone are cut** (rule 1). The 60 plaques (12 woods, plain and copper, iron,
+   golden and gilded frames) go to `tide:fish_display`, as Crabber's Delight's plaque did; the gilded frame also took an
+   emerald (rule 8). Its fish bone block goes to `dustydecorations:fish_bones`, the pack's fish-skeleton block (a
+   marine-fossil find). Follow-up: turn off its beach worldgen (biome modifier `add_fish_bone`) and the live-fish drop
+   (`entities/fish_bone_drop`).
+2. **Fish of Thieves' fish are kept, two roads.** The live fish swim in the world: a water bucket keeps one, colour
+   variant and all, for a Better Fish Tanks tank or a pond (the collecting verb), and killing one drops it raw. Tide's
+   rod catches them through the fork's `data/fishofthieves` fish data, and their baits (earthworms, grubs, leeches)
+   are Tide baits. Acts follow where each lives: open water Act 0; devilfish (cave water), battlegill (monuments,
+   outposts) and wrecker (shipwrecks) Act 1. The fish's colour-variant ids are item models, not items: hidden. Follow-up:
+   `tools/fishing/gen_fishing_data.py` reads only `data/tide`, so the FoT fish carry no Exile Core water tag and bite at
+   Fishing 1; giving them Tide's waters (salt water and caves to `fishing/sea`, Fishing 30; the stormfish to
+   `night_storm`, Fishing 75) gates the rod road like Tide's own fish, and their food rows are still to write.
+3. **One pineapple** (rule 1, as the mango, #1314). Fish of Thieves' pineapple, halves, crown, seeds and pineapple
+   blocks are `hook` rows onto Fruits Delight's pineapple and sapling. Follow-up: the wild pineapple patches' loot
+   drops Fruits Delight's fruit (or the patches go), then the rows become `merge`.
+4. **Two bananas, left for the owner.** Fish of Thieves' banana (a herb plant, kept static, #812) is kept; Oritech's
+   banana from jungle leaves is a second banana item. Default if asked: `oritech:banana` merges into
+   `fishofthieves:banana` (a plant you grow beats a leaf drop). Not changed here: that row is the late-tech family's.
+5. **Coconut palm wood is a pack wood**, placed like Blooming Nature's fan palm (Act 0 at the carpentry bench, hanging
+   signs Act 1). The static palm's trunk segments, its sapling (the species plants from `exile_core:coconut_palm_seed`)
+   and growth-stage blocks are hidden; its fronds and the island mango's leaves stay (the species' primitive leaves).
+   Follow-up (rule 3): no `exile_core:coconut_crate` or `coconut_crafting_stump` yet (#1024, #1025 cover every pack wood).
+   The pomegranate (the pack's only one), plumerias, monstera and red fern are kept; the guardian fruit and prismarized
+   logs are Act 3 (beside ocean monuments).
+6. **Display Delight keeps a plated dish at its dish's act.** 189 displays whose dish is in the pack and kept take that
+   dish's act; 7 whose dish is cut, hidden or merged are hidden; the 13 prefixes for mods the pack lacks (Abnormals,
+   Aquaculture, Alex's, Corn, Delightful, End's, Ender's, Festive, Farmer's Respite, Let's Do Meals, My Nether's,
+   Nether's and Pineapple Delight) are hidden by one glob each. The plates are Act 0; the bowl and showcases have no
+   recipe and are hidden.
+7. **Cyberspace at Act 7** (Ian, 2026-11-29): every part at the engineering bench, Engineering 46. Fabricator, the
+   formed Virtual Machine, its bounding box and the dimension's ground are hidden. Follow-ups: a recipe rule swapping
+   the synthetic capsule's emerald (rule 8); its polymer is a second plastic (`#c:plates/plastic`) and its graphite
+   should come from the pack's carbon (rule 7); its dimension behind Exile Core's dimension lock as the Aether's.
+8. **Terramity's port**, by family: igneostone Act 2 (the Scorched Caves), moonstone Act 3 (structures until the
+   Moondrill Cannon, #668 S1b), reinforced blackstone Act 4, stone tiles Act 0, fairy dust and fairystone Act 1 (kept
+   fairies). The dungeon blocks are hidden: unbreakable Trial Spire walls, not a building set. Lamps, one-way stones,
+   the chthonic crystal block and brimslag are kept at their structures' acts until #668 gives them recipes. The grate
+   is cut to `quark:grate` (rule 1; its recipe also took plain iron, rule 7).
+9. **Trading Post stays** (Ian's ruling of 2026-11-29 above: trade with the whole square at once, only inside a Market
+   Hall). Its recipe has no emerald; the merchants it lists have their offers converted to coins before it shows them
+   (`MarketHallPost.inHall`, 2026-12-01). The fit first cut it; that was reverted.
+10. **ME Requester is kept**, Act 7 (wireless terminal Act 9). Verb: keep stocked, many items from one terminal,
+    which AE2's level emitter and crafting card do only one item and one redstone line at a time.
+11. **Library and compat-only ids are hidden:** Sauce Library's test items (inside Not Enough Glyphs), Teal Lib's
+    mannequin (Mannequins' is the pack's), and ids that Deep Aether and Starbuncle Mania would own, named only by other
+    mods' optional data (neither mod is installed).
+
+## Content rules audit (2026-12-01)
+
+A pass over every family against README § "Rules every family follows", in part (each piece) and in aggregate (the
+curve, holes, roles). The mechanical checks (no vanilla gear, static trees, on-screen text, lang keys, ladder, problems
+form, workshops, furniture) were already clean. Defaults applied, each reversible from its ledger row:
+
+1. **One battery, one charger, one combustion engine (rule 1).** Oritech's small and large storage blocks, charger and
+   basic, lava and bio generators slipped through the `oritech:*` catch-all. Cut to the modular accumulator, the tesla
+   coil, Create's steam engine (lava is a fuel-table fuel) and Satiscraftory's biomass burner. CelesTech's energy bank
+   and charger re-point there. `ingredient_swaps/oritech.json` keeps Oritech's own pole, unstable container and solar
+   recipes whole.
+2. **Numbers-only tiers merged (rule 2):** Oritech machine cores 4-7 into the Advanced core; CelesTech fluid and gas
+   tanks 2-5 into tier 1 (which keeps its hook); ExtendedAE's pattern provider and interface into AE2's (as its drive
+   was), with MEGA's re-pointed; the large mellarium housing into the mellarium housing; the auto-smoking upgrade cut
+   (the last advanced backpack upgrade, #1369); the Sigil of Magnetism cut to the backpack magnet.
+3. **Cut tools as ingredients take their Tinkers replacement** (`ingredient_swaps/holes.json`): shears and the iron hoe
+   the kama, the shield the traveller's shield, the leather chestplate the traveller's chestplate, the iron knife the
+   dagger, the arcane ingot `#c:ingots/electrum`, Fish of Thieves' fish bone Dusty Decorations' fish bones.
+4. **Rule 8 leaks closed:** the treasure goblin and the galleon safe drop silver coins, IE's bulwark and fusilier copper
+   coins, not emeralds; XP bottles left the galleon safe and the critters' digging table; 20 crushing recipes (emerald
+   ore, Deeper Darker's ores, Create Propulsion's platinum) no longer make experience nuggets; the Trading Post converts
+   every hall merchant's offers to coins before listing them, not only on a click.
+5. **Rule 4/5:** Goety's apparatus no longer grows budding amethyst (geodes only); Modular Golems' and Twilight
+   Delight's books no longer craft Patchouli guides; the Aether's Book of Lore entry loot is empty whatever its config
+   key reads.
+6. **Rule 7:** our recipes name `#c:` tags for platinum, duratium, adamant, prometheum, brass, gold and copper plates,
+   source gem and scorchsteel; the alchemy roster's saltpeter reads `#c:dusts/saltpeter`, so unified saltpeter brews.
+7. **Pacing:** train signs and tickets to Act 5 with the trains, rose quartz sheet and tiles to Act 4 with rose quartz,
+   the blaze balloon and brass sticky launcher to Act 4 (pacing.json).
+8. **The Trading Post stays** (Ian, 2026-11-29). The unledgered-mods fit first cut it; reverted.
+
+Left as issues, with defaults written in each: one kitchen (#1384), late-tech tiers and third machines (#1385),
+material-role collisions and metal gates (#1386), pack-material and element-name leftovers (#1387), blocked recipes
+(#1388), the curve (#1389), problems short of roads (#1390), emeralds in treasure pools and chicken boxes (#1391).

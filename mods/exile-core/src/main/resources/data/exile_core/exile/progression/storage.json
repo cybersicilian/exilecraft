@@ -4063,6 +4063,30 @@
       "change": "hide"
     },
     {
+      "id": "merequester:requester",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "merequester:requester_terminal",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "merequester:wireless_requester_terminal",
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "schematicenergistics:cannon_interface",
       "act": 8,
       "change": "keep",

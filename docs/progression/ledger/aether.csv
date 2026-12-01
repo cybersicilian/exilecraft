@@ -554,3 +554,4 @@ ascended_quark,ascended_quark:zanite_button,Zanite Button,item,5,Zanite and a wo
 aether,structure:aether:large_aercloud,,structure,5,The Aether,,,,keep,none,,verb: terrain: a cloud bank in the Aether sky
 integrated_aether,integrated_aether:keepers_seal,Keeper's Seal,item,7,Nothing gives it,,,,hide,datapack,,"Registered but unused: the Keepers drop victory medals (spawners/meridian/keeper) and the mod hides the seal from JEI itself (purpose audit, #1135)"
 exile_compat,exile_compat:snuffed,,block,0,Not a block: the folder the snuffed twins live under (exile_compat:snuffed/*),,,,hide,none,,
+deep_aether,deep_aether:*,Deep Aether ids,item,0,Not in the pack: ids named by Integrated Aether's and Ascended Quark's optional data,,,,hide,none,,Deep Aether is not installed

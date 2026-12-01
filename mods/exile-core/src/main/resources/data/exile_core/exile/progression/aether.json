@@ -4385,6 +4385,16 @@
       "station": "exile:carpentry_bench"
     },
     {
+      "id": "deep_aether:skyjade_hoe",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "deep_aether:stratus_hoe",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "exile_compat:snuffed",
       "act": 0,
       "change": "hide"

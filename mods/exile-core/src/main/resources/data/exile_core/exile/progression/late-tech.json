@@ -3029,6 +3029,178 @@
       "change": "cut"
     },
     {
+      "id": "cyberspace:bounding_acid",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:cyberblock",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "cyberspace:fabricator",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "cyberspace:graphene_coated_iron_ingot",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:graphene_mesh",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:graphite_blend",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:graphite_fiber",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:mobile_terminal",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:platform_block",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:platform_block_slab",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:platform_block_stairs",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:platform_block_wall",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:platform_caution_block",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:polymer",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:polymer_blend",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:quantum_core",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:synthetic_capsule",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:terminal",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:virtual_machine",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "cyberspace:virtual_machine_bounding_box",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "cyberspace:virtual_machine_casing",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:virtual_machine_core",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "cyberspace:wrench",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:geiger_counter",
       "act": 8,
       "change": "keep",

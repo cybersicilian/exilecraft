@@ -6294,6 +6294,11 @@
       "station": "exile:alchemy_bench"
     },
     {
+      "id": "teallib:mannequin",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "variantsandventures:gelid_spawn_egg",
       "act": 0,
       "change": "hide"

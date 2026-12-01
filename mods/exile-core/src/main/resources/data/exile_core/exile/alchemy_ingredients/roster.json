@@ -1401,7 +1401,7 @@
     },
     "saltpeter": {
       "items": [
-        "exile_core:saltpeter"
+        "#c:dusts/saltpeter"
       ],
       "degrees": 45
     },

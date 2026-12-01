@@ -177,6 +177,9 @@ r(n("sigil_divination"), "Divination Sigil", "item", 5, "slate, redstone, a bloo
 r(n("sigil_frost"), "Sigil of the Frost Walker", "item", 5, "slate, ice, blood and ice foci", "recipe", station=APP, skill="arcana",
   notes="Held toggle: water walking (ice school)")
 r(n("sigil_magnetism"), "Sigil of Magnetism", "item", 5, "slate, gold, iron, blood focus", "recipe", station=APP, skill="arcana", notes="Held toggle")
+rows[-1].update(act="-", gate="none", station="", skill="", level="", change="cut", mechanism="datapack",
+                replaced_by="sophisticatedbackpacks:magnet_upgrade",
+                notes="Rule 1 (audit 2026-12-01): a held toggle that pulls items, the backpack magnet's verb; AE2's magnet card stays (it pulls into the network)")
 r(n("sigil_void"), "Void Sigil", "item", 5, "slate, bucket, string, blood focus", "recipe", station=APP, skill="arcana")
 rows[-1].update(act="-", change="cut", replaced_by="ars_nouveau:glyph_evaporate",  # keeps its old recipe columns (#432)
                 notes="Rule 1 (#432): the Evaporate glyph voids fluids from Act 3")

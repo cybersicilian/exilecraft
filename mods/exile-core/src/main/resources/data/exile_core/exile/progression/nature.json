@@ -11005,6 +11005,458 @@
       "change": "keep"
     },
     {
+      "id": "fishofthieves:banana_blossom",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:banana_blossom_plant",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:banana_cluster_growable_stem",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:banana_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:banana_shoots",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:banana_shoots_plant",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:banana_stem",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:barely_ripe_banana_cluster_plant",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:budding_prismarized_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:coconut_boat",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_button",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_chest_boat",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_door",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_fence",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_fence_gate",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_fronds",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:coconut_fruit",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:coconut_fruit_growable_log",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:coconut_hanging_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_log",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_planks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_pressure_plate",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_sapling",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:coconut_sign",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_trapdoor",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_wall_hanging_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_wall_sign",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:coconut_wood",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:crownless_pineapple",
+      "act": 0,
+      "change": "hook",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:crownless_ripe_pineapple_block",
+      "act": 0,
+      "change": "hook",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:hanging_mango_fruit",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:light_blue_plumeria",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:mango_fruit",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:mango_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:mango_pit",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:mango_sapling",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:medium_coconut_log",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:medium_coconut_wood",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:pineapple_crop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:pineapple_crown",
+      "act": 0,
+      "change": "hook",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:pineapple_seeds",
+      "act": 0,
+      "change": "hook",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:pink_plumeria",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:pomegranate_plant",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:pomegranate_sapling",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:pomegranate_seeds",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:potted_banana_shoots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:potted_light_blue_plumeria",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:potted_mango_pit",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:potted_mango_sapling",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:potted_pink_plumeria",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:potted_pomegranate_plant",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:potted_pomegranate_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:potted_tropical_monstera",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:potted_tropical_red_fern",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:potted_white_plumeria",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:prismarized_log",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:ripe_banana_cluster_plant",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:ripe_pineapple_block",
+      "act": 0,
+      "change": "hook",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:small_coconut_log",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:small_coconut_wood",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:small_top_coconut_log",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:stripped_coconut_log",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:stripped_coconut_wood",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "fishofthieves:stripped_medium_coconut_log",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:stripped_medium_coconut_wood",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:stripped_small_coconut_log",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:stripped_small_coconut_wood",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:tall_pomegranate_plant",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:tropical_monstera",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:tropical_red_fern",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "fishofthieves:underripe_banana_cluster_plant",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:underripe_pineapple_block",
+      "act": 0,
+      "change": "hook",
+      "skill": "farming"
+    },
+    {
+      "id": "fishofthieves:vertical_banana_leaves",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:vertical_coconut_fronds",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fishofthieves:white_plumeria",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "manure:manure",
       "act": 0,
       "change": "keep"

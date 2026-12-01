@@ -76,8 +76,8 @@ create,create:crushed_raw_quicksilver,,item,0,No quicksilver in the pack,,,,hide
 create,create:rose_quartz,,item,4,"Quartz (milled diorite, Act 4) with redstone",exile:workbench,engineering,22,keep,none,,paced: material-acts
 create,create:polished_rose_quartz,,item,4,Sanded rose quartz,exile:workbench,engineering,22,keep,none,,paced: material-acts
 create,create:rose_quartz_block,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: material-acts
-create,create:rose_quartz_tiles,,block,1,Rose quartz,exile:masonry_table,construction,5,keep,none,,
-create,create:small_rose_quartz_tiles,,block,1,Rose quartz,exile:masonry_table,construction,5,keep,none,,
+create,create:rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
+create,create:small_rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
 create,create:rose_quartz_lamp,,block,4,"Rose quartz, zinc, redstone",exile:workbench,engineering,22,keep,none,,Furniture (lamp); paced: material-acts
 create,create:electron_tube,,item,2,Polished rose quartz and iron sheet,exile:workbench,engineering,10,keep,none,,paced: material-acts
 create,create:transmitter,,item,1,"Copper sheet, lightning rod, redstone",exile:workbench,engineering,5,keep,none,,
@@ -669,8 +669,8 @@ create_things_and_misc,create_things_and_misc:acacia_sail,Acacia Sail,item,1,Eng
 create_things_and_misc,create_things_and_misc:andesite_casing_trapdoor,Andesite Casing Trapdoor,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:bamboo_sail,Bamboo Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:birch_sail,Birch Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:blaze_ballon,Blaze Ballon,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:blaze_ballon_fire,Blaze Balloon Canon,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:blaze_ballon,Blaze Ballon,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: blaze-balloon
+create_things_and_misc,create_things_and_misc:blaze_ballon_fire,Blaze Balloon Canon,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: blaze-balloon
 create_things_and_misc,create_things_and_misc:blaze_balloon_fire,Blaze Balloon Canon,item,-,Not offered: see replaced_by,,,,cut,datapack,aeronautics:adjustable_burner,"A sail on a blaze burner that floats a Balloon Blaze entity, plus a cannon that fires them; no tie to Aeronautics envelopes. Flight is vehicles'"
 create_things_and_misc,create_things_and_misc:brass_brick_slab,Brass Bricks Slab,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_brick_stairs,Brass Bricks Stairs,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
@@ -678,7 +678,7 @@ create_things_and_misc,create_things_and_misc:brass_bricks,Brass Bricks,item,1,E
 create_things_and_misc,create_things_and_misc:brass_casing_trapdoor,Brass Casing Trapdoor,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_knife,Brass Knife,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_speaker,Brass Speaker,item,5,Engineering 30; its recipe's materials (Act 5),exile:engineering_bench,engineering,30,keep,none,,paced: material-acts
-create_things_and_misc,create_things_and_misc:brass_sticky_launcher,Brass Sticky Launcher,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:brass_sticky_launcher,Brass Sticky Launcher,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: blaze-balloon
 create_things_and_misc,create_things_and_misc:brass_tiles,Brass Tiles,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_tiles_slab,Brass Tiles Slab,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_tiles_stair,Brass Tiles Stairs,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
@@ -695,7 +695,7 @@ create_things_and_misc,create_things_and_misc:dark_oak_sail,Dark Oak Sail,item,1
 create_things_and_misc,create_things_and_misc:diluted_bonemeal,Diluted Bonemeal,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:diluted_bonemeal_bucket,,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:empty_card,Empty Card,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: material-acts
-create_things_and_misc,create_things_and_misc:empty_ticket,Empty Ticket,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:empty_ticket,Empty Ticket,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: train-signage
 create_things_and_misc,create_things_and_misc:experience_sheet,Experience Sheet,item,-,Not offered: see replaced_by,,,,cut,datapack,create_enchantment_industry:experience,Recipe removed in the first pass (made from experience nuggets)
 create_things_and_misc,create_things_and_misc:glue_packaging,Glue Packaging,item,-,Not offered: see replaced_by,,,,cut,datapack,create:super_glue,Wave 3: a second super glue route (fill a package with slime); Create's recipe stands
 create_things_and_misc,create_things_and_misc:green_sing,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
@@ -719,7 +719,7 @@ create_things_and_misc,create_things_and_misc:radar,Radar,item,4,Engineering 22;
 create_things_and_misc,create_things_and_misc:redsing,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_things_and_misc,create_things_and_misc:redsing_1,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_things_and_misc,create_things_and_misc:redsing_2,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:rose_quartz_sheet,Rose Quartz Sheet,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:rose_quartz_sheet,Rose Quartz Sheet,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: rose-quartz-sheet
 create_things_and_misc,create_things_and_misc:slime_cake,Slime Cake,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:speed_100,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_things_and_misc,create_things_and_misc:speed_25,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
@@ -739,18 +739,18 @@ create_things_and_misc,create_things_and_misc:sticky_launcher,Copper Sticky Laun
 create_things_and_misc,create_things_and_misc:sturdy_sheet_block,Sturdy Sheet Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:sturdy_sheet_slab,Sturdy Sheet Slab,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:sturdy_sheet_slab_stairs,Sturdy Sheet Stairs,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
-create_things_and_misc,create_things_and_misc:ticket,Ticket,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:ticket,Ticket,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: train-signage
 create_things_and_misc,create_things_and_misc:train_buffer,Train Buffer,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,paced: material-acts
-create_things_and_misc,create_things_and_misc:train_sing,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_2,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_3,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_4,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_5,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_yellow_1,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_yellow_2,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_yellow_3,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_yellow_4,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
-create_things_and_misc,create_things_and_misc:train_sing_yellow_5,Train Sign,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
+create_things_and_misc,create_things_and_misc:train_sing,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_2,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_3,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_4,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_5,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_yellow_1,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_yellow_2,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_yellow_3,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_yellow_4,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
+create_things_and_misc,create_things_and_misc:train_sing_yellow_5,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
 create_things_and_misc,create_things_and_misc:train_stop,Track Buffer,item,4,Not offered: see replaced_by,,,,merge,datapack,railways:buffer,Wave 3: Steam 'n' Rails' buffers (every style) do the job
 create_things_and_misc,create_things_and_misc:vibration_mechanism,Vibration Mechanism,item,3,Engineering 15; its recipe's materials (Act 3),exile:workbench,engineering,15,keep,none,,
 create_things_and_misc,create_things_and_misc:warped_sail,Warped Sail,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
