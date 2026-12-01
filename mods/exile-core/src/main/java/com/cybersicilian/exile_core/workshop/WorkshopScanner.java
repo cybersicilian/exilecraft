@@ -105,7 +105,7 @@ public final class WorkshopScanner {
     }
 
     /** Lit when it has a lit state, else hot when the heat ladder says so. */
-    static boolean burning(Level level, BlockPos pos, BlockState s) {
+    public static boolean burning(Level level, BlockPos pos, BlockState s) {
         if (s.hasProperty(BlockStateProperties.LIT)) return s.getValue(BlockStateProperties.LIT);
         return Heat.at(level, pos).isPresent();
     }

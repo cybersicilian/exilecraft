@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.Reader;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -38,13 +39,17 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 public final class MakeupTooltips {
     static final ResourceLocation TABLE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "makeup.json");
 
-    record Element(String name, int color) {}
+    /** One Chart element: its name, chart colour (RGB) and the act it is first isolated in (-1 unknown). */
+    public record Element(String name, int color, int act) {}
 
     private static Map<String, Element> elements = Map.of();
     private static Map<String, String[]> items = Map.of();
     private static Map<String, String> minerals = Map.of();
 
     private MakeupTooltips() {}
+
+    /** The Chart's elements by symbol, in the table's order (real elements by atomic number, then the Starfall six). */
+    public static Map<String, Element> chart() { return elements; }
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterClientReloadListenersEvent e) ->
@@ -60,10 +65,11 @@ public final class MakeupTooltips {
         }
         try (Reader r = res.get().openAsReader()) {
             JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
-            Map<String, Element> els = new HashMap<>();
+            Map<String, Element> els = new LinkedHashMap<>();
             for (Map.Entry<String, JsonElement> en : root.getAsJsonObject("elements").entrySet()) {
                 JsonObject o = en.getValue().getAsJsonObject();
-                els.put(en.getKey(), new Element(o.get("name").getAsString(), parseColor(o.get("color").getAsString())));
+                els.put(en.getKey(), new Element(o.get("name").getAsString(), parseColor(o.get("color").getAsString()),
+                        o.has("act") ? o.get("act").getAsInt() : -1));
             }
             Map<String, String[]> its = new HashMap<>();
             for (Map.Entry<String, JsonElement> en : root.getAsJsonObject("items").entrySet()) {

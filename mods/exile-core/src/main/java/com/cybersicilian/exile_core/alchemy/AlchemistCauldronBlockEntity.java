@@ -53,6 +53,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     private long seed;
     private int viewerLevel = 1;
     private final Set<String> viewerElements = new LinkedHashSet<>();
+    /** Brew-map patches the steersman's isolated elements clear (#1122: where each element's salt lands). */
+    private final List<Vec2> viewerPatches = new ArrayList<>();
     private long lastDropTick;
     /** Thirds of plain water left for the vanilla uses (bottles, washing); a full fill is three. */
     private int waterLevels;
@@ -171,6 +173,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         viewerLevel = ExileXp.of(player).level(Skill.ALCHEMY);
         viewerElements.clear();
         viewerElements.addAll(AlchemyEffects.data(player).elements());
+        viewerPatches.clear();
+        viewerPatches.addAll(com.cybersicilian.exile_core.chemistry.ChemistsChart.fogPatches(player));
     }
 
     private Component blocked() {
@@ -380,6 +384,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         ListTag els = new ListTag();
         for (String e : viewerElements) els.add(StringTag.valueOf(e));
         tag.put("viewElements", els);
+        tag.put("viewPatches", points(viewerPatches));
     }
 
     @Override
@@ -412,6 +417,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         viewerElements.clear();
         ListTag els = tag.getList("viewElements", Tag.TAG_STRING);
         for (int i = 0; i < els.size(); i++) viewerElements.add(els.getString(i));
+        viewerPatches.clear();
+        int[] patches = tag.getIntArray("viewPatches");
+        for (int i = 0; i + 1 < patches.length; i += 2) viewerPatches.add(new Vec2(patches[i] / 100.0, patches[i + 1] / 100.0));
         cauldron = null;
     }
 
@@ -431,6 +439,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         AlchemyCauldron c = cauldron();
         if (c == null) return v;
         AlchemyMap map = c.map();
+        double patchRadius = com.cybersicilian.exile_core.chemistry.ElementChartData.patchRadius();
         v.putString("base", map.base());
         v.putString("map", map.id());
         v.putBoolean("fresh", c.isEmpty() && !bottling());
@@ -451,7 +460,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             // level clears its ring, the marker comes within reach of it, or it has been brewed here. Far regions
             // stay blank until you've used their reagent.
             boolean brewed = c.brewed(n.id());
-            boolean known = brewed || AlchemyFog.visible(map, n.pos(), viewerLevel, viewerElements)
+            boolean known = brewed || AlchemyFog.visible(map, n.pos(), viewerLevel, viewerElements, viewerPatches, patchRadius)
                     || n.pos().distance(c.marker()) <= REVEAL_RADIUS;
             if (!known && AlchemyFog.ringOf(map, n.pos()) == 0) continue;
             nodeIds.add(StringTag.valueOf(known ? n.id() : ""));
@@ -465,7 +474,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         v.put("node_ids", nodeIds);
         List<Integer> curdles = new ArrayList<>();
         for (AlchemyMap.Curdle k : map.curdles()) {
-            if (!AlchemyFog.visible(map, k.centre(), viewerLevel, viewerElements)) continue;
+            if (!AlchemyFog.visible(map, k.centre(), viewerLevel, viewerElements, viewerPatches, patchRadius)) continue;
             curdles.add(c100(k.centre().x()));
             curdles.add(c100(k.centre().y()));
             curdles.add(c100(k.radius()));

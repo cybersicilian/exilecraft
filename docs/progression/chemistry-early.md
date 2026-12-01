@@ -58,8 +58,8 @@ touching the room as the `heat` kind. Recipes are `exile/workshop_recipes/lab/ha
 green vitriol, slaked lime, lye, quicklime, bone ash (ChemLib's hydroxylapatite), sulfur with iron oxide, quicksilver,
 phosphorus, and silver with litharge. The retort and cupel hearth are gated by their materials (glass and copper; bone
 ash and brick), not by skill level. Chemistry's recovery bonus and the first node of each branch (Quick Leach, Clean
-Cupel, Draught Hood) are read by the table today. The other nodes, the flame test and the saltpeter liquor wait on
-#1122, #1123 and #986. GameTest: `workshop/LabGameTest` (every appliance with `-PwithChemLib`).
+Cupel, Draught Hood) are read by the table today. The flame test is built (#1122, §2); the other nodes and the saltpeter
+liquor wait on #1123 and #986. GameTest: `workshop/LabGameTest` (every appliance with `-PwithChemLib`).
 
 ## 2. The elements you can isolate before Act 3
 
@@ -93,6 +93,15 @@ Chart then shows row 8's first square as a question mark, "something in the star
 planned (Resonium salts to Liquid Resonance, magic-roots Draw), and the leach that frees those salts uses the bench's
 own reagents (lye and strong vinegar). The other five fantasy elements are glimpsed the same way from their Reaches'
 first drops. No new items.
+
+**As built (#1122, 2026-11-30).** Data `exile/element_chart/chart.json` (canonical forms, flame dusts, colours, salts),
+loaded by `chemistry/ElementChartData`; rules `libs/exile-rules/.../chemistry/ElementChart` (tested in
+`ElementChartTest`); behaviour `chemistry/ChemistsChart`. Using a listed dust or crystal on an idle roasting hearth
+with a lit fire touching it bursts the element's flame colour and names it in the action bar. Holding an element's
+canonical form for the first time fills its square and pays 50 XP once (firsts `element:<symbol>`). The Chart is the
+Ledger's new Chart spread: every makeup element by atomic number in rows of six, the Starfall six on row 8, a "?" for
+a glimpse. `exile_core:starglass_shard` is the glimpse item and waits for #948. Defaults in
+`design-calls-sweep-1130.md`. GameTest `chemistry/ElementChartGameTest` (not yet run).
 
 ## 3. Magic crossings
 
@@ -137,6 +146,9 @@ first drops. No new items.
 3. **Fog clears by element.** First isolating an element clears a patch of fog on every base map the player has,
    around where that element's salt lands when fully ground. It sits beside the Alchemy rings (1, 20, 45, 70), which
    stay. The fantasy elements already clear their far regions on the Resonant base this way.
+   **Built (#1122):** `AlchemyFog.visible` takes the patches; the cauldron reads its steersman's
+   (`ChemistsChart.fogPatches`), radius 2.5 map units. Sodium and nitrogen (turning salts), tin, silver and gold clear
+   no patch.
 
 ## 5. Two skills, by the action
 

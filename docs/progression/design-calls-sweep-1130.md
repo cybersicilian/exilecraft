@@ -1083,3 +1083,33 @@ sealed-room diving bell (Ian also kept the issue on the Terraria audit cards, #1
 7. **Depth is the gate, not the ring.** Core can't see Wilderness's rings, so a deep ocean in the Wake doses too, but
    its floor reaches only the first band. A ring floor would need a ring test in Core.
 8. **Left for #1299.** The tank-of-air gear road and the sounding chart (knowledge) stay designed.
+
+## Elements by flame (#1122)
+The flame test, element firsts, the Chart and fog by element (chemistry-early.md §2, §4.3). Defaults taken without a
+card:
+
+1. **Firsts live in the player's skill firsts.** Isolating is the `element:<symbol>` first, a glimpse `glimpse:<symbol>`
+   and a first flame `flame:<symbol>` (rules `chemistry/ElementChart`), so "once" survives death and saves like the
+   Fishing page's catches. No new attachment.
+2. **Obtaining is holding.** The inventory is read every 2 s for each element's canonical form, so a first counts
+   however it came (made at the bench, picked up, traded, from a chest), not only from the bench.
+3. **The flame reads a list, not the makeup.** `exile/element_chart/chart.json` names each element's canonical forms
+   and its dusts and crystals (ids or tags; canonical forms burn too). When the server-side makeup lands (#974) the
+   flame can read an item's main element from it instead; the list stays for the canonical forms.
+4. **Holding it to the flame is a use on an idle roasting hearth** (`#exile_core:workshop/lab/hearth`) with a lit fire
+   touching it, the lab's own heat rule. Nothing is used up. A hearth working a batch takes the use as a stroke, as
+   before; a cold one says so.
+5. **XP.** Isolating pays 50 to the element's skills once (Chemistry; the Starfall six Arcana and Chemistry); the first
+   flame of each element pays 8 once, a glimpse included. Repeat tests pay nothing.
+6. **Flames with no colour still show and name their element**: carbon glows, silver's bead flashes, mercury fumes,
+   phosphorus glows, gold burns plain. Nitrogen (saltpeter) burns potassium's lilac. Tin and lead share pale blue.
+7. **Fog by element.** Each isolated element clears a patch of radius 2.5 map units (one ring of the water base) around
+   where its salt lands fully ground from the centre, on every base map, beside the Alchemy rings. Sodium and nitrogen's
+   salts turn the map rather than land, and tin, silver and gold have no salt row, so those five clear no patch.
+8. **The Chart is a Ledger spread.** It draws every element of the makeup table (the wiki's Chart set): the real ones by
+   atomic number in rows of six, the Starfall six on the row after (row 8, Resonium first). Filled squares take the
+   element's chart colour; a glimpse shows "?". Only the fourteen hand elements and the Starfall six can fill today;
+   the rest fill when their isolation is built (Act 3 on).
+9. **Starglass waits for #948.** The glimpse item is `exile_core:starglass_shard`, which doesn't exist yet, so the glimpse
+   fires as soon as it is registered under that id. The other five Starfall elements' Reach first drops are not named
+   yet; each is one `glimpse` entry when they are.
