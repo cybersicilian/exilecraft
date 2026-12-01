@@ -205,6 +205,10 @@ file = "config/copycats-common.toml"
 hash = "cf6db785660e4af9d1e02845b8d627ad91ad3f1fe80d597cc03aefe6664d0932"
 
 [[files]]
+file = "config/cosycritters.json"
+hash = "ead9b38716d6d7683d9c5025e7b4ee374200b7ef43cdecfd49624ae464249203"
+
+[[files]]
 file = "config/crabbersdelight-common.toml"
 hash = "c64978fdc4643099713242072ccb382a1e7a398ceb714baf1ab068a48810b1fc"
 
@@ -1065,6 +1069,11 @@ metafile = true
 [[files]]
 file = "mods/coroutil.pw.toml"
 hash = "8ff227007d3ea2f499193f04410000892bcc35b87572ae74d3f19494c6572368"
+metafile = true
+
+[[files]]
+file = "mods/cosy-critters.pw.toml"
+hash = "b3035edda00323cd2439177ee1e8df738a9ceae12428a4fc7233293269323672"
 metafile = true
 
 [[files]]
