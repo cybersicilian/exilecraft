@@ -140,7 +140,8 @@ fork").
    comes back on the re-place. `NodeFinder.kinds()` lists the kinds of node (one per yield, enabled in the config,
    either side) and `NodeFinder.nearest(level, from, range, item, max)` the nearest known nodes of a yield; an entry
    whose chunk is loaded but holds no node is dropped on the way. Nothing loads or scans a chunk. Satiscraftory's
-   resource scanner and `/findnode` read it.
+   resource scanner and `/findnode` read it. GameTests (`gametest/NodePlacementGameTest`, written 2026-11-30, not yet
+   run): the ore-node feature turns a listed ore into its node, and a loaded node is found until it leaves the world.
 
 ## Still to do (follow-ups)
 
