@@ -65,6 +65,10 @@ file = "config/almostunified/unification/materials.json"
 hash = "383465e948384c0dcb16aa22d824e1ee6c756d968a49414cdee8923a588e2053"
 
 [[files]]
+file = "config/alpinewhispers-common.toml"
+hash = "8f7531452044224889b8e1569a1b3d235717d9524c7727cc5a662c24a515dc04"
+
+[[files]]
 file = "config/amcdelight.json"
 hash = "fabe75fdb1f3bfd2a57e57805cf58de5dd5ed451eadb195d4f69e522723d7d7e"
 
@@ -171,6 +175,10 @@ hash = "81cd1f1313f5649b8a80172f23cdc79f5b082773d8a959200b3bd1590882013d"
 [[files]]
 file = "config/bits_n_bobs-common.toml"
 hash = "eb923879b71551e0e8b4e79dbb34ef6671e03b1523d30854a92d0632911a20bd"
+
+[[files]]
+file = "config/bloomingnature-common.toml"
+hash = "e69c01a4aaef8217e2c62faae2970505106d616a8fd4194cfc9773e2a0709579"
 
 [[files]]
 file = "config/botania-common.toml"
@@ -314,7 +322,7 @@ hash = "bb260dc08c64e8251a7513149d2a1f4fd845af980feec63f6d08460bdd98470d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "48144d7f53edc024a4dafbcd8bcf6e3e7c74721c0404faafa5aa8a1c8797eb81"
+hash = "1d0bcbb0f735b3c0efba7b1ce6e1ed8f47f2c1dd589252b4079e4a74eba5f5d6"
 
 [[files]]
 file = "config/exile_compat/unload.json"
@@ -509,6 +517,10 @@ file = "config/particlerain/config.json"
 hash = "97793f6d17ca887f4f4a42f99aaa85a3f60fd5f8b7183ba1085aebb1a9d56ebb"
 
 [[files]]
+file = "config/particular-common.toml"
+hash = "27176e7046a0e73afc9717ab6dd43916a8ed9e3a27c173425e5c521fe42f8a98"
+
+[[files]]
 file = "config/petrolsparts-common.toml"
 hash = "dd44f3a41d89b9cfd1d28c8cf6109556b4366e7a49d1c6d212a0ccbce7a380e6"
 
@@ -566,7 +578,7 @@ hash = "f96f7a41917838dfee36c69b9558d13d38d595a5fc7e078de451d0e56296d7f5"
 
 [[files]]
 file = "config/sophisticatedbackpacks-server.toml"
-hash = "99dc65917dc8f95737f39c77bff907c059680661d7eee75e3e6f483a56114d99"
+hash = "eaf3affdad6918453dc5c39bd2ebf5420123d2735616f5f4ebc1c5ff0523e1e7"
 
 [[files]]
 file = "config/sophisticatedcore-common.toml"
@@ -619,6 +631,10 @@ hash = "8a1870c036b9039ff713a929186f60d0fc2b7092463a1424e8d160dcef3d77a4"
 [[files]]
 file = "config/wildernature-common.toml"
 hash = "62ff532acfa0e39b8c33eae532fbbadcec9cabefed79198583c55084429a06e0"
+
+[[files]]
+file = "config/wok_and_bowl-common.toml"
+hash = "2007ff436b3d4f95780e4bff2a7ab756ceb1302eeafe17ee05552f16b0b5e194"
 
 [[files]]
 file = "mods/3dskinlayers.pw.toml"

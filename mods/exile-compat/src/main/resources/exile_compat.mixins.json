@@ -29,6 +29,8 @@
     "electricity.BlockTexturesMixin",
     "butterflies.MoveToBlockGoalAccess",
     "butterflies.RestSearchDelayMixin",
+    "datafix.RailwaysTemplateFixSkipMixin",
+    "datafix.BrewinTemplateFixSkipMixin",
     "quark.SkipWoodenPostsMixin",
     "quark.SkippedTagEntryMixin"
   ],
@@ -39,6 +41,8 @@
     "electricity.BlockTextureSamplerMixin",
     "electricity.BlockTextureSamplerAccess",
     "cosmonautics.StarPlasmaRateMixin",
+    "superbwarfare.OverlayTraceRateMixin",
+    "superbwarfare.ParachuteOpenCacheMixin",
     "emi.SharedTagValuesMixin",
     "emi.UnshareMarkedStacksMixin",
     "emi.UnshareCatalystsMixin"

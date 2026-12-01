@@ -2750,11 +2750,34 @@ written at every server start) names the cost per mod. Defaults applied; each is
       `QUARK_POSTS_OUT` keeps Quark from registering them (Quark registers a switched-off module's blocks anyway) and
       counts tag entries for them as present, so `minecraft:mineable/axe` and Quark's other tags still load. Hearth and
       Timber's beams are the wooden post. Undo: drop the enum entry and the config line.
-    - Every Compat makes no Handcrafted bench, couch, fancy bed or table for modded woods: about 1,000 states each,
-      228 blocks, about 207,000 states (`everycomp-hazardous.toml` entry sets). Handcrafted's own vanilla-wood pieces
-      stay, and modded woods keep Handcrafted's other eleven pieces. Chosen as the trim because these four held 76% of
-      Every Compat's Handcrafted states and nearly half of all its states; the next largest, Macaw's doors and roofs
-      for modded woods, are about 35,000 and 25,000 and stay.
+    - ~~Every Compat makes no Handcrafted bench, couch, fancy bed or table for modded woods~~ (about 207,000 states).
+      **Undone the same day** (Ian: "if we're going to gut handcrafted furniture like that, I don't want to. Either keep
+      the consistency pass in, or remove handcrafted"; "Consistency and cohesion is a mandatory requirement"). Every
+      wood has Handcrafted's whole set again. The rule for later heap trims: a family of pieces is whole for every
+      material it covers, or the family goes; never some pieces for some woods.
+20. **One mod per ambient particle** (rule 1; 1 Dec FPS pass, #1333). Falling leaves came from Particular, Blooming
+    Nature and Weather2, fireflies from Particular and Blooming Nature (through Satisfy Foundation), needles from Alpine
+    Whispers: Blooming Nature's and Satisfy's tickers scanned blocks around the player every client tick (1.6% of the
+    render thread). Particular keeps leaves (every leaf block, spruce's needles included) and fireflies; Blooming
+    Nature's `enableFallingLeaves`, `enableFireflies` and Alpine Whispers' `fallingNeedles` are off, and Blooming
+    Nature's firefly blocks (wild vines, cattail, reed, flowering lily pad) are in Particular's `spawnBlocks`. Weather2's
+    wind-blown leaves stay (storms are its verb). Undo: the four config lines.
+21. **Wok and Bowl's look-at tooltip is off** (`showWokInfo = false`): it scanned the player's woks every client tick
+    (0.9% of the render thread), and a floating HUD readout is what the diegetic rule replaces; the wok's state shows on
+    the wok. Undo: the config line.
+22. **Superb Warfare's client costs** (Exile Compat `SUPERB_WARFARE_CLIENT_COSTS`). Its camera trace (a 512-block
+    block clip and two entity sweeps, every tick, 2% of the render thread) runs every fifth tick unless the player rides
+    one of its vehicles, holds one of its items or is using an item (a spyglass or scope); only its own HUDs read it. Its
+    "is the parachute open" check, which walked the Curios inventory from `isCrouching` and the parachute renderer many
+    times a frame (1.6%), is kept for the tick on the client. Undo: drop the enum entry.
+23. **Data fixers skip structure templates for two mods** (Exile Compat `RAILWAYS_TEMPLATE_FIX_SKIP`,
+    `BREWIN_TEMPLATE_FIX_SKIP`). Steam 'n' Rails and Brewin' and Chewin' ran their own full fixer pass, from version 0,
+    over every structure template loaded during worldgen (15% of the worldgen workers together in the 1 Dec perf tour),
+    for renames of their own blocks in old saves. Templates skip both; chunks and entities keep them. Undo: drop the enum
+    entries.
+24. **Perf runs load the data packs a player has** (`pack/tools/boot-client.sh`): Exile Lens carries only exile-ores and
+    exile-world, so test worlds lacked exile-progression and generated MineTorio's ore patches (5% of the worldgen
+    workers) that the pack switches off. The client script now mirrors `datapacks/*` into Moonlight's global data packs.
 
 ## Ship and rail mods (30 Nov 2026)
 

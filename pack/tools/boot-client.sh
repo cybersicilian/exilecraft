@@ -66,6 +66,13 @@ for jar in ${CLIENT_EXTRA:-}; do cp "$jar" "$GAME/mods/"; done
 for skip in ${CLIENT_SKIP:-}; do rm -f "$GAME/mods/$skip"*.jar && echo "Leaving out $skip"; done
 cp "$LENS_JAR" "$GAME/mods/"
 [ -d "$CONFIG_FROM" ] && cp -R "$CONFIG_FROM" "$GAME/config"
+# Our data packs as a player's install has them: Moonlight's global data packs, mirrored on every boot. Exile Lens
+# carries only exile-ores and exile-world, so without this a test world lacks exile-progression's overrides (recipe
+# cuts, MineTorio's ore patches switched off), and perf runs measure worldgen the pack never ships (1 Dec 2026).
+mkdir -p "$GAME/moonlight-global-datapacks"
+for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
+  rsync -a --delete "$(dirname "$dp")/" "$GAME/moonlight-global-datapacks/$(basename "$(dirname "$dp")")/"
+done
 # The pack's shader pack, so a first launch that turns shaders on (the pack's iris.properties, or Exile Core's graphics
 # profiles picking Ultra) finds it as a player's install would.
 mkdir -p "$GAME/shaderpacks" && cp "$ROOT"/pack/shaderpacks/*.zip "$GAME/shaderpacks/" 2>/dev/null || true
