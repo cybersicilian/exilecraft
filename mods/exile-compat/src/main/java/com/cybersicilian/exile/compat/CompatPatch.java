@@ -91,6 +91,16 @@ public enum CompatPatch {
      */
     SEAMLESS_LEAVE_SCREENSHOT("LeaveScreenshotMixin", null, Mods.SEAMLESS_LOADING_SCREEN),
     /**
+     * Create Cosmonautics redraws its star plasma texture five times a second instead of every tick, a fifth of the
+     * render thread ({@code cosmonautics.StarPlasmaRateMixin}, FPS pass of 30 Nov).
+     */
+    COSMONAUTICS_STAR_PLASMA("StarPlasmaRateMixin", null, Mods.COSMONAUTICS),
+    /**
+     * Resting butterflies search for a perch once a second instead of every tick ({@code butterflies.RestSearchDelayMixin},
+     * FPS pass of 30 Nov).
+     */
+    BUTTERFLY_REST_SEARCH(Set.of("RestSearchDelayMixin", "MoveToBlockGoalAccess"), Set.of(), Mods.BUTTERFLIES),
+    /**
      * Create: Advanced Electricity's camera samples block textures lazily: its whole-registry sampler stays off (it baked
      * every block's model on the render thread after each join and kept them all, #1047), and the server asks a client
      * for just the blocks the camera sees, a bounded table ({@code electricity.CameraTextures}, #1265).
@@ -166,6 +176,8 @@ public enum CompatPatch {
         public static final String EMI = "emi";
         public static final String MORE_CULLING = "moreculling";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
+        public static final String COSMONAUTICS = "rocketnautics";
+        public static final String BUTTERFLIES = "butterflies";
 
         private Mods() {
         }

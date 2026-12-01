@@ -26,14 +26,17 @@
     "accessories.PlayerSlotsMixin",
     "iris.ResourceLocationPathMixin",
     "unload.RegisterEventUnloadMixin",
-    "electricity.BlockTexturesMixin"
+    "electricity.BlockTexturesMixin",
+    "butterflies.MoveToBlockGoalAccess",
+    "butterflies.RestSearchDelayMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",
     "moreculling.LazyCullShapesMixin",
     "seamless.LeaveScreenshotMixin",
     "electricity.BlockTextureSamplerMixin",
-    "electricity.BlockTextureSamplerAccess"
+    "electricity.BlockTextureSamplerAccess",
+    "cosmonautics.StarPlasmaRateMixin"
   ],
   "injectors": {
     "defaultRequire": 1
