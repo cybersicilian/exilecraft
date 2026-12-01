@@ -91,11 +91,11 @@ None of these get a laser form: a beam doesn't hold, place or carry things.
 4. **The switched mirror (Oritech fork, Act 7; #1346).** This is the Laser Mirror with a second face set by the wrench. A
    wiring signal flips it between the two faces. It is the beam's clutch and gearshift, and with it a circuit can
    route one emitter between two machines. It is not a splitter: one beam goes to one target at a time.
-5. **IE's cut multiblocks stay cut (default).** The Electric Age (Acts 3-6) adds no new processing machines. Create
+5. **IE's cut multiblocks stay cut (Ian, 2026-11-30: "Keep them cut").** The Electric Age (Acts 3-6) adds no new processing machines. Create
    keeps processing there and runs from wires through the motor (step 1). The new electric pieces are the heater and
    the controls (wiring, fuses, computers). IE's crusher, press and arc furnace were the alternative. They are big fixed
    multiblocks that don't fit into an existing Create line, so taking them would mean a rebuild, not an upgrade, and
-   they repeat Create's verbs (rule 1). Ian may overrule this.
+   they repeat Create's verbs (rule 1).
 6. **Every replacement takes Create's logistics (#1347).** An Oritech or AE2 machine that replaces a Create machine (step 3)
    must accept Create funnels, chutes and pipes on its open faces, and a wiring signal must stop it as a redstone
    signal stops Create's machines. Oritech machines expose item and fluid handlers, but their per-side settings and
