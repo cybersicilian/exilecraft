@@ -472,9 +472,6 @@ dndesires,dndesires:*asphalt*,,block,1,"Needs Diesel's asphalt block (the one as
 dndesires,dndesires:asphalt,Asphalt (plain),block,-,"Cut: Diesel's asphalt block is the plain asphalt; washing a coloured D&D asphalt gives Diesel's block",,,,cut,datapack,createdieselgenerators:asphalt_block,"Rule 1 (#861): with D&D's mix off the plain block came only from undyeing; splashing/undye/asphalt now gives Diesel's block and the dye-blowing sets take it"
 dndesires,dndesires:*bore_block*,,block,1,Needs andesite alloy and iron,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:inverse_gearshift,,block,1,Needs a gearshift,exile:workbench,engineering,5,gate,none,,
-dndesires,dndesires:omni_gearbox,,block,1,Needs brass casing,exile:workbench,engineering,5,gate,none,,
-dndesires,dndesires:omni_speed_controller,,block,2,Needs a speed controller,exile:workbench,engineering,10,gate,none,,
-dndesires,dndesires:multimeter,,block,1,Needs a speedometer and a stressometer,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:fluid_gauge,,block,1,Needs copper,exile:workbench,engineering,5,keep,none,,paced: material-acts
 dndesires,dndesires:roll_table,,block,1,Needs iron and a depot,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:overburden_casing,,block,1,Needs andesite casing and iron,exile:workbench,engineering,5,gate,none,,
@@ -482,7 +479,6 @@ dndesires,dndesires:industrial_casing,,block,1,Needs copper casing and zinc,exil
 dndesires,dndesires:industrial_fan,,block,-,Off: its recipe,,,,cut,datapack,create:encased_fan,"Rule 1 (#432): a faster fan, no verb of its own"
 dndesires,dndesires:hydraulic_press,,block,3,"Needs a press, a tank and copper; compacts palette stones",exile:workbench,engineering,15,gate,none,,ring 4 recipe (#700)
 dndesires,dndesires:gold_mixer,,block,-,Off: its recipe,,,,cut,datapack,create:mechanical_mixer,"Rule 1 (#432): a faster mixer, no verb of its own"
-dndesires,dndesires:gold_whisk,,block,2,Needs gold sheets (Act 2),exile:workbench,engineering,10,gate,none,,
 dndesires,dndesires:stirling_engine,,block,1,Needs brass and zinc: a small fuel engine burning from the fuel table,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:sanding_sail,,block,-,Off: its recipe,,,,cut,datapack,create:encased_fan,Rule 1 (#432): Dragons Plus fan sanding is the one fan sanding
 dndesires,dndesires:dragon_breathing_sail,,block,8,Needs a dragon head (Act 8): fan dragon breathing,exile:engineering_bench,engineering,55,gate,none,,

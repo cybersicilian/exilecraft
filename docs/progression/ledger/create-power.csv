@@ -22,7 +22,6 @@ createaddition,createaddition:accumulator,Accumulator (legacy),block,3,"Legacy b
 createaddition,createaddition:tesla_coil,Tesla Coil,block,3,Engineering 15 at the mechanical crafter; capacitor (Act 3),create:mechanical_crafter,engineering,15,gate,none,,The one charging machine (New Age's energisers cut). Charging deoxidizes copper (electro-reduction) and charges certus (AE2)
 createaddition,createaddition:portable_energy_interface,Portable Energy Interface,block,3,Copper spool and brass casing,exile:workbench,engineering,15,gate,none,,Powers contraptions (new place: a moving machine)
 createaddition,createaddition:redstone_relay,Redstone Relay,block,-,Cut: IE's coils are the one overhead wire (IE call 4a),,,,cut,datapack,immersiveengineering:redstone_breaker,"#1044: recipe removed by rule, hidden; CA's wire network goes with its connectors"
-createaddition,createaddition:barbed_wire,Barbed Wire,block,3,Iron wire (Act 3),exile:workbench,construction,15,keep,none,,Passive fence that hurts; the powered one is Advanced Electricity's electric fence; paced: material-acts
 createaddition,createaddition:digital_adapter,Digital Adapter,block,3,"Engineering 15; a wired modem, a brass plate and a redstone torch",exile:workbench,engineering,15,keep,none,,"Lets a computer read and set FE, stress and speed on Crafts & Additions blocks (computers family, #534)"
 createaddition,createaddition:creative_energy,Creative Generator,block,0,Creative only,,,,hide,none,,
 createaddition,createaddition:connector_old,Connector (legacy),block,3,Legacy,,,,hide,none,,
