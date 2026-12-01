@@ -3,11 +3,7 @@
   "inputs": [
     {
       "amount": 1,
-      "tag": "c:rods/steel"
-    },
-    {
-      "amount": 3,
-      "tag": "c:wires/copper"
+      "itemId": "satiscraftory:power_pole_mk1"
     }
   ]
 }

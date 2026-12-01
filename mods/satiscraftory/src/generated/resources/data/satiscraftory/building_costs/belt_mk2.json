@@ -2,16 +2,8 @@
   "buildingItemId": "satiscraftory:belt_mk2",
   "inputs": [
     {
-      "amount": 2,
-      "tag": "c:ingots/platinum"
-    },
-    {
-      "amount": 4,
-      "tag": "c:plates/plastic"
-    },
-    {
-      "amount": 8,
-      "itemId": "satiscraftory:screws"
+      "amount": 16,
+      "itemId": "satiscraftory:belt_mk2"
     }
   ]
 }

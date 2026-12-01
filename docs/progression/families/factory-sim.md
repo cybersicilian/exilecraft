@@ -57,10 +57,19 @@ Ian: throughput "should deplete" and "can be remediated with Act 7+ technology";
 
 ## Satiscraftory: port and fold in
 
+**Buildings are crafted (Ian, 2026-11-30: "move the Factorio stuff into the normal crafting").** Every engine
+building (miner, biomass burner, power pole, container, constructor, splitter, merger, lane belts Mk1-3) is made at
+the bench like any block: big-grid specs `tools/progression/big_recipes/satiscraftory.json` and `manifold.json`, in
+the materials the old building costs asked for (engineering bench for Acts 6-7, grand assembly table for 8-9; belts
+32 and poles 4 to a craft). Each `building_costs` file now names the building itself (belts 16 per 16 lane blocks,
+so one belt a block), so the build gun spends crafted buildings and demolishing hands them back; a building placed
+by hand works the same. MineTorio's kept pieces were already plain bench recipes, and its G hand-craft screen is
+empty.
+
 | Piece | Verdict | Act | Lens and verb |
 | --- | --- | --- | --- |
 | Resource scanner | Keep (finds nodes and shows purity; its shader is adapted from Scannable, credited) | 1 | knowledge: sweep for nodes |
-| Build gun | Keep (place from your inventory at reach, a material cost; demolish for a refund) | 2 | build: place at range |
+| Build gun | Keep (places a crafted building from your inventory at reach, lays lane belts in a line; demolish refunds the building) | 2 | build: place at range |
 | Miner on a node | Keep, mines Resource Nodes' nodes into the engine (built: at the node's refill rate) | 6 | tech: simulated extraction |
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
@@ -70,7 +79,7 @@ Ian: throughput "should deplete" and "can be remediated with Act 7+ technology";
 | Its resource nodes | Merge into Resource Nodes (one node system). Built: its worldgen off, node blocks kept for old worlds (no items) | - | |
 | Its plates, rods, wire | Merge into `#c:plates/iron`, `#c:rods/iron`, `#c:plates/copper`, `#c:wires/copper` (built; Almost Unified folds and hides them) | - | |
 | Its screws, cable | Keep: screws (no live screw; `tfmg:screw` is cut) pay miner and belt Mk2 costs; the cable is the grid's power link | 6 | tech |
-| Its tier unlocks | Cut: research does it (below). Built: every building is in reach; building costs in each act's materials are the gate | - | |
+| Its tier unlocks | Cut: research does it (below). Built: every building is in reach; the buildings' bench recipes in each act's materials are the gate | - | |
 | Its flat MW power | Cut: W and FE (#35) | - | |
 
 ## MineTorio: the audit

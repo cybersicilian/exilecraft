@@ -1,0 +1,40 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "satiscraftory:screws"
+    }
+  },
+  "pattern": [
+    "SXSXS",
+    "SE ES",
+    "SXSXS",
+    "  R  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "satiscraftory:miner_mk1"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "satiscraftory"
+    }
+  ]
+}

@@ -2,12 +2,8 @@
   "buildingItemId": "manifold:merger",
   "inputs": [
     {
-      "amount": 2,
-      "tag": "c:plates/nickel"
-    },
-    {
       "amount": 1,
-      "tag": "c:silicon"
+      "itemId": "manifold:merger"
     }
   ]
 }

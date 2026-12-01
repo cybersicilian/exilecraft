@@ -3595,4 +3595,8 @@ this". Defaults, built:
    (after the Wither, pressure 0.25) is their invasion. Worms (stationary nests) and flyers (Storm Night's verb) are
    left out. Leaves wither at pressure 0.5, and withered leaves absorb 0.4 air a minute against living leaves' 1.5,
    so a dying forest stops cleaning the air. The three lines are defaults to tune in play (#1146).
+8. **Engine buildings are crafted, not conjured** (Ian, 2026-11-30: "move the Factorio stuff into the normal
+   crafting"). The build gun no longer turns raw materials into a building: each building has a bench recipe in its
+   act's materials, and its building cost is one of itself (lane belts one a block). The gun stays as the reach and
+   lane tool. Recipes are defaults by material role; the materials family may revise them (#1141).
 

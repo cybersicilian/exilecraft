@@ -214,6 +214,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 ## Decisions
 
+- 2026-11-30 (Ian: "move the Factorio stuff into the normal crafting"): engine buildings (miner, burner, poles, container, constructor, splitter, merger, lane belts) are crafted at the bench; the build gun spends the crafted building and refunds it. DESIGN-CALLS § factory engine, call 8 (#1141).
 - 2026-11-30 (Ian: the advancement composition was "hideous color pairing"): tab backgrounds are our own generated grounds in one family (one lightness, low saturation, hue per tab), never vanilla block textures; the node frames stay the loudest thing. DESIGN-CALLS § Progression on advancements.
 - 2026-11-30 (Ian: "these tech mods aren't optimized for this"): the engine keeps a hard per-tick budget (2 ms) and measured 20-tick steps for unloaded components; overruns dilate distant factories, never the server tick. A foreign mod's code never runs unloaded; adapters replay rates counted at the engine's own ports (#1144). Satisfactory's MW maps to 10 kW; an engine machine reserves its draw while placed and linked, not only while crafting (no flicker; revisit if play shows otherwise).
 - 2026-11-30: adapters group within 8 blocks and never mint; one node per ore per act ring; biters a polluter raid force (0.1, Act 3+), Smog Night 0.25, withering 0.5. DESIGN-CALLS § factory engine.
