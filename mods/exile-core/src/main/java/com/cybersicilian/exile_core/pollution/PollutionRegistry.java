@@ -58,6 +58,8 @@ public final class PollutionRegistry {
         });
 
         NeoForge.EVENT_BUS.register(new PollutionEvents());
+        // The pack's one radar (Create Things and Misc's) also finds the nests (NestRadar, 2026-11-30).
+        if (net.neoforged.fml.ModList.get().isLoaded(NestRadar.MODID)) NeoForge.EVENT_BUS.register(new NestRadar());
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PollutionTable.INSTANCE));
         ExileServices.installPollution(PollutionService.INSTANCE);
     }

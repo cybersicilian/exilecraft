@@ -22468,10 +22468,10 @@
    "family": "create-core",
    "mod": "create_things_and_misc",
    "modName": "Create: Misc and Things",
-   "name": "Vibration mechanism, radar, brass speaker",
+   "name": "Vibration mechanism, brass speaker",
    "pillar": "explore",
    "act": 6,
-   "role": "Sculk-tuned machines at Act 6: a radar that shows what moves nearby on a display board, and a speaker that carries sound.",
+   "role": "Sculk-tuned machines at Act 6: a vibration mechanism that hears movement, and a speaker that carries sound (the radar left the group for Act 4, the pack's one radar, 2026-11-30).",
    "gap": "",
    "takes": [
     {
@@ -26565,7 +26565,7 @@
     "also": null
    },
    "6": {
-    "verb": "Signal without a wire: amethyst-tuned vibration mechanisms hear movement and sound and turn it into a signal (the sculk radar on a display board, the brass speaker).",
+    "verb": "Signal without a wire: amethyst-tuned vibration mechanisms hear movement and sound and turn it into a signal (the brass speaker).",
     "materials": [
      "amethyst"
     ],
@@ -27220,25 +27220,25 @@
    "mods": 236
   },
   "ledger": {
-   "rows": 22240,
+   "rows": 22239,
    "byChange": {
-    "keep": 10283,
+    "keep": 10281,
     "loot": 525,
     "cut": 5325,
     "hide": 2154,
     "hook": 527,
-    "merge": 819,
+    "merge": 821,
     "retag": 50,
-    "recipe": 1491,
+    "recipe": 1490,
     "config": 85,
     "gate": 824,
     "worldgen": 157
    },
    "byActChange": {
     "1": {
-     "keep": 1943,
+     "keep": 1942,
      "hook": 81,
-     "merge": 217,
+     "merge": 218,
      "hide": 400,
      "recipe": 399,
      "loot": 50,
@@ -27261,9 +27261,9 @@
     },
     "4": {
      "loot": 142,
-     "merge": 87,
-     "recipe": 191,
-     "keep": 968,
+     "merge": 88,
+     "recipe": 190,
+     "keep": 969,
      "worldgen": 13,
      "hook": 29,
      "hide": 92,
@@ -27313,7 +27313,7 @@
      "worldgen": 37
     },
     "3": {
-     "keep": 987,
+     "keep": 986,
      "merge": 59,
      "hook": 30,
      "recipe": 153,
@@ -27326,7 +27326,7 @@
      "retag": 10
     },
     "6": {
-     "keep": 309,
+     "keep": 308,
      "retag": 1,
      "loot": 28,
      "recipe": 46,
@@ -27436,12 +27436,12 @@
      "0": 237,
      "1": 278,
      "2": 153,
-     "4": 100,
+     "4": 101,
      "5": 31,
-     "3": 13,
+     "3": 12,
      "7": 13,
      "8": 10,
-     "6": 5
+     "6": 4
     },
     "create-power": {
      "3": 46,
