@@ -752,7 +752,6 @@ create_things_and_misc,create_things_and_misc:train_sing_yellow_3,Train Sign,ite
 create_things_and_misc,create_things_and_misc:train_sing_yellow_4,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
 create_things_and_misc,create_things_and_misc:train_sing_yellow_5,Train Sign,item,5,Engineering 30; its recipe's materials (Act 5),exile:workbench,engineering,30,keep,none,,paced: kinetic-refinements; paced: train-signage
 create_things_and_misc,create_things_and_misc:train_stop,Track Buffer,item,4,Not offered: see replaced_by,,,,merge,datapack,railways:buffer,Wave 3: Steam 'n' Rails' buffers (every style) do the job
-create_things_and_misc,create_things_and_misc:vibration_mechanism,Vibration Mechanism,item,3,Engineering 15; its recipe's materials (Act 3),exile:workbench,engineering,15,keep,none,,
 create_things_and_misc,create_things_and_misc:warped_sail,Warped Sail,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:zinc_knife,Zinc Knife,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,paced: kinetic-refinements
 create_things_and_misc,create_things_and_misc:*_knife,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers dagger (gear family),Gear rule 6

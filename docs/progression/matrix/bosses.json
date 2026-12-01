@@ -226,8 +226,8 @@
     "betteroceanmonuments": {
       "name": "YUNG's Better Ocean Monuments",
       "subsystems": {
-        "monuments": {"name": "Ocean monuments", "pillar": "explore", "act": 5,
-          "role": "Deep-ocean monuments where the Elder Guardian is an Act 5 boss; their chests keep prismarine and sponges.",
+        "monuments": {"name": "Ocean monuments", "pillar": "explore", "act": 3,
+          "role": "Deep-ocean monuments where the Elder Guardian is an Act 3 boss (vanilla.csv); their chests keep prismarine and sponges.",
           "takes": [
             {"from": "tectonic:terrain", "via": "place", "what": "deep oceans"}
           ]}
