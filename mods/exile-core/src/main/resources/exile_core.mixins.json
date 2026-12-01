@@ -19,6 +19,7 @@
     "DryingRackWeatherMixin",
     "DryingRackTakeMixin",
     "DryingRackKeepsMixin",
+    "DyeVatMixin",
     "KegFermentingMixin",
     "StillwingAvoidMixin",
     "TreeStopGrowthMixin",

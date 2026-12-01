@@ -1559,3 +1559,24 @@ Construction's room around Chipped's carpenter's table (docs/workshops.md § Wor
 7. **Tests** (`CarpenterShopGameTest`, not run: agent test runs are on hold): the room joins by tag around the table;
    in a shop, the stump lays sticks out from a barrel past its reach, and without the table it can't. The table cases
    need Chipped: run with `-PwithChipped` (new flag: Chipped, Resourceful Lib, Athena).
+
+## The textile room (#1188; lane rooms77)
+Tailoring's room around the vanilla loom (docs/workshops.md § Workshops today). Defaults taken without a card:
+
+1. **The vanilla loom is the hub; there is no textile table.** As the apothecary and the carpenter's shop: the room is
+   scanned from any block (`TextileRoom.room`); `exile/workshops/textile.json` holds only the skill (Tailoring) and the
+   48-block cap. The loom already pays Tailoring per pattern woven (#829); that is unchanged.
+2. **Who joins, by tag** (`exile_core:workshop/textile/*`): `loom` (`minecraft:loom`), `vat` (Amendments'
+   `dye_cauldron`, the dye vat: it already shows its colour), `bench` (Chipped's loom table, Let's Do's sewing kit),
+   `storage` (the shared list). No spinning wheel (none in the pack), no mordants, no drying line: each would be a new
+   block or requirement, which the guard forbids; they are Ian's to add later.
+3. **The one verb: dyeing in the room trains Tailoring.** An item dyed by hand at a dye vat (Amendments' cauldron hand
+   crafting that crafted something) in a room with a loom pays the act `exile_core:dye_vat`, Tailoring 2 (the loom's
+   pattern pays 3). One payment per dip, whatever the stack, so a stack of wool is not 64 payments; each dip uses up dyed
+   water, so it can't be farmed for free. Mixing dye into water pays nothing. A vat outside a textile room pays
+   nothing. Amendments isn't a compile dependency: `mixin/DyeVatMixin` is a pseudo mixin on its
+   `CommonCauldronCode.attemptPlayerCrafting`, `require = 0`.
+4. **No recipes move; no ledger row; baseline untouched.** Cloth, carpets and banners stay where they are.
+5. **Tests** (`TextileRoomGameTest`, not run: agent test runs are on hold): the room joins by tag around the loom;
+   dyeing at a vat in the room pays Tailoring, a vat with no loom or a water cauldron pays nothing. The vat case needs
+   Amendments: run with `-PwithAmendments` (new flag: Amendments, Moonlight). The mixin itself is seen only in the pack.

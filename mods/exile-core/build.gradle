@@ -215,6 +215,12 @@ dependencies {
         localRuntime 'maven.modrinth:G1hIVOrD:x99nCLTm'
         localRuntime 'maven.modrinth:b1ZV3DIJ:dJgL278E'
     }
+    // Amendments 2.3.1 with Moonlight 3.8.5, as pack/mods/amendments.pw.toml and moonlight.pw.toml: in the dev run only with
+    // -PwithAmendments (runs TextileRoomGameTest's dye vat case, #1188). Reached by tag and a pseudo mixin (DyeVatMixin).
+    if (project.hasProperty('withAmendments')) {
+        localRuntime 'maven.modrinth:6iTJugQR:EjotNYSA'
+        localRuntime 'maven.modrinth:twkfQtEc:FhoIf5nd'
+    }
     // The Tide fork (mods/tide, its own Gradle build; FORK.md) and Cloth Config 15.0.140, in the dev run only with
     // -PwithTide (runs FishReleaseGameTest, #817); -PwithTide=<jar> takes a built jar from elsewhere.
     if (project.hasProperty('withTide')) {
