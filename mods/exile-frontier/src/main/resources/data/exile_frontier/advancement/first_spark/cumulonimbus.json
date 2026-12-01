@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:wind_charge"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.cumulonimbus"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.cumulonimbus.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "legendary_monsters:cloud_golem",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

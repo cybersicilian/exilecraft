@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/wiring",
+  "display": {
+    "icon": {
+      "id": "immersiveengineering:wirecoil_copper"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.overhead"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.overhead.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "immersiveengineering:wirecoil_copper",
+        "count": 8
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "immersiveengineering:treated_post",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

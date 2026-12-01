@@ -23,9 +23,23 @@
         }
       ]
     },
+    "precision": {
+      "parent": "bellbronze",
+      "required": true,
+      "icon": "create:precision_mechanism",
+      "title": "Precision",
+      "description": "Cogs set to a hair's width, built up on a sheet of gold one step at a time. Everything clever from here needs one.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:precision_mechanism"
+        }
+      ]
+    },
     "steam": {
       "after": [
-        "bellbronze"
+        "bellbronze",
+        "precision"
       ],
       "frame": "goal",
       "icon": "create:fluid_tank",
@@ -49,6 +63,48 @@
       ],
       "flags": [
         "steam"
+      ],
+      "parent": "precision"
+    },
+    "arm": {
+      "parent": "steam",
+      "required": true,
+      "icon": "create:mechanical_arm",
+      "title": "A hand that never tires",
+      "description": "An arm on a turning base picks from one box and sets in another, all day, wherever I point it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:mechanical_arm"
+        }
+      ]
+    },
+    "battery": {
+      "parent": "steam",
+      "required": false,
+      "icon": "create_connected:kinetic_battery",
+      "title": "Turning, saved",
+      "description": "When the engine runs and nothing needs it, the turning goes to waste. Wound into a battery, it waits for me.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create_connected:kinetic_battery"
+        }
+      ]
+    },
+    "resonance": {
+      "parent": "bellbronze",
+      "required": false,
+      "icon": "exile_core:resonance_cell",
+      "title": "Stored resonance",
+      "description": "The bronze hums when struck. A cell of it holds the hum, the way a jar holds water.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:resonance_cell"
+        }
       ]
     },
     "grey_metals": {
@@ -66,6 +122,99 @@
         {
           "kind": "have",
           "match": "chemlib:silver_ingot"
+        }
+      ],
+      "parent": "bellbronze"
+    },
+    "cupel": {
+      "parent": "grey_metals",
+      "required": false,
+      "icon": "exile_core:cupel_hearth",
+      "title": "Silver from lead",
+      "description": "Lead burned off in a bone-ash cup leaves a bead of silver behind. The old assayers knew.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:cupel_hearth"
+        }
+      ]
+    },
+    "printer": {
+      "parent": "grey_metals",
+      "required": false,
+      "icon": "chiselsandbits:chiseled_printer",
+      "title": "Carved twice",
+      "description": "Carving a detail once is art. Carving it forty times is a chore. The printer copies a carving from the bits I feed it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "chiselsandbits:chiseled_printer"
+        }
+      ]
+    },
+    "deep_map": {
+      "after": [
+        "bellbronze"
+      ],
+      "frame": "goal",
+      "required": true,
+      "icon": "alexscaves:cave_map",
+      "title": "Down by the map",
+      "description": "The tablet's carving is a map of somewhere far below. Followed down, the caves open into a world of their own.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alexscaves:cave_map*"
+        },
+        {
+          "kind": "biome",
+          "match": "alexscaves:*"
+        }
+      ]
+    },
+    "cave_biomes": {
+      "hidden": true,
+      "required": false,
+      "icon": "alexscaves:amber_curiosity",
+      "title": "Under the under",
+      "description": "Some caves go down into places that shouldn't fit under the world: an old jungle, rock that pulls at my tools. Each has something worth bringing back.",
+      "criteria": [
+        {
+          "kind": "biome",
+          "match": "alexscaves:*"
+        },
+        {
+          "kind": "have",
+          "match": "alexscaves:amber_curiosity|alexscaves:tough_hide|alexscaves:raw_scarlet_neodymium|alexscaves:raw_azure_neodymium|alexscaves:pearl|alexscaves:caramel|alexscaves:moth_dust"
+        }
+      ],
+      "parent": "deep_map"
+    },
+    "flight": {
+      "parent": "deep_map",
+      "required": false,
+      "icon": "alexscaves:subterranodon_egg",
+      "title": "Wings below",
+      "description": "Hatched by hand and fed till it trusts me, the thing carries me over the cave floor and up into the light.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:started_riding",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "vehicle": {
+                    "type": "alexscaves:subterranodon"
+                  }
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -89,20 +238,16 @@
         }
       ]
     },
-    "cave_biomes": {
-      "hidden": true,
+    "ancient_guardian": {
+      "frame": "goal",
       "required": false,
-      "icon": "alexscaves:amber_curiosity",
-      "title": "Under the under",
-      "description": "Some caves go down into places that shouldn't fit under the world: an old jungle, rock that pulls at my tools. Each has something worth bringing back.",
+      "icon": "legendary_monsters:eye_of_many_ribs",
+      "title": "The Ancient Guardian",
+      "description": "Something stands watch in the old stronghold under the dark trees. It has been waiting longer than I have been alive.",
       "criteria": [
         {
-          "kind": "biome",
-          "match": "alexscaves:*"
-        },
-        {
-          "kind": "have",
-          "match": "alexscaves:amber_curiosity|alexscaves:tough_hide|alexscaves:raw_scarlet_neodymium|alexscaves:raw_azure_neodymium|alexscaves:pearl|alexscaves:caramel|alexscaves:moth_dust"
+          "kind": "kill",
+          "match": "legendary_monsters:ancient_guardian"
         }
       ]
     },
@@ -127,54 +272,6 @@
       ],
       "any": true
     },
-    "matriarch": {
-      "parent": "steam",
-      "after": [
-        "steam",
-        "grey_metals",
-        "heart_of_the_sea"
-      ],
-      "frame": "challenge",
-      "exists": [
-        "exile_frontier:splinter_core"
-      ],
-      "icon": "exile_frontier:splinter_core",
-      "title": "The Splinter Matriarch",
-      "description": "Hearts of violet glass chime in the Dissonance, down in their hollows. Break the third and something answers, dropping on a line of silk to string its web across the bowl.",
-      "criteria": [
-        {
-          "kind": "kill",
-          "match": "exile_frontier:splinter_matriarch"
-        }
-      ]
-    },
-    "cupel": {
-      "parent": "grey_metals",
-      "required": false,
-      "icon": "exile_core:cupel_hearth",
-      "title": "Silver from lead",
-      "description": "Lead burned off in a bone-ash cup leaves a bead of silver behind. The old assayers knew.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "exile_core:cupel_hearth"
-        }
-      ]
-    },
-    "resonance": {
-      "parent": "bellbronze",
-      "required": false,
-      "icon": "exile_core:resonance_cell",
-      "title": "Stored resonance",
-      "description": "The bronze hums when struck. A cell of it holds the hum, the way a jar holds water.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_core:resonance_cell"
-        }
-      ]
-    },
     "graft": {
       "required": false,
       "icon": "exile_core:peach_seed",
@@ -197,6 +294,29 @@
         {
           "kind": "have",
           "match": "exile_core:gravebell_bloom"
+        }
+      ]
+    },
+    "matriarch": {
+      "parent": "steam",
+      "after": [
+        "steam",
+        "arm",
+        "grey_metals",
+        "heart_of_the_sea",
+        "deep_map"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:splinter_core"
+      ],
+      "icon": "exile_frontier:splinter_core",
+      "title": "The Splinter Matriarch",
+      "description": "Hearts of violet glass chime in the Dissonance, down in their hollows. Break the third and something answers, dropping on a line of silk to string its web across the bowl.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:splinter_matriarch"
         }
       ]
     }

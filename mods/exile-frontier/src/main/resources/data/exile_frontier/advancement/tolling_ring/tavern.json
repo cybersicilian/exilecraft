@@ -1,0 +1,46 @@
+{
+  "parent": "exile_frontier:tolling_ring/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.tavern"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.tavern.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": [
+                  "nova_structures:tavern_acacia",
+                  "nova_structures:tavern_dark_oak",
+                  "nova_structures:tavern_snowy",
+                  "nova_structures:tavern_swamp"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

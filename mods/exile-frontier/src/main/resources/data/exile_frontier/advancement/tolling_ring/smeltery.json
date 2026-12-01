@@ -5,7 +5,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/root",
+  "parent": "exile_frontier:tolling_ring/heat",
   "display": {
     "icon": {
       "id": "tconstruct:smeltery_controller"
@@ -41,7 +41,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/copper"
+          "exile_frontier:tolling_ring/fireclay"
         ],
         "any": false
       }

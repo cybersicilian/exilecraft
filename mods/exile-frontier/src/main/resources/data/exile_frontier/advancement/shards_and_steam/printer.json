@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chiselsandbits"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/grey_metals",
+  "display": {
+    "icon": {
+      "id": "chiselsandbits:chiseled_printer"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.printer"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.printer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "chiselsandbits:chiseled_printer",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

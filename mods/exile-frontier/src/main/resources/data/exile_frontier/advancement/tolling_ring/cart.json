@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astikorcartsredux"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/root",
+  "display": {
+    "icon": {
+      "id": "astikorcartsredux:oak_supply_cart"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.cart"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.cart.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "astikorcartsredux:*_supply_cart",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/turning"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -4133,3 +4133,20 @@ The five items #168 still held after a023aba3, each decided lean (small, plugs i
    `ExileHints.fire` call of their own: picking up a knapping stone and a tool head (`first_knap_stone`,
    `first_tool_head`), placing a campfire (`first_campfire`, which the bow drill lights) and picking up unfired clay
    (`first_unfired`). Every id in `exile/hints/first_steps.json` matches a registered item, block or tag.
+
+## Acts 0-3 deepened on the advancement tabs (2026-12-01)
+
+Ian: "let's deepen Acts 0 - 3". Map: [acts/acts-1-3.md](acts/acts-1-3.md). Calls made with sensible defaults:
+
+1. **Act tabs carry the spine, trade tabs the trades.** Required act nodes come from each act's ladder cells for
+   Make, Power, Store, Move, Build, Explore and Fight; Survive, Settle and most of Magic stay in the Kitchen, Commons,
+   Apiary, Spellcraft and Glyphcraft tabs, which already record them. One verb, one node, one toast.
+2. **Required nodes are solo-doable.** Nothing required needs a one-per-town act (the charter), so a player joining a
+   friend's town is never stuck on it.
+3. **Acts 1-3 stay free-order strands**, not `sequence: true` like Landfall: from Act 1 the player works several
+   strands at once, and the boss node's `after` lists every required node.
+4. **New required work:** Act 1 the coke oven (`heat`), fireclay, crushed ore, drawn wire, a supply cart and poured
+   concrete; Act 2 the precision mechanism, the mechanical arm and going down by a cave map; Act 3 the conduit facade,
+   the computer and a physics-assembled vehicle. Each act turns on 8-10 required nodes now instead of 4-6.
+5. **Side bosses are optional nodes** (Ancient Guardian, Cumulonimbus, Brood Mother): worth a node, never a gate
+   (soft gates rule).

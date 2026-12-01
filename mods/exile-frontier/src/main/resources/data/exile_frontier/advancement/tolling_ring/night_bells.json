@@ -27,7 +27,10 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:tolling_ring/smeltery"
+          "exile_frontier:tolling_ring/smeltery",
+          "exile_frontier:tolling_ring/crushing",
+          "exile_frontier:tolling_ring/wire",
+          "exile_frontier:tolling_ring/concrete"
         ],
         "any": false
       }

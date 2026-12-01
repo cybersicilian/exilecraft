@@ -34,8 +34,10 @@
       "conditions": {
         "advancements": [
           "exile_frontier:shards_and_steam/steam",
+          "exile_frontier:shards_and_steam/arm",
           "exile_frontier:shards_and_steam/grey_metals",
-          "exile_frontier:shards_and_steam/heart_of_the_sea"
+          "exile_frontier:shards_and_steam/heart_of_the_sea",
+          "exile_frontier:shards_and_steam/deep_map"
         ],
         "any": false
       }

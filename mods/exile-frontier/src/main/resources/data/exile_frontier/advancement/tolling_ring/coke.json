@@ -8,7 +8,7 @@
   "parent": "exile_frontier:tolling_ring/smeltery",
   "display": {
     "icon": {
-      "id": "tfmg:coal_coke"
+      "id": "tfmg:cast_iron_ingot"
     },
     "title": {
       "translate": "exile_frontier.adv.tolling_ring.coke"
@@ -25,13 +25,6 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "tfmg:coal_coke",
-        "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:holding",
-      "conditions": {
         "match": "tfmg:cast_iron_ingot",
         "count": 1
       }
@@ -40,9 +33,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ]
   ]
 }

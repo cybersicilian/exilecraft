@@ -35,7 +35,8 @@
     "exile_core:landfall/chemist",
     "exile_core:landfall/flour",
     "exile_core:landfall/windmill",
-    "exile_core:landfall/blood_moon"
+    "exile_core:landfall/blood_moon",
+    "exile_core:landfall/dressed"
   ],
   "required": [
     "exile_core:landfall/awake",

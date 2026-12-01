@@ -22,7 +22,7 @@ shafts.
 | --- | --- | --- | --- | --- |
 | 1. Waking | out of the pod, bare hands | first 10 minutes | awake, hands, first_night | grave, first_kill, bandage |
 | 2. Hand tools | a station, cordage, an edge, a bound tool | first hour | stump, twist, edge, bound | spear, mortar |
-| 3. Camp | fire, food, storage, a roof | first day and night | fire, keep, hunt, table, roof | dry, glide, ride |
+| 3. Camp | fire, food, storage, a roof | first day and night | fire, keep, hunt, table, roof | dry, glide, ride, dressed |
 | 4. Kiln and casting | charcoal heat, fired clay, poured copper | days 2 to 3 | charcoal, clay, copper | bellows, shingles, salt, chemist |
 | 5. First machine | the wheel turns | days 3 to 5 | **turning** (capstone) | flour, windmill |
 | Anywhere | ranging out | | | camp, lore, hum |
@@ -45,7 +45,7 @@ all of them. In Better Advancements (key L) the columns read left to right:
 | 5 | fire (head: Camp) |
 | 6 | keep, roof, hunt, table |
 | 7 | charcoal (head: Kiln and casting), *dry*, *ride* |
-| 8 | clay, copper, *glide*, *bellows* |
+| 8 | clay, copper, *glide*, *dressed*, *bellows* |
 | 9 | *shingles*, *salt*, *chemist* (under clay) |
 | 10 | **turning** (capstone) |
 | 11 | *flour*, *windmill* |
@@ -77,6 +77,7 @@ flowchart LR
   camp -.-> hum[A shard that hums]:::side
   hunt -.-> dry[Hide to leather]:::side
   dry -.-> glide[Off the edge]:::side
+  dry -.-> dressed[Dressed for the road]:::side
   hunt -.-> ride[In the saddle]:::side
   stump -.-> spear[A longer reach]:::side
   stump -.-> mortar[Ground fine]:::side
@@ -120,6 +121,7 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | hum | camp | | task | no | hold an amethyst shard |
 | dry | hunt | | goal | no | a drying rack; leather |
 | glide | dry | | task | no | a paraglider |
+| dressed | dry | | task | no | any piece of Travelers' armour |
 | ride | hunt | | task, hidden | no | ride a horse; a copper horn |
 | spear | stump | | task | no | a spear |
 | mortar | stump | | task | no | a mortar and pestle |
@@ -130,7 +132,7 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | flour | turning | | task | no | wheat flour |
 | windmill | turning | | task | no | place a windmill bearing |
 
-16 required, 17 optional: every stage has at least one (#1331). Acts 1 and 2 gained the same (Tolling Ring: blast, retort, crushing, survey, nightlace; Shards and Steam: cupel, resonance, graft, gravebell). `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
+16 required, 19 optional: every stage has at least one (#1331). Acts 1-3 were deepened to match on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
 
 ## Act 1, rebuilt to end on the Ring
 

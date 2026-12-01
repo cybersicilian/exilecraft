@@ -21,8 +21,14 @@
       "conditions": {
         "advancements": [
           "exile_frontier:tolling_ring/root",
+          "exile_frontier:tolling_ring/heat",
+          "exile_frontier:tolling_ring/fireclay",
           "exile_frontier:tolling_ring/smeltery",
           "exile_frontier:tolling_ring/press",
+          "exile_frontier:tolling_ring/crushing",
+          "exile_frontier:tolling_ring/wire",
+          "exile_frontier:tolling_ring/cart",
+          "exile_frontier:tolling_ring/concrete",
           "exile_frontier:tolling_ring/night_bells",
           "exile_frontier:tolling_ring/ring_falls"
         ],

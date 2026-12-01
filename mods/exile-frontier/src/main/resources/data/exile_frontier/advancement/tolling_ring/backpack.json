@@ -5,7 +5,7 @@
       "modid": "sophisticatedbackpacks"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/root",
+  "parent": "exile_frontier:tolling_ring/cart",
   "display": {
     "icon": {
       "id": "sophisticatedbackpacks:backpack"

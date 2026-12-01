@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/deep_map",
+  "display": {
+    "icon": {
+      "id": "alexscaves:subterranodon_egg"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.flight"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.flight.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "vehicle": {
+                "type": "alexscaves:subterranodon"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

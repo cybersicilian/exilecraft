@@ -45,42 +45,6 @@
         "electricity"
       ]
     },
-    "drawers": {
-      "after": [
-        "splinter_core"
-      ],
-      "frame": "goal",
-      "icon": "storagedrawers:oak_full_drawers_1",
-      "title": "Drawers",
-      "description": "My stockpiles sprawl. Brass slides and a little Resonium in the joints would make drawers that know how much they hold, and a controller to reach them all.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "storagedrawers:*_full_drawers_1"
-        },
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "storagedrawers:controller"
-        }
-      ]
-    },
-    "monument": {
-      "after": [
-        "splinter_core"
-      ],
-      "frame": "challenge",
-      "icon": "minecraft:prismarine_shard",
-      "title": "The Monument",
-      "description": "Out past the shelf there's a temple under the water, watched by grey fish with one eye. Three old ones keep it, and every one of them makes my hands slow.",
-      "criteria": [
-        {
-          "kind": "kill",
-          "match": "minecraft:elder_guardian",
-          "count": 3
-        }
-      ]
-    },
     "wiring": {
       "parent": "spark",
       "required": false,
@@ -127,9 +91,22 @@
         }
       ]
     },
+    "facade": {
+      "parent": "spark",
+      "required": true,
+      "icon": "exile_core:conduit_facade",
+      "title": "Hidden in the walls",
+      "description": "Wire across the floor is a trip waiting to happen. A facade wears the look of any block over the run behind it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:conduit_facade"
+        }
+      ]
+    },
     "computer": {
       "parent": "spark",
-      "required": false,
+      "required": true,
       "icon": "computercraft:computer_normal",
       "title": "A thinking box",
       "description": "Wires carry power; they could carry instructions too. A machine that follows a written program, and a screen to read it from.",
@@ -146,9 +123,48 @@
         }
       ]
     },
+    "drawers": {
+      "after": [
+        "splinter_core"
+      ],
+      "frame": "goal",
+      "icon": "storagedrawers:oak_full_drawers_1",
+      "title": "Drawers",
+      "description": "My stockpiles sprawl. Brass slides and a little Resonium in the joints would make drawers that know how much they hold, and a controller to reach them all.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "storagedrawers:*_full_drawers_1"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "storagedrawers:controller"
+        }
+      ]
+    },
+    "overhead": {
+      "parent": "wiring",
+      "required": false,
+      "icon": "immersiveengineering:wirecoil_copper",
+      "title": "Between buildings",
+      "description": "Wire inside a wall is one thing. Strung high on treated posts it carries the spark across the yard to the next roof.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "immersiveengineering:wirecoil_copper",
+          "count": 8
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "immersiveengineering:treated_post"
+        }
+      ]
+    },
     "wheels": {
       "parent": "spark",
-      "required": false,
+      "required": true,
       "icon": "simulated:steering_wheel",
       "title": "On wheels",
       "description": "Contraptions stay where I build them. Something that pulls a whole build loose and lets me steer it would carry a workshop wherever I need one.",
@@ -183,12 +199,84 @@
         }
       ]
     },
+    "magnet": {
+      "parent": "wheels",
+      "required": false,
+      "icon": "alexscaves:scarlet_magnet",
+      "title": "Push and pull",
+      "description": "Red pulls, blue pushes. Set in a frame, the magnets move iron without a shaft or a gear between them.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alexscaves:scarlet_magnet|alexscaves:azure_magnet"
+        }
+      ]
+    },
+    "frozen_sea": {
+      "parent": "wheels",
+      "required": false,
+      "hidden": true,
+      "icon": "minecraft:blue_ice",
+      "title": "The frozen sea",
+      "description": "Out past the ice there are ships frozen in place, and things living in their holds that didn't drown.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "aquamirae:maw|aquamirae:shellback|aquamirae:spinefish|aquamirae:scuttler"
+        }
+      ]
+    },
+    "cumulonimbus": {
+      "frame": "goal",
+      "required": false,
+      "icon": "minecraft:wind_charge",
+      "title": "Cumulonimbus",
+      "description": "The temple on the peak is wrapped in its own weather. The storm in it has a shape, and it knows I'm there.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "legendary_monsters:cloud_golem"
+        }
+      ]
+    },
+    "brood_mother": {
+      "required": false,
+      "hidden": true,
+      "icon": "minecraft:cobweb",
+      "title": "Mother of the brood",
+      "description": "The webs in that den are thick as rope, and something the size of a cart is sitting in the middle of them.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "goety:brood_mother"
+        }
+      ]
+    },
+    "monument": {
+      "after": [
+        "splinter_core"
+      ],
+      "frame": "challenge",
+      "icon": "minecraft:prismarine_shard",
+      "title": "The Monument",
+      "description": "Out past the shelf there's a temple under the water, watched by grey fish with one eye. Three old ones keep it, and every one of them makes my hands slow.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "minecraft:elder_guardian",
+          "count": 3
+        }
+      ]
+    },
     "mossback": {
       "after": [
         "spark",
         "drawers",
         "monument",
-        "bronze"
+        "bronze",
+        "facade",
+        "computer",
+        "wheels"
       ],
       "frame": "challenge",
       "exists": [

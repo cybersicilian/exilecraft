@@ -5,7 +5,7 @@
       "modid": "createhorsepower"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/root",
+  "parent": "exile_frontier:tolling_ring/cart",
   "display": {
     "icon": {
       "id": "createhorsepower:horse_crank"

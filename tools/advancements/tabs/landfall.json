@@ -680,6 +680,19 @@
           "match": "enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon"
         }
       ]
+    },
+    "dressed": {
+      "parent": "dry",
+      "required": false,
+      "icon": "tconstruct:travelers_chestplate",
+      "title": "Dressed for the road",
+      "description": "Cured hide, cut and laced to fit, turns a scratch into nothing and never slows me down.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:travelers_helmet|tconstruct:travelers_chestplate|tconstruct:travelers_leggings|tconstruct:travelers_boots"
+        }
+      ]
     }
   }
 }

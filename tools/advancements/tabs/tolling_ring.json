@@ -7,9 +7,44 @@
   "icon": "exile_frontier:bell_shard",
   "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
   "nodes": {
-    "smeltery": {
+    "heat": {
       "after": [
         "exile_core:landfall/copper"
+      ],
+      "frame": "goal",
+      "required": true,
+      "icon": "tfmg:coal_coke",
+      "title": "Hot enough for iron",
+      "description": "Charcoal won't melt iron. Coal baked in a sealed oven comes out as coke, and coke burns hot.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tfmg:coke_oven"
+        },
+        {
+          "kind": "have",
+          "match": "tfmg:coal_coke"
+        }
+      ]
+    },
+    "fireclay": {
+      "parent": "heat",
+      "required": true,
+      "icon": "tfmg:fireclay_ball",
+      "title": "Fireclay",
+      "description": "Common clay cracks in that heat. The pale clay with grit in it holds, and lines a hearth that keeps heat in.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tfmg:fireclay_ball|tfmg:fireclay",
+          "count": 4
+        }
+      ]
+    },
+    "smeltery": {
+      "after": [
+        "fireclay"
       ],
       "frame": "goal",
       "required": true,
@@ -25,6 +60,65 @@
         {
           "kind": "have",
           "match": "minecraft:iron_ingot"
+        }
+      ],
+      "parent": "heat"
+    },
+    "coke": {
+      "parent": "smeltery",
+      "required": false,
+      "icon": "tfmg:cast_iron_ingot",
+      "title": "Cast iron",
+      "description": "Molten iron poured over coal on the casting table sets hard and heavy: stove tops, engine blocks, plate that shrugs off a blow.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tfmg:cast_iron_ingot"
+        }
+      ]
+    },
+    "blast": {
+      "parent": "smeltery",
+      "required": false,
+      "icon": "exile_core:blast_furnace",
+      "title": "A hotter hearth",
+      "description": "The smeltery melts iron; a hearth that's blown hard enough would make it run like water.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:blast_furnace"
+        }
+      ]
+    },
+    "retort": {
+      "parent": "smeltery",
+      "required": false,
+      "icon": "exile_core:retort",
+      "title": "Distilled",
+      "description": "Heat a thing in a sealed vessel and catch what comes off it. Some of what comes off has a name.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:retort"
+        }
+      ]
+    },
+    "first_gun": {
+      "parent": "smeltery",
+      "required": false,
+      "icon": "irons_artifice:flintlock",
+      "title": "Powder and shot",
+      "description": "A bow needs a strong arm. A barrel, a lock and a stock, with flint to spark it, would need only a steady one, and something to load.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "irons_artifice:flintlock|irons_artifice:musket"
+        },
+        {
+          "kind": "have",
+          "match": "irons_artifice:bullet"
         }
       ]
     },
@@ -54,20 +148,49 @@
         }
       ]
     },
-    "coke": {
-      "parent": "smeltery",
-      "required": false,
-      "icon": "tfmg:coal_coke",
-      "title": "Coke and cast iron",
-      "description": "Coal burns dirty and not hot enough. Baked down without air it would burn cleaner and hotter, and iron melted that hot comes out hard.",
+    "crushing": {
+      "parent": "press",
+      "required": true,
+      "icon": "create:crushed_raw_iron",
+      "title": "Crushed ore",
+      "description": "Ore broken small before it's smelted gives more metal and leaves its grit behind.",
       "criteria": [
         {
           "kind": "have",
-          "match": "tfmg:coal_coke"
+          "match": "create:crushed_raw_iron|create:crushed_raw_copper|create:crushed_raw_zinc"
+        }
+      ]
+    },
+    "wire": {
+      "parent": "press",
+      "required": true,
+      "icon": "createaddition:copper_wire",
+      "title": "Drawn thin",
+      "description": "Copper rolled between turning drums comes out as wire. Every coil I ever wind starts here.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "createaddition:rolling_mill"
         },
         {
           "kind": "have",
-          "match": "tfmg:cast_iron_ingot"
+          "match": "createaddition:copper_wire",
+          "count": 4
+        }
+      ]
+    },
+    "fan": {
+      "parent": "press",
+      "required": false,
+      "icon": "create:encased_fan",
+      "title": "Wind through the works",
+      "description": "A fan blowing through water washes a whole pile of ore; through fire, it smokes a whole rack of meat.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:encased_fan"
         }
       ]
     },
@@ -104,6 +227,48 @@
         }
       ]
     },
+    "survey": {
+      "parent": "press",
+      "required": false,
+      "icon": "exile_core:survey_chain",
+      "title": "Measured ground",
+      "description": "A chain of known length and a compass of brass. The land has edges, and now I can draw them.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:survey_chain|exile_core:brass_compass"
+        }
+      ]
+    },
+    "cart": {
+      "after": [
+        "exile_core:landfall/turning"
+      ],
+      "frame": "goal",
+      "required": true,
+      "icon": "astikorcartsredux:oak_supply_cart",
+      "title": "On the road",
+      "description": "My arms carry a sack. A cart behind a horse or an ox carries a load, and the animal doesn't complain.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "astikorcartsredux:*_supply_cart"
+        }
+      ]
+    },
+    "concrete": {
+      "parent": "cart",
+      "required": true,
+      "icon": "tfmg:liquid_concrete_bucket",
+      "title": "Poured stone",
+      "description": "Limestone burned and ground, mixed wet in a basin, poured where I want a wall and left to set. Faster than laying brick.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tfmg:liquid_concrete_bucket"
+        }
+      ]
+    },
     "horse_crank": {
       "after": [
         "exile_core:landfall/turning",
@@ -119,37 +284,8 @@
           "trigger": "place",
           "match": "createhorsepower:horse_crank"
         }
-      ]
-    },
-    "socket": {
-      "hidden": true,
-      "required": false,
-      "icon": "apotheosis:gem",
-      "title": "A gem in the haft",
-      "description": "Some of what falls has a stone in it that catches the light. A tool with a seat for it might carry whatever is inside.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "exile_tinkers:socket"
-        }
-      ]
-    },
-    "first_gun": {
-      "parent": "smeltery",
-      "required": false,
-      "icon": "irons_artifice:flintlock",
-      "title": "Powder and shot",
-      "description": "A bow needs a strong arm. A barrel, a lock and a stock, with flint to spark it, would need only a steady one, and something to load.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "irons_artifice:flintlock|irons_artifice:musket"
-        },
-        {
-          "kind": "have",
-          "match": "irons_artifice:bullet"
-        }
-      ]
+      ],
+      "parent": "cart"
     },
     "backpack": {
       "after": [
@@ -163,6 +299,94 @@
         {
           "kind": "have",
           "match": "sophisticatedbackpacks:backpack"
+        }
+      ],
+      "parent": "cart"
+    },
+    "chisel": {
+      "parent": "concrete",
+      "required": false,
+      "icon": "chiselsandbits:chisel_iron",
+      "title": "A finer edge",
+      "description": "An iron chisel takes a block down to its bits. A ledge, a groove, a face in the stone.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "chiselsandbits:chisel_iron"
+        }
+      ]
+    },
+    "brush": {
+      "parent": "cart",
+      "required": false,
+      "icon": "minecraft:brush",
+      "title": "Brushed clean",
+      "description": "Some sand and gravel is packed too neatly. A brush and patience turn up what someone buried.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:brush"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:*_pottery_sherd|spawn:*_pottery_sherd"
+        }
+      ]
+    },
+    "treasure_map": {
+      "required": false,
+      "hidden": true,
+      "icon": "minecraft:filled_map",
+      "title": "X marks it",
+      "description": "A map from a ruin with a mark on it and nothing else. Someone meant to come back.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create_ltab:*_map"
+        }
+      ]
+    },
+    "tavern": {
+      "required": false,
+      "hidden": true,
+      "icon": "minecraft:barrel",
+      "title": "A drink with strangers",
+      "description": "A roof, a fire and a barrel on its side, out in the middle of nowhere. Someone keeps this place.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": [
+                      "nova_structures:tavern_acacia",
+                      "nova_structures:tavern_dark_oak",
+                      "nova_structures:tavern_snowy",
+                      "nova_structures:tavern_swamp"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "socket": {
+      "hidden": true,
+      "required": false,
+      "icon": "apotheosis:gem",
+      "title": "A gem in the haft",
+      "description": "Some of what falls has a stone in it that catches the light. A tool with a seat for it might carry whatever is inside.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_tinkers:socket"
         }
       ]
     },
@@ -183,9 +407,25 @@
         }
       ]
     },
+    "nightlace": {
+      "hidden": true,
+      "required": false,
+      "icon": "exile_core:nightlace_bloom",
+      "title": "Blooms by moonlight",
+      "description": "It sat closed all day. Under the night sky it opened, pale as frost.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:nightlace_bloom"
+        }
+      ]
+    },
     "night_bells": {
       "after": [
-        "smeltery"
+        "smeltery",
+        "crushing",
+        "wire",
+        "concrete"
       ],
       "icon": "exile_frontier:cracked_tuning_fork",
       "title": "Bells at night",
@@ -208,73 +448,6 @@
         {
           "kind": "kill",
           "match": "exile_frontier:tolling_ring"
-        }
-      ]
-    },
-    "blast": {
-      "parent": "smeltery",
-      "required": false,
-      "icon": "exile_core:blast_furnace",
-      "title": "A hotter hearth",
-      "description": "The smeltery melts iron; a hearth that's blown hard enough would make it run like water.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "exile_core:blast_furnace"
-        }
-      ]
-    },
-    "retort": {
-      "parent": "smeltery",
-      "required": false,
-      "icon": "exile_core:retort",
-      "title": "Distilled",
-      "description": "Heat a thing in a sealed vessel and catch what comes off it. Some of what comes off has a name.",
-      "criteria": [
-        {
-          "kind": "hint",
-          "trigger": "place",
-          "match": "exile_core:retort"
-        }
-      ]
-    },
-    "crushing": {
-      "parent": "press",
-      "required": false,
-      "icon": "create:crushed_raw_iron",
-      "title": "Crushed ore",
-      "description": "Ore broken small before it's smelted gives more metal and leaves its grit behind.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "create:crushed_raw_iron|create:crushed_raw_copper|create:crushed_raw_zinc"
-        }
-      ]
-    },
-    "survey": {
-      "parent": "press",
-      "required": false,
-      "icon": "exile_core:survey_chain",
-      "title": "Measured ground",
-      "description": "A chain of known length and a compass of brass. The land has edges, and now I can draw them.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_core:survey_chain|exile_core:brass_compass"
-        }
-      ]
-    },
-    "nightlace": {
-      "hidden": true,
-      "required": false,
-      "icon": "exile_core:nightlace_bloom",
-      "title": "Blooms by moonlight",
-      "description": "It sat closed all day. Under the night sky it opened, pale as frost.",
-      "criteria": [
-        {
-          "kind": "have",
-          "match": "exile_core:nightlace_bloom"
         }
       ]
     }

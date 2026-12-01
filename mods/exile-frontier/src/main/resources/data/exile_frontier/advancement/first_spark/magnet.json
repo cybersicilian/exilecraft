@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "parent": "exile_frontier:first_spark/wheels",
+  "display": {
+    "icon": {
+      "id": "alexscaves:scarlet_magnet"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.first_spark.magnet"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.first_spark.magnet.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "alexscaves:scarlet_magnet|alexscaves:azure_magnet",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}
