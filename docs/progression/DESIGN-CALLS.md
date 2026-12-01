@@ -4506,3 +4506,18 @@ Mining, Engineering, Construction). Calls made with defaults:
 3. **Apiary stays its own tab; Husbandry is livestock and genetics. Critters keeps kept critters; Foraging is wild
    plants.** One verb, one node, one tab.
 4. **A skill level is never a node alone**: a trade capstone may pair a doing criterion with the act's skill band.
+
+## Settings in the back of the Ledger (#1417; 2026-12-01)
+
+Ian: "full skeumorphize the settings page in game as well - maybe make it an extension of the Journal?" Calls made with
+defaults:
+
+1. **The back of the book, not more bookmarks.** One Settings bookmark turns the Ledger over. The back has its own
+   bookmarks (Sound, Sight, Keys, Chat, Comfort) and one back to the Ledger, so the front's fore-edge stays short.
+2. **The game's own options, drawn in ink.** Each page writes the game's `OptionInstance`s through their vanilla
+   buttons, which stay unseen. Nothing is re-implemented, so mods that change an option's behaviour still work.
+3. **Cross-references for what a page can't hold:** Sodium's full video settings, shaders, language, skins, mods and
+   the vanilla options screen (difficulty, online, resource packs, telemetry, credits). Each comes back to the book.
+4. **The pause menu's Options opens the book and keeps the game paused.** The title screen keeps vanilla's options,
+   because there is no world and no Ledger there yet.
+
