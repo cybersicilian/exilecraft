@@ -86,6 +86,11 @@ public enum CompatPatch {
      */
     MORE_CULLING_LAZY_SHAPES("LazyCullShapesMixin", null, Mods.MORE_CULLING),
     /**
+     * Seamless Loading Screen skips its leave screenshot when the world has no screenshot folder instead of crashing the
+     * client on leaving the world ({@code seamless.LeaveScreenshotMixin}, #1319).
+     */
+    SEAMLESS_LEAVE_SCREENSHOT("LeaveScreenshotMixin", null, Mods.SEAMLESS_LOADING_SCREEN),
+    /**
      * Create: Advanced Electricity's camera samples block textures lazily: its whole-registry sampler stays off (it baked
      * every block's model on the render thread after each join and kept them all, #1047), and the server asks a client
      * for just the blocks the camera sees, a bounded table ({@code electricity.CameraTextures}, #1265).
@@ -160,6 +165,7 @@ public enum CompatPatch {
         public static final String JEI = "jei";
         public static final String EMI = "emi";
         public static final String MORE_CULLING = "moreculling";
+        public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
 
         private Mods() {
         }
