@@ -1773,3 +1773,10 @@ were. Lowering the bench was rejected: a 5x5 grid at Act 1 would undo the ring p
 `tools/progression/station_acts.py` (run by `build.py --check`) fails on any row made at one of Exile's stations that its
 act can't build yet; another mod's station prints as a NOTE (57 rows remain, #1348).
 
+## The storehouse is built from the stump (#1339; lane holes93)
+
+1. **Stump recipes, Act 0, timber only.** Both blocks are shaped on the crafting stump like the other storage racks
+   (weapon, armour, brew): the controller from four logs, four planks and a paper (the storekeeper's tally sheet: it
+   is the block that counts the building), the rack from four logs, two sticks and two cordage (lashed shelving set
+   into the wall). One of each per craft; a storehouse takes one controller and up to eight racks.
+2. **Drops.** Both already had self-drop loot tables; nothing changed there.

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LPL",
+    "PKP",
+    "LPL"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "K": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "id": "exile_core:storehouse_controller",
+    "count": 1
+  }
+}
