@@ -120,6 +120,12 @@ public enum CompatPatch {
     SUPERB_WARFARE_CLIENT_COSTS(Set.of("OverlayTraceRateMixin", "ParachuteOpenCacheMixin"), Set.of(),
             Mods.SUPERB_WARFARE),
     /**
+     * Terra Curio's Demon Heart skips its tooltip line and its use when the Curios {@code accessory} slot is missing, as
+     * it is in this pack; unguarded, typing in the creative search box crashed the game
+     * ({@code terracurio.DemonHeartSlotGuardMixin}, 1 Dec 2026).
+     */
+    TERRA_CURIO_DEMON_HEART("DemonHeartSlotGuardMixin", null, Mods.TERRA_CURIO),
+    /**
      * Create: Advanced Electricity's camera samples block textures lazily: its whole-registry sampler stays off (it baked
      * every block's model on the render thread after each join and kept them all, #1047), and the server asks a client
      * for just the blocks the camera sees, a bounded table ({@code electricity.CameraTextures}, #1265).
@@ -213,6 +219,7 @@ public enum CompatPatch {
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";
         public static final String BREWIN_AND_CHEWIN = "brewinandchewin";
+        public static final String TERRA_CURIO = "terra_curio";
 
         private Mods() {
         }
