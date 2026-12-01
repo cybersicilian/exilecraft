@@ -87,7 +87,7 @@ Recipes whose output belongs to the row's mod and that take at least one part of
 | Create: New Age |  |  |  |  | · |  |  |  |  |  |  |
 | Oritech | 68 | 30 | 8 |  |  | · | 22 | 2 |  |  |  |
 | AE2 | 10 | 8 |  |  |  | 36 | · | 2 |  |  |  |
-| CelesTech | 12 |  | 4 |  |  | 54 | 17 | · | 4 |  |  |
+| CelesTech | 12 |  | 4 |  |  | 110 | 17 | · | 4 |  |  |
 | Cosmonautics | 23 |  |  |  |  |  | 4 | 8 | · |  |  |
 | Create Simulated | 74 |  |  |  |  |  |  |  |  | · |  |
 | Create Aeronautics | 19 |  |  |  |  |  |  |  |  | 8 | · |
