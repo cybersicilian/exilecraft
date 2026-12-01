@@ -1,85 +1,47 @@
 package io.github.stainlessstasis.satiscraftory.item;
 
+import com.jamming_dino.jd_resource_nodes.api.NodeFinder;
+import com.jamming_dino.jd_resource_nodes.strain.Purity;
 import io.github.stainlessstasis.manifold.util.MessageUtil;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.SatiscraftoryConfig;
 import io.github.stainlessstasis.satiscraftory.network.clientbound.ResourceScanResultPacket;
-import io.github.stainlessstasis.satiscraftory.registry.world.ResourceNodeType;
-import io.github.stainlessstasis.satiscraftory.registry.world.SCResourceNodes;
-import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodeData;
-import io.github.stainlessstasis.satiscraftory.resource_node.SavedResourceNode;
-import net.minecraft.resources.ResourceLocation;
+import io.github.stainlessstasis.satiscraftory.resource_node.ResourceNodePurity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
+/**
+ * The resource scanner. It finds Resource Nodes' nodes (#1271): a scan target is a kind of node, keyed by what it
+ * yields ({@link NodeFinder.Kind#item()}), and a scan lists the nearest known nodes of that kind from Resource Nodes'
+ * node index (nodes whose chunks have loaded; nothing is loaded or scanned). Satiscraftory's own node index, which no
+ * longer grows (its node worldgen is off, #1141), is not read.
+ */
 public class ResourceScannerItem extends Item {
-    private static final ResourceNodeType DEFAULT_SCAN_TYPE = SCResourceNodes.IRON;
     private static final int MAX_RESULTS = 24;
-    private static final Map<UUID, ResourceLocation> selectedTypeByPlayer = new HashMap<>();
 
     public ResourceScannerItem(Properties properties) {
         super(properties.stacksTo(1));
     }
 
-//    @Override
-//    public @NotNull InteractionResult use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
-//        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-//        if (!(player instanceof ServerPlayer serverPlayer) || !(level instanceof ServerLevel serverLevel)) {
-//            return InteractionResult.SUCCESS;
-//        }
-//
-//        performScan(serverPlayer, serverLevel, getSelectedType(player));
-//        return InteractionResult.SUCCESS;
-//    }
-
-    public static void performScan(ServerPlayer player, ServerLevel level, ResourceNodeType type) {
+    public static void performScan(ServerPlayer player, ServerLevel level, NodeFinder.Kind kind) {
         int range = SatiscraftoryConfig.RESOURCE_SCANNER_RANGE.get();
-
-        var results = ResourceNodeData.get(level)
-                .findNearby(type, level.dimension(), player.blockPosition(), range, MAX_RESULTS);
+        var results = NodeFinder.nearest(level, player.blockPosition(), range, kind.item(), MAX_RESULTS);
 
         if (results.isEmpty()) {
-            MessageUtil.warnPlayer(player, Satiscraftory.MODID + ".resource_scanner.no_nodes_found", type.getName());
+            MessageUtil.warnPlayer(player, Satiscraftory.MODID + ".resource_scanner.no_nodes_found", kind.icon().getHoverName());
             return;
         }
 
         var scannedNodes = results.stream()
-                .map(ResourceScannerItem::toScannedNode)
+                .map(found -> new ResourceScanResultPacket.ScannedNode(found.pos(), purity(found.purity())))
                 .toList();
-
-        PacketDistributor.sendToPlayer(player, new ResourceScanResultPacket(type.getNodeId(), scannedNodes));
+        PacketDistributor.sendToPlayer(player, new ResourceScanResultPacket(kind.item(), scannedNodes));
     }
 
-    private static ResourceScanResultPacket.ScannedNode toScannedNode(SavedResourceNode node) {
-        return new ResourceScanResultPacket.ScannedNode(node.pos().pos(), node.purity());
-    }
-
-    public static void setSelectedType(Player player, ResourceLocation nodeTypeId) {
-        selectedTypeByPlayer.put(player.getUUID(), nodeTypeId);
-    }
-
-    public static @Nullable ResourceLocation getSelectedTypeId(Player player) {
-        return selectedTypeByPlayer.get(player.getUUID());
-    }
-
-    public static ResourceNodeType getSelectedType(Player player) {
-        ResourceLocation selectedId = selectedTypeByPlayer.get(player.getUUID());
-        if (selectedId != null) {
-            ResourceNodeType resolved = SCResourceNodes.byNodeId(selectedId);
-            if (resolved != null) return resolved;
-        }
-        return DEFAULT_SCAN_TYPE;
+    /** Resource Nodes' purity as the scanner's HUD shows it (same three names). */
+    public static ResourceNodePurity purity(Purity purity) {
+        return ResourceNodePurity.valueOf(purity.name());
     }
 }

@@ -1,17 +1,14 @@
 package io.github.stainlessstasis.satiscraftory.client.resource_scanner;
 
+import com.jamming_dino.jd_resource_nodes.api.NodeFinder;
 import io.github.stainlessstasis.manifold.client.radial_menu.RadialMenuOption;
 import io.github.stainlessstasis.manifold.client.radial_menu.RadialMenuScreen;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.SatiscraftoryConfig;
 import io.github.stainlessstasis.satiscraftory.item.ResourceScannerItem;
 import io.github.stainlessstasis.satiscraftory.network.serverbound.SelectScanTargetPacket;
-import io.github.stainlessstasis.satiscraftory.registry.world.ResourceNodeType;
-import io.github.stainlessstasis.satiscraftory.registry.world.SCResourceNodes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,7 +17,6 @@ import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import org.apache.commons.lang3.StringUtils;
 
 @EventBusSubscriber(modid = Satiscraftory.MODID, value = Dist.CLIENT)
 public final class ResourceScannerClientEvents {
@@ -62,19 +58,13 @@ public final class ResourceScannerClientEvents {
     }
 
     private static void openRadialMenu() {
-        var options = SCResourceNodes.TYPES.stream()
-                .map(ResourceScannerClientEvents::toOption)
+        // Every kind of Resource Nodes node (#1271); the server gets the kind's yield as its id.
+        var options = NodeFinder.kinds().stream()
+                .map(kind -> new RadialMenuOption<>(kind, kind.icon(), kind.icon().getHoverName()))
                 .toList();
 
-        RadialMenuScreen.open(options, (ResourceNodeType selected) ->
-                PacketDistributor.sendToServer(new SelectScanTargetPacket(selected.getNodeId()))
+        RadialMenuScreen.open(options, (NodeFinder.Kind selected) ->
+                PacketDistributor.sendToServer(new SelectScanTargetPacket(selected.item()))
         );
-    }
-
-    private static RadialMenuOption<ResourceNodeType> toOption(ResourceNodeType type) {
-        ItemStack icon = new ItemStack(type.getResourceBlock().asItem());
-
-        String resourceName = StringUtils.capitalize(type.getName());
-        return new RadialMenuOption<>(type, icon, Component.literal(resourceName));
     }
 }

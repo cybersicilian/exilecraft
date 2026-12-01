@@ -125,8 +125,12 @@ Client side:
 - Nothing has run yet (no game runs, 2026-11-30): models, animations, HUDs, the build menu and the miner screen
   compile against the shims but are unchecked by eye; the miner on a Resource Nodes node, its strain settling, the
   tag costs and the loot tables are compiled only.
-- The resource scanner and `/findnode` still look in Satiscraftory's own node index, which no longer grows: they find
-  nothing in a new world until they read Resource Nodes' nodes.
+- The resource scanner and `/findnode` read Resource Nodes' nodes (#1271, built 2026-11-30, unrun): the scanner's
+  radial lists Resource Nodes' kinds (`api/NodeFinder.kinds()`, one per yield: iron, tin, ...), the target travels as
+  the kind's yield id, and a scan lists the 24 nearest known nodes of the kind within `resourceScannerRange` with their
+  purity; `/findnode <kind>` the five nearest at any distance. "Known" is Resource Nodes' node index: nodes whose
+  chunk has loaded at least once (no chunk is loaded or scanned), as Satiscraftory's own cache was nodes already
+  generated. Satiscraftory's own index is no longer read by either.
 - A miner's strain account is per miner; if its node is broken for good while the miner is unloaded, the miner learns
   it at its next settle (when loaded) and goes idle.
 

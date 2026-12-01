@@ -50,7 +50,10 @@ Ian: throughput "should deplete" and "can be remediated with Act 7+ technology";
   node through `NodeStrainAccess.addStrain` while both are loaded; one miner per node. Its edge over a drill is that
   it is simulated (unloaded, lanes, the grid), not speed; a faster miner tier would be a design call.
 - **Scanner.** The mod's V-key scanner is off; Satiscraftory's resource scanner item finds nodes and shows purity
-  (Exploration).
+  (Exploration). *Built 2026-11-30 (#1271), unrun:* the scanner's radial lists Resource Nodes' kinds of node and a scan
+  lists the nearest known nodes of one within its range; `/findnode <kind>` the five nearest. Both read the fork's
+  node index (`api/NodeFinder`): every node whose chunk has loaded, kept while unloaded; nothing loads or scans a
+  chunk. The pulse is #1224.
 
 ## Satiscraftory: port and fold in
 

@@ -133,6 +133,14 @@ fork").
    already uses for crops: every break listener (skill XP, exposure, claims) sees mining the ore, and if one cancels it
    the harvest does not happen. No dependency either way: Exile Core keys its Mining XP on `#c:ores`, which the ore
    blocks carry. Removing a node (sneak, creative) is an ordinary break of the node block and posts nothing extra.
+9. **The node index and `api/NodeFinder`** (#1271; `world/NodeIndex`). A per-dimension saved index of every node the
+   level has loaded: position, yield and purity. A node's block entity adds itself in `onLoad` (server side, enabled
+   nodes only) and removes itself in `setRemoved` unless the chunk is unloading (`onChunkUnloaded` sets a flag), so a
+   node broken for good leaves and one in an unloaded chunk stays known; a drill's revive (remove, then re-place)
+   comes back on the re-place. `NodeFinder.kinds()` lists the kinds of node (one per yield, enabled in the config,
+   either side) and `NodeFinder.nearest(level, from, range, item, max)` the nearest known nodes of a yield; an entry
+   whose chunk is loaded but holds no node is dropped on the way. Nothing loads or scans a chunk. Satiscraftory's
+   resource scanner and `/findnode` read it.
 
 ## Still to do (follow-ups)
 
