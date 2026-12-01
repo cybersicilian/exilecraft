@@ -2,8 +2,10 @@ package com.cybersicilian.exile_core.pollution;
 
 import com.cybersicilian.exile.rules.world.AirEvolution;
 import com.cybersicilian.exile.rules.world.AirModel;
+import com.cybersicilian.exile.rules.factory.MachineBoost;
 import com.cybersicilian.exile.rules.world.LandAbsorption;
 import com.cybersicilian.exile_core.api.PollutionAccess;
+import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.garbage.GarbageRegistry;
 import java.util.HashMap;
 import java.util.Map;
@@ -79,7 +81,8 @@ public final class PollutionService implements PollutionAccess {
             if (!level.shouldTickBlocksAt(c.getKey())) continue;
             for (BlockEntity be : c.getValue().getBlockEntities().values()) {
                 PollutionTable.Row row = table.rowFor(be.getBlockState());
-                if (row != null) out.merge(c.getKey(), p.perStep(row.perMinute()), Double::sum);
+                MachineBoost boost = MachineBoosts.get(be);   // a seated shard or core scales the smoke (#1116)
+                if (row != null || !boost.empty()) out.merge(c.getKey(), p.perStep(table.emitted(row, boost.pollution())), Double::sum);
             }
         }
         return out;

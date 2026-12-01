@@ -129,6 +129,7 @@ public final class ExileCore {
 
         com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);
         com.cybersicilian.exile_core.pollution.PollutionRegistry.init(modBus, container);
+        com.cybersicilian.exile_core.boost.MachineBoosts.init(modBus);   // drive shards and echo cores (#1116)
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

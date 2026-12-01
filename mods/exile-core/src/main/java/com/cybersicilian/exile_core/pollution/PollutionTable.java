@@ -78,6 +78,7 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
     private volatile Map<Block, BlockState> withered = Map.of();
     private volatile double witherPressure = 0.5;
     private volatile int witherColumns = 4;
+    private volatile double boostPerMinute = 1;
 
     private PollutionTable() { super(new Gson(), "exile/pollution"); }
 
@@ -87,6 +88,17 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
 
     /** The cumulative emission at which raid evolution reaches 0.5. */
     public double evolutionHalf() { return evolutionHalf; }
+
+    /**
+     * Air per minute a boosted machine (drive shards, an echo core; #1116) adds for each multiple of its own draw it
+     * runs over: a machine at 3.36x power with no row of its own adds {@code 2.36 * boost_per_minute}.
+     */
+    public double boostPerMinute() { return boostPerMinute; }
+
+    /** Air per minute from this block entity's state and boost: its row scaled by the boost, plus the boost's own. */
+    public double emitted(@Nullable Row row, double pollution) {
+        return (row == null ? 0 : row.perMinute() * pollution) + boostPerMinute * Math.max(0, pollution - 1);
+    }
 
     /** Whether any leaf withers at all (some {@code withers} row resolved). */
     public boolean withers() { return !withered.isEmpty(); }
@@ -140,9 +152,9 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         Map<Block, BlockState> wither = new HashMap<>();
         double[] p = {model.halfLifeSeconds(), model.stepSeconds(), model.spread(), model.prune(),
                 effects.clean(), effects.heavy(), effects.minCropGrowth(), absorbDefault, evolutionHalf, witherPressure,
-                witherColumns};
+                witherColumns, boostPerMinute};
         String[] names = {"half_life_seconds", "step_seconds", "spread", "prune", "clean", "heavy", "min_crop_growth",
-                "absorb_default", "evolution_half", "wither_pressure", "wither_columns"};
+                "absorb_default", "evolution_half", "wither_pressure", "wither_columns", "boost_per_minute"};
         files.forEach((file, json) -> {
             try {
                 JsonObject root = json.getAsJsonObject();
@@ -192,6 +204,7 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         evolutionHalf = p[8];
         witherPressure = p[9];
         witherColumns = (int) Math.max(0, p[10]);
+        boostPerMinute = Math.max(0, p[11]);
         withered = Map.copyOf(wither);
         byBlock = Map.copyOf(blocks);
         byTag = List.copyOf(new ArrayList<>(tags.entrySet()));

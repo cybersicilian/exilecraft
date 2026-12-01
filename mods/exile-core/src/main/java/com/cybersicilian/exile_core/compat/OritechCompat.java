@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile_core.boost.MachineBoosts;
 import net.neoforged.bus.api.IEventBus;
 
 /**
@@ -14,7 +15,17 @@ import net.neoforged.bus.api.IEventBus;
 final class OritechCompat {
     private OritechCompat() {}
 
+    private static final String UPGRADABLE = "rearth.oritech.block.base.entity.UpgradableMachineBlockEntity";
+
     static void init(IEventBus game) {
+        // Drive shards and echo cores (#1116): Oritech's upgradable machines take them; the rates are scaled in
+        // mixin/compat/oritech through Oritech's own speed and efficiency multipliers.
+        try {
+            Class<?> upgradable = Class.forName(UPGRADABLE);
+            MachineBoosts.addAdapter(be -> upgradable.isInstance(be));
+        } catch (ClassNotFoundException absent) {
+            // another Oritech build: no slot on its machines
+        }
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First-run hooks go here.
     }
 }

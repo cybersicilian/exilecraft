@@ -40,6 +40,10 @@
     "cif.FishingNetTrapMixin",
     "create.RotationPropagatorMixin",
     "create.KineticStressMixin",
+    "create.SmartTickerMixin",
+    "create.ProcessingOutputMixin",
+    "oritech.OritechRateMixin",
+    "oritech.OritechOutputMixin",
     "irons.PortalFrameCrossingMixin"
   ],
   "client": [

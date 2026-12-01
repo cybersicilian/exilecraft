@@ -1630,3 +1630,32 @@ Defaults taken for the kobolds' friendly resident (docs/mob-uses-and-factions.md
    sticks, planks and one copper coin. The coin ties the first stall to the first coin (copper drops from the first
    hostile mobs), keeps the pattern clear of other mods' wool-and-planks recipes, and spends a coin, never makes one.
    It drops itself when broken (it had no loot table).
+
+## Drive shards and echo cores (#1116; lane shards82)
+
+Satisfactory's power shards and somersloops as one Exile Core upgrade slot (`docs/progression/design-calls-factory-games.md`
+rows 6-7). Code: `exile_core.boost.MachineBoosts`; numbers in exile-rules `factory.MachineBoost` (unit-tested).
+
+1. **One slot, one kind.** A machine's slot holds up to three drive shards or one echo core, never both: rush or
+   amplify, one verb at a time. Right-click a machine with the item to seat it, sneak-click with an empty hand to take
+   the slot back; breaking the machine drops it. The slot is an attachment on the block entity (an explosion loses it).
+2. **The numbers.** A shard adds half the machine's speed (three: 2.5x); power is speed^1.32 (Satisfactory's clock
+   curve), so three shards draw 3.36x and each item costs more energy. An echo core doubles output at 4x power, no
+   speed change. Pollution follows power: the machine's pollution-table row times the power multiple, plus the
+   table's new `boost_per_minute` (1) for each multiple over 1, so a rowless machine smokes too.
+3. **Create.** Any kinetic block that draws stress takes the slot. Speed comes from extra ticks (Create has no speed
+   multiplier), stress impact is Create's times the power multiple (Overclock's mixin, multiplied on top of its 2x), and
+   an echo core doubles every Create processing roll made during that machine's tick. Su stays the power unit (10 W).
+4. **Oritech.** Every machine on `UpgradableMachineBlockEntity` takes the slot through Oritech's own speed and
+   efficiency multipliers, after its addons: per-tick FE draw is the power multiple. A boosted generator burns faster
+   and gives more, at a worse fuel ratio. An echo core doubles `getCraftingResults` and needs room for the doubled
+   stack. Soft `@Pseudo` mixins, so they work on the pinned Modrinth Oritech and on our fork alike.
+5. **Where they come from (defaults).** Shards: a quarter of ancient city (Act 6) and end city (Act 8) treasure chests.
+   Echo cores: one per player kill of each Act 6+ boss (the same 18 as the Act 6-8 boss word tables). "Coins can't be
+   made" already holds: no recipe outputs coins, so no machine needs an echo refusal.
+6. **Open.** The issue's Act 3 shard source was Starfall crater digs, which were cut (DESIGN-CALLS, wave 1129); AE2
+   meteorites have no chest. IE and Crafts & Additions machines get no adapter yet. Both are in the issue comment.
+7. **Tests** (not run: agent test runs are on hold): `MachineBoostTest` (exile-rules, passes); GameTests
+   `MachineBoostGameTest` (slot cap, take-out, a rushed furnace out-smelting a plain one, pollution arithmetic) and
+   `CreateBoostGameTest` (stress scaling, an echo roll doubling; needs `-PwithIntegratedFarming`).
+

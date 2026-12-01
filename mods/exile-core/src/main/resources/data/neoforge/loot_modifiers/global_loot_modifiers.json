@@ -3,6 +3,8 @@
   "entries": [
     "exile_core:keep_state",
     "exile_core:specimens",
-    "exile_core:pelts"
+    "exile_core:pelts",
+    "exile_core:drive_shards",
+    "exile_core:echo_cores"
   ]
 }
