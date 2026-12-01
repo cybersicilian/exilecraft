@@ -120,7 +120,11 @@
     "vanity.CompositeRenderTypeAccessor",
     "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
-    "perf.QuietAmbientBiomeMixin"
+    "perf.QuietAmbientBiomeMixin",
+    "paint.ModelBlockRendererPaintMixin",
+    "paint.SectionCompilerPaintMixin",
+    "paint.BlockFaceCullPaintMixin",
+    "paint.BlockEntityRenderDispatcherPaintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

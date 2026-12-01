@@ -150,13 +150,49 @@ drawn ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554), the spi
   on a painted block clears its paint and coats (the scraper). Breaking or replacing a block loses its paint; a state
   change such as a door opening keeps it.
 - **Everyone sees it.** Paint is kept with the chunk and sent to every player who has it loaded.
-- **How paint is drawn** (to be settled by #1554): a colour multiply where each painted block's quads are emitted, in
-  both the vanilla mesher and Sodium's; block entity renderers (chests, signs, Create parts with Flywheel off) through
-  a wrapped buffer, the same idea as the armour dyes; Create's Flywheel parts through their instance colour. Terrain
-  takes no animated programs, so paint has no flowing or starry looks; those stay on what you wear.
+- **Drawn on every path** (see below). Terrain takes no animated programs, so paint has no flowing or starry looks;
+  those stay on what you wear.
 
 The Dyer ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)) sells the sixteen paints too, as
 Terraria's painter does.
+
+### How paint is drawn
+
+Settled by the spike ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554)); the prototype is
+`exile_core/paint` with its mixins in `mixin/paint` and `mixin/compat/{sodium,flywheel}`. Every path puts the tint on
+where a block's own quads or instances are written, never by wrapping its baked model, so connected textures,
+FramedBlocks, Copycats and Chisels & Bits keep their model classes.
+
+| Path | Where | Colour | Glow | Ghost |
+| --- | --- | --- | --- | --- |
+| Vanilla mesher | `ModelBlockRenderer.putQuadData` (each quad, with its position) writes through a tinting consumer; terrain only | yes | yes | yes: `SectionCompiler` skips the model and its cave-culling opacity; `Block.shouldRenderFace` draws the faces it uncovers |
+| Sodium 0.8.13 | `BlockRenderer.renderModel` looks the block up; the quad `processQuad` hands to `bufferQuad` is recoloured and relit | yes | yes | yes: `ChunkBuilderMeshingTask` skips it; `BlockOcclusionCache.shouldDrawSide` |
+| Block entity renderers | `BlockEntityRenderDispatcher.setupAndRender` gets a tinting buffer source and full light (vanilla and Sodium both draw world block entities there) | yes | yes | yes (not drawn) |
+| Flywheel (Create's parts) | `ColoredLitInstance`, which every instance type a block's visual uses in the pack extends, holds the tint over its visual's own colour; reached through `collectCrumblingInstances` when Flywheel adds, updates or remakes a visual | yes | yes | yes (hidden) |
+| Iris, Exile Lantern | the Sodium hooks stay in force (Iris writes its per-vertex data inside `bufferQuad`); Lantern multiplies by the vertex colour | yes | as full lamplight, not emission | yes |
+
+Seen in the full pack (Sodium 0.8.13, Iris with Exile Lantern, Create 6.0.10) with the `paint` tour of Exile Lens: a
+painted calcite, a Create casing, a chest, a shaft and a cogwheel each show their colour, the Glow blocks stay lit at
+night under Lantern, and the Ghost block is not drawn. Apple's OpenGL 4.1 has no Flywheel backend (`flywheel:instancing`
+is "not available"), so on a Mac Create's parts take the block entity row; the Flywheel row is checked by compiling
+and reading the code, and still wants a look on a machine with OpenGL 4.3 or later.
+
+- **Re-meshing:** a paint change marks the block and its neighbours dirty (`LevelRenderer.setBlocksDirty`, which
+  Sodium routes to its own rebuild), so only that section re-meshes (and the next one when the block is on its edge,
+  for a Ghost's uncovered faces), and its Flywheel visual is queued for an update. The Ghost reveal is the wires'
+  rule (`WireReveal.reveals`: a wrench in hand or goggles on); when it flips, only Ghost positions redraw.
+- **Cost:** with nothing painted every hook stops at one read. With paint in the level, Sodium checks each section
+  once (a set lookup) and looks a block up only in a painted section; unpainted sections cost nothing more. The vanilla
+  mesher (unused with Sodium) looks up per quad.
+- **Left out:** no placed block. Unpainted: a block while it rides a Create contraption (drawn from the contraption's
+  own copy; the same `putQuadData` hook reaches it once #1555 carries paint in the contraption), a falling block, a
+  block mid-push (a block entity, so painted if the paint moves with it), and Sable sub-levels until the paint moves
+  with their blocks (they mesh as real chunks through the Sodium path). Parts a block entity renderer draws outside its
+  buffer source (its own GL calls, the end portal's shader) take no colour, though Ghost still hides them. Overlays
+  stay as they are: the cracks, and the aim outline, which shows a Ghost's shape. Immersive Engineering's and
+  Pantographs' wire spans are not blocks.
+- **Glow under shaders:** Exile Lantern lights a Glow block as full lamplight. For true emission, #1555 can set Iris's
+  per-vertex block id for Glow blocks in the same Sodium hook and give Lantern a paint-glow material.
 
 ## Drawing
 

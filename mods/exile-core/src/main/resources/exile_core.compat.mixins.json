@@ -63,7 +63,12 @@
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
     "jumpoverfences.client.FenceHopMixin",
-    "irons.client.SpellWheelKitMixin"
+    "irons.client.SpellWheelKitMixin",
+    "sodium.BlockRendererPaintMixin",
+    "sodium.MeshingTaskPaintMixin",
+    "sodium.OcclusionCachePaintMixin",
+    "flywheel.ColoredLitInstancePaintMixin",
+    "flywheel.VisualStoragePaintMixin"
   ],
   "injectors": {
     "defaultRequire": 1
