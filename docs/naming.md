@@ -47,7 +47,11 @@ again.
   first reload the jar's copy answers, so any thread can draw a name.
 - Users: `FolkTraits` (townsfolk, population `townsfolk`), `MerchantCircuits` (`merchants`), `RaidManager` (raid
   chiefs, `raiders`), `FoundingRecord` (`order` and `survivors`; the order's posts and towers take Artificer place
-  names, villages Settler ones). A child keeps their parent's family name (`FamilyRules`).
+  names, villages Settler ones). A child keeps their parent's family name (`FamilyRules`). Exile Wilderness's
+  `LandmarkNames` names a landmark's founder and keeper in the landmark's culture (`compose(culture, "person")`, drawn
+  from the landmark's seed), and Exile Commons' `TownNames` falls back to the Settler `place` part for a town the
+  world's geography doesn't name (#1541). One naming table serves the whole pack; Wilderness's `voices.json` names
+  only the land and the landmarks themselves.
 
 ## Data format
 
@@ -71,6 +75,5 @@ its own `peoples.json` (a population by the same id replaces ours).
 
 ## Not yet
 
-- Exile Wilderness still names landmark founders and keepers from its own `geography/voices.json` (#1541).
 - Townsfolk draw one population everywhere; weighting heritage by the town's ring (more old-order names out in the
   far rings) waits on #1542.

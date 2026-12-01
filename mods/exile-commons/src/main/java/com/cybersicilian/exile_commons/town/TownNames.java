@@ -1,44 +1,43 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.names.Peoples;
 import java.util.Collection;
-import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.SplittableRandom;
 import java.util.stream.Collectors;
 
 /**
- * Settler names for towns the world founds on its own (a village whose people turned townsfolk): a first part and a
- * second, Ashford, Brackholm, Wethermere. Seeded, so the same place always gets the same name, and never one already
- * in use. No Minecraft types.
+ * Settler names for towns the world founds on its own (a village whose people turned townsfolk), when the world's
+ * geography offers none ({@link PlaceNamer}): the Settler culture's place names from Exile Core's name engine
+ * (docs/naming.md), so a town reads like the villages the Founding Record names: Ashford, Brackholm, Wethermere.
+ * Seeded, so the same place always gets the same name, and never one already in use. No Minecraft types.
  */
 public final class TownNames {
-    static final List<String> FIRST = List.of("Ash", "Brack", "Wether", "Cold", "Thorn", "Fen", "Marl", "Hollin",
-            "Stan", "Elder", "Rook", "Kettle", "Wynd", "Harrow", "Oak", "Salt", "Mill", "Bram", "Cinder", "Dun", "Grey",
-            "Heron", "Lark", "Mere", "Pike", "Rush", "Sedge", "Tarn", "Wick", "Yarrow");
-    static final List<String> SECOND = List.of("ford", "holm", "mere", "stead", "wick", "by", "ton", "ham", "well",
-            "field", "thorpe", "combe", "ley", "bridge", "cross", "fold", "worth", "hythe");
+    /** Whose place names a founded town takes, and which part of their naming. */
+    public static final String CULTURE = "settler";
+    public static final String PART = "place";
+    /** Draws before a taken name is made new ("New Ashford"). */
+    static final int TRIES = 64;
+    /** A town's name when the naming data holds no Settler place names. */
+    static final String PLAIN = "Newstead";
 
     private TownNames() {
     }
 
-    public static String pick(long seed, Collection<String> taken) {
-        Set<String> used = taken.stream().map(n -> n.toLowerCase(Locale.ROOT)).collect(Collectors.toSet());
-        int combos = FIRST.size() * SECOND.size();
-        int start = (int) Math.floorMod(seed * 0x9E3779B97F4A7C15L >>> 11, (long) combos);
-        for (int i = 0; i < combos; i++) {
-            int k = (start + i * 7919) % combos; // a stride coprime with the table walks every pair once
-            String name = join(FIRST.get(k / SECOND.size()), SECOND.get(k % SECOND.size()));
-            if (!used.contains(name.toLowerCase(Locale.ROOT))) return name;
-        }
-        return "New " + FIRST.get(start % FIRST.size()) + SECOND.get(0) + " " + (used.size() + 1);
+    /** A place name of the peoples' Settlers, drawn from the seed and not in taken (case aside). */
+    public static String pick(Peoples peoples, long seed, Collection<String> taken) {
+        Set<String> used = taken.stream().map(TownNames::key).collect(Collectors.toSet());
+        SplittableRandom r = new SplittableRandom(seed);
+        String name = Peoples.unique(() -> peoples.word(CULTURE, PART, r), n -> n.isEmpty() || used.contains(key(n)), TRIES);
+        if (name.isEmpty()) name = PLAIN;
+        if (!used.contains(key(name))) return name;
+        String fresh = "New " + name;
+        for (int i = 2; used.contains(key(fresh)); i++) fresh = "New " + name + " " + i;
+        return fresh;
     }
 
-    /** Joins the parts, dropping a doubled letter at the seam (Mill + ley = Milley, not Millley). */
-    static String join(String a, String b) {
-        if (a.toLowerCase(Locale.ROOT).endsWith(b.substring(0, 1)) && a.length() > 1
-                && a.charAt(a.length() - 1) == a.charAt(a.length() - 2)) {
-            return a + b.substring(1);
-        }
-        return a + b;
+    private static String key(String name) {
+        return name.toLowerCase(Locale.ROOT);
     }
 }

@@ -1,0 +1,23 @@
+{
+  "energia": 80,
+  "entradas": [
+    {
+      "count": 2,
+      "tag": "c:ingots/steel"
+    },
+    {
+      "count": 1,
+      "item": "celestech:condensed_plasma"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "count": 2,
+        "id": "celestech:solar_alloy"
+      }
+    }
+  ],
+  "ticks": 400,
+  "type": "celestech:plasma_arc_furnace"
+}

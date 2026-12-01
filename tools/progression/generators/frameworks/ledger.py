@@ -85,12 +85,16 @@ row(F, "mechanic:dye_fluid", "One dye fluid", "mechanic", 1,
           "resin stays a resin, not a second dye fluid (request to food)")
 row(F, "mechanic:undye_framework", "Clearing colour", "mechanic", 1,
     "Supplementaries' soap in the grid (by hand); Create fan splashing (in bulk)", "keep",
-    notes="Soap's clear recipe works on any dyed item. In-world soap cleaning of placed blocks is off with in-world painting")
-row(F, "mechanic:in_world_painting", "Painting placed blocks", "mechanic", "-", "Not offered: see replaced_by", "cut",
-    mechanism="config", replaced_by="mechanic:dye_framework; framedblocks camo to change a placed block's look",
-    notes="Every in-world recolouring system covered some blocks only: Amendments' dye_blocks (already off), "
-          "Supplementaries' soap block cleaning, Dragons Plus dye-fluid contact (off), Oritech's machine paints, "
-          "Tom's paint kit (hidden). Design call: an in-world brush for every mod (frameworks.md)")
+    notes="Soap's clear recipe works on any dyed item. Soap used on a painted block clears its paint and coats "
+          "(#1555); Supplementaries' own soap cleaning of placed blocks stays off")
+row(F, "mechanic:in_world_painting", "Painting placed blocks", "mechanic", 0,
+    "Paint: a dye, a binder and a bottle; a tint of the 16 colours on any placed block of any mod; soap clears it",
+    "hook", mechanism="core-hook",
+    notes="#1554 (coverage spike, first), #1555 (build); docs/dyes.md Paint. Terraria's paint, held to Ian's rule that "
+          "painting covers every mod consistently: built only when every way a block is drawn takes the tint (vanilla "
+          "and Sodium meshers, block entity renderers, Create's Flywheel parts). Plus the Glow and Ghost coats. The "
+          "partial systems stay off: Amendments' dye_blocks, Supplementaries' soap block cleaning, Dragons Plus "
+          "dye-fluid contact, Oritech's machine paints, Tom's paint kit")
 row(F, "mechanic:extra_dye_colours", "Colours beyond the 16", "mechanic", "-", "Not offered: see replaced_by", "cut",
     mechanism="datapack", replaced_by="the 16 vanilla colours",
     notes="Dye Depot, Dyenamics and Arts and Crafts are not in the pack, yet Dragons Plus, Create Connected, Garnished "
@@ -103,7 +107,7 @@ row(F, "mechanic:dye_in_place", "Dyeing a placed sail or nixie tube", "mechanic"
     "Create's sails and nixie tubes and Bits 'n' Bobs' nixie boards and large nixie tubes: dye used on the placed block", "keep",
     notes="Settled exempt (#955): these sets have one item (create:white_sail, the nixie tube) and their colours are block "
           "states with no item, so the grid, cauldron and fan have nothing to make. The mod's own right-click is the only "
-          "route and touches only these blocks, so it is not the in-world paint brush mechanic:in_world_painting cuts. Their "
+          "route and touches only these blocks, so it is not paint (mechanic:in_world_painting). Their "
           "fan recipes stay removed (tools/progression/fixup_datapack.py)")
 row(F, "mechanic:loom_dye_route", "Banner patterns at the loom", "mechanic", 0,
     "A banner and a dye at the loom add a coloured pattern", "keep", station="exile:loom", skill="tailoring", level=1,
@@ -171,6 +175,40 @@ for mod, item, name in (("examplemod", "examplemod:example_item", "Example Item"
                         ("ftblibrary", "ftblibrary:icon_item", "Icon item (FTB Library)")):
     row(mod, item, name, "item", 0, "Dev or test item a jar ships; never offered", "hide", mechanism="datapack",
         notes="Purpose audit group 4 (#1135): no source, no use")
+
+# ---- dyes from plants and animals; wearable dyes (docs/dyes.md, #1532) ------------------------------------------------
+row(F, "mechanic:dyestuff_animals", "Dyes from animal drops", "mechanic", 0,
+    "One animal part in the grid makes one dye, two at Create's millstone (docs/dyes.md)", "recipe", mechanism="datapack",
+    notes="#1533: 15 routes written by tools/progression/gen_dyes.py (blood sac, starfish, pollen, propolis, slime, "
+          "scute, prismarine crystals, hemolymph, urchin, coral, seashells, snail shell); every colour has a plant and "
+          "an animal source")
+row(F, "mechanic:dye_slots", "Dye slots", "mechanic", 0,
+    "Five slots by the vanity column, one per worn row; a dye there colours what is drawn in the row and is never used up",
+    "hook", mechanism="core-hook",
+    notes="#1534 (slots), #1535 (drawing). Terraria's dye slots; takes a plain dye or a wearable dye")
+row(F, "mechanic:wearable_dyes", "Wearable dyes", "mechanic", 0,
+    "A look on what a player wears, never a block or item colour; plain colour stays the 16 vanilla dyes", "hook",
+    mechanism="core-hook",
+    notes="#1532: 64 mordanted (alum Bright, green vitriol Deep, tannin Aged, nacre Lustre), blends of 2-4 dyes, 48 "
+          "effect dyes over 18 programs (docs/progression/dyes.json)")
+row(F, "exile_core:wearable_dye", "Wearable Dye", "item", 0,
+    "A plain dye and a mordant, two to four dyes, or a rare plant or creature part, with a glass bottle", "hook",
+    mechanism="core-hook", station="exile:workbench",
+    notes="#1534: one item, kind in the exile_core:dye_kind component (synced datapack registry); effect kinds take the "
+          "act of their source (0 to 8)")
+row(F, "exile_wilderness:cochineal", "Cochineal", "item", 0,
+    "A chance when Blooming Nature's prickly pear cactus is broken or harvested", "hook", mechanism="core-hook",
+    notes="#1533: scale insects, the red dyestuff (carmine)")
+row(F, "mechanic:rare_dye_plants", "Rare dye plants", "mechanic", 0,
+    "Eighteen rare flowers, one per biome, from the Wake (Act 0) to the End (Act 8); each is the key to one or two "
+    "effect dyes", "hook", mechanism="core-hook",
+    notes="#1536: Exile Wilderness blocks, placed by the biome tags exile_wilderness:dye_plant/<id>; stand-in biomes "
+          "until the planned pack biomes land")
+row(F, "exile_core:paint", "Paint", "item", 0,
+    "A dye (or a coat's source), a binder (egg, honeycomb or plant oil) and a glass bottle", "hook",
+    mechanism="core-hook", station="exile:workbench",
+    notes="#1555: one pot, colour or coat in the exile_core:paint component, 32 uses; use paints a block, sneak-use "
+          "nine, a pot in the off hand paints what you place. Waits on the coverage spike #1554")
 
 
 if __name__ == "__main__":

@@ -63,6 +63,13 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
+        // The disc: every dimension's border scaled from the overworld's and round, and the wind at its edge (2026-12-01).
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW,
+                com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
+                com.cybersicilian.exile_wilderness.world.border.DimensionBorders.onServerStopped());
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.EdgeWind::onPlayerTick);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);

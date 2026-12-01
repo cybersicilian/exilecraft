@@ -12551,11 +12551,6 @@
       "change": "keep"
     },
     {
-      "id": "manure:manure",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "mysticalagradditions:awakened_draconium_crux",
       "act": 0,
       "change": "hide"
@@ -15414,24 +15409,18 @@
     },
     {
       "id": "mysticalagriculture:invar_crop",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:invar_essence",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:invar_seeds",
-      "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "mysticalagriculture:iridium_crop",
@@ -15780,9 +15769,7 @@
     {
       "id": "mysticalagriculture:mystical_essence",
       "act": 7,
-      "change": "keep",
-      "skill": "farming",
-      "level": 46
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:mystical_fertilizer",

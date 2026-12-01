@@ -32,7 +32,8 @@
             {"from": "farm_and_charm:crops", "via": "material", "what": "flour, strawberries"},
             {"from": "minecraft:farming", "via": "material", "what": "wheat, eggs, milk, berries"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "create:food", "via": "material", "what": "wheat flour in its doughs and the baker's station"}
           ]}
       }
     },
@@ -45,7 +46,9 @@
           "takes": [
             {"from": "brewinandchewin:keg", "via": "gate", "what": "its beers are keg recipes (one fermenter)"},
             {"from": "farm_and_charm:crops", "via": "material", "what": "barley, oats and corn, dried for the mash"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "farmersdelight:kitchen", "via": "material", "what": "tomato, minced beef and chicken cuts in its pub food"},
+            {"from": "create:food", "via": "material", "what": "wheat flour (#c:flour) in gingerbread and fried chicken"}
           ]}
       }
     },
@@ -72,7 +75,8 @@
             {"from": "minecraft:farming", "via": "material", "what": "meat, crops and dairy"},
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "its pot dishes cook in Farmer's Delight's cooking pot (one pot)"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "farm_and_charm:kitchen", "via": "material", "what": "butter, strawberries and lamb ham"}
           ]}
       }
     },
@@ -86,7 +90,10 @@
             {"from": "kaleidoscope_cookery:wok", "via": "gate", "what": "its stir-fries are wok recipes"},
             {"from": "minecraft:farming", "via": "material", "what": "rice, pork, fish and greens"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "farmersdelight:crops", "via": "material", "what": "rice, onion and raw pasta; minced beef and bacon from its cutting board"},
+            {"from": "create:food", "via": "material", "what": "wheat dough in dumplings and buns"},
+            {"from": "farm_and_charm:kitchen", "via": "material", "what": "yeast in the fermented sauce; lettuce in the stir fries"}
           ]}
       }
     },
@@ -146,7 +153,11 @@
           "role": "Cottage furniture in every wood at the carpentry bench, scored in rooms beside Handcrafted's.",
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "planks and logs in every wood"},
-            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"}
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
+            {"from": "bloomingnature:biomes", "via": "part", "what": "each Blooming Nature wood's planks and slabs make its furniture set"},
+            {"from": "meadow:alpine", "via": "part", "what": "pine planks and slabs; Meadow's wools and linen in curtains, lamps and sofas"},
+            {"from": "alpinewhispers:biomes", "via": "part", "what": "arolla pine planks and slabs; homespun wool"},
+            {"from": "beachparty:beach", "via": "part", "what": "palm planks and slabs"}
           ]}
       }
     },
@@ -157,7 +168,11 @@
           "role": "Timber framing: beams and frames that dress a house's walls, scored in rooms.",
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "planks and logs in every wood"},
-            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"}
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
+            {"from": "bloomingnature:biomes", "via": "part", "what": "each Blooming Nature wood's planks, slabs and stripped logs make its beams, boards, pillars and railings"},
+            {"from": "alpinewhispers:biomes", "via": "part", "what": "arolla pine planks, slabs and stripped logs"},
+            {"from": "beachparty:beach", "via": "part", "what": "palm planks, slabs and stripped logs"},
+            {"from": "meadow:alpine", "via": "part", "what": "pine planks and slabs"}
           ]}
       }
     },
@@ -180,7 +195,9 @@
           "leaf": "A place and its blocks.",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "meadow sub-biomes in the ring layout"},
-            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"}
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
+            {"from": "chemlib:elements", "via": "material", "what": "salt (#c:salts) in its cooked meats and cheese dishes"},
+            {"from": "expandeddelight:pantry", "via": "material", "what": "any cheese (#c:cheese) in its cheese dishes: the cask's cheese, which Meadow's own merged into, or the keg's wedges (Act 3)", "optional": true}
           ]}
       }
     },

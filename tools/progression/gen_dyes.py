@@ -10,6 +10,8 @@ Writes, and owns every file in these folders:
     mods/exile-core/src/main/resources/data/exile_core/exile_core/dye_kind/  one wearable dye kind per file
     mods/exile-core/src/main/resources/data/exile_core/recipe/wearable_dye/  how each kind is made
     mods/exile-core/src/main/resources/data/exile_core/tags/item/nacre.json  the lustre mordant
+    mods/exile-core/src/main/resources/data/exile_core/recipe/paint/  the 16 paints and the two coats (#1555)
+    mods/exile-core/src/main/resources/data/exile_core/tags/item/paint_binders.json  what binds a paint
     mods/exile-wilderness/src/main/resources/data/exile_wilderness/tags/worldgen/biome/dye_plant/  where each rare
         dye plant grows
 
@@ -35,6 +37,7 @@ OWNED = {  # folder -> filename prefix the generator owns in it
     os.path.join(DP, "recipe/milling"): "dyestuff_",
     os.path.join(CORE, "exile_core/dye_kind"): "",
     os.path.join(CORE, "recipe/wearable_dye"): "",
+    os.path.join(CORE, "recipe/paint"): "",
     os.path.join(WILD, "tags/worldgen/biome/dye_plant"): "",
 }
 ITEM = "exile_core:wearable_dye"
@@ -113,6 +116,26 @@ def kinds(d):
     return out
 
 
+def paint(d):
+    """A dye (or a coat's source), a binder and a bottle make one pot of paint."""
+    p, out = d["paint"], {}
+    item, binder = p["item"], {"tag": p["binder_tag"]}
+    rdir = os.path.join(CORE, "recipe/paint")
+
+    def pot(kind, first, needs):
+        return {"neoforge:conditions": exists(item, *needs), "type": "minecraft:crafting_shapeless", "category": "misc",
+                "group": "exile_core:paint", "ingredients": [first, binder, {"item": "minecraft:glass_bottle"}],
+                "result": {"id": item, "count": 1, "components": {"exile_core:paint": kind}}}
+    for c in d["colours"]:
+        out[os.path.join(rdir, c + ".json")] = pot(c, {"tag": f"c:dyes/{c}"}, [])
+    for coat in p["coats"]:
+        for s in coat["sources"]:
+            out[os.path.join(rdir, f"{coat['id']}_from_{slug(s)}.json")] = pot(coat["id"], {"item": s}, [s])
+    out[os.path.join(CORE, "tags/item/paint_binders.json")] = {
+        "values": [{"id": b["item"], "required": False} for b in p["binders"]]}
+    return out
+
+
 def biomes(d):
     return {os.path.join(WILD, "tags/worldgen/biome/dye_plant", p["id"] + ".json"):
             {"values": [{"id": b, "required": False} for b in p["biomes"]]} for p in d["rare_plants"]}
@@ -121,7 +144,7 @@ def biomes(d):
 def main():
     with open(ROSTER) as f:
         d = json.load(f)
-    files = {**dyestuff(d), **kinds(d), **biomes(d)}
+    files = {**dyestuff(d), **kinds(d), **paint(d), **biomes(d)}
     texts = {p: json.dumps(v, indent=2) + "\n" for p, v in files.items()}
     check = "--check" in sys.argv
     errs = []

@@ -169,18 +169,6 @@ file = "config/bettermineshafts-neoforge-1_21.toml"
 hash = "21bee08f322e5aa071899dca391d318c554adced8350a63dc3792627664cfa8e"
 
 [[files]]
-file = "config/betterstrongholds/neoforge-1_21/armorstands.json"
-hash = "b932d429062bc1c75cb8f3c4b7894ff999ff3c1ca3d10224acb683cbadbd9d25"
-
-[[files]]
-file = "config/betterstrongholds/neoforge-1_21/itemframes.json"
-hash = "60f7eef07380cecb9070769f46487d17584a368e4c5a332070a9c9d194ccbfc0"
-
-[[files]]
-file = "config/betterstrongholds/neoforge-1_21/ores.json"
-hash = "81cd1f1313f5649b8a80172f23cdc79f5b082773d8a959200b3bd1590882013d"
-
-[[files]]
 file = "config/bits_n_bobs-common.toml"
 hash = "eb923879b71551e0e8b4e79dbb34ef6671e03b1523d30854a92d0632911a20bd"
 
@@ -346,11 +334,11 @@ hash = "bb260dc08c64e8251a7513149d2a1f4fd845af980feec63f6d08460bdd98470d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "1d0bcbb0f735b3c0efba7b1ce6e1ed8f47f2c1dd589252b4079e4a74eba5f5d6"
+hash = "4fbcd18d2faa55227c1f5b82737f3bb13cf99a8a3b994eae11026dcb0e1905da"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "80a97c804d4cb30b7163b05f51784294237815c1954311fe896839ca77310a5c"
+hash = "5f64c71a253e6f34dd1692f7b5f18d05e3d42ee8789e1f016f8c02c96fc7fbe9"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -506,7 +494,7 @@ hash = "c66ce679d342b4a67ed7fda7d6b305033e5557f373b74533a7bbec0294250333"
 
 [[files]]
 file = "config/mowziesmobs-common.toml"
-hash = "92d2d8200a0c58719bb05b9e43e036759db98c161fbf9f8ce0057c66f985cc50"
+hash = "b484c5784941cfa832d59ef5b4cc923bd29a20e07e04587c334cb7f05eb5286e"
 
 [[files]]
 file = "config/mysticalagriculture-common.toml"
@@ -567,6 +555,10 @@ hash = "e0eeb331927337815c47544a8f6e8e1cae52ddf87ef013b34969e9c24ad214d1"
 [[files]]
 file = "config/rightclickharvest.json5"
 hash = "3b24a0a102084fb06c33f2bf8e231d4b2438c36c95161102dd5092f62ed4ec5d"
+
+[[files]]
+file = "config/rocketnautics-client.toml"
+hash = "e16d9a8fa95d99da45f1e6dc644a8da523dc3dd39a65940639c6f8db7ac6a8c7"
 
 [[files]]
 file = "config/rusticdelight-common.toml"
@@ -2742,11 +2734,6 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-ocean-monuments.pw.toml"
 hash = "a2d7176026abf4a68a663b375811a603c508f36062cc7fb5b45416e1462682a8"
-metafile = true
-
-[[files]]
-file = "mods/yungs-better-strongholds.pw.toml"
-hash = "03084966c05070b5c4b17cd89234f3c0d813940a2d76b405a6699deac10a0ab8"
 metafile = true
 
 [[files]]

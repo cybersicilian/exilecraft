@@ -1,0 +1,29 @@
+{
+  "container": {
+    "id": "farmersdelight:cooking_pot"
+  },
+  "cookingtime": 250,
+  "experience": 1.5,
+  "ingredients": [
+    {
+      "item": "goety:heart_of_the_night"
+    },
+    {
+      "tag": "c:crops/tomato"
+    },
+    {
+      "tag": "goety:meat"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "tag": "c:crops/onion"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "goetydelight:night_heart_pea_soup_block"
+  },
+  "type": "farmersdelight:cooking"
+}

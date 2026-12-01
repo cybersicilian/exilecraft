@@ -1,0 +1,10 @@
+{
+  "biome": "#aether:ultracold",
+  "bypass": {
+    "tag": "aether:allowed_flammables"
+  },
+  "ingredient": {
+    "item": "tconstruct:flint_and_brick"
+  },
+  "type": "aether:item_placement_ban"
+}

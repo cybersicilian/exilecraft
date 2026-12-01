@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
+import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.mojang.serialization.MapCodec;
 import java.util.Comparator;
 import java.util.List;
@@ -49,6 +50,8 @@ public final class RingBiomeSource extends BiomeSource {
 
     private static final TagKey<Biome> C_CAVE = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_cave"));
     private static final TagKey<Biome> C_UNDERGROUND = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_underground"));
+    /** Biomes seeded by their own rules, which cross every ring (data/exile_wilderness/tags/worldgen/biome/rings_pass.json). */
+    private static final TagKey<Biome> RINGS_PASS = TagKey.create(Registries.BIOME, ExileWilderness.id("rings_pass"));
     private static final TagKey<Biome> C_MOUNTAIN = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_mountain"));
 
     final BiomeSource delegate;
@@ -102,9 +105,19 @@ public final class RingBiomeSource extends BiomeSource {
         this.voidRadius = radius;
     }
 
-    /** True for a chunk wholly beyond the world border when the ring data asks for a void there. Read by the mixins. */
+    /** True for a chunk wholly beyond the disc's edge when the ring data asks for a void there. Read by the mixins. */
     public boolean isVoidChunk(int chunkX, int chunkZ) {
         return VoidEdge.outside(voidRadius, chunkX, chunkZ);
+    }
+
+    /** True for a chunk the disc's edge runs through: its columns past the edge are emptied after the noise fill. */
+    public boolean isCutChunk(int chunkX, int chunkZ) {
+        return VoidEdge.cut(voidRadius, chunkX, chunkZ);
+    }
+
+    /** True for a column past the disc's edge (when the ring data asks for a void there). */
+    public boolean isVoidColumn(int x, int z) {
+        return VoidEdge.columnOutside(voidRadius, x, z);
     }
 
     @Override
@@ -250,7 +263,7 @@ public final class RingBiomeSource extends BiomeSource {
 
     static Kind classify(Holder<Biome> b) {
         if (b.is(BiomeTags.IS_OCEAN) || b.is(BiomeTags.IS_DEEP_OCEAN) || b.is(BiomeTags.IS_RIVER) || b.is(BiomeTags.IS_BEACH)
-                || b.is(C_CAVE) || b.is(C_UNDERGROUND)) {
+                || b.is(C_CAVE) || b.is(C_UNDERGROUND) || b.is(RINGS_PASS)) {
             return Kind.PASS;
         }
         if (b.is(BiomeTags.IS_MOUNTAIN) || b.is(C_MOUNTAIN)) {

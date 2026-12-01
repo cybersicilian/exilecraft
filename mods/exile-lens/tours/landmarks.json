@@ -171,6 +171,28 @@
       ]
     },
     {
+      "name": "sealed_gate-0",
+      "phases": [
+        {
+          "commands": [
+            "exile_wilderness goto exile_wilderness:sealed_gate 0"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "tp @s ~12 ~ ~12"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "@ground 10 135 14"
+          ]
+        }
+      ]
+    },
+    {
       "name": "hollowed_watch-0",
       "phases": [
         {

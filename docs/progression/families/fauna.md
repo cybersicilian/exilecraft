@@ -271,3 +271,21 @@ core for Reflecting).
 Design calls (defaults applied): the trough stays though Quark's was cut as a free farm; limpets keep plain shells
 (#644); tamed wolves still turn into bewereagers at full moon (`tamedWolvesTransform`, the mod's default); the Wicked Mask
 stays as a disguise; Spectralibur stays as the chamber's prize until its modifier exists.
+
+## Purpose audit, 1 Dec 2026 (#1403)
+
+Every flagged fauna item and mob has a call (`check_purpose.py`; the uses below were read in the mods' jars).
+
+- **Verbs written:** Alex's fish oil (tames the bald eagle), ancient dart (a tamed capuchin throws it), mungal spores
+  (a Mungus sheds them and breeds on them), the potted flutter (its bucket), Spawn's dodo translator and bottle of
+  flies; the leaf insect, ant, hamster, iguana, marine iguana, seal, snail, sunfish and treeper (jarred or caged,
+  tamed, bred, ridden or bucketed: each row says which); the octopolis.
+- **Hidden:** `alexsmobs:halo` (a render prop), `alexsmobs:insulated_with_fur` (a tooltip's lang key) and
+  `alexsmobs:warped_mixture`: Alex's Mobs 2.3.0 ships no recipe for it. The Warped Mosco is still reached, because a
+  crimson mosquito that feeds on a Mungus turns into one.
+- **Cut:** the komodo spit bottle and the poisonous essence. Both exist only for brews Alex's Mobs registers on the
+  brewing stand, which the pack cuts for the alchemy bench. The bottle's recipe is off in
+  `recipe_rules/weave_living.json`.
+- **Loot:** the barracuda dropped nothing and has no other job, so it gives fish meal as bone meal
+  (`spawn/loot_table/entities/barracuda.json`). Naturalist's clam (a duplicate that never spawns) gave the hidden
+  `naturalist:clam_meat`; its table now gives `spawn:clam` (`naturalist/loot_table/entities/clam.json`).

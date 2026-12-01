@@ -111,6 +111,23 @@ The tomato, onion and rice crop blocks are hidden, because nothing plants them a
 The table rows are defaults (rule 10). A family audit may tune any row by hand, and the generator never overwrites a
 row another table already has.
 
+## Purpose audit, 1 Dec 2026 (#1403)
+
+- **WilderNature's ten duplicate animals are `cut` rows** (bison, deer, elephant, giraffe, hedgehog, hippo, lion,
+  lioness, raccoon, turkey). They were `worldgen` rows, which the purpose audit reads as live mobs; their spawn weights
+  are 0 in `pack/config/wildernature-common.toml`, and they have no bestiary page. The elephant's `replaced_by` is
+  Alex's elephant now: Naturalist's own elephant never spawns.
+- **The scorpion** is tamed (fed until it trusts a player) and drops the scorpion poison gland at Naturalist's
+  scorpions' odds (`wildernature/loot_table/entities/scorpion.json`), so every scorpion feeds the same reagent. **The
+  termite** works a mound: it carries woodmeal, a small furnace fuel, into the mound's store.
+- **Fish oil** is a furnace fuel (1600 ticks, set in WilderNature's code) and the Clean Gut perk's yield. Alex's Mobs
+  has its own fish oil, which tames the bald eagle; both are kept with their own verbs (a merge is a design call).
+- **Tea cups** are poured from the placed tea jug. **Meadow's photo** comes from its camera block and hangs as a photo
+  frame (a second camera beside Exposure's: a design call).
+- **Structures** with a row now: Blooming Nature's cottage, little house and tree stump, Brewery's brewfest tent,
+  Meadow's chalet and chapel. The chalet places `meadow:cookpot`, `meadow:cheese_form` and Meadow's cheese wheels,
+  which the ledger cuts or merges: it needs a structure processor that swaps them (open).
+
 ## Open
 
 - **Lili's pottery kiln against Exile Core's kiln** (#583): the kiln is kept for glazing until that call.

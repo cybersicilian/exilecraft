@@ -44,7 +44,10 @@
             {"from": "alexscaves:creatures", "via": "drop", "what": "boss prizes and mob parts"},
             {"from": "alexscaves:caves", "via": "place", "what": "crystals and ores in each cave"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:engineering_bench, masonry table, kitchen"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering, Construction, Mining"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering, Construction, Mining"},
+            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "scarlet and azure neodymium grow as resource crops (Act 7)", "optional": true},
+            {"from": "oritech:machines", "via": "material", "what": "plastic sheet in hazmat blocks; raw uranium in the nuclear furnace and siren (Act 8)", "optional": true},
+            {"from": "chemlib:elements", "via": "material", "what": "silver plates in the hologram projector; uranium and sulfur in the nuclear set"}
           ]}
       }
     }

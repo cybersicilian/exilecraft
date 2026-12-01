@@ -1,0 +1,113 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (finite discs): 3.4 placement attempts expected in its area at spacing 600, so 3 guaranteed copies spread evenly over 1,200 to 9,872 blocks. Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mr_dungeons_andtaverns"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "nova_structures:shrine_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 78409300,
+    "spread": "even",
+    "inner_radius": 1200,
+    "outer_radius": 9872,
+    "count": 3,
+    "guaranteed_within": 10000,
+    "min_spacing": 6016,
+    "steer_radius": 320,
+    "preferred_biomes": [
+      "ars_nouveau:archwood_forest",
+      "bloomingnature:baobab_savanna",
+      "bloomingnature:brushland",
+      "exile_frontier:verdigris_wilds",
+      "exile_wilderness:redwood_grove",
+      "goety:windswept_peaks",
+      "minecraft:badlands",
+      "minecraft:bamboo_jungle",
+      "minecraft:cherry_grove",
+      "minecraft:dark_forest",
+      "minecraft:desert",
+      "minecraft:frozen_peaks",
+      "minecraft:grove",
+      "minecraft:ice_spikes",
+      "minecraft:jagged_peaks",
+      "minecraft:jungle",
+      "minecraft:mangrove_swamp",
+      "minecraft:savanna",
+      "minecraft:savanna_plateau",
+      "minecraft:snowy_plains",
+      "minecraft:snowy_slopes",
+      "minecraft:snowy_taiga",
+      "minecraft:sparse_jungle",
+      "minecraft:stony_peaks",
+      "minecraft:swamp",
+      "minecraft:taiga",
+      "minecraft:windswept_forest",
+      "minecraft:windswept_hills",
+      "minecraft:windswept_savanna",
+      "minecraft:wooded_badlands",
+      "terralith:alpine_grove",
+      "terralith:amethyst_canyon",
+      "terralith:amethyst_rainforest",
+      "terralith:arid_highlands",
+      "terralith:ashen_savanna",
+      "terralith:birch_taiga",
+      "terralith:blooming_plateau",
+      "terralith:blooming_valley",
+      "terralith:brushland",
+      "terralith:caldera",
+      "terralith:cloud_forest",
+      "terralith:cold_shrubland",
+      "terralith:emerald_peaks",
+      "terralith:forested_highlands",
+      "terralith:fractured_savanna",
+      "terralith:haze_mountain",
+      "terralith:hot_shrubland",
+      "terralith:jungle_mountains",
+      "terralith:lavender_forest",
+      "terralith:lavender_valley",
+      "terralith:moonlight_grove",
+      "terralith:moonlight_valley",
+      "terralith:painted_mountains",
+      "terralith:rocky_jungle",
+      "terralith:rocky_mountains",
+      "terralith:sakura_grove",
+      "terralith:sakura_valley",
+      "terralith:savanna_badlands",
+      "terralith:savanna_slopes",
+      "terralith:scarlet_mountains",
+      "terralith:siberian_grove",
+      "terralith:snowy_badlands",
+      "terralith:snowy_cherry_grove",
+      "terralith:snowy_maple_forest",
+      "terralith:snowy_shield",
+      "terralith:stony_spires",
+      "terralith:tropical_jungle",
+      "terralith:volcanic_crater",
+      "terralith:volcanic_peaks",
+      "terralith:white_cliffs",
+      "terralith:windswept_spires",
+      "terralith:yosemite_lowlands"
+    ]
+  },
+  "_original": {
+    "source": "jar:dungeons-and-taverns-v4.4.4.jar",
+    "placement": {
+      "spacing": 600,
+      "separation": 312,
+      "salt": 78409300,
+      "exclusion_zone": {
+        "chunk_count": 15,
+        "other_set": "minecraft:strongholds"
+      },
+      "type": "minecraft:random_spread"
+    }
+  }
+}

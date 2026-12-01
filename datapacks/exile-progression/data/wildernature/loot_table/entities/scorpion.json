@@ -1,0 +1,34 @@
+{
+  "_comment": "Let's Do family (#1403): WilderNature's scorpion had no loot table. It gives the scorpion poison gland at Naturalist's scorpions' odds, so every scorpion feeds the same reagent (alchemy's scorpion venom, Tinkers venom).",
+  "random_sequence": "wildernature:entities/scorpion",
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.12
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "naturalist:scorpion_poison_gland",
+          "functions": [
+            {
+              "function": "minecraft:enchanted_count_increase",
+              "enchantment": "minecraft:looting",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

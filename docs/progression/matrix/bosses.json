@@ -9,85 +9,47 @@
           "role": "Side bosses on Acts 2 to 8, each in its ring's structure and found with a locator eye of the previous act's metal; they drop that act's materials, coins and discs. Their gear, summoners, warpers and Enderitium are cut.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "thirteen structures placed in their rings"},
-            {"from": "tconstruct:modifiers", "via": "gate", "what": "the act's Tinkers gear to win"}
+            {"from": "tconstruct:modifiers", "via": "gate", "what": "the act's Tinkers gear to win"},
+            {"from": "chemlib:elements", "via": "material", "what": "silver in the eyes of air and sandstorm; nickel in the Act 7 eyes"},
+            {"from": "alexscaves:tech", "via": "part", "what": "scarlet neodymium in the eyes of magma and moss (Act 3)", "optional": true}
           ]}
       }
     },
     "mr_dungeons_andtavernsancientcityoverhaul": {
       "name": "DnT Ancient City Overhaul",
       "subsystems": {
-        "ancient_city": {
-          "name": "The ancient city, overhauled",
-          "pillar": "explore",
-          "act": 6,
+        "ancient_city": {"name": "The ancient city, overhauled", "pillar": "explore", "act": 6,
           "role": "Vanilla's ancient city rebuilt bigger, with houses, alarm towers and archaeology rubble: Act 6's place to explore around the Warden and the Otherside's portal.",
+          "leaf": "a place to find: its loot is the act's own",
           "takes": [
-            {
-              "from": "minecraft:structures",
-              "via": "host",
-              "what": "it replaces the vanilla ancient city's pieces"
-            },
-            {
-              "from": "deeperdarker:otherside",
-              "via": "place",
-              "what": "the portal frame in its centre opens the Otherside"
-            },
-            {
-              "from": "lootr:per_player_loot",
-              "via": "host",
-              "what": "every chest is per player"
-            }
-          ],
-          "leaf": "a place to find: its loot is the act's own"
-        }
+            {"from": "minecraft:structures", "via": "host", "what": "it replaces the vanilla ancient city's pieces"},
+            {"from": "deeperdarker:otherside", "via": "place", "what": "the portal frame in its centre opens the Otherside"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "every chest is per player"}
+          ]}
       }
     },
     "witherreincarnated": {
       "name": "Wither: Reincarnated",
       "subsystems": {
-        "wither_fight": {
-          "name": "The Wither's fight, reworked",
-          "pillar": "fight",
-          "act": 7,
+        "wither_fight": {"name": "The Wither's fight, reworked", "pillar": "fight", "act": 7,
           "role": "Turns the Act 7 boss into a fight of phases: terrain-wrecking, a laser, a shield-stunned charge, deflectable skulls and possessed undead, in Frontier's altar arena.",
+          "leaf": "a fight: the Nether Star it drops reaches Act 7 through minecraft:bosses",
           "takes": [
-            {
-              "from": "minecraft:bosses",
-              "via": "host",
-              "what": "the vanilla Wither it reworks, and its Nether Star"
-            },
-            {
-              "from": "exile_frontier:bosses",
-              "via": "place",
-              "what": "the fortress altar arena and its summon"
-            }
-          ],
-          "leaf": "a fight: the Nether Star it drops reaches Act 7 through minecraft:bosses"
-        }
+            {"from": "minecraft:bosses", "via": "host", "what": "the vanilla Wither it reworks, and its Nether Star"},
+            {"from": "exile_frontier:bosses", "via": "place", "what": "the fortress altar arena and its summon"}
+          ]}
       }
     },
     "mes": {
       "name": "MES - Moog's End Structures",
       "subsystems": {
-        "end_structures": {
-          "name": "End structures: citadels, spires, crashed ships, shrines",
-          "pillar": "explore",
-          "act": 8,
+        "end_structures": {"name": "End structures: citadels, spires, crashed ships, shrines", "pillar": "explore", "act": 8,
           "role": "Twenty-odd vanilla-block structures on the outer End islands, each with Act 8 loot: the reason to travel the End after the dragon.",
+          "leaf": "places to find: their loot is the act's own",
           "takes": [
-            {
-              "from": "nullscape:outer_end",
-              "via": "place",
-              "what": "the outer islands they stand on"
-            },
-            {
-              "from": "lootr:per_player_loot",
-              "via": "host",
-              "what": "every chest is per player"
-            }
-          ],
-          "leaf": "places to find: their loot is the act's own"
-        }
+            {"from": "nullscape:outer_end", "via": "place", "what": "the outer islands they stand on"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "every chest is per player"}
+          ]}
       }
     },
     "tectonic": {
@@ -185,17 +147,6 @@
             {"from": "incendium:nether", "via": "host", "what": "Nether structure chests"},
             {"from": "apotheosis:dungeons", "via": "host", "what": "boss dungeon and tome tower chests"},
             {"from": "twilightforest:dimension", "via": "host", "what": "Twilight structure chests"}
-          ]}
-      }
-    },
-    "immersive_portals_core": {
-      "name": "Immersive Portals",
-      "subsystems": {
-        "descent_doorway": {"name": "See-through Descent doorway", "pillar": "explore", "act": 4,
-          "role": "Lets the player see the Nether through the Descent's doorway once the Foundry Keeper falls; vanilla portals, mirrors and the wand stay off.",
-          "leaf": "A view through a door.",
-          "takes": [
-            {"from": "exile_frontier:foundry", "via": "hook", "what": "the Descent doorway (#48)"}
           ]}
       }
     },
@@ -298,9 +249,10 @@
       "subsystems": {
         "structures": {"name": "Overworld structures", "pillar": "explore", "act": 1,
           "role": "200+ ruins, towers and camps across the overworld whose chests roll the remapped vanilla tables: places to find, named as our landmarks once adopted (#589).",
-          "gap": "#589",
+          "leaf": "Places to find: scenery and loot, like the other structure sets; nothing is made from them (their fitting is #589).",
           "takes": [
-            {"from": "terralith:biomes", "via": "place", "what": "across the overworld rings"}
+            {"from": "terralith:biomes", "via": "place", "what": "across the overworld rings"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
           ]}
       }
     },
@@ -365,6 +317,17 @@
             {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
           ]}
       }
+    },
+    "streamsreflowing": {
+      "name": "Streams Reflowing",
+      "subsystems": {
+        "streams": {"name": "Streams, tiered lakes and river currents", "pillar": "explore", "act": 0,
+          "role": "Water that goes somewhere: streams follow the land downhill into rivers and the sea, lakes sit at their own heights, and rivers carry a current to the ocean that carries boats. Plain water, so a bucketed stream stays empty and fluids stay finite.",
+          "leaf": "Scenery that moves boats: nothing is made from it.",
+          "takes": [
+            {"from": "tectonic:terrain", "via": "place", "what": "the land it runs down"}
+          ]}
+      }
     }
   },
   "excluded": {
@@ -372,6 +335,7 @@
     "lithostitched": "World generation library; no content.",
     "betterdeserttemples": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour.",
     "betterwitchhuts": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour.",
-    "moogs_structures": "Library for Moog's Voyager Structures; no content."
+    "moogs_structures": "Library for Moog's Voyager Structures; no content.",
+    "immersive_portals_core": "Left the pack (Ian, 2026-11-30, #1228; ROSTER, Not added on purpose): its see-through doorways cost every player all the time. Exile Core's SeeThroughPortals stays as the extension point and returns empty, so the Descent takes its plain-teleport fallback."
   }
 }

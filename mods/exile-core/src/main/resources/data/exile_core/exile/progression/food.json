@@ -1195,48 +1195,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "crabbersdelight:palm_cabinet",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_sapling",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_trapdoor",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_trapdoor_bottom",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_wall_hanging_sign",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_wall_sign",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
       "id": "crabbersdelight:pearl",
       "act": -1,
       "change": "cut"
@@ -9018,6 +8976,11 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "expandeddelight:lemon",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "expandeddelight:mac_and_cheese",
       "act": 2,
       "change": "keep",
@@ -9468,8 +9431,8 @@
     },
     {
       "id": "farmers_spell:decrepit_scrap",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep"
     },
     {
       "id": "farmers_spell:dragon_pizza",
@@ -9481,11 +9444,8 @@
     },
     {
       "id": "farmers_spell:dragonskin_aspic",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "farmers_spell:alchemist_pot"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "farmers_spell:dragonskin_aspic_slice",
@@ -9526,34 +9486,34 @@
     },
     {
       "id": "farmers_spell:ember_bars",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "farmers_spell:ember_block",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "farmers_spell:ember_block_slab",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "farmers_spell:ember_pillar",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -9672,11 +9632,8 @@
     },
     {
       "id": "farmers_spell:glutton_rune",
-      "act": 3,
-      "change": "keep",
-      "skill": "channeling",
-      "level": 15,
-      "station": "farmers_spell:alchemist_pot"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "farmers_spell:gluttony_chef_apron",
@@ -9705,10 +9662,10 @@
     },
     {
       "id": "farmers_spell:glyphed_ember_block",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -9874,11 +9831,8 @@
     },
     {
       "id": "farmers_spell:mithril_cheese",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "farmers_spell:alchemist_pot"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "farmers_spell:mithril_knife",
@@ -9919,10 +9873,10 @@
     },
     {
       "id": "farmers_spell:polished_ember_block",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -17123,7 +17077,7 @@
     },
     {
       "id": "garnished:incomplete_weeping_tangle",
-      "act": 3,
+      "act": 4,
       "change": "keep"
     },
     {
@@ -24480,10 +24434,7 @@
     {
       "id": "kaleidoscope_cookery:oil_in_millstone",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "hide"
     },
     {
       "id": "kaleidoscope_cookery:oil_pot",
@@ -32401,7 +32352,7 @@
     {
       "id": "vinery:straw_hat",
       "act": 0,
-      "change": "hook",
+      "change": "keep",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"

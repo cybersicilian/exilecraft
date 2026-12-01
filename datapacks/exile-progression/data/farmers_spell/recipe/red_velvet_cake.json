@@ -1,0 +1,29 @@
+{
+  "key": {
+    "A": {
+      "item": "farmers_spell:catacombs_wine"
+    },
+    "B": {
+      "tag": "c:milks"
+    },
+    "C": {
+      "item": "minecraft:cocoa_beans"
+    },
+    "F": {
+      "tag": "c:foods/dough"
+    },
+    "P": {
+      "item": "farmers_spell:amethyst_sugar"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "PBP",
+    "CFC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmers_spell:red_velvet_cake"
+  },
+  "type": "minecraft:crafting_shaped"
+}
