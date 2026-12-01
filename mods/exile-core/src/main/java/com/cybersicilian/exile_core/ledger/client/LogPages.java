@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
-import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.W;
+import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.w;
 import static com.cybersicilian.exile_core.ledger.client.LedgerCtx.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
@@ -43,15 +43,15 @@ final class LogPages {
                 y = c.top();
             }
             Component kind = placeKind(p.kind());
-            c.text(Component.literal(c.font().plainSubstrByWidth(p.name(), W)), x, y, INK);
+            c.text(Component.literal(c.font().plainSubstrByWidth(p.name(), w())), x, y, INK);
             String line = tr("place_line", kind, p.day() + 1, where(p)).getString();
-            c.text(Component.literal(c.font().plainSubstrByWidth(line, W - 4)), x + 4, y + 10, FADED);
-            c.hot().add(x, y - 1, W, 20, null, List.of(Component.literal(p.name()), kind.copy().withStyle(ChatFormatting.GRAY),
+            c.text(Component.literal(c.font().plainSubstrByWidth(line, w() - 4)), x + 4, y + 10, FADED);
+            c.hot().add(x, y - 1, w(), 20, null, List.of(Component.literal(p.name()), kind.copy().withStyle(ChatFormatting.GRAY),
                     tr("place_at", p.x(), p.y(), p.z()).copy().withStyle(ChatFormatting.GRAY)));
             y += 22;
             shown++;
         }
-        if (shown < all.size()) c.right(tr("places_more", all.size() - shown).getString(), c.rx() + W, c.bottom() - 8, FADED);
+        if (shown < all.size()) c.right(tr("places_more", all.size() - shown).getString(), c.rx() + w(), c.bottom() - 8, FADED);
     }
 
     /** A landmark kind ({@code observatory}) or another mod's structure id, named by the lang file or its path. */
@@ -83,7 +83,7 @@ final class LogPages {
         boolean right = false, first = true;
         for (String key : c.view().notes()) {
             Component line = Component.literal("· ").append(Component.translatable(key));
-            int h = c.font().split(line, W).size() * c.font().lineHeight;
+            int h = c.font().split(line, w()).size() * c.font().lineHeight;
             if (y + h > c.bottom()) {
                 if (right) break;
                 right = true;
@@ -110,12 +110,12 @@ final class LogPages {
                 y = c.top();
             }
             Component name = BuiltInRegistries.ITEM.get(ResourceLocation.parse(f.item())).getDescription();
-            c.text(Component.literal(c.font().plainSubstrByWidth(name.getString(), W)), x, y, INK);
+            c.text(Component.literal(c.font().plainSubstrByWidth(name.getString(), w())), x, y, INK);
             List<Component> tip = new ArrayList<>(List.of(name, tr("fishing.water." + f.water()).copy().withStyle(ChatFormatting.GRAY)));
             if (!f.hours().isEmpty()) tip.add(tr("fishing.hours", f.hours()));
             if (!f.weather().isEmpty()) tip.add(tr("fishing.weather", f.weather().replace(",", ", ")));
             if (!f.moon().isEmpty()) tip.add(tr("fishing.moon", f.moon().replace(",", ", ")));
-            c.hot().add(x, y - 1, W, 10, null, tip);
+            c.hot().add(x, y - 1, w(), 10, null, tip);
             y += 10;
         }
         if (right) return;
@@ -126,7 +126,7 @@ final class LogPages {
             c.text(tr("fishing.water." + w.water()), x, y, w.open() ? INK : FADED);
             String state = w.open() ? tr("fishing.open").getString()
                     : tr(w.perk().isEmpty() ? "fishing.at" : "fishing.at_node", w.level()).getString();
-            c.right(state, x + W, y, w.open() ? RESONANT : FADED);
+            c.right(state, x + w(), y, w.open() ? RESONANT : FADED);
             y += 11;
         }
         if (page.reader()) c.wrap(tr("fishing.reader"), x, y + 6, FADED);
