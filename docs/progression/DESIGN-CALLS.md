@@ -4698,3 +4698,18 @@ Ian asked for lockpicking in its own session (realms § R10, epic #1418). Calls 
    own locked door still can't be broken by a stranger, but their walls can: that is the break-in, and the law decides.
 8. **Room ownership waits on the law.** Commons keeps no room-to-owner map, so town doors lock through
    `CrimeAccess.ownerOf` (the law's answer) or `Locks.fitTownLock` (the law fits them); noted on #1427.
+## Pickpocketing (#1430; 2026-12-01)
+
+Calls made with defaults while building the mechanic (Core `pickpocket/`, `PickpocketRules`):
+
+1. **Bystanders roll too.** Everyone `Sight.witnesses` lists rolls the same catch odds as the mark; a catch by a
+   bystander alone lets the lift through but is reported. Players never count as witnesses (co-op).
+2. **Every noticed lift is reported**, hostiles' included; the law (#1427) decides which victims count. A plant takes
+   nothing, so it is never reported, only grudged when the mark catches it.
+3. **Grudges come from the mark only**, scaled by `grudge_caught`; Innocent Face waives the grudge and the report once
+   a day.
+4. **Pockets are finite**: four, filled from `<ns>:pickpocket/<entity>` loot tables and topped up a day after the last
+   fill. Townsfolk carry a few copper coins among their things (coins enter from loot, rule 7); a boss's single
+   Master Thief pocket is one roll of its own drops and never refills.
+5. **Bump** lifts from any side at half the time; **Shadow** is ten seconds following a townsperson at 4-16 blocks,
+   then a minute unseen by them; **Reverse Pickpocket** plants `#exile_core:pickpocket/bombs` (TNT) lit, riding the foe.
