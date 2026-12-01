@@ -476,6 +476,14 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   by `tools/worldgen/structure_spread.py` (below). Other mods' story structures (ancient cities, monuments, Mowzie's
   Monastery, Umvuthana Grove and Wrought Chamber) use their own placement; checking that each has a copy inside the
   border is #158's job.
+- **Structure spread** (Ian, 2026-12-01: "better distribution for mods structures"). Mods tuned their spacing for
+  endless worlds. `tools/worldgen/structure_spread.py` reads every structure set the pack ships, works out the annulus
+  each may stand in (its rings, the Foundry clearing, its dimension's disc less 128 blocks) and the placement attempts
+  it expects there; a set expecting fewer than 8 becomes landmark placement with `spread: even` (copies spread by area
+  over the annulus at the golden angle, each steered toward its own biomes, findable by `/locate` through
+  `LandmarkLocate`). Four today: Iron's citadel, the Nether devil and Nova's Nether structures in the Nether's small
+  disc, and the shrine tower. The report (`structure_spread.json`) lists every set with its reason; rerun after
+  adding a structure mod or changing the rings, and `--check` keeps the files in step.
 - **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
   turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. The four Reaches are
   their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands, one ring with no
