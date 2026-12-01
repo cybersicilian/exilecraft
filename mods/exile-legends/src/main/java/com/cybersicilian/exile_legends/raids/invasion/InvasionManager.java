@@ -101,7 +101,8 @@ public final class InvasionManager {
             if (ended != null && day < ended + def.cooldownDays()) continue;
             if (!InvasionPlan.heralds(def.when(), day) || RNG.nextDouble() >= def.chance()) continue;
             List<SettlementData.Town> fit = watched.stream()
-                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def) && near(server, t, def))
+                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def) && near(server, t, def)
+                            && (def.block().isEmpty() || machine(server, t, def).isPresent()))
                     .filter(t -> !FactionHooks.sparesInvasion(server, t.settlement.id, def.id())).toList(); // #1239
             if (fit.isEmpty()) continue;
             herald(server, data, def, fit.get(RNG.nextInt(fit.size())), day);
@@ -120,6 +121,14 @@ public final class InvasionManager {
     private static boolean near(MinecraftServer server, SettlementData.Town t, InvasionDefinition def) {
         ServerLevel level = RaidManager.level(server, t.dimension);
         return level != null && ForceHabits.near(level, t.center, def.biomes());
+    }
+
+    /** Where the waves march: the machine of a {@code "target": "block"} invasion (#1172), if the town has one, else its target. */
+    private static Optional<BlockPos> machine(MinecraftServer server, SettlementData.Town t, InvasionDefinition def) {
+        ServerLevel level = RaidManager.level(server, t.dimension);
+        if (level == null) return Optional.empty();
+        if (def.block().isEmpty()) return Optional.of(RaidManager.marchTarget(level, t.center, def.target()));
+        return TargetBlocks.find(level, t.center, def.block().get().block());
     }
 
     /** Announces {@code def} against {@code town} for the next night, from the side it will come (the water's, if from it). */
@@ -156,10 +165,12 @@ public final class InvasionManager {
         if (InvasionSpawner.muster(level, town.center, angle, def.fromWater()).isEmpty()) {
             return Optional.of(Component.translatable("commands.exile_legends.raid.unloaded"));
         }
+        Optional<BlockPos> target = machine(server, town, def);
+        if (target.isEmpty()) return Optional.of(Component.translatable("commands.exile_legends.invasion.no_target"));
         data.herald = null;
         data.active = new InvasionData.Active(UUID.randomUUID(), def.id(), town.settlement.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ(), day, angle);
-        BlockPos goal = RaidManager.marchTarget(level, town.center, def.target());
+        BlockPos goal = target.get();
         data.active.targetX = goal.getX();
         data.active.targetY = goal.getY();
         data.active.targetZ = goal.getZ();
@@ -186,11 +197,16 @@ public final class InvasionManager {
             Entity ent = level.getEntity(e.getKey());
             if (ent instanceof Mob m && m.isAlive()) {
                 e.getValue().lastPos = m.blockPosition().asLong();
-                InvasionSpawner.march(m, goal);
+                InvasionSpawner.march(m, goal, def.get().block().isPresent() ? 1.5 : 12);
                 if (e.getValue().breacher) InvasionSpawner.breach(level, m, goal);
             } else if (ent == null && level.isLoaded(BlockPos.of(e.getValue().lastPos))) {
                 it.remove(); // gone without dying (despawned, discarded): no points
             }
+        }
+        // The Backlash's loss (#1172): its machine broken by the invaders' blows, or by anyone.
+        if (def.get().block().isPresent() && TargetBlocks.gone(level, a, def.get().block().get())) {
+            end(server, data, InvasionPlan.Step.LOST, day);
+            return;
         }
         long now = level.getGameTime();
         InvasionPlan.Step step = InvasionPlan.step(a.wavesSent, def.get().waves().size(), a.fieldPoints(),
@@ -226,9 +242,13 @@ public final class InvasionManager {
         a.lastWavePoints = 0;
         if (at.isEmpty()) return;
         int players = Math.max(1, watchers(level, center).size());
+        // Landers come ashore each at its own point along the shore (#1172); with no shore, at the muster.
+        boolean landers = def.waves().get(w).groups().stream().anyMatch(g -> g.role() == InvasionDefinition.Role.LANDER);
+        List<BlockPos> shore = landers ? InvasionSpawner.landings(level, center) : List.of();
         for (InvasionDefinition.Group g : def.waves().get(w).groups()) {
             for (int i = 0; i < InvasionPlan.count(g.count(), players); i++) {
-                Mob m = InvasionSpawner.spawn(level, at.get(), g, a.runId);
+                boolean ashore = g.role() == InvasionDefinition.Role.LANDER && !shore.isEmpty();
+                Mob m = InvasionSpawner.spawn(level, ashore ? shore.get(RNG.nextInt(shore.size())) : at.get(), g, a.runId);
                 if (m == null) continue;
                 a.alive.put(m.getUUID(), new InvasionData.Member(g.points(), w, g.role() == InvasionDefinition.Role.BREACHER,
                         m.blockPosition().asLong()));

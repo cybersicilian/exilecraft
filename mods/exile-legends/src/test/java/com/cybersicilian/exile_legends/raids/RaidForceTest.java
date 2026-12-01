@@ -44,6 +44,15 @@ class RaidForceTest {
         assertThrows(IllegalArgumentException.class, () -> RaidForce.parse("x", noCore));
     }
 
+    /** Only an invasion goes for a machine (#1172): a band has no block to name. */
+    @Test
+    void aBandNeverTargetsABlock() {
+        JsonObject o = JsonParser.parseString("""
+                {"target": "block", "leader": [{"entity": "a:b"}], "roles": {"melee": [{"entity": "a:b"}]}}
+                """).getAsJsonObject();
+        assertThrows(IllegalArgumentException.class, () -> RaidForce.parse("x", o));
+    }
+
     @Test
     void eachKindWaitsForItsAct() throws java.io.IOException {
         RaidForce f = biters();

@@ -193,21 +193,38 @@ our names and the Starfall story.
    at the gate, so the waterfront is the wall. *Condition:* the shoreline (a role, `lander`, that comes from water).
    *Lenses:* build (sea wall, a boom across the harbour), tech (CBC coast guns), fight, people (a lit Lighthouse
    landmark heralds them a night early). *Hook:* drowned crews of the barges the Settlers lost (the Foundered barge,
-   `docs/worldgen.md` structure table), out of the Ice Maze. One new role, roster 14. **S-M**.
+   `docs/worldgen.md` structure table), out of the Ice Maze. One new role, roster 14. **S-M**. *Landed (#1172):*
+   `legends/invasions/wreckers.json`, roster 15 in [invasions-and-defense.md](../../invasions-and-defense.md): drowned
+   and tortured souls, all `lander`s, each coming ashore at one of the landing points found on sixteen bearings (the
+   first dry ground in from open water), where the Drowned Muster rises at one spot on the water on a new moon. Drop:
+   gunpowder, the coast guns' powder. The Lighthouse herald and a harbour boom are not built.
 6. **The Backlash (defend a working machine).** Act 2 to 3, at the Dissonance's edge. *Verb:* the Harmonizer has to run
    uninterrupted for a time; the Dissonance sends shardlings at it, and if it breaks the ground takes back what it
    cleaned. *Condition:* the machine's health and running time. *Lenses:* build, tech (turrets), summon (the Spark post),
    magic (wards), fight. *Hook:* the Dissonance answers being tuned. One field on the invasion file: `target: block` with
-   loss on its death. **S**.
+   loss on its death. **S**. *Framework landed (#1172):* `"target": "block", "block": {"id", "health"}` on the
+   invasion file (machine found among block entities, struck by invaders that reach it, the invasion lost when it
+   is gone). The Backlash file itself waits on the Harmonizer and the shardlings (#13).
 7. **Sour rain.** Act 2 over the Dissonance, Act 7 over smog. *Verb:* a storm that passes over sour or polluted ground
    rains its dose: crops wilt, copper turns, people under the sky sicken. *Condition:* open sky, a storm overhead (`Sky`),
    pollution or Dissonance beneath. *Lenses:* build (roofs, glass), alchemy (clearbreath draught exists,
    `SicknessSources.java:162`), tech (scrubbers lower the line), magic, knowledge (the forecast). *Hook:* where the
-   Hollow Star pulls, even the rain goes sour. **S**, once the `AREA` trigger exists.
+   Hollow Star pulls, even the rain goes sour. **S**, once the `AREA` trigger exists. *Act 7 landed (#1172):* an
+   `area` source in Core's `exile/exposure/core.json`, lung sickness 0.003 a second under the open sky while a
+   thunderstorm is over a chunk at or past 0.25 pollution (Smog Night's line); any roof keeps it off, a respirator
+   stops nine tenths, the clearbreath draught wards it. Waiting: the Act 2 rain over the Dissonance (#13, once the
+   sour ground has a biome tag or a pressure to test), and crops wilting and copper turning under it (block effects,
+   not an exposure).
 8. **The Sour Moon.** Act 2 on, replacing Enhanced Celestials' blood moon. *Verb:* one night the Dissonance pushes
    out: its mobs walk past its edge and try doors, and Dissonant fish bite. *Condition:* being outside walls near sour
    ground. *Lenses:* build, fight, stealth. *Hook:* the Hollow Star's glow points at the Dissonance (story Act 2 sky).
-   **S** (Enhanced Celestials data plus Frontier spawns).
+   **S** (Enhanced Celestials data plus Frontier spawns). *Waits on #13* (no Dissonance mobs to push out yet). The
+   pack now runs Enhanced Celestials 2, so the replacement is data: override
+   `enhancedcelestials2defaultlunarevents:enhancedcelestials2core/lunar/event_probability/blood_moon.json` (and
+   `super_blood_moon.json`) with an empty `dimensions` map to retire the blood moon, and add
+   `exile_core:enhancedcelestials2core/lunar/event/sour_moon.json` with its modifiers (sky and moon colour, name,
+   `force_surface_spawning`, `block_sleeping`) and an `event_probability` like Core's Moth Night; the Dissonance's
+   spawns and door-trying come with its mobs.
 9. **Spotter kites (the scout that must not get home).** Act 9. *Verb:* a hangar crew's kite finds a town; kill it
    before it flies back, or the crew musters. *Condition:* the kite reaching the hangar. *Lenses:* fight (ranged), tech
    (a turret with the storm lens), stealth (keep it from seeing you). `when: scout_escaped` on the hangar crews. **S**.

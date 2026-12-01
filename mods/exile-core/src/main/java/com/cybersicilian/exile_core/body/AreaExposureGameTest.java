@@ -92,4 +92,39 @@ public final class AreaExposureGameTest {
         });
         helper.succeed();
     }
+
+    /**
+     * #1172, sour rain over smog: the area source with a pollution line and {@code storm} doses a player under the open
+     * sky while a thunderstorm is over a chunk past the line, and not under clear sky, in clean air or under glass.
+     */
+    @GameTest(template = "empty")
+    public static void sourRainDosesUnderAnOpenStormOverSmog(GameTestHelper helper) {
+        Source rain = ExposureTable.INSTANCE.sources(Trigger.AREA).stream()
+                .filter(s -> s.where() != null && s.where().area().storm() && s.where().area().minPollution() > 0)
+                .findFirst().orElse(null);
+        helper.assertTrue(rain != null, "a sour-rain area source in the data");
+        ServerPlayer bare = standing(helper, BARE);
+        net.minecraft.server.level.ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(AT);
+        var pollution = com.cybersicilian.exile_core.api.ExileServices.pollution();
+        double added = 0;
+        com.cybersicilian.exile_core.world.weather.Sky.summonThunder(level, at);
+        helper.assertFalse(AreaExposure.in(bare, rain), "a storm over clean air is only rain");
+        for (int i = 0; i < 64 && pollution.pressure(level, at, 0) < rain.where().area().minPollution() * 2; i++) {
+            pollution.addAir(level, at, 1000);
+            added += 1000;
+        }
+        try {
+            helper.assertTrue(AreaExposure.in(bare, rain), "sour rain under an open storm over smog");
+            helper.setBlock(new BlockPos(1, 5, 1), Blocks.GLASS);
+            helper.assertFalse(AreaExposure.in(bare, rain), "glass overhead keeps it off");
+            helper.setBlock(new BlockPos(1, 5, 1), Blocks.AIR);
+            com.cybersicilian.exile_core.world.weather.Sky.clearStorms(level, at);
+            helper.assertFalse(AreaExposure.in(bare, rain), "no storm, no sour rain");
+        } finally {
+            pollution.addAir(level, at, -added);
+            com.cybersicilian.exile_core.world.weather.Sky.clearStorms(level, at);
+        }
+        helper.succeed();
+    }
 }

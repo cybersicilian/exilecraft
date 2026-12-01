@@ -151,4 +151,59 @@ class InvasionTest {
         assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
                 json("{\"drop\": {\"count\": 2}, \"waves\": [{\"groups\": [{\"entity\": \"x\"}]}]}")));
     }
+
+    /**
+     * The Wreckers (#1172): Aquamirae's drowned crews land along the shore of seaside towns on any night after the
+     * Foundry Keeper. Every group is a lander, where the Drowned Muster's waves rise together on the water on a new moon.
+     */
+    @Test
+    void theWreckersLandAlongTheShoreUnlikeTheMuster() throws java.io.IOException {
+        InvasionDefinition d = InvasionDefinition.parse("exile_legends:wreckers", json(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/wreckers.json"))));
+        assertEquals("The Wreckers", d.name());
+        assertEquals(java.util.List.of("aquamirae"), d.requires());
+        assertEquals("boss/foundry_keeper", d.unlock(), "Act 4");
+        assertEquals(InvasionDefinition.When.NIGHT, d.when());
+        assertEquals(java.util.List.of("#minecraft:is_ocean", "#minecraft:is_beach"), d.biomes(), "seaside towns only");
+        assertTrue(d.fromWater(), "the herald points to the water");
+        assertTrue(d.drop().isPresent(), "rule 4: one drop");
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).allMatch(g -> g.role() == InvasionDefinition.Role.LANDER));
+        InvasionDefinition muster = InvasionDefinition.parse("exile_legends:drowned_muster", json(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/drowned_muster.json"))));
+        assertTrue(muster.waves().stream().flatMap(w -> w.groups().stream()).noneMatch(g -> g.role() == InvasionDefinition.Role.LANDER),
+                "the Muster rises at one spot on the water");
+        assertEquals(InvasionDefinition.When.NEW_MOON, muster.when(), "and on another night");
+    }
+
+    /** A bearing's landing is the first dry ground walking in from open water; a bearing that starts on land has none. */
+    @Test
+    void aLandingIsTheFirstDryGroundInFromTheSea() {
+        assertEquals(30, InvasionPlan.shore(r -> r > 30, 48, 16), "sea from 31 out: the beach at 30");
+        assertEquals(-1, InvasionPlan.shore(r -> false, 48, 16), "no sea that way");
+        assertEquals(-1, InvasionPlan.shore(r -> true, 48, 16), "all sea to the inner ring: no shore");
+        assertEquals(40, InvasionPlan.shore(r -> r > 40 || r < 20, 48, 16), "the first shore in, not a lagoon behind it");
+    }
+
+    /** The Backlash's framework (#1172): {@code "target": "block"} names a machine; it cracks with blows and is lost with it. */
+    @Test
+    void aBlockTargetNamesItsMachine() {
+        InvasionDefinition d = InvasionDefinition.parse("a:backlash", json("""
+                {"target": "block", "block": {"id": "#exile_frontier:harmonizers", "health": 30},
+                 "waves": [{"groups": [{"entity": "x"}]}]}"""));
+        assertEquals(com.cybersicilian.exile_legends.raids.RaidTarget.BLOCK, d.target());
+        assertEquals(java.util.Optional.of(new InvasionDefinition.TargetBlock("#exile_frontier:harmonizers", 30)), d.block());
+        assertEquals(20, InvasionDefinition.parse("a:b", json("""
+                {"target": "block", "block": {"id": "a:c"}, "waves": [{"groups": [{"entity": "x"}]}]}""")).block().orElseThrow().health(),
+                "twenty blows by default");
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
+                json("{\"target\": \"block\", \"waves\": [{\"groups\": [{\"entity\": \"x\"}]}]}")), "a block target names its block");
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
+                json("{\"block\": {\"id\": \"a:c\"}, \"waves\": [{\"groups\": [{\"entity\": \"x\"}]}]}")), "and only a block target does");
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
+                json("{\"target\": \"block\", \"block\": {\"id\": \"a:c\", \"health\": 0}, \"waves\": [{\"groups\": [{\"entity\": \"x\"}]}]}")));
+        assertEquals(java.util.Optional.empty(), InvasionDefinition.parse("a:b", json(MUSTER)).block());
+        assertEquals(0, InvasionPlan.crack(0, 30));
+        assertEquals(5, InvasionPlan.crack(15, 30));
+        assertEquals(9, InvasionPlan.crack(29, 30), "the last crack before it breaks");
+    }
 }

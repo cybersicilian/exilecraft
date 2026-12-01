@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import java.util.function.IntPredicate;
+
 /**
  * The invasion's rules with no Minecraft types: when it begins, when the next wave comes, how big a wave is, which
  * side it comes from, how it ends, and which blocks a breacher may break.
@@ -29,6 +31,28 @@ public final class InvasionPlan {
     public static final float FED_SHARE = 0.5F;
 
     private InvasionPlan() {
+    }
+
+    /** Bearings tried round a town for a lander's landing point (#1172): one every 22.5 degrees. */
+    public static final int LANDING_BEARINGS = 16;
+    /** A landing is looked for no nearer the town's centre than this, so landers come ashore at its edge. */
+    public static final int SHORE_INNER = 16;
+    /** An invader within this many blocks of a target block strikes it once a check (#1172). */
+    public static final double STRIKE_REACH = 2.5;
+
+    /**
+     * Where one bearing meets the shore (#1172), walking in from {@code outer} blocks out to {@code inner}: the first
+     * dry distance after water, or -1 when the bearing starts on land (no sea that way) or never comes ashore.
+     */
+    public static int shore(IntPredicate wet, int outer, int inner) {
+        if (!wet.test(outer)) return -1;
+        for (int r = outer - 1; r >= inner; r--) if (!wet.test(r)) return r;
+        return -1;
+    }
+
+    /** The crack shown on a target block after {@code hits} of its {@code health} blows: 0 to 9. */
+    public static int crack(int hits, int health) {
+        return Math.max(0, Math.min(9, hits * 10 / Math.max(1, health)));
     }
 
     /** Vanilla's moon phase with no light: {@code day % 8 == 4}. */

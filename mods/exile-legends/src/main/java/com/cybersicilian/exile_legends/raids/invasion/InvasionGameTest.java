@@ -143,4 +143,63 @@ public final class InvasionGameTest {
         if (land.getX() >= center.getX()) helper.fail("a wave by land comes from the side it was sent");
         helper.succeed();
     }
+
+    /** #1172: the Wreckers' landers come ashore at many points along the shore, each on dry ground at the water's edge. */
+    @GameTest(template = "empty")
+    public static void wreckersComeAshoreAlongTheWholeShore(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
+        for (int dx = -64; dx <= 64; dx += 16) {
+            for (int dz = -64; dz <= 64; dz += 16) level.setChunkForced((center.getX() + dx) >> 4, (center.getZ() + dz) >> 4, true);
+        }
+        // The sea: everything 20 or more blocks east of the centre.
+        for (int dx = 20; dx <= InvasionSpawner.MUSTER + 8; dx++) {
+            for (int dz = -InvasionSpawner.MUSTER - 8; dz <= InvasionSpawner.MUSTER + 8; dz++) {
+                BlockPos top = InvasionSpawner.surface(level, center.offset(dx, 0, dz));
+                level.setBlockAndUpdate(top.below(), Blocks.WATER.defaultBlockState());
+            }
+        }
+        List<BlockPos> landings = InvasionSpawner.landings(level, center);
+        if (landings.stream().distinct().count() < 3) helper.fail("landers should come ashore at several points, got " + landings);
+        for (BlockPos p : landings) {
+            if (p.getX() <= center.getX()) helper.fail("a landing on the land side: " + p);
+            if (!level.getFluidState(p.below()).isEmpty()) helper.fail("a landing in the water: " + p);
+            if (!level.getFluidState(InvasionSpawner.surface(level, p.east()).below()).is(net.minecraft.tags.FluidTags.WATER)) {
+                helper.fail("a landing away from the water's edge: " + p);
+            }
+        }
+        helper.succeed();
+    }
+
+    /** #1172, the Backlash's framework: the machine is found among block entities, cracks with blows and is lost with them. */
+    @GameTest(template = "empty")
+    public static void aTargetMachineCracksAndIsLost(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
+        helper.setBlock(new BlockPos(3, 2, 3), Blocks.FURNACE);
+        BlockPos machine = helper.absolutePos(new BlockPos(3, 2, 3));
+        if (!TargetBlocks.find(level, center, "minecraft:furnace").equals(Optional.of(machine))) helper.fail("the furnace should be found");
+        if (TargetBlocks.find(level, center, "minecraft:blast_furnace").isPresent()) helper.fail("nothing else should be");
+        InvasionData.Active a = new InvasionData.Active(UUID.randomUUID(), "exile_legends:test", UUID.randomUUID(),
+                level.dimension().location().toString(), center.getX(), center.getY(), center.getZ(), 0, 0);
+        a.targetX = machine.getX();
+        a.targetY = machine.getY();
+        a.targetZ = machine.getZ();
+        InvasionDefinition.TargetBlock t = new InvasionDefinition.TargetBlock("minecraft:furnace", 2);
+        if (TargetBlocks.gone(level, a, t)) helper.fail("no blows yet");
+        Mob z = helper.spawn(EntityType.ZOMBIE, new BlockPos(3, 2, 4));
+        z.setNoAi(true);
+        a.alive.put(z.getUUID(), new InvasionData.Member(1, 0, false, z.blockPosition().asLong()));
+        if (TargetBlocks.gone(level, a, t)) helper.fail("one blow of two should only crack it");
+        if (!TargetBlocks.gone(level, a, t)) helper.fail("the second blow should break it");
+        helper.assertBlockNotPresent(Blocks.FURNACE, new BlockPos(3, 2, 3));
+        a.targetHits = 0;
+        helper.setBlock(new BlockPos(3, 2, 3), Blocks.FURNACE);
+        a.alive.clear();
+        if (TargetBlocks.gone(level, a, t)) helper.fail("a standing machine with nobody at it holds");
+        helper.setBlock(new BlockPos(3, 2, 3), Blocks.AIR);
+        if (!TargetBlocks.gone(level, a, t)) helper.fail("a machine broken by anyone loses the invasion");
+        z.discard();
+        helper.succeed();
+    }
 }

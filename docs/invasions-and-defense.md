@@ -58,6 +58,7 @@ thing.
 | --- | --- | --- |
 | Fighter | Marches on the target and fights what it meets | Built |
 | Breacher | Breaks soft blocks (doors, planks, glass) in its way | Built |
+| Lander | Comes ashore at its own landing point along the town's shoreline, then fights: the waterfront is the wall | Built (#1172), the Wreckers, Act 4 |
 | Climber | Climbs any wall face; it can't climb past an overhang | Shard Brood, Act 2 |
 | Sapper | Digs under the wall at its lowest point, through blocks softer than stone bricks | Undermining, Act 3 |
 | Thief | Goes for the stores, takes a stack and runs for the edge of town; carries it until killed | Gleaning, Act 4 |
@@ -101,7 +102,13 @@ making the most sound nearby), `polluter` (the machine adding the most pollution
 open). **Built (#1146):** `centre` and `polluter`, shared by invasions and raid forces (`RaidTarget`). The polluter
 is Exile Core's `PollutionAccess.polluter`: the strongest emitter in the dirtiest chunk within 4 chunks of the town,
 else that chunk's middle on the surface, else the centre when the air is clean. It is fixed when the band or the
-invasion sets out, and the waves march and breach toward it.
+invasion sets out, and the waves march and breach toward it. **Built (#1172):** `block`, for invasions only (a raid
+band refuses it): `"target": "block", "block": {"id": "<block or #tag>", "health": 20}` names a machine with a block
+entity. Only a town with one within 4 chunks of its centre is heralded (found among the loaded chunks' block entities,
+no block scan); the waves march on the nearest one and walk right up to it; each check (2 s) every invader within 2.5
+blocks strikes it once, its cracks show, and at `health` blows it breaks. The invasion is **lost** the moment the
+machine is gone, broken by the invaders or by anyone. It is the Backlash's field (roster 16); the file waits on the
+Harmonizer (#13).
 
 **Standard-bearer.** The last wave carries one standard-bearer. Killed, it drops that invasion's war banner (below).
 
@@ -111,7 +118,7 @@ reaches the edge of town teleports away and its stack is gone, counted in the sa
 
 ## The roster
 
-Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239). The Hollowed Muster, the Cinder Host, Smog Night and the Drowned Muster are built; the rest are data on the framework above once their mobs exist. The leaders of the Gleaning (Act 4), the Cinder Host (5), Smog Night (7) and the Eclipse (8) are barred minibosses (#1166, `leader` above).
+Sixteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239; the Wreckers and the Backlash added 2026-11-30 from the Terraria audit, [terraria/world-and-events.md](progression/terraria/world-and-events.md) thin spots 5 and 6, #1172). The Hollowed Muster, the Cinder Host, Smog Night, the Drowned Muster and the Wreckers are built; the rest are data on the framework above once their mobs exist. The leaders of the Gleaning (Act 4), the Cinder Host (5), Smog Night (7) and the Eclipse (8) are barred minibosses (#1166, `leader` above).
 
 | # | Invasion | Act | When | Who comes | Verb (what it tests) | Target |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -129,6 +136,8 @@ Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md
 | 12 | **Reach incursions** (four) | 10 | First when its key is taken, then recurs | The Reach's mobs, with its hazard over the town for the night | Defend under the Reach's hazard | Centre |
 | 13 | **The Last Muster** | 11 | First when the fourth key is taken, then recurs until the Hollow Star falls | Every Hollowed role at once; Hollowed defectors fight for the town | The final exam | Centre |
 | 14 | **The Drowned Muster** | 4 | After the Foundry Keeper, new moon, seaside towns | Deep Ones: deep ones, knights, mages | Hold the water side (sea wall, iron portcullis on the water gate) | Centre |
+| 15 | **The Wreckers** | 4 | After the Foundry Keeper, any night, seaside towns | Drowned crews out of the Ice Maze: drowned and Aquamirae's tortured souls, all landers | Hold the whole waterfront (a sea wall along the shore, coast guns) | Centre |
+| 16 | **The Backlash** | 2-3 | While a Harmonizer runs at the Dissonance's edge | Shardlings | Keep a working machine alive (walls round it, turrets, wards) | Block (the Harmonizer) |
 
 Notes, one per row:
 
@@ -184,6 +193,21 @@ Notes, one per row:
     Macaw's iron portcullis across the water gate (the pack has no harbour chain; knights break the wooden one). Each
     invader killed leaves two abyssmarine, the Deep Ones' ruin stone, which the masonry table cuts into the wall. A
     town friendly with the Deep Ones is passed by (`legends/factions/deep_ones.json`).
+15. **The Wreckers.** Terraria's pirate invasion (#1172, built: `legends/invasions/wreckers.json`; left out without
+    Aquamirae). After the Foundry Keeper, on any night, at a town with an ocean or a beach near it; the herald points
+    to the water. Every group is a **lander**: on each of sixteen bearings with open water 48 blocks out, the first dry
+    ground walking in (no nearer the centre than 16) is a landing point, and each invader comes ashore at one of them
+    at random, so a wave lands all along the waterfront at once. That keeps it apart from the Drowned Muster, whose
+    new-moon waves rise together at one spot on the water and test the water gate: the Muster asks for a gate, the
+    Wreckers for a whole shore. Four waves of drowned, then tortured souls (worth two). Each invader killed leaves one
+    gunpowder from the barges' wet stores, the coast guns' powder. Not built: the Lighthouse landmark heralding them a
+    night early, and a log boom across the harbour (no such block).
+16. **The Backlash.** Terraria's Old One's Army (#1172). While a Harmonizer purifies the Dissonance's edge, the
+    Dissonance sends shardlings at it; if it breaks, the ground takes back what it cleaned. The framework is built
+    (`target: block` above); the file waits on the Dissonance, its shardlings and the Harmonizer (#13). Its draft:
+    `{"name": "The Backlash", "target": "block", "block": {"id": "exile_frontier:harmonizer", "health": 30},
+    "waves": [shardlings...]}`, with an unlock on the Splinter Matriarch. A Backlash lost should also undo the
+    Harmonizer's cleaning (the Harmonizer's side, #13).
 
 The nightly bands go on between invasions. Each band now belongs to a force: it is a small detachment of one
 unlocked invasion's force (Hollowed bands after the Muster, shardling bands after the Brood), and before any
@@ -230,6 +254,8 @@ bands from that force (below).
 | Reach incursions | That Reach's material, at a low rate | A second source of each key's material | |
 | The Last Muster | The broken creed (a lore item) | The Chronicle's last Hollowed line | Defectors stay |
 | Drowned Muster | Abyssmarine, two per invader (built, #1240) | The **sea wall**, cut at the masonry table; Macaw's iron portcullis on the water gate | |
+| Wreckers | Gunpowder, one per invader (built, #1172) | Powder for Create Big Cannons coast guns along the shore | |
+| Backlash | Chosen with its file (waits on #13) | What guards the machine | |
 
 **War banners** (decided, Ian, 2026-11-29). Every invasion's standard-bearer drops its banner. Hung inside a town,
 it stops that force's nightly bands at that town: the force has been beaten there, and its small parties keep away.

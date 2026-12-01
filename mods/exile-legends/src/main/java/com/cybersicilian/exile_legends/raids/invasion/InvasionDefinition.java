@@ -30,11 +30,12 @@ import java.util.Optional;
  * @param fromWater    {@code "from": "water"}: each wave musters on open water where the town has some (#1240)
  * @param drop         what each invader killed leaves, the stuff of its answer (invasion rule 4), if any
  * @param leader       the barred miniboss that comes with one wave (#1166), if any
+ * @param block        with {@code "target": "block"}, the machine the waves go for and how many blows it takes (#1172)
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
                                  List<Wave> waves, List<String> requires, double minPollution, RaidTarget target,
                                  When when, List<String> biomes, boolean fromWater, Optional<Drop> drop,
-                                 Optional<Leader> leader) {
+                                 Optional<Leader> leader, Optional<TargetBlock> block) {
     /** The nights an invasion comes on. */
     public enum When {
         NIGHT,
@@ -44,6 +45,15 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
 
     /** {@code count} of {@code item} from each invader killed. */
     public record Drop(String item, int count) {
+    }
+
+    /**
+     * The machine a {@code "target": "block"} invasion goes for (#1172, the Backlash's Harmonizer): a block id or
+     * {@code #tag} that has a block entity, nearest the town's centre within {@code RaidManager.AIR_RADIUS} chunks.
+     * Only a town that has one is heralded. The invasion is lost the moment it is gone: broken by {@code health} blows
+     * from invaders standing at it, or by anyone else.
+     */
+    public record TargetBlock(String block, int health) {
     }
 
     /** What a leader does besides fighting: its invasion's verb, made its own (#1166). */
@@ -67,7 +77,12 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         /** Marches on the centre and fights what it meets. */
         FIGHTER,
         /** As a fighter, and breaks soft blocks (doors, planks, glass) that stand between it and the centre. */
-        BREACHER
+        BREACHER,
+        /**
+         * As a fighter, but comes ashore at its own landing point along the town's shoreline, not at the wave's muster
+         * (#1172, the Wreckers): the waterfront is the wall.
+         */
+        LANDER
     }
 
     /** {@code count} of {@code entity}, each worth {@code points} toward the bar. */
@@ -135,8 +150,18 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         if (o.has("drop")) drop = Optional.of(drop(id, o.getAsJsonObject("drop")));
         Optional<Leader> leader = o.has("leader") ? Optional.of(leader(id, name, o.getAsJsonObject("leader"), waves.size(), line))
                 : Optional.empty();
+        Optional<TargetBlock> block = Optional.empty();
+        if (o.has("block")) {
+            JsonObject b = o.getAsJsonObject("block");
+            int health = b.has("health") ? b.get("health").getAsInt() : 20;
+            if (!b.has("id") || health < 1) throw new IllegalArgumentException(id + ": a target block needs an id and health of 1 or more");
+            block = Optional.of(new TargetBlock(b.get("id").getAsString(), health));
+        }
+        if ((target == RaidTarget.BLOCK) != block.isPresent()) {
+            throw new IllegalArgumentException(id + ": \"target\": \"block\" and a \"block\" go together");
+        }
         return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
-                line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader);
+                line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader, block);
     }
 
     private static Drop drop(String id, JsonObject d) {

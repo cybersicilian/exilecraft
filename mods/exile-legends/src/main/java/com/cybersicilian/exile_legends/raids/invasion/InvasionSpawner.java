@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.Random;
@@ -49,12 +51,31 @@ final class InvasionSpawner {
     /** The nearest of the eight sides to {@code angle} with open water {@link #MUSTER} out, among loaded ground. */
     static OptionalDouble waterSide(ServerLevel level, BlockPos center, double angle) {
         for (int i = 0; i < 8; i++) {
-            BlockPos p = ring(center, turn(angle, i));
-            if (level.isLoaded(p) && level.getFluidState(surface(level, p).below()).is(FluidTags.WATER)) {
-                return OptionalDouble.of(turn(angle, i));
-            }
+            if (wet(level, ring(center, turn(angle, i)))) return OptionalDouble.of(turn(angle, i));
         }
         return OptionalDouble.empty();
+    }
+
+    /**
+     * Landing points all along the town's shore (#1172, the Wreckers' landers): on each of
+     * {@link InvasionPlan#LANDING_BEARINGS} bearings with open water {@link #MUSTER} out, the first dry ground walking
+     * in ({@link InvasionPlan#shore}), where it is ticking. Each lander takes one at random, so a wave comes ashore
+     * along the whole waterfront, where the Drowned Muster's waves rise at one spot on the water.
+     */
+    static List<BlockPos> landings(ServerLevel level, BlockPos center) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int i = 0; i < InvasionPlan.LANDING_BEARINGS; i++) {
+            double a = i * Math.PI * 2 / InvasionPlan.LANDING_BEARINGS;
+            int r = InvasionPlan.shore(d -> wet(level, ring(center, a, d)), MUSTER, InvasionPlan.SHORE_INNER);
+            BlockPos p = r < 0 ? null : ring(center, a, r);
+            if (p != null && level.isPositionEntityTicking(p)) out.add(surface(level, p));
+        }
+        return out;
+    }
+
+    /** Open water at the top of this column; unloaded ground counts as dry. */
+    private static boolean wet(ServerLevel level, BlockPos p) {
+        return level.isLoaded(p) && level.getFluidState(surface(level, p).below()).is(FluidTags.WATER);
     }
 
     /** The {@code i}th side tried from {@code angle}: itself, then an eighth either way, a quarter, and so on. */
@@ -63,7 +84,11 @@ final class InvasionSpawner {
     }
 
     private static BlockPos ring(BlockPos center, double a) {
-        return new BlockPos(center.getX() + (int) (Math.cos(a) * MUSTER), center.getY(), center.getZ() + (int) (Math.sin(a) * MUSTER));
+        return ring(center, a, MUSTER);
+    }
+
+    private static BlockPos ring(BlockPos center, double a, int r) {
+        return new BlockPos(center.getX() + (int) (Math.cos(a) * r), center.getY(), center.getZ() + (int) (Math.sin(a) * r));
     }
 
     static BlockPos surface(ServerLevel level, BlockPos p) {
@@ -93,10 +118,10 @@ final class InvasionSpawner {
         m.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(m, TownspersonEntity.class, true));
     }
 
-    /** With nobody to fight, walk on the centre. */
-    static void march(Mob m, BlockPos center) {
+    /** With nobody to fight, walk on the target till within {@code stop} blocks (the centre's square; a machine's foot). */
+    static void march(Mob m, BlockPos center, double stop) {
         if (m.getTarget() != null || !m.getNavigation().isDone()) return;
-        if (m.distanceToSqr(Vec3.atBottomCenterOf(center)) <= 12 * 12) return;
+        if (m.distanceToSqr(Vec3.atBottomCenterOf(center)) <= stop * stop) return;
         m.getNavigation().moveTo(center.getX() + 0.5, center.getY(), center.getZ() + 0.5, 1.0);
     }
 

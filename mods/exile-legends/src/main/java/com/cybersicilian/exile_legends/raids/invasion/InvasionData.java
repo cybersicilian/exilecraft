@@ -41,7 +41,7 @@ public final class InvasionData extends SavedData {
         public final UUID town;
         public final String dimension;
         public final int centerX, centerY, centerZ;
-        /** Where the waves march: the centre, or the polluter for an invasion that goes for the smoke. */
+        /** Where the waves march: the centre, the polluter for an invasion that goes for the smoke, or its machine. */
         public int targetX, targetY, targetZ;
         public final long startDay;
         public final double firstAngle;
@@ -50,6 +50,8 @@ public final class InvasionData extends SavedData {
         public long lastWaveTick;
         public int sentPoints;
         public int killedPoints;
+        /** Blows struck so far at a {@code "target": "block"} invasion's machine (#1172). */
+        public int targetHits;
         public final Map<UUID, Member> alive = new LinkedHashMap<>();
         /** The leader, once its wave is sent (#1166); it stays named after it falls. */
         @Nullable
@@ -126,6 +128,7 @@ public final class InvasionData extends SavedData {
             c.putLong("lastWaveTick", a.lastWaveTick);
             c.putInt("sent", a.sentPoints);
             c.putInt("killed", a.killedPoints);
+            c.putInt("hits", a.targetHits);
             ListTag members = new ListTag();
             a.alive.forEach((u, m) -> {
                 CompoundTag mt = new CompoundTag();
@@ -169,6 +172,7 @@ public final class InvasionData extends SavedData {
                 a.lastWaveTick = c.getLong("lastWaveTick");
                 a.sentPoints = c.getInt("sent");
                 a.killedPoints = c.getInt("killed");
+                a.targetHits = c.getInt("hits");
                 for (Tag t : c.getList("alive", Tag.TAG_COMPOUND)) {
                     CompoundTag mt = (CompoundTag) t;
                     a.alive.put(mt.getUUID("u"), new Member(mt.getInt("p"), mt.getInt("w"), mt.getBoolean("b"),

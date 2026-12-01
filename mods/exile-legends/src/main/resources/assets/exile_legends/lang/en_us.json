@@ -141,6 +141,7 @@
   "commands.exile_legends.raid.no_town": "No town named %s.",
   "commands.exile_legends.raid.sent": "A raid band musters against %s.",
   "commands.exile_legends.invasion.busy": "An invasion is already heralded or under way.",
+  "commands.exile_legends.invasion.no_target": "That town has nothing near it for this invasion to go for.",
   "commands.exile_legends.invasion.unknown": "No invasion called %s.",
   "commands.exile_legends.invasion.sent": "%s comes against %s.",
   "commands.exile_legends.invasion.stopped": "The invasion is called off.",

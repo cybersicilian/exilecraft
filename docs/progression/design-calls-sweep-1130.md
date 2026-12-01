@@ -945,3 +945,26 @@ Defaults taken without a card:
 8. **Garnished:** boarded pulp and the icy mastic chunk are foods in their own right, not dish parts; each has a food row
    (filler with no nutrients; a fast snack that heals and slows).
 9. **Cut:** petrolsparts' high-friction compound, which only fed the cut friction heater.
+
+## The Wreckers, the Backlash's field, sour rain (#1172)
+
+Defaults taken for `terraria/world-and-events.md` thin spots 5 to 8; Ian to confirm.
+
+1. **The Wreckers are kept apart from the Drowned Muster by where and when they land.** The Muster rises at one spot
+   on the water on a new moon (the water gate); the Wreckers come any night and every invader is a `lander`, landing
+   at one of up to sixteen points along the shore (the first dry ground in from open water on each bearing, no nearer
+   the centre than 16 blocks). Both are Act 4 (`boss/foundry_keeper`) and seaside only.
+2. **The Wreckers' crews are vanilla drowned and Aquamirae's tortured souls** (the Ice Maze's pirate dead, Act 4).
+   Aquamirae's scuttlers and shellbacks are animals, so they stay out. The file waits on Aquamirae (`requires`).
+3. **The Wreckers drop one gunpowder each**, the coast guns' powder (rule 4: Create Big Cannons on the shore is the
+   tech answer; the sea wall already has the Muster's abyssmarine). No leader; chance 0.15, cooldown 10 days.
+4. **`target: block` is invasion-only and is lost with its machine.** The block (id or `#tag`) must have a block
+   entity, so it is found without a block scan; 20 blows by default, one per invader within 2.5 blocks every 2 s,
+   shown as cracks. Winning is still the waves cut down; the "run uninterrupted for a time" half of the Backlash is
+   the Harmonizer's own running state, left to #13. Raid bands refuse it.
+5. **Sour rain at Act 7 is lung sickness**, 0.003 a second (about 5.5 minutes) under the open sky while a
+   thunderstorm is over a chunk at or past Smog Night's line (0.25). Any roof stops it (the storm test wants open
+   sky); a respirator stops nine tenths, as for smoke; clearbreath wards it. Crops and copper under it, and the Act 2
+   rain over the Dissonance, wait (#13).
+6. **The Sour Moon waits on the Dissonance** rather than retiring the blood moon early: with no Dissonance mobs it
+   would only be a recoloured blood moon, and the blood moon stays until the boot test (`pack/ROSTER.md`).
