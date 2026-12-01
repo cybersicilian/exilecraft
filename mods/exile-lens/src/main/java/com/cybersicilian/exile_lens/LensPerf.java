@@ -42,6 +42,7 @@ final class LensPerf {
         String[] a = args.trim().split("\\s+");
         if (!registered) {
             registered = true;
+            LensAwake.hold();
             NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Post e) -> frame());
         }
         label = a[0];
