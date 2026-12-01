@@ -1413,3 +1413,15 @@ issue's defaults are taken for the rest:
     (`CauldronMapRenderer`), a sunk one a glint in the liquid, dimmer the deeper; the scheme gains a cutaway of the vessel
     in section beside the plan (`SchemeCutaway`): steam, liquid line, stippled sediment, the marker and nearby nodes at
     their depths, curdles as dark knots (faint when keyed to a reagent this brew lacks).
+
+## Structure loot rebuilt against the ledger (#1304)
+
+1. **Loot rolls a merge's owner for three more mods** (`gen_loot.py` `LOOT_MERGE_MODS`). Kaleidoscope Cookery's and
+   Wok and Bowl's crops become the same-act (Act 0) Farmer's Delight, Expanded Delight and Farm and Charm crops.
+   Eternal Nether's warped ender pearl becomes the ender pearl (Act 1) in the Act 4 citadel. Left off:
+   Sophisticated Backpacks, whose owners are a grade up (copper to iron, Act 4; gold to diamond, Act 7). Also off:
+   vanilla's cauldron, whose owner `exile_core:cauldron` has no ledger row and would read as Act 0, and which
+   converts in game anyway. Also off: Immersive Engineering, Neo Vitae and Superb Warfare, whose owners are `c:`
+   tags that Almost Unified's loot unification already applies.
+2. **The Chthonian Breach's chest rolls the Nether's act** (Act 4), because the structure generates in
+   `#minecraft:is_nether`. Terramity's four hand-scrubbed overworld chests are kept as saved bases and graded by ring.

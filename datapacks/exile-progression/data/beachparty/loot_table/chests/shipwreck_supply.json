@@ -102,8 +102,8 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 1,
-          "name": "beachparty:radio"
+          "name": "create:andesite_alloy",
+          "weight": 1
         },
         {
           "type": "minecraft:item",
@@ -126,23 +126,25 @@
           "name": "beachparty:beach_ball"
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
           "weight": 1,
-          "name": "beachparty:palm_torch_item",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 3.0,
-                "max": 5.0,
-                "type": "minecraft:uniform"
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 5
               }
             }
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "weight": 1
         }
       ],

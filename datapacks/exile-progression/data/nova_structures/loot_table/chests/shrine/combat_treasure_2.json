@@ -272,8 +272,9 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "item",
-          "name": "minecraft:cake"
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
         }
       ],
       "conditions": [

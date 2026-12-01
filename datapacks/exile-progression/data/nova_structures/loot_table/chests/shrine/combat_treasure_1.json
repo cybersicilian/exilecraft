@@ -255,8 +255,8 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "item",
-          "name": "minecraft:cake"
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [

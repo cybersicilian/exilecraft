@@ -1,16 +1,16 @@
 {
  "summary": {
-  "tables": 1096,
+  "tables": 1099,
   "by_place": {
-   "overworld": 858,
+   "overworld": 860,
    "the Aether": 59,
    "the End": 44,
-   "the Nether": 85,
+   "the Nether": 86,
    "the Otherside": 6,
    "the Twilight Forest": 44
   },
-  "hand_made_bases": 70,
-  "graded_by_ring": 802
+  "hand_made_bases": 74,
+  "graded_by_ring": 804
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -520,7 +520,8 @@
     "late alexscaves:peppermint_powder",
     "late alexscaves:sprinkles",
     "late alexscaves:sweetberry_ice_cream_scoop",
-    "late alexscaves:vanilla_ice_cream_scoop"
+    "late alexscaves:vanilla_ice_cream_scoop",
+    "late minecraft:cookie"
    ]
   },
   "alexscaves:chests/licowitch_tower": {
@@ -552,7 +553,8 @@
     "late alexscaves:radiant_essence",
     "late alexscaves:sundrop",
     "late alexscaves:sweetberry_ice_cream_scoop",
-    "late alexscaves:vanilla_ice_cream_scoop"
+    "late alexscaves:vanilla_ice_cream_scoop",
+    "late minecraft:cookie"
    ]
   },
   "alexscaves:chests/licowitch_tower_secret": {
@@ -1138,7 +1140,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late minecraft:cake",
+    "late minecraft:cookie"
+   ]
   },
   "artifacts:chests/campsite_barrel/gems": {
    "from": "artifacts-neoforge-13.2.5.jar",
@@ -1730,7 +1735,9 @@
     "cut beachparty:rubber_ring_stripped",
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
-    "cut beachparty:trunks"
+    "cut beachparty:trunks",
+    "late beachparty:palm_torch_item",
+    "late beachparty:radio"
    ]
   },
   "beachparty:chests/desert_pyramid": {
@@ -1774,7 +1781,9 @@
     "cut beachparty:rubber_ring_stripped",
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
-    "cut beachparty:trunks"
+    "cut beachparty:trunks",
+    "late beachparty:palm_torch_item",
+    "late beachparty:radio"
    ]
   },
   "beachparty:chests/shipwreck_treasure": {
@@ -1803,7 +1812,9 @@
     "cut beachparty:rubber_ring_stripped",
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
-    "cut beachparty:trunks"
+    "cut beachparty:trunks",
+    "late beachparty:palm_torch_item",
+    "late beachparty:radio"
    ]
   },
   "beachparty:chests/simple_dungeon": {
@@ -1849,7 +1860,9 @@
     "cut beachparty:rubber_ring_stripped",
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
-    "cut beachparty:trunks"
+    "cut beachparty:trunks",
+    "late beachparty:palm_torch_item",
+    "late beachparty:radio"
    ]
   },
   "beachparty:chests/underwater_ruin_small": {
@@ -1878,7 +1891,9 @@
     "cut beachparty:rubber_ring_stripped",
     "cut beachparty:sunglasses",
     "cut beachparty:swim_wings",
-    "cut beachparty:trunks"
+    "cut beachparty:trunks",
+    "late beachparty:palm_torch_item",
+    "late beachparty:radio"
    ]
   },
   "beachparty:chests/woodland_mansion": {
@@ -2640,6 +2655,7 @@
     7
    ],
    "changes": [
+    "late minecraft:cookie",
     "late minecraft:golden_apple",
     "late minecraft:melon_slice"
    ]
@@ -3045,7 +3061,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late chalk:chalk_box"
+   ]
   },
   "chalk:chests/desert_pyramid_chalks": {
    "from": "chalk-neoforge-1.21.1-2.0.4.jar",
@@ -3060,7 +3078,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late chalk:chalk_box"
+   ]
   },
   "chalk:chests/simple_dungeon_chalks": {
    "from": "chalk-neoforge-1.21.1-2.0.4.jar",
@@ -3075,7 +3095,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late chalk:chalk_box"
+   ]
   },
   "chalk:chests/village_chalks": {
    "from": "chalk-neoforge-1.21.1-2.0.4.jar",
@@ -3417,7 +3439,7 @@
   },
   "createtranscontinental:chests/permanent_way": {
    "from": "CreateTranscontinental-neoforge-1.0.0+1.21.1.jar",
-   "base": "hand-made override (tconstruct:mattock, tconstruct:pickaxe)",
+   "base": "saved base",
    "place": "overworld",
    "kind": "chest",
    "tier": null,
@@ -3559,48 +3581,6 @@
    ],
    "changes": []
   },
-  "enderio:chests/alloy_loot": {
-   "from": "enderio-8.2.14-beta.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    0,
-    1,
-    3,
-    5,
-    7
-   ],
-   "changes": [
-    "cut enderio:conductive_alloy_ingot",
-    "cut enderio:energized_gear",
-    "cut enderio:iron_gear",
-    "cut enderio:pulsating_alloy_ingot",
-    "cut enderio:redstone_alloy_ingot",
-    "cut enderio:vibrant_alloy_ingot",
-    "cut enderio:vibrant_gear"
-   ]
-  },
-  "enderio:chests/common_loot": {
-   "from": "enderio-8.2.14-beta.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    0,
-    1,
-    3,
-    5,
-    7
-   ],
-   "changes": [
-    "cut enderio:dark_steel_ingot",
-    "cut enderio:loot_capacitor",
-    "late minecraft:ender_pearl"
-   ]
-  },
   "eternalnether:chests/catacomb/treasure_rib": {
    "from": "EternalNether-v21.1.3-1.21.1-NeoForge.jar",
    "base": "mod",
@@ -3635,12 +3615,12 @@
     "gear minecraft:diamond_helmet",
     "gear minecraft:diamond_leggings",
     "gear minecraft:diamond_sword",
-    "late eternalnether:warped_ender_pearl",
     "late minecraft:ancient_debris",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:netherite_ingot",
-    "late minecraft:netherite_scrap"
+    "late minecraft:netherite_scrap",
+    "merge eternalnether:warped_ender_pearl"
    ]
   },
   "expandeddelight:chests/village_desert_house": {
@@ -5663,7 +5643,7 @@
   },
   "goetydelight:chests/ectoplasmic_melon_field": {
    "from": "goetydelight-1.5.0-1.21.1-20260911_alpha-7(1).jar",
-   "base": "hand-made override (tconstruct:kama)",
+   "base": "saved base",
    "place": "overworld",
    "kind": "chest",
    "tier": null,
@@ -7891,7 +7871,15 @@
     "cut kaleidoscope_cookery:iron_kitchen_knife",
     "cut kaleidoscope_cookery:straw_hat",
     "late kaleidoscope_cookery:oil",
-    "late kaleidoscope_cookery:recipe_item"
+    "late kaleidoscope_cookery:recipe_item",
+    "merge kaleidoscope_cookery:chili_seed",
+    "merge kaleidoscope_cookery:lettuce_seed",
+    "merge kaleidoscope_cookery:red_chili",
+    "merge kaleidoscope_cookery:rice_panicle",
+    "merge kaleidoscope_cookery:straw_block",
+    "merge kaleidoscope_cookery:tomato",
+    "merge kaleidoscope_cookery:tomato_seed",
+    "merge kaleidoscope_cookery:wild_rice"
    ]
   },
   "kaleidoscope_cookery:chest/village_hide_chest": {
@@ -8944,6 +8932,8 @@
     7
    ],
    "changes": [
+    "late minecraft:cake",
+    "late minecraft:cookie",
     "late minecraft:melon_slice",
     "late minecraft:milk_bucket",
     "late minecraft:sweet_berries"
@@ -9522,6 +9512,7 @@
    ],
    "changes": [
     "late minecraft:amethyst_shard",
+    "late minecraft:cake",
     "late minecraft:gold_block",
     "late minecraft:iron_block",
     "late minecraft:lapis_lazuli",
@@ -12999,6 +12990,7 @@
     "gear minecraft:wild_armor_trim_smithing_template",
     "late minecraft:amethyst_shard",
     "late minecraft:cocoa_beans",
+    "late minecraft:cookie",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
     "late minecraft:iron_ingot",
@@ -13023,6 +13015,7 @@
     "gear minecraft:wild_armor_trim_smithing_template",
     "late minecraft:amethyst_shard",
     "late minecraft:cocoa_beans",
+    "late minecraft:cookie",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
     "late minecraft:iron_ingot",
@@ -13244,6 +13237,8 @@
     "gear minecraft:iron_horse_armor",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:sentry_armor_trim_smithing_template",
+    "late minecraft:cake",
+    "late minecraft:cookie",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
     "late minecraft:golden_apple",
@@ -13725,6 +13720,7 @@
     "gear minecraft:iron_leggings",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:iron_sword",
+    "late minecraft:cake",
     "late minecraft:diamond",
     "late minecraft:golden_apple",
     "late minecraft:golden_carrot",
@@ -13756,6 +13752,7 @@
     "gear minecraft:iron_leggings",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:iron_sword",
+    "late minecraft:cake",
     "late minecraft:diamond",
     "late minecraft:gold_ingot",
     "late minecraft:golden_apple",
@@ -13788,6 +13785,7 @@
     "gear minecraft:iron_leggings",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:iron_sword",
+    "late minecraft:cake",
     "late minecraft:diamond",
     "late minecraft:ender_pearl",
     "late minecraft:gold_ingot",
@@ -13829,6 +13827,7 @@
     "gear minecraft:iron_leggings",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:iron_sword",
+    "late minecraft:cake",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:ender_pearl",
@@ -13871,6 +13870,7 @@
     "gear minecraft:iron_leggings",
     "gear minecraft:iron_pickaxe",
     "gear minecraft:iron_sword",
+    "late minecraft:cake",
     "late minecraft:diamond",
     "late minecraft:enchanted_golden_apple",
     "late minecraft:ender_pearl",
@@ -15109,6 +15109,7 @@
     "emerald->coin",
     "gear minecraft:arrow",
     "late minecraft:amethyst_shard",
+    "late minecraft:cookie",
     "late minecraft:glowstone",
     "late minecraft:lapis_lazuli",
     "late minecraft:redstone"
@@ -15133,6 +15134,7 @@
     "enchant stripped minecraft:book",
     "gear minecraft:arrow",
     "gear minecraft:tipped_arrow",
+    "late minecraft:cookie",
     "late minecraft:gold_nugget",
     "late minecraft:iron_ingot",
     "late minecraft:redstone"
@@ -15281,6 +15283,7 @@
     "cut minecraft:experience_bottle",
     "emerald->coin",
     "enchant stripped minecraft:book",
+    "late minecraft:cookie",
     "late minecraft:glowstone",
     "late minecraft:golden_carrot",
     "late minecraft:magma_cream",
@@ -18427,6 +18430,101 @@
     "late minecraft:iron_block"
    ]
   },
+  "terramity:chests/catacombs_loot": {
+   "from": "terramity.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "late minecraft:diamond",
+    "late minecraft:wither_skeleton_skull",
+    "late tconstruct:plate_boots",
+    "late tconstruct:plate_chestplate",
+    "late tconstruct:plate_helmet",
+    "late tconstruct:plate_leggings"
+   ]
+  },
+  "terramity:chests/chthonian_breach_loot": {
+   "from": "terramity.jar",
+   "base": "mod",
+   "place": "the Nether",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    4
+   ],
+   "changes": []
+  },
+  "terramity:chests/fire_lookout_tower_loot": {
+   "from": "terramity.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:amethyst_shard",
+    "late minecraft:glow_berries",
+    "late minecraft:spyglass",
+    "late minecraft:sweet_berries"
+   ]
+  },
+  "terramity:chests/mudhut_loot": {
+   "from": "terramity.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:iron_ingot",
+    "late minecraft:spruce_planks",
+    "late minecraft:spruce_sapling"
+   ]
+  },
+  "terramity:chests/snow_fort_loot": {
+   "from": "terramity.jar",
+   "base": "saved base",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:bamboo",
+    "late minecraft:iron_ingot",
+    "late minecraft:lantern",
+    "late minecraft:spruce_planks",
+    "late minecraft:sweet_berries",
+    "late tconstruct:crossbow"
+   ]
+  },
   "tlc:chests/biblio": {
    "from": "tlc-neoforge-1.21.1-2.1.0.jar",
    "base": "mod",
@@ -19233,6 +19331,8 @@
     7
    ],
    "changes": [
+    "late minecraft:cake",
+    "late minecraft:cookie",
     "late minecraft:gold_nugget",
     "late minecraft:sweet_berries"
    ]
@@ -19418,6 +19518,7 @@
    "changes": [
     "gear minecraft:wooden_shovel",
     "late minecraft:blue_ice",
+    "late minecraft:cookie",
     "late minecraft:sweet_berries"
    ]
   },
@@ -19728,6 +19829,7 @@
     7
    ],
    "changes": [
+    "late minecraft:cookie",
     "late minecraft:diamond"
    ]
   },
@@ -21397,7 +21499,8 @@
    ],
    "changes": [
     "late wok_and_bowl:rattan_cane",
-    "late wok_and_bowl:sticky_rice"
+    "late wok_and_bowl:sticky_rice",
+    "merge wok_and_bowl:wild_rice"
    ]
   },
   "wok_and_bowl:chests/shipwreck_supply": {
@@ -21414,7 +21517,8 @@
     7
    ],
    "changes": [
-    "late wok_and_bowl:fermented_sauce"
+    "late wok_and_bowl:fermented_sauce",
+    "merge wok_and_bowl:rice"
    ]
   },
   "wok_and_bowl:chests/village_house": {
@@ -21432,7 +21536,8 @@
    ],
    "changes": [
     "late wok_and_bowl:rattan_cane",
-    "late wok_and_bowl:sticky_rice"
+    "late wok_and_bowl:sticky_rice",
+    "merge wok_and_bowl:rice"
    ]
   },
   "yungsextras:desert/chillzone": {
@@ -21448,7 +21553,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late minecraft:cookie"
+   ]
   },
   "yungsextras:desert/extra_archeology": {
    "from": "YungsExtras-1.21.1-NeoForge-5.1.1.jar",

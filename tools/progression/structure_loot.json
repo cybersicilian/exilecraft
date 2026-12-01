@@ -113,7 +113,8 @@
         "*:*additional_nether_loot",
         "nova_structures:*nether_*",
         "nova_structures:*piglin*",
-        "nova_structures:*keep*"
+        "nova_structures:*keep*",
+        "terramity:chests/chthonian_breach_loot"
       ],
       "acts": [
         4,

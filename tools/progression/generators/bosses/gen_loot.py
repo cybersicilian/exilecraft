@@ -136,8 +136,14 @@ def load_ledger(progression_dir):
 # Ledger merges a table rolls the owner for (item id -> owner id), read from the ledger CSVs by load_merges(). Only the
 # mods in LOOT_MERGE_MODS: a merge into a different grade (Sophisticated Backpacks' gold backpack into the diamond one)
 # would change a chest's worth, so a mod joins the list once its merges are checked as loot. The owner then meets the
-# same rules as any item (cut, later act). Terra Curio's duplicates of Artifacts and Tide (#1298).
-LOOT_MERGE_MODS = {"terra_curio"}
+# same rules as any item (cut, later act). Terra Curio's duplicates of Artifacts and Tide (#1298). Checked as loot
+# (#1304): Kaleidoscope Cookery's and Wok and Bowl's crops go to the Farmer's Delight / Expanded Delight / Farm and
+# Charm crop of the same act (0); Eternal Nether's warped ender pearl (Act 5) to the ender pearl (Act 1).
+# Left off: sophisticatedbackpacks (copper -> iron backpack, Act 4; gold -> diamond, Act 7: a grade up in the outer
+# rings); minecraft (the cauldron -> exile_core:cauldron, which has no ledger row so it would read as Act 0, and the
+# vanilla item converts in game); immersiveengineering, neovitae, superbwarfare (their owners are c: tags, which
+# Almost Unified's loot_unification already applies, and a tag owner would skip the later-act rule).
+LOOT_MERGE_MODS = {"terra_curio", "kaleidoscope_cookery", "wok_and_bowl", "eternalnether"}
 LEDGER_MERGE = {}
 ITEM_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
 
