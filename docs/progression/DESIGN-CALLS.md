@@ -1671,6 +1671,10 @@ Let's Do gear, the rest (#584, 2026-12-01; defaults, rule 10):
     the Ledger records (rule 4), and advancements, which its journeys trigger on, are gone (2026-11-30). Its titles
     have nothing left to award them and no other job.
 
+**Ian's calls (2026-12-01), confirming 12 and 15.** Legacy stays removed ("Keep it removed"), titles included. The fish
+display is Tide's alone ("Tide's display only"): Lucky Lures' hanging frame stays cut with its trophy frame, not kept
+as an Act 0 rustic rack.
+
 ## decocraft: the ornament catalogue (#758)
 
 Ian added Decocraft on 2026-11-29 ("aww yea"). These calls were made against the rules and applied.
