@@ -240,7 +240,7 @@
       "act": 2,
       "change": "recipe",
       "skill": "engineering",
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:work_crate",

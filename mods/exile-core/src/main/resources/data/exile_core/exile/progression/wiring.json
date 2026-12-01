@@ -7,7 +7,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:breaker",
@@ -35,7 +35,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:green_wire",
@@ -43,7 +43,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:hardened_conduit_facade",
@@ -51,7 +51,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:red_wire",
@@ -59,7 +59,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:transparent_conduit_facade",
@@ -67,7 +67,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:transparent_hardened_conduit_facade",
@@ -75,7 +75,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:wire_bundle",
@@ -88,7 +88,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     }
   ]
 }

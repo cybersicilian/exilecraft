@@ -1758,3 +1758,18 @@ and `BreakerBlockEntity`; numbers in exile-rules `power.Breaker` (unit-tested).
    two copper wires, a plastic plate, a lever and two more steel plates.
 6. **Tests** (not run: agent test runs are on hold): `BreakerTest` (exile-rules, passes); GameTests in
    `BreakerGameTest`: `anOverloadTripsItAndThrowingTheHandleResetsIt`, `aLineThatKeepsUpOrIsDeadNeverTripsIt`.
+
+## The engineering bench's early rows move to the workbench (#1341; lane bench91)
+
+The engineering bench is an Act 5 build (sturdy sheets, a precision mechanism and an electric motor around a
+workbench), and it is the 5x5 station of ring 5 (Acts 5-7, #700). 840 rows of Acts 0-4 named it as their station:
+the generators had used it as "the Engineering station", whatever the act. Those rows (Create's kinetics and casings,
+computers, vehicles, guns, wiring, Immersive Engineering's wire and connectors, and the rest) now name
+`exile:workbench`, the Act 0 4x4 station that ring-4 recipes already use, and a gate that said "at the engineering
+bench" says "at the workbench". Their skill and level stay (Engineering N gates the recipe, not the station). The bench
+keeps its recipe and act; its rows are Acts 5-9, among them the engine buildings at Acts 6-7 (#1141). No station file
+changes: Core's `engineering_bench.json` names only the resonance theodolite, and the moved recipes are made where they
+were. Lowering the bench was rejected: a 5x5 grid at Act 1 would undo the ring pacing.
+`tools/progression/station_acts.py` (run by `build.py --check`) fails on any row made at one of Exile's stations that its
+act can't build yet; another mod's station prints as a NOTE (57 rows remain, #1348).
+

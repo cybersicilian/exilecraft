@@ -473,7 +473,7 @@ tfmg,tfmg:coal_coke,Coal Coke,item,1,coal roasted in a kiln (pit or built) or th
 tfmg,tfmg:coal_coke_block,Block of Coal Coke,block,1,coke,,,,keep,none,,
 tfmg,tfmg:coal_coke_dust,Coal Coke Dust,item,1,crushed coke,,,,keep,none,,
 tfmg,tfmg:coal_coke_fools,,item,1,unused,,,,hide,datapack,,"no recipe, no name"
-tfmg,tfmg:coke_oven,Coke Oven,block,1,cast iron and industrial iron,exile:engineering_bench,engineering,5,gate,datapack,,"the Create-tier coke maker: same coal-to-coke recipe, recovers creosote and CO2"
+tfmg,tfmg:coke_oven,Coke Oven,block,1,cast iron and industrial iron,exile:workbench,engineering,5,gate,datapack,,"the Create-tier coke maker: same coal-to-coke recipe, recovers creosote and CO2"
 tfmg,tfmg:creosote,Creosote,fluid,1,coke oven byproduct (coal tar),,,,keep,none,,
 tfmg,tfmg:creosote_bucket,Creosote Bucket,item,1,coke oven,,,,keep,none,,
 tfmg,tfmg:hardened_planks,Hardened Planks,block,1,planks filled with creosote,create:spout,,,keep,none,,

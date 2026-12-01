@@ -7268,7 +7268,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 5,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "tfmg:compressor",

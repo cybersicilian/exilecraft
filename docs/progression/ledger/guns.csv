@@ -1,34 +1,34 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
-irons_artifice,irons_artifice:antigravity_powder_modifier,Antigravity Powder,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:bayonet_attachment_modifier,Bayonet Attachment,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:blackpowder_charge_modifier,Blackpowder Charge,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:bloodletting_tip_modifier,Bloodletting Tip,item,4,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:breaching_shell_modifier,Breaching Shell,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:buffer_spring_modifier,Buffer Spring,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:chain_shot_modifier,Chain Shot,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:enchanted_bullet_modifier,Enchanted Bullet,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:frozen_jacket_modifier,Frozen Jacket,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:gas_vent_modifier,Gas Vent,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:gun_oil_modifier,Gun Oil,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:hair_trigger_modifier,Hair Trigger,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:hook_shot_modifier,Hook Shot,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:incendiary_tip_modifier,Incendiary Tip,item,4,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:lead_core_modifier,Lead Core,item,2,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:mechanical_accelerator_modifier,Mechanical Accelerator,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:mechanical_repeater_modifier,Mechanical Repeater,item,4,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:overcharged_powder_modifier,Overcharged Powder,item,4,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:scattershot_modifier,Scattershot,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:scope_attachment_modifier,Scope Attachment,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:seeking_powder_modifier,Seeking Powder,item,3,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:antigravity_powder_modifier,Antigravity Powder,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:bayonet_attachment_modifier,Bayonet Attachment,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:blackpowder_charge_modifier,Blackpowder Charge,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:bloodletting_tip_modifier,Bloodletting Tip,item,4,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:breaching_shell_modifier,Breaching Shell,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:buffer_spring_modifier,Buffer Spring,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:chain_shot_modifier,Chain Shot,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:enchanted_bullet_modifier,Enchanted Bullet,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:frozen_jacket_modifier,Frozen Jacket,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:gas_vent_modifier,Gas Vent,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:gun_oil_modifier,Gun Oil,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:hair_trigger_modifier,Hair Trigger,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:hook_shot_modifier,Hook Shot,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:incendiary_tip_modifier,Incendiary Tip,item,4,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:lead_core_modifier,Lead Core,item,2,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:mechanical_accelerator_modifier,Mechanical Accelerator,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:mechanical_repeater_modifier,Mechanical Repeater,item,4,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:overcharged_powder_modifier,Overcharged Powder,item,4,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:scattershot_modifier,Scattershot,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:scope_attachment_modifier,Scope Attachment,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:seeking_powder_modifier,Seeking Powder,item,3,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
 irons_artifice,irons_artifice:singularity_charge_modifier,Singularity Charge,item,5,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
 irons_artifice,irons_artifice:soulfire_coin_modifier,Soulfire Coin,item,5,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:spiral_tip_modifier,Spiral Tip,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:steel_core_modifier,Steel Core,item,4,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:suppressor_attachment_modifier,Suppressor Attachment,item,4,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:trick_bullet_modifier,Trick Bullet,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:venom_capsule_modifier,Venom Capsule,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:voltaic_core_modifier,Voltaic Core,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
-irons_artifice,irons_artifice:wind_chamber_modifier,Wind Chamber,item,1,its recipe's materials,exile:engineering_bench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:spiral_tip_modifier,Spiral Tip,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:steel_core_modifier,Steel Core,item,4,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:suppressor_attachment_modifier,Suppressor Attachment,item,4,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:trick_bullet_modifier,Trick Bullet,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:venom_capsule_modifier,Venom Capsule,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:voltaic_core_modifier,Voltaic Core,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
+irons_artifice,irons_artifice:wind_chamber_modifier,Wind Chamber,item,1,its recipe's materials,exile:workbench,,,recipe,datapack,,seated in a gun at the gunsmith's vise (hammer); black powder is gunpowder
 irons_artifice,irons_artifice:antigravity_modifer,Antigravity Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Misspelt duplicate of antigravity_powder_modifier
 irons_artifice,irons_artifice:fairy_dust_modifier,Fairy Dust Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Unfinished upstream
 irons_artifice,irons_artifice:heavy_bolt_modifier,Heavy Bolt Modifier,item,0,Not obtainable: no recipe or loot,,,,hide,datapack,,Unfinished upstream
@@ -48,9 +48,9 @@ irons_artifice,irons_artifice:clockwork_rifle,Clockwork Rifle,item,5,"a barrel, 
 irons_artifice,irons_artifice:blackpowder,Blackpowder,item,0,none,,,,merge,datapack,minecraft:gunpowder,every recipe and loot table takes gunpowder; a stray one converts
 irons_artifice,irons_artifice:bullet,Bullet,item,1,"copper ball (Act 1), lead (Act 2, 12 a craft)",exile:workbench,,,recipe,datapack,,
 irons_artifice,irons_artifice:bullet_box,Bullet Box,item,1,gold and bullets,,,,keep,none,,
-irons_artifice,irons_artifice:simple_mechanical_components,Simple Mechanical Components,item,1,brass (Act 1),exile:engineering_bench,,,recipe,datapack,,
-irons_artifice,irons_artifice:mechanical_components,Mechanical Components,item,3,"brass and a scarlet neodymium latch (Act 3, #1083)",exile:engineering_bench,,,recipe,datapack,,
-irons_artifice,irons_artifice:clockwork_components,Clockwork Components,item,4,steel (Act 4),exile:engineering_bench,,,recipe,datapack,,
+irons_artifice,irons_artifice:simple_mechanical_components,Simple Mechanical Components,item,1,brass (Act 1),exile:workbench,,,recipe,datapack,,
+irons_artifice,irons_artifice:mechanical_components,Mechanical Components,item,3,"brass and a scarlet neodymium latch (Act 3, #1083)",exile:workbench,,,recipe,datapack,,
+irons_artifice,irons_artifice:clockwork_components,Clockwork Components,item,4,steel (Act 4),exile:workbench,,,recipe,datapack,,
 irons_artifice,irons_artifice:cowboy_hat,Cowboy Hat,item,-,none,,,,cut,datapack,Tinkers armor (gear rule),its reload-on-kill verb becomes a Tinkers armor modifier later
 irons_artifice,irons_artifice:tricorne,Tricorne,item,-,none,,,,cut,datapack,Tinkers armor (gear rule),its first-shot verb becomes a Tinkers armor modifier later
 irons_artifice,mechanic:modifier_menu,The gun modifier menu (G),mechanic,-,none,,,,cut,core-hook,exile_tinkers:gunsmith_vise,packet refused server-side (mixin); key unbound
@@ -61,7 +61,7 @@ cgs,cgs:nailgun,Nailgun,item,3,"a barrel, lock and stock (Exile Tinkers) on the 
 cgs,cgs:gatling,Gatling,item,4,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a CGS steam engine and a belt",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
 cgs,cgs:blazegun,Blazegun,item,4,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a blaze burner and a precision mechanism",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
 cgs,cgs:launcher,Launcher,item,5,"a barrel, lock and stock (Exile Tinkers) on the assembly bench, with a precision mechanism and a cobalt ingot",exile_tinkers:assembly,smithing,,recipe,core-hook,,Exile Tinkers gun plan; stats written into ntgl:weapon_component; recipe off
-cgs,cgs:frag_grenade,Frag Grenade,item,3,"brass and iron plates, gunpowder",exile:engineering_bench,,,keep,none,,
+cgs,cgs:frag_grenade,Frag Grenade,item,3,"brass and iron plates, gunpowder",exile:workbench,,,keep,none,,
 cgs,cgs:flintlock,Flintlock,item,-,none,,,,cut,datapack,irons_artifice:flintlock,one job each (docs/guns-and-brewing.md)
 cgs,cgs:revolver,Revolver,item,-,none,,,,cut,datapack,irons_artifice:blackpowder_revolver,one job each (docs/guns-and-brewing.md)
 cgs,cgs:shotgun,Shotgun,item,-,none,,,,cut,datapack,irons_artifice:blunderbuss,one job each (docs/guns-and-brewing.md)

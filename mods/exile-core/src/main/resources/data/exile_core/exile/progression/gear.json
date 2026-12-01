@@ -1044,7 +1044,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 5,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "creategoggles:goggle_cardboard_helmet",
@@ -1132,7 +1132,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 5,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "creategoggles:module_goggle_unit",
@@ -2305,7 +2305,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "firstaid:morphine",

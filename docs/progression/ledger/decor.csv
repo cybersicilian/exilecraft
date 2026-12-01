@@ -221,14 +221,14 @@ framedblocks,framedblocks:error,,block,0,Internal placeholder,,,,hide,datapack,,
 framedblocks,recipe:framedblocks:framing_saw/*,,recipe,-,Removed with the framing saw,,,,cut,datapack,exile:carpentry_bench,210 recipes removed (saw recipes and cut items)
 framedblocks,framedblocks:framed_wrench,,item,0,Rotates framed blocks,exile:workbench,construction,1,keep,none,,"Request create-core: if Create's wrench (c:tools/wrench) rotates framed blocks in game, cut this for it"
 copycats,copycats:*,Copycats+ shapes,block,-,Cut by config: decorative copycat shapes duplicate FramedBlocks,,,,cut,config,framedblocks:* (the matching framed shape),copycats-common.toml features off; recipes carry copycats:feature_enabled conditions
-copycats,copycats:copycat_cogwheel,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
-copycats,copycats:copycat_large_cogwheel,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
-copycats,copycats:copycat_shaft,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
-copycats,copycats:copycat_fluid_pipe,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
-copycats,copycats:copycat_glass_fluid_pipe,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_cogwheel,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_large_cogwheel,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_shaft,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_fluid_pipe,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_glass_fluid_pipe,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
 copycats,copycats:copycat_ghost_block,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",minecraft:stonecutter,construction,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
-copycats,copycats:copycat_base,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
-copycats,copycats:wrapped_copycat,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_base,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:wrapped_copycat,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",exile:workbench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
 copycats,recipe:copycats:crafting/copycat_*,,recipe,1,Zinc by tag,,,,recipe,datapack,,create:zinc_ingot -> #c:ingots/zinc (rule 7)
 everycomp,everycomp:all_woods,,item,0,Creative tab icon,,,,hide,datapack,,
 everycomp,mechanic:everycomp_wood_sets,,mechanic,0,"Generated wood sets: Chipped, Create windows, Farmer's Delight cabinets, Handcrafted, Macaw's, Quark, Storage Drawers, Twilight, for every detected wood",,,,config,config,,"Covers Twilight (8 woods), Garnished (sepia, nut), Quark, Tinkers woods; Macaw's pieces that are hidden are switched off in everycomp-entries.toml. Our redwood is detected from its planks and log: verify in a dev world (#88). Macaw's classic trapdoor stays vanilla-wood only (#1232): it is oak's trapdoor pattern in another wood (neither Macaw's nor Chipped has an oak one), every vanilla wood's is Chipped's (Macaw's twins hidden, #570), and Chipped's looks are vanilla-wood only since the 8 GB call (#1047), so its entry set stays off; the state cost (about 3,200) is not the reason"
@@ -469,28 +469,28 @@ interiors,interiors:kelp_*,,block,1,Dried kelp and a Create seat,exile:carpentry
 interiors,interiors:*_cushion,,item,0,Wool at the loom (an upholstery part),exile:loom,tailoring,1,keep,none,,
 interiors,interiors:seatwood_planks,,block,1,Crafting part,exile:carpentry_bench,construction,5,keep,none,,
 create_wooden_sails,create_wooden_sails:*,Wooden sails,block,-,Cut: a second set of wooden windmill sails (ruling R5),,,,cut,datapack,create_things_and_misc:*_sail,Create: Things and Misc's sails (fixed by create-core) are the one set; recipes removed
-dndesires,dndesires:*,Dreams & Desires,block,1,"Create parts at the engineering bench, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,
-dndesires,dndesires:*breccia*,,block,0,Needs stone,exile:engineering_bench,engineering,1,keep,none,,
-dndesires,dndesires:*asphalt*,,block,1,"Needs Diesel's asphalt block (the one asphalt mix, #432) and a dye",exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:*,Dreams & Desires,block,1,"Create parts at the workbench, Engineering 5",exile:workbench,engineering,5,keep,none,,
+dndesires,dndesires:*breccia*,,block,0,Needs stone,exile:workbench,engineering,1,keep,none,,
+dndesires,dndesires:*asphalt*,,block,1,"Needs Diesel's asphalt block (the one asphalt mix, #432) and a dye",exile:workbench,engineering,5,gate,none,,
 dndesires,recipe:dndesires:mixing/asphalt,Asphalt mix,recipe,-,Off: its recipe,,,,cut,datapack,createdieselgenerators:asphalt_block,Rule 1 (#432): Diesel's crude-oil asphalt is the one mix; D&D's colours take it through #dndesires:asphalts
 dndesires,dndesires:asphalt,Asphalt (plain),block,-,"Cut: Diesel's asphalt block is the plain asphalt; washing a coloured D&D asphalt gives Diesel's block",,,,cut,datapack,createdieselgenerators:asphalt_block,"Rule 1 (#861): with D&D's mix off the plain block came only from undyeing; splashing/undye/asphalt now gives Diesel's block and the dye-blowing sets take it"
-dndesires,dndesires:*bore_block*,,block,1,Needs andesite alloy and iron,exile:engineering_bench,engineering,5,gate,none,,
-dndesires,dndesires:cog_crank,,block,0,Needs a hand crank and a cogwheel,exile:engineering_bench,engineering,1,keep,none,,
-dndesires,dndesires:large_cog_crank,,block,0,Needs a hand crank and a large cogwheel,exile:engineering_bench,engineering,1,keep,none,,
-dndesires,dndesires:inverse_gearshift,,block,1,Needs a gearshift,exile:engineering_bench,engineering,5,gate,none,,
-dndesires,dndesires:omni_gearbox,,block,1,Needs brass casing,exile:engineering_bench,engineering,5,gate,none,,
-dndesires,dndesires:omni_speed_controller,,block,2,Needs a speed controller,exile:engineering_bench,engineering,10,gate,none,,
-dndesires,dndesires:multimeter,,block,1,Needs a speedometer and a stressometer,exile:engineering_bench,engineering,5,gate,none,,
-dndesires,dndesires:fluid_gauge,,block,1,Needs copper,exile:engineering_bench,engineering,5,keep,none,,paced: material-acts
-dndesires,dndesires:fluid_hatch,,block,0,Needs copper,exile:engineering_bench,engineering,1,keep,none,,
-dndesires,dndesires:roll_table,,block,1,Needs iron and a depot,exile:engineering_bench,engineering,5,gate,none,,
-dndesires,dndesires:overburden_casing,,block,1,Needs andesite casing and iron,exile:engineering_bench,engineering,5,gate,none,,
-dndesires,dndesires:industrial_casing,,block,1,Needs copper casing and zinc,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:*bore_block*,,block,1,Needs andesite alloy and iron,exile:workbench,engineering,5,gate,none,,
+dndesires,dndesires:cog_crank,,block,0,Needs a hand crank and a cogwheel,exile:workbench,engineering,1,keep,none,,
+dndesires,dndesires:large_cog_crank,,block,0,Needs a hand crank and a large cogwheel,exile:workbench,engineering,1,keep,none,,
+dndesires,dndesires:inverse_gearshift,,block,1,Needs a gearshift,exile:workbench,engineering,5,gate,none,,
+dndesires,dndesires:omni_gearbox,,block,1,Needs brass casing,exile:workbench,engineering,5,gate,none,,
+dndesires,dndesires:omni_speed_controller,,block,2,Needs a speed controller,exile:workbench,engineering,10,gate,none,,
+dndesires,dndesires:multimeter,,block,1,Needs a speedometer and a stressometer,exile:workbench,engineering,5,gate,none,,
+dndesires,dndesires:fluid_gauge,,block,1,Needs copper,exile:workbench,engineering,5,keep,none,,paced: material-acts
+dndesires,dndesires:fluid_hatch,,block,0,Needs copper,exile:workbench,engineering,1,keep,none,,
+dndesires,dndesires:roll_table,,block,1,Needs iron and a depot,exile:workbench,engineering,5,gate,none,,
+dndesires,dndesires:overburden_casing,,block,1,Needs andesite casing and iron,exile:workbench,engineering,5,gate,none,,
+dndesires,dndesires:industrial_casing,,block,1,Needs copper casing and zinc,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:industrial_fan,,block,-,Off: its recipe,,,,cut,datapack,create:encased_fan,"Rule 1 (#432): a faster fan, no verb of its own"
 dndesires,dndesires:hydraulic_press,,block,3,"Needs a press, a tank and copper; compacts palette stones",exile:workbench,engineering,15,gate,none,,ring 4 recipe (#700)
 dndesires,dndesires:gold_mixer,,block,-,Off: its recipe,,,,cut,datapack,create:mechanical_mixer,"Rule 1 (#432): a faster mixer, no verb of its own"
-dndesires,dndesires:gold_whisk,,block,2,Needs gold sheets (Act 2),exile:engineering_bench,engineering,10,gate,none,,
-dndesires,dndesires:stirling_engine,,block,1,Needs brass and zinc: a small fuel engine burning from the fuel table,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:gold_whisk,,block,2,Needs gold sheets (Act 2),exile:workbench,engineering,10,gate,none,,
+dndesires,dndesires:stirling_engine,,block,1,Needs brass and zinc: a small fuel engine burning from the fuel table,exile:workbench,engineering,5,gate,none,,
 dndesires,dndesires:sanding_sail,,block,-,Off: its recipe,,,,cut,datapack,create:encased_fan,Rule 1 (#432): Dragons Plus fan sanding is the one fan sanding
 dndesires,dndesires:dragon_breathing_sail,,block,8,Needs a dragon head (Act 8): fan dragon breathing,exile:engineering_bench,engineering,55,gate,none,,
 dndesires,dndesires:gatling_breaker,,block,-,Off: its recipe,,,,cut,datapack,create:mechanical_drill,"Rule 1 (#432): a faster drill, no verb of its own"
@@ -521,14 +521,14 @@ dndesires,recipe:dndesires:seething/*,,recipe,-,Removed,,,,cut,datapack,create:c
 dndesires,recipe:dndesires:freezing/*,,recipe,-,Removed,,,,cut,datapack,"vanilla's own recipes for ice, snow, obsidian, slime",
 dndesires,recipe:dndesires:hydraulic_compacting/*_gen,,recipe,-,"Cobblestone, stone and basalt generators removed",,,,cut,datapack,createcobblestone:* (the one early infinite),"Rule 5. The palette-stone, calcite and tuff compacting recipes stay (they consume lava and stone)"
 dndesires,recipe:dndesires:crafting/frogport,,recipe,-,Second recipe for a Create output,,,,cut,datapack,create:package_frogport,Also crafting/transmitter (stock link) and the multimeter split recipes
-bits_n_bobs,bits_n_bobs:*,Bits 'n' Bobs,block,1,"Create parts and iron at the engineering bench, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kinetic extras (flanged cogwheels, chain drives, gigantic cogwheel, flywheel bearing, chain pulley) and decor"
-bits_n_bobs,bits_n_bobs:andesite_*,,block,0,Needs andesite alloy (Act 0),exile:engineering_bench,engineering,1,keep,none,,
-bits_n_bobs,bits_n_bobs:brass_*,,block,1,Needs brass (Act 1),exile:engineering_bench,engineering,5,gate,none,,
+bits_n_bobs,bits_n_bobs:*,Bits 'n' Bobs,block,1,"Create parts and iron at the workbench, Engineering 5",exile:workbench,engineering,5,keep,none,,"Kinetic extras (flanged cogwheels, chain drives, gigantic cogwheel, flywheel bearing, chain pulley) and decor"
+bits_n_bobs,bits_n_bobs:andesite_*,,block,0,Needs andesite alloy (Act 0),exile:workbench,engineering,1,keep,none,,
+bits_n_bobs,bits_n_bobs:brass_*,,block,1,Needs brass (Act 1),exile:workbench,engineering,5,gate,none,,
 bits_n_bobs,bits_n_bobs:*_tile*,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
 bits_n_bobs,bits_n_bobs:*_tiles,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
-bits_n_bobs,bits_n_bobs:*nixie*,,block,1,"Needs glass, iron and redstone (Act 1)",exile:engineering_bench,engineering,5,gate,none,,
-bits_n_bobs,bits_n_bobs:lightbulb,,block,4,Needs glass and iron (Act 4),exile:engineering_bench,engineering,22,gate,none,,paced: material-acts
-bits_n_bobs,bits_n_bobs:headlamp,,block,4,Needs brass (Act 4),exile:engineering_bench,engineering,22,gate,none,,paced: material-acts
+bits_n_bobs,bits_n_bobs:*nixie*,,block,1,"Needs glass, iron and redstone (Act 1)",exile:workbench,engineering,5,gate,none,,
+bits_n_bobs,bits_n_bobs:lightbulb,,block,4,Needs glass and iron (Act 4),exile:workbench,engineering,22,gate,none,,paced: material-acts
+bits_n_bobs,bits_n_bobs:headlamp,,block,4,Needs brass (Act 4),exile:workbench,engineering,22,gate,none,,paced: material-acts
 bits_n_bobs,bits_n_bobs:*scorchia*,,block,4,Needs scorchia (Act 4),exile:masonry_table,construction,22,gate,none,,
 bits_n_bobs,bits_n_bobs:*scoria*,,block,4,Needs scoria (Act 4),exile:masonry_table,construction,22,gate,none,,
 bits_n_bobs,bits_n_bobs:*industrial*,,block,1,Needs industrial iron (Act 1),exile:masonry_table,construction,5,gate,none,,

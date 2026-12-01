@@ -101,7 +101,7 @@ complicated_bees,complicated_bees:meter,Meter,item,-,"Iron, glass, redstone",,,,
 complicated_bees,complicated_bees:microscope,Microscope,block,2,"Silver, brass, glass",,farming,10,hook,core-hook,The Ledger's Breeding page (#54): mutations learned once both parents are seen,Research grants +20% to a mutation; fits 'bad luck has a floor'
 complicated_bees,complicated_bees:apid_library,Apid Library,block,2,"Silver, glass, propolis, wax",,farming,10,hook,core-hook,The Ledger's Breeding page (#54),Species and mutation book in a block
 complicated_bees,complicated_bees:autolyzer,Autolyzer,block,-,Bronze and an analyzer,,,,cut,datapack,"exile_genomics:breeders_loupe (#804): no analysis step to automate",
-complicated_bees,complicated_bees:bee_sorter,Bee Sorter,block,3,"Brass, a mellarium panel (Act 3), propolis, honeyed planks (#1083)",exile:engineering_bench,engineering,15,recipe,datapack,,Sorts bees by gene: nothing in Create filters by allele
+complicated_bees,complicated_bees:bee_sorter,Bee Sorter,block,3,"Brass, a mellarium panel (Act 3), propolis, honeyed planks (#1083)",exile:workbench,engineering,15,recipe,datapack,,Sorts bees by gene: nothing in Create filters by allele
 complicated_bees,complicated_bees:bee_staff,Bee Staff,item,4,"Blaze rods, royal jelly",,farming,22,keep,none,,Function unverified in the jar; if it is a weapon the gear family cuts it (rule 6)
 complicated_bees,complicated_bees:mellarium_*,Mellarium (the alveary),block,3,A climate-controlled multiblock; parts in bronze,exile:carpentry_bench,farming,15,recipe,datapack,,"The alveary of the design (first multiblocks, Act 3); recipes moved to pack tags"
 complicated_bees,complicated_bees:mellarium_panel,Mellarium panel,item,3,"Honeyed planks, beeswax, royal jelly, pollen",,farming,15,keep,none,,
@@ -162,7 +162,7 @@ sereneseasons,mechanic:tropical_biomes,Wet and dry seasons in hot biomes,mechani
 sereneseasons,mechanic:greenhouse_glass,Greenhouses,mechanic,1,Glass over crops,,,,keep,none,,#c:glass_blocks counts; Core's room scanner will recognise greenhouses (#21)
 sereneseasons,sereneseasons:calendar,Calendar,item,0,Paper and ink,exile:workbench,construction,1,recipe,datapack,,"An in-world surface: hang it in an item frame. Was a clock (gold, redstone)"
 sereneseasons,sereneseasons:*calendar_*,Calendar faces,item,0,Model variants of the calendar,,,,keep,none,,Not separate items
-sereneseasons,sereneseasons:season_sensor,Season sensor,block,1,"Glass, brass, a calendar",exile:engineering_bench,engineering,5,recipe,datapack,,A wiring input (signal by season); quartz (Nether) swapped for brass
+sereneseasons,sereneseasons:season_sensor,Season sensor,block,1,"Glass, brass, a calendar",exile:workbench,engineering,5,recipe,datapack,,A wiring input (signal by season); quartz (Nether) swapped for brass
 sereneseasons,sereneseasons:ss_icon,Creative tab icon,item,0,-,,,,hide,datapack,,
 exile_wilderness,structure:exile_wilderness:observatory,Starfall Observatory,structure,1,"Settling ring, taiga hills",,,,keep,none,,"Landmark (#129): night log, instruments"
 exile_wilderness,structure:exile_wilderness:hedge_hut,Hedge House,structure,1,"Settling ring, swamps; a witch",,,,worldgen,datapack,,Replaces the swamp hut (#157); loot exile_wilderness:chests/hedge_hut (alchemy ingredients); notes on the cauldron map

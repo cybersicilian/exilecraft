@@ -6215,7 +6215,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "complicated_bees:bee_staff",
@@ -14728,7 +14728,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 5,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "sereneseasons:ss_icon",
