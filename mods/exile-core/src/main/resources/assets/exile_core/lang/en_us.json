@@ -3333,5 +3333,15 @@
   "exile_core.adv.spellcraft.tome": "A tome",
   "exile_core.adv.spellcraft.tome.desc": "Scrolls burn up when read. Bound into a book, a spell would stay with me.",
   "exile_core.adv.spellcraft.ward_ring": "A ward ring",
-  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me."
+  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me.",
+  "item.exile_core.iron_lock": "Iron Lock",
+  "item.exile_core.iron_lock.desc": "A warded lock: three pins, and none oversets.",
+  "item.exile_core.brass_lock": "Brass Lock",
+  "item.exile_core.brass_lock.desc": "A tumbler lock: five tight pins that overset if lifted carelessly.",
+  "item.exile_core.steel_lock": "Steel Lock",
+  "item.exile_core.steel_lock.desc": "A tempered lock: brass's tumblers, with spool pins that set falsely. Wears picks twice as fast.",
+  "item.exile_core.lock.fit": "Sneak-use on a door, trapdoor, gate or container to fit it. Only you and your team get in.",
+  "item.exile_core.lockpick": "Lockpick",
+  "item.exile_core.lockpick.desc": "Use on a lock that keeps you out. Wears each time the pins drop. Won't open a player's lock.",
+  "exile_core.lockpick.title": "Picking a lock"
 }

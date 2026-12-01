@@ -4506,3 +4506,31 @@ Mining, Engineering, Construction). Calls made with defaults:
 3. **Apiary stays its own tab; Husbandry is livestock and genetics. Critters keeps kept critters; Foraging is wild
    plants.** One verb, one node, one tab.
 4. **A skill level is never a node alone**: a trade capstone may pair a doing criterion with the act's skill band.
+
+## Lockpicking (#1431; 2026-12-01)
+
+Ian asked for lockpicking in its own session (realms § R10, epic #1418). Calls made with defaults:
+
+1. **Locks are chunk records, not block variants.** A lock on any door, trapdoor, fence gate or container is a record
+   on its chunk (`exile_core:locks` attachment), keyed by the door's lower half, so every wood and every modded
+   container takes one alike (consistency is mandatory). No lock is drawn on the block yet.
+2. **Three locks, one verb each, from metals whose role fits** (material-roles.md): iron, a warded lock (three pins,
+   never oversets); brass, a tumbler lock, its precision mechanism (five tight pins that can overset); steel, a
+   tempered lock with spool pins that give a false set and wear picks twice as fast. Recipes by `#c:` tag: a shackle of
+   the metal's nuggets over its ingot. The lockpick is two iron nuggets on a wooden rod and lasts 24 pin drops.
+3. **The pick is a pin-tumbler cross-section, played on the server.** One pin binds at a time; a lift that doesn't bind
+   springs back, the binding pin rises a notch and clicks home; running out of tension (the wrench bends) or an
+   overset drops every pin and wears the pick. The same lock always has the same pins (its seed), so practice pays.
+   No progress bar: the wrench's bend and the sounds are the readout.
+4. **A player's lock is never picked.** Only the owner and their scoreboard team get in, and only they can break it
+   (they get the lock back). Townsfolk locks (no player owner) shut from dusk (13000) to dawn (23000) and can be picked;
+   breaking a shut one reports `BREAK_IN`.
+5. **Lockpicking is a niche skill** (none of the 76 fit: Trapfinding is traps, Pickpocketing is pockets). Bonuses:
+   Steady Hand (+60% tension at 99) and Light Touch (-80% oversets). Unlocks: Bent Wire 20 (a broken pick leaves a
+   nugget), Spool Sense 45 (a false set grinds), Careful Hands 70 (half wear), Locksmith 99 (a picked lock stays open
+   until dawn). Nodes: Quiet Pick, Deft Wrench, Second Wind, Feather Touch, Slip Through. XP per opened lock, more for
+   brass and steel (`exile/act_xp/lockpicking.json`).
+6. **Crimes.** An opened owned lock reports `LOCKPICK` with `Sight` witnesses within 24 blocks; stepping through a picked
+   door (to its far side, or where the law says the owner's room is) reports `TRESPASS` once.
+7. **Room ownership waits on the law.** Commons keeps no room-to-owner map, so town doors lock through
+   `CrimeAccess.ownerOf` (the law's answer) or `Locks.fitTownLock` (the law fits them); noted on #1427.

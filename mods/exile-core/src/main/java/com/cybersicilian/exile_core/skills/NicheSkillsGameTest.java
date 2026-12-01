@@ -65,12 +65,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NicheSkillsGameTest {
     private NicheSkillsGameTest() {}
 
-    static final int NICHE = 76, NODES = 6, UNLOCKS = 4, HURTABLE = 80;
+    static final int NICHE = 77, NODES = 6, UNLOCKS = 4, HURTABLE = 80;
 
     private static Skill skill(String id) { return Skill.require(id); }
 
     @GameTest(template = "empty")
-    public static void seventySixNicheSkillsHaveTables(GameTestHelper helper) {
+    public static void nicheSkillsHaveTables(GameTestHelper helper) {
         // form skills (werewolf, vampire, lich) are Odd too, but full trees: FormsGameTest checks them
         List<Skill> odd = Skill.Area.ODD.skills().stream().filter(s -> SkillTable.def(s).isPresent())
                 .filter(s -> com.cybersicilian.exile_core.forms.FormTable.ofSkill(s).isEmpty()).toList();
