@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 04:48 MST, by local-agent-mode-eng-journal: Acts 0-3 deepened on the advancement tabs (112bc422, merged ef22ce99): Tolling Ring 10 required/17 optional (was 4/13), Shards and Steam 8/10 (was 5/6), First Spark 9/8 (was 6/5), Landfall +dressed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 04:56 MST, by local-agent-mode-eng-journal: Acts 0-3 now record a node in every pillar their ladder cells build (3432a57b): required nodes 20/15/10/11 (were 16/4/5/6 this morning). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -248,9 +248,9 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-30 20:12 MST** · local-agent-mode-eng-journal · `h-150f2a` — Act 0 node map (docs/progression/acts/act-0-landfall.md) wired into the Landfall tab: the act ends on the capstone Copper sings (crafting the Cracked Tuning Fork, challenge frame), Act 1's first node is the fork's strike (new hint exile_frontier:fork_struck),… **Next:** At #1251's boot: a fresh world reaches act 1 only after Copper sings; the challenge toast and bell; the Peddler sells amethyst; a cold camp chest holds one shard; striking the fork earns Bells at nig… **Issues:** opened #1321; closed #1321.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 04:56 MST** · local-agent-mode-eng-journal · `h-3e99f6` — Acts 0-3 now record a node in every pillar their ladder cells build (3432a57b): required nodes 20/15/10/11 (were 16/4/5/6 this morning). **Next:** #1372 at #1251's boot: confirm the new criteria fire (location raws, the market trade hint, cave map plus biome). **Issues:** opened #1376.
 - **2026-12-01 04:48 MST** · local-agent-mode-eng-journal · `h-0deed2` — Acts 0-3 deepened on the advancement tabs (112bc422, merged ef22ce99): Tolling Ring 10 required/17 optional (was 4/13), Shards and Steam 8/10 (was 5/6), First Spark 9/8 (was 6/5), Landfall +dressed. **Next:** #1372 at #1251's boot: confirm cart, deep_map, concrete, wire and the raw tavern location fire; then hidden mineshaft/ruin nodes once structure ids are checked; a Discord Heart node before the Matria… **Issues:** opened #1372.
 - **2026-12-01 04:46 MST** · local-agent-mode-eng-journal · `h-5beb93` — Coordinated the 30 Nov master prompt: fanned jobs 2-4 out to three sessions (perf-8gb, content-unify, issue-sweep). **Next:** perf-8gb session: land #1360 cuts and measure the live set (#1358). **Issues:** closed #1357.
-- **2026-12-01 04:04 MST** · claude-code · `h-8736ed` — Landed the sweep/signals109 worktree, a parallel take on #1355 (a wiring signal stops AE2's molecular assembler) that main had already fixed in f7996c5e. **Next:** Ian runs the AE2 GameTest when the hold lifts: `./gradlew :exile-core:runGameTestServer -PwithAe2` (assemblerStopsOnASignal).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
