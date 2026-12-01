@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -32,8 +33,15 @@ final class RegionClaims {
     private record Claim(Set<Long> tiles, Map<Integer, Long> roots, Map<Integer, Set<Long>> home) {
     }
 
-    /** A flood over the lattice: the cells it took, the lattice points in them, and the cells round its edge. */
-    record Run(Set<Long> cells, List<Long> points, Set<Long> edge) {
+    /**
+     * A flood over the lattice: the cells it took, the lattice points in them, the cells round its edge, and per
+     * border (a cell inside against one outside) how many lattice steps cross it: the length of that stretch.
+     */
+    record Run(Set<Long> cells, List<Long> points, Set<Long> edge, Map<Border, Integer> borders) {
+    }
+
+    /** A stretch of a run's border: the cell inside it against the cell outside. */
+    record Border(long in, long out) {
     }
 
     private static final int CLAIM_CACHE = 1_024;
@@ -76,6 +84,15 @@ final class RegionClaims {
         // A run no neighbour's home touches (hemmed in by other strays) stays where it fell.
         return takers.stream().min(Comparator.<Site>comparingDouble(r -> cheapest(r, orphan.cells()))
                 .thenComparingInt(Site::sx).thenComparingInt(Site::sz)).orElse(s);
+    }
+
+    /**
+     * Whether a cell lies in a site's home run of at least most cells: such a cell is the site's for certain, in a
+     * region at least that large, read from the site's own claim with no neighbour's.
+     */
+    boolean inHome(Site s, long cell, int ring, int most) {
+        Set<Long> home = claim(s).home().getOrDefault(ring, Set.of());
+        return home.size() >= most && home.contains(cell);
     }
 
     /** The lattice points of a site's home run in a ring, packed (Seeded.pack of lattice indices); empty if none. */
@@ -192,9 +209,15 @@ final class RegionClaims {
      * pass). A cell too small to hold a lattice point is a run of itself.
      */
     Run flood(long start, LongPredicate in) {
+        return flood(start, in, Integer.MAX_VALUE);
+    }
+
+    /** As above, stopping once it has taken most cells (its edge and borders are then partial). */
+    Run flood(long start, LongPredicate in, int most) {
         Map<Long, Boolean> verdict = new HashMap<>();
         Set<Long> taken = new LinkedHashSet<>();
         Set<Long> edge = new LinkedHashSet<>();
+        Map<Border, Integer> borders = new LinkedHashMap<>();
         taken.add(start);
         verdict.put(start, true);
         double[] c = cells.centre(start);
@@ -211,25 +234,24 @@ final class RegionClaims {
         }
         visited.addAll(open);
         List<Long> points = new ArrayList<>();
-        while (!open.isEmpty() && points.size() < FLOOD_CAP) {
+        while (!open.isEmpty() && points.size() < FLOOD_CAP && taken.size() < most) {
             long p = open.poll();
             points.add(p);
+            long here = cells.cellAt(block(Seeded.unpackX(p)), block(Seeded.unpackZ(p)));
             for (int d = 0; d < 4; d++) {
                 int ni = Seeded.unpackX(p) + DX8[d];
                 int nj = Seeded.unpackZ(p) + DZ8[d];
                 long n = Seeded.pack(ni, nj);
-                if (!visited.add(n)) {
-                    continue;
-                }
                 long cell = cells.cellAt(block(ni), block(nj));
-                if (verdict.computeIfAbsent(cell, in::test)) {
+                if (!verdict.computeIfAbsent(cell, in::test)) {
+                    edge.add(cell); // every step out counts toward its border, even onto a point seen before
+                    borders.merge(new Border(here, cell), 1, Integer::sum);
+                } else if (visited.add(n)) {
                     taken.add(cell);
                     open.add(n);
-                } else {
-                    edge.add(cell);
                 }
             }
         }
-        return new Run(taken, points, edge);
+        return new Run(taken, points, edge, borders);
     }
 }
