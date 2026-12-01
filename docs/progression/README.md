@@ -119,7 +119,8 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
    fuel, compost, food, ore and tool behaviour (`data/exile_core/exile/congruency/pack.json`). Fix gaps with tags.
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped
-   benches, EMI, inventory). Guide books and quest books are hidden (the Ledger replaces them).
+   benches, EMI, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
+   a guide: the Wake Hall's library keeps four copies of each on its shelves (Ian, 2026-12-01).
 5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator. Infinite fluids, ore
    generators, mob farms in a box, item duplicators and free power all wait for Act 7 or Hardmode, or are cut.
 6. **No vanilla gear.** Tools, weapons and armor are Tinkers with Apotheosis, or **prefabs and legendaries** (Ian,

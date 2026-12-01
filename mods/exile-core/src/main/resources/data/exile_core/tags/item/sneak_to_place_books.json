@@ -1,0 +1,240 @@
+{
+  "values": [
+    {
+      "id": "ae2:guide",
+      "required": false
+    },
+    {
+      "id": "aether:book_of_lore",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cave_book",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cave_codex",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:animal_dictionary",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:boots_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:bow_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:chestplate_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:extraction_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:fishing_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:helmet_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:improved_scrap_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:leggings_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:other_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:pickaxe_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:scrap_tome",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:weapon_tome",
+      "required": false
+    },
+    {
+      "id": "aquamirae:logbook",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:annotated_codex",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:worn_notebook",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:guide_book",
+      "required": false
+    },
+    {
+      "id": "botania:lexica_botania",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_book",
+      "required": false
+    },
+    {
+      "id": "computercraft:printed_book",
+      "required": false
+    },
+    {
+      "id": "exile_commons:town_ledger",
+      "required": false
+    },
+    {
+      "id": "exile_core:artificers_bestiary",
+      "required": false
+    },
+    {
+      "id": "exile_legends:chronicle",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:atlas",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:wheat_book",
+      "required": false
+    },
+    {
+      "id": "goety:grimoire_of_goodwill",
+      "required": false
+    },
+    {
+      "id": "goety:grimoire_of_grounding",
+      "required": false
+    },
+    {
+      "id": "goety:grimoire_of_grudges",
+      "required": false
+    },
+    {
+      "id": "goety:infernal_tome",
+      "required": false
+    },
+    {
+      "id": "goety:withered_manuscript",
+      "required": false
+    },
+    {
+      "id": "goetydelight:viziers_cookbook",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:manual",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:archevoker_logbook_translated",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:archevoker_logbook_untranslated",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:chained_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:chronicle",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:diamond_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:eldritch_manuscript",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:iron_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:netherite_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ruined_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:unchained_book",
+      "required": false
+    },
+    {
+      "id": "minetorio:blueprint_book",
+      "required": false
+    },
+    {
+      "id": "minetorio:guide_book",
+      "required": false
+    },
+    {
+      "id": "neovitae:guide_book",
+      "required": false
+    },
+    {
+      "id": "parcool:parcool_guide",
+      "required": false
+    },
+    {
+      "id": "patchouli:guide_book",
+      "required": false
+    },
+    {
+      "id": "tconstruct:encyclopedia",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fantastic_foundry",
+      "required": false
+    },
+    {
+      "id": "tconstruct:materials_and_you",
+      "required": false
+    },
+    {
+      "id": "tconstruct:mighty_smelting",
+      "required": false
+    },
+    {
+      "id": "tconstruct:puny_smelting",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tinkers_gadgetry",
+      "required": false
+    },
+    {
+      "id": "tide:fishing_journal",
+      "required": false
+    },
+    {
+      "id": "wildernature:field_guide",
+      "required": false
+    }
+  ]
+}

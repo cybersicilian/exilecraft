@@ -69,6 +69,10 @@ file = "config/alpinewhispers-common.toml"
 hash = "8f7531452044224889b8e1569a1b3d235717d9524c7727cc5a662c24a515dc04"
 
 [[files]]
+file = "config/amc.json"
+hash = "c15a1b29adb4f42e56506a174bda880ff8b86b9262d6dcfc5eeb720bd5443d8d"
+
+[[files]]
 file = "config/amcdelight.json"
 hash = "fabe75fdb1f3bfd2a57e57805cf58de5dd5ed451eadb195d4f69e522723d7d7e"
 

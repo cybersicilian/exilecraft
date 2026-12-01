@@ -332,7 +332,8 @@ final class WakeHall {
 
     /**
      * Earth banked against the north, east and west walls, three high at the wall and falling away, so the hall
-     * reads as a barrow dug into the ground. The south face stays clear: the door opens onto the grass.
+     * reads as a barrow dug into the ground. The south face stays clear: the door opens into the library
+     * ({@link WakeLibrary}), and that onto the grass.
      */
     private void mound(int y) {
         for (int x = -R - 3; x <= R + 3; x++) {

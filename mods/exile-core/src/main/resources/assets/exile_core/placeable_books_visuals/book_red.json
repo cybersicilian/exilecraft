@@ -1,0 +1,13 @@
+{
+  "variants": [
+    {
+      "models": [
+        {
+          "model": "supplementaries:special_models/block/books/book_red",
+          "color": "red",
+          "neighbor_hue_shift": 0.2
+        }
+      ]
+    }
+  ]
+}

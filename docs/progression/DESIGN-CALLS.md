@@ -4805,3 +4805,26 @@ table". Calls made with defaults:
    a workshop file's `grid_hub`): the carpenter's shop uses it too. Nothing in the room is required.
 4. **Later phases:** the bench's worktop writes logic-card tests and edits decks (#1499), then unravelling (#1028);
    the study's candlelight and moon conditions (#1185) wait on recipes that want them.
+
+## No spawn guides; the Wake Hall's library keeps them (2026-12-01)
+
+Ian, 1 Dec: "Get rid of ALL guidebooks I spawn with please. In the cryochamber; there should be an antechamber called
+the "library" that has book piles with all the books (at least 4 copies of each)", then "let's make sure all books are
+placeable_books". Calls made with defaults:
+
+1. **Nothing is handed out on spawn.** Exile Core's Survivalist's Guide starter kit is gone (the kit mechanism stays,
+   with no kits) and Alex's Mobs' Animal Dictionary is off (`pack/config/amc.json`, `giveBookOnStartup: false`).
+2. **The library is the Wake Hall's antechamber**, in front of the south door: the crypt's skull portal is its inner
+   door, and the backs of the two south pods stand in its north end. Bookcases on three walls, two shelves, 44 pile
+   spots; each shelved book is one upright Supplementaries pile of four copies, so "at least four" is exactly four.
+   Order: the Survivalist's Guide, the Bug Collector's Bible, then the mods' guides (Tinkers' five and encyclopedia,
+   Alex's, Wilder Nature, the fish guides, Lexica Botania, Ars' notebook, Neo Vitae, IE, AE2, MineTorio, Alex's Caves,
+   Aether, ParCool, then ten Patchouli books). The list is data (`exile/library/*.json`), written by
+   `tools/guides/gen_library.py`; the spare shelf space is the players'. New worlds only: an old hall isn't rebuilt,
+   since the library would carve through whatever stands in front of its door.
+3. **Every book is placeable** (59 Supplementaries book types: guides, records, tomes, grimoires, Iron's spell books),
+   each with a fixed cover colour and no enchanting power. The pack's own and the mods' books set down only on a
+   sneak-use, so a plain use still opens them (`compat/books/SneakPlacedBooks`, the way Supplementaries treats vanilla's
+   written books). **Ars Nouveau's spell books are left out**: they cast on every use, sneaking too, so a sneak-cast at
+   the floor would drop the book instead.
+4. Rule 4's "guide books are hidden" still holds for recipes, loot and EMI; the library is where they turn up.

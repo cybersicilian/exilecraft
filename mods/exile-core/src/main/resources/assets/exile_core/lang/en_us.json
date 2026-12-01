@@ -1255,9 +1255,9 @@
   "exile_core.guide.survivalist.2.title": "The First Hour",
   "exile_core.guide.survivalist.2": "Pull grass for plant fibre. Pick up loose stones and fallen sticks. Strike a tree bare-handed for a log. The barrels by the pod door hold food, torches and bandages.",
   "exile_core.guide.survivalist.3.title": "The Stump",
-  "exile_core.guide.survivalist.3": "Peel a log with your bare hand for a bark strip. The strip in the one square of your own grid makes a crafting mat; lay the mat on top of a log and it is a crafting stump. Use its top to lay items on the cells, a side to craft. A log makes planks, here or in your own grid; two planks make sticks.",
+  "exile_core.guide.survivalist.3": "Peel a log bare-handed for a bark strip. The strip in your one grid square makes a crafting mat; lay the mat on a log for a crafting stump. Use its top to lay items, a side to craft. A log makes planks; two make sticks.",
   "exile_core.guide.survivalist.4.title": "Cordage",
-  "exile_core.guide.survivalist.4": "Three plant fibre twist into cordage. Two cordage make a binding. A handle is whittled: hold a knife blade (or any knife) in one hand and sneak-use a stick on top of a block to lay it, then sweep the blade across it. A knife cuts more fibre from grass.",
+  "exile_core.guide.survivalist.4": "Three plant fibre twist into cordage; two cordage make a binding. To whittle a handle, hold a knife, sneak-use a stick on a block top to lay it, then sweep the blade across it. A knife also cuts fibre from grass.",
   "exile_core.guide.survivalist.5.title": "Knapping",
   "exile_core.guide.survivalist.5": "Only hard stone flakes: flint, or loose andesite, granite or basalt. Sneak-use it on a block top to lay it, sneak-use again to pick a head, then strike the chips outside the outline with another stone.",
   "exile_core.guide.survivalist.6.title": "A Tool",
@@ -2728,7 +2728,7 @@
   "exile_core.bestiary.mobs_of_mythology.sporeling.lore": "A mushroom that learned to walk and never learned to be brave.",
   "exile_core.bestiary.mobs_of_mythology.sporeling.behaviour": "Wanders the swamps and runs from anything that hurts it. It drops a bowl of mushroom stew.",
   "exile_core.guide.bug_bible.57.title": "Young in Cages (4)",
-  "exile_core.guide.bug_bible.57": "Moose: taiga\nSpore Cow calf: Foxfire Hollows\nOstrich: savanna\nPeachick: jungles\nPiglet: grassland\nSeal: frozen ocean, deep frozen ocean, cold island",
+  "exile_core.guide.bug_bible.57": "Moose: taiga\nOstrich: savanna\nPeachick: jungles\nPiglet: grassland\nSeal: frozen ocean, deep frozen ocean, cold island\nSpore Cow calf: Foxfire Hollows",
   "exile_core.guide.bug_bible.58.title": "Young in Cages (5)",
   "exile_core.guide.bug_bible.58": "Springling: paleontology dig site\nTurkey: forest\nTurkey poult: forests, taiga and plains\nTusklin: snowy\nWraptor: warped forest, wraptor coop\nZebra: savanna",
   "exile_core.guide.bug_bible.59.title": "Keeping a Collection",
@@ -3967,5 +3967,7 @@
   "item.exile_core.lock.fit": "Sneak-use on a door, trapdoor, gate or container to fit it. Only you and your team get in.",
   "item.exile_core.lockpick": "Lockpick",
   "item.exile_core.lockpick.desc": "Use on a lock that keeps you out. Wears each time the pins drop. Won't open a player's lock.",
-  "exile_core.lockpick.title": "Picking a lock"
+  "exile_core.lockpick.title": "Picking a lock",
+  "exile_core.guide.survivalist.17.title": "Going",
+  "exile_core.guide.survivalist.17": "When you need to go, use a composter with an empty hand while sneaking, or a clay toilet. Wait too long and you soil yourself: wash in water or rain. Night soil feeds a crop like weak bone meal."
 }

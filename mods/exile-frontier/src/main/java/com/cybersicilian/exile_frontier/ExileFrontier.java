@@ -96,6 +96,7 @@ public final class ExileFrontier {
         event.addListener(new FoundrySpawnTable());
         event.addListener(new BestiaryCheck());
         event.addListener(com.cybersicilian.exile_frontier.foundry.WakeLogText.INSTANCE);
+        event.addListener(com.cybersicilian.exile_frontier.foundry.LibraryShelves.INSTANCE);
         event.addListener(com.cybersicilian.exile_frontier.wake.BossLadder.INSTANCE);
     }
 }

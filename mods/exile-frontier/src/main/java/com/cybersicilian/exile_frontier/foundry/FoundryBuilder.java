@@ -90,6 +90,7 @@ public final class FoundryBuilder {
         int keeperFloor = upperFloor - 28;
 
         List<CryoData.Pod> pods = new WakeHall(this).build(surface);
+        new WakeLibrary(this).build(surface); // the antechamber in front of its door, where the guides are kept
         spawn = new BlockPos(0, surface + 1, 5);
         Style forge = new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
                 FrontierRegistries.FORGE_STONE.get(), FrontierRegistries.POLISHED_FOUNDRY_STONE.get(),
