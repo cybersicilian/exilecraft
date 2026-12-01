@@ -2,6 +2,26 @@
   "replace": false,
   "values": [
     {
+      "id": "exile_core:canopy_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:darkwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:echo_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:golden_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:grongle_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:maple_leaves",
       "required": false
     },
@@ -10,7 +30,31 @@
       "required": false
     },
     {
+      "id": "exile_core:rainbow_oak_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:red_maple_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:skyroot_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:smogstem_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_mangrove_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:wigglewood_leaves",
       "required": false
     },
     {

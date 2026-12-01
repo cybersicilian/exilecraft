@@ -1,0 +1,12 @@
+{
+  "only_if_loaded": "undergarden",
+  "common_species": "exile_core:grongle",
+  "common_leaves": "exile_core:grongle",
+  "primitive_log": "undergarden:grongle_log",
+  "max_branch_radius": 24,
+  "lang_overrides": {
+    "branch": "Grongle Tree"
+  },
+  "primitive_stripped_log": "undergarden:stripped_grongle_log",
+  "generate_surface_root": true
+}

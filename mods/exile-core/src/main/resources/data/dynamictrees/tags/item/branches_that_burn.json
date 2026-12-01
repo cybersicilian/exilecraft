@@ -2,7 +2,47 @@
   "replace": false,
   "values": [
     {
+      "id": "exile_core:canopy_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:darkwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:echo_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:golden_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:grongle_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:maple_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:skyroot_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:smogstem_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_mangrove_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:wigglewood_branch",
       "required": false
     }
   ]

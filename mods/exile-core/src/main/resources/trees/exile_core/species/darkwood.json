@@ -1,0 +1,38 @@
+{
+  "family": "exile_core:darkwood",
+  "leaves_properties": "exile_core:darkwood",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "twilightforest:darkwood_sapling",
+  "lang_overrides": {
+    "species": "Darkwood",
+    "seed": "Darkwood Acorn"
+  },
+  "tapering": 0.3,
+  "signal_energy": 18.0,
+  "up_probability": 4,
+  "lowest_branch_height": 6,
+  "growth_rate": 0.8,
+  "soil_longevity": 14,
+  "max_branch_radius": 24,
+  "growth_logic_kit": "dynamictrees:dark_oak",
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.6,
+  "features": [
+    {
+      "name": "clear_volume",
+      "properties": {
+        "height": 6
+      }
+    },
+    {
+      "name": "rot_soil",
+      "properties": {
+        "rotten_soil": "podzol"
+      }
+    },
+    "bottom_flare",
+    "mound",
+    "roots"
+  ]
+}

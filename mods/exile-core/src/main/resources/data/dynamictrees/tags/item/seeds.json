@@ -2,6 +2,42 @@
   "replace": false,
   "values": [
     {
+      "id": "exile_core:canopy_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:darkwood_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:echo_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:giant_canopy_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:giant_twilight_oak_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:golden_oak_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:grongle_bush_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:grongle_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:large_twilight_oak_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:maple_seed",
       "required": false
     },
@@ -10,7 +46,39 @@
       "required": false
     },
     {
+      "id": "exile_core:rainbow_oak_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:red_maple_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:skyroot_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:smogstem_bush_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:smogstem_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_mangrove_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_oak_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:twilight_swamp_oak_seed",
+      "required": false
+    },
+    {
+      "id": "exile_core:wigglewood_seed",
       "required": false
     },
     {

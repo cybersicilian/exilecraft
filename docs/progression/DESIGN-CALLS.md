@@ -3584,3 +3584,27 @@ this". Defaults, built:
    left out. Leaves wither at pressure 0.5, and withered leaves absorb 0.4 air a minute against living leaves' 1.5,
    so a dying forest stops cleaning the air. The three lines are defaults to tune in play (#1146).
 
+
+## Dynamic Trees in the other dimensions (#812, 30 Nov 2026)
+
+Ian: "dynamic trees EVERYWHERE", the Twilight Forest, the Aether, the Undergarden and Tinkers' slime islands included.
+
+1. **Every other dimension's woods are Exile Core species** (`tools/progression/generators/nature/dt_woods/`):
+   Twilight oak (with rainbow oak, swamp oak, large and giant oak on its branches), canopy (giant canopy, the spooky
+   forest's dead canopy), Twilight mangrove and darkwood; the Aether's skyroot and golden oak; the Undergarden's
+   smogstem, wigglewood and grongle (and their bushes); the Otherside's echo tree. Their static trees are removed by
+   `remove_static_trees/<mod>.json` biome modifiers (TF's giant trees are their own feature types, which no Dynamic
+   Trees canceller sees) and the biomes grow them through `trees/exile_core/world_gen/default.json`. Modded ground
+   is Dynamic Trees soil (Aether grass and dirt, deepturf and deepsoil, echo soil). Leaves without a sky need no light.
+2. **Golden oak keeps the Aether's felling:** its branches drop skyroot logs and, felled with a golden amber
+   harvester, 1-2 golden amber a log. The harvester tag holds only cut axes (#1307).
+3. **Kept static, each with a reason:** the magic trees (never generate; each grows a core block a branch cannot
+   host); huge mushrooms in TF and the Undergarden (mushrooms, not wood, as everywhere outside Dynamic Trees+'s two
+   biomes; #1306); the Aether's holiday tree (seasonal, presents), crystal island tree and gold dungeon golden oaks
+   (built by their feature or dungeon); TF hollow stumps (a log decoration); Tinkers' slime island trees (placed by the
+   island structure, which no biome rule reaches; #1305). The tree-typed ones are in
+   `#dynamictrees:feature_canceller_exclusions`.
+4. **Checked by** `tools/pack-audit/static_trees.py`, which now audits the Twilight Forest, Aether, Undergarden and
+   Otherside biomes too, counts trunk-provider giants as trees, and follows inline placed features to their configured
+   trees (it had missed the Aether's skyroot that way). Playtest points (TF structures, the dark forest canopy,
+   densities): #1308.
