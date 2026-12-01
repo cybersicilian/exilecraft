@@ -4631,7 +4631,9 @@ and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK
    since their heads are axe and blade; picks and the war pick count as PIERCING.
 6. **Pet gear is not rule 6.** Kobeko armor, including the iron, gold, diamond and netherite sets, stays as pet
    gear, gated by its metal's act.
-7. **Kill coins by act** (silver, gold, platinum), and only for player kills, as the bosses pay.
+7. **Kill money by worth, rising with danger** (#1500: no coin belongs to an act), only for player kills, as the bosses
+   pay: `exile_commons:coins` worth 300-600 copper (Skrythe), 400-800 (Ignathos), 600-1,000 (Rakoth), 1,500-3,000
+   (Leivekilth) and 5,000-10,000 (Rhyza). Starting numbers (don't block on balance).
 8. **Each monster spawns once per anchor; bounties are the only repeat (Ian, 2026-12-01: "Bounties only").** An anchor spawns its monster when its chunk generates, and the
    monster is persistent. Nothing respawns it. There is at most one anchor per 60x60-chunk cell, where the biome and
    ring fit, so there are several of each species across the world. Anchors never respawn. Repeat hunts come only from bounties:

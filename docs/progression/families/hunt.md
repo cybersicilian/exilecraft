@@ -40,8 +40,9 @@ Monster Hunter-style large monsters, plus the systems for fighting them:
   gives every live Tinkers and Exile Tinkers weapon one. Blades and axes are SLASHING. Hammers, the battlesign, the
   excavator and the plate shield are BLUNT. Picks, spears, javelins, shuriken and bows are PIERCING. Elements from
   Tinkers modifiers are #1471.
-- **Loot.** Each monster keeps upstream's part drops, and adds coins of its act when a player makes the kill: silver
-  at Acts 2-4, gold at 5, platinum at 8 (`loot_table/entities/*.json`).
+- **Loot.** Each monster keeps upstream's part drops, and pays money by worth when a player makes the kill
+  (`exile_commons:coins`, 300-600 copper for the Skrythe up to 5,000-10,000 for the Rhyza; no bead belongs to an act,
+  #1500) (`loot_table/entities/*.json`).
 - **Gear is prefabs** (rule 6). The five armor sets and five weapons each have a verb (listed in #1470), so they become
   Tinkers prefabs built from the monster's parts. Until then they stay live as `hook` rows, crafted at the Foundry.
   The Foundry is retired when they land. The vanilla-tier maces and spears are cut, replaced by Tinkers' warhammer
