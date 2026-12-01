@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mowziesmobs:umvuthana_mask_fury",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthana_mask_fear",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthana_mask_rage",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthana_mask_bliss",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthana_mask_misery",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthana_mask_faith",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:painted_acacia",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:thatch_block",
+      "required": false
+    }
+  ]
+}

@@ -42,7 +42,9 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                     JsonObject row = entry.getValue().getAsJsonObject();
                     String id = entry.getKey();
                     Commodity c = new Commodity(id, row.get("base_value").getAsLong(), row.get("daily_use").getAsDouble(),
-                            row.get("food").getAsBoolean(), Tier.valueOf(row.get("min_tier").getAsString().toUpperCase(Locale.ROOT)));
+                            row.get("food").getAsBoolean(), Tier.valueOf(row.get("min_tier").getAsString().toUpperCase(Locale.ROOT)),
+                            row.has("kind") ? CommodityKind.valueOf(row.get("kind").getAsString().toUpperCase(Locale.ROOT))
+                                    : CommodityKind.STAPLE);
                     TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(row.get("tag").getAsString()));
                     if (c.dailyUse() < 0 || !Double.isFinite(c.dailyUse())) throw new IllegalArgumentException("invalid daily_use " + id);
                     goods.add(c);

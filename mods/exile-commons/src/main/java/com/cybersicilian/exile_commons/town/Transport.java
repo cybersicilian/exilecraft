@@ -1,8 +1,6 @@
 package com.cybersicilian.exile_commons.town;
 
 import com.cybersicilian.exile_commons.economy.Market;
-import com.cybersicilian.exile_commons.economy.Commodity;
-import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Tier;
 import java.util.Map;
 import java.util.Set;
@@ -179,32 +177,7 @@ public final class Transport {
         return blocks;
     }
 
-    /** Move surplus stock toward a town below its target, sharing the link's daily cargo capacity. */
-    public static double trade(Link link, Market a, int populationA, Market b, int populationB,
-                               CommodityRegistry goods) {
-        if (!link.inRange()) return 0;
-        double remaining = link.built.cargoPerDay;
-        double delivered = 0;
-        for (Commodity commodity : goods.all()) {
-            double targetA = Market.target(commodity, populationA, 0);
-            double targetB = Market.target(commodity, populationB, 0);
-            double excessA = a.stock(commodity.id()) - targetA;
-            double excessB = b.stock(commodity.id()) - targetB;
-            Market source = excessA > 0 && excessB < 0 ? a : excessB > 0 && excessA < 0 ? b : null;
-            if (source == null) continue;
-            Market destination = source == a ? b : a;
-            double excess = source == a ? excessA : excessB;
-            double deficit = source == a ? -excessB : -excessA;
-            double sent = Math.min(remaining, Math.min(excess, deficit / (1 - link.built.loss)));
-            double received = sent * (1 - link.built.loss);
-            source.addStock(commodity.id(), -sent);
-            destination.addStock(commodity.id(), received);
-            remaining -= sent;
-            delivered += received;
-            if (remaining <= 0) break;
-        }
-        return delivered;
-    }
+    // Trade along a link, priced and tolled, is economy.trade.TownTrade (#1422).
 
     /** Goods that arrive when {@code units} are sent along a link today: capped by cargo, minus losses. */
     public static double deliver(Link link, double units) {
