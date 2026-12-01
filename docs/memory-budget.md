@@ -142,8 +142,11 @@ top sites) is spread out: vanilla world generation and lighting about half, Cele
 `CallbackInfoReturnable` 9% over many injects. No single site is worth a patch the way Gears n' Kinetics was.
 
 What else holds memory, and where it is tracked:
-- Block states, about 1 GB for 2.28 M states: the cuts left would remove content, so they are Ian's call (#1360:
-  Diagonal Fences 225 K states, Quark's vanilla posts 131 K, more Every Compat, Bakery's 25,728-state cooking pot).
+- Block states, about 1 GB for 2.28 M states. Ian's cuts of 1 Dec (#1360, DESIGN-CALLS item 19) take out about
+  555,000 of them, a quarter: Diagonal Fences (225,280), Quark's wooden posts (about 122,000) and Every Compat's
+  modded-wood Handcrafted benches, couches, fancy beds and tables (about 207,000). At 400 to 500 bytes a state that is
+  **about 220 to 280 MB** of live set, more where those blocks' models get baked. Bakery's 25,728-state cooking pot
+  stays (his call). The census (`logs/exile-blockstates.tsv`) after the next start shows the new total.
 - Mixin and ASM data kept after launch, about 130 MB, and eager entity renderers: ModernFix options that need a boot to
   try (#1361).
 - GeckoLib (74 MB) and AzureLib (81 MB) each keep every geo model and animation of their mods for the session

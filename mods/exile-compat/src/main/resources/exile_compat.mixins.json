@@ -28,7 +28,9 @@
     "unload.RegisterEventUnloadMixin",
     "electricity.BlockTexturesMixin",
     "butterflies.MoveToBlockGoalAccess",
-    "butterflies.RestSearchDelayMixin"
+    "butterflies.RestSearchDelayMixin",
+    "quark.SkipWoodenPostsMixin",
+    "quark.SkippedTagEntryMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",

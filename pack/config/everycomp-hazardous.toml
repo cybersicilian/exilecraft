@@ -114,6 +114,13 @@
 		# states (14% of the game). The entries file's post = false never took effect. Quark's vanilla posts stay.
 		"quark:post",
 		"quark:stripped_post",
+		# #1360 (Ian, 1 Dec: "More Every Compat trims"): Handcrafted's four costliest pieces, about 1,000 states each,
+		# made for 57 modded woods: 228 blocks, about 207,000 states. Handcrafted's own vanilla-wood benches, couches,
+		# fancy beds and tables stay, and modded woods keep every other Handcrafted piece.
+		"handcrafted:bench",
+		"handcrafted:couch",
+		"handcrafted:fancy_bed",
+		"handcrafted:table",
 	]
 
 [module]

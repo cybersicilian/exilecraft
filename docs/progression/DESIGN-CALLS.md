@@ -2736,6 +2736,19 @@ written at every server start) names the cost per mod. Defaults applied; each is
 18. **Launch flags for the heap** (#1358): `-XX:+UseStringDeduplication` and `-XX:SoftRefLRUPolicyMSPerMB=100` beside
     the code-cache flag, in the boot and client launch scripts and in `pack/README.md` for players. G1 then shares equal
     strings and drops soft caches unused for a minute or two on a full heap, instead of half an hour. Never `-Xmx`.
+19. **Three block-state cuts, Ian's call** (1 Dec, #1360; his answers to the coordinator's question cards: "Diagonal
+    Fences out", "Quark wood posts out", "More Every Compat trims", and the Bakery cooking pot left as it is).
+    - Diagonal Fences cut: 433 hidden blocks, 225,280 states. Item 1's reason to keep it (pens and paddocks) gave way
+      to the heap. A fence joined diagonally in an existing world was one of its blocks and is lost.
+    - Quark's wooden posts cut: 28 blocks, about 122,000 states (4,374 each). The module is off, and Exile Compat's
+      `QUARK_POSTS_OUT` keeps Quark from registering them (Quark registers a switched-off module's blocks anyway) and
+      counts tag entries for them as present, so `minecraft:mineable/axe` and Quark's other tags still load. Hearth and
+      Timber's beams are the wooden post. Undo: drop the enum entry and the config line.
+    - Every Compat makes no Handcrafted bench, couch, fancy bed or table for modded woods: about 1,000 states each,
+      228 blocks, about 207,000 states (`everycomp-hazardous.toml` entry sets). Handcrafted's own vanilla-wood pieces
+      stay, and modded woods keep Handcrafted's other eleven pieces. Chosen as the trim because these four held 76% of
+      Every Compat's Handcrafted states and nearly half of all its states; the next largest, Macaw's doors and roofs
+      for modded woods, are about 35,000 and 25,000 and stay.
 
 ## Ship and rail mods (30 Nov 2026)
 

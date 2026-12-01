@@ -125,6 +125,11 @@ public enum CompatPatch {
     EMI_SHARED_TAG_STACKS(Set.of("SharedTagValuesMixin", "UnshareMarkedStacksMixin", "UnshareCatalystsMixin"), Set.of(),
             Mods.EMI),
     /**
+     * Quark's wooden posts are never registered, and tag entries for them count as present (Ian, 1 Dec, #1360): 28
+     * blocks, 122,472 block states ({@code quark.SkippedPosts}).
+     */
+    QUARK_POSTS_OUT(Set.of("SkipWoodenPostsMixin", "SkippedTagEntryMixin"), Set.of(), Mods.QUARK),
+    /**
      * Blocks and items the ledger cuts in a kept mod are never registered, for each mod listed as enabled in
      * {@code config/exile_compat/unload.json} ({@code unload.CutIds}, #1106). Needs no other mod.
      */
@@ -186,6 +191,7 @@ public enum CompatPatch {
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
         public static final String JEI = "jei";
         public static final String EMI = "emi";
+        public static final String QUARK = "quark";
         public static final String MORE_CULLING = "moreculling";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";

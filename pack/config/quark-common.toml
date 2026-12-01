@@ -31,6 +31,9 @@
 	"Celebratory Lamps" = false
 	# Framed glass (plain and 16 colours, blocks and panes): Create's framed glass and Create: Framed's stained set are the ones (wave 3).
 	"Framed Glass" = false
+	# Wooden posts are cut for the 8 GB heap (Ian, 1 Dec, #1360): 4,374 block states each. Exile Compat's QUARK_POSTS_OUT
+	# also keeps Quark from registering them, since Quark registers a switched-off module's blocks anyway.
+	"Wooden Posts" = false
 
 	[building.compressed_blocks]
 		# Farmer's Delight's carrot, potato and beetroot crates are the ones (food family); Quark keeps only the crates FD lacks.

@@ -314,11 +314,11 @@ hash = "bb260dc08c64e8251a7513149d2a1f4fd845af980feec63f6d08460bdd98470d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "91babe1de95bb124fd521645fcd5c9beea67365dcb99b44cb0e6147adb3d6a28"
+hash = "48144d7f53edc024a4dafbcd8bcf6e3e7c74721c0404faafa5aa8a1c8797eb81"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "7c67848dc136810bcfd5d0c7a921e71fa6c9795784ecf5b46fc249281e8634d1"
+hash = "80a97c804d4cb30b7163b05f51784294237815c1954311fe896839ca77310a5c"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -518,7 +518,7 @@ hash = "3cbc806270915da4da1e8a3d44112deafc1628a66d3690f79647e03eadd7e666"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "cd511899db348f484809cea00b1c812e2335c0f28c99994f706102b3d55b08d1"
+hash = "4f5563889c929d7e0c27f563d5a44a3d32fa908e2b83b4d72a2c3dee72e5fbae"
 
 [[files]]
 file = "config/railways-server.toml"
@@ -1358,11 +1358,6 @@ metafile = true
 [[files]]
 file = "mods/delightful-creators.pw.toml"
 hash = "ead7e6467df904f9fa779c021cff62bbd87e7943f394beec63a7f1ee3a74e4d5"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-fences.pw.toml"
-hash = "632743d54d410c8b78fb92c94d8f3bb6a7a3faed45171f91e554877f94f82163"
 metafile = true
 
 [[files]]

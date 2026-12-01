@@ -4,8 +4,8 @@ quark,quark:*_vertical_slab,Vertical slabs,block,0,"Same as the slab it is cut f
 quark,quark:vertical_*_planks,Vertical planks,block,0,Planks at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 quark,quark:*_bookshelf,Variant bookshelves,block,0,Planks and books at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Room furniture (furniture/quark.json, shelf, study). Not in #c:bookshelves or #minecraft:enchantment_power_provider yet: requested"
 quark,quark:*_ladder,Variant ladders,block,0,Sticks of the wood at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
-quark,quark:*_post,Wooden posts,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
-quark,quark:stripped_*_post,Stripped posts,block,0,Stripped logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
+quark,quark:*_post,Wooden posts,block,-,Cut: 8 GB heap,,,,cut,config,hearth_and_timber:*_beam,"Ian, 1 Dec (#1360): 4,374 block states each, 122,472 for the set. Wooden Posts module off and never registered (Exile Compat QUARK_POSTS_OUT); Hearth and Timber's beams are the wooden post"
+quark,quark:stripped_*_post,Stripped posts,block,-,Cut: 8 GB heap,,,,cut,config,hearth_and_timber:*_beam,With the wooden posts (#1360)
 quark,quark:*_hedge,Hedges,block,0,Leaves and a log at the workbench,exile:workbench,construction,1,keep,none,,
 quark,quark:*_leaf_carpet,Leaf carpets,block,-,Cut,,,,cut,config,immersive_weathering:*_leaf_pile,Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off
 quark,quark:hollow_*,Hollow logs,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Twilight Forest also has hollow logs for vanilla woods: one per wood, requested of the twilight family"
