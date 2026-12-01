@@ -46,6 +46,7 @@ vanilla-plus blocks, but the pack ships them to both).
 | End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | |
 | Structures | YUNG's API + Better Dungeons, Mineshafts, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
 | Structures | Create: Let The Adventure Begin | 4.1.1 | Create-themed ruins and outposts | Needs Create (#4); fits the brass-and-copper look; loot routed through Exile Core later |
+| Water | Exile Wilderness (ours) | | Streams, lakes and their outlets from one plan; every water reaches the Boundary Seas | Replaced Streams Reflowing (Ian, 2026-12-01). [Water](#water), below |
 | Structures | Abridged | 2.0.2 | Eleven bridges over creeks, rivers and canyons; two keep a chest | Replaced YUNG's Bridges (Ian, 2026-11-29): one bridge family, with canyon spans YUNG's lacked. Loot rewrite and a Tectonic placement check are #596 |
 
 Left out, and why: When Dungeons Arise (huge medieval castles; a second architectural style that doesn't fit the
@@ -76,11 +77,54 @@ Terralith's until the tour says otherwise; any tuning goes in `datapacks/exile-w
 so no infinite water or lava sources before Act 7, and `pack/config/create-server.toml` sets Create's
 `hosePulleyBlockThreshold` to -1, so a hose pulley never treats a lake as infinite. This thread is the one owner of
 every infinite-fluid setting (agreed in the redundancy audit, #49). Wells, rain collectors and draining rivers are
-Exile Core's (#16).
+Exile Core's (#16). Streams and lakes are plain water too ([Water](#water)).
 
 **Climate and soil.** Exile Core owns them (#21): temperature and rainfall from biome, altitude, season (Serene
 Seasons) and pollution. World generation's part is that every biome Terralith adds gets a climate row; the ore and
 climate tables share one biome list so nothing is missing (#21 carries the list).
+
+## Water
+
+(#1578) Ian, 2026-12-01: "I'd like all bodies of water to ultimately connect and flow out into the boundary sea, though streams
+are allowed to go underground, or whatever to do this", then "rework streams reflowing into this system". Exile
+Wilderness plans the overworld's water as one drainage system (`world/drainage/`, the pure core in `geo/drainage/`
+with JUnit tests; data in `data/exile_wilderness/drainage/overworld.json`). It took Streams Reflowing's place: that
+mod planned streams one 768-block watershed at a time, so nothing tied its lakes and dead ends to the sea, and its code
+is closed (ARR, obfuscated), so this one is written from its public description, not its code.
+
+- **The plan.** On the first chunk that asks, the whole disc is read from the terrain noise on a 32-block grid (the
+  smooth initial density, as vanilla's aquifers read the surface, and the climate's humidity for rain), on all but two
+  cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; the asker waits.
+  A priority-flood from the sea past the land's circle gives every cell the water top it would stand at with every
+  basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
+- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` cells of it
+  has a stream, wider the more it carries (about 3 blocks at its head to 15 at the widest). A stream's water top is its
+  cell's ground less one, so it runs in a shallow bed; it never rises downstream.
+- **Lakes.** A basin holds a lake when a stream runs into it, or when it is at least `lake_depth` deep and `lake_cells`
+  across. A lake stands at its brim and spills out over its lowest pass, unless that is more than `lake_max_depth`
+  over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim.
+  Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
+  the land at that level.
+- **Underground.** Where a stream's planned top is more than `tunnel_cover` blocks below the ground it runs in a
+  tunnel with `headroom` of air; less than that, the ground is cut open over it. It comes out where the land falls
+  below its level again, as a spring in a hillside.
+- **Carving** (`DrainageFeature`, last of the top-layer step in every overworld biome; `Carve`). Each chunk carves its
+  own columns from the plan, so neighbours agree across their edge whichever generates first. Reaches are Bezier
+  curves through jittered cell nodes, bowed a little. Under standing water a stream only deepens the bed; open beds are
+  gravel, sand on sand, clay in patches. Water is never left against open air, a cave or lava off the plan: those are
+  sealed with the local ground, a low levee down to the ground under it. Where a stream steps down, the upper water is
+  set to flow, so the step falls. Frozen biomes freeze it. A column holding anything built is left alone.
+- **Currents** (`Currents`). In a stream, items, mobs, an empty boat and a swimming player are carried downstream at
+  `current`; a river runs the way its land drains. Fish and squid hold; lakes are still. A boat someone steers is not
+  pushed yet: its movement is the rider's own game's (#1581).
+- **Springs stay off.** Vanilla's water and lava springs are no-ops (`data/minecraft/worldgen/configured_feature/
+  spring_*.json`, moved from Streams Reflowing's data pack): fluids stay finite.
+- **Looking at it.** `/exile_wilderness drainage` gives the counts; `here` the cell you stand on (catchment, water,
+  how far to the sea); `nearest lake|stream|tunnel|sealed` the closest such place to go and see. The log reports how
+  long the reading took and how far the smooth surface strays from the full terrain.
+- **Not yet.** Streams and lakes have no names (the named rivers are still river biomes) and no river biome of their
+  own for fish and spawns (#485, #1582); our microbiome pools (kettle ponds, spring heads, warm springs, crater lakes)
+  are placed by chance and stand apart from the plan (#1580); not yet booted (#1579).
 
 ## Ores: one table, keyed to the acts
 

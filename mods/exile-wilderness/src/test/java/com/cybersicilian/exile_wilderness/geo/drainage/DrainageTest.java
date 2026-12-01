@@ -1,0 +1,202 @@
+package com.cybersicilian.exile_wilderness.geo.drainage;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.cybersicilian.exile_wilderness.geo.Seeded;
+import com.google.gson.JsonParser;
+import java.util.function.IntBinaryOperator;
+import org.junit.jupiter.api.Test;
+
+class DrainageTest {
+    private static final int SEA = 63;
+
+    private static DrainageGrid grid(int radius, int cell, IntBinaryOperator surface) {
+        DrainageGrid g = DrainageGrid.around(radius, cell, SEA, 2);
+        for (int j = 0; j < g.size(); j++) {
+            for (int i = 0; i < g.size(); i++) {
+                int k = g.index(i, j);
+                g.surface()[k] = g.sink(k) ? 40 : surface.applyAsInt((int) g.centre(i), (int) g.centre(j));
+            }
+        }
+        return g;
+    }
+
+    private static DrainageConfig config(double streamArea, int lakeMaxDepth) {
+        DrainageConfig d = DrainageConfig.DEFAULT;
+        return new DrainageConfig(true, 16, streamArea, d.dryFloor(), d.lakeDepth(), d.lakeCells(), lakeMaxDepth,
+                d.lakeMaxCells(), d.minHalf(), d.widthScale(), d.maxHalf(), d.tunnelCover(), d.headroom(), d.jitter(),
+                d.bow(), d.current());
+    }
+
+    /** A cone: highest in the middle, falling to the sea at the edge. Its rim gathers about r/2 cells of rain (12 at r 25). */
+    private static int cone(int x, int z) {
+        return SEA + (int) ((400 - Math.hypot(x, z)) / 8);
+    }
+
+    /** Every wet cell's way to the sea runs through wet cells, never rising. */
+    private static void assertDrains(DrainagePlan plan) {
+        DrainageGrid g = plan.grid();
+        for (int k = 0; k < g.cells(); k++) {
+            if (!plan.wet(k)) {
+                continue;
+            }
+            int c = k;
+            int steps = 0;
+            while (!plan.sea(c)) {
+                assertTrue(plan.wet(c), "a wet cell drains through a dry one at " + c);
+                int p = plan.parent(c);
+                if (!plan.sea(p)) {
+                    assertTrue(plan.level(p) <= plan.level(c), "water rises from " + c + " to " + p);
+                }
+                c = p;
+                assertTrue(++steps <= g.cells(), "a route that never reaches the sea");
+            }
+        }
+    }
+
+    @Test
+    void everyCellOfAConeDrainsToTheSea() {
+        DrainageGrid g = grid(400, 16, DrainageTest::cone);
+        DrainagePlan plan = DrainagePlan.solve(g, null, config(6, 12));
+        for (int k = 0; k < g.cells(); k++) {
+            if (!g.sink(k)) {
+                assertTrue(plan.stepsToSea(k) <= g.cells());
+                assertEquals(g.top(k), plan.fill(k), "a cone has no basins");
+            }
+        }
+        assertTrue(plan.stats.streamCells() > 0);
+        assertEquals(0, plan.stats.lakes());
+        assertDrains(plan);
+    }
+
+    @Test
+    void catchmentGrowsDownstream() {
+        DrainageGrid g = grid(400, 16, DrainageTest::cone);
+        DrainagePlan plan = DrainagePlan.solve(g, null, config(20, 12));
+        for (int k = 0; k < g.cells(); k++) {
+            int p = plan.parent(k);
+            if (p >= 0 && !g.sink(k) && !g.sink(p)) {
+                assertTrue(plan.catchment(p) > plan.catchment(k));
+            }
+        }
+    }
+
+    /** A crater: a rim at r 150, a bowl inside it, the land falling to the sea outside. */
+    private static int crater(int x, int z) {
+        double r = Math.hypot(x, z);
+        return r < 150 ? 90 + (int) (r / 15) : SEA + 40 - (int) ((r - 150) / 8);
+    }
+
+    @Test
+    void aCraterHoldsALakeThatSpillsOverItsRim() {
+        DrainageGrid g = grid(400, 16, DrainageTest::crater);
+        DrainagePlan plan = DrainagePlan.solve(g, null, config(1e9, 40));
+        int middle = g.index(g.cellOf(0), g.cellOf(0));
+        int brim = plan.fill(middle);
+        assertEquals(brim, plan.lake(middle), "the lake stands at its brim");
+        assertTrue(plan.wet(middle));
+        assertEquals(1, plan.stats.lakes());
+        assertEquals(0, plan.stats.sealedWaters());
+        assertDrains(plan);
+    }
+
+    @Test
+    void aBasinDeeperThanALakeMayStandDrainsUnderground() {
+        DrainageGrid g = grid(400, 16, DrainageTest::crater);
+        DrainagePlan plan = DrainagePlan.solve(g, null, config(1e9, 4));
+        int middle = g.index(g.cellOf(0), g.cellOf(0));
+        int floor = g.top(middle);
+        assertEquals(floor + 4, plan.lake(middle));
+        assertEquals(1, plan.stats.sealedWaters());
+        assertTrue(plan.stats.buriedCells() > 0, "the outflow tunnels through the rim");
+        assertDrains(plan);
+    }
+
+    @Test
+    void seaWaterShutInByLandKeepsSeaLevelAndDrainsUnderIt() {
+        // A pool below sea level in the middle of a high plateau.
+        DrainageGrid g = grid(400, 16, (x, z) -> Math.hypot(x, z) < 60 ? 50 : SEA + 30 - (int) (Math.hypot(x, z) / 20));
+        DrainagePlan plan = DrainagePlan.solve(g, null, config(1e9, 12));
+        int middle = g.index(g.cellOf(0), g.cellOf(0));
+        assertTrue(g.water(middle));
+        assertFalse(plan.sea(middle), "shut in: not level with the sea by any open way");
+        assertEquals(SEA - 1, plan.lake(middle));
+        assertTrue(plan.wet(middle));
+        for (int c = middle; !plan.sea(c); c = plan.parent(c)) {
+            assertEquals(SEA - 1, plan.level(c), "its way out runs at sea level");
+        }
+        assertDrains(plan);
+    }
+
+    @Test
+    void roughLandDrainsEverywhere() {
+        DrainageGrid g = grid(600, 16, (x, z) -> SEA + (int) (60 * Seeded.noise(7, x / 90.0, z / 90.0, 1)
+                + 25 * Seeded.noise(7, x / 30.0, z / 30.0, 2) - Math.hypot(x, z) / 12));
+        float[] rain = new float[g.cells()];
+        for (int k = 0; k < rain.length; k++) {
+            rain[k] = (float) Seeded.noise(9, g.col(k) / 7.0, g.row(k) / 7.0, 3);
+        }
+        DrainagePlan plan = DrainagePlan.solve(g, rain, config(12, 8));
+        assertTrue(plan.stats.lakes() > 0, "rough noise leaves basins");
+        assertTrue(plan.stats.streamCells() > 0);
+        assertDrains(plan);
+    }
+
+    @Test
+    void neighbouringChunksPaintTheSameColumns() {
+        DrainageGrid g = grid(400, 16, DrainageTest::crater);
+        Channel ch = new Channel(DrainagePlan.solve(g, null, config(4, 40)), 42);
+        Channel.Columns whole = ch.paint(-24, 136, 48, 48);
+        assertTrue(whole.any());
+        for (int bz = 0; bz < 3; bz++) {
+            for (int bx = 0; bx < 3; bx++) {
+                Channel.Columns part = ch.paint(-24 + bx * 16, 136 + bz * 16, 16, 16);
+                for (int z = 0; z < 16; z++) {
+                    for (int x = 0; x < 16; x++) {
+                        int wx = part.x0 + x;
+                        int wz = part.z0 + z;
+                        int a = whole.index(wx, wz);
+                        int b = part.index(wx, wz);
+                        assertEquals(whole.level[a], part.level[b]);
+                        assertEquals(whole.depth[a], part.depth[b]);
+                        assertEquals(whole.lake[a], part.lake[b]);
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    void aStreamIsPaintedAlongItsCourse() {
+        DrainageGrid g = grid(400, 16, DrainageTest::cone);
+        Channel ch = new Channel(DrainagePlan.solve(g, null, config(6, 12)), 3);
+        DrainagePlan plan = ch.plan();
+        int painted = 0;
+        for (int k = 0; k < g.cells(); k++) {
+            if (plan.wet(k) && !plan.sea(plan.parent(k))) {
+                double[] n = ch.node(k);
+                Channel.Columns c = ch.paint((int) Math.floor(n[0]) - 6, (int) Math.floor(n[1]) - 6, 13, 13);
+                boolean near = false;
+                for (int v : c.level) {
+                    near |= v != DrainagePlan.DRY && v <= plan.level(k);
+                }
+                assertTrue(near, "no water painted at the node of wet cell " + k);
+                painted++;
+            }
+        }
+        assertTrue(painted > 0);
+    }
+
+    @Test
+    void configReadsOnlyWhatItNames() {
+        DrainageConfig c = DrainageConfig.parse(JsonParser.parseString("{\"cell\": 48, \"stream_area\": 90}").getAsJsonObject());
+        assertEquals(48, c.cell());
+        assertEquals(90, c.streamArea());
+        assertEquals(DrainageConfig.DEFAULT.lakeMaxDepth(), c.lakeMaxDepth());
+        assertTrue(c.enabled());
+        assertArrayEquals(new double[] {0.8 + 0.9, 7.0}, new double[] {c.halfWidth(90), c.halfWidth(1e9)}, 1e-9);
+    }
+}

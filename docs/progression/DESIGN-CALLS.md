@@ -4999,3 +4999,28 @@ and bonuses (Core `crime/`; docs/progression/skills-niche-6.md carries the new w
     Retainer and bounty coin; Fill It In; Not Me); new items on #1552 (Firebomb and its radius, Fuse Trail, Plunder
     Sack and its slow); Legends systems on #1553 (First Pick, Trophy, Dread Name, Heirloom, Barrow King,
     Description, Stakeout, Trail).
+
+## Water drains to the Boundary Seas; Streams Reflowing replaced (#1578; 2026-12-01)
+
+Ian, 1 Dec: "all bodies of water to ultimately connect and flow out into the boundary sea, though streams are allowed
+to go underground", then "rework streams reflowing into this system". Calls made with defaults (design:
+`docs/worldgen.md` § Water):
+
+1. **One plan for the overworld's water, in Exile Wilderness.** Streams Reflowing planned streams per 768-block
+   watershed, so its lakes and dead ends never had to reach the sea; it left the pack and its two ledger rows are cuts
+   (`bosses.csv`). Its jobs (streams downhill, lakes at their own heights, a current to the sea, springs off) are the
+   drainage plan's (`nature.csv`, `mechanic:drainage`). One verb: *drain*.
+2. **Our own code, not a port.** Streams' jar is all rights reserved and forbids decompiling; it was written from its
+   public description and textbook hydrology (priority-flood, flow accumulation). If its author sends the source, it
+   may be read for ideas; the code stays ours.
+3. **Every water reaches the sea, by construction.** Each cell drains to the sea over its lowest pass; a basin either
+   holds a lake that spills over its brim or, when that would be deeper than 12 blocks or wider than 600 cells, a
+   shallower lake that drains under its rim. Shut-in sea-level water keeps sea level and drains under the land. A
+   stream more than 5 blocks under the ground runs in a tunnel with 2 blocks of air.
+4. **Streams by catchment**: 160 cells (32-block cells) of rain make a stream, less rain in dry climates; widths from
+   about 3 to 15 blocks. Tunable in `data/exile_wilderness/drainage/overworld.json` after the boot check (#1579).
+5. **Currents carry what floats** (items, mobs, empty boats, swimmers), not fish, and not yet a boat a player rides
+   (#1581). Lakes are still.
+6. **Fluids stay finite.** Streams are plain water and vanilla's springs stay off (moved from Streams' data pack).
+7. **Open:** microbiome pools join the plan (#1580); named streams, spring heads and river fish (#485, #1039,
+   #1582); generated outputs to regenerate (#1583).
