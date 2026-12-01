@@ -985,7 +985,7 @@
     },
     {
       "id": "chemlib:argon",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -1135,7 +1135,7 @@
     },
     {
       "id": "chemlib:beryllium",
-      "act": 0,
+      "act": 9,
       "change": "hide"
     },
     {
@@ -1711,7 +1711,7 @@
     },
     {
       "id": "chemlib:chromium",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -1857,7 +1857,8 @@
     {
       "id": "chemlib:copper_carbonate_dust",
       "act": 3,
-      "change": "hide"
+      "change": "recipe",
+      "station": "create:crushing_wheel"
     },
     {
       "id": "chemlib:copper_chloride",
@@ -2828,7 +2829,7 @@
     },
     {
       "id": "chemlib:magnesium",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
@@ -3111,7 +3112,7 @@
     },
     {
       "id": "chemlib:neon",
-      "act": 0,
+      "act": 7,
       "change": "hide"
     },
     {
@@ -3750,7 +3751,7 @@
     },
     {
       "id": "chemlib:radon",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -4358,7 +4359,7 @@
     },
     {
       "id": "chemlib:technetium",
-      "act": 0,
+      "act": 9,
       "change": "hide"
     },
     {
@@ -7239,7 +7240,7 @@
       "change": "recipe",
       "skill": "smithing",
       "level": 5,
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:coal_coke_block",
@@ -7847,19 +7848,19 @@
       "id": "tfmg:fireproof_brick",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:fireproof_brick_reinforcement",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:fireproof_bricks",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:fireproof_chemical_vat",
@@ -9699,7 +9700,7 @@
       "id": "tfmg:reinforced_fireproof_bricks",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:resistor",

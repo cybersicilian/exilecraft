@@ -70,8 +70,6 @@ complicated_bees,complicated_bees:royal_jelly,Royal jelly,item,2,Pressing royal 
 complicated_bees,complicated_bees:pollen,Pollen,item,2,Bees,,,,keep,none,,
 complicated_bees,complicated_bees:silk_wisp,Silk wisp,item,2,Pressing propolis,,,,keep,none,,"Three make string: a farmed fibre, not an ore"
 complicated_bees,complicated_bees:woven_mesh,Woven mesh,item,2,Nine silk wisps,exile:loom,tailoring,10,keep,none,,Now only for the silky upgrade (apiarist armor cut)
-complicated_bees,complicated_bees:waxed_stick,Waxed stick,item,2,Beeswax and a stick,,,,keep,none,,
-complicated_bees,complicated_bees:honeyed_stick,Honeyed stick,item,2,Honey and a stick,,,,keep,none,,
 complicated_bees,complicated_bees:pearl_shard,Pearl shard,item,8,Mysterious combs from End bees,,,,keep,none,,"Four make an ender pearl: an infinite source, fine from Act 8"
 complicated_bees,recipe:complicated_bees:shard_to_pearl,Shards to ender pearl,recipe,8,End bees,,,,keep,none,,
 complicated_bees,recipe:complicated_bees:string_from_silk,Silk to string,recipe,2,Crafting,,,,keep,none,,
@@ -84,8 +82,6 @@ complicated_bees,complicated_bees:ambrosia,Ambrosia,item,3,"Honey, pollen and ro
 complicated_bees,complicated_bees:apiary,Apiary,block,2,"Planks, Shardglass (glass panes until c:gems/shardglass has an item), silver and a comb; the Royal Comb from the Thrummother when Frontier lands",exile:carpentry_bench,farming,10,recipe,datapack,,Breeding opens at Act 2 (design). Frames show through a Shardglass window (R9 tag)
 complicated_bees,mechanic:apiary_royal_comb_gate,Apiary opened by the Royal Comb,mechanic,2,"The Thrummother, Waxen Hollow",,,,hook,core-hook,Exile Frontier's Royal Comb drop (#54),Until Frontier ships it the silver recipe gates the apiary
 complicated_bees,complicated_bees:frame,Frame,item,2,Sticks and string,,farming,10,keep,none,,
-complicated_bees,complicated_bees:waxed_frame,Waxed frame,item,2,Waxed sticks,,farming,10,keep,none,,
-complicated_bees,complicated_bees:honeyed_frame,Honeyed frame,item,2,Honeyed sticks,,farming,10,keep,none,,
 complicated_bees,complicated_bees:soothing_frame,Soothing frame,item,2,Royal jelly,,farming,15,keep,none,,
 complicated_bees,complicated_bees:restrictive_frame,Restrictive frame,item,2,Chain,,farming,15,keep,none,,
 complicated_bees,complicated_bees:cold_frame,Icy frame,item,2,Blue ice,,farming,15,keep,none,,Climate frame: shifts the hive's temperature
@@ -95,8 +91,6 @@ complicated_bees,complicated_bees:hot_frame,Hot frame,item,4,Nether brick and ma
 complicated_bees,complicated_bees:twisting_frame,Twisting frame,item,4,Soul sand,,farming,22,keep,none,,
 complicated_bees,complicated_bees:deadly_frame,Deadly frame,item,4,"Obsidian, crying obsidian, a skull",,farming,22,keep,none,,
 complicated_bees,complicated_bees:basic_upgrade,Basic upgrade,item,2,Propolis and planks,,farming,10,keep,none,,"Each upgrade must be a verb in the fork (where or how bees work), not only a rate"
-complicated_bees,complicated_bees:honeyed_upgrade,Honeyed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
-complicated_bees,complicated_bees:waxed_upgrade,Waxed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
 complicated_bees,complicated_bees:silky_upgrade,Silky upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
 complicated_bees,complicated_bees:royal_upgrade,Royal upgrade,item,3,"Basic upgrade, royal jelly",,farming,15,keep,none,,
 complicated_bees,complicated_bees:twisted_upgrade,Twisted upgrade,item,4,"Shroomlight, soul fire base",,farming,22,keep,none,,
@@ -269,12 +263,6 @@ exile_wilderness,exile_wilderness:wattle_fence*,Wattle fence and gate,block,0,Wi
 enhancedcelestials2core,mechanic:lunar_events,"Lunar events (blood, blue, harvest and super moons)",mechanic,0,"Overworld nights at random (blood moon 1 in 10, at least 4 nights apart)",,,,keep,none,,"Ian asked for it (2026-11-29). Blood moon doubles monster spawns and blocks sleep; harvest moon better harvests; blue moon luck. Fitted (#613, DESIGN-CALLS § Enhanced Celestials): more spawns, not an invasion; no notification text (text_components dropped); harvest moon doubles drops only"
 enhancedcelestials2core,mechanic:blue_moon_chest_loot,Blue moon luck rolls in vanilla chests,mechanic,0,Its luck pools in 16 vanilla chest tables,,,,loot,datapack,,Emptied: the pools added diamonds and enchanted diamond gear to dungeons and mineshafts at any act (enhancedcelestials2core append_loot_tables overrides in the data pack)
 exile_core,mechanic:exile_core:rockhounding,Rockhounding,mechanic,0,"Breaking stone or ore by hand with a pick, by depth band and biome",,mining,1,keep,none,,"#315: exile/specimens table, first find pays Mining XP once; specimens are decor"
-exile_core,exile_core:pyrite_cube,Pyrite Cube,block,0,"A specimen: Overworld stone, y -32 to 64, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
-exile_core,exile_core:quartz_point,Quartz Point,block,0,"A specimen: Overworld stone, y 0 to 128, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
-exile_core,exile_core:malachite,Malachite,block,0,"A specimen: Copper ore, y -16 to 112, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
-exile_core,exile_core:geode_nodule,Geode Nodule,block,0,"A specimen: Overworld stone below y 0, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
-exile_core,exile_core:fossil,Fossil,block,0,"A specimen: Sandstone, y 0 to 128, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
-exile_core,exile_core:beryl_crystal,Beryl Crystal,block,0,"A specimen: Mountain stone above y 64, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
 butterflies,butterflies:butterfly_net_fireproof,Fireproof Butterfly Net,item,4,A net and magma cream,,farming,22,keep,none,,"verb: held: the fireproof net, catches lava moths (code); Catches lava moths in the Nether; a plain net burns"
 autumnity,mechanic:autumn_biomes,Maple forest and pumpkin fields,mechanic,1,"Settling ring (1,200 to 3,000 blocks): Blueprint's biome slice, kept to the ring by Exile Wilderness",,exploration,5,worldgen,datapack,,"Blueprint places them in a cold, low-weirdness niche of one slice in six (autumnity:autumn, weight 20 of 120) over Terralith's map, which keeps every other column; the ring layer allows them from the Settling ring and guarantees two maple forest anchors (rings/overworld.json). Their trees are static Autumnity maples until a Dynamic Trees species exists (nature hook 10)"
 autumnity,mechanic:maple_trees_in_vanilla_forests,Maples and spotted maples in vanilla forests,mechanic,-,Removed: the biome modifiers are neoforge:none,,,,cut,datapack,autumnity:maple_forest,"They added static trees to Dynamic Trees' forests, flower forests, windswept forests, dark forests and taiga (Act 0); maples now grow only in their own biome"

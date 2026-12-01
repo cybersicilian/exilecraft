@@ -197,7 +197,6 @@ botania,botania:*vinculotus*,"Vinculotus (with petite, floating, potted)",block,
 botania,botania:*_motif,"Daybloom, Nightshade and Hydroangeas motifs (decor)",block,3,petals in the apothecary,botania:petal_apothecary,farming,15,keep,datapack,,Decorative flowers with no function
 botania,botania:mana_powder,Mana Powder,item,3,dye or a mana dust source in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:mana_string,Mana String,item,3,string in a pool,botania:mana_pool,,,keep,datapack,,
-botania,botania:manaweave_cloth,Manaweave Cloth,item,3,mana string,exile:loom,tailoring,15,keep,datapack,,
 botania,botania:mana_pearl,Mana Pearl,item,3,an ender pearl in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:mana_quartz,Mana Quartz,item,4,Nether quartz in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:manasteel_ingot,Manasteel Ingot,item,4,steel (Act 4) in a mana pool,botania:mana_pool,arcana,22,recipe,datapack,,"Was iron; steel puts it at Act 4. Metal kept as a material (rule 5). Exile Tinkers material exile_tinkers:manasteel, trait Manaborne: wear paid from carried mana (#766)"

@@ -179,10 +179,14 @@ def read_rows():
             if missing:
                 errors.append(f"{fam}: missing columns {missing}")
                 continue
+            seen = {}  # row -> its first line: an exact repeat is a union-merge leftover (#1286)
             for n, r in enumerate(rd, start=2):
                 r = {k: (v or "").strip() for k, v in r.items() if k}
-                r["_family"], r["_line"] = fam, n
                 where = f"{fam}.csv:{n}"
+                first = seen.setdefault(tuple(r.values()), n)
+                if first != n:
+                    errors.append(f"{where}: repeats line {first} exactly; keep one")
+                r["_family"], r["_line"] = fam, n
                 for c in REQUIRED:
                     if not r.get(c):
                         errors.append(f"{where}: empty {c}")
