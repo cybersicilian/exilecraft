@@ -172,14 +172,22 @@ export function solveDrainage(grid) {
     }
   }
 
+  const flooded = (k) => lake[k] !== DRY && (top[k] < lake[k] || water[k] === 1);
+  const heads = oneOutlet(N, parent, order, popped, basin, flooded);
+  acc.fill(0);
+  for (const c of heads) {
+    if (parent[c] === SEA_PARENT) continue;
+    acc[c] += Math.max(DRAIN.dryFloor, rain[c]) * (area ? area[c] : 1);
+    acc[parent[c]] += acc[c];
+  }
+
   // Water tops, from the heads down: a stream never rises downstream.
   const level = new Int32Array(n).fill(DRY);
   const inflow = new Int32Array(n).fill(DRY);
   const fedCell = new Uint8Array(n);
   const kind = new Uint8Array(n); // 0 dry, 1 sea, 2 lake, 3 stream, 4 buried stream
   const stats = { streams: 0, lakes, lakeCells: 0, buried: 0 };
-  for (let q = popped - 1; q >= 0; q--) {
-    const c = order[q];
+  for (const c of heads) {
     if (parent[c] === SEA_PARENT || fill[c] <= sea) {
       if (top[c] < seaLevel) kind[c] = 1;
       continue;
@@ -204,6 +212,100 @@ export function solveDrainage(grid) {
     fedCell[p] = 1;
   }
   return { parent, fill, acc, level, lake, kind, sealedBasin, stats };
+}
+
+/**
+ * Gives every lake one outlet. The flood crosses a filled basin in straight first-in first-out lines to its spill, so
+ * left alone each cell on a lake's spill side starts its own line, and a lake that stands below its brim (capped deep
+ * or wide) pours out as a sheet of parallel streams. Instead: each pool drains out at the cell the flood reached
+ * first; the way from there to the spill keeps the flood's parents; the pool's other cells run to that outlet; and
+ * the basin's dry ground runs down into the pool. Re-points `parent` in place and returns the cells with every cell
+ * before its parent (heads first), for the passes that gather downstream.
+ */
+function oneOutlet(N, parent, order, popped, basin, flooded) {
+  const n = N * N;
+  const rank = new Int32Array(n).fill(-1);
+  for (let q = 0; q < popped; q++) rank[order[q]] = q;
+  const pool = new Int32Array(n).fill(-1); // the pool's outlet, for flooded cells
+  const keep = new Uint8Array(n);
+  const queue = new Int32Array(n);
+  const near = (k, visit) => {
+    const i = k % N;
+    const j = (k / N) | 0;
+    for (let dj = -1; dj <= 1; dj++) {
+      for (let di = -1; di <= 1; di++) {
+        const a = i + di;
+        const b = j + dj;
+        if ((di || dj) && a >= 0 && b >= 0 && a < N && b < N) visit(b * N + a);
+      }
+    }
+  };
+  for (let s = 0; s < n; s++) {
+    if (pool[s] >= 0 || !flooded(s) || rank[s] < 0) continue;
+    // the pool's cells, then its outlet: the one the flood reached first
+    let qt = 0;
+    queue[qt++] = s;
+    pool[s] = s;
+    for (let qh = 0; qh < qt; qh++) {
+      near(queue[qh], (nb) => {
+        if (pool[nb] < 0 && flooded(nb) && rank[nb] >= 0) {
+          pool[nb] = s;
+          queue[qt++] = nb;
+        }
+      });
+    }
+    let out = s;
+    for (let q = 0; q < qt; q++) if (rank[queue[q]] < rank[out]) out = queue[q];
+    // the way out keeps its parents; the pool runs to the outlet
+    for (let p = parent[out]; p >= 0 && basin[p] === basin[out] && !flooded(p) && !keep[p]; p = parent[p]) keep[p] = 1;
+    for (let q = 0; q < qt; q++) pool[queue[q]] = -1;
+    let h = 0;
+    let t = 0;
+    queue[t++] = out;
+    pool[out] = out;
+    while (h < t) {
+      const k = queue[h++];
+      near(k, (nb) => {
+        if (pool[nb] < 0 && flooded(nb) && rank[nb] >= 0) {
+          pool[nb] = out;
+          parent[nb] = k;
+          queue[t++] = nb;
+        }
+      });
+    }
+  }
+  // the basin's dry ground runs down into its pool, nearest first
+  const seen = new Uint8Array(n);
+  let t = 0;
+  for (let k = 0; k < n; k++) {
+    if (pool[k] >= 0) {
+      seen[k] = 1;
+      queue[t++] = k;
+    }
+  }
+  for (let h = 0; h < t; h++) {
+    const k = queue[h];
+    near(k, (nb) => {
+      if (seen[nb] || keep[nb] || basin[nb] !== basin[k] || rank[nb] < 0) return;
+      seen[nb] = 1;
+      parent[nb] = k;
+      queue[t++] = nb;
+    });
+  }
+  // heads first: a cell once all that drains into it is placed
+  const kids = new Int32Array(n);
+  for (let q = 0; q < popped; q++) {
+    const p = parent[order[q]];
+    if (p >= 0) kids[p]++;
+  }
+  const heads = new Int32Array(popped);
+  let m = 0;
+  for (let q = 0; q < popped; q++) if (kids[order[q]] === 0) heads[m++] = order[q];
+  for (let q = 0; q < m; q++) {
+    const p = parent[heads[q]];
+    if (p >= 0 && --kids[p] === 0) heads[m++] = p;
+  }
+  return heads;
 }
 
 /** A stream's half width in blocks for its catchment (cells of full rain). */

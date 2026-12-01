@@ -9,6 +9,14 @@ import { SPHERE_R, toSphere, arc } from './sphere.js';
 
 export const SEA = 63;
 export const MOUNTAIN_Y = 150;
+/**
+ * The land's tuning against the 2026-12-01 export of the real generator (pack-run/worldmap, seed 7345393490440590965):
+ * 60% sea inside the land's circle (by ring 39, 57, 71, 65 and 51% from the Wake out), a few great continents among
+ * islands; land Y 76 at the median, 171 at the 90th percentile, 14% of it at 150 and over; sea floor 25 at the median.
+ * `sea` is the share of the ball that is sea; each seed's offset is set to meet it (Tectonic's continents are tuned
+ * the same way for any seed, and a field on a ball this small swings more from seed to seed than on the flat map).
+ */
+export const CONTINENTS = { sea: 0.62, amp: 2.2, foundry: 0.85, depth: 70, floor: -10, rise: 45, peaks: 250 };
 
 // kind feeds region naming: wood, marsh, snow, waste, downs, range, fells
 const F = (id, name, ring, T, H, kind, color, opts = {}) => ({ id, name, ring, T, H, kind, color, high: !!opts.high, gating: !!opts.gating });
@@ -74,10 +82,35 @@ export const WATER = {
 export function makeTerrain(seed) {
   const s = seed32(seed);
 
-  /** Continentalness at sphere point p, r from the Foundry: eased to deep ocean over the shore band, sea past it. */
+  /** The field before its offset; the Foundry stands on land, in a Wake still part sea. */
+  function rawContinent(p, r) {
+    const c = fbm3(s, p, 2600, 5, 101) * CONTINENTS.amp + 0.1 * valueNoise3(s, p[0], p[1], p[2], 900, 109);
+    return c + CONTINENTS.foundry * (1 - smoothstep(300, 1400, r));
+  }
+
+  /** The offset that makes CONTINENTS.sea of the ball inside the shore band sea, from evenly spread points. */
+  function seaOffset() {
+    const M = 4000;
+    const v = [];
+    for (let i = 0; i < M; i++) {
+      const y = 1 - (2 * (i + 0.5)) / M;
+      const r = SPHERE_R * Math.acos(y);
+      if (r >= LAND_R - SHORE) continue;
+      const a = i * 2.399963229728653;
+      const q = Math.sqrt(1 - y * y) * SPHERE_R;
+      v.push(rawContinent([q * Math.cos(a), y * SPHERE_R, q * Math.sin(a)], r));
+    }
+    v.sort((a, b) => a - b);
+    return -0.11 - v[Math.floor(CONTINENTS.sea * (v.length - 1))];
+  }
+  const offset = seaOffset();
+
+  /**
+   * Continentalness at sphere point p, r from the Foundry: eased to deep ocean over the shore band, sea past it.
+   * Tuned to the pack by CONTINENTS.
+   */
   function continentAt(p, r) {
-    let c = fbm3(s, p, 2600, 5, 101) * 1.25 + 0.2 + 0.1 * valueNoise3(s, p[0], p[1], p[2], 900, 109);
-    c += 0.45 * (1 - smoothstep(600, 2000, r)); // the Foundry stands on land: the Wake is never drowned
+    let c = rawContinent(p, r) + offset;
     const t = smoothstep(LAND_R - SHORE, LAND_R, r);
     c += (-0.47 - c) * t;
     if (r >= LAND_R) c = Math.min(c, -0.6);
@@ -87,15 +120,15 @@ export function makeTerrain(seed) {
   /** Surface Y at sphere point p (sea level 63). */
   function heightAt(p, r) {
     const c = continentAt(p, r);
-    if (c < -0.11) return SEA - 6 - (-0.11 - c) * 70;
+    if (c < -0.11) return Math.max(CONTINENTS.floor, SEA - 6 - (-0.11 - c) * CONTINENTS.depth);
     let mountains = 0; // only where the continent rises far enough to carry them (the noise is the costly part)
     if (c > 0.08) {
       const e = fbm3(s, p, 1800, 4, 202);
-      const m = smoothstep(0.08, 0.5, c) * smoothstep(-0.15, 0.35, -e);
-      if (m > 0) mountains = m * ridged3(s, p, 1500, 5, 303) * 205;
+      const m = smoothstep(0.08, 0.5, c) * smoothstep(-0.3, 0.2, -e);
+      if (m > 0) mountains = m * ridged3(s, p, 1500, 5, 303) * CONTINENTS.peaks;
     }
     const hills = fbm3(s, p, 360, 3, 404) * 14 * smoothstep(-0.11, 0.12, c); // coasts shelve gently, so bays stay open
-    return clamp(SEA + 2 + (c + 0.11) * 55 + hills + mountains, SEA - 4, 318);
+    return clamp(SEA + 2 + (c + 0.11) * CONTINENTS.rise + hills + mountains, SEA - 4, 318);
   }
 
   /** Temperature and humidity in [0, 1] at sphere point p; altitude cools. */
@@ -167,7 +200,9 @@ export function placeAnchors(rings, terrain) {
           const y = terrain.height(x, z);
           if (y < SEA) return null;
           const [T, H] = terrain.climate(x, z, f.high ? Math.max(y, MOUNTAIN_Y) : Math.min(y, 110));
-          const score = 1 - Math.sqrt(dist2(f, T, H)) + (0.05 * ((id * 7919 + fi * 31) % 97)) / 97;
+          // a mountain family only takes on high ground, so it ranks cells whose centre stands high first
+          const low = f.high && y < MOUNTAIN_Y ? 1 + (MOUNTAIN_Y - y) / 100 : 0;
+          const score = 1 - Math.sqrt(dist2(f, T, H)) - low + (0.05 * ((id * 7919 + fi * 31) % 97)) / 97;
           return { id, x, z, score };
         })
         .filter(Boolean)

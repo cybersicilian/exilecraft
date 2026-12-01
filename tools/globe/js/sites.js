@@ -183,6 +183,7 @@ function planRoad(world, g, from, to, scratch) {
         const bj = aj + dj;
         if (bi < 0 || bj < 0 || bi >= N || bj >= N) continue;
         const b = bj * N + bi;
+        if (water[b]) continue; // never out over the sea
         const d = F.len(a, di, dj); // the step's true length on the ball
         const rise = y(b) - y(a);
         let c = d + (rise * rise) / 4;
@@ -229,8 +230,59 @@ function chaikin(pts, passes) {
   return p;
 }
 
-/** Links between towns that trade: hubs and hamlets joined by a spanning tree, each steading to its nearest bigger town. */
-function linkTowns(placed) {
+/**
+ * Each cell's landmass: connected ground, with lakes and rivers counted as part of the land they lie in (a road may
+ * bridge them), split only by sea-level water. -1 at sea.
+ */
+function landmasses(world) {
+  const { N, water } = world;
+  const n = N * N;
+  const sea = (k) => water[k] === 1; // sea-level water, open or shut in by land
+  const land = new Int32Array(n).fill(-1);
+  const queue = new Int32Array(n);
+  for (let s = 0; s < n; s++) {
+    if (land[s] >= 0 || sea(s)) continue;
+    let qt = 0;
+    queue[qt++] = s;
+    land[s] = s;
+    for (let qh = 0; qh < qt; qh++) {
+      const k = queue[qh];
+      const i = k % N;
+      const j = (k / N) | 0;
+      for (let dj = -1; dj <= 1; dj++) {
+        for (let di = -1; di <= 1; di++) {
+          const a = i + di;
+          const b = j + dj;
+          if ((!di && !dj) || a < 0 || b < 0 || a >= N || b >= N) continue;
+          const nb = b * N + a;
+          if (land[nb] < 0 && !sea(nb)) {
+            land[nb] = s;
+            queue[qt++] = nb;
+          }
+        }
+      }
+    }
+  }
+  return land;
+}
+
+/**
+ * Links between towns that trade: on each landmass, hubs and hamlets joined by a spanning tree, and each steading to
+ * its nearest bigger town there. Roads never cross the sea; an island's towns keep to their island.
+ */
+function linkTowns(placed, land) {
+  const links = [];
+  const byLand = new Map();
+  for (const p of placed) {
+    const id = land[p.k];
+    if (!byLand.has(id)) byLand.set(id, []);
+    byLand.get(id).push(p);
+  }
+  for (const towns of byLand.values()) links.push(...linkOneLand(towns));
+  return links;
+}
+
+function linkOneLand(placed) {
   const big = placed.filter((p) => p.size !== 'steading');
   const links = [];
   const inTree = new Set([0]);
@@ -266,7 +318,7 @@ function layRoads(world, g, placed) {
   const n = world.N * world.N;
   const scratch = { gs: new Float64Array(n), came: new Int32Array(n), stamp: new Uint32Array(n), heap: new FloatHeap(1 << 16), tick: 0 };
   const roads = [];
-  for (const [a, b] of linkTowns(placed)) {
+  for (const [a, b] of linkTowns(placed, landmasses(world))) {
     const road = planRoad(world, g, a.k, b.k, scratch);
     if (road) roads.push({ a: a.name, b: b.name, ...road });
   }
