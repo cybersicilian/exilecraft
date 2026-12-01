@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
 import com.cybersicilian.exile.rules.spellcraft.Casting;
+import com.cybersicilian.exile.rules.spellcraft.Check;
 import com.cybersicilian.exile.rules.spellcraft.DeckCard;
+import com.cybersicilian.exile.rules.spellcraft.LogicCard;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -26,7 +28,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The deck's items and the data they carry (docs/progression/spellcraft.md, Cards and decks). The test wand holds its
  * cards in vanilla's {@code minecraft:container} component and its place in the deck in {@link #STATE}; a deck card is
- * one item whose kind is {@link #KIND}; a found card's charges are {@link #CHARGES}. Neither item is in a creative tab
+ * one item whose kind is {@link #KIND}; a logic card carries its check in {@link #LOGIC}; a found card's charges are {@link #CHARGES}. Neither item is in a creative tab
  * or a recipe: they are the test vessel until Exile Tinkers' wands and the card sources land (#552's follow-ups).
  */
 public final class DeckItems {
@@ -59,6 +61,24 @@ public final class DeckItems {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<DeckCard>> KIND =
             COMPONENTS.registerComponentType("deck_card", b -> b.persistent(KIND_CODEC)
                     .networkSynchronized(ByteBufCodecs.VAR_INT.map(i -> DeckCard.values()[i], DeckCard::ordinal)));
+    static final Codec<LogicCard> LOGIC_CODEC = RecordCodecBuilder.create(i -> i.group(
+            enumCodec(LogicCard.Kind.class).fieldOf("kind").forGetter(LogicCard::kind),
+            enumCodec(Check.class).fieldOf("check").forGetter(LogicCard::check),
+            Codec.BOOL.fieldOf("inverted").forGetter(LogicCard::inverted),
+            Codec.INT.fieldOf("count").forGetter(LogicCard::count)).apply(i, LogicCard::new));
+    static final StreamCodec<ByteBuf, LogicCard> LOGIC_STREAM = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT.map(i -> LogicCard.Kind.values()[i], LogicCard.Kind::ordinal), LogicCard::kind,
+            ByteBufCodecs.VAR_INT.map(i -> Check.values()[i], Check::ordinal), LogicCard::check,
+            ByteBufCodecs.BOOL, LogicCard::inverted, ByteBufCodecs.VAR_INT, LogicCard::count, LogicCard::new);
+
+    /** An enum as its lower-case name. */
+    static <E extends Enum<E>> Codec<E> enumCodec(Class<E> type) {
+        return Codec.STRING.xmap(s -> Enum.valueOf(type, s.toUpperCase(Locale.ROOT)), e -> e.name().toLowerCase(Locale.ROOT));
+    }
+
+    /** A logic card's kind, check, setting and count (#1477). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<LogicCard>> LOGIC =
+            COMPONENTS.registerComponentType("logic_card", b -> b.persistent(LOGIC_CODEC).networkSynchronized(LOGIC_STREAM));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Casting.Charges>> CHARGES =
             COMPONENTS.registerComponentType("card_charges", b -> b.persistent(CHARGES_CODEC).networkSynchronized(
                     StreamCodec.composite(ByteBufCodecs.VAR_INT, Casting.Charges::left,
@@ -70,6 +90,9 @@ public final class DeckItems {
     public static final DeferredItem<DeckCardItem> DECK_CARD = ITEMS.registerItem("deck_card", DeckCardItem::new,
             new Item.Properties().stacksTo(16));
 
+    public static final DeferredItem<LogicCardItem> LOGIC_CARD = ITEMS.registerItem("logic_card", LogicCardItem::new,
+            new Item.Properties().stacksTo(16));
+
     public static void init(IEventBus modBus) {
         ITEMS.register(modBus);
         COMPONENTS.register(modBus);
@@ -79,6 +102,13 @@ public final class DeckItems {
     public static ItemStack deckCard(DeckCard kind) {
         ItemStack s = new ItemStack(DECK_CARD.get());
         s.set(KIND.get(), kind);
+        return s;
+    }
+
+    /** A blank logic card of this kind: Foe, plain, and Repeat at two. */
+    public static ItemStack logicCard(LogicCard card) {
+        ItemStack s = new ItemStack(LOGIC_CARD.get());
+        s.set(LOGIC.get(), card);
         return s;
     }
 

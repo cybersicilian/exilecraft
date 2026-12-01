@@ -41,11 +41,12 @@ public final class Vessel {
 
     /**
      * Whether {@code card} can be laid at the end of {@code laid}. A school crystal takes only cards whose words are
-     * all its school or school-less ({@code hollowSeal} lifts that, the Act 10 accessory). Deck cards open by act.
+     * all its school or school-less ({@code hollowSeal} lifts that, the Act 10 accessory). Deck and logic cards open by act.
      */
     public static Optional<Refusal> accepts(Stats wand, List<Card> laid, Card card, int act, boolean hollowSeal) {
         if (laid.size() >= wand.crystal().capacity()) return Optional.of(Refusal.FULL);
         if (card instanceof DeckCard d && d.openAct() > act) return Optional.of(Refusal.NOT_YET);
+        if (card instanceof LogicCard l && l.openAct() > act) return Optional.of(Refusal.NOT_YET);
         if (card instanceof Card.Payload p && !hollowSeal && wand.crystal().school().isPresent()) {
             School s = wand.crystal().school().get();
             if (p.schools().stream().anyMatch(x -> x != s)) return Optional.of(Refusal.WRONG_SCHOOL);
