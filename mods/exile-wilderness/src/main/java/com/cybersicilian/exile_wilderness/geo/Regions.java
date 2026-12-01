@@ -14,7 +14,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * claims spread across plains and along valleys and stop at rivers, shores and steep rises. Sites stand at seeded,
  * uneven spacing (RegionSites), so regions run from sliver valleys and single-cell islands to broad plains. A cell
  * joins whichever site claims its centre and splits by ring, so a region is a clump of whole cells (its edge is
- * where the biomes change) and never crosses a ring border. A region's terrain is read from a grid of probes.
+ * where the biomes change) and never crosses a ring border; RegionClaims keeps each clump in one piece, handing a
+ * stray piece to the neighbour it touches. A region's terrain is read from probes over its own cells.
  */
 public final class Regions {
     /** Ground for callers with no terrain: open and level everywhere, so growth is plain weighted distance. */
@@ -46,6 +47,8 @@ public final class Regions {
     private final RegionGrowth growth;
     private final Map<Long, Region.Key> keys = new ConcurrentHashMap<>();
     private final Map<Long, Site> settled = new ConcurrentHashMap<>();
+    private final Map<Long, Site> owners = new ConcurrentHashMap<>();
+    private final RegionClaims claims;
 
     /** As below, on level open ground: sites still stand unevenly, but claims ignore the terrain. */
     public Regions(long seed, Cells cells, int size, int grid) {
@@ -63,6 +66,7 @@ public final class Regions {
         this.grid = Math.max(3, grid);
         this.sites = new RegionSites(seed, size);
         this.growth = new RegionGrowth(seed, terrain, Math.max(16, size / 10), size * 5 / 2);
+        this.claims = new RegionClaims(cells, growth, this::owner);
     }
 
     public Cells cells() {
@@ -89,8 +93,9 @@ public final class Regions {
         Region.Key k = keys.get(ck);
         if (k == null) {
             double[] c = cells.centre(cell);
-            Site s = owner(growth.tileOf(c[0]), growth.tileOf(c[1]));
-            k = new Region.Key(s.sx(), s.sz(), cells.ringOf(cell));
+            int ring = cells.ringOf(cell);
+            Site s = claims.resolve(owner(growth.tileOf(c[0]), growth.tileOf(c[1])), cell, ring);
+            k = new Region.Key(s.sx(), s.sz(), ring);
             if (keys.size() > KEY_CACHE) {
                 keys.clear();
             }
@@ -106,6 +111,19 @@ public final class Regions {
 
     /** The site that claims a tile most cheaply; ties go to the lower slot, so the answer never depends on order. */
     private Site owner(int tx, int tz) {
+        long key = RegionGrowth.spread(tx, tz);
+        Site s = owners.get(key);
+        if (s == null) {
+            s = cheapest(tx, tz);
+            if (owners.size() > KEY_CACHE) {
+                owners.clear();
+            }
+            owners.put(key, s);
+        }
+        return s;
+    }
+
+    private Site cheapest(int tx, int tz) {
         double cx = (tx + 0.5) * growth.tile();
         double cz = (tz + 0.5) * growth.tile();
         List<Site> near = new ArrayList<>(sites.near(cx, cz, growth.reach() + growth.tile(), this::settledSite));
@@ -162,43 +180,35 @@ public final class Regions {
     }
 
     /**
-     * The region's probes: a grid as fine as the old kilometre lattice's over everything its site could claim,
-     * keeping the points that fall in it; then, for a small region, a finer grid over what the first found.
+     * The region's probes: points of its home cells (RegionClaims) about as far apart as the old kilometre lattice's
+     * grid, or closer for a small region until there are grid of them, or all of them. Reads only its own land.
      */
     public List<Sample> samples(Region.Key key, Terrain terrain) {
-        double[] s = site(key.sx(), key.sz());
-        double step = 2.0 * size / (grid - 1);
-        int reach = growth.reach();
-        List<Sample> out = probe(key, terrain, s[0] - reach, s[1] - reach, s[0] + reach, s[1] + reach, step);
-        if (out.size() >= grid) {
-            return out;
+        Site site = settledSite(key.sx(), key.sz());
+        List<Long> points = claims.points(site, key.ring());
+        int stride = Math.max(1, (int) Math.round(2.0 * size / (grid - 1) / claims.pitch()));
+        List<Long> picked = pick(points, stride);
+        while (picked.size() < grid && stride > 1) {
+            stride = Math.max(1, stride / 2);
+            picked = pick(points, stride);
         }
-        double x0 = s[0] - reach;
-        double z0 = s[1] - reach;
-        double x1 = s[0] + reach;
-        double z1 = s[1] + reach;
-        if (!out.isEmpty()) {
-            x0 = out.stream().mapToInt(Sample::x).min().orElseThrow() - step;
-            z0 = out.stream().mapToInt(Sample::z).min().orElseThrow() - step;
-            x1 = out.stream().mapToInt(Sample::x).max().orElseThrow() + step;
-            z1 = out.stream().mapToInt(Sample::z).max().orElseThrow() + step;
-        }
-        List<Sample> fine = probe(key, terrain, x0, z0, x1, z1, step / 4);
-        return fine.isEmpty() ? out : fine;
-    }
-
-    private List<Sample> probe(Region.Key key, Terrain terrain, double x0, double z0, double x1, double z1, double step) {
         List<Sample> out = new ArrayList<>();
-        for (double fx = x0; fx <= x1; fx += step) {
-            for (double fz = z0; fz <= z1; fz += step) {
-                int x = (int) Math.round(fx);
-                int z = (int) Math.round(fz);
-                if (keyAt(x, z).equals(key)) {
-                    out.add(new Sample(x, z, terrain.height(x, z), terrain.ground(x, z)));
-                }
-            }
+        for (long p : picked) {
+            int x = claims.block(Seeded.unpackX(p));
+            int z = claims.block(Seeded.unpackZ(p));
+            out.add(new Sample(x, z, terrain.height(x, z), terrain.ground(x, z)));
+        }
+        if (out.isEmpty()) { // a region of cells too small to hold a lattice point: its site alone
+            int x = (int) site.x();
+            int z = (int) site.z();
+            out.add(new Sample(x, z, terrain.height(x, z), terrain.ground(x, z)));
         }
         return out;
+    }
+
+    private static List<Long> pick(List<Long> points, int stride) {
+        return points.stream().filter(p -> Math.floorMod(Seeded.unpackX(p), stride) == 0
+                && Math.floorMod(Seeded.unpackZ(p), stride) == 0).toList();
     }
 
     /** Builds a region: its kind from its terrain, its name in its ring's voice, and its highest point if high. */
@@ -224,9 +234,19 @@ public final class Regions {
                 top = s;
             }
         }
-        double[] site = site(key.sx(), key.sz());
-        int cx = n == 0 ? (int) site[0] : (int) (sx / n);
-        int cz = n == 0 ? (int) site[1] : (int) (sz / n);
+        // The probe nearest the middle of its land, so the label point always lies in the region (a crescent's
+        // centroid falls outside it).
+        double mx = n == 0 ? samples.get(0).x() : (double) sx / n;
+        double mz = n == 0 ? samples.get(0).z() : (double) sz / n;
+        Sample mid = null;
+        for (Sample s : samples) {
+            boolean counts = n == 0 || !s.ground().water() || kind == RegionKind.SEA;
+            if (counts && (mid == null || Math.hypot(s.x() - mx, s.z() - mz) < Math.hypot(mid.x() - mx, mid.z() - mz))) {
+                mid = s;
+            }
+        }
+        int cx = mid.x();
+        int cz = mid.z();
         Region.Peak peak = null;
         if (top != null && (kind.high() || top.height() >= terrain.seaLevel() + 70)) {
             peak = climb(key, terrain, top, voices, voice, stem, Seeded.mix(h, 3));

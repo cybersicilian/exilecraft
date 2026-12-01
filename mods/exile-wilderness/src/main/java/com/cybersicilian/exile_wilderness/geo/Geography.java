@@ -59,6 +59,8 @@ public final class Geography {
     private final WaterIndex water;
     private final Map<Region.Key, CompletableFuture<Region>> regionCache = new ConcurrentHashMap<>();
     private final Set<Long> pendingKeys = ConcurrentHashMap.newKeySet();
+    private final Map<Long, CompletableFuture<List<String>>> namesCache = new ConcurrentHashMap<>();
+    private static final int NAMES_CACHE = 512;
 
     public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor) {
         this.seed = seed;
@@ -195,6 +197,39 @@ public final class Geography {
         addForms(out, voice, form, regionFirst ? own : region.stem(), Seeded.mix(h, 6));
         addForms(out, voice, "settlement", own, Seeded.mix(h, 7));
         return List.copyOf(out);
+    }
+
+    /**
+     * As settlementNames, but never waits: empty while the names are worked out on the executor (the region and
+     * the water round a new place take terrain reads). For callers on the server thread, such as a town founded
+     * on a tick, which fall back to a name of their own.
+     */
+    public List<String> settlementNamesNow(int x, int z) {
+        long key = Seeded.pack(x, z);
+        CompletableFuture<List<String>> f = namesCache.get(key);
+        if (f == null) {
+            if (namesCache.size() > NAMES_CACHE) {
+                namesCache.clear();
+            }
+            CompletableFuture<List<String>> made = new CompletableFuture<>();
+            f = namesCache.putIfAbsent(key, made);
+            if (f == null) {
+                f = made;
+                executor.execute(() -> {
+                    try {
+                        made.complete(settlementNames(x, z));
+                    } catch (Throwable t) {
+                        namesCache.remove(key, made);
+                        made.completeExceptionally(t);
+                    }
+                });
+            }
+        }
+        try {
+            return f.getNow(List.of());
+        } catch (RuntimeException failed) {
+            return List.of(); // dropped from the cache; the next call tries again
+        }
     }
 
     private void addForms(Set<String> out, Voice voice, String form, String stem, long h) {

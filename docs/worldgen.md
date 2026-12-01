@@ -589,14 +589,20 @@ from the seed alone, so nothing is saved and every player sees the same map.
     borders wander even on a plain. Stepping onto water costs as much as 16 tiles of walking and coming ashore from
     the sea twice that; a slope steeper than 0.15 costs more the steeper it gets. So claims run along valleys and
     plains and stop at rivers, shores and ridges. A cell joins the site that claims its centre most cheaply.
+  - *One piece.* Weighted claims can cut a site's land in two, so `geo/RegionClaims` keeps each region whole: a
+    site's region is the run of its cells (4-connected, per ring) that holds its cheapest one, and any stray run goes
+    whole to the cheapest neighbour whose region it touches. `RegionShapesTest` checks every region is one piece.
   - *What comes out.* On the test country (`RegionShapesTest`) areas run from one cell to forty, with a size spread
-    (CV) of 0.6 to 0.8 against the old fixed lattice's 0.2; about one region in six is long or ragged; and at most 8%
+    (CV) of 0.6 to 0.8 against the old fixed lattice's 0.2; about one region in eight is long or ragged; and at most 8%
     of regions by a river (none or nearly none by a ridge) reach across it, against a third before. Sites step onto
     dry ground when their slot has any, so islands and coasts get their own regions, and a sea's claim keeps to sea.
-  - *Cost.* The first key in new country reads the terrain round every site that could claim it, so server-thread
-    callers (map inking, a player walking) use `Geography.keyNow`, which answers from the cache or queues the work.
+  - *Cost.* The first key in new country reads the terrain round the sites that could claim it and its owner's
+    neighbours (60 to 150 thousand reads on the test country); building the region then probes only its own cells
+    (under 40 thousand, peak climb included). `RegionCostTest` holds both to a budget. Server-thread callers (map
+    inking, a player walking, Exile Commons naming a town) use `Geography.keyNow`, `regionNow` and
+    `settlementNamesNow`, which answer from the cache or queue the work.
 
-  Its kind is read from a grid of probes over it (biome and land height), as fine as the old 9 by 9 over a
+  Its kind is read from probes over its own cells (biome and land height), as fine as the old 9 by 9 over a
   kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
   Wake; "the Vale of Oris" and "the Heights of Caereth" where the Starwatch named the land; "the Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").

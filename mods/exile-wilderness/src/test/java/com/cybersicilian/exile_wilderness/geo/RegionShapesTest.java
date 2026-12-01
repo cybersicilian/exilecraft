@@ -195,11 +195,12 @@ class RegionShapesTest {
     private static final long[] SEEDS = {1L, 42L, 777L};
 
     /*
-     * Thresholds, from measuring six seeds (1, 5, 9, 42, 123, 777) when this landed: the old lattice's area CV is
-     * 0.20-0.22, its mean roundness 0.76-0.79 with at most 2% of regions under 0.55, and 29-40% of the regions by the
-     * river (23-36% by the ridge) reach across it. The new layout measured CV 0.62-0.80, roundness 0.64-0.70 with
-     * 11-20% under 0.55, at most 8% across the river and at most 4% across the ridge. Each bound sits between the two
-     * with margin, so a regression to lattice-like regions fails while seed noise does not.
+     * Thresholds, from measuring six seeds (1, 5, 9, 42, 123, 777): the old lattice's area CV is 0.20-0.22, its mean
+     * roundness 0.76-0.79 with at most 2% of regions under 0.55, and 29-40% of the regions by the river (23-36% by the
+     * ridge) reach across it. The new layout, kept in one piece by RegionClaims, measures CV 0.61-0.80, roundness
+     * 0.65-0.72 with 9-17% under 0.55, at most 8% across the river and at most 4% across the ridge. (Before stray
+     * pieces were handed on, split regions counted as ragged and roundness read 0.64-0.70.) Each bound sits between
+     * the two with margin, so a regression to lattice-like regions fails while seed noise does not.
      */
 
     @Test
@@ -229,7 +230,7 @@ class RegionShapesTest {
             Map<String, Set<Long>> was = old(seed);
             double round = meanRoundness(now, 4);
             double wasRound = meanRoundness(was, 4);
-            assertTrue(round <= wasRound - 0.05, "seed " + seed + ": roundness " + round + " vs old " + wasRound);
+            assertTrue(round <= wasRound - 0.04, "seed " + seed + ": roundness " + round + " vs old " + wasRound);
             double thin = shareBelow(now, 4, 0.55);
             assertTrue(thin >= 0.08, "seed " + seed + ": " + thin + " of regions are long or ragged");
         }
@@ -250,6 +251,41 @@ class RegionShapesTest {
             double now = straddling(current(seed, country()), RegionShapesTest::fromRidge);
             double was = straddling(old(seed), RegionShapesTest::fromRidge);
             assertTrue(now <= 0.08 && now < was / 2, "seed " + seed + ": straddling " + now + " vs old " + was);
+        }
+    }
+
+    /** How many 4-connected pieces a region's cells make. */
+    static int pieces(Set<Long> cells) {
+        Set<Long> left = new HashSet<>(cells);
+        int n = 0;
+        while (!left.isEmpty()) {
+            n++;
+            java.util.ArrayDeque<Long> open = new java.util.ArrayDeque<>(List.of(left.iterator().next()));
+            left.remove(open.peek());
+            while (!open.isEmpty()) {
+                long c = open.poll();
+                int x = Seeded.unpackX(c);
+                int z = Seeded.unpackZ(c);
+                for (long nb : List.of(Seeded.pack(x + 1, z), Seeded.pack(x - 1, z), Seeded.pack(x, z + 1), Seeded.pack(x, z - 1))) {
+                    if (left.remove(nb)) {
+                        open.add(nb);
+                    }
+                }
+            }
+        }
+        return n;
+    }
+
+    @Test
+    void everyRegionIsOnePiece() {
+        // Weighted claims can cut a site's land in two, and a cell takes the site of its centre tile: RegionClaims
+        // hands every stray piece to a neighbour, so no region has an exclave (the old lattice never did).
+        Terrain level = GeoFixtures.terrain((x, z) -> Ground.OPEN, (x, z) -> 70);
+        for (long seed : new long[] {1L, 5L, 9L, 42L, 123L, 777L}) {
+            for (Terrain t : List.of(country(), level)) {
+                current(seed, t).forEach((k, cells) ->
+                        assertEquals(1, pieces(cells), "seed " + seed + ": region " + k + " is in pieces"));
+            }
         }
     }
 

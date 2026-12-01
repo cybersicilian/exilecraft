@@ -81,6 +81,21 @@ class RegionsTest {
     }
 
     @Test
+    void settlementNamesNowNeverWaits() {
+        List<Runnable> queued = new ArrayList<>();
+        Geography g = new Geography(1234L, cells, GeoFixtures.riverland(), GeoFixtures.voices(),
+                Geography.Config.parse(GeoFixtures.json("overworld.json")), queued::add);
+        assertTrue(g.settlementNamesNow(300, 60).isEmpty(), "a new place answers at once, empty");
+        assertEquals(1, queued.size());
+        assertTrue(g.settlementNamesNow(300, 60).isEmpty());
+        assertEquals(1, queued.size(), "one piece of work per place, however often asked");
+        while (!queued.isEmpty()) {
+            queued.remove(0).run();
+        }
+        assertEquals(g.settlementNames(300, 60), g.settlementNamesNow(300, 60));
+    }
+
+    @Test
     void kindsReadOffTheTerrain() {
         assertEquals(RegionKind.SEA, classify(Ground.OCEAN, 8, Ground.OPEN, 2, 63));
         assertEquals(RegionKind.COAST, classify(Ground.OCEAN, 3, Ground.OPEN, 7, 66));
