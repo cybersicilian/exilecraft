@@ -52,14 +52,19 @@ cochineal from the prickly pear you farm for fruit.
 
 ## Dye slots
 
-Five dye slots, one per worn row: head, chest, legs, feet and cape. The four body slots sit in a column between the
-player preview and the vanity column (the preview narrows to make room), the cape's dye slot left of the cape. A dye in
-a row colours whatever is drawn in that row: the vanity item if there is one, else the armour; the cape row colours
-the cloak. A slot takes any of the 16 plain dyes (drawn as a tint) or a wearable dye. Dyes are not used up. Everyone
-who can see the wearer sees the dyes (they travel with the vanity payload). Shift-clicking a dye from the bag puts one
-in the first empty dye slot. The dyes are kept in the vanity attachment after the five places (saves from before load
-as they were), and their slots follow the vanity slots in the inventory menu, so no vanilla index moves. Dye slots for
-other gear (the paraglider, Accessories slots, mounts and pets) come later
+Five dye slots, one per worn row: head, chest, legs, feet and cape, each beside its vanity place in every inventory
+(#1564). In the survival inventory they stand in a two-column strip right of the panel, each vanity place beside its
+armour row with its dye on its right, the cape's pair last. With a backpack worn the same strip holds the four body
+rows beside the body band, and the cape's pair sits in the band's free row under the crafting arrow and result. On
+vanilla's inventory screen (rarely shown now) the four body slots sit in a column between the player preview and the
+vanity column (the preview narrows to make room), the cape's dye slot left of the cape, and the recipe-book button
+that stood over it is gone (EMI is the recipe viewer). A dye in a row colours whatever is drawn in that row: the
+vanity item if there is one, else the armour; the cape row colours the cloak. A slot takes any of the 16 plain dyes
+(drawn as a tint) or a wearable dye. Dyes are not used up. Everyone who can see the wearer sees the dyes (they travel
+with the vanity payload). Shift-clicking a dye from the bag puts one in the first empty dye slot. The dyes are kept in
+the vanity attachment after the five places (saves from before load as they were), and their slots follow the vanity
+slots in each inventory menu, after the menu's own, so none of its indices move. Dye slots for other gear (the
+paraglider, Accessories slots, mounts and pets) come later
 ([#1538](https://github.com/cybersicilian/exilecraft/issues/1538)).
 
 ## Wearable dyes
@@ -141,17 +146,75 @@ drawn ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554), the spi
     rule that shows wires behind facades. You still bump into it: hidden doors, unseen walls.
   A block holds one colour and either or both coats.
 - **Few clicks.** Use a pot on a block to paint it. Sneak-use paints the block and its eight neighbours in the face
-  you clicked (Terraria's roller). A pot in your off hand paints every block you place (Terraria's sprayer). Soap used
-  on a painted block clears its paint and coats (the scraper). Breaking or replacing a block loses its paint; a state
-  change such as a door opening keeps it.
+  you clicked (Terraria's roller), one use each, stopping when the pot runs dry; a dry pot leaves its glass bottle. A
+  pot in your off hand paints every block you place (Terraria's sprayer). Soap (`#exile_core:soaps`, Supplementaries'
+  soap in the pack) used on a painted block clears its paint and coats and is used up (the scraper). A colour replaces
+  the colour; a coat adds to what is there. Each stroke is a splash of the colour and a soft sound; nothing goes to
+  chat. Breaking or replacing a block loses its paint; a state change such as a door opening keeps it.
 - **Everyone sees it.** Paint is kept with the chunk and sent to every player who has it loaded.
-- **How paint is drawn** (to be settled by #1554): a colour multiply where each painted block's quads are emitted, in
-  both the vanilla mesher and Sodium's; block entity renderers (chests, signs, Create parts with Flywheel off) through
-  a wrapped buffer, the same idea as the armour dyes; Create's Flywheel parts through their instance colour. Terrain
-  takes no animated programs, so paint has no flowing or starry looks; those stay on what you wear.
+- **It moves with its block.** A piston's push or pull, a falling block (drawn painted while it falls) and a Create
+  contraption (carried through its save and put back where it assembles) all keep the paint.
+- **Drawn on every path** (see below). Terrain takes no animated programs, so paint has no flowing or starry looks;
+  those stay on what you wear.
 
 The Dyer ([#1537](https://github.com/cybersicilian/exilecraft/issues/1537)) sells the sixteen paints too, as
 Terraria's painter does.
+
+### How paint is drawn
+
+Settled by the spike ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554)) and built in
+[#1555](https://github.com/cybersicilian/exilecraft/issues/1555): `exile_core/paint`, with its mixins in `mixin/paint`
+and `mixin/compat/{sodium,flywheel,create}`. Every path puts the tint on where a block's own quads or instances are
+written, never by wrapping its baked model, so connected textures, FramedBlocks, Copycats and Chisels & Bits keep their
+model classes. The tint itself is one class shared with the wearable dyes, `render/client/TintingConsumer` (a colour
+multiply or a per-vertex recolour, with an optional light override, on single vertices, `putBulkData` and Sodium's
+`VertexBufferWriter`).
+
+**Kept and sent.** Paint is a chunk data attachment, `exile_core:paint`: a sparse map from a block's place in the chunk
+to a packed int (colour, Glow, Ghost), saved with the chunk only when something in it is painted. NeoForge's attachment
+sync sends the whole map when a player starts watching the chunk and each change after that (only the changed places);
+the client's `PaintView` is fed from it and re-meshes what changed. The paint is cleared when a block becomes a
+different block (`LevelChunk.setBlockState`), and kept through state changes and through a piston's moving block.
+
+| Path | Where | Colour | Glow | Ghost |
+| --- | --- | --- | --- | --- |
+| Vanilla mesher | `ModelBlockRenderer.putQuadData` (each quad, with its position) writes through a tinting consumer; terrain only | yes | yes | yes: `SectionCompiler` skips the model and its cave-culling opacity; `Block.shouldRenderFace` draws the faces it uncovers |
+| Sodium 0.8.13 | `BlockRenderer.renderModel` looks the block up; the quad `processQuad` hands to `bufferQuad` is recoloured and relit | yes | yes | yes: `ChunkBuilderMeshingTask` skips it; `BlockOcclusionCache.shouldDrawSide` |
+| Block entity renderers | `BlockEntityRenderDispatcher.setupAndRender` gets a tinting buffer source and full light (vanilla and Sodium both draw world block entities there) | yes | yes | yes (not drawn) |
+| Flywheel (Create's parts) | `ColoredLitInstance`, which every instance type a block's visual uses in the pack extends, holds the tint over its visual's own colour; reached through `collectCrumblingInstances` when Flywheel adds, updates or remakes a visual | yes | yes | yes (hidden) |
+| Iris, Exile Lantern | the Sodium hooks stay in force (Iris writes its per-vertex data inside `bufferQuad`); Lantern multiplies by the vertex colour | yes | as full lamplight, not emission | yes |
+| Falling blocks | `FallingBlockRenderer.render` gets a tinting buffer source from the paint the entity carries (`exile_core:falling_paint`, synced) | yes | yes | yes (not drawn) |
+| Create contraptions | the contraption's `VirtualRenderWorld` holds the carried paint; the vanilla mesher's `putQuadData` hook reads it there, and Flywheel's `BlockModelBuilder` reaches it through the wrapped getter Create meshes with | yes | yes | yes: its quads are dropped (a reveal shows once the contraption re-meshes) |
+
+Seen in the full pack (Sodium 0.8.13, Iris with Exile Lantern, Create 6.0.10) with the `paint` tour of Exile Lens: a
+painted calcite, a Create casing, a chest, a shaft and a cogwheel each show their colour, the Glow blocks stay lit at
+night under Lantern, and the Ghost block is not drawn. Apple's OpenGL 4.1 has no Flywheel backend (`flywheel:instancing`
+is "not available"), so on a Mac Create's parts take the block entity row; the Flywheel row is checked by compiling
+and reading the code, and still wants a look on a machine with OpenGL 4.3 or later.
+
+- **Re-meshing:** a paint change marks the block and its neighbours dirty (`LevelRenderer.setBlocksDirty`, which
+  Sodium routes to its own rebuild), so only that section re-meshes (and the next one when the block is on its edge,
+  for a Ghost's uncovered faces), and its Flywheel visual is queued for an update. The Ghost reveal is the wires'
+  rule (`WireReveal.reveals`: a wrench in hand or goggles on); when it flips, only Ghost positions redraw.
+- **Cost:** with nothing painted every hook stops at one read. With paint in the level, Sodium checks each section
+  once (a set lookup) and looks a block up only in a painted section; unpainted sections cost nothing more. The vanilla
+  mesher (unused with Sodium) looks up per quad.
+- **Moving blocks:** a piston picks up the paint of every block it moves before any of them moves and sets it on each
+  moving piston at its new place (the extending head takes none); the moving piston is a block entity, so it is drawn
+  painted, and the paint stays when it settles. A falling block's entity takes the paint and puts it back where it
+  lands. A Create contraption picks the paint up as it gathers its blocks, keeps it in its save under its own local
+  positions, and puts it back on each block that assembles as the same block.
+- **Left out:** no placed block stays unpaintable. Still losing or not showing paint: blocks in Sable/Aeronautics
+  sub-levels until the paint moves with their blocks (they mesh as real chunks through the Sodium path); block entities
+  riding a Create contraption (Create draws them through its own helper, not the dispatcher, so they are plain while
+  they ride, though the paint comes back when they assemble); the Create drawing path is compiled and read, not yet
+  seen in game; a block set over a piston's moving block in the middle of its move keeps the moved block's paint.
+  Parts a block entity renderer draws outside its buffer source (its own GL calls, the end portal's shader) take no
+  colour, though Ghost still hides them. Overlays stay as they are: the cracks, and the aim outline, which shows a
+  Ghost's shape. Immersive Engineering's and Pantographs' wire spans are not blocks.
+- **Glow under shaders:** Exile Lantern lights a Glow block as full lamplight. For true emission, a follow-up can set
+  Iris's per-vertex block id for Glow blocks in the same Sodium hook and give Lantern a paint-glow material (not in
+  #1555).
 
 ## Drawing
 

@@ -145,7 +145,23 @@
         "create_diamond_factory:diamonds"
       ],
       "status": "built",
-      "notes": "Diamond for adamant (nickel with diamond); Diamond & Factory makes it renewable."
+      "notes": "Diamond for adamant (nickel with diamond); Diamond & Factory makes it renewable.",
+      "also": [
+        {
+          "verb": "Grow a gem in the lab: alum spun clean and calcined is alumina, flame fusion grows it into corundum, and a pinch of chromium oxide washed from nickel ore turns it to ruby (and regrown beryl to emerald).",
+          "materials": [
+            "alumina",
+            "chromium oxide"
+          ],
+          "gate": "Act 7: the centrifuge and a superheated mixer",
+          "by": [
+            "oritech:machines",
+            "create:processing"
+          ],
+          "status": "built",
+          "notes": "The finds stay the early road (rule 5); the lab is the endless one. Its GameTests are #1527."
+        }
+      ]
     },
     "8": {
       "verb": "Reduce with plasma: CelesTech's arc furnace frees titanium from ilmenite under argon and its electrolyzer splits gases from water, on platinum electrodes and catalysts.",
@@ -170,6 +186,18 @@
             "oritech:deep_drill"
           ],
           "status": "built"
+        },
+        {
+          "verb": "Overcharge: spend a crystal that holds more charge than a cell to force a change: two make Prometheum at the atomic forge, one seeds a budding amethyst in the assembler.",
+          "materials": [
+            "overcharged crystal"
+          ],
+          "gate": "Act 8: fluix and energite dust collided, or an advanced battery, amethyst and superconductor",
+          "by": [
+            "oritech:atomic"
+          ],
+          "status": "built",
+          "notes": "Tier I implants and the Bedrock Extractor still take it as Act 8's gate (C18)."
         }
       ]
     },

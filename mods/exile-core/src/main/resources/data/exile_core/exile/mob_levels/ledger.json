@@ -172,8 +172,8 @@
     {
       "entity": "mowziesmobs:sculptor",
       "levels": [
-        36,
-        45
+        45,
+        55
       ]
     },
     {
@@ -1194,8 +1194,8 @@
     {
       "entity": "goety:skull_lord",
       "levels": [
-        36,
-        45
+        45,
+        55
       ]
     },
     {

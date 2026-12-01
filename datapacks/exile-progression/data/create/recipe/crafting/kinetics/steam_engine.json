@@ -12,7 +12,7 @@
       "item": "create:fluid_pipe"
     },
     "P": {
-      "tag": "c:plates/gold"
+      "tag": "c:ingots/lead"
     },
     "S": {
       "item": "create:shaft"

@@ -16,13 +16,14 @@ import org.jetbrains.annotations.Nullable;
 /**
  * The clearing around the Sunken Foundry. The Foundry is built in code at the overworld's center, not placed as a
  * structure set, so a vanilla exclusion zone can't name it. Instead no structure may start within {@link #RADIUS}
- * chunks of (0, 0) in the overworld, unless it is tagged {@link #ALLOWED}. The check runs from
- * {@code ChunkGeneratorMixin}, before a structure start is attempted.
+ * chunks of (0, 0) in the overworld, unless it is tagged {@link #ALLOWED}, nor within {@link #LANDING_RADIUS} of the
+ * Descent's landing in the layer below ({@link Below}). The check runs from {@code ChunkGeneratorMixin}, before a
+ * structure start is attempted.
  */
 public final class FoundryClearing {
     /** Chunks out from the center, on either axis: 32 chunks is 512 blocks. */
     public static final int RADIUS = 32;
-    /** Keep structure starts away from the Nether landing as well. */
+    /** Keep structure starts away from the landing below as well. */
     public static final int LANDING_RADIUS = 3;
     public static final TagKey<Structure> ALLOWED =
             TagKey.create(Registries.STRUCTURE, ExileFrontier.id("allowed_near_foundry"));
@@ -30,33 +31,45 @@ public final class FoundryClearing {
     /** The overworld's generator, recorded as the level loads (before its spawn chunks generate). */
     @Nullable
     private static volatile ChunkGenerator overworld;
+    /** The generator of the layer the Descent lands in. */
     @Nullable
-    private static volatile ChunkGenerator nether;
+    private static volatile ChunkGenerator below;
 
     private FoundryClearing() {
     }
 
+    /**
+     * Levels load one by one, so the Nether may load while the Undergarden doesn't exist yet and look like the layer
+     * below; the Undergarden then takes its place as it loads. Either order ends on {@link Below}'s answer.
+     */
     @SubscribeEvent
     public static void levelLoaded(LevelEvent.Load event) {
-        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        if (level.dimension() == Level.OVERWORLD) {
             overworld = level.getChunkSource().getGenerator();
-        } else if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.NETHER) {
-            nether = level.getChunkSource().getGenerator();
+        } else if (Below.is(level)) {
+            below = level.getChunkSource().getGenerator();
         }
     }
 
     @SubscribeEvent
     public static void levelUnloaded(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        if (generator == overworld) {
             overworld = null;
-        } else if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.NETHER) {
-            nether = null;
+        } else if (generator == below) {
+            below = null;
         }
     }
 
     public static boolean refuses(ChunkGenerator generator, Holder<Structure> structure, ChunkPos chunk) {
         return (generator == overworld && inside(chunk) && !structure.is(ALLOWED))
-                || (generator == nether && Math.abs(chunk.x) <= LANDING_RADIUS && Math.abs(chunk.z) <= LANDING_RADIUS);
+                || (generator == below && Math.abs(chunk.x) <= LANDING_RADIUS && Math.abs(chunk.z) <= LANDING_RADIUS);
     }
 
     static boolean inside(ChunkPos chunk) {

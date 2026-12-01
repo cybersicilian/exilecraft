@@ -1,5 +1,5 @@
 {
-  "_comment": "Naming voices for the overworld's geography (geo/Voices, docs/worldgen.md 'Named geography'). words: recipes of slots; a slot is a list of parts taken with its chance (default 1). forms: patterns per feature with %s for the stem; a part glued to %s ('%sford') joins with the seam tidied. A voice without a form borrows the fallback voice's. Region forms are keyed by region kind: sea, coast, range, fells, snowfield, waste, marsh, vale, wood, downs. Landmarks (LandmarkNames) draw their place names from the 'place' recipe (the stem when a voice has none); their people (founders, keepers) are named by Exile Core's name engine (docs/naming.md), not from here. Settlement forms: settlement_river (a ford or bridge on a named river, taking the river's stem), settlement_lake, settlement_coast, settlement_high, settlement_wood, settlement_marsh, settlement. Names are our own: plain English landform words and the cultures' syllables, never another game's.",
+  "_comment": "Naming voices for the overworld's geography (geo/Voices, docs/worldgen.md 'Named geography'). words: recipes of slots; a slot is a list of parts taken with its chance (default 1). forms: patterns per feature with %s for the stem; a part glued to %s ('%sford') joins with the seam tidied. A voice without a form borrows the fallback voice's. Region forms are keyed by region kind: sea, bay, strait, deeps (a sea region's shape, geo/SeaShape), coast, range, fells, snowfield, waste, marsh, vale, wood, downs. Land (geo/Landmass) is named by its size class: skerry, islet, isle, island, land (overworld.json landmass.sizes). Landmarks (LandmarkNames) draw their place names from the 'place' recipe (the stem when a voice has none); their people (founders, keepers) are named by Exile Core's name engine (docs/naming.md), not from here. Settlement forms: settlement_river (a ford or bridge on a named river, taking the river's stem), settlement_lake, settlement_coast, settlement_high, settlement_wood, settlement_marsh, settlement. Names are our own: plain English landform words and the cultures' syllables, never another game's.",
   "fallback": "settler",
   "voices": {
     "settler": {
@@ -14,7 +14,15 @@
         ]
       },
       "forms": {
-        "sea": ["the %s Sea", "the %s Deeps", "%s Water"],
+        "sea": ["the %s Sea", "%s Water", "the %s Reach", "the %s Flow", "the %s Roads"],
+        "bay": ["%s Bay", "the %s Firth", "%s Bight", "the %s Wash", "Loch %s"],
+        "strait": ["the %s Sound", "the %s Narrows", "the Kyle of %s", "%s Race", "the %s Gut"],
+        "deeps": ["the %s Deeps", "the %s Main", "the %s Swell"],
+        "skerry": ["%s Skerry", "the %s Rock", "%s Stack"],
+        "islet": ["%s Holm", "%s Eyot", "the %s Calf"],
+        "isle": ["%s Isle", "the Isle of %s", "%s Inch"],
+        "island": ["%s Island", "the Isle of %s", "%sholm"],
+        "land": ["%sland", "the %s Mainland", "the Land of %s"],
         "coast": ["the %s Strand", "%s Shore", "the %s Sands", "%s Ness"],
         "range": ["the %s Edges", "the %s Crags", "the %s Mountains", "%s Raise"],
         "fells": ["the %s Fells", "%s Fell", "the %s Heights", "%s Moor"],
@@ -57,7 +65,15 @@
         ]
       },
       "forms": {
-        "sea": ["the Sea of %s", "the %s Deep"],
+        "sea": ["the Sea of %s", "the %s Reach", "the Waters of %s", "the %s Expanse"],
+        "bay": ["the Bay of %s", "the Gulf of %s", "the %s Cove"],
+        "strait": ["the Strait of %s", "the %s Passage", "the Narrows of %s"],
+        "deeps": ["the %s Deep", "the Deeps of %s", "the Wide %s"],
+        "skerry": ["the %s Rock", "the Tooth of %s"],
+        "islet": ["the %s Islet", "the Pearl of %s", "the Little %s"],
+        "isle": ["the Isle of %s", "%s Isle"],
+        "island": ["%s", "the Isle of %s"],
+        "land": ["%s", "the Land of %s", "the Shores of %s"],
         "coast": ["the %s Shore", "the Strand of %s"],
         "range": ["the %s Spires", "the Heights of %s", "the %s Range"],
         "fells": ["the %s Uplands", "the High %s", "%s Rise"],
@@ -87,7 +103,15 @@
         ]
       },
       "forms": {
-        "sea": ["the %s Sea", "Mare %s"],
+        "sea": ["Mare %s", "the %s Sea", "Aequor %s", "Pontus %s"],
+        "bay": ["Sinus %s", "the %s Gulf", "the %s Embayment"],
+        "strait": ["Fretum %s", "the %s Strait", "the %s Channel"],
+        "deeps": ["Oceanus %s", "the %s Abyss"],
+        "skerry": ["Scopulus %s", "the %s Stack"],
+        "islet": ["the %s Islet", "%s Rock", "Insula %s Minor"],
+        "isle": ["Insula %s", "the %s Isle"],
+        "island": ["Insula %s", "%s Island"],
+        "land": ["Terra %s", "the %s Mainland"],
         "coast": ["the %s Littoral", "%s Shore"],
         "range": ["the %s Massif", "the %s Range"],
         "fells": ["the %s Plateau", "%s Heights"],

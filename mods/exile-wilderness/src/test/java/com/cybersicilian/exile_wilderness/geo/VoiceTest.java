@@ -12,7 +12,8 @@ import org.junit.jupiter.api.Test;
 
 class VoiceTest {
     private static final List<String> FEATURES = List.of("river", "lake", "peak", "settlement_river", "settlement_lake",
-            "settlement_coast", "settlement_high", "settlement_wood", "settlement_marsh", "settlement");
+            "settlement_coast", "settlement_high", "settlement_wood", "settlement_marsh", "settlement",
+            "skerry", "islet", "isle", "island", "land");
 
     @Test
     void seamsAreTidied() {

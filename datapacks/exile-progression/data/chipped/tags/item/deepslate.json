@@ -62,6 +62,46 @@
       "required": false
     },
     {
+      "id": "mcwpaths:deepslate_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_windmill_weave",
+      "required": false
+    },
+    {
       "id": "stoneworks:deepslate_pavers",
       "required": false
     },

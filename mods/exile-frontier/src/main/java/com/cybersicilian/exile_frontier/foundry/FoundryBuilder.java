@@ -16,6 +16,7 @@ import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.CopperBulbBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -29,8 +30,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * ({@link WakeHall}), where every player first wakes from a cryopod (it's the world spawn); the stair down
  * ({@link FoundryStair}); the Archive ({@link FoundryArchive}, the bound Archivist among the cells); the Keeper's
  * Hall (a working foundry floor); a Keeper's Seal plugging the stair; and under it the labyrinth
- * ({@link FoundryLabyrinth}), with the Descent chamber (the bound Mechanist and the Descent gate, the only way
- * into the Nether) at its far end.
+ * ({@link FoundryLabyrinth}), with the Descent chamber (the bound Mechanist and the Descent gate, the north pole's
+ * way down to the Undergarden, {@code docs/globe.md}) at its far end.
  *
  * <p>Everything below the Wake Hall is Foundry stone ({@link FoundryStone}): blast-proof and next to
  * unbreakable until you have a tool from beyond the Foundry, so the way down is the way it was built.
@@ -368,45 +369,62 @@ public final class FoundryBuilder {
         }
     }
 
-    // ---- the Nether landing --------------------------------------------------------------------------------
+    // ---- the landing below --------------------------------------------------------------------------------
 
-    /** A sealed blackstone pocket in the Nether with the Ascent gate, so the Descent always lands somewhere safe. */
-    public static BlockPos buildNetherLanding(ServerLevel nether, BlockPos at) {
-        DropFreeBuild.run(nether, () -> carveNetherLanding(nether, at)); // crimson roots and the like, broken quietly
+    /**
+     * A sealed pocket of Artificer deepslate masonry in the layer below ({@link Below}) with the Ascent gate, so the
+     * Descent always lands somewhere safe: deepslate brick walls, a checkered floor of polished deepslate and tiles,
+     * a cobbled roof, chiseled corners, copper grates for air and a doorway east.
+     */
+    public static BlockPos buildLanding(ServerLevel below, BlockPos at) {
+        DropFreeBuild.run(below, () -> carveLanding(below, at)); // roots, moss and the like, broken quietly
         return at;
     }
 
-    private static void carveNetherLanding(ServerLevel nether, BlockPos at) {
+    private static void carveLanding(ServerLevel below, BlockPos at) {
         for (int x = -4; x <= 4; x++) {
             for (int z = -4; z <= 4; z++) {
                 for (int dy = -1; dy <= 5; dy++) {
-                    boolean shell = Math.abs(x) == 4 || Math.abs(z) == 4 || dy == -1 || dy == 5;
-                    BlockState state;
-                    if (!shell) {
-                        state = Blocks.AIR.defaultBlockState();
-                    } else if (dy == -1) {
-                        state = ((x + z) & 1) == 0 ? Blocks.POLISHED_BLACKSTONE.defaultBlockState()
-                                : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
-                    } else if (Math.abs(x) == 4 && Math.abs(z) == 4) {
-                        state = Blocks.GILDED_BLACKSTONE.defaultBlockState();
-                    } else if (dy == 2 && (Math.abs(x) == 4 ^ Math.abs(z) == 4) && (x == 0 || z == 0)) {
-                        state = Blocks.WAXED_OXIDIZED_COPPER_GRATE.defaultBlockState();
-                    } else {
-                        state = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
-                    }
-                    nether.setBlock(at.offset(x, dy, z), state, Block.UPDATE_CLIENTS);
+                    below.setBlock(at.offset(x, dy, z), landingBlock(x, dy, z), Block.UPDATE_CLIENTS);
                 }
             }
         }
-        // A doorway east, out into the Nether.
+        // A doorway east, out into the layer.
         for (int dy = 0; dy <= 2; dy++) {
-            nether.setBlock(at.offset(4, dy, 0), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            below.setBlock(at.offset(4, dy, 0), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
-        nether.setBlock(at.offset(-3, -1, 0), Blocks.CRYING_OBSIDIAN.defaultBlockState(), Block.UPDATE_CLIENTS);
-        nether.setBlock(at.offset(-2, 0, 0), FrontierRegistries.ASCENT_GATE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        below.setBlock(at.offset(-3, -1, 0), Blocks.CRYING_OBSIDIAN.defaultBlockState(), Block.UPDATE_CLIENTS);
+        below.setBlock(at.offset(-2, 0, 0), FrontierRegistries.ASCENT_GATE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
         for (int[] p : new int[][]{{2, 2}, {-2, -2}, {2, -2}, {-2, 2}}) {
-            nether.setBlock(at.offset(p[0], 4, p[1]), Blocks.CHAIN.defaultBlockState(), Block.UPDATE_CLIENTS);
-            nether.setBlock(at.offset(p[0], 3, p[1]), hanging(Blocks.SOUL_LANTERN), Block.UPDATE_CLIENTS);
+            below.setBlock(at.offset(p[0], 4, p[1]), Blocks.CHAIN.defaultBlockState(), Block.UPDATE_CLIENTS);
+            below.setBlock(at.offset(p[0], 3, p[1]), hanging(Blocks.SOUL_LANTERN), Block.UPDATE_CLIENTS);
         }
+    }
+
+    /** The pocket's block at (x, dy, z) from its centre: air inside, masonry in the shell. */
+    private static BlockState landingBlock(int x, int dy, int z) {
+        boolean wallX = Math.abs(x) == 4, wallZ = Math.abs(z) == 4;
+        if (!wallX && !wallZ && dy > -1 && dy < 5) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        if (dy == -1) {
+            return ((x + z) & 1) == 0 ? Blocks.POLISHED_DEEPSLATE.defaultBlockState()
+                    : Blocks.DEEPSLATE_TILES.defaultBlockState();
+        }
+        if (wallX && wallZ) {
+            return Blocks.CHISELED_DEEPSLATE.defaultBlockState();
+        }
+        if (dy == 5) {
+            return Blocks.COBBLED_DEEPSLATE.defaultBlockState();
+        }
+        if (dy == 2 && (x == 0 || z == 0)) {
+            return Blocks.WAXED_OXIDIZED_COPPER_GRATE.defaultBlockState();
+        }
+        return Blocks.DEEPSLATE_BRICKS.defaultBlockState();
+    }
+
+    /** A copper bulb, lit: it stays lit until a redstone pulse toggles it, so the landing's glow needs no power. */
+    static BlockState litBulb(Block bulb) {
+        return bulb.defaultBlockState().setValue(CopperBulbBlock.LIT, true);
     }
 }

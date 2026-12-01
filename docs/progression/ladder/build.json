@@ -88,7 +88,21 @@
         "deeperdarker:otherside"
       ],
       "status": "built",
-      "notes": "Gloomslate, sculk stone and echo wood are the act's palette."
+      "notes": "Gloomslate, sculk stone and echo wood are the act's palette.",
+      "also": [
+        {
+          "verb": "Build what comes and goes: the Carminite Builder lays bridge blocks that vanish behind you.",
+          "materials": [
+            "carminite"
+          ],
+          "gate": "the Dark Tower (Twilight Forest): borer essence, redstone and a ghast tear",
+          "by": [
+            "twilightforest:materials"
+          ],
+          "status": "built",
+          "notes": "A golem with the carminite upgrade phases out for a few seconds after a hit."
+        }
+      ]
     },
     "7": {
       "verb": "Pave roads: asphalt bound with heavy oil lays the pack's paved road surface, with road lines painted on it.",

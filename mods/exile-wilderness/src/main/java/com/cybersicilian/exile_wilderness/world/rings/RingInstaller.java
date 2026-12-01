@@ -203,7 +203,8 @@ public final class RingInstaller {
     /**
      * Runs once the server has started, after vanilla has applied the saved border: a world whose border is still
      * vanilla's (about 30 million blocks out) gets a square border round the Foundry. With the Boundary Seas it stands
-     * the sea's margin past the wrap, so its wall is never seen (SeaWrap turns players back first); without them it is
+     * the sea's margin past the south pole, so its wall is never seen (SeaWrap carries players over the pole first);
+     * without them it is
      * world_border each way. A border someone has already set is left alone, so /worldborder changes stick, except the
      * land-sized one an earlier build set, which the sea outgrows.
      */

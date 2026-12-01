@@ -1,0 +1,11 @@
+{
+  "type": "exile_wilderness:welkin",
+  "generator": {
+    "type": "exile_wilderness:welkin",
+    "settings": "exile_wilderness:welkin",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "exile_wilderness:welkin"
+    }
+  }
+}

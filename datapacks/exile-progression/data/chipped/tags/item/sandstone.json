@@ -64,6 +64,46 @@
     "chipped:vertical_disordered_sandstone_bricks",
     "chipped:weathered_sandstone",
     {
+      "id": "mcwpaths:sandstone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_windmill_weave",
+      "required": false
+    },
+    {
       "id": "sandstone",
       "required": false
     },

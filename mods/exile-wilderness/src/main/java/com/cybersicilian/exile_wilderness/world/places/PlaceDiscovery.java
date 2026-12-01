@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.places;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.Landmass;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.geo.Terrain;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
@@ -26,8 +27,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Stepping into a region, river or lake, climbing a peak or walking onto a named landform (a tor, a crater lake: #1038)
- * rings an arrival bell and records its name on the player ("exile_wilderness:places": key -> {name, kind, x, y, z,
+ * Stepping into a region, river or lake, onto an island or land of its own (an islet or bigger), climbing a peak or
+ * walking onto a named landform (a tor, a crater lake: #1038) rings an arrival bell and records its name on the player ("exile_wilderness:places": key -> {name, kind, x, y, z,
  * day, in}, the same shape as the landmark record, for the map, the survey and the Ledger). Returning rings the same
  * bell (#518); the compass bar's location tag (a {@link PlaceSync} sent whenever the place or the nearby marks change)
  * always says where you are, a landmark or village first, then a landform, then the region. A village is named from
@@ -37,7 +38,7 @@ public final class PlaceDiscovery {
     public static final String KEY = "exile_wilderness:places";
 
     /** Where each player last was, so a name shows when it changes and not every check, and what they were last sent. */
-    private record Here(Region.Key region, long water, String peak, String site, PlaceSync sent) {
+    private record Here(Region.Key region, long water, String land, String peak, String site, PlaceSync sent) {
     }
 
     /** How far the compass bar marks discovered places, and how many at most. */
@@ -60,11 +61,11 @@ public final class PlaceDiscovery {
             return;
         }
         Geography g = Places.of(player.serverLevel());
-        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, 0, null, null, PlaceSync.EMPTY));
+        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, 0, null, null, null, PlaceSync.EMPTY));
         if (g == null) {
             if (was.sent() != PlaceSync.EMPTY) { // left the overworld: the tag and the marks go
                 PacketDistributor.sendToPlayer(player, PlaceSync.EMPTY);
-                HERE.put(player.getUUID(), new Here(null, 0, null, null, PlaceSync.EMPTY));
+                HERE.put(player.getUUID(), new Here(null, 0, null, null, null, PlaceSync.EMPTY));
             }
             return;
         }
@@ -104,6 +105,17 @@ public final class PlaceDiscovery {
         } else if (g.ground(pos.getX(), pos.getZ()) != Terrain.Ground.RIVER) { // still water or the sea: unnamed, or quick
             waterName = ""; // off the water; its id is kept, so wading back across the same brook rings no bell
         }
+        // An island or land: traced off-thread; kept while that runs, and while afloat (only landing finds one).
+        String landKey = was.land();
+        Optional<Landmass> land = g.landNow(pos.getX(), pos.getZ());
+        if (land.isPresent()) {
+            Landmass l = land.get();
+            landKey = l.key();
+            if (!l.key().equals(was.land()) && l.km2() >= g.config().land().discoverKm2()) {
+                arrive(player, "land:" + l.key(), l.title(), "land/" + l.size().form(),
+                        new BlockPos(l.x(), pos.getY(), l.z()), Component.literal(l.size().label()));
+            }
+        }
         // A named landform: found on stepping onto it (again: the bell), named once its region is known.
         LandformSite site = LandformSite.at(player.serverLevel(), pos);
         String siteName = site == null ? null : siteName(player, g, site);
@@ -126,7 +138,7 @@ public final class PlaceDiscovery {
         if (!sync.equals(was.sent())) {
             PacketDistributor.sendToPlayer(player, sync);
         }
-        Here now = new Here(regionKey, waterId, peakKey, siteKey, sync);
+        Here now = new Here(regionKey, waterId, landKey, peakKey, siteKey, sync);
         if (!now.equals(was)) {
             HERE.put(player.getUUID(), now);
         }

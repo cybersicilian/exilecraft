@@ -33,13 +33,20 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:shards_and_steam/bellbronze",
+          "exile_frontier:shards_and_steam/precision",
           "exile_frontier:shards_and_steam/steam",
           "exile_frontier:shards_and_steam/arm",
+          "exile_frontier:shards_and_steam/ejector",
+          "exile_frontier:shards_and_steam/battery",
           "exile_frontier:shards_and_steam/grey_metals",
-          "exile_frontier:shards_and_steam/heart_of_the_sea",
           "exile_frontier:shards_and_steam/deep_map",
+          "exile_frontier:shards_and_steam/heart_of_the_sea",
           "exile_frontier:shards_and_steam/feast",
-          "exile_frontier:shards_and_steam/quicksilver"
+          "exile_frontier:shards_and_steam/quicksilver",
+          "exile_frontier:shards_and_steam/tome",
+          "exile_frontier:shards_and_steam/ward_ring",
+          "exile_frontier:shards_and_steam/crossbow"
         ],
         "any": false
       }

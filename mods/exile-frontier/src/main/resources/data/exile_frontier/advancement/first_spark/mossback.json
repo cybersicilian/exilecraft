@@ -33,16 +33,20 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:first_spark/splinter_core",
           "exile_frontier:first_spark/spark",
-          "exile_frontier:first_spark/drawers",
-          "exile_frontier:first_spark/drawer_controller",
-          "exile_frontier:first_spark/monument",
+          "exile_frontier:first_spark/wiring",
           "exile_frontier:first_spark/bronze",
           "exile_frontier:first_spark/facade",
           "exile_frontier:first_spark/computer",
+          "exile_frontier:first_spark/drawers",
+          "exile_frontier:first_spark/drawer_controller",
+          "exile_frontier:first_spark/overhead",
           "exile_frontier:first_spark/wheels",
           "exile_frontier:first_spark/machine_kitchen",
-          "exile_frontier:first_spark/novice"
+          "exile_frontier:first_spark/novice",
+          "exile_frontier:first_spark/vault",
+          "exile_frontier:first_spark/monument"
         ],
         "any": false
       }

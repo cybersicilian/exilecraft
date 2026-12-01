@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "%#%",
@@ -13,7 +19,7 @@
       "item": "minecraft:bone_meal"
     },
     "X": {
-      "tag": "c:gems/diamond"
+      "item": "ars_nouveau:earth_essence"
     }
   },
   "result": {

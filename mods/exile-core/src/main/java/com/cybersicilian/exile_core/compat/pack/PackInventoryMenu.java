@@ -3,6 +3,9 @@ package com.cybersicilian.exile_core.compat.pack;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.inventory.HandGrid;
+import com.cybersicilian.exile_core.vanity.Vanity;
+import com.cybersicilian.exile_core.vanity.VanityContainer;
+import com.cybersicilian.exile_core.vanity.VanityLayout;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -19,7 +22,8 @@ import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContext;
  * The inventory when a Sophisticated backpack is on your back: the backpack's own menu (its storage, scrolled when
  * large; its upgrade slots, upgrade tabs, sort and settings, all native), with the body added as its extra slots, so
  * the inventory still holds everything at once: your own 3x3 grid ({@link HandGrid}), armour and offhand
- * ({@link BodySlots}), the accessory column ({@link AccessorySlots}), and your own rows, locked ones blocked.
+ * ({@link BodySlots}), the accessory column ({@link AccessorySlots}), the vanity places and their dyes ({@link
+ * Vanity#slots}), and your own rows, locked ones blocked.
  *
  * <p>Sophisticated builds its slots inside its constructor and rebuilds them whenever an upgrade changes, always
  * through {@link #initSlotsAndContainers}; the body is built there the first time (so its fields have no initialisers,
@@ -38,6 +42,8 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
     private HandGrid grid;
     private List<Slot> body;
     private Slot result;
+    /** The vanity places, then their dyes: the body's last slots. */
+    private List<Slot> vanity;
     /** Which column place each accessory slot stands in. */
     private int[] places;
     private boolean bulk;
@@ -69,7 +75,7 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
         super.initSlotsAndContainers(player, storageItemSlotIndex, lockStorageItemSlot, body);
     }
 
-    /** Result, the nine cells, armour head to feet, offhand, then the open accessories, in that order. */
+    /** Result, the nine cells, armour head to feet, offhand, the open accessories, then the vanity, in that order. */
     private void buildBody(Player player) {
         column = COLUMN.get();
         grid = new HandGrid(this, player);
@@ -90,6 +96,8 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
             at.add(n);
         }
         places = at.stream().mapToInt(Integer::intValue).toArray();
+        vanity = Vanity.slots(player, VanityLayout.UNPLACED, () -> bulk);   // shut while Sophisticated shift-clicks
+        body.addAll(vanity);
     }
 
     /** Your own rows, in Sophisticated's order (9-35, then the hotbar); locked rows stay, blocked. */
@@ -112,6 +120,9 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
     public int placeOf(int k) { return places[k]; }
 
     public int accessories() { return places.length; }
+
+    /** The vanity places, then their dyes (the screen places them). */
+    public List<Slot> vanity() { return vanity; }
 
     public int handRing() { return grid.ringNow(); }
 
@@ -144,18 +155,22 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
 
     @Override
     public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
-        return !grid.isResult(slot) && super.canTakeItemForPickAll(stack, slot);
+        return !grid.isResult(slot) && !(slot.container instanceof VanityContainer) && super.canTakeItemForPickAll(stack, slot);
     }
 
     /**
-     * Shift-click: the result goes to your rows, crafting as vanilla's grid does; anything else moves Sophisticated's
-     * way (your rows, the body's slots, the open tab, storage), with the grid and the offhand shut so they don't
+     * Shift-click: the result goes to your rows, crafting as vanilla's grid does; the vanity places and dyes move as in
+     * every inventory ({@link Vanity#quickMove}, your rows and hotbar the bag); anything else moves Sophisticated's way
+     * (your rows, the body's slots, the open tab, storage), with the grid, the offhand and the vanity shut so they don't
      * swallow it. Armour and accessories still take what fits them.
      */
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = getSlot(index);
         if (slot == result) return craftOut(player);
+        int own = getNumberOfStorageInventorySlots();
+        ItemStack look = Vanity.quickMove(slot, index >= own && index < own + 36, vanity, s -> moveItemStackTo(s, own, own + 36, false));
+        if (look != null) return look;
         bulk = true;
         try {
             return super.quickMoveStack(player, index);

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.world.places;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.Landmass;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -79,7 +80,8 @@ public final class PlaceCommands {
         List<String> out = new ArrayList<>();
         Region here = g.regionAt(at.getX(), at.getZ());
         WaterBody water = g.waterAt(at.getX(), at.getZ());
-        out.add("Here: " + here.title() + (water == null ? "" : ", on " + water.name())
+        Landmass land = g.landAt(at.getX(), at.getZ());
+        out.add("Here: " + here.title() + (land == null ? "" : ", on " + land.name()) + (water == null ? "" : ", on " + water.name())
                 + "; a village here would be " + String.join(" or ", g.settlementNames(at.getX(), at.getZ()).stream().limit(3).toList()));
         long t0 = System.nanoTime();
         List<Region> regions = g.regionsWithin(at.getX(), at.getZ(), radius);
@@ -98,8 +100,15 @@ public final class PlaceCommands {
                     + ") near [" + w.x() + ", " + w.z() + "]");
         }
         int longest = waters.stream().mapToInt(w -> w.samples().length).max().orElse(0);
-        out.add("Worked out in " + (t1 - t0) / 1_000_000 + " ms for the regions and " + (t2 - t1) / 1_000_000
-                + " ms for the water; the biggest trace took " + longest + " samples");
+        List<Landmass> lands = g.landWithin(at.getX(), at.getZ(), radius);
+        long t3 = System.nanoTime();
+        out.add(lands.size() + " islands and lands:");
+        for (Landmass l : lands) {
+            out.add("  " + l.title() + " (" + l.size().form() + ", " + String.format(java.util.Locale.ROOT, "%.2f", l.km2())
+                    + " km2, " + l.voice() + (l.closed() ? "" : ", runs on past the trace") + ") at [" + l.x() + ", " + l.z() + "]");
+        }
+        out.add("Worked out in " + (t1 - t0) / 1_000_000 + " ms for the regions, " + (t2 - t1) / 1_000_000
+                + " ms for the water and " + (t3 - t2) / 1_000_000 + " ms for the land; the biggest trace took " + longest + " samples");
         return out;
     }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:cobblestone_stairs"
+    },
+    "@": {
+      "item": "minecraft:snowball"
+    }
+  },
+  "pattern": [
+    "#@"
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersive_weathering:snowy_cobblestone_stairs"
+  }
+}

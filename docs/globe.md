@@ -10,25 +10,42 @@ Status: **planned**, epic #1570. Ian's calls are in § Calls; everything else is
 
 ## The layers
 
-The land's disc (10,000 round the Foundry, `docs/worldgen.md`) reads as a sphere map with the Foundry at the north
-pole, measured as true distance from it. Every layer below is a smaller sphere round the same centre, mapped the same
-way, so a dimension's portal scale is the ratio of its sphere to the crust's. The scales the pack already uses for the
+The overworld is a sphere of radius **3,189** (Ian, 2026-12-01: "a sphere with radius 3,189, not a circle with
+radius 10,000"; half the Earth's, a block to 2 km), drawn as its azimuthal-equidistant map round the Foundry, the
+north pole: a point's distance from the Foundry is its true distance from the pole, and the rim at pi x 3,189 =
+**10,019** is the south pole. A great circle is 20,037 blocks. Every layer below is a smaller sphere round the same
+centre, mapped the same way, so a dimension's portal scale is the ratio of its sphere to the crust's, and every
+layer's disc is its pole distance (`sphere_radius` in `rings/overworld.json`; `BoundarySea.pole()`). The scales the pack already uses for the
 Undergarden and the Nether are exactly the ones nested shells would give.
 
 | Layer | Dimension | Scale | Disc radius | Sphere radius (fiction) | Acts |
 |---|---|---|---|---|---|
-| Crust | overworld | 1:1 | 10,000 (land) | 3,183 | 0 to 9 |
-| Mantle | the Undergarden | 1:4 | 2,500 | 796 | 4 (catacombs 5) |
-| Outer core | the Nether | 1:8 | 1,250 | 398 | 4 to 5 |
-| Inner core | **the Core** (new) | 1:16 | 625 | 199 | 10 |
+| Sky | the Aether | 1:1 | 10,019 | (above the crust) | 5 to 7 |
+| Cloud layer | **the Welkin** (new) | 1:1 | 10,019 | (above the crust) | 0 on |
+| Crust | overworld | 1:1 | 10,019 (land to 9,763, then the Boundary Seas) | 3,189 | 0 to 9 |
+| Mantle | the Undergarden | 1:4 | 2,505 | 797 | 4 (catacombs 5) |
+| Outer core | the Nether | 1:8 | 1,252 | 399 | 4 to 5 |
+| Inner core | **the Core** (new) | 1:16 | 626 | 199 | 10 |
+
+**Above the crust** the layers stack by altitude, not by scale (`docs/welkin.md`, #1610): the Welkin carries the
+overworld's great mountains on through a cloud deck to y 1,295 at the same x, y and z, and the Aether's portal lights
+only there. Rise to 280 to enter the Welkin; fall below 272 to leave it.
 
 Earth's order fits: a liquid outer core (the Nether's lava seas) round a solid inner core. The acts don't change.
 The Undergarden was already Act 4 and the Nether Acts 4 to 5, so putting the Undergarden first moves no ledger rows.
 
-**Topology.** The Boundary Seas wrap the overworld like a Civilization map: sail east and come back from the west on
-the same line. That makes the overworld a torus, not a sphere, and that's fine for play. The globe lives in the
-polar axis and the scales. The lower layers are plain discs with the edge wind and no wrap: wrapping a disc's rim to
-its opposite side turns it into a projective plane, and everything that crosses comes back mirrored.
+**Topology.** The overworld wraps as the sphere does, over the south pole (Ian, 2026-12-01; it replaced the square
+torus the Boundary Seas first had). Sail past the rim on any bearing and you come back in on the opposite bearing,
+as far short of the rim as you went past it, still moving the same way on the map, which now heads toward the
+Foundry: due south down one meridian, over the pole, due north up the other (`GlobeMap.overPole`, `SeaWrap`). Sail
+straight out from the Foundry and you come home from the far side after one great circle, 20,037 blocks. Circling
+the Foundry never wraps: that's sailing a parallel. The rim is a single point on the sphere but a circle on the map,
+so the crossing is a seam: two ships crossing side by side change sides, as two ships sailing south on neighbouring
+meridians do at a real pole. It lies in the middle of the Boundary Seas, open water with nothing on it to show the
+seam. The map stretches east-west distances as it goes out (1.57 times at the equator, 5,009 out; much more near
+the south pole), which a flat world can't avoid; distances out from the Foundry are true. The lower layers are
+plain discs with the edge wind and no wrap (default f): their rims are solid rock, where a tunnel dug over the seam
+would come out beside the wrong rock.
 
 ## The poles
 
@@ -41,12 +58,12 @@ The only ways between the overworld and the underground are the two poles.
 - **South: the Rising.** The Foundry sits at the centre, so its antipode is the whole rim of the disc. A sphere's
   south pole is one point, but on the map it is the full circle. The south pole is set **due south** (+z) on
   every layer's rim:
-  - In the overworld at (0, 10,000), where the land's circle is always sea and the Boundary Seas are narrowest. The
-    Rising stands there as a sea stack.
-  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,484), Nether (0, 1,234),
-    Core (0, 609).
+  - In the overworld at (0, 10,000), in the Boundary Seas 19 blocks short of the pole. The Rising stands there as
+    a sea stack.
+  - In the lower layers, a mouth 16 blocks inside each rim: Undergarden (0, 2,489), Nether (0, 1,236),
+    Core (0, 610).
 
-  Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,500 blocks of
+  Each mouth leads up to the next layer's mouth (Ian's call 3), so an Act 4 player can cross 2,505 blocks of
   Undergarden and come up in the Outlands. The only thing stopping them is danger.
   - *Default:* the stack's hatch opens from below first. Once someone has come up through it, it works both ways.
     That keeps the Foundry Keeper as the only first way down.
@@ -54,16 +71,40 @@ The only ways between the overworld and the underground are the two poles.
 ## Going down
 
 - **Through a floor.** The Undergarden's floor opens onto the Nether's roof, and the Nether's floor onto the Core's
-  roof, wherever a player digs through. Going down at (x, z) comes out at (x/2, z/2) in the layer below, still
-  falling. Going up through a roof at (x, z) comes out at (2x, 2z) in the layer above. Each hole becomes a saved
-  pair, and the far end gets a short 3x3 shaft carved through the roof rock to open air, as the Descent does today.
+  roof, wherever a player digs through. Going down at (x, z) comes out at (x/2, z/2) in the layer below. Going up
+  through a roof at (x, z) comes out at (2x, 2z) in the layer above.
 - **Soft gates, no flags.** The bottom of each floor is a seam rock that takes that layer's pick: Act 4 for the
   Undergarden's floor and endgame for the Nether's floor.
+
+**On plain teleports (built, #1574, #1575).** Exile Wilderness's `world/globe` package:
+
+- **Seams.** `LayerSeamFeature` swaps the bedrock in the bottom and top six layers for seam rock wherever a floor
+  or roof opens onto another layer: the Undergarden's floor, the Nether's roof and floor, and the Core's roof and
+  floor. The overworld's floor and the Undergarden's roof stay bedrock, because the poles are the only ways between
+  them. It runs from the biome modifier `layer_seams` (tag `#exile_wilderness:has_layer_seams`), and the world
+  update `globe_seams` replays it into land generated before it. Mantle seam: `needs_iron_tool` (Act 4). Core seam:
+  `needs_diamond_tool` and `#exile_tinkers:needs_tier_8_tool` (Enderite, Act 8). A wrong pick mines them slowly
+  with no drops, as Exile Tinkers' tier 8 does: a soft gate.
+- **Roof height.** The roof's top is read from the generator's noise settings, not the dimension type, because
+  Amplified Nether raises the Nether's noise to 256 high and keeps vanilla's logical height of 128. The Nether's
+  roof seam is therefore at 250 to 255.
+- **Down.** Anything below a layer's floor (y < min - 1) is moved at the end of that server tick, at half its
+  x and z, into a hollow just under the next layer's roof band.
+- **Up.** A player who breaks the top block of a seamed roof from below climbs to twice their x and z, into a
+  hollow just over the floor band of the layer above.
+- **Through the centre.** Falling through the Core's floor lands at the antipode in the Core (`GlobeMap.antipode`,
+  radius 626, `GlobeLayers.coreRadius`), above the floor, with yaw turned to 180 - yaw.
+- **Arrivals.** Each arrival is a 3x3x3 hollow walled in that layer's rock (depthrock, blackstone, stone), with a
+  lantern in one corner. A second crossing to the same spot finds the lantern and reuses the hollow, so it never
+  carves through what a player built. The player digs out from there. Nothing lands in lava or over a drop.
+- **Not yet:** a see-through hole (Exile Portals, #1572) and a hollow that keeps the player falling. GameTests in
+  `GlobeGameTest` cover the seams, each scale and the turn through the centre. `GlobeMapTest` (JUnit) covers the
+  antipode map.
 
 ## Through the centre
 
 The Core's floor faces the very centre. A hole dug through it at distance c on a bearing opens onto the underside of
-the floor on the opposite side, at **625 - c on the bearing + 180°**. The player goes down, turns over, and comes up
+the floor on the opposite side, at **626 - c on the bearing + 180°**. The player goes down, turns over, and comes up
 (`SeeThroughPortals.Turn.FLIP`: the half turn about the east-west axis, which keeps the player unmirrored). This map
 is its own inverse. It sends the centre column to the south pole (the Rising's Core mouth), so the polar axis runs
 on from the Foundry:
@@ -74,13 +115,18 @@ the overworld's south pole.
 From anywhere else, crossing the centre comes out in the Core's far half. From there a player climbs the roofs at
 twice the coordinates each time, back to the Undergarden, and leaves by either pole.
 
-In the overworld's own terms, the antipode of a point at distance r on a bearing is 10,000 - r on the opposite
-bearing. The Wake (0 to 1,200) sits opposite the outer Outlands (8,800 to 10,000).
+In the overworld's own terms, the antipode of a point at distance r on a bearing is 10,019 - r on the opposite
+bearing. The Wake (0 to 1,200) sits opposite the Boundary Seas and the outer Outlands (8,819 to 10,019).
 
 ## The Core
 
-A small dimension for the endgame (Act 10). This plan gives it a disc of 625, a roof the Nether's floor opens onto,
+A small dimension for the endgame (Act 10). This plan gives it a disc of 626 (1:16 of the pole's 10,019), a roof the Nether's floor opens onto,
 and a floor at the very centre. The endgame content gets its own plan.
+
+Built (#1575): `exile_wilderness:core`, which is 192 high (-64 to 127), always dark, ultrawarm and without beds. It
+has one fixed biome, `exile_wilderness:core`, which is empty until the endgame plan fills it. Its noise is vanilla's
+cave settings with deepslate for stone and a lava sea at -40. Its world border is 1:16 (`rings/dimensions.json`).
+Nothing but the Nether's floor leads in.
 
 ## Exile Portals
 
@@ -112,13 +158,13 @@ teleport. The Fold (#681, #721) needs mirrors, scaling and loops, which this des
 
 1. #1571 Exile Portals spike, a remote-volume window under Sodium and Iris.
 2. #1572 Exile Portals: windows, far-side sync, render and crossing.
-3. #1573 the Descent lands in the Undergarden; Undergarden portals never light.
-4. #1574 layer seams: dig through a floor into the layer below.
-5. #1575 the Core dimension and the crossing through the centre.
+3. #1573 the Descent lands in the Undergarden; Undergarden portals never light. **Built** (15e1b7fb): Exile Frontier `foundry/Below`, landing at (0, 48, 0); `NetherPortalLockout` denies both Catalysts.
+4. #1574 layer seams: dig through a floor into the layer below. **Built** (01344283).
+5. #1575 the Core dimension and the crossing through the centre. **Built** (01344283).
 6. #1576 the Rising, the south-pole shaft with mouths in every layer.
 7. #1577 realm portals and the ziggurat's Egress on Exile Portals.
 
-#1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does.
+#1573, #1574, #1575 and #1576 work with plain teleports before #1572 lands, and become see-through when it does. Their GameTests are written but not yet run. Follow-ups: #1592 seam art, #1593 cutting the Catalysts from the ledger, #1594 the Slag Regent's Forge on the Nether's polar axis.
 
 ## Calls
 
@@ -129,14 +175,14 @@ Ian's, 2026-12-01:
    the overworld and the underground.
 3. **The Rising's mouths** (card): at every layer's rim, not only from the Core. Recommended was "only from the
    Core", which would have kept the Outlands out of reach from the Undergarden; Ian chose access, gated by danger.
-4. **The Core's size** (card): 1:16, radius 625.
+4. **The Core's size** (card): 1:16, radius 625 (626 once the overworld became a sphere of 3,189).
 5. **See-through portals:** our own constrained mod (Exile Portals), for the globe, realm portals and ziggurats.
    Immersive Portals stays out (#1228).
 
 Defaults applied:
 
-- a. The south pole is due south (+z) on every rim.
-- b. The overworld's south pole is a sea stack in the Boundary Seas at (0, 10,000).
+- a. The south pole is due south (+z) on every rim (for the Rising; a ship crosses the overworld's pole anywhere).
+- b. The Rising is a sea stack in the Boundary Seas at (0, 10,000), 19 blocks short of the pole.
 - c. The overworld hatch opens from below first.
 - d. Seams open anywhere a floor is dug through, with the scales above. Seam rock takes an Act 4 pick in the
   Undergarden and an endgame pick in the Nether.

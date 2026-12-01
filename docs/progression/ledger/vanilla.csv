@@ -452,7 +452,7 @@ exile_core,exile_core:resonance_theodolite,Resonance Theodolite,item,6,"A diamon
 exile_core,exile_core:star_chart,Star Chart,item,8,"Paper inked with legendary ink, glow ink for the stars and dragon's breath (after the Ender Dragon, Act 8), at the workbench",exile:workbench,exploration,55,keep,none,,"verb: carried, it opens the drawn map's sky layer (the Starfall craters, the Reaches' entrances) at Exploration 70 (tag exile_core:survey/star_chart, #1191)"
 minecraft,minecraft:lead,Lead,item,0,String and a slime ball,exile:workbench,farming,1,keep,none,,
 minecraft,minecraft:name_tag,Name Tag,item,0,Loot only,,,,keep,none,,
-minecraft,minecraft:saddle,Saddle,item,0,Loot only; riding is the Act 0-1 vehicle,,,,keep,none,,
+minecraft,minecraft:saddle,Saddle,item,0,"Leather, cordage and a stick (Exile Core's recipe), or loot; riding is the Act 0-1 vehicle",,,,keep,none,,
 minecraft,minecraft:carrot_on_a_stick,Carrot on a Stick,item,0,A rod from #c:tools/fishing_rod (Tinkers' rod) and a carrot,exile:workbench,farming,1,recipe,datapack,,The vanilla rod is cut (gear)
 minecraft,minecraft:stick,Stick,item,0,Planks,,,,keep,none,,
 minecraft,minecraft:bowl,Bowl,item,0,Planks,exile:carpentry_bench,construction,1,keep,none,,
@@ -544,7 +544,6 @@ minecraft,minecraft:poisonous_potato,Poisonous Potato,item,0,"Food: raw from the
 minecraft,minecraft:porkchop,Porkchop,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:potato,Potato,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:pufferfish,Pufferfish,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
-minecraft,minecraft:pumpkin_pie,Pumpkin Pie,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:rabbit,Rabbit,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:rabbit_stew,Rabbit Stew,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:salmon,Salmon,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
@@ -862,3 +861,4 @@ exile_core,exile_core:kiln_hatch,Kiln Hatch,block,1,"Bricks and an iron ingot: t
 exile_core,exile_core:blast_furnace,Blast Furnace Hearth,block,1,"Bricks round a copper ingot, under a walled brick shaft 3 to 8 tall; coke, ore and bellows",,smithing,,keep,none,,"docs/progression/vanilla-rework.md s2, #411; the only ore smelter; Hot at white heat (Heat.at)"
 minecraft,recipe:minecraft:leather,Leather from rabbit hide,recipe,-,Cut: hides are tanned on the drying rack,,,,cut,datapack,exile_core:raw_hide (four rabbit hides on the stump: recipe exile_core:raw_hide_from_rabbit_hide),Naturalist's 2x2 at the vanilla id
 tradingpost,tradingpost:trading_post,Trading Post,block,2,"Planks, sticks and a book and quill; works only inside a Market Hall",,,,keep,datapack,,"verb: trade with the whole square at once. Kept by Ian, 2026-11-29 (DESIGN-CALLS: Fuzs' Trading Post): reaches Commons shopkeepers and road peddlers in the same Market Hall (exile-compat MarketHallPost), priced in coins; offers are converted on listing (rule 8, 2026-12-01)"
+minecraft,recipe:minecraft:shield_decoration,Shield banner decoration,recipe,-,Vanilla shield is gone,,,,cut,datapack,Tinkers embellishment,

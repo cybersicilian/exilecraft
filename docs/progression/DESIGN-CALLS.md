@@ -5025,6 +5025,35 @@ to go underground", then "rework streams reflowing into this system". Calls made
 7. **Open:** microbiome pools join the plan (#1580); named streams, spring heads and river fish (#485, #1039,
    #1582); generated outputs to regenerate (#1583).
 
+## The Welkin: mountains through the clouds, below the Aether (#1610; 2026-12-01)
+
+Ian, 1 Dec: "I would like mountains of a certain size to peak through a cloud layer, so we can have them go much,
+much taller than the world would typically allow - able to fly up there, and to get to the aether; you have to build
+your portal up there", then "(so the "cloud layer" would be a separate dimension below the aether)". Calls made with
+defaults (design: `docs/welkin.md`):
+
+1. **A dimension of its own, the Welkin** (`exile_wilderness:welkin`, "Above the Clouds"), stacked over the overworld
+   and under the Aether as the globe stacks the Undergarden, Nether and Core below (`docs/globe.md`). 1:1 x, y, z, so
+   F3 shows true altitude; y 272 to 1,295.
+2. **The same terrain, carried on.** The Welkin adopts the overworld's wired noise router and climate sampler, so a
+   slope at y 275 is one slope in both and you walk up through the cloud. Tectonic's fade at the top of the world
+   (290 to 310) is turned off; the deck hides the overworld's top.
+3. **Only mountains of a certain size.** `exile_wilderness:uplift` lifts ground above 240 by
+   780 × clamp((h - 240) / 128, 0, 1) ^ 1.6: 256 stays in the deck, 270 stands above it at about 345, the tallest
+   ground reaches about 1,150. Valleys, lowland and the crags' detail are untouched. Numbers in
+   `data/exile_wilderness/sky/welkin.json`, tuned after the boot survey (#1606).
+4. **The cloud deck hides the seam.** Banks from 256 over chunks that reach them (not a global ceiling, so the sun
+   stays out over the lowlands), a whiteout from 240 to 264, a cloud sea at 296 seen from above. Cross up at 280,
+   down below 272; 8 blocks of hysteresis.
+5. **Crossing keeps everything**: speed, heading, fall distance and riders. A player who crosses mid-build gets a
+   packed-snow 3x3 pad copied from what they stood on, so towers go on. Snow is the deck's own block; it duplicates
+   nothing of value.
+6. **Aether portals light only in the Welkin** (Aether's own `portal_return_dimension_ID`, no code). The Gale
+   Orrery's lock still holds. Falling out of the Aether lands in the Welkin's sky.
+7. **Many roads, one test: altitude.** Climb, fly, or build to 280; no key, no unlock (README rule 13, soft gates).
+8. **Bare for now, lean later.** One snow biome, no spawns, structures or ores (#1608). Airships and contraptions do
+   not cross yet (#1607); the loading screen on crossing goes with Exile Portals' work (#1609, #1572).
+
 ## Streams run and have names (#1582, #1579; 2026-12-01)
 
 Ian, 1 Dec, during the drainage boot check: "I need the streams to look like from the stream mod; and I want streams

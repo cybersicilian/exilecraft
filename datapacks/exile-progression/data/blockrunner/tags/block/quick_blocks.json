@@ -82,6 +82,26 @@
       "required": false
     },
     {
+      "id": "mcwpaths:dark_prismarine_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:dark_prismarine_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:dark_prismarine_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:dark_prismarine_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:dark_prismarine_windmill_weave_path",
+      "required": false
+    },
+    {
       "id": "mcwpaths:deepslate_crystal_floor_path",
       "required": false
     },

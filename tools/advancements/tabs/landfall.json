@@ -9,6 +9,7 @@
   "sequence": true,
   "nodes": {
     "awake": {
+      "pillar": "survive",
       "icon": "exile_frontier:cryopod",
       "title": "Awake",
       "description": "Cold glass, a hiss, and a hall I don't remember. My pod has a number on it. Someone left barrels by the south door.",
@@ -27,6 +28,7 @@
       ]
     },
     "hands": {
+      "pillar": "make",
       "parent": "awake",
       "icon": "exile_tinkers:plant_fibre",
       "title": "With bare hands",
@@ -54,6 +56,7 @@
       ]
     },
     "first_night": {
+      "pillar": "survive",
       "parent": "awake",
       "icon": "minecraft:torch",
       "title": "The first night",
@@ -69,6 +72,7 @@
       ]
     },
     "first_kill": {
+      "pillar": "fight",
       "parent": "first_night",
       "required": false,
       "icon": "minecraft:rotten_flesh",
@@ -82,6 +86,7 @@
       ]
     },
     "bandage": {
+      "pillar": "survive",
       "parent": "first_night",
       "required": false,
       "icon": "exile_core:bandage",
@@ -95,6 +100,7 @@
       ]
     },
     "grave": {
+      "pillar": "survive",
       "parent": "awake",
       "hidden": true,
       "required": false,
@@ -109,6 +115,7 @@
       ]
     },
     "camp": {
+      "pillar": "explore",
       "parent": "awake",
       "required": false,
       "hidden": true,
@@ -136,6 +143,7 @@
       ]
     },
     "lore": {
+      "pillar": "explore",
       "parent": "camp",
       "required": false,
       "hidden": true,
@@ -150,6 +158,7 @@
       ]
     },
     "hum": {
+      "pillar": "magic",
       "parent": "camp",
       "icon": "minecraft:amethyst_shard",
       "title": "A shard that hums",
@@ -163,6 +172,7 @@
       "required": false
     },
     "stump": {
+      "pillar": "make",
       "parent": "first_night",
       "after": [
         "hands",
@@ -192,6 +202,7 @@
       ]
     },
     "twist": {
+      "pillar": "make",
       "parent": "stump",
       "icon": "exile_tinkers:cordage",
       "title": "Twist",
@@ -208,6 +219,7 @@
       ]
     },
     "edge": {
+      "pillar": "make",
       "parent": "stump",
       "frame": "goal",
       "icon": "tconstruct:small_blade",
@@ -234,6 +246,7 @@
       ]
     },
     "bound": {
+      "pillar": "fight",
       "parent": "stump",
       "after": [
         "twist",
@@ -259,6 +272,7 @@
       ]
     },
     "fire": {
+      "pillar": "survive",
       "parent": "bound",
       "after": [
         "twist",
@@ -288,6 +302,7 @@
       ]
     },
     "keep": {
+      "pillar": "store",
       "parent": "fire",
       "frame": "goal",
       "icon": "exile_core:stick_post",
@@ -314,6 +329,7 @@
       ]
     },
     "roof": {
+      "pillar": "settle",
       "parent": "fire",
       "after": [
         "keep"
@@ -330,6 +346,7 @@
       ]
     },
     "hunt": {
+      "pillar": "fight",
       "parent": "fire",
       "icon": "minecraft:leather",
       "title": "The hunt",
@@ -356,6 +373,7 @@
       ]
     },
     "table": {
+      "pillar": "survive",
       "parent": "fire",
       "icon": "exile_core:ash_flatbread",
       "title": "Eat well",
@@ -377,6 +395,7 @@
       ]
     },
     "dry": {
+      "pillar": "make",
       "parent": "hunt",
       "frame": "goal",
       "required": true,
@@ -396,6 +415,7 @@
       ]
     },
     "glide": {
+      "pillar": "move",
       "parent": "dry",
       "required": true,
       "icon": "paraglider:paraglider",
@@ -409,6 +429,7 @@
       ]
     },
     "ride": {
+      "pillar": "move",
       "parent": "hunt",
       "hidden": true,
       "required": false,
@@ -440,6 +461,7 @@
       ]
     },
     "sown": {
+      "pillar": "settle",
       "parent": "fire",
       "required": true,
       "icon": "minecraft:wheat_seeds",
@@ -455,6 +477,7 @@
       ]
     },
     "petals": {
+      "pillar": "magic",
       "parent": "fire",
       "required": true,
       "icon": "botania:white_mystical_petal",
@@ -469,6 +492,7 @@
       ]
     },
     "charcoal": {
+      "pillar": "power",
       "parent": "table",
       "after": [
         "keep",
@@ -495,6 +519,7 @@
       ]
     },
     "clay": {
+      "pillar": "make",
       "parent": "charcoal",
       "frame": "goal",
       "icon": "minecraft:clay_ball",
@@ -529,6 +554,7 @@
       ]
     },
     "copper": {
+      "pillar": "make",
       "parent": "charcoal",
       "after": [
         "clay"
@@ -564,6 +590,7 @@
       ]
     },
     "turning": {
+      "pillar": "power",
       "parent": "copper",
       "after": [
         "clay",
@@ -593,6 +620,7 @@
       ]
     },
     "spear": {
+      "pillar": "fight",
       "parent": "stump",
       "required": false,
       "icon": "exile_tinkers:spear",
@@ -606,6 +634,7 @@
       ]
     },
     "mortar": {
+      "pillar": "make",
       "parent": "stump",
       "required": false,
       "icon": "exile_core:mortar_and_pestle",
@@ -619,6 +648,7 @@
       ]
     },
     "bellows": {
+      "pillar": "power",
       "parent": "charcoal",
       "required": false,
       "icon": "exile_core:bellows",
@@ -632,6 +662,7 @@
       ]
     },
     "shingles": {
+      "pillar": "build",
       "parent": "clay",
       "required": false,
       "icon": "exile_core:roof_shingles",
@@ -645,6 +676,7 @@
       ]
     },
     "salt": {
+      "pillar": "survive",
       "parent": "clay",
       "required": false,
       "icon": "exile_core:salt_pan",
@@ -659,6 +691,7 @@
       ]
     },
     "chemist": {
+      "pillar": "magic",
       "parent": "clay",
       "required": false,
       "icon": "exile_core:chemists_bench",
@@ -673,6 +706,7 @@
       ]
     },
     "flour": {
+      "pillar": "survive",
       "parent": "turning",
       "required": false,
       "icon": "create:wheat_flour",
@@ -686,6 +720,7 @@
       ]
     },
     "windmill": {
+      "pillar": "power",
       "parent": "turning",
       "required": false,
       "icon": "create:windmill_bearing",
@@ -700,6 +735,7 @@
       ]
     },
     "blood_moon": {
+      "pillar": "survive",
       "parent": "first_night",
       "required": false,
       "icon": "minecraft:clock",
@@ -714,6 +750,7 @@
       ]
     },
     "dressed": {
+      "pillar": "fight",
       "parent": "dry",
       "required": false,
       "icon": "tconstruct:travelers_chestplate",
@@ -727,6 +764,7 @@
       ]
     },
     "furnished": {
+      "pillar": "build",
       "parent": "roof",
       "required": false,
       "icon": "handcrafted:oak_chair",
@@ -742,6 +780,7 @@
       ]
     },
     "ruins": {
+      "pillar": "explore",
       "parent": "awake",
       "required": false,
       "hidden": true,

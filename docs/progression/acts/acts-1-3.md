@@ -10,9 +10,13 @@ Sources: `tools/advancements/tabs/{landfall,tolling_ring,shards_and_steam,first_
 | Tab | Required | Optional | Was (this morning) |
 | --- | --- | --- | --- |
 | Landfall (Act 0) | 20 | 19 | 16 / 18 |
-| The Tolling Ring (Act 1) | 15 | 16 | 4 / 13 |
-| Shards and Steam (Act 2) | 10 | 14 | 5 / 6 |
-| First Spark (Act 3) | 11 | 12 | 6 / 5 |
+| The Tolling Ring (Act 1) | 16 | 16 | 4 / 13 |
+| Shards and Steam (Act 2) | 15 | 11 | 5 / 6 |
+| First Spark (Act 3) | 15 | 10 | 6 / 5 |
+
+Acts 2 and 3 were raised from 10 and 11 required to 15 the same day ([granular-plan.md](granular-plan.md), #1407), and
+Act 1 counts 16 since its press and brass were split (#1406). Acts 4-7 are in [acts-4-7.md](acts-4-7.md), Acts 8-10 in
+[acts-8-10.md](acts-8-10.md).
 
 ## Pillars by act
 
@@ -23,12 +27,12 @@ Sources: `tools/advancements/tabs/{landfall,tolling_ring,shards_and_steam,first_
 | Survive | **first_night, fire, table**, bandage | **stove** | **feast** | **machine_kitchen** |
 | Settle | **roof, sown** | **market** | deed | mellarium |
 | Build | **roof**, shingles, furnished | **concrete**, chisel | printer | **facade** |
-| Make | **edge, clay, copper**, mortar | **press, crushing, wire, smeltery**, cast iron | **grey_metals**, cupel | **computer**, magnet |
-| Power | **charcoal, turning**, bellows, windmill | **heat, fireclay**, blast, horse_crank | **precision, steam**, battery, resonance | **spark**, wiring, overhead, diesel |
-| Store | **keep** | **pipes** (tanks), backpack | **arm** | **drawers**, vault |
+| Make | **edge, clay, copper**, mortar | **press, brass, crushing, wire, smeltery**, cast iron | **grey_metals**, cupel | **computer**, magnet |
+| Power | **charcoal, turning**, bellows, windmill | **heat, fireclay**, blast, horse_crank | **precision, steam, battery** | **spark, wiring, overhead**, diesel |
+| Store | **keep** | **pipes** (tanks), backpack | **arm, ejector** | **drawers, drawer_controller, vault** |
 | Move | **glide**, ride | **cart** | flight | **wheels** |
-| Magic | **petals**, hum, chemist | **brew** | **quicksilver**, tome | **novice** |
-| Fight | **edge, bound, hunt**, spear, first_kill | **ring_falls**, first_gun, socket | **matriarch**, ancient_guardian, raid | **bronze, monument, mossback**, cannon, cumulonimbus, brood_mother |
+| Magic | **petals**, hum, chemist | **brew** | **quicksilver, tome, ward_ring** | **novice**, resonance |
+| Fight | **edge, bound, hunt**, spear, first_kill | **ring_falls**, first_gun, socket | **crossbow, matriarch**, ancient_guardian, raid | **bronze, monument, mossback**, cannon, cumulonimbus, brood_mother |
 | Explore | camp, lore, ruins *(hidden)* | **delve** (a mineshaft or dungeon), meteor, tavern, treasure_map *(hidden)* | **deep_map, heart_of_the_sea**, cave_biomes, islands, mage_tower *(hidden)* | frozen_sea, jungle_temple, magnetic *(hidden)* |
 
 Act 0's Explore and Act 2-3's Settle stay optional on purpose: the first hour's ranging is the whole act, and an
@@ -65,28 +69,34 @@ act. Act 2's Move (subterranodon flight) and Build (the bit printer) are optiona
 
 | Strand | Head | Required | Optional |
 | --- | --- | --- | --- |
-| Steam | **bellbronze** | precision, steam, arm | battery, resonance |
-| Grey metals | **bellbronze** | grey_metals, quicksilver | cupel, printer, tome |
+| Steam | **bellbronze** | precision, steam, arm, ejector, battery | |
+| Grey metals | **bellbronze** | grey_metals, quicksilver, tome, ward_ring | cupel, printer |
 | The caves | **deep_map** | | cave_biomes, flight |
 | The table | **feast** | | deed |
 | The sea | **heart_of_the_sea** | | islands |
-| The boss | **matriarch** | | ancient_guardian, raid, graft, gravebell, mage_tower |
+| The boss | **crossbow**, **matriarch** | | ancient_guardian, raid, graft, gravebell, mage_tower |
 
 ## Act 3: First Spark, by strand
 
 | Strand | Head | Required | Optional |
 | --- | --- | --- | --- |
-| The spark | **spark** | bronze, facade, computer | wiring, overhead, diesel |
-| Storage | **drawers** | | vault |
+| The spark | **spark** | bronze, facade, computer, wiring, overhead | diesel |
+| Storage | **drawers** | drawer_controller, vault | |
 | Afield | **wheels** | | cannon, magnet, magnetic, frozen_sea |
 | Kitchen | **machine_kitchen** | | mellarium |
-| Glyphs | **novice** | | |
+| Glyphs | **novice** | | resonance |
 | The sea | **monument** | | jungle_temple |
 | The boss | **mossback** | | cumulonimbus, brood_mother |
 
+What the raise to 15 added (2026-12-01, #1407). Act 2: the kinetic battery and the Field tome became required, and
+three steps are new: the weighted ejector (Store's second verb), a ward ring (Magic's wards; frost or poison, since the
+fire ward moved to Act 4) and the crossbow (Fight's first step that isn't the boss). Act 3: coloured wires, overhead
+wire and the item vault became required. The resonance cell's node moved from Act 2 to Act 3 with its ledger row
+(`automata.csv`: electrum, a mana pool).
+
 ## Not done here
 
-- **Acts 4-10** need the same pillar pass ([#1376](https://github.com/cybersicilian/exilecraft/issues/1376)).
+- **Acts 4-10** have their own maps: [acts-4-7.md](acts-4-7.md), [acts-8-10.md](acts-8-10.md).
 - **Fight 3's amethyst broadhead** and **Magic 1-2's Starglass and Shardglass foci** (ladder ○/◐) are owed code or
   art; they get nodes once they exist.
 - **Act 2's Dissonance** (Discord Hearts, #13) is unbuilt; when its items register, a required `exists`-keyed node for

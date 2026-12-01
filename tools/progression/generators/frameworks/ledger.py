@@ -194,8 +194,8 @@ row(F, "mechanic:wearable_dyes", "Wearable dyes", "mechanic", 0,
 row(F, "exile_core:wearable_dye", "Wearable Dye", "item", 0,
     "A plain dye and a mordant, two to four dyes, or a rare plant or creature part, with a glass bottle", "hook",
     mechanism="core-hook", station="exile:workbench",
-    notes="#1534: one item, kind in the exile_core:dye_kind component (synced datapack registry); effect kinds take the "
-          "act of their source (0 to 8)")
+    notes="verb: put in a dye slot: colours what the player wears in that row; #1534: one item, kind in the "
+          "exile_core:dye_kind component (synced datapack registry); effect kinds take the act of their source (0 to 8)")
 row(F, "exile_wilderness:cochineal", "Cochineal", "item", 0,
     "A chance when Blooming Nature's prickly pear cactus is broken or harvested", "hook", mechanism="core-hook",
     notes="#1533: scale insects, the red dyestuff (carmine)")
@@ -207,8 +207,8 @@ row(F, "mechanic:rare_dye_plants", "Rare dye plants", "mechanic", 0,
 row(F, "exile_core:paint", "Paint", "item", 0,
     "A dye (or a coat's source), a binder (egg, honeycomb or plant oil) and a glass bottle", "hook",
     mechanism="core-hook", station="exile:workbench",
-    notes="#1555: one pot, colour or coat in the exile_core:paint component, 32 uses; use paints a block, sneak-use "
-          "nine, a pot in the off hand paints what you place. Waits on the coverage spike #1554")
+    notes="verb: used on a block: paints it; #1555: one pot, colour or coat in the exile_core:paint component, 32 "
+          "uses; sneak-use paints nine, a pot in the off hand paints what you place. Waits on the coverage spike #1554")
 
 
 if __name__ == "__main__":

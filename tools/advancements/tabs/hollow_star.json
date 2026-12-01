@@ -6,8 +6,12 @@
   "description": "Four Reaches where the fallen stars made worlds of their own, a key from each, and past them the one star that never came down.",
   "icon": "minecraft:end_crystal",
   "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
+  "gaps": {
+    "required": "9: the Reach nodes (entered, hazard, exotic, resident, focus, per Reach) wait on ids the ledger does not have yet (#1408)."
+  },
   "nodes": {
     "loom_core": {
+      "pillar": "fight",
       "frame": "goal",
       "exists": [
         "exile_frontier:loom_core"
@@ -23,6 +27,7 @@
       ]
     },
     "walker_core": {
+      "pillar": "fight",
       "frame": "goal",
       "exists": [
         "exile_frontier:walker_core"
@@ -38,6 +43,7 @@
       ]
     },
     "abbot_core": {
+      "pillar": "fight",
       "frame": "goal",
       "exists": [
         "exile_frontier:abbot_core"
@@ -53,6 +59,7 @@
       ]
     },
     "stellar_cannon": {
+      "pillar": "power",
       "frame": "goal",
       "icon": "celestech:stellar_cannon",
       "title": "Four Chargers",
@@ -66,6 +73,7 @@
       ]
     },
     "escapement": {
+      "pillar": "fight",
       "after": [
         "loom_core",
         "walker_core",
@@ -86,6 +94,7 @@
       ]
     },
     "crucible_wyrm": {
+      "pillar": "fight",
       "after": [
         "loom_core",
         "walker_core",
@@ -106,6 +115,7 @@
       ]
     },
     "arc_tyrant": {
+      "pillar": "fight",
       "after": [
         "loom_core",
         "walker_core",
@@ -126,6 +136,7 @@
       ]
     },
     "prism_choir": {
+      "pillar": "fight",
       "after": [
         "loom_core",
         "walker_core",
@@ -146,6 +157,7 @@
       ]
     },
     "hollow_star": {
+      "pillar": "fight",
       "after": [
         "escapement",
         "crucible_wyrm",

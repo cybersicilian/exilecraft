@@ -63,6 +63,22 @@
     "chipped:vertical_disordered_stone_bricks",
     "chipped:weathered_stone",
     {
+      "id": "mcwpaths:stone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_windmill_weave",
+      "required": false
+    },
+    {
       "id": "stone",
       "required": false
     },

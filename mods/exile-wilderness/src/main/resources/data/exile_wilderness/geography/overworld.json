@@ -1,10 +1,33 @@
 {
-  "_comment": "Named geography for the overworld (docs/worldgen.md 'Named geography'; geo/Geography). Regions are clumps of the ring layout's cells claimed by sites grown over the terrain (geo/Regions: claims cross open ground cheaply and stop at water and steep rises); region_size is the mean site spacing, sites standing from half to one and a half of it apart; never crossing a ring; each is probed on a region_grid x region_grid grid to read its kind. Rivers and lakes are traced on a water_step grid, up to river_cap and lake_cap samples (still water past lake_cap is open sea, unnamed). ring_voices: which culture names the land in each ring, by weight ('default' covers unlisted rings and the world past the last ring). landmark_titles: a landmark kind's titles from where it stands; tokens {region}, {on}, {peak}, {river}, {stem}, {name} (its own culture name); a pattern whose place isn't there is skipped, and a kind not listed keeps its own titles. 'adopted' titles other mods' structures on the adopted list, with {label} (what it is) and {own} (its culture title) as well.",
+  "_comment": "Named geography for the overworld (docs/worldgen.md 'Named geography'; geo/Geography). Regions are clumps of the ring layout's cells claimed by sites grown over the terrain (geo/Regions: claims cross open ground cheaply and stop at water and steep rises); region_size is the mean site spacing, sites standing from half to one and a half of it apart; never crossing a ring; each is probed on a region_grid x region_grid grid to read its kind. Rivers and lakes are traced on a water_step grid, up to river_cap and lake_cap samples (still water past lake_cap is open sea, unnamed). ring_voices: which culture names the land in each ring, by weight ('default' covers unlisted rings and the world past the last ring). landmark_titles: a landmark kind's titles from where it stands; tokens {region}, {on}, {peak}, {river}, {land} (the island or land it stands on), {stem}, {name} (its own culture name); a pattern whose place isn't there is skipped, and a kind not listed keeps its own titles. 'adopted' titles other mods' structures on the adopted list, with {label} (what it is) and {own} (its culture title) as well.",
   "region_size": 960,
   "region_grid": 9,
   "water_step": 8,
   "river_cap": 20000,
   "lake_cap": 2500,
+  "sea_shape": {
+    "_comment": "How a sea region's shape is read (geo/SeaShape): rays bearings cast from its middle out to reach region spacings; a strait has land on two opposite bearings within strait_width spacings and open water two ways; a bay has land on bay_hits of sixteen bearings and opens one way; the deeps have land on open_hits or fewer.",
+    "rays": 16,
+    "reach": 1.5,
+    "strait_width": 0.67,
+    "bay_hits": 11,
+    "open_hits": 3
+  },
+  "landmass": {
+    "_comment": "Pieces of land (geo/Landmass, geo/LandIndex): traced over dry ground (rivers and shores count; only the sea parts land) on a step grid up to cap samples, or on islet_step up to islet_cap for an islet the coarse grid misses. A piece is named by the first size it stays under (km2), in its ring's voice (voices.json forms skerry, islet, isle, island, land). Land of discover_km2 or more is a discovery of its own (kind land in discovery_xp). Ian, 2026-12-01: 'landmasses as well need their distinct names too'.",
+    "step": 64,
+    "cap": 120000,
+    "islet_step": 8,
+    "islet_cap": 1024,
+    "discover_km2": 0.05,
+    "sizes": [
+      {"form": "skerry", "label": "Skerry", "under_km2": 0.05},
+      {"form": "islet", "label": "Islet", "under_km2": 0.5},
+      {"form": "isle", "label": "Isle", "under_km2": 3},
+      {"form": "island", "label": "Island", "under_km2": 15},
+      {"form": "land", "label": "Land"}
+    ]
+  },
   "ring_voices": {
     "wake": {
       "settler": 1
@@ -37,7 +60,8 @@
       "The Observatory {on} {region}",
       "{peak} Observatory",
       "The Starwatch on {peak}",
-      "{name} Observatory {on} {region}"
+      "{name} Observatory {on} {region}",
+      "The Observatory on {land}"
     ],
     "hedge_hut": [
       "The Hedge House on {river}",
@@ -71,7 +95,7 @@
     ]
   },
   "discovery_xp": {
-    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks; named landform sites, #1038, from their one-in-N-chunks rarities over the biomes that hold them, small and many, so a fortieth of a region each); refine with a census. The drainage plan's streams, rivers and lakes (geo/drainage/Watercourses) are estimated from seed 2027's plan: 803 courses (30 of them rivers) and 223 lakes over the 299 km2 inside the border. ring_step: each ring out is worth that much more. first_bonus: first on the server adds this share.",
+    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks; named landform sites, #1038, from their one-in-N-chunks rarities over the biomes that hold them, small and many, so a fortieth of a region each; land, the islets and up of discover_km2 or more, counted on the 2026-12-01 export: 69 in the disc's 314 km2); refine with a census. The drainage plan's streams, rivers and lakes (geo/drainage/Watercourses) are estimated from seed 2027's plan: 803 courses (30 of them rivers) and 223 lakes over the 299 km2 inside the border. ring_step: each ring out is worth that much more. first_bonus: first on the server adds this share.",
     "level_99_xp": 13034431,
     "budget_multiple": 2.0,
     "first_bonus": 0.5,
@@ -108,6 +132,10 @@
       "site": {
         "weight": 0.1,
         "per_km2": 20
+      },
+      "land": {
+        "weight": 3,
+        "per_km2": 0.22
       }
     }
   }

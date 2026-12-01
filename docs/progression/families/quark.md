@@ -180,6 +180,21 @@ speedometer and its 9 model ids). Hides: 4 placed-item blocks. Folds: 0.
 - **vanilla**: tuff done. The tuff pillar went to Create's, not kept (see above).
 - **create-core**: pillars, framed glass and speedometer done as asked.
 
+## Consistency pass (#1403, phase 2, 2026-12-01)
+
+- **Two cut families had come back for some woods.** The wooden posts (#1360) and the leaf carpets were cut by a glob
+  near the top of `ledger.py`, and each wood's own glob lower down (`crimson*`, `warped*`, `azalea_*`, `*_blossom_*`,
+  `ancient_*`) won over it, so the ledger offered posts for five woods and leaf carpets for Quark's own leaves (18
+  ids). The three cut rows now sit below the wood sets. Both modules were already off, so nothing changes in play;
+  the ids are hidden from EMI at the next regeneration.
+- **Coverage** is in the hedge and vertical planks rows: hedges, bookshelves, ladders, hollow logs and vertical slabs
+  are whole for the 11 vanilla woods and Quark's three, and Every Compat copies them onto 42 to 50 modded woods
+  (hedges onto 98 modded leaves). Vertical planks are Chipped's for vanilla woods and Quark's elsewhere.
+- **For the twilight family:** Every Compat still makes Twilight's three hollow-log forms for 43 modded woods (129
+  blocks, about 1,000 states) though Twilight's own are hidden for Quark's hollow log; blacklisting those entry sets
+  would save the states and leave one hollow log per wood. Twilight's banisters stand beside Macaw's railings for
+  every wood (rule 1).
+
 ## Requests to other families
 
 - **materials**: (wave 2) lye from ash is done here (`supplementaries:lye_from_ash`); `create:limestone` in `#c:stones` and the

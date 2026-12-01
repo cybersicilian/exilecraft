@@ -15,8 +15,7 @@
   "nodes": {
     "cauldron": {
       "after": [
-        "exile_core:landfall/fire",
-        "exile_frontier:tolling_ring/root"
+        "exile_core:landfall/fire"
       ],
       "frame": "goal",
       "icon": "exile_core:clay_cauldron",
@@ -41,6 +40,9 @@
           "trigger": "craft",
           "match": "exile_core:flask"
         }
+      ],
+      "after": [
+        "exile_frontier:tolling_ring/root"
       ]
     },
     "cure": {

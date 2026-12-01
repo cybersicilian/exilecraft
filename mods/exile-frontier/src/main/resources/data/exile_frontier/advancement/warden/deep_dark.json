@@ -2,7 +2,7 @@
   "parent": "exile_frontier:warden/root",
   "display": {
     "icon": {
-      "id": "minecraft:echo_shard"
+      "id": "minecraft:sculk"
     },
     "title": {
       "translate": "exile_frontier.adv.warden.deep_dark"
@@ -22,13 +22,6 @@
         "biome": "minecraft:deep_dark"
       }
     },
-    "c1": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "minecraft:echo_shard",
-        "count": 1
-      }
-    },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -43,9 +36,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

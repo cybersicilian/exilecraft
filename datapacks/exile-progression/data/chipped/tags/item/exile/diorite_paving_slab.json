@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:diorite_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_paver_slab",
+      "required": false
+    }
+  ]
+}

@@ -20,9 +20,6 @@
   "oritech:machine_core_7": {
     "build": 3
   },
-  "oritech:machine_frame_block": {
-    "build": 4
-  },
   "oritech:machine_speed_addon": {
     "build": 4
   },
@@ -74,9 +71,6 @@
   "oritech:steam_boiler_addon": {
     "build": 4
   },
-  "oritech:crop_filter_addon": {
-    "build": 4
-  },
   "oritech:quarry_addon": {
     "build": 4
   },
@@ -93,15 +87,6 @@
     "build": 4
   },
   "oritech:pump_block": {
-    "build": 4
-  },
-  "oritech:placer_block": {
-    "build": 4
-  },
-  "oritech:destroyer_block": {
-    "build": 4
-  },
-  "oritech:fertilizer_block": {
     "build": 4
   },
   "oritech:basic_generator_block": {

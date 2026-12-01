@@ -54,8 +54,6 @@ public final class Dyes {
             SERIALIZERS.register("wearable_dye_blend", () -> new SimpleCraftingRecipeSerializer<>(BlendRecipe::new));
 
     public static final ResourceLocation EMPTY_DYE_SLOT = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "item/empty_slot_dye");
-    /** Inventory-menu layout: the body rows' dye column, between the preview and the vanity column; the cape's dye. */
-    public static final int BODY_X = 59, CAPE_X = 116;
 
     public static void init(IEventBus modBus) {
         ITEMS.register(modBus);

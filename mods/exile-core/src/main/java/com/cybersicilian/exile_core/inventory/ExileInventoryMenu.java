@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.inventory;
 
 import static com.cybersicilian.exile_core.inventory.InventoryLayout.*;
 
+import com.cybersicilian.exile_core.vanity.Vanity;
+import com.cybersicilian.exile_core.vanity.VanityContainer;
 import java.util.List;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,7 +20,8 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 /**
  * The player's inventory as the pack has it: every slot you can carry, at once (design bible: Inventory). Your own
  * 3x3 grid, armour, offhand, your own three rows and the hotbar, the worn pack's rows (up to 36 more, {@link
- * PackRows}), and the accessory column ({@link AccessorySlots}). Slots the player doesn't have yet are still laid out
+ * PackRows}), the accessory column ({@link AccessorySlots}), and last the vanity places and their dyes ({@link
+ * Vanity#slots}, in the strip right of the panel). Slots the player doesn't have yet are still laid out
  * and the screen draws them blocked: grid cells past your ring ({@link HandGrid}), own rows not open yet ({@link
  * BodySlots}) and pack slots past the worn pack are inactive; blocked accessory places have no slot. Opened in place of
  * vanilla's inventory ({@link ExileInventory#open}), unless the worn pack hosts the inventory in its own menu (a
@@ -31,6 +34,8 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
     private final Player player;
     private final HandGrid grid;
     private final List<AccessorySlots.Place> column;
+    /** The vanity places, then their dyes: the menu's last slots. */
+    private final List<Slot> vanity;
     /** Open pack slots: computed on the server, synced to the client's screen. */
     private final DataSlot packSize = DataSlot.standalone();
 
@@ -54,6 +59,8 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
             Slot slot = AccessorySlots.slot(player, this.column.get(n), columnX(n), columnY(n));
             if (slot != null) addSlot(slot);
         }
+        vanity = Vanity.slots(player, VANITY);
+        vanity.forEach(this::addSlot);
         addDataSlot(packSize);
         grid.dataSlots().forEach(this::addDataSlot);
         measure();
@@ -111,12 +118,15 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
 
     @Override
     public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
-        return !grid.isResult(slot) && super.canTakeItemForPickAll(stack, slot);
+        return !grid.isResult(slot) && !(slot.container instanceof VanityContainer) && super.canTakeItemForPickAll(stack, slot);
     }
 
+    /** Shift-click: the vanity places and dyes as in every inventory ({@link Vanity#quickMove}), your rows, hotbar and pack the bag. */
     @Override
     public ItemStack quickMoveStack(Player p, int index) {
         Slot slot = slots.get(index);
+        ItemStack look = Vanity.quickMove(slot, index >= OWN && index < ACCESSORIES, vanity, s -> moveItemStackTo(s, OWN, ACCESSORIES, false));
+        if (look != null) return look;
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack before = stack.copy();
@@ -148,7 +158,8 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
             int target = ARMOR + k;
             if (!slots.get(target).hasItem() && moveItemStackTo(stack, target, target + 1, false)) return true;
         }
-        return slots.size() > ACCESSORIES && moveItemStackTo(stack, ACCESSORIES, slots.size(), false);
+        int looks = vanity.get(0).index;
+        return looks > ACCESSORIES && moveItemStackTo(stack, ACCESSORIES, looks, false);
     }
 
     /** Moves into each [from, to) range in turn until the stack is gone; true when anything moved. */

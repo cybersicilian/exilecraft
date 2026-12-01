@@ -11,7 +11,8 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
  * Which screens are the player's own inventory: vanilla's, and any screen that stands in for it (Exile's inventory, a
  * worn backpack's). What belongs on the inventory (the Ledger's ribbon, the nearby-storage sheet, the hand grid's
  * inlay) asks here, so it follows whichever view is open. A view may keep a strip right of its panel for its own
- * controls ({@link #right}), so what pins beside it starts past that; may reach above its {@code getGuiTop} (a worn
+ * controls or slots (a worn backpack's settings tabs, the vanity strip; {@link #right}), so what pins beside it starts
+ * past that; may reach above its {@code getGuiTop} (a worn
  * backpack's body band), so what pins to its top asks {@link #top}; and says how far left of an accessory slot its
  * show/hide eye stands ({@link #eyeInset}): outside the column's frame, or in a gutter inside it.
  */

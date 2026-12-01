@@ -135,7 +135,7 @@ r(ISS, i("common_ink"), "Common Ink", "item", 1, "Chemist's bench (leaching tub)
   mech="datapack", notes="Iron-gall ink, no black dye (#1124). Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed")
 for p, a, n, mat, heat in [("uncommon_ink", 2, "Uncommon Ink", "common ink + silver", "heated"),
                            ("rare_ink", 3, "Rare Ink", "uncommon ink + lapis or ultramarine (exile_core:pigments/ultramarine, #1527)", "heated"),
-                           ("epic_ink", 6, "Epic Ink", "rare ink + cobalt", "superheated"),
+                           ("epic_ink", 6, "Epic Ink", "rare ink + a blood vial", "superheated"),
                            ("legendary_ink", 7, "Legendary Ink", "epic ink + certus quartz", "superheated")]:
     r(ISS, i(p), n, "item", a, f"Create mixer ({heat}): {mat}; Arcana {LV[a]}", "recipe", station="create:mechanical_mixer", skill="arcana",
       mech="datapack", notes="Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed"

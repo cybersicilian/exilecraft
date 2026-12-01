@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "deeperdarker"
+    }
+  ],
+  "parent": "exile_frontier:warden/deep_dark",
+  "display": {
+    "icon": {
+      "id": "deeperdarker:soundproof_glass"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.soundproof"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.soundproof.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "deeperdarker:soundproof_glass",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

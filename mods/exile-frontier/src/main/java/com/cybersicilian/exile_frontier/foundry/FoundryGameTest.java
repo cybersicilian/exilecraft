@@ -12,11 +12,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -102,11 +105,54 @@ public final class FoundryGameTest {
             useDescent(level, town, player);
         });
         helper.runAtTickTime(10, () -> {
-            helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == Level.NETHER,
-                    "the Descent did not send the player to the Nether after the Keeper fell");
+            ResourceKey<Level> below = Below.dimension(level.getServer());
+            helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == below,
+                    "the Descent did not send the player to " + below.location() + " after the Keeper fell");
             TestPlayers.remove(player);
             helper.succeed();
         });
+    }
+
+    /**
+     * The landing below has an Ascent gate that takes you back up to the Descent chamber, and an Ascent gate anywhere
+     * else (an older world's Nether pocket, once the Undergarden is the layer below) only knocks.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void ascentWorksOnlyFromTheCurrentLanding(GameTestHelper helper) {
+        ServerLevel overworld = helper.getLevel();
+        FoundryData town = FoundryData.get(overworld.getServer());
+        ServerLevel below = Below.level(overworld.getServer());
+        helper.assertTrue(below != null, "no layer below the overworld in this run");
+        BlockPos landing = DescentGateBlock.landing(below, town);
+        helper.assertTrue(town.landingDimension() == below.dimension(), "the landing is recorded in "
+                + town.landingDimension().location() + ", not " + below.dimension().location());
+        BlockPos ascent = landing.offset(-2, 0, 0);
+        TestPlayer player = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))),
+                "ascent_test");
+        useGate(below, ascent, FrontierRegistries.ASCENT_GATE.get(), player);
+        helper.assertTrue(player.lastTeleport != null && player.lastTeleport.dimension() == Level.OVERWORLD,
+                "the Ascent gate in the landing did not take the player back up");
+
+        TestPlayer stranger = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))),
+                "stale_ascent_test");
+        assertKnocks(helper, overworld, helper.absolutePos(new BlockPos(2, 2, 2)), stranger);
+        ServerLevel nether = overworld.getServer().getLevel(Level.NETHER);
+        if (nether != null && nether != below) {
+            assertKnocks(helper, nether, new BlockPos(0, 64, 0), stranger); // where older worlds' Nether pocket is
+        }
+        TestPlayers.remove(player);
+        TestPlayers.remove(stranger);
+        helper.succeed();
+    }
+
+    /** An Ascent gate set at {@code at} in a layer the landing isn't in moves nobody; the block is put back after. */
+    private static void assertKnocks(GameTestHelper helper, ServerLevel level, BlockPos at, TestPlayer player) {
+        BlockState was = level.getBlockState(at);
+        level.setBlock(at, FrontierRegistries.ASCENT_GATE.get().defaultBlockState(), Block.UPDATE_ALL);
+        useGate(level, at, FrontierRegistries.ASCENT_GATE.get(), player);
+        level.setBlock(at, was, Block.UPDATE_ALL);
+        helper.assertTrue(player.lastTeleport == null,
+                "an Ascent gate in " + level.dimension().location() + ", outside the landing's layer, moved the player");
     }
 
     /** The library in front of the Wake Hall holds four copies of every shelved book this game has. */
@@ -140,9 +186,11 @@ public final class FoundryGameTest {
     }
 
     private static void useDescent(ServerLevel level, FoundryData town, TestPlayer player) {
-        BlockPos gate = town.descentPos();
-        check(level.getBlockState(gate).is(FrontierRegistries.DESCENT_GATE.get()),
-                "no Descent gate at " + gate + " (found " + level.getBlockState(gate) + ")");
+        useGate(level, town.descentPos(), FrontierRegistries.DESCENT_GATE.get(), player);
+    }
+
+    private static void useGate(ServerLevel level, BlockPos gate, Block kind, TestPlayer player) {
+        check(level.getBlockState(gate).is(kind), "no " + kind + " at " + gate + " (found " + level.getBlockState(gate) + ")");
         level.getBlockState(gate).useWithoutItem(level, player,
                 new BlockHitResult(Vec3.atCenterOf(gate), Direction.UP, gate, false));
     }

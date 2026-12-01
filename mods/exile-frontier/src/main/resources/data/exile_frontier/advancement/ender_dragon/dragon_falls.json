@@ -1,5 +1,5 @@
 {
-  "parent": "exile_frontier:ender_dragon/eyes",
+  "parent": "exile_frontier:ender_dragon/the_end",
   "display": {
     "icon": {
       "id": "minecraft:dragon_egg"
@@ -17,12 +17,6 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:where",
-      "conditions": {
-        "dimension": "minecraft:the_end"
-      }
-    },
-    "c1": {
       "trigger": "exile_core:slain",
       "conditions": {
         "match": "minecraft:ender_dragon",
@@ -33,9 +27,19 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:ender_dragon/nether_star",
           "exile_frontier:ender_dragon/beacon",
+          "exile_frontier:ender_dragon/geiger",
+          "exile_frontier:ender_dragon/essence_seeds",
           "exile_frontier:ender_dragon/network",
-          "exile_frontier:ender_dragon/shipyard"
+          "exile_frontier:ender_dragon/storage_bus",
+          "exile_frontier:ender_dragon/autocraft",
+          "exile_frontier:ender_dragon/requester",
+          "exile_frontier:ender_dragon/bulk_cell",
+          "exile_frontier:ender_dragon/cannon_interface",
+          "exile_frontier:ender_dragon/eyes",
+          "exile_frontier:ender_dragon/stronghold",
+          "exile_frontier:ender_dragon/the_end"
         ],
         "any": false
       }
@@ -44,9 +48,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

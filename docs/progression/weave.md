@@ -87,9 +87,9 @@ Recipes whose output belongs to the row's mod and that take at least one part of
 | Crafts & Additions | 17 | · |  |  |  |  |  |  |  |  |
 | TFMG | 9 |  | · |  |  |  |  |  |  |  |
 | Diesel Generators | 21 | 1 | 6 | · | 5 |  |  |  |  |  |
-| Oritech | 41 | 13 | 4 |  | · | 12 | 1 |  |  |  |
+| Oritech | 41 | 13 | 4 |  | · | 11 | 1 |  |  |  |
 | AE2 | 5 | 4 |  |  | 18 | · | 1 |  |  |  |
-| CelesTech | 6 |  | 2 |  | 97 | 15 | · | 4 |  |  |
+| CelesTech | 5 |  | 2 |  | 98 | 16 | · | 2 |  |  |
 | Cosmonautics | 12 |  |  |  |  | 2 | 4 | · |  |  |
 | Create Simulated | 41 |  |  |  |  |  |  |  | · |  |
 | Create Aeronautics | 10 |  |  |  |  |  |  |  | 4 | · |
@@ -109,7 +109,7 @@ None: every industry mod takes a part from another.
 - CelesTech ← AE2: `#celestech:materiales/silicio`, `ae2:charged_certus_quartz_crystal`, `ae2:engineering_processor`
 - CelesTech ← Create: `create:fluid_pipe`, `create:mechanical_piston`
 - CelesTech ← Oritech: `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor`, `oritech:overcharged_crystal`, `oritech:platinum_gem`, `oritech:silicon_wafer`
-- CelesTech ← Cosmonautics: `#c:ores/titanium`, `#c:raw_materials/titanium`
+- CelesTech ← Cosmonautics: `#c:raw_materials/titanium`
 - CelesTech ← TFMG: `tfmg:fireproof_bricks`
 - Create ← AE2: `#c:gems/certus_quartz`
 - Create ← Cosmonautics: `rocketnautics:lunar_shattered_regolith`

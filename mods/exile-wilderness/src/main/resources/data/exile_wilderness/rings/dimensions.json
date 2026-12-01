@@ -1,5 +1,5 @@
 {
-  "_comment": "Each dimension's world border, scaled from the overworld's (Ian, 2026-12-01: 'Appropriately scale the other dimensions'; DimensionBorders, docs/worldgen.md 'The world in rings'). scale: the share of the overworld's size (its disc is 10,000 round the Foundry, so 0.125 is 1,250). A dimension reached through coordinate-mapped portals takes the portal's mapping, so every exit from inside the overworld's disc lands inside its own; one placed by its content takes what the content needs. centre: 'follow' (default; the overworld's centre through vanilla's coordinate scale) or 'origin' (the dimension's own 0, 0). shape: 'disc' (default) or 'square' (vanilla's square, for a dimension that maps the square itself). exempt: no border at all, for dimensions that put rooms, plots or instances far out. Dimensions not listed take 'default'. _why says where each number comes from.",
+  "_comment": "Each dimension's world border, scaled from the overworld's (Ian, 2026-12-01: 'Appropriately scale the other dimensions'; DimensionBorders, docs/worldgen.md 'The world in rings'). scale: the share of the overworld's size (with the Boundary Seas, the sphere's map out to the south pole, 10,019 round the Foundry, so 0.125 is 1,252; docs/globe.md). A dimension reached through coordinate-mapped portals takes the portal's mapping, so every exit from inside the overworld's disc lands inside its own; one placed by its content takes what the content needs. centre: 'follow' (default; the overworld's centre through vanilla's coordinate scale) or 'origin' (the dimension's own 0, 0). shape: 'disc' (default) or 'square' (vanilla's square, for a dimension that maps the square itself). exempt: no border at all, for dimensions that put rooms, plots or instances far out. Dimensions not listed take 'default'. _why says where each number comes from.",
   "default": {
     "scale": 1.0,
     "_why": "Unlisted dimensions (Ars Nouveau's planarium jars, made at runtime round their own origin) keep the overworld's disc, as vanilla gives them its square."
@@ -7,11 +7,15 @@
   "dimensions": {
     "minecraft:the_nether": {
       "scale": 0.125,
-      "_why": "Nether portals map 1:8 (coordinate_scale 8): the image of the overworld's disc, 1,250."
+      "_why": "Nether portals map 1:8 (coordinate_scale 8): the image of the overworld's sphere, 1,252."
     },
     "undergarden:undergarden": {
       "scale": 0.25,
-      "_why": "Undergarden portals map 1:4 (coordinate_scale 4): 2,500."
+      "_why": "Undergarden portals map 1:4 (coordinate_scale 4): 2,505."
+    },
+    "exile_wilderness:core": {
+      "scale": 0.0625,
+      "_why": "The Core, the globe's inner core (docs/globe.md): 1:16 (Ian, 2026-12-01), 626. Its floor opens onto its own far side within that disc."
     },
     "twilightforest:twilight_forest": {
       "scale": 0.15,
@@ -26,6 +30,10 @@
     "aether:the_aether": {
       "scale": 1.0,
       "_why": "Aether portals and falling out are 1:1."
+    },
+    "exile_wilderness:welkin": {
+      "scale": 1.0,
+      "_why": "The Welkin, the cloud layer (docs/welkin.md), has the overworld's x, y and z: 10,019, as the Aether, whose portals now start there."
     },
     "deeperdarker:otherside": {
       "scale": 1.0,

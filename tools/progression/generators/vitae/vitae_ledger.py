@@ -220,7 +220,7 @@ for s, nm, kind, act, gate in [
         ("tenebrae_scribe_tool", "Inscription Tool: Tenebrae", "item", 7, "coal block on a tier 4 altar"),
         ("ritual_diviner", "Ritual Diviner", "item", 6, "the four elemental tools"),
         ("activation_crystal_weak", "Weak Activation Crystal", "item", 6, "lava crystal on a tier 3 altar"),
-        ("lava_crystal", "Lava Crystal", "item", 4, "glass, lava, obsidian, diamond, Sands of Vitae"),
+        ("lava_crystal", "Lava Crystal", "item", 4, "glass, lava, obsidian, fire essence, Sands of Vitae"),
         ("inverted_master_ritual_stone", "Inverted Master Ritual Stone", "block", 7, "Demon Realm structure")]:
     r(n(s), nm, kind, act, gate, "hook", station=ALTAR if "scribe" in s or "crystal_weak" in s else "exile:arcana_bench",
       skill="arcana", mech="core-hook", rep=BRAZIER, notes="Stand-in for the two Demon Realm rituals only")
