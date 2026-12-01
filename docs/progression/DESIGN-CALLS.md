@@ -3198,7 +3198,8 @@ have some of them be factions that tie into base defense and the empire building
    and a shield slot. The Accessories mod's own twelve per-kind slots, the Aether's and Neo Vitae's sentient armour
    sockets go; any kind a mod adds later is filtered off the player too (`Accessories.PLAYER_SLOTS`, Exile Compat's
    `accessories.PlayerSlots`). Mobs keep theirs.
-2. **Ian's call:** the back slot (pack or wings), Iron's spellbook slot and the Linked Typewriter slot stay as their
+2. **Ian's call:** the back slot (pack or wings), Iron's spellbook slot and the Linked Typewriter slot (cut on 30 Nov
+   with its compat mod; Ian: no point to it) stay as their
    own slots, since their mods read only those.
 3. **Ian's call:** a shield in the shield slot blocks as if held when the off hand is empty (drawn into the off hand
    for the block, back afterwards). Default applied: any item that can shield-block fits; the main hand's own use

@@ -182,4 +182,3 @@ key.ntgl.debug_rz_add:key.keyboard.keypad.6
 key.ntgl.debug_rx_sub:key.keyboard.keypad.1
 key.ntgl.debug_ry_sub:key.keyboard.keypad.2
 key.ntgl.debug_rz_sub:key.keyboard.keypad.3
-key.cacl.remote_use:key.keyboard.y
