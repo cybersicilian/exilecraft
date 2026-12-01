@@ -11684,7 +11684,7 @@
 ["gear","exile_core:redwood_crate","Redwood Crate","block",1,"Redwood planks and cordage, on the crafting stump","keep","","","",""],
 ["gear","exile_core:scrubber","Air Scrubber","block",1,"Iron bars, iron ingots and charcoal on the stump","keep","","","",""],
 ["gear","exile_core:garbage","Garbage","block",0,"Left by finishing a stew, a bottle or packaged food, and by thrown-away rot that despawns","keep","","","",""],
-["gear","exile_core:tailings","Tailings","block",0,"No source yet: ore crushing and washing are meant to leave it (#1340)","keep","","","",""],
+["gear","exile_core:tailings","Tailings","block",1,"Left by crushing ore on Create's crushing wheels: a 1 in 4 chance an ore or raw ore, two a raw ore block (#1340)","keep","engineering","5","create:crushing_wheel",""],
 ["gear","exile_core:artificers_bestiary","Artificer's Bestiary","item",0,"A book, an ink sac and a feather on the stump","keep","","","",""],
 ["gear","exile_core:cloak","Cloak","item",0,"A banner and string on the stump","keep","","","",""],
 ["gear","exile_core:head_mug","Head Mug","block",0,"Any mob or player head and a clay ball on the stump","keep","","","",""],

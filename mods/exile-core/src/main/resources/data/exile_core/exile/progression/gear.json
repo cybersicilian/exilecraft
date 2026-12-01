@@ -1941,8 +1941,11 @@
     },
     {
       "id": "exile_core:tailings",
-      "act": 0,
-      "change": "keep"
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "create:crushing_wheel"
     },
     {
       "id": "exile_core:tannin",

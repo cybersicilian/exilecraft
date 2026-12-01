@@ -1788,3 +1788,18 @@ mud takes 250 mB a craft, a craft every few seconds at a creative motor's 16 RPM
 one mixer draws and a Create pump at full speed (the edge's only real stress) is still the limit to watch. 16,000 mB is
 64 crafts, about five minutes of one mixer unattended. `AdapterGameTests.aCreateMixerLineDrawsTheWaterItCountedUntilTheTankRunsDry`
 logs the mB drawn loaded and replayed; if a pump stalls on the 250 mB/t cap, raise it there.
+
+## Tailings come from crushing ore (#1340; lane holes93)
+
+1. **One verb: crushing ore leaves tailings.** Every ore and raw-ore recipe of the pack's Create crushing overrides
+   (`datapacks/exile-progression/data/create/recipe/crushing/*_ore.json` and `raw_*.json`, 53 files) gains a tailings
+   output: a 1 in 4 chance for an ore block or a raw ore, two for a raw ore block (a little under nine raw ores' worth).
+   Tailings are a placeable heap, so a crushing line fills a lined landfill (512) at about one heap per four ores, and
+   any it drops on the ground lands as a heap when it would despawn (`GarbageEvents`).
+2. **A recipe output, not a garbage-table trigger.** The issue asked for a trigger row in `GarbageTable`; Create's
+   crushing fires no event to hook, so a row would need a mixin into Create's processing. A recipe output does the
+   same job with data only and shows in the recipe viewer. `GarbageTable`'s javadoc and `garbage.json` say so.
+3. **Washing is left alone.** Create's ore washing recipes are spread over a dozen compat folders the pack doesn't
+   own; one step leaving tailings is enough. Ore crushing in the other compat folders (Silent Gems, Elementary Ores,
+   Thermal) and Oritech's pulverizer don't leave tailings yet; they take the same output if wanted.
+4. **Act 1, Engineering 5 at the crushing wheels**, as the crushed ores' rows.
