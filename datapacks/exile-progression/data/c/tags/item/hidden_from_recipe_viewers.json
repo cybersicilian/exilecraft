@@ -22618,6 +22618,14 @@
       "required": false
     },
     {
+      "id": "exile_core:blood_mushroom_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:bloodshroom_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:blue_archwood_branch",
       "required": false
     },
@@ -22650,6 +22658,10 @@
       "required": false
     },
     {
+      "id": "exile_core:crystal_crabapple_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:cypress_branch",
       "required": false
     },
@@ -22678,6 +22690,10 @@
       "required": false
     },
     {
+      "id": "exile_core:enderbark_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:factory_wall",
       "required": false
     },
@@ -22702,6 +22718,10 @@
       "required": false
     },
     {
+      "id": "exile_core:greenheart_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:grongle_branch",
       "required": false
     },
@@ -22711,6 +22731,14 @@
     },
     {
       "id": "exile_core:hunt_banner",
+      "required": false
+    },
+    {
+      "id": "exile_core:indigo_mushroom_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:ink_mushroom_branch",
       "required": false
     },
     {
@@ -22734,6 +22762,10 @@
       "required": false
     },
     {
+      "id": "exile_core:mushgloom_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:nut_branch",
       "required": false
     },
@@ -22743,6 +22775,10 @@
     },
     {
       "id": "exile_core:palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:puff_mushroom_branch",
       "required": false
     },
     {
@@ -22782,6 +22818,10 @@
       "required": false
     },
     {
+      "id": "exile_core:slime_skyroot_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:smogstem_branch",
       "required": false
     },
@@ -22795,6 +22835,10 @@
     },
     {
       "id": "exile_core:stripped_baobab_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_bloodshroom_branch",
       "required": false
     },
     {
@@ -22818,6 +22862,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_crystal_crabapple_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_cypress_branch",
       "required": false
     },
@@ -22838,6 +22886,10 @@
       "required": false
     },
     {
+      "id": "exile_core:stripped_enderbark_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_fan_palm_branch",
       "required": false
     },
@@ -22855,6 +22907,10 @@
     },
     {
       "id": "exile_core:stripped_green_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_greenheart_branch",
       "required": false
     },
     {
@@ -22899,6 +22955,10 @@
     },
     {
       "id": "exile_core:stripped_skyroot_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_slime_skyroot_branch",
       "required": false
     },
     {
@@ -22951,6 +23011,10 @@
     },
     {
       "id": "exile_core:twilight_oak_root",
+      "required": false
+    },
+    {
+      "id": "exile_core:veil_mushroom_branch",
       "required": false
     },
     {
@@ -44490,6 +44554,10 @@
       "required": false
     },
     {
+      "id": "quark:acacia_post",
+      "required": false
+    },
+    {
       "id": "quark:ancient_chest",
       "required": false
     },
@@ -44518,6 +44586,10 @@
       "required": false
     },
     {
+      "id": "quark:bamboo_post",
+      "required": false
+    },
+    {
       "id": "quark:beetroot_crate",
       "required": false
     },
@@ -44531,6 +44603,10 @@
     },
     {
       "id": "quark:birch_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "quark:birch_post",
       "required": false
     },
     {
@@ -44590,6 +44666,10 @@
       "required": false
     },
     {
+      "id": "quark:cherry_post",
+      "required": false
+    },
+    {
       "id": "quark:chiseled_limestone_bricks",
       "required": false
     },
@@ -44631,6 +44711,10 @@
     },
     {
       "id": "quark:dark_oak_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "quark:dark_oak_post",
       "required": false
     },
     {
@@ -44743,6 +44827,10 @@
     },
     {
       "id": "quark:jungle_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "quark:jungle_post",
       "required": false
     },
     {
@@ -44918,6 +45006,10 @@
       "required": false
     },
     {
+      "id": "quark:mangrove_post",
+      "required": false
+    },
+    {
       "id": "quark:matrix_enchanter",
       "required": false
     },
@@ -44935,6 +45027,10 @@
     },
     {
       "id": "quark:oak_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "quark:oak_post",
       "required": false
     },
     {
@@ -45058,6 +45154,10 @@
       "required": false
     },
     {
+      "id": "quark:spruce_post",
+      "required": false
+    },
+    {
       "id": "quark:stone_brick_lamp",
       "required": false
     },
@@ -45067,6 +45167,42 @@
     },
     {
       "id": "quark:stoneling_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_acacia_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_bamboo_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_birch_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_cherry_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_dark_oak_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_jungle_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_mangrove_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_oak_post",
+      "required": false
+    },
+    {
+      "id": "quark:stripped_spruce_post",
       "required": false
     },
     {
