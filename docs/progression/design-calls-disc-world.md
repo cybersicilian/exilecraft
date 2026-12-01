@@ -3,6 +3,31 @@
 Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over its file budget. The system is
 [docs/worldgen.md](../worldgen.md) § "The world in rings".
 
+## The sphere (Ian, 2026-12-01)
+
+"World wrapping does need to be more cohesive and supportive of it being a sphere with radius 3,189, not a circle
+with radius 10,000." 3,189 is half the Earth's radius (a block to 2 km); a great circle is 20,037 blocks. This
+supersedes default 1 of the Boundary Seas below (the square torus).
+
+Defaults applied (rule 10):
+
+1. **The map is the sphere's azimuthal-equidistant projection round the Foundry**, the north pole, as `docs/globe.md`
+   already read it. Distance from the Foundry is true; the rim at pi x 3,189 = **10,019** is the south pole.
+2. **The wrap crosses the south pole.** Past the rim on any bearing you come back in on the opposite bearing, as far
+   short of the rim as you went past it, keeping your heading on the map, which now points at the Foundry. No square,
+   no corner seas; every bearing crosses at the same distance. A flat world can't be a true sphere near its south
+   pole (the pole is a point, the rim a circle), so the crossing is a seam where two ships sailing side by side change
+   sides, as ships on neighbouring meridians do at a real pole; it lies in open water, where nothing shows it.
+3. **The Boundary Seas keep their 16 chunks, round the pole.** The land's circle moves in to 9,763 (the pole less
+   256); the coast falls over the 512 blocks inside that. The rings, the pregen and placement still reach
+   `world_border` (10,000), which past 9,763 is sea. The alternative, keeping the land to 10,000, would leave 19
+   blocks of guaranteed sea before the pole.
+4. **The other dimensions scale from the sphere** (2 x 10,019 times their scale): the Undergarden 2,505, the Nether
+   1,252, the Core 626 (`GlobeLayers.coreRadius()`, so the turn through the centre meets the Core's rim).
+5. **The lower layers still don't wrap** (globe default f): their rims are rock, where a seam would show.
+6. **Climate doesn't follow latitude.** The rings set climate by act; a cold south pole and a hot equator ring at
+   5,009 would be a separate change.
+
 ## The Boundary Seas (Ian, 2026-12-01)
 
 "Add a 16 border radius of ocean around the edge of the world that wraps around to the ocean on the other side so you
@@ -13,7 +38,7 @@ keep their discs, wind and all.
 
 Defaults applied under that call (rule 10):
 
-1. **The wrap is a square (a torus).** The land is still the disc of radius 10,000; the sea fills out to the square of
+1. **The wrap is a square (a torus).** *(Superseded the same day by the sphere, above: the wrap crosses the south pole.)* The land is still the disc of radius 10,000; the sea fills out to the square of
    half-side 10,256, and crossing an edge brings you in at the opposite edge on the same line, still moving. A circle
    can't wrap onto itself without a mirror flip, so the square is the shape Ian allowed. Its corners are four wide
    seas (about 4,100 blocks across on the diagonals) joined by 256-block straits.

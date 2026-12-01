@@ -452,7 +452,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   | Frontier | 3,000 to 5,400 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
   | Hardlands | 5,400 to 7,800 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
   | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera (mushroom fields retired 2026-11-30: the Foxfire Hollows replace them underground). |
-  | Border | 10,000 | | The land's circle round the Foundry (`world_border`); the Boundary Seas past it, 256 blocks at their narrowest, wrapping at 10,256. |
+  | Border | 10,000 | | The rings' reach (`world_border`). The land's circle is 9,763, the Boundary Seas past it, 256 blocks to the south pole at 10,019 (a sphere of radius 3,189), where a course crosses to the opposite bearing. |
 
 - **Blooming Nature's sub-biomes take their parent's ring** (#581). Biolith places each inside a vanilla parent's
   climate (a share of it, or beside it), so each sits in the ring where its parent first appears: forest edge, flower
@@ -494,17 +494,25 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   canyon (mycelium, mooshrooms, amethyst trees). Sedgemere, Chalk Downs and flower forest left the Wake's list (#638):
   nothing they hold is found only there.
 - **The land is a disc** (Ian, 2026-12-01: "use a disc, but move to a circular world builder"). Everything that
-  knows the edge of the land treats it as a circle of radius `world_border` (10,000) round the Foundry: the rings,
-  the pregen and placement. Only the sea past it is not round.
+  knows the edge of the land treats it as a circle round the Foundry: the rings, the pregen and placement reach
+  `world_border` (10,000); the coast is at 9,763, the Boundary Seas' inner edge.
+- **The world is a sphere** (Ian, 2026-12-01: "world wrapping does need to be more cohesive and supportive of it being
+  a sphere with radius 3,189, not a circle with radius 10,000"; `sphere_radius` in `boundary_sea`). The overworld is
+  that sphere's azimuthal-equidistant map round the Foundry, the north pole: distance from the Foundry is true
+  distance from the pole, and the rim at pi x 3,189 = 10,019 is the south pole. Everything else follows from it:
+  where the sea ends, where a crossing comes out, and the other dimensions' discs (`docs/globe.md`).
 - **The Boundary Seas** (Ian, 2026-12-01: "a 16 border radius of ocean around the edge of the world that wraps around
   to the ocean on the other side so you can circumnavigate"; 16 chunks; `boundary_sea` in the ring data,
-  `world/sea/`). Past the land's circle is open sea, one biome (`exile_wilderness:boundary_sea`, "Boundary Seas": deep
-  ocean's features, darker water) and one named region ("the Boundary Seas", `Regions.BOUNDARY_SEAS`), out to a square
-  of half-side 10,256: 256 blocks of sea due north, south, east and west, widening to some 4,100 on the diagonals, so
-  the square's corners hold four wide seas joined by straits. Crossing the square's edge brings you in from the
-  opposite edge on the same line (`SeaWrap`): sail east along any line and you come back from the west. A boat or
-  mount goes with its riders, a relative teleport keeps speed and heading, and the water across is loaded ahead once
-  you are within 96 blocks of an edge. Things nobody rides drift on over the line into more sea.
+  `world/sea/`). The polar sea round the south pole: from the land's circle (9,763, the pole less 256) out to the
+  pole at 10,019, the same width on every bearing. One biome (`exile_wilderness:boundary_sea`, "Boundary Seas": deep
+  ocean's features, darker water) and one named region ("the Boundary Seas", `Regions.BOUNDARY_SEAS`). Sailing past
+  the pole brings you back in on the opposite bearing, as far short of it as you went past (`SeaWrap`,
+  `GlobeMap.overPole`), still heading the same way on the map, now toward the Foundry: sail due south over the pole
+  and you come up due north on the far meridian, and a straight course out from the Foundry comes home from the
+  other side after 20,037 blocks. A boat or mount goes with its riders, a relative teleport keeps speed and heading,
+  and the water across is loaded ahead once you are within 96 blocks of the pole. Things nobody rides drift on over
+  the line into more sea. *(Until 2026-12-01 the sea ran out to a square of half-side 10,256 that wrapped edge to
+  edge like a Civilization map, a torus; the sphere replaced it.)*
   - *The coast.* The land falls to the sea over its last 512 blocks: when the overworld loads, `SeaWiring` wires its
     noise again with Tectonic's continentalness (`tectonic:noise/raw_continents`, or vanilla's without Tectonic)
     eased toward deep ocean (`SeaContinents`, a density function type), so heights, roughness, rivers and the biome
@@ -513,8 +521,8 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
     the land's own lie; the circle itself is always sea.
   - *Ocean structures* (shipwrecks, ruins, monuments) may stand in the Boundary Seas, as in any deep ocean.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets vanilla's overworld border to
-  a square 1,024 blocks past the wrap (11,280 each way) once the server has started: a backstop for what drifts, its
-  wall never seen, since players wrap first. A border set with `/worldborder` is left alone, save the land-sized one
+  a square 1,024 blocks past the pole (11,043 each way) once the server has started: a backstop for what drifts, its
+  wall never seen, since players cross the pole first. A border set with `/worldborder` is left alone, save the land-sized one
   an earlier build set, which the sea outgrows. The overworld has no disc (`DiscBorder` is for the other dimensions,
   below).
 - **The layered globe** (planned, `docs/globe.md`): the Undergarden, the Nether and a new 1:16 Core nest under the
@@ -523,13 +531,13 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   on the far side.
 - **Every dimension's border is scaled** (Ian, 2026-12-01: "Appropriately scale the other dimensions";
   `DimensionBorders`, data in `data/exile_wilderness/rings/dimensions.json`). Vanilla copies the overworld's border to
-  every dimension unscaled; Exile Wilderness listens after that copy and sets each dimension to the overworld's land
-  (twice `world_border`, not vanilla's border, which stands out past the sea) times its scale, as a disc
+  every dimension unscaled; Exile Wilderness listens after that copy and sets each dimension to the overworld's sphere
+  (twice the pole's distance, 2 x 10,019, not vanilla's border, which stands out past the pole) times its scale, as a disc
   (`DiscBorder`, a mixin on `WorldBorder`: in-bounds checks, the distance to the edge and the portal clamp answer for
   the circle inscribed in vanilla's square). Past a disc's edge a wind blows players back toward the centre
   (`EdgeWind`: a push that grows the farther out, a gust and its sound). A dimension reached through coordinate-mapped portals takes its portal's mapping and
-  follows the overworld's centre: the Nether 1,250, the Undergarden 2,500, the Aether, Otherside and biter dimension
-  10,000, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
+  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the Aether, Otherside and biter dimension
+  10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
   content needs, round its own origin: the End 4,000, Twilight Forest 1,500 (exile-world sets its coordinate scale to
   8, as the Nether's; it shipped 0.125, eight times the overworld), the Quiet 1,000, public cyberspace 2,000, the Moon
   2,500 as a square (Cosmonautics maps landings onto the border square). Dimensions that put rooms or plots far out

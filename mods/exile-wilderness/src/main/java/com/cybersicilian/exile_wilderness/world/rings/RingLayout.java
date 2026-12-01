@@ -213,7 +213,7 @@ public final class RingLayout implements Cells {
         return sea.sea(x, z);
     }
 
-    /** Sixteen points mid-strait round the land, the first due north. */
+    /** Sixteen points mid-sea between the land and the south pole, the first due north. */
     @Override
     public int[][] boundaryProbes() {
         BoundarySea s = sea;

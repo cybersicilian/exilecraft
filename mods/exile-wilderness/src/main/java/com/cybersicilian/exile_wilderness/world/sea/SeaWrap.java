@@ -14,11 +14,14 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Circumnavigation: a player who sails, swims or flies past the Boundary Seas' square comes in from the opposite edge
- * on the same line, at the same height, still moving (a relative teleport keeps their speed and heading). A boat or
- * mount goes with its riders, and the client that steers it is told where it went. While a player is within
- * {@link #AHEAD} blocks of an edge, the water across it is loaded ahead, so the crossing never waits on new chunks.
- * Other things that drift over the line drift on into open sea; vanilla's border stands well past it.
+ * Circumnavigation over the south pole: a player who sails, swims or flies past the rim of the world (the pole, in
+ * the middle of the Boundary Seas) comes back in on the opposite bearing, as far short of the rim as they went past
+ * it, at the same height, still moving with the same heading on the map, which now points toward the Foundry (a
+ * relative teleport keeps their speed and facing). That is sailing over a pole: due south on one meridian, then due
+ * north up the opposite one. A boat or mount goes with its riders, and the client that steers it is told where it
+ * went. While a player is within {@link #AHEAD} blocks of the pole, the water across it is loaded ahead, so the
+ * crossing never waits on new chunks. Other things that drift over the line drift on into open sea; vanilla's border
+ * stands well past it.
  */
 public final class SeaWrap {
     /** Blocks from the edge at which the far side is loaded ahead. */
@@ -38,10 +41,9 @@ public final class SeaWrap {
             return;
         }
         Entity moved = player.getRootVehicle();
-        double dx = sea.wrap(moved.getX());
-        double dz = sea.wrap(moved.getZ());
-        if (dx != 0 || dz != 0) {
-            carry(player.serverLevel(), moved, dx, dz);
+        double[] shift = sea.wrap(moved.getX(), moved.getZ());
+        if (shift[0] != 0 || shift[1] != 0) {
+            carry(player.serverLevel(), moved, shift[0], shift[1]);
         } else if (player.tickCount % 20 == 0) {
             loadAhead(player.serverLevel(), sea, moved.getX(), moved.getZ());
         }
@@ -66,16 +68,9 @@ public final class SeaWrap {
     }
 
     private static void loadAhead(ServerLevel level, BoundarySea sea, double x, double z) {
-        double fx = sea.across(x, AHEAD);
-        double fz = sea.across(z, AHEAD);
-        if (fx != x) {
-            ticket(level, fx, z);
-        }
-        if (fz != z) {
-            ticket(level, x, fz);
-        }
-        if (fx != x && fz != z) {
-            ticket(level, fx, fz); // a corner: across both edges
+        double[] far = sea.across(x, z, AHEAD);
+        if (far != null) {
+            ticket(level, far[0], far[1]);
         }
     }
 
