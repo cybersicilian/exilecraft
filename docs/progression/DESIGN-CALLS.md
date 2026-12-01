@@ -4059,3 +4059,22 @@ runs on hold): `CgsGunGameTest.kickwellNailgunHitsHarderInTheAir` (needs `-Pwith
    free retry would let a misconfigured image path spend twice the cap.
 3. **Left for a human with the server key:** the live check of image part names, rejection codes and compression
    against the endpoint (#79 item 5). Agents never handle the key.
+
+## By-hand Act 0 leftovers settled without new pieces (#168; 2026-12-01)
+
+The five items #168 still held after a023aba3, each decided lean (small, plugs into what exists):
+
+1. **The crucible melts over any lit campfire or burning pit kiln** (`#exile_core:pottery/crucible_heat_sources`),
+   not only a "charcoal fire". No charcoal-fire block exists, and a campfire burning logs or charcoal looks the same;
+   a fuel check would be a hidden number, not a verb. Charcoal stays the pit kiln's and the charcoal pit's job.
+2. **Molten metal stays molten in a lifted crucible.** Lifting is the pour's first half; a cooling timer would add a
+   fail state with no verb to answer it. Unmelted pieces already come back when the crucible is picked up.
+3. **No dry grass or firewood items.** Kiln kindling already takes straw, wheat, plant fibre, short grass, ferns,
+   dead bushes, dried kelp and leaf piles, and logs are the firewood. The dead optional `exile_core:dry_grass` entry
+   is dropped from `#exile_core:pottery/kiln_kindling`.
+4. **No flint-and-pyrite striker.** The bow drill is Act 0's one fire-starting verb, and flint and steel follows; a
+   third way to light the same campfire breaks "one mod per job". Pyrite stays a specimen and a chemistry input.
+5. **First-steps hints for knapping, the bow drill and the pit kiln come from the generic triggers**, so they need no
+   `ExileHints.fire` call of their own: picking up a knapping stone and a tool head (`first_knap_stone`,
+   `first_tool_head`), placing a campfire (`first_campfire`, which the bow drill lights) and picking up unfired clay
+   (`first_unfired`). Every id in `exile/hints/first_steps.json` matches a registered item, block or tag.
