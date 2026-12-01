@@ -60,6 +60,7 @@ public final class LookRenderers {
             if (ModList.get().isLoaded("immersive_armors")) {
                 register("immersive_armors", com.cybersicilian.exile_tinkers.compat.immersive.ImmersiveArmorsLooks::draw);
             }
+            register("hexalia", ItemModelLooks::draw);   // Hexalia's armour prefabs (#1497)
         }
     }
 

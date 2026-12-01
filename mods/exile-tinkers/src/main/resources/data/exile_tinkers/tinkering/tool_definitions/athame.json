@@ -25,7 +25,9 @@
       "type": "tconstruct:base_stats",
       "stats": {
         "tconstruct:attack_damage": 3.0,
-        "tconstruct:attack_speed": 2.0
+        "tconstruct:attack_speed": 2.0,
+        "tconstruct:block_amount": 10.0,
+        "tconstruct:use_item_speed": 1.0
       }
     },
     {
@@ -43,6 +45,30 @@
       }
     },
     {
+      "type": "tconstruct:tool_actions",
+      "tool_actions": [
+        "sword_dig",
+        "hoe_dig"
+      ]
+    },
+    {
+      "type": "tconstruct:is_effective",
+      "predicate_type": "mantle:tag",
+      "tag": "tconstruct:mineable/dagger"
+    },
+    {
+      "type": "tconstruct:mining_speed_modifier",
+      "blocks": [
+        "minecraft:cobweb"
+      ],
+      "modifier": 7.5,
+      "predicate_type": "mantle:set"
+    },
+    {
+      "type": "tconstruct:fixed_material_name",
+      "index": 0
+    },
+    {
       "type": "tconstruct:traits",
       "traits": [
         {
@@ -54,21 +80,6 @@
           "level": 1
         }
       ]
-    },
-    {
-      "type": "tconstruct:tool_actions",
-      "tool_actions": [
-        "sword_dig"
-      ]
-    },
-    {
-      "type": "tconstruct:is_effective",
-      "predicate_type": "mantle:tag",
-      "tag": "tconstruct:mineable/dagger"
-    },
-    {
-      "type": "tconstruct:fixed_material_name",
-      "index": 0
     }
   ]
 }

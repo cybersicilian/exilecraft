@@ -1,0 +1,20 @@
+{
+  "output": "exile_tinkers:silkweave_mantle",
+  "act": 1,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:chestplate_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "item": "butterflies:silk"
+    },
+    {
+      "item": "butterflies:silk"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ]
+}
