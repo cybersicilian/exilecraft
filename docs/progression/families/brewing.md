@@ -42,3 +42,20 @@ Hidden: kombucha (needs Farmer's Respite), two display-model items.
 
 `build.py --check --coverage brewing`: 0 errors, 0 uncovered. `check_holes.py --family brewing` reports only false
 positives: NeoForge's `c:` tags and fluid tags are not in the content index, and it reads fluid results as items.
+
+## One kitchen, 1 Dec 2026 (#1384)
+
+Ian's call of 29 Nov (DESIGN-CALLS, food item 4) made Expanded Delight's cask the one cheese and left the keg's cheese
+for its own pass. This is that pass.
+
+- **Flaxen cheese merges into the cask's.** The wheel is `expandeddelight:cheese_wheel`, the wedge
+  `expandeddelight:cheese_slice`, and the unripe wheel is cut. Its ferment, pour, Create filling, cutting and repacking
+  recipes are off. Cheesy pasta and the ham and cheese sandwich take `#c:foods/cheese`; the cask's slice joins
+  `#brewinandchewin:foods/cheese_wedge`, so pizza, quiche, the omelet, the onion soup and Cultural Delights' dishes take it.
+- **Scarlet cheese stays the keg's**, the Nether ferment, and now starts from a cask wheel in hot milk with crimson
+  fungus and nether wart. Only the cask turns milk into cheese.
+- **Cheese opens at Act 2**, with the cask, not Act 1: pizza, quiche, the sandwich, cheesy pasta, creamy onion soup and
+  the vegetable omelet have Act 2 rows.
+
+Open: the three dead rows in `exile/foods/brewinandchewin.json` and the unripe flaxen wheel's entry in
+`exile/beverages/brewinandchewin.json`.

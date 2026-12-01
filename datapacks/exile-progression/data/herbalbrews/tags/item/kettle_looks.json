@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "herbalbrews:tea_kettle",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:copper_tea_kettle",
+      "required": false
+    }
+  ]
+}

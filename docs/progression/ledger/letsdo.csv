@@ -124,7 +124,7 @@ bakery,bakery:crusty_bread,Crusty Bread,item,1,"Act 1 kitchen, Cooking 5",exile:
 bakery,bakery:crusty_bread_block,Crusty Bread,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:cupcake_display,Cupcake Display,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 bakery,bakery:donut,Donut,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:dough,Dough,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:dough,Dough,item,0,Merged into create:dough,,,,merge,none,create:dough,"Rule 1 (#1384): two mods' dough. No recipe makes or takes it (Bakery's bakes ask for #bakery:dough, which is the pack's dough), so there is nothing to move"
 bakery,bakery:drawer,Drawer,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:faucet,Faucet,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:glowberry_jam,Glowberry Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -149,7 +149,7 @@ bakery,bakery:pudding_slice,Slice of Pudding,item,1,"Act 1 kitchen, Cooking 5",e
 bakery,bakery:rolling_pin,Rolling Pin,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:sandwich,Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:shelf,Shelf,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:small_cooking_pot,Jam Pot,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+bakery,bakery:small_cooking_pot,Jam Pot,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,"One cooking pot (rule 1, #1384): its five bakery:jam_cooking recipes are Farmer's Delight cooking recipes served by the jar (data/bakery/recipe/exile/jam_cooking); the cook's grade stands in for its perfect jam; recipe off"
 bakery,bakery:sponge_sheet,Sponge Sheet,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:strawberry_cake,Strawberry Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:strawberry_cake_slice,Slice of Strawberry Cake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
@@ -678,7 +678,7 @@ bloomingnature,bloomingnature:slate_slab,Slate Slab,block,0,"Act 0 carpentry ben
 bloomingnature,bloomingnature:slate_stairs,Slate Stairs,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:slate_wall,Slate Wall,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:small_cactus,Small Cactus,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:stove,Stove,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+bloomingnature,bloomingnature:stove,Stove,item,0,Not registered: an item model with nothing behind it,,,,hide,none,,"Not a second stove (#1384): the jar ships models/item/stove.json but registers no stove (no block, item, name or recipe, and no class names it), so there is nothing to offer"
 bloomingnature,bloomingnature:stripped_aspen_log,Stripped Aspen Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:stripped_aspen_wood,Stripped Aspen Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:stripped_baobab_log,Stripped Baobab Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -892,10 +892,10 @@ camping,camping:walking_stick,Walking Stick,item,-,Cut,,,,cut,datapack,Tinkers t
 camping,camping:wanderer_backpack,Wanderer Backpack,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
 camping,camping:wanderer_bag,Wanderer Bag,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
 candlelight,candlelight:bamboo_kitchen_sink,Bamboo Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
-candlelight,candlelight:bamboo_stove,Bamboo Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: material-acts
+candlelight,candlelight:bamboo_stove,Bamboo Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:basalt_counter,Basalt Counter,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
 candlelight,candlelight:basalt_kitchen_sink,Basalt Sink,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
-candlelight,candlelight:basalt_stove,Basalt Stove,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
+candlelight,candlelight:basalt_stove,Basalt Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:beef_tartare,Beef Tartare,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:beef_wellington,Beef Wellington,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:beef_wellington_1,Beef Wellington 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
@@ -926,19 +926,19 @@ candlelight,candlelight:chocolate_mousse,Mousse au Chocolat,item,3,"Act 3 kitche
 candlelight,candlelight:cloche,Cloche,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:cobblestone_counter,Cobblestone Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:cobblestone_kitchen_sink,Cobblestone Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:cobblestone_stove,Cobblestone Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:cobblestone_stove,Cobblestone Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:cooking_hat,Cooking Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
-candlelight,candlelight:cooking_pan,Cooking Pan,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:cooking_pot,Cooking Pot,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:cooking_pan,Cooking Pan,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,"One pan (rule 1, #1384): it ran Farm & Charm's roaster recipes (its block entity extends the roaster), and all 17 have cooked in Farmer's Delight's pot since 29 Nov (data/farm_and_charm/recipe/exile/roaster); the pack's pan is farmersdelight:skillet; recipe off"
+candlelight,candlelight:cooking_pot,Cooking Pot,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,"One cooking pot (rule 1, #1384): it ran Farm & Charm's pot recipes (its block entity extends Farm & Charm's pot), and all 25 have cooked in Farmer's Delight's pot since 29 Nov (data/farm_and_charm/recipe/exile/pot_cooking); recipe off"
 candlelight,candlelight:deepslate_counter,Deepslate Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:deepslate_kitchen_sink,Deepslate Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:deepslate_stove,Deepslate Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:deepslate_stove,Deepslate Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:dinner_bell,Dinner Bell,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:drawer,Drawer,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:dress,Dress,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:end_counter,End Counter,block,8,"Act 8 kitchen, Cooking 55",exile:kitchen,cooking,55,keep,none,,paced: material-acts
 candlelight,candlelight:end_kitchen_sink,End Sink,block,8,"Act 8 kitchen, Cooking 55",exile:kitchen,cooking,55,keep,none,,paced: material-acts
-candlelight,candlelight:end_stove,End Stove,block,8,"Act 8 kitchen, Cooking 55",exile:kitchen,cooking,55,keep,none,,paced: material-acts
+candlelight,candlelight:end_stove,End Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:fillet_steak,Fillet Steak,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fillet_steak_1,Fillet Steak 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fillet_steak_2,Fillet Steak 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
@@ -951,7 +951,7 @@ candlelight,candlelight:glass,Drinking Glass,block,0,"Act 0 kitchen, Cooking 1",
 candlelight,candlelight:gold_ring,Gold Ring,item,6,"Act 6 kitchen, Cooking 38",exile:kitchen,cooking,38,keep,none,,paced: material-acts
 candlelight,candlelight:granite_counter,Granite Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:granite_kitchen_sink,Granite Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:granite_stove,Granite Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:granite_stove,Granite Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:harvest_plate,Harvest Plate,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:heart,Wooden Heart,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:jewelry_box,Jewelry Box,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -968,7 +968,7 @@ candlelight,candlelight:love_letter_open,Open Love Envelope,item,0,"Act 0 kitche
 candlelight,candlelight:mozzarella,Mozzarella,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:mud_counter,Mud Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:mud_kitchen_sink,Mud Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:mud_stove,Mud Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:mud_stove,Mud Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:mushroom_soup,Mushroom Soup,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:mushroom_soup_1,Mushroom Soup 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:napkin,Napkin,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: material-acts
@@ -991,10 +991,10 @@ candlelight,candlelight:potroast,Pot Roast,item,3,"Act 3 kitchen, Cooking 15",ex
 candlelight,candlelight:potted_rose,Potted Rose,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:quartz_counter,Quartz Counter,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,
 candlelight,candlelight:quartz_kitchen_sink,Quartz Sink,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,
-candlelight,candlelight:quartz_stove,Quartz Stove,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,
+candlelight,candlelight:quartz_stove,Quartz Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:red_nether_bricks_counter,Red Nether Bricks Counter,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
 candlelight,candlelight:red_nether_bricks_kitchen_sink,Red Nether Bricks Sink,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
-candlelight,candlelight:red_nether_bricks_stove,Red Nether Bricks Stove,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,paced: material-acts
+candlelight,candlelight:red_nether_bricks_stove,Red Nether Bricks Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:roastbeef_with_glazed_carrots,Roast Beef with Carrots,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:roastbeef_with_glazed_carrots_1,Roastbeef With Glazed Carrots 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:roastbeef_with_glazed_carrots_2,Roastbeef With Glazed Carrots 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
@@ -1008,14 +1008,14 @@ candlelight,candlelight:salmon_on_white_wine_1,Salmon On White Wine 1,item,3,"Ac
 candlelight,candlelight:salmon_on_white_wine_2,Salmon On White Wine 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:sandstone_counter,Sandstone Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:sandstone_kitchen_sink,Sandstone Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:sandstone_stove,Sandstone Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:sandstone_stove,Sandstone Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:shirt,Shirt,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:side_table,Side Table,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:sideboard,Sideboard,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:sofa,Sofa,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:stone_bricks_counter,Stone Bricks Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:stone_bricks_kitchen_sink,Stone Bricks Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:stone_bricks_stove,Stone Bricks Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
+candlelight,candlelight:stone_bricks_stove,Stone Bricks Stove,block,1,"A look of the Stove: made from it at a Chipped bench (mason table), Construction 5",chipped:mason_table,construction,5,recipe,datapack,,"verb: a look of farm_and_charm:stove, the one oven: the same block entity, so it bakes the stove's recipes and heats a pot (#farmersdelight:heat_sources); Chipped group candlelight:stove_looks; its own recipe is off (rule 1, #1384)"
 candlelight,candlelight:table,Table,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:table_set,Table Set,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:table_sign,Table Sign,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -1753,7 +1753,7 @@ herbalbrews,herbalbrews:coffee,Coffee,item,3,"Act 3 kitchen, Cooking 15",exile:k
 herbalbrews,herbalbrews:coffee_beans,Coffee Beans,item,0,Merged into createcafe:coffee_beans,,,,merge,datapack,createcafe:coffee_beans,Recipes off; recipes that took it take the pack's item
 herbalbrews,herbalbrews:coffee_block,Coffee,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:coffee_plant,Coffee Beans,block,-,Cut,,,,cut,datapack,createcafe:coffee_seeds,One coffee: Create Cafe's crop
-herbalbrews,herbalbrews:copper_tea_kettle,Copper Tea Kettle,block,1,"Act 1 kitchen: copper and iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: steeping (the keg ferments, the kettle steeps). The two kettles are the same job: copper kept for its look"
+herbalbrews,herbalbrews:copper_tea_kettle,Copper Tea Kettle,block,1,"A look of the Tea Kettle: made from it at a Chipped bench (tinkering table), Construction 5",chipped:tinkering_table,construction,5,recipe,datapack,,"verb: a look of herbalbrews:tea_kettle, the one kettle: the same block and kettle_brewing recipes; Chipped group herbalbrews:kettle_looks; its own recipe is off (rule 1, #1384)"
 herbalbrews,herbalbrews:dried_black_tea,Dried Black Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:dried_green_tea,Dried Green Tea,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:dried_green_tea_leaf_block,Dried Green Tea Leaf Block,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1798,7 +1798,7 @@ herbalbrews,herbalbrews:rooibos_tea,Rooibos Tea,item,1,"Act 1 kitchen, Cooking 5
 herbalbrews,herbalbrews:rooibos_tea_block,Rooibos Tea,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:stove,Stove,block,1,Hidden: Farmer's Delight's stove heats the kettles,,,,hide,datapack,farmersdelight:stove,"One stove (#716): HerbalBrews' kettles read #farmersdelight:heat_sources (HerbalBrews itself puts its stove there), so any pack heat source heats them. In-game look: #632"
 herbalbrews,herbalbrews:tea_blossom,Tea Blossom,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-herbalbrews,herbalbrews:tea_kettle,Tea Kettle,block,1,"Act 1 kitchen: copper and iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: steeping (the keg ferments, the kettle steeps). The two kettles are the same job: copper kept for its look"
+herbalbrews,herbalbrews:tea_kettle,Tea Kettle,block,1,"Act 1 kitchen: copper and iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: steeping (the keg ferments, the kettle steeps). The one kettle: the copper kettle is its look, made from it at a Chipped bench (#1384)"
 herbalbrews,herbalbrews:tea_leaf_crate,Bag of Tea Leaves,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:tea_plant,Tea Blossom,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 herbalbrews,herbalbrews:top_hat,Top Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots

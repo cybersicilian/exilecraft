@@ -4,7 +4,11 @@
     "minecraft:furnace",
     "minecraft:smoker",
     {
-      "id": "culturaldelights:oven",
+      "id": "farm_and_charm:stove",
+      "required": false
+    },
+    {
+      "id": "#candlelight:stoves",
       "required": false
     }
   ]

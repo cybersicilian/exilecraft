@@ -134,3 +134,29 @@ row another table already has.
 - **The HerbalBrews stove hook:** hide the stove once the kettle reads Farmer's Delight heat.
 - **The wandering gardener spawn hook.**
 - **A boot and an EMI look:** deferred to #632.
+
+## One kitchen, 1 Dec 2026 (#1384)
+
+The second pass of #1403 (rule 1). What each second-kitchen block does was read from its jar, not its name.
+
+- **Candlelight's cooking pot and pan are cut** for Farmer's Delight's pot. Their block entities extend Farm & Charm's
+  pot and roaster, so they ran the 25 pot and 17 roaster recipes that moved on 29 Nov and had nothing left to cook.
+- **Bakery's Jam Pot is cut.** Its five jams (`bakery:jam_cooking`) cook in Farmer's Delight's pot and are served by
+  the `bakery:jar` (`data/bakery/recipe/exile/jam_cooking`). Its "perfect jam" is gone; the cook's grade does that job.
+- **The eleven Candlelight stoves are looks of Farm & Charm's stove**, the one oven: the same block entity, so each
+  bakes the stove's recipes, and Candlelight already puts them in `#farmersdelight:heat_sources`. Their own recipes are
+  off, and a Chipped bench turns the stove into any of them (`candlelight:stove_looks`, a tag and a
+  `chipped:workbench` recipe under Candlelight's namespace). Every look is Act 1, as its base is.
+- **Blooming Nature's stove is hidden**: the jar ships an item model and registers nothing behind it.
+- **The copper tea kettle is a look of the tea kettle** (the same block class and recipes; `herbalbrews:kettle_looks`).
+- **`bakery:dough` merges into Create's dough.** Nothing made or took it.
+
+Stations, before and after: three pots to one, two pans to one (the roaster's dishes are pot dishes; the skillet is the
+pan), twelve bakers to one oven with eleven looks, two kettles to one with a look. Written by the lane's scripts
+(`convert.py`, `ledger.py`), which are not in the repository; the rule file is
+`exile_core/exile/recipe_rules/collapse_kitchen.json`. Nothing was booted.
+
+Open: the looks' Chipped group is not in the decor family's `looks.json`; the Jam Pot and the copper kettle have no
+furniture change; the duplicates `consolidate.py` lists for this family (three jams beside Fruits Delight's, onion
+soup, apple pie, dumplings, fried chicken, potato salad, quiche, egg fried rice, rice ball, strawberry tea,
+marshmallow) are not settled.

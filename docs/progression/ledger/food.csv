@@ -1273,7 +1273,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:tea_banner,Tea Banner,item,2,"Act 2 ki
 kaleidoscope_cookery,kaleidoscope_cookery:tea_egg,Tea Egg,item,3,"Act 3 kitchen, Cooking 15 (stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:tea_seed,Tea Seed,item,0,Wild patches; planted on farmland,,farming,1,keep,none,,climate band #21; herbarium row (tools/bestiary/flora.csv) #590
 kaleidoscope_cookery,kaleidoscope_cookery:tea_tree,,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,placed dish or block state; paced: second-cuisines
-kaleidoscope_cookery,kaleidoscope_cookery:teapot,Teapot,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
+kaleidoscope_cookery,kaleidoscope_cookery:teapot,Teapot,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,"verb: tea by the cup: a tea bag steeps in the placed pot of water or milk over any heat source and is poured into cups in the world, no menu (kaleidoscope_cookery:teapot recipes, seven teas only it makes); the kettle steeps leaves into bottles. Kept by DESIGN-CALLS food item 2; paced: stockpot"
 kaleidoscope_cookery,kaleidoscope_cookery:teapot_3d,,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines
 kaleidoscope_cookery,kaleidoscope_cookery:tieguanyin,Tieguanyin,item,3,"Act 3 kitchen, Cooking 15 (teapot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:tieguanyin_tea_bag,Tieguanyin Tea Bag,item,3,"Act 3 kitchen, Cooking 15 (crafting_shaped)",exile:kitchen,cooking,15,keep,none,,paced: material-acts
@@ -1305,7 +1305,7 @@ expandeddelight,expandeddelight:asparagus_soup,Asparagus Soup,item,2,"Act 2 kitc
 expandeddelight,expandeddelight:asparagus_soup_creamy,Creamy Asparagus Soup,item,2,"Act 2 kitchen, Cooking 10 (cooking)",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines
 expandeddelight,expandeddelight:baked_sweet_potato,Baked Sweet Potato,item,2,"Act 2 kitchen, Cooking 10 (smelting)",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines
 expandeddelight,expandeddelight:berry_sweet_roll,Berry Sweet Roll,item,2,"Act 2 kitchen, Cooking 10 (crafting_shapeless)",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines
-expandeddelight,expandeddelight:cask,Cask,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,kept: ages milk; paced: juicer-and-casks
+expandeddelight,expandeddelight:cask,Cask,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,"verb: the pack's one cheese maker (Ian, 29 Nov 2026): a bucket of milk poured in ages into a wheel taken by hand, goat milk into a goat wheel; Meadow's, Trail & Tales', Cultural Delights' and the keg's flaxen cheese merge into its wheel (#1384); paced: juicer-and-casks"
 expandeddelight,expandeddelight:cheese_cask,Cheese Cask,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,kept: ages a cheese wheel; paced: juicer-and-casks
 expandeddelight,expandeddelight:cheese_sandwich,Cheese Sandwich,item,2,"Act 2 kitchen, Cooking 10 (crafting_shapeless)",exile:kitchen,cooking,10,keep,none,,paced: juicer-and-casks
 expandeddelight,expandeddelight:cheese_slice,Slice of Cheese,item,2,"Act 2 kitchen, Cooking 10 (cutting)",exile:kitchen,cooking,10,keep,none,,paced: juicer-and-casks
@@ -1859,9 +1859,9 @@ culturaldelights,culturaldelights:corn_cob_crate,Corn Cob Crate,block,0,Merged,,
 culturaldelights,culturaldelights:wild_corn,Wild Corn,block,0,Merged,,,,merge,datapack,farm_and_charm:wild_corn,CD wild corn biome modifier off (neoforge:none); F&C's wild corn grows in plains
 culturaldelights,culturaldelights:corn,Corn,block,0,Merged,,,,merge,datapack,farm_and_charm:corn_crop,Crop block; no seed reaches it once the cob is merged
 culturaldelights,culturaldelights:butter,Butter,item,1,Merged,,,,merge,datapack,farm_and_charm:butter,"Butter is #c:butter (F&C, 19 uses); CD butter recipe removed, its recipes take #c:butter"
-culturaldelights,culturaldelights:cheese_wheel,Cheese Wheel,item,1,Merged,,,,merge,datapack,brewinandchewin:flaxen_cheese_wheel,B&C flaxen cheese is the pack's cheese; CD keg/vat cheese removed
-culturaldelights,culturaldelights:cheese_block,Block of Cheese,block,1,Merged,,,,merge,datapack,brewinandchewin:flaxen_cheese_wheel,Recipes removed
-culturaldelights,culturaldelights:cheese_wedge,Cheese Wedge,item,1,Merged,,,,merge,datapack,brewinandchewin:flaxen_cheese_wedge,Cutting recipes removed
+culturaldelights,culturaldelights:cheese_wheel,Cheese Wheel,item,2,Merged,,,,merge,datapack,expandeddelight:cheese_wheel,"One cheese: the cask's (Ian, 29 Nov 2026; #1384). It pointed at the keg's flaxen wheel, which merges into the cask's too"
+culturaldelights,culturaldelights:cheese_block,Block of Cheese,block,2,Merged,,,,merge,datapack,expandeddelight:cheese_wheel,One cheese: the cask's (#1384); recipes removed
+culturaldelights,culturaldelights:cheese_wedge,Cheese Wedge,item,2,Merged,,,,merge,datapack,expandeddelight:cheese_slice,"One cheese: the cask's slice (#1384); cutting recipes removed, and #culturaldelights:cheese_wedges takes the slice"
 culturaldelights,culturaldelights:beer,Beer,item,1,Merged,,,,merge,datapack,brewinandchewin:beer,Vat recipe removed
 culturaldelights,culturaldelights:vodka,Vodka,item,1,Merged,,,,merge,datapack,brewinandchewin:vodka,Vat recipe removed
 culturaldelights,culturaldelights:mead,Mead,item,1,Merged,,,,merge,datapack,brewinandchewin:mead,Vat recipe removed
@@ -1928,7 +1928,7 @@ culturaldelights,culturaldelights:fruiting_avocado_leaves,Fruiting Avocado Leave
 culturaldelights,culturaldelights:bean_bag,Bag of Beans,block,1,Nine beans in a bag (storage block),exile:workbench,,,keep,none,,
 culturaldelights,culturaldelights:magic_beans,Magic Beans,item,1,"Beans, a fermented spider eye, an amethyst shard and glow berries",exile:workbench,farming,5,recipe,datapack,,Rule 8: the emerald became glow berries. Grows a beanstalk (a climbable wood source). Twilight Forest's magic beans do a different job; both kept
 culturaldelights,culturaldelights:beanstalk_cabinet,Beanstalk Cabinet,block,2,Beanstalk planks,exile:carpentry_bench,construction,10,keep,none,,"Furniture: kitchen storage, value 4 (furniture/culturaldelights.json); request: exile_core:kitchen/storage tag; paced: material-acts"
-culturaldelights,culturaldelights:oven,Oven,block,1,"Bricks, stone bricks and iron",exile:masonry_table,construction,5,keep,none,,"A kitchen oven (culturaldelights:baking). Furniture: stove, value 7. Kept for its unique bakes; its duplicate oven routes to FD, B&C and Create dishes are removed (request). Design call: one oven"
+culturaldelights,culturaldelights:oven,Oven,block,-,Cut,,,,cut,datapack,farm_and_charm:stove,"One oven (rule 1, #1384): Farm & Charm's stove bakes. Its nine live bakes moved (data/culturaldelights/recipe/exile/baking): eight to the stove, five of them held to its three slots, and sausages and mash to Farmer's Delight's pot; recipe off"
 culturaldelights,culturaldelights:salt_block,Salt Block,block,2,Salt deposits in dripstone caves,,mining,10,keep,none,,Salt spikes grow on salt blocks under dripstone over water: a slow renewable salt; paced: material-acts
 culturaldelights,culturaldelights:salt_spike,Salt Spike,block,0,Grows on salt blocks,,mining,1,keep,none,,Create crushing and milling give salt (AU makes it ChemLib)
 culturaldelights,culturaldelights:corn_dough,Corn Dough,item,2,Assembled from parts,exile:kitchen,cooking,10,keep,none,,"Food row: 100 kcal, tier raw; paced: travel-cuisines"
