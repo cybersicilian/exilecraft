@@ -168,7 +168,7 @@ What #1572 takes from the spike:
 7. **The client predicts the camera dip** through the plane.
 
 **The one blocker is crossing with shaders on.** Iris destroys and recompiles its whole pipeline on every dimension
-change, 2.3 to 3 s on Ian's Mac. It does this even when `dimension.properties` maps both worlds to one folder, and no
+change, 2.3 to 3.7 s on Ian's Mac. It does this even when `dimension.properties` maps both worlds to one folder, and no
 screen trick hides it. The way out is Ian's call (#1611).
 
 **Consumers:** the Descent and Ascent; the seams, the Core's floor and the Rising; realm portals (the Twilight Forest
