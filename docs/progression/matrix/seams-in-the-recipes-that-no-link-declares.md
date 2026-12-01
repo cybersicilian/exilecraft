@@ -25,10 +25,10 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | farmersdelight | delightfulcreators | 28 | `delightfulcreators:incomplete_apple_pie`, `delightfulcreators:incomplete_bacon_and_eggs`, `delightfulcreators:incomplete_bacon_sandwich`, `delightfulcreators:incomplete_chicken_sandwich` |
 | create | deeperdarker | 24 | `deeperdarker:gloomslate_copper_ore`, `deeperdarker:gloomslate_gold_ore`, `deeperdarker:gloomslate_iron_ore`, `deeperdarker:sculk_stone_copper_ore` |
 | exile_core | dynamictrees | 24 | `dynamictrees:birch_seed`, `dynamictrees:jungle_seed`, `dynamictrees:oak_seed`, `dynamictrees:spruce_seed` |
-| culturaldelights | farm_and_charm | 24 | `#c:butter`, `#c:crops/corn`, `#culturaldelights:corn_kernels` |
 | exile_core | bloomingnature | 22 | `bloomingnature:aspen_planks`, `bloomingnature:baobab_planks`, `bloomingnature:cactus_planks`, `bloomingnature:chestnut_planks` |
 | createdeco | createcasing | 22 | `#c:plates/industrial_iron` |
 | createdeco | chemlib | 22 | `#c:plates/zinc` |
+| culturaldelights | farm_and_charm | 22 | `#c:butter`, `#c:crops/corn`, `#culturaldelights:corn_kernels` |
 | mcwholidays | alpinewhispers | 22 | `alpinewhispers:garland` |
 | everycomp | bloomingnature | 22 | `bloomingnature:aspen_planks`, `bloomingnature:baobab_planks`, `bloomingnature:cactus_planks`, `bloomingnature:chestnut_planks` |
 | rocketnautics | chemlib | 21 | `#c:ingots/titanium`, `#c:plates/aluminum`, `#c:plates/nickel`, `#c:plates/titanium` |
@@ -131,7 +131,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | naturalist | accdelight | 4 | `accdelight:gloom_cut`, `accdelight:vesper_strips` |
 | amcdelight | naturalist | 4 | `naturalist:fat` |
 | celestech | tfmg | 4 | `tfmg:fireproof_bricks` |
-| complicated_bees | tconstruct | 4 | `#c:ingots/amethyst_bronze`, `#c:ingots/cobalt` |
 | rocketnautics | ae2 | 4 | `#c:silicon` |
 | exile_core | exile_tinkers | 4 | `#exile_core:bark_strips` |
 | exile_core | botania | 4 | `botania:dreamwood_planks`, `botania:livingwood_planks` |

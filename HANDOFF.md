@@ -107,6 +107,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Triage
 
+- Agents: [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) large: tighten the content in phases (instruments, holes, collapse, seams, back half, in-game proof); plan and each phase's check in [docs/progression/TIGHTENING.md](docs/progression/TIGHTENING.md). Start with phase 0.
 - Agents: [#1360](https://github.com/cybersicilian/exilecraft/issues/1360) small (in the perf-8gb session): Ian's block-state cuts (Diagonal Fences, Quark posts, Every Compat trims), then boot and measure the live set for [#1358](https://github.com/cybersicilian/exilecraft/issues/1358); done when a played save measures under 5 GB.
 - Agents (one game slot): the 101 issues commented "needs a boot" on 1 Dec: run their GameTests and looks, close what passes.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play the "everything (test)" profile; agents fix what he reports first (crash reports and logs in `fg27-build/instances/fg27-test-all`).
