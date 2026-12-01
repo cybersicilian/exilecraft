@@ -10,6 +10,7 @@
   "datapacks/exile-progression/data/hexalia/recipe/silk_idol.json",
   "datapacks/exile-progression/data/hexalia/recipe/water_node_from_ritual_table.json",
   "docs/progression/ledger/food.csv",
+  "docs/progression/ledger/gear.csv",
   "docs/progression/ledger/magic.csv",
   "docs/progression/matrix/magic.json",
   "mods/exile-core/src/main/resources/data/exile_core/exile/foods/hexalia.json"

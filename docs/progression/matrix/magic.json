@@ -25,6 +25,11 @@
               "from": "butterflies:silk",
               "via": "part",
               "what": "silk for the cobweb and the silk idol"
+            },
+            {
+              "from": "exile_tinkers:athame",
+              "via": "part",
+              "what": "the athame prefab bleeds resin, cuts lotus and carves the ritual brazier"
             }
           ],
           "leaf": "Ends in the Alchemy bench and the ritual table's plants"
