@@ -19,8 +19,9 @@ World generation (trees/exile_core/world_gen) and the cancellers stay hand-kept:
 
 dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynamic Trees JSON as is):
   families.<id>: mod, log, stripped_log?, type?, burns? (default true), name (the branch's name), extra?
-  leaves.<id>:   primitive, type?, extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin)
-  species.<id>:  family, leaves, sapling?, name, seed_name?, extra?
+  leaves.<id>:   primitive, type?, extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin);
+                 type dynamictrees:palm writes the frond blockstate and models (fronds drawn from the leaves texture)
+  species.<id>:  family, leaves, sapling? (none: Dynamic Trees generates the seed and sapling), name, seed_name?, extra?
   files.<path>:  any extra file, written as is (palm fronds' models and the like)
 Exit 1 with --check when a written file would change (CI: the table and the resources must agree).
 """
@@ -135,6 +136,24 @@ class Jars:
         return block.get("cross") or block.get("plant") or f"{ns}:block/{name}"
 
 
+def palm_leaves(lid, primitive_model, frond, core):
+    """A palm's leaves block as Dynamic Trees' PalmLeavesStateGenerator draws it: fronds at distance 1-2, the crown's
+    core (top, then bottom) at 3 and 4, and the primitive leaves model at the crown's centre and further out (5-7)."""
+    m = f"{NS}:block/{lid}"
+    return {
+        f"assets/{NS}/models/block/{lid}_fronds.json": {"loader": "dynamictrees:large_palm_fronds", "textures": {"frond": frond}},
+        f"assets/{NS}/models/block/{lid}_core_top.json": {"parent": "dynamictrees:block/smartmodel/palm/core_top",
+                                                           "textures": {"frond": frond}},
+        f"assets/{NS}/models/block/{lid}_core_bottom.json": {"parent": "dynamictrees:block/smartmodel/palm/core_bottom",
+                                                              "textures": {"core_bottom": core}},
+        f"assets/{NS}/blockstates/{lid}_leaves.json": {"multipart": [
+            {"apply": {"model": f"{m}_fronds"}, "when": {"distance": "1|2"}},
+            {"apply": {"model": f"{m}_core_top"}, "when": {"distance": "3"}},
+            {"apply": {"model": f"{m}_core_bottom"}, "when": {"distance": "4"}},
+            {"apply": {"model": primitive_model},
+             "when": {"OR": [{"direction": "0", "distance": "1|2"}, {"distance": "5|6|7"}]}}]}}
+
+
 def build(woods, jars):
     out = {}
 
@@ -182,7 +201,7 @@ def build(woods, jars):
             pool({"type": "minecraft:item", "name": "minecraft:stick", "functions": [
                 {"function": "dynamictrees:multiply_sticks_count"}, {"function": "minecraft:explosion_decay"}]})))
 
-    leaf_models = {}
+    leaf_models, log_of = {}, {s["leaves"]: fams[s["family"]]["log"] for s in species.values()}
     for lid, l in sorted(leaves.items()):
         props = {"primitive_leaves": l["primitive"]}
         if l.get("type"):
@@ -192,9 +211,11 @@ def build(woods, jars):
         put(f"trees/{NS}/leaves_properties/{lid}.json", props)
         model = jars.state_model(l["primitive"])
         leaf_models[lid] = (model, jars.leaves_texture(model, l["primitive"]))
-        if not l.get("type"):   # special leaves (palm fronds) bring their own state and models through "files"
-            put(f"assets/{NS}/blockstates/{lid}_leaves.json",
-                {"variants": {"": {"model": model or l["primitive"].replace(":", ":block/", 1)}}})
+        model = model or l["primitive"].replace(":", ":block/", 1)
+        if l.get("type") == "dynamictrees:palm":
+            out.update(palm_leaves(lid, model, leaf_models[lid][1], jars.log_textures(log_of[lid])[0]))
+        elif not l.get("type"):   # other special leaves bring their own state and models through "files"
+            put(f"assets/{NS}/blockstates/{lid}_leaves.json", {"variants": {"": {"model": model}}})
         tags["block/leaves"].append(f"{NS}:{lid}_leaves")
         extra = [pool(e) for e in l.get("drops", [])]
         not_sheared = [{"condition": "minecraft:inverted", "term": SHEARS_OR_SILK}]
@@ -210,6 +231,8 @@ def build(woods, jars):
         sp = {"family": f"{NS}:{s['family']}", "leaves_properties": f"{NS}:{s['leaves']}"}
         if s.get("sapling"):
             sp["primitive_sapling"] = s["sapling"]
+        else:   # Dynamic Trees makes a seed and sapling only for a primitive sapling or a family's common species
+            sp.update({"generate_seed": True, "generate_sapling": True})
         sp["lang_overrides"] = {"species": s["name"], "seed": s.get("seed_name", s["name"] + " Seed")}
         sp.update(s.get("extra", {}))
         put(f"trees/{NS}/species/{sid}.json", sp)

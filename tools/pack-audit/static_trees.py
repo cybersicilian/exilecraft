@@ -6,8 +6,8 @@
 Reads the worldgen in the pack's jars (PACK_RUN/client/mods, default pack-run) and in our mods and data packs (ours
 win for a path): biomes, biome modifiers (add and remove), placed and configured features, biome tags, and every
 Dynamic Trees tree pack's world_gen/feature_cancellers.json. A placed feature is a static tree when it places a tree
-feature (a configured feature with a trunk placer, nested in selectors too; vanilla's are known by name, since they are
-built in code). It is cancelled in a biome when a canceller selects the biome and lists the feature type's namespace,
+feature (a configured feature with a trunk placer or a mod's own tree feature type, nested in selectors too; vanilla's are
+known by name, since they are built in code). It is cancelled in a biome when a canceller selects the biome and lists the feature type's namespace,
 as Dynamic Trees does after every modifier has run, unless the placed feature is in
 #dynamictrees:feature_canceller_exclusions (the kept static trees). Exit 1 when one is left, unless --report.
 StaticTreesGameTest (mods/exile-core) is the in-game twin; this one needs no game, so it misses code-built biomes.
@@ -21,6 +21,10 @@ CANCELLERS = re.compile(r"(?:^|/)trees/[^/]+/world_gen/feature_cancellers\.json$
 VANILLA_TREE = re.compile(r"^minecraft:(trees_.*|.*_tree(_.*)?|fancy_oak.*|oak(_.*)?|birch(_.*)?|super_birch.*|spruce.*"
                           r"|pine.*|mega_.*|jungle_bush|acacia.*|mangrove.*|cherry.*|dark_forest_vegetation"
                           r"|bamboo_vegetation|dark_oak.*|azalea_tree|tall_mangrove.*)$")
+# Mod tree features with their own feature type and no trunk placer (autumnity:maple_tree, spawn:date_tree,
+# alexscaves:pewen_tree): a type whose path has a "tree" word. Dynamic Trees' own features are the living trees, and coral
+# "trees" (spawn:deep_coral_tree) are reef, not wood.
+MOD_TREE_TYPE = re.compile(r"^(?!minecraft:|dynamictrees:|.*coral)[^:]+:(.*_)?tree(_.*)?$")
 KEPT = "dynamictrees:feature_canceller_exclusions"
 # Biomes the cancellers leave alone, as StaticTreesGameTest does: the Twilight Forest is a dimension of its own (its
 # woods are #812's), and Terralith's floating alpha islands have no Dynamic Trees populator (dtterralith skips them too).
@@ -121,7 +125,7 @@ class Pack:
         """The tree type of a configured feature (inline, or by id when ref names it), or None."""
         if not isinstance(j, dict):
             return "minecraft:tree" if ref and VANILLA_TREE.match(rid(ref)) else None
-        if "trunk_placer" in json.dumps(j.get("config", {})):
+        if "trunk_placer" in json.dumps(j.get("config", {})) or MOD_TREE_TYPE.match(rid(j.get("type", ""))):
             return rid(j.get("type", "minecraft:tree"))
         for r in nested(j.get("config", {})):
             t = self.tree_type(r) if isinstance(r, str) else self.configured(r.get("feature", r), None)
