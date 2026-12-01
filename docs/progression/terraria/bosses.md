@@ -4,7 +4,7 @@
 
 Audit of one slice, 2026-11-30. Read-only: no repo file was changed. Every "covered" or "partial" cites a file that was
 read for this audit. Paths are relative to the repository root
-(`/Users/iancaltabiano/Documents/Projects/friendsgiving-mc-27`).
+(`/Users/iancaltabiano/Documents/Projects/exilecraft`).
 
 **Sources read.** `docs/bosses/README.md` (22 rungs, collisions, primitives), `docs/bosses/BRIEF.md`,
 `docs/bosses/aether-side-bosses.md` (verb check, recommendations), the Summon/verb lines of `docs/bosses/01`, `02`, `04`,

@@ -110,4 +110,4 @@ Each hazard uses Core's existing dose, sickness and climate rules, and each has 
 | Hazards | Exile Core | new (one for all five) |
 | Rail towns, sealed rooms | Exile Commons, Exile Core room scanner | new |
 
-Verdicts go on [#533](https://github.com/cybersicilian/friendsgiving-mc-27/issues/533), with the content plot's.
+Verdicts go on [#533](https://github.com/cybersicilian/exilecraft/issues/533), with the content plot's.

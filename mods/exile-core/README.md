@@ -90,7 +90,7 @@ window shrinks to the shop's offers, up to five rows, and scrolls past that.
 - Lens tour `mods/exile-lens/tours/shop.json` shoots it with a wandering trader's spread of offers, goods dragged
   onto the counter, and hovers over a counter slot, a barter tile and a market good. Villagers don't reach it in the pack: Exile Commons turns them into townspeople, whose counter trading is #26/#28 (it should open this screen).
 
-## Ammo slots ([#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460))
+## Ammo slots ([#460](https://github.com/cybersicilian/exilecraft/issues/460))
 
 Dedicated worn slots for ammunition outside the 18-slot bag, so a full pack never leaves a bow or gun dry. Two rows,
 one per `Ammo.Kind`: **Ammo** (arrows and rockets, Curios slot `ammo`) and **Bullets** (gun ammo, Curios slot
@@ -146,7 +146,7 @@ one per `Ammo.Kind`: **Ammo** (arrows and rockets, Curios slot `ammo`) and **Bul
   and `TurretGameTest` (one batch each, off the template's barrier-roofed column: the turret hits a spider with an
   arrow from its rack, holds fire with no ammo, fire control stays idle without a mount). A block on a turret's top blinds it. Textures: `tools/textures/ammo_and_turrets.py`.
 
-## Dry fields ([#475](https://github.com/cybersicilian/friendsgiving-mc-27/issues/475), `docs/irrigation-and-water.md`)
+## Dry fields ([#475](https://github.com/cybersicilian/exilecraft/issues/475), `docs/irrigation-and-water.md`)
 
 `world/FieldWater`. In a dry place (the outdoor band `RoomClimate.Wetness.DRY`: deserts, savannas, badlands),
 watering a field costs water. Only crops on farmland count; cactus, cane and saplings are untouched.
@@ -162,7 +162,7 @@ watering a field costs water. Only crops on farmland count; cactus, cane and sap
 - `FieldWaterGameTest` (batch `field_water`) paints its plot desert or plains with `FillBiomeCommand.fill` and paints
   the old biome back before it ends.
 
-## Clean room ([#450](https://github.com/cybersicilian/friendsgiving-mc-27/issues/450), part of #447)
+## Clean room ([#450](https://github.com/cybersicilian/exilecraft/issues/450), part of #447)
 
 `world/CleanRooms`, rule `libs/exile-rules` `CleanRoom` (`CleanRoomTest`). Precision parts
 (`#exile_core:clean_room_products`: AE2's logic, calculation and engineering processors; CelesTech's implants) are
@@ -222,7 +222,7 @@ Both are soft dependencies (`compileOnly`; `-PwithMovement` adds them to the dev
   their styles are Timber, Gilt and Flower.
 - Not checked in a game yet: the ParCool bus order, the glide drain and the hidden wheels.
 
-## See-through portals ([#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48))
+## See-through portals ([#48](https://github.com/cybersicilian/exilecraft/issues/48))
 
 Every way into another dimension is a seamless, see-through Immersive Portals doorway: you see the far side and walk
 or fall through with no loading screen. Without Immersive Portals each keeps its old teleport.
@@ -347,7 +347,7 @@ spreaders), so a pump loop can never make or lose Resonance.
   on the magic mods' blocks by design with it. The transfers use `FluidUtil.tryFluidTransfer` between the tank's and
   the vessel's capabilities, the capability a Create pump uses; a powered pipe run is checked in the pack.
 
-## EMI pages for hands-on verbs ([#253](https://github.com/cybersicilian/friendsgiving-mc-27/issues/253))
+## EMI pages for hands-on verbs ([#253](https://github.com/cybersicilian/exilecraft/issues/253))
 
 Every hands-on process gets an EMI page in `compat/emi`, so a player can look up a verb the way they look up a
 recipe. The pattern for a new system:

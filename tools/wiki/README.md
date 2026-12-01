@@ -2,7 +2,7 @@
 
 A Terraria-wiki-style site for the Exilecraft pack, built as static pages (one HTML file per page, javadoc-style): a page per item, block, mob, boss, place, town folk resident, brew, ingredient, food, material, species, skill, perk, feat and background, with infoboxes, recipe tables ("Crafting" and "Used in"), drop tables, navboxes, categories, search and progression guides. Generated entirely from the repository, so it regenerates as content changes.
 
-- Published: https://cybersicilian.github.io/friendsgiving-mc-27/ (GitHub Pages, from `main`)
+- Published: https://cybersicilian.github.io/exilecraft/ (GitHub Pages, from `main`)
 - Look: the pack's UI kit (dark parchment, brass trim, Resonance blue), Pixelify Sans headings, light and dark themes.
 
 ## Sources
@@ -65,7 +65,7 @@ The wiki's periodic table is the design's **Chemist's Chart** (`periodic-table.h
 
 ## Publish
 
-**Website.** `.github/workflows/wiki.yml` rebuilds the wiki on every push to `main` (or `user/Ian`) that touches content and deploys it to GitHub Pages at https://cybersicilian.github.io/friendsgiving-mc-27/ (Pages turned on 2026-11-29; one-time setup: repo Settings → Pages → Source: GitHub Actions; Settings → Environments → github-pages must allow the `main` branch). All links and data paths are relative, so the subpath works. For a custom domain, set the repository variable `WIKI_DOMAIN` (e.g. `starfall.iancaltabiano.com`), add a DNS `CNAME` record pointing at `cybersicilian.github.io`, and enter the domain under Settings → Pages.
+**Website.** `.github/workflows/wiki.yml` rebuilds the wiki on every push to `main` (or `user/Ian`) that touches content and deploys it to GitHub Pages at https://cybersicilian.github.io/exilecraft/ (Pages turned on 2026-11-29; one-time setup: repo Settings → Pages → Source: GitHub Actions; Settings → Environments → github-pages must allow the `main` branch). All links and data paths are relative, so the subpath works. For a custom domain, set the repository variable `WIKI_DOMAIN` (e.g. `starfall.iancaltabiano.com`), add a DNS `CNAME` record pointing at `cybersicilian.github.io`, and enter the domain under Settings → Pages.
 
 **Artifact.** No longer: the site is thousands of files, past the Artifact host's 255-file limit. GitHub Pages is the published copy.
 

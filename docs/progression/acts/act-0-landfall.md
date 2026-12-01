@@ -104,7 +104,7 @@ can't be made before Act 1's work. Bellbronze moved to the head of the Act 2 tab
 duplicate paraglider node went (the paraglider is Act 0's `glide`). Striking the fork still fires
 `exile_frontier:fork_struck` for any node that wants it.
 
-## Amethyst from Act 0: three roads ([#1321](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1321))
+## Amethyst from Act 0: three roads ([#1321](https://github.com/cybersicilian/exilecraft/issues/1321))
 
 Ian, 2026-11-30: cold camps and geodes both, and trade. One shard in every cold camp pack
 (`exile_wilderness:chests/cold_camp`); geode shards and clusters at Act 0, Mining 1 (`ledger/vanilla.csv`; budding

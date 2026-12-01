@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/cybersicilian/friendsgiving-mc-27/issues"
+issueTrackerURL="https://github.com/cybersicilian/exilecraft/issues"
 
 [[mods]]
 modId="${mod_id}"

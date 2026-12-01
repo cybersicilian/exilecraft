@@ -10,7 +10,7 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'friendsgiving-mc-27'
+rootProject.name = 'exilecraft'
 
 includeBuild 'mods/exile-core'
 includeBuild 'mods/exile-tinkers'

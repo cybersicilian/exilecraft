@@ -51,7 +51,7 @@ The world gets a full overhaul, and ore placement follows the spine: where a met
 | Nether and End | Incendium, Amplified Nether, Nullscape | The Wither and Dragon rungs get worlds worth exploring |
 | Structures | YUNG's set, When Dungeons Arise, Create: Let The Adventure Begin | All loot tables are routed through Exile Core |
 
-**One ore distribution.** Every mod's own ore spawning is turned off, a single data pack places every ore, and AlmostUnified merges duplicate metals into one item each. The ore table, keyed to the acts, now lives in one place only: [docs/worldgen.md, "Ores: one table, keyed to the acts"](https://github.com/cybersicilian/friendsgiving-mc-27/blob/claude/project-thread-5lv2ty/docs/worldgen.md) and `datapacks/exile-ores` in the pack repo (redundancy audit, #49). Change ores there, not here.
+**One ore distribution.** Every mod's own ore spawning is turned off, a single data pack places every ore, and AlmostUnified merges duplicate metals into one item each. The ore table, keyed to the acts, now lives in one place only: [docs/worldgen.md, "Ores: one table, keyed to the acts"](https://github.com/cybersicilian/exilecraft/blob/claude/project-thread-5lv2ty/docs/worldgen.md) and `datapacks/exile-ores` in the pack repo (redundancy audit, #49). Change ores there, not here.
 
 The Frontier biomes add three entries to the same data pack: Verdigris ore in veins in the Verdigris Wilds, Shardglass crystal clusters in the Dissonance, and Starglass, which the crater event places rather than ordinary veins (a Tuned Core opens the Starfall craters).
 
@@ -81,7 +81,7 @@ The pack runs on Minecraft 1.21.1 with NeoForge 21.1 (Ian's call, 28 Nov 2026). 
 | --- | --- | --- |
 | Game and loader | Minecraft 1.21.1, NeoForge 21.1.267 | The must-have mods are already on it |
 | Custom mods | ModDevGradle 2.0.148, Java 21, Gradle 9.2.1 | The official 1.21.1 MDK setup ([MDK](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle)) |
-| Pack source | packwiz repo `friendsgiving-mc-27` | Text-only manifest, diffable, exports to Modrinth and CurseForge |
+| Pack source | packwiz repo `exilecraft` | Text-only manifest, diffable, exports to Modrinth and CurseForge |
 | Dev instance | Prism Launcher instance on Ian's Mac | Modlab sees it as a game folder |
 | Hosting | e4mc, same as mceco | No port forwarding for four players |
 
@@ -797,7 +797,7 @@ Latest: on 28 Nov 2026 Ian ruled out all vanilla tools, weapons and armor. Gear 
 
 1. **Modlab knows Minecraft.** Done in code: [PR #2760](https://github.com/tenpointdata/composite/pull/2760) into `user/Ian`, merged 28 Nov 2026.
 2. **Dev instance.** Make a Prism instance (1.21.1, NeoForge 21.1.267), add it in Modlab with add\_folder, and run Set Up.
-3. **Pack repo.** Create the packwiz repo `friendsgiving-mc-27` with the lead picks from the roster, then check each one's 1.21.1 build.
+3. **Pack repo.** Create the packwiz repo `exilecraft` with the lead picks from the roster, then check each one's 1.21.1 build.
 4. **Exile Core v0.1.** Scaffold it with Modlab `new_mod`: levels, one talent tree, the Apotheosis-to-Tinkers bridge, the currency item, and the no-vanilla-gear data pack with its test.
 5. **Exile Tinkers v0.1.** Scaffold it with Modlab `new_mod`: the spear (trident), the hammer (mace) and wings (elytra), as Neo Tinkers' tool definitions and modifiers.
 6. **First bridge.** Create can make currency from essences, and one boss core gates the AE2 controller.

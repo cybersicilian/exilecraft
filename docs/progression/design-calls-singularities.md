@@ -1,4 +1,4 @@
-# Design calls: metal singularities and the Starseed ([#1114](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1114))
+# Design calls: metal singularities and the Starseed ([#1114](https://github.com/cybersicilian/exilecraft/issues/1114))
 
 Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over the 60 KB file budget.
 

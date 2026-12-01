@@ -73,7 +73,7 @@ Energy text reads in J and W (`libs/exile-rules` `units/EnergyUnits`, 1 FE = 100
 ## Not yet checked (needs a client)
 
 The look in a world: strands, sockets and textures, a facade in a wall and its tint, the wrench and goggles reveal,
-the wrench's mode clicks and sparks, tooltips. [#1252](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1252).
+the wrench's mode clicks and sparks, tooltips. [#1252](https://github.com/cybersicilian/exilecraft/issues/1252).
 
 ## Extension points
 

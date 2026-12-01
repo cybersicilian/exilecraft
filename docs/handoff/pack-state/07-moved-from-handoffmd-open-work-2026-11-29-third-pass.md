@@ -2,63 +2,63 @@
 
 HANDOFF.md keeps the first sentence of each entry below; this is the full text as it stood when moved. GitHub issues are the source of truth for open work.
 
-- Gemcutting and jewelry, Tinkers style with no menus (docs/gemcutting-and-jewelry.md): [#683](https://github.com/cybersicilian/friendsgiving-mc-27/issues/683) the lapidary wheel and rough stones; [#684](https://github.com/cybersicilian/friendsgiving-mc-27/issues/684) rings, pendants and circlets on the assembly bench; [#685](https://github.com/cybersicilian/friendsgiving-mc-27/issues/685) setting and prying at the vise.
-- [#673](https://github.com/cybersicilian/friendsgiving-mc-27/issues/673) The world's pace: run the `field_water` GameTests, then check the slower crops, trees, seasons, calories and spoilage in play ([docs/pacing.md](../../../docs/pacing.md); deferred to #632).
-- Superb Warfare for base defence (docs/warfare.md): [#609](https://github.com/cybersicilian/friendsgiving-mc-27/issues/609) perks as vise modifiers; [#610](https://github.com/cybersicilian/friendsgiving-mc-27/issues/610) pack-run check and tower balance (boot test deferred to #632). Design-rule calls: DESIGN-CALLS.md § warfare.
-- [#633](https://github.com/cybersicilian/friendsgiving-mc-27/issues/633)-[#636](https://github.com/cybersicilian/friendsgiving-mc-27/issues/636) The Aether: Tinkers zanite and gravitite, Core ambrosium/amber/icestone, boss plans, in-world checks ([families/aether.md](../../../docs/progression/families/aether.md)).
-- [#547](https://github.com/cybersicilian/friendsgiving-mc-27/issues/547), #548, #541-#543: combat classes and the 30 skills (perk review, skill code and save migration, Cataclysm leftovers, tool types, trophies).
-- [#639](https://github.com/cybersicilian/friendsgiving-mc-27/issues/639) Snuffed flames in the Aether: check the twins, swaps, igniter bans and relighting in a client, and run `ExtinguishGameTest` (deferred to #632).
-- [#628](https://github.com/cybersicilian/friendsgiving-mc-27/issues/628) Trims on Tinkers tools at the Tinker Station, in place of Tool Trims (which only trims vanilla tools). Gear design call 9.
-- [#594](https://github.com/cybersicilian/friendsgiving-mc-27/issues/594) Macaw's overlaps the name rule kept (decor family, `docs/progression/families/decor.md` Macaw's pass).
-- [#604](https://github.com/cybersicilian/friendsgiving-mc-27/issues/604) Mobs of Mythology: Systema names, acts, bronze, Kobold Spear.
-- [#605](https://github.com/cybersicilian/friendsgiving-mc-27/issues/605) Healing Campfire, Crops Love Rain, Rustic Delight, Scholar against Exile Core.
-- [#666](https://github.com/cybersicilian/friendsgiving-mc-27/issues/666) Cloud regen for Abridged, Barbeque's, Crabber's and Dusty (build.py, gen_looks, matrix, merge and hole checks need the index); [#667](https://github.com/cybersicilian/friendsgiving-mc-27/issues/667) their small follow-ups (beverages, coconut, tags, burlap, snowy stones, town props); [#676](https://github.com/cybersicilian/friendsgiving-mc-27/issues/676) draw the Resonance cell on the Nautilus Golem (GeckoLib layer). Convenient Decor left out (Ian, #601 closed).
-- [#578](https://github.com/cybersicilian/friendsgiving-mc-27/issues/578) Species mod (added 2026-11-29): verdicts on its weapons and gear (Crankbow, Ricoshield, Harpoon, Spectralibur, Wicked Mask, Youth Potion) against the Tinkers gear rule.
+- Gemcutting and jewelry, Tinkers style with no menus (docs/gemcutting-and-jewelry.md): [#683](https://github.com/cybersicilian/exilecraft/issues/683) the lapidary wheel and rough stones; [#684](https://github.com/cybersicilian/exilecraft/issues/684) rings, pendants and circlets on the assembly bench; [#685](https://github.com/cybersicilian/exilecraft/issues/685) setting and prying at the vise.
+- [#673](https://github.com/cybersicilian/exilecraft/issues/673) The world's pace: run the `field_water` GameTests, then check the slower crops, trees, seasons, calories and spoilage in play ([docs/pacing.md](../../../docs/pacing.md); deferred to #632).
+- Superb Warfare for base defence (docs/warfare.md): [#609](https://github.com/cybersicilian/exilecraft/issues/609) perks as vise modifiers; [#610](https://github.com/cybersicilian/exilecraft/issues/610) pack-run check and tower balance (boot test deferred to #632). Design-rule calls: DESIGN-CALLS.md § warfare.
+- [#633](https://github.com/cybersicilian/exilecraft/issues/633)-[#636](https://github.com/cybersicilian/exilecraft/issues/636) The Aether: Tinkers zanite and gravitite, Core ambrosium/amber/icestone, boss plans, in-world checks ([families/aether.md](../../../docs/progression/families/aether.md)).
+- [#547](https://github.com/cybersicilian/exilecraft/issues/547), #548, #541-#543: combat classes and the 30 skills (perk review, skill code and save migration, Cataclysm leftovers, tool types, trophies).
+- [#639](https://github.com/cybersicilian/exilecraft/issues/639) Snuffed flames in the Aether: check the twins, swaps, igniter bans and relighting in a client, and run `ExtinguishGameTest` (deferred to #632).
+- [#628](https://github.com/cybersicilian/exilecraft/issues/628) Trims on Tinkers tools at the Tinker Station, in place of Tool Trims (which only trims vanilla tools). Gear design call 9.
+- [#594](https://github.com/cybersicilian/exilecraft/issues/594) Macaw's overlaps the name rule kept (decor family, `docs/progression/families/decor.md` Macaw's pass).
+- [#604](https://github.com/cybersicilian/exilecraft/issues/604) Mobs of Mythology: Systema names, acts, bronze, Kobold Spear.
+- [#605](https://github.com/cybersicilian/exilecraft/issues/605) Healing Campfire, Crops Love Rain, Rustic Delight, Scholar against Exile Core.
+- [#666](https://github.com/cybersicilian/exilecraft/issues/666) Cloud regen for Abridged, Barbeque's, Crabber's and Dusty (build.py, gen_looks, matrix, merge and hole checks need the index); [#667](https://github.com/cybersicilian/exilecraft/issues/667) their small follow-ups (beverages, coconut, tags, burlap, snowy stones, town props); [#676](https://github.com/cybersicilian/exilecraft/issues/676) draw the Resonance cell on the Nautilus Golem (GeckoLib layer). Convenient Decor left out (Ian, #601 closed).
+- [#578](https://github.com/cybersicilian/exilecraft/issues/578) Species mod (added 2026-11-29): verdicts on its weapons and gear (Crankbow, Ricoshield, Harpoon, Spectralibur, Wicked Mask, Youth Potion) against the Tinkers gear rule.
 - Weather (docs/weather.md): #480 boot and client check; #510 positionless vanilla weather; #511 towns sending each other relief.
 
-- [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) Named geography: region-kind tuning on more seeds, fords for #131, Commons town name check.
-- [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520) Maps: drawing by skill, the atlas screen, cartography-table merging, a census for `discovery_xp` densities.
-- [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452): townsfolk and merchants, first look in a client. [#453](https://github.com/cybersicilian/friendsgiving-mc-27/issues/453): village biome accents on outfits. [#454](https://github.com/cybersicilian/friendsgiving-mc-27/issues/454): specialists' personal names.
-- [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). [#469](https://github.com/cybersicilian/friendsgiving-mc-27/issues/469): hubs grow on their own (repair derelicts, then build on plots).
+- [#485](https://github.com/cybersicilian/exilecraft/issues/485) Named geography: region-kind tuning on more seeds, fords for #131, Commons town name check.
+- [#520](https://github.com/cybersicilian/exilecraft/issues/520) Maps: drawing by skill, the atlas screen, cartography-table merging, a census for `discovery_xp` densities.
+- [#452](https://github.com/cybersicilian/exilecraft/issues/452): townsfolk and merchants, first look in a client. [#453](https://github.com/cybersicilian/exilecraft/issues/453): village biome accents on outfits. [#454](https://github.com/cybersicilian/exilecraft/issues/454): specialists' personal names.
+- [#131](https://github.com/cybersicilian/exilecraft/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). [#469](https://github.com/cybersicilian/exilecraft/issues/469): hubs grow on their own (repair derelicts, then build on plots).
 Leads (quests): issues and detail in [docs/handoff/open-issues.md](../../../docs/handoff/open-issues.md).
-- [#533](https://github.com/cybersicilian/friendsgiving-mc-27/issues/533): Ian's verdicts on the Acts 5-10 content plot, its mechanics, the Acts 5-9 kits and the story through all acts (docs/inspiration/2026-11-29-acts-5-onward*.md, docs/inspiration/2026-11-29-acts-5-9-in-full.md, docs/inspiration/2026-11-29-story-acts-0-10.md).
-- [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451): Ian's verdicts on the late-game holes wave (docs/inspiration/2026-11-29-late-game-holes.md).
+- [#533](https://github.com/cybersicilian/exilecraft/issues/533): Ian's verdicts on the Acts 5-10 content plot, its mechanics, the Acts 5-9 kits and the story through all acts (docs/inspiration/2026-11-29-acts-5-onward*.md, docs/inspiration/2026-11-29-acts-5-9-in-full.md, docs/inspiration/2026-11-29-story-acts-0-10.md).
+- [#451](https://github.com/cybersicilian/exilecraft/issues/451): Ian's verdicts on the late-game holes wave (docs/inspiration/2026-11-29-late-game-holes.md).
 
-- [#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447) Industrial weave (detail in [docs/handoff/open-issues.md](../../../docs/handoff/open-issues.md)).
+- [#447](https://github.com/cybersicilian/exilecraft/issues/447) Industrial weave (detail in [docs/handoff/open-issues.md](../../../docs/handoff/open-issues.md)).
 - Ammo stores and turrets: #477 fire control on a real CBC mount; #478 gun turret; #479 art review.
-- [#436](https://github.com/cybersicilian/friendsgiving-mc-27/issues/436) Room climate: in-world check of the bands, then camp stations, greenhouses, critters, thaw and the Ledger line read it; Serene Seasons.
-- [#475](https://github.com/cybersicilian/friendsgiving-mc-27/issues/475) Irrigation and water capture (`docs/irrigation-and-water.md`): step 1, dry fields, built (Core `world/FieldWater`, uncommitted at writing; client check pending); next cistern, dew cairn, wells on a shared region aquifer, then ditch, olla, bronze drip line.
-- [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441) Kill cam: first look in a client, cancelling, two players, tuning the points and cooldown.
+- [#436](https://github.com/cybersicilian/exilecraft/issues/436) Room climate: in-world check of the bands, then camp stations, greenhouses, critters, thaw and the Ledger line read it; Serene Seasons.
+- [#475](https://github.com/cybersicilian/exilecraft/issues/475) Irrigation and water capture (`docs/irrigation-and-water.md`): step 1, dry fields, built (Core `world/FieldWater`, uncommitted at writing; client check pending); next cistern, dew cairn, wells on a shared region aquifer, then ditch, olla, bronze drip line.
+- [#441](https://github.com/cybersicilian/exilecraft/issues/441) Kill cam: first look in a client, cancelling, two players, tuning the points and cooldown.
 - Compatibility matrix gaps (`docs/progression/matrix.md`): #427, #428, #429, #430; rule 1 overlaps #432 (Ian); vanilla jar index #433; Acts 10-11 empty #434; Sable idle lag in the client #203.
-- [#337](https://github.com/cybersicilian/friendsgiving-mc-27/issues/337) Horseman, whistle gated by Herder's Training.
-- [#338](https://github.com/cybersicilian/friendsgiving-mc-27/issues/338) Create Horse Power and its JEI dependency.
-- [#421](https://github.com/cybersicilian/friendsgiving-mc-27/issues/421) Invasions: first client playtest and tuning.
-- [#422](https://github.com/cybersicilian/friendsgiving-mc-27/issues/422) Command Post: first client check and gaps.
-- [#423](https://github.com/cybersicilian/friendsgiving-mc-27/issues/423) Invasions and the Command Post: Ian's calls.
-- [#466](https://github.com/cybersicilian/friendsgiving-mc-27/issues/466) Exile Command roles: fidelity gaps.
-- [#467](https://github.com/cybersicilian/friendsgiving-mc-27/issues/467) Exile Command RTS controls: gaps and sync cost.
-- [#468](https://github.com/cybersicilian/friendsgiving-mc-27/issues/468) Flaky GameTest `postNeedsHeight`.
-- [#406](https://github.com/cybersicilian/friendsgiving-mc-27/issues/406): energy wires (Ender IO, four colours): client check.
-- [#407](https://github.com/cybersicilian/friendsgiving-mc-27/issues/407): cut Oritech's energy pipe now that the wires carry FE; the superconductor.
-- [#408](https://github.com/cybersicilian/friendsgiving-mc-27/issues/408): energy wire follow-ups: design document, EMI hiding of cut conduit kinds, Ender IO's built-in packs, the worn reveal.
-- [#405](https://github.com/cybersicilian/friendsgiving-mc-27/issues/405): redstone on electricity: client and pack-server checks, the switch-draw and lead-lining calls, dead structure traps, design document update.
-- [#425](https://github.com/cybersicilian/friendsgiving-mc-27/issues/425): client crash on entering a world, Immersive Portals 6.0.7's Sodium mixin vs Sodium 0.8.13.
-- [#443](https://github.com/cybersicilian/friendsgiving-mc-27/issues/443): memory budget, the cases not yet measured (`docs/memory-budget.md`).
-- [#366](https://github.com/cybersicilian/friendsgiving-mc-27/issues/366): swinging doors and the subtle-animation mods: check in the pack client (Sodium, Iris, two players), tune the swing, fps budget.
-- [#286](https://github.com/cybersicilian/friendsgiving-mc-27/issues/286): clay forming controls: no accidental form change when clay runs out, backward cycling, a whole-form view or layer count.
-- [#287](https://github.com/cybersicilian/friendsgiving-mc-27/issues/287): native copper has no source; the first_copper hint and its melting row are dead.
-- [#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288): verify crucible pours: casting matches `#c:molten_copper`, the crucible makes `tconstruct:molten_copper`.
-- [#289](https://github.com/cybersicilian/friendsgiving-mc-27/issues/289): knapping clarity: soft-stone tooltip on servers, hint matches, empty chert tag, head hints.
-- [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274): Ian's verdicts on the inspiration wave in `docs/inspiration/`.
-- [#298](https://github.com/cybersicilian/friendsgiving-mc-27/issues/298): Carry On gated by Construction. [#299](https://github.com/cybersicilian/friendsgiving-mc-27/issues/299): hunt trophies that ward settlements.
-- [#314](https://github.com/cybersicilian/friendsgiving-mc-27/issues/314): bug collecting (Bok's Butterflies, critter jars). [#315](https://github.com/cybersicilian/friendsgiving-mc-27/issues/315): rockhounding specimens. [#316](https://github.com/cybersicilian/friendsgiving-mc-27/issues/316): husbandry on the shared genome, Naturalist for wild species.
+- [#337](https://github.com/cybersicilian/exilecraft/issues/337) Horseman, whistle gated by Herder's Training.
+- [#338](https://github.com/cybersicilian/exilecraft/issues/338) Create Horse Power and its JEI dependency.
+- [#421](https://github.com/cybersicilian/exilecraft/issues/421) Invasions: first client playtest and tuning.
+- [#422](https://github.com/cybersicilian/exilecraft/issues/422) Command Post: first client check and gaps.
+- [#423](https://github.com/cybersicilian/exilecraft/issues/423) Invasions and the Command Post: Ian's calls.
+- [#466](https://github.com/cybersicilian/exilecraft/issues/466) Exile Command roles: fidelity gaps.
+- [#467](https://github.com/cybersicilian/exilecraft/issues/467) Exile Command RTS controls: gaps and sync cost.
+- [#468](https://github.com/cybersicilian/exilecraft/issues/468) Flaky GameTest `postNeedsHeight`.
+- [#406](https://github.com/cybersicilian/exilecraft/issues/406): energy wires (Ender IO, four colours): client check.
+- [#407](https://github.com/cybersicilian/exilecraft/issues/407): cut Oritech's energy pipe now that the wires carry FE; the superconductor.
+- [#408](https://github.com/cybersicilian/exilecraft/issues/408): energy wire follow-ups: design document, EMI hiding of cut conduit kinds, Ender IO's built-in packs, the worn reveal.
+- [#405](https://github.com/cybersicilian/exilecraft/issues/405): redstone on electricity: client and pack-server checks, the switch-draw and lead-lining calls, dead structure traps, design document update.
+- [#425](https://github.com/cybersicilian/exilecraft/issues/425): client crash on entering a world, Immersive Portals 6.0.7's Sodium mixin vs Sodium 0.8.13.
+- [#443](https://github.com/cybersicilian/exilecraft/issues/443): memory budget, the cases not yet measured (`docs/memory-budget.md`).
+- [#366](https://github.com/cybersicilian/exilecraft/issues/366): swinging doors and the subtle-animation mods: check in the pack client (Sodium, Iris, two players), tune the swing, fps budget.
+- [#286](https://github.com/cybersicilian/exilecraft/issues/286): clay forming controls: no accidental form change when clay runs out, backward cycling, a whole-form view or layer count.
+- [#287](https://github.com/cybersicilian/exilecraft/issues/287): native copper has no source; the first_copper hint and its melting row are dead.
+- [#288](https://github.com/cybersicilian/exilecraft/issues/288): verify crucible pours: casting matches `#c:molten_copper`, the crucible makes `tconstruct:molten_copper`.
+- [#289](https://github.com/cybersicilian/exilecraft/issues/289): knapping clarity: soft-stone tooltip on servers, hint matches, empty chert tag, head hints.
+- [#274](https://github.com/cybersicilian/exilecraft/issues/274): Ian's verdicts on the inspiration wave in `docs/inspiration/`.
+- [#298](https://github.com/cybersicilian/exilecraft/issues/298): Carry On gated by Construction. [#299](https://github.com/cybersicilian/exilecraft/issues/299): hunt trophies that ward settlements.
+- [#314](https://github.com/cybersicilian/exilecraft/issues/314): bug collecting (Bok's Butterflies, critter jars). [#315](https://github.com/cybersicilian/exilecraft/issues/315): rockhounding specimens. [#316](https://github.com/cybersicilian/exilecraft/issues/316): husbandry on the shared genome, Naturalist for wild species.
 - Inspiration waves #320-#334: detail in [docs/handoff/open-issues.md](../../../docs/handoff/open-issues.md).
 
 - #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
 - #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.
-- [#216](https://github.com/cybersicilian/friendsgiving-mc-27/issues/216): scroll recycling has no home since Iron's alchemist cauldron is hidden.
-- [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
-- [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
+- [#216](https://github.com/cybersicilian/exilecraft/issues/216): scroll recycling has no home since Iron's alchemist cauldron is hidden.
+- [#26](https://github.com/cybersicilian/exilecraft/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
+- [#28](https://github.com/cybersicilian/exilecraft/issues/28): native verification and final assets/recipes remain.
 
 - #3 Create the dev instance and register it in Modlab
 - #4 Pack manifest: first wave of third-party mods (roster pinned in PR #64; done when the exported .mrpack launches)
@@ -91,16 +91,16 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](../../../docs
 - #49 Redundancy audit: nothing done two ways (table in the bible)
 - #38 Surfaces: in-world interfaces instead of menus
 - #39 Second wave of mods
-- Let's Do, all of it (Ian, 2026-11-29): 19 first-party mods with NeoForge 1.21.1 builds, plus Biolith (pack/ROSTER.md, "Let's Do (satisfyu)"). Fit passes: [#579](https://github.com/cybersicilian/friendsgiving-mc-27/issues/579) kitchen (Farm & Charm, Bakery, Candlelight, Smoker, Wok & Bowl), [#580](https://github.com/cybersicilian/friendsgiving-mc-27/issues/580) drinks against the one fermenter (Brewery, HerbalBrews, Meadow's cheese), [#581](https://github.com/cybersicilian/friendsgiving-mc-27/issues/581) worldgen, [#582](https://github.com/cybersicilian/friendsgiving-mc-27/issues/582) fauna, [#583](https://github.com/cybersicilian/friendsgiving-mc-27/issues/583) decor into the furniture catalogue, [#584](https://github.com/cybersicilian/friendsgiving-mc-27/issues/584) gear (Lucky Lures against Tide, Camping and Beachparty against the Curios slots, Legacy).
-- New mods 2026-11-29 (Ian): Vinery wired into brewing, food and Cooking XP (#572, closed); [#573](https://github.com/cybersicilian/friendsgiving-mc-27/issues/573) Trek on trial (villages off); [#574](https://github.com/cybersicilian/friendsgiving-mc-27/issues/574) Alex's Caves Continued (depths, bosses, uranium); the Alex's Mobs and Caves Delight bridges wired (#575, closed).
-- Food and nests 2026-11-29 (Ian: "Ube's Delight", "AND Miner's Delight", Incubation "extended to all birds"): [#598](https://github.com/cybersicilian/friendsgiving-mc-27/issues/598) Ube's Delight, Miner's Delight and Incubation into the food ledger (their cookware against the one kitchen, Incubation's fried egg against Farmer's Delight's, crops in the herbarium); [#599](https://github.com/cybersicilian/friendsgiving-mc-27/issues/599) every Aves species nests and hatches through Incubation's `EggLayer` hook, driven by the taxonomy, with an egg drawn per species (Ian's call).
+- Let's Do, all of it (Ian, 2026-11-29): 19 first-party mods with NeoForge 1.21.1 builds, plus Biolith (pack/ROSTER.md, "Let's Do (satisfyu)"). Fit passes: [#579](https://github.com/cybersicilian/exilecraft/issues/579) kitchen (Farm & Charm, Bakery, Candlelight, Smoker, Wok & Bowl), [#580](https://github.com/cybersicilian/exilecraft/issues/580) drinks against the one fermenter (Brewery, HerbalBrews, Meadow's cheese), [#581](https://github.com/cybersicilian/exilecraft/issues/581) worldgen, [#582](https://github.com/cybersicilian/exilecraft/issues/582) fauna, [#583](https://github.com/cybersicilian/exilecraft/issues/583) decor into the furniture catalogue, [#584](https://github.com/cybersicilian/exilecraft/issues/584) gear (Lucky Lures against Tide, Camping and Beachparty against the Curios slots, Legacy).
+- New mods 2026-11-29 (Ian): Vinery wired into brewing, food and Cooking XP (#572, closed); [#573](https://github.com/cybersicilian/exilecraft/issues/573) Trek on trial (villages off); [#574](https://github.com/cybersicilian/exilecraft/issues/574) Alex's Caves Continued (depths, bosses, uranium); the Alex's Mobs and Caves Delight bridges wired (#575, closed).
+- Food and nests 2026-11-29 (Ian: "Ube's Delight", "AND Miner's Delight", Incubation "extended to all birds"): [#598](https://github.com/cybersicilian/exilecraft/issues/598) Ube's Delight, Miner's Delight and Incubation into the food ledger (their cookware against the one kitchen, Incubation's fried egg against Farmer's Delight's, crops in the herbarium); [#599](https://github.com/cybersicilian/exilecraft/issues/599) every Aves species nests and hatches through Incubation's `EggLayer` hook, driven by the taxonomy, with an egg drawn per species (Ian's call).
 - #37 Broken, not gone: repairable broken items
 - #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
 - #41 World gen: the reworked Nether on Incendium and Amplified Nether
 - #42 World gen: keep the world centre clear for the Sunken Foundry
 - #43 World gen: artificer ruins that tell the story (pylons, survey posts and wells built as wayside kinds; towers and workshops left)
-- [#527](https://github.com/cybersicilian/friendsgiving-mc-27/issues/527) Sedgemere pool crashes chunk generation (bug)
-- [#499](https://github.com/cybersicilian/friendsgiving-mc-27/issues/499) Wayside structures: look pass, spacing and loot tuning, faster goto
+- [#527](https://github.com/cybersicilian/exilecraft/issues/527) Sedgemere pool crashes chunk generation (bug)
+- [#499](https://github.com/cybersicilian/exilecraft/issues/499) Wayside structures: look pass, spacing and loot tuning, faster goto
 - #44 World gen: villages rebuilt for Exile Commons
 - #45 Lore books: logged in the Ledger, treatises raise skills
 - #71 Redwoods: compile, tune, textures, per-tree Logging XP
@@ -127,9 +127,9 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](../../../docs
 
 ## Shortened at 200 characters (2026-11-29)
 
-- [#686](https://github.com/cybersicilian/friendsgiving-mc-27/issues/686) Brews in the world: look at the brew shelf, set-down bottles and the per-brew liquid colours in a client (boot test deferred to #632). Design calls in DESIGN-CALLS, "alchemy: brews in the world". *(Open work)*
-- [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). [#469](https://github.com/cybersicilian/friendsgiving-mc-27/issues/469): hubs grow on their own (repair derelicts, then build on plots). *(Open work)*
-- [#298](https://github.com/cybersicilian/friendsgiving-mc-27/issues/298): Carry On gated by Construction. [#299](https://github.com/cybersicilian/friendsgiving-mc-27/issues/299): hunt trophies that ward settlements. *(Open work)*
+- [#686](https://github.com/cybersicilian/exilecraft/issues/686) Brews in the world: look at the brew shelf, set-down bottles and the per-brew liquid colours in a client (boot test deferred to #632). Design calls in DESIGN-CALLS, "alchemy: brews in the world". *(Open work)*
+- [#131](https://github.com/cybersicilian/exilecraft/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). [#469](https://github.com/cybersicilian/exilecraft/issues/469): hubs grow on their own (repair derelicts, then build on plots). *(Open work)*
+- [#298](https://github.com/cybersicilian/exilecraft/issues/298): Carry On gated by Construction. [#299](https://github.com/cybersicilian/exilecraft/issues/299): hunt trophies that ward settlements. *(Open work)*
 - #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks (fluid units, gas venting, in-place dye routes, hidden results) *(Open work)*
 - Armor trims on Tinkers armor go on at the **Tinker Station** (armor, a vanilla trim template, a `#minecraft:trim_materials` item), not the smithing table: Neo Tinkers' `ArmorTrimRecipe` is a Tinker Station recipe and Tinkers armor is not in `#minecraft:trimmable_armor`. `mods/exile-tinkers/.../station/TrimGameTest.java` checks plate and traveler's armor; it has not run yet (boot pause, #632). *(Known issues and gotchas)*
 - Weather: with WS&T loaded, positionless `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#510). A `@GameTestHolder` class is loaded in every GameTest run, so one naming another mod's classes breaks runs without it: register it from compat instead (`Weather2GameTest`). *(Known issues and gotchas)*
@@ -138,8 +138,8 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](../../../docs
 - `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result. *(Known issues and gotchas)*
 - Progression: `build.py --index DIR` expands every family's globs against DIR and rewrites every family's generated file. Given an index of only a few jars, it empties the other families' `exile/progression/*.json`, the hidden tag, `cuts.md` and `coverage.md`. Without the full content index, merge just your family's rows (as the fauna pass did, `docs/progression/families/fauna.md`). *(Known issues and gotchas)*
 - Progression: specific ledger rows must come after globs, because later rows win in both `build.py` and `check_holes.py`. Reindex jars on the Mac VM with `tools/progression/index_jars.py` in the foreground; device_bash background jobs die when the call ends. Data pack stand-ins: `c:dusts/resonium` uses amethyst, `c:gems/starglass` glass, `c:gems/shardglass` tinted glass, and tin comes from milling sand, all until #122. *(Known issues and gotchas)*
-- [#9](https://github.com/cybersicilian/friendsgiving-mc-27/issues/9): Frontier first-slice playtest. It passes headless on the local branch `claude/frontier-playtest-9`; it needs a push, a PR into `user/Ian` and a merge. *(Known issues and gotchas)*
-- [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14): Frontier art. Done on the local branch `claude/frontier-art-14`; it still needs a push, a PR into `user/Ian` and one client check. *(Known issues and gotchas)*
+- [#9](https://github.com/cybersicilian/exilecraft/issues/9): Frontier first-slice playtest. It passes headless on the local branch `claude/frontier-playtest-9`; it needs a push, a PR into `user/Ian` and a merge. *(Known issues and gotchas)*
+- [#14](https://github.com/cybersicilian/exilecraft/issues/14): Frontier art. Done on the local branch `claude/frontier-art-14`; it still needs a push, a PR into `user/Ian` and one client check. *(Known issues and gotchas)*
 - The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1. *(Known issues and gotchas)*
 - The cloud container and the device VM cannot reach Modrinth or CurseForge. Resolve Modrinth versions through the Mac's built-in browser (API fetch) or on the Mac; CurseForge only through packwiz on the Mac. *(Known issues and gotchas)*
 - A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). Take the rules through `compileOnly` plus `localRuntime` exile_core, as Frontier does; Commons needs the same once Core is on its runtime. *(Known issues and gotchas)*

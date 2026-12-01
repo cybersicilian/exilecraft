@@ -6,7 +6,7 @@ sources are `tools/advancements/tabs/`. What was built from this plot, and what 
 DESIGN-CALLS § "Progression on advancements". Read "lead" as "node" and "chapter" as "tab" below.
 
 The plan for the quest line. It answers
-[#260](https://github.com/cybersicilian/friendsgiving-mc-27/issues/260): a chapter for every act, each ending on the lead
+[#260](https://github.com/cybersicilian/exilecraft/issues/260): a chapter for every act, each ending on the lead
 that opens the next. Sources: the 43 leads in the game today, the act table in
 [progression/README.md](progression/README.md), the boss ladder in [bosses/README.md](bosses/README.md), the story in
 [inspiration/2026-11-29-story-acts-0-10.md](inspiration/2026-11-29-story-acts-0-10.md) and the subsystems by act in
@@ -60,7 +60,7 @@ A party is two to eight players who share one Leads book. It is ours, built on t
 - **Outside the party** nothing changes: kills are still shared with anyone within 48 blocks.
 
 Code: a party store (SavedData keyed by party id) beside `LeadsSaved`; `LeadProgress` reads the party's record when
-the player is in one. Tracked in [#262](https://github.com/cybersicilian/friendsgiving-mc-27/issues/262).
+the player is in one. Tracked in [#262](https://github.com/cybersicilian/exilecraft/issues/262).
 
 ---
 
@@ -447,7 +447,7 @@ Towns, trade and the Chronicle.
 
 ---
 
-## Triggers and step kinds this needs ([#907](https://github.com/cybersicilian/friendsgiving-mc-27/issues/907))
+## Triggers and step kinds this needs ([#907](https://github.com/cybersicilian/exilecraft/issues/907))
 
 Most steps use kinds that exist. New triggers:
 
@@ -469,7 +469,7 @@ Most steps use kinds that exist. New triggers:
 Third-party verbs with no event of their own (a vehicle driven, a train run between stations, a package posted, a
 focus cast) use an `advancement` step where the mod has one, or a small hook in Exile Compat.
 
-## Code the trade chapters need ([#906](https://github.com/cybersicilian/friendsgiving-mc-27/issues/906))
+## Code the trade chapters need ([#906](https://github.com/cybersicilian/exilecraft/issues/906))
 
 - Chapter JSON gets `"kind": "trade"` and no `act`. Act chapters keep `act`.
 - The Leads spread lists the act chapters first, then the trade chapters written in so far, in the order they were
