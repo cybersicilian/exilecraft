@@ -128,7 +128,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1449](https://github.com/cybersicilian/exilecraft/issues/1449) Lockpicking follow-ups: client look, lock sync, hopper bypass, padlock.
 - [#1447](https://github.com/cybersicilian/exilecraft/issues/1447) Pickpocketing: lifted items sell for more; #1448 the client look.
 - [#1452](https://github.com/cybersicilian/exilecraft/issues/1452) Region gazetteer: holding, law, trade and history sections after the realms phases.
-- [#1501](https://github.com/cybersicilian/exilecraft/issues/1501) Niche skills wave 5, crime ([skills-niche-6.md](docs/progression/skills-niche-6.md)).
+- [#1501](https://github.com/cybersicilian/exilecraft/issues/1501) Niche skills wave 5, crime ([skills-niche-6.md](docs/progression/skills-niche-6.md)): all 16 tables in; Looting, Plundering, Grave Robbing, Arson and Bounty Hunting train (`event/CrimeActs`, GameTests pass). Next: their perks, and the other 11 once the law (#1427) lands.
 - [#1499](https://github.com/cybersicilian/exilecraft/issues/1499) Arcana bench worktop: logic card tests and sigils; then #1028 named cards and unravelling.
 - [#1453](https://github.com/cybersicilian/exilecraft/issues/1453) Celestisynth port: dev-client look; then #1454 Tinkers prefabs, #1455 world features, #1456 Better Combat finishers.
 - [#1466](https://github.com/cybersicilian/exilecraft/issues/1466) Mod wave 1201 in-world checks: #1460, #1466, #1467, #1493, #1495, #1496; molten metals landed (42 metals, alloys by act, osmium ingots; next #1519, osmium's verb #1507); #1497 Hexalia gear, all 20 as prefabs (Ian); #1498 Systema species.
