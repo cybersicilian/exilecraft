@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "exile_wilderness:chalk_downs",
+      "required": false
+    },
+    {
+      "id": "terralith:white_cliffs",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "crabbersdelight:seashells"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "crabbersdelight:seashells"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:white_dye",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "minecraft:badlands",
+      "required": false
+    },
+    {
+      "id": "terralith:painted_mountains",
+      "required": false
+    },
+    {
+      "id": "terralith:bryce_canyon",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Four O'Clock",
+  "program": "status",
+  "colours": [
+    "ffe08a",
+    "ff8a3a",
+    "2a1a5a"
+  ],
+  "act": 0,
+  "reads": "hour"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Fathom",
+  "program": "status",
+  "colours": [
+    "bfefff",
+    "2f7bd8",
+    "0a0a2a"
+  ],
+  "act": 3,
+  "reads": "depth"
+}

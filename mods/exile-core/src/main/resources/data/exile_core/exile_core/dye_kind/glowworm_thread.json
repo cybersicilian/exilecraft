@@ -1,0 +1,9 @@
+{
+  "name": "Glowworm Thread",
+  "program": "glow",
+  "colours": [
+    "8fd8ff",
+    "ffffff"
+  ],
+  "act": 2
+}
