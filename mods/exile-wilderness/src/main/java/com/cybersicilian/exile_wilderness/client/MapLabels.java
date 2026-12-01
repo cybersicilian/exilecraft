@@ -4,9 +4,13 @@ import com.cybersicilian.exile_wilderness.world.places.PlaceMaps;
 import com.cybersicilian.exile_wilderness.world.places.PlaceMaps.Label;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import java.util.EnumMap;
+import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -14,9 +18,11 @@ import net.minecraft.client.resources.MapDecorationTextureManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.neoforged.neoforge.client.gui.map.IMapDecorationRenderer;
 import net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.joml.Matrix4f;
 
 /**
@@ -66,17 +72,60 @@ final class MapLabels {
     private MapLabels() {
     }
 
+    private static final Map<Label, Style> STYLES = new EnumMap<>(Map.of(
+            Label.REGION, new Style(0xFF4A2F18, PARCHMENT, 0.5f, false, false),
+            Label.SEA, new Style(0xFF1E3E6E, 0xFFCFE0EE, 0.5f, true, false),
+            Label.WATER, new Style(0xFF1E4A80, PARCHMENT, 0.4f, true, false),
+            Label.PEAK, new Style(0xFF3A2A1C, PARCHMENT, 0.4f, false, true),
+            Label.VILLAGE, new Style(0xFF2E4A1E, PARCHMENT, 0.4f, false, true),
+            Label.LANDMARK, new Style(0xFF6A2418, PARCHMENT, 0.4f, false, true)));
+
     static void register(RegisterMapDecorationRenderersEvent event) {
-        style(event, Label.REGION, new Style(0xFF4A2F18, PARCHMENT, 0.5f, false, false));
-        style(event, Label.SEA, new Style(0xFF1E3E6E, 0xFFCFE0EE, 0.5f, true, false));
-        style(event, Label.WATER, new Style(0xFF1E4A80, PARCHMENT, 0.4f, true, false));
-        style(event, Label.PEAK, new Style(0xFF3A2A1C, PARCHMENT, 0.4f, false, true));
-        style(event, Label.VILLAGE, new Style(0xFF2E4A1E, PARCHMENT, 0.4f, false, true));
-        style(event, Label.LANDMARK, new Style(0xFF6A2418, PARCHMENT, 0.4f, false, true));
+        STYLES.forEach((label, style) -> event.register(PlaceMaps.TYPE.get(label).get(), style));
     }
 
-    private static void style(RegisterMapDecorationRenderersEvent event, Label label, Style style) {
-        event.register(PlaceMaps.TYPE.get(label).get(), style);
+    /** What kind of place name this decoration is, or null for any other decoration. */
+    private static Label label(MapDecoration d) {
+        for (Map.Entry<Label, DeferredHolder<MapDecorationType, MapDecorationType>> e : PlaceMaps.TYPE.entrySet()) {
+            if (d.type().is(e.getValue().getKey())) {
+                return e.getKey();
+            }
+        }
+        return null;
+    }
+
+    /** Whether this decoration is a place name we letter. */
+    static boolean lettered(MapDecoration d) {
+        return label(d) != null;
+    }
+
+    /** Regions and seas: the names an atlas letters even zoomed far out. */
+    static boolean large(MapDecoration d) {
+        Label l = label(d);
+        return l == Label.REGION || l == Label.SEA;
+    }
+
+    /**
+     * Letters a place name on a screen at a fixed size whatever the zoom (the atlas screen): centred on (x, y), or
+     * under the icon for named places, whose icon reaches {@code iconHalf} pixels below the point.
+     */
+    static void letter(GuiGraphics g, MapDecoration d, float x, float y, float iconHalf) {
+        Style style = STYLES.get(label(d));
+        if (style == null || d.name().isEmpty()) {
+            return;
+        }
+        Font font = Minecraft.getInstance().font;
+        Component name = style.italic ? d.name().get().copy().withStyle(ChatFormatting.ITALIC) : d.name().get();
+        FormattedCharSequence text = name.getVisualOrderText();
+        float scale = style.scale * 2; // a sheet's half-scale names, read at the screen's own size
+        float w = font.width(text) * scale;
+        float top = style.icon ? y + iconHalf + 1 : y - 4.5f * scale;
+        PoseStack pose = g.pose();
+        pose.pushPose();
+        pose.translate(x - w / 2, top, 40);
+        pose.scale(scale, scale, 1);
+        font.drawInBatch8xOutline(text, 0, 0, style.ink, style.halo, pose.last().pose(), g.bufferSource(), LightTexture.FULL_BRIGHT);
+        pose.popPose();
     }
 
     /** The decoration's icon, centred, as vanilla draws its own (a quad from -1 to 1 under the pose's scale). */
