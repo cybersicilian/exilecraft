@@ -65,7 +65,7 @@ public final class Sync {
     /** A hurt unit alerts every commander whose post sees it. */
     public static void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof PathfinderMob m) || !(m.level() instanceof ServerLevel level)) return;
-        if (!m.getType().is(CommandRegistries.COMMANDABLE) || Sessions.open().isEmpty()) return;
+        if (!Roles.unit(m) || Sessions.open().isEmpty()) return;
         long now = level.getGameTime();
         Sessions.open().forEach((id, s) -> {
             if (s.dimension() != level.dimension()) return;
@@ -82,7 +82,7 @@ public final class Sync {
     /** Every live commandable mob within the post's range box, for anyone. */
     static List<PathfinderMob> units(ServerLevel level, Sessions.Session s) {
         return level.getEntitiesOfClass(PathfinderMob.class, new AABB(s.post()).inflate(s.range()),
-                e -> e.isAlive() && e.getType().is(CommandRegistries.COMMANDABLE));
+                e -> e.isAlive() && Roles.unit(e));
     }
 
     static List<PathfinderMob> inSight(ServerLevel level, ServerPlayer p, Sessions.Session s) {

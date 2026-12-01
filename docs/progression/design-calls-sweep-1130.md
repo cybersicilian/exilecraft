@@ -1202,3 +1202,25 @@ Defaults taken (no card) for Terra Curio's 181 ids (`ledger/accessories.csv`): 2
    Delight's. The five knives are cut for the Tinkers dagger. The antler bow is cut for the Tinkers longbow, and the
    teardrop and wrought-iron swords for the Tinkers sword (the gear family may make prefabs of them). The guide book
    is hidden. The Twilight rich soil is a `hook` for Exile Core's soil nitrogen, as Farmer's Delight's is.
+
+## Faction recruits (#1282)
+
+Defaults taken for docs/mob-uses-and-factions.md § 4's allied tier; Ian to confirm.
+
+1. **Recruits are Exile Command units, not squad members yet.** Squads (#1049) aren't built, so an enlisted fighter
+   is a unit the town's posts order like a townsperson (a persistent-data flag, `exile_command.enlisted`, rather than
+   the commandable tag, so wild knights stay wild). It guards until a commander gives it another role. When squads
+   land it joins one like any unit.
+2. **Enlisting is a sneaking hand-over.** At a town allied with the faction, a player sneaks and uses one of the
+   faction's wants on a fighter standing on or near the town's land; that want is its first day's upkeep. An ordinary
+   use stays a gift. No post or menu step.
+3. **The fighters are the doc's:** Deep One knights and Umvuthana raptors (`"recruits": {"entities", "max"}` in the
+   faction file). The kobolds send none (they dig, not fight). Goety's summons aren't included: they join squads as
+   tamed mobs do, with #1049.
+4. **Four per town per faction** (`max`, default 4).
+5. **Upkeep is one want a day from the town's stores** (within 24 blocks of the recruit, else of the hall; a medic's
+   reach), standing in for the squad's supply crate until #1049. Days a recruit spends unloaded aren't charged.
+6. **It goes home after three dry days in a row** (it says so each dry day), and at once when the town falls below
+   allied. Its death at a player's hand costs `RECRUIT_KILLED` (−30), as #1239 set.
+7. **A recruit or envoy is nobody's foe by kind.** The town's golems, guards and units don't target a placed member
+   though it is a monster, and it never turns on the town's people unprovoked.

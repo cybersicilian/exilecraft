@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.order;
 
 import com.cybersicilian.exile_command.logic.Stance;
+import com.cybersicilian.exile_command.role.Roles;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -70,9 +71,9 @@ final class Combat {
     @Nullable
     private LivingEntity keepOrFind(Vec3 around, double reach, double leash) {
         LivingEntity foe = mob.getTarget();
-        if (foe != null && foe.isAlive() && foe instanceof Enemy && foe.distanceToSqr(around) <= leash * leash) return foe;
+        if (foe != null && foe.isAlive() && foe instanceof Enemy && !Roles.unit(foe) && foe.distanceToSqr(around) <= leash * leash) return foe;
         List<LivingEntity> foes = mob.level().getEntitiesOfClass(LivingEntity.class, new AABB(around, around).inflate(reach),
-                e -> e instanceof Enemy && e.isAlive() && !e.isInvisible() && e.distanceToSqr(around) <= reach * reach);
+                e -> e instanceof Enemy && !Roles.unit(e) && e.isAlive() && !e.isInvisible() && e.distanceToSqr(around) <= reach * reach);
         LivingEntity best = null;
         for (LivingEntity e : foes) if (best == null || mob.distanceToSqr(e) < mob.distanceToSqr(best)) best = e;
         return best;

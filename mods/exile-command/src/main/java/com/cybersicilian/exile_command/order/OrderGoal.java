@@ -27,10 +27,14 @@ public final class OrderGoal extends Goal {
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
-    /** Gives every commandable mob the goal once when it joins a server level. */
+    /** Gives every unit ({@link Roles#unit}) the goal once when it joins a server level. */
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m)) return;
-        if (!m.getType().is(CommandRegistries.COMMANDABLE)) return;
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m) || !Roles.unit(m)) return;
+        attach(m);
+    }
+
+    /** Gives the mob the goal unless it has it (also for a mob enlisted while in the world, {@link Roles#enlist}). */
+    public static void attach(PathfinderMob m) {
         for (WrappedGoal g : m.goalSelector.getAvailableGoals()) if (g.getGoal() instanceof OrderGoal) return;
         m.goalSelector.addGoal(0, new OrderGoal(m));
     }

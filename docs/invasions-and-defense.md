@@ -17,7 +17,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; four rosters, the Hollowed Muster (#421 playtest), the Cinder Host (Friends&Foes' Wildfire, #1166), Smog Night (MineTorio's biters, #1146), the Drowned Muster (Alex's Caves' Deep Ones, #1240), the Wreckers (#1172) and the Long Toll, summoned by a toll (#1171) |
 | Leaders: an invasion's leader comes with a wave as a barred miniboss (its own health bar, AttackDirector grace, party scaling, BossArena's leash, its invasion's verb, its own drop) | Legends `raids/invasion/InvasionLeader`, the file's `leader` | Built (#1166) for the Wildfire and the Stackfed; the Gleaning's elder and the Eclipse's elite wait on their invasions; GameTests unrun |
 | Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air, its biomes and the act of the players near it; MineTorio's biters are the polluter band, the kobolds come from swamps and caves and lay snares | Legends `raids/RaidForce`, `raids/ForceHabits`, `legends/raid_forces/*.json` | Built (#1146, #1284); in-game unverified |
-| Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); envoys built (#1281: a member moves in as a resident with a shop, closed at hostile; GameTest unrun); recruits follow (#1282) |
+| Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); envoys built (#1281: a member moves in as a resident with a shop, closed at hostile; GameTest unrun); recruits built (#1282: an allied faction's fighters enlist as Command units, fed its wants from the stores; GameTests unrun) |
 | Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
 | Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
 | The watch (guards per eight people), Command Post orders and roles (mender, hauler, guard, medic) | Commons, Exile Command | Built |
@@ -299,7 +299,7 @@ gifts (items or `#tags`) and `locked`. Each town holds a standing with each fact
 | Hostile (below −25) | Its bands come as now, and its muster when unlocked |
 | Wary (−25 to 25) | Its members near the town (its ground and 32 blocks round it) leave its people be unless struck; bands still come |
 | Friendly (25 and up) | No bands from its forces and no muster from its invasions at this town; a member moves in as a resident (#1281) |
-| Allied (60 and up) | Its fighters can be enlisted into squads, paid in its wants (#1282) |
+| Allied (60 and up) | Its fighters can be enlisted as the town's units, paid in its wants (#1282) |
 
 A gift is one of the faction's wants handed to a member (use it on the member): +5 to the nearest town in that
 dimension, three a day per town and faction (a fourth is refused). A barter or a sale at the faction's resident counts
@@ -310,6 +310,14 @@ The herald notes a kill once a day ("… will remember this") and the Chronicle 
 it for the Umvuthana, who start hostile. Open factions: the Deep Ones and the kobold warrens (start wary), the Umvuthana
 (start hostile). Locked, always hostile: the Hush, the Gleaning and the Cinder Host (Ian), and the Hollowed and the
 biters (default). A war banner still stops a force's bands at a wary or hostile town, as above.
+
+**Recruits (#1282).** At an allied town a player sneaks and hands one of the faction's fighters (its file's
+`"recruits": {"entities", "max"}`: the Deep Ones' knights, the Umvuthana's raptors; up to 4 per town) one of its
+wants. It enlists as an Exile Command unit (`exile_command.enlisted`): the town's posts order it, it guards until given
+another role, and the town's golems and guards don't take it for a monster. Each day it eats one of the wants from the
+stores within 24 blocks of it, else of the town's hall; after three dry days in a row, or as soon as the town falls
+below allied, it goes home, its own mob again. Squads and their supply crates (#1049) aren't built; when they are, a
+recruit's upkeep comes from its squad's crate.
 
 **The Chronicle** already records wins and losses; each invasion gets its own lines in
 `legends/chronicle/invasions.json`.

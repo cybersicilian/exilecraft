@@ -79,6 +79,10 @@ dependencies {
     localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
     localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
+    // Exile Command is optional: an allied faction's fighters enlist as its units (factions/CommandUnits, #1282),
+    // behind ModList.isLoaded.
+    compileOnly "com.cybersicilian.exile_command:exile_command:0.1.0"
+    localRuntime "com.cybersicilian.exile_command:exile_command:0.1.0"
 
     // Plain JUnit for the legends logic (chronicle, memories, the record), which has no Minecraft types.
     // The townsfolk, dead and reeve rules build on Commons' pure town and economy types.

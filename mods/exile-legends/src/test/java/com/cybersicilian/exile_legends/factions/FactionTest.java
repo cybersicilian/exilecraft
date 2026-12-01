@@ -92,6 +92,36 @@ class FactionTest {
                 JsonParser.parseString(base.formatted("a:b", ", \"locked\": true")).getAsJsonObject()));
     }
 
+    /** #1282: knights for the Deep Ones, raptors for the Umvuthana, none for the kobolds (they dig, not fight). */
+    @Test
+    void theRecruitsAreTheDocsFighters() throws IOException {
+        Map<String, Faction> f = shipped();
+        assertEquals(java.util.List.of("alexscaves:deep_one_knight"), f.get("deep_ones").recruits().orElseThrow().entities());
+        assertEquals(java.util.List.of("mowziesmobs:umvuthana_raptor"), f.get("umvuthana").recruits().orElseThrow().entities());
+        assertTrue(f.get("kobolds").recruits().isEmpty(), "kobolds dig, not fight");
+        for (Faction x : f.values()) {
+            x.recruits().ifPresent(r -> {
+                assertFalse(x.locked(), x.id());
+                assertTrue(r.max() >= 1, x.id());
+                r.entities().forEach(e -> assertTrue(x.members().contains(e), e + " is not a member of " + x.id()));
+            });
+        }
+    }
+
+    @Test
+    void aRecruitIsAnOpenFactionsMember() {
+        String base = "{\"members\": [\"a:b\"], \"wants\": [\"a:c\"], \"recruits\": {\"entities\": [\"%s\"]%s}%s}";
+        Faction ok = Faction.parse("x:y", JsonParser.parseString(base.formatted("a:b", "", "")).getAsJsonObject());
+        assertTrue(ok.recruits().orElseThrow().takes("a:b"));
+        assertEquals(Faction.Recruits.MAX, ok.recruits().get().max());
+        assertEquals(2, Faction.parse("x:y", JsonParser.parseString(base.formatted("a:b", ", \"max\": 2", ""))
+                .getAsJsonObject()).recruits().orElseThrow().max());
+        for (String[] bad : new String[][] {{"a:z", "", ""}, {"a:b", ", \"max\": 0", ""}, {"a:b", "", ", \"locked\": true"}}) {
+            assertThrows(IllegalArgumentException.class, () -> Faction.parse("x:y",
+                    JsonParser.parseString(base.formatted((Object[]) bad)).getAsJsonObject()), String.join(" ", bad));
+        }
+    }
+
     @Test
     void anOpenFactionNeedsWants() {
         JsonObject o = JsonParser.parseString("{\"members\": [\"a:b\"]}").getAsJsonObject();

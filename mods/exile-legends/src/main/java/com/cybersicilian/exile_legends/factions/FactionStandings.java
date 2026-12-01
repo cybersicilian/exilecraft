@@ -13,7 +13,8 @@ import net.minecraft.world.level.saveddata.SavedData;
  * Each town's standing with each faction (#1239), saved with the overworld: one number per town and faction, keyed
  * {@code town|faction}, missing until it first moves (then the faction's {@code start}). Also the day's gift count, so
  * {@link FactionStanding.Tuning#giftsPerDay} holds, and the last day the herald spoke for a kill, so it speaks once a
- * day. The rule is {@link FactionStanding}; this only remembers.
+ * day. Also each town's enlisted recruits (#1282), by mob, so their upkeep and release reach them without a scan. The
+ * rule is {@link FactionStanding}; this only remembers.
  */
 public final class FactionStandings extends SavedData {
     private static final String NAME = "exile_legends_faction_standing";
@@ -23,6 +24,8 @@ public final class FactionStandings extends SavedData {
     /** {@code town|faction} to day * 64 + gifts that day. */
     private final Map<String, Long> gifts = new HashMap<>();
     private final Map<String, Long> heralded = new HashMap<>();
+    /** Recruit mob to {@code town|faction}. */
+    private final Map<UUID, String> recruits = new HashMap<>();
 
     public static FactionStandings get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -64,6 +67,28 @@ public final class FactionStandings extends SavedData {
         return last == null || last != day;
     }
 
+    /** Puts a recruit on the town's roll for the faction. */
+    public void enlist(UUID mob, UUID town, Faction f) {
+        recruits.put(mob, key(town, f));
+        setDirty();
+    }
+
+    /** Takes a recruit off its roll (discharged, or gone from the world). */
+    public void discharge(UUID mob) {
+        if (recruits.remove(mob) != null) setDirty();
+    }
+
+    /** How many of the faction's fighters serve the town. */
+    public int recruits(UUID town, Faction f) {
+        String k = key(town, f);
+        return (int) recruits.values().stream().filter(k::equals).count();
+    }
+
+    /** Every recruit on any roll. */
+    public java.util.Set<UUID> recruits() {
+        return java.util.Set.copyOf(recruits.keySet());
+    }
+
     private FactionStanding.Change remember(String k, FactionStanding.Change c) {
         if (c.moved()) {
             standing.put(k, c.after());
@@ -74,8 +99,10 @@ public final class FactionStandings extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        CompoundTag s = new CompoundTag(), g = new CompoundTag(), h = new CompoundTag();
+        CompoundTag s = new CompoundTag(), g = new CompoundTag(), h = new CompoundTag(), r = new CompoundTag();
         standing.forEach(s::putInt);
+        recruits.forEach((mob, k) -> r.putString(mob.toString(), k));
+        tag.put("recruits", r);
         gifts.forEach(g::putLong);
         heralded.forEach(h::putLong);
         tag.put("standing", s);
@@ -90,6 +117,8 @@ public final class FactionStandings extends SavedData {
         for (String k : s.getAllKeys()) d.standing.put(k, s.getInt(k));
         for (String k : g.getAllKeys()) d.gifts.put(k, g.getLong(k));
         for (String k : h.getAllKeys()) d.heralded.put(k, h.getLong(k));
+        CompoundTag r = tag.getCompound("recruits");
+        for (String k : r.getAllKeys()) d.recruits.put(UUID.fromString(k), r.getString(k));
         return d;
     }
 }
