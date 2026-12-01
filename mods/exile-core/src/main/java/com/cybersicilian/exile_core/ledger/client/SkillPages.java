@@ -11,15 +11,13 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RESONANT;
 
 import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile_core.bestiary.client.BestiaryPage;
+import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -28,10 +26,6 @@ import net.minecraft.network.chat.Component;
  * the perks you took or glimpsed and the unlocks you have reached. No tree, no list of what is still to find.
  */
 final class SkillPages {
-    /** Where a page draws and how it answers: the book's pages, its hotspots and its sends. */
-    record Ctx(GuiGraphics g, Font font, LedgerView view, int lx, int rx, int top, int bottom, int mouseX, int mouseY,
-               BestiaryPage.Hot hot, Consumer<String> keep, Consumer<String> legendary) {}
-
     private static final int W = PAGE_W - 6;
     /** The cards picked on the Growth spread, oldest first, until they are written in. */
     private final List<String> picked = new ArrayList<>();
@@ -43,7 +37,7 @@ final class SkillPages {
 
     // ---- Growth: the level-up draft ---------------------------------------------------------------------------
 
-    void draft(Ctx c) {
+    void draft(LedgerCtx c) {
         List<LedgerView.Card> offer = c.view().offer();
         List<String> keys = offer.stream().map(LedgerView.Card::key).toList();
         if (!keys.equals(pickedFrom)) {   // a new offer on the table clears the last one's picks
@@ -58,9 +52,9 @@ final class SkillPages {
             feats(c, c.rx(), c.top());
             return;
         }
-        int waiting = c.view().character().drafts();
-        y = LedgerInk.wrap(c.g(), c.font(), tr(waiting > 1 ? "draft.how_more" : "draft.how", waiting), c.lx(), y, W, FADED) + 4;
         for (LedgerView.Card card : offer) if (card.attribute()) y = stat(c, card, c.lx(), y) + 3;
+        int waiting = c.view().character().drafts();
+        if (waiting > 1) LedgerInk.wrap(c.g(), c.font(), tr("draft.how_more", waiting - 1), c.lx(), y + 2, W, FADED);
 
         int need = Math.min(Draft.PICKS, offer.size());
         boolean ready = picked.size() == need;
@@ -71,7 +65,7 @@ final class SkillPages {
             c.g().fill(c.lx(), by - 2, c.lx() + bw, by + 10, LedgerScreen.BRASS_DARK);
             c.g().fill(c.lx() + 1, by - 1, c.lx() + bw - 1, by + 9, BRASS);
             LedgerInk.text(c.g(), c.font(), keep, c.lx() + 4, by, 0xFF2A1A0A);
-            c.hot().add(c.lx(), by - 2, bw, 12, () -> c.keep().accept(String.join(",", picked)), List.of(tr("draft.keep_tip")));
+            c.hot().add(c.lx(), by - 2, bw, 12, () -> c.send().accept(Ledger.Action.DRAFT, String.join(",", picked)), List.of(tr("draft.keep_tip")));
         } else {
             LedgerInk.text(c.g(), c.font(), keep, c.lx(), by, FADED);
         }
@@ -96,7 +90,7 @@ final class SkillPages {
     }
 
     /** A stat card: the attribute, what one more gives, and how many you have. Returns the y under it. */
-    private int stat(Ctx c, LedgerView.Card card, int x, int y) {
+    private int stat(LedgerCtx c, LedgerView.Card card, int x, int y) {
         int h = 21;
         boolean on = picked.contains(card.key());
         box(c, x, y, h, on);
@@ -104,21 +98,22 @@ final class SkillPages {
         LedgerInk.text(c.g(), c.font(), name, x + 3, y + 2, on ? GOLD : INK);
         int idx = com.cybersicilian.exile.rules.Attribute.byId(card.id()).map(Enum::ordinal).orElse(0);
         LedgerInk.right(c.g(), c.font(), Integer.toString(c.view().character().attributes()[idx]), x + W - 3, y + 2, FADED);
-        LedgerInk.text(c.g(), c.font(), tr("attribute." + card.id()), x + 3, y + 11, FADED);
+        String what = c.font().plainSubstrByWidth(tr("attribute." + card.id()).getString(), W - 6);
+        c.g().drawString(c.font(), what, x + 3, y + 11, FADED, false);
         c.hot().add(x, y, W, h, () -> toggle(card.key()), List.of(name.copy().withStyle(ChatFormatting.GOLD),
                 tr("attribute." + card.id()), tr(on ? "draft.unpick" : "draft.pick").copy().withStyle(ChatFormatting.GRAY)));
         return y + h;
     }
 
     /** A perk or feat card: icon, name, whose it is, what it does. Returns the y under it. */
-    private int perk(Ctx c, LedgerView.Card card, int x, int y) {
+    private int perk(LedgerCtx c, LedgerView.Card card, int x, int y) {
         Skill skill = card.skill().isEmpty() ? null : Skill.byId(card.skill()).orElse(null);
         List<net.minecraft.util.FormattedCharSequence> lines = c.font().split(Component.literal(card.text()), W - 22);
         int h = Math.max(30, 22 + lines.size() * c.font().lineHeight);
         boolean on = picked.contains(card.key());
         box(c, x, y, h, on);
         LedgerInk.icon(c.g(), card.id(), card.icon(), skill, x + 2, y + 2);
-        LedgerInk.text(c.g(), c.font(), Component.literal(card.name()), x + 21, y + 2, on ? GOLD : INK);
+        c.g().drawString(c.font(), c.font().plainSubstrByWidth(card.name(), W - 32), x + 21, y + 2, on ? GOLD : INK, false);
         Component whose = skill != null ? skillName(skill) : tr("draft.feat");
         LedgerInk.text(c.g(), c.font(), whose, x + 21, y + 11, FADED);
         if (card.fresh()) LedgerInk.right(c.g(), c.font(), "✧", x + W - 3, y + 2, RESONANT);
@@ -136,13 +131,13 @@ final class SkillPages {
         return y + h;
     }
 
-    private static void box(Ctx c, int x, int y, int h, boolean on) {
+    private static void box(LedgerCtx c, int x, int y, int h, boolean on) {
         c.g().fill(x, y, x + W, y + h, on ? GOLD : PAPER_EDGE);
         c.g().fill(x + 1, y + 1, x + W - 1, y + h - 1, on ? 0xFFF2E2B0 : PAPER_SHADE);
     }
 
     /** The feats you hold, and the ones you were dealt and passed over. */
-    private void feats(Ctx c, int x, int y) {
+    private void feats(LedgerCtx c, int x, int y) {
         LedgerInk.header(c.g(), c.font(), tr("feats"), x, y);
         y += 20;
         if (c.view().feats().isEmpty()) {
@@ -156,7 +151,7 @@ final class SkillPages {
     }
 
     /** One perk or feat you hold (ink) or glimpsed (faded), with its icon. Returns the next y. */
-    private static int line(Ctx c, String id, String name, String text, String icon, Skill skill, boolean taken, int x, int y) {
+    private static int line(LedgerCtx c, String id, String name, String text, String icon, Skill skill, boolean taken, int x, int y) {
         LedgerInk.icon(c.g(), id, icon, skill, x, y);
         if (!taken) c.g().fill(x, y, x + 16, y + 16, 0x88EADCB8);
         LedgerInk.text(c.g(), c.font(), Component.literal(name), x + 19, y + 4, taken ? INK : FADED);
@@ -168,7 +163,7 @@ final class SkillPages {
     // ---- An area: the skills you have found -------------------------------------------------------------------
 
     /** The area's found skills down the left page, the hovered one on the right. Returns the skill now in focus. */
-    Skill area(Ctx c, Skill.Area area, Skill focus, Consumer<Skill> open) {
+    Skill area(LedgerCtx c, Skill.Area area, Skill focus, Consumer<Skill> open) {
         int x = c.lx(), y = c.top();
         LedgerInk.header(c.g(), c.font(), tr("area." + area.id()), x, y);
         y += 18;
@@ -208,7 +203,7 @@ final class SkillPages {
     }
 
     /** Level, XP, how it trains, and its bonuses now. Returns the next y. */
-    private static int summary(Ctx c, LedgerView.SkillPage p, int x, int y) {
+    private static int summary(LedgerCtx c, LedgerView.SkillPage p, int x, int y) {
         LedgerInk.text(c.g(), c.font(), tr("skill_level", p.level(), num(p.xp() - p.from()), num(p.to() - p.from())), x, y, INK);
         y += 10;
         LedgerInk.bar(c.g(), x, y, W, 4, p.fraction(), RESONANT);
@@ -225,7 +220,7 @@ final class SkillPages {
 
     // ---- One skill: what you know of it -----------------------------------------------------------------------
 
-    void skill(Ctx c, Skill s, Runnable back) {
+    void skill(LedgerCtx c, Skill s, Runnable back) {
         LedgerView.SkillPage p = c.view().skill(s);
         if (p == null) {
             back.run();
@@ -245,7 +240,7 @@ final class SkillPages {
         if (p.canLegendary()) {
             Component leg = tr("make_legendary");
             LedgerInk.text(c.g(), c.font(), leg, x, c.bottom() - 20, GOLD);
-            c.hot().add(x, c.bottom() - 21, c.font().width(leg), 10, () -> c.legendary().accept(s.id()), List.of(tr("legendary_tip")));
+            c.hot().add(x, c.bottom() - 21, c.font().width(leg), 10, () -> c.send().accept(Ledger.Action.LEGENDARY, s.id()), List.of(tr("legendary_tip")));
         }
         Component backLine = tr("back", tr("area." + s.area().id()));
         LedgerInk.text(c.g(), c.font(), backLine, x, c.bottom() - 9, FADED);
