@@ -32,7 +32,9 @@
     "datafix.RailwaysTemplateFixSkipMixin",
     "datafix.BrewinTemplateFixSkipMixin",
     "quark.SkipWoodenPostsMixin",
-    "quark.SkippedTagEntryMixin"
+    "quark.SkippedTagEntryMixin",
+    "parcoolxsable.MethodLookupCacheMixin",
+    "ironsspellbooks.CurioEquippedCacheMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",
