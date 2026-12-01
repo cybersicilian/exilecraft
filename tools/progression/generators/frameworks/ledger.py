@@ -1,14 +1,19 @@
 """Writes docs/progression/ledger/frameworks.csv (the fluids, gases and dyeing frameworks; 16th auditor).
 
-    python3 tools/progression/generators/frameworks/ledger.py
+    python3 -I tools/progression/generators/frameworks/ledger.py [--check]
+
+This file is the source of frameworks.csv: edit a row here and regenerate, never the CSV alone. --check writes nothing
+and fails when the CSV has drifted from it (#1293).
 
 Rows use `mechanic:` and `fluid:c:<substance>` names that no other family uses, plus one unowned id
 (`ftblibrary:fluid_container`), so they never override another family's row (later files win in build.py).
 Changes to ids other families own are requests in docs/progression/families/frameworks.md.
 """
-import csv, os
+import os, sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
+from ledger_rows import emit, render  # noqa: E402
 OUT = os.path.join(ROOT, "docs/progression/ledger/frameworks.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 
@@ -93,6 +98,24 @@ row(F, "mechanic:extra_dye_colours", "Colours beyond the 16", "mechanic", "-", "
 row(F, "mechanic:ae2_cable_colours", "ME cable colours", "mechanic", 7,
     "AE2's colour applicator and paint balls", "keep",
     notes="Kept as the one functional colour: it splits ME channels between neighbouring cables. Not a decor paint")
+# settled exempt from the three dye scales (#955)
+row(F, "mechanic:dye_in_place", "Dyeing a placed sail or nixie tube", "mechanic", 1,
+    "Create's sails and nixie tubes and Bits 'n' Bobs' nixie boards and large nixie tubes: dye used on the placed block", "keep",
+    notes="Settled exempt (#955): these sets have one item (create:white_sail, the nixie tube) and their colours are block "
+          "states with no item, so the grid, cauldron and fan have nothing to make. The mod's own right-click is the only "
+          "route and touches only these blocks, so it is not the in-world paint brush mechanic:in_world_painting cuts. Their "
+          "fan recipes stay removed (tools/progression/fixup_datapack.py)")
+row(F, "mechanic:loom_dye_route", "Banner patterns at the loom", "mechanic", 0,
+    "A banner and a dye at the loom add a coloured pattern", "keep", station="exile:loom", skill="tailoring", level=1,
+    notes="Settled exempt (#955): the loom lays a pattern on a banner, it does not recolour an item, so the three scales "
+          "don't apply. A banner's base colour is its dyed wool (grid, cauldron, fan). The vanilla loom folds into "
+          "exile:loom (#20)")
+row(F, "mechanic:cooking_dye_route", "Dye as a cooking ingredient", "mechanic", 0,
+    "Food that takes a dye in its recipe: Garnished's coloured mastic resins (compacting), Farm & Charm's biscuit (stove)",
+    "keep",
+    notes="Settled exempt (#955): the dye is an ingredient the station consumes, the same as any other input, not a "
+          "recolour of a made item. Garnished's 16 mastic resins are made only by compacting (their station: the "
+          "grid-or-station scale); they are food and a resin, not decor, and stay out of the dye catalyst tags")
 
 # ---- canonical fluids (one row per substance two or more mods make) --------------------------------------------------
 def fluid(sub, act, gate, change, canon, notes):
@@ -143,16 +166,12 @@ fluid("steam", 7, "Oritech refinery and boiler addon", "keep", "oritech:still_st
 # ---- an id nobody owns --------------------------------------------------------------------------------------------
 row("ftblibrary", "ftblibrary:fluid_container", "Fluid container (FTB Library)", "item", 0,
     "Library technical item", "hide", mechanism="none", notes="FTB Library's internal fluid item; no recipe, never offered")
-
-
-def main():
-    with open(OUT, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLS)
-        w.writeheader()
-        for r in R:
-            w.writerow(r)
-    print(f"{len(R)} rows -> {os.path.relpath(OUT, ROOT)}")
+for mod, item, name in (("examplemod", "examplemod:example_item", "Example Item"),
+                        ("examplemod", "examplemod:example_block", "Example Block"),
+                        ("ftblibrary", "ftblibrary:icon_item", "Icon item (FTB Library)")):
+    row(mod, item, name, "item", 0, "Dev or test item a jar ships; never offered", "hide", mechanism="datapack",
+        notes="Purpose audit group 4 (#1135): no source, no use")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(emit(OUT, render(COLS, R), f"frameworks/ledger.py ({len(R)} rows)"))

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Write docs/progression/ledger/vitae.csv (Neo Vitae and Modonomicon) for the Resonant Art (docs/progression/magic-roots.md).
 
-    python3 -I vitae_ledger.py [--index DIR]
+    python3 -I vitae_ledger.py [--check] [--index DIR]
+
+This file is the source of vitae.csv: edit a row here and regenerate, never the CSV alone. --check writes nothing and
+fails when the CSV has drifted from it (#1293).
 
 With --index, every neovitae and modonomicon item and block is checked against the rows and the uncovered ones printed.
 Later rows win over earlier ones for the same id (as in build.py), so specific rows follow the globs they refine.
 """
-import csv, os, sys
+import os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 OUT = os.path.join(ROOT, "docs/progression/ledger/vitae.csv")
@@ -156,7 +159,8 @@ r(n("essentia_vitae_block"), "Essentia Vitae", "block", 5, "fluid block", "hide"
 r(n("spikes"), "Spikes", "block", 3, "iron bars in the mana pool", "recipe", station=POOL, notes="Mob blood for the altar")
 r(n("blood_lantern"), "Blood Lantern", "block", 4, "soul lantern in the mana pool", "recipe", station=POOL,
   notes="Wards passive spawns: a verb no lamp has")
-r(n("blood_sweat_and_tears"), "Music Disc (Blood, Sweat and Tears)", "item", 3, "creeper disc in the mana pool", "recipe", station=POOL)
+r(n("blood_sweat_and_tears"), "Music Disc (Blood, Sweat and Tears)", "item", 3, "creeper disc in the mana pool", "recipe", station=POOL,
+  notes="verb: played: a music disc with its own jukebox song (#1134)")
 
 # ============================================================ slates and sigils
 r(n("tabula_rasa"), "Tabula Rasa (blank slate)", "item", 3, "deepslate in the mana pool", "recipe", station=POOL, skill="arcana")
@@ -167,9 +171,11 @@ r(n("sigil_divination"), "Divination Sigil", "item", 5, "slate, redstone, a bloo
 r(n("sigil_frost"), "Sigil of the Frost Walker", "item", 5, "slate, ice, blood and ice foci", "recipe", station=APP, skill="arcana",
   notes="Held toggle: water walking (ice school)")
 r(n("sigil_magnetism"), "Sigil of Magnetism", "item", 5, "slate, gold, iron, blood focus", "recipe", station=APP, skill="arcana", notes="Held toggle")
-r(n("sigil_void"), "Void Sigil", "item", 5, "slate, bucket, string, blood focus", "recipe", station=APP, skill="arcana", notes="Fluid void")
-r(n("sigil_suppression"), "Sigil of Suppression", "item", 7, "void sigil, certus quartz, blood focus", "recipe", station=APP, skill="arcana",
-  notes="Held toggle: parts fluids around you")
+r(n("sigil_void"), "Void Sigil", "item", 5, "slate, bucket, string, blood focus", "recipe", station=APP, skill="arcana")
+rows[-1].update(act="-", change="cut", replaced_by="ars_nouveau:glyph_evaporate",  # keeps its old recipe columns (#432)
+                notes="Rule 1 (#432): the Evaporate glyph voids fluids from Act 3")
+r(n("sigil_suppression"), "Sigil of Suppression", "item", 7, "Evaporate glyph, certus quartz, blood focus", "recipe", station=APP,
+  skill="arcana", notes="Held toggle: parts fluids around you. Takes the Evaporate glyph where the cut void sigil was (#432)")
 r(n("spectral_block"), "Spectral Block", "block", 7, "placed by the suppression sigil", "hide", mech="none", notes="technical")
 for s, nm, rep, why in [
         ("sigil_water", "Water Sigil", "Create pumps, the Act 7 endless well", "Repeats a machine; infinite water"),
@@ -230,7 +236,8 @@ for s, nm in [("dungeon_controller", "Dungeon Controller"), ("dungeon_seal", "Du
     r(n(s), nm, "block", 7, "Demon Realm structure block", "hide", mech="none")
 r(n("simple_key"), "Simple Dungeon Key", "item", 7, "iron and certus quartz at the apparatus; Antechamber chests", "recipe", station=APP)
 r(n("standard_key"), "Standard Dungeon Key", "item", 7, "Demon Realm chests and spawners", "keep", mech="none")
-r(n("mine_entrance_key"), "Mine Entrance Key", "item", 8, "simple key, echo shard, diamond, platinum at the apparatus", "recipe", station=APP,
+r(n("mine_entrance_key"), "Mine Entrance Key", "item", 8, "simple key, echo shard, diamond, brass at the apparatus (C10d, #404)", "recipe",
+  station=APP,
   notes="Removed from Act 7 chests: the Mines are Act 8")
 r(n("mine_key"), "Mine Dungeon Key", "item", 8, "the Foreman; Mines spawners", "keep", mech="none")
 r(n("boss_key"), "Boss Key", "item", 8, "the Mines", "keep", mech="none")
@@ -325,14 +332,13 @@ r("mechanic:modonomicon_books", "Modonomicon book engine", "mechanic", 0, "-", "
 r(f"{MD}:*", "Modonomicon base books and leaflet", "item", 0, "no recipe: books come from the mods that use them", "hide", mech="none", mod=MD,
   notes="Generic book items; each mod's own book item is what players craft")
 
-with open(OUT, "w", newline="", encoding="utf-8") as f:
-    wr = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")
-    wr.writeheader()
-    wr.writerows(rows)
-print(f"{len(rows)} rows -> {os.path.relpath(OUT, ROOT)}")
+sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
+from ledger_rows import emit, render  # noqa: E402
+status = emit(OUT, render(COLS, rows, "\n"), f"vitae_ledger.py ({len(rows)} rows)")
+if status:
+    sys.exit(status)
 
 if "--index" in sys.argv:
-    sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
     import build
     idx = build.load_index(sys.argv[sys.argv.index("--index") + 1])
     last = {}

@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Write docs/progression/ledger/magic.csv."""
+"""Write docs/progression/ledger/magic.csv.
+
+    python3 -I tools/progression/generators/magic/magic_ledger.py [--check]
+
+This file is the source of magic.csv: edit a row here and regenerate, never the CSV alone. --check writes nothing and
+fails when the CSV has drifted from it (#1293).
+"""
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
-import csv
+from ledger_rows import emit, render  # noqa: E402
 
 OUT = _REPO + "/docs/progression/ledger/magic.csv"  # run with python3 -I
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
@@ -46,7 +52,8 @@ r(ISS, "mechanic:spell_selection_screen", "Spell wheel and spellbook menu", "mec
   rep="Tome pages turned with the scroll wheel; a wand casts its focus's spell (#89, #38)", notes="Iron's wheel stays until tomes exist")
 r(ISS, "mechanic:schools_by_act", "Schools open by act", "mechanic", 1,
   "evocation and lightning 1; ice, nature, holy 2; fire 4; blood 5; eldritch 6; ender 8", "retag", mech="datapack",
-  notes="Gate = the school focus tag the scroll forge reads (irons_spellbooks:*_focus) plus loot split by open school; a Core hook should also refuse inscribing a school before its act")
+  notes="Gate = the school focus tag the scroll forge reads (irons_spellbooks:*_focus) plus loot split by open school; Exile Core refuses binding a school before the player's act "
+        "(CircleGate.mayBind, #121)")
 r(ISS, "mechanic:spell_levels_and_rarity", "Spell levels by ink rarity", "mechanic", 1,
   "ink tier: common 1, uncommon 2, rare 3, epic 5, legendary 7", "gate", station="create:mechanical_mixer", skill="arcana", mech="datapack",
   notes="Design call: flatten levels (one level per spell) vs keep Iron's levels. Default kept; scrollMerging off")
@@ -61,7 +68,8 @@ r(ISS, "mechanic:scroll_merging", "Merging scrolls to raise level", "mechanic", 
 r(ISS, "mechanic:cauldron_potion_brewing", "Vanilla potions in the alchemist cauldron", "mechanic", "-", "removed", "cut",
   mech="config", rep="exile_core:cauldron (cauldron map, #63)", notes="allowCauldronBrewing = false")
 r(ISS, "mechanic:scroll_recycling", "Scroll recycling in the alchemist cauldron", "mechanic", 1, "Act 1", "hook", mech="core-hook",
-  rep="exile_core:cauldron or the Create mixer (#63)", notes="Rides on the Iron's cauldron until it goes")
+  rep="exile_core:cauldron (plain water washes a scroll to its rarity's ink)",
+  notes="Iron's cauldron is hidden (Ian 29 Nov: one cauldron); the wash keeps Iron's scrollRecycleChance (#216, compat/irons/ScrollWash)")
 r(ISS, "mechanic:wandering_trader_trades", "Wandering trader scroll and ink trades", "mechanic", "-", "removed", "cut",
   mech="config", rep="Exile Commons Scribe trades in coins (#26)", notes="additionalWanderingTraderTrades = false; emeralds (rule 8)")
 r(ISS, "mechanic:spell_griefing", "Spells break terrain", "mechanic", "-", "removed", "cut", mech="config",
@@ -83,19 +91,22 @@ r(ISS, i("scroll_forge"), "Scroll Forge", "block", 1, "brass sheet and glass len
   skill="arcana", mech="datapack", notes="Writes pages (scrolls): ink + paper + school reagent. Crying obsidian (Act 4) out")
 r(ISS, i("arcane_anvil"), "Arcane Anvil", "block", "-", "", "cut", mech="datapack",
   rep="tconstruct:modifier_worktable (combining) and the inscription table (spells)", notes="Upgrades, imbuing and merging are numbers or foci")
-r(ISS, i("alchemist_cauldron"), "Alchemist Cauldron", "block", 1, "iron, essences", "hook", station="exile:alchemy_bench", skill="alchemy",
-  mech="core-hook", rep="exile_core:cauldron (#63, PR #87)", notes="Ink moved to the Create mixer now; elixirs, blood vials, recycling ride here until #87 merges")
+r(ISS, i("alchemist_cauldron"), "Alchemist Cauldron", "block", 1, "Not offered: the pack has one cauldron", "hide", mech="datapack",
+  rep="exile_core:cauldron", notes="Ian 29 Nov: one cauldron, no duplicates. Recipe off; ink is the Create mixer's, elixirs stay loot, "
+                                   "scroll recycling is a plain-water wash in exile_core:cauldron (#216)")
 r(ISS, i("blood_cauldron"), "Blood Cauldron", "block", 5, "catacombs; blood school", "hook", mech="core-hook",
   rep="exile_core:cauldron (#63)", notes="Fills blood vials from mobs killed beside it; blood focus Act 5")
 r(ISS, i("pedestal"), "Pedestal", "block", 0, "merged", "merge", mech="datapack", rep="supplementaries:pedestal",
   notes="Wave 3: same display pedestal from stone bricks; recipe off, the block drops Supplementaries' pedestal")
 
 # ======================================================================= spellbooks
-r(ISS, i("iron_spell_book"), "Ironbound Tome (Field tome stand-in)", "item", 2, "silver, leather, arcane cloth; Tailoring 10",
+r(ISS, i("iron_spell_book"), "Ironbound Tome (Field tome stand-in)", "item", 2,
+  "gold, leather, arcane cloth, uncommon ink; Tailoring 10 (tier from the ink, C10c #404)",
   "hook", station="exile:loom", skill="tailoring", mech="datapack", rep=TOME, notes="Recipe rewritten to silver; the Act 2 tome")
-r(ISS, i("diamond_spell_book"), "Enchanted Spell Book (Grimoire stand-in)", "item", 5, "cobalt + the Ironbound Tome; Tailoring 30",
-  "hook", station="exile:loom", skill="tailoring", mech="datapack", rep=TOME, notes="Recipe rewritten: rebinds the Act 2 tome")
-r(ISS, i("netherite_spell_book"), "Ancient Codex (Codex stand-in)", "item", 8, "platinum + the Grimoire; Tailoring 55",
+r(ISS, i("diamond_spell_book"), "Enchanted Spell Book (Grimoire stand-in)", "item", 6,
+  "gold, epic ink + the Ironbound Tome; Tailoring 30 (C10c, #404)", "hook", station="exile:loom", skill="tailoring", mech="datapack",
+  rep=TOME, notes="Recipe rewritten: rebinds the Act 2 tome; paced: epic-ink")
+r(ISS, i("netherite_spell_book"), "Ancient Codex (Codex stand-in)", "item", 8, "gold, legendary ink + the Grimoire; Tailoring 55 (C10c, #404)",
   "hook", station="exile:loom", skill="tailoring", mech="datapack", rep=TOME, notes="Recipe rewritten: rebinds the Act 5 tome")
 for p, n, why in [("copper_spell_book", "Flimsy Journal", "slot tier"), ("gold_spell_book", "Apprentice's Spell Book", "slot tier"),
                   ("wimpy_spell_book", "Wimpy Spell Book", "slot tier"), ("rotten_spell_book", "Rotten Spell Book", "loot slot tier"),
@@ -117,14 +128,18 @@ r(ISS, i("scroll"), "Scroll (a page)", "item", 1, "scroll forge: ink + paper + s
 for sc in ["blood", "eldritch", "ender", "evocation", "fire", "holy", "ice", "lightning", "nature"]:
     r(ISS, i("scroll_" + sc), "scroll school model", "item", 1, "-", "hide", mech="datapack", notes="model id")
 r(ISS, i("example_regular_scroll"), "example scroll model", "item", 1, "-", "hide", mech="datapack", notes="model id")
-r(ISS, i("scroll_pouch"), "Scroll pouch (loot table name)", "loot", 3, "loot", "keep", mech="none", notes="lang string")
-for p, a, n, mat, heat in [("common_ink", 1, "Common Ink", "ink sac + redstone + water", "none"),
-                           ("uncommon_ink", 2, "Uncommon Ink", "common ink + silver", "heated"),
+r(ISS, i("scroll_pouch"), "Scroll pouch (loot table name)", "loot", 3, "loot", "hide", mech="none",
+  notes="lang string; Loot-table or translation key, not a registered item in this version. (#312)")
+r(ISS, i("common_ink"), "Common Ink", "item", 1, "Chemist's bench (leaching tub): tannin + green vitriol + vermilion (redstone), "
+  "bottled; the Create mixer repeats it with water; Arcana 5", "recipe", station="exile_core:chemists_bench", skill="arcana",
+  mech="datapack", notes="Iron-gall ink, no black dye (#1124). Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed")
+for p, a, n, mat, heat in [("uncommon_ink", 2, "Uncommon Ink", "common ink + silver", "heated"),
                            ("rare_ink", 3, "Rare Ink", "uncommon ink + lapis", "heated"),
-                           ("epic_ink", 5, "Epic Ink", "rare ink + cobalt", "superheated"),
+                           ("epic_ink", 6, "Epic Ink", "rare ink + cobalt", "superheated"),
                            ("legendary_ink", 7, "Legendary Ink", "epic ink + certus quartz", "superheated")]:
     r(ISS, i(p), n, "item", a, f"Create mixer ({heat}): {mat}; Arcana {LV[a]}", "recipe", station="create:mechanical_mixer", skill="arcana",
-      mech="datapack", notes="Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed")
+      mech="datapack", notes="Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed"
+                             + ("; paced: epic-ink" if p == "epic_ink" else ""))
 r(ISS, i("arcane_essence"), "Arcane Essence", "item", 1, "loot and mage drops", "hook", mech="core-hook",
   rep="Resonium salts / Resonance (Exile Core, Act 3, #81)", notes="The one Iron's reagent kept; becomes Resonance once Resonium exists")
 r(ISS, i("magic_cloth"), "Arcane Cloth", "item", 1, "wool + arcane essence; Tailoring 5", "gate", station="exile:loom", skill="tailoring", mech="none")
@@ -135,7 +150,8 @@ r(ISS, i("frozen_bone"), "Frozen Bone", "item", 2, "strays, ice spider dens", "k
 r(ISS, i("permafrost_shard"), "Permafrost Shard", "item", 2, "impaled icebreaker", "keep", mech="none")
 cut(ISS, i("icy_fang"), "Icy Fang", "item", "Exile Core coatings (#63)", "Wave 3: only brewed ice venom, which fed cut items")
 cut(ISS, i("ice_venom_vial"), "Ice Venom Vial", "item", "Exile Core coatings (#63)", "Wave 3: a dead end once the boreal blade and ice book are cut")
-r(ISS, i("ice_spider_pheromones"), "Ice Spider Pheromones", "item", 2, "ice spiders", "keep", mech="none")
+r(ISS, i("ice_spider_pheromones"), "Ice Spider Pheromones", "item", 2, "Not an item in Iron's Spells 3.16.4", "hide", mech="none",
+  notes="Not a registered item in Iron's Spells 3.16.4: a model and lang key only (purpose audit, #1135)")
 r(ISS, i("divine_pearl"), "Divine Pearl", "item", 2, "gold + amethyst; holy focus", "keep", mech="none")
 r(ISS, i("blood_vial"), "Blood Vial", "item", 5, "blood cauldron; blood focus", "keep", mech="none")
 r(ISS, i("energized_core"), "Energized Core", "item", 1, "-", "hide", mech="datapack", notes="No use left once the staffs are cut")
@@ -208,10 +224,6 @@ for p, n, a, why in [("fireward_ring", "Fireward Ring", 4, "fire ward verb; cind
                      ("expulsion_ring", "Ring of Expulsion", 3, "knock back attackers; wind charge + silver")]:
     r(ISS, i(p), n, "item", a, why, "recipe", station="exile:arcana_bench", skill="arcana", mech="datapack",
       notes="Verb accessory kept; mithril scrap -> silver")
-r(ISS, i("concentration_amulet"), "Spellguard Charm (Amulet of Concentration)", "item", 5, "silver, chains and epic ink; Arcana 30",
-  "recipe", station="exile:arcana_bench", skill="arcana", mech="datapack",
-  notes="The Spellguard charm (#550): a hit never breaks a held spell (Exile Core Concentrating, #exile_core:spellguard) "
-        "and long casts are not interrupted (Iron's own). Renamed in Core's one_resonance pack")
 for p, n, a, why in [("invisibility_ring", "Ring of Invisibility", 3, "loot only"), ("teleportation_amulet", "Amulet of Teleportation", 6, "loot only"),
                      ("enchanted_ward_amulet", "Amulet of Warding", 5, "loot only"), ("amethyst_resonance_charm", "Amethyst Resonance Charm", 2, "amethyst + leather"),
                      ("lurker_ring", "Ring of the Lurker", 5, "loot only"), ("betrayer_signet", "Signet of the Betrayer", 5, "Tyros drop"),
@@ -222,6 +234,11 @@ for p, n in [("affinity_ring*", "Ring of Affinity (+1 level)"), ("mana_ring", "R
              ("conjurers_talisman", "Conjurer's Talisman"), ("greater_conjurers_talisman", "Greater Conjurer's Talisman"),
              ("heavy_chain_necklace", "Heavy Chain"), ("ring", "ring model")]:
     cut(ISS, i(p), n, "item", "Channeling flat bonus; Magic tab verb accessories", "+X% mana/cooldown/level/summon damage (rule 2)")
+    if p == "greater_conjurers_talisman":
+        r(ISS, i("concentration_amulet"), "Spellguard Charm (Amulet of Concentration)", "item", 6, "silver, chains and epic ink; Arcana 38",
+          "recipe", station="exile:arcana_bench", skill="arcana", mech="datapack",
+          notes="The Spellguard charm (#550): a hit never breaks a held spell (Exile Core Concentrating, #exile_core:spellguard) "
+                "and long casts are not interrupted (Iron's own). Renamed in Core's one_resonance pack; paced: epic-ink")
 
 # ======================================================================= consumables
 for p, n in [("evasion_elixir", "Evasion Elixir"), ("greater_evasion_elixir", "Greater Evasion Elixir"), ("invisibility_elixir", "Invisibility Elixir"),
@@ -265,8 +282,8 @@ r(ISS, i("firefly_jar"), "Firefly Jar", "block", 1, "merged", "merge", mech="dat
   notes="Wave 3: Twilight owns fireflies (a caught firefly in a jar); recipe off, the block drops Twilight's jar")
 r(ISS, i("nether_brick_pillar"), "Nether Brick Pillar", "block", 4, "stonecutter", "keep", station="exile:masonry_table", skill="construction", mech="none")
 r(ISS, i("tyros_statue"), "Tyros Statue", "block", 5, "pyrium trophy", "keep", mech="none", notes="trophy furniture")
-r(ISS, i("portal_frame"), "Portal Frame", "block", 8, "platinum + electrum + ender pearls; Arcana 55", "recipe", station="exile:arcana_bench",
-  skill="arcana", mech="datapack", notes="Ender school verb; mithril/arcane ingot out")
+r(ISS, i("portal_frame"), "Portal Frame", "block", 9, "Prometheum (non-locality, Act 9) + electrum + ender pearls; Arcana 55 (C10d, #404)", "recipe", station="exile:arcana_bench",
+  skill="arcana", level=55, mech="datapack", notes="Ender school verb; mithril/arcane ingot out")
 r(ISS, i("pocket_dimension_portal_frame"), "Pocket dimension frame", "block", 8, "-", "hide", mech="datapack", notes="dimension block")
 for p, n in [("wisewood_bookshelf", "Wisewood Bookshelf"), ("wisewood_chiseled_bookshelf", "Wisewood Chiseled Bookshelf")]:
     cut(ISS, i(p), n, "block", "Apothic Enchanting shelves and create_enchantment_industry:brass_bookshelf", "second enchanting-power shelf (rule 1)")
@@ -286,7 +303,11 @@ for p in ["alchemical_trade_route", "ancient_battleground_map", "antiquated_comp
           "evoker_fort_battle_plans", "failed_arctic_voyage_map", "furled_map_descriptor_framing", "handwritten_invoice",
           "ice_spider_den_map", "illusioner_spell_book", "shriving_stone_desc", "spell_slot_upgrade_desc", "tarnished_crown",
           "translated_archevoker_log", "wayward_compass_desc"]:
-    r(ISS, i(p), "lang string", "item", 1, "-", "keep", mech="none", notes="tooltip or map name, not an item")
+    if p in ("furled_map_descriptor_framing", "tarnished_crown"):
+        r(ISS, i(p), "lang string", "item", 1, "-", "keep", mech="none", notes="tooltip or map name, not an item")
+    else:
+        r(ISS, i(p), "lang string", "item", 1, "-", "hide", mech="none",
+          notes="tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)")
 
 # ======================================================================= spawn eggs and mobs
 r(ISS, i("*_spawn_egg"), "Iron's spawn eggs", "item", 0, "creative", "hide", mech="datapack", notes="creative only")
@@ -307,9 +328,13 @@ MOBS = [
     ("dead_king_corpse", "Dead King corpse", "mob", 5, "Catacombs throne", "blood"),
     ("dead_king_soul", "Dead King soul", "mob", 5, "Dead King phase", "blood"),
 ]
+MOB_VERB = {  # purpose audit verbs (#1237)
+    "catacombs_zombie": "drops Goety's grave dust (#1237), for Goety's foci and the shade gravestone",
+    "dead_king_soul": "not a mob: a plain Entity the Dead King leaves as he dies (DeadKingSoulEntity), so it can't drop; the Dead "
+                      "King's tables pay (#1237)"}
 for e, n, kind, a, where, school in MOBS:
     r(ISS, f"mob:{ISS}:{e}", n, kind, a, where, "loot", skill="", mech="datapack",
-      notes=f"{school} school; loot: no gear, inks and scrolls capped to Act {a}" + ("; core/trophy owed (bosses family)" if kind == "boss" else ""))
+      notes=(f"verb: {MOB_VERB[e]}; " if e in MOB_VERB else "") + f"{school} school; loot: no gear, inks and scrolls capped to Act {a}" + ("; core/trophy owed (bosses family)" if kind == "boss" else ""))
 r(ISS, f"mob:{ISS}:priest", "Priest", "mob", "-", "", "cut", mech="config", rep="Exile Commons townsperson (Scribe trades, #25)",
   notes="priestHouseWeight = 0; emerald trades (rule 8)")
 r(ISS, f"mob:{ISS}:debug_wizard", "Debug Wizard", "mob", "-", "", "cut", mech="none", rep="none (debug entity)", notes="no spawn")
@@ -354,7 +379,7 @@ r(CEI, c("experience"), "Liquid experience -> Liquid Resonance", "fluid", 3, "Cr
 r(CEI, "fluid:c:experience", "c:experience fluid tag", "fluid", 3, "Liquid Resonance", "retag", mech="datapack",
   notes="Ruling R10: CEI's fluid in #c:experience and placeable (experienceVaporizeOnPlacement = false) for AE2's transforms")
 r(CEI, c("experience_bucket"), "Bucket o' Enchanting (Liquid Resonance bucket)", "item", 3, "bucket of the fluid", "hook", mech="core-hook",
-  rep="rename/retexture as Liquid Resonance (#32)")
+  rep="rename/retexture as Liquid Resonance (#32)", notes="Fills the alchemy cauldron's resonant base (#1082)")
 for p, n in [("experience_lantern", "Experience Lantern"), ("experience_hatch", "Experience Hatch")]:
     cut(CEI, c(p), n, "block", "Liquid Resonance from the Create mixer (#81)", "drained player XP or orbs, which no longer exist")
 for p, n in [("experience_cake", "Cake o' Enchanting"), ("experience_cake_base", "Cake Base o' Enchanting"), ("experience_cake_slice", "Cake Slice o' Enchanting")]:
@@ -407,10 +432,9 @@ r("patchouli", "patchouli:*", "Patchouli guide books", "item", 0, "-", "hide", m
   notes="Rule 4: guide books hidden; Iron's patchouli_drop tag emptied")
 r("patchouli", "mechanic:patchouli", "Patchouli (book library)", "mechanic", 0, "-", "keep", mech="none", notes="library other mods need")
 r("guideme", "guideme:*", "GuideME guide", "item", 0, "-", "hide", mech="datapack", rep="The Ledger (#51)", notes="AE2's in-game guide")
+for p, n in (("pamphlet", "Pamphlet"), ("test_completion", "Test Completion")):
+    r("patchouli", f"patchouli:{p}", n, "item", 0, "Dev or test item a jar ships; never offered", "hide", mech="datapack",
+      notes="Purpose audit group 4 (#1135): no source, no use")
 
-with open(OUT, "w", newline="") as f:
-    wr = csv.DictWriter(f, fieldnames=COLS)
-    wr.writeheader()
-    for row in rows:
-        wr.writerow(row)
-print(len(rows), "rows")
+if __name__ == "__main__":
+    _sys.exit(emit(OUT, render(COLS, rows), f"magic_ledger.py ({len(rows)} rows)"))

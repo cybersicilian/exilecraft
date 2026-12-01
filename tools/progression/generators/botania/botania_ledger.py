@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Write docs/progression/ledger/botania.csv (Botania 1.21.1-457-SNAPSHOT), following docs/progression/magic-roots.md.
 
-Run: python3 -I tools/progression/generators/botania/botania_ledger.py
+Run: python3 -I tools/progression/generators/botania/botania_ledger.py [--check]
+This file is the source of botania.csv: edit a row here and regenerate, never the CSV alone. --check writes nothing and
+fails when the CSV has drifted from it (#1293).
 Rows are listed broad-to-narrow: build.py lets a later row win for the same id, so globs come first and the exceptions
 after them. botania_gen.py imports ROWS to know which ids are cut.
 """
-import csv, os
+import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
+sys.path.insert(0, os.path.join(REPO, "tools/progression"))
+from ledger_rows import emit, render  # noqa: E402
 OUT = os.path.join(REPO, "docs/progression/ledger/botania.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 LV = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75, 11: 85}
@@ -198,7 +202,8 @@ r("terrestrial_agglomeration_plate", "Terrestrial Agglomeration Plate", "block",
 r("elven_gateway_core", "Elven Gateway Core", "block", "-", "", "cut", rep=APPMOVE, notes="No Alfheim portal")
 r("natura_pylon", "Natura Pylon", "block", "-", "", "cut", rep=APPMOVE, notes="Only the Alfheim portal used it")
 r("mana_pylon", "Mana Pylon", "block", 6, "gold, manasteel, mana diamond (Act 6)", "keep", notes="Kept as the gaia pylon's core")
-r("gaia_pylon", "Gaia Pylon", "block", 8, "mana pylon, elementium, pixie dust, platinum (Act 8)", "recipe", skill="arcana", notes="Eight make the Gaia ritual")
+r("gaia_pylon", "Gaia Pylon", "block", 8, "mana pylon, elementium, pixie dust, gold (platinum left: catalysts only, C10d, #404)", "recipe",
+  skill="arcana", notes="Eight make the Gaia ritual")
 r("botanical_brewery", "Botanical Brewery", "block", "-", "", "cut", rep="exile_core:cauldron (#63)", notes="Exile Core owns alchemy")
 r("incense_plate", "Incense Plate", "block", "-", "", "cut", rep="exile_core:cauldron (#63)", notes="Burns brews")
 r("crafty_crate", "Crafty Crate", "block", "-", "", "cut", rep="create:mechanical_crafter", notes="Autocrafting is Create's and AE2's")
@@ -282,7 +287,6 @@ r("*_motif", "Daybloom, Nightshade and Hydroangeas motifs (decor)", "block", 3, 
 # ============================================================ materials
 r("mana_powder", "Mana Powder", "item", 3, "dye or a mana dust source in a pool", "keep", station=POOL)
 r("mana_string", "Mana String", "item", 3, "string in a pool", "keep", station=POOL)
-r("manaweave_cloth", "Manaweave Cloth", "item", 3, "mana string", "keep", station="exile:loom", skill="tailoring")
 r("mana_pearl", "Mana Pearl", "item", 3, "an ender pearl in a pool", "keep", station=POOL)
 r("mana_quartz", "Mana Quartz", "item", 4, "Nether quartz in a pool", "keep", station=POOL)
 r("manasteel_ingot", "Manasteel Ingot", "item", 4, "steel (Act 4) in a mana pool", "recipe", station=POOL, skill="arcana",
@@ -322,7 +326,8 @@ r("lexica_botania", "Lexica Botania", "item", 0, "a book and a sapling", "hook",
 cut("lexica_botania_elven", "Elven Lexica Botania", "item", "lexica_botania", notes="Made only by the elven trade")
 r("wand_of_the_forest*", "Wand of the Forest", "item", 3, "livingwood twigs and petals", "keep", skill="arcana", notes="Binds flowers and spreaders")
 r("wand_of_the_elven_forest*", "Wand of the Elven Forest", "item", 6, "dreamwood twigs and petals", "keep")
-r("floral_obedience_stick", "Floral Obedience Stick", "item", 4, "manasteel and twigs", "keep", notes="Rebinds flowers in bulk")
+r("floral_obedience_stick", "Floral Obedience Stick", "item", 4, "manasteel and twigs", "keep",
+  notes="verb: used: binds flowers to the nearest spreader or pool (code); Rebinds flowers in bulk")
 r("flower_pouch", "Flower Pouch", "item", 3, "wool and petals", "keep")
 r("petal_pouch", "Petal Pouch", "item", 3, "a flower pouch and mana powder", "keep")
 r("pasture_seeds", "Pasture Seeds", "item", 3, "grass in a pool", "keep", station=POOL, skill="farming")
@@ -331,7 +336,7 @@ r("boreal_seeds", "Boreal Seeds", "item", 3, "a dead bush in a pool", "keep", st
 r("infestation_spores", "Infestation Spores", "item", 3, "a mushroom in a pool", "keep", station=POOL)
 r("mana_in_a_bottle*", "Mana in a Bottle", "item", 3, "a glass bottle in a pool", "keep", station=POOL, notes="A random-effect drink")
 r("biscuit_of_totality", "Biscuit of Totality", "item", 3, "a cookie in a pool", "keep", station=POOL)
-r("phantom_ink", "Phantom Ink", "item", 3, "a mana pearl and dye", "keep")
+r("phantom_ink", "Phantom Ink", "item", 3, "a mana pearl and dye", "keep", notes="verb: applied: hides a block's face (code)")
 r("cosmetic_*", "Cosmetic overrides (31)", "item", 3, "petals and mana string", "keep", notes="Looks only, attach to accessories")
 r("manaseer_monocle", "Manaseer Monocle", "item", 4, "managlass, manasteel, gold", "keep", notes="Shows mana in blocks")
 r("the_spectator", "The Spectator", "item", 3, "iron, an ender eye, amethyst (was emerald)", "recipe", notes="Finds items in nearby containers")
@@ -506,13 +511,5 @@ r("recipe:botania:brew/*", "Brews", "recipe", "-", "", "cut", rep="exile_core:ca
 r("recipe:botania:dye_*", "Petal to dye", "recipe", 0, "a petal", "keep", mech="none", notes="A plant dye like any flower's")
 
 
-def main():
-    with open(OUT, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLS)
-        w.writeheader()
-        w.writerows(ROWS)
-    print(f"{len(ROWS)} rows -> {OUT}")
-
-
 if __name__ == "__main__":
-    main()
+    sys.exit(emit(OUT, render(COLS, ROWS), f"botania_ledger.py ({len(ROWS)} rows)"))
