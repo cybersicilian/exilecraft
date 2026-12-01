@@ -24,7 +24,7 @@ armour slots, Create Cafe's coffee, vanilla phantoms. One effect is new and smal
   Engineering's Field Repair wrench always works and trains Engineering.
 - **Unlocks:** 20 Good Thump: one thump in three puts a broken machine back. 45 Sweet Spot: sparks mark the spot a
   machine broke from, so you know where to hit. 70 Kick Start: thump an overstressed machine and its network turns for
-  a minute. 99 Fixed It: a machine you thump back into place can't pop from over-speed for a day.
+  a minute, once a day. 99 Fixed It: a machine you thump back into place can't pop from over-speed for a day.
 - **Branch, Wrench Monkey:** 15 Rattle Test (hit a machine to hear how near Create's speed limit it runs) · 30 Jiggle
   the Handle (a thump settles a machine whose speed keeps flicking, so Create won't pop it for that) · 50 Sympathetic
   Tap (a thump puts back every machine that broke around the spot you hit) · 70 Spite Fix (a machine that broke twice

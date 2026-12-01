@@ -53,7 +53,8 @@ public final class Thump {
             SYMPATHETIC_TAP = "percussive_maintenance.sympathetic_tap", SPITE_FIX = "percussive_maintenance.spite_fix",
             HAMMER_TIME = "percussive_maintenance.hammer_time";
     static final int GOOD_THUMP_LEVEL = 20, SWEET_SPOT_LEVEL = 45, KICK_START_LEVEL = 70, FIXED_IT_LEVEL = 99;
-    static final long PAY_GAP = 600, KICK_TICKS = 1200;
+    /** KICK_GAP: one Kick Start per network per day (default, 30 Nov: no cooldown let a kicked network run overstressed forever). */
+    static final long PAY_GAP = 600, KICK_TICKS = 1200, KICK_GAP = 24000;
     static final float FIST_HURT = 1;
     /** How far (blocks, each axis) Sweet Spot shows sparks. */
     static final int SPARK_REACH = 16;
@@ -132,7 +133,10 @@ public final class Thump {
     /** Kick Start: whether the thump got {@code k}'s overstressed network turning for {@value #KICK_TICKS} ticks. */
     public static boolean kickStart(ServerPlayer p, ServerLevel level, KineticBlockEntity k) {
         if (ExileSkills.level(p, skill()) < KICK_START_LEVEL || !k.isOverStressed() || !k.hasNetwork()) return false;
-        CreateBreaks.get(level).kick(k.network, k.getBlockPos(), level.getGameTime() + KICK_TICKS);
+        CreateBreaks breaks = CreateBreaks.get(level);
+        long now = level.getGameTime();
+        if (!breaks.mayKick(k.network, now, KICK_GAP)) return false;
+        breaks.kick(k.network, k.getBlockPos(), now, now + KICK_TICKS);
         k.getOrCreateNetwork().sync();
         level.playSound(null, k.getBlockPos(), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.4f);
         return true;

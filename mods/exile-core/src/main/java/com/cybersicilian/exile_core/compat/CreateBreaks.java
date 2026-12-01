@@ -57,6 +57,8 @@ public final class CreateBreaks extends SavedData {
     /** Fixed It: spots that can't pop from over-speed until the given time. */
     private final Map<BlockPos, Long> fixed = new LinkedHashMap<>();
     private final Map<Long, Kick> kicks = new HashMap<>();
+    /** When each network was last kick-started (not saved, like the kicks). */
+    private final Map<Long, Long> kickedAt = new HashMap<>();
 
     public static CreateBreaks get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(CreateBreaks::new, CreateBreaks::load, null), NAME);
@@ -143,7 +145,17 @@ public final class CreateBreaks extends SavedData {
     }
 
     /** Kick Start: network {@code network}, which has a member at {@code pos}, turns overstressed until {@code until}. */
-    public void kick(long network, BlockPos pos, long until) { kicks.put(network, new Kick(pos.immutable(), until)); }
+    public void kick(long network, BlockPos pos, long now, long until) {
+        kicks.put(network, new Kick(pos.immutable(), until));
+        kickedAt.put(network, now);
+        if (kickedAt.size() > 512) kickedAt.values().removeIf(t -> now - t > 24000);
+    }
+
+    /** Whether network {@code network} may be kick-started again: never kicked, or at least {@code gap} ticks ago. */
+    public boolean mayKick(long network, long now, long gap) {
+        Long t = kickedAt.get(network);
+        return t == null || now - t >= gap || now < t;
+    }
 
     /** Forgets the kicks that wore off by {@code now}; returns a member position of each, to settle its network. */
     public List<BlockPos> wornOffKicks(long now) {

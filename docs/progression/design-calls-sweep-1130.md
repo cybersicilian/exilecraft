@@ -655,3 +655,8 @@ Defaults taken from the early-chemistry calls (docs/progression/chemistry-early.
    vermilion) and a glass bottle make one bottle of Iron's common ink, matching the mixer's 250 mB. The tub's own
    water stands in for the mixer's. No heat: iron-gall ink is a cold steep.
 2. **Common ink keeps its Arcana 5 gate** in the ledger; making it at the bench trains Chemistry, as every lab batch does.
+## Kick Start cools down (#1280)
+
+**One kick per network per day** (24,000 ticks), a default. Without a cooldown, kicking a network every minute kept an
+overstressed setup turning forever, which undoes Create's stress budget. The cooldown is kept per network id and isn't
+saved, the same as the kicks themselves. Rebuilding a network gives it a new id, which is the price of not saving it.
