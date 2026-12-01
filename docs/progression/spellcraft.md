@@ -117,6 +117,55 @@ hands each sentence to Ars' resolver with the right origin: the caster, or a hit
 through Iron's `AbstractSpell.attemptInitiateCast`. Checked in the jars on 2026-11-29: all of these are public API. Rules (draw, recharge, wrap, circles)
 live in `libs/exile-rules` with tests.
 
+## 2a. Logic cards: decks that decide
+
+Ian, 2026-12-01, after looking at Hex Casting: keep its one new verb, spells that branch, repeat and sense the world,
+as deck cards here, and leave the mod out (DESIGN-CALLS § "Logic cards, not Hex Casting"; #1477). Ars stays the one
+composer and Resonance the one bar; a logic card makes no spell of its own, like every other deck card.
+
+Each logic card carries one **test**, chosen when the card is written at the Arcana bench and drawn as a sigil on the
+card's face, never as tooltip text. The tests are one shared list, and any of them can be written inverted ("not a
+foe"):
+
+| Test | Passes for |
+| --- | --- |
+| Foe | a hostile mob, or a player you are fighting |
+| Ally | you, your party, your tamed and summoned things, your constructs |
+| Player | any player |
+| Undead, Arthropod | the vanilla mob tags (`#minecraft:undead`, `#minecraft:arthropod`) |
+| Wounded | a living thing under half its health |
+| Stained | a thing carrying any stain: wet, oiled, chilled, burning, shocked, bloody, hallowed, cursed (§ Stains and liquids) |
+| Block | a block in one tag, picked from a short list: ores (`#c:ores`), logs, ripe crops, liquids |
+
+The **subject** a test reads is what the carrier hit when the logic card sits under a Trigger, Timer or Expiry, and
+otherwise what the caster is looking at within the wand's reach (nothing, if the wand points at air).
+
+| Logic card | Takes | What it does | Opens |
+| --- | --- | --- | --- |
+| Branch | 2 units | Plays the first unit if the subject passes the test, the second if it fails | 6 |
+| Seek | 1 unit | Moves the next unit's origin to the nearest thing within 16 blocks that passes the test and aims it there; fizzles if there is none | 6 |
+| Repeat | 1 unit | Plays the next unit again a beat (10 ticks) later while the test still holds of its subject, up to the count written on the card (2 to 5) | 7 |
+
+- **Only what goes off is paid for.** A Branch's untaken unit costs nothing; each Repeat pays in full, and stops when
+  the bar can't pay. Nothing loops for free before Act 7, and Repeat's cap keeps it finite after.
+- **Circles.** Each logic card adds one to the deck's circle, as Twin and Trigger do; a Repeat also adds one for every
+  repetition past the second.
+- **Skills.** Writing a logic card trains Arcana. A deck you wrote that takes a branch or a repeat in a fight trains
+  **Programming** once per deck per day: the same rule as a CC: Tweaked program you wrote (skills-niche-4), so the
+  skill covers magic too.
+- **Sentries.** A sentry holding logic cards is the spell circle: a turret that heals allies and burns foes from one
+  deck. No new block.
+- **What it doesn't do.** No variables, no stored values, no reading of numbers: a test is yes or no. Ars' filters still
+  decide which targets an effect touches; a test decides which card plays and from where.
+
+A deck that shows the verb: Trigger → (bolt of Harm, Branch Undead → (Holy word, Ignite)). The bolt lands, and the
+deck answers a zombie with holy light and anything else with fire.
+
+*Cost:* three `DeckCard` values (`BRANCH`, `SEEK`, `REPEAT`), three `Shot` records (`Branch`, `Seek`, `Repeat`) and a
+`Test` enum over a `Subject` record in `libs/exile-rules`, pure and tested; Exile Core's deck runtime builds the
+`Subject` from the world (hit result or crosshair, mob tags, health, stains, block tags) and pays per leaf that plays.
+The test is a data component on the card item.
+
 ## 3. Circles (D&D spell levels, worked out)
 
 Every sentence, named card and deck has a circle from 1 to 9.
@@ -125,7 +174,8 @@ Every sentence, named card and deck has a circle from 1 to 9.
   one for every two inflections, up to 9. Empowered is the upcast: each one is half a circle.
 - **A named card's circle** comes from its Iron's rarity at the level it's written: common 1 and 2, uncommon 3 and 4,
   rare 5 and 6, epic 7 and 8, legendary 9.
-- **A deck's circle** is its highest card's circle, plus one for each Twin, Triple, Trigger, Timer or Expiry, up to 9.
+- **A deck's circle** is its highest card's circle, plus one for each Twin, Triple, Trigger, Timer,
+  Expiry, Branch, Seek or Repeat (and one per repetition past a Repeat's second), up to 9.
 - **Channeling sets the highest circle you can cast**: circle *n* at Channeling 12*n* − 11 (1, 13, 25, 37, 49, 61, 73,
   85, 97). **Arcana sets the highest circle you can write** onto a card, on the same steps.
 - **The act sets which words exist** (book tier and school, as the Ars family does now: tier I at Act 3, II at 5,
@@ -307,8 +357,8 @@ nothing on a full bar. Taking one makes the stone go dark for you.
 | 3 | Ars' novice book: sentences open with tier I shapes, inflections and Harm; the Arcana bench edits decks; Twin cast, Trigger and Timer; staves with charge; unravelling and copying; found wands in loot; sentries |
 | 4 | Fire; the Flask card, and stains start to matter with the Nether's burning |
 | 5 | Ars' apprentice book: tier II words (Flare, Explosion, Cold Snap, Crush, Wind Shear); Triple cast, Expiry and Fan; the Grimoire; traditions from Channeling 50 |
-| 6 | Eldritch; the first master trials (the Warden's deep) |
-| 7 | Circle 7 components; Master ranks start to land |
+| 6 | Eldritch; the first master trials (the Warden's deep); Branch and Seek logic cards |
+| 7 | Circle 7 components; Master ranks start to land; the Repeat logic card |
 | 8 | Ars' archmage book: tier III words (Lightning, Fangs, Wither, Hex); Echo; the Codex; ender |
 | 9 to 10 | Divide; implants grow the bar; Reach foci; the last master spells |
 

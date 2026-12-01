@@ -4597,3 +4597,19 @@ as well that traders follow." Calls made with defaults:
    instead of the straight line.
 5. **Charting map at the survey desk, Exploration 5, Act 1**, with the vanilla map it is made from. The warp block
    stays creative-only; Traveller's Fatigue is the cost of a fast travel.
+
+## Logic cards, not Hex Casting (#1477; 2026-12-01)
+
+Ian asked how Hex Casting would fit the spell system. Its one verb nothing in the pack has is spells that decide:
+branch, repeat, sense the world. Everything else repeats an owner: Ars' spell book composes, its glyphs already cover
+Hex's blink, impulse, break, place, water and lightning, Resonance is the one mana (Hex runs on amethyst "media"), and
+Flay Mind is villager-mind grinding. It is also only an alpha (`0.12.0-devel-pre`) on 1.21.1. Offered three roads
+(logic cards in our decks, a trimmed late-game Hex, pass); Ian: "Logic cards in decks".
+
+1. **Hex Casting is not adopted.** Don't propose it again for composition; a later addon or port is a new call.
+2. **Three logic cards**: Branch (Act 6), Seek (Act 6), Repeat (Act 7), each with one yes-or-no test written at the
+   Arcana bench. Spec in `spellcraft.md` § 2a. No variables or numbers: that depth stays CC: Tweaked's.
+3. **Defaults taken:** tests are a short fixed list (Foe, Ally, Player, Undead, Arthropod, Wounded, Stained, Block
+   tag), invertible; only cards that play are paid for; Repeat caps at 5 and pays each time; each logic card is +1
+   circle. A deck you wrote that branches or repeats trains Programming as well as Channeling (skills may be
+   asymmetric). A sentry with logic cards is the "spell circle"; no new block.
