@@ -27,6 +27,11 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:abbot_core",
+      "act": 9,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:ascent_gate",
       "act": 4,
       "change": "hide"
@@ -293,9 +298,34 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:key_of_current",
+      "act": 10,
+      "change": "hook"
+    },
+    {
+      "id": "exile_frontier:key_of_heat",
+      "act": 10,
+      "change": "hook"
+    },
+    {
+      "id": "exile_frontier:key_of_light",
+      "act": 10,
+      "change": "hook"
+    },
+    {
+      "id": "exile_frontier:key_of_motion",
+      "act": 10,
+      "change": "hook"
+    },
+    {
       "id": "exile_frontier:kindled_crucible",
       "act": 5,
       "change": "recipe"
+    },
+    {
+      "id": "exile_frontier:loom_core",
+      "act": 9,
+      "change": "hook"
     },
     {
       "id": "exile_frontier:mossy_forge_bricks",
@@ -396,6 +426,11 @@
       "id": "exile_frontier:tuned_core",
       "act": 1,
       "change": "keep"
+    },
+    {
+      "id": "exile_frontier:walker_core",
+      "act": 9,
+      "change": "hook"
     },
     {
       "id": "immersive_portals:nether_portal_block",

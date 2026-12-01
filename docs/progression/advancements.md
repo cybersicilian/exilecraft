@@ -3,7 +3,7 @@
 Ian, 2026-11-30: "Let's ditch the quest book and all advancements, and then use the advancement system to rework the
 entire progression system." His calls (question cards, same day):
 
-- **Tabs**: one tab per act (Landfall … Above the Sky), each rooted at the act's opening and ending at its boss (the
+- **Tabs**: one tab per act (Landfall … The Hollow Star), each rooted at the act's opening and ending at its boss (the
   kill is the last required node and the boss's drop heads the next tab; Ian, 2026-11-30, #1326), plus
   **trade tabs** (Kitchen, Fields, Apiary, Critters, Fishing, Alchemy, Spellcraft, Glyphcraft, Botany, the Dark Arts,
   the Library, the Commons), as [leads-plot.md](../leads-plot.md) planned them.

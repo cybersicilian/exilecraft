@@ -1857,7 +1857,7 @@ column in [README.md](README.md) now reads as the previous act's boss drop.
 
 1. **Bosses come from the ladder** (`docs/bosses/README.md`, `boss_ladder/frontier.json`): 2 Splinter Matriarch,
    3 Mossback Engine, 4 Foundry Keeper, 5 Slag Regent and Gale Orrery, 6 Warden, 7 Wither, 8 Ender Dragon, 9 the
-   Siege Loom, Cannon Walker and Drill Abbot. Act 10 has no tab yet (its Reach bosses and the Hollow Star are unbuilt): #1349.
+   Siege Loom, Cannon Walker and Drill Abbot. Act 10's tab followed in #1349 (below).
 2. **An unbuilt boss's node loads once its core exists.** New tab field `exists` (`tools/advancements/gen.py`) writes
    `neoforge:item_exists` conditions; a dropped node counts as met (`EarnedTrigger`), so an unbuilt boss never blocks
    the act chain. The cores are keyed by the ids their plans name: `exile_frontier:splinter_core`, `gearwork_heart`,
@@ -1938,3 +1938,22 @@ Satisfactory's geothermal generator on a geyser (`design-calls-factory-games.md`
    `exile_geothermal_vent`, needs Create: `-PwithIntegratedFarming`): `aCappedVentRunsASteamEngineWithNoFuel` (a
    four-high tank on a capped vent, an engine and its shaft, water poured in each tick; the shaft turns) and
    `aCapOffAVentIsCold` (the same on stone: heat -1, the shaft still after 300 ticks).
+
+## Act 10's tab: the war engines' cores open it, the Hollow Star ends it (#1349; lane act10tab102)
+
+The #1326 shape, applied to the last act: `tools/advancements/tabs/hollow_star.json` (`exile_frontier:hollow_star`).
+
+1. **Heads: the three war engines' cores** (`loom_core`, `walker_core`, `abbot_core`), each a goal node gated by
+   `exists` on its own id, so an unbuilt core never blocks the four Reach fights.
+2. **The four Reach bosses in any order** (Escapement, Crucible Wyrm, Arc Tyrant, Prism Choir): required challenge
+   kills after the three cores. Each is keyed on its first-kill drop, its Stellar Cannon key, since none of them has a
+   core: `exile_frontier:key_of_motion`, `key_of_heat`, `key_of_current`, `key_of_light`. Build them under those ids
+   or edit the tab.
+3. **The Hollow Star is the last required node**, after the four kills and a required `stellar_cannon` node (placing
+   CelesTech's Stellar Cannon, its summoner: the four keys go in its chargers). It has no core, and Nullium may be
+   registered before the boss (it is already a reagent), so its node is keyed on `exile_frontier:hollow_star_spawn_egg`
+   (every built boss registers one with its entity).
+4. **Not added:** the Reach gates, the Reaches and the Dark Realm (unbuilt, and no mechanics here). Their nodes join the
+   tab when they are built.
+5. **Ground:** hue 300 (void violet), new in `grounds.py`, whose noise seeds are now fixed per tab so adding a tab no
+   longer redraws every tile after it alphabetically.

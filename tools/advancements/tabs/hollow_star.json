@@ -1,0 +1,171 @@
+{
+  "tab": "hollow_star",
+  "mod": "exile_frontier",
+  "act": 10,
+  "title": "The Hollow Star",
+  "description": "Four Reaches where the fallen stars made worlds of their own, a key from each, and past them the one star that never came down.",
+  "icon": "minecraft:end_crystal",
+  "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
+  "nodes": {
+    "loom_core": {
+      "frame": "goal",
+      "exists": [
+        "exile_frontier:loom_core"
+      ],
+      "icon": "exile_frontier:loom_core",
+      "title": "The Loom Core",
+      "description": "The Loom's heart came out of its beam still shuttling, reading a card nobody punched.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:loom_core"
+        }
+      ]
+    },
+    "walker_core": {
+      "frame": "goal",
+      "exists": [
+        "exile_frontier:walker_core"
+      ],
+      "icon": "exile_frontier:walker_core",
+      "title": "The Walker Core",
+      "description": "Out of the gun deck's chest, it ticks like a ranging clock counting down to a shot that never comes.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:walker_core"
+        }
+      ]
+    },
+    "abbot_core": {
+      "frame": "goal",
+      "exists": [
+        "exile_frontier:abbot_core"
+      ],
+      "icon": "exile_frontier:abbot_core",
+      "title": "The Abbot Core",
+      "description": "The Abbot's heart came up out of the spoil wrapped in its own tally chain, still counting.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:abbot_core"
+        }
+      ]
+    },
+    "stellar_cannon": {
+      "frame": "goal",
+      "icon": "celestech:stellar_cannon",
+      "title": "Four Chargers",
+      "description": "The cannon that breaks stars has four chargers, one for each Reach's key. Loaded and fired, it should open a way to the star that never fell.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "celestech:stellar_cannon"
+        }
+      ]
+    },
+    "escapement": {
+      "after": [
+        "loom_core",
+        "walker_core",
+        "abbot_core"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:key_of_motion"
+      ],
+      "icon": "minecraft:clock",
+      "title": "The Escapement",
+      "description": "On the Great Dial above the Gearward a longcase clock walks. Wound, it stops the moment, and only what it lays down moves when time comes back.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:escapement"
+        }
+      ]
+    },
+    "crucible_wyrm": {
+      "after": [
+        "loom_core",
+        "walker_core",
+        "abbot_core"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:key_of_heat"
+      ],
+      "icon": "minecraft:magma_block",
+      "title": "The Crucible Wyrm",
+      "description": "In the Kiln's drowned harbour a serpent of glass beads swims the molten sea. Nothing reaches it from the decks; it has to be ridden.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:crucible_wyrm"
+        }
+      ]
+    },
+    "arc_tyrant": {
+      "after": [
+        "loom_core",
+        "walker_core",
+        "abbot_core"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:key_of_current"
+      ],
+      "icon": "minecraft:lightning_rod",
+      "title": "The Arc Tyrant",
+      "description": "On the Switchhouse roof, under the Stormwire's storm that never ends, a crowned coil leaps from spire to spire. Throw the breaker first, and it lands on earth.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:arc_tyrant"
+        }
+      ]
+    },
+    "prism_choir": {
+      "after": [
+        "loom_core",
+        "walker_core",
+        "abbot_core"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:key_of_light"
+      ],
+      "icon": "minecraft:amethyst_cluster",
+      "title": "The Prism Choir",
+      "description": "In the Prism's belfry the Tolling Ring hangs again, turned over and grown in crystal. It sings in light, and the mirrors send the song home.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:prism_choir"
+        }
+      ]
+    },
+    "hollow_star": {
+      "after": [
+        "escapement",
+        "crucible_wyrm",
+        "arc_tyrant",
+        "prism_choir",
+        "stellar_cannon"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:hollow_star_spawn_egg"
+      ],
+      "icon": "minecraft:heavy_core",
+      "title": "The Hollow Star",
+      "description": "Every star the bells rang down came down but one. It drew back into the dark and kept what it took. I carried them home against its pull, and now it is empty.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:hollow_star"
+        }
+      ]
+    }
+  }
+}

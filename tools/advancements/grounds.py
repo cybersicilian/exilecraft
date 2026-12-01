@@ -25,15 +25,16 @@ OUT = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_core/t
 
 # family -> (lightness, saturation) of the base; every tab of a family shares them
 FAMILIES = {"act": (0.20, 0.16), "trade": (0.24, 0.20)}
-# tab -> (family, hue in degrees)
+# tab -> (family, hue in degrees, noise seed); the seed is fixed so a new tab never redraws the others
 TABS = {
-    "landfall": ("act", 38), "first_spark": ("act", 4), "shards_and_steam": ("act", 22),
-    "foundry_keeper": ("act", 235), "slag_regent": ("act", 14), "warden": ("act", 195),
-    "tolling_ring": ("act", 268), "wither": ("act", 30), "ender_dragon": ("act", 52),
-    "above_the_sky": ("act", 255),
-    "kitchen": ("trade", 10), "fields": ("trade", 70), "apiary": ("trade", 42), "critters": ("trade", 28),
-    "fishing": ("trade", 188), "alchemy": ("trade", 95), "botany": ("trade", 120), "dark_arts": ("trade", 345),
-    "glyphcraft": ("trade", 292), "spellcraft": ("trade", 265), "library": ("trade", 20), "commons": ("trade", 32),
+    "landfall": ("act", 38, 15), "first_spark": ("act", 4, 10), "shards_and_steam": ("act", 22, 17),
+    "foundry_keeper": ("act", 235, 12), "slag_regent": ("act", 14, 18), "warden": ("act", 195, 21),
+    "tolling_ring": ("act", 268, 20), "wither": ("act", 30, 22), "ender_dragon": ("act", 52, 8),
+    "above_the_sky": ("act", 255, 1), "hollow_star": ("act", 300, 23),
+    "kitchen": ("trade", 10, 14), "fields": ("trade", 70, 9), "apiary": ("trade", 42, 3),
+    "critters": ("trade", 28, 6), "fishing": ("trade", 188, 11), "alchemy": ("trade", 95, 2),
+    "botany": ("trade", 120, 4), "dark_arts": ("trade", 345, 7), "glyphcraft": ("trade", 292, 13),
+    "spellcraft": ("trade", 265, 19), "library": ("trade", 20, 16), "commons": ("trade", 32, 5),
 }
 
 
@@ -78,8 +79,8 @@ def main():
     args = ap.parse_args()
     stale = []
     os.makedirs(OUT, exist_ok=True)
-    for i, (tab, (family, hue)) in enumerate(sorted(TABS.items())):
-        data, path = png(tile(family, hue, i + 1)), os.path.join(OUT, tab + ".png")
+    for tab, (family, hue, seed) in sorted(TABS.items()):
+        data, path = png(tile(family, hue, seed)), os.path.join(OUT, tab + ".png")
         if os.path.exists(path) and open(path, "rb").read() == data:
             continue
         stale.append(os.path.relpath(path, ROOT))
