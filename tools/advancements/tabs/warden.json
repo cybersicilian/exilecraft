@@ -6,9 +6,6 @@
   "description": "The deep city is silent, and what it kept in its stone is mine to dig.",
   "icon": "minecraft:sculk_shrieker",
   "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
-  "gaps": {
-    "store": "The ladder's cell is the advanced backpack upgrades, cut on 2026-12-01 (#1369); nothing else new is stored at Act 6."
-  },
   "nodes": {
     "cinderite": {
       "pillar": "fight",

@@ -95,18 +95,18 @@
       "notes": "The Power pillar carries signals as well as energy (redstone, Create signals, wiring)."
     },
     "7": {
-      "verb": "Generate FE without rotation: Oritech's generators burn fuel straight into one FE grid with batteries and the flux gate, beside diesel engines for the Create floor.",
+      "verb": "Throw power as light: the Enderic Laser turns FE into a beam that mirrors bend across a base to laser-only machines, the third grid, beside diesel engines for the Create floor.",
       "materials": [
         "energite",
         "copper"
       ],
       "gate": "The Wither (Act 7): nickel; Engineering 46",
       "by": [
-        "oritech:power",
+        "oritech:machines",
         "createdieselgenerators:engines"
       ],
       "status": "built",
-      "notes": "Energite for the power cores per C6(a); copper in the cables."
+      "notes": "Oritech's generators, batteries and cables were cut on 1 Dec (the alternator and the modular accumulator do those jobs from Act 3); the laser grid is design-calls-laser-power.md (#1104). Energite and copper keep their roles in the cells and cables that remain."
     },
     "8": {
       "verb": "Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete.",
