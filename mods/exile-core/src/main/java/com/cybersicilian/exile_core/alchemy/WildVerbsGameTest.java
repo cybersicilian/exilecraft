@@ -58,7 +58,9 @@ public final class WildVerbsGameTest {
     public static void mothlightSaltbloodAndKindle(GameTestHelper h) {
         ServerPlayer p = SpellcraftTestKit.caster(h, "alchemy-wild");
         AlchemyEffects.data(p).clearActive();
-        Bat bat = h.spawnWithNoFreeWill(EntityType.BAT, 1, 8, 9);
+        // past MOTH_CLOSE from the drinker's eye, but inside this test's own cleared ground: a neighbour test's setup
+        // discards entities in its own, so a bat out there can be gone before the drink
+        Bat bat = h.spawnWithNoFreeWill(EntityType.BAT, 1, 7, 3);
         bat.setDeltaMovement(Vec3.ZERO);
         h.assertTrue(WildVerbs.gather(p) >= 1, "the bat answers the mothlight");
         Vec3 toward = p.getEyePosition().subtract(bat.position());

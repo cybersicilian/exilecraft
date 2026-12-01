@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.chemistry;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.gametest.Arena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -32,6 +33,7 @@ public final class SaltLineGameTest {
     @GameTest(template = "empty")
     public static void saltSprinklesAJoinedLine(GameTestHelper helper) {
         BlockPos a = new BlockPos(0, 1, 0), b = new BlockPos(1, 1, 0);
+        Arena.open(helper, a, b);   // b is on the runner's barrier wall
         helper.setBlock(a.below(), Blocks.STONE);
         helper.setBlock(b.below(), Blocks.STONE);
         ServerPlayer p = MockPlayers.join(helper, "salt_sprinkler");
@@ -44,7 +46,7 @@ public final class SaltLineGameTest {
         }
         helper.assertBlockPresent(SaltLine.BLOCK.get(), a);
         helper.assertTrue(helper.getBlockState(a).getValue(SaltLineBlock.side(Direction.EAST)),
-                "the first line joins the second");
+                "the first line joins the second: " + helper.getBlockState(a) + " beside " + helper.getBlockState(b) + ", salt left " + salt.getCount());
         helper.assertTrue(salt.isEmpty(), "each line takes one salt");
         MockPlayers.leave(p);
         helper.succeed();
@@ -63,16 +65,19 @@ public final class SaltLineGameTest {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", skyAccess = true)   // no barrier roof: rain reaches the line
     public static void rainWashesTheLineAway(GameTestHelper helper) {
         BlockPos at = new BlockPos(0, 1, 0);
         helper.setBlock(at.below(), Blocks.STONE);
         helper.setBlock(at, SaltLine.BLOCK.get());
         ServerLevel level = helper.getLevel();
+        // setWeatherParameters only fades rain in over ticks; isRainingAt reads the rain level, so set it at once
         level.setWeatherParameters(0, 200, true, false);
+        level.setRainLevel(1);
         BlockPos abs = helper.absolutePos(at);
         level.getBlockState(abs).randomTick(level, abs, level.getRandom());
         level.setWeatherParameters(6000, 0, false, false);
+        level.setRainLevel(0);
         helper.assertBlockNotPresent(SaltLine.BLOCK.get(), at);
         helper.succeed();
     }

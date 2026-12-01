@@ -40,7 +40,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class ElectricHeaterGameTest {
     private static final String BATCH = "exile_electric_heater";
     private static final BlockPos HEATER = new BlockPos(3, 2, 2), BASIN = HEATER.above(), MIXER = BASIN.above(2),
-            MOTOR = MIXER.above(), FAN = HEATER.west(2), FAN_MOTOR = FAN.west();
+            COG = MIXER.east(), MOTOR = COG.above(), FAN = HEATER.west(2), FAN_MOTOR = FAN.west();
 
     private ElectricHeaterGameTest() {}
 
@@ -72,12 +72,16 @@ public final class ElectricHeaterGameTest {
         });
     }
 
-    /** A heater, a basin holding {@code items}, and a mixer turned by a creative motor over it. */
+    /** A heater, a basin holding {@code items}, and a mixer over it, turned through a cogwheel by a creative motor. */
     static void mixer(GameTestHelper h, ItemStack... items) {
         h.setBlock(HEATER, ElectricHeater.BLOCK.get());
         h.setBlock(BASIN, create("basin"));
         h.setBlock(MIXER, create("mechanical_mixer"));
+        // a mixer has no shaft: it turns as a small cog, so a cogwheel beside it, turned from above, meshes with it
+        h.setBlock(COG, create("cogwheel").defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
         h.setBlock(MOTOR, create("creative_motor").defaultBlockState().setValue(BlockStateProperties.FACING, Direction.DOWN));
+        // a mixer needs Create's medium speed (30 RPM); a creative motor starts at 16
+        ((com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity) h.getBlockEntity(MOTOR)).generatedSpeed.setValue(64);
         IItemHandler basin = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(BASIN), Direction.UP);
         h.assertTrue(basin != null, "the basin takes no items");
         for (ItemStack item : items) ItemHandlerHelper.insertItem(basin, item, false);
@@ -94,6 +98,19 @@ public final class ElectricHeaterGameTest {
         return false;
     }
 
+    /** The basin's items and the mixer's speed, for a failure. */
+    static String what(GameTestHelper h) {
+        StringBuilder sb = new StringBuilder("basin");
+        IItemHandler inv = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(BASIN), null);
+        if (inv != null) for (int i = 0; i < inv.getSlots(); i++) if (!inv.getStackInSlot(i).isEmpty()) sb.append(' ').append(inv.getStackInSlot(i));
+        if (h.getBlockEntity(MIXER) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity k) sb.append(", mixer at ").append(k.getSpeed());
+        else sb.append(", mixer ").append(h.getBlockState(MIXER));
+        sb.append(", motor ").append(h.getBlockState(MOTOR));
+        if (h.getBlockEntity(MOTOR) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity k) sb.append(" at ").append(k.getSpeed());
+        sb.append(", between ").append(h.getBlockState(BASIN.above()));
+        return sb.toString();
+    }
+
     static boolean holds(GameTestHelper h, BlockPos at, Item item) {
         IItemHandler inv = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(at), null);
         if (inv == null) return false;
@@ -108,7 +125,7 @@ public final class ElectricHeaterGameTest {
         wire(h, HEATER);
         h.succeedWhen(() -> {
             h.assertTrue(heat(h, HEATER) == HeatLevel.KINDLED, "a wired heater under a basin is " + heat(h, HEATER));
-            h.assertTrue(holds(h, BASIN, createItem("brass_ingot")), "the basin over a wired heater made no brass");
+            h.assertTrue(holds(h, BASIN, createItem("brass_ingot")), "the basin over a wired heater made no brass: " + what(h));
         });
     }
 
@@ -144,7 +161,7 @@ public final class ElectricHeaterGameTest {
         beam(h, () -> true);
         h.succeedWhen(() -> {
             h.assertTrue(heat(h, HEATER) == HeatLevel.SEETHING, "a beamed heater under a basin is " + heat(h, HEATER));
-            h.assertTrue(lava(h), "the basin over a beamed heater made no lava");
+            h.assertTrue(lava(h), "the basin over a beamed heater made no lava: " + what(h));
         });
     }
 

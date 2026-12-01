@@ -30,6 +30,12 @@
   },
   "exceptions": [
     {
+      "family": "ingots",
+      "member": "irons_spellbooks:arcane_ingot",
+      "trait": "*",
+      "reason": "A cut part: ingredient_swaps/holes.json puts electrum in every recipe that asked for it (the ledger's replaced_by), so it feeds no crafting and needs no ingot systems (#1401)"
+    },
+    {
       "family": "*",
       "member": "minecraft:*crimson*",
       "trait": "block_tag:exile_core:pottery/charcoal_pit_logs",
