@@ -1,10 +1,13 @@
 package com.cybersicilian.exile_core.inventory;
 
+import com.cybersicilian.exile_core.vanity.VanityLayout;
+
 /**
  * Where everything sits in the inventory, in the texture's pixels (slot positions are a slot's top-left item pixel,
  * one inside its well). The top is vanilla's (armour, the player, the offhand) with your own 3x3 grid; below it the
  * worn pack's four rows, then a head line (the sort control), your own three rows and the hotbar, so every slot you
- * can carry shows at once. The accessory column stands left of the panel, an eye gutter left of each place. {@code tools/gui/kit_textures.py} draws the texture to these numbers.
+ * can carry shows at once. The accessory column stands left of the panel, an eye gutter left of each place; the vanity
+ * strip right of it. {@code tools/gui/kit_textures.py} draws the texture to these numbers.
  */
 public final class InventoryLayout {
     public static final int WIDTH = 176, HEIGHT = 254;
@@ -19,6 +22,9 @@ public final class InventoryLayout {
     public static final int HEAD_Y = 159, OWN_Y = 172, OWN_ROWS = 3, HOTBAR_Y = 230;
     /** The accessory column: its first slot, and how many fit before the next column starts to its left. */
     public static final int COLUMN_X = -21, COLUMN_Y = 8, COLUMN_SLOTS = 10, COLUMN_STEP = 35;
+    /** The vanity strip right of the panel: each place beside its armour row with its dye, the cape's pair below. */
+    public static final VanityLayout VANITY = VanityLayout.strip(WIDTH, ARMOR_Y);
+    public static final int VANITY_ROWS = 5;
 
     private InventoryLayout() {}
 

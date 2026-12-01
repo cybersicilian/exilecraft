@@ -52,14 +52,19 @@ cochineal from the prickly pear you farm for fruit.
 
 ## Dye slots
 
-Five dye slots, one per worn row: head, chest, legs, feet and cape. The four body slots sit in a column between the
-player preview and the vanity column (the preview narrows to make room), the cape's dye slot left of the cape. A dye in
-a row colours whatever is drawn in that row: the vanity item if there is one, else the armour; the cape row colours
-the cloak. A slot takes any of the 16 plain dyes (drawn as a tint) or a wearable dye. Dyes are not used up. Everyone
-who can see the wearer sees the dyes (they travel with the vanity payload). Shift-clicking a dye from the bag puts one
-in the first empty dye slot. The dyes are kept in the vanity attachment after the five places (saves from before load
-as they were), and their slots follow the vanity slots in the inventory menu, so no vanilla index moves. Dye slots for
-other gear (the paraglider, Accessories slots, mounts and pets) come later
+Five dye slots, one per worn row: head, chest, legs, feet and cape, each beside its vanity place in every inventory
+(#1564). In the survival inventory they stand in a two-column strip right of the panel, each vanity place beside its
+armour row with its dye on its right, the cape's pair last. With a backpack worn the same strip holds the four body
+rows beside the body band, and the cape's pair sits in the band's free row under the crafting arrow and result. On
+vanilla's inventory screen (rarely shown now) the four body slots sit in a column between the player preview and the
+vanity column (the preview narrows to make room), the cape's dye slot left of the cape, and the recipe-book button
+that stood over it is gone (EMI is the recipe viewer). A dye in a row colours whatever is drawn in that row: the
+vanity item if there is one, else the armour; the cape row colours the cloak. A slot takes any of the 16 plain dyes
+(drawn as a tint) or a wearable dye. Dyes are not used up. Everyone who can see the wearer sees the dyes (they travel
+with the vanity payload). Shift-clicking a dye from the bag puts one in the first empty dye slot. The dyes are kept in
+the vanity attachment after the five places (saves from before load as they were), and their slots follow the vanity
+slots in each inventory menu, after the menu's own, so none of its indices move. Dye slots for other gear (the
+paraglider, Accessories slots, mounts and pets) come later
 ([#1538](https://github.com/cybersicilian/exilecraft/issues/1538)).
 
 ## Wearable dyes

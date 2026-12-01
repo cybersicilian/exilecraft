@@ -183,14 +183,26 @@ inventory change. CelesTech's implant table is not hooked yet. No judge call: th
 
 ## Vanity (2026-11-29)
 
-Cosmetic slots in the survival inventory. Four vanity places (head, chest, legs, feet) mirror the armour column to
-the right of the player preview, and a cape slot sits under the crafting grid; the offhand moves beside it (152,62).
-What sits in a vanity place is drawn instead of the armour under it and gives nothing.
+Cosmetic slots in every inventory menu. Four vanity places (head, chest, legs, feet) mirror the armour rows and a
+cape place holds a cloak, each with its row's dye slot; what sits in a vanity place is drawn instead of the armour
+under it and gives nothing. Each view places them by its `vanity/VanityLayout` (#1564):
+
+- Exile's inventory (`ExileInventoryMenu`, what survival opens): a two-column strip right of the panel, each place
+  beside its armour row with its dye, the cape's pair last (`InventoryLayout.VANITY`).
+- A worn backpack's (`PackInventoryMenu`): the same strip beside the body band for the four body rows (the band holds
+  four; Sophisticated's settings tabs start below it), the cape's pair in the band's free row under the arrow and result.
+- Vanilla's (`InventoryMenuVanityMixin`, rarely shown now): the places right of the narrowed preview, the dyes left of
+  them, the cape's pair under the crafting grid and the offhand moved beside it (152,62). Its recipe-book button,
+  which stood over the cape's dye, is gone (EMI is the recipe viewer; `InventoryScreenDyeMixin`).
 
 - Storage: the `exile_core:vanity` attachment (`vanity/VanityItems`, copied on death), read through
-  `VanityContainer` by five slots the menu gets after vanilla's 46 (`mixin/vanity/InventoryMenuVanityMixin`), so no
-  vanilla index moves. Shift-click out of a vanity slot goes to the bag; a vanity-only item shift-clicked from the bag
-  goes to its place. The creative inventory leaves the slots out (it lays slots out by index).
+  `VanityContainer` by ten slots (`Vanity.slots`) each menu adds after its own, so none of its indices move.
+  Shift-click is one rule for all three (`Vanity.quickMove`): out of a vanity or dye slot to the bag; from the bag a
+  vanity-only cosmetic or a cloak to its free place, a dye to the first empty dye slot, one per click. A double-click
+  gathering a stack leaves them alone. The creative inventory leaves the slots out (it lays slots out by index).
+- Frames, empty-slot tooltips and the strip's backing (`vanity/client/VanityClient`, the strip's pieces in Exile's
+  inventory texture from `tools/gui/kit_textures.py`) follow every `InventoryViews` view; the strip's width is the
+  views' right inset, so the nearby-storage sheet and EMI keep clear of it.
 - Drawing: `ArmorLayerVanityMixin` and `HeadLayerVanityMixin` swap the stack the armour and head layers draw.
   `VanityPayload` sends a player's vanity to everyone tracking them on start-tracking and on every change.
 - Cloaks: `exile_core:cloak` carries a banner's `base_color` and `banner_patterns`. Design the banner at the loom,
@@ -199,8 +211,10 @@ What sits in a vanity place is drawn instead of the armour under it and gives no
   only thing the cape slot takes.
 - `#exile_core:vanity_only` (written by the fauna generator): cosmetic hats and hoods from the mob mods. Put on as
   armour, one moves to its vanity place, or back to the bag if that place is full.
-- `VanityGameTest`: the menu has the five slots after vanilla's with the offhand moved, vanity is shown over armour
-  and only cloaks go on the back, and a banner plus cordage makes a cloak of its design.
+- `VanityGameTest`: the menu has the ten slots after vanilla's with the offhand moved; survival's inventory has them
+  last and shift-clicks a dye into the first empty dye slot, a cloak onto the back, never a helmet into a vanity
+  place, and a dye back out; vanity is shown over armour and only cloaks go on the back; a banner plus cordage makes
+  a cloak of its design.
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
 
@@ -210,7 +224,7 @@ Five dye slots, one per vanity row, and the `exile_core:wearable_dye` vial ([doc
 #1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/gen_wearable_dye_art.py`.
 
 - `vanity/dye/Dyes`: registration (item, `dye_kind` and `dye_blend` components, the blend recipe, the synced
-  `exile_core:dye_kind` registry), the slot layout, what fits a dye slot, a stack's plain dye colour.
+  `exile_core:dye_kind` registry), what fits a dye slot, a stack's plain dye colour.
 - `vanity/dye/DyeKind`: a kind (name, program, palette, act, what a status dye reads) and its registry codec.
 - `vanity/dye/DyeProgram`: the eighteen programs in the shader's order, and which are per-vertex or see-through.
 - `vanity/dye/DyeBlend`: a blend's two to four colours, a gradient feet to head.

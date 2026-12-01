@@ -10,6 +10,8 @@ import com.cybersicilian.exile_core.inventory.HandGrid;
 import com.cybersicilian.exile_core.inventory.client.InventoryControls;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
+import com.cybersicilian.exile_core.vanity.VanityLayout;
+import com.cybersicilian.exile_core.vanity.client.VanityClient;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
@@ -30,6 +32,9 @@ import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
  *   <li>Top, the body ({@link #BAND}): armour, the player, your own 3x3 grid, its arrow and result, the offhand, centred
  *       over your rows (so a wide, 12-column backpack keeps it in line), and left of it the accessories, in one frame
  *       of Sophisticated's upgrade-column kind, four places to a column, each with its eye in a gutter on its left.
+ *       Right of the panel, the vanity strip beside the armour rows, each look with its dye ({@link #looks}); the
+ *       band's height holds four rows, Sophisticated's settings tabs start below it, so the cape's pair sits in the
+ *       band's free row, under the arrow and the result.
  *   <li>Under a brass rule, the backpack as Sophisticated has it: its title line (sort, search), its storage, its
  *       settings tabs, and on the left its upgrade column.
  *   <li>Your rows and the hotbar. The sort control stands where Sophisticated writes "Inventory", at the head of the
@@ -115,6 +120,20 @@ public final class PackInventoryScreen extends BackpackScreen {
             int n = m.placeOf(k);
             place(body.get(PackInventoryMenu.ACCESSORIES + k), railX(n), railY(n));
         }
+        VanityLayout looks = looks();
+        for (Slot s : m.vanity()) place(s, looks.x(s), looks.y(s));
+    }
+
+    /** The vanity: the body places and their dyes in a strip right of the panel, the cape's pair under the arrow and result. */
+    private VanityLayout looks() {
+        VanityLayout strip = VanityLayout.strip(imageWidth, bandY());
+        int cape = bandX() + RESULT_X - SLOT;
+        return new VanityLayout(strip.placeX(), strip.dyeX(), strip.top(), cape, cape + SLOT, bandY() + 3 * SLOT);
+    }
+
+    /** The vanity strip right of the panel, in screen pixels: the four body rows, the band's height. */
+    public Rect2i strip() {
+        return VanityClient.stripArea(leftPos + imageWidth, topPos + bandY(), BodySlots.ARMOUR_SLOTS);
     }
 
     private static void place(Slot slot, int x, int y) {
@@ -124,6 +143,7 @@ public final class PackInventoryScreen extends BackpackScreen {
 
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
+        VanityClient.strip(g, leftPos + imageWidth, topPos + bandY(), BodySlots.ARMOUR_SLOTS);   // under the panel's edge
         super.renderBg(g, partial, mouseX, mouseY);
         int x = leftPos, y = topPos, bx = x + bandX(), band = y + bandY();
         List<AccessorySlots.Place> column = pack().column();
@@ -249,12 +269,12 @@ public final class PackInventoryScreen extends BackpackScreen {
         return new Rect2i(leftPos + frameLeft(), topPos + railTop(), -frameLeft(), railBody(Math.min(perColumn(), pack().column().size())) + 6);
     }
 
-    /** The band and the accessory rail count as inside the screen. */
+    /** The band, the accessory rail and the vanity strip count as inside the screen. */
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
         int mx = (int) Math.floor(mouseX), my = (int) Math.floor(mouseY);
         Rect2i rail = rail();
-        boolean inside = band().contains(mx, my) || rail != null && rail.contains(mx, my);
+        boolean inside = band().contains(mx, my) || strip().contains(mx, my) || rail != null && rail.contains(mx, my);
         return !inside && super.hasClickedOutside(mouseX, mouseY, left, top, button);
     }
 }

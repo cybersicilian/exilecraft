@@ -20,7 +20,7 @@ public final class DyeSlot extends Slot {
 
     public Place row() { return row; }
 
-    @Override public boolean mayPlace(ItemStack stack) { return Dyes.fits(stack); }
+    @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(getContainerSlot(), stack); }
 
     @Override public int getMaxStackSize() { return 1; }
 

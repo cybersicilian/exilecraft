@@ -9,6 +9,8 @@ import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
 import com.cybersicilian.exile_core.inventory.PackRows;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
+import com.cybersicilian.exile_core.vanity.VanityLayout;
+import com.cybersicilian.exile_core.vanity.client.VanityClient;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
@@ -26,6 +28,7 @@ import net.minecraft.world.inventory.Slot;
  * carry, the worn pack's rows above your own three; the accessory column on the left. What you don't have yet stays in place, blocked out
  * ({@link BlockedSlot}), and says how it opens when you point at it. The inventory's controls ({@link InventoryControls}):
  * sort at the head of your rows, return the grid under the arrow, and the work on the result (the arrow fills, the result waits faded); each accessory's eye stands in the column's gutter.
+ * Right of the panel, the vanity strip ({@link VanityClient#strip}): each look beside its armour row with its dye, the cape's pair below.
  */
 public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInventoryMenu> {
     private static final ResourceLocation TEXTURE =
@@ -51,7 +54,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     protected void init() {
         super.init();
         int extra = columns() == 0 ? 0 : COLUMN_INSET - columnX((columns() - 1) * COLUMN_SLOTS);
-        leftPos = (width - imageWidth - extra) / 2 + extra;   // the panel and its column, centred together
+        leftPos = (width - imageWidth - extra - VanityLayout.STRIP_WIDTH) / 2 + extra;   // the column, panel and strip, centred together
         addRenderableWidget(InventoryControls.sort(leftPos + LEFT, topPos + HEAD_Y));
         addRenderableWidget(InventoryControls.clearGrid(leftPos + ARROW_X + InventoryControls.UNDER_ARROW,
                 topPos + CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, menu, menu));
@@ -96,6 +99,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
             for (int k = 0; k < n; k++) g.blit(TEXTURE, cx, y + CAP + k * SLOT, COLUMN_U, CAP, COLUMN_W, SLOT);
             g.blit(TEXTURE, cx, y + CAP + n * SLOT, COLUMN_U, CAP + SLOT, COLUMN_W, CAP);
         }
+        VanityClient.strip(g, x + WIDTH, y + VANITY.top(), VANITY_ROWS);   // under the panel's edge too
         g.blit(TEXTURE, x, y, 0, 0, imageWidth, imageHeight);
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 26, y + 8, x + 75, y + 78, 30, 0.0625F, mouseX, mouseY,
                 minecraft.player);
@@ -143,10 +147,16 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         return new Rect2i(x, topPos, leftPos - x, CAP * 2 + Math.min(COLUMN_SLOTS, menu.column().size()) * SLOT);
     }
 
+    /** The vanity strip right of the panel, in screen pixels. */
+    public Rect2i strip() {
+        return VanityClient.stripArea(leftPos + WIDTH, topPos + VANITY.top(), VANITY_ROWS);
+    }
+
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
+        int mx = (int) Math.floor(mouseX), my = (int) Math.floor(mouseY);
         Rect2i column = column();
-        boolean inColumn = column != null && column.contains((int) Math.floor(mouseX), (int) Math.floor(mouseY));
-        return !inColumn && super.hasClickedOutside(mouseX, mouseY, left, top, button);
+        boolean inside = column != null && column.contains(mx, my) || strip().contains(mx, my);
+        return !inside && super.hasClickedOutside(mouseX, mouseY, left, top, button);
     }
 }
