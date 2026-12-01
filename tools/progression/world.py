@@ -212,7 +212,8 @@ def load(idxdir):
 # Input and output keys across the pack's recipe types: vanilla, Create and most mods use the first; Ars' apparatus
 # (pedestalItems, reagent), Botania (input, catalysts), Neo Vitae (input, baseinput, addedinput), smithing (base,
 # addition, template), casting (cast) and CelesTech, whose keys are Spanish (entradas, salidas).
-OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs")
+OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs",
+            "salida", "resultado")  # CelesTech: the fabricator's and the foundry and shipyard's result
 IN_KEYS = ("key", "ingredients", "ingredient", "inputs", "input", "entradas", "pedestalItems", "reagent", "catalysts",
            "baseinput", "addedinput", "transformInput", "gemInput", "base", "addition", "template", "cast", "material",
            "activation_item",  # a Goety ritual takes its activation item
