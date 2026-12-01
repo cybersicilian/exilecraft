@@ -1672,6 +1672,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:pelt",
+      "act": 0,
+      "change": "keep",
+      "skill": "hunting"
+    },
+    {
+      "id": "exile_core:pelt_rug",
+      "act": 0,
+      "change": "keep",
+      "station": "twilightforest:oak_drying_rack"
+    },
+    {
       "id": "exile_core:pewen_crafting_stump",
       "act": 2,
       "change": "keep"
