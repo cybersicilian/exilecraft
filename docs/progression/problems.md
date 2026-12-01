@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-17 problems, 62 roads: 36 built, 3 wired, 23 designed, 0 hole. 0 errors, 0 notes against the principle.
+17 problems, 72 roads: 36 built, 3 wired, 33 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -26,7 +26,7 @@ not the answers: anything that meets a problem's test solves it.
 | 9 | moon | magic, tech (2/3) | 1 of 2 | #1132 |
 | 9 | vacuum | build, gear, tech (3/3) | 0 of 3 |  |
 | 9 | war-engines | fight, summon, tech (3/3) | 0 of 3 |  |
-| 10 | reach-gates | magic, tech (2/3) | 0 of 2 | #1131 |
+| 10 | reach-gates | build, husbandry, knowledge, magic, tech (5/3) | 0 of 12 |  |
 | 10 | reach-hazards | alchemy, build, gear (3/3) | 1 of 3 |  |
 
 ## Lenses
@@ -244,12 +244,24 @@ Break the Second Starfall's war engines: the Siege Loom, the Cannon Walker and t
 
 Open a Reach: deliver its tech gate's quantity.
 
-**Test:** a quantity delivered: rotation (Great Flywheel), heat (Mega Foundry), current (Discharge Tower), light (Prism Array)
+**Test:** a quantity delivered (reach-gates.md): stress stored in the Great Flywheel (1.57 GJ), the Mega Foundry's hearth at Blazing or above for a day, one Discharge Tower pulse of 16.4 million FE, light held at the Prism Array's focus (1,024 FE/t for a quarter day)
+
+_Each gate has three roads from at least two lenses (#1131); the quantities, thresholds and roads are in reach-gates.md, and any other source of the quantity counts. Thresholds are defaults (design-calls-sweep-1130.md)._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| tech | run power to it | The gate's own power line. | `exile_frontier:reach_gates` | ○ designed #448 |
-| magic | power it with magic | The Sorcerer Blaze Burner's Source engine heats the Mega Foundry; Resonance charges the Discharge Tower. | `exile_frontier:reach_gates`, `ars_nouveau:source` | ○ designed #1131 |
+| tech | burn fuel in engines | Great Flywheel: steam or Diesel engines on its input shaft. | `create:steam`, `createdieselgenerators:engines` | ○ designed #461 |
+| tech | turn grid power into motion | Great Flywheel: Crafts & Additions electric motors on FE from CelesTech's generators or any grid. | `createaddition:power` | ○ designed #461 |
+| husbandry | set draft animals walking | Great Flywheel: a paddock of horse cranks, each draft animal walking its circle; slower, over days. | `createhorsepower:horse_crank` | ○ designed #461 |
+| tech | feed caged blazes | Mega Foundry: Create blaze burners on blaze cake under the hearth. | `create:burner` | ○ designed #462 |
+| magic | pipe Source to the burners | Mega Foundry: Sorcerer Blaze Burners fed from Source jars, four source tubes each to Seething. | `createarscompact:sorcerer_burner`, `ars_nouveau:source` | ○ designed #462 |
+| tech | burn star matter | Mega Foundry: star matter in its fuel port holds the hearth at Starfire (Pyrrhium coils later do it with no fuel, #448). | `celestech:stellar` | ○ designed #462 |
+| tech | wire the grid to it | Discharge Tower: any FE on its power ports, from Oritech cables, Crafts & Additions wire or the energy wires. | `oritech:power`, `createaddition:power` | ○ designed #463 |
+| magic | grow Resonance and pipe it in | Discharge Tower: Liquid Resonance from mana pools, Source jars or the grindstone, burned in Resonance Coils on its ports. | `botania:mana`, `ars_nouveau:source`, `create_enchantment_industry:resonance` | ○ designed #463 |
+| knowledge | catch a storm's lightning | Discharge Tower: a crown of lightning rods on its top; each storm strike delivers 1,024,000 FE, found with the forecast radar. | `weather2:storms` | ○ designed #463 |
+| tech | bounce lasers into it | Prism Array: Enderic Lasers routed by Laser Mirrors into the focus, a beam sink. | `oritech:machines` | ○ designed #464 |
+| build | aim a field of mirrors at the sun | Prism Array: a ring of mirrors under open sky, 32 FE/t each in clear midday sun, half in rain, none in a storm or at night. | `exile_frontier:reach_gates`, `weather2:storms` | ○ designed #464 |
+| tech | focus a far star | Prism Array: a star found by CelesTech's star radar, focused while nebula gas feeds the focus. | `celestech:stellar` | ○ designed #464 |
 
 ## Act 10: reach-hazards
 

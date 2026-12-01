@@ -828,3 +828,25 @@ Defaults for thin spot 5 of `terraria/bosses.md` (the invasion file's `leader`, 
    already a mid-boss); cinder pitch waits on #556. It needs Friends&Foes, and the Slag Regent's fall unlocks it.
 5. **The Gleaning's elder and the Eclipse's last elite wait for their invasions**: the elder's verb needs the Thief
    role and the stores target (#555), the elite's the Starborn and the Starwake. Each becomes a `verb` of its own then.
+
+## Reach gates test a quantity from any source (#1131)
+Each Reach gate (#461 to #464) tests a quantity delivered into it, read through one of Exile Core's shared measures,
+and never checks which machine delivered it. The plans are in `reach-gates.md`, and `problems.json` lists the roads
+(`reach-gates`). These defaults are balance numbers to tune in play, kept in one data file per gate
+(`data/exile_frontier/exile/reach_gates/<gate>.json`):
+
+1. **Great Flywheel: a 1.57 GJ store**, which is 65,536 su for two in-game days. Bearing friction takes the first
+   4,096 su, so a trickle never fills it. Slower sources fill it slower, so a paddock of horse cranks is a real road,
+   taking days.
+2. **Mega Foundry: every hearth position at Blazing or above for one in-game day**, read through `Heat`. Create's
+   blaze-burner level counts as a rung (Kindled is Hot, Seething is Blazing), so blaze burners and Sorcerer Blaze
+   Burners both count. #462 first said the Kiln opens on Starfire. #1131 lowers the gate to Blazing so that more
+   than star matter can open it. Starfire stays the foundry's lasting job.
+3. **Discharge Tower: one pulse of at least 16,384,000 FE (1.64 GJ)**, four layers of 4,096,000 FE. That is close to
+   the Flywheel's store, so neither grid's gate is cheaper. Each storm strike on the rod crown gives 1,024,000 FE,
+   and Resonance enters only through Resonance Coils at `ResonancePower`'s rate.
+4. **Prism Array: hold 1,024 FE/t-equivalent of light (one fully fed Enderic Laser) for a quarter day.** Each mirror
+   under open sky gives 32 FE/t-equivalent in clear sun from tick 3,000 to 9,000, half in rain and none in a storm or
+   at night, so 32 mirrors hold a focus through a clear midday.
+5. **The storm road's lens is knowledge** (reading the forecast and catching the lightning), and the sun road's lens
+   is build. `check_problems.py` has no weather lens, so none was added.
