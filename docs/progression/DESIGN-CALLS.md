@@ -3991,3 +3991,25 @@ demands") walked all 34 families. Calls taken as defaults:
    Exile Core's, the crossbow, bow and fishing rod to their Tinkers builds, the wooden shovel to a stick (it was only
    ever a handle) and the arrow to `#minecraft:arrows` (any arrow, Tinkers' included). Data, so a family adds a row
    when it cuts a part.
+
+## Gun forms on Create: Gunsmithing guns: damage and bullet speed per shot, the rest at build (#727; 2026-12-01)
+
+1. **A form's conditional damage and bullet speed now reach NTGL guns, shot by shot.** NTGL has no per-shot stat
+   event it reads back (`GunProjectileSpawnEvent` exists but is never posted), but each round joins the level before
+   its first tick and before the shot spends its ammo. Exile Tinkers' `compat/ntgl/NtglGuns.perShot` hooks that
+   (`EntityJoinLevelEvent`, no mixin): what the shooter's state adds over the build (`GunForm.beyondIdle`, read
+   through `ShotMemory.beyondBuild`) goes on the round's own damage multiplier and its velocity. So a Kickwell-lock
+   nailgun hits x1.6 in the air, a Patient barrel's first shot after a pause lands harder, and Endmark triples the
+   last round. NTGL shots now feed `ShotMemory`, so Sustained, Patient and Blooded read NTGL fire too.
+2. **The gap that stays: spread, fire rate, reload and added projectiles are build-time on NTGL guns.** NTGL reads
+   them from the gun's config before any round exists, and rewriting the stack's config each shot would fight the
+   client's own prediction of the shot. Their always-on parts are folded in at build, as before. The add-type stats
+   with no NTGL counterpart (ricochet, piercing, seeking, auto, ammo save, knockback, blowback) still do nothing on
+   a nailgun, gatling, blazegun or launcher; they are Iron's Arms components. The houses whose signature is one of
+   these (Sustained's steadier spray, Running's quicker cycling, Hurt's faster reload) are Iron's-only signatures.
+   Recorded in `docs/gun-forms.md`, Known limits.
+3. **Damage effects stay multipliers.** A flat damage add on a form would be dropped on NTGL rounds (their damage
+   multiplier scales the gun's own number); no form has one, and new forms should keep damage multiplicative.
+
+Tests: `GunFormTest.beyondIdleIsOnlyWhatTheShotAddsOverTheBuild` (exile-rules). GameTest written, not run (agent
+runs on hold): `CgsGunGameTest.kickwellNailgunHitsHarderInTheAir` (needs `-PwithGuns`).
