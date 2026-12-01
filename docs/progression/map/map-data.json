@@ -27327,13 +27327,9 @@
    "mods": 236
   },
   "ledger": {
-   "rows": 22325,
+   "rows": 22326,
    "byChange": {
-    "keep": 10344,
-
-   "rows": 22266,
-   "byChange": {
-    "keep": 10285,
+    "keep": 10345,
     "loot": 525,
     "cut": 5331,
     "hide": 2153,
