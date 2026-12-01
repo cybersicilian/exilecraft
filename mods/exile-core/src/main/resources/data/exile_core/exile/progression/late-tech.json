@@ -625,7 +625,9 @@
     {
       "id": "celestech:holotablet",
       "act": 8,
-      "change": "hide"
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55
     },
     {
       "id": "celestech:hyperadvanced_neural_visor",
@@ -3561,8 +3563,8 @@
     },
     {
       "id": "oritech:energy_pipe_connection",
-      "act": 7,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:energy_pipe_duct_block",
@@ -3672,8 +3674,8 @@
     },
     {
       "id": "oritech:framed_energy_pipe_connection",
-      "act": 7,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:framed_fluid_pipe",

@@ -8534,10 +8534,6 @@
       "required": false
     },
     {
-      "id": "celestech:holotablet",
-      "required": false
-    },
-    {
       "id": "celestech:ilmenite",
       "required": false
     },
