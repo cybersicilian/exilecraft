@@ -35962,14 +35962,6 @@
       "required": false
     },
     {
-      "id": "minetorio:blueprint",
-      "required": false
-    },
-    {
-      "id": "minetorio:blueprint_book",
-      "required": false
-    },
-    {
       "id": "minetorio:boiler",
       "required": false
     },
@@ -36054,23 +36046,11 @@
       "required": false
     },
     {
-      "id": "minetorio:copy_paste_tool",
-      "required": false
-    },
-    {
       "id": "minetorio:crude_oil_barrel",
       "required": false
     },
     {
       "id": "minetorio:crude_oil_deposit",
-      "required": false
-    },
-    {
-      "id": "minetorio:cut_paste_tool",
-      "required": false
-    },
-    {
-      "id": "minetorio:deconstruction_planner",
       "required": false
     },
     {
@@ -36667,10 +36647,6 @@
     },
     {
       "id": "minetorio:uranium_ore_deposit",
-      "required": false
-    },
-    {
-      "id": "minetorio:uranium_rounds_magazine",
       "required": false
     },
     {

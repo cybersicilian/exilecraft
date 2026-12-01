@@ -3735,9 +3735,10 @@ overrules it.
    `minetorio:mixing/light_oil_from_biodiesel`). The other is the well road: the pack's crude (`#c:crude_oil`, Act 7)
    gives MineTorio crude, `minetorio:mixing/crude_oil_from_oil`. Light oil is the strongest of its three fuels, so
    the farm road is a real choice, not a stopgap. Heavy oil has no road, since a third oil would add nothing new.
-4. **Construction robots only repair.** Blueprints, planners and ghosts stay cut (Create schematics are the blueprint
-   road), so a construction robot flies repair packs to whatever biters cracked within 55 blocks of its roboport.
-   **Ian's call** (#1336) if he wants MineTorio's blueprints back.
+4. **Construction robots repair and build.** *(Ian, #1336: "Bring blueprints back".)* A construction robot flies repair
+   packs to whatever biters cracked within 55 blocks of its roboport, and builds or takes down what a blueprint,
+   deconstruction planner or copy/cut-paste tool marks (Act 6, workbench). The upgrade planner stays cut: what it
+   upgrades (belts, inserters, assemblers) is cut.
 5. **The robots' bodies are in their own recipes.** The flying robot frame stays cut. Each robot is propellers, a
    lithium cell (lithium's role: the light cell), a precision mechanism and its tool: a brass hand for the logistic
    robot, super glue for the construction robot. One intermediate fewer.
@@ -3754,9 +3755,9 @@ overrules it.
    into guns: beside the arrow turret (racks), the coin turret (money) and the guardian beam turrets (held beams). The
    land mine fires only under a hostile; the claymore is directional. The laser turret runs on the grid with no ammo.
    The artillery turret hunts nests on its own out to 224 blocks; Create Big Cannons are built and aimed by hand.
-9. **Two magazines.** The firearm magazine is lead bullets (lead's role) in an iron case. The piercing magazine wraps
-   it in steel, and its verb is getting through a big biter's flat armour. Uranium rounds stay cut, since they'd only
-   be a bigger number (rule 2). **Ian's call** (#1336).
+9. **Three magazines.** The firearm magazine is lead bullets (lead's role) in an iron case. The piercing magazine wraps
+   it in steel, and its verb is getting through a big biter's flat armour. *(Ian, #1336: "Add uranium rounds".)* The
+   uranium magazine (Act 8, two uranium ingots round a piercing magazine) is the round for behemoths.
 10. **Turret XP is inert.** MineTorio turrets store their kills' XP and offer it to players. Exile Core's
     `VanillaXpRemoval` cancels the change, so the screen gives nothing (rule 8). No hook is needed, but #1335 checks it.
 
@@ -3785,9 +3786,9 @@ nothing new to craft, no new art, MineTorio's own sounds. Hooks in
    so never onto a roof or through a built floor, and never through MineTorio's concrete even buried two blocks down.
    Concrete stays the verb that stops burrowers outright: open yards between machines, and the marching burrowers'
    own tunnels. Whether only concrete should stop eruptions is Ian's (#1328; one tag to empty).
-4. **The biter dimension is a midnight hive that hunts.** Its biomes are the Overworld's, so nothing is a biome
-   override: the pack data pack pins its dimension type at midnight (`fixed_time` 18000, #1328 for the alternative),
-   and the client gives its effects id (never registered by MineTorio) a hive sky: no clouds, fog solid at 40 blocks,
+4. **The biter dimension is a hive that hunts.** Its biomes are the Overworld's, so nothing is a biome
+   override. Its day turns as the Overworld's (Ian, #1328: "Normal day cycle"; a midnight pin was tried and dropped,
+   so MineTorio's solar panels work there), and the client gives its effects id (never registered by MineTorio) a hive sky: no clouds, fog solid at 40 blocks,
    the colour of old blood, biter and worm calls all round. After a 2-minute grace the hive hears the player: a Queen
    or Overmind with nothing to fight within 48 blocks (growing 8 a minute to 160) screeches and comes; crouching
    halves the range. The bosses' own fights are unchanged (fair: their tells and bars), and the screech says one is
@@ -3816,7 +3817,7 @@ dictates throughput" and "some sort of world generation cue to indicate it far e
    move. That needs a reserve account per miner (saved data, as the cut node strain had), about a hundred lines.
 4. **One miner to a patch.** A miner whose column overlaps a loaded miner's column is refused, so two miners can't
    double one deposit.
-5. **Deposits from the Frontier out, with a tell.** One chunk in 128 per ore (11 ores), 4-6 veins of size 24 at the
+5. **Deposits from the Frontier out, with a tell.** One chunk in 64 per ore (Ian: "Deposits commoner"; was 128) (11 ores), 4-6 veins of size 24 at the
    ore's own depths, held to the Frontier ring or the ore's own ring if farther (diamond: Hardlands; nickel: Outlands);
    the tell is a host-rock boulder with the ore showing through, sunk into the ground. All pack blocks (cobblestone,
    stone, cobbled deepslate, deepslate, the ore), so no new art. The Nether gets none (its heightmap is the roof).
@@ -3859,3 +3860,19 @@ glowing critter, spore hazard). Built in Exile Wilderness (`docs/biomes.md`, "Fo
    vanilla's mooshroom renamed and retextured (two mixins put foxfire on its back and in its shear drops).
 5. **Untested.** Compiled only; Ian boots. The climate box (how common the hollows are) and underground Spore Cow
    spawning are the things to watch.
+
+## Ian's factory-sim calls (#1336, #1328, #1271; 2026-11-30)
+
+Answered by question card; built where data, in lanes where code.
+
+1. **One radar** (#1336): "Let's merge all the radars together please. Let's use Create Things and Misc's as the
+   base." MineTorio's radar and Terra Curio's worn radar fold into Create Things and Misc's radar (its own section).
+2. **Poles stay cut** (#1336): MineTorio's machines take FE from the pack's wires.
+3. **Blueprints back** (#1336): blueprint, blueprint book, deconstruction planner, copy and cut-paste tools at Act 6
+   (paper or a book, an electron tube and a dye each); construction robots build with them.
+4. **Uranium rounds** (#1336): Act 8, Engineering 55.
+5. **Any built floor stops an eruption** (#1328), as built.
+6. **The biter dimension keeps a normal day** (#1328): the `fixed_time` override is removed; the hive sky, fog,
+   sounds and hunt stay.
+7. **Miners never drain** (#1271), as built. **The player picks the ore** (its own section). **Deposits commoner:**
+   one chunk in 64 per ore (was 128).

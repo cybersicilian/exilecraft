@@ -273,13 +273,19 @@
     },
     {
       "id": "minetorio:blueprint",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:blueprint_book",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:body",
@@ -422,8 +428,11 @@
     },
     {
       "id": "minetorio:copy_paste_tool",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:crude_oil_barrel",
@@ -437,8 +446,11 @@
     },
     {
       "id": "minetorio:cut_paste_tool",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:decider_combinator",
@@ -450,8 +462,11 @@
     },
     {
       "id": "minetorio:deconstruction_planner",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 38,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:defender_capsule",
@@ -1501,8 +1516,11 @@
     },
     {
       "id": "minetorio:uranium_rounds_magazine",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:workbench"
     },
     {
       "id": "minetorio:used_up_uranium_fuel_cell",

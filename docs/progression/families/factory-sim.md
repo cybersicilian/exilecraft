@@ -106,7 +106,7 @@ So the bot network and the base defence came back from the cut list (below, and 
 | --- | --- |
 | Belts, underground belts, splitters, inserters | Create (0-6), lane belts (7+) |
 | Rails, trains, stops, signals, wagons | Create trains, Steam 'n' Rails |
-| Blueprints, planners, ghosts, the flying robot frame, personal roboports | Create schematics, Schematic Energistics; the robots' own recipes carry their body; armor is gear (rule 6) |
+| The upgrade planner, the flying robot frame, personal roboports | nothing left to upgrade; the robots' own recipes carry their body; armor is gear (rule 6) |
 | Poles, substations, boilers, steam engines and turbines, solar, accumulators, heat pipes, nuclear, power switch | Crafts & Additions, Oritech (its big solar panel is the solar road), the energy wires, FE breakers (#1117). Every MineTorio machine takes FE straight into its own side, so no pole is needed; a pole would also give FE out, a second wireless carrier beside the wires |
 | Pumpjack, refinery, chemical plant, barrels, oil, sulfur, plastic | Oritech's refinery and oil springs, TFMG |
 | Drills, furnaces, ore patches and deposits, offshore pump | Satiscraftory miners on rich deposits (#1271), Create, the ore table; infinite water waits for Act 7 |
@@ -266,9 +266,7 @@ checked with `ModList`), so the pack runs the same without it.
   Only through earth (`#exile_legends:burrowable`), never through MineTorio's concrete, even buried two blocks under
   (`#exile_legends:stops_burrowers`); with nowhere open they march in. Concrete stays the counter, as it stops the
   marching burrowers' own tunnels.
-- **The dread dimension.** The pack data pack overrides MineTorio's dimension type
-  (`datapacks/exile-progression/data/minetorio/dimension_type/biter_dimension.json`) with `fixed_time` 18000: always
-  midnight. Its effects id, which MineTorio never registered, is now the hive's (`raids/client/DreadSky`): no clouds,
+- **The dread dimension.** Its day turns normally (Ian, #1328: no midnight pin, so solar panels work there). Its effects id, which MineTorio never registered, is now the hive's (`raids/client/DreadSky`): no clouds,
   thick fog solid at 40 blocks, the colour of old blood, and biter and worm calls all round. The hive hunts
   (`raids/DreadHunt`): after two minutes inside, a Queen or Overmind (`#exile_legends:hunters`) with nothing to fight
   that hears the player (48 blocks, growing 8 a minute to 160; half while crouching) screeches and comes for them.
@@ -314,10 +312,11 @@ are mended by a repair pack or a construction robot.
 | Roboport, logistic and construction robots, five logistic chests | 6 | Engineering bench (5x3) for the port, workbench for the rest, Engineering 38 | Fly items and mends anywhere in a square, with no track | 50 kW idle, recharge up to 4 MW (2,000 FE/t) | Create packages and frogports (addressed, along chains), AE2 (stored as data) |
 | Laser turret | 6 | Engineering bench (5x3), Engineering 38 | Turn the grid into a wall's guns | 8,000 FE a shot from a 2 MJ store | Guardian beam turrets |
 | Artillery turret, shell, remote | 7 | Engineering bench (5x3) for the turret, Engineering 46 | Clear nests from home: fires by itself at nests and worms out to 224 blocks | Shells by item handler; no power | Create Big Cannons (you build and aim), Superb Warfare's mortar (over the wall) |
+| Blueprint, book, deconstruction planner, copy and cut-paste tools (Ian, #1336) | 6 | Workbench, Engineering 38 | Have the bots build, tear down or move a layout | Construction robots and the logistic network's chests | Create schematics and the schematicannon (you place the cannon and feed it) |
+| Uranium magazine (Ian, #1336) | 8 | Workbench, Engineering 55 | Stop a behemoth | Item handler | Piercing magazine (Act 5) |
 
 **Still cut.** Electric poles and substations (the wires carry FE), the flying robot frame (the robots' recipes carry
-their body: propellers, a lithium cell, a precision mechanism), blueprints, planners and personal roboports (construction
-robots repair only), uranium rounds (a number), hand guns, the hand flamethrower and its ammo, cannon shells, vehicles.
+their body: propellers, a lithium cell, a precision mechanism), the upgrade planner and personal roboports, hand guns, the hand flamethrower and its ammo, cannon shells, vehicles.
 MineTorio's oil fluids stay unpumped; the two mixing recipes are their only source.
 
 **Not verified in game** (the game-slot hold): every line of #1335.
