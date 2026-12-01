@@ -49,6 +49,14 @@ ${mod_name}, made in Modlab.
 # No ordering against Paragliders: ParCool loads before it and Core before ParCool, so "after Paragliders" was a cycle
 # that stopped the pack at load. Core's renames of its Zelda names are a top pack instead (compat/TopPacks).
 
+# Incubation's empty nests must exist before Exile Core registers a filled nest for every bird's egg (compat/incubation, #599).
+[[dependencies.${mod_id}]]
+    modId="incubation"
+    type="optional"
+    versionRange="[5.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # ParCool posts its stamina-type event from its constructor, so Exile Core must be constructed first (compat/movement).
 [[dependencies.${mod_id}]]
     modId="parcool"

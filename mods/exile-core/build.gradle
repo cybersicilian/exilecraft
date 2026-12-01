@@ -61,6 +61,7 @@ neoForge {
                 withChemLib: ['chemlib'],
                 withAe2: ['ae2', 'guideme'],
                 withIntegratedFarming: ['create', 'create_dragons_plus', 'create_integrated_farming'],
+                withIncubation: ['incubation', 'blueprint'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -129,6 +130,14 @@ tasks.register('createPonder', Copy) {
 }
 
 dependencies {
+    // Incubation 5.0.2 (project A4Xrv60A) and Blueprint 8.2.0 (VsM5EDoI), as pinned: every bird nests (#599,
+    // compat/incubation). In the dev run only with -PwithIncubation (runs BirdNestGameTest).
+    compileOnly 'maven.modrinth:A4Xrv60A:4iwA7bGH'
+    compileOnly 'maven.modrinth:VsM5EDoI:FHOjk8Ez'
+    if (project.hasProperty('withIncubation')) {
+        localRuntime 'maven.modrinth:A4Xrv60A:4iwA7bGH'
+        localRuntime 'maven.modrinth:VsM5EDoI:FHOjk8Ez'
+    }
     // Pack-pinned AstikorCarts, optional for the cart integration GameTest.
     if (project.hasProperty('withAstikor')) localRuntime 'maven.modrinth:mnLFouB0:JtPCk233'
     // Match the pack's pinned Neo Tinkers and Neo Mantle for the crucible integration GameTest.

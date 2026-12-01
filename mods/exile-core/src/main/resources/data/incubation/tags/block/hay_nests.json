@@ -1,0 +1,121 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:hay_alexsmobs_emu_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_duckling_duck_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_enderzoology_owl_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_bald_eagle_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_blue_jay_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_cardinal_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_cassowary_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_crow_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_dodo_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_flaminco_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_gull_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_hummingbird_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_parrot_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_penguin_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_potoo_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_quackling_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_raven_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_roadrunner_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_shoebill_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_soul_vulture_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_sparrow_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_sunbird_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_toucan_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_vulture_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_friendsandfoes_penguin_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_naturalist_duck_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_naturalist_ostrich_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_spawn_booby_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_species_birt_nest",
+      "required": false
+    }
+  ]
+}

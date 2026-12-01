@@ -4434,3 +4434,23 @@ material-role collisions and metal gates (#1386), pack-material and element-name
    Delights' at Act 2) and the smoked ham (Act 0) feed the early kitchen. Making them wait for an Act 5 item would leave
    a hole, so they stay unspiced. The gate is soft (rule 12): the pestle works at any act, and the ledger's act and
    level are where the dish belongs.
+
+## Every bird nests (#599; 2026-12-01)
+
+Incubation's nests extended from chickens to every bird in the Systema (class Aves, 32 entities today) by
+`compat/incubation/BirdNests`, from the plan `tools/bestiary/gen_bird_eggs.py` writes (`exile/nests/birds.json`).
+
+1. **No Animal mixin.** The issue's sketch made every `Animal` a Blueprint `EggLayer`; that makes every animal an egg
+   layer to any code that asks. Instead a bird gets Exile Core's own `NestGoal`, which does what Incubation's
+   `LayEggInNestGoal` does through Incubation's public nest API. Chickens and Autumnity's turkey (already `EggLayer`s)
+   keep Incubation's goal. Other animals get nothing.
+2. **Which egg.** The bird's mod's own egg where it ships one (10: chicken, Autumnity turkey, Alex's emu, both ducks,
+   Ender Zoology owl, Friends&Foes penguin, Naturalist ostrich, Spawn booby, Species birt); otherwise a kin's of the same
+   binomial (Naturalist's turkey lays Autumnity's turkey egg); otherwise an Exile Core egg drawn for the species
+   (Ian's card, 2026-11-29): 21 eggs, real shell colours and markings, invented birds by their lore (soul vulture
+   soul-cyan, sunbird gold). Naturalist's bird is the cardinal, Twilight's tiny bird the sparrow, Alex's seagull the gull.
+3. **Exile Core eggs are eggs.** Plain items in `#c:eggs`, so every egg recipe takes them; no throwing, no new food.
+4. **Nests hatch when the bird is fed.** A bird in love that reaches a nest of its own eggs hatches one into a chick of
+   its species and spends the feeding. Birds that take no food (the parrot) lay but don't hatch.
+5. **Nests are block states,** as Incubation's are: `exile_core:{hay,twig}_<egg>_nest` have no item, drop the empty
+   nest, and sit in `#incubation:hay_nests`/`twig_nests` (so hoes mine them). One ledger row covers them.

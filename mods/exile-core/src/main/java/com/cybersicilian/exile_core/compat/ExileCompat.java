@@ -73,6 +73,9 @@ public final class ExileCompat {
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                     e.register(com.cybersicilian.exile_core.compat.mysticalagriculture.MysticalCropsGameTest.class));
         }
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.incubation.BirdNests.MODID)) {
+            com.cybersicilian.exile_core.compat.incubation.BirdNests.init(modBus, game);   // every bird nests (#599)
+        }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);

@@ -1,0 +1,89 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:bald_eagle_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:blue_jay_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:cardinal_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:cassowary_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:crow_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:dodo_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:flaminco_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:gull_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:hummingbird_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:parrot_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:penguin_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:potoo_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:quackling_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:raven_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:roadrunner_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:shoebill_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:soul_vulture_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:sparrow_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:sunbird_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:toucan_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:vulture_egg",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:twig_alexsmobs_emu_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_duckling_duck_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_enderzoology_owl_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_bald_eagle_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_blue_jay_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_cardinal_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_cassowary_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_crow_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_dodo_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_flaminco_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_gull_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_hummingbird_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_parrot_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_penguin_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_potoo_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_quackling_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_raven_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_roadrunner_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_shoebill_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_soul_vulture_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_sparrow_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_sunbird_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_toucan_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_vulture_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_friendsandfoes_penguin_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_naturalist_duck_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_naturalist_ostrich_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_spawn_booby_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:twig_species_birt_nest",
+      "required": false
+    }
+  ]
+}
