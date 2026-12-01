@@ -10651,24 +10651,24 @@
     },
     {
       "id": "mysticalagradditions:dragon_egg_chunk",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:dragon_egg_crux",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:dragon_scale",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:end_inferium_ore",
@@ -10682,10 +10682,10 @@
     },
     {
       "id": "mysticalagradditions:gaia_spirit_crux",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:imperium_apple",
@@ -10738,10 +10738,10 @@
     },
     {
       "id": "mysticalagradditions:insanium_block",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:insanium_coal",
@@ -10755,17 +10755,17 @@
     },
     {
       "id": "mysticalagradditions:insanium_essence",
-      "act": 9,
+      "act": 10,
       "change": "recipe",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:insanium_farmland",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:insanium_gemstone",
@@ -10864,17 +10864,17 @@
     },
     {
       "id": "mysticalagradditions:nether_star_crux",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:nether_star_shard",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagradditions:neutronium_crux",
@@ -10925,10 +10925,10 @@
     },
     {
       "id": "mysticalagradditions:supremium_paxel",
-      "act": 8,
+      "act": 10,
       "change": "recipe",
       "skill": "farming",
-      "level": 60
+      "level": 75
     },
     {
       "id": "mysticalagradditions:tertium_apple",
@@ -10954,10 +10954,10 @@
     },
     {
       "id": "mysticalagradditions:withering_soul",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:absorption_i_augment",
@@ -10993,17 +10993,17 @@
     },
     {
       "id": "mysticalagriculture:adamant_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:adamant_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:air_agglomeratio",
@@ -11684,17 +11684,17 @@
     },
     {
       "id": "mysticalagriculture:chromatic_compound_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:chromatic_compound_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:cinderite_crop",
@@ -11726,17 +11726,17 @@
     },
     {
       "id": "mysticalagriculture:cinderslime_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:cinderslime_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:cloggrum_crop",
@@ -12041,10 +12041,10 @@
     },
     {
       "id": "mysticalagriculture:diamond_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:diamond_scythe",
@@ -12053,10 +12053,10 @@
     },
     {
       "id": "mysticalagriculture:diamond_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:diamond_sickle",
@@ -12101,24 +12101,24 @@
     },
     {
       "id": "mysticalagriculture:dragon_egg_crop",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:dragon_egg_essence",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:dragon_egg_seeds",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:duratium_crop",
@@ -12129,17 +12129,17 @@
     },
     {
       "id": "mysticalagriculture:duratium_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:duratium_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:dye_agglomeratio",
@@ -12206,17 +12206,17 @@
     },
     {
       "id": "mysticalagriculture:echo_shard_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:echo_shard_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:electrum_crop",
@@ -12377,17 +12377,17 @@
     },
     {
       "id": "mysticalagriculture:energite_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:energite_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:energized_steel_crop",
@@ -12745,24 +12745,24 @@
     },
     {
       "id": "mysticalagriculture:gaia_spirit_crop",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:gaia_spirit_essence",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:gaia_spirit_seeds",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:ghast_crop",
@@ -12887,17 +12887,17 @@
     },
     {
       "id": "mysticalagriculture:gravitite_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:gravitite_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:guide_book",
@@ -12960,17 +12960,17 @@
     },
     {
       "id": "mysticalagriculture:hepatizon_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:hepatizon_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:honey_agglomeratio",
@@ -13777,17 +13777,17 @@
     },
     {
       "id": "mysticalagriculture:manyullyn_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:manyullyn_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:marble_crop",
@@ -14001,24 +14001,24 @@
     },
     {
       "id": "mysticalagriculture:nether_star_crop",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:nether_star_essence",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:nether_star_seeds",
-      "act": 9,
+      "act": 10,
       "change": "keep",
       "skill": "farming",
-      "level": 65
+      "level": 75
     },
     {
       "id": "mysticalagriculture:netherite_crop",
@@ -14029,17 +14029,17 @@
     },
     {
       "id": "mysticalagriculture:netherite_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:netherite_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:nethersteel_crop",
@@ -14268,17 +14268,17 @@
     },
     {
       "id": "mysticalagriculture:platinum_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:platinum_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:poison_resistance_augment",
@@ -14630,17 +14630,17 @@
     },
     {
       "id": "mysticalagriculture:queens_slime_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:queens_slime_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:rabbit_crop",
@@ -14732,17 +14732,17 @@
     },
     {
       "id": "mysticalagriculture:refined_radiance_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:refined_radiance_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:regalium_crop",
@@ -14992,17 +14992,17 @@
     },
     {
       "id": "mysticalagriculture:shadow_steel_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:shadow_steel_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:sheep_crop",
@@ -15569,10 +15569,10 @@
     },
     {
       "id": "mysticalagriculture:supremium_block",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:supremium_boots",
@@ -15636,17 +15636,17 @@
     },
     {
       "id": "mysticalagriculture:supremium_essence",
-      "act": 8,
+      "act": 9,
       "change": "recipe",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:supremium_farmland",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:supremium_fishing_rod",
@@ -15762,17 +15762,17 @@
     },
     {
       "id": "mysticalagriculture:terrasteel_essence",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:terrasteel_seeds",
-      "act": 8,
+      "act": 9,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 65
     },
     {
       "id": "mysticalagriculture:tertium_axe",
