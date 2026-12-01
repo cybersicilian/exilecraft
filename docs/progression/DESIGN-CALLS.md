@@ -4599,7 +4599,7 @@ and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK
 6. **Pet gear is not rule 6.** Kobeko armor, including the iron, gold, diamond and netherite sets, stays as pet
    gear, gated by its metal's act.
 7. **Kill coins by act** (silver, gold, platinum), and only for player kills, as the bosses pay.
-8. **Each monster spawns once per anchor (upstream).** An anchor spawns its monster when its chunk generates, and the
+8. **Each monster spawns once per anchor; bounties are the only repeat (Ian, 2026-12-01: "Bounties only").** An anchor spawns its monster when its chunk generates, and the
    monster is persistent. Nothing respawns it. There is at most one anchor per 60x60-chunk cell, where the biome and
-   ring fit, so there are several of each species across the world. Repeat hunts will come from bounties: upstream's
-   slay quests already spawn a fresh target, and #1472 turns them into bounties.
+   ring fit, so there are several of each species across the world. Anchors never respawn. Repeat hunts come only from bounties:
+   upstream's slay quests already spawn a fresh target, and #1472 turns them into bounties.
