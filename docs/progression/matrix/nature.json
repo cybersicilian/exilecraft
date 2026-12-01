@@ -140,18 +140,6 @@
           ]}
       }
     },
-    "enhancedcelestials": {
-      "name": "Enhanced Celestials",
-      "subsystems": {
-        "lunar_events": {"name": "Lunar events (blood, blue, harvest and super moons)", "pillar": "survive", "act": 0,
-          "role": "Random overworld nights change the night: a blood moon doubles monster spawns and blocks sleep, a harvest moon gives better harvests; the blue moon's chest luck is emptied (fit: #613).",
-          "leaf": "A night event; nothing is made from it.",
-          "takes": [
-            {"from": "minecraft:mobs", "via": "host", "what": "blood moons raise the overworld's monster spawns"},
-            {"from": "minecraft:farming", "via": "host", "what": "harvest moons improve crop harvests"}
-          ]}
-      }
-    },
     "autumnity": {
       "name": "Autumnity",
       "subsystems": {
@@ -185,11 +173,36 @@
             {"from": "minecraft:nether", "via": "material", "what": "a soul torch from soul soil (Act 4)", "optional": true}
           ]}
       }
+    },
+    "enhancedcelestials2core": {
+      "name": "Enhanced Celestials 2: Core",
+      "subsystems": {
+        "lunar_events": {"name": "The lunar event engine", "pillar": "survive", "act": 0,
+          "role": "The pack's night-event engine (#458): on some clear overworld nights one lunar event runs, forecast ahead, and Exile Core's three quiet nights share the same forecast.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "overworld nights under a clear sky"}
+          ]}
+      }
+    },
+    "enhancedcelestials2defaultlunarevents": {
+      "name": "Enhanced Celestials 2: Default Lunar Events",
+      "subsystems": {
+        "moons": {"name": "Lunar events (blood, blue, harvest and super moons)", "pillar": "survive", "act": 0,
+          "role": "Random overworld nights change the night: a blood moon doubles monster spawns and blocks sleep, a harvest moon gives better harvests; the blue moon's chest luck is emptied (fit: #613).",
+          "leaf": "A night event; nothing is made from it.",
+          "takes": [
+            {"from": "enhancedcelestials2core:lunar_events", "via": "hook", "what": "the engine picks and forecasts each event"},
+            {"from": "minecraft:mobs", "via": "host", "what": "blood moons raise the overworld's monster spawns"},
+            {"from": "minecraft:farming", "via": "host", "what": "harvest moons improve crop harvests"}
+          ]}
+      }
     }
   },
   "excluded": {
     "coroutil": "Library for Weather, Storms & Tornadoes.",
     "cucumber": "Library for Mystical Agriculture.",
-    "blueprint": "Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden."
+    "blueprint": "Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden.",
+    "enhancedcelestials": "Left the pack on 2026-11-30 (ROSTER): Enhanced Celestials 6 was replaced by Enhanced Celestials 2's Core and Default Lunar Events, placed above.",
+    "manure": "Not in the pack: Serilum's Manure is not installed (only its library, Collective, names the item in its bundled lang). Livestock manure is Exile Core's night soil (exile_core:body)."
   }
 }

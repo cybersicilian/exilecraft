@@ -13,11 +13,6 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 
 | Consumer | Supplier | Recipes | Example parts |
 | --- | --- | --- | --- |
-| createframed | alexscaves | 32 | `alexscaves:radon_lamp_black`, `alexscaves:radon_lamp_blue`, `alexscaves:radon_lamp_brown`, `alexscaves:radon_lamp_cyan` |
-| alexscaves | createframed | 16 | `createframed:framed_radon_lamp_black`, `createframed:framed_radon_lamp_blue`, `createframed:framed_radon_lamp_brown`, `createframed:framed_radon_lamp_cyan` |
-| meadow | garnished | 8 | `#c:cheese` |
-| seeddelight | expandeddelight | 6 | `#c:foods/milk` |
-| brewery | garnished | 4 | `#farm_and_charm:flour` |
 
 ## Excluded
 
@@ -28,6 +23,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `almostunified` | materials | Library and config only: it folds duplicate materials into the canonical item; no content of its own. |
 | `apothic_attributes` | gear | Attribute library (crit, life steal, armour pierce) that affixes and gems roll on; its potion effects ride on Core's alchemy flasks. No items of its own. |
 | `apothic_spawners` | gear | Spawner module cut by config (#49): runes and modifiers removed, spawners stay fixed. Inert; may leave the manifest. |
+| `ars_elemental` | ars | Not a mod in the pack: Not Enough Glyphs registers four glyphs under this namespace (arc and homing projectile and their propagators). Counted under not_enough_glyphs:glyphs. |
 | `better_material` | materials | All content cut (material scrap, auto tuff); its tuff crushing override goes back to Create's. |
 | `betterdeserttemples` | bosses | All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour. |
 | `betterwitchhuts` | bosses | All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour. |
@@ -54,14 +50,19 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `cumulus_menus` | aether | Embedded in the Aether: its title-screen menus. |
 | `curios` | storage | Library: the accessory and back slots (the backpack is worn there); no items of its own. |
 | `deep_aether` | aether | Not in the pack: only ids named by Integrated Aether's and Ascended Quark's optional data; all hidden. |
+| `enhancedcelestials` | nature | Left the pack on 2026-11-30 (ROSTER): Enhanced Celestials 6 was replaced by Enhanced Celestials 2's Core and Default Lunar Events, placed above. |
 | `exile_compat` | exile | Mixin patches between other mods; no content. |
 | `exile_lens` | exile | Dev-only screenshot client; not in the pack. |
 | `extendedwrenches` | create-core | All content cut: a second wrench; Create's wrench is the one (wave 3). |
 | `fastitemframes` | decor | Cut: Botania declares it incompatible (#881); vanilla item frames stay. |
 | `fragmentum` | depths | Library for Aquamirae. |
+| `frameworks` | frameworks | Not a mod: the ledger's namespace for the framework rulings (#139). Their owners are placed where they live: create:fluids (fluid transport), tconstruct:smeltery (molten metals), chemlib:elements (gases as fluids), create_dragons_plus:fan_types (the dye fluid) and supplementaries:soap (clearing colour). |
 | `frogport_overhaul` | create-core | No items: it reworks how Create's frogports behave (counted under create:packages). |
+| `ftblibrary` | frameworks | Library for FTB Ultimine; its two items are technical and hidden. |
 | `guideme` | magic | Guide library for AE2; its item is hidden. |
 | `hapi` | fauna | Library for Hybrid Birds. |
+| `immersive_armors` | gear | Its ten sets come in as Exile Tinkers prefabs and look templates (rule 6, #1007): its own pieces are hidden and their recipes removed, and the jar stays for the models. Counted under exile_tinkers:modifiers. |
+| `immersive_portals_core` | bosses | Left the pack (Ian, 2026-11-30, #1228; ROSTER, Not added on purpose): its see-through doorways cost every player all the time. Exile Core's SeeThroughPortals stays as the extension point and returns empty, so the Descent takes its plain-teleport fallback. |
 | `infiniverse` | ars | Dimension library bundled in the Ars jar; registers no content (the planarium that used it is cut). |
 | `integrated_api` | aether | Library for Integrated Aether's structures; no content of its own. |
 | `irons_lib` | magic | Library for Iron's Spells; its two blocks are Patreon cosmetics and cut. |
@@ -69,6 +70,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `jd_resource_nodes` | factory-sim | Cut with its mod (Ian, 2026-11-30: "Universally, I don't like the ore system in the vision of the mod I have"); its ledger rows stay as cuts. Satiscraftory's miners read real ore instead (#1271). |
 | `lithostitched` | bosses | World generation library; no content. |
 | `mantle` | gear | Neo Mantle: library for Neo Tinkers'; no content. |
+| `manure` | nature | Not in the pack: Serilum's Manure is not installed (only its library, Collective, names the item in its bundled lang). Livestock manure is Exile Core's night soil (exile_core:body). |
 | `mechanicals` | create-core | Library (Mechanicals Lib) for Create Mechanical Extruder; its one item is hidden. |
 | `mint_lib` | fishing | library for Better Fishtanks |
 | `modonomicon` | vitae | Library for Neo Vitae's guide book (Scriptura Vitae); the book stays until the Ledger holds it. |

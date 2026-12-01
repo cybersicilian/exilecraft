@@ -52,6 +52,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `complicated_bees:mellarium` | `alloyed:alloys` | bronze plates | 6 recipes, e.g. `#c:ingots/steel`, `#c:plates/bronze`, `#c:plates/steel` |
 | OK | `computercraft:colour` | `create:processing` | a precision mechanism | 36 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
 | OK | `computercraft:computers` | `create:processing` | an electron tube for the logic | 36 recipes, e.g. `#c:plates/brass`, `#c:plates/iron`, `create:electron_tube` |
+| OK | `crabbersdelight:crab_trap` | `farmersdelight:kitchen` | a safety net in the trap | 18 recipes, e.g. `#c:foods/onion`, `#c:foods/tomato`, `farmersdelight:cooked_rice` |
 | OK | `create:contraptions` | `simulated:vehicles` | a symmetric sail turns back into a Create sail | 8 recipes, e.g. `simulated:incomplete_engine_assembly`, `simulated:incomplete_gyroscopic_mechanism`, `simulated:white_symmetric_sail` |
 | OK | `create:food` | `create_confectionery:decor` | chocolate bricks melt back into chocolate | 5 recipes, e.g. `create_confectionery:chocolate_bricks`, `create_confectionery:chocolate_bricks_slab`, `create_confectionery:chocolate_bricks_stairs` |
 | OK | `create:palette` | `createframed:framed_glass_and_cardboard` | dyed cardboard and stained framed glass wash back to Create's plain ones | 14 recipes, e.g. `#createframed:dyed_bound_cardboard_blocks`, `#createframed:dyed_cardboard_blocks`, `#createframed:horizontal_stained_framed_glass` |
@@ -150,7 +151,9 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `garnished:kitchen` | `expandeddelight:crops` | peanuts, garnished and in the shining dish | 4 recipes, e.g. `expandeddelight:peanut` |
 | OK | `garnished:kitchen` | `farmersdelight:kitchen` | apple cider, cooked rice | `garnished:integration/glow_ink_roll` (Act 1 into Act 3) |
 | OK | `gnkinetics:gears` | `create:kinetics` | Create shafts and cogwheels | `gnkinetics:crafting/cogstone` (Act 0 into Act 1) |
+| OK | `goety:altar` | `goetydelight:kitchen` | an ectoplasmic melon cuts into ectoplasm and ice; a dish is the offering in the Vizier's ritual | 6 recipes, e.g. `goetydelight:creamy_berry_fish_paste_dumpling_with_chocolate_sauce`, `goetydelight:ectoplasmic_melon` |
 | OK | `goety:spells` | `create:kinetics` | a deployer or a mechanical piston in the bombardment, earth punch and magma bomb foci | 12 recipes, e.g. `create:deployer`, `create:mechanical_piston` |
+| OK | `goetydelight:kitchen` | `goety:necromancy` | ectoplasm, mystic cores, cursed metal, ice cubes, snap warts and quick-growing seeds | 110 recipes, e.g. `#c:ice_cube`, `#c:marble`, `goety:animation_core` |
 | OK | `hearth_and_timber:timber` | `alpinewhispers:biomes` | arolla pine planks, slabs and stripped logs | 14 recipes, e.g. `alpinewhispers:arolla_pine_planks`, `alpinewhispers:arolla_pine_slab`, `alpinewhispers:stripped_arolla_pine_log` |
 | OK | `hearth_and_timber:timber` | `beachparty:beach` | palm planks, slabs and stripped logs | 14 recipes, e.g. `beachparty:palm_planks`, `beachparty:palm_slab`, `beachparty:stripped_palm_log` |
 | OK | `hearth_and_timber:timber` | `bloomingnature:biomes` | each Blooming Nature wood's planks, slabs and stripped logs make its beams, boards, pillars and railings | 152 recipes, e.g. `bloomingnature:aspen_planks`, `bloomingnature:aspen_slab`, `bloomingnature:baobab_planks` |
@@ -179,6 +182,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `merequester:requester` | `ae2:spatial` | the wireless receiver in the wireless terminal (Act 9) | 6 recipes, e.g. `#ae2:illuminated_panel`, `#ae2:interface`, `ae2:crafting_accelerator` |
 | OK | `minetorio:turrets` | `create:processing` | a precision mechanism and cogwheels; a fluid tank and pipe in the flamethrower | 76 recipes, e.g. `#c:ingots/brass`, `#c:plates/iron`, `#c:plates/obsidian` |
 | OK | `minetorio:turrets` | `createaddition:power` | capacitors in the laser turret (Act 6) | 20 recipes, e.g. `#c:wires/copper`, `createaddition:capacitor` |
+| OK | `modulargolems:golems` | `create:processing` | parts assembled on a Create line with cogwheels, a wrench and precision mechanisms; andesite alloy, brass and zinc as golem metals | 276 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:plates/brass` |
 | OK | `naturalist:animals` | `accdelight:dishes` | gloom cut and vesper strips render to fat | 4 recipes, e.g. `accdelight:gloom_cut`, `accdelight:vesper_strips` |
 | OK | `naturalist:animals` | `amcdelight:dishes` | blubber and game cuts render to fat on the cutting board | 6 recipes, e.g. `amcdelight:blubber`, `amcdelight:game_cut`, `amcdelight:predator_cut` |
 | OK | `not_enough_glyphs:glyphs` | `ars_nouveau:source` | essences in every glyph recipe | 22 recipes, e.g. `ars_nouveau:abjuration_essence`, `ars_nouveau:air_essence`, `ars_nouveau:conjuration_essence` |
@@ -195,7 +199,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `oritech:machines` | `createaddition:power` | every coil is wound from a Crafts & Additions copper spool (weave) | `oritech:assembler/magnet` (Act 3 into Act 7) |
 | OK | `oritech:machines` | `createbiomass:biofuel` | bio-pellets for biopolymer (one biomass line) | 1 recipes, e.g. `createbiomass:bio_pellet` |
 | OK | `oritech:machines` | `tfmg:industry` | fireproof bricks line the powered furnace and the foundry (weave) | `exile_core:mechanical/oritech/crafting/foundry` (Act 1 into Act 7) |
-| OK | `oritech:oil` | `create:fluids` | the refinery module takes a Create fluid tank | 60 recipes, e.g. `#c:clumps/osmium`, `#c:nuggets/copper`, `#c:plates/copper` |
+| OK | `oritech:oil` | `create:fluids` | the refinery module takes a Create fluid tank | 59 recipes, e.g. `#c:nuggets/copper`, `#c:plates/copper`, `#c:plates/iron` |
 | OK | `pantographsandwires:catenary` | `create:processing` | andesite alloy and cogwheels | 22 recipes, e.g. `#c:nuggets/zinc`, `#c:plates/iron`, `create:andesite_alloy` |
 | OK | `petrolsparts:gearing` | `create:kinetics` | Create shafts | `petrolsparts:cutting/shaft_half_from_shaft` (Act 0 into Act 1) |
 | OK | `petrolsparts:gearing` | `gnkinetics:gears` | shaftless cogwheels cut into coaxial gears and the differential | 4 recipes, e.g. `gnkinetics:shaftless_cogwheel`, `gnkinetics:shaftless_large_cogwheel` |

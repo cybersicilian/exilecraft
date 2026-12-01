@@ -488,6 +488,32 @@
             {"from": "minecraft:terrain", "via": "place", "what": "the Overworld's caves and surface (a TerraBlender region and six structure sets)"}
           ]}
       }
+    },
+    "dustydecorations": {
+      "name": "Dusty Decorations",
+      "subsystems": {
+        "props": {"name": "Harbour, market and workshop props and building sets", "pillar": "build", "act": 0,
+          "role": "Dock, market and cottage dressing with its own verbs: corrugated metal that rusts until waxed (Act 1), copper lamps that weather, seaglass windows and lamps, wicker and burlap, quoins, murals and smooth stone bricks, and a shop till. 94 of its pieces are looks of a base the pack already crafts, made at a Chipped bench.",
+          "leaf": "A palette: blocks and props to build with.",
+          "takes": [
+            {"from": "dustydecorations:beachcombing", "via": "part", "what": "seaglass in its panes, windows, lamps and wind chimes"},
+            {"from": "chipped:variants", "via": "gate", "what": "its cushions, shelves, lanterns, barrels and wallpapers are looks made at a Chipped bench from one base (looks.json)"},
+            {"from": "minecraft:building", "via": "material", "what": "stone, wood, wool, paper and copper"},
+            {"from": "create:processing", "via": "material", "what": "iron sheet in corrugated metal, copper nuggets in the copper light (Act 1)", "optional": true},
+            {"from": "exile_core:stations", "via": "gate", "what": "the workbench, carpentry bench, masonry table, loom and forge"}
+          ]},
+        "beachcombing": {"name": "Seaglass and marine fossils", "pillar": "explore", "act": 0,
+          "role": "Things found on the shore: seaglass fragments in ten colours brushed from seaglass sand and gravel (the only glass found, not smelted), and shark jaws and a megalodon tooth mined from marine fossils.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "beaches and the fossils in them; a copper brush"}
+          ]},
+        "nautilus_golem": {"name": "The Nautilus Golem", "pillar": "fight", "act": 1,
+          "role": "A player-built sea guard: a big nautilus lantern on dark oak planks with displayed oars follows your boat and fights what attacks it (Ian: one of the golem automata, docs/automata.md).",
+          "takes": [
+            {"from": "dustydecorations:props", "via": "part", "what": "the big nautilus lantern and the displayed oars"},
+            {"from": "minecraft:wood", "via": "material", "what": "dark oak planks"}
+          ]}
+      }
     }
   },
   "excluded": {

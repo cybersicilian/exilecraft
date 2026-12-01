@@ -47,7 +47,8 @@
             {"from": "brewinandchewin:keg", "via": "gate", "what": "its beers are keg recipes (one fermenter)"},
             {"from": "farm_and_charm:crops", "via": "material", "what": "barley, oats and corn, dried for the mash"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
-            {"from": "farmersdelight:kitchen", "via": "material", "what": "tomato, minced beef and chicken cuts in its pub food"}
+            {"from": "farmersdelight:kitchen", "via": "material", "what": "tomato, minced beef and chicken cuts in its pub food"},
+            {"from": "create:food", "via": "material", "what": "wheat flour (#c:flour) in gingerbread and fried chicken"}
           ]}
       }
     },
@@ -195,7 +196,8 @@
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "meadow sub-biomes in the ring layout"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
-            {"from": "chemlib:elements", "via": "material", "what": "salt (#c:salts) in its cooked meats and cheese dishes"}
+            {"from": "chemlib:elements", "via": "material", "what": "salt (#c:salts) in its cooked meats and cheese dishes"},
+            {"from": "expandeddelight:pantry", "via": "material", "what": "any cheese (#c:cheese) in its cheese dishes: the cask's cheese, which Meadow's own merged into, or the keg's wedges (Act 3)", "optional": true}
           ]}
       }
     },

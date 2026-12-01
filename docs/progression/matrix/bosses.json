@@ -150,17 +150,6 @@
           ]}
       }
     },
-    "immersive_portals_core": {
-      "name": "Immersive Portals",
-      "subsystems": {
-        "descent_doorway": {"name": "See-through Descent doorway", "pillar": "explore", "act": 4,
-          "role": "Lets the player see the Nether through the Descent's doorway once the Foundry Keeper falls; vanilla portals, mirrors and the wand stay off.",
-          "leaf": "A view through a door.",
-          "takes": [
-            {"from": "exile_frontier:foundry", "via": "hook", "what": "the Descent doorway (#48)"}
-          ]}
-      }
-    },
     "betterdungeons": {
       "name": "YUNG's Better Dungeons",
       "subsystems": {
@@ -328,6 +317,17 @@
             {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
           ]}
       }
+    },
+    "streamsreflowing": {
+      "name": "Streams Reflowing",
+      "subsystems": {
+        "streams": {"name": "Streams, tiered lakes and river currents", "pillar": "explore", "act": 0,
+          "role": "Water that goes somewhere: streams follow the land downhill into rivers and the sea, lakes sit at their own heights, and rivers carry a current to the ocean that carries boats. Plain water, so a bucketed stream stays empty and fluids stay finite.",
+          "leaf": "Scenery that moves boats: nothing is made from it.",
+          "takes": [
+            {"from": "tectonic:terrain", "via": "place", "what": "the land it runs down"}
+          ]}
+      }
     }
   },
   "excluded": {
@@ -335,6 +335,7 @@
     "lithostitched": "World generation library; no content.",
     "betterdeserttemples": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour.",
     "betterwitchhuts": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour.",
-    "moogs_structures": "Library for Moog's Voyager Structures; no content."
+    "moogs_structures": "Library for Moog's Voyager Structures; no content.",
+    "immersive_portals_core": "Left the pack (Ian, 2026-11-30, #1228; ROSTER, Not added on purpose): its see-through doorways cost every player all the time. Exile Core's SeeThroughPortals stays as the extension point and returns empty, so the Descent takes its plain-teleport fallback."
   }
 }

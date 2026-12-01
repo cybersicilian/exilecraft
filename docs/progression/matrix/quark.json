@@ -75,7 +75,8 @@
             {"from": "alexsmobs:creatures", "via": "host", "what": "critters in jars and cages"},
             {"from": "naturalist:animals", "via": "host", "what": "critters in jars and cages"},
             {"from": "spawn:creatures", "via": "host", "what": "critters in jars and cages"},
-            {"from": "species:creatures", "via": "host", "what": "critters in jars and cages"}
+            {"from": "species:creatures", "via": "host", "what": "critters in jars and cages"},
+            {"from": "mobs_of_mythology:mobs", "via": "host", "what": "the Sporeling fits a cage"}
           ]},
         "flax_and_rope": {"name": "Flax, rope, awnings, buntings, flags", "pillar": "make", "act": 0,
           "role": "Flax is the fibre crop: the pack's one rope (#c:ropes), awnings, buntings, flags and doormats come from it at the loom.",

@@ -222,6 +222,7 @@
   "excluded": {
     "mantle": "Neo Mantle: library for Neo Tinkers'; no content.",
     "apothic_attributes": "Attribute library (crit, life steal, armour pierce) that affixes and gems roll on; its potion effects ride on Core's alchemy flasks. No items of its own.",
-    "apothic_spawners": "Spawner module cut by config (#49): runes and modifiers removed, spawners stay fixed. Inert; may leave the manifest."
+    "apothic_spawners": "Spawner module cut by config (#49): runes and modifiers removed, spawners stay fixed. Inert; may leave the manifest.",
+    "immersive_armors": "Its ten sets come in as Exile Tinkers prefabs and look templates (rule 6, #1007): its own pieces are hidden and their recipes removed, and the jar stays for the models. Counted under exile_tinkers:modifiers."
   }
 }

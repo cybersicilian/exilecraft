@@ -199,6 +199,16 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
           ]}
       }
+    },
+    "mobs_of_mythology": {
+      "name": "Mobs of Mythology",
+      "subsystems": {
+        "mobs": {"name": "Eight mythic mobs", "pillar": "fight", "act": 0,
+          "role": "Mythic creatures by act: the Sporeling (Act 0), the Chupacabra and Kobold (1), the Kobold Warrior and Pegasus (2), and the Drake, the Basilisk and the Automaton of its mountain ruins (3). Chupacabra meat is food, a drake egg hatches a tameable drake, a gear tames an automaton, and the heads are trophies.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "its biomes and the Automaton's mountain ruins"}
+          ]}
+      }
     }
   },
   "excluded": {

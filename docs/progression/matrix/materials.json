@@ -58,7 +58,8 @@
             {"from": "create:processing", "via": "gate", "what": "the heated and superheated mechanical mixer is the station"},
             {"from": "exile_core:skills", "via": "gate", "what": "Smithing"},
             {"from": "immersiveengineering:steelworks", "via": "gate", "what": "the blast furnace is steel's station from Act 4 (the superheated-mixer recipe is cut, #797, #998)"},
-            {"from": "tconstruct:foundry", "via": "part", "what": "molten steel alloyed in the foundry is cast into ingots and nuggets on the casting table", "optional": true}
+            {"from": "tconstruct:foundry", "via": "part", "what": "molten steel alloyed in the foundry is cast into ingots and nuggets on the casting table", "optional": true},
+            {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "Automatons drop bronze (c:ingots/bronze, folded into the pack's bronze)"}
           ]}
       }
     },

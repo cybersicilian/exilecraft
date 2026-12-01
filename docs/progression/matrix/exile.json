@@ -44,7 +44,10 @@
             {"from": "farm_and_charm:kitchen", "via": "part", "what": "yeast in every keg ferment; wild nettle in nettle beer"},
             {"from": "brewery:pub", "via": "part", "what": "hops and kiln-dried grains ferment into the pack's beers; its bottled beers and whiskeys empty into the same fluids", "optional": true},
             {"from": "culturaldelights:drinks", "via": "part", "what": "agave and mint in tequila and the mojito; its bottled drinks empty into the pack's drink fluids", "optional": true},
-            {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon) in cola and butterbeer; cinnamon wood has its crate"}
+            {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon) in cola and butterbeer; cinnamon wood has its crate"},
+            {"from": "fruitsdelight:orchard", "via": "material", "what": "its fruit in the food table; a sheared leaf is the scion that grafts each species' seed (exile_core:<fruit>_seed)"},
+            {"from": "dustydecorations:props", "via": "material", "what": "its bratwurst links, raw, smoked and in a hot dog (the pack's one sausage link)"},
+            {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "chupacabra meat"}
           ]},
         "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
           "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
@@ -187,7 +190,8 @@
             {"from": "exile_core:stations", "via": "hook", "what": "the stations they work, through the Workable contract"},
             {"from": "exile_commons:towns", "via": "hook", "what": "the townspeople who take the job"},
             {"from": "exile_commons:market", "via": "hook", "what": "the daily coin wage"},
-            {"from": "exile_core:stockpiles", "via": "hook", "what": "haulers fill in crates from the stores and empty out crates into them"}
+            {"from": "exile_core:stockpiles", "via": "hook", "what": "haulers fill in crates from the stores and empty out crates into them"},
+            {"from": "exile_command:command_post", "via": "hook", "what": "station workers are hired from the post"}
           ]}
       }
     },
@@ -199,7 +203,8 @@
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "rooms"},
             {"from": "exile_core:stockpiles", "via": "hook", "what": "the town's stores"},
-            {"from": "exile_frontier:residents", "via": "hook", "what": "town folk move in and work"}
+            {"from": "exile_frontier:residents", "via": "hook", "what": "town folk move in and work"},
+            {"from": "dustydecorations:nautilus_golem", "via": "hook", "what": "with a charged Resonance cell it guards a harbour: 5 Safety in the town it stands in (automata/guard tag, docs/automata.md)"}
           ]},
         "market": {"name": "Market and the four coins", "pillar": "settle", "act": 0,
           "role": "Copper, silver and gold coins and diamond chips with prices from supply and need; coins only come from loot, drops, trade and bounties.",
@@ -272,7 +277,8 @@
             {"from": "species:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
             {"from": "species:paleontology", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
             {"from": "species:hostiles", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
-            {"from": "duckling:ducks", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
+            {"from": "duckling:ducks", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "mobs_of_mythology:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
           ]},
         "reach_gates": {"name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array", "pillar": "power", "act": 10,
           "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Discharge Tower and the Prism Array also charge and aim the Stellar Cannon's shot.",
@@ -404,6 +410,44 @@
           "gap": "#757",
           "takes": [
             {"from": "exile_core:fire", "via": "hook", "what": "fire burns it back"}
+          ]}
+      }
+    },
+    "exile_command": {
+      "name": "Exile Command",
+      "subsystems": {
+        "command_post": {"name": "The Command Post", "pillar": "settle", "act": 1,
+          "role": "Commands a town from above: a post standing at least 12 blocks over the ground in a town's Command Post room gives a bird's-eye view of what it can see, from which townspeople and other commandable mobs are selected, ordered and given roles, in a raid and out of it.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "host", "what": "it works only in a town's Command Post room and orders only on the town's ground; townspeople are its first units"},
+            {"from": "clay:warband", "via": "host", "what": "clay soldiers take its orders (#exile_command:commandable)"},
+            {"from": "minecraft:wood", "via": "material", "what": "planks, paper and a map on the crafting stump"}
+          ]}
+      }
+    },
+    "exile_genomics": {
+      "name": "Exile Genomics",
+      "subsystems": {
+        "crop_genetics": {"name": "Crop genetics and the Breeder's Loupe", "pillar": "settle", "act": 0,
+          "role": "One genome for crops: every seed carries yield, growth and hardiness genes, gene-less seed is a landrace of the place it is planted, crops side by side cross, true-bred lines breed true and a cross of two has hybrid vigor that saved seed loses. The Breeder's Loupe (Act 1) reads the genes.",
+          "leaf": "A rule on crops: what it changes is the crop's own harvest.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "host", "what": "any seed crop carries the genome; potatoes, carrots and onions are clones"},
+            {"from": "exile_core:climate", "via": "hook", "what": "landraces come from the climate of the place, and the hardiness traits answer Core's frost and dry fields"},
+            {"from": "rightclickharvest:harvest", "via": "hook", "what": "one harvest loot modifier, so breaking, right-click harvest and Create's harvesters agree"},
+            {"from": "complicated_bees:bees", "via": "host", "what": "the loupe reads a bee's genome the same way (#804)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 30 for carried alleles and vigor, 60 for true-bred"}
+          ]}
+      }
+    },
+    "exile_ramps": {
+      "name": "Exile Ramps",
+      "subsystems": {
+        "ramps": {"name": "Ramps", "pillar": "build", "act": 0,
+          "role": "A smooth four-block slope that mounts, carts and walkers ride up without jumping, with hip and valley corners; two matching stairs of any kind make one ramp of their material, so every stairs block has its ramp.",
+          "leaf": "A block to build with.",
+          "takes": [
+            {"from": "minecraft:building", "via": "material", "what": "two matching stairs (#minecraft:stairs), vanilla or modded"}
           ]}
       }
     }

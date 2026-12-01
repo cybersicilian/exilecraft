@@ -133,6 +133,7 @@
     "nuggets": "Library bundled in the Ars jar; registers no content.",
     "infiniverse": "Dimension library bundled in the Ars jar; registers no content (the planarium that used it is cut).",
     "sauce": "Sauce Library, bundled in Not Enough Glyphs: test and template ids, all hidden; nothing in the pack makes or drops them.",
-    "starbunclemania": "Not in the pack: only ids named by Create Ars Compat's optional data; all hidden."
+    "starbunclemania": "Not in the pack: only ids named by Create Ars Compat's optional data; all hidden.",
+    "ars_elemental": "Not a mod in the pack: Not Enough Glyphs registers four glyphs under this namespace (arc and homing projectile and their propagators). Counted under not_enough_glyphs:glyphs."
   }
 }
