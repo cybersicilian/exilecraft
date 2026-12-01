@@ -464,7 +464,7 @@ minecraft,minecraft:enchanted_book,Enchanted Book,item,6,Only from the bridged t
 minecraft,minecraft:experience_bottle,Bottle o' Enchanting,item,-,No vanilla XP,,,,cut,datapack,exile_core skill XP; Resonance,Removed from loot (coins instead); other mods' recipes that use it are their families'
 minecraft,minecraft:knowledge_book,Knowledge Book,item,0,Creative only,,,,hide,none,,Recipe cards replace it (#20)
 minecraft,minecraft:firework_rocket,Firework Rocket,item,1,Paper and gunpowder,exile:alchemy_bench,alchemy,5,keep,none,,
-minecraft,minecraft:firework_star,Firework Star,item,1,Gunpowder and a dye,exile:alchemy_bench,alchemy,5,keep,none,,
+minecraft,minecraft:firework_star,Firework Star,item,1,Gunpowder and a dye,exile:alchemy_bench,alchemy,5,keep,none,"verb: alchemy reagent that carries the brew toward the fire quarter and up (gen_alchemy.py); four land on starfire, its second road beside the fire charge (#1415)"
 minecraft,minecraft:fire_charge,Fire Charge,item,4,"Blaze powder, coal and gunpowder",exile:alchemy_bench,alchemy,22,keep,none,,
 minecraft,minecraft:snowball,Snowball,item,0,Snow,,,,keep,none,,
 minecraft,minecraft:egg,Egg,item,0,Chickens,,farming,1,keep,none,,

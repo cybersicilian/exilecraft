@@ -4506,3 +4506,21 @@ Mining, Engineering, Construction). Calls made with defaults:
 3. **Apiary stays its own tab; Husbandry is livestock and genetics. Critters keeps kept critters; Foraging is wild
    plants.** One verb, one node, one tab.
 4. **A skill level is never a node alone**: a trade capstone may pair a doing criterion with the act's skill band.
+
+## Starfire's second road: the firework star (#1415; 2026-12-01)
+
+The resonant map's starfire node (x -16.33, y -10.94, z 5.0, in Pyrrhium's far region) could only be brewed with the
+fire charge (Pyrrhium reagent), against #1219's rule that two different reagents can make the same brew. Ian's call:
+"Add second reagent": starfire stays where it is and gets a second reagent road.
+
+1. **The reagent is the firework star** (`minecraft:firework_star`, kept, Act 1, gunpowder and a dye at the Alchemy
+   bench, Alchemy 5). A star shell is fire that climbs into the sky, so it fits starfire's name and fire quarter; its
+   name implies no element, so the chemistry rule doesn't apply. Magnesium (the white star of real pyrotechnics) was
+   passed over because the chemistry makes no magnesium item (every `chemlib:magnesium*` row is hidden); the fallen
+   star was passed over because it is already the mana flask's plan ingredient, and a vertical leg would move it.
+2. **Its verb: it carries the brew out toward the fire and up, a little at a time.** One leg of 4.9 units at bearing
+   236 (toward starfire), then a 1.25 rise. Four stars, fully ground, land on starfire; kindle and ashen take the same
+   road with an herb or two to finish. No other reagent both crosses the plan and rises in small, stackable steps: the
+   element reagents make the trip in one Act 7 item, the element salts drift a unit or two.
+3. **Kept out of the depth palette.** It is not offered to `gen_alchemy.py`'s auto-assigned depths (its heading would
+   drag a brew sideways), so no node moved; `REAGENT_ACT` lists it at Act 1 for the route check only.

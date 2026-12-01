@@ -431,6 +431,22 @@
         ]
       ]
     },
+    "firework_star": {
+      "items": [
+        "minecraft:firework_star"
+      ],
+      "path": [
+        [
+          -4.06,
+          -2.74
+        ],
+        [
+          0,
+          0,
+          1.25
+        ]
+      ]
+    },
     "polar_bear_fat": {
       "items": [
         "naturalist:fat",
