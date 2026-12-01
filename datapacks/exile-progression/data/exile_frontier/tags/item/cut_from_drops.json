@@ -889,6 +889,10 @@
     {
       "id": "#exile_frontier:cut_from_drops/undergarden",
       "required": false
+    },
+    {
+      "id": "#exile_frontier:cut_from_drops/vanilla",
+      "required": false
     }
   ]
 }

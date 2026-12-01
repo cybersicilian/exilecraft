@@ -767,12 +767,12 @@ minecraft,minecraft:netherite_chestplate,Netherite Chestplate,item,-,No vanilla 
 minecraft,minecraft:netherite_leggings,Netherite Leggings,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:plate_leggings,
 minecraft,minecraft:netherite_boots,Netherite Boots,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:plate_boots,
 minecraft,minecraft:turtle_helmet,Turtle Shell,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:plate_helmet with the respiration modifier,
-minecraft,minecraft:bow,Bow,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:longbow,
-minecraft,minecraft:crossbow,Crossbow,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:crossbow,
+minecraft,minecraft:bow,Bow,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:longbow,"Skeletons, strays and bogged still hold the vanilla item, because their AI checks for it; it never drops (#exile_frontier:cut_from_drops/vanilla) and can't be pickpocketed (2026-12-01)"
+minecraft,minecraft:crossbow,Crossbow,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:crossbow,"Pillagers and piglins still hold the vanilla item, because their AI checks for it; it never drops (#exile_frontier:cut_from_drops/vanilla) and can't be pickpocketed (2026-12-01)"
 minecraft,minecraft:shield,Shield,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:travelers_shield,
-minecraft,minecraft:trident,Trident,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:javelin,
+minecraft,minecraft:trident,Trident,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:javelin,"Drowned still hold the vanilla item, because their AI checks for it; it never drops (#exile_frontier:cut_from_drops/vanilla) and can't be pickpocketed (2026-12-01)"
 minecraft,minecraft:mace,Mace,item,-,No vanilla gear (rule 6),,,,cut,datapack,"tconstruct:sledge_hammer (Exile Tinkers hammer, #6)",
-minecraft,minecraft:fishing_rod,Fishing Rod,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:fishing_rod,
+minecraft,minecraft:fishing_rod,Fishing Rod,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:fishing_rod,"Drowned still hold the vanilla item, because their AI checks for it; it never drops (#exile_frontier:cut_from_drops/vanilla) and can't be pickpocketed (2026-12-01)"
 minecraft,minecraft:shears,Shears,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:kama,
 minecraft,minecraft:flint_and_steel,Flint and Steel,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:flint_and_brick,
 minecraft,minecraft:elytra,Elytra,item,8,Cut: the End-ship frame pays a wing membrane instead (#936),,,,cut,config,exile_tinkers:wing_membrane,"Lootr convert_elytras_to_chests on, _to_item_frames off (pack/config/lootr-common.toml); the frame's chest rolls lootr:chests/elytra"

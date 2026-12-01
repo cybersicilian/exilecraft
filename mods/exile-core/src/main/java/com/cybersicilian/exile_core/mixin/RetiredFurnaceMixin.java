@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.mixin;
 
-import com.cybersicilian.exile_core.smelting.RetiredFurnaces;
+import com.cybersicilian.exile_core.world.RetiredStations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
@@ -15,6 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class RetiredFurnaceMixin {
     @Inject(method = "serverTick", at = @At("HEAD"), cancellable = true)
     private static void exile$retired(Level level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity be, CallbackInfo ci) {
-        if (RetiredFurnaces.retired(state)) ci.cancel();
+        if (RetiredStations.retired(state)) ci.cancel();
     }
 }
