@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Where a game thread spends its time, from a Java Flight Recorder file (docs/performance.md).
 
-    python3 tools/perf/jfr_hot.py RECORDING.jfr --thread "Render thread" [--after 11:20:00] [--before 11:35:00] [--top 25]
+    python3 tools/perf/jfr_hot.py RECORDING.jfr [--thread render] [--after 11:20:00] [--before 11:35:00] [--top 25]
 
+`--thread render` (the default) is the client's render thread, named "Render thread", or "main" on macOS, where the
+client runs with -XstartOnFirstThread. Any other value is a thread name, e.g. "Server thread".
 Reads jdk.ExecutionSample events through the JDK's `jfr` tool (JFR_BIN, else next to `java` on PATH, else Homebrew's
 openjdk@21) and prints, for samples of that thread inside the time window:
   - owners: the share of samples whose stack passes through each code owner (inclusive), where an owner is a package
@@ -31,6 +33,8 @@ OWNERS = {
     "com.cybersicilian": "exile_other", "dev.ryanhcode.sable": "sable", "qouteall.imm_ptl": "immersive_portals",
     "java.": "jdk", "javax.": "jdk", "jdk.": "jdk", "sun.": "jdk", "com.sun": "jdk",
 }
+# The render thread's names: "main" on macOS (-XstartOnFirstThread), "Render thread" elsewhere.
+RENDER = {"Render thread", "main"}
 SORTED = sorted(OWNERS, key=len, reverse=True)
 FRAME = re.compile(r"^\s+([\w$.]+)\.([\w$<>]+)\(")
 
@@ -55,7 +59,7 @@ def jfr_bin():
     sys.exit("no jfr tool: set JFR_BIN")
 
 
-def samples(path, thread, depth):
+def samples(path, threads, depth):
     cmd = [jfr_bin(), "print", "--events", "jdk.ExecutionSample", "--stack-depth", str(depth), path]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, bufsize=1 << 20)
     t = th = None
@@ -69,7 +73,7 @@ def samples(path, thread, depth):
         elif s.startswith("sampledThread ="):
             th = s.split('"')[1] if '"' in s else s
         elif s == "}" and th is not None:
-            if th == thread and stack:
+            if th in threads and stack:
                 yield t, stack
             th = None
         else:
@@ -82,7 +86,7 @@ def samples(path, thread, depth):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jfr")
-    ap.add_argument("--thread", default="Render thread")
+    ap.add_argument("--thread", default="render")
     ap.add_argument("--after", default="")
     ap.add_argument("--before", default="99:99:99")
     ap.add_argument("--top", type=int, default=25)
@@ -90,7 +94,8 @@ def main():
     a = ap.parse_args()
     owners, selfm = collections.Counter(), collections.Counter()
     n = 0
-    for t, stack in samples(a.jfr, a.thread, a.depth):
+    threads = RENDER if a.thread == "render" else {a.thread}
+    for t, stack in samples(a.jfr, threads, a.depth):
         if t is None or not (a.after <= t <= a.before):
             continue
         n += 1

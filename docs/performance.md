@@ -61,7 +61,7 @@ entities, the integrated server's mean tick time, heap in use, and whether shade
 CLIENT_TOUR=mods/exile-lens/tours/perf.json CLIENT_JVM="-XX:StartFlightRecording=filename=perf.jfr,settings=profile,dumponexit=true" pack/tools/boot-client.sh
 ```
 
-`tools/perf/jfr_hot.py perf.jfr --thread "Render thread" --after HH:MM:SS` shows where a thread spends its time, by
+`tools/perf/jfr_hot.py perf.jfr --after HH:MM:SS` shows where the render thread ("main" on macOS) spends its time, by
 code owner (sodium, create, exile_core and so on) and by method. Use `--thread "Server thread"` for the integrated
 server. The game slot rule applies (`tools/game-slot`): one game at a time, stopped when done. Another agent's build
 on the machine skews fps, so note the load average next to each run.
