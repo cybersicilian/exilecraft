@@ -2,7 +2,99 @@
   "replace": false,
   "values": [
     {
+      "id": "exile_core:stripped_arolla_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_aspen_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_baobab_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_blue_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_chestnut_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_coconut_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_cypress_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_date_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_ebony_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_fan_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_fir_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_goety_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_green_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_larch_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:stripped_maple_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_marsh_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_meadow_pine_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_palm_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_purple_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_red_archwood_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_rotten_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_swamp_cypress_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_swamp_oak_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_windswept_branch",
       "required": false
     }
   ]

@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "bloomingnature",
+  "common_species": "exile_core:golden_larch",
+  "common_leaves": "exile_core:golden_larch",
+  "primitive_log": "bloomingnature:larch_log",
+  "max_branch_radius": 16,
+  "lang_overrides": {
+    "branch": "Larch Tree"
+  },
+  "primitive_stripped_log": "bloomingnature:stripped_larch_log"
+}

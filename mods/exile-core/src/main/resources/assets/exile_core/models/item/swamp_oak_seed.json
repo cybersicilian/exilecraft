@@ -1,0 +1,6 @@
+{
+  "parent": "dynamictrees:item/standard_seed",
+  "textures": {
+    "layer0": "bloomingnature:item/swamp_oak_sapling"
+  }
+}

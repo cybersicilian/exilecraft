@@ -1,0 +1,16 @@
+{
+  "family": "exile_core:red_archwood",
+  "leaves_properties": "exile_core:red_archwood",
+  "primitive_sapling": "ars_nouveau:red_archwood_sapling",
+  "lang_overrides": {
+    "species": "Blazing Archwood",
+    "seed": "Blazing Archwood Seed"
+  },
+  "tapering": 0.3,
+  "signal_energy": 14.0,
+  "up_probability": 3,
+  "lowest_branch_height": 5,
+  "growth_rate": 0.8,
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.6
+}

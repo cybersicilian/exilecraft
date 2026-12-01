@@ -1,0 +1,26 @@
+{
+  "family": "exile_core:ebony",
+  "leaves_properties": "exile_core:ebony",
+  "primitive_sapling": "bloomingnature:ebony_sapling",
+  "lang_overrides": {
+    "species": "Ebony",
+    "seed": "Ebony Seed"
+  },
+  "tapering": 0.3,
+  "signal_energy": 16.0,
+  "up_probability": 3,
+  "lowest_branch_height": 4,
+  "growth_rate": 0.7,
+  "growth_logic_kit": "dynamictrees:jungle",
+  "preferred_climate": "tropical",
+  "climate_tolerance": 0.3,
+  "features": [
+    {
+      "name": "vines",
+      "properties": {
+        "quantity": 8,
+        "max_length": 8
+      }
+    }
+  ]
+}

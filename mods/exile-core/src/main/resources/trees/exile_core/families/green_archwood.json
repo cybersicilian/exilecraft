@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "ars_nouveau",
+  "common_species": "exile_core:green_archwood",
+  "common_leaves": "exile_core:green_archwood",
+  "primitive_log": "ars_nouveau:green_archwood_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Flourishing Archwood"
+  },
+  "primitive_stripped_log": "ars_nouveau:stripped_green_archwood_log"
+}

@@ -1,44 +1,73 @@
 [
   {
-    "_comment": "Dynamic trees for the overworld biomes whose static trees trees/exile_core/world_gen/feature_cancellers.json cancels and that no Dynamic Trees pack populates. Blooming Nature's own woods (aspen, baobab, fir, cypress, larch, fan palm, ebony, swamp cypress) are off as static trees (#581) and grow as stand-in species of the nearest Dynamic Trees wood until our addon gives them their own (#812). Numbers follow Dynamic Trees' vanilla analogue for each biome; tune in playtest (rule 10, #672).",
+    "_comment": "Blooming Nature's biomes grow its own woods as Exile Core's Dynamic Trees (#812, #581); its static trees are minecraft:tree features, cancelled by feature_cancellers.json. Each mix follows the biome's own tree selector (aspen forest: aspens with some tall birch and young spruce); Dynamic Trees' vanilla woods stand for its oak, birch, spruce, jungle and acacia trees. Numbers follow Dynamic Trees' vanilla analogue for each biome; tune in playtest (rule 10, #672).",
     "select": { "names": [ "bloomingnature:aspen_forest" ] },
-    "apply": { "species": { "random": { "birch": 3, "tall_birch": 1, "spruce": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
+    "apply": { "species": { "random": { "exile_core:aspen": 12, "tall_birch": 2, "spruce": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
   },
   {
     "select": { "names": [ "bloomingnature:larch_forest" ] },
-    "apply": { "species": { "random": { "spruce": 4, "mega_spruce": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
+    "apply": { "species": { "random": { "exile_core:larch": 6, "exile_core:golden_larch": 3 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
   },
   {
     "select": { "names": [ "bloomingnature:highland_woods" ] },
-    "apply": { "species": { "random": { "spruce": 4, "oak": 2, "birch": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
+    "apply": { "species": { "random": { "spruce": 6, "oak": 2, "birch": 1, "exile_core:fir": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
   },
   {
     "select": { "names": [ "bloomingnature:forest_edge" ] },
-    "apply": { "species": { "random": { "oak": 4, "birch": 1 } }, "density": "noise() * 0.6", "chance": 1.0 }
+    "apply": { "species": { "random": { "oak": 4, "exile_core:swamp_oak": 3, "birch": 1 } }, "density": "noise() * 0.6", "chance": 1.0 }
   },
   {
     "select": { "names": [ "bloomingnature:cold_grassland" ] },
-    "apply": { "species": "spruce", "density": 0, "chance": 0.04 }
+    "apply": { "species": { "random": { "spruce": 1, "exile_core:fir": 1 } }, "density": 0, "chance": 0.04 }
   },
   {
     "select": { "names": [ "bloomingnature:fen" ] },
-    "apply": { "species": "spruce", "density": "noise() * 0.3", "chance": 0.6 }
+    "apply": { "species": { "random": { "spruce": 1, "exile_core:fir": 1 } }, "density": "noise() * 0.3", "chance": 0.6 }
   },
   {
     "select": { "names": [ "bloomingnature:marshland" ] },
-    "apply": { "species": { "random": { "swamp_oak": 3, "oak": 1 } }, "density": "noise() * 0.2", "chance": 0.75 }
+    "apply": { "species": { "random": { "exile_core:swamp_cypress": 4, "exile_core:swamp_oak": 3, "swamp_oak": 2 } }, "density": "noise() * 0.2", "chance": 0.75 }
   },
   {
-    "select": { "names": [ "bloomingnature:baobab_savanna", "bloomingnature:brushland" ] },
+    "select": { "names": [ "bloomingnature:baobab_savanna" ] },
+    "apply": { "species": { "random": { "acacia": 3, "exile_core:baobab": 1 } }, "density": "noise() * 0.1", "chance": "standard" }
+  },
+  {
+    "select": { "names": [ "bloomingnature:brushland" ] },
     "apply": { "species": "acacia", "density": "noise() * 0.1", "chance": "standard" }
   },
   {
     "select": { "names": [ "bloomingnature:cypress_fields" ] },
-    "apply": { "species": "spruce", "density": "noise() * 0.2", "chance": 0.5 }
+    "apply": { "species": "exile_core:cypress", "density": "noise() * 0.2", "chance": 0.5 }
   },
   {
-    "select": { "names": [ "bloomingnature:desert_oasis", "bloomingnature:jungle_river" ] },
-    "apply": { "species": { "random": { "jungle": 6, "jungle_undergrowth": 4, "cocoa": 1 } }, "density": "noise() * 0.2", "chance": 0.5 }
+    "select": { "names": [ "bloomingnature:desert_oasis" ] },
+    "apply": { "species": "exile_core:fan_palm", "density": "noise() * 0.2", "chance": 0.5 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:jungle_river" ] },
+    "apply": { "species": { "random": { "jungle": 4, "exile_core:ebony": 3, "jungle_undergrowth": 3, "cocoa": 1 } }, "density": "noise() * 0.2", "chance": 0.5 }
+  },
+  {
+    "_comment": "Blooming Nature also added its woods to vanilla biomes (its additions_* biome modifiers): swamp oaks in forests, plains and swamps, chestnuts in plains, firs in the snowy taiga, swamp cypresses in swamps, ebony in jungles. Its static trees there are gone (Dynamic Trees' own canceller), so they are spliced into Dynamic Trees' mixes at about the rates Blooming Nature placed them. Its river trees are not: Dynamic Trees leaves rivers bare.",
+    "select": { "names": [ "minecraft:forest" ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:swamp_oak": 1, "...": 6 } } }
+  },
+  {
+    "select": { "names": [ "minecraft:plains", "minecraft:sunflower_plains" ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:chestnut": 1, "exile_core:swamp_oak": 2, "...": 4 } } }
+  },
+  {
+    "select": { "names": [ "minecraft:snowy_taiga" ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:fir": 2, "...": 1 } } }
+  },
+  {
+    "select": { "names": [ "minecraft:swamp" ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:swamp_cypress": 2, "exile_core:swamp_oak": 1, "...": 2 } } }
+  },
+  {
+    "select": { "names": [ "minecraft:jungle", "minecraft:sparse_jungle" ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:ebony": 1, "...": 6 } } }
   },
   {
     "_comment": "The verdigris wilds kept a sparse jungle and an azalea grove (exile_frontier:azalea_grove, minecraft:azalea_tree at rarity 5): Dynamic Trees' azalea stands in for the grove.",
@@ -57,6 +86,50 @@
     "_comment": "The hazel coppice's standards: big oaks over the coppiced stools (coppice_oaks placed minecraft:fancy_oak at rarity 2).",
     "select": { "names": [ "exile_wilderness:hazel_coppice" ] },
     "apply": { "species": "oak", "density": "noise() * 0.4", "chance": 0.8 }
+  },
+  {
+    "_comment": "Ars Nouveau's archwood forest grows its four archwoods as Exile Core's Dynamic Trees (#812); its static mix (ars_nouveau:placed_dense_archwoods) is no longer kept static (feature_canceller_exclusions).",
+    "select": { "names": [ "ars_nouveau:archwood_forest" ] },
+    "apply": { "species": { "random": { "exile_core:blue_archwood": 1, "exile_core:red_archwood": 1, "exile_core:purple_archwood": 1, "exile_core:green_archwood": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
+  },
+  {
+    "_comment": "Ars' rare archwood mix (ars_nouveau:placed_mixed_archwoods: one tree in about a hundred chunks, every overworld biome) as a rare splice: about one tree in 400. Blooming Nature's biomes are left out, as the static mix was (datapacks/exile-world/.../ars_out_of_blooming_nature.json).",
+    "select": { "names": [ ".*", "!.*(ocean|river|beach).*", "!ars_nouveau:archwood_forest", "!bloomingnature:.*" ], "OR": [ { "tag": "#minecraft:is_overworld" }, { "tag": "#c:is_overworld" } ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:blue_archwood": 1, "exile_core:red_archwood": 1, "exile_core:purple_archwood": 1, "exile_core:green_archwood": 1, "...": 1600 } } }
+  },
+  {
+    "_comment": "Let's Do Alpine Whispers grew arolla pines in groves and snowy plains; spliced into Dynamic Trees' spruces.",
+    "select": { "names": [ "minecraft:grove" ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:arolla_pine": 1, "...": 1 } } }
+  },
+  {
+    "select": { "names": [ "minecraft:snowy_plains" ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:arolla_pine": 2, "...": 1 } } }
+  },
+  {
+    "_comment": "Let's Do Meadow's meadow woods (pines, yellow pines, alpine birches) replace Dynamic Trees' oak and tall birch there; Dynamic Trees' sparse meadow density stays.",
+    "select": { "names": [ "minecraft:meadow" ] },
+    "apply": { "species": { "random": { "exile_core:meadow_pine": 2, "exile_core:yellow_meadow_pine": 2, "exile_core:alpine_birch": 3, "oak": 1 } } }
+  },
+  {
+    "_comment": "Beach palms: Beachparty's palm (the pack's palm wood) with some of Fish of Thieves' coconut palms. Beachparty, Crabber's Delight and Fish of Thieves each added palms to the beach; Crabber's palm is merged into Beachparty's (DESIGN-CALLS). Sparse, like Dynamic Trees' plains.",
+    "select": { "names": [ "minecraft:beach" ] },
+    "apply": { "species": { "random": { "exile_core:palm": 3, "exile_core:coconut_palm": 1 } }, "density": 0, "chance": 0.06 }
+  },
+  {
+    "_comment": "Fish of Thieves' tropical island: coconut palms over its jungle trees and big oaks. Its mangos and bananas are fruit plants for the orchard.",
+    "select": { "names": [ "fishofthieves:tropical_island" ] },
+    "apply": { "species": { "random": { "exile_core:coconut_palm": 6, "jungle": 2, "oak": 1 } }, "density": "noise() * 0.6", "chance": 0.8 }
+  },
+  {
+    "_comment": "Spawn's islands grow its date palm; the static date tree (spawn:date_tree, its own feature type) is removed by remove_static_trees/spawn.json.",
+    "select": { "names": [ "spawn:dodo_island", "spawn:tropical_island", "spawn:volcanic_island" ] },
+    "apply": { "species": "exile_core:date_palm", "density": "noise() * 0.3", "chance": 0.5 }
+  },
+  {
+    "_comment": "Goety added its pine and windswept trees to hills and mountains (#goety:has_pine_tree and has_windswept_tree: #minecraft:is_hill and #c:is_mountain); spliced in at about a quarter of the trees there.",
+    "select": { "OR": [ { "tag": "#minecraft:is_hill" }, { "tag": "#c:is_mountain" } ] },
+    "apply": { "species": { "method": "splice_before", "random": { "exile_core:goety_pine": 1, "exile_core:windswept": 1, "...": 6 } } }
   },
   {
     "_comment": "Autumnity's maple forest and pumpkin fields grow Exile Core's Dynamic Trees maples (#1023) in its four leaf colours; its static maples are removed by data/exile_core/neoforge/biome_modifier/remove_static_trees/autumnity.json.",

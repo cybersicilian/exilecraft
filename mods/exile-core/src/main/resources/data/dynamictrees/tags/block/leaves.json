@@ -2,7 +2,79 @@
   "replace": false,
   "values": [
     {
+      "id": "exile_core:alpine_birch_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:arolla_pine_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:aspen_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:baobab_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:blue_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:chestnut_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:coconut_palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:cypress_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:date_palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:ebony_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:fan_palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:fir_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:goety_pine_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:golden_larch_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:green_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:larch_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:maple_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:marsh_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:meadow_pine_leaves",
       "required": false
     },
     {
@@ -10,11 +82,43 @@
       "required": false
     },
     {
+      "id": "exile_core:palm_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:purple_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:red_archwood_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:red_maple_leaves",
       "required": false
     },
     {
+      "id": "exile_core:rotten_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:swamp_cypress_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:swamp_oak_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:windswept_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:yellow_maple_leaves",
+      "required": false
+    },
+    {
+      "id": "exile_core:yellow_meadow_pine_leaves",
       "required": false
     }
   ]

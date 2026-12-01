@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "goety",
+  "common_species": "exile_core:windswept",
+  "common_leaves": "exile_core:windswept",
+  "primitive_log": "goety:windswept_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Windswept Tree"
+  },
+  "primitive_stripped_log": "goety:stripped_windswept_log"
+}

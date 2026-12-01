@@ -1,0 +1,20 @@
+{
+  "family": "exile_core:aspen",
+  "leaves_properties": "exile_core:aspen",
+  "primitive_sapling": "bloomingnature:aspen_sapling",
+  "lang_overrides": {
+    "species": "Aspen",
+    "seed": "Aspen Catkin"
+  },
+  "tapering": 0.08,
+  "signal_energy": 18.0,
+  "up_probability": 5,
+  "lowest_branch_height": 5,
+  "growth_rate": 1.2,
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.5,
+  "features": [
+    "rot_soil",
+    "bee_nest"
+  ]
+}

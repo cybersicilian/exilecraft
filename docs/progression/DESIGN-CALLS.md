@@ -3584,3 +3584,26 @@ this". Defaults, built:
    left out. Leaves wither at pressure 0.5, and withered leaves absorb 0.4 air a minute against living leaves' 1.5,
    so a dying forest stops cleaning the air. The three lines are defaults to tune in play (#1146).
 
+
+## The overworld's wild woods are Dynamic Trees (#812, #581; 30 Nov 2026)
+
+Ian: "dynamic trees EVERYWHERE". Defaults, built (species in `tools/progression/generators/nature/dt_woods/*.json`,
+populators in `trees/exile_core/world_gen/default.json`):
+
+1. **Every wild wood has its own species.** Blooming Nature's ten (aspen, baobab, chestnut, cypress, ebony, fan palm,
+   fir, larch with a golden crown, swamp cypress, swamp oak) replace the stand-ins in its biomes and are spliced into
+   the vanilla biomes it added trees to; Ars Nouveau's four archwoods (the archwood forest, and a rare splice for its
+   rare mix, so its dense mix is no longer a kept static tree); Alpine Whispers' arolla pine (groves, snowy plains);
+   Meadow's pines and alpine birch (the meadow); Goety's pine and windswept tree (hills and mountains), and its marsh
+   and rotten trees for their saplings. Numbers start from Dynamic Trees' nearest vanilla wood (rule 10).
+2. **Palms are Dynamic Trees' palm type, one per wood.** Beachparty's palm is the beach palm (Crabber's palm stays off,
+   merged); Fish of Thieves' coconut palm is its own wood, on its tropical island and one beach palm in four; Spawn's
+   date palm grows on its islands (its own feature type, removed by a biome modifier); Blooming Nature's fan palm in
+   the desert oasis. Fronds are drawn from each mod's leaves texture until they get frond art.
+3. **Fruit that grew on the trunk drops from the leaves**, 1 in 20 and from felled crowns: Ars' four pods, Crabber's
+   coconut (from Beachparty's palm), Fish of Thieves' coconut, Spawn's dates. Each stays its tree's fruit.
+4. **What stays out, with why.** Alex's Caves' pewen, ancient, thornwood and licoroot trees stay static: they grow on
+   cave floors, which no Dynamic Trees populator reaches. Goety's haunted tree (leafless, sapling only) and its chorus
+   woods (the End) get no species. Species' birted birch becomes Dynamic Trees' birch, so wild birches no longer carry
+   birt dwellings (follow-up). Fish of Thieves' banana and mango are fruit plants, the orchard's. Blooming Nature's
+   river trees are not replaced: Dynamic Trees leaves rivers bare.

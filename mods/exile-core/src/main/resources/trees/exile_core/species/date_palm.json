@@ -1,0 +1,22 @@
+{
+  "family": "exile_core:date_palm",
+  "leaves_properties": "exile_core:date_palm",
+  "primitive_sapling": "spawn:date_sapling",
+  "lang_overrides": {
+    "species": "Date Palm",
+    "seed": "Date Stone"
+  },
+  "type": "dynamictrees:palm",
+  "growth_logic_kit": "dynamictrees:palm",
+  "tapering": 0.2,
+  "signal_energy": 16.0,
+  "up_probability": 8,
+  "lowest_branch_height": 5,
+  "growth_rate": 0.8,
+  "preferred_climate": "arid",
+  "climate_tolerance": 0.7,
+  "acceptable_soils": [
+    "dirt_like",
+    "sand_like"
+  ]
+}
