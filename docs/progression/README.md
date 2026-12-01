@@ -73,7 +73,7 @@ single rows wherever an item has its own place on the ladder.
 
 Power is a ladder of three grids: Create rotation from Act 0, electricity (Crafts and Additions, the energy wires) from
 Act 3, and laser power from Act 7 (the Enderic Laser's beams, bent by mirrors, feeding laser-only machines; a lossy
-receiver turns a beam back into FE at Act 8). See [design-calls-laser-power.md](design-calls-laser-power.md). Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
+receiver turns a beam back into FE at Act 8). See [design-calls-laser-power.md](design-calls-laser-power.md). A line built on one grid is upgraded in place, not rebuilt: re-power it, re-feed one part or replace one machine ([design-calls-power-tiers.md](design-calls-power-tiers.md)). Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
 Drawers (3), Create logistics (4-5), AE2 (7, blocks in Resonium cells), quantum and dimensional (9). Heat: Fire (0),
 Hot (1, coke), Blazing (4, a blaze; Source in a sorcerer burner from 7), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator is
 allowed). The full material table, with acts, is `tools/encyclopedia/src/materials.md`
