@@ -10,6 +10,7 @@
     "hexalia:summon_silk_moth"
   ],
   "remove_outputs": [
+    "hexalia:athame",
     "hexalia:bloomwrap_boots",
     "hexalia:bloomwrap_hat",
     "hexalia:bloomwrap_leggings",

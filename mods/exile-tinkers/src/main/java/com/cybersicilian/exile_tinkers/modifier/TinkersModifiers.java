@@ -40,6 +40,8 @@ public final class TinkersModifiers {
     public static final ModifierId BURROWING = new ModifierId(ExileTinkers.id("burrowing"));
     public static final ModifierId ABYSSAL_SIGHT = new ModifierId(ExileTinkers.id("abyssal_sight"));
     public static final ModifierId ECHOLOCATION = new ModifierId(ExileTinkers.id("echolocation"));
+    /** The athame prefab's born trait (Hexalia, #1497): bleeds resin, cuts lotus, carves the ritual brazier. */
+    public static final ModifierId RITUAL_EDGE = new ModifierId(ExileTinkers.id("ritual_edge"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
     /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
@@ -67,6 +69,7 @@ public final class TinkersModifiers {
         event.registerStatic(BURROWING, new BurrowingModifier());
         event.registerStatic(ABYSSAL_SIGHT, new AbyssalSightModifier());
         event.registerStatic(ECHOLOCATION, new EcholocationModifier());
+        event.registerStatic(RITUAL_EDGE, new RitualEdgeModifier());
         if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
             com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
         }

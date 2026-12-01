@@ -5,7 +5,7 @@
 
 Safe to re-run; it needs no index (Hexalia 1.3.8.3's ids are listed here, from its lang file and recipes). Writes:
   - recipe rules: the small cauldron, its brews, ladle and bottle, the two salves, the silk moth line and the gear
-    (weapons, tools and armour wait for prefabs, #1007) are removed;
+    (weapons, tools and armour: the athame is the Exile Tinkers athame prefab, the rest are cut to free Tinkers builds, #1497) are removed;
   - rewritten Hexalia recipes: the four element nodes each take the Chemist's lab salt of their element, and silk
     recipes take Butterflies' silk;
   - two Hexalia biome modifiers off (lavender: Herbal Brews owns it; silk moths: Butterflies owns them);
@@ -27,9 +27,40 @@ REPORT = os.path.join(HERE, "fit_wave_1201_c_hexalia.json")
 SILK = "butterflies:silk"
 BREWS = ["arachnid_grace", "bloodlust", "daybloom", "gravebloom", "hollow_silence", "homestead", "siphon",
          "slimewalker", "spikeskin"]
-GEAR = ["briar_sickle", "kelpweave_blade", "cinderhew", "rootshaper", "thornbow", "bogshade_boots", "ghostveil"] + \
-    [f"{s}_{p}" for s in ("bloomwrap",) for p in ("hat", "robes", "leggings", "boots")] + \
-    [f"{s}_{p}" for s in ("silkweave", "moonweave") for p in ("hood", "mantle", "bindings", "footwraps")]
+# Hexalia's gear under rule 6 (Ian, 1 Dec 2026, #1497: "Tinkers prefabs"). A piece stays as a prefab only for a verb
+# no free Tinkers build has (DESIGN-CALLS gear call 10); the rest are cut to the free build that already does it.
+# id -> (name, replaced_by, why)
+PREFAB = "exile_tinkers:athame"
+_ARMOUR = {"bloomwrap": ("tconstruct:plate_armor (Thorns, Knockback Resistance)",
+                         "Bloomwrap: reflects 15% of a blow and takes 20% off knockback. Numbers Tinkers' Thorns and "
+                         "Knockback Resistance already give any armour"),
+           "silkweave": ("immersive_armors robe prefab: Spellward (#1007); tconstruct Magic Protection",
+                         "Silkweave: magic resistance only, the robe prefab's Spellward and Tinkers' Magic Protection"),
+           "moonweave": ("immersive_armors robe prefab: Spellward (#1007); the brewer's alchemy.brew_strength (#744)",
+                         "Moonweave: magic resistance and a full-set 1.5x brew length. Both numbers: Spellward wards "
+                         "magic, and a skilled brewer's lasting already lengthens brews (#744)")}
+_PIECES = {"bloomwrap": ("hat", "robes", "leggings", "boots"),
+           "silkweave": ("hood", "mantle", "bindings", "footwraps"), "moonweave": ("hood", "mantle", "bindings", "footwraps")}
+GEAR = {
+    "athame": ("Athame", PREFAB, "Merged into the athame prefab: a Tinkers dagger born with Ritual Edge (bleed resin, "
+               "cut lotus, carve the brazier), modifiable and graded"),
+    "briar_sickle": ("Briar Sickle", "tconstruct:kama", "Shears and clears plants in an area: Tinkers' kama"),
+    "kelpweave_blade": ("Kelpweave Blade", "tconstruct:javelin (Riptide)", "A riptide lunge in water or rain and "
+                        "mending when wet: the javelin's Riptide owns the lunge; mending is a number"),
+    "cinderhew": ("Cinderhew", "tconstruct:throwing_axe (Fiery)", "A throwable axe that burns: Tinkers' throwing axe "
+                  "with Fiery"),
+    "rootshaper": ("Rootshaper Pickaxe", "tconstruct:pickadze (Expanded)", "Pick and shovel in one with a 3x3 mode: "
+                   "Tinkers' pickadze, Expanded and FTB Ultimine"),
+    "thornbow": ("Thornbow", "tconstruct:longbow (Serrated, Crystalshot)", "Arrowless shots that bleed: any bow with "
+                 "Crystalshot (amethyst) and Serrated (shark tooth) does both"),
+    "bogshade_boots": ("Bogshade Boots", "tconstruct:plate_boots (Depth Strider, Soul Speed)",
+                       "Wades shallow water and soul sand at full stride: Depth Strider and Soul Speed"),
+    "ghostveil": ("Ghostveil", "exile_core stealth (Sight, the Rogue's Stealth meter)", "Mobs lose you at range: "
+                  "going unseen is Exile Core's Sight and the Rogue's Stealth, as the gleaner's cowl was cut for"),
+}
+for _set, _parts in _PIECES.items():
+    for _p in _parts:
+        GEAR[f"{_set}_{_p}"] = (f"{_set.title()} {_p.title()}", *_ARMOUR[_set])
 # element node -> (the lab salt of its element, the element, why)
 NODES = {"fire": ("chemlib:sulfur_dust", "sulfur", "brimstone, roasted from pyrite on the hearth"),
          "water": ("exile_core:sea_salt", "sodium", "the sea's salt, from the salt pan"),
@@ -46,7 +77,7 @@ HERBS = {"mandrake": 0, "sunfire_tomato": 0, "chillberries": 0, "witchweed": 0, 
 
 def write_recipes():
     out = [f"{NS}:{i}" for i in ["small_cauldron", "ladle", "rustic_bottle", "menders_salve", "brambleguard_salve",
-                                 "silk_fiber", "nesting_block", "silkworm"] + [f"brew_of_{b}" for b in BREWS] + GEAR]
+                                 "silk_fiber", "nesting_block", "silkworm"] + [f"brew_of_{b}" for b in BREWS] + list(GEAR)]
     ids = [f"{NS}:brew_of_*", f"{NS}:summon_silk_moth", f"{NS}:bloomwrap_*", f"{NS}:moonweave_*", f"{NS}:silkweave_*",
            f"{NS}:cinderhew_from_ritual_table", f"{NS}:kelpweave_blade_from_ritual_table",
            f"{NS}:rootshaper_from_ritual_table"]
@@ -95,8 +126,6 @@ def rows():
           R(NS, f"{NS}:ritual_table", "Ritual Table", "block", 1, "Deepslate and moss", skill="arcana", level=5,
             notes="Keep. Verb: offer at the table for enchanted plants, the four element nodes and the celestial "
                   "infusions (Act 4: glowstone and quartz)"),
-          R(NS, f"{NS}:athame", "Athame", "item", 0, "Flint and a stick", notes="Keep: the ritual knife. Bleeds resin "
-            "from dark oak, cottonwood and willow, cuts lotus, carves planks into a brazier. Not a weapon (#1496)"),
           R(NS, f"{NS}:mutavis", "Mutavis", "item", 1, "Mortar: resin, slime and a crushed herb",
             notes="Keep. Verb: turn one block into its kin (stone, dirt, ice and plant mutations)")]
     for node, (salt, el, why) in NODES.items():
@@ -129,9 +158,9 @@ def rows():
           C(NS, f"{NS}:lavender", "Lavender (Hexalia)", "block", "herbalbrews:lavender",
             "Herbal Brews owns lavender; worldgen modifier off"),
           C(NS, f"{NS}:potted_lavender", "Potted Lavender (Hexalia)", "block", "herbalbrews:potted_lavender", "With it")]
-    for g in GEAR:
-        m.append(R(NS, f"{NS}:{g}", "", "item", "-", "Gear waits for its Tinkers prefab (#1497, #1007)", change="hide",
-                   mech="datapack", rb="Tinkers prefab (#1007)", notes="Rule 6: weapons, tools and armour are Tinkers'"))
+    for g, (name, rb, why) in GEAR.items():
+        m.append(R(NS, f"{NS}:{g}", name, "item", "-", "Not offered: see replaced_by", change="merge" if rb == PREFAB
+                   else "cut", mech="datapack", rb=rb, notes=f"Rule 6, #1497: {why}"))
     m += [R(NS, "mob:hexalia:cacofey", "Cacofey", "mob", 3, "Jungle spirit; tamed with galeberries", notes="Keep: "
             "a jungle familiar summoned at the ritual table"),
           R(NS, "structure:hexalia:herbalist_hut", "Herbalist Hut", "structure", 1, "Swamps",
@@ -139,10 +168,17 @@ def rows():
     food = [R(NS, f"{NS}:{f}", "", "item", 4 if f.startswith("galeberr") else 1 if f in ("rabbage", "mandrake_stew")
               else 0, "Hexalia crop or dish", station="" if kc < 100 else "exile:kitchen", skill="cooking",
               level=1 if kc < 100 else 5, notes=f"Food row: {kc} kcal") for f, kc in FOODS.items()]
+    gear = [R("exile_tinkers", PREFAB, "Athame", "item", 0, "Prefab (#1497): a small blade, a tool handle and a wild "
+              "herb (#hexalia:herbs) on the assembly bench", station="exile_tinkers:assembly", skill="smithing", level=1,
+              notes="verb: herbcraft's cutting (Ritual Edge): bleeds tree resin from dark oak, cottonwood and willow, "
+                    "cuts lotus blossoms, carves planks into the ritual brazier; a Tinkers dagger, modifiable and graded "
+                    "like any Tinkers piece; replaces Hexalia's athame (hidden, merged here)")]
     upsert(os.path.join(w.LEDGER, "magic.csv"), m)
     upsert(os.path.join(w.LEDGER, "food.csv"), food)
-    w.WRITTEN += ["docs/progression/ledger/magic.csv", "docs/progression/ledger/food.csv"]
-    return len(m) + len(food)
+    upsert(os.path.join(w.LEDGER, "gear.csv"), gear)
+    w.WRITTEN += ["docs/progression/ledger/magic.csv", "docs/progression/ledger/food.csv",
+                  "docs/progression/ledger/gear.csv"]
+    return len(m) + len(food) + len(gear)
 
 
 def write_matrix():
@@ -153,7 +189,8 @@ def write_matrix():
         [w.take("exile_core:alchemy", "part", "herbs walk the map; Hexalia's effects are brews"),
          w.take("exile_core:chemists_bench", "part", "element nodes take the lab's sulfur, sea salt, saltpeter, "
                 "quicklime"),
-         w.take("butterflies:silk", "part", "silk for the cobweb and the silk idol")],
+         w.take("butterflies:silk", "part", "silk for the cobweb and the silk idol"),
+         w.take(PREFAB, "part", "the athame prefab bleeds resin, cuts lotus and carves the ritual brazier")],
         leaf="Ends in the Alchemy bench and the ritual table's plants")}})
 
 

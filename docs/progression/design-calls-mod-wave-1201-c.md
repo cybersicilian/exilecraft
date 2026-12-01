@@ -80,7 +80,7 @@ Its verb is **herbcraft**: grind, burn in pairs, offer.
 | --- | --- | --- |
 | Wild herbs (mandrake, sunfire tomato, chillberries, witchweed, spirit bloom, ghost fern, dreamshroom, siren kelp, lotus, celestial bloom, saltsprout) | 0 | Forage. Each is an Alchemy ingredient with its own path |
 | Mortar and pestle | 0 | Grind herbs to powders and pastes; saltsprout to salt, which Almost Unified makes ChemLib's sodium chloride |
-| Athame | 0 | The ritual knife: bleeds resin from dark oak, cottonwood and willow, cuts lotus, carves the brazier. Kept (its +4 attack: #1496) |
+| Athame | 0 | The ritual knife: bleeds resin from dark oak, cottonwood and willow, cuts lotus, carves the brazier. Now the Exile Tinkers athame prefab (call 6) |
 | Censer | 1 | Burn two herbs for an area effect where it stands (ten pairs) |
 | Ritual table, nature rituals, mutavis | 1 | Offer for enchanted plants and the element nodes; mutavis turns one block into its kin |
 | Rabbage | 1 | From the ritual table |
@@ -123,11 +123,35 @@ Its verb is **herbcraft**: grind, burn in pairs, offer.
 5. **One mod per plant and animal.** Herbal Brews owns lavender, so Hexalia's lavender worldgen is off and its lavender
    is cut. Butterflies owns the silk moth, so Hexalia's silk moth spawning and summoning ritual are off. Its silk
    fiber, silkworm, nesting block, cocoon and bottled moth are cut. The cobweb and silk idol take `butterflies:silk`.
-6. **Gear waits for prefabs (rule 6).** These are hidden with no recipe until each comes back as a Tinkers prefab or is
-   cut ([#1497](https://github.com/cybersicilian/exilecraft/issues/1497), #1007):
-   - weapons: briar sickle, kelpweave blade, cinderhew, thornbow;
-   - tools: the rootshaper pickaxe;
-   - armour: the bloomwrap, silkweave and moonweave sets, the bogshade boots and the ghostveil.
+6. **Gear: Tinkers prefabs (Ian, 1 Dec 2026, [#1497](https://github.com/cybersicilian/exilecraft/issues/1497)).**
+   Hexalia's weapons, tools and armour come in as prefabs (rule 6, DESIGN-CALLS gear call 10, #1007). A prefab stays only
+   for a verb no free Tinkers build has. So each piece was held to the Tinkers modifiers that already exist, and only
+   the athame passed. Every Hexalia piece is hidden and its recipe removed (`recipe_rules/hexalia.json`). Its ledger
+   row names what replaces it.
+
+   | Piece | Call | Tinkers base and born trait | Act | Verb, or why it went |
+   | --- | --- | --- | --- | --- |
+   | Athame | **Prefab** `exile_tinkers:athame` | Dagger form (small blade, tool handle), born with **Ritual Edge**; 2 upgrade slots, no ability slot; keeps the dagger's off-hand attack | 0 | Herbcraft's cutting: bleeds tree resin from dark oak, cottonwood and willow (the log is stripped), cuts lotus blossoms, and, sneaking, carves planks into the ritual brazier. 1 durability a cut. Built on the assembly bench (a crafting stump at Act 0) from a small blade, a tool handle and one wild herb (`#hexalia:herbs`), Smithing |
+   | Briar sickle | Cut | Kama | - | Shears and clears plants in an area: the kama does it |
+   | Kelpweave blade | Cut | Javelin with Riptide | - | Its riptide lunge in water or rain is the javelin's Riptide; mending when wet is a number |
+   | Cinderhew | Cut | Throwing axe with Fiery | - | A thrown axe that burns: both exist |
+   | Rootshaper pickaxe | Cut | Pickadze with Expanded, and FTB Ultimine | - | Pick and shovel in one with a 3x3 mode |
+   | Thornbow | Cut | Longbow with Crystalshot and Serrated | - | Arrowless shots that bleed: amethyst's Crystalshot and the shark tooth's Serrated do both, on any bow |
+   | Bogshade boots | Cut | Plate boots with Depth Strider and Soul Speed | - | Full stride through shallow water and soul sand |
+   | Ghostveil | Cut | Exile Core's Sight and the Rogue's Stealth | - | Mobs lose you at range. Going unseen is the stealth system's job, the reason the gleaner's cowl was cut |
+   | Bloomwrap set (4) | Cut | Plate armour with Thorns and Knockback Resistance | - | Reflects 15% of a blow, 20% less knockback: numbers |
+   | Silkweave set (4) | Cut | The robe prefab's Spellward (#1007); Magic Protection | - | Magic resistance only |
+   | Moonweave set (4) | Cut | The robe prefab's Spellward; the brewer's lasting (#744) | - | Magic resistance and full-set brews 1.5 times as long. Both are numbers: a skilled brewer already lengthens brews |
+
+   The athame needs code: Ritual Edge is a static modifier (`modifier/RitualEdgeModifier`). Prefab tools register
+   beside the armour sets (`prefab/Prefabs.TOOLS`). The athame has the same data files as any prefab: a tool
+   definition, a prefab plan, Tinkers' dagger model and tags. Nothing used Hexalia's athame as an ingredient, so no
+   recipe needed rewriting. It draws with Tinkers' dagger art, not Hexalia's athame sprite. In-world check: [#1505](https://github.com/cybersicilian/exilecraft/issues/1505).
+
+   **Ian may reverse:** the Moonweave set is the closest case. Its full-set longer brews are the only gear that touches
+   the Alchemy map. It was cut because it is a number. If he wants it as the alchemist's set, it would be a prefab
+   born with a trait that lengthens brews drunk while it is worn ([#1504](https://github.com/cybersicilian/exilecraft/issues/1504)).
+   Hexalia's armour models as looks for Tinkers armour are in the same issue.
 7. **Open, for #1496:** the idols against Weather2, the accessories against the accessories family, and whether the
    mutations leak anything early.
 8. **Systema:** the Cacofey and the silk moth need species rows (#1498).
