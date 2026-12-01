@@ -9274,10 +9274,6 @@
       "required": false
     },
     {
-      "id": "chemlib:arsenic_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:arsenic_sulfide",
       "required": false
     },
@@ -10383,10 +10379,6 @@
     },
     {
       "id": "chemlib:iodine",
-      "required": false
-    },
-    {
-      "id": "chemlib:iodine_dust",
       "required": false
     },
     {
