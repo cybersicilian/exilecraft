@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""No static trees (README rule 1: Dynamic Trees owns trees): list overworld biomes that still place a static tree.
+"""No static trees (README rule 1: Dynamic Trees owns trees): list biomes that still place a static tree.
 
     python3 tools/pack-audit/static_trees.py [--run PACK_RUN] [--report]
 
 Reads the worldgen in the pack's jars (PACK_RUN/client/mods, default pack-run) and in our mods and data packs (ours
 win for a path): biomes, biome modifiers (add and remove), placed and configured features, biome tags, and every
 Dynamic Trees tree pack's world_gen/feature_cancellers.json. A placed feature is a static tree when it places a tree
-feature (a configured feature with a trunk placer, nested in selectors too; vanilla's are known by name, since they are
-built in code). It is cancelled in a biome when a canceller selects the biome and lists the feature type's namespace,
+feature (a configured feature with a trunk placer or trunk provider, nested in selectors too; vanilla's are known by
+name, since they are built in code). Biomes checked: the overworld's (either overworld tag) and every other dimension
+whose woods Dynamic Trees grows (AUDITED). It is cancelled in a biome when a canceller selects the biome and lists the feature type's namespace,
 as Dynamic Trees does after every modifier has run, unless the placed feature is in
 #dynamictrees:feature_canceller_exclusions (the kept static trees). Exit 1 when one is left, unless --report.
 StaticTreesGameTest (mods/exile-core) is the in-game twin; this one needs no game, so it misses code-built biomes.
@@ -22,9 +23,14 @@ VANILLA_TREE = re.compile(r"^minecraft:(trees_.*|.*_tree(_.*)?|fancy_oak.*|oak(_
                           r"|pine.*|mega_.*|jungle_bush|acacia.*|mangrove.*|cherry.*|dark_forest_vegetation"
                           r"|bamboo_vegetation|dark_oak.*|azalea_tree|tall_mangrove.*)$")
 KEPT = "dynamictrees:feature_canceller_exclusions"
-# Biomes the cancellers leave alone, as StaticTreesGameTest does: the Twilight Forest is a dimension of its own (its
-# woods are #812's), and Terralith's floating alpha islands have no Dynamic Trees populator (dtterralith skips them too).
-EXEMPT = re.compile(r"^(twilightforest:.*|terralith:alpha_islands.*)$")
+# The biomes whose trees must be dynamic, as Dynamic Trees selectors: the overworld, and the dimensions whose woods
+# Exile Core grows (#812). Tinkers' slime islands are structures, not biome features, so no biome check reaches them.
+AUDITED = [{"tag": "#minecraft:is_overworld"}, {"tag": "#c:is_overworld"}, {"tag": "#twilightforest:in_twilight_forest"},
+           {"tag": "#aether:is_aether"}, {"tag": "#undergarden:is_undergarden"}, {"name": "deeperdarker:.*"}]
+# Biomes the cancellers leave alone, as StaticTreesGameTest does: Terralith's floating alpha islands have no Dynamic
+# Trees populator (dtterralith skips them too).
+EXEMPT = re.compile(r"^terralith:alpha_islands.*$")
+TREE_KEYS = ("trunk_placer", "trunk_provider")   # vanilla's tree config, and the Twilight Forest's giant trees
 
 
 def rid(x):
@@ -109,7 +115,10 @@ class Pack:
         if pid not in self._tree:
             self._tree[pid] = None
             j = self.f.get(("worldgen/placed_feature", pid))
-            if j is None:
+            cf = self.f.get(("worldgen/configured_feature", pid))
+            if j is None and cf is not None:   # an inline placed feature names a configured feature
+                self._tree[pid] = self.configured(cf, pid)
+            elif j is None:
                 self._tree[pid] = "minecraft:tree" if VANILLA_TREE.match(pid) else None
             else:
                 feat = j.get("feature")
@@ -121,10 +130,11 @@ class Pack:
         """The tree type of a configured feature (inline, or by id when ref names it), or None."""
         if not isinstance(j, dict):
             return "minecraft:tree" if ref and VANILLA_TREE.match(rid(ref)) else None
-        if "trunk_placer" in json.dumps(j.get("config", {})):
+        if any(k in json.dumps(j.get("config", {})) for k in TREE_KEYS):
             return rid(j.get("type", "minecraft:tree"))
         for r in nested(j.get("config", {})):
-            t = self.tree_type(r) if isinstance(r, str) else self.configured(r.get("feature", r), None)
+            r = r.get("feature", r) if isinstance(r, dict) else r
+            t = self.tree_type(r) if isinstance(r, str) else self.configured(r, None)
             if t:
                 return t
         return None
@@ -179,17 +189,16 @@ def main():
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
     pack = Pack(*load(a.run))
-    overworld = pack.tag("tags/worldgen/biome", "#minecraft:is_overworld") | pack.tag("tags/worldgen/biome", "#c:is_overworld")
     kept = pack.tag("tags/worldgen/placed_feature", "#" + KEPT)
     left = []
     for biome, feats in sorted(pack.features().items()):
-        if biome not in overworld or EXEMPT.match(biome):
+        if not any(pack.selects(sel, biome) for sel in AUDITED) or EXEMPT.match(biome):
             continue
         for f in sorted(feats - kept):
             t = pack.tree_type(f)
             if t and not pack.cancelled(biome, t):
                 left.append(f"{biome}: {f} ({t})")
-    print("\n".join(left) or "No static trees left in the overworld.")
+    print("\n".join(left) or "No static trees left in the audited biomes.")
     if left:
         print(f"{len(left)} static trees in {len({x.split(': ')[0] for x in left})} biomes", file=sys.stderr)
     return 1 if left and not a.report else 0

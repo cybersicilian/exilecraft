@@ -39,6 +39,19 @@ class StaticTreeTests(unittest.TestCase):
     def test_block_ids_are_not_trees(self):
         self.assertIsNone(pack([]).tree_type("mod:fallen_log"))
 
+    def test_inline_placed_features_name_configured_trees(self):
+        p = pack([])
+        p.f[("worldgen/configured_feature", "mod:tree")] = {"type": "minecraft:tree", "config": {"trunk_placer": {}}}
+        p.f[("worldgen/configured_feature", "mod:mix")] = {"type": "minecraft:random_selector", "config": {
+            "default": {"feature": "mod:tree", "placement": []}, "features": []}}
+        p.f[("worldgen/placed_feature", "mod:mix")] = {"feature": "mod:mix"}
+        self.assertEqual(p.tree_type("mod:mix"), "minecraft:tree")
+
+    def test_giant_trees_have_trunk_providers(self):
+        p = pack([])
+        p.f[("worldgen/placed_feature", "mod:giant")] = {"feature": {"type": "mod:mega_oak", "config": {"trunk_provider": {}}}}
+        self.assertEqual(p.tree_type("mod:giant"), "mod:mega_oak")
+
     def test_tags_nest(self):
         p = pack([])
         p.f[(TAG, "mod:all")] = {"values": ["#minecraft:is_overworld", "#c:is_overworld"]}
