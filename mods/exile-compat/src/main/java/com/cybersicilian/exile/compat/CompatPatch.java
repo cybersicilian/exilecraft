@@ -106,6 +106,20 @@ public enum CompatPatch {
      */
     BUTTERFLY_REST_SEARCH(Set.of("RestSearchDelayMixin", "MoveToBlockGoalAccess"), Set.of(), Mods.BUTTERFLIES),
     /**
+     * Superb Warfare's camera trace runs every fifth tick unless one of its items or vehicles is in use, and its "is the
+     * parachute open" answer is kept for the tick on the client ({@code superbwarfare.OverlayTraceRateMixin},
+     * {@code superbwarfare.ParachuteOpenCacheMixin}; FPS pass of 1 Dec, #1333).
+     */
+    /**
+     * Steam 'n' Rails' and Brewin' and Chewin' data fixers skip structure templates, which never carry their version
+     * stamps and took two extra full fixer passes each on load during worldgen ({@code datafix.*TemplateFixSkipMixin},
+     * FPS pass of 1 Dec, #1333).
+     */
+    RAILWAYS_TEMPLATE_FIX_SKIP("RailwaysTemplateFixSkipMixin", null, Mods.RAILWAYS),
+    BREWIN_TEMPLATE_FIX_SKIP("BrewinTemplateFixSkipMixin", null, Mods.BREWIN_AND_CHEWIN),
+    SUPERB_WARFARE_CLIENT_COSTS(Set.of("OverlayTraceRateMixin", "ParachuteOpenCacheMixin"), Set.of(),
+            Mods.SUPERB_WARFARE),
+    /**
      * Create: Advanced Electricity's camera samples block textures lazily: its whole-registry sampler stays off (it baked
      * every block's model on the render thread after each join and kept them all, #1047), and the server asks a client
      * for just the blocks the camera sees, a bounded table ({@code electricity.CameraTextures}, #1265).
@@ -196,6 +210,9 @@ public enum CompatPatch {
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";
         public static final String BUTTERFLIES = "butterflies";
+        public static final String SUPERB_WARFARE = "superbwarfare";
+        public static final String RAILWAYS = "railways";
+        public static final String BREWIN_AND_CHEWIN = "brewinandchewin";
 
         private Mods() {
         }
