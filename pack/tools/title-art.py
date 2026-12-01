@@ -10,7 +10,7 @@ replacing a raw image, then commit the outputs in pack/config/fancymenu/assets/.
   loading screens (Drippy's early window and its overlay) so the progress bar reads on it.
 - exilecraft_splashes.txt (written by hand, not here): the title screen's splash lines, one per line.
 
-Usage: python3 pack/tools/title-art.py   (needs Pillow)
+Usage: python3 pack/tools/title-art.py   (needs Pillow); then pack/tools/title-logo-anim.py animates the logo
 """
 from pathlib import Path
 

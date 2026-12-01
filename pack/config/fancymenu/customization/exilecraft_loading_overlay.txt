@@ -20,7 +20,7 @@ menu_background {
 }
 
 element {
-  source = [source:local]/config/fancymenu/assets/exilecraft_logo.png
+  source = [source:local]/config/fancymenu/assets/exilecraft_logo.apng
   repeat_texture = false
   nine_slice_texture = false
   element_type = image
