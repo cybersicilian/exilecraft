@@ -4,9 +4,9 @@ import java.util.function.Consumer;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 /**
- * Forge items supplied their client extensions from Item#initializeClient; NeoForge 1.21.1 registers them in
- * RegisterClientExtensionsEvent instead. Items keep upstream's method through this interface, and
- * ModEventBusEventsClient registers every item that implements it.
+ * Marks the items that supply client extensions through upstream's Item#initializeClient. NeoForge 21.1 still calls
+ * that (deprecated) method for every item in ClientExtensionsManager.init, so nothing else may register them: a second
+ * registration in RegisterClientExtensionsEvent crashed the client ("Duplicate client extensions registration").
  */
 public interface ClientExtensionsProvider {
    void initializeClient(Consumer<IClientItemExtensions> consumer);
