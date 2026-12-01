@@ -215,7 +215,8 @@ def load(idxdir):
 OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs")
 IN_KEYS = ("key", "ingredients", "ingredient", "inputs", "input", "entradas", "pedestalItems", "reagent", "catalysts",
            "baseinput", "addedinput", "transformInput", "gemInput", "base", "addition", "template", "cast", "material",
-           "activation_item")  # a Goety ritual takes its activation item
+           "activation_item",  # a Goety ritual takes its activation item
+           "offerings", "center")  # Hexalia's ritual table: what is offered round the centre item
 
 
 def tag_key(tag):

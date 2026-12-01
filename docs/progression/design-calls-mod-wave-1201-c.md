@@ -117,7 +117,7 @@ Its verb is **herbcraft**: grind, burn in pairs, offer.
    | Node | Salt | Element and source |
    | --- | --- | --- |
    | Fire | `chemlib:sulfur_dust` | Sulfur: brimstone, roasted from pyrite |
-   | Water | `exile_core:sea_salt` | Sodium: from the salt pan |
+   | Water | `chemlib:sodium_chloride_dust` | Sodium: the salt pan's salt (`exile_core:sea_salt` is only the hidden fallback) |
    | Air | `exile_core:saltpeter` | Nitrogen: air is four-fifths nitrogen |
    | Earth | `chemlib:calcium_oxide_dust` | Calcium: quicklime |
 5. **One mod per plant and animal.** Herbal Brews owns lavender, so Hexalia's lavender worldgen is off and its lavender
