@@ -87,10 +87,10 @@
    "key": {
     "P": "#c:plates/plastic",
     "X": "satiscraftory:screws",
-    "L": "#c:ingots/platinum"
+    "L": "#c:ingots/rubber"
    },
    "category": "misc",
-   "why": "The plastic belt on platinum bearings that don't wear, screwed down; 32 to a craft (6x2, Act 8)."
+   "why": "The plastic belt on rubber rollers (rubber's role: belts), screwed down; 32 to a craft (6x2, Act 8; the grand assembly table holds the act, #1083)."
   },
   {
    "item": "satiscraftory:belt_mk3",

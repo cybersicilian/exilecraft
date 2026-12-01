@@ -1,0 +1,21 @@
+{
+  "category": "building",
+  "key": {
+    "d": {
+      "item": "goety:cursed_metal_block"
+    },
+    "s": {
+      "tag": "goety:crypt_stone"
+    }
+  },
+  "pattern": [
+    " s ",
+    "sds",
+    " s "
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:dark_mold_block"
+  },
+  "type": "minecraft:crafting_shaped"
+}

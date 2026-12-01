@@ -78,13 +78,12 @@ it; honeyed planks stay as an intermediate).
 
 Covered: all vanilla woods and fungi (Dynamic Trees), Quark's azalea, blossom, ancient and glow shroom (DT Quark),
 Terralith's trees (DT Terralith), huge mushrooms and cacti (DT Plus). Every Compat adds no woods of its own; it completes
-sets for the woods below. **Gaps (no species exists):**
-
-1. `exile_wilderness:redwood`: see design call 1.
-2. Garnished nut trees (`garnished:nut_log`, ten nut saplings and leaves) and sepia (End fungus stems).
-3. Tinkers' slime trees (greenheart, skyroot, bloodshroom, enderbark; `#tconstruct:slimy_logs`).
-4. Twilight Forest's eight woods and the mushgloom (`#twilightforest:logs`). The magic trees (time, transformation,
-   mining, sorting) are the twilight family's call.
+sets for the woods below. Every other wood is an Exile Core species from
+`tools/progression/generators/nature/dt_woods/` (#812): the modded overworld woods, the orchards, Tinkers' slime trees,
+the Twilight Forest, the Aether, the Undergarden, the Otherside and Trail&Tales' crystal crabapple. The 1 Dec 2026
+audit of `#minecraft:logs` records every wood without a species and why in DESIGN-CALLS § "Every #minecraft:logs wood
+(#812 audit)". **Gaps left (kept static until done):** young and mature redwoods (#1374) and Garnished's sepia fungus
+(#1375).
 
 ## Hooks needed (each can become an issue)
 

@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    }
+  ],
+  "result": {
+    "id": "goety:cross_banner_pattern"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

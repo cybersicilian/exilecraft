@@ -1,0 +1,8 @@
+{
+  "parent": "dynamictrees:block/smartmodel/sapling",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "leaves": "trailandtales_delight:block/crystal_leaves_0",
+    "log": "trailandtales_delight:block/crystal_wood_log"
+  }
+}

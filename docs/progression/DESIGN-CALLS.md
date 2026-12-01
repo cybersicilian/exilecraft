@@ -4199,3 +4199,53 @@ Ian: "Acts shouldn't just be combat, but represent progression in most, if not a
    flight, the bit printer (long chains, or the first hour's free ranging).
 3. **Structures by `location` on ids read from the mod jars**, so finding a mineshaft, tavern, ruin, island, mage
    tower or jungle temple can count. Acts 4-10 get the same pass in #1376.
+
+## Every #minecraft:logs wood (#812 audit, 2026-12-01)
+
+Each wood in `#minecraft:logs` (resolved across the pack's jars and our data) has a Dynamic Trees species or one of
+the exceptions below. Species: Dynamic Trees itself (the vanilla woods and fungi), DT Quark (azalea, blossom,
+ancient), DT Terralith, DT Plus, and Exile Core's species from `tools/progression/generators/nature/dt_woods/`.
+
+1. **New species: Trail&Tales Delight's crystal crabapple** (`dt_woods/trailandtales_delight.json`). It never
+   generates (the sniffer digs up its seeds; a planted crystal sapling grows it), so like Goety's marsh and rotten
+   trees it gets a species to keep its sapling dynamic. Its crabapples hang as a Dynamic Trees fruit block; the tree
+   drops its own pip (`exile_core:crystal_crabapple_seed`, Act 1).
+2. **Not trees, so no species:** Hearth and Timber's beams (crafted from logs at the carpentry bench); Botania's
+   livingwood, dreamwood and their glimmering forms (a Pure Daisy or the apparatus turns logs into them); Autumnity's
+   sappy maple (a sap bottle on stripped maple); Cultural Delights' beanstalk (grown from magic beans, a crop, not a
+   tree); Spawn's rotten log (fallen-log decoration and anthills); the Undergarden's ancient root and rogdoric ancient
+   root (root features in the Forgotten Field, no sapling); Mowzie's clawed log (Umvuthana grove decor, no sapling);
+   Fish of Thieves' small, medium, small-top and growable coconut logs (the trunk segments of its static palm, which
+   the coconut palm species replaces) and banana stems (a herb, already kept static).
+3. **Off or merged:** Crabber's Delight's palm (merged into Beachparty's), Vinery's apple and dark cherry (cut: Dynamic
+   Trees' apple oak and cherry), Twilight Delight's ironwood (cut).
+4. **Kept static, reasons already recorded:** the Twilight Forest's magic trees (each grows a core block, above),
+   Alex's Caves' pewen and thornwood (cave floors, no populator), Goety's haunted tree (leafless, sapling only) and
+   chorus woods (the End), great and elder redwoods (Ian's split by size, #71).
+5. **Waiting on a follow-up, kept static meanwhile:** young and mature redwoods (#1374: the redwood sapling's square
+   growth and the grove's features need code, not only data) and Garnished's sepia fungus in soul sand valleys
+   (#1375: the first Nether species, with a soil and a Nether populator nobody has checked in game).
+
+## Ingredient moves, the rest (#1083, 2026-12-01)
+
+Defaults (rule 10) for what "Ingredient moves after #404" left, each by the part's role in `material-roles.md`.
+Ian's calls already landed: uranium holds the flux gate, cinnabar from crushed redstone ore roasts to mercury, luck
+books map to Tinkers' Luck with silver in its recipes.
+
+1. **Platinum keeps catalysts and electrodes only.** The CelesTech chip bank's frame is iron (a container); the
+   holotablet takes a lithium cell (portable power) beside its basic circuit; the Satiscraftory lane belt Mk2 runs on
+   rubber rollers (rubber's role: belts; the grand assembly table at Engineering 55 holds Act 8); bolted grist
+   (`mysticalagriculture:imperium_essence`) takes popped chorus fruit in place of a platinum ingot, so the End holds
+   grade 4 at Act 8 (a crafting table can't keep a catalyst, so platinum as one was not an option); the Vitae obsidian
+   brick path takes a bloodstone brick, like the worn stone path (decor, no tier left to gate). The laser receiver keeps
+   its platinum: #1104 put it there as electrodes, which is platinum's role.
+2. **Electrum keeps Resonance only.** The eyes of air and sandstorm take a silver ingot: the eye sights its boss's lair
+   (silver is the optics metal), and silver is Act 2 like the electrum it replaces, one act before their Act 3 bosses.
+3. **Goety's dark alloy and pale steel merge into cursed metal** (materials 19). `merge_item.py` moved every live recipe
+   that took them to `goety:cursed_ingot` (the chains, mandala, cross banner pattern, raiding chest and horn, soul
+   healer, dark mold, ominous shackles); the sealer and reaping focus (apparatus) and the treasure pouch and vault
+   loot follow by hand. Their own recipes are off, the four items are hidden, ledger rows `merge`. Copies of recipes
+   Goety's rules already remove (its gear, anvil, scythes, ice axes) were not written.
+4. **Bronze checked again:** the two bronze uses added since (Exile Core's sextant, a ship's instrument, and MineTorio's
+   flamethrower turret, whose fuel pump and valves are wet parts) are in role, so `material_uses.py` shows bronze only
+   in parts that face water and weather.

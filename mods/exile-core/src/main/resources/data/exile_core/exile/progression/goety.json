@@ -2131,7 +2131,7 @@
     {
       "id": "goety:dark_ingot",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "goety:dark_leggings",
@@ -2141,7 +2141,7 @@
     {
       "id": "goety:dark_metal_block",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "goety:dark_metal_scythe",
@@ -5509,12 +5509,12 @@
     {
       "id": "goety:pale_steel_block",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "goety:pale_steel_ingot",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "goety:part_liquid",

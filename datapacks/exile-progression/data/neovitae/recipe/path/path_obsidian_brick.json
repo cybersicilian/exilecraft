@@ -14,7 +14,7 @@
       "item": "minecraft:obsidian"
     },
     {
-      "tag": "c:ingots/platinum"
+      "item": "neovitae:bloodstone_brick"
     }
   ],
   "result": {

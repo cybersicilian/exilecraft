@@ -1498,7 +1498,7 @@
    "acts": "5-6",
    "role": "None left: their gear, anvils and scythes are cut (rule 6), and the chains and shackles repeat cursed metal's binding",
    "where": "none",
-   "status": "merged into cursed metal (default, 2026-11-30; data in #1083)"
+   "status": "merged into cursed metal (default, 2026-11-30; data landed, #1083)"
   }
  ],
  "subsystems": [
@@ -27415,14 +27415,14 @@
    "mods": 239
   },
   "ledger": {
-   "rows": 22298,
+   "rows": 22303,
    "byChange": {
-    "keep": 10278,
+    "keep": 10279,
     "loot": 525,
     "cut": 5372,
     "hide": 2158,
     "hook": 546,
-    "merge": 823,
+    "merge": 827,
     "retag": 50,
     "recipe": 1480,
     "config": 85,
@@ -27431,7 +27431,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 1929,
+     "keep": 1930,
      "hook": 81,
      "merge": 218,
      "hide": 400,
@@ -27476,7 +27476,7 @@
      "gate": 85,
      "hook": 36,
      "worldgen": 20,
-     "merge": 18
+     "merge": 22
     },
     "8": {
      "loot": 25,
@@ -27740,7 +27740,7 @@
      "10": 1
     },
     "goety": {
-     "5": 225,
+     "5": 229,
      "8": 18,
      "3": 5,
      "6": 57,
@@ -27810,7 +27810,7 @@
     "nature": {
      "0": 181,
      "4": 48,
-     "1": 94,
+     "1": 95,
      "8": 252,
      "2": 46,
      "3": 21,

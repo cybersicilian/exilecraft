@@ -1,0 +1,20 @@
+{
+  "key": {
+    "#": {
+      "item": "goety:ominous_stone"
+    },
+    "S": {
+      "item": "goety:cursed_ingot"
+    }
+  },
+  "pattern": [
+    "S#S",
+    "#S#",
+    "S#S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:mandala"
+  },
+  "type": "minecraft:crafting_shaped"
+}

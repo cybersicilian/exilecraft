@@ -31,7 +31,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "goety:dark_ingot",
+          "name": "goety:cursed_ingot",
           "type": "minecraft:item",
           "weight": 6
         },

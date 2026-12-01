@@ -42,6 +42,10 @@
       "required": false
     },
     {
+      "id": "exile_core:crystal_crabapple_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:cypress_branch",
       "required": false
     },

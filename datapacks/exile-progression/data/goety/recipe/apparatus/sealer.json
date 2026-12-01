@@ -13,7 +13,7 @@
   "keepNbtOfReagent": false,
   "pedestalItems": [
     {
-      "item": "goety:dark_ingot"
+      "item": "goety:cursed_ingot"
     },
     {
       "item": "minecraft:comparator"

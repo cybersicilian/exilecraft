@@ -1,0 +1,7 @@
+{
+  "parent": "dynamictrees:item/branch",
+  "textures": {
+    "bark": "trailandtales_delight:block/crystal_wood_log",
+    "rings": "trailandtales_delight:block/crystal_wood_log_top"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "trailandtales_delight",
+  "common_species": "exile_core:crystal_crabapple",
+  "common_leaves": "exile_core:crystal_crabapple",
+  "primitive_log": "trailandtales_delight:crystal_wood_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Crystal Crabapple Tree"
+  },
+  "primitive_stripped_log": "trailandtales_delight:stripped_crystal_wood_log"
+}

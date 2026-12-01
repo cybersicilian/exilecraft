@@ -24382,7 +24382,15 @@
       "required": false
     },
     {
+      "id": "goety:dark_ingot",
+      "required": false
+    },
+    {
       "id": "goety:dark_leggings",
+      "required": false
+    },
+    {
+      "id": "goety:dark_metal_block",
       "required": false
     },
     {
@@ -24991,6 +24999,14 @@
     },
     {
       "id": "goety:pale_crystal_ball_model",
+      "required": false
+    },
+    {
+      "id": "goety:pale_steel_block",
+      "required": false
+    },
+    {
+      "id": "goety:pale_steel_ingot",
       "required": false
     },
     {

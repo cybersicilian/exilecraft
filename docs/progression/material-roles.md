@@ -154,7 +154,7 @@ Status key:
 | Invar (CelesTech) | 9 | Merged into steel: the security console takes steel (C10j) | none | resolved (C10j) |
 | Jade (Goety) | 5 | The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8) | magic | ok |
 | Cursed metal (Goety) | 5 | Binds a servant: cursed cages, bars and golem cores | magic | ok |
-| Dark alloy, pale steel (Goety) | 5-6 | None left: their gear, anvils and scythes are cut (rule 6), and the chains and shackles repeat cursed metal's binding | none | merged into cursed metal (default, 2026-11-30; data in #1083) |
+| Dark alloy, pale steel (Goety) | 5-6 | None left: their gear, anvils and scythes are cut (rule 6), and the chains and shackles repeat cursed metal's binding | none | merged into cursed metal (default, 2026-11-30; data landed, #1083) |
 
 ## Ingredient roles
 
@@ -163,7 +163,7 @@ still be iron, because that is iron's role. What decides the act gate is the par
 
 The "today" column comes from a scan of the 3,484 recipes we ship (2026-11-30, after the #404 moves): the data pack plus
 our mods' own recipes, not the base mods'. Counts are the times a recipe names the material's `#c:` tag or canonical
-item, from `tools/progression/material_uses.py`. What is still out of role is #1083.
+item, from `tools/progression/material_uses.py`. The out-of-role moves (#1083) are done (2026-12-01).
 
 | Material | Ingredient for | Not for | Today |
 | --- | --- | --- | --- |
@@ -177,23 +177,23 @@ item, from `tools/progression/material_uses.py`. What is still out of role is #1
 | Tin | Solder and plating: circuit boards, the processing unit, tin cans | | 5: bronze, computers' plates, the processing unit's solder (C10g) |
 | Zinc | Brass's other half; Create's own decor | | 24, right |
 | Lead | Seals, weights, shielding, lead-acid batteries, cable sheaths | | 23: the lead-acid basic battery, energy wire sheaths, lead lining, bullets, the reactor controller (C10g) |
-| Silver | Mirrors and wards: optics (microscope, scopes), warding rings, undead bane | Tier gates | 33, right; the iron spell book left it (C10c) |
+| Silver | Mirrors and wards: optics (microscope, scopes), warding rings, undead bane | Tier gates | 35, right; the iron spell book left it (C10c); the eyes of air and sandstorm sight their bosses through it (#1083) |
 | Gold | Gilding and inscription: enchanting, scribing, spell books, sigils | Electrical parts, catalysts | 62; every spell book, the enchanting table, golem charm and Gaia pylon (C10b-d); left fuse_32a and the transformer |
-| Electrum | Anything that moves Resonance | Ordinary electrical parts | 5: the resonance cell, Iron's chronicle and portal frame, and the eyes of air and sandstorm (locators, #1083 open). Its electrical parts took copper, lead or graphite (#1083) |
+| Electrum | Anything that moves Resonance | Ordinary electrical parts | 4: the resonance cell and theodolite, Iron's chronicle and portal frame. The eyes of air and sandstorm took silver, its electrical parts copper, lead or graphite (#1083) |
 | Rose gold | Luck charms | | 0 |
 | Nickel | Magnets, coils and motors; hot-working dies (extruders) | Backpack tiers | 27; left storage (C10e) |
 | Cobalt | Cobalt blue (inks, glazes) and light heat-proof parts (burners, braziers) | Rails, tier gates | 9; left rails, the wrought iron bar and spell books (C10c, C10f) |
-| Platinum | Catalysts and body-safe electrodes: electrolyzers, condensers, plasma arc, implants, neural visor | Tier gates | 12: catalysts and implants, the atomic forge and shrinker's catalysts; the CelesTech big grids took steel and superconductors (#1083). Still gates (#1083 open): flux gate, bolted grist, chip bank, holotablet, obsidian path |
+| Platinum | Catalysts and body-safe electrodes: electrolyzers, condensers, plasma arc, implants, neural visor | Tier gates | 8: catalysts and implants, the atomic forge and shrinker's catalysts, the laser receiver's electrodes. The gates moved (#1083): big grids to steel and superconductors, flux gate to uranium, chip bank to iron, holotablet to lithium, belt Mk2 to rubber, bolted grist to chorus, obsidian path to bloodstone |
 | Resonium | Resonance itself: where magic and machines meet; compacting | Plain storage | 29; drawers take iron, only compacting drawers and upgrades keep it (C10i) |
 | Certus quartz | Stored Resonance: rituals, charging | | 15, right |
 | Prometheum | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | | 17 (C7, C10d, C10e) |
 | Diamond | Precise cuts: silk touch, quarry bits, gem cutting, scrying lenses | | 5, right |
 | Plastic | Insulation and housings for electronics and engines | | 7, right |
-| Rubber | Seals, belts, tires | | 3 |
+| Rubber | Seals, belts, tires | | 4: tires, the lane belt Mk2 (#1083) |
 | Silicon | Logic: processors | | |
 | Fluix | ME and data only (C6) | Power parts | 8; its battery recipe is removed and Oritech's power parts take energite |
 | Energite | Power cores: generators, flux gates, the solar array, battery cores (C6) | ME | 7 |
-| Lithium | Light cells: the advanced battery (C6) | | 1 |
+| Lithium | Light cells: the advanced battery (C6), the holotablet | | 2 |
 | Obsidian | Blast-proof parts | | 2 |
 | Netherite | The upgrade on a thing you already have | | 2 (bulk cell, sightshelf) |
 

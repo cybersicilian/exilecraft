@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "tag": "c:chests/wooden"
+    }
+  ],
+  "result": {
+    "id": "goety:raiding_chest"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

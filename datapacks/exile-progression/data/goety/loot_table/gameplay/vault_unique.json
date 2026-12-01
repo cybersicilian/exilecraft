@@ -342,7 +342,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "goety:dark_ingot",
+          "name": "goety:cursed_ingot",
           "weight": 3
         },
         {
@@ -495,7 +495,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "goety:dark_ingot",
+          "name": "goety:cursed_ingot",
           "weight": 3
         },
         {

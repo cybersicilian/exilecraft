@@ -1,0 +1,23 @@
+{
+  "key": {
+    "c": {
+      "item": "goety:cursed_ingot"
+    },
+    "e": {
+      "item": "goety:savage_tooth"
+    },
+    "h": {
+      "item": "minecraft:goat_horn"
+    }
+  },
+  "pattern": [
+    "ccc",
+    "chc",
+    " e "
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:raiding_horn"
+  },
+  "type": "minecraft:crafting_shaped"
+}

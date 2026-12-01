@@ -58,6 +58,10 @@
       "required": false
     },
     {
+      "id": "exile_core:crystal_crabapple_seed",
+      "required": false
+    },
+    {
       "id": "exile_core:cypress_seed",
       "required": false
     },

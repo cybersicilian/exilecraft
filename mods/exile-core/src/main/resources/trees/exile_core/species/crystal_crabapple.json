@@ -1,0 +1,33 @@
+{
+  "family": "exile_core:crystal_crabapple",
+  "leaves_properties": "exile_core:crystal_crabapple",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "trailandtales_delight:crystal_sapling",
+  "lang_overrides": {
+    "species": "Crystal Crabapple",
+    "seed": "Crystal Crabapple Pip"
+  },
+  "tapering": 0.4,
+  "signal_energy": 10.0,
+  "up_probability": 1,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.7,
+  "fruits": [
+    "exile_core:crystal_crabapple"
+  ],
+  "features": [
+    {
+      "name": "fruit",
+      "properties": {
+        "fruit": "exile_core:crystal_crabapple"
+      }
+    }
+  ],
+  "seasonal_offsets": {
+    "fruiting": {
+      "temperate": 1.0,
+      "cold": 1.0
+    }
+  }
+}

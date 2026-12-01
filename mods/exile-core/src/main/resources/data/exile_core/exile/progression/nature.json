@@ -8607,6 +8607,12 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:crystal_crabapple_seed",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:cypress_seed",
       "act": 0,
       "change": "keep",

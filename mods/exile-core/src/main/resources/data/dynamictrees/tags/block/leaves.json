@@ -54,6 +54,10 @@
       "required": false
     },
     {
+      "id": "exile_core:crystal_crabapple_leaves",
+      "required": false
+    },
+    {
       "id": "exile_core:cypress_leaves",
       "required": false
     },

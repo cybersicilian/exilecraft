@@ -345,7 +345,7 @@ satiscraftory,satiscraftory:power_pole_mk1,Power pole,block,6,"Engineering 38 at
 satiscraftory,satiscraftory:cable,Cable,item,6,Copper wire,,,,recipe,datapack,,links engine power poles and machines
 satiscraftory,satiscraftory:screws,Screws,item,6,Iron rods,,,,recipe,datapack,,kept: no other live screw (tfmg:screw is cut)
 satiscraftory,satiscraftory:belt_mk1,Lane belt,block,7,"Engineering 46 at the engineering bench: plastic, steel, iron rods",exile:engineering_bench,engineering,46,recipe,datapack,,"Ian: Create's belts for Acts 0-6, lane belts from Act 7; ring 5 recipe (#700)"
-satiscraftory,satiscraftory:belt_mk2,Lane belt Mk2,block,8,"Engineering 55 at the grand assembly table: platinum, plastic, screws",exile:grand_assembly_table,engineering,55,recipe,datapack,,ring 6 recipe (#700)
+satiscraftory,satiscraftory:belt_mk2,Lane belt Mk2,block,8,"Engineering 55 at the grand assembly table: rubber rollers, plastic, screws (#1083)",exile:grand_assembly_table,engineering,55,recipe,datapack,,ring 6 recipe (#700)
 satiscraftory,satiscraftory:belt_mk3,Lane belt Mk3,block,9,"Engineering 65 at the grand assembly table: prometheum, titanium, plastic",exile:grand_assembly_table,engineering,65,recipe,datapack,,ring 6 recipe (#700)
 satiscraftory,satiscraftory:iron_plate,Iron plate,item,1,Unified into create:iron_sheet,,,,merge,datapack,create:iron_sheet (#c:plates/iron),
 satiscraftory,satiscraftory:iron_rod,Iron rod,item,1,Unified into createaddition:iron_rod,,,,merge,datapack,createaddition:iron_rod (#c:rods/iron),
