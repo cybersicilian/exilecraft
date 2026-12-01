@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 13:16 MST, by local-agent-mode-eng-journal: The five crime skills' unlocks, perks and bonus stats are built (#1501, f407ba6d): exile_core/crime/ (Looting, Stores, Graves, Arson, Bounty) with event/CrimeActs as hub; Legends' RaidManager honours No Escape's pin. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 13:27 MST, by codex-mcp-client: Recovered rules audit calls and gem finds, merged main and resolved ledger and generated map conflicts; removed recipe for cut utility pole top. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -60,6 +60,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-01: Recovered the rules audit calls: one overhead wire, Oritech machine-addon direction, husbandry and gem finds; merged main and regenerated the progression map. The cut utility pole top recipe was removed to match its ledger entry. Follow-up implementation remains tracked by #1399.
 
 2026-12-01: **The five crime skills' unlocks and perks are built** ([#1501](https://github.com/cybersicilian/exilecraft/issues/1501), f407ba6d; DESIGN-CALLS "Crime skills: the five's unlocks and perks"). `exile_core/crime/` with `event/CrimeActs` as hub; the piece list is in the #1501 comment. New items wait on [#1552](https://github.com/cybersicilian/exilecraft/issues/1552), Legends systems on [#1553](https://github.com/cybersicilian/exilecraft/issues/1553), law-bound pieces on #1427. Core's weapon tags now take Exile Tinkers' tools as optional entries (Core's own run lacks them, so the whole tag failed). `CrimePerksGameTest` (18) and `CrimeSkillsGameTest` pass; camp, crypt, Curios, Carry On and boss pieces are not GameTested.
 
@@ -268,11 +270,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 13:27 MST** · codex-mcp-client · `h-9ccdd0` — Recovered rules audit calls and gem finds, merged main and resolved ledger and generated map conflicts; removed recipe for cut utility pole top. **Next:** Implement CelesTech addon integration and HV connector as tracked in #1399.
 - **2026-12-01 13:16 MST** · local-agent-mode-eng-journal · `h-002b1b` — The five crime skills' unlocks, perks and bonus stats are built (#1501, f407ba6d): exile_core/crime/ (Looting, Stores, Graves, Arson, Bounty) with event/CrimeActs as hub; Legends' RaidManager honours No Escape's pin. **Next:** #1501: the five's law-bound pieces and the other eleven crime skills once the law (#1427) lands. **Issues:** opened #1552, #1553.
 - **2026-12-01 13:06 MST** · local-agent-mode-eng-journal · `h-e6d5cc` — Built the Scintillant Sands (Frontier-ring twilight crystal desert: dune_sea ground, scintillant sand, glimmer crystals, client-side eternal dusk) and the 27-floor ziggurat raised in code at each patch's heart: themed monsters, wards and champions; parkour (s… **Next:** #1556: run ZigguratGameTest through the game slot and climb floors 1-4 in a client (Sands look, rise, seal, parkour fall and plate, glyph panel, Egress, collapse). **Issues:** opened #1556, #1557, #1558, #1559, #1560; closed #1560.
 - **2026-12-01 13:04 MST** · local-agent-mode-eng-journal · `h-e3c2ef` — The world is a disc (Ian: "Ditch strongholds", "better distribution for mods structures", "use a disc, but move to a circular world builder", "Appropriately scale the other dimensions"; landed 6b02d787). **Next:** #1551 (one game slot): one boot checks the disc world: round edge and wind, scaled borders, Twilight Forest 1:8, Sealed Gate eyes, /locate, exempt dimensions, Sable ships at the edge. **Issues:** opened #1543, #1549, #1550, #1551; closed #1550.
 - **2026-12-01 12:58 MST** · local-agent-mode-eng-journal · `h-5fe92b` — Tightening, first pass (#1403; 27 commits, cc84218e, pushed): on a fresh index, recipe holes about 250 to 0, items/mobs/structures with no purpose 198/73/408 to 5/0/0, undeclared matrix seams 157 to 0 with every mod but Monster Expansion placed, flora under t… **Next:** Phase 2 of TIGHTENING.md: collapse what repeats, one kitchen #1384 first (now also two cheese makers), then decor sets, power tiers #1385, material collisions #1386. **Issues:** opened #1528, #1529, #1530, #1545, #1546, #1547, #1548.
-- **2026-12-01 12:55 MST** · local-agent-mode-eng-journal · `h-0fca1d` — One naming table (#1541, 108ba593): Exile Wilderness's landmark founders and keepers now come from Exile Core's name engine (Peoples.compose(culture, "person"), seeded from the landmark's draw), and Commons' TownNames fallback draws the Settler place part. **Next:** #1540's in-game check now also covers landmark founders/keepers (a landmark book) and a founded town's fallback name; heritage by ring is #1542. **Issues:** closed #1541.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
