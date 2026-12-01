@@ -556,6 +556,42 @@
       "z": 2.5,
       "radius": 1.5,
       "xp": 12
+    },
+    {
+      "id": "arachnid_draught",
+      "kind": "draught",
+      "x": -2.84,
+      "y": -3.94,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
+      "id": "daybloom_draught",
+      "kind": "draught",
+      "x": -4.74,
+      "y": 3.24,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 9
+    },
+    {
+      "id": "gravebloom_draught",
+      "kind": "draught",
+      "x": -5.35,
+      "y": -0.99,
+      "z": -2.0,
+      "radius": 1.5,
+      "xp": 12
+    },
+    {
+      "id": "slimewalker_draught",
+      "kind": "draught",
+      "x": -5.34,
+      "y": 0.26,
+      "z": 2.0,
+      "radius": 1.5,
+      "xp": 9
     }
   ],
   "curdles": [

@@ -205,6 +205,10 @@ file = "config/copycats-common.toml"
 hash = "cf6db785660e4af9d1e02845b8d627ad91ad3f1fe80d597cc03aefe6664d0932"
 
 [[files]]
+file = "config/cosycritters.json"
+hash = "ead9b38716d6d7683d9c5025e7b4ee374200b7ef43cdecfd49624ae464249203"
+
+[[files]]
 file = "config/crabbersdelight-common.toml"
 hash = "c64978fdc4643099713242072ccb382a1e7a398ceb714baf1ab068a48810b1fc"
 
@@ -303,6 +307,10 @@ hash = "c402465b389607f17ecd45b44d5aef66a3750cef2d1c435189aaf81b667715b8"
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
 hash = "473320dd51cd0337c49cd73a56c709b58113630ebcac74f78709050649c3bf86"
+
+[[files]]
+file = "config/dropthemeat-common.toml"
+hash = "e4e680ebdf5ea38575f64ce32f655f8132dba9a5d9fbfba13e7ef6d1c6e93473"
 
 [[files]]
 file = "config/dynamictrees-common.toml"
@@ -1064,6 +1072,11 @@ hash = "8ff227007d3ea2f499193f04410000892bcc35b87572ae74d3f19494c6572368"
 metafile = true
 
 [[files]]
+file = "mods/cosy-critters.pw.toml"
+hash = "b3035edda00323cd2439177ee1e8df738a9ceae12428a4fc7233293269323672"
+metafile = true
+
+[[files]]
 file = "mods/crabbers-delight.pw.toml"
 hash = "6561e381b08dab5643dfc7bff8f2b60df1f2e2e4078c83fa0ead4978266ec37a"
 metafile = true
@@ -1249,6 +1262,11 @@ hash = "f341b8307a3a9efd08d777fb4e572351ca0dac96a280efbd6ecb0e838420f905"
 metafile = true
 
 [[files]]
+file = "mods/create-molten-metals-neoforged.pw.toml"
+hash = "3ca8daf20adffbc06009ec3d869755d37f5a83e9f090597a70f7a1d5d4274e9a"
+metafile = true
+
+[[files]]
 file = "mods/create-pantographs-and-wires.pw.toml"
 hash = "601229dee391c9a16ad43a64318d2b6ff5b4c403582ef394bbd0568991218d43"
 metafile = true
@@ -1411,6 +1429,11 @@ metafile = true
 [[files]]
 file = "mods/drippy-loading-screen.pw.toml"
 hash = "d89b50af502aab4416e07fa8f92433a18fac11285fe1c39ebccea610dbfdd1e7"
+metafile = true
+
+[[files]]
+file = "mods/dropthemeat.pw.toml"
+hash = "bde20c7452b5a848cc0f589c7115783cf96af1018c0a5f490b12f53490620abe"
 metafile = true
 
 [[files]]
@@ -1736,6 +1759,11 @@ metafile = true
 [[files]]
 file = "mods/healing-campfire.pw.toml"
 hash = "40d864c1d08edc2cc41ad9e58803c22e23f20309932b4ac0726e0a99348cbe9d"
+metafile = true
+
+[[files]]
+file = "mods/hexalia.pw.toml"
+hash = "3bc8e83b932b51c32a0023741ab96b6c99c6c004f93094a1388bf5e872a1d10d"
 metafile = true
 
 [[files]]
@@ -2626,6 +2654,11 @@ metafile = true
 [[files]]
 file = "mods/uei.pw.toml"
 hash = "05f280748ecd74aea874048cc874bf2b6867b3040c35ba3498fb1182025c3115"
+metafile = true
+
+[[files]]
+file = "mods/underground-bunkers.pw.toml"
+hash = "cc5cc5b5929b6f0dce6262c5bb9ab2e451289505bcabf1b5eb997fc4fb55b8f3"
 metafile = true
 
 [[files]]

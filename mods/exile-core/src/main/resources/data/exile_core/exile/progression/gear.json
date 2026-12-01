@@ -1665,6 +1665,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:logic_card",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:mangrove_crafting_stump",
       "act": 1,
       "change": "keep"

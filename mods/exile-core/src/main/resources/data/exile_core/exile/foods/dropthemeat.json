@@ -1,0 +1,392 @@
+{
+  "dropthemeat:raw_allay": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_allay": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_armadillo": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_armadillo": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_axolotl": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_axolotl": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_bat": {
+    "calories": 80,
+    "carbs": 0,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "dropthemeat:cooked_bat": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_bear": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_bear": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_bee": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "dropthemeat:cooked_bee": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_camel": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_camel": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_cat": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_cat": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_dolphin": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_dolphin": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_fox": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_fox": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_goat": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_goat": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_horse": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_horse": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_llama": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_llama": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_parrot": {
+    "calories": 80,
+    "carbs": 0,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_parrot": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_sniffer": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_sniffer": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_strider": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_strider": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_turtle": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_turtle": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_villager": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "dropthemeat:cooked_villager": {
+    "calories": 360,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:raw_wolf": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "dropthemeat:cooked_wolf": {
+    "calories": 280,
+    "carbs": 0,
+    "protein": 9,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:piglin_porkchop": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 10,
+    "fat": 7,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  },
+  "dropthemeat:cooked_piglin_porkchop": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 13,
+    "fat": 10,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "dropthemeat:villager_nose": {
+    "calories": 80,
+    "carbs": 0,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  }
+}

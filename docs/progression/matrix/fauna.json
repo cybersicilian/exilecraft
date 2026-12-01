@@ -199,6 +199,7 @@
     }
   },
   "excluded": {
+    "cosycritters": "Client only: ambient particles (birds, moths, tiny spiders), no items, mobs or recipes. Its tells are in the ledger's mechanic rows (docs/progression/design-calls-mod-wave-1201-b.md).",
     "codxlib": "Library for Alex's Mobs.",
     "resourcefulconfig": "Config library.",
     "hapi": "Library for Hybrid Birds.",

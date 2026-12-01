@@ -150,9 +150,13 @@ otherwise what the caster is looking at within the wand's reach (nothing, if the
   the bar can't pay. Nothing loops for free before Act 7, and Repeat's cap keeps it finite after.
 - **Circles.** Each logic card adds one to the deck's circle, as Twin and Trigger do; a Repeat also adds one for every
   repetition past the second.
-- **Skills.** Writing a logic card trains Arcana. A deck you wrote that takes a branch or a repeat in a fight trains
-  **Programming** once per deck per day: the same rule as a CC: Tweaked program you wrote (skills-niche-4), so the
-  skill covers magic too.
+- **Skills.** Writing a logic card trains Arcana (with the Arcana bench, #1499). A cast that takes a branch or a repeat
+  trains **Programming**, once per caster per Minecraft day: the same daily rule as a CC: Tweaked program you wrote
+  (skills-niche-4), so the skill covers magic too.
+- **Writing, for now.** Until the Arcana bench lands, a card is written in the hand: use turns its test to the next on
+  the list, sneak-use turns its setting (plain or inverted; Repeat's count). Its name reads it ("Branch Card: Not
+  Undead"); a sigil per test on the card face is #1499.
+- **Found.** Act 6 and later bosses drop Branch and Seek cards, Act 7 and later Repeat, in the same pool as deck cards.
 - **Sentries.** A sentry holding logic cards is the spell circle: a turret that heals allies and burns foes from one
   deck. No new block.
 - **What it doesn't do.** No variables, no stored values, no reading of numbers: a test is yes or no. Ars' filters still
@@ -161,10 +165,12 @@ otherwise what the caster is looking at within the wand's reach (nothing, if the
 A deck that shows the verb: Trigger → (bolt of Harm, Branch Undead → (Holy word, Ignite)). The bolt lands, and the
 deck answers a zombie with holy light and anything else with fire.
 
-*Cost:* three `DeckCard` values (`BRANCH`, `SEEK`, `REPEAT`), three `Shot` records (`Branch`, `Seek`, `Repeat`) and a
-`Test` enum over a `Subject` record in `libs/exile-rules`, pure and tested; Exile Core's deck runtime builds the
-`Subject` from the world (hit result or crosshair, mob tags, health, stains, block tags) and pays per leaf that plays.
-The test is a data component on the card item.
+*Built* (#1477): `LogicCard`, `Check` and `Subject` in `libs/exile-rules` (tests in `LogicCardTest`), three `Shot`
+records (`Branch`, `Seek`, `Repeat`) read by `Deck`; in Exile Core, `spellcraft/deck/Logic` builds the `Subject` from
+the world (hit or crosshair, `#minecraft:undead` and `#minecraft:arthropod`, health, `Stains.on`, `#c:ores`, logs, ripe
+crops, fluids) and plays the cards, and `LogicCardItem` is the card, its check in the `exile_core:logic_card` component.
+A Repeat stops when its test fails, its mark is gone, it reaches its count, or one of its plays fizzles. Found cards'
+charges are spent once per cast, as for every deck.
 
 ## 3. Circles (D&D spell levels, worked out)
 
