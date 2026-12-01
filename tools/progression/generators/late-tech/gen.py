@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Generate the late-tech family's ledger, data pack overrides and Core data.
 Run from anywhere: python3 gen.py  (writes into the repository root)."""
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/late-tech.csv is kept by hand now. A run on 30 Nov changed 347 files (796+/1049- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/late-tech.csv"), "generators/late-tech/gen.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)

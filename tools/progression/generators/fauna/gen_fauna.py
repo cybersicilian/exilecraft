@@ -18,6 +18,13 @@ DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writ
   - tools/guides/critters.json                               jar and cage critters (then run gen_bug_bible.py)
 --check writes nothing and exits 1 if any output would change.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/fauna.csv is kept by hand now. A run on 30 Nov changed fauna.csv (29+/29-) and the alchemy roster.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/fauna.csv"), "generators/fauna/gen_fauna.py")
 import argparse, csv, fnmatch, glob, io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

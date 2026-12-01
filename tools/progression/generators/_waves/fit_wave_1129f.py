@@ -24,6 +24,13 @@ The calls are in docs/progression/design-calls-mod-wave-1129f.md. In short:
     and chef armour are gear (rule 6), its upgrade orbs and affinity rings numbers (rule 2, as Iron's are), its stove
     a second stove (as Goety's Delight's).
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger is kept by hand now. A run on 30 Nov changed 8 files (196+/128- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger"), "generators/_waves/fit_wave_1129f.py")
 import csv, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

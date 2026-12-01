@@ -24,6 +24,13 @@ Sable ships, one verb per thruster:
     (Create's, at twice the number). Creative thrusters and the contraption tools (toolgun, super bucket, cloner,
     mover, remover, auto glue, assembler stick, gauge) are creative-only and hidden; so are the items with no recipe.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger is kept by hand now. A run on 30 Nov changed 2 files (4+/8- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger"), "generators/_waves/fit_wave_1130_propulsion.py")
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

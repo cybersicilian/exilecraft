@@ -12,6 +12,13 @@ fortress (Bygone Fortress Plus) has no build either, so the two intersect (Ian, 
 Fortresses keeps the fortress layout, and Bygone's knights and Wex join its spawn pool. Run with an index that also
 holds the YUNG's Better Nether Fortresses jar to write that override.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/nether.csv is kept by hand now. A run on 30 Nov changed 3 files (156+/355- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/nether.csv"), "generators/nether/gen_nether.py")
 import copy, csv, glob, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))

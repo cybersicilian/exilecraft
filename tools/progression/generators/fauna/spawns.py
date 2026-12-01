@@ -12,6 +12,13 @@ Only vanilla (minecraft:) and common (c:) entries are kept; optional entries for
 (Biomes O' Plenty, Terralith's own ids) are left out, and a #c: tag is dropped when the #minecraft: tag of the same
 name is there.
 """
+# RETIRED (2026-11-30, #1293): tools/progression/generators/fauna/spawns.json is kept by hand now. A run on 30 Nov changed spawns.json (1+/3- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "tools/progression/generators/fauna/spawns.json"), "generators/fauna/spawns.py")
 import glob, json, os, re, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

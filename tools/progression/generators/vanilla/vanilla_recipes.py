@@ -2,6 +2,13 @@
 """Vanilla family, Wave 2: the minecraft: recipes and tags written by hand rather than from loot.
 Run from the repo root: python3 tools/progression/generators/vanilla/vanilla_recipes.py
 Writes into datapacks/exile-progression/data/minecraft/{recipe,tags}/. Reads the content index for the tag unions."""
+# RETIRED (2026-11-30, #1293): datapacks/exile-progression/data is kept by hand now. A run on 30 Nov changed 11 files (961+/29- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "datapacks/exile-progression/data"), "generators/vanilla/vanilla_recipes.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)

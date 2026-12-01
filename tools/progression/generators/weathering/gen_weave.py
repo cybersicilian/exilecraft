@@ -15,6 +15,13 @@ rusted_X, weathered_X (thatch only). Pairs that IW already weathers, and snowy/s
 out. Writes datapacks/exile-progression/data/immersive_weathering/block_growths/weave/... and two tags, and prints the
 pairs and the dynamic bark ids (Moonlight names them immersive_weathering:<ns>/<wood>_bark) for the ledger.
 """
+# RETIRED (2026-11-30, #1293): datapacks/exile-progression/data is kept by hand now. A run on 30 Nov changed 6 files (20+ lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "datapacks/exile-progression/data"), "generators/weathering/gen_weave.py")
 import glob, json, os, re, sys, zipfile
 
 TWO_BLOCK = re.compile(r"_(door|bed|tall_\w+)$")

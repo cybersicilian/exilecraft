@@ -109,11 +109,14 @@ def emit(path, text, source, argv=None):
 
 
 def retire(path, source, argv=None):
-    """Stop a retired generator before it writes anything: its CSV is kept by hand now (#1293)."""
+    """Stop a retired generator before it writes anything: its output is kept by hand now (#1293). With --force-overwrite
+    it returns (after taking the flag out of argv) and the generator runs as before."""
     argv = sys.argv if argv is None else argv
-    if FORCE not in argv:
-        sys.exit(f"retired: edit {_rel(path)} directly. {source} no longer reproduces it, so a run would undo later "
-                 f"edits (#1293); {FORCE} runs it anyway (then read the diff).")
+    if FORCE in argv:
+        argv.remove(FORCE)  # the generator parses its arguments as it always did
+        return
+    sys.exit(f"retired: edit {_rel(path)} directly. {source} no longer reproduces it, so a run would undo later "
+             f"edits (#1293); {FORCE} runs it anyway (then read the diff).")
 
 
 if __name__ == "__main__":  # self-check

@@ -5,12 +5,13 @@ Audited 29 Nov 2026 against [../magic-roots.md](../magic-roots.md) ("The Resonan
 the enchanting apparatus (the one assembly station, Act 4), the scribe's table (glyphs) and the one ritual system
 (brazier and tablets, Act 5). Fighting is Iron's Spells' job, summoning is Iron's summons and our constructs, and
 infusing one item is Botania's mana pool. The ledger is `docs/progression/ledger/ars.csv` (361 rows; all 465
-`ars_nouveau` item and block ids covered; Nuggets and Infiniverse register none). The generators are re-runnable from
-the content index:
+`ars_nouveau` item and block ids covered; Nuggets and Infiniverse register none). The ledger generator is the source of
+the Ars Nouveau rows (#1292); the data pack generator is retired (#1293: the data pack and configs are hand-kept, and
+`recipe_rules.py` folded many of its files):
 
 ```
-python3 -I tools/progression/generators/ars/ars_gen.py --index <content-index>      # data pack + configs
 python3 -I tools/progression/generators/ars/ars_ledger.py --index <content-index>   # ledger, with a coverage check
+python3 -I tools/progression/generators/ars/ars_ledger.py --check                   # fails when ars.csv has drifted
 ```
 
 `ars_data.py` holds the decisions both read (glyph table, pool infusions, recipes off, rewrites).

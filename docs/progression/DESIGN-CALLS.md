@@ -2368,8 +2368,8 @@ Defaults applied, Ian to confirm.
 
 ## Mod verdicts, wave 3 mods-a
 
-The accepted late-game rows of #451, wired in by `tools/progression/generators/_waves/fit_wave3_mods_a.py` (re-run it
-with `--index` after a mod update). One call per mod; each names the mod's one verb.
+The accepted late-game rows of #451, wired in by `tools/progression/generators/_waves/fit_wave3_mods_a.py` (retired 30 Nov,
+#1293: its rows are hand-kept now; edit them in the ledger). One call per mod; each names the mod's one verb.
 
 1. **Schematic Energistics (#866): keep.** Verb: the schematicannon prints from the ME network and autocrafts what is
    missing. Its recipe needs only AE2 parts (Act 7), so Act 8 is held by Engineering 55 at the engineering bench:
@@ -2542,8 +2542,8 @@ Ian: "Can we extend genetics to crops so I can be monsanto?", then "Let's start 
 ## Mod verdicts, wave 3 mods-b
 
 The small mods of #274 Parts 2, 4 and 5 (DESIGN-CALLS "Games and mods, 29 Nov") wired in, with Ceramics (#776). Content
-rows are written by `tools/progression/generators/_waves/fit_wave3_mods_b.py` (re-run it with `--index` after a mod
-update). One call per mod; each names the mod's one verb.
+rows are written by `tools/progression/generators/_waves/fit_wave3_mods_b.py` (retired 30 Nov, #1293: its rows are
+hand-kept now; edit them in the ledger). One call per mod; each names the mod's one verb.
 
 1. **Mouse Tweaks (#882): keep.** Verb: moving items by drag and scroll in the screens we keep. Client only, no
    content, defaults kept. Its one risk is the 1x1 inventory and pack frames; that look goes to the playtest (#672).

@@ -16,6 +16,13 @@ The rule it applies (decor family, wave 3: one block per job, judged by English 
     walls), Chipped's copy is hidden and Stoneworks' block takes its place in the stone's Chipped group.
   - Every kept Stoneworks full block joins its stone's Chipped group: a block's cosmetic variants are one group.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/decor.csv is kept by hand now. It fails on decor.csv as it is now (a row with more fields than columns).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/decor.csv"), "generators/decor/gen_roofing_stone.py")
 import csv, glob, io, json, os, re, sys
 from collections import defaultdict
 

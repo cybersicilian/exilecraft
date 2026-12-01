@@ -5,6 +5,13 @@ Run: python3 -I tools/progression/generators/botania/botania_gen.py --index <con
 Reads the cut ids from botania_ledger.ROWS, so the ledger and the data pack cannot disagree. Re-runnable: it deletes
 and rewrites datapacks/exile-progression/data/botania/ each time.
 """
+# RETIRED (2026-11-30, #1293): datapacks/exile-progression/data/botania is kept by hand now. It expects botania.json in the index (now botania-neoforge-*.json), so it no longer runs as written.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "datapacks/exile-progression/data/botania"), "generators/botania/botania_gen.py")
 import copy, fnmatch, json, os, shutil, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))

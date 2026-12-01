@@ -2,6 +2,13 @@
 """Storage family generator: ledger rows, data pack files, configs and Core data for the storage mods.
 Run: python3 tools/progression/generators/storage/gen.py  (writes the ledger, data pack and Core data; idempotent).
 Configs in pack/config are hand-written, not generated."""
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/storage.csv is kept by hand now. A run on 30 Nov changed 600 files (424+/1489- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/storage.csv"), "generators/storage/gen.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)

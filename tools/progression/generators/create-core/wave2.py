@@ -6,6 +6,13 @@
 Run after the first-pass generators (gen_dp.py, gen_core.py, gen_ledger2.py in this folder, which were run from a
 scratch folder holding the content-index helpers). Writes data pack recipe files and edits the create-core ledger.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/create-core.csv is kept by hand now. A run on 30 Nov changed 24 files (155+/155- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/create-core.csv"), "generators/create-core/wave2.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)

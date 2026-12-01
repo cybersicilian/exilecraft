@@ -10,7 +10,8 @@ Known owners: `cc/` create-core; `mat/` materials; `lt/` late-tech; `w/` bosses;
 `rewrites.py` create-power (last writer).
 
 `_wave1/` holds the first-pass scratch scripts from the shared scratch folder (several families' files collided there,
-so they are a mixed snapshot). Each family's current generator is in its own folder: run that one.
+so they are a mixed snapshot, never to be run). Each family's scripts are in its own folder; the sections below say
+which are folded (the source), retired (record only) and confirmed (still re-runnable).
 
 ## Folded: the generator is the source (#1292, #1293)
 
@@ -31,14 +32,60 @@ alone; `--check` writes nothing and fails when the CSV has drifted. `check_folde
 
 ## Retired: the output is kept by hand (#1293)
 
-These no longer reproduce what is committed; a run would undo later edits. Each stops at the top with "retired: edit
-... directly" (`ledger_rows.retire()`); `--force-overwrite` runs it anyway, for reading the diff, never for committing
-it whole. Edit the CSV (or the data pack files) directly, then `python3 tools/progression/build.py --index DIR --write`.
+On 30 Nov every family script was run on a scratch checkout against the sweep's content index. These no longer reproduce
+what is committed (or no longer run as written), so a run would undo later edits: the ledgers, the data pack files and
+the configs have been hand-edited, pacing-moved and folded into recipe rules since. Each stops at the top with "retired:
+edit ... directly" (`ledger_rows.retire()`; importing one for its tables still works). `--force-overwrite` runs it
+anyway, to read the diff, never to commit it whole. Edit the output directly, then
+`python3 tools/progression/build.py --index DIR --write`. The header comment of each says what a run did.
 
-| generator | hand-kept output | drift when last run (30 Nov) |
-|---|---|---|
-| `ars/ars_gen.py` | `datapacks/exile-progression/data/ars_nouveau/`, `pack/config/ars_nouveau*` | 21 files rewritten, 12 deleted, 293 re-added that `recipe_rules.py` folded |
-| `bosses/gen_ledger.py` | `ledger/bosses.csv` | Cataclysm left the pack (retired 29 Nov; `--force`) |
-| `gear/gen_ledger.py` | `ledger/gear.csv` | 60+ / 338- lines |
-| `nature/nature_ledger.py` | `ledger/nature.csv` | 172+ / 1080- (drops most rows) |
-| `vanilla/vanilla_ledger.py` | `ledger/vanilla.csv` | 848+ / 863- |
+The big ones: `vanilla/vanilla_ledger.py` (848+/863- lines of vanilla.csv), `nature/nature_ledger.py` (dropped most of
+nature.csv), `gear/gen_ledger.py` (60+/338-), `ars/ars_gen.py` (rewrote 21 Ars data pack files, deleted 12 and re-added
+293 that `recipe_rules.py` folded).
+
+| folder | retired scripts |
+|---|---|
+| `_waves/` | `fit_wave3_mods_a.py`, `fit_wave3_mods_b.py`, `fit_wave_1129d.py`, `fit_wave_1129f.py`, `fit_wave_1130_propulsion.py` |
+| `aether/` | `gen_aether.py` |
+| `ars/` | `ars_gen.py` |
+| `automata/` | `gen_modulargolems.py` |
+| `bosses/` | `gen_ledger.py` (retired 29 Nov; `--force`), `fit_dungeons_and_taverns.py`, `gen_loot.py`, `gen_recipes.py`, `legendary_monsters.py` |
+| `botania/` | `botania_gen.py` |
+| `brewing/` | `brewing_gen.py` |
+| `computers/` | `computers_gen.py` |
+| `create-core/` | `gen_core.py`, `gen_dp.py`, `gen_ledger.py`, `gen_ledger2.py`, `wave2.py`, `wave3.py`, `wave3b.py` |
+| `create-power/` | `gen.py` |
+| `decor/` | `gen_decor.py`, `gen_looks.py`, `gen_macaws.py`, `gen_roofing_stone.py` |
+| `depths/` | `gen_depths.py` |
+| `fauna/` | `gen.py`, `gen_fauna.py`, `spawns.py` |
+| `food/` | `build_food.py`, `build_food_delights.py`, `fit_fruits_delight.py`, `fit_goetydelight.py`, `fit_kitchen_mods.py`, `fit_rusticdelight.py`, `fit_ube_miners_incubation.py`, `gen_culturaldelights.py`, `ledger_culturaldelights.py` |
+| `gear/` | `gen_ledger.py`, `gen_gear.py`, `wave2_ledger.py`, `wave3_ledger.py`, `wave3b.py`, `wave2_datapack.py`, `wave3_datapack.py` |
+| `goety/` | `gen_goety.py` |
+| `guns/` | `guns_gen.py` |
+| `late-tech/` | `gen.py` |
+| `letsdo/` | `gen_letsdo.py` |
+| `magic/` | `magic_gen.py`, `spellcraft_words.py` |
+| `materials/` | `gen.py`, `tags.py` |
+| `minetorio/` | `gen_minetorio.py` |
+| `nature/` | `nature_ledger.py`, `mystical_agriculture.py`, `nature_datapack.py` |
+| `nether/` | `gen_nether.py` |
+| `pastimes/` | `gen_small_families.py`, `ledger_small_families.py` |
+| `quark/` | `core.py`, `datapack.py` |
+| `storage/` | `gen.py` |
+| `twilight/` | `gen_loot.py`, `gen_recipes.py` |
+| `undergarden/` | `gen_undergarden.py` |
+| `vanilla/` | `vanilla_ledger.py`, `act0_thinning.py`, `furnace_cut.py`, `redstone_electric.py`, `vanilla_loot.py`, `vanilla_recipes.py` |
+| `vehicles/` | `gen_dp.py` |
+| `vitae/` | `vitae_gen.py` |
+| `warfare/` | `warfare_gen.py` |
+| `weathering/` | `gen_weave.py` |
+
+## Confirmed: re-running changes nothing (30 Nov)
+
+These reproduce the committed files byte for byte on the sweep index (they replace their own rows in place with
+`ledger_rows.upsert()`, or write files that are still current), so they stay runnable. They have no `--check` yet:
+diff after a run. `_waves/fit_wave_1130_clay.py`, `ars/glyph_schools.py`, `bosses/fit_structure_mods.py`,
+`bosses/gen_trek.py`, `depths/gen_alexscaves.py`, `fauna/book_lines.py`, `fauna/hostile_book.py`,
+`food/fit_kitchen_foods.py`, `food/gen_alex_foods.py`, `food/refine_foods.py`, `twilight/gen_data.py`,
+`weathering/gen_dt_leaf_piles.py`, `wiring/wiring_gen.py`. The rest of each folder is tables and helpers the scripts
+import (`fauna/fauna_table.py`, `nature/mystical_crops.py`, `food/foods.py`, ...); they write nothing on their own.

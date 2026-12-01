@@ -15,6 +15,13 @@ installed). Writes:
     the jar removed by id.
 The audit is docs/progression/families/factory-sim.md; this applies it. Rerunning is safe: it rewrites the same files.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/factory-sim.csv is kept by hand now. The MineTorio jar is not in the installed pack, so it could not be checked on 30 Nov.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/factory-sim.csv"), "generators/minetorio/gen_minetorio.py")
 import csv, glob, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
