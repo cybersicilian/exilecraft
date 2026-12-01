@@ -2693,6 +2693,13 @@ written at every server start) names the cost per mod. Defaults applied; each is
     `DfuCacheTrim`): templates go two minutes after their last use, and DFU's rewrite and memo caches are emptied
     once the server has started and then every minute (they refill at about 180,000 rewrites a minute while old
     templates are upgraded). Together they took the in-world live set from 7.40 GB to 5.95 GB.
+13. **A dedicated server pregenerates around spawn through Chunky** (Exile Core `SpawnPregen`, #1317). World
+    generation in 1.21.1 runs through one serial queue, so fast flight and teleports into new land outrun it and the
+    server waits on each missing chunk. Of #1317's three roads, pregeneration needs nothing new (Chunky ships
+    server-side) and fits the group's one shared world: the first start queues 1,536 blocks around spawn (about
+    37,000 chunks), later starts resume it. Singleplayer is left alone. A parallel chunk system (Moonrise or a C2ME
+    port) stays in #1317 for later, because it needs a compat pass over the pack's ChunkMap mixins. Undo: delete
+    `exile_spawn_pregen` from the world folder to queue it again, or drop the `init` call.
 
 ## Ship and rail mods (30 Nov 2026)
 

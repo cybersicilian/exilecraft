@@ -95,6 +95,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.wiring.Wiring.init(modBus);
         com.cybersicilian.exile_core.budget.DfuCacheTrim.init();
         com.cybersicilian.exile_core.budget.TemplateExpiry.init();
+        com.cybersicilian.exile_core.budget.SpawnPregen.init();
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
         if (FMLEnvironment.dist == Dist.CLIENT) {
