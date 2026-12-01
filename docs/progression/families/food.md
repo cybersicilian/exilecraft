@@ -460,18 +460,16 @@ EMI; the dark cherry cabinet crafts from cherry planks.
 
 ## One kitchen, 1 Dec 2026 (#1384)
 
-- **Cultural Delights' oven is cut** for Farm & Charm's stove, the one oven (the design call above, settled the other
-  way). Its nine live bakes moved (`data/culturaldelights/recipe/exile/baking`). The stove has three ingredient slots
-  and pairs them one to one with a recipe, so the wafer, the cheese cracker and the cinnamon cracker moved as written;
-  the butterscotch pie, chips with cheese, both muffins and the rustic loaf are held to three inputs (repeats and
-  seasoning go); sausages and mash, with four different inputs and a bowl, cooks in Farmer's Delight's pot. No moved
-  bake can be mistaken for another stove recipe (checked over all 45).
+- **Cultural Delights' oven stays as the kitchen's six-slot oven** (Ian, 2026-12-01, by card). The pass had cut it
+  for Farm & Charm's stove and moved its nine bakes there; the stove has three slots, so five of them lost an
+  ingredient. That is undone: the oven keeps its own bakes (`culturaldelights:baking`) and the stove bakes its own.
+  Two ovens, two jobs: the stove's three slots and the heat under a pot, and the oven's six slots for the big bakes.
 - **Kaleidoscope's teapot stays, with its verb**: tea by the cup, steeped from a tea bag in a placed pot over any heat
   source and poured in the world. Seven teas come only from it. The kettle steeps leaves into bottles.
 - **Expanded Delight's cask is the one cheese maker** (Ian, 29 Nov). Cultural Delights' merged cheese now points at the
   cask's wheel and slice, since the keg's flaxen cheese it pointed at merges there too (`families/brewing.md`).
-- **Exile Core:** the kitchen's oven tag names Farm & Charm's stove and Candlelight's stoves, its dairy tag names the
-  casks (it named Meadow's cut cheese form), and the furniture rows of the cut oven, pot and Jam Pot are gone.
+- **Exile Core:** the kitchen's oven tag names the oven, Farm & Charm's stove and Candlelight's stoves, its dairy tag
+  names the casks (it named Meadow's cut cheese form), and the furniture rows of the cut pot and Jam Pot are gone.
 
 Open: `CheeseFormWorkMixin` and `CheeseFormTakeMixin` still pay Cooking XP at Meadow's cut cheese form, and nothing pays
 it at the cask; `docs/kitchen-by-hand.md` still names the form as the cheese station.

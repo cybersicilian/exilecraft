@@ -60,8 +60,9 @@ public final class SeaWiring {
         }
         ((RandomStateAccessor) (Object) state).exile$setRouter(fresh.router());
         ((RandomStateAccessor) (Object) state).exile$setSampler(fresh.sampler());
-        ExileWilderness.LOGGER.info("Boundary Seas: {} eased to the sea from {} out; open sea past {}, wrapping at {}.",
-                target.location(), sea.radius() - sea.shore(), sea.radius(), sea.half());
+        ExileWilderness.LOGGER.info("Boundary Seas: {} eased to the sea from {} out; open sea past {}, over the south"
+                + " pole at {} (a sphere of radius {}).", target.location(), sea.radius() - sea.shore(), sea.radius(),
+                sea.half(), Math.round(sea.sphere()));
     }
 
     /**

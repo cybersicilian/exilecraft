@@ -5730,14 +5730,6 @@
       "required": false
     },
     {
-      "id": "botania:black_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:black_covered_gaia_mana_spreader",
-      "required": false
-    },
-    {
       "id": "botania:black_creative_mana_pool",
       "required": false
     },
@@ -5751,14 +5743,6 @@
     },
     {
       "id": "botania:blue_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:blue_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:blue_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -5815,14 +5799,6 @@
     },
     {
       "id": "botania:brown_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:brown_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:brown_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -6014,14 +5990,6 @@
       "required": false
     },
     {
-      "id": "botania:cyan_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:cyan_covered_gaia_mana_spreader",
-      "required": false
-    },
-    {
       "id": "botania:cyan_creative_mana_pool",
       "required": false
     },
@@ -6115,10 +6083,6 @@
     },
     {
       "id": "botania:elven_gateway_core",
-      "required": false
-    },
-    {
-      "id": "botania:elven_mana_spreader",
       "required": false
     },
     {
@@ -6282,10 +6246,6 @@
       "required": false
     },
     {
-      "id": "botania:gaia_mana_spreader",
-      "required": false
-    },
-    {
       "id": "botania:gaiahead",
       "required": false
     },
@@ -6295,14 +6255,6 @@
     },
     {
       "id": "botania:gray_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:gray_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:gray_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -6331,14 +6283,6 @@
     },
     {
       "id": "botania:green_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:green_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:green_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -6438,14 +6382,6 @@
       "required": false
     },
     {
-      "id": "botania:light_blue_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:light_blue_covered_gaia_mana_spreader",
-      "required": false
-    },
-    {
       "id": "botania:light_blue_creative_mana_pool",
       "required": false
     },
@@ -6454,27 +6390,11 @@
       "required": false
     },
     {
-      "id": "botania:light_gray_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:light_gray_covered_gaia_mana_spreader",
-      "required": false
-    },
-    {
       "id": "botania:light_gray_creative_mana_pool",
       "required": false
     },
     {
       "id": "botania:lime_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:lime_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:lime_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -6523,14 +6443,6 @@
     },
     {
       "id": "botania:magenta_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:magenta_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:magenta_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -6702,14 +6614,6 @@
       "required": false
     },
     {
-      "id": "botania:orange_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:orange_covered_gaia_mana_spreader",
-      "required": false
-    },
-    {
       "id": "botania:orange_creative_mana_pool",
       "required": false
     },
@@ -6723,14 +6627,6 @@
     },
     {
       "id": "botania:pink_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:pink_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:pink_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -6862,14 +6758,6 @@
       "required": false
     },
     {
-      "id": "botania:purple_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:purple_covered_gaia_mana_spreader",
-      "required": false
-    },
-    {
       "id": "botania:purple_creative_mana_pool",
       "required": false
     },
@@ -6883,14 +6771,6 @@
     },
     {
       "id": "botania:red_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:red_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:red_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -7246,14 +7126,6 @@
       "required": false
     },
     {
-      "id": "botania:white_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:white_covered_gaia_mana_spreader",
-      "required": false
-    },
-    {
       "id": "botania:white_creative_mana_pool",
       "required": false
     },
@@ -7291,14 +7163,6 @@
     },
     {
       "id": "botania:yellow_buried_petal",
-      "required": false
-    },
-    {
-      "id": "botania:yellow_covered_elven_mana_spreader",
-      "required": false
-    },
-    {
-      "id": "botania:yellow_covered_gaia_mana_spreader",
       "required": false
     },
     {
@@ -8682,14 +8546,6 @@
       "required": false
     },
     {
-      "id": "celestech:cadence_chip_2",
-      "required": false
-    },
-    {
-      "id": "celestech:cadence_chip_3",
-      "required": false
-    },
-    {
       "id": "celestech:celda_contencion_llena",
       "required": false
     },
@@ -8742,14 +8598,6 @@
       "required": false
     },
     {
-      "id": "celestech:fleet_chip_2",
-      "required": false
-    },
-    {
-      "id": "celestech:fleet_chip_3",
-      "required": false
-    },
-    {
       "id": "celestech:fluid_tank_2",
       "required": false
     },
@@ -8783,14 +8631,6 @@
     },
     {
       "id": "celestech:gold_dust",
-      "required": false
-    },
-    {
-      "id": "celestech:hold_chip_2",
-      "required": false
-    },
-    {
-      "id": "celestech:hold_chip_3",
       "required": false
     },
     {
@@ -8886,23 +8726,7 @@
       "required": false
     },
     {
-      "id": "celestech:rapid_repair_chip_2",
-      "required": false
-    },
-    {
-      "id": "celestech:rapid_repair_chip_3",
-      "required": false
-    },
-    {
       "id": "celestech:reach_chip_1",
-      "required": false
-    },
-    {
-      "id": "celestech:recycling_chip_2",
-      "required": false
-    },
-    {
-      "id": "celestech:recycling_chip_3",
       "required": false
     },
     {
@@ -8922,14 +8746,6 @@
       "required": false
     },
     {
-      "id": "celestech:slow_burn_chip_2",
-      "required": false
-    },
-    {
-      "id": "celestech:slow_burn_chip_3",
-      "required": false
-    },
-    {
       "id": "celestech:solar_alloy_cable",
       "required": false
     },
@@ -8943,14 +8759,6 @@
     },
     {
       "id": "celestech:solar_tracker_chip",
-      "required": false
-    },
-    {
-      "id": "celestech:stability_chip_2",
-      "required": false
-    },
-    {
-      "id": "celestech:stability_chip_3",
       "required": false
     },
     {
@@ -20167,10 +19975,6 @@
     },
     {
       "id": "culturaldelights:mead",
-      "required": false
-    },
-    {
-      "id": "culturaldelights:oven",
       "required": false
     },
     {
@@ -50251,14 +50055,6 @@
     },
     {
       "id": "rusticdelight:wild_cotton",
-      "required": false
-    },
-    {
-      "id": "satiscraftory:belt_mk2",
-      "required": false
-    },
-    {
-      "id": "satiscraftory:belt_mk3",
       "required": false
     },
     {

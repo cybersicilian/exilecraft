@@ -1,5 +1,5 @@
 {
-  "_comment": "One kitchen (#1384, the collapse pass of #1403, 2026-12-01). Written by the kitchen lane's convert.py. The Jam Pot's jams cook in Farmer's Delight's pot (data/bakery/recipe/exile/jam_cooking); Cultural Delights' bakes bake in Farm & Charm's stove (data/culturaldelights/recipe/exile/baking); Candlelight's pot and pan ran Farm & Charm's pot and roaster recipes, which moved on 29 Nov; the eleven Candlelight stoves and the copper kettle are looks made at a Chipped bench (candlelight:stove_looks, herbalbrews:kettle_looks); the keg's flaxen cheese is the cask's cheese (Ian, 29 Nov).",
+  "_comment": "One kitchen (#1384, the collapse pass of #1403, 2026-12-01). Written by the kitchen lane's convert.py. The Jam Pot's jams cook in Farmer's Delight's pot (data/bakery/recipe/exile/jam_cooking); Cultural Delights' oven stays as the kitchen's six-slot oven (Ian, 2026-12-01, by card); Candlelight's pot and pan ran Farm & Charm's pot and roaster recipes, which moved on 29 Nov; the eleven Candlelight stoves and the copper kettle are looks made at a Chipped bench (candlelight:stove_looks, herbalbrews:kettle_looks); the keg's flaxen cheese is the cask's cheese (Ian, 29 Nov).",
   "remove": [
     "bakery:jam_cooking/*",
     "bakery:small_cooking_pot",
@@ -20,17 +20,6 @@
     "candlelight:red_nether_bricks_stove",
     "candlelight:sandstone_stove",
     "candlelight:stone_bricks_stove",
-    "culturaldelights:baking/*",
-    "culturaldelights:baking/butterscotch_cinnamon_pie",
-    "culturaldelights:baking/cheese_cracker",
-    "culturaldelights:baking/chips_with_cheese",
-    "culturaldelights:baking/cinnamon_cracker",
-    "culturaldelights:baking/sausages_and_mash",
-    "culturaldelights:baking/wafer",
-    "culturaldelights:chocolate_muffin",
-    "culturaldelights:lemon_muffin",
-    "culturaldelights:oven",
-    "culturaldelights:rustic_loaf",
     "exile_core:beverage/filling/brewinandchewin/unripe_flaxen_cheese_wheel",
     "herbalbrews:copper_tea_kettle"
   ]

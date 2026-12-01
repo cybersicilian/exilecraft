@@ -232,13 +232,17 @@
     },
     {
       "id": "botania:black_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:black_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:black_covered_mana_spreader",
@@ -427,13 +431,17 @@
     },
     {
       "id": "botania:blue_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:blue_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:blue_covered_mana_spreader",
@@ -624,13 +632,17 @@
     },
     {
       "id": "botania:brown_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:brown_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:brown_covered_mana_spreader",
@@ -1579,13 +1591,17 @@
     },
     {
       "id": "botania:cyan_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:cyan_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:cyan_covered_mana_spreader",
@@ -1997,8 +2013,10 @@
     },
     {
       "id": "botania:elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:elven_quartz",
@@ -2593,8 +2611,10 @@
     },
     {
       "id": "botania:gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:gaia_pylon",
@@ -2790,13 +2810,17 @@
     },
     {
       "id": "botania:gray_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:gray_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:gray_covered_mana_spreader",
@@ -2915,13 +2939,17 @@
     },
     {
       "id": "botania:green_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:green_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:green_covered_mana_spreader",
@@ -3279,13 +3307,17 @@
     },
     {
       "id": "botania:light_blue_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:light_blue_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:light_blue_covered_mana_spreader",
@@ -3379,13 +3411,17 @@
     },
     {
       "id": "botania:light_gray_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:light_gray_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:light_gray_covered_mana_spreader",
@@ -3479,13 +3515,17 @@
     },
     {
       "id": "botania:lime_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:lime_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:lime_covered_mana_spreader",
@@ -3929,13 +3969,17 @@
     },
     {
       "id": "botania:magenta_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:magenta_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:magenta_covered_mana_spreader",
@@ -4637,13 +4681,17 @@
     },
     {
       "id": "botania:orange_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:orange_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:orange_covered_mana_spreader",
@@ -4808,13 +4856,17 @@
     },
     {
       "id": "botania:pink_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:pink_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:pink_covered_mana_spreader",
@@ -5569,13 +5621,17 @@
     },
     {
       "id": "botania:purple_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:purple_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:purple_covered_mana_spreader",
@@ -5695,13 +5751,17 @@
     },
     {
       "id": "botania:red_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:red_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:red_covered_mana_spreader",
@@ -7259,13 +7319,17 @@
     },
     {
       "id": "botania:white_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:white_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:white_covered_mana_spreader",
@@ -7427,13 +7491,17 @@
     },
     {
       "id": "botania:yellow_covered_elven_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 38
     },
     {
       "id": "botania:yellow_covered_gaia_mana_spreader",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 55
     },
     {
       "id": "botania:yellow_covered_mana_spreader",

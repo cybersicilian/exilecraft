@@ -122,7 +122,7 @@ public final class LayerCrossing {
             return null;
         }
         if (floor.throughCentre()) {
-            double[] far = GlobeMap.antipode(x, z, GlobeLayers.CORE_RADIUS);
+            double[] far = GlobeMap.antipode(x, z, GlobeLayers.coreRadius());
             return new Arrival(to, hollow(to, far[0], far[1], false, layer.shell().get()), GlobeMap.flipYaw(yaw));
         }
         GlobeLayers.Layer next = GlobeLayers.of(floor.below());

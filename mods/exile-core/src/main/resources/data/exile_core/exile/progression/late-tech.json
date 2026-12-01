@@ -111,13 +111,17 @@
     },
     {
       "id": "celestech:cadence_chip_2",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65
     },
     {
       "id": "celestech:cadence_chip_3",
-      "act": -1,
-      "change": "cut"
+      "act": 10,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 75
     },
     {
       "id": "celestech:capacity_chip_1",
@@ -456,13 +460,17 @@
     },
     {
       "id": "celestech:fleet_chip_2",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65
     },
     {
       "id": "celestech:fleet_chip_3",
-      "act": -1,
-      "change": "cut"
+      "act": 10,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 75
     },
     {
       "id": "celestech:fluid_tank_1",
@@ -600,13 +608,17 @@
     },
     {
       "id": "celestech:hold_chip_2",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65
     },
     {
       "id": "celestech:hold_chip_3",
-      "act": -1,
-      "change": "cut"
+      "act": 10,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 75
     },
     {
       "id": "celestech:holotablet",
@@ -2348,13 +2360,17 @@
     },
     {
       "id": "celestech:rapid_repair_chip_2",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65
     },
     {
       "id": "celestech:rapid_repair_chip_3",
-      "act": -1,
-      "change": "cut"
+      "act": 10,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 75
     },
     {
       "id": "celestech:reach_chip_1",
@@ -2371,13 +2387,17 @@
     },
     {
       "id": "celestech:recycling_chip_2",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65
     },
     {
       "id": "celestech:recycling_chip_3",
-      "act": -1,
-      "change": "cut"
+      "act": 10,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 75
     },
     {
       "id": "celestech:resonant_pulverizer",
@@ -2440,13 +2460,17 @@
     },
     {
       "id": "celestech:slow_burn_chip_2",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65
     },
     {
       "id": "celestech:slow_burn_chip_3",
-      "act": -1,
-      "change": "cut"
+      "act": 10,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 75
     },
     {
       "id": "celestech:solar_alloy",
@@ -2539,13 +2563,17 @@
     },
     {
       "id": "celestech:stability_chip_2",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65
     },
     {
       "id": "celestech:stability_chip_3",
-      "act": -1,
-      "change": "cut"
+      "act": 10,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 75
     },
     {
       "id": "celestech:star_radar",
