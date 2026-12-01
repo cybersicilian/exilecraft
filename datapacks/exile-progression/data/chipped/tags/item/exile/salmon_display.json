@@ -2,6 +2,10 @@
   "replace": true,
   "values": [
     {
+      "id": "crabbersdelight:salmon_barrel",
+      "required": false
+    },
+    {
       "id": "dustydecorations:salmon_barrel",
       "required": false
     },

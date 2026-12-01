@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dustydecorations:plain_cushion",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:white_cushion",
+      "required": false
+    }
+  ]
+}

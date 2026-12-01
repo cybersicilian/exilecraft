@@ -1,9 +1,10 @@
 {
-  "_comment": "Pack weave (docs/progression/families/weathering.md): chipped:smooth_stone_bricks weathers into chipped:cracked_smooth_stone_bricks.",
+  "_comment": "Pack weave (docs/progression/families/weathering.md): dustydecorations:smooth_stone_bricks (the one smooth stone bricks, #1403) weathers into chipped:cracked_smooth_stone_bricks.",
   "growth_chance": 0.02,
   "target_self": true,
   "owners": [
-    "chipped:smooth_stone_bricks"
+    "chipped:smooth_stone_bricks",
+    "dustydecorations:smooth_stone_bricks"
   ],
   "replacing_target": {
     "predicate_type": "minecraft:always_true"

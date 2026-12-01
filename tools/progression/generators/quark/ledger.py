@@ -20,15 +20,10 @@ q='quark'
 # ---------- Quark: broad decor families first (later rows override) ----------
 R(q,'quark:*_slab','Slabs (wood slab model ids)','block',0,'Planks at the carpentry bench',CB,'construction',notes='Lang ids of vanilla slabs Quark retextures')
 R(q,'quark:*_vertical_slab','Vertical slabs','block',0,'Same as the slab it is cut from: wood at the carpentry bench, stone at the masonry table',MT,'construction',notes='Vertical Slabs module; act raised below for Nether, End and metal materials')
-R(q,'quark:vertical_*_planks','Vertical planks','block',0,'Planks at the carpentry bench',CB,'construction')
+R(q,'quark:vertical_*_planks','Vertical planks','block',0,'Planks at the carpentry bench',CB,'construction',notes="Coverage (#1403): one vertical planks per wood across the pack: Chipped's for the 11 vanilla woods (Quark's merge into them, below), Quark's own for ancient, azalea and blossom, and Every Compat's copies of Quark's for 50 modded woods")
 R(q,'quark:*_bookshelf','Variant bookshelves','block',0,'Planks and books at the carpentry bench',CB,'construction',notes='Room furniture (furniture/quark.json, shelf, study). Not in #c:bookshelves or #minecraft:enchantment_power_provider yet: requested')
 R(q,'quark:*_ladder','Variant ladders','block',0,'Sticks of the wood at the carpentry bench',CB,'construction')
-R(q,'quark:*_post','Wooden posts','block','-','Cut: 8 GB heap',change='cut',mech='config',rep='hearth_and_timber:*_beam',
-  notes="Ian, 1 Dec (#1360): 4,374 block states each, 122,472 for the set. Wooden Posts module off and never registered (Exile Compat QUARK_POSTS_OUT); Hearth and Timber's beams are the wooden post")
-R(q,'quark:stripped_*_post','Stripped posts','block','-','Cut: 8 GB heap',change='cut',mech='config',rep='hearth_and_timber:*_beam',notes='With the wooden posts (#1360)')
-R(q,'quark:*_hedge','Hedges','block',0,'Leaves and a log at the workbench',WB,'construction')
-R(q,'quark:*_leaf_carpet','Leaf carpets','block','-','Cut',change='cut',mech='config',rep='immersive_weathering:*_leaf_pile',
-  notes="Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off")
+R(q,'quark:*_hedge','Hedges','block',0,'Leaves and a log at the workbench',WB,'construction',notes="Coverage (#1403): the pack's one hedge (Macaw's are hidden for every leaf): Quark's 16 for vanilla's and its own leaves, and Every Compat makes one for each modded leaf it detects (98 on 1 Dec). Bookshelves, ladders, hollow logs and vertical slabs are likewise whole for the 11 vanilla woods plus Quark's three, with Every Compat's copies for 42 to 50 modded woods")
 R(q,'quark:hollow_*','Hollow logs','block',0,'Logs at the carpentry bench',CB,'construction',notes='Twilight Forest also has hollow logs for vanilla woods: one per wood, requested of the twilight family')
 R(q,'quark:*_furnace','Variant furnaces','block',0,'Same gate as the vanilla furnace (vanilla family)',MT,'construction',notes='Deepslate and blackstone furnaces, smokers and blast furnaces: siblings of the vanilla furnace')
 R(q,'quark:*_stool','Stools','block',0,'Wool and a wooden slab at the carpentry bench',CB,'construction',notes='Seat furniture; Handcrafted has no stools')
@@ -123,6 +118,13 @@ R(q,'quark:stripped_blossom_*','Stripped blossom','block',0,'Blossom logs',CB,'l
 R(q,'quark:*_blossom_*','Blossom leaves, saplings, hedges and carpets','block',0,'Blossom trees by biome',WB,'logging')
 R(q,'quark:ancient_*','Ancient (ashen) wood family','block',1,'Ancient saplings from sniffers (dtquark seeds); the carpentry bench',CB,'logging',notes='Wood family. Ancient fruit no longer gives vanilla XP')
 R(q,'quark:stripped_ancient_*','Stripped ancient','block',1,'Ancient logs',CB,'logging')
+# family cuts sit below the wood sets: a wood's own glob (crimson*, azalea_*, *_blossom_*, ancient_*) placed after them made
+# its post and leaf carpet live again, so a cut family came back for five woods (#1403: a family is whole or gone)
+R(q,'quark:*_post','Wooden posts','block','-','Cut: 8 GB heap',change='cut',mech='config',rep='hearth_and_timber:*_beam',
+  notes="Ian, 1 Dec (#1360): 4,374 block states each, 122,472 for the set. Wooden Posts module off and never registered (Exile Compat QUARK_POSTS_OUT); Hearth and Timber's beams are the wooden post")
+R(q,'quark:stripped_*_post','Stripped posts','block','-','Cut: 8 GB heap',change='cut',mech='config',rep='hearth_and_timber:*_beam',notes='With the wooden posts (#1360)')
+R(q,'quark:*_leaf_carpet','Leaf carpets','block','-','Cut',change='cut',mech='config',rep='immersive_weathering:*_leaf_pile',
+  notes="Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off")
 R(q,'quark:ancient_fruit','Ancient fruit','item',1,'Ancient trees',change='config',mech='config',notes='Ancient Fruit Gives Exp false (no vanilla XP). Food row in foods/quark.json')
 # glimmering weald, world bits
 R(q,'quark:glow_shroom*','Glow shrooms','block',1,'The Glimmering Weald (deep caves)',notes='dtquark makes them dynamic. Cave biome kept: world generation to judge it in the rings')
