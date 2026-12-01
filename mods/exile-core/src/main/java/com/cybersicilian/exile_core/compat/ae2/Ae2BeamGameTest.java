@@ -33,6 +33,12 @@ public final class Ae2BeamGameTest {
         if (!skipped(helper)) Ae2BeamChecks.linkWaitsForBothBeams(helper);
     }
 
+    /** Not a beam case: a redstone signal stops the molecular assembler (#1355). */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void assemblerStopsOnASignal(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2AssemblerChecks.assemblerStopsOnASignal(helper);
+    }
+
     @GameTest(template = "empty")
     public static void spatialPortTakesTheBeam(GameTestHelper helper) {
         if (!skipped(helper)) Ae2BeamChecks.spatialPortTakesTheBeam(helper);
