@@ -4577,3 +4577,24 @@ strap on logs, a strap block takes its place so rails turn up only where the pla
   them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
   Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
   loot tables are left alone: they are mining loot with a use.
+
+## Monster Expansion: the hunt family (#1469-#1474; 2026-12-01)
+
+Ian asked to add Monster Expansion "and add its systems seamlessly in". It is Forge 1.20.1 only, All Rights Reserved
+and closed source. Notes: `families/hunt.md`; port: `mods/monster-expansion/FORK.md`.
+
+1. **A private port (Ian's call).** The options were to build our own hitzone system, to ask the author, a private
+   decompile port, or listing it only. Ian chose the port. It is for this pack only and is never published, like the
+   other ARR forks (gotchas). Mod id and registry ids stay upstream's.
+2. **Acts by monster (default).** Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5, Rhyza 8 (the End). Each anchor is
+   held to its ring, and each band follows the act table. They are side hunts beside the boss ladder: none drops an
+   act-opening core.
+3. **Two dodges (default).** The roll is the everyday move; Adrenaline's dash stays the boss-only burst. If Ian wants
+   one dodge, merge them under #1474.
+4. **Gear becomes prefabs; the Foundry goes with them.** Every monster weapon and armor set has a verb, so none is cut.
+   They stay live (hook) until #1470. Vanilla-tier maces and spears are cut now.
+5. **Damage types for Tinkers** (`weapon_data/exilecraft_tinkers.json`). The mattock and kama count as SLASHING,
+   since their heads are axe and blade; picks and the war pick count as PIERCING.
+6. **Pet gear is not rule 6.** Kobeko armor, including the iron, gold, diamond and netherite sets, stays as pet
+   gear, gated by its metal's act.
+7. **Kill coins by act** (silver, gold, platinum), and only for player kills, as the bosses pay.
