@@ -33,7 +33,8 @@ register `FolkRenderer` for its type.
 ## Villages are towns
 
 Vanilla villagers never enter the world. `VillagerConversion` refuses each one and puts a Commons townsperson in its
-place: in the town within range, or in a new town founded at the village's bell and named by `TownNames`. The
+place: in the town within range, or in a new town founded at the village's bell and named for where it stands (Exile
+Wilderness's namer) or, without one, by `TownNames` (a Settler place name from Exile Core's name engine). The
 villager's trade becomes a Commons profession (`data/exile_commons/exile/workplaces/defaults.json`, `villagers`
 lists), so every vanilla trade has a job, a work site (its job block, through the POI index) and an outfit. A
 village's own iron golem becomes its first guard; golems players build stay golems. Vanilla trading goes with them.
