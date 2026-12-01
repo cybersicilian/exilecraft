@@ -311,6 +311,7 @@ public final class InvasionManager {
         switch (how) {
             case WON -> {
                 InvasionDefinitions.INSTANCE.get(a.id).ifPresent(d -> FoundryData.get(server).setFlag(d.victoryFlag()));
+                com.cybersicilian.exile_core.progress.Ordeals.survived(watchers(level, center), "invasion:" + a.id);   // lived through it (#907)
                 town.ifPresent(t -> t.settlement.safety = Math.min(100, t.settlement.safety + InvasionPlan.SAFETY_WON));
                 ChronicleData.record(level, "invasion_won", center, args, List.copyOf(playerIds(level, center)), true);
                 level.playSound(null, center, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 8F, 1F);

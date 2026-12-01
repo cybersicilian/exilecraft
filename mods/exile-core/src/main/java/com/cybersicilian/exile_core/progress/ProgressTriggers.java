@@ -67,6 +67,7 @@ public final class ProgressTriggers {
         ATTACHMENTS.register(modBus);
         ProgressSounds.init(modBus);
         ActCard.init(modBus);
+        Ordeals.init();
         var bus = NeoForge.EVENT_BUS;
         bus.addListener((AddReloadListenerEvent e) -> e.addListener(ProgressTabs.INSTANCE));
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) read(p); });
