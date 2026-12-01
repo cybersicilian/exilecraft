@@ -87,15 +87,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 7,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 4
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 4,
+          "weight": 7
         },
         {
           "type": "minecraft:empty",
@@ -201,15 +195,9 @@
           "weight": 7
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "weight": 7,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 4
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 4,
+          "weight": 7
         },
         {
           "type": "minecraft:empty",
@@ -315,15 +303,9 @@
           "weight": 7
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "weight": 7,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 4
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 400,
+          "weight": 7
         },
         {
           "type": "minecraft:empty",
@@ -429,15 +411,9 @@
           "weight": 7
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "weight": 7,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 4
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 40000,
+          "weight": 7
         },
         {
           "type": "minecraft:empty",

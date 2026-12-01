@@ -129,14 +129,8 @@
       ],
       "entries": [
         {
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 10
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 10
         }
       ],
       "rolls": 1.0

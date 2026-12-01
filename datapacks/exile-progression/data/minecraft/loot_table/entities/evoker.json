@@ -20,16 +20,9 @@
       ],
       "entries": [
         {
+          "type": "exile_commons:coins",
+          "value": 100,
           "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 1.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            },
             {
               "count": {
                 "max": 1.0,
@@ -39,9 +32,7 @@
               "enchantment": "minecraft:looting",
               "function": "minecraft:enchanted_count_increase"
             }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item"
+          ]
         }
       ],
       "rolls": 1.0

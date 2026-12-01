@@ -359,7 +359,7 @@ def boss(entries_core, act, coin_lo, coin_hi, extra=()):
     return {"type": "minecraft:entity", "pools": pools}
 
 CUSTOM = {
-    # Cataclysm bosses: the core (their signature material) + coins of the act; weapons and armor gone (rule 6)
+    # Cataclysm bosses: the core (their signature material) + coins at the act's rate (paid by worth); weapons and armor gone (rule 6)
     "cataclysm:entities/netherite_monstrosity": boss([it("cataclysm:monstrous_horn"), it("cataclysm:lava_power_cell", 1, 2),
         it("minecraft:netherite_scrap", 2, 4), it("cataclysm:music_disc_netherite_monstrosity")], 5, 8, 14),
     "cataclysm:entities/ancient_remnant": boss([it("cataclysm:sandstorm_in_a_bottle"), it("cataclysm:remnant_skull"),

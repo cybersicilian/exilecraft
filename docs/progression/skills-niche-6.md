@@ -1,0 +1,332 @@
+# Niche skills: wave 5 (crime)
+
+**Kept (Ian, 2026-12-01):** all sixteen below, and the two new crime kinds by default. Building them is [#1501](https://github.com/cybersicilian/exilecraft/issues/1501).
+
+Ian, 2026-12-01: "Let's imagine some more skills to add! Looting, Plundering, Arson, various crime related ones."
+The rules, format, bar and touchstone (Dungeon Crawler Carl) are the same as [wave 1](skills-niche.md). Each skill
+has a discovery line, an action and the event that trains it, unlocks at 20, 45, 70 and 99, one branch of five verbs
+at 15 to 90, and a flat bonus. Nothing adds work to a tick: every check runs once, at the action (a take, a lighting,
+a sale, a bribe), or on a tick that already runs (the stamina tick, the world turn). Node names are placeholders.
+
+These sit on the crime system Ian set up the same day ([realms.md](../realms.md) § R10): `CrimeKind` and `Crime` in
+`libs/exile-rules` `crime/`, `Sight` (built, #1429) and `CrimeAccess` in Exile Core, and the law in Commons (#1427:
+ownership, witnesses, marks, bounties, guards, jail, fences). Each skill says what it reports.
+
+**Already taken, so not here:** Pickpocketing (the living, #1430), Lockpicking (opening locks, #1431, on its
+branch), the Rogue's Stealth meter (#1429), Vandalism (smashing structure pots and windows), Rummaging (first opening
+of loot chests), Disguise (mob heads), Undertaking (a friend's grave), Trapfinding.
+
+**Co-op holds** (the server is co-op, R10): none of these acts on a player. No robbing, burning, rustling or
+bribing your way past another player; ownership by a player (or their team) means the skill doesn't train and
+nothing is reported.
+
+Hooks it leans on that exist: `Sight.noticed` and `witnesses`; Lootr's open event; Legends' named raider who escapes
+and comes back (`raids/RaidManager`) and invasions; the Hollowed's camps and crypts, D&T's crypt; the Wreckers and
+the Ice Maze's ships; Via Romana roads and Commons' caravans (Caravaneering); the still's ethanol (#1082); Carry
+On; the stamina tick. Hooks it needs from the law (#1427): `ownerOf`, marks, guards and their search, the fence,
+the jail and its sentence timer, the town board. From the realms: the war table and the sack (R5), bans and tolls
+(R2, R3), pardons (R2), titles (R8), rumours (R6), artifacts (R9).
+
+## Taking
+
+### Looting
+
+- **Line:** "New skill: Looting. Finders keepers."
+- **Trained by:** searching a fallen foe: sneak-use the spot where a raider, illager, pirate or other armed humanoid
+  you or your group killed fell, within 30 seconds (each player keeps its last few kill spots in a short list,
+  checked on use and never ticked). The search rolls that family's pockets table: coin, ammunition, a key, a scrap
+  of a rumour. Not containers (Rummaging), not the living (Pickpocketing), not graves (Grave Robbing). Searching a
+  townsperson you killed reports THEFT on top of the MURDER.
+- **Unlocks:** 20 Turn Out Their Pockets: a search always finds the coin the foe carried. 45 Strip the Fallen: take
+  the foe's weapon or one worn piece whole, at its wear, instead of the pocket roll. 70 Battlefield: after a raid or
+  invasion, every raider that fell within 32 blocks can be searched for five minutes. 99 Boss Pockets: a boss's body
+  can be searched once, for one more roll of its drops.
+- **Branch, Scavenger:** 15 Quick Hands (a search takes half the time) · 30 Keys and Notes (a fallen captain always
+  carries its camp's key or a rumour) · 50 Ammo Belt (ammunition the foe carried that fits your weapon goes straight
+  to your quiver or pouch) · 70 Share the Spoils (a search rolls once more for each groupmate within 8 blocks, each
+  roll to its own player) · 90 Vulture (the first body after each fight gives its best roll).
+- **Bonus:** +30% pocket rolls; −50% search time.
+
+### Plundering
+
+- **Line:** "New skill: Plundering. Yo ho, et cetera."
+- **Trained by:** carrying goods off from an enemy's stores: a Hollowed or faction camp's chests, a Wreckers or Ice
+  Maze ship's hold, or the stores of a town your side sacked in a war you fought in (R5). Trained on the take from a
+  container whose owner is a hostile faction or a holding at war with your house (`ownerOf` and the war table, read
+  once at the take), more for its coin value. Lawful in war. The same take from a holding at peace is THEFT and
+  trains Burglary instead. A Lootr chest in a camp trains Rummaging as well.
+- **Unlocks:** 20 Weigh the Hoard: see a store's worth in coin before you open it. 45 Plunder Sack: a sack (made at
+  the tailor's) that holds a chest's worth and slows you while it's full. 70 Strongbox: a camp's or ship's strongbox
+  can be carried off whole in your arms (Carry On's carry) and opened at home. 99 First Pick: when your side wins a
+  siege you fought in, you take the town's best stack before the off-screen sack takes the rest.
+- **Branch, Raider:** 15 Grab and Go (shift-click empties a container into your sack while foes are near) · 30 Load
+  Up (plunder taken beside your cart, boat or pack animal goes straight into it) · 50 Divide the Spoils (back at your
+  seat, a sack splits evenly into your groupmates' storage) · 70 Trophy (take a camp's or ship's banner; while it
+  hangs in your hall, that faction raids your town less) · 90 Dread Name (a faction you've plundered three times
+  abandons a camp when you ride up, leaving its stores).
+- **Bonus:** +30% coin value of plunder at market; −30% slow from a full sack.
+
+### Highway Robbery
+
+- **Line:** "New skill: Highway Robbery. Stand and deliver. Please."
+- **Trained by:** a traveller handing over goods at weapon-point on a road: hold a drawn weapon on a caravan, a
+  travelling merchant or a pilgrim on a Via Romana road for three seconds (use-on-entity, one check of your gear and
+  group against its escort). It hands over part of its cargo, or its escort fights. Reports THEFT, and ASSAULT if
+  anyone is hurt. Standing drops with both realms on the link (R3: "banditry is a road").
+- **Unlocks:** 20 Size Them Up: see what a caravan carries and how many ride as its escort. 45 Roadblock: a log or a
+  cart across a Via Romana road halts the next caravan there. 70 Masked: with a bandana over your face, witnesses
+  report "a highwayman" and the mark carries no name. 99 Gentleman Thief: a robbery with no blood gives up the best
+  crate, and its people remember you fondly (no grudge).
+- **Branch, Road Agent:** 15 Lie in Wait (crouched by a road, you hear caravans coming from 64 blocks) · 30 Spook
+  the Horses (a shot over a caravan scatters its pack animals and their loads) · 50 Toll Collector (put up your own
+  toll sign on a road; caravans pay a little rather than risk it) · 70 Over the Hedge (a pursuing escort loses your
+  trail once you leave the road) · 90 Legend of the Road (your mask gets a name in the rumours; that region's
+  caravans hand over without a fight, but ride with twice the escort).
+- **Bonus:** +30% cargo handed over; −30% grudge and standing lost for a robbery without blood.
+
+### Burglary
+
+- **Line:** "New skill: Burglary. Wipe your feet."
+- **Trained by:** taking an owned item from an owned room or container with nobody seeing (one `Sight.witnesses`
+  check at the take, more for value). Lockpicking gets you in; Burglary is the taking and the getting out. Seen, it
+  reports THEFT.
+- **Unlocks:** 20 Case the Joint: look at a house from outside and learn its owners' hours (when they sleep, work and
+  go out). 45 Soft Soles: inside an owned room your steps make no sound and wake no sleeper. 70 Clean Getaway: leave
+  by a window and the theft can't be pinned on you unless someone saw you inside. 99 Heist: once a season, a house's
+  treasury strongbox in its hall can be cracked while its guards walk their rounds.
+- **Branch, Cat Burglar:** 15 Soft Landing (a drop of four blocks makes no noise and does no harm) · 30 Make
+  Yourself at Home (eat from a stranger's larder and nap in their bed, unnoticed) · 50 Swap (leave a worthless copy
+  where the item was; the owner notices a day late) · 70 Window Work (lift a pane out and set it back without a
+  trace) · 90 Ghost (a room you leave unseen shows nothing missing until the next dawn).
+- **Bonus:** −30% detection range inside owned rooms; −30% noise from doors and containers you open.
+
+### Rustling
+
+- **Line:** "New skill: Rustling. The cow came willingly."
+- **Trained by:** leading an owned animal (a town pen's livestock, a lord's horse, a stable's mount) off its owner's
+  land on a lead (checked once, when you cross the settlement's bounds with it). Reports THEFT if seen.
+- **Unlocks:** 20 Sweet Talk: an owned animal follows you with no lead while you hold its food. 45 Rebrand: shear,
+  dye or re-collar a rustled animal and it loses its owner's mark. 70 Stampede: spook a pen and its animals scatter,
+  the town busy rounding them up while you take one. 99 Cattle Drive: drive a herd of up to ten as one on a lead.
+- **Branch, Drover:** 15 Quiet Gate (a pen gate you open and shut makes no sound) · 30 Hush (an animal on your lead
+  makes no noise) · 50 Hide in the Herd (crouched among animals, you're unseen) · 70 Horse Thief (pull a raider off
+  its horse and ride away on it) · 90 Long Rope (lead five animals at once).
+- **Bonus:** +30% speed leading animals; −30% noise from them.
+
+### Grave Robbing
+
+- **Line:** "New skill: Grave Robbing. Respect the dead. Rob them anyway."
+- **Trained by:** digging up a burial that isn't a friend's: a grave in a crypt or barrow (D&T's crypt, the
+  Hollowed's crypts), or a townsperson's grave in a town's graveyard if Commons buries its dead (a shovel on a grave
+  block, with a structure or room lookup). A friend's GraveStone grave stays Undertaking's. A town's grave reports
+  VANDALISM, and the dead's kin hold a grudge. A cursed grave good trains Cursed too.
+- **Unlocks:** 20 Fresh Earth: see which graves hold goods. 45 Heirloom: an old grave can hold a lost artifact (R9).
+  70 Hush Now: a grave you rob doesn't wake its occupant. 99 Barrow King: a crypt's master tomb opens without waking
+  its guardians.
+- **Branch, Resurrection Man:** 15 Quiet Spade (digging in a graveyard makes no sound) · 30 Witching Hour (grave
+  goods roll better after midnight) · 50 Fill It In (a grave you fill back in looks untouched: no grudge, no report)
+  · 70 Restless Help (a grave you rob at night raises its occupant to fight beside you for a minute) · 90 Let Them
+  Lie (crypt undead don't rise while you dig).
+- **Bonus:** +30% grave goods; −50% chance a robbed grave wakes its dead.
+
+## Fire
+
+### Arson
+
+- **Line:** "New skill: Arson. In fairness, it was very flammable."
+- **Trained by:** setting fire to what someone else owns or a hostile built: flint and steel, a fire charge, a
+  flaming arrow or a firebomb on a flammable block in an owned room or a hostile camp (use-on-block and projectile
+  impact, with `ownerOf` or a structure lookup; the room's size read once at the lighting, more for bigger rooms).
+  Your own builds don't count; that's just a fire. An owned room reports ARSON (a new kind, below); a hostile camp is
+  no crime. Nothing here changes fire spread, which is vanilla's random tick and fires no event.
+- **Unlocks:** 20 Slow Burn: a fire you set smoulders for half a minute before it flames (one scheduled tick), time
+  to walk off; a witness who arrives after can't name you. 45 Firebomb: a bottle of the still's ethanol with a rag,
+  lit and thrown, sets a 3x3 alight where it breaks. 70 Smoke Them Out: anything inside a room you set alight runs
+  for the nearest door. 99 Pyromaniac: standing by a fire you set heals you slowly (on the stamina tick).
+- **Branch, Firebug:** 15 Strike Anywhere (strike a spark with any flint and any metal tool) · 30 Fuse Trail (pour
+  ethanol in a line; light one end and the flame runs along it) · 50 Backdraft (open a door on a burning room and a
+  gout of flame hits whatever stands before it) · 70 Not Me (only the room you lit counts against you, not what it
+  spreads to) · 90 Burn It Down (a hostile camp you set alight breaks: its fighters flee and its banner drops).
+- **Bonus:** −50% fire damage to you; +30% firebomb radius.
+
+Firemaking stays the lawful hearth (campfires, torches, taming a blaze); Pyrotechnics stays fireworks.
+
+## The trade
+
+### Smuggling
+
+- **Line:** "New skill: Smuggling. Nothing to declare."
+- **Trained by:** selling a good a holding bans, at its market or to its fence, after carrying it in past its guards
+  (the sale, with a ban check at the till). A guard who searches you and finds it reports SMUGGLING.
+- **Unlocks:** 20 Contraband: the atlas shows what each holding bans and what it pays for it. 45 Hidden Compartment:
+  one slot of your pack, cart or boat that a guard's search never finds. 70 Night Market: a town's fence opens an
+  after-dark stall for you with the banned goods it wants this week. 99 Smuggler's Road: a route you've run ten
+  times with contraband is yours, and its guards never search you there.
+- **Branch, Runner:** 15 Nothing to See (a guard's search of you is quick and looks less hard) · 30 Rum Run (by boat
+  at night, no port guard stops you) · 50 Mule (a pack animal's load is never searched) · 70 Dead Drop (leave
+  contraband at a marked spot and the fence's runner pays you by morning) · 90 Smuggler's Cove (a cellar or sea cave
+  you build counts as a market for contraband).
+- **Bonus:** −30% chance a guard searches you; +30% price for contraband.
+
+### Fencing
+
+- **Line:** "New skill: Fencing. Not the one with swords."
+- **Trained by:** selling marked (stolen) goods to a fence (the fence's sale, more for value).
+- **Unlocks:** 20 Regular: a fence's cut drops by half. He still robs you, just less. 45 Wash: a fence scrubs an
+  item's owner mark for a fee, so honest shops take it. 70 Shopping List: name a good, and a fence has it (stolen)
+  within a week. 99 Front: a shop you own (Property) works as a fence for your group.
+- **Branch, Black Market:** 15 Know a Guy (in a town with no fence, the tavern keeper points you to the nearest) ·
+  30 Far from Home (marked goods sell for more the farther from where they were taken) · 50 No Questions (fences buy
+  stolen artifacts and boss trophies) · 70 Back Room (a fence hides you in its back room; guards hunting you walk
+  past) · 90 Made (every fence in a realm gives you its best price and first look at its stock).
+- **Bonus:** −30% fence's cut; +20% price for marked goods.
+
+### Forgery
+
+- **Line:** "New skill: Forgery. Signed, sealed, made up."
+- **Trained by:** forging a paper at a writing desk: copying a real pass, toll writ, pardon, letter of introduction
+  or deed you hold (ink, paper and the original). One new item, a forged paper, with a component naming what it
+  copies. Never coins: the coin die stays cut (#1359). A guard who checks one and spots it reports FRAUD (a new kind,
+  below).
+- **Unlocks:** 20 Steady Hand: forged papers pass a quick look. 45 Seal Copy: press a wax copy of a seal you've held
+  and forge in that house's name. 70 Forged Pardon: a forged pardon (R2) clears a mark of severity 2 or less, unless
+  the hall checks its archive. 99 Letters Patent: forge a title's writ (R8); one holding's townsfolk treat you as its
+  holder for a season, until someone checks.
+- **Branch, Scrivener:** 15 Aged Ink (a forged paper looks years old) · 30 Copyist (copy a map or book in one go;
+  lawful) · 50 Trade Writ (a forged toll writ lets a caravan you ride with pass free) · 70 Pin It on Them (a forged
+  confession moves a mark from you to "a stranger") · 90 Masterwork (your forgeries can't be told from the real
+  thing).
+- **Bonus:** +30% chance a forgery passes a check; −50% ink and paper per forgery.
+
+### Tax Evasion
+
+- **Line:** "New skill: Tax Evasion. The crown sends its regards."
+- **Trained by:** carrying taxable cargo into a holding off its roads, round its toll post (checked once, as you
+  cross its bounds off a toll link with cargo), and your city's tithe falling short of its stock (the world turn's
+  tithe, once a season). A dodge someone sees reports FRAUD.
+- **Unlocks:** 20 Back Roads: the atlas shows a path round each toll post. 45 Creative Accounting: your city's tithe
+  counts a third less of its stock. 70 Offshore: one hidden chest the tithe, the sack and the taxman never count. 99
+  Loophole: once a season, one of your liege's laws doesn't apply to you.
+- **Branch, Dodger:** 15 Small Change (a toll keeper lets you through at half if you look poor: no armour) · 30 Cash
+  Only (a trade paid coin in hand skips a market's fee) · 50 Charitable Foundation (gifts to a Starwatch
+  chapterhouse come off your tithe) · 70 Cooked Books (the steward's books never show your shortfall) · 90
+  Bankruptcy (once a year, wipe every fine and debt you owe one holding, at the price of a mark there).
+- **Bonus:** −30% tolls and tithes you pay; −30% chance a toll dodge is seen.
+
+## Getting away with it
+
+### Bribery
+
+- **Line:** "New skill: Bribery. This conversation never happened."
+- **Trained by:** a bribe taken: coins handed to a witness before they report, to a guard instead of a fine, or to
+  a toll keeper or official (give-to-entity with coins while a report or charge is pending; R10 already lets a
+  bribed witness stay quiet). Coins change hands; none are made.
+- **Unlocks:** 20 Read the Room: see what a witness or guard would take. 45 Grease: a guard settles your fine for
+  half, into its own pocket. 70 On the Payroll: a guard you've bribed three times looks away from your crimes for a
+  week. 99 Friends in High Places: a bribed steward or reeve carries your pardon petition through at the next court
+  day (R2).
+- **Branch, Palm Greaser:** 15 No Hard Feelings (a refused bribe doesn't make things worse) · 30 IOU (bribe on
+  credit; pay within a week or the mark doubles) · 50 Hush Money (one bribe quiets every witness to the same crime)
+  · 70 Wave Through (a gate guard you've paid waves your whole group through, cargo unsearched) · 90 Bought (a guard
+  captain you own sends the patrols elsewhere when you ask).
+- **Bonus:** −30% coin a bribe needs; +30% chance a bribe is taken.
+
+### Intimidation
+
+- **Line:** "New skill: Intimidation. Nice shop. Shame if something happened to it."
+- **Trained by:** someone backing down from your threat: crouch and face a witness, a merchant or a weak hostile
+  with a weapon drawn (use-on-entity, one check of your gear and group against theirs). A witness backs off, a
+  merchant drops a price with a grudge, a weak hostile flees. Standing with the town dips a little each time.
+- **Unlocks:** 20 Loom: a witness you stare down doesn't report what it saw. 45 Shakedown: a merchant you threaten
+  sells at a third off once a day, with a grudge. 70 Make an Example: down one foe of a group in front of the rest,
+  and the rest flee. 99 Protection: a shop that pays you to be left alone pays you weekly.
+- **Branch, Heavy:** 15 Knuckle Crack (threats in the dark work better) · 30 Good Cop (a groupmate who talks kindly
+  after your threat gets twice the result) · 50 Warning Shot (a shot past a foe makes it back down instead of
+  charging) · 70 Leave Town (a threatened witness leaves town for a week) · 90 Bogeyman (your name in a town's
+  rumours keeps every witness there quiet).
+- **Bonus:** +30% chance a threat works; −30% standing lost to threats.
+
+### Lying
+
+- **Line:** "New skill: Lying. You were never here."
+- **Trained by:** a lie believed: a guard who stops you over a mark, or an owner who accuses you, takes your denial
+  (one check against how sure the witnesses were, the `Sight.noticed` value kept on the report), and a merchant
+  takes your word that a marked good is yours.
+- **Unlocks:** 20 Poker Face: see how sure a guard is it was you. 45 Alibi: a groupmate or a friendly townsperson
+  vouches for you and halves a witness's certainty. 70 Wrong Guy: a witness who saw you from far off or in the dark
+  names "a stranger" instead. 99 Straight Face: once a day, a lie works however sure they were.
+- **Branch, Silver Tongue:** 15 Wasn't Me (blame a nearby mob for a broken window or a missing item) · 30 Tall Tale
+  (a townsperson you spin a story to spreads it, and the guards go looking in the wrong place) · 50 Lost My Way (a
+  guard who finds you trespassing walks you out instead of in) · 70 Seeds of Doubt (each witness's report counts for
+  less) · 90 Word of Honour (before a hall's court, your word outweighs one witness).
+- **Bonus:** +30% chance a lie is believed; −30% mark when a lie fails.
+
+### Doing Time
+
+- **Line:** "New skill: Doing Time. You've learned a lot in here."
+- **Trained by:** serving a sentence in a town's jail cell (each in-game hour served, read off the sentence timer
+  the law keeps) and breaking out of one before it ends.
+- **Unlocks:** 20 Model Prisoner: good behaviour cuts your sentence by a third. 45 Shiv: make a crude blade from a
+  cell's spoon and bed frame (trains Improvised Weapons too). 70 Tunnel: a spoon digs through a cell's wall, slowly,
+  a block a night. 99 Escape Artist: no cell holds you past one night.
+- **Branch, Old Lag:** 15 Commissary (buy food and a pillow from the jailer) · 30 Cellmate (the prisoner in the next
+  cell tells you a rumour) · 50 Yard Rules (fellow prisoners side with you in a fight) · 70 File in a Cake (a
+  groupmate can bake you a way out) · 90 Connections (on release, the underworld has work for you: a fence's job on
+  the board).
+- **Bonus:** −30% sentence length; +30% dig speed with improvised tools.
+
+## The other side
+
+### Bounty Hunting
+
+- **Line:** "New skill: Bounty Hunting. Dead or alive. Alive pays better."
+- **Trained by:** claiming a bounty at a town's board: a wanted poster for a named raider (Legends' raider who
+  escapes and comes back), a faction captain or a Wreckers captain. One small addition: those named foes get posters
+  on the board. Never players.
+- **Unlocks:** 20 Wanted: take a poster and its target shows on your map once you're within 128 blocks. 45 Bring
+  Them In: bind a beaten named foe with rope and walk it to the guardhouse for double the bounty. 70 Trail: a named
+  foe that escapes you leaves a trail back to its camp. 99 Most Wanted: a realm's most dangerous named foe gets a
+  poster only you can take, and its bounty carries a title (R8).
+- **Branch, Manhunter:** 15 Description (you know a named foe on sight in a crowd or warband) · 30 Manacles (smithed
+  cuffs hold a bound foe; it can't slip away) · 50 Stakeout (wait by a camp's road at dusk and its captain rides
+  out) · 70 No Escape (a named foe you've hit can't flee the fight) · 90 Retainer (a town whose bounties you've
+  cleared pays you weekly to keep its roads).
+- **Bonus:** +30% bounty coin; −30% damage from named foes.
+
+## Two new crime kinds
+
+`CrimeKind` has no kind for burning or for paper crimes. Default, unless Ian says otherwise:
+
+- **ARSON (severity 4).** Burning a home is graver than breaking a window, so it leaves VANDALISM (3). VANDALISM's
+  doc drops "or burning". A death in the fire is MURDER as well.
+- **FRAUD (severity 2).** Forged papers and dodged tolls and tithes (Forgery, Tax Evasion).
+
+Both are one line each in `libs/exile-rules` `crime/CrimeKind.java`, and each holding's charter weighs them like the
+rest (R10).
+
+## What builds first
+
+Without the law (#1427), five work on hostile and worldgen targets alone: Looting, Plundering (camps and ships),
+Arson (hostile camps), Grave Robbing (crypts) and Bounty Hunting (posters for Legends' named raiders). The rest need
+the law's ownership, guards, fences, jail and board, and the realms' war table, bans and tolls.
+
+## Collision check
+
+| New | Near | Split |
+| --- | --- | --- |
+| Looting | Rummaging, Pickpocketing, Salvage | Bodies of the fallen; containers, the living and wrecks stay theirs |
+| Plundering | Rummaging, Burglary | Enemy stores in war or from hostile factions; peacetime theft is Burglary |
+| Highway Robbery | Caravaneering | Robbing caravans on the road; travelling with them stays Caravaneering |
+| Burglary | Lockpicking, Vandalism | Taking from owned rooms unseen; opening locks and smashing stay theirs |
+| Rustling | Husbandry | Taking owned animals; keeping them stays Husbandry |
+| Grave Robbing | Undertaking, Cursed | Strangers' and crypt graves; friends' graves stay Undertaking; curses train Cursed too |
+| Arson | Firemaking, Pyrotechnics, Vandalism | Setting owned or hostile buildings alight; hearths, fireworks and smashing stay theirs |
+| Smuggling | Fencing, Tax Evasion | Banned goods past guards |
+| Fencing | Rummaging's Pawn, Pickpocketing's Clean Hands | Selling marked goods; Pawn is unmarked loot |
+| Forgery | Reading | Making false papers |
+| Tax Evasion | Smuggling | Lawful goods round tolls and tithes |
+| Bribery | Gift Giving | Coin to silence a report or a charge; gifts raise opinion |
+| Intimidation | Running Away's Scream | Threats that make others back down |
+| Lying | Pickpocketing's Innocent Face | Any accusation, against witness certainty; Innocent Face is a once-a-day pickpocket escape |
+| Doing Time | Improvised Weapons | Serving and breaking out of jail; the shiv trains both |
+| Bounty Hunting | Hunting, Warrior | Named foes on posters, brought in |

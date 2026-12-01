@@ -3,23 +3,18 @@
     {
       "entries": [
         {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 30,
+            "max": 50
+          },
           "conditions": [
             {
               "chance": 0.3,
               "condition": "random_chance"
             }
-          ],
-          "functions": [
-            {
-              "count": {
-                "max": 50.0,
-                "min": 30.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item"
+          ]
         }
       ],
       "rolls": 1.0

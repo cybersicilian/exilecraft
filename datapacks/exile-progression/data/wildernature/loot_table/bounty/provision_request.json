@@ -244,18 +244,12 @@
           "weight": 6
         },
         {
-          "functions": [
-            {
-              "count": {
-                "max": 2,
-                "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:copper_coin",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 1,
+            "max": 2
+          },
           "weight": 4
         },
         {

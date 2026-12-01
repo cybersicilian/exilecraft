@@ -367,9 +367,11 @@ public final class LedgerScreen extends Screen {
         y += 20;
         text(g, tr("character_level", c.level()), x, y, INK);
         y += 11;
-        float f = c.to() <= c.from() ? 1f : (float) ((c.xp() - c.from()) / (c.to() - c.from()));
+        boolean capped = c.to() <= c.from();
+        float f = capped ? 1f : (float) ((c.xp() - c.from()) / (c.to() - c.from()));
         bar(g, x, y, PAGE_W - 6, 5, f, RESONANT);
-        hot(x, y - 2, PAGE_W - 6, 8, null, List.of(tr("character_xp", num(c.xp() - c.from()), num(c.to() - c.from()), c.level() + 1),
+        hot(x, y - 2, PAGE_W - 6, 8, null, List.of(capped ? tr("character_max")
+                        : tr("character_xp", num(c.xp() - c.from()), num(c.to() - c.from()), c.level() + 1),
                 tr("character_how").copy().withStyle(ChatFormatting.GRAY)));
         y += 10;
         text(g, c.drafts() > 0 ? tr("drafts_waiting", c.drafts()) : tr("drafts_none"), x, y, c.drafts() > 0 ? GOLD : INK);

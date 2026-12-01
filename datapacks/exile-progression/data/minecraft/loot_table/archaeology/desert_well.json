@@ -23,18 +23,12 @@
           "name": "minecraft:brick"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:copper_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 1,
+            "max": 3
+          }
         },
         {
           "type": "minecraft:tag",
@@ -134,18 +128,12 @@
           "name": "minecraft:brick"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          }
         },
         {
           "type": "minecraft:tag",
@@ -246,18 +234,12 @@
           "name": "minecraft:brick"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:silver_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          }
         },
         {
           "type": "minecraft:tag",
@@ -358,18 +340,12 @@
           "name": "minecraft:brick"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 10000,
+            "max": 30000
+          }
         },
         {
           "type": "minecraft:item",
@@ -469,18 +445,12 @@
           "name": "minecraft:brick"
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 10000,
+            "max": 30000
+          }
         },
         {
           "type": "minecraft:tag",

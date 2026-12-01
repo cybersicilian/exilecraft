@@ -52,19 +52,12 @@
           "weight": 15
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:diamond_chip",
-          "type": "minecraft:item",
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 2000000,
+            "max": 6000000
+          },
           "weight": 2
         },
         {

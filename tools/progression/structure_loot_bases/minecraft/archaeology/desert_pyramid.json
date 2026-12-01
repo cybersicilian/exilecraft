@@ -32,14 +32,8 @@
           "type": "minecraft:item"
         },
         {
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "type": "exile_commons:coins",
+          "value": 100
         }
       ],
       "rolls": 1.0

@@ -1017,6 +1017,7 @@
   "exile_core.ledger.tab.body": "Body",
   "exile_core.ledger.character_level": "Character level %s",
   "exile_core.ledger.character_xp": "%s of %s character XP to level %s",
+  "exile_core.ledger.character_max": "Level 999, the highest there is",
   "exile_core.ledger.character_how": "Every skill level you gain adds character XP. Each character level lets you keep two choices on the Growth page.",
   "exile_core.ledger.drafts_waiting": "Level-ups to choose: %s",
   "exile_core.ledger.drafts_none": "Nothing to choose",

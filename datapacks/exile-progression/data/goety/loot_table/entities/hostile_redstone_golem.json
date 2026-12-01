@@ -64,16 +64,13 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 300,
+            "max": 500
+          },
           "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            },
             {
               "count": {
                 "max": 1.0,
@@ -83,9 +80,7 @@
               "enchantment": "minecraft:looting",
               "function": "minecraft:enchanted_count_increase"
             }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item"
+          ]
         }
       ],
       "rolls": 1.0

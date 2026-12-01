@@ -3,7 +3,8 @@ package com.cybersicilian.exile_commons.economy;
 /**
  * The pack's trade money: copper, silver and gold coins and diamond chips, 100 of each worth one of the next.
  * All amounts in code are a count of copper. The arithmetic is Exile Core's ({@link com.cybersicilian.exile.rules.Coins},
- * one system per job); this adds the coin kinds, the item-facing split and the short text Commons shows.
+ * one system per job); this adds the coin kinds, the item-facing split and the short text Commons shows. No coin kind
+ * belongs to an act (Ian, 2026-12-01): what a payment pays in falls out of its amount.
  */
 public final class Coins {
     public static final long COPPER = 1L;
@@ -55,10 +56,5 @@ public final class Coins {
             }
         }
         return sb.isEmpty() ? "0c" : sb.toString();
-    }
-
-    /** The largest coin kind worth spending for an act, from the design bible's progression map. */
-    public static Kind topCoinForAct(int act) {
-        return Kind.valueOf(com.cybersicilian.exile.rules.Coins.topCoinForAct(act).toUpperCase(java.util.Locale.ROOT));
     }
 }

@@ -67,7 +67,7 @@ def table(kind, pools):
 
 
 # --------------------------------------------------------------------------------------------------- mob and boss loot
-# entity -> (act, drops, coins). Each drop is (name, min, max) and gets its own pool; coins (min, max) of the act's coin,
+# entity -> (act, drops, coins). Each drop is (name, min, max) and gets its own pool; coins (min, max) at the act's rate (paid by worth),
 # or None. A boss's crafting drops whose only use was cut gear are replaced by its act's materials (rule 6).
 DROPS = {
     # Act 2, Ancient Stronghold (Settling dark forests and taigas)
@@ -129,7 +129,7 @@ def mob_tables():
 # --------------------------------------------------------------------------------------------------------- chest loot
 # chest -> (act, (rolls min, max), entries (name, min, max, weight), coins (min, max)). Rewritten from the mod's tables
 # by the family rule set: vanilla and mod gear, horse armour and smithing templates become the act's material; emeralds
-# become the act's coin; experience bottles go; anything above the chest's act becomes the act's material; the boss
+# become coins at the act's rate; experience bottles go; anything above the chest's act becomes the act's material; the boss
 # discs move to their bosses. Enchanted golden apples are Act 7: they stay only in Act 7 chests.
 CRYPT = [("minecraft:bone", 2, 4, 4), ("minecraft:string", 1, 2, 3), ("minecraft:iron_nugget", 1, 2, 3),
          ("minecraft:bone_block", 1, 1, 3), ("minecraft:bone_meal", 2, 4, 5), ("minecraft:iron_ingot", 1, 2, 3),

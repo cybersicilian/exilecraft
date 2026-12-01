@@ -44,6 +44,12 @@ public final class CommonsRegistries {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCommons.MOD_ID);
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCommons.MOD_ID);
+    public static final DeferredRegister<net.minecraft.world.level.storage.loot.entries.LootPoolEntryType> LOOT_ENTRIES =
+            DeferredRegister.create(Registries.LOOT_POOL_ENTRY_TYPE, ExileCommons.MOD_ID);
+    /** {@code exile_commons:coins}: money in a loot table by worth in copper, paid as the fewest coins. */
+    public static final Supplier<net.minecraft.world.level.storage.loot.entries.LootPoolEntryType> COIN_LOOT =
+            LOOT_ENTRIES.register("coins", () -> new net.minecraft.world.level.storage.loot.entries.LootPoolEntryType(
+                    com.cybersicilian.exile_commons.world.CoinLoot.CODEC));
     public static final DeferredBlock<Block> CHARTER = BLOCKS.registerSimpleBlock("charter",
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
     public static final DeferredItem<CharterItem> CHARTER_ITEM = ITEMS.register("charter",
@@ -99,6 +105,7 @@ public final class CommonsRegistries {
         BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        LOOT_ENTRIES.register(modBus);
     }
 
     public static void capabilities(RegisterCapabilitiesEvent event) {
