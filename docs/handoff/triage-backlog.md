@@ -1,5 +1,11 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, named-geography pass)
+
+- Agents (one game slot): [#1521](https://github.com/cybersicilian/exilecraft/issues/1521) small: run `libraryHoldsFourOfEveryGuide` and `noGuideOnFirstLogin`, then a new world's library in a client; done with screenshots.
+- Agents (one game slot): [#1038](https://github.com/cybersicilian/exilecraft/issues/1038) small: run `aTorRecordsItsSite` (exile-wilderness) and `placesNewestFirstAndNotedOnce` (exile-core), then in a new world carry a brass compass onto a region, a river and a tor: the location tag names each, the Ledger's Places lists them, a held map letters the tor; done with screenshots.
+- Agents (one game slot): [#1556](https://github.com/cybersicilian/exilecraft/issues/1556) small: run `ZigguratGameTest` and climb floors 1 to 4 in a client; done when the three tests pass and the trials play as docs/ziggurat.md says.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, globe pass)
 
 - Agents: [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) large: tightening, what is left of phase 2 ([#1590](https://github.com/cybersicilian/exilecraft/issues/1590) duplicate dishes and kitchen warnings, [#1591](https://github.com/cybersicilian/exilecraft/issues/1591) decor, then Store, Move, Fight and Magic), then phase 4 (#1380, [#1589](https://github.com/cybersicilian/exilecraft/issues/1589)); done per pillar as [TIGHTENING.md](docs/progression/TIGHTENING.md) says. Small: [#1528](https://github.com/cybersicilian/exilecraft/issues/1528) confirm or file the hook rows.

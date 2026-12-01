@@ -20,8 +20,8 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
  * Every dimension's border, scaled from the overworld's (Ian, 2026-12-01: "Appropriately scale the other
- * dimensions"); with the Boundary Seas, from the overworld's land (2 x world_border), since its own border then stands
- * past the sea. Vanilla copies the overworld's border to every dimension unscaled; this listens after vanilla's copy
+ * dimensions"); with the Boundary Seas, from the overworld's sphere (twice the pole's distance, docs/globe.md: each
+ * layer below is a smaller sphere mapped the same way), since its own border then stands past the pole. Vanilla copies the overworld's border to every dimension unscaled; this listens after vanilla's copy
  * and sets each dimension to the overworld's size times its scale from data/exile_wilderness/rings/dimensions.json,
  * as a disc (DiscBorder). The scale of a dimension reached through coordinate-mapped portals is its portal's mapping,
  * so every exit from inside the overworld's disc lands inside its own; one whose content needs more room gets more.
@@ -81,7 +81,7 @@ public final class DimensionBorders {
         WorldBorder border = level.getWorldBorder();
         BoundarySea sea = RingInstaller.sea();
         if (level.dimension() == Level.OVERWORLD) {
-            // With the Boundary Seas the overworld is the sea's square, wrapped (SeaWrap), not a disc.
+            // With the Boundary Seas the overworld is a sphere's map, crossed over the south pole (SeaWrap), not a disc.
             ((DiscBorder) border).exile$setDisc(!rule.exempt() && !sea.on());
             return;
         }
@@ -99,8 +99,8 @@ public final class DimensionBorders {
         // The disc first, so listeners that cache in-bounds answers (Lithium's block entities) re-ask after the resize.
         ((DiscBorder) border).exile$setDisc(!rule.square());
         if (sea.on()) {
-            // Scaled from the land, not from vanilla's border, which stands out past the Boundary Seas.
-            border.setSize(Math.min(NO_BORDER, 2.0 * sea.radius() * rule.scale()));
+            // Scaled from the sphere (the pole's distance), not from vanilla's border, which stands past the pole.
+            border.setSize(Math.min(NO_BORDER, 2.0 * sea.pole() * rule.scale()));
         } else if (overworld.getLerpRemainingTime() > 0) {
             border.lerpSizeBetween(overworld.getSize() * rule.scale(), overworld.getLerpTarget() * rule.scale(),
                     overworld.getLerpRemainingTime());

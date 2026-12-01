@@ -70,7 +70,8 @@ above the clouds. Change the numbers in the data file, not the code.
   packed snow, with bare stone where it is steep; vanilla's freeze step lays snow and ice. The snow line is the cloud
   line.
 - **No structures, no ores of its own, no spawns yet.** What lives up there is a later, lean pass (#1608).
-- **Border.** 1:1 with the overworld's land, as the Aether: a disc of 10,000 (`rings/dimensions.json`).
+- **Border.** 1:1 with the overworld, as the Aether: a disc of 10,019, the sphere map's south pole
+  (`rings/dimensions.json`). The Boundary Seas' wrap is the overworld's alone.
 - **Cost.** The Welkin's generator (`exile_wilderness:welkin`, a noise generator) skips every chunk whose lifted
   ground stays under its floor: most of the Welkin is empty cloud sea and costs nothing to generate. Only chunks
   round a piercing mountain run the noise.

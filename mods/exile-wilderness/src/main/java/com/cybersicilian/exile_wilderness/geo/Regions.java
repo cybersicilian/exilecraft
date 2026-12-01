@@ -45,6 +45,9 @@ public final class Regions {
         }
     };
     private static final int KEY_CACHE = 200_000;
+    /** How far round, in site slots, a region looks for an earlier neighbour's stem; and how many draws it takes at most. */
+    private static final int STEM_REACH = 2;
+    private static final int STEM_TRIES = 4;
     /** Tries at jittering a site onto dry ground before it stays where it fell. */
     private static final int DRY_TRIES = 4;
 
@@ -254,8 +257,16 @@ public final class Regions {
                 && Math.floorMod(Seeded.unpackZ(p), stride) == 0).toList();
     }
 
-    /** Builds a region: its kind from its terrain, its name in its ring's voice, and its highest point if high. */
+    /** As below, with the default reading of a sea's shape. */
     public Region build(Region.Key key, Terrain terrain, Voices voices) {
+        return build(key, terrain, voices, SeaShape.DEFAULT);
+    }
+
+    /**
+     * Builds a region: its kind from its terrain (a sea's from its shape too: bay, strait, deeps), its name in its
+     * ring's voice, and its highest point if high.
+     */
+    public Region build(Region.Key key, Terrain terrain, Voices voices, SeaShape shape) {
         if (key.equals(BOUNDARY_SEAS)) {
             int[][] probes = cells.boundaryProbes();
             int[] at = probes.length == 0 ? new int[] {0, 0} : probes[0];
@@ -264,16 +275,15 @@ public final class Regions {
         }
         List<Sample> samples = samples(key, terrain);
         RegionKind kind = RegionKind.classify(samples, terrain.seaLevel());
-        long h = Seeded.hash(seed, key.sx(), key.sz(), 0x4E61 + key.ring() * 131);
+        long h = nameHash(key);
         Voice voice = voices.forRing(cells.ringName(key.ring()), h);
-        String stem = voice.word("stem", Seeded.mix(h, 1));
-        String name = voices.name(voice, kind.id, stem, Seeded.mix(h, 2));
+        String stem = stem(key, voices);
         long sx = 0;
         long sz = 0;
         int n = 0;
         Sample top = null;
         for (Sample s : samples) {
-            if (s.ground().water() && kind != RegionKind.SEA) {
+            if (s.ground().water() && !kind.water()) {
                 continue;
             }
             sx += s.x();
@@ -289,18 +299,67 @@ public final class Regions {
         double mz = n == 0 ? samples.get(0).z() : (double) sz / n;
         Sample mid = null;
         for (Sample s : samples) {
-            boolean counts = n == 0 || !s.ground().water() || kind == RegionKind.SEA;
+            boolean counts = n == 0 || !s.ground().water() || kind.water();
             if (counts && (mid == null || Math.hypot(s.x() - mx, s.z() - mz) < Math.hypot(mid.x() - mx, mid.z() - mz))) {
                 mid = s;
             }
         }
         int cx = mid.x();
         int cz = mid.z();
+        if (kind == RegionKind.SEA) {
+            kind = shape.classify(terrain, cx, cz, size);
+        }
+        String name = voices.name(voice, kind.id, stem, Seeded.mix(h, 2));
         Region.Peak peak = null;
         if (top != null && (kind.high() || top.height() >= terrain.seaLevel() + 70)) {
             peak = climb(key, terrain, top, voices, voice, stem, Seeded.mix(h, 3));
         }
         return new Region(key, kind, voice.id(), stem, name, cx, cz, peak);
+    }
+
+    private long nameHash(Region.Key key) {
+        return Seeded.hash(seed, key.sx(), key.sz(), 0x4E61 + key.ring() * 131);
+    }
+
+    /**
+     * A region's stem: its first draw, unless an earlier region near it (a lower slot within STEM_REACH, in its ring or
+     * either next to it) drew the same first, when it takes its next draw; so neighbours don't share a stem (the
+     * 2026-12-01 map had "the Sea of Serwen" three times over). Neighbours are judged by their first draw alone, so this
+     * stays a pure function of the key; a slot with no region in that ring is checked anyway, which only costs a redraw.
+     */
+    String stem(Region.Key key, Voices voices) {
+        String s = draw(key, voices, 0);
+        for (int roll = 1; roll < STEM_TRIES && takenNear(key, s, voices); roll++) {
+            s = draw(key, voices, roll);
+        }
+        return s;
+    }
+
+    private String draw(Region.Key key, Voices voices, int roll) {
+        long h = nameHash(key);
+        Voice voice = voices.forRing(cells.ringName(key.ring()), h);
+        return voice.word("stem", Seeded.mix(h, roll == 0 ? 1 : 40 + roll));
+    }
+
+    private boolean takenNear(Region.Key key, String stem, Voices voices) {
+        for (int dx = -STEM_REACH; dx <= STEM_REACH; dx++) {
+            for (int dz = -STEM_REACH; dz <= STEM_REACH; dz++) {
+                for (int r = Math.max(0, key.ring() - 1); r <= Math.min(cells.ringCount(), key.ring() + 1); r++) {
+                    Region.Key other = new Region.Key(key.sx() + dx, key.sz() + dz, r);
+                    if (earlier(other, key) && stem.equals(draw(other, voices, 0))) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean earlier(Region.Key a, Region.Key b) {
+        if (a.sx() != b.sx()) {
+            return a.sx() < b.sx();
+        }
+        return a.sz() != b.sz() ? a.sz() < b.sz() : a.ring() < b.ring();
     }
 
     /** Walks uphill from the highest probe in shrinking steps, staying in the region, and names the top. */

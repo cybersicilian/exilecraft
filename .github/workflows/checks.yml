@@ -28,6 +28,8 @@ jobs:
         run: python3 tools/pack-audit/keeps_state.py
       - name: One mod per job (the redundancy audit, #31)
         run: python3 tools/pack-audit/check.py --redundancy
+      - name: Packwiz hashes match the pack files (#1403)
+        run: python3 tools/progression/packwiz_hash.py --check
       - name: No vanilla gear in recipes or loot (#844; needs a content index and pack-run, skipped without them)
         run: |
           idx="${EXILE_INDEX:-content-index}"; run="${EXILE_PACK_RUN:-pack-run}"
