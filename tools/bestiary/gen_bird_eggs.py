@@ -249,7 +249,8 @@ def files():
         for n, parent in enumerate(COUNTS, 1):
             out[f"assets/exile_core/models/block/nest_eggs/{key}_{n}.json"] = j({
                 "parent": f"incubation:block/{parent}", "textures": {"eggs": f"exile_core:block/nest_eggs/{key}"}})
-        egg_name = lang.get(f"item.exile_core.{egg.split(':')[1]}") or title(key.split("_", 1)[1] if "_" in key and not egg.startswith("exile_core:") else key) + " Egg"
+        # another mod's egg is named from its own path: the key's namespace prefix may itself hold underscores
+        egg_name = lang.get(f"item.exile_core.{egg.split(':')[1]}") or title(key if egg.startswith("exile_core:") else egg.split(":")[1].removesuffix("_egg")) + " Egg"
         for kind, tag in (("hay", hay), ("twig", twig)):
             block = f"{kind}_{key}_nest"
             tag.append({"id": f"exile_core:{block}", "required": False})
