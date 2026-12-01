@@ -13,8 +13,6 @@ import io.github.stainlessstasis.satiscraftory.menu.miner.MinerContainerData;
 import io.github.stainlessstasis.satiscraftory.menu.miner.MinerMenu;
 import io.github.stainlessstasis.satiscraftory.registry.block.SCBlockEntities;
 import io.github.stainlessstasis.satiscraftory.registry.SCSounds;
-import com.jamming_dino.jd_resource_nodes.api.NodeStrainAccess;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,6 +31,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -56,10 +55,13 @@ public class MinerBlockEntity extends ProducerBlockEntity
     private static final int SLOT_X = (int) (PLAYER_INV_X * 1.5);
     private static final int SLOT_Y = PLAYER_INV_Y / 2 - 10;
     private static final int BUFFER_FULL_THRESHOLD_TICKS = 100;
-    private static final int SETTLE_INTERVAL_TICKS = 20;
+    /** A loaded miner reads its ground again this often (a day), so ground a player has dug out counts. */
+    private static final int RESCAN_INTERVAL_TICKS = 24000;
 
-    private @Nullable BlockPos linkedNodePos = null;
-    private @Nullable ResourceLocation resourceNodeId = null;
+    private @Nullable String oreKind = null;
+    private int oreCount = 0;
+    private @Nullable ResourceLocation oreBlockId = null;
+    private long lastScanTick = 0L;
 
     public final MinerAnimationStates animationStates = new MinerAnimationStates();
     public AnimationPhase animationPhase = AnimationPhase.IDLE;
@@ -95,7 +97,8 @@ public class MinerBlockEntity extends ProducerBlockEntity
     public void onLoad() {
         super.onLoad();
         if (level instanceof ServerLevel serverLevel) {
-            linkToResourceNode(serverLevel);
+            if (oreBlockId == null) scanGround(serverLevel);
+            else applyScan(serverLevel);
             registerPowerConsumer(serverLevel);
         }
     }
@@ -106,73 +109,56 @@ public class MinerBlockEntity extends ProducerBlockEntity
         return MinerBlock.MULTIBLOCK_SHAPE.absoluteFillerPositions(getBlockPos(), facing);
     }
 
+    /** Where the drill bites: the column the miner's scanner reads is centred here. */
+    public static BlockPos drillHead(BlockPos pos, Direction facing) {
+        Vec3 offset = DirectionalOffset.toWorld(facing, PARTICLE_LOCAL_OFFSET);
+        return BlockPos.containing(pos.getX() + 0.5 + offset.x, pos.getY(), pos.getZ() + 0.5 + offset.z);
+    }
+
+    public BlockPos drillHead() {
+        return drillHead(getBlockPos(), getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING));
+    }
+
     /**
-     * Links this miner to the nearest free Resource Nodes node, or to the one it already mines (#1141), and gives its
-     * producer the node's meter. A miner with no node stands idle.
+     * Reads the ground under the drill (#1271) and caches what it found; the engine keeps the pace it sets while the
+     * miner is unloaded.
      */
-    private void linkToResourceNode(ServerLevel level) {
+    GroundScan.Result scanGround(ServerLevel level) {
+        GroundScan.Result result = GroundScan.scan(level, drillHead());
+        oreKind = result.kind();
+        oreCount = result.ore();
+        oreBlockId = result.block() == null ? BuiltInRegistries.BLOCK.getKey(Blocks.STONE) : BuiltInRegistries.BLOCK.getKey(result.block());
+        lastScanTick = level.getGameTime();
+        setChanged();
+        applyScan(level);
+        return result;
+    }
+
+    /** Sets the producer's item and pace from the cached scan; ground too lean to mine idles it. */
+    private void applyScan(ServerLevel level) {
         Producer producer = getFactoryComponent();
         if (producer == null) return;
-        GlobalPos self = GlobalPos.of(level.dimension(), getBlockPos());
-        MinerNodeLinks links = MinerNodeLinks.get(level);
-        MinerNodeLinks.Link link = links.get(self);
-        if (link == null) {
-            BlockPos nodePos = MinerBlock.findNearbyResourceNode(level, getBlockPos(), links);
-            NodeStrainAccess.NodeView view = nodePos == null ? null : NodeStrainAccess.view(level, nodePos).orElse(null);
-            if (view == null) {
-                producer.setActive(false);
-                return;
-            }
-            link = new MinerNodeLinks.Link(nodePos, view.item(), view.purity(), view.strain(), 0);
-            links.put(self, link);
+        if (oreKind == null || !OreRichness.minable(oreCount) || oreBlockId == null) {
+            producer.setActive(false);
+        } else {
+            producer.setItemId(GroundScan.yieldOf(level, BuiltInRegistries.BLOCK.get(oreBlockId), drillHead()));
+            producer.setInterval(OreRichness.intervalTicks(oreCount));
+            producer.setActive(true);
         }
-        linkedNodePos = link.node;
-        if (level.isLoaded(link.node)) {
-            resourceNodeId = BuiltInRegistries.BLOCK.getKey(level.getBlockState(link.node).getBlock());
-        }
-        NodeHarvestMeter.attach(links, self, producer);
         syncToClients();
     }
 
-    /**
-     * Settles the strain this miner owes its node and takes the node's real strain back (a pressurizer may have
-     * relieved it, a player may have mined it), while both are loaded. A node that is gone idles the miner.
-     */
-    void settle(ServerLevel level) {
-        Producer producer = getFactoryComponent();
-        if (producer == null) return;
-        GlobalPos self = GlobalPos.of(level.dimension(), getBlockPos());
-        MinerNodeLinks links = MinerNodeLinks.get(level);
-        MinerNodeLinks.Link link = links.get(self);
-        if (link == null) {
-            linkToResourceNode(level);
-            return;
-        }
-        if (!level.isLoaded(link.node)) return;
-        NodeStrainAccess.NodeView view = NodeStrainAccess.view(level, link.node).orElse(null);
-        if (view == null) {
-            links.remove(self);
-            linkedNodePos = null;
-            resourceNodeId = null;
-            producer.setActive(false);
-            syncToClients();
-            return;
-        }
-        NodeStrainAccess.addStrain(level, link.node, link.owed);
-        link.owed = 0;
-        link.item = view.item();
-        link.purity = view.purity();
-        link.strain = NodeStrainAccess.strain(level, link.node).orElse(link.strain);
-        links.setDirty();
-        NodeHarvestMeter.pace(producer, link);
+    public @Nullable String getOreKind() {
+        return oreKind;
     }
 
-    public @Nullable BlockPos getLinkedNodePos() {
-        return linkedNodePos;
+    public int getOreCount() {
+        return oreCount;
     }
 
-    public @Nullable ResourceLocation getResourceNodeId() {
-        return resourceNodeId;
+    /** The ore block the scan found most of (drill particles). */
+    public @Nullable ResourceLocation getOreBlockId() {
+        return oreBlockId;
     }
 
     @Override
@@ -248,7 +234,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
         }
 
         miner.tickPowerIndicator(level);
-        if (Math.floorMod(level.getGameTime() + pos.asLong(), SETTLE_INTERVAL_TICKS) == 0) miner.settle(level);
+        if (level.getGameTime() - miner.lastScanTick >= RESCAN_INTERVAL_TICKS) miner.scanGround(level);
     }
 
     @Override
@@ -284,8 +270,11 @@ public class MinerBlockEntity extends ProducerBlockEntity
     protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         ValueOutput output = new ValueOutput(tag, registries);
-        if (resourceNodeId != null) {
-            output.putString("ResourceNodeId", resourceNodeId.toString());
+        if (oreBlockId != null) {
+            output.putString("OreBlock", oreBlockId.toString());
+            output.putString("OreKind", oreKind == null ? "" : oreKind);
+            output.putInt("OreCount", oreCount);
+            output.putLong("LastScan", lastScanTick);
         }
         output.putBoolean("IsBlocked", bufferFullDebouncer.get());
         output.putBoolean("IsPowered", isPowered);
@@ -295,9 +284,13 @@ public class MinerBlockEntity extends ProducerBlockEntity
     protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         ValueInput input = new ValueInput(tag, registries);
-        String resourceNodeString = input.getStringOr("ResourceNodeId", "");
-        if (!resourceNodeString.isEmpty()) {
-            resourceNodeId = ResourceLocation.parse(resourceNodeString);
+        String oreBlock = input.getStringOr("OreBlock", "");
+        if (!oreBlock.isEmpty()) {
+            oreBlockId = ResourceLocation.parse(oreBlock);
+            String kind = input.getStringOr("OreKind", "");
+            oreKind = kind.isEmpty() ? null : kind;
+            oreCount = input.getIntOr("OreCount", 0);
+            lastScanTick = input.getLongOr("LastScan", 0L);
         }
         bufferFullDebouncer.restore(input.getBooleanOr("IsBlocked", false));
         isPowered = input.getBooleanOr("IsPowered", false);

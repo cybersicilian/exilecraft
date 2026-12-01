@@ -1,6 +1,6 @@
 {
   "family": "factory-sim",
-  "about": "Manifold, the one factory simulation engine (docs/simulation-engine.md), and the three factory mods on it: Satiscraftory's simulated buildings, Resource Nodes' depleting nodes and MineTorio's biters, signals and expedition world (families/factory-sim.md, #1139).",
+  "about": "Manifold, the one factory simulation engine (docs/simulation-engine.md), and the three factory mods on it: Satiscraftory's simulated buildings (its miners read the real ore under them; Resource Nodes was cut) and MineTorio's biters, signals and expedition world (families/factory-sim.md, #1139).",
   "mods": {
     "manifold": {
       "name": "Manifold",
@@ -48,10 +48,10 @@
       "name": "Satiscraftory",
       "subsystems": {
         "scanner": {"name": "Resource scanner", "pillar": "explore", "act": 1,
-          "role": "Sweeps the ground for resource nodes and shows each one's purity (the V-key scanner is off).",
-          "leaf": "A view: it shows where nodes are and how pure.",
+          "role": "Counts one kind of ore per loaded chunk round you and draws it as a top-down richness map, marking the chunks that stand out (a deposit under its surface tell) on its bearing bar.",
+          "leaf": "A view: it shows where rich ground is.",
           "takes": [
-            {"from": "jd_resource_nodes:nodes", "via": "place", "what": "the nodes it finds"},
+            {"from": "minecraft:terrain", "via": "place", "what": "the ores and rich deposits it reads"},
             {"from": "create:processing", "via": "material", "what": "brass and iron plates"},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench"}
           ]},
@@ -61,10 +61,10 @@
             {"from": "create:processing", "via": "material", "what": "brass and iron"},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench"}
           ]},
-        "miner": {"name": "Miner on a node", "pillar": "make", "act": 6,
-          "role": "Mines a resource node into the engine at the node's own refill rate, unloaded too, and settles strain with it: simulated extraction, not a faster drill.",
+        "miner": {"name": "Miner on rich ground", "pillar": "make", "act": 6,
+          "role": "Reads the real ore in the column under it and mines the commonest kind into the engine at a pace set by how much there is, unloaded too, removing nothing: simulated extraction, and rich ground lies far out.",
           "takes": [
-            {"from": "jd_resource_nodes:nodes", "via": "place", "what": "sits on a node, one miner per node"},
+            {"from": "minecraft:terrain", "via": "place", "what": "sits on ore-rich ground, one miner to a patch; deposits from the Frontier ring out"},
             {"from": "manifold:engine", "via": "hook", "what": "runs on the measured clock while unloaded"},
             {"from": "satiscraftory:power", "via": "power", "what": "50 kW from the engine grid"},
             {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials: steel, screws, echo shards"}
@@ -87,29 +87,6 @@
             {"from": "satiscraftory:miner", "via": "carry", "what": "a miner's output"},
             {"from": "manifold:machines", "via": "carry", "what": "a constructor's output"},
             {"from": "manifold:container", "via": "carry", "what": "items from a container"}
-          ]}
-      }
-    },
-    "jd_resource_nodes": {
-      "name": "Resource Nodes",
-      "subsystems": {
-        "nodes": {"name": "Depleting resource nodes", "pillar": "explore", "act": 0,
-          "role": "Each ring's ores as nodes of three purities: a node's reserve depletes with strain, refills slower, then is spent, so an early node is a rich vein that ends (rule 5, finite early).",
-          "takes": [
-            {"from": "minecraft:terrain", "via": "place", "what": "pack and vanilla ores become nodes (tin, zinc, nickel, lead beside copper, iron and coal)"},
-            {"from": "exile_core:finite", "via": "hook", "what": "NodeStrain is the finite rule"},
-            {"from": "jd_resource_nodes:pressurizer", "via": "hook", "what": "strain relief from Act 7 makes a node infinite on power"}
-          ]},
-        "pressurizer": {"name": "Node pressurizer", "pillar": "make", "act": 7,
-          "role": "Burns power beside a node or spent node to take strain off: at its rated draw a node holds at its pure rate, so a node becomes infinite only by spending power.",
-          "takes": [
-            {"from": "jd_resource_nodes:nodes", "via": "place", "what": "sits beside the node it relieves"},
-            {"from": "oritech:power", "via": "power", "what": "FE at its rated draw"},
-            {"from": "oritech:machines", "via": "part", "what": "an Oritech motor drives its pump"},
-            {"from": "createaddition:power", "via": "part", "what": "Crafts & Additions capacitors"},
-            {"from": "create:fluids", "via": "part", "what": "a Create mechanical pump and pipes"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]}
       }
     },
@@ -170,5 +147,6 @@
           ]}
       }
     }
-  }
+  },
+  "excluded": {"jd_resource_nodes": "Cut with its mod (Ian, 2026-11-30: \"Universally, I don't like the ore system in the vision of the mod I have\"); its ledger rows stay as cuts. Satiscraftory's miners read real ore instead (#1271)."}
 }

@@ -3584,7 +3584,7 @@ this". Defaults, built:
    (`adapterLineRadius`) replay as one line. A line replays only what it was measured doing, limited by its inputs:
    one that gives the engine items must take items or FE from it, so a source with no engine input (a cobble
    generator, a farm) never replays unloaded (#1144).
-6. **Nodes.** Each pack ore gets a Resource Nodes node in its act ring, one per ore at 1 in 256 chunks
+6. **Nodes** (superseded 2026-11-30: Resource Nodes was cut; see "Resource Nodes cut; Satiscraftory miners read real ore" below). Each pack ore gets a Resource Nodes node in its act ring, one per ore at 1 in 256 chunks
    (`datapacks/exile-ores`); lead's node is in the Settling (Act 2) with tin and gold. Upstream's ore replacement is
    off. A Satiscraftory miner on a node runs at the node's refill rate, about 4 items a minute on a fresh normal node,
    so a node is a slow, endless trickle rather than a mine; the pressurizer and purer nodes are the way up. **Ian's
@@ -3600,3 +3600,33 @@ this". Defaults, built:
    act's materials, and its building cost is one of itself (lane belts one a block). The gun stays as the reach and
    lane tool. Recipes are defaults by material role; the materials family may revise them (#1141).
 
+
+## Resource Nodes cut; Satiscraftory miners read real ore (2026-11-30)
+
+Ian, 2026-11-30: "Universally, I don't like the ore system in the vision of the mod I have" (Resource Nodes and its
+node pressurizer cut); of Satiscraftory, "I like that quite a bit and want to also preserve it, though the infinite
+ore patches will have to be tweaked", with "resource scanners on [the buildings] (and also as a map filter) that
+dictates throughput" and "some sort of world generation cue to indicate it far enough out". Defaults applied (#1271):
+
+1. **No node blocks; a miner scans the real ground.** It counts ore by `#c:ores/<kind>` tag in a 13 by 13 column under
+   its drill head, down to the bottom of the world, and mines the commonest kind (the ore block's own drop). Option:
+   let the player pick the kind (the scanner's radial) instead of the commonest.
+2. **Throughput is the count.** One item a minute per 3 ore blocks, at most 120 a minute (Satisfactory's Mk1 on a pure
+   node); under 6 ore the miner can't be placed. Ordinary iron ground gives about 15 a minute, a deposit 60-120. Tuning
+   numbers in `OreRichness`; don't block on balance.
+3. **The vein does not drain (Ian's call to flip).** A miner removes no blocks and runs forever on its cached scan
+   (rescanned once a day while loaded, so ground a player digs out counts). Its scarcity is that rich ground is far
+   out. Option: **the vein drains** — an abstract reserve proportional to the ore count (say 50 items per ore block),
+   kept per miner on the engine's run meter, so a deposit is a mine that ends (rule 5, finite early) and a miner must
+   move. That needs a reserve account per miner (saved data, as the cut node strain had), about a hundred lines.
+4. **One miner to a patch.** A miner whose column overlaps a loaded miner's column is refused, so two miners can't
+   double one deposit.
+5. **Deposits from the Frontier out, with a tell.** One chunk in 128 per ore (11 ores), 4-6 veins of size 24 at the
+   ore's own depths, held to the Frontier ring or the ore's own ring if farther (diamond: Hardlands; nickel: Outlands);
+   the tell is a host-rock boulder with the ore showing through, sunk into the ground. All pack blocks (cobblestone,
+   stone, cobbled deepslate, deepslate, the ore), so no new art. The Nether gets none (its heightmap is the roof).
+6. **The map filter is the scanner's own HUD map** (per-chunk counts from loaded chunks only, 16 chunks each way, rich
+   = at least twice the median and 24 blocks). No pack map has an overlay API; a filter on the Wilderness minimap is
+   #1329. `/findnode` is gone with the nodes.
+7. **Satiscraftory's own node blocks stay registered** (no items, not generated) for old dev worlds; nothing places
+   them. They can go once no world needs them.

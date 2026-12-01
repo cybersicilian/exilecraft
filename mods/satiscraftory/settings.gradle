@@ -12,10 +12,3 @@ rootProject.name = 'satiscraftory'
 
 // Manifold (the engine) builds from its sibling folder when Satiscraftory builds on its own (#1141).
 includeBuild '../manifold'
-// Resource Nodes (the one node system the miner mines, #1141) builds from its sibling folder too. Its root project is
-// named after its folder, so the module is substituted by hand.
-includeBuild('../resource-nodes') {
-    dependencySubstitution {
-        substitute module('com.jamming_dino.jd_resource_nodes:jd_resource_nodes') using project(':')
-    }
-}

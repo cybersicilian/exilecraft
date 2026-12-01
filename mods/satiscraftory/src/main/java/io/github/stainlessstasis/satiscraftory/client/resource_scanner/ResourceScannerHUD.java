@@ -3,7 +3,7 @@ package io.github.stainlessstasis.satiscraftory.client.resource_scanner;
 import io.github.stainlessstasis.manifold.client.util.GuiRenderUtils;
 import io.github.stainlessstasis.manifold.menu.GuiColors;
 import io.github.stainlessstasis.satiscraftory.client.HudColors;
-import io.github.stainlessstasis.satiscraftory.network.clientbound.ResourceScanResultPacket;
+import io.github.stainlessstasis.satiscraftory.resource_scan.OreKinds;
 import io.github.stainlessstasis.satiscraftory.registry.SCSounds;
 import io.github.stainlessstasis.satiscraftory.item.ResourceScannerItem;
 import net.minecraft.client.DeltaTracker;
@@ -13,14 +13,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.client.gui.LayeredDraw;
 import org.jetbrains.annotations.NotNull;
 
@@ -45,7 +41,7 @@ public final class ResourceScannerHUD implements LayeredDraw.Layer {
     /// Distance labels within this many px of each other on the bar collapse to just the closest node's
     private static final float LABEL_CLUSTER_RANGE = 26f;
 
-    private List<ResourceScanResultPacket.ScannedNode> trackedResults = List.of();
+    private List<BlockPos> trackedResults = List.of();
     private final Set<BlockPos> pingedNodes = new HashSet<>();
 
     @Override
@@ -55,16 +51,16 @@ public final class ResourceScannerHUD implements LayeredDraw.Layer {
         if (player == null || mc.level == null || !(player.getMainHandItem().getItem() instanceof ResourceScannerItem)) return;
         if (!ClientResourceScanState.isActive()) return;
 
-        var results = ClientResourceScanState.getResults();
+        ResourceScanMap.render(graphics, player, mc.getWindow().getGuiScaledWidth());
+        var results = ClientResourceScanState.getMarkers();
         if (results != trackedResults) {
             trackedResults = results;
             pingedNodes.clear();
         }
 
-        // The scan's id is what the scanned nodes yield (#1271).
-        ResourceLocation scanned = ClientResourceScanState.getNodeTypeId();
-        Item yield = scanned == null ? Items.AIR : BuiltInRegistries.ITEM.get(scanned);
-        ItemStack markerIcon = new ItemStack(yield == Items.AIR ? Items.BARRIER : yield);
+        // Rich chunks of the scanned kind of ore (#1271), marked with the kind's icon.
+        var scan = ClientResourceScanState.getScan();
+        ItemStack markerIcon = new ItemStack(OreKinds.iconItem(scan == null ? "" : scan.kind()));
 
         int screenWidth = mc.getWindow().getGuiScaledWidth();
         int centerX = screenWidth / 2;
@@ -83,7 +79,7 @@ public final class ResourceScannerHUD implements LayeredDraw.Layer {
         for (var node : results) {
             if (elapsedTicks < ClientResourceScanState.getPingDelayTicks(node)) continue;
 
-            if (pingedNodes.add(node.pos())) {
+            if (pingedNodes.add(node)) {
                 playPingSound();
             }
 
@@ -100,9 +96,9 @@ public final class ResourceScannerHUD implements LayeredDraw.Layer {
     }
 
     private MarkerPlacement computePlacement(
-            ResourceScanResultPacket.ScannedNode node, double playerX, double playerZ, float playerYaw, int centerX
+            BlockPos node, double playerX, double playerZ, float playerYaw, int centerX
     ) {
-        BlockPos pos = node.pos();
+        BlockPos pos = node;
         double dx = (pos.getX() + 0.5) - playerX;
         double dz = (pos.getZ() + 0.5) - playerZ;
         double distance = Math.sqrt(dx * dx + dz * dz);

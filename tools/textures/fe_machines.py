@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
-"""Two Act 7 FE machines, drawn by pixel_style's vanilla rules on palette.json ramps with oritech_blocks' metal
-helpers (plate, bands, rivet), so they sit with the steel family the laser grid and Oritech already use.
+"""An Act 7 FE machine, drawn by pixel_style's vanilla rules on palette.json ramps with oritech_blocks' metal
+helpers (plate, bands, rivet), so it sits with the steel family the laser grid and Oritech already use.
 
-- Node pressurizer (`jd_resource_nodes:node_pressurizer`, #1222): a riveted steel pressure housing. Each side is the
-  vessel between a cap band and a base band, with a copper pipe stub on a bolted steel flange (the nozzle it pushes
-  into the node beside it; it works on every face, so every side has one). The top is a bolted lid round a pressure
-  gauge: a brass bezel, a white dial with ticks and its needle in the red; the bottom a cross-ribbed foot plate.
 - Grid interface (`manifold:grid_interface`, #1260): a transformer, where the FE network meets the engine's grid.
   The sides are two copper coils wound on a laminated nickel core (yoke above and below, centre limb between), each
   coil bound with a plastic band; the top is the terminal face, two plastic bushings with stacked sheds round copper
@@ -36,7 +32,6 @@ from oritech_blocks import XX, YY, bands, inset_panel, plate, rivet  # noqa: E40
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-NODES = ROOT / "mods/resource-nodes/src/main/resources/assets/jd_resource_nodes/textures/block"
 MANIFOLD = ROOT / "mods/manifold/src/main/resources/assets/manifold/textures/block"
 Mask = np.ndarray
 
@@ -66,82 +61,6 @@ def decal(c: Canvas, art: list[str], x0: int, y0: int, legend: Legend) -> None:
         for dx, ch in enumerate(row):
             if ch != ".":
                 c.mat[y0 + dy, x0 + dx], c.idx[y0 + dy, x0 + dx] = legend[ch]
-
-
-# ---------------------------------------------------------------- node pressurizer
-
-def housing(seed: int) -> Canvas:
-    """The pressure vessel's side: a deep cap band, the body, a base band; steel, lit top-left, riveted bands."""
-    label, seam = bands([3, 11, 2])
-    c = plate("steel", label, seam, streaks(seed, 0, [3, 4, 5], [2, 6, 2], run=(3, 7)))
-    c.shift(label == 2, -1, 2, 6)  # the body sits a shade behind the bands that hoop it
-    for x in (2, 7, 12):
-        rivet(c, x, 0)
-        rivet(c, x, 14)
-    return c
-
-
-# A bolted steel flange round a copper pipe stub (the nozzle into the node), lit from the top-left.
-NOZZLE = [
-    "...oooo...",
-    ".ooHHhhoo.",
-    ".obhmmmbo.",
-    "oHhsCCmmso",
-    "oHmCxxkmdo",
-    "ohmcxykmdo",
-    "ohmmkkmmdo",
-    ".obmmmmbo.",
-    ".oosdddoo.",
-    "...oooo...",
-]
-NOZZLE_KEY: Legend = {
-    "o": ("steel", 1), "H": ("steel", 6), "h": ("steel", 5), "m": ("steel", 4), "d": ("steel", 3),
-    "b": ("steel", 6), "s": ("steel", 2),
-    "C": ("copper", 5), "c": ("copper", 4), "k": ("copper", 2), "x": ("copper", 0), "y": ("copper", 1),
-}
-
-# A pressure gauge: brass bezel, a bone dial with ticks, a red zone at the top right and the needle up against it.
-GAUGE = [
-    "...oooo...",
-    ".ooBBBboo.",
-    ".oBwtwrbo.",
-    "oBgwwwnrdo",
-    "oBtwwnwwdo",
-    "obwwpwwtdo",
-    "obwvwwwvdo",
-    ".obvvvvdo.",
-    ".ooddddoo.",
-    "...oooo...",
-]
-GAUGE_KEY: Legend = {
-    "o": ("steel", 1), "B": ("brass", 6), "b": ("brass", 4), "d": ("brass", 2),
-    "g": ("bone", 5), "w": ("bone", 4), "v": ("bone", 3), "t": ("bone", 1),
-    "r": ("prometheum", 3), "n": ("ink", 1), "p": ("brass", 5),
-}
-
-
-def node_pressurizer_side() -> Canvas:
-    c = housing(1301)
-    decal(c, NOZZLE, 3, 3, NOZZLE_KEY)
-    return c
-
-
-def node_pressurizer_top() -> Canvas:
-    label, seam = inset_panel(1)
-    c = plate("steel", label, seam, clumps(1311, [3, 4, 5], [2, 6, 2], grain=2), sink=label == 2)
-    for x, y in ((1, 1), (12, 1), (1, 12), (12, 12)):
-        rivet(c, x, y)
-    decal(c, GAUGE, 3, 3, GAUGE_KEY)
-    return c
-
-
-def node_pressurizer_bottom() -> Canvas:
-    label, seam = bands([8, 8], [[7], [7]])
-    c = plate("steel", label, seam, clumps(1321, [3, 4, 5], [2, 6, 2], grain=2))
-    c.shift(label > 0, -1, 2, 6)
-    for x, y in ((2, 2), (11, 2), (2, 11), (11, 11)):
-        rivet(c, x, y)
-    return c
 
 
 # ---------------------------------------------------------------- grid interface (transformer)
@@ -206,14 +125,11 @@ def grid_interface_bottom() -> Canvas:
 
 
 DESIGNS: dict[str, tuple[Path, Callable[[], Canvas]]] = {
-    "node_pressurizer_side": (NODES, node_pressurizer_side),
-    "node_pressurizer_top": (NODES, node_pressurizer_top),
-    "node_pressurizer_bottom": (NODES, node_pressurizer_bottom),
     "grid_interface_side": (MANIFOLD, grid_interface_side),
     "grid_interface_top": (MANIFOLD, grid_interface_top),
     "grid_interface_bottom": (MANIFOLD, grid_interface_bottom),
 }
-BLOCKS = {"node_pressurizer": "block/blast_furnace", "grid_interface": "block/smithing_table"}  # name -> vanilla compare
+BLOCKS = {"grid_interface": "block/smithing_table"}  # name -> vanilla compare
 
 
 # ---------------------------------------------------------------- review sheet
@@ -239,7 +155,7 @@ def sheet(made: dict[str, Image.Image], path: Path) -> None:
     for block, vanilla in BLOCKS.items():
         top, side = made[f"{block}_top"], made[f"{block}_side"]
         vtop = jar.texture(vanilla + "_top")
-        vside = jar.texture(vanilla + ("_side" if block == "node_pressurizer" else "_front"))
+        vside = jar.texture(vanilla + "_front")
         row = [(n, made[n]) for n in made if n.startswith(block)]
         rows.append(row + [("block", iso(top, side)), ("vanilla", iso(vtop, vside))])
     w = 8 + 6 * 152
@@ -251,7 +167,7 @@ def sheet(made: dict[str, Image.Image], path: Path) -> None:
         for name, im in row:
             big = im if im.width == 128 else im.resize((128, 128), Image.NEAREST)
             out.alpha_composite(big, (x, y))
-            d.text((x, y + 130), name.replace("node_pressurizer_", "").replace("grid_interface_", ""),
+            d.text((x, y + 130), name.replace("grid_interface_", ""),
                    fill=(220, 220, 220, 255))
             x += 152
         x = 8

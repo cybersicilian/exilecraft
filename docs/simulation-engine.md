@@ -16,7 +16,7 @@ GPLv3), ported from Minecraft 26.1.2 to NeoForge 1.21.1 and widened from Satiscr
 | Belts | **Create's belts for Acts 0-6, lane belts from Act 7.** They are two roads that feel distinct (README § Principles): Create's belt is physical (you see, grab and carry items, it moves contraptions); the lane belt is simulated (two lanes, a measured rate, runs unloaded) |
 | Satiscraftory | **Port and fold in**: keep its verbs, move its power, nodes and items onto the pack's |
 | MineTorio | **Audit it and merge in what we lack, as systems** (`docs/progression/families/factory-sim.md`) |
-| Resource Nodes | **Throughput depletes with mining, and Act 7 technology restores it**; purity stays |
+| Resource Nodes | **Cut** (Ian, 2026-11-30: "Universally, I don't like the ore system in the vision of the mod I have"); Satiscraftory's miners read real ore instead (#1271) |
 
 ## What Manifold is
 
@@ -24,7 +24,7 @@ About 12,900 lines: one world-wide graph (`FactoryNetwork`, saved data on the Ov
 keyed by `GlobalPos`. Components: producer, consumer, machine (a recipe and progress), container, splitter, merger,
 belt lane (`LaneManager`, `BeltLane`, `BeltLaneRouter`), generator, power producer, and a power grid (`PowerGrid`).
 Items move as payloads through ports; a scheduler orders the tick; block entities only relink and render. It ticks
-whether or not a chunk is loaded. Satiscraftory adds miners on nodes, the build gun, the resource scanner, the
+whether or not a chunk is loaded. Satiscraftory adds miners on ore-rich ground, the build gun, the resource scanner, the
 biomass burner and tier unlocks (about 7,900 lines).
 
 ## What we change in it
@@ -82,7 +82,7 @@ biomass burner and tier unlocks (about 7,900 lines).
    Manifold emits through its own sink (`ManifoldPollution`), counted from finished work so any clock step gives the
    same total; exile-compat's `ManifoldAir` installs `addAir`, which writes a saved per-chunk map and never loads a
    chunk.
-7. **Rendering with Flywheel.** Lane belts and the items on them, nodes and miners draw through Flywheel 1.0.6 (the
+7. **Rendering with Flywheel.** Lane belts and the items on them and miners draw through Flywheel 1.0.6 (the
    copy Create carries as jar-in-jar), as instanced visuals, not block entity renderers.
 
 ## Who runs on it
@@ -90,7 +90,7 @@ biomass burner and tier unlocks (about 7,900 lines).
 | Content | How | Act |
 | --- | --- | --- |
 | Satiscraftory's miners, machines, lane belts, splitters, mergers, containers, build gun, scanner | Native components | 1-7 (`families/factory-sim.md`) |
-| Resource Nodes | A node is a producer with throughput that depletes; Act 7 remediation restores it | 0+, refill 7 |
+| Resource Nodes | Cut; a miner's throughput is the ore it scans under it, rich deposits far out (#1271) | - |
 | Research (MineTorio's lab and technology format) | A lab is a consumer that eats kits from lanes or containers; progress is world-wide state | 1-9 |
 | Pollution | Every component reports pollution per minute; Exile Core's air model is the one air | 0+ |
 | Factory halls | The room's machines are components; they run unloaded like any other | 9 |
@@ -152,7 +152,6 @@ the power grid).
 | --- | --- | --- |
 | Engine, adapters, Flywheel visuals | `mods/manifold` | MIT (upstream's) |
 | Satiscraftory content | `mods/satiscraftory` | GPLv3 (assets: `ATTRIBUTIONS.md` carried over) |
-| Resource Nodes with depletion | `mods/resource-nodes` (fork of JammingDino/Resource-Nodes) | Apache-2.0 |
 | Rules with no Minecraft types (node depletion curve, measured-step arithmetic) | `mods/manifold/.../rules`, tested with JUnit | MIT |
 | Pack data (machine kinds, ledger rows, technologies) | `datapacks/exile-progression/`, `docs/progression/ledger/factory-sim.csv` | the pack's |
 
@@ -163,16 +162,15 @@ Each phase is an issue under the epic #1139; done means the check in the issue p
 1. **Port Manifold's engine to 1.21.1** with its tests and a GameTest: a producer feeds a machine through a lane
    that crosses an unloaded chunk, and output arrives (#1140). *Done 2026-11-30: `mods/manifold`, 9 JUnit tests and the
    GameTest pass; units are still upstream's MW, the W/FE hook is named in `mods/manifold/FORK.md`.*
-2. **Port Satiscraftory's content** on top, power in W/FE, nodes from Resource Nodes, items from pack tags (#1141).
+2. **Port Satiscraftory's content** on top, power in W/FE, miners on real ore (#1271), items from pack tags (#1141).
    *Ported and building 2026-11-30 (`mods/satiscraftory`); the W/FE units, the node merge and pack tags are still to
    do, the scanner pulse is stubbed (#1224) and nothing client-side has been seen yet (#1225).*
-3. **Resource Nodes fork**: depletion, purity, Act 7 remediation, pack ores as nodes, worldgen in the act rings (#1142).
-   *Done 2026-11-30 but placement per ring (#1221) and Mining XP and art (#1222).*
+3. ~~Resource Nodes fork~~: cut 2026-11-30 (#1142); rich deposits with surface tells from the Frontier out instead (#1271).
 4. **Two clocks**: the measured step and the live-versus-measured test (#1143). *Built 2026-11-30, see
    "Performance".*
 5. **Adapters**: Create first (the mechanical press and crafter), then Oritech, IE, Crafts & Additions (#1144).
    *Built 2026-11-30 for any mod behind the container and grid interface edges (item 5 above); the JUnit tests, the
    100-line budget test and the Create press GameTest are written and compile, not yet run.*
 6. **Pollution and research** on the engine; MineTorio's kept systems (#1145).
-7. **Flywheel visuals** for lanes, items on lanes, nodes and miners (#1147). *Compile wiring done (Flywheel from
+7. **Flywheel visuals** for lanes, items on lanes and miners (#1147). *Compile wiring done (Flywheel from
    Create's jar-in-jar, as `exile-compat` does); no visuals yet.*

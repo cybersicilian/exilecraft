@@ -90,6 +90,13 @@ biome and adds its own, one per row below. Mods' own ore generation is switched 
 the rest by config as each mod joins in #4). `datapacks/tools/check_ores.py` fails if any ore block is placed twice
 or if a vanilla ore feature is still active. Numbers are first drafts, to tune on the tour.
 
+**Rich deposits (#1271).** Beside the plain veins, `exile_ores:deposit_<ore>` (Exile Wilderness's
+`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 128 per ore, only
+in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
+with the ore showing through. They are what a Satiscraftory miner is worth placing on (its throughput is the ore it
+scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
+was cut (Ian, 2026-11-30).
+
 | Ore | Act | Height (blocks) | Vein size | Veins per chunk | Why there |
 |---|---|---|---|---|---|
 | Coal | 0 | 0 to 192, peak 96 | 17 | 18 | Fuel for the first fires and boilers; burning it pollutes |
