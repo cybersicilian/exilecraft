@@ -1,0 +1,243 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exilecraft World Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a one-screen survey sheet. The map (or the globe) takes the room on the night of the void; a ledger of
+   biomes, regions, rings, places and kingdoms sits beside it, and choosing a row lights its land on the map. */
+:root {
+  --ground: #e8ede9; --panel: #f7f9f7; --ink: #17201c; --muted: #56655e; --line: #cad5ce;
+  --accent: #2a7666; --accent-ink: #ffffff; --void: #222e35; --chip: rgba(247, 249, 247, .92);
+  --map-ink: #1c1a15; --map-ink-dim: rgba(28, 26, 21, .55); --map-halo: rgba(250, 247, 238, .9);
+  --edge-region: rgba(28, 26, 20, .45); --edge-ring: #f1e3b5; --edge-ring-case: rgba(20, 18, 14, .55);
+  --edge-world: rgba(241, 227, 181, .45); --graticule: rgba(241, 227, 181, .5); --pick: #ffc93c; --on-void: #f1ece0; --on-void-soft: #e9e4d8;
+  --edge-kingdom: #7a1f2b; --edge-kingdom-case: rgba(250, 240, 220, .75); --edge-duchy: rgba(122, 31, 43, .7);
+  --water-ink: #1f4f7a; --site-settlement: #d9822b; --site-landmark: #6b4fa0; --site-structure: #2f6f9f; --site-town: #b8322a;
+  --layer-crust: #7d6a55; --layer-mantle: #5d6b4c; --layer-outer: #b4492a; --layer-inner: #e3b04b;
+  --k-air: #1b2024; --k-stone: #8c8a84; --k-water: #3b6fb6; --k-lava: #e8622a; --k-ore: #d6c15a;
+  --rock-deep: #4a4b52; --rock-hot: #7c3424; /* the crust under the volume: depictions, the same in both themes */
+  --rec: #d33a2c;
+  --f-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-map: "Alegreya SC", "Palatino Linotype", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101513; --panel: #171f1b; --ink: #e0e8e3; --muted: #93a39b; --line: #2a3631;
+  --accent: #5cc0a7; --accent-ink: #0c1613; --void: #080c0e; --chip: rgba(23, 31, 27, .92); --rec: #ff6b5c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101513; --panel: #171f1b; --ink: #e0e8e3; --muted: #93a39b; --line: #2a3631;
+  --accent: #5cc0a7; --accent-ink: #0c1613; --void: #080c0e; --chip: rgba(23, 31, 27, .92); --rec: #ff6b5c; color-scheme: dark }
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { margin: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; background: var(--ground);
+  color: var(--ink); font: 14px/1.45 var(--f-ui); padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+h1 { margin: 0; font: 700 21px/1.1 var(--f-map); letter-spacing: .05em; text-wrap: balance; }
+.facts { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--muted); font: 12px var(--f-data); }
+.facts b { color: var(--ink); font-weight: 500; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; align-items: center; }
+.acts .chip { background: var(--panel); }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 12px; }
+#stage { position: relative; min-width: 0; min-height: 0; border-radius: 10px; overflow: hidden; background: var(--void); }
+#map, #globe canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+#globe { position: absolute; inset: 0; }
+#map:focus-visible, #globe canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+#map.drag, #globe canvas.drag { cursor: grabbing; }
+#map.aim { cursor: crosshair; }
+.float { position: absolute; display: flex; gap: 6px; flex-wrap: wrap; }
+.tools { top: 10px; left: 10px; right: 10px; align-items: center; }
+.zoom { right: 10px; bottom: 10px; flex-direction: column; }
+button, select { font: inherit; color: inherit; }
+.chip, .zoom button, .seg button, .tools select { background: var(--chip); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 11px; font-size: 12.5px; cursor: pointer; backdrop-filter: blur(4px); }
+.tools select { padding: 3px 8px; color: var(--ink); }
+.chip[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.chip.act[aria-pressed="false"] { color: inherit; text-decoration: none; }
+.chip[aria-pressed="true"] { border-color: var(--accent); }
+.chip.act[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+#c-record[aria-pressed="true"], #c-tour[aria-pressed="true"] { background: var(--rec); border-color: var(--rec); color: var(--accent-ink); }
+.chip:disabled { opacity: .5; cursor: not-allowed; }
+.sym { display: inline-block; width: 8px; height: 8px; margin-right: 5px; vertical-align: 0; border-radius: 50%; }
+.sym.landmark { border-radius: 1px; transform: rotate(45deg) scale(.85); background: var(--site-landmark); }
+.sym.structure { border-radius: 1px; background: var(--site-structure); }
+.sym.settlement { background: var(--site-settlement); }
+.sym.town { background: var(--site-town); box-shadow: inset 0 0 0 2px var(--site-town), inset 0 0 0 4px var(--map-halo); }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; }
+.seg button:first-child { border-radius: 999px 0 0 999px; }
+.seg button:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
+.seg button + button:not(:last-child) { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.zoom button { width: 34px; height: 34px; padding: 0; font-size: 16px; }
+button:focus-visible, input:focus-visible, select:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.slider { display: inline-flex; align-items: center; gap: 6px; background: var(--chip); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 10px; font-size: 12px; backdrop-filter: blur(4px); }
+.slider input { width: 92px; accent-color: var(--accent); margin: 0; }
+.slider output { font: 11.5px var(--f-data); min-width: 3.2em; color: var(--muted); font-variant-numeric: tabular-nums; }
+#readout { left: 10px; bottom: 10px; max-width: min(360px, calc(100% - 70px)); flex-direction: column; gap: 2px;
+  background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; }
+#readout .xy, .note { font: 11.5px var(--f-data); color: var(--muted); font-variant-numeric: tabular-nums; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25); }
+#scale { right: 56px; bottom: 14px; flex-direction: column; align-items: flex-end; gap: 2px; color: var(--on-void);
+  font: 11px var(--f-data); text-shadow: 0 0 3px #000; pointer-events: none; }
+#scale i { display: block; height: 5px; border: 1.5px solid var(--on-void); border-top: 0; box-shadow: 0 1px 2px #000; }
+#glabels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#glabels span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 700 12px var(--f-map);
+  letter-spacing: .08em; color: var(--map-ink); background: var(--map-halo); border-radius: 4px; padding: 1px 6px; }
+#glabels small { font: 400 10.5px var(--f-ui); letter-spacing: 0; color: var(--map-ink-dim); margin-left: 5px; }
+#glabels svg { position: absolute; inset: 0; }
+#glabels circle { fill: var(--pick); stroke: var(--map-ink); stroke-width: 1; }
+#glabels line { stroke: var(--map-halo); stroke-width: 1.2; }
+#slice { position: absolute; left: 10px; right: 10px; bottom: 10px; height: min(48%, 340px); display: flex; flex-direction: column;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+#slice header { padding: 6px 8px 4px 12px; gap: 4px 12px; }
+#slice h2 { margin: 0; font: 700 14px var(--f-map); letter-spacing: .05em; }
+#slice-facts { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#slice canvas { flex: 1; min-height: 0; width: 100%; display: block; cursor: crosshair; }
+#slice-read { padding: 3px 12px 6px; border-top: 1px solid var(--line); min-height: 1.45em; }
+#slice-close { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+#stage.slicing #readout, #stage.slicing #scale, #stage.slicing .zoom { display: none !important; }
+aside { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+[role="tablist"] { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+[role="tab"] { background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 8px; cursor: pointer;
+  color: var(--muted); font-weight: 500; }
+[role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+[role="tab"] small { font: 11px var(--f-data); margin-left: 4px; }
+#pick { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+#pick span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pick button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+#q { width: 100%; box-sizing: border-box; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--ground); color: var(--ink); font: inherit; }
+.rows { flex: 1; min-height: 0; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { position: sticky; top: 0; background: var(--panel); text-align: left; font-weight: 500; color: var(--muted);
+  border-bottom: 1px solid var(--line); padding: 0; white-space: nowrap; }
+th button { background: none; border: 0; padding: 5px 6px; cursor: pointer; color: inherit; font-size: 11.5px;
+  letter-spacing: .04em; text-transform: uppercase; }
+td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--f-data); font-size: 12px; }
+td small { display: block; color: var(--muted); font: 11px var(--f-data); word-break: break-all; }
+tr { cursor: pointer; }
+tbody tr:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+tr[aria-selected="true"] { background: color-mix(in srgb, var(--pick) 28%, transparent); }
+#empty { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 24px; text-align: center;
+  color: var(--on-void-soft); max-width: 460px; margin: auto; }
+#empty code { font-family: var(--f-data); background: rgba(255, 255, 255, .1); padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 860px) {
+  html, body { height: auto; }
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 64vh auto; }
+  .rows { max-height: 60vh; }
+  #scale { display: none; }
+  .tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .tools > * { flex: none; }
+  .acts { margin-left: 0; }
+  #slice { height: 58%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header>
+  <h1 id="title">Exilecraft World Map</h1>
+  <div class="facts" id="facts"></div>
+  <div class="acts" role="group" aria-label="View and capture">
+    <span class="seg" role="group" aria-label="View" id="views" hidden>
+      <button id="v-map" aria-pressed="true">Map</button><button id="v-globe" aria-pressed="false">Globe</button>
+    </span>
+    <button class="chip act" id="c-slice" aria-pressed="false" title="Click two points on the map to cut a section (Esc ends)" hidden>Slice</button>
+    <button class="chip act" id="c-image" title="Save the current view as a PNG">Image</button>
+    <button class="chip act" id="c-tour" aria-pressed="false" title="Record an automatic flight as a WebM">Tour</button>
+    <button class="chip act" id="c-record" aria-pressed="false" title="Record what you do in the current view as a WebM">Record</button>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="Map">
+    <canvas id="map" tabindex="0" aria-label="World map: drag to pan, scroll or pinch to zoom, click a region to select it"></canvas>
+    <div id="globe" hidden></div>
+    <div id="glabels" hidden></div>
+    <div class="float tools" id="tools">
+      <button class="chip" id="l-relief" aria-pressed="true">Relief</button>
+      <button class="chip" id="l-borders" aria-pressed="true">Region borders</button>
+      <button class="chip" id="l-names" aria-pressed="true">Names</button>
+      <button class="chip" id="l-rings" aria-pressed="true">Rings</button>
+      <button class="chip" id="l-peaks" aria-pressed="true">Peaks</button>
+      <button class="chip" id="l-graticule" aria-pressed="true" hidden>Graticule</button>
+      <span class="seg" role="group" aria-label="Biome colours">
+        <button id="m-natural" aria-pressed="true">Natural</button><button id="m-distinct" aria-pressed="false">Distinct</button>
+      </span>
+      <button class="chip" id="l-settlements" aria-pressed="true" hidden><i class="sym settlement"></i>Settlements</button>
+      <button class="chip" id="l-landmarks" aria-pressed="true" hidden><i class="sym landmark"></i>Landmarks</button>
+      <button class="chip" id="l-structures" aria-pressed="true" hidden><i class="sym structure"></i>Structures</button>
+      <select id="l-mod" aria-label="Structures from which mod" hidden><option value="">All mods</option></select>
+      <button class="chip" id="l-lands" aria-pressed="true" hidden>Lands</button>
+      <button class="chip" id="l-waters" aria-pressed="true" hidden>Waters</button>
+      <button class="chip" id="l-duchies" aria-pressed="true" hidden>Duchies</button>
+      <button class="chip" id="l-kingdoms" aria-pressed="true" hidden>Kingdoms</button>
+    </div>
+    <div class="float tools" id="gtools" hidden>
+      <label class="slider" title="Vertical exaggeration of the crust's relief">Relief <input type="range" id="g-ex" min="0" max="10" step=".5"><output id="g-ex-o"></output></label>
+      <label class="slider" title="How wide the cutaway opens">Cut <input type="range" id="g-cut" min="0" max="180" step="1"><output id="g-cut-o"></output></label>
+      <label class="slider" title="Which way the cutaway faces">Facing <input type="range" id="g-bearing" min="0" max="359" step="1"><output id="g-bearing-o"></output></label>
+      <button class="chip" id="g-terrace" aria-pressed="true" title="Cut each deeper layer a little narrower so every sphere's map shows">Terraced</button>
+      <button class="chip" id="g-spin" aria-pressed="false">Spin</button>
+    </div>
+    <div class="float" id="readout" aria-live="polite"><span class="xy">Point at the map</span></div>
+    <div class="float" id="scale"><span id="scale-label"></span><i id="scale-bar"></i></div>
+    <div class="float zoom">
+      <button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button>
+      <button id="z-fit" aria-label="Fit the whole world" title="Fit the whole world">⤢</button>
+    </div>
+    <section id="slice" aria-label="Section" hidden>
+      <header>
+        <h2>Section</h2><span class="note" id="slice-facts"></span>
+        <span class="seg" role="group" aria-label="Vertical exaggeration">
+          <button data-ex="1" aria-pressed="true">1×</button><button data-ex="2" aria-pressed="false">2×</button><button data-ex="4" aria-pressed="false">4×</button>
+        </span>
+        <button id="slice-close" aria-label="Close the section (Esc)">Close</button>
+      </header>
+      <canvas id="slice-canvas" aria-label="Vertical section along the drawn line"></canvas>
+      <div class="note" id="slice-read" aria-live="polite">Point at the section</div>
+    </section>
+    <div id="empty" hidden>
+      <p>This page holds no map yet. On a server, stand in a dimension and run <code>/exile_wilderness worldmap</code>:
+        it writes this page with the world inside. Or open a <code>.json</code> it wrote.</p>
+      <p><input type="file" id="file" accept=".json,application/json"></p>
+    </div>
+  </section>
+  <aside aria-label="Ledger">
+    <div role="tablist">
+      <button role="tab" id="t-regions" aria-selected="true">Regions<small id="c-regions"></small></button>
+      <button role="tab" id="t-biomes" aria-selected="false">Biomes<small id="c-biomes"></small></button>
+      <button role="tab" id="t-rings" aria-selected="false">Rings<small id="c-rings"></small></button>
+      <button role="tab" id="t-places" aria-selected="false" hidden>Places<small id="c-places"></small></button>
+      <button role="tab" id="t-kingdoms" aria-selected="false" hidden>Kingdoms<small id="c-kingdoms"></small></button>
+    </div>
+    <div id="pick" hidden><span id="pick-name"></span><button id="pick-clear">Clear</button></div>
+    <input id="q" type="search" placeholder="Filter by name, id, kind or voice" aria-label="Filter the ledger">
+    <div class="rows"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+  </aside>
+</main>
+
+<script id="worldmap-data" type="application/json">"__WORLDMAP_DATA__"</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="map2d.js"></script>
+<script src="layers.js"></script>
+<script src="globe.js"></script>
+<script src="slice.js"></script>
+<script src="capture.js"></script>
+<script>
+"use strict";
+// The data comes inlined (the page the command writes), else from worldmap.json beside the page (a page served with
+// its data as a file), else from a file the viewer picks.
+(() => {
+  const raw = JSON.parse(document.getElementById("worldmap-data").textContent);
+  if (raw && typeof raw === "object") WM.start(raw);
+  else fetch("worldmap.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(WM.start, () => { document.getElementById("empty").hidden = false; });
+  document.getElementById("file").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) WM.start(JSON.parse(await f.text())); });
+})();
+</script>

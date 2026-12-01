@@ -90,6 +90,7 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onLogout);
         NeoForge.EVENT_BUS.addListener(PlaceCommands::register);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.worldmap.WorldMapCommand::register);
         NeoForge.EVENT_BUS.addListener(PlaceCommands::onServerStarted);
         modBus.addListener(Places::enqueueImc);
         modBus.addListener(Discoveries::onImc);

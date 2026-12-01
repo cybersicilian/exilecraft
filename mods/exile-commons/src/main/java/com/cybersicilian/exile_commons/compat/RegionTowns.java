@@ -10,8 +10,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.InterModComms;
 import net.neoforged.fml.ModList;
@@ -26,6 +28,10 @@ import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
  *
  * The figures are the town's own ledger as of its last daily step: realms sum these, and keep no stats of their own
  * (docs/realms.md R1).
+ *
+ * <p>A second reader ("towns"), {@code Function<MinecraftServer, List<Map<String, Object>>>}, lists every founded town
+ * in every dimension with no player asking, for the world map: name, tier, dimension (String); population, x, z
+ * (Integer).
  */
 public final class RegionTowns {
     private RegionTowns() {
@@ -35,7 +41,19 @@ public final class RegionTowns {
         if (ModList.get().isLoaded("exile_wilderness")) {
             InterModComms.sendTo("exile_wilderness", "region_towns",
                     () -> (BiFunction<ServerPlayer, Predicate<BlockPos>, List<Map<String, Object>>>) RegionTowns::rows);
+            InterModComms.sendTo("exile_wilderness", "towns",
+                    () -> (Function<MinecraftServer, List<Map<String, Object>>>) RegionTowns::all);
         }
+    }
+
+    static List<Map<String, Object>> all(MinecraftServer server) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (SettlementData.Town t : SettlementData.get(server).towns()) {
+            Settlement s = t.settlement;
+            out.add(Map.of("name", s.name, "tier", s.tier.name().toLowerCase(Locale.ROOT), "dimension", t.dimension,
+                    "population", s.population(), "x", t.center.getX(), "z", t.center.getZ()));
+        }
+        return out;
     }
 
     static List<Map<String, Object>> rows(ServerPlayer player, Predicate<BlockPos> inRegion) {

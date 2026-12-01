@@ -201,6 +201,11 @@ public final class RingLayout implements Cells {
         return rings.size();
     }
 
+    /** The ring's outer radius in blocks from the ring data, or -1 past the last ring (the world map draws them). */
+    public int outer(int ring) {
+        return ring >= 0 && ring < rings.size() ? rings.get(ring).outer() : -1;
+    }
+
     /** The Boundary Seas past the land's circle (RingInstaller sets it with the layout), or NONE. */
     private volatile BoundarySea sea = BoundarySea.NONE;
 
