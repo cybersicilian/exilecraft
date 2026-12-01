@@ -14807,11 +14807,6 @@
    ],
    "feeds": [
     {
-     "to": "culturaldelights:kitchen",
-     "via": "part",
-     "what": "the keg's cheese wedges in crackers, chips and wraps"
-    },
-    {
      "to": "displaydelight:plates",
      "via": "host",
      "what": "Brewin' and Chewin's cheese plates and pub dishes"
@@ -16439,11 +16434,11 @@
      "optional": false
     },
     {
-     "from": "brewinandchewin:keg",
+     "from": "expandeddelight:pantry",
      "via": "part",
-     "what": "the keg's cheese wedges in crackers, chips and wraps",
+     "what": "the cask's cheese in crackers, chips and wraps (one cheese maker, #1384)",
      "known": true,
-     "optional": false
+     "optional": true
     },
     {
      "from": "expandeddelight:crops",
@@ -19786,6 +19781,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "culturaldelights:kitchen",
+     "via": "part",
+     "what": "the cask's cheese in crackers, chips and wraps (one cheese maker, #1384)"
+    },
     {
      "to": "displaydelight:plates",
      "via": "host",
@@ -30288,7 +30288,20 @@
     "gate": "The Warden; sculk from the Otherside",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Build what comes and goes: the Carminite Builder lays bridge blocks that vanish behind you.",
+      "materials": [
+       "carminite"
+      ],
+      "gate": "the Dark Tower (Twilight Forest): borer essence, redstone and a ghast tear",
+      "by": [
+       "twilightforest:materials"
+      ],
+      "status": "built",
+      "notes": "A golem with the carminite upgrade phases out for a few seconds after a hit."
+     }
+    ]
    },
    "7": {
     "verb": "Pave roads: asphalt bound with heavy oil lays the pack's paved road surface, with road lines painted on it.",
@@ -30473,7 +30486,21 @@
     "gate": "the Splinter Matriarch (three Discord Hearts); Smithing 10",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Set a stone for its colour: each of corundum's other seven colours is a socket gem with one verb of its own.",
+      "materials": [
+       "corundum"
+      ],
+      "gate": "a corundum find, cut on the lapidary wheel",
+      "by": [
+       "apotheosis:gems"
+      ],
+      "status": "wired",
+      "issue": "#1517",
+      "notes": "The roster and each gem's verb are in gems.md."
+     }
+    ]
    },
    "3": {
     "verb": "Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight.",
@@ -30512,7 +30539,8 @@
      "manasteel",
      "ironwood",
      "steeleaf",
-     "obsidian"
+     "obsidian",
+     "ichor slime"
     ],
     "gate": "the Foundry Keeper (quench it under a sluice); the foundry; Smithing 22",
     "status": "built",
@@ -30551,7 +30579,19 @@
     "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Keep the proof: pyrium, found only in the Echo of Tyros's citadel vault and his drops, is cast into his statue and the disc \"Flame Still Burns\". It makes no gear.",
+      "materials": [
+       "pyrium"
+      ],
+      "gate": "the Echo of Tyros (the Citadel, Nether)",
+      "by": [
+       "irons_spellbooks:bosses"
+      ],
+      "status": "built"
+     }
+    ]
    },
    "6": {
     "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier.",
@@ -30963,7 +31003,22 @@
     "gate": "The Wither (Act 7): nickel ore; Engineering 46",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Grow a gem in the lab: alum spun clean and calcined is alumina, flame fusion grows it into corundum, and a pinch of chromium oxide washed from nickel ore turns it to ruby (and regrown beryl to emerald).",
+      "materials": [
+       "alumina",
+       "chromium oxide"
+      ],
+      "gate": "Act 7: the centrifuge and a superheated mixer",
+      "by": [
+       "oritech:machines",
+       "create:processing"
+      ],
+      "status": "built",
+      "notes": "The finds stay the early road (rule 5); the lab is the endless one. Its GameTests are #1527."
+     }
+    ]
    },
    "8": {
     "verb": "Reduce with plasma: CelesTech's arc furnace frees titanium from ilmenite under argon and its electrolyzer splits gases from water, on platinum electrodes and catalysts.",
@@ -30984,6 +31039,18 @@
        "oritech:deep_drill"
       ],
       "status": "built"
+     },
+     {
+      "verb": "Overcharge: spend a crystal that holds more charge than a cell to force a change: two make Prometheum at the atomic forge, one seeds a budding amethyst in the assembler.",
+      "materials": [
+       "overcharged crystal"
+      ],
+      "gate": "Act 8: fluix and energite dust collided, or an advanced battery, amethyst and superconductor",
+      "by": [
+       "oritech:atomic"
+      ],
+      "status": "built",
+      "notes": "Tier I implants and the Bedrock Extractor still take it as Act 8's gate (C18)."
      }
     ]
    },
@@ -31197,7 +31264,21 @@
     "gate": "The Wither (Act 7): nickel; Engineering 46",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "Lase through a gem: every emitter takes a ruby rod as its gain medium, and sapphire glass lets a beam into a sealed room unburnt.",
+      "materials": [
+       "ruby",
+       "sapphire"
+      ],
+      "gate": "Act 7: a ruby rod ground on the lapidary wheel",
+      "by": [
+       "oritech:machines"
+      ],
+      "status": "designed",
+      "issue": "#1516"
+     }
+    ]
    },
    "8": {
     "verb": "Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete.",
@@ -31224,7 +31305,10 @@
    },
    "9": {
     "verb": "Draw power from stars: the star radar finds a star, the Stellar Cannon breaks it, and star generators and nebula condensers turn star matter into power.",
-    "materials": [],
+    "materials": [
+     "starlight crystal",
+     "pulsing crystal"
+    ],
     "gate": "Second Starfall (Act 9); Engineering 65",
     "status": "built",
     "issue": null,
@@ -31851,12 +31935,12 @@
    "mods": 262
   },
   "ledger": {
-   "rows": 23674,
+   "rows": 23688,
    "byChange": {
-    "keep": 10916,
+    "keep": 10929,
     "loot": 529,
     "cut": 5634,
-    "hide": 2328,
+    "hide": 2329,
     "hook": 558,
     "merge": 890,
     "retag": 50,
@@ -31867,10 +31951,10 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2043,
+     "keep": 2053,
      "hook": 74,
      "merge": 231,
-     "hide": 408,
+     "hide": 409,
      "recipe": 386,
      "loot": 54,
      "worldgen": 27,
@@ -31895,7 +31979,7 @@
      "loot": 140,
      "merge": 93,
      "recipe": 210,
-     "keep": 1025,
+     "keep": 1027,
      "worldgen": 14,
      "hook": 29,
      "cut": 3,
@@ -31918,7 +32002,7 @@
     },
     "8": {
      "loot": 26,
-     "keep": 419,
+     "keep": 420,
      "recipe": 54,
      "gate": 150,
      "hide": 140,
@@ -32045,7 +32129,7 @@
      "3": 102,
      "1": 101,
      "6": 10,
-     "4": 49,
+     "4": 50,
      "2": 69,
      "8": 34,
      "7": 20,
@@ -32242,7 +32326,7 @@
      "4": 1
     },
     "magic": {
-     "1": 85,
+     "1": 96,
      "2": 40,
      "8": 10,
      "5": 49,
@@ -32267,9 +32351,9 @@
     },
     "nature": {
      "0": 450,
-     "4": 50,
+     "4": 51,
      "1": 104,
-     "8": 214,
+     "8": 215,
      "2": 44,
      "3": 30,
      "7": 226,

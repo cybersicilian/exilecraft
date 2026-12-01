@@ -20,7 +20,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
  * The Sunken Foundry's labyrinth: an irregular three-dimensional maze under the Keeper's Hall, sealed until
- * the Keeper falls, with the Descent to the Nether at its far end.
+ * the Keeper falls, with the Descent to the Undergarden at its far end.
  *
  * <p>Rooms sit on a loose 9x9 lattice on up to four layers ten blocks apart, but each is nudged off the grid,
  * sized at random, and about a fifth of the lattice is left as solid rock, so no two corridors line up. The

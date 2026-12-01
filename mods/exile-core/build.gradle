@@ -129,6 +129,23 @@ tasks.register('createPonder', Copy) {
     includeEmptyDirs = false
 }
 
+// Paint (#1554) reaches Flywheel's instances (Create 6 carries Flywheel 1.0 in its jar-in-jar) and Sodium's quad view (its
+// jar-in-jar also carries the Fabric renderer API its MutableQuadViewImpl implements), so both inner jars are unpacked.
+def createFlywheelJar = layout.buildDirectory.file('create-flywheel/flywheel-neoforge.jar')
+tasks.register('createFlywheel', Copy) {
+    from({ zipTree(configurations.createOuter.singleFile).matching { include 'META-INF/jarjar/flywheel-neoforge-*.jar' } })
+    into layout.buildDirectory.dir('create-flywheel')
+    eachFile { it.path = 'flywheel-neoforge.jar' }
+    includeEmptyDirs = false
+}
+def sodiumFrapiJar = layout.buildDirectory.file('sodium-frapi/fabric-renderer-api.jar')
+tasks.register('sodiumFrapi', Copy) {
+    from({ zipTree(configurations.sodiumOuter.singleFile).matching { include 'META-INF/jarjar/fabric-renderer-api-v1-*.jar' } })
+    into layout.buildDirectory.dir('sodium-frapi')
+    eachFile { it.path = 'fabric-renderer-api.jar' }
+    includeEmptyDirs = false
+}
+
 dependencies {
     // Incubation 5.0.2 (project A4Xrv60A) and Blueprint 8.2.0 (VsM5EDoI), as pinned: every bird nests (#599,
     // compat/incubation). In the dev run only with -PwithIncubation (runs BirdNestGameTest).
@@ -256,6 +273,7 @@ dependencies {
     compileOnly 'maven.modrinth:9k1pAsfR:3WTN4xaW'
     createOuter 'maven.modrinth:LNytGWDc:UjX6dr61'
     compileOnly files(createPonderJar).builtBy('createPonder')
+    compileOnly files(createFlywheelJar).builtBy('createFlywheel')
     if (project.hasProperty('withIntegratedFarming')) {
         localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'   // Create 6.0.10
         localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9
@@ -339,6 +357,7 @@ dependencies {
     compileOnly 'maven.modrinth:YL57xq9U:KduFYu4t'
     sodiumOuter 'maven.modrinth:AANobbMI:uMOpc5uV'
     compileOnly files(sodiumApiJar).builtBy('sodiumApi')
+    compileOnly files(sodiumFrapiJar).builtBy('sodiumFrapi')
     // Golem automata (automata/). Friends&Foes neoforge-5.0.5 (project BOCJKD49, version SHNibBGE; CC-BY-NC-ND-4.0):
     // its tuff and copper golems are bodies. Soft: only compat/friendsandfoes names its classes. In the dev run only with
     // -PwithFriendsAndFoes (it needs Resourceful Lib 3.0.12, project G1hIVOrD, version x99nCLTm).

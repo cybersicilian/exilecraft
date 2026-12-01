@@ -51,6 +51,7 @@
     "create.WaterWheelFirstWorkMixin",
     "create.SteamEngineFirstWorkMixin",
     "create.SchematicannonFirstWorkMixin",
+    "create.ContraptionPaintMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",
     "oritech.OilSpringSeepMixin",
@@ -63,7 +64,16 @@
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
     "jumpoverfences.client.FenceHopMixin",
-    "irons.client.SpellWheelKitMixin"
+    "irons.client.SpellWheelKitMixin",
+    "sodium.BlockRendererPaintMixin",
+    "sodium.MeshingTaskPaintMixin",
+    "sodium.OcclusionCachePaintMixin",
+    "flywheel.ColoredLitInstancePaintMixin",
+    "flywheel.VisualStoragePaintMixin",
+    "sodium.TintingConsumerSodiumMixin",
+    "create.ContraptionRenderPaintMixin",
+    "create.VirtualRenderWorldPaintMixin",
+    "create.WrappedGetterPaintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

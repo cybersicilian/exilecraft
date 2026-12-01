@@ -28918,6 +28918,10 @@
       "required": false
     },
     {
+      "id": "hexalia:ancient_seed",
+      "required": false
+    },
+    {
       "id": "hexalia:athame",
       "required": false
     },

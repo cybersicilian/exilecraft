@@ -11111,6 +11111,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:core_seam",
+      "act": 8,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:dunebell",
       "act": 3,
       "change": "keep"
@@ -11698,6 +11703,11 @@
     {
       "id": "exile_wilderness:mangosteen_wood",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mantle_seam",
+      "act": 4,
       "change": "keep"
     },
     {
