@@ -1,1 +1,7 @@
-{ "replace": false, "values": ["exile_frontier:verdigris_wilds"] }
+{
+  "replace": false,
+  "values": [
+    "exile_frontier:verdigris_wilds",
+    "exile_frontier:scintillant_sands"
+  ]
+}
