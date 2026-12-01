@@ -3618,6 +3618,9 @@ then: "The boss fight should be the culmination of the act, not the start of the
 4. **Amethyst shards from Act 0, by three roads** (Ian: fixes 1 and 2 "both, but I'd also like to be able to trade
    for it"): one in every cold camp pack, geode shards and clusters at Act 0 (Mining 1), and the Peddler's wares.
    Defaults applied: one shard per camp, 16 copper each, two a day; budding amethyst and blocks stay Act 2.
+5. **Landfall is a sequence in game** (Ian: "make it a proper node sequence in Minecraft as well", then "Both": layout
+   and order). New tab option `sequence: true` in `tools/advancements/gen.py`: every node also waits on its parent.
+   Landfall's tree is one column per stage (head, then its tasks), ending on The wheel turns.
 
 ## The factory engine's performance, units, nodes and biters (#1143, #35, #1144, #1221, #1146; 30 Nov 2026)
 

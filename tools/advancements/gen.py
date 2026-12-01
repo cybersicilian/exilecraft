@@ -277,6 +277,8 @@ def generate(tabs, problems):
             frame = n.get("frame", "task")
             parent = qual(t, n["parent"]) if n.get("parent") else root_id
             after = [qual(t, a) for a in n.get("after", [])]
+            if t.get("sequence") and n.get("parent") and parent not in after:
+                after.insert(0, parent)  # a sequence tab: nothing completes before its parent
             crit, reqs = build_criteria(n.get("criteria", []), after, n.get("any", False))
             gives = n.get("give", [])
             reward = None

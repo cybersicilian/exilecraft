@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/fire",
+  "parent": "exile_core:landfall/table",
   "display": {
     "icon": {
       "id": "minecraft:charcoal"
@@ -30,6 +30,18 @@
         "match": "minecraft:charcoal",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/keep",
+          "exile_core:landfall/roof",
+          "exile_core:landfall/hunt",
+          "exile_core:landfall/table"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -38,6 +50,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

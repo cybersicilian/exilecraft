@@ -29,25 +29,42 @@ shafts.
 
 Target times are pacing goals, not measurements (#164).
 
+## In game: a sequence
+
+The tab is `sequence: true` ([advancements.md](../advancements.md)): every node waits on its parent, so the tree fills
+in strictly in order, and anything done early completes the moment its parent does. Each stage has a head node; the
+stage's tasks hang from the head and stack in one column; the next head hangs from the stage's last task and waits on
+all of them. In Better Advancements (key L) the columns read left to right:
+
+| Column | Nodes (optional in italics) |
+| --- | --- |
+| 1 | awake |
+| 2 | hands, first_night, *grave*, *camp* |
+| 3 | stump (head: Hand tools), *first_kill*, *bandage*, *lore*, *hum* |
+| 4 | twist, edge, bound |
+| 5 | fire (head: Camp) |
+| 6 | keep, roof, hunt, table |
+| 7 | charcoal (head: Kiln and casting), *dry*, *ride* |
+| 8 | clay, copper, *glide* |
+| 9 | **turning** (capstone) |
+
 ```mermaid
-flowchart TD
+flowchart LR
   awake([Awake]) --> hands[With bare hands]
   awake --> first_night[The first night]
-  hands --> stump{{Somewhere to work}}
+  first_night --> stump{{Somewhere to work}}
   stump --> twist[Twist]
   stump --> edge{{An edge}}
-  edge --> bound[Bound]
-  twist -.after.-> bound
-  twist --> fire{{Fire}}
-  twist --> keep{{A place to put things}}
-  keep --> roof[A roof]
-  edge --> hunt[The hunt]
+  stump --> bound[Bound]
+  bound --> fire{{Fire}}
+  fire --> keep{{A place to put things}}
+  fire --> roof[A roof]
+  fire --> hunt[The hunt]
   fire --> table[Eat well]
-  fire --> charcoal{{Charcoal}}
-  fire --> clay{{Clay}}
-  clay --> copper{{Copper}}
+  table --> charcoal{{Charcoal}}
+  charcoal --> clay{{Clay}}
+  charcoal --> copper{{Copper}}
   copper --> turning((The wheel turns))
-  charcoal -.after.-> turning
   turning ==> act1([Act 1 opens])
 
   first_night -.-> first_kill[It stopped moving]:::side
@@ -65,33 +82,35 @@ flowchart TD
 
 ## Nodes
 
-| Node | Parent (after) | Frame | Req | Criteria |
-| --- | --- | --- | --- | --- |
-| awake | root | task | yes | wake; hold flint |
-| hands | awake | task | yes | 3 logs, 3 plant fibre, a loose rock |
-| first_night | awake | task | yes | live through a night |
-| stump | hands | goal | yes | a crafting stump; 4 sticks |
-| twist | stump | task | yes | 2 cordage |
-| edge | stump | goal | yes | a knapped head; a tinker station; a dagger |
-| bound | edge (twist) | task | yes | a hand axe; 2 bark strips |
-| fire | twist | goal | yes | a bow drill; light a campfire |
-| keep | twist | goal | yes | rope a stockpile; a basket, crate, sack, crock or jar |
-| roof | keep | task | yes | a room the home score counts |
-| hunt | edge | task | yes | kill 2 grazers; 2 rawhide strips; a hide sack |
-| table | fire | task | yes | eat 3 times; a clay cooking pot |
-| charcoal | fire | goal | yes | place a charcoal pit or pile; hold charcoal |
-| clay | fire | goal | yes | clay, unfired ware, a pit kiln, a fired vessel |
-| copper | clay | goal | yes | copper ore, a crucible, a mould, a cast pickaxe |
-| **turning** | copper (charcoal) | **challenge** | yes | andesite alloy; place a water wheel; place a millstone |
-| first_kill | first_night | task | no | kill a zombie, husk, skeleton, stray, spider or creeper |
-| bandage | first_night | task | no | treat a hurt limb |
-| grave | awake | task, hidden | no | recover your grave |
-| camp | awake | task, hidden | no | stand in a cold camp |
-| lore | camp | task, hidden | no | hold an Old Book |
-| hum | camp | task | no | hold an amethyst shard |
-| dry | hunt | goal | no | a drying rack; leather |
-| glide | dry | task | no | a paraglider |
-| ride | hunt | task, hidden | no | ride a horse; a copper horn |
+Every node also waits on its parent (the sequence); "after" lists the rest it waits on.
+
+| Node | Parent | After | Frame | Req | Criteria |
+| --- | --- | --- | --- | --- | --- |
+| awake | root | | task | yes | wake; hold flint |
+| hands | awake | | task | yes | 3 logs, 3 plant fibre, a loose rock |
+| first_night | awake | | task | yes | live through a night |
+| stump | first_night | hands | goal | yes | a crafting stump; 4 sticks |
+| twist | stump | | task | yes | 2 cordage |
+| edge | stump | | goal | yes | a knapped head; a tinker station; a dagger |
+| bound | stump | twist, edge | task | yes | a hand axe; 2 bark strips |
+| fire | bound | twist, edge | goal | yes | a bow drill; light a campfire |
+| keep | fire | | goal | yes | rope a stockpile; a basket, crate, sack, crock or jar |
+| roof | fire | keep | task | yes | a room the home score counts |
+| hunt | fire | | task | yes | kill 2 grazers; 2 rawhide strips; a hide sack |
+| table | fire | | task | yes | eat 3 times; a clay cooking pot |
+| charcoal | table | keep, roof, hunt | goal | yes | place a charcoal pit or pile; hold charcoal |
+| clay | charcoal | | goal | yes | clay, unfired ware, a pit kiln, a fired vessel |
+| copper | charcoal | clay | goal | yes | copper ore, a crucible, a mould, a cast pickaxe |
+| **turning** | copper | clay | **challenge** | yes | andesite alloy; place a water wheel; place a millstone |
+| first_kill | first_night | | task | no | kill a zombie, husk, skeleton, stray, spider or creeper |
+| bandage | first_night | | task | no | treat a hurt limb |
+| grave | awake | | task, hidden | no | recover your grave |
+| camp | awake | | task, hidden | no | stand in a cold camp |
+| lore | camp | | task, hidden | no | hold an Old Book |
+| hum | camp | | task | no | hold an amethyst shard |
+| dry | hunt | | goal | no | a drying rack; leather |
+| glide | dry | | task | no | a paraglider |
+| ride | hunt | | task, hidden | no | ride a horse; a copper horn |
 
 16 required, 9 optional. `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
 

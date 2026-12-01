@@ -5,7 +5,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_core:landfall/clay",
+  "parent": "exile_core:landfall/charcoal",
   "display": {
     "icon": {
       "id": "exile_core:crucible"
@@ -49,6 +49,16 @@
         "match": "tconstruct:pickaxe",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/charcoal",
+          "exile_core:landfall/clay"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -63,6 +73,9 @@
     ],
     [
       "c3"
+    ],
+    [
+      "after"
     ]
   ]
 }

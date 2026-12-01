@@ -4,47 +4,47 @@
   "nodes": [
     "exile_core:landfall/awake",
     "exile_core:landfall/hands",
+    "exile_core:landfall/first_night",
+    "exile_core:landfall/first_kill",
+    "exile_core:landfall/bandage",
+    "exile_core:landfall/grave",
+    "exile_core:landfall/camp",
+    "exile_core:landfall/lore",
+    "exile_core:landfall/hum",
     "exile_core:landfall/stump",
     "exile_core:landfall/twist",
     "exile_core:landfall/edge",
     "exile_core:landfall/bound",
     "exile_core:landfall/fire",
-    "exile_core:landfall/charcoal",
-    "exile_core:landfall/first_night",
-    "exile_core:landfall/first_kill",
     "exile_core:landfall/keep",
-    "exile_core:landfall/hunt",
-    "exile_core:landfall/clay",
-    "exile_core:landfall/table",
-    "exile_core:landfall/copper",
-    "exile_core:landfall/dry",
-    "exile_core:landfall/turning",
     "exile_core:landfall/roof",
-    "exile_core:landfall/bandage",
-    "exile_core:landfall/grave",
-    "exile_core:landfall/ride",
-    "exile_core:landfall/hum",
+    "exile_core:landfall/hunt",
+    "exile_core:landfall/table",
+    "exile_core:landfall/dry",
     "exile_core:landfall/glide",
-    "exile_core:landfall/camp",
-    "exile_core:landfall/lore"
+    "exile_core:landfall/ride",
+    "exile_core:landfall/charcoal",
+    "exile_core:landfall/clay",
+    "exile_core:landfall/copper",
+    "exile_core:landfall/turning"
   ],
   "required": [
     "exile_core:landfall/awake",
     "exile_core:landfall/hands",
+    "exile_core:landfall/first_night",
     "exile_core:landfall/stump",
     "exile_core:landfall/twist",
     "exile_core:landfall/edge",
     "exile_core:landfall/bound",
     "exile_core:landfall/fire",
-    "exile_core:landfall/charcoal",
-    "exile_core:landfall/first_night",
     "exile_core:landfall/keep",
+    "exile_core:landfall/roof",
     "exile_core:landfall/hunt",
-    "exile_core:landfall/clay",
     "exile_core:landfall/table",
+    "exile_core:landfall/charcoal",
+    "exile_core:landfall/clay",
     "exile_core:landfall/copper",
-    "exile_core:landfall/turning",
-    "exile_core:landfall/roof"
+    "exile_core:landfall/turning"
   ],
   "notes": {
     "exile_core:landfall/awake": [
@@ -53,6 +53,9 @@
     "exile_core:landfall/hands": [
       "exile_core:first_log",
       "exile_core:first_plant_fibre"
+    ],
+    "exile_core:landfall/first_night": [
+      "exile_core:first_night"
     ],
     "exile_core:landfall/stump": [
       "exile_core:first_stump"
@@ -71,9 +74,6 @@
     "exile_core:landfall/fire": [
       "exile_core:first_campfire"
     ],
-    "exile_core:landfall/first_night": [
-      "exile_core:first_night"
-    ],
     "exile_core:landfall/keep": [
       "exile_core:first_stick_post",
       "exile_core:first_stockpile",
@@ -83,13 +83,13 @@
       "exile_core:first_rawhide",
       "exile_core:first_hide"
     ],
-    "exile_core:landfall/clay": [
-      "exile_core:first_clay",
-      "exile_core:first_unfired"
-    ],
     "exile_core:landfall/table": [
       "exile_core:first_meal",
       "exile_core:first_hunger"
+    ],
+    "exile_core:landfall/clay": [
+      "exile_core:first_clay",
+      "exile_core:first_unfired"
     ],
     "exile_core:landfall/copper": [
       "exile_core:first_copper"

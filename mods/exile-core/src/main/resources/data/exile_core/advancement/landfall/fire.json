@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/twist",
+  "parent": "exile_core:landfall/bound",
   "display": {
     "icon": {
       "id": "exile_core:bow_drill"
@@ -30,6 +30,17 @@
         "match": "#minecraft:campfires",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/twist",
+          "exile_core:landfall/edge",
+          "exile_core:landfall/bound"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -38,6 +49,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }
