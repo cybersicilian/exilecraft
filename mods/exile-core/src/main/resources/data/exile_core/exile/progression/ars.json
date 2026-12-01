@@ -1650,7 +1650,7 @@
     {
       "id": "ars_nouveau:glyph_glide",
       "act": 8,
-      "change": "gate",
+      "change": "recipe",
       "skill": "arcana",
       "level": 55,
       "station": "ars_nouveau:scribes_table"

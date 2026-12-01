@@ -48,5 +48,7 @@ jobs:
         run: python3 tools/progression/check_ladder.py --check
       - name: Every later-tier problem has several orthogonal roads (problem register)
         run: python3 tools/progression/check_problems.py --check
+      - name: The Ars ledger rows match their generator (#1292)
+        run: python3 -I tools/progression/generators/ars/ars_ledger.py --check
       - name: Pack-audit regression tests
         run: python3 -m unittest discover -s tools/pack-audit -p 'test_*.py' -v

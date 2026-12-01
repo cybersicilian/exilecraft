@@ -54,7 +54,7 @@ ars_nouveau,ars_nouveau:glyph_light,Glyph: Light,item,3,"Tier I glyph (book, Act
 ars_nouveau,ars_nouveau:glyph_leap,Glyph: Leap,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook); wilden wings (Act 3 dens)
 ars_nouveau,ars_nouveau:glyph_pull,Glyph: Pull,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); the fishing rod (cut gear) becomes a lead and string
 ars_nouveau,ars_nouveau:glyph_slowfall,Glyph: Slowfall,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
-ars_nouveau,ars_nouveau:glyph_glide,Glyph: Glide,item,8,"Tier III glyph (book, Act 8)",ars_nouveau:scribes_table,arcana,55,gate,datapack,,exp 0 (XP cost becomes a hook); elytra (Act 8)
+ars_nouveau,ars_nouveau:glyph_glide,Glyph: Glide,item,8,"Tier III glyph (book, Act 8)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,"exp 0 (XP cost becomes a hook); the elytra (cut) becomes the End ships' wing membrane (Act 8, #936)"
 ars_nouveau,ars_nouveau:glyph_bounce,Glyph: Bounce,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 ars_nouveau,ars_nouveau:reset,Glyph: Reset,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
 ars_nouveau,ars_nouveau:glyph_ignite,Glyph: Ignite,item,4,"Tier I glyph (book, Act 3); fire reagent (school opens Act 4)",ars_nouveau:scribes_table,arcana,22,recipe,datapack,,exp 0 (XP cost becomes a hook); flint and steel (cut gear) becomes flint
@@ -218,7 +218,7 @@ ars_nouveau,ars_nouveau:whirlisprig_shards,Whirlisprig Shards,item,-,Not offered
 ars_nouveau,ars_nouveau:whirlisprig_flower,Whirlisprig Flower,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:wixie_shards,Wixie Shards,item,4,Dispel a witch below half health (the Dispel glyph),,,,keep,none,,Make the Wixie's charm at the apparatus (#1155)
 ars_nouveau,ars_nouveau:wixie_hat,Wixie Hat,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic),"Belongs to a cut worker, familiar or network"
-ars_nouveau,ars_nouveau:wixie_cauldron,Wixie Cauldron,item,4,A wixie charm used on a cauldron,,,,keep,none,,"The Wixie's home: crafts from linked containers; brewing is off (#1155)"
+ars_nouveau,ars_nouveau:wixie_cauldron,Wixie Cauldron,item,4,A wixie charm used on a cauldron,,,,keep,none,,The Wixie's home: crafts from linked containers; brewing is off (#1155)
 ars_nouveau,ars_nouveau:bookwyrm_lectern,Bookwyrm Lectern,item,-,Not offered: see replaced_by,,,,cut,datapack,ae2,"Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:storage_lectern,Storage Lectern,item,-,Not offered: see replaced_by,,,,cut,datapack,"ae2 (item networks, Act 7) and storage drawers","Belongs to a cut worker, familiar or network"
 ars_nouveau,ars_nouveau:repository,Repository,item,-,Not offered: see replaced_by,,,,cut,datapack,storagedrawers and Create vaults,"Belongs to a cut worker, familiar or network"

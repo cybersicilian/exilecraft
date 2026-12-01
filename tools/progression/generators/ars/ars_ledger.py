@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Write docs/progression/ledger/ars.csv from ars_data.py and the decisions below.
+"""Write docs/progression/ledger/ars.csv's Ars Nouveau rows from ars_data.py and the decisions below.
 
-    python3 -I tools/progression/generators/ars/ars_ledger.py [--index <content-index dir>]
+    python3 -I tools/progression/generators/ars/ars_ledger.py [--check] [--index <content-index dir>]
 
+This file is the source of the ars_nouveau rows: edit a row here, then regenerate, never the CSV alone (#1292).
+Other mods' lines in ars.csv (the Ars add-ons, written by generators/_waves/fit_wave3_mods_a.py) keep their bytes.
+--check writes nothing and exits 1 when the file differs from what this would write.
 With --index it also checks that every ars_nouveau item and block has a row (later rows win, as in build.py).
 """
-import csv, os, sys
+import csv, difflib, io, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -22,12 +25,13 @@ ALCH = "Exile Core alchemy and flasks (#63)"
 BRIDGE = "Resonance Bridge (Exile Core, #382)"
 GARDEN = "Botania generating flowers (the garden, magic-roots Draw)"
 CARRIER = "Create fluid pipes and Botania mana spreaders (magic-roots Hold)"
+LANDED = "Landed 2026-11-29 (#384, Exile Core compat/ars/SourceJars)"
 SCRIBE, APP, BRAZ, POOLST = f"{AN}:scribes_table", f"{AN}:enchanting_apparatus", f"{AN}:ritual_brazier", "botania:mana_pool"
 
 
 def r(item, name, kind, act, gate, change="keep", station="", skill="", mech="", rep="", notes="", level=""):
     if change == "cut":
-        act_s, lv = "-", ""
+        act_s, lv = "-", str(level)
     else:
         act_s = str(act)
         lv = str(level) if level != "" else (str(LV[act]) if skill else "")
@@ -59,10 +63,10 @@ r("mechanic:ars_mana_bar", "Ars' own mana bar", "mechanic", 3, "the spell book",
 r("mechanic:glyph_xp_cost", "Glyph cost at the scribe's table", "mechanic", 3, "Glyph recipes cost 27/55/160 XP points", "hook",
   station=SCRIBE, skill="arcana", mech="core-hook", rep="Resonance via XpBridge (#81)",
   notes="No vanilla XP: every kept glyph recipe has exp 0 now so it can be made; the hook puts a Resonance price back")
-r("mechanic:source_in_jars", "Source in jars (Source = Resonance)", "mechanic", 3, "Source jar", "hook", mech="core-hook",
+r("mechanic:source_in_jars", "Source in jars (Source = Resonance)", "mechanic", 3, "Source jar", "keep", mech="core-hook",
   rep=f"{BRIDGE} adapter 2: jars expose Liquid Resonance to Create pipes",
   notes="Sourcelinks, the imbuement chamber and relays are cut, so nothing fills a jar until the bridge. Kept apparatus "
-        "recipes cost no Source; the rituals that drain Source while running wait for it (rows below)")
+        "recipes cost no Source; the rituals that drain Source while running wait for it (rows below); " + LANDED)
 r("mechanic:school_reagents", "School glyphs take Iron's school reagent", "mechanic", 3,
   "irons_spellbooks:<school>_focus in the glyph recipe", "recipe", station=SCRIBE, skill="arcana", mech="datapack",
   notes="Fire: Ignite, Smelt, Firework. Ice: Freeze, Bubble, Conjure Water. Nature: Grow, Snare. Evocation: Gust, Wind "
@@ -85,11 +89,14 @@ r("mechanic:chimera_griefing", "Wilden Chimera dive bomb", "mechanic", 5, "the C
   notes="destructiveDiveBomb = false")
 
 # ====================================================================== the book, guide and glyph station
-arc("novice_spell_book", "Novice Spell Book", 3, "A book, two source gems and two bronze ingots", "recipe", "exile:arcana_bench",
+arc("novice_spell_book", "Novice Spell Book", 3, "A book, two source gems, leather, gold and common ink (the tier is the ink; C10c, #404)",
+    "recipe", "exile:arcana_bench",
     notes="Was a book and four iron tools (cut gear). Tier I glyphs. The worn-notebook alternate is off (one recipe)")
-arc("apprentice_spell_book", "Apprentice Spell Book", 5, "Novice book, obsidian, three cobalt, two source blocks, two blaze rods",
+arc("apprentice_spell_book", "Apprentice Spell Book", 5,
+    "Novice book, obsidian, two gold, epic ink, two source blocks, two blaze rods (tier from the ink; C10c, #404)",
     "recipe", "exile:arcana_bench", notes="Was diamonds and quartz blocks (diamonds are Act 6). Tier II glyphs")
-arc("archmage_spell_book", "Archmage Spell Book", 8, "Apprentice book, the ender reagent, three platinum, a nether star, a wilden tribute, two source blocks",
+arc("archmage_spell_book", "Archmage Spell Book", 8,
+    "Apprentice book, the ender reagent, two gold, legendary ink, a nether star, a wilden tribute, two source blocks (C10c, #404)",
     "recipe", "exile:arcana_bench", notes="Was emeralds and a totem. Tier III glyphs")
 hide("creative_spell_book", "Creative Spell Book", "item", 0, "Creative only")
 cut("caster_tome", "Caster Tome", "item", "irons_spellbooks scrolls (the loot spells)", "Loot-only premade spells; spawnTomes = false, 50 tome recipes off")
@@ -97,7 +104,7 @@ r("worn_notebook", "Worn Notebook", "item", 3, "Lapis and a book", "keep", "exil
   notes="Ars' guide stays until the Ledger holds it (#45). spawnBook = false: crafted when Ars opens")
 arc("scribes_table", "Scribe's Table", 3, "Archwood, gold nuggets and a source gem", "recipe", "exile:carpentry_bench", kind="block",
     notes="Glyphs are crafted here. The source gem (Resonium) keeps it at Act 3")
-arc("annotated_codex", "Annotated Codex", 3, "Blank parchment and leather", station=SCRIBE, notes="Copies glyph unlocks between players")
+arc("annotated_codex", "Annotated Codex", 3, "Blank parchment and leather", station=SCRIBE, notes="verb: used: copies glyphs between spellbooks (code); Copies glyph unlocks between players")
 arc("blank_parchment", "Blank Parchment", 3, "Paper and magebloom fiber")
 arc("spell_parchment", "Spell Parchment", 3, "Inscribed at the scribe's table", station=SCRIBE)
 r("glyph", "Glyph (generic)", "item", 0, "Not obtainable: a model item", "hide", mech="datapack")
@@ -129,8 +136,8 @@ r("source_gem_block", "Source Gem Block", "block", 3, "Four source gems", "keep"
 r("source_jar", "Source Jar", "block", 3, "Glass, archwood slabs and a source gem", "recipe", "exile:workbench", "arcana", "datapack",
   notes="The Ars vessel (magic-roots Hold); filled through the bridge's fluid face (mechanic:source_in_jars)")
 hide("creative_source_jar", "Creative Source Jar", "block", 0, "Creative only")
-r("bucket_of_source", "Bucket of Source", "item", 3, "A Source jar", "hook", mech="core-hook",
-  rep="Liquid Resonance (Resonance Bridge adapter 2, #382)", notes="Source as a fluid; becomes Liquid Resonance")
+r("bucket_of_source", "Bucket of Source", "item", 3, "A Source jar", "keep", mech="core-hook",
+  rep="Liquid Resonance (Resonance Bridge adapter 2, #382)", notes="Source as a fluid; becomes Liquid Resonance; " + LANDED)
 for name, (inp, cat, mana, out, _) in POOL.items():
     if name.endswith("_essence"):
         act = 3
@@ -154,12 +161,14 @@ arc("arcane_pedestal", "Arcane Pedestal", 3, "Sourcestone, gold nuggets, a sourc
 arc("arcane_platform", "Arcane Platform", 3, "A pedestal", kind="block")
 arc("dominion_wand", "Dominion Wand", 4, "Apparatus: stick, two source gems, gold", station=APP, notes="Links jars, turrets and golems")
 arc("ring_of_potential", "Ring of Potential", 3, "Iron nuggets and a source gem", notes="Base for the ring of jumping")
-arc("jump_ring", "Ring of Jumping", 4, "Apparatus: ring of potential, wilden wings, air essence", station=APP,
-    notes="A verb accessory (double jump); costs mana")
+r("jump_ring", "Ring of Jumping", "item", "-", "Apparatus: ring of potential, wilden wings, air essence", "cut", APP, "arcana",
+  "datapack", "botania:cirrus_amulet", "Rule 1 (#432): one double jump at Act 4, the Cirrus Amulet on the way to the Flugel Tiara",
+  level=LV[4])
 arc("enchanters_mirror", "Enchanter's Mirror", 4, "Apparatus: source block, glass, manipulation essence, archwood, gold", station=APP,
     notes="Casts its spell on the user")
 arc("enchanters_eye", "Enchanter's Eye", 4, "Apparatus: scryer's crystal, blaze powder, ender pearls", station=APP)
-arc("jar_of_light", "Jar of Light", 4, "Apparatus: glass bottle, glowstone, redstone lamps", station=APP, kind="block")
+arc("jar_of_light", "Jar of Light", 4, "Apparatus: glass bottle, glowstone, redstone lamps", station=APP, kind="block",
+    notes="verb: placed: a jar of light (code)")
 arc("decor_blossom", "Decor Blossom", 4, "Apparatus: spore blossom, conjuration essence", station=APP, kind="block")
 arc("shapers_focus", "Focus of Block Shaping", 6, "Apparatus: manipulation essence, gold, piston, slime block, diamond (Act 6)", station=APP,
     notes="A verb focus: spells move blocks as falling blocks")
@@ -177,8 +186,8 @@ arc("void_prism", "Void Prism", 4, "Obsidian around a spell prism", kind="block"
 arc("redstone_relay", "Redstone Relay", 3, "Source block, gold and redstone", kind="block",
     notes="Wireless redstone, not a Source relay; Terraria-style wiring (#22) may retire it")
 arc("item_detector", "Item Detector", 1, "Glass, an observer, archwood planks", kind="block", notes="Redstone from an inventory's count")
-r("recipe:ars_nouveau:spell_write", "Spell writing on the apparatus", "recipe", 4, "Apparatus", "recipe", APP, "arcana", "datapack",
-  notes="sourceCost 3000 -> 0 until jars fill (bridge)")
+r("recipe:ars_nouveau:spell_write", "Spell writing on the apparatus", "recipe", 4, "Apparatus", "keep", APP, "arcana", "none",
+  notes="sourceCost 3000 (Ars' own, 3000 R): pipes fill jars (#384), restored by #509")
 cut("recipe:ars_nouveau:*_armor_upgrade", "Armor upgrades", "recipe", TARM, "Ars armour is cut")
 
 # ====================================================================== rituals (Act 5, the one ritual system)
@@ -201,6 +210,14 @@ for t, note in (("ritual_animal_summon", "Animals from nothing"), ("ritual_conju
     arc(t, t.replace("ritual_", "Ritual: "), 7, "Tablet with certus quartz (Act 7): an infinite ritual", "recipe", BRAZ,
         notes=note + ". Nothing infinite before Act 7")
 arc("ritual_warping", "Ritual: warping", 8, "A warp scroll (Act 8)", station=BRAZ)
+# Cut under the old rule 1, back as roads beside the Create machine (#1137); the cut rows below are what they were
+RITUAL_ROADS = {
+    "ritual_burrowing": ("Tablet at the brazier; a Tinkers pick head replaces the cut iron pickaxe in its recipe",
+                         "a one-off rite at the brazier digs a shaft to bedrock; the Create drill is a contraption you build and run"),
+    "ritual_harvest": ("Tablet at the brazier; a Tinkers small blade replaces the cut iron hoe in its recipe",
+                       "a standing rite reaps and replants the crops around its brazier; the mechanical harvester rides a "
+                       "contraption through the field"),
+}
 for t, rep, note in (("ritual_binding", "nothing (familiars are cut)", "Made familiars"),
                      ("ritual_burrowing", "create:mechanical_drill", "Digs shafts to bedrock: a machine's job"),
                      ("ritual_challenge", "vanilla raids (bad omen)", "Raids on demand for totems; needed an emerald block"),
@@ -208,26 +225,62 @@ for t, rep, note in (("ritual_binding", "nothing (familiars are cut)", "Made fam
                      ("ritual_flight", "botania:flight_tiara (Act 9)", "Flight waits for Act 9"),
                      ("ritual_harvest", "create:mechanical_harvester", "Auto-harvest: a machine's job"),
                      ("ritual_overgrowth", "botania:agricarnation", "Bonemeals the area: repeats Grow and the Agricarnation")):
+    if t in RITUAL_ROADS:
+        arc(t, t.replace("ritual_", "Ritual: "), 5, RITUAL_ROADS[t][0], "recipe", BRAZ,
+            notes="Restored as a road (README § Principles, #1137). Verb: " + RITUAL_ROADS[t][1])
+        continue
     cut(t, t.replace("ritual_", "Ritual: "), "item", rep, note)
 arc("runic_chalk", "Runic Chalk", 3, "Manipulation essence, bone meal, magebloom fiber", notes="Places rechargeable runes")
 arc("rune", "Rune", 3, "Runic chalk or the Rune glyph", kind="block")
 
 # ====================================================================== workers
-arc("amethyst_golem_charm", "Amethyst Golem Charm", 3, "Amethyst blocks, bronze and a source gem (new recipe)", "recipe",
+arc("amethyst_golem_charm", "Amethyst Golem Charm", 3, "Amethyst blocks, gold and a source gem (gold: gilding, C10b, #404)", "recipe",
     "exile:arcana_bench", notes="Harvests amethyst clusters; its block-to-budding conversion is cut. Or the awakening ritual (Act 5)")
-r("mob:ars_nouveau:amethyst_golem", "Amethyst Golem", "mob", 3, "Placed from its charm", "keep", mech="none")
+r("mob:ars_nouveau:amethyst_golem", "Amethyst Golem", "mob", 3, "Placed from its charm", "keep", mech="none",
+  notes="verb: worker: tends budding amethyst (grows, harvests and stores its clusters)")
 arc("drygmy_charm", "Drygmy Charm", 7, "Apparatus: drygmy shard, mob foods, certus quartz, source gems", "recipe", APP,
-    notes="Mob drops without a kill: infinite, so Act 7. drygmyManaCost = 0 until jars fill (bridge)")
+    notes="Mob drops without a kill: infinite, so Act 7. drygmyManaCost = 1000 (Ars' own; pipes fill jars, #509)")
 r("drygmy_shard", "Drygmy Shard", "item", 7, "Given by a wild drygmy", "keep", mech="none")
 r("mob:ars_nouveau:drygmy", "Drygmy", "mob", 7, "Wild in forests; works from its charm at Act 7", "keep", mech="none",
-  notes="Natural spawn kept (harmless critter); the charm is the gate")
+  notes="verb: worker: with the Drygmy Henge, gathers the drops of mobs penned nearby; Natural spawn kept (harmless critter); the charm is the gate")
 r("drygmy_stone", "Drygmy Stone", "block", 7, "The drygmy's home block", "keep", mech="none")
 r("recipe:ars_nouveau:resting_drygmy_painting", "Resting Drygmy painting (apparatus)", "recipe", 7, "Apparatus: painting and a drygmy shard", "keep", APP, mech="none")
+# Workers cut under the old rule 1, back as roads beside Create's machines (#1137 the Starbuncle, #1155 the Wixie):
+# charm gate, charm notes, mob gate, mob notes
+WORKER_ROADS = {
+    "starbuncle": ("Apparatus: a source gem and four gold (new recipe); a fallen starbuncle's shards remake it (Ars' recipe)",
+                   "Restored as a road (README § Principles, #1137). Verb: bind a creature to carry items between the containers "
+                   "you point it at; Create's logistics are belts, chutes and funnels you build. Gold is gilding (#404)",
+                   "Placed from its charm",
+                   "Worker restored (README § Principles, #1137). Natural spawns stay off (biome modifier none): the charm is the gate"),
+    "wixie": ("Apparatus: wixie shards, a sapling, gold and a crafting stump (new recipe: the emerald and brewing stand dropped)",
+              "Restored as a road (README § Principles, #1155). Verb: bind a creature to a cauldron that crafts the item on a "
+              "signalled pedestal from the containers around it; Create's mechanical crafter is a grid you build and feed. It "
+              "never brews (Exile Core WixieNoBrewMixin): effects are flasks (#63). Gold is gilding (#404)",
+              "Placed from its charm on a cauldron",
+              "Worker restored (README § Principles, #1155). Crafts, never brews: asked for a potion, its cauldron finds no "
+              "recipe (Exile Core WixieNoBrewMixin)"),
+}
 for w, rep in (("starbuncle", "create logistics (funnels, chutes, packagers)"), ("whirlisprig", "botania:agricarnation"),
                ("wixie", "create:mechanical_crafter and Exile Core alchemy"), ("bookwyrm", "ae2 and storage drawers"),
                ("alakarkinos", "archaeology by hand")):
+    if w in WORKER_ROADS:
+        gate, verb, mob_gate, mob_note = WORKER_ROADS[w]
+        arc(f"{w}_charm", f"{w.title()} Charm", 4, gate, "recipe", APP, notes=verb)
+        r(f"mob:ars_nouveau:{w}", w.title(), "mob", 4, mob_gate, "keep", mech="none", notes=mob_note)
+        continue
     cut(f"{w}_charm", f"{w.title()} Charm", "item", rep, "Worker cut (magic-roots Workers)" + ("; archaeology loot from sand would mint coins" if w == "alakarkinos" else ""))
     cut(f"mob:ars_nouveau:{w}", w.title(), "mob", rep, "Natural spawns off (biome modifier none)" if w in ("starbuncle", "whirlisprig", "alakarkinos") else "Worker cut")
+# The restored workers' shards, home and filters (#1137, #1155): act, gate, notes, made at an arcana station
+WORKER_PARTS = {
+    "starbuncle_shards": (4, "Dropped by a fallen starbuncle", "Remake the starbuncle's charm at the apparatus (#1137)", False),
+    "wixie_shards": (4, "Dispel a witch below half health (the Dispel glyph)", "Make the Wixie's charm at the apparatus (#1155)", False),
+    "wixie_cauldron": (4, "A wixie charm used on a cauldron", "The Wixie's home: crafts from linked containers; brewing is off (#1155)",
+                       False),
+    "allow_scroll": (4, "Blank parchment and a chest", "A starbuncle's filter (#1137)", True),
+    "deny_scroll": (4, "Blank parchment and cobblestone", "A starbuncle's filter (#1137)", True),
+    "mimic_scroll": (4, "An allow scroll and a chest", "A starbuncle's filter that copies a container (#1137)", True),
+}
 for i, n, rep in (("starbuncle_shards", "Starbuncle Shards", "create logistics"), ("starbuncle_shades", "Starbuncle Shades", "nothing (cosmetic for a cut mob)"),
                   ("carbuncle_shades", "Carbuncle Shades", "nothing (cosmetic for a cut mob)"), ("starbuncle_plush", "Starbuncle Plush", "handcrafted furniture"),
                   ("starby_gift", "Starby Gift", "create logistics"), ("mob:ars_nouveau:gift_starby", "Gift Starbuncle", "create logistics"),
@@ -240,6 +293,10 @@ for i, n, rep in (("starbuncle_shards", "Starbuncle Shards", "create logistics")
                   ("allow_scroll", "Allow Scroll", "create filters"), ("deny_scroll", "Deny Scroll", "create filters"), ("mimic_scroll", "Mimic Scroll", "create filters"),
                   ("*_sbed", "Summon beds", "handcrafted furniture"), ("familiar_*", "Familiars", "Iron's summons and Exile constructs"),
                   ("mob:ars_nouveau:familiar_*", "Familiar mobs", "Iron's summons and Exile constructs")):
+    if i in WORKER_PARTS:
+        act, gate, notes, arcana = WORKER_PARTS[i]
+        r(i, n, "item", act, gate, "keep", skill="arcana" if arcana else "", mech="none", notes=notes)
+        continue
     cut(i, n, "mob" if i.startswith("mob:") else "item", rep, "Belongs to a cut worker, familiar or network")
 cut("recipe:ars_nouveau:alakarkinos/*", "Alakarkinos sifting", "recipe", "archaeology by hand", "Coin route (coins can't be made)")
 
@@ -328,10 +385,12 @@ for s in ("guardian", "hunter", "stalker"):
     r(f"structure:ars_nouveau:{s}_wilden_den", f"Wilden den ({s})", "structure", 3, "Overworld (structure set wilden_den_set)", "keep",
       mech="none", notes="World generation places it in Act 3 land (#106)")
 for wk in ("blazing", "cascading", "flourishing", "vexing"):
-    r(f"mob:ars_nouveau:{wk}_weald_walker", f"{wk.title()} Weald Walker", "mob", 5, "Ritual of awakening on an archwood tree", "keep", mech="none")
+    r(f"mob:ars_nouveau:{wk}_weald_walker", f"{wk.title()} Weald Walker", "mob", 5, "Ritual of awakening on an archwood tree", "keep", mech="none",
+      notes="verb: guard: woken by the Ritual of Awakening, guards its home and casts its school's spell")
 r("mob:ars_nouveau:lily", "Lily", "mob", 5, "Ars' pet critter", "keep", mech="none")
 r("mob:ars_nouveau:nook", "Nook", "mob", 5, "Ars' pet critter", "keep", mech="none")
-cut("loot:ars_nouveau:dispel_witch", "Dispelled witch", "loot", "nothing (the Wixie is cut)", "Its dispel recipe is off")
+r("loot:ars_nouveau:dispel_witch", "Dispelled witch", "loot", 3, "Dispel a witch below half health", "keep", mech="none",
+  notes="Gives wixie shards for the Wixie's charm (#1155)")
 cut("recipe:ars_nouveau:dispel_entity/blaze_powder", "Dispel a burning blaze", "recipe", "killing blazes", "Mob drops without a kill before Act 7")
 
 # conversions kept and cut
@@ -357,11 +416,37 @@ for m in ("summon_horse", "summon_skeleton", "summon_wolf", "ally_vex", "animate
 r("mob:ars_nouveau:dummy", "Decoy dummy", "mob", 8, "Was the Summon Decoy glyph (cut); also the rewind and scryer helpers", "keep", mech="none")
 
 
+def render():
+    """The file as it should be: the header, Ars Nouveau's rows, then every other mod's lines with their bytes kept.
+
+    The add-ons' rows (Ars Creo, Create Ars Compat, Not Enough Glyphs, Ars Additions) belong to
+    tools/progression/generators/_waves/fit_wave3_mods_a.py, which replaces its own mods' lines the same way."""
+    buf = io.StringIO()
+    wr = csv.DictWriter(buf, fieldnames=COLS)  # \r\n, as every ledger file
+    wr.writeheader()
+    wr.writerows(rows)
+    others = []
+    if os.path.exists(OUT):
+        raw = open(OUT, newline="", encoding="utf-8").read()
+        others = [ln + "\n" for ln in raw.split("\n")[1:] if ln.strip() and ln.split(",", 1)[0] != AN]
+    return buf.getvalue() + "".join(others)
+
+
 def main():
-    with open(OUT, "w", newline="") as f:
-        wr = csv.DictWriter(f, fieldnames=COLS)
-        wr.writeheader()
-        wr.writerows(rows)
+    text = render()
+    if "--check" in sys.argv:
+        cur = open(OUT, newline="", encoding="utf-8").read() if os.path.exists(OUT) else ""
+        if cur == text:
+            print(f"{os.path.relpath(OUT, REPO)} matches ars_ledger.py ({len(rows)} Ars Nouveau rows)")
+            return 0
+        want, have = text.split("\n"), cur.split("\n")
+        diff = [ln for ln in difflib.unified_diff(have, want, "committed", "generated", n=0, lineterm="")][2:]
+        print(f"{os.path.relpath(OUT, REPO)} differs from ars_ledger.py (line endings count): fold the edit into the "
+              "generator, or regenerate")
+        print("\n".join(ln.replace("\r", "\\r") for ln in diff[:40]))
+        return 1
+    with open(OUT, "w", newline="", encoding="utf-8") as f:
+        f.write(text)
     print(f"wrote {len(rows)} rows to {OUT}")
     if "--index" in sys.argv:
         sys.path.insert(0, os.path.join(REPO, "tools/progression"))
@@ -376,7 +461,8 @@ def main():
         mobs = {row["item"][4:] for row in rows if row["item"].startswith("mob:")}
         print("entities without a mob row:", " ".join(e for e in ents if e not in mobs and not any(
             m.endswith("*") and e.startswith(m[:-1]) for m in mobs)))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
