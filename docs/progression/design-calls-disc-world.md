@@ -18,10 +18,10 @@ Defaults applied (rule 10):
    no corner seas; every bearing crosses at the same distance. A flat world can't be a true sphere near its south
    pole (the pole is a point, the rim a circle), so the crossing is a seam where two ships sailing side by side change
    sides, as ships on neighbouring meridians do at a real pole; it lies in open water, where nothing shows it.
-3. **The Boundary Seas keep their 16 chunks, round the pole.** The land's circle moves in to 9,763 (the pole less
-   256); the coast falls over the 512 blocks inside that. The rings, the pregen and placement still reach
-   `world_border` (10,000), which past 9,763 is sea. The alternative, keeping the land to 10,000, would leave 19
-   blocks of guaranteed sea before the pole.
+3. **The Boundary Seas keep their 16 chunks, round the pole** (Ian's call, 2026-12-01: "Keep it at 9,763"). The
+   land's circle moves in to 9,763 (the pole less 256); the coast falls over the 512 blocks inside that. The rings,
+   the pregen and placement still reach `world_border` (10,000), which past 9,763 is sea. He chose this over keeping
+   the land to 10,000, which would leave 19 blocks of guaranteed sea before the pole.
 4. **The other dimensions scale from the sphere** (2 x 10,019 times their scale): the Undergarden 2,505, the Nether
    1,252, the Core 626 (`GlobeLayers.coreRadius()`, so the turn through the centre meets the Core's rim).
 5. **The lower layers still don't wrap** (globe default f): their rims are rock, where a seam would show.
