@@ -4027,3 +4027,14 @@ demands") walked all 34 families. Calls taken as defaults:
 
 Tests: `GunFormTest.beyondIdleIsOnlyWhatTheShotAddsOverTheBuild` (exile-rules). GameTest written, not run (agent
 runs on hold): `CgsGunGameTest.kickwellNailgunHitsHarderInTheAir` (needs `-PwithGuns`).
+
+## Ube's Delight, Miner's Delight and Incubation: crates are storage, nests are not furniture (#598; 2026-12-01)
+
+1. **Crop and egg crates are storage furniture**, value 2, any room, at their unlock act, like Let's Do Bakery's
+   bread crate: Ube's garlic, ginger, lemongrass and ube crates, Miner's cave carrot crate, Incubation's chicken
+   and turtle egg crates (`exile/furniture/{ubesdelight,minersdelight,incubation}.json`).
+2. **Incubation's eight nests get no furniture row.** They are livestock equipment (a hen lays and broods in one),
+   set outside in a coop, so they score no room; Husbandry and the ledger already place them.
+3. **Food effects need nothing per mod.** None of the three registers its own effect; their dishes apply Farmer's
+   Delight's Comfort and Nourishment, which Exile Core's `FoodEvents.onEat` strips from every food it tables, and
+   vanilla effects as Farmer's Delight's own dishes do.

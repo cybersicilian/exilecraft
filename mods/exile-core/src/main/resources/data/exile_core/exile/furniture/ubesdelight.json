@@ -1,0 +1,26 @@
+{
+  "ubesdelight:garlic_crate": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "ubesdelight:ginger_crate": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "ubesdelight:lemongrass_crate": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "ubesdelight:ube_crate": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}
