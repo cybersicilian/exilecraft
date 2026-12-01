@@ -146,7 +146,12 @@ What else holds memory, and where it is tracked:
   555,000 of them, a quarter: Diagonal Fences (225,280), Quark's wooden posts (about 122,000) and Every Compat's
   modded-wood Handcrafted benches, couches, fancy beds and tables (about 207,000). At 400 to 500 bytes a state that is
   **about 220 to 280 MB** of live set, more where those blocks' models get baked. Bakery's 25,728-state cooking pot
-  stays (his call). The census (`logs/exile-blockstates.tsv`) after the next start shows the new total.
+  stays (his call). **Measured** (1 Dec, dedicated server, fresh world, main at 89a637d0, `BOOT_XMX=8G` with the new
+  launch flags): the census counts **1,767,897 states**, down from 2,282,860 (Every Compat 501,589 to 294,549, Quark
+  144,914 to 57,434, Diagonal Fences gone; Quark's two oak posts stay registered, hidden, because Every Compat needs them).
+  A forced full collection 7 minutes after Done left **2,536 MB** live (`BlockState` 1.76 M, 197 MB), against 3,696 to
+  3,758 MB in the 30 Nov server row above; that gap also holds the other cuts landed since (template expiry, DFU trim,
+  launch flags), so it is not all block states. The client, where EMI's cut lands, is not re-measured yet.
 - Mixin and ASM data kept after launch, about 130 MB, and eager entity renderers: ModernFix options that need a boot to
   try (#1361).
 - GeckoLib (74 MB) and AzureLib (81 MB) each keep every geo model and animation of their mods for the session
