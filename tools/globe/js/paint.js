@@ -5,7 +5,7 @@
 import { RINGS, BEYOND, LAND_R } from './rings.js';
 import { POLE, areaScale } from './sphere.js';
 import { FAMILIES, WATER, SEA } from './terrain.js';
-import { halfWidth } from './drainage.js';
+import { DRAIN, halfWidth } from './drainage.js';
 import { FOUNDRY_CLEAR, PREGEN } from './sites.js';
 import { ihash } from './hash.js';
 import { texFrame, sphereStroke, sphereDot, graticule, coastDistance } from './ink.js';
@@ -238,7 +238,7 @@ function paintWater(ctx, T, world, mode, buried) {
     const buckets = new Map();
     for (let k = 0; k < N * N; k++) {
       if (kind[k] !== pass.kd || parent[k] < 0) continue;
-      const w = Math.round((3 + 9 * (halfWidth(acc[k]) / 7)) * 2) / 2; // half-width in blocks of ball
+      const w = Math.round((3 + 9 * (halfWidth(acc[k]) / DRAIN.maxHalf)) * 2) / 2; // half-width in blocks of ball
       if (!buckets.has(w)) buckets.set(w, []);
       buckets.get(w).push(k);
     }
