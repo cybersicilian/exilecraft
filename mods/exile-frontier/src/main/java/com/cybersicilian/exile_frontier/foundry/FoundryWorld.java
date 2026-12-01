@@ -65,6 +65,7 @@ public final class FoundryWorld {
                 buildFoundry(server, town);
             }
         }
+        WakeDevices.retrofit(server, town); // a hall built before the Specimen Glass and the Reckoning Board
         prepareNetherLanding(server, town);
     }
 
@@ -108,6 +109,7 @@ public final class FoundryWorld {
         town.recordFoundry(layout.keeper(), layout.descent());
         town.recordSeals(layout.seals(), layout.top(), layout.bottom());
         CryoData.get(server).recordPods(layout.pods());
+        WakeDevices.built(town);
         // The Wake Hall is where the world starts and where you come back to without a bed.
         overworld.setDefaultSpawnPos(layout.spawn(), 180.0F);
         overworld.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, server);

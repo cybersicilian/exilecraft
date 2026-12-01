@@ -422,5 +422,12 @@
   "exile_frontier.adv.wither.lost_castle": "The Lost Castle",
   "exile_frontier.adv.wither.lost_castle.desc": "Far out past the settled lands there's a castle nobody here built. Its keep is shut, and something inside is waiting.",
   "exile_frontier.adv.wither.sun_spirit": "The Sun Spirit",
-  "exile_frontier.adv.wither.sun_spirit.desc": "At the top of the sky there's a gold temple too bright to look at, and the thing that keeps it does not want company."
+  "exile_frontier.adv.wither.sun_spirit.desc": "At the top of the sky there's a gold temple too bright to look at, and the thing that keeps it does not want company.",
+  "block.exile_frontier.specimen_glass": "Specimen Glass",
+  "block.exile_frontier.reckoning_board": "Reckoning Board",
+  "exile_frontier.reckoning.title": "The Reckoning",
+  "exile_frontier.reckoning.act": "Act %s: %s",
+  "exile_frontier.reckoning.unread": "· · ·",
+  "exile_frontier.reckoning.unwritten": "(not yet engraved)",
+  "exile_frontier.reckoning.note": "Engraved under the Archon's seal, the war plan in order: what must fall before the one star that never fell. A tube burns once its act is reckoned."
 }
