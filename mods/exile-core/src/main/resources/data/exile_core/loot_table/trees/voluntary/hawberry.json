@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dynamictrees:spruce_seed",
+          "name": "exile_core:alpine_birch_seed",
           "conditions": [
             {
               "condition": "dynamictrees:voluntary_seed_drop_chance",

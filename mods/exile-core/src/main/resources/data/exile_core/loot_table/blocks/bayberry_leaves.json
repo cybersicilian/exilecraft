@@ -42,7 +42,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "dynamictrees:spruce_seed",
+              "name": "exile_core:chestnut_seed",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"

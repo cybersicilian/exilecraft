@@ -1,6 +1,6 @@
 {
   "only_if_loaded": "fruitsdelight",
-  "family": "dynamictrees:oak",
+  "family": "exile_core:avocado",
   "leaves_properties": "exile_core:fig",
   "generate_seed": true,
   "generate_sapling": true,

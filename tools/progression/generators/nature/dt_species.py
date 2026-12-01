@@ -45,7 +45,7 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  unless extra turns generate_seed off. A mushroom names cap (ours, or a full id such as
                  dynamictreesplus:red_mushroom) instead of leaves: it is a dynamictreesplus:mushroom species, its
                  sapling a small cap (Dynamic Trees+'s mushroom_round), its sapling and seed in #fungus_caps; mod?
-                 guards a species on another pack's family. Its family is a dynamictreesplus:mushroom (type, and stick
+                 guards a species whose mod is not its family's (another pack's family, or a fruit tree on our wood). Its family is a dynamictreesplus:mushroom (type, and stick
                  air in extra), with bark? and rings? when the stem's blockstate is a multipart
   caps.<id>:     primitive (the huge mushroom block), item (what a broken cap drops), mod?, extra?, drops? (loot entries
                  added to the felled caps' table): a Dynamic Trees+ cap, blocks <id>_cap and <id>_cap_center drawn
@@ -449,8 +449,8 @@ def build(woods, jars):
         ours = ":" not in s["family"]   # else another pack's family (dynamictrees:oak): guard on the leaves' mod
         log, cap = log_of_species(s), s.get("cap")
         crown = ("cap_properties", cap) if cap else ("leaves_properties", s["leaves"])
-        if ours:
-            sp = {}
+        if ours:   # mod? guards a species of another pack's wood on ours (a fruit tree on its rootstock)
+            sp = {"only_if_loaded": s["mod"]} if s.get("mod") else {}
         elif s.get("mod") or cap:
             sp = {"only_if_loaded": s.get("mod") or (caps.get(cap) or {}).get("mod") or ref(cap).split(":")[0]}
         else:

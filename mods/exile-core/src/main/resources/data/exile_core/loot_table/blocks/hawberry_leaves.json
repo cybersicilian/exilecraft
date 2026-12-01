@@ -42,7 +42,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "dynamictrees:spruce_seed",
+              "name": "exile_core:alpine_birch_seed",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"

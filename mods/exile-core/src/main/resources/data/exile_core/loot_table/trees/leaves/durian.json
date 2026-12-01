@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dynamictrees:jungle_seed",
+          "name": "exile_core:baobab_seed",
           "conditions": [
             {
               "condition": "minecraft:survives_explosion"

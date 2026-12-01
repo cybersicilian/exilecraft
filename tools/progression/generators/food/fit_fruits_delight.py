@@ -15,7 +15,7 @@ The calls (docs/progression/DESIGN-CALLS.md, "Fruit trees and grafting"):
   - Fruits Delight keeps its twelve fruit trees, three bushes, hamimelon and pineapple: trees flower and fruit in their
     Serene Seasons season, and the fruit is picked from the leaves by hand.
   - Grafting is the way to a fruit tree. Leaves drop no sapling; a sapling is grafted at the workbench from a scion (the
-    fruit tree's leaves, cut with shears) on a Dynamic Trees seed of the same wood (the rootstock), bound with straw.
+    fruit tree's leaves, cut with shears) on the Dynamic Trees seed of its rootstock (a pack wood: TREES), bound with straw.
     Farming 10, Act 2. Chest finds and the sniffer's durian stay as rare finds.
   - Its apple tree is cut: Dynamic Trees' apple oak is the apple tree (rule 1). Its worldgen is off.
   - The durian helmet is cut (no non-Tinkers armour); cutting a durian gives flesh and shell, not a sapling.
@@ -45,13 +45,14 @@ FD, CF, DT = "fruitsdelight", "createcafe", "dynamictrees"
 GEAR = "Tinkers + Apotheosis (gear family)"
 GRAFT_ACT, GRAFT_LEVEL = 2, fk.LEVEL[2]
 
-# fruit tree -> (rootstock wood: its log in FDTrees, season it sets fruit in: compat/sereneseasons/SeasonCompat)
+# fruit tree -> (rootstock: the pack wood's Dynamic Trees species whose seed is grafted and whose trunk it grows on,
+# season it sets fruit in: compat/sereneseasons/SeasonCompat). Ian, 1 Dec 2026: no vanilla trunks; kin where the pack has it
 TREES = {
-    "pear": ("birch", "spring"), "peach": ("jungle", "spring"),
-    "lychee": ("jungle", "summer"), "mango": ("jungle", "summer"), "mangosteen": ("oak", "summer"),
-    "bayberry": ("spruce", "summer"), "durian": ("jungle", "summer"),
-    "orange": ("oak", "autumn"), "fig": ("oak", "autumn"),
-    "hawberry": ("spruce", "winter"), "persimmon": ("spruce", "winter"), "kiwi": ("jungle", "winter"),
+    "pear": ("aspen", "spring"), "peach": ("almond", "spring"),
+    "lychee": ("cinnamon", "summer"), "mango": ("cashew", "summer"), "mangosteen": ("rubber", "summer"),
+    "bayberry": ("chestnut", "summer"), "durian": ("baobab", "summer"),
+    "orange": ("lemon", "autumn"), "fig": ("avocado", "autumn"),
+    "hawberry": ("alpine_birch", "winter"), "persimmon": ("ebony", "winter"), "kiwi": ("maple", "winter"),
 }
 BUSHES = {"blueberry": "spring", "lemon": "summer"}
 CROPS = {"hamimelon": "summer", "pineapple": "summer"}  # melon and pineapple: Serene Seasons summer_crops
@@ -125,7 +126,7 @@ def fit_data(d, acts, idx):
     for f, (wood, _) in TREES.items():
         fk.write(fk.rpath(f"{FD}:graft/{f}_sapling"), {
             "type": "minecraft:crafting_shapeless", "category": "misc",
-            "ingredients": [{"item": f"{FD}:{f}_leaves"}, {"item": f"{DT}:{wood}_seed"}, {"item": "farmersdelight:straw"}],
+            "ingredients": [{"item": f"{FD}:{f}_leaves"}, {"item": f"exile_core:{wood}_seed"}, {"item": "farmersdelight:straw"}],
             "result": {"id": f"exile_core:{f}_seed", "count": 1}})  # the Dynamic Trees species seed (30 Nov 2026)
         made[f"{FD}:{f}_sapling"] = GRAFT_ACT
         loot = d["loot_tables"].get(f"{FD}:blocks/{f}_leaves")
@@ -181,7 +182,7 @@ def rows_for(d, made):
                      "fruit in their season (Serene Seasons) and are picked by hand; jams and jellies in the cauldron. "
                      "Nutrition in exile/foods/fruitsdelight.json"),
            row(f"mechanic:{FD}:grafting", "Grafting", "mechanic", GRAFT_ACT,
-               f"Workbench: scion (fruit leaves, cut with shears) + Dynamic Trees seed of its wood + straw; Farming {GRAFT_LEVEL}",
+               f"Workbench: scion (fruit leaves, cut with shears) + rootstock seed + straw; Farming {GRAFT_LEVEL}",
                "exile:workbench", "farming", GRAFT_LEVEL, "recipe", "datapack",
                notes="The one way to a fruit tree: leaves drop no sapling. Orchardist branch builds on it (perk-trees-30.md)")]
     ids = sorted(set(d["items"]) | set(d["blocks"]))
@@ -199,7 +200,7 @@ def rows_for(d, made):
         elif p.endswith("_sapling") and f in TREES:
             wood, season = TREES[f]
             out.append(row(i, nm(i), kind, GRAFT_ACT,
-                           f"Grafted: {f} leaves on a Dynamic Trees {wood} seed, with straw; Farming {GRAFT_LEVEL}",
+                           f"Grafted: {f} leaves on a {wood} seed (exile_core:{wood}_seed), with straw; Farming {GRAFT_LEVEL}",
                            "exile:workbench", "farming", GRAFT_LEVEL, "recipe", "datapack",
                            notes=f"Sets fruit in {season}. Leaves drop none; a chest find"
                                  + (" or the sniffer" if f == "durian" else "") + " is the other way"))

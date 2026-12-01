@@ -42,7 +42,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "dynamictrees:oak_seed",
+              "name": "exile_core:avocado_seed",
               "conditions": [
                 {
                   "condition": "minecraft:survives_explosion"

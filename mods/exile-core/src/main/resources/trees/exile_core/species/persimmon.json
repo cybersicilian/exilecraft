@@ -1,6 +1,6 @@
 {
   "only_if_loaded": "fruitsdelight",
-  "family": "dynamictrees:spruce",
+  "family": "exile_core:ebony",
   "leaves_properties": "exile_core:persimmon",
   "generate_seed": true,
   "generate_sapling": true,
