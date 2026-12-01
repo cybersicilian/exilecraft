@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "naturalist:fur",
+      "required": false
+    },
+    {
+      "id": "garnished:polar_bear_hide",
+      "required": false
+    }
+  ]
+}

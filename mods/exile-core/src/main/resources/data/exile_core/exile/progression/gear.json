@@ -2141,6 +2141,38 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:fur_boots",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:fur_chestplate",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:fur_helmet",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:fur_leggings",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:gun_barrel",
       "act": 1,
       "change": "keep",

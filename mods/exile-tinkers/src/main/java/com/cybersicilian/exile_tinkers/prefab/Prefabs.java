@@ -6,6 +6,7 @@ import com.cybersicilian.exile_tinkers.look.Looks;
 import com.cybersicilian.exile_tinkers.registry.TinkersItems;
 import java.util.ArrayList;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -32,16 +33,23 @@ import slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem;
  * <p>Items can only be registered at startup, so the sets are this one table; everything else about them is data.
  */
 public final class Prefabs {
-    /** One prefab armor set: its name (item ids {@code exile_tinkers:<name>_<piece>}) and the look its pieces wear. */
-    public record Set(String name, ResourceLocation look) {
+    /**
+     * One prefab armor set: its name (item ids {@code exile_tinkers:<name>_<piece>}) and the look its pieces wear, or
+     * null to draw as Tinkers' plate armor.
+     */
+    public record Set(String name, @Nullable ResourceLocation look) {
         public ResourceLocation id() {
             return ExileTinkers.id(name);
         }
     }
 
-    /** Immersive Armors' sets carried on as prefabs. Each gimmick is the set's trait. */
+    /**
+     * Immersive Armors' sets carried on as prefabs, and Meadow's cut fur set (#1363: fur-lined, it keeps the cold off,
+     * {@link com.cybersicilian.exile_tinkers.modifier.FurLining}). Each gimmick is the set's trait.
+     */
     public static final List<Set> SETS = List.of(
-            new Set("divine", ResourceLocation.fromNamespaceAndPath("immersive_armors", "divine")));
+            new Set("divine", ResourceLocation.fromNamespaceAndPath("immersive_armors", "divine")),
+            new Set("fur", null));
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileTinkers.MODID);
     private static final List<DeferredItem<ModifiableArmorItem>> PIECES = new ArrayList<>();
@@ -66,6 +74,9 @@ public final class Prefabs {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PrefabPlans.INSTANCE));
         modBus.addListener(Prefabs::creativeTab);
         for (Set set : SETS) {
+            if (set.look() == null) {
+                continue;
+            }
             for (ArmorItem.Type type : ModifiableArmorMaterial.ARMOR_TYPES) {
                 Looks.wornAs(ExileTinkers.id(set.name() + "_" + type.getName()), set.look());
             }

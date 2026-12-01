@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:fur_leggings",
+  "act": 1,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:leggings_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "exile_tinkers:furs"
+    },
+    {
+      "tag": "exile_tinkers:furs"
+    }
+  ]
+}

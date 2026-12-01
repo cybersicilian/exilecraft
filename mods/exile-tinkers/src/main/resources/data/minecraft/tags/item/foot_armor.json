@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_tinkers:divine_boots"
+    "exile_tinkers:divine_boots",
+    "exile_tinkers:fur_boots"
   ]
 }

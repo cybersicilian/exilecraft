@@ -354,6 +354,12 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     - **Loot: legendaries.** The chests and mobs that carried Immersive Armors' pieces carry prefab pieces with
       rolled materials and grade. Until that lands, its loot and mob armor are off (`pack/config/immersive_armors.json`)
       so no hidden piece drops.
+    **Fur (Ian, 1 Dec 2026, #1363): "fur armour returns as a prefab Tinkers piece with a cold-weather trait."**
+    Meadow's cut fur set comes back as the fur prefab (`exile_tinkers:fur_*`): plating, maille and two furs
+    (`#exile_tinkers:furs`: Naturalist fur, polar bear hide) on the assembly bench, Act 1, Tailoring. It is born with
+    **Fur-lined**, whose one verb is keeping you warm in the cold: the wearer can't freeze (`LivingEntity.canFreeze`,
+    as vanilla's leather), so powder snow never freezes them and Exile Core's whiteouts count them kept warm and build
+    no frost. One piece is enough. It draws as Tinkers' plate armor; Meadow's fur model is not carried over.
 11. **Ultimine reach from Mining (#932).** FTB Ultimine's own limit stays 3 blocks; the Mining skill adds to it
     through Ultimine's `max_blocks_modifier` attribute: 8 blocks at level 30, 16 at 45, 24 at 60, 32 at 70, 48 at 85,
     64 at 99 (`libs/exile-rules/.../skills/UltimineRange.java`). A sensible default; the steps are the numbers to tune.
@@ -4157,3 +4163,7 @@ Ian answered the content pass's question cards on 1 Dec 2026.
    upgrades roll the base ones. What goes with the cut: the Advanced jukebox's twelve-disc playlist, the Advanced
    pump's placing and taking fluids in the world, and the Advanced tool swapper's filters; their base upgrades stay.
    Filter size growing with Tailoring (the issue's suggestion) is not built: a fixed size keeps the piece lean.
+4. **Fur armour returns as a prefab (#1363).** Built as gear call 10's fur set above: Tinkers plate born with
+   **Fur-lined** (the wearer can't freeze, which is also how Exile Core's whiteout tells who is kept warm), from
+   `#exile_tinkers:furs` (Naturalist's fur, Garnished's polar bear hide) at the assembly bench, Act 1, Tailoring 5.
+   Meadow's four fur pieces point at it.

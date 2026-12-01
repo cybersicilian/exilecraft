@@ -1,0 +1,17 @@
+{
+  "output": "exile_tinkers:fur_helmet",
+  "act": 1,
+  "skill": "tailoring",
+  "parts": [
+    "tconstruct:helmet_plating",
+    "tconstruct:maille"
+  ],
+  "fittings": [
+    {
+      "tag": "exile_tinkers:furs"
+    },
+    {
+      "tag": "exile_tinkers:furs"
+    }
+  ]
+}
