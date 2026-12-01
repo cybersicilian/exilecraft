@@ -4895,8 +4895,11 @@ them unless they carried a vanilla compass. Calls:
    so the pack's own Act 1 compass (`exile_core:brass_compass`) showed no bar and no location tag. It now takes
    `#exile_core:survey/compass` too, so any compass that counts for the survey counts here. The rule stays Ian's
    (2026-11-29): words on the HUD only on the compass bar, only while a compass is carried; no title card (#247).
-   **Ian, 2026-12-01, asked whether a new place's name should show briefly on arrival without a compass: "Keep
-   compass-only".** Without a compass a find is the bell and the Ledger's quill mark; don't propose an arrival card.
+   **Ian, 2026-12-01, asked whether a new place's name should show briefly on arrival without a compass: first "Keep
+   compass-only", then "it should show briefly, and we should have that compass top bar".** So without a compass,
+   arriving somewhere shows the location tag alone (no card) for about four seconds, then it fades; each name at most
+   once a minute. With a compass, the bar and the tag stay up as before. Same words in the same spot either way, not a
+   title card.
 2. **The Ledger's Places lists the land beside the buildings.** It read only the landmark record (landmarks, villages);
    it now reads `exile_wilderness:places` too, one log newest first, each place's kind ("Fells", "River", "Tor") and,
    in its tooltip, the region it lies in. A new region or river notes the Ledger like a new landmark. Kept one log

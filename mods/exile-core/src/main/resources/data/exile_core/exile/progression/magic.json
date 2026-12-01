@@ -213,6 +213,365 @@
       "change": "hide"
     },
     {
+      "id": "hexalia:air_node",
+      "act": 1,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 5,
+      "station": "hexalia:ritual_table"
+    },
+    {
+      "id": "hexalia:athame",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:bloomwrap_boots",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:bloomwrap_hat",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:bloomwrap_leggings",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:bloomwrap_robes",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:bogshade_boots",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:bottled_moth",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brambleguard_salve",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_arachnid_grace",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_bloodlust",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_daybloom",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_gravebloom",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_hollow_silence",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_homestead",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_siphon",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_slimewalker",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:brew_of_spikeskin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:briar_sickle",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:celestial_bloom",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:censer",
+      "act": 1,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 5
+    },
+    {
+      "id": "hexalia:chillberries",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:cinderhew",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:dreamshroom",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:earth_node",
+      "act": 1,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 5,
+      "station": "hexalia:ritual_table"
+    },
+    {
+      "id": "hexalia:fire_node",
+      "act": 1,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 5,
+      "station": "hexalia:ritual_table"
+    },
+    {
+      "id": "hexalia:galeberries",
+      "act": 4,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:ghost_fern",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:ghostveil",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:kelpweave_blade",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:ladle",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:lavender",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:lotus_flower",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:mandrake",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:menders_salve",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:moonweave_bindings",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:moonweave_footwraps",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:moonweave_hood",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:moonweave_mantle",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:mortar_and_pestle",
+      "act": 0,
+      "change": "keep",
+      "skill": "alchemy",
+      "level": 1
+    },
+    {
+      "id": "hexalia:mutavis",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "hexalia:nesting_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:potted_lavender",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:rabbage",
+      "act": 1,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:ritual_table",
+      "act": 1,
+      "change": "keep",
+      "skill": "arcana",
+      "level": 5
+    },
+    {
+      "id": "hexalia:rootshaper",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:rustic_bottle",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:saltsprout",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:silk_fiber",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:silk_moth_spawn_egg",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:silkweave_bindings",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:silkweave_footwraps",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:silkweave_hood",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:silkweave_mantle",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:silkworm",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:silkworm_cocoon",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:siren_kelp",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:small_cauldron",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "hexalia:spirit_bloom",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:sunfire_tomato",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
+      "id": "hexalia:thornbow",
+      "act": -1,
+      "change": "merge"
+    },
+    {
+      "id": "hexalia:water_node",
+      "act": 1,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 5,
+      "station": "hexalia:ritual_table"
+    },
+    {
+      "id": "hexalia:witchweed",
+      "act": 0,
+      "change": "keep",
+      "skill": "foraging",
+      "level": 1
+    },
+    {
       "id": "irons_lib:player_statue",
       "act": -1,
       "change": "cut"

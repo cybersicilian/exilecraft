@@ -630,8 +630,8 @@ from the seed alone, so nothing is saved and every player sees the same map.
 - **Players see it.**
   - Stepping into a region, onto a river or lake, or into a village for the first time records it on the player and
     rings the low arrival bell, the same way landmark discovery does; coming back rings it again (#518). There is no
-    title card (#247): the compass bar's location tag says where you are (below), and the map and the Ledger read
-    the record.
+    title card (#247): the compass bar's location tag says where you are (below), and without a compass the tag
+    shows for a few seconds on arriving; the map and the Ledger read the record.
   - Places nest. A landmark, village, peak or river lies in a region: its record keeps the region (`in`), and the
     location tag names the innermost place first ("Hazelwyndcombe", with "Hazelwynd Fell" beneath).
   - Climbing within 24 blocks of a region's peak finds the peak.
@@ -690,6 +690,11 @@ from the seed alone, so nothing is saved and every player sees the same map.
   brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
   The server sends it as a `PlaceSync` payload when it changes.
 - Outside the overworld the card swings, as a compass does there, and marks nothing.
+- **Without a compass** (Ian, 2026-12-01: "it should show briefly, and we should have that compass top bar"): no card,
+  but the location tag alone shows where it would sit under it for four seconds when you arrive somewhere, then fades
+  over one and a half. Arriving means a name comes into the sync that wasn't there a moment ago (a region, river, lake,
+  village, landmark or landform walked into), and the same name pops at most once a minute, so walking a riverbank
+  doesn't flash the river. Leaving a place for the one round it is not arriving. (`PlaceSync.arrived`, `CompassBar.brief`.)
 - This is the one exception to the pack's "no words on the HUD" rule (`docs/feedback.md`), at Ian's request.
 
 ## Maps and the atlas

@@ -241,25 +241,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bundle",
-          "weight": 7,
-          "conditions": [
-            {
-              "condition": "minecraft:value_check",
-              "value": {
-                "type": "minecraft:score",
-                "target": {
-                  "type": "minecraft:fixed",
-                  "name": "%BUNDLE"
-                },
-                "score": "tr.bundle"
-              },
-              "range": 1
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:lead",
           "weight": 7
         }
@@ -437,25 +418,6 @@
           "type": "minecraft:item",
           "name": "minecraft:saddle",
           "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bundle",
-          "weight": 7,
-          "conditions": [
-            {
-              "condition": "minecraft:value_check",
-              "value": {
-                "type": "minecraft:score",
-                "target": {
-                  "type": "minecraft:fixed",
-                  "name": "%BUNDLE"
-                },
-                "score": "tr.bundle"
-              },
-              "range": 1
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -662,25 +624,6 @@
           "type": "minecraft:item",
           "name": "minecraft:saddle",
           "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bundle",
-          "weight": 7,
-          "conditions": [
-            {
-              "condition": "minecraft:value_check",
-              "value": {
-                "type": "minecraft:score",
-                "target": {
-                  "type": "minecraft:fixed",
-                  "name": "%BUNDLE"
-                },
-                "score": "tr.bundle"
-              },
-              "range": 1
-            }
-          ]
         },
         {
           "type": "minecraft:item",
@@ -911,25 +854,6 @@
           "type": "minecraft:item",
           "name": "minecraft:saddle",
           "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bundle",
-          "weight": 7,
-          "conditions": [
-            {
-              "condition": "minecraft:value_check",
-              "value": {
-                "type": "minecraft:score",
-                "target": {
-                  "type": "minecraft:fixed",
-                  "name": "%BUNDLE"
-                },
-                "score": "tr.bundle"
-              },
-              "range": 1
-            }
-          ]
         },
         {
           "type": "minecraft:item",

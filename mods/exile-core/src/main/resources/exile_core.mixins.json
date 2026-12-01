@@ -80,6 +80,7 @@
     "FishingHookAccess",
     "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
+    "RetiredBrewingStandMixin",
     "RetiredHopperMixin",
     "TwilightPortalLitMixin",
     "RecipeManagerRulesMixin",

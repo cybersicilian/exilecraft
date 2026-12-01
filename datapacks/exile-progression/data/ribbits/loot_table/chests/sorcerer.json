@@ -108,19 +108,6 @@
           "type": "minecraft:item",
           "weight": 1,
           "name": "minecraft:air"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "potion_contents": "minecraft:strong_leaping"
-              }
-            }
-          ],
-          "name": "minecraft:potion"
         }
       ],
       "conditions": [
@@ -263,19 +250,6 @@
           "type": "minecraft:item",
           "weight": 1,
           "name": "minecraft:air"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "potion_contents": "minecraft:strong_leaping"
-              }
-            }
-          ],
-          "name": "minecraft:potion"
         }
       ],
       "conditions": [
@@ -418,19 +392,6 @@
           "type": "minecraft:item",
           "weight": 1,
           "name": "minecraft:air"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "potion_contents": "minecraft:strong_leaping"
-              }
-            }
-          ],
-          "name": "minecraft:potion"
         }
       ],
       "conditions": [
@@ -600,19 +561,6 @@
           "type": "minecraft:item",
           "weight": 1,
           "name": "minecraft:air"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "potion_contents": "minecraft:strong_leaping"
-              }
-            }
-          ],
-          "name": "minecraft:potion"
         }
       ],
       "conditions": [
@@ -805,19 +753,6 @@
           "type": "minecraft:item",
           "weight": 1,
           "name": "minecraft:air"
-        },
-        {
-          "type": "minecraft:item",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "potion_contents": "minecraft:strong_leaping"
-              }
-            }
-          ],
-          "name": "minecraft:potion"
         }
       ],
       "conditions": [

@@ -8650,45 +8650,10 @@
       "level": 1
     },
     {
-      "id": "exile_core:blood_mushroom_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:blood_mushroom_cap",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:blood_mushroom_cap_center",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:blood_mushroom_sapling",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:blood_mushroom_seed",
       "act": 4,
       "change": "keep",
       "skill": "farming"
-    },
-    {
-      "id": "exile_core:blood_slime_wart",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:bloodshroom_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:bloodshroom_sapling",
-      "act": 0,
-      "change": "keep"
     },
     {
       "id": "exile_core:bloodshroom_seed",
@@ -8837,26 +8802,6 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:crystal_crabapple_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:crystal_crabapple_fruit",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:crystal_crabapple_leaves",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:crystal_crabapple_sapling",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:crystal_crabapple_seed",
       "act": 1,
       "change": "keep",
@@ -8946,11 +8891,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_core:earth_slime_leaves",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:ebony_branch",
       "act": 0,
       "change": "hide"
@@ -8996,21 +8936,6 @@
       "act": 6,
       "change": "keep",
       "skill": "farming"
-    },
-    {
-      "id": "exile_core:ender_slime_leaves",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:enderbark_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:enderbark_sapling",
-      "act": 0,
-      "change": "keep"
     },
     {
       "id": "exile_core:enderbark_seed",
@@ -9233,16 +9158,6 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:greenheart_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:greenheart_sapling",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:greenheart_seed",
       "act": 0,
       "change": "keep",
@@ -9317,66 +9232,16 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:ichor_slime_wart",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:ichorshroom_sapling",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:ichorshroom_seed",
       "act": 4,
       "change": "keep",
       "skill": "farming"
     },
     {
-      "id": "exile_core:indigo_mushroom_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:indigo_mushroom_cap",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:indigo_mushroom_cap_center",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:indigo_mushroom_sapling",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:indigo_mushroom_seed",
       "act": 4,
       "change": "keep",
       "skill": "farming"
-    },
-    {
-      "id": "exile_core:ink_mushroom_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:ink_mushroom_cap",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:ink_mushroom_cap_center",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:ink_mushroom_sapling",
-      "act": 0,
-      "change": "keep"
     },
     {
       "id": "exile_core:ink_mushroom_seed",
@@ -9599,26 +9464,6 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:mushgloom_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:mushgloom_cap",
-      "act": 5,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:mushgloom_cap_center",
-      "act": 5,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:mushgloom_sapling",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:mushgloom_seed",
       "act": 4,
       "change": "keep",
@@ -9805,26 +9650,6 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:puff_mushroom_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:puff_mushroom_cap",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:puff_mushroom_cap_center",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:puff_mushroom_sapling",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:puff_mushroom_seed",
       "act": 4,
       "change": "keep",
@@ -9948,31 +9773,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_core:rooty_blood_earth_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_blood_ender_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_blood_ichor_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_blood_sky_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_blood_vanilla_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:rooty_coarse_deepsoil",
       "act": 0,
       "change": "keep"
@@ -9988,36 +9788,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_core:rooty_earth_earth_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_earth_ender_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_earth_ichor_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_earth_sky_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_earth_slime_dirt",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_earth_vanilla_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:rooty_echo_soil",
       "act": 0,
       "change": "keep"
@@ -10028,97 +9798,7 @@
       "change": "keep"
     },
     {
-      "id": "exile_core:rooty_ender_earth_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ender_ender_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ender_ichor_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ender_sky_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ender_slime_dirt",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ender_vanilla_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:rooty_frozen_deepturf_block",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ichor_earth_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ichor_ender_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ichor_ichor_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ichor_sky_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ichor_slime_dirt",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_ichor_vanilla_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_sky_earth_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_sky_ender_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_sky_ichor_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_sky_sky_slime_grass",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_sky_slime_dirt",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:rooty_sky_vanilla_slime_grass",
       "act": 0,
       "change": "keep"
     },
@@ -10164,11 +9844,6 @@
       "change": "hide"
     },
     {
-      "id": "exile_core:sky_slime_leaves",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:skyroot_branch",
       "act": 0,
       "change": "hide"
@@ -10188,16 +9863,6 @@
       "act": 5,
       "change": "keep",
       "skill": "farming"
-    },
-    {
-      "id": "exile_core:slime_skyroot_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:slime_skyroot_sapling",
-      "act": 0,
-      "change": "keep"
     },
     {
       "id": "exile_core:slime_skyroot_seed",
@@ -10253,11 +9918,6 @@
       "change": "hide"
     },
     {
-      "id": "exile_core:stripped_bloodshroom_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
       "id": "exile_core:stripped_blue_archwood_branch",
       "act": 0,
       "change": "hide"
@@ -10279,11 +9939,6 @@
     },
     {
       "id": "exile_core:stripped_coconut_palm_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:stripped_crystal_crabapple_branch",
       "act": 0,
       "change": "hide"
     },
@@ -10313,11 +9968,6 @@
       "change": "hide"
     },
     {
-      "id": "exile_core:stripped_enderbark_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
       "id": "exile_core:stripped_fan_palm_branch",
       "act": 0,
       "change": "hide"
@@ -10339,11 +9989,6 @@
     },
     {
       "id": "exile_core:stripped_green_archwood_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:stripped_greenheart_branch",
       "act": 0,
       "change": "hide"
     },
@@ -10399,11 +10044,6 @@
     },
     {
       "id": "exile_core:stripped_skyroot_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:stripped_slime_skyroot_branch",
       "act": 0,
       "change": "hide"
     },
@@ -10499,6 +10139,11 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:thieves_mango_fruit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:thieves_mango_leaves",
       "act": 0,
       "change": "keep"
@@ -10573,26 +10218,6 @@
       "skill": "farming"
     },
     {
-      "id": "exile_core:veil_mushroom_branch",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "exile_core:veil_mushroom_cap",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:veil_mushroom_cap_center",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_core:veil_mushroom_sapling",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_core:veil_mushroom_seed",
       "act": 4,
       "change": "keep",
@@ -10632,6 +10257,60 @@
     {
       "id": "exile_core:wigglewood_seed",
       "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_bayberry_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_durian_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_fig_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_hawthorn_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_lychee_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_mango_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_mangosteen_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_peach_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wild_pear_seed",
+      "act": 0,
       "change": "keep",
       "skill": "farming"
     },
@@ -10698,6 +10377,91 @@
     {
       "id": "exile_wilderness:atlas",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:bayberry_wood",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -10772,6 +10536,91 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:durian_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:durian_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:echo_ore",
       "act": 6,
       "change": "keep"
@@ -10784,6 +10633,91 @@
     {
       "id": "exile_wilderness:enderite_ore",
       "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fig_wood",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -10817,7 +10751,522 @@
       "change": "hide"
     },
     {
+      "id": "exile_wilderness:hawthorn_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:hawthorn_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:latex",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:log_strap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:lychee_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mango_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:mangosteen_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:peach_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:pear_wood",
       "act": 0,
       "change": "keep"
     },
@@ -10970,6 +11419,96 @@
     },
     {
       "id": "exile_wilderness:rushlight",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_bayberry_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_bayberry_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_durian_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_durian_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_fig_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_fig_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_hawthorn_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_hawthorn_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_lychee_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_lychee_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_mango_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_mango_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_mangosteen_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_mangosteen_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_peach_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_peach_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_pear_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_pear_wood",
       "act": 0,
       "change": "keep"
     },

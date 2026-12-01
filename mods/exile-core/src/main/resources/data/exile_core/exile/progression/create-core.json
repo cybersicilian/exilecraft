@@ -14305,16 +14305,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_commons:garnet_bead",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_commons:garnet_bead_pile",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_commons:diamond_bead",
       "act": 0,
       "change": "keep"
@@ -14325,12 +14315,12 @@
       "change": "keep"
     },
     {
-      "id": "exile_commons:sapphire_bead",
+      "id": "exile_commons:garnet_bead",
       "act": 0,
       "change": "keep"
     },
     {
-      "id": "exile_commons:sapphire_bead_pile",
+      "id": "exile_commons:garnet_bead_pile",
       "act": 0,
       "change": "keep"
     },
@@ -14341,6 +14331,16 @@
     },
     {
       "id": "exile_commons:outpost_deed",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:sapphire_bead",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_commons:sapphire_bead_pile",
       "act": 0,
       "change": "keep"
     },
