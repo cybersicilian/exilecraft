@@ -107,17 +107,17 @@
     {
       "id": "apotheosis:gems/blood",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/cast_time",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/cooldown",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/core/ballast",
@@ -187,42 +187,42 @@
     {
       "id": "apotheosis:gems/ender",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/evocation",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/fire",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/holy",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/ice",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/intelligent",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/lightning",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/nature",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/overworld/earth",
@@ -242,12 +242,12 @@
     {
       "id": "apotheosis:gems/spell_resist",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/summoning",
       "act": 3,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "apotheosis:gems/the_end/endersurge",
@@ -1255,6 +1255,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:bayberry_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bayberry_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:birch_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -1477,6 +1487,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:durian_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:durian_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ebony_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -1523,6 +1543,16 @@
     },
     {
       "id": "exile_core:fan_palm_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fig_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fig_crate",
       "act": 0,
       "change": "keep"
     },
@@ -1584,6 +1614,16 @@
     {
       "id": "exile_core:haunted_crate",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hawthorn_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hawthorn_crate",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -1675,6 +1715,36 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:lychee_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:lychee_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mango_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mango_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mangosteen_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:mangosteen_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:mangrove_crafting_stump",
       "act": 1,
       "change": "keep"
@@ -1753,6 +1823,26 @@
     },
     {
       "id": "exile_core:palm_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:peach_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:peach_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pear_crafting_stump",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pear_crate",
       "act": 0,
       "change": "keep"
     },
@@ -2096,14 +2186,94 @@
       "change": "hide"
     },
     {
+      "id": "exile_tinkers:athame",
+      "act": 0,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:bark_strip",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:bloomwrap_boots",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:bloomwrap_hat",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:bloomwrap_leggings",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:bloomwrap_robes",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:bogshade_boots",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:brass_horn",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:briar_sickle",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:carving",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_tinkers:chakram",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:cinderhew",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:cordage",
@@ -2183,6 +2353,14 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:ghostveil",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:gun_barrel",
       "act": 1,
       "change": "keep",
@@ -2207,6 +2385,14 @@
       "act": 1,
       "change": "keep",
       "skill": "smithing"
+    },
+    {
+      "id": "exile_tinkers:kelpweave_blade",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:knapping_surface",
@@ -2269,14 +2455,118 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:lute",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:mace",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:moonweave_bindings",
+      "act": 4,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:moonweave_footwraps",
+      "act": 4,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:moonweave_hood",
+      "act": 4,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:moonweave_mantle",
+      "act": 4,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 20,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:plant_fibre",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:quarterstaff",
+      "act": 0,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
       "id": "exile_tinkers:rawhide_strip",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:rootshaper",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:silkweave_bindings",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:silkweave_footwraps",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:silkweave_hood",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:silkweave_mantle",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:sling",
+      "act": 0,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:spear",
@@ -2292,6 +2582,22 @@
       "change": "keep",
       "skill": "smithing",
       "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:thornbow",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:throwing_knife",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:tool/spear/blocking",
@@ -2320,6 +2626,14 @@
       "skill": "smithing",
       "level": 5,
       "station": "tconstruct:tinker_station"
+    },
+    {
+      "id": "exile_tinkers:whip",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:wing_membrane",

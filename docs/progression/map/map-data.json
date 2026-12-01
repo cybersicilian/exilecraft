@@ -1237,9 +1237,33 @@
    "material": "Emerald",
    "act": 2,
    "acts": "2",
-   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8)",
+   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and the Earth socket gem, cut from four emeralds (gemstones.md). Never money (rule 8)",
    "where": "gear, world",
    "status": "ok (Ian, 2026-11-29)"
+  },
+  {
+   "material": "Ruby (red corundum)",
+   "act": 2,
+   "acts": "2",
+   "role": "The gain medium: every laser emitter takes a ruby rod ground on the lapidary wheel (Act 7, #1516); synthetic ruby by flame fusion from Act 8. Also the Warlord socket gem",
+   "where": "machine, gear",
+   "status": "ok (Ian, 2026-12-01)"
+  },
+  {
+   "material": "Sapphire (blue corundum)",
+   "act": 2,
+   "acts": "2",
+   "role": "The beam window: sapphire glass lets a laser beam through unburnt, so a beam can enter a sealed room (Act 7, #1516). Also the Guardian socket gem",
+   "where": "machine, gear",
+   "status": "ok (Ian, 2026-12-01)"
+  },
+  {
+   "material": "Corundum, the other seven colours",
+   "act": 2,
+   "acts": "2",
+   "role": "Socket gems only, one verb each (padparadscha, yellow, green, indigo, violet, white and black star sapphire, gems.md); the crystal blocks, panes and lamps are decor",
+   "where": "gear, world",
+   "status": "ok (Ian, 2026-12-01)"
   },
   {
    "material": "Starsteel",
@@ -1346,6 +1370,14 @@
    "status": "ok (its coin role is gone)"
   },
   {
+   "material": "Osmium",
+   "act": 8,
+   "acts": "8",
+   "role": "Open (#1507). Ingots since 2026-12-01 (Ian, #1494): washed out of crushed raw platinum, 1 in 4; melts and casts as Tinkers' molten osmium",
+   "where": "-",
+   "status": "open: needs its verb"
+  },
+  {
    "material": "Uranium",
    "act": 8,
    "acts": "8",
@@ -1373,7 +1405,7 @@
    "material": "Aluminium",
    "act": 9,
    "acts": "9",
-   "role": "Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4",
+   "role": "Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 (its molten fluid, kept at Act 9 since #1494, casts ingots only, not parts)",
    "where": "machine",
    "status": "ok"
   },
@@ -7661,6 +7693,13 @@
      "from": "butterflies:silk",
      "via": "part",
      "what": "silk for the cobweb and the silk idol",
+     "known": false,
+     "optional": false
+    },
+    {
+     "from": "exile_tinkers:assembly",
+     "via": "part",
+     "what": "Hexalia's gear: twenty Tinkers prefabs built from its nodes, herbs and silk (the athame bleeds resin and carves the ritual brazier)",
      "known": false,
      "optional": false
     }
@@ -15028,7 +15067,7 @@
    "name": "Create's melt and pour",
    "pillar": "make",
    "act": 1,
-   "role": "Every metal the pack melts (30) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt.",
+   "role": "Every metal the pack melts (42) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. 10 Tinkers alloys mix from their fluids too, each at the heat that keeps it at or after its act.",
    "gap": "",
    "takes": [
     {
@@ -27571,27 +27610,27 @@
    "mods": 242
   },
   "ledger": {
-   "rows": 23394,
+   "rows": 23470,
    "byChange": {
-    "keep": 10875,
+    "keep": 10905,
     "loot": 526,
     "cut": 5558,
-    "hide": 2365,
-    "hook": 546,
-    "merge": 848,
+    "hide": 2343,
+    "hook": 560,
+    "merge": 868,
     "retag": 50,
-    "recipe": 1544,
+    "recipe": 1578,
     "config": 85,
     "gate": 839,
     "worldgen": 158
    },
    "byActChange": {
     "1": {
-     "keep": 2037,
+     "keep": 2058,
      "hook": 81,
      "merge": 218,
      "hide": 400,
-     "recipe": 372,
+     "recipe": 376,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
@@ -27602,8 +27641,8 @@
     "2": {
      "loot": 67,
      "merge": 71,
-     "keep": 1158,
-     "recipe": 117,
+     "keep": 1157,
+     "recipe": 119,
      "hook": 33,
      "hide": 38,
      "worldgen": 14,
@@ -27614,8 +27653,8 @@
     "4": {
      "loot": 142,
      "merge": 88,
-     "recipe": 189,
-     "keep": 1012,
+     "recipe": 197,
+     "keep": 1020,
      "worldgen": 13,
      "hook": 29,
      "hide": 92,
@@ -27628,7 +27667,7 @@
      "keep": 648,
      "hide": 150,
      "retag": 3,
-     "recipe": 75,
+     "recipe": 83,
      "config": 13,
      "gate": 85,
      "hook": 36,
@@ -27637,8 +27676,8 @@
     },
     "8": {
      "loot": 25,
-     "keep": 407,
-     "recipe": 48,
+     "keep": 410,
+     "recipe": 52,
      "gate": 141,
      "hide": 138,
      "worldgen": 19,
@@ -27650,13 +27689,12 @@
     },
     "cut": {
      "cut": 5546,
-     "hide": 19,
-     "merge": 6
+     "merge": 26
     },
     "0": {
      "hide": 1147,
-     "hook": 67,
-     "keep": 3768,
+     "hook": 68,
+     "keep": 3776,
      "merge": 192,
      "loot": 50,
      "config": 23,
@@ -27667,9 +27705,9 @@
      "worldgen": 37
     },
     "3": {
-     "keep": 1007,
+     "keep": 994,
      "merge": 59,
-     "hook": 32,
+     "hook": 45,
      "recipe": 148,
      "gate": 112,
      "hide": 203,
@@ -27680,10 +27718,10 @@
      "retag": 10
     },
     "6": {
-     "keep": 298,
+     "keep": 300,
      "retag": 1,
      "loot": 28,
-     "recipe": 46,
+     "recipe": 50,
      "worldgen": 6,
      "hide": 7,
      "gate": 22,
@@ -27706,10 +27744,10 @@
     },
     "9": {
      "hook": 74,
-     "recipe": 32,
-     "keep": 146,
+     "recipe": 36,
+     "keep": 148,
      "retag": 1,
-     "hide": 39,
+     "hide": 36,
      "gate": 142,
      "merge": 31
     },
@@ -27790,14 +27828,14 @@
      "4": 7
     },
     "create-core": {
-     "0": 158,
+     "0": 164,
      "1": 305,
-     "2": 162,
+     "2": 160,
      "4": 107,
-     "5": 37,
+     "5": 35,
      "3": 12,
      "7": 13,
-     "8": 10,
+     "8": 8,
      "6": 4
     },
     "create-power": {
@@ -27887,16 +27925,16 @@
      "8": 3
     },
     "gear": {
-     "1": 156,
-     "0": 303,
-     "4": 82,
-     "8": 39,
+     "1": 177,
+     "0": 307,
+     "4": 90,
+     "8": 41,
      "3": 53,
-     "2": 47,
-     "5": 46,
-     "6": 18,
+     "2": 48,
+     "5": 48,
+     "6": 20,
      "7": 7,
-     "9": 20,
+     "9": 19,
      "10": 1
     },
     "goety": {
@@ -27953,7 +27991,7 @@
      "2": 40,
      "8": 10,
      "5": 51,
-     "0": 23,
+     "0": 22,
      "6": 7,
      "3": 10,
      "7": 3,
@@ -27963,13 +28001,14 @@
     "materials": {
      "0": 44,
      "3": 40,
-     "9": 39,
+     "9": 43,
      "7": 48,
-     "8": 25,
-     "5": 27,
-     "2": 48,
-     "1": 130,
-     "4": 30
+     "8": 32,
+     "5": 35,
+     "2": 50,
+     "1": 134,
+     "4": 38,
+     "6": 4
     },
     "nature": {
      "0": 446,
