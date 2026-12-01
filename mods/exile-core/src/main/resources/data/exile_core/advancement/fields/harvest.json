@@ -19,9 +19,8 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "pickup",
-        "match": "#c:crops",
-        "count": 32
+        "trigger": "exile_core:replant",
+        "count": 16
       }
     }
   },

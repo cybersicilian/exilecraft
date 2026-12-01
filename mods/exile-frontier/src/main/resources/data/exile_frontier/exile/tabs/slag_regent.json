@@ -7,7 +7,8 @@
     "exile_frontier:slag_regent/aether",
     "exile_frontier:slag_regent/aether_dungeons",
     "exile_frontier:slag_regent/rails",
-    "exile_frontier:slag_regent/dead_king"
+    "exile_frontier:slag_regent/dead_king",
+    "exile_frontier:slag_regent/storm_night"
   ],
   "required": [
     "exile_frontier:slag_regent/regent",

@@ -65,6 +65,9 @@ public final class FoodClient {
             case ROTTEN -> ChatFormatting.DARK_RED;
         };
         event.getToolTip().add(Component.translatable("exile_core.food.stage." + stage.name().toLowerCase(Locale.ROOT)).withStyle(colour));
+        if (event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) {
+            event.getToolTip().add(Component.translatable("exile_core.food.salted").withStyle(ChatFormatting.GRAY));
+        }
         if (stamp.grade() > 0) {
             event.getToolTip().add(Component.translatable("exile_core.food.grade", stamp.grade()).withStyle(ChatFormatting.AQUA));
         }

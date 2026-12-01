@@ -434,6 +434,20 @@
           "match": "horseman:copper_horn"
         }
       ]
+    },
+    "blood_moon": {
+      "parent": "first_night",
+      "required": false,
+      "icon": "minecraft:clock",
+      "title": "The red moon",
+      "description": "Tonight the moon came up the colour of a wound, and everything in the dark came with it. If I'm still here at dawn, I'll have earned the morning.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "enhancedcelestials:blood_moon|enhancedcelestials:super_blood_moon"
+        }
+      ]
     }
   }
 }

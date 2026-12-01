@@ -23,26 +23,16 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "sereneseasons:calendar",
-        "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:skill",
-      "conditions": {
-        "skill": "farming",
-        "level": 10
+        "trigger": "exile_core:in_season",
+        "count": 8
       }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ]
   ]
 }

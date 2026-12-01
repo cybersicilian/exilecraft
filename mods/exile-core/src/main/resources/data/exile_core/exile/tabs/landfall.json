@@ -20,7 +20,8 @@
     "exile_core:landfall/roof",
     "exile_core:landfall/bandage",
     "exile_core:landfall/grave",
-    "exile_core:landfall/ride"
+    "exile_core:landfall/ride",
+    "exile_core:landfall/blood_moon"
   ],
   "required": [
     "exile_core:landfall/awake",

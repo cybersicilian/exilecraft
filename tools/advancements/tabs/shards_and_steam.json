@@ -102,8 +102,14 @@
         {
           "kind": "raw",
           "trigger": "minecraft:hero_of_the_village"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:event_survived",
+          "match": "exile_legends:hollowed_muster"
         }
-      ]
+      ],
+      "any": true
     }
   }
 }
