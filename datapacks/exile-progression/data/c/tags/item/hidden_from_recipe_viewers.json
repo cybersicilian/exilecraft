@@ -36418,6 +36418,10 @@
       "required": false
     },
     {
+      "id": "minetorio:radar",
+      "required": false
+    },
+    {
       "id": "minetorio:rail",
       "required": false
     },
@@ -50907,6 +50911,10 @@
     },
     {
       "id": "terra_curio:power_glove",
+      "required": false
+    },
+    {
+      "id": "terra_curio:radar",
       "required": false
     },
     {

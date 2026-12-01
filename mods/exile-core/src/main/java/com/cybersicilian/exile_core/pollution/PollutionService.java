@@ -41,6 +41,8 @@ public final class PollutionService implements PollutionAccess {
     private final Map<ResourceKey<Level>, Map<Long, LevelChunk>> loaded = new ConcurrentHashMap<>();
     /** Last sampled land rate (air per minute) of chunks that hold air, per level. */
     private final Map<ResourceKey<Level>, Map<Long, Double>> land = new ConcurrentHashMap<>();
+    /** The nests the last step found, per level, for the radar to read ({@link NestRadar}). */
+    private final Map<ResourceKey<Level>, List<BlockPos>> found = new ConcurrentHashMap<>();
 
     /** How many leaves down from the top of a column one withering reaches (a crown's top layers, not the tree). */
     static final int WITHER_DEPTH = 4;
@@ -59,6 +61,7 @@ public final class PollutionService implements PollutionAccess {
     void clear() {
         loaded.clear();
         land.clear();
+        found.clear();
     }
 
     public boolean isTracked(ServerLevel level, BlockPos pos) {
@@ -72,6 +75,12 @@ public final class PollutionService implements PollutionAccess {
         Map<Long, LevelChunk> m = loaded.get(level.dimension());
         return m == null ? 0 : m.size();
     }
+
+    /**
+     * Where the table's nests stood at the last step in the level's ticking chunks (empty before the first step, with
+     * pollution off, or with no {@code nests} rows). Up to one step old: a reader checks the block is still a nest.
+     */
+    public List<BlockPos> nests(ServerLevel level) { return found.getOrDefault(level.dimension(), List.of()); }
 
     /** The air each chunk's emitters add in one step (negative where scrubbers win). */
     public Map<Long, Double> emission(ServerLevel level) {
@@ -110,6 +119,7 @@ public final class PollutionService implements PollutionAccess {
         AirModel.Params p = PollutionTable.INSTANCE.model();
         List<BlockPos> nests = new ArrayList<>();
         Map<Long, Double> emitted = scan(level, nests);
+        found.put(level.dimension(), List.copyOf(nests));
         data.addCumulative(AirEvolution.emitted(emitted));
         Map<Long, Double> next = AirModel.step(data.air(), emitted, k -> p.perStep(landRate(level, k)), p);
         Map<Long, Double> rates = land.get(level.dimension());

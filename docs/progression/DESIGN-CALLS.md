@@ -3925,3 +3925,43 @@ Ian, on the miners that read real ore (#1271): "Player picks the ore", not the c
    unloaded producer, and survives the daily rescan; if the ground stops offering it, the miner falls back to the
    commonest (and returns to the pick if it comes back). Each kind's own count sets its pace. The ground still never
    drains, and one miner still reads a patch.
+
+## One radar: Create Things and Misc's (2026-11-30)
+
+The pack had three radars: Terra Curio's worn radar (`terra_curio:radar`, enemies near you, a bat drop at Act 1),
+Create Things and Misc's handheld radar (`create_things_and_misc:radar`) and MineTorio's radar block
+(`minetorio:radar`, brought back at Act 4 that morning to mark biter nests on its map; call 2 of "MineTorio's bot
+network and base defence return" above). Asked whether to keep MineTorio's (#1336), Ian answered: "Let's merge all
+the radars together please. Let's use Create Things and Misc's as the base."
+
+1. **Create Things and Misc's radar is the one radar.** Read from the jar: it is a handheld item, not a contraption
+   part. Used, it makes every living thing within 25 blocks glow for 3 s, on a 25 s cooldown. That already covers
+   biters, raiders and the Warden. The ledger had two rows for it (Act 3 workbench and Act 6 engineering bench); they
+   are one row now.
+2. **It finds nests (MineTorio's verb).** Exile Core's `pollution/NestRadar` hooks the same use (NeoForge's
+   `RightClickItem`, so no mixin and no fork). It points at the 3 nearest nests within 7 chunks, MineTorio's reach.
+   Each nest gets a cue mark and a dial 4 blocks out in its direction, fuller the nearer, with the nest in its face.
+   There is no text: the feedback is diegetic (`docs/feedback.md`). With MineTorio loaded, the pulse also charts the
+   loaded chunks in that reach onto MineTorio's map (`MapData.chartAround`, by reflection, pinned to beta.112), so the
+   artillery remote and turrets see the nests. It finds nests from the list the pollution step already keeps
+   (`PollutionService.nests`, from `PollutionTable`'s `nests` rows): it never scans and never runs per tick. With
+   pollution off, the radar still lights entities but finds no nests. The math is `exile-rules` `world/RadarSweep`,
+   with a unit test.
+3. **It comes at Act 4, on quartz.** Nests must be findable at Act 4, but the jar's recipe asked for an Act 6
+   vibration mechanism (sculk). The radar now has MineTorio's parts in a 4x2 big-grid recipe at the workbench,
+   Engineering 22: iron plates, nether quartz (the pulse), copper wire, an electron tube and a display board
+   (`tools/progression/big_recipes/create_things_and_misc.json`). The vibration mechanism and brass speaker stay at
+   Act 6. The warden tab's "Listening back" now asks you to craft the vibration mechanism, not the radar.
+4. **The worn radar's verb folds in.** "Enemies near you" is what the handheld pulse does: on demand from Act 4,
+   where the worn radar did it always from Act 1. That lean choice adds no worn readout or HUD panel. The worn radar
+   merges into the handheld radar, and bats no longer drop it. The owner is Act 4 and made, not dropped, so it is not
+   swapped into the bat's drop.
+5. **The R.E.K. 3000 is two parts.** A combination joins worn accessories, and the handheld radar is not one. The
+   combo is now the life form analyzer (the host) and the tally counter, the creature readout. It keeps its name,
+   cost and place in the PDA chain.
+6. **MineTorio's radar is cut** (merge into the handheld radar). Its recipe and big-grid spec are gone, and the
+   removal rule lists it again. The artillery targeting remote takes Create Things and Misc's radar.
+7. **Not merged: other jobs.** Weather2's forecast radar shows storms (weather, Act 3). CelesTech's star radar and
+   surveillance radar find stars (space, Act 9). Neither finds creatures or nests, so they stay as they are.
+
+In-game check: #1353.

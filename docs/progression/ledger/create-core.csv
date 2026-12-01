@@ -740,7 +740,7 @@ create_things_and_misc,create_things_and_misc:oak_sail,Oak Sail,item,1,Engineeri
 create_things_and_misc,create_things_and_misc:obsidian_sand_paper,Obsidian Sand Paper,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 create_things_and_misc,create_things_and_misc:portable_whistle,Portable Whistle,item,2,Engineering 10; its recipe's materials (Act 2),exile:workbench,engineering,10,keep,none,,
 create_things_and_misc,create_things_and_misc:powdered_obsidian_block,Powdered Obsidian Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:workbench,engineering,22,keep,none,,
-create_things_and_misc,create_things_and_misc:radar,Radar,item,3,Engineering 15; its recipe's materials (Act 3),exile:workbench,engineering,15,keep,none,,
+create_things_and_misc,create_things_and_misc:radar,Radar,item,4,Engineering 22; nether quartz's pulse (Act 4),exile:workbench,engineering,22,keep,none,,"verb: the pack's one radar (DESIGN-CALLS ""One radar"", 2026-11-30): used, it lights every living thing within 25 blocks for 3 s (25 s cooldown) and points at the 3 nearest biter nests within 7 chunks with a mark and dial each, charting them on MineTorio's map (Exile Core NestRadar); it absorbs the worn radar (terra_curio:radar) and MineTorio's radar (minetorio:radar); ring 4 recipe (#700)"
 create_things_and_misc,create_things_and_misc:ramboutan_sail,Ramboutan Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:workbench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:redsing,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:redsing_1,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:workbench,engineering,1,keep,none,,
@@ -798,7 +798,6 @@ create_things_and_misc,create_things_and_misc:crimson_sail,,item,4,Engineering 2
 create_things_and_misc,create_things_and_misc:warped_sail,,item,4,Engineering 22; Warped planks (Nether),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:vibration_mechanism,,item,6,Engineering 38; Amethyst and sculk (Act 6),exile:engineering_bench,engineering,38,keep,none,,
 create_things_and_misc,create_things_and_misc:incomplete_vibration_mechanism,,item,6,Engineering 38; ,exile:engineering_bench,engineering,38,keep,none,,
-create_things_and_misc,create_things_and_misc:radar,,item,6,Engineering 38; Vibration mechanism,exile:engineering_bench,engineering,38,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_speaker,,item,5,Engineering 30; Vibration mechanism,exile:engineering_bench,engineering,30,keep,none,,paced: material-acts
 create_things_and_misc,create_things_and_misc:*sing*,,item,4,Engineering 22; Train signs (decor),exile:workbench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:train_buffer,,item,4,Engineering 22; Train decor,exile:workbench,engineering,22,keep,none,,paced: material-acts

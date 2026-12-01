@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-kept (factory-sim, #1146; its generator tools/progression/generators/minetorio/gen_minetorio.py is retired): every MineTorio recipe but the kept pieces'. The bot network and base defence came back on 2026-11-30 (Ian), so their ids are no longer removed; their recipes are the data pack's, at the same ids.",
+  "_comment": "Hand-kept (factory-sim, #1146; its generator tools/progression/generators/minetorio/gen_minetorio.py is retired): every MineTorio recipe but the kept pieces'. The bot network and base defence came back on 2026-11-30 (Ian), so their ids are no longer removed; their recipes are the data pack's, at the same ids. The radar is removed again: Create Things and Misc's is the pack's one radar (DESIGN-CALLS \"One radar\", 2026-11-30).",
   "remove": [
     "minetorio:accumulator",
     "minetorio:advanced_circuit",
@@ -143,6 +143,7 @@
     "minetorio:productivity_module_3",
     "minetorio:pump",
     "minetorio:pumpjack",
+    "minetorio:radar",
     "minetorio:rail",
     "minetorio:rail_chain_signal",
     "minetorio:rail_signal",
