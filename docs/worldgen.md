@@ -420,7 +420,9 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   edges. Each cell belongs to one ring, chosen from its centre's distance with a per-cell offset, so ring borders
   wander and the pattern never repeats. `tools/ring_map.py` draws it for any seed.
 - **What a ring does to a column.** Oceans, rivers, beaches and caves always pass through, so coasts and caves follow
-  the terrain. A land or mountain biome from a later ring is swapped for an allowed biome of the same kind that fits
+  the terrain; so do the biomes in the `rings_pass` tag, which something else seeds (Alex's Caves' cave biomes, stony
+  shores, Spawn's islands; Ian, 2026-12-01: "Biomes can cross rings too; it's just that they should be seeded
+  according to biome"). A land or mountain biome from a later ring is swapped for an allowed biome of the same kind that fits
   its climate and ground (Ian, 2026-11-29: "make sure biome generation follows reasonable tectonics and
   climatology"). A ring allows its own biomes and every inner ring's.
 - **Climate and ground decide the stand-in.** On each start Exile Wilderness samples the climate map (Tectonic's
@@ -461,10 +463,16 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
 - **Every dimension's border is scaled** (Ian, 2026-12-01: "Appropriately scale the other dimensions";
   `DimensionBorders`, data in `data/exile_wilderness/rings/dimensions.json`). Vanilla copies the overworld's border to
   every dimension unscaled; Exile Wilderness listens after that copy and sets each dimension to the overworld's size
-  times its scale, centred on the overworld's centre times the scale, as a disc. A dimension reached through
-  coordinate-mapped portals takes its portal's mapping (the Nether 1/8, so 1,250), so every exit from inside the
-  overworld's disc lands inside its own; one whose content needs more room gets more. Exempt dimensions (pocket rooms,
-  instances and plots placed far out) get no border. The scales and their reasons are in the data file.
+  times its scale, as a disc. A dimension reached through coordinate-mapped portals takes its portal's mapping and
+  follows the overworld's centre: the Nether 1,250, the Undergarden 2,500, the Aether, Otherside and biter dimension
+  10,000, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
+  content needs, round its own origin: the End 4,000, Twilight Forest 1,500 (exile-world sets its coordinate scale to
+  8, as the Nether's; it shipped 0.125, eight times the overworld), the Quiet 1,000, public cyberspace 2,000, the Moon
+  2,500 as a square (Cosmonautics maps landings onto the border square). Dimensions that put rooms or plots far out
+  (factory plots, Iron's pocket rooms, private cyberspace, Neo Vitae's dungeons, deep space, AE2's spatial storage)
+  get no border. Each scale's reason is in the data file. Sable's ship plots, some 20 million blocks out in every
+  level, keep Sable's answer: the disc only narrows vanilla's own square. Cosmonautics' one-time "limit the world
+  border?" prompt is pre-answered in the shipped client config, since its Yes resizes the border to 40,000.
 - **Void beyond the edge.** With `void_beyond_border` (on; Ian, 2026-11-29: "it should just be void beyond that
   radius"), every overworld chunk wholly outside the disc generates empty: no terrain, water, surface, caves,
   structures, features or first mobs, so the world ends in open sky. In a chunk the edge runs through, the columns past

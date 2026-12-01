@@ -53,18 +53,33 @@ DENSE_ATTEMPTS = 2000   # sets expecting this many attempts or more are listed a
 DEFAULT_STEER_Y = 64
 GOLDEN = math.pi * (3 - math.sqrt(5))
 LANDMARK = "exile_wilderness:landmark"
-# dimension -> (disc radius, clear centre): no structure starts within the clear radius
-DISCS = {
-    "minecraft:overworld": (10000, 724),    # the Foundry clearing, 32 chunks on either axis (FoundryClearing.RADIUS)
-    "minecraft:the_nether": (1250, 48),     # the Nether landing, 3 chunks (FoundryClearing.LANDING_RADIUS)
-    "undergarden:undergarden": (2500, 0),
-    "minecraft:the_end": (10000, 1024),     # the main island
-    "aether:the_aether": (10000, 0),
-    "deeperdarker:otherside": (10000, 0),
+# dimension -> clear centre: no structure starts within this radius
+CLEAR = {
+    "minecraft:overworld": 724,         # the Foundry clearing, 32 chunks on either axis (FoundryClearing.RADIUS)
+    "minecraft:the_nether": 48,         # the Nether landing, 3 chunks (FoundryClearing.LANDING_RADIUS)
+    "undergarden:undergarden": 0,
+    "minecraft:the_end": 1024,          # the main island
+    "aether:the_aether": 0,
+    "deeperdarker:otherside": 0,
 }
+
+
+def discs():
+    """dimension -> (disc radius, clear centre): the overworld's world_border times each dimension's scale
+    (rings/dimensions.json, the rules DimensionBorders applies in game)."""
+    radius = json.load(open(RINGS))["world_border"]
+    rules = json.load(open(os.path.join(WILD, "rings", "dimensions.json")))
+    out = {}
+    for dim, clear in CLEAR.items():
+        rule = rules["dimensions"].get(dim, rules["default"])
+        out[dim] = (int(round(radius * rule.get("scale", 1.0))), clear)
+    return out
+
+
+DISCS = discs()
 OWN_PLACEMENT = {"twilightforest:twilight_forest"}  # places its own progression
 PASSING = ["#minecraft:is_ocean", "#minecraft:is_deep_ocean", "#minecraft:is_river", "#minecraft:is_beach",
-           "#c:is_cave", "#c:is_underground"]  # RingBiomeSource.classify: these follow the terrain in every ring
+           "#c:is_cave", "#c:is_underground", "#exile_wilderness:rings_pass"]  # RingBiomeSource.classify: these cross every ring
 DIM_TAGS = {"minecraft:overworld": ["#minecraft:is_overworld", "#c:is_overworld"],
             "minecraft:the_nether": ["#minecraft:is_nether", "#c:is_nether"],
             "minecraft:the_end": ["#minecraft:is_end", "#c:is_end"]}

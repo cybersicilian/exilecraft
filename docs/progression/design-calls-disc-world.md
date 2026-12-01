@@ -43,6 +43,29 @@ with four lines:
 7. **The server's pregen is a circle round the Foundry** (radius 1,728, the same 37,000 chunks as the old square,
    worked from the centre out). The host's own world still has no pregen; that was a proposal Ian didn't take up.
 
+8. **Each dimension's border** (`rings/dimensions.json`, each entry with its reason). Portal-mapped dimensions take
+   their portal's mapping: the Nether 1,250, the Undergarden 2,500, the Aether, the Otherside and the biter
+   dimension 10,000. Others take what their content needs, round their own origin: the End 4,000 (a 3,000-block band
+   past the main island), the Quiet 1,000, public cyberspace 2,000, the Moon 2,500 as a square (its landings map onto
+   the border square). Factory plots, Iron's pocket rooms, private cyberspace, Neo Vitae's rift dungeons, deep space
+   and AE2's spatial storage put rooms far out, so they get no border; under the old unscaled square, factory plot 20
+   and the second cyberspace owner were already past it.
+9. **Twilight Forest maps 1:8, as the Nether.** It shipped at coordinate scale 0.125, so the forest was the
+   overworld times 8 and every portal past 1,250 out landed on its edge. Now the overworld's disc maps onto 1,250 of
+   the forest's 1,500, which holds all its progression. Portals linked in an older world keep their old pairs.
+10. **Cosmonautics' "limit the world border?" prompt is pre-answered** in the shipped client config: its Yes resized
+    the clicking player's border to 40,000.
+11. **Sable's ship plots are left alone.** Sable keeps them some 20 million blocks out in every level and widens the
+    border's answer there; the disc only narrows vanilla's own square, so its answer stands.
+
 ## Structure distribution
 
-DIMENSIONS_AND_SPREAD_PENDING
+12. **Sparse mod structures get guaranteed, even placement** (`tools/worldgen/structure_spread.py`). A set expecting
+    fewer than 8 placement attempts in the area it may stand in becomes landmark placement, its copies spread evenly
+    by area and steered toward its biomes. Four today: Iron's citadel, the Nether devil and Nova's Nether structures
+    (the Nether's disc is small), and the shrine tower. Most modded spacings give hundreds of attempts in the disc, so
+    nothing else needed it; weighting by biome cover and thinning the densest sets is #1549.
+13. **Biomes cross rings when something else seeds them** (Ian: "Biomes can cross rings too; it's just that they
+    should be seeded according to biome"). The `rings_pass` tag (Alex's Caves' six cave biomes, stony shores, Spawn's
+    islands) was in the data but never read; the ring source now passes those biomes as it passes oceans and caves,
+    so their own seeding places them. Where Alex's Caves' biomes sit on the act ladder is #1550.

@@ -12,6 +12,10 @@ import org.spongepowered.asm.mixin.injection.At;
  * Makes a border with the disc on (DiscBorder) answer for its inscribed circle: in-bounds checks (block use and
  * placement, spawning, portal searches), the distance to the edge (border damage and warning) and the clamp a portal
  * exit or a teleport is pulled back by. Allocation-free: these are asked often.
+ *
+ * <p>The disc only narrows vanilla's square. Where vanilla's own geometry puts a point outside the square but the
+ * answer says inside, another mod widened it (Sable keeps its ship plots some 20 million blocks out, in every level)
+ * and the answer is left as it came.
  */
 @Mixin(WorldBorder.class)
 public abstract class DiscBorderMixin implements DiscBorder {
@@ -30,18 +34,22 @@ public abstract class DiscBorderMixin implements DiscBorder {
 
     @ModifyReturnValue(method = "isWithinBounds(DDD)Z", at = @At("RETURN"))
     private boolean exile$withinDisc(boolean square, double x, double z, double margin) {
-        return square && (!exile$disc || DiscBorder.inside((WorldBorder) (Object) this, x, z) + margin > 0);
+        if (!square || !exile$disc || !exile$inSquare(x, z, margin)) {
+            return square;
+        }
+        return DiscBorder.inside((WorldBorder) (Object) this, x, z) + margin > 0;
     }
 
     @ModifyReturnValue(method = "getDistanceToBorder(DD)D", at = @At("RETURN"))
     private double exile$distanceToDisc(double square, double x, double z) {
-        return exile$disc ? Math.min(square, DiscBorder.inside((WorldBorder) (Object) this, x, z)) : square;
+        return exile$disc && exile$inSquare(x, z, 0)
+                ? Math.min(square, DiscBorder.inside((WorldBorder) (Object) this, x, z)) : square;
     }
 
     @ModifyReturnValue(method = "clampToBounds(DDD)Lnet/minecraft/core/BlockPos;", at = @At("RETURN"))
     private BlockPos exile$clampToDisc(BlockPos square, double x, double y, double z) {
         WorldBorder self = (WorldBorder) (Object) this;
-        if (!exile$disc) {
+        if (!exile$disc || !exile$inSquare(square.getX() + 0.5, square.getZ() + 0.5, 0)) {
             return square;
         }
         double cx = self.getCenterX();
@@ -55,5 +63,13 @@ public abstract class DiscBorderMixin implements DiscBorder {
         }
         double k = Math.max(0, r) / d;
         return BlockPos.containing(cx + dx * k, y, cz + dz * k);
+    }
+
+    /** Vanilla's own square test, whatever the answer says. */
+    @Unique
+    private boolean exile$inSquare(double x, double z, double margin) {
+        WorldBorder self = (WorldBorder) (Object) this;
+        return x >= self.getMinX() - margin && x < self.getMaxX() + margin
+                && z >= self.getMinZ() - margin && z < self.getMaxZ() + margin;
     }
 }

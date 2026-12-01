@@ -20,19 +20,22 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
  * Every dimension's border, scaled from the overworld's (Ian, 2026-12-01: "Appropriately scale the other
  * dimensions"). Vanilla copies the overworld's border to every dimension unscaled; this listens after vanilla's copy
  * and sets each dimension to the overworld's size times its scale from data/exile_wilderness/rings/dimensions.json,
- * centred on the overworld's centre times that scale, as a disc (DiscBorder). The scale of a dimension reached through
- * coordinate-mapped portals is its portal's mapping, so every exit from inside the overworld's disc lands inside its
- * own; one whose content needs more room gets more. Exempt dimensions (pocket rooms, instances, plots placed far
- * out) get no border at all. Nothing is saved: vanilla keeps only the overworld's border, and every start re-derives.
+ * as a disc (DiscBorder). The scale of a dimension reached through coordinate-mapped portals is its portal's mapping,
+ * so every exit from inside the overworld's disc lands inside its own; one whose content needs more room gets more.
+ * Its centre follows the overworld's (vanilla's level border divides the stored centre by the dimension's coordinate
+ * scale, so the overworld's own centre is stored), or sits at the origin ("centre": "origin") where the dimension's
+ * content is laid out round its own (0, 0). A dimension that maps the border square itself keeps vanilla's square
+ * ("shape": "square"). Exempt dimensions (pocket rooms, instances, plots placed far out) get no
+ * border at all. Nothing is saved: vanilla keeps only the overworld's border, and every start re-derives.
  */
 public final class DimensionBorders {
     static final ResourceLocation CONFIG = ExileWilderness.id("rings/dimensions.json");
     /** Vanilla's own border size, i.e. none. */
     private static final double NO_BORDER = 5.9999968E7;
 
-    /** One dimension's rule: its scale from the overworld, or exempt. */
-    record Rule(double scale, boolean exempt) {
-        static final Rule SAME = new Rule(1.0, false);
+    /** One dimension's rule: its scale from the overworld and whether it sits at the origin, or exempt. */
+    record Rule(double scale, boolean exempt, boolean origin, boolean square) {
+        static final Rule SAME = new Rule(1.0, false, false, false);
     }
 
     private static volatile Map<ResourceLocation, Rule> rules = Map.of();
@@ -83,14 +86,18 @@ public final class DimensionBorders {
             border.setSize(NO_BORDER);
             return;
         }
-        border.setCenter(overworld.getCenterX() * rule.scale(), overworld.getCenterZ() * rule.scale());
+        if (rule.origin()) {
+            border.setCenter(0, 0);
+        } else {
+            border.setCenter(overworld.getCenterX(), overworld.getCenterZ());
+        }
         if (overworld.getLerpRemainingTime() > 0) {
             border.lerpSizeBetween(overworld.getSize() * rule.scale(), overworld.getLerpTarget() * rule.scale(),
                     overworld.getLerpRemainingTime());
         } else {
             border.setSize(Math.min(NO_BORDER, overworld.getSize() * rule.scale()));
         }
-        ((DiscBorder) border).exile$setDisc(true);
+        ((DiscBorder) border).exile$setDisc(!rule.square());
     }
 
     private static Rule rule(ServerLevel level) {
@@ -121,7 +128,9 @@ public final class DimensionBorders {
     private static Rule parse(JsonObject o) {
         boolean exempt = o.has("exempt") && o.get("exempt").getAsBoolean();
         double scale = o.has("scale") ? o.get("scale").getAsDouble() : 1.0;
-        return new Rule(scale, exempt);
+        boolean origin = o.has("centre") && "origin".equals(o.get("centre").getAsString());
+        boolean square = o.has("shape") && "square".equals(o.get("shape").getAsString());
+        return new Rule(scale, exempt, origin, square);
     }
 
     /** Re-applies every dimension after any change to the overworld's border (vanilla's copy runs first). */

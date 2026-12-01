@@ -1,0 +1,79 @@
+{
+  "_comment": "Each dimension's world border, scaled from the overworld's (Ian, 2026-12-01: 'Appropriately scale the other dimensions'; DimensionBorders, docs/worldgen.md 'The world in rings'). scale: the share of the overworld's size (its disc is 10,000 round the Foundry, so 0.125 is 1,250). A dimension reached through coordinate-mapped portals takes the portal's mapping, so every exit from inside the overworld's disc lands inside its own; one placed by its content takes what the content needs. centre: 'follow' (default; the overworld's centre through vanilla's coordinate scale) or 'origin' (the dimension's own 0, 0). shape: 'disc' (default) or 'square' (vanilla's square, for a dimension that maps the square itself). exempt: no border at all, for dimensions that put rooms, plots or instances far out. Dimensions not listed take 'default'. _why says where each number comes from.",
+  "default": {
+    "scale": 1.0,
+    "_why": "Unlisted dimensions (Ars Nouveau's planarium jars, made at runtime round their own origin) keep the overworld's disc, as vanilla gives them its square."
+  },
+  "dimensions": {
+    "minecraft:the_nether": {
+      "scale": 0.125,
+      "_why": "Nether portals map 1:8 (coordinate_scale 8): the image of the overworld's disc, 1,250."
+    },
+    "undergarden:undergarden": {
+      "scale": 0.25,
+      "_why": "Undergarden portals map 1:4 (coordinate_scale 4): 2,500."
+    },
+    "twilightforest:twilight_forest": {
+      "scale": 0.15,
+      "centre": "origin",
+      "_why": "Twilight Forest's portal takes the dimension type's coordinate scale, which exile-world sets to 8 (it shipped 0.125, so the forest was the overworld times 8 and every portal past 1,250 out piled up on its edge). Its progression (key biomes, landmarks on the 256-block grid, a Naga and a Lich site) lies within about 1,460 of its origin: 1,500."
+    },
+    "minecraft:the_end": {
+      "scale": 0.4,
+      "centre": "origin",
+      "_why": "No coordinate mapping (the portal lands at 100, 49, 0; gateways exit 768 to 1,280 out). The outer End starts about 1,024 out; 4,000 leaves a 3,000-block band for End cities (about 270 placement cells), Moog's ships and enderite."
+    },
+    "aether:the_aether": {
+      "scale": 1.0,
+      "_why": "Aether portals and falling out are 1:1."
+    },
+    "deeperdarker:otherside": {
+      "scale": 1.0,
+      "_why": "Otherside portals are 1:1."
+    },
+    "minetorio:biter_dimension": {
+      "scale": 1.0,
+      "_why": "Gates keep x and z, and the far gate is built at the same x and z: 1:1."
+    },
+    "exile_scp:the_quiet": {
+      "scale": 0.1,
+      "centre": "origin",
+      "_why": "A breach arrives at a fixed point near the origin and the way home returns to where you left; the town fills every chunk and nothing is placed by distance. 1,000 is room to get lost in."
+    },
+    "cyberspace:public_cyberspace_dimension": {
+      "scale": 0.2,
+      "centre": "origin",
+      "_why": "A flat plane entered at the origin, with no content placed by distance: 2,000."
+    },
+    "rocketnautics:moon": {
+      "scale": 0.25,
+      "centre": "origin",
+      "shape": "square",
+      "_why": "Landing from orbit maps the moon's face onto the border square (0.5 of its size over the planet's radius), so the border must be real and square. The overworld's disc times the moon's radius over the planet's (750,000 / 3,000,000) keeps the same block scale: 2,500 each way."
+    },
+    "exile_core:factory": {
+      "exempt": true,
+      "_why": "Factory plots stand 512 apart along x (128 a row), so plot 20 is already 10,240 out."
+    },
+    "irons_spellbooks:pocket_dimension": {
+      "exempt": true,
+      "_why": "Pocket rooms stand 256 apart along z; Iron's swaps in a border that never refuses anything."
+    },
+    "cyberspace:cyberspace_dimension": {
+      "exempt": true,
+      "_why": "Each terminal's private region is 8,192 apart; the third owner's would start 16,512 out."
+    },
+    "neovitae:dungeon": {
+      "exempt": true,
+      "_why": "Rift dungeons spiral out in 1,000-block steps; dungeon 362 is 10,000 out."
+    },
+    "rocketnautics:deep_space": {
+      "exempt": true,
+      "_why": "Each craft above the transfer height gets an instance laid out far along x and z; the mod draws its own walls."
+    },
+    "ae2:spatial_storage": {
+      "exempt": true,
+      "_why": "Spatial plots on a 512-block grid; AE2 never gave it the overworld's border."
+    }
+  }
+}

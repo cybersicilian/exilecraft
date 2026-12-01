@@ -557,6 +557,10 @@ file = "config/rightclickharvest.json5"
 hash = "3b24a0a102084fb06c33f2bf8e231d4b2438c36c95161102dd5092f62ed4ec5d"
 
 [[files]]
+file = "config/rocketnautics-client.toml"
+hash = "e16d9a8fa95d99da45f1e6dc644a8da523dc3dd39a65940639c6f8db7ac6a8c7"
+
+[[files]]
 file = "config/rusticdelight-common.toml"
 hash = "665d686c1db45d75f9929547ca3578bbdf72244c6d0abfdc0fa7b8f2c9681b95"
 
