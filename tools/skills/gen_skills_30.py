@@ -61,7 +61,7 @@ STATS = {
     "foraging": [("foraging.yield", "forage"), ("foraging.net_catch", "net catch chance")],
     "hunting": [("hunting.yield", "hide and meat from game"), ("hunting.notice", "game notices you later")],
     "arcana": [("arcana.resonance_output", "Resonance machine output"), ("arcana.crystal_growth", "crystal growth speed")],
-    "farming": [("farming.yield", "crop yield"), ("farming.breeding", "crop breeding success")],
+    "farming": [("farming.yield", "crop and animal yield"), ("farming.breeding", "crop breeding success")],
 }
 STATIONS = {
     "gunsmithing": "Assembly bench, gunsmith's vise",
@@ -73,12 +73,14 @@ TRAINED = {
     "arcana": "Running Resonance machines, growing focus crystals, inscribing spell pages and writing spellcraft circles",
     "farming": "Planting in a crop's climate range, harvesting, and breeding crops and trees",
     "channeling": "Casting with staves, wands and tomes, and spellcraft circles",
-    "summoning": "Commanding constructs, whips and sentries in a fight",
+    "summoning": "Commanding constructs, whips, sentries and a warband of clay soldiers in a fight: a hostile your "
+                 "minion kills pays you",   # #1050
 }
 # Fixed unlocks the draft changes in place for a skill otherwise kept (level: new text, or None to drop it).
 UNLOCK_EDITS = {
     "arcana": {45: "ring 5", 60: "read a found wand's deck without unravelling it"},
     "farming": {1: "crops", 20: "see each crop's climate range in the field", 30: None, 60: None},
+    "summoning": {1: "one construct, and a warband of four clay soldiers (one more every ten levels)"},   # #1050
 }
 # Old-file nodes a "(carried)" cell names, where the name alone is ambiguous or was renamed.
 CARRIED_FROM = {"Beam": ("channeling", "overchannel")}
@@ -247,6 +249,12 @@ def trained_from(body, skill):
     return t[0].upper() + t[1:]
 
 
+def edited_unlocks(unlocks, edits):
+    """Old unlocks with UNLOCK_EDITS applied: a level's text replaced, or the unlock dropped for None."""
+    return [dict(u, text=edits.get(u["level"], u["text"])) for u in unlocks
+            if not (u["level"] in edits and edits[u["level"]] is None)]
+
+
 def doc(skill, area, trained, stations, bonuses, unlocks, branches):
     name = skill.capitalize()
     return {
@@ -282,15 +290,14 @@ def build():
         elif skill in ("channeling", "summoning"):   # moves and bonus kept; branches rewritten
             d = json.loads(json.dumps(old[skill]))
             d["trained_by"] = TRAINED[skill]
+            d["unlocks"] = edited_unlocks(d["unlocks"], UNLOCK_EDITS.get(skill, {}))
             d["branches"] = branches_from(sec[skill], skill, by_name, moved)
             files[skill] = d
         elif skill in ("arcana", "farming"):
             d = json.loads(json.dumps(old[skill]))
             d["trained_by"] = TRAINED[skill]
             d["bonuses"] = bonuses_from(sec[skill], skill)
-            edits = UNLOCK_EDITS[skill]
-            d["unlocks"] = [dict(u, text=edits.get(u["level"], u["text"])) for u in d["unlocks"]
-                            if not (u["level"] in edits and edits[u["level"]] is None)]
+            d["unlocks"] = edited_unlocks(d["unlocks"], UNLOCK_EDITS[skill])
             d["branches"] = branches_from(sec[skill], skill, by_name, moved)
             files[skill] = d
         else:

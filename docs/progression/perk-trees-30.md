@@ -93,7 +93,8 @@ hand. Flat bonus: +50% healing; +30% ward strength.
 
 ### Summoning
 
-Constructs, whips and sentries. Fixed unlocks and flat bonus unchanged. Bard leaves for Performance, and Keeper
+Constructs, whips, sentries and a warband of clay soldiers (#1050: level 1 adds four, one more every ten
+levels; a hostile your minion kills pays you). Other fixed unlocks and the flat bonus unchanged. Bard leaves for Performance, and Keeper
 (sentries, from level 70) takes its place.
 
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
@@ -208,7 +209,7 @@ is likely to lie in land you haven't surveyed. Everything else is unchanged.
 ### Farming (changed)
 
 Crops, soil, and crop and tree breeding. Animals, bees and foraging leave. The fixed unlock at 20 changes to "see each
-crop's climate range in the field" (pens and skeps go to Husbandry). Flat bonus: +25% crop yield; +20% crop
+crop's climate range in the field" (pens and skeps go to Husbandry). Flat bonus: +25% crop and animal yield (#744); +20% crop
 breeding success.
 
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |

@@ -473,3 +473,11 @@ Ian declined the question card, so the recommended defaults stand. Each is rever
    place the knockdown odds are shown.
 4. **#1232, classic trapdoors stay vanilla-wood only:** Every Compat's Chipped module stays off, which keeps the 8 GB
    budget (#1047).
+
+## Lane skills26: skill generator inputs, Field Repair, Overclock, Percussive Maintenance (30 Nov, late)
+
+1. **#1276, the generator follows what shipped:** `gen_skills_30.py`'s inputs now carry the hand edits, so a rerun
+   keeps them: Farming's yield tooltip "crop and animal yield" (#744, in `STATS` and the draft), Summoning's clay
+   warband in `trained_by` and its level-1 unlock (#1050, through `TRAINED` and `UNLOCK_EDITS`, which now applies to
+   Summoning too), and Engineering's Dual Patterns icon, Create's mechanical crafter (#959, in `legacy21/_icons.json`).
+   The Fleetmaster drop (#1154) was already in the inputs.
