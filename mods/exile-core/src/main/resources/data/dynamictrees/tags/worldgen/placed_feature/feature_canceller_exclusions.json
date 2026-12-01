@@ -1,23 +1,9 @@
 {
-  "_comment": "Static trees the pack keeps on purpose; Dynamic Trees' cancellers (its own, dtterralith's and Exile Core's trees/exile_core) skip these placed features. Fruit trees: the orchard is the one tree Dynamic Trees doesn't grow, and wild fruit trees are the first scion from Act 0 (DESIGN-CALLS, fruit trees and grafting; lemon #661); cinnamon and nut trees are crop trees under the same call, and the only source of cinnamon and nuts (#1235). Rubber: a wild-only jungle tree tapped with a bowl (DESIGN-CALLS, rubber trees, #7). Archwood: Ars Nouveau's only source of archwood until it has a Dynamic Trees species (#812). Every entry needs a reason here and a line in docs/progression/DESIGN-CALLS.md.",
+  "_comment": "Static trees the pack keeps on purpose; Dynamic Trees' cancellers (its own, dtterralith's and Exile Core's trees/exile_core) skip these placed features. Archwood: Ars Nouveau's only source of archwood until it has a Dynamic Trees species (#812). Bananas: Fish of Thieves' banana is a herb, not a tree (exile_core:banana_plants_*, #812). The fruit, lemon, cinnamon, nut and rubber trees it kept are Dynamic Trees species now (Ian, 30 Nov 2026: \"All dynamic, orchards too\"; dt_woods/*.json). Every entry needs a reason here and a line in docs/progression/DESIGN-CALLS.md.",
   "replace": false,
   "values": [
-    { "id": "fruitsdelight:tree/bayberry_tree", "required": false },
-    { "id": "fruitsdelight:tree/durian_tree", "required": false },
-    { "id": "fruitsdelight:tree/fig_tree", "required": false },
-    { "id": "fruitsdelight:tree/hawberry_tree", "required": false },
-    { "id": "fruitsdelight:tree/kiwi_tree", "required": false },
-    { "id": "fruitsdelight:tree/lychee_tree", "required": false },
-    { "id": "fruitsdelight:tree/mango_tree", "required": false },
-    { "id": "fruitsdelight:tree/mangosteen_tree", "required": false },
-    { "id": "fruitsdelight:tree/orange_tree", "required": false },
-    { "id": "fruitsdelight:tree/peach_tree", "required": false },
-    { "id": "fruitsdelight:tree/pear_tree", "required": false },
-    { "id": "fruitsdelight:tree/persimmon_tree", "required": false },
-    { "id": "culturaldelights:lemon_placed", "required": false },
-    { "id": "expandeddelight:cinnamon_tree", "required": false },
-    { "id": "garnished:nut_tree_placed", "required": false },
-    { "id": "exile_wilderness:rubber_tree", "required": false },
-    { "id": "ars_nouveau:placed_dense_archwoods", "required": false }
+    { "id": "ars_nouveau:placed_dense_archwoods", "required": false },
+    { "id": "exile_core:banana_plants_island", "required": false },
+    { "id": "exile_core:banana_plants_sparse_jungle", "required": false }
   ]
 }

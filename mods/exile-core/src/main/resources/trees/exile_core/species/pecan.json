@@ -1,0 +1,16 @@
+{
+  "family": "exile_core:nut",
+  "leaves_properties": "exile_core:pecan",
+  "primitive_sapling": "garnished:pecan_sapling",
+  "lang_overrides": {
+    "species": "Pecan",
+    "seed": "Pecan Seed"
+  },
+  "tapering": 0.4,
+  "signal_energy": 10.0,
+  "up_probability": 1,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.7,
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.5
+}

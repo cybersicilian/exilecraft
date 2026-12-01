@@ -1,0 +1,16 @@
+{
+  "family": "exile_core:nut",
+  "leaves_properties": "exile_core:peanut",
+  "primitive_sapling": "garnished:peanut_sapling",
+  "lang_overrides": {
+    "species": "Peanut",
+    "seed": "Peanut Seed"
+  },
+  "tapering": 0.4,
+  "signal_energy": 10.0,
+  "up_probability": 1,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.7,
+  "preferred_climate": "temperate",
+  "climate_tolerance": 0.5
+}

@@ -1,0 +1,28 @@
+{
+  "family": "exile_core:rubber",
+  "leaves_properties": "exile_core:rubber",
+  "lang_overrides": {
+    "species": "Rubber",
+    "seed": "Rubber Seed"
+  },
+  "tapering": 0.2,
+  "signal_energy": 16.0,
+  "up_probability": 3,
+  "lowest_branch_height": 5,
+  "growth_rate": 0.8,
+  "preferred_climate": "tropical",
+  "climate_tolerance": 0.3,
+  "pods": [
+    "exile_core:latex_tap"
+  ],
+  "features": [
+    {
+      "name": "pod",
+      "properties": {
+        "pod": "exile_core:latex_tap",
+        "fruiting_radius": 3,
+        "blocks_per_pod": 6
+      }
+    }
+  ]
+}

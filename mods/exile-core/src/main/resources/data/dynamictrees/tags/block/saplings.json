@@ -2,7 +2,75 @@
   "replace": false,
   "values": [
     {
+      "id": "exile_core:almond_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:avocado_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:bayberry_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:cashew_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:chestnut_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:cinnamon_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:durian_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:fig_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:hawberry_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:hazelnut_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:kiwi_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:lemon_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:lychee_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:macadamia_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:mango_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:mangosteen_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:nut_sapling",
       "required": false
     },
     {
@@ -10,7 +78,47 @@
       "required": false
     },
     {
+      "id": "exile_core:orange_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:peach_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:peanut_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:pear_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:pecan_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:persimmon_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:pistachio_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:rubber_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:thieves_mango_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_core:walnut_sapling",
       "required": false
     },
     {

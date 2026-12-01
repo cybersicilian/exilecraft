@@ -19,8 +19,17 @@ World generation (trees/exile_core/world_gen) and the cancellers stay hand-kept:
 
 dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynamic Trees JSON as is):
   families.<id>: mod, log, stripped_log?, type?, burns? (default true), name (the branch's name), extra?
-  leaves.<id>:   primitive, type?, extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin)
-  species.<id>:  family, leaves, sapling?, name, seed_name?, extra?
+  leaves.<id>:   primitive, type?, model? (the primitive's model when its first blockstate variant is not the plain
+                 leaves), extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin)
+  species.<id>:  family (ours, or another pack's such as "dynamictrees:oak"; then log? names its log, default
+                 minecraft:<name>_log), leaves, sapling?, name, seed_name?, extra?,
+                 fruit? (a fruits entry the species hangs from its leaves), season? (spring, summer, autumn or winter:
+                 when the fruit sets, as a Serene Seasons offset), seed_drop? (an item id its leaves and voluntary
+                 drops give instead of its own seed, or false for none: a grafted tree doesn't come true from seed)
+  fruits.<id>:   item, sprite? (default the item's own), extra?: a Dynamic Trees fruit block <id>_fruit hanging under
+                 the leaves, four ages, the item when ripe (like dynamictrees:apple)
+  pods.<id>:     item?, ages (one per age: null, or {texture, uv, size} a flat patch on the bark), minimum_radius?,
+                 extra?: a Dynamic Trees pod block <id> on thick trunks (like cocoa); no item means no loot
   files.<path>:  any extra file, written as is (palm fronds' models and the like)
 Exit 1 with --check when a written file would change (CI: the table and the resources must agree).
 """
@@ -44,6 +53,10 @@ STICKS = {"type": "minecraft:item", "name": "minecraft:stick", "conditions": [
                   {"function": "minecraft:explosion_decay"}]}
 
 
+SEASON = {"spring": -1.0, "summer": 0.0, "autumn": 1.0, "winter": 2.0}   # Dynamic Trees fruits peaks mid-summer (1.5)
+FRUIT_SIZES = [(2, 1, 0), (3, 3, 0), (5, 5, 0), (5, 5, 1)]   # width, height, stem per age: dynamictrees:apple's
+
+
 def pool(*entries, conditions=None):
     p = {"rolls": 1.0, "bonus_rolls": 0.0, "entries": list(entries)}
     if conditions:
@@ -53,6 +66,36 @@ def pool(*entries, conditions=None):
 
 def table(seq, *pools):
     return {"type": "minecraft:block", "pools": list(pools), "random_sequence": f"{NS}:{seq}"}
+
+
+def seed_entry(drop):
+    """The leaves' seed entry: the species' own seed, another item (seed_drop), or none (seed_drop false)."""
+    if drop is None:
+        return SEED
+    return {"type": "minecraft:item", "name": drop, "conditions": SEED["conditions"]} if drop else None
+
+
+def hanging(size, stem):
+    """A fruit's model: its sprite on two crossed planes hanging from the block's top, like dynamictrees:apple's."""
+    lo, hi, top = 8 - size / 2, 8 + size / 2, 16 - stem
+    rot = {"angle": 45, "axis": "y", "origin": [8, 8, 8], "rescale": True}
+    face = {"uv": [0, 0, 16, 16], "texture": "#fruit"}
+    return {"ambientocclusion": False, "render_type": "minecraft:cutout", "textures": {"particle": "#fruit"},
+            "elements": [{"from": [lo, top - size, 8], "to": [hi, top, 8], "shade": False, "rotation": rot,
+                          "faces": {"north": face, "south": face}},
+                         {"from": [8, top - size, lo], "to": [8, top, hi], "shade": False, "rotation": rot,
+                          "faces": {"east": face, "west": face}}]}
+
+
+def patch(age, radius):
+    """A pod's model at one age on a trunk of one radius: a flat patch on the bark (facing south: the trunk is south)."""
+    if not age:
+        return {"textures": {"particle": "minecraft:block/oak_log"}, "elements": []}
+    (w, h), z = age["size"], 24 - radius - 0.02
+    return {"ambientocclusion": False, "render_type": "minecraft:cutout",
+            "textures": {"particle": age["texture"], "patch": age["texture"]},
+            "elements": [{"from": [8 - w / 2, 8 - h / 2, z], "to": [8 + w / 2, 8 + h / 2, z],
+                          "faces": {"north": {"uv": age["uv"], "texture": "#patch"}}}]}
 
 
 class Jars:
@@ -182,6 +225,7 @@ def build(woods, jars):
             pool({"type": "minecraft:item", "name": "minecraft:stick", "functions": [
                 {"function": "dynamictrees:multiply_sticks_count"}, {"function": "minecraft:explosion_decay"}]})))
 
+    seed_of = {sp["leaves"]: sp["seed_drop"] for sp in species.values() if "seed_drop" in sp}
     leaf_models = {}
     for lid, l in sorted(leaves.items()):
         props = {"primitive_leaves": l["primitive"]}
@@ -190,7 +234,7 @@ def build(woods, jars):
         mod = l.get("mod") or l["primitive"].split(":")[0]
         props = {"only_if_loaded": mod, **props, **l.get("extra", {})}
         put(f"trees/{NS}/leaves_properties/{lid}.json", props)
-        model = jars.state_model(l["primitive"])
+        model = l.get("model") or jars.state_model(l["primitive"])
         leaf_models[lid] = (model, jars.leaves_texture(model, l["primitive"]))
         if not l.get("type"):   # special leaves (palm fronds) bring their own state and models through "files"
             put(f"assets/{NS}/blockstates/{lid}_leaves.json",
@@ -198,22 +242,31 @@ def build(woods, jars):
         tags["block/leaves"].append(f"{NS}:{lid}_leaves")
         extra = [pool(e) for e in l.get("drops", [])]
         not_sheared = [{"condition": "minecraft:inverted", "term": SHEARS_OR_SILK}]
+        seed = seed_entry(seed_of.get(lid))
         put(f"data/{NS}/loot_table/blocks/{lid}_leaves.json", table(
             f"blocks/{lid}_leaves",
             pool({"type": "minecraft:alternatives", "children": [
-                {"type": "minecraft:item", "name": l["primitive"], "conditions": [SHEARS_OR_SILK]}, SEED]}),
+                {"type": "minecraft:item", "name": l["primitive"], "conditions": [SHEARS_OR_SILK]}, *([seed] if seed else [])]}),
             pool(STICKS, conditions=not_sheared), *extra))
-        put(f"data/{NS}/loot_table/trees/leaves/{lid}.json", table(f"trees/leaves/{lid}", pool(SEED), pool(STICKS), *extra))
+        put(f"data/{NS}/loot_table/trees/leaves/{lid}.json",
+            table(f"trees/leaves/{lid}", *([pool(seed)] if seed else []), pool(STICKS), *extra))
 
     for sid, s in sorted(species.items()):
-        f = fams[s["family"]]
-        sp = {"family": f"{NS}:{s['family']}", "leaves_properties": f"{NS}:{s['leaves']}"}
+        ours = ":" not in s["family"]   # else another pack's family (dynamictrees:oak): guard on the leaves' mod
+        log = fams[s["family"]]["log"] if ours else s.get("log", "minecraft:%s_log" % s["family"].split(":")[1])
+        sp = {} if ours else {"only_if_loaded": leaves[s["leaves"]].get("mod") or leaves[s["leaves"]]["primitive"].split(":")[0]}
+        sp.update({"family": f"{NS}:{s['family']}" if ours else s["family"], "leaves_properties": f"{NS}:{s['leaves']}"})
         if s.get("sapling"):
             sp["primitive_sapling"] = s["sapling"]
         sp["lang_overrides"] = {"species": s["name"], "seed": s.get("seed_name", s["name"] + " Seed")}
         sp.update(s.get("extra", {}))
+        if s.get("fruit"):
+            sp["fruits"] = [f"{NS}:{s['fruit']}"]
+            sp["features"] = sp.get("features", []) + [{"name": "fruit", "properties": {"fruit": f"{NS}:{s['fruit']}"}}]
+        if s.get("season"):
+            sp["seasonal_offsets"] = {"fruiting": {"temperate": SEASON[s["season"]], "cold": SEASON[s["season"]]}}
         put(f"trees/{NS}/species/{sid}.json", sp)
-        bark, _ = jars.log_textures(f["log"])
+        bark, _ = jars.log_textures(log)
         _, leaf_tex = leaf_models[s["leaves"]]
         put(f"assets/{NS}/blockstates/{sid}_sapling.json", {"variants": {"": {"model": f"{NS}:block/saplings/{sid}"}}})
         put(f"assets/{NS}/models/block/saplings/{sid}.json", {"parent": "dynamictrees:block/smartmodel/sapling",
@@ -222,11 +275,47 @@ def build(woods, jars):
         put(f"assets/{NS}/models/item/{sid}_seed.json", {"parent": "dynamictrees:item/standard_seed",
                                                           "textures": {"layer0": jars.sprite(s["sapling"]) if s.get("sapling")
                                                                        else "dynamictrees:item/oak_seed"}})
-        put(f"data/{NS}/loot_table/trees/voluntary/{sid}.json", table(f"trees/voluntary/{sid}", pool(
-            {"type": "minecraft:item", "name": f"{NS}:{sid}_seed",
-             "conditions": [{"condition": "dynamictrees:voluntary_seed_drop_chance", "rarity": 1.0}]})))
+        drop = s.get("seed_drop", f"{NS}:{sid}_seed")
+        put(f"data/{NS}/loot_table/trees/voluntary/{sid}.json", table(f"trees/voluntary/{sid}", *([pool(
+            {"type": "minecraft:item", "name": drop,
+             "conditions": [{"condition": "dynamictrees:voluntary_seed_drop_chance", "rarity": 1.0}]})] if drop else [])))
         tags["block/saplings"].append(f"{NS}:{sid}_sapling")
         tags["item/seeds"].append(f"{NS}:{sid}_seed")
+
+    for fid, fr in sorted(woods.get("fruits", {}).items()):
+        block, (ns, name) = f"{fid}_fruit", fr["item"].split(":", 1)
+        put(f"trees/{NS}/fruits/{fid}.json", {"block_registry_name": block, "item_stack": fr["item"], "block_shapes": [
+            {"function": "fruit", "parameters": {"width": w, "height": h, "stem_length": st}} for w, h, st in FRUIT_SIZES],
+            **fr.get("extra", {})})
+        sprite = fr.get("sprite") or jars.model(f"{ns}:item/{name}").get("layer0") or f"{ns}:item/{name}"
+        put(f"assets/{NS}/blockstates/{block}.json", {"variants": {
+            f"age={a}": {"model": f"{NS}:block/fruit/{fid}_age{a}"} for a in range(len(FRUIT_SIZES))}})
+        for a, (w, h, st) in enumerate(FRUIT_SIZES):
+            put(f"assets/{NS}/models/block/fruit/hanging_age{a}.json", hanging(h + 1, st))
+            put(f"assets/{NS}/models/block/fruit/{fid}_age{a}.json",
+                {"parent": f"{NS}:block/fruit/hanging_age{a}", "textures": {"fruit": sprite}})
+        put(f"data/{NS}/loot_table/blocks/{block}.json", table(f"blocks/{block}", pool(
+            {"type": "minecraft:item", "name": fr["item"], "functions": [{"function": "minecraft:explosion_decay"}],
+             "conditions": [{"condition": "minecraft:block_state_property", "block": f"{NS}:{block}",
+                             "properties": {"age": str(len(FRUIT_SIZES) - 1)}}]})))
+
+    for pid, pd in sorted(woods.get("pods", {}).items()):
+        ages, low = pd["ages"], pd.get("minimum_radius", 4)
+        sides = {"south": 0, "west": 90, "north": 180, "east": 270}
+        shape = {"function": "pod", "parameters": {"width": 4, "height": 5, "stem_length": 4, "side_offset": 5}}
+        put(f"trees/{NS}/pods/{pid}.json", {"block_registry_name": pid, **({"item_stack": pd["item"]} if pd.get("item") else {}),
+                                            "max_age": len(ages) - 1, "minimum_radius": low, "block_shapes": {
+            side: [{**shape, "parameters": {**shape["parameters"], "side": side}} for _ in ages] for side in sides},
+            **pd.get("extra", {})})
+        put(f"assets/{NS}/blockstates/{pid}.json", {"variants": {
+            f"age={a},facing={side},radius_offset={r}": {"model": f"{NS}:block/pod/{pid}_age{a}_radius{r}", **({"y": y} if y else {})}
+            for a in range(len(ages)) for side, y in sides.items() for r in range(low, 9)}})
+        for a, age in enumerate(ages):
+            for r in range(low, 9):
+                put(f"assets/{NS}/models/block/pod/{pid}_age{a}_radius{r}.json", patch(age, r))
+        put(f"data/{NS}/loot_table/blocks/{pid}.json", table(f"blocks/{pid}", *([pool(
+            {"type": "minecraft:item", "name": pd["item"], "conditions": [{"condition": "minecraft:block_state_property",
+             "block": f"{NS}:{pid}", "properties": {"age": str(len(ages) - 1)}}]})] if pd.get("item") else [])))
 
     for tag, values in tags.items():   # required: false, so a wood whose mod is absent leaves no broken tag
         put(f"data/dynamictrees/tags/{tag}.json", {"replace": False,

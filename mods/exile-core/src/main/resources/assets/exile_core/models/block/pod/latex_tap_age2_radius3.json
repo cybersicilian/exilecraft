@@ -1,0 +1,33 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "exile_wilderness:block/rubber_log_weeping",
+    "patch": "exile_wilderness:block/rubber_log_weeping"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        5.0,
+        20.98
+      ],
+      "to": [
+        9.5,
+        11.0,
+        20.98
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            8,
+            13,
+            14
+          ],
+          "texture": "#patch"
+        }
+      }
+    }
+  ]
+}

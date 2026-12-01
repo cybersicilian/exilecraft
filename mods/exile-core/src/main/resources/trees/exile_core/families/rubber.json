@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "exile_wilderness",
+  "common_species": "exile_core:rubber",
+  "common_leaves": "exile_core:rubber",
+  "primitive_log": "exile_wilderness:rubber_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Rubber Tree"
+  },
+  "generate_stripped_branch": false
+}
