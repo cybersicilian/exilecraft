@@ -3859,3 +3859,23 @@ glowing critter, spore hazard). Built in Exile Wilderness (`docs/biomes.md`, "Fo
    vanilla's mooshroom renamed and retextured (two mixins put foxfire on its back and in its shear drops).
 5. **Untested.** Compiled only; Ian boots. The climate box (how common the hollows are) and underground Spore Cow
    spawning are the things to watch.
+
+## The flint knife works bare; work shows what it makes (2026-11-30)
+
+Ian, playing Act 0: sticks wouldn't whittle and there was no way to a tool handle. Whittling needs a knife in the
+other hand, the only knives were daggers and swords, and a dagger needs a handle: a loop. The walkthrough and four
+hints still said "two sticks stacked make a handle", a recipe that no longer exists (#390 made handles whittled).
+Ian: "I should be able to knap a flint knife by itself", and "knapping ... doesn't tell me what I'm knapping, just
+shows an outline".
+
+1. **A bare knapped blade is a knife.** `#exile_tinkers:bare_blades` (the small blade) sits in
+   `#exile_tinkers:fibre_cutters`, and through it the carving knives: it cuts fibre 3 in 4 and whittles. Its one verb:
+   the knife you have before any tool. It is not in `#c:tools/knife` (cutting board), which stays the dagger's.
+2. **Finite early.** A bare blade wears through hammerstone wear (`HammerWear.wear`): the first cut splits one off the
+   stack and gives it a durability bar, 96 cuts, then it snaps. Grass cutting doesn't wear it (vanilla only wears
+   damageable tools). Balance is a default, not settled.
+3. **Show, don't tell.** Knapping, carving and the forge's anvil draw the finished part, in the work's material, small
+   and turning above the work (`act0/client/TargetGhost`, synced by `act0/WorkTarget`). No text: the diegetic rule.
+   A Jade line naming the part would be the fallback if the ghost doesn't read.
+4. **Guidance.** Walkthrough steps 8 to 9, the first-stump, knapping-stone and tool-head hints, survivalist guide 4 and
+   the Landfall "edge" advancement now say how a handle is whittled. Compiled only; Ian boots.

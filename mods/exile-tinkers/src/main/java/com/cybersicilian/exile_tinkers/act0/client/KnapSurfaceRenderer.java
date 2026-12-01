@@ -19,7 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Draws a knapping surface: a thin bed of the stone, the chips still on it as little blocks of that stone, and,
- * once a head is chosen, its outline as a pale line around the chips the head keeps (the ghost of the finished piece).
+ * once a head is chosen, its outline as a pale line around the chips the head keeps, and the finished head itself
+ * turning above the stone ({@link TargetGhost}), so it is plain what is being knapped.
  *
  * <p>A struck chip flies (Ian, 2026-11-29: skeuomorphic actions are animated): the renderer remembers the chips it
  * last drew, and a chip that vanishes in a sync is drawn for {@link #FLY_TICKS} more ticks spinning up and out away
@@ -90,6 +91,10 @@ public class KnapSurfaceRenderer implements BlockEntityRenderer<KnapSurfaceBlock
         long mask = surface.patternMask();
         if (mask != 0) {
             outline(pose, buffers.getBuffer(RenderType.lines()), mask, BED + CHIP + 0.004F);
+        }
+        if (surface.getLevel() != null) {
+            TargetGhost.render(surface.target(), BED + CHIP, partialTick, surface.getLevel(), pose, buffers, light,
+                    overlay);
         }
     }
 

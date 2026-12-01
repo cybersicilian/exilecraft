@@ -2,6 +2,7 @@
 
 The path from the cryopod to a bound tool, by hand, with nothing the starting area can't give. Every Tinkers tool and
 weapon but the dagger needs a binding, so the first binding has to come from bare hands in any biome: grass fibre.
+The first handle needs a knife, so the bare knapped blade is one (step 8).
 Each step's first-steps hint (`exile_core/exile/hints/first_steps.json`, Frontier's `wake.json`) points to the next.
 Ledger: `mechanic:exile_tinkers:act0_first_hour` and the binding rows in `docs/progression/ledger/gear.csv`.
 
@@ -14,8 +15,9 @@ Ledger: `mechanic:exile_tinkers:act0_first_hour` and the binding rows in `docs/p
 | 5 | Planks and sticks on the stump | logs | A log makes planks, two planks make four sticks (no fallen sticks in plains: this is where sticks come from) |
 | 6 | Twist cordage | 3 plant fibre | Stump, shapeless. Cordage also ropes **stick posts** (sneak-use a stick on the ground to plant one) into a **stockpile**: four corners roped into a closed rectangle, one cordage per 4 blocks of rope. It also makes a **basket** for loose items and a **bow drill** for fire |
 | 7 | Patterns and a Tinker Station | 2 planks + 2 sticks for six patterns; 2 patterns over 2 planks | Stump, all in the free 2x2 |
-| 8 | Knap a knife blade | a flint (or hard loose rock: andesite, granite, basalt) and any stone to strike with | Sneak-use the flint on a block, pick the knife, strike the chips |
-| 9 | First tool: a dagger | knife blade + tool handle (two sticks stacked) | Tinker Station. **A dagger needs no binding**, so there is no knife-needs-a-binding-needs-a-knife loop. With it grass gives fibre 3 in 4, one or two at a time |
+| 8 | Knap a flint knife | a flint (or hard loose rock: andesite, granite, basalt) and any stone to strike with | Sneak-use the flint on a block, sneak-use again until the knife blade turns above the stone (the part you're making always floats over the work, here, at the carving and on the anvil), strike the chips. **The bare blade is a knife on its own** (`#exile_tinkers:bare_blades`): it cuts grass for fibre 3 in 4 and whittles. It lasts 96 cuts, then snaps |
+| 8a | Whittle a handle | the flint knife and a stick | Knife in one hand, sneak-use the stick on top of a solid block to lay it, then hold use and sweep the blade over the wood outside the handle's outline, each fibre from its outer end inward. A bone carves the same way. Without a knife in the other hand a stick plants a post instead |
+| 9 | First tool: a dagger | a knife blade + the whittled tool handle | Tinker Station. **A dagger needs no binding**, and the bare blade whittled its handle, so nothing loops. The dagger is the lasting knife and the first weapon; knap a second blade if you want to keep a bare one |
 | 10 | First bound tool: a hand axe | knapped axe head + handle + cordage binding (two cordage) | Second flint from the barrels, or a hard loose rock |
 | 11 | Bark strips | bare hands, an axe or any bark-bound tool on a log | Every log stripped sheds one (by hand since step 4); two make a bark binding |
 | 12 | Hunt | the dagger | Adult cows, pigs, sheep, goats, horses, llamas and camels drop one or two **rawhide strips**; two make a rawhide binding. Three hides and cordage make a **hide sack**. Animals that dropped leather drop a **raw hide** instead |
