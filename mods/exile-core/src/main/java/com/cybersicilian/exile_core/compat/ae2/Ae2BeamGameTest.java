@@ -9,8 +9,9 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * AE2's quantum link runs on the beam (#1104). AE2 is in Core's dev run only with {@code -PwithAe2}; without it these
- * pass as skipped, and the bodies ({@link Ae2BeamChecks}, which name AE2's classes) are never loaded.
+ * AE2's quantum link runs on the beam (#1104), and a wiring signal stops its molecular assembler (#1355). AE2 is in
+ * Core's dev run only with {@code -PwithAe2}; without it these pass as skipped, and the bodies ({@link Ae2BeamChecks},
+ * {@link Ae2AssemblerChecks}, which name AE2's classes) are never loaded.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -36,5 +37,10 @@ public final class Ae2BeamGameTest {
     @GameTest(template = "empty")
     public static void spatialPortTakesTheBeam(GameTestHelper helper) {
         if (!skipped(helper)) Ae2BeamChecks.spatialPortTakesTheBeam(helper);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void assemblerStopsOnASignal(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2AssemblerChecks.stopsOnASignal(helper);
     }
 }
