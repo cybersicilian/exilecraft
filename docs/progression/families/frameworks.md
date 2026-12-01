@@ -136,6 +136,13 @@ bulk. In-world painting of placed blocks is off everywhere, because each system 
 one: it is the only option that covers every mod today, since the cauldron reads each mod's own grid recipes and the
 fan works from data (recipes and tags), so EMI shows every route.
 
+**Paint comes back only for every block (2026-12-01).** Ian asked to extend the dyes to paint. Exile Core's paint
+([docs/dyes.md](../../dyes.md) § Paint) tints any placed block of any mod in one of the same 16 colours, plus the Glow
+and Ghost coats, and soap clears it. It is the one in-world colour; every system above stays off. It is built only
+once the coverage spike ([#1554](https://github.com/cybersicilian/exilecraft/issues/1554)) shows the tint reaches
+every way a block is drawn, so this section's rule holds. Crafted dyed variants are unchanged: paint covers what has
+no dyed form.
+
 Consistency means every 16-colour set gets all three. The grid and the cauldron already work for every set with a
 dye recipe. The fan covers 37 of 273 sets, so each family adds `dye_blowing` recipes (one per colour, input any colour
 of the set, `"type": "garnished:<colour>_dye_blowing"`, file under its own namespace, e.g.

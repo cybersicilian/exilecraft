@@ -15,7 +15,8 @@ Rules:
        source, hex colours; a status dye names what it reads.
     4. Rare dye plants: each feeds at least one effect, an effect fed by a plant names the plant in its source and
        the plant lists it back, and a plant is never needed before its act.
-    5. With an index: every source item exists (or is in new_items, or is a rare plant), and every stand-in biome
+    5. Paint has a plant and an animal binder; its coats' ids and names are unique and no dye's.
+    6. With an index: every source item exists (or is in new_items, or is a rare plant), and every stand-in biome
        exists.
 """
 import json, os, re, sys
@@ -141,6 +142,25 @@ def check(d):
             pid = s[len(WILD):] if s.startswith(WILD) else None
             if pid in plants and e["id"] not in plants[pid]["feeds"]:
                 errs.append(f"effect {e['id']}: takes {pid}, which doesn't list it in feeds")
+
+    # 5. Paint: binders from both kingdoms, coats unique and distinct from the dyes' names.
+    p = d["paint"]
+    if p["uses"] < 1:
+        errs.append("paint: uses must be at least 1")
+    kingdoms = {b["kingdom"] for b in p["binders"]}
+    errs += [f"paint: no {k} binder" for k in ("plant", "animal") if k not in kingdoms]
+    for field in ("id", "name"):
+        errs += [f"paint coat {field} {v} repeated" for v, n in Counter(c[field] for c in p["coats"]).items() if n > 1]
+    taken = mordant_names | {e["name"] for e in d["effects"]} | {title(c) for c in PLAIN}
+    for c in p["coats"]:
+        if c["name"] in taken:
+            errs.append(f"paint coat {c['id']}: name collides with a dye")
+        if c["id"] in PLAIN:
+            errs.append(f"paint coat {c['id']}: id collides with a colour")
+        if not (0 <= c["act"] <= 10):
+            errs.append(f"paint coat {c['id']}: act {c['act']} outside 0 to 10")
+        if not c["sources"] or not c.get("does"):
+            errs.append(f"paint coat {c['id']}: needs sources and a does line")
     return errs
 
 
@@ -153,6 +173,7 @@ def check_index(d, items, biomes):
     refs += [m["item"] for m in d["mordants"] if m.get("item")]
     refs += [i for m in d["mordants"] for i in m.get("items", [])]
     refs += [s for e in d["effects"] for s in e["source"]]
+    refs += [b["item"] for b in d["paint"]["binders"]] + [s for c in d["paint"]["coats"] for s in c["sources"]]
     errs += [f"item {i} is not in the content index" for i in sorted(set(refs)) if i not in known]
     for p in d["rare_plants"]:
         errs += [f"rare plant {p['id']}: biome {b} is not in the index" for b in p["biomes"] if b not in biomes]
@@ -194,6 +215,12 @@ def report(d):
     for p in sorted(d["rare_plants"], key=lambda p: (p["act"], p["name"])):
         out.append(f"| {p['name']} | {p['home']} | {p['act']} | {', '.join(f'`{b}`' for b in p['biomes'])} | "
                    f"{', '.join(names.get(f, f) for f in p['feeds'])} |")
+    p = d["paint"]
+    out += ["", "## Paint", "", f"A pot paints {p['uses']} blocks. Binders: "
+            + "; ".join(f"`{b['item']}` ({b['kingdom']}, {b['what']})" for b in p["binders"]) + ".", "",
+            "| Coat | Act | Source | Does |", "| --- | --- | --- | --- |"]
+    for c in p["coats"]:
+        out.append(f"| {c['name']} | {c['act']} | {', '.join(f'`{s}`' for s in c['sources'])} | {c['does']} |")
     by_prog = Counter(e["program"] for e in d["effects"])
     out += ["", "## Programs", "", "| Program | Effect dyes | What it draws |", "| --- | --- | --- |"]
     for p, what in d["programs"].items():
