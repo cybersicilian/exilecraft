@@ -45,7 +45,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_frontier:shards_and_steam/steam"
+          "exile_frontier:first_spark/splinter_core"
         ],
         "any": false
       }

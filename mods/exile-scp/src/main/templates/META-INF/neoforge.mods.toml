@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/cybersicilian/friendsgiving-mc-27/issues"
+issueTrackerURL="https://github.com/cybersicilian/exilecraft/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 description='''
-Anomalous specimens for the Friendsgiving 2027 pack: creatures and plants that came through from the echo
+Anomalous specimens for the Exilecraft pack: creatures and plants that came through from the echo
 worlds, caught and numbered by the old artificer order, loose again since its cells failed. Each can carry a
 mutation from the world it came from.
 '''

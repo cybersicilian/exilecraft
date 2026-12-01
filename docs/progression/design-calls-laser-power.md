@@ -69,6 +69,9 @@ separate unit.
 
 ## Extension points
 
+- How Create lines move up to wires and beams (the Electric Heater, beam heat, beam processing, the switched mirror):
+  [design-calls-power-tiers.md](design-calls-power-tiers.md).
+
 - A beam splitter, coloured beams (filters, like the wire colours), or beam weapons and turrets, each only once play
   asks for it.
 - The rates (receiver loss, mirror range, beam damage) are numbers to tune in play. They live in exile-rules units

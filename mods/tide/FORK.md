@@ -1,4 +1,4 @@
-# Tide 2, forked for Friendsgiving 2027
+# Tide 2, forked for Exilecraft
 
 Upstream: https://github.com/Lightning-64/Tide-2, branch `main`, commit `876b95f` (Tide 2.1.1, released 2026-08-03;
 Minecraft 1.21.1, NeoForge 21.1.233). Licence MPL-2.0 (`LICENSE.txt`): a fork is allowed, the files we change stay
@@ -39,7 +39,7 @@ Tide's fish data) and check the pack changes below still apply.
 
 ## Pack changes
 
-Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the source.
+Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
 
 1. **Catch gates.** `compat/CatchGates` (new) lets another mod veto, per player, which fish can bite and which mediums a
    hook works in. Mods send a `BiPredicate<Player, Item>` (`"fish_gate"`) and a `BiPredicate<Player, ResourceLocation>`
@@ -96,6 +96,24 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
     (`CatchGates.asAngler`; `FishData.shouldKeep` reads that angler when there is no hook), then uses the rod's bait.
     Another mod gets the roller by sending `"catch_roller"` a `Consumer<Function<LootParams, List<ItemStack>>>`.
     Exile Core's Night Lines (#1152) uses it.
+
+11. **Creatures on the line.** `data/fishing/CreatureCatchData` (new, `data/<ns>/fishing/creatures/`) is a catch that
+    spawns an entity at the bobber instead of an item (#1165): `entity`, `conditions`, `modifiers`, `weight`, `quality`,
+    `associated_mods` as crates have them, and `surface_ticks` (default 60). It joins the weighted pick with fish, loot
+    and crates. Two new conditions serve it and any fish: `tide:bait` (`items`: ids or `#tags` the rod's bait must hold,
+    the lure that calls it) and `tide:fluid_volume` (`min` blocks of the bobber's fluid within `radius` (4) and `depth`
+    (6) under the bobber). Fair by default: it bites only where its box fits in water at the bobber, and in at least
+    `CreatureCatchData.DEFAULT_ROOM` (200 blocks in 9 x 9 x 6) unless its file names its own `tide:fluid_volume`.
+    `TideFishingHook` gains a last `CatchType.CREATURE`: the bite is a heavy splash (let it go and the lure is kept);
+    reeled in, `CreatureSurfacing` drags the bobber under and boils the water for `surface_ticks`, then the creature
+    comes up at the bobber facing the angler and the lure is spent. `CreatureSurfacing.hook(Entity, ResourceLocation)`
+    hooks a named creature on a hook for GameTests. Hookless rolls (change 10) never pick a creature. Exile Core ships
+    the pack's three (the Maze Mother, Captain Cornelia, the Hullbreaker) and their lures' bait files.
+12. **A depth hazard on the depth meter.** `CatchGates` also takes `"depth_band"` (`ToIntFunction<Player>`): the band of
+    a depth hazard where the player stands, 0 for none. The depth meter's reading (`DepthMeterItem`, shown on Tide's
+    info overlay while held) adds the highest band beside the depth, "-57 m, Deep band 4" (lang key
+    `item.tide.depth_meter.band`). Exile Core sends the Deep's band by depth alone (#1299, the Deep's sounding road), so
+    it reads the same in a diving bell as in the open water outside.
 
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,

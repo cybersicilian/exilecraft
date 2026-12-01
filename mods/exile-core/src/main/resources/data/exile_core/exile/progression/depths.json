@@ -175,7 +175,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:azure_neodymium_ingot",
@@ -889,7 +889,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:dreadbow",
@@ -1654,7 +1654,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:holocoder_bound",
@@ -1662,7 +1662,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:hologram_projector",
@@ -1832,7 +1832,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:magnetic_light",
@@ -1840,7 +1840,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:marine_snow",
@@ -2760,7 +2760,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:scarlet_neodymium_ingot",
@@ -3438,7 +3438,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:thin_bone",

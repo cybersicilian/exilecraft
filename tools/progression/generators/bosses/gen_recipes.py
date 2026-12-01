@@ -2,6 +2,13 @@
 # NOTE (2026-11-29): L_Ender's Cataclysm left the pack. This generator still emits its rows; do not rerun it
 # until the boss-ladder rework replaces them. bosses.csv is now edited directly.
 """Bosses family: recipe removals and rewrites, and Cataclysm structure biome tags (ring placement)."""
+# RETIRED (2026-11-30, #1293): datapacks/exile-progression/data is kept by hand now. Cataclysm left the pack; it no longer runs.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "datapacks/exile-progression/data"), "generators/bosses/gen_recipes.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)

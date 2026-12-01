@@ -10,6 +10,13 @@ replacements for the Altar, the loot rewrites and the tags. The design and Ian's
 docs/inspiration/2026-11-29-the-aether.md and docs/progression/families/aether.md. Rerunning is safe: it rewrites the
 same files.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/aether.csv is kept by hand now. A run on 30 Nov changed aether.csv (5+/7- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/aether.csv"), "generators/aether/gen_aether.py")
 import copy, glob, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from structure_tables import report, skip  # noqa: E402  (structure chests are structure_loot.py's, #726)

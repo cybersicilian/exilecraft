@@ -1,4 +1,4 @@
-# Satiscraftory, forked for Friendsgiving 2027
+# Satiscraftory, forked for Exilecraft
 
 Upstream: https://github.com/StainlessStasis/Satiscraftory, the `main` module (Satiscraftory 0.6.2-alpha), commit
 `a8ab842` (a8ab84212be185a9199c3aee3fffb3ecc63591cc, 2026-11-13; Minecraft 26.1.2, NeoForge 26.1.2.78, Java 25).
@@ -18,16 +18,15 @@ and tier unlocks. What of it the pack keeps, merges or cuts is a design call for
 ## Build
 
 Java 21, ModDevGradle 2, NeoForge 21.1.267, Parchment 2024.11.17, like `mods/manifold`. Depends on Manifold
-(`io.github.stainlessstasis:manifold`) and Resource Nodes (`com.jamming_dino.jd_resource_nodes:jd_resource_nodes`,
-`mods/resource-nodes`, Apache-2.0, which a GPLv3 mod may use), both required and resolved from included builds:
-`settings.gradle` here includes `../manifold` and `../resource-nodes` (substituted by hand: its root project is named
-after its folder). Neither is jar-in-jar'd: the pack installs `manifold.jar` and `jd_resource_nodes.jar` beside
-`satiscraftory.jar`.
+(`io.github.stainlessstasis:manifold`), required and resolved from the included build `../manifold`; it is not
+jar-in-jar'd: the pack installs `manifold.jar` beside `satiscraftory.jar`. (Resource Nodes was a dependency until it
+was cut, 2026-11-30.)
 
     ./gradlew -p mods/satiscraftory build     # writes dist/satiscraftory.jar
     ./gradlew :satiscraftory:compileJava      # the same from the root composite
 
-There are no tests in this module (upstream has none); the engine's tests are Manifold's.
+Plain JUnit tests cover the rules with no Minecraft types (`OreScanRulesTest`: ore richness and the scanner's map
+filter): `./gradlew -p mods/satiscraftory test`. The engine's tests are Manifold's.
 
 ## What the port changed
 
@@ -85,18 +84,17 @@ Client side:
   burns (a lit furnace's rate). New Satiscraftory machines add a file, not code.
 - The creative tab lists Manifold's grid interface (the FE edge).
 
-- **One node system (#1141).** Satiscraftory's own nodes are off: its biome modifiers are `neoforge:none`,
-  `generateResourceNodes` defaults to false and the guaranteed iron node near spawn follows it. Its node blocks
-  (`satiscraftory:iron_resource_node`, `copper_resource_node`) stay registered for old worlds; they have no items.
-  The miner mines Resource Nodes' nodes instead: placed within 5 blocks of a `jd_resource_nodes` node no other
-  miner mines, it links to the nearest (`MinerNodeLinks`, one server-wide saved file: the node, its item and purity,
-  and the miner's strain account). Its producer gets a node meter (`NodeHarvestMeter`, a Manifold `RunMeter` that
-  also passes pollution on): each item is `1 / yield` of a harvest of strain, the next item takes `refill / yield`
-  ticks at the strain the node now carries, and a spent node stops the miner. So the miner mines exactly as fast as
-  the node refills (purity yield, strain stretch), keeps running unloaded on the engine, and every second while both
-  are loaded it settles the strain it owes (`NodeStrainAccess.addStrain`) and takes back the node's real strain, so a
-  pressurizer's relief or a player's hand harvest counts. The Mk1 miner's own 20-tick interval no longer applies.
-  Drill particles come from the node's ore.
+- **Miners read real ore (#1271; Resource Nodes cut, Ian 2026-11-30).** Satiscraftory's own nodes are off: its biome
+  modifiers are `neoforge:none`, `generateResourceNodes` defaults to false and the guaranteed iron node near spawn
+  follows it. Its node blocks (`satiscraftory:iron_resource_node`, `copper_resource_node`) stay registered for old
+  worlds; they have no items. A miner's scanner (`GroundScan`) counts ore blocks by `#c:ores/<kind>` (`OreKinds`) in a
+  13 by 13 column under its drill head to the bottom of the world; the commonest kind is its output (the ore block's
+  own drop) and the count its pace (`OreRichness`: count / 3 items a minute, at most 120; under 6 the placement is
+  refused with the count). A column another loaded miner reads is refused too. It scans on load and once a day while
+  loaded, caches the result in its block entity, and the engine keeps the producer's item and interval while it is
+  unloaded. It removes nothing. The Mk1 miner's own 20-tick interval no longer applies. Drill particles come from the
+  ore block it found most of. Rich deposits with surface tells come from `datapacks/exile-ores` (`deposit_*`, Exile
+  Wilderness's `deposit` feature), from the Frontier ring out.
 - **Items onto the pack's tags (#1141).** `iron_plate`, `iron_rod`, `copper_sheet` and `wire` are in `c:plates/iron`,
   `c:rods/iron`, `c:plates/copper` and `c:wires/copper` (`src/main/resources/data/c/tags/item/`), so Almost Unified
   folds them into the pack's items and hides them; their crafting recipes are gone. The constructor's machine recipes
@@ -123,16 +121,13 @@ Client side:
 ## Known gaps (to check in a dev client)
 
 - Nothing has run yet (no game runs, 2026-11-30): models, animations, HUDs, the build menu and the miner screen
-  compile against the shims but are unchecked by eye; the miner on a Resource Nodes node, its strain settling, the
-  tag costs and the loot tables are compiled only.
-- The resource scanner and `/findnode` read Resource Nodes' nodes (#1271, built 2026-11-30, unrun): the scanner's
-  radial lists Resource Nodes' kinds (`api/NodeFinder.kinds()`, one per yield: iron, tin, ...), the target travels as
-  the kind's yield id, and a scan lists the 24 nearest known nodes of the kind within `resourceScannerRange` with their
-  purity; `/findnode <kind>` the five nearest at any distance. "Known" is Resource Nodes' node index: nodes whose
-  chunk has loaded at least once (no chunk is loaded or scanned), as Satiscraftory's own cache was nodes already
-  generated. Satiscraftory's own index is no longer read by either.
-- A miner's strain account is per miner; if its node is broken for good while the miner is unloaded, the miner learns
-  it at its next settle (when loaded) and goes idle.
+  compile against the shims but are unchecked by eye; the miner's ground scan, the tag costs and the loot tables are
+  compiled only.
+- The resource scanner reads real ore (#1271, built 2026-11-30, unrun): its radial lists the kinds of ore in the
+  common tags (a kind whose every block is hidden from recipe viewers is left out), and a scan counts that ore in
+  every loaded chunk within `resourceScannerRange` (at most 16 chunks) from section palettes; the HUD draws the counts
+  as a top-down map (`ResourceScanMap`) and marks chunks with at least twice the median (`RichnessMap`) on its bearing
+  bar. `/findnode` is gone. A filter on the Wilderness minimap is #1329.
 
 ## Updating from upstream
 

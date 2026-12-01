@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "exile_frontier:regents_ember" },
+    { "tag": "c:ingots/cobalt" },
+    { "tag": "c:ingots/cobalt" },
+    { "tag": "c:ingots/cobalt" },
+    { "tag": "c:ingots/cobalt" }
+  ],
+  "result": { "id": "exile_frontier:cinderite_ingot", "count": 4 }
+}

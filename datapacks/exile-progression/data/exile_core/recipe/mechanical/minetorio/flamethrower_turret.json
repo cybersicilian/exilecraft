@@ -1,0 +1,45 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "C": {
+      "tag": "c:ingots/cast_iron"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "V": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "pattern": [
+    "PPPPB",
+    "SVTVS",
+    "CCCCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minetorio:flamethrower_turret"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ]
+}

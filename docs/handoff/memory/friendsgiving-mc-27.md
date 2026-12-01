@@ -1,12 +1,12 @@
 ---
-name: friendsgiving-mc-27
+name: exilecraft
 description: Friendsgiving 2027 Minecraft modpack — where it lives in Ian's Engineering Journal (Composite) and its requirements
 metadata:
   type: project
   modified: 2026-11-28T19:16:09.140Z
 ---
 
-- Engineering Journal = Composite's local "eng-journal" MCP on Ian's Mac (mcp__remote-devices__eng-journal__*). Journal project: `friendsgiving-mc-27` (alias @friendsgiving2027), created 2026-11-28.
+- Engineering Journal = Composite's local "eng-journal" MCP on Ian's Mac (mcp__remote-devices__eng-journal__*). Journal project: `exilecraft` (alias @friendsgiving2027), created 2026-11-28.
 - Origin card c-c39c48 (project "scratch"): create a Modlab project "Friendsgiving 2027"; a Codex session got blocked 2026-11-28 because it could not write Composite's DB. Target named there: Minecraft Java 26.3 (latest stable).
 - Modlab workspace: ~/Documents/Projects/modlab. As of 2026-11-28 Modlab lists only Steam games/folders and has NO Minecraft entry or Java modding system (Fabric/NeoForge). Tools: get_modlab, modlab (plan/new_mod/install/add_folder...) via eng-journal call_tool.
 - Friend-group wishes (Discord, 2026-11-28): adventure/quest progression with bosses+dungeons; weapon progression (Tinkers or Silent Gear); storage QoL a must; AE2 a must; tech packs; Create + addons; evaluate Celestech; any era (1.7.10 or modern) fair game; ~4 players.
@@ -27,7 +27,7 @@ metadata:
 - Prior related packs: mceco (NeoForge, e4mc LAN hosting), mcterraria.
 - Design doc's Design tab: 12 acts (0-9, Act 10 four Reaches, Act 11 Dark Realm/Hollow Star), level bands 1-100, coins by act.
 - Ian 2026-11-28 rules (bible): no vanilla XP (Resonance replaces costs); blocks only in stockpiles/storehouses (Exile Core owns; AE2 via storage bus); inventory 18->54 by act; finite world before Act 7 (no infinite fluids, depletion, pollution, garbage, farm upkeep); Oritech private fork for multiblocks; combat skills + Agility (Parkour Movement fork); per-limb health (First Aid New); one implant system; crafting overhaul (stations, multiblocks, Terraria-style menu, craft from nearby); chunk loading via villages' Outpost Deeds; dynamic AI content hooks later (#17).
-- Pack repo cybersicilian/friendsgiving-mc-27, branch user/Ian: mods/exile-core, mods/exile-tinkers (Gradle composite), pack/ (packwiz), datapacks/exile-ores; issues #2-#20; Frontier PR #15.
+- Pack repo cybersicilian/exilecraft, branch user/Ian: mods/exile-core, mods/exile-tinkers (Gradle composite), pack/ (packwiz), datapacks/exile-ores; issues #2-#20; Frontier PR #15.
 - Engineering Journal is reachable intermittently; design record page: "Friendsgiving 2027 design log" (add later decisions there).
 - Chemistry (2026-11-28): alchemy = chemistry on one periodic table via ChemLib; six fantasy elements Resonium/Tensium/Pyrrhium/Fulgurium/Prismium/Nullium; Alchemistry machines cut. Issue #34. Builds go through the Terraria-track thread's Mac session (thread cmsg_01AZSPaERnumVnx9knty95JWEzYhVgV6kPzL6nDYwNonRo).
 - 2026-11-28 later: units J/W/mB (#35), shaders+perf (#36), crafting grids bought by cell 1x1 inventory / 2x2-6x6 stations (#20), spoilage by batch day (#21), broken items repairable (#37). Exile Core compiles and dev server reaches Done (3694b4f).

@@ -171,6 +171,42 @@ public final class InvasionGameTest {
         helper.succeed();
     }
 
+    /**
+     * #1295: a harbour boom (a line of waterlogged chains, {@code #exile_legends:harbour_booms}) across the water closes
+     * every landing behind it; boom half the harbour and the Wreckers land only on the open half.
+     */
+    @GameTest(template = "empty")
+    public static void aBoomAcrossTheWaterClosesTheLandingsBehindIt(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
+        for (int dx = -64; dx <= 64; dx += 16) {
+            for (int dz = -64; dz <= 64; dz += 16) level.setChunkForced((center.getX() + dx) >> 4, (center.getZ() + dz) >> 4, true);
+        }
+        for (int dx = 20; dx <= InvasionSpawner.MUSTER + 8; dx++) {
+            for (int dz = -InvasionSpawner.MUSTER - 8; dz <= InvasionSpawner.MUSTER + 8; dz++) {
+                BlockPos top = InvasionSpawner.surface(level, center.offset(dx, 0, dz));
+                level.setBlockAndUpdate(top.below(), Blocks.WATER.defaultBlockState());
+            }
+        }
+        if (InvasionSpawner.landings(level, center).size() < 3) helper.fail("an open shore should have landings");
+        net.minecraft.world.level.block.state.BlockState chain = Blocks.CHAIN.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.ChainBlock.AXIS, net.minecraft.core.Direction.Axis.Z)
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true);
+        // Half a boom: across the southern half of the harbour, 30 blocks out.
+        for (int dz = 0; dz <= InvasionSpawner.MUSTER + 8; dz++) {
+            level.setBlockAndUpdate(InvasionSpawner.surface(level, center.offset(30, 0, dz)).below(), chain);
+        }
+        List<BlockPos> half = InvasionSpawner.landings(level, center);
+        if (half.isEmpty()) helper.fail("the northern half is still open");
+        for (BlockPos p : half) if (p.getZ() >= center.getZ()) helper.fail("a landing behind the boom: " + p);
+        for (int dz = -InvasionSpawner.MUSTER - 8; dz < 0; dz++) {
+            level.setBlockAndUpdate(InvasionSpawner.surface(level, center.offset(30, 0, dz)).below(), chain);
+        }
+        List<BlockPos> none = InvasionSpawner.landings(level, center);
+        if (!none.isEmpty()) helper.fail("a boom across the whole harbour should close every landing, got " + none);
+        helper.succeed();
+    }
+
     /** #1172, the Backlash's framework: the machine is found among block entities, cracks with blows and is lost with them. */
     @GameTest(template = "empty")
     public static void aTargetMachineCracksAndIsLost(GameTestHelper helper) {

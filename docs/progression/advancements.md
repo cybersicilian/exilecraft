@@ -3,7 +3,8 @@
 Ian, 2026-11-30: "Let's ditch the quest book and all advancements, and then use the advancement system to rework the
 entire progression system." His calls (question cards, same day):
 
-- **Tabs**: one tab per act (Landfall … Above the Sky), each rooted at the act's opening and ending at its boss, plus
+- **Tabs**: one tab per act (Landfall … The Hollow Star), each rooted at the act's opening and ending at its boss (the
+  kill is the last required node and the boss's drop heads the next tab; Ian, 2026-11-30, #1326), plus
   **trade tabs** (Kitchen, Fields, Apiary, Critters, Fishing, Alchemy, Spellcraft, Glyphcraft, Botany, the Dark Arts,
   the Library, the Commons), as [leads-plot.md](../leads-plot.md) planned them.
 - **Record only.** Advancements track and guide. The player's act now comes from them, and what already read the act
@@ -20,6 +21,10 @@ library's `leads` package, `tools/leads`), and every advancement of vanilla and 
 - **The tree** (L, or the Ledger's bookmark): one tab per act reached, one per trade begun. A tab appears when its root
   is earned, or when anything in it is earned early. Nodes show the vanilla way: earned ones, and the next two rows
   past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects).
+- **The grounds**: every tab sits on a quiet tile of our own, one family at one value and low chroma (acts a dark
+  speckled stone, trades a lighter grained hide), the hue its only character, so the node frames stay the loudest thing
+  on screen. Not vanilla block textures: honeycomb beside redstone beside purpur was a hideous pairing (Ian,
+  2026-11-30). `tools/advancements/grounds.py` draws them (`--check` too); a new tab adds its hue there.
 - **Run ahead freely.** Every criterion counts from the first login, whether its node shows yet or not; a node whose
   `after` was not yet earned completes the moment it is. Criteria are sticky.
 - **The toast** (`client/progress/ExileToast`): a parchment slip top right, the node's icon and title in ink, a wax
@@ -55,7 +60,7 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 {
   "tab": "landfall", "mod": "exile_core", "act": 0,
   "title": "Landfall", "description": "Washed up with nothing.",
-  "icon": "minecraft:flint", "background": "minecraft:textures/block/sand.png",
+  "icon": "minecraft:flint", "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "opens": [ { "kind": "hint", "trigger": "exile_frontier:wake" } ],
   "nodes": {
     "clay": {
@@ -76,14 +81,16 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `act` | Act tabs only (0-10). The tab's root is the act's opening; it loads whatever mods are missing (no mod conditions), so its icon must be vanilla's or the tab mod's. |
 | `opens` | The root's criteria. An act tab without `opens` opens when the previous act's root and every `required` node of its tab are earned (a node whose mod is missing is skipped; the root keeps acts in order). A trade tab needs `opens`. |
 | `any`, `frame` (tab) | On the tab: `any` makes one of `opens` enough; `frame` is the root's frame (default `task`). |
+| `sequence` (tab) | `true`: every node also waits on its parent (its parent joins its `after`), so the tab fills in strictly in order; criteria still count from the first login, so anything done early completes the moment its parent does. Landfall uses it. |
 | `parent` | The node it hangs from (default the root); a bare id is this tab's. One parent (vanilla's tree). |
 | `after` | More nodes that must be earned first, as one extra criterion. Bare ids are this tab's. |
-| `frame` | `task` (default), `goal` (a station, a material, a place), `challenge` (a boss). |
+| `frame` | `task` (default), `goal` (a station, a material, a place), `challenge` (a boss, or Act 0's capstone, Landfall's `turning`). An act tab's boss kill is its last required node, after its summoner; the boss's drop heads the next tab. |
 | `hidden` | Shown only once earned. Use it for nodes found by stumbling on their subject. |
 | `any` | `true`: any one criterion completes the node (default: all). |
 | `required` | Act tabs: counts toward opening the next act (default `true`). |
 | `notes` | Hint ids written into the Ledger's Notes when earned. |
 | `flags` | Old Lead flags other systems ask for (`Progress.knows(player, "fire")`). New readers name the advancement. |
+| `exists` | Items that must be registered for the node to load (`neoforge:item_exists`): a node for content not built yet, such as an unbuilt boss's kill keyed on its core. Until then it is dropped, and a dropped `required` or `after` node counts as met, so it never blocks the act chain. Its children must carry the same `exists`; hang other nodes from it by `after`. |
 | `give` | `item` or `item*count`, given when earned (a generated function reward). Rare; never XP or coins. |
 | `icon` | Required on every node; the item the tree and toast draw. |
 
@@ -111,6 +118,7 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_core:catch` | a fish comes off the hook | the item |
 | `exile_tinkers:socket` | a gem is set in a tool at the lapidary | the gem |
 | `exile_commons:trade` | a town stall trade settles | the ware key or commodity |
+| `exile_frontier:fork_struck` | the Cracked Tuning Fork calls the Tolling Ring down | `tolling_ring` |
 
 Counted kinds keep a per-player tally keyed by trigger and match (the `exile_core:tallies` attachment), so two nodes
 counting the same thing share it. Every file whose criteria name another mod's id gets a `neoforge:mod_loaded`

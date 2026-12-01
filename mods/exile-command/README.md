@@ -1,6 +1,6 @@
 # Exile Command
 
-The Command Post, for the Friendsgiving 2027 pack (NeoForge 21.1, Minecraft 1.21.1). From a post high in a town, a
+The Command Post, for the Exilecraft pack (NeoForge 21.1, Minecraft 1.21.1). From a post high in a town, a
 player opens a tactical view and directs their townspeople anywhere the post can see. Design:
 [docs/invasions-and-command.md](../../docs/invasions-and-command.md).
 
@@ -29,12 +29,15 @@ player opens a tactical view and directs their townspeople anywhere the post can
   | Right click | Move to the ground, or attack a hostile; **shift** queues the move after the current waypoints |
   | A, then left click | Attack-move: walk there, fighting hostiles met within 8 blocks, then carry on |
   | P, then left click | Patrol between where the unit stands and there, fighting what it meets |
+  | F, then left click | Volley (#1048): units with a bow or crossbow loose together at the spot every 30 ticks in a high arc, walking nearer first if it is over 24 blocks off; the rest hold. Refused with none, or off the town's land |
+  | B, then left click | Shield wall (#1048): units with an off-hand shield line up through the spot square to the camera's facing (shoulder to shoulder), raise shields that way and hold without chasing; the rest hold in ranks a block behind. Losing the shield or a new order breaks it |
   | V | Step the selection's stance: aggressive (chases within 16), defensive (6, the old hold), passive (never fights) |
   | H / R | Hold where it stands / release to its own routine |
-  | Ctrl+1-9 / 1-9 | Store the selection as a group / select the group (press twice quickly to look at it) |
+  | Ctrl+1-9 / 1-9 | Make or refill the town's squad N from the selection / select squad N in sight (twice quickly: look at it) |
+  | Right click an in crate | With one squad selected: that Work Crate (chalked "in") becomes the squad's supply |
   | . / Ctrl+A | Select the next idle unit and look at it / select every unit in sight |
   | Tab | The roster |
-  | Esc | Cancel an armed A or P, else leave |
+  | Esc | Cancel an armed A, P, F or B, else leave |
 
   Paths: each ordered unit's waypoints are drawn as a dotted line. A unit last ordered by another commander has an
   orange ring. A unit in sight that is hurt shows a pulsing red ring, or a red arrow at the screen's edge pointing
@@ -44,6 +47,21 @@ player opens a tactical view and directs their townspeople anywhere the post can
   click a role to step it (right click steps back), for every selected row when the clicked one is selected. Above
   it, the town line: idle, working and sheltering counts, repairs waiting around the post, and what the stores lack
   to make them. Role changes are checked on the server like orders (a session at a post, sight, ownership).
+  A squad column names each unit's squad (click it to select the squad); a soldier short of today's food or wage
+  shows **Unfed** or **Unpaid** in the task column.
+- **Squads (#1049)** belong to the town, not the player (`squad/SquadData`, saved with the world, keyed by the Commons
+  settlement or, without Commons, the dimension), so every commander of the town shares them and they outlast the
+  view, a relog and their members unloading. The pure rules are `exile-rules` `command/Squads` and `SquadUpkeep`.
+  Ctrl+digit makes or refills squad N: members in sight become the selection, members out of sight stay; a unit is in
+  one squad at a time. The roster's squads table (above the units) selects a squad, renames it (click the name, type,
+  Enter), splits it (every second member to a new squad under the first free number, same crate), merges it into
+  another (Merge, then the other's row) and disbands it (twice). **Upkeep is enlisting** (`squad/Payday`): each day a
+  townsperson in a squad eats one food from its squad's supply crate, or with no crate standing, from the stores
+  within 24 blocks of its home; and draws the station wage of its trade at `soldierRate` (server config, default 1)
+  through Commons' `Payroll.paySoldier`, from the same place, into the town's treasury. Three unfed or unpaid days in
+  a row and it says so and leaves the squad, its order cleared, back to its role. Golems, tamed mobs and units another
+  mod enlisted (`Roles.ENLISTED`, e.g. Legends' recruits, fed their faction's wants from the squad's crate) cost
+  nothing here.
 - **Sight is range, inside the town.** A unit can be selected and ordered, and a move target chosen, only if it is on
   the post's town's land (`logic/Territory`: Commons' 96-block town circle, or everywhere without Commons) and a block
   ray reaches it, up to 160 blocks (`sightRange`). One `order/Lookout` (eye, floor, range, territory) decides it on
@@ -104,12 +122,19 @@ Ours, not theirs: the fog is the post's line of sight, not a match's explored ma
 camera (ours is perspective, since Sodium and Iris cull and shade from the projection), factions, buildings,
 resources, the minimap, production and the match flow.
 
+The volley and shield-wall orders and the town's squads with upkeep are ideas from talhanation's
+[Villager Recruits](https://www.curseforge.com/minecraft/mc-mods/recruits) (All Rights Reserved), which Ian named as
+the RTS mode's inspiration (docs/invasions-and-command.md § "From Villager Recruits"). None of its code is used; ours
+gives the orders only from the post, on the town's land.
+
 ## Build and test
 
-From the repo root: `./gradlew :exile-command:build` (JUnit: formation, selection box, elevation, control groups,
-the waypoint queue, stances) and `./gradlew :exile-command:runGameTestServer` (the elevation rule, no orders through a
+From the repo root: `./gradlew :exile-command:build` (JUnit: formation, selection box, elevation, double tap,
+the waypoint queue, stances; the volley arc and beat and the wall's line are `exile-rules` `command/Volley` and
+`ShieldWall`, tested there) and `./gradlew :exile-command:runGameTestServer` (the elevation rule, no orders through a
 wall, move, attack, orders outlasting the session and a reload, two commanders on one post, release; `RtsGameTest`:
-queued waypoints in order, attack-move fighting on the way, passive never striking, role changes needing a session;
+queued waypoints in order, attack-move fighting on the way, passive never striking, role changes needing a session,
+a volley raining on an empty spot, a shield wall blocking a skeleton's arrows, a volley refused off the town's land;
 plus the roles' own tests). Core and Commons are on the dev
 runtime classpath.
 
@@ -117,7 +142,8 @@ runtime classpath.
 
 - The view, roster and roles have not been seen in a client yet (#422).
 - A commander sees which units another commander ordered (orange ring), not what they have selected.
-- Control groups are forgotten when the view closes; ranged units only get a target set; sync cost unmeasured (#467).
+- Ranged units only get a target set; sync cost unmeasured (#467). (Control groups forgotten on closing the view:
+  replaced by squads saved with the town, #1049.)
 - Roles: held items overwritten, stock taken at a distance, fire and endermen unrecorded, unreachable gaps retried
   (#466).
 - `postNeedsHeight` depends on the terrain at the test's position (#468).

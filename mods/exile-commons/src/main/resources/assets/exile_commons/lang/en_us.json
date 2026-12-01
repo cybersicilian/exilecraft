@@ -57,6 +57,7 @@
   "exile_commons.arrival.work_block": "a %s near the town centre",
   "exile_commons.arrival.room": "a %s",
   "exile_commons.arrival.unknown": "something the census can't name (%s)",
+  "exile_commons.body.shop_closed": "Not trading with this town today.",
   "exile_commons.arrival.or": " or ",
   "exile_commons.arrival.comma": ", ",
   "exile_commons.arrival.and_others": " or the like",

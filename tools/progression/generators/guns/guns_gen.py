@@ -17,6 +17,13 @@ Writes (idempotent; it owns these folders and clears them first):
   - datapacks/exile-progression/data/ntgl/ (and its one minecraft-namespace recipe): example guns' recipe off, every
     weapon config with the attachment screen off.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/guns.csv is kept by hand now. A run on 30 Nov changed 87 files (3+/85- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/guns.csv"), "generators/guns/guns_gen.py")
 import csv
 import json
 import os

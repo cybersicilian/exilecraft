@@ -3,7 +3,7 @@ package com.cybersicilian.exile_core.compat;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -21,43 +21,44 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * No static trees in the overworld (README rule 1: Dynamic Trees owns trees). After every biome modifier has run,
- * no overworld biome may still place a tree feature (a {@link TreeConfiguration}, nested in selectors too) unless the
- * placed feature is in {@code #dynamictrees:feature_canceller_exclusions}, the pack's kept static trees. The rule the
- * cancellers apply is {@code trees/exile_core/world_gen/feature_cancellers.json}; this proves it held for every biome
- * the pack ships. Feature types outside {@code minecraft} that still wait on a species are listed in {@link #TRACKED}
- * with their issue. Registered by {@link ExileCompat} only when Dynamic Trees is loaded.
- * {@code tools/pack-audit/static_trees.py} is the offline twin of this check.
+ * No static trees anywhere (README rule 1: Dynamic Trees owns trees; Ian, 30 Nov 2026: "dynamic trees EVERYWHERE").
+ * After every biome modifier has run, no biome of the overworld or of a dimension whose woods are Exile Core's species
+ * ({@link #DIMENSIONS}) may still place a tree feature (a {@link TreeConfiguration}, nested in selectors too) unless the
+ * placed feature is in {@code #dynamictrees:feature_canceller_exclusions}, the pack's kept static trees. The rules are
+ * {@code trees/exile_core/world_gen/feature_cancellers.json} and the {@code remove_static_trees} biome modifiers; this
+ * proves they held for every biome the pack ships. Registered by {@link ExileCompat} only when Dynamic Trees is loaded.
+ * {@code tools/pack-audit/static_trees.py} is the offline twin, and also sees mod tree types without a
+ * {@link TreeConfiguration}.
  */
 @PrefixGameTestTemplate(false)
 public final class StaticTreesGameTest {
     private static final TagKey<PlacedFeature> KEPT = TagKey.create(Registries.PLACED_FEATURE,
             ResourceLocation.fromNamespaceAndPath(ExileCompat.DYNAMIC_TREES, "feature_canceller_exclusions"));
-    /** Feature-type namespaces whose static trees wait on a Dynamic Trees species, with the issue that brings it. */
-    private static final Map<String, String> TRACKED = Map.of("autumnity", "#1023");
+    /** The other dimensions whose biomes grow Exile Core's species (#812), by biome namespace. */
+    private static final Set<String> DIMENSIONS = Set.of("twilightforest", "aether", "undergarden", "deeperdarker");
 
     private StaticTreesGameTest() {}
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_trees", timeoutTicks = 20)
-    public static void noOverworldBiomePlacesAStaticTree(GameTestHelper h) {
+    public static void noBiomePlacesAStaticTree(GameTestHelper h) {
         Registry<Biome> biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
         List<String> found = new ArrayList<>();
-        biomes.holders().filter(StaticTreesGameTest::overworld).forEach(b -> {
+        biomes.holders().filter(StaticTreesGameTest::audited).forEach(b -> {
             for (HolderSet<PlacedFeature> step : b.value().getGenerationSettings().features())
                 for (Holder<PlacedFeature> f : step) {
                     String type = staticTreeType(f);
-                    if (type != null && !TRACKED.containsKey(type.substring(0, type.indexOf(':'))))
+                    if (type != null)
                         found.add(b.getRegisteredName() + " places " + f.getRegisteredName() + " (" + type + ")");
                 }
         });
         if (found.isEmpty()) h.succeed();
-        else h.fail(found.size() + " static trees in the overworld: " + String.join("; ", found));
+        else h.fail(found.size() + " static trees: " + String.join("; ", found));
     }
 
-    /** Overworld biomes the cancellers select: both overworld tags, less Terralith's alpha islands and the Twilight Forest. */
-    private static boolean overworld(Holder.Reference<Biome> b) {
+    /** Overworld biomes (both tags, less Terralith's floating alpha islands, which no populator reaches) and {@link #DIMENSIONS}'. */
+    private static boolean audited(Holder.Reference<Biome> b) {
         ResourceLocation id = b.key().location();
-        if (id.getNamespace().equals("twilightforest")) return false;
+        if (DIMENSIONS.contains(id.getNamespace())) return true;
         if (id.getNamespace().equals("terralith") && id.getPath().startsWith("alpha_islands")) return false;
         return b.is(BiomeTags.IS_OVERWORLD) || b.is(Tags.Biomes.IS_OVERWORLD);
     }

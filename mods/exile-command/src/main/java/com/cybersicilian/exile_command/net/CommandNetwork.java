@@ -7,12 +7,16 @@ import com.cybersicilian.exile_command.logic.Territory;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
+import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
+import com.cybersicilian.exile_command.squad.SquadEdits;
+import com.cybersicilian.exile_command.squad.SquadOp;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -20,11 +24,13 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
  * The view's messages. Server to client: open and close the view, the units in sight (every 10 ticks), the town line
- * (every 40), and an under-attack alert. Client to server: leave the view, an order, and a role change.
+ * (every 40), the town's squads, and an under-attack alert. Client to server: leave the view, an order, a role change
+ * and a squad change.
  */
 public final class CommandNetwork {
     private static final StreamCodec<ByteBuf, Stance> STANCE = ByteBufCodecs.idMapper(i -> Stance.values()[i], Stance::ordinal);
@@ -73,15 +79,16 @@ public final class CommandNetwork {
 
     /**
      * Client to server: an order for these units (entity ids), at a block or on an entity. {@code queue} adds a
-     * move after the units' current waypoints; {@code stance} is the new stance for a STANCE command.
+     * move after the units' current waypoints; {@code stance} is the new stance for a STANCE command; {@code facing}
+     * is the way the view's camera looks (a shield wall lines up square to it).
      */
     public record Command(List<Integer> units, OrderKind kind, BlockPos target, int targetEntity, boolean queue,
-                          Stance stance) implements CustomPacketPayload {
+                          Stance stance, Direction facing) implements CustomPacketPayload {
         public static final Type<Command> TYPE = new Type<>(ExileCommand.id("command"));
-        public static final StreamCodec<ByteBuf, Command> CODEC = StreamCodec.composite(
+        public static final StreamCodec<ByteBuf, Command> CODEC = NeoForgeStreamCodecs.composite(
                 ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256)), Command::units, OrderKind.STREAM_CODEC, Command::kind,
                 BlockPos.STREAM_CODEC, Command::target, ByteBufCodecs.VAR_INT, Command::targetEntity,
-                ByteBufCodecs.BOOL, Command::queue, STANCE, Command::stance, Command::new);
+                ByteBufCodecs.BOOL, Command::queue, STANCE, Command::stance, Direction.STREAM_CODEC, Command::facing, Command::new);
 
         @Override
         public Type<Command> type() {
@@ -138,13 +145,51 @@ public final class CommandNetwork {
         }
     }
 
+    /** Server to client: the town's squads (#1049), on opening the view, after any change, and with the town line. */
+    public record SquadList(List<SquadView> squads) implements CustomPacketPayload {
+        public static final Type<SquadList> TYPE = new Type<>(ExileCommand.id("squads"));
+        public static final StreamCodec<FriendlyByteBuf, SquadList> CODEC =
+                SquadView.CODEC.apply(ByteBufCodecs.list(16)).map(SquadList::new, SquadList::squads);
+
+        @Override
+        public Type<SquadList> type() {
+            return TYPE;
+        }
+    }
+
+    /**
+     * Client to server: a change to the town's squads. {@code number} is the squad; {@code other} the one merged into;
+     * {@code name} a new name; {@code units} the selection (entity ids) a squad is made from; {@code at} a supply crate.
+     */
+    public record SquadEdit(SquadOp op, int number, int other, String name, List<Integer> units, BlockPos at)
+            implements CustomPacketPayload {
+        public static final Type<SquadEdit> TYPE = new Type<>(ExileCommand.id("squad_edit"));
+        public static final StreamCodec<ByteBuf, SquadEdit> CODEC = StreamCodec.composite(
+                SquadOp.STREAM_CODEC, SquadEdit::op, ByteBufCodecs.VAR_INT, SquadEdit::number, ByteBufCodecs.VAR_INT, SquadEdit::other,
+                ByteBufCodecs.stringUtf8(64), SquadEdit::name, ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256)), SquadEdit::units,
+                BlockPos.STREAM_CODEC, SquadEdit::at, SquadEdit::new);
+
+        public static SquadEdit of(SquadOp op, int number) {
+            return new SquadEdit(op, number, 0, "", List.of(), BlockPos.ZERO);
+        }
+
+        @Override
+        public Type<SquadEdit> type() {
+            return TYPE;
+        }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("3")
+        event.registrar("5")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))
                 .playToClient(Town.TYPE, Town.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.town(msg)))
                 .playToClient(Alert.TYPE, Alert.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.alert(msg)))
+                .playToClient(SquadList.TYPE, SquadList.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.squads(msg)))
+                .playToServer(SquadEdit.TYPE, SquadEdit.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p && !SquadEdits.apply(p, msg)) Cue.no(p);
+                }))
                 .playToServer(LeaveView.TYPE, LeaveView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) Sessions.left(p);
                 }))
@@ -161,8 +206,9 @@ public final class CommandNetwork {
     private static void command(ServerPlayer player, Command msg) {
         Sessions.Session s = Sessions.get(player);
         if (s == null || msg.units().isEmpty()) return;
-        int n = Orders.issue(player.serverLevel(), s.post(), s.range(), player, msg.units(), msg.kind(), msg.target(),
-                msg.targetEntity(), msg.queue(), msg.stance());
-        if (n == 0) Cue.no(player);
+        int n = Orders.issue(player.serverLevel(), PostRules.lookout(player.serverLevel(), player, s.post(), s.range()), player,
+                msg.units(), msg.kind(), msg.target(), msg.targetEntity(), msg.queue(), msg.stance(), msg.facing());
+        if (n == 0 && msg.kind().onGround()) Cue.no(player, msg.target()); // knocked out at the spot, under the camera
+        else if (n == 0) Cue.no(player);
     }
 }

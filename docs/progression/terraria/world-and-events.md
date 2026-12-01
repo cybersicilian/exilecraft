@@ -56,7 +56,7 @@ rings, landforms, landmarks, wayside), **Core** (weather, exposure, climate, pol
 | Terraria | Corruption / Crimson (world evil) | **It spreads; contain it or lose ground; purify it** | partial (designed, not built) | The Dissonance: Act 2, block-tick conversion with a game rule, purified by the Harmonizer (a Create nozzle spraying tuned solution) (`design-doc/.../03-celestech-evaluation.md:156`); seeds in the Settling, creeping outward, faster after the Second Starfall (`families/bosses.md:195-198`). Issue #13 | **Make containment a problem, not a chore** (Thin spot 2): spread crosses only soil/stone that touches; a 2-wide air gap, running water or bellbronze edging stops it (condition: contact); add roads from husbandry (planted chime lilies hold ground nearby), alchemy (splashed tuned solution: a hand purifier), build (trench, edging), tech (Harmonizer), and from Act 8 the Starwake. Add a `problems.json` row. Act 2, Settling. | Frontier |
 | Terraria | Evil chasms + Shadow Orbs / Crimson Hearts | Break three hearts in the evil to summon its boss and get its gifts | covered | Discord Hearts at the bottom of heart hollows chime, three broken call the Splinter Matriarch (`docs/bosses/03-splinter-matriarch.md:17-22`; README acts: "three Discord Hearts") | none | Frontier |
 | Terraria | Hallow (hardmode, V-stripes) | A second spreading biome, hostile but "good", that fights the evil | covered (designed) | The Starwake: spreads from Second Starfall craters at half the Dissonance's rate on the same code; where they meet both stop on glassed stone; crater glass sown by hand starts a patch (`acts-5-onward-mechanics.md` "World systems") | none. Keep craters, not stripes | Frontier |
-| Terraria | Glowing Mushroom biome | A biome of one resource, with its own mobs and a trader | partial | Mushroom fields guaranteed in the Outlands (`docs/worldgen.md` "Only gating biomes are guaranteed"); Terralith cave biomes (11, `docs/biomes.md` "Not taken"; ids not in the repo, so a fungal cave is unverified) | none | — |
+| Terraria | Glowing Mushroom biome | A biome of one resource, with its own mobs and a trader | covered (built) | Foxfire Hollows, a deep cave biome (`docs/biomes.md`): foxfire, Spore Cows, glowworms, spore air; replaced mushroom fields (Ian, 2026-11-30) | none | Wilderness |
 | Terraria | The Dungeon | A huge guarded labyrinth, its guardian boss, keyed chests inside | partial | The Sunken Foundry at (0,0), ~115x115 labyrinth, Cast Lock vaults (`docs/worldgen.md` "Overworld"; `acts-5-onward-mechanics.md` "Cast Lock keys") | It reads as a mine, not a dungeon: [structures.md](structures.md) § Sketch 2, #1198 | Frontier |
 | Terraria | Jungle Temple | Locked temple, the key from a boss, traps, an altar summon | partial | Overgrown Reliquary planned (`docs/worldgen.md` structure table); hangars sealed until a hangar key is cast (`acts-5-onward.md` Act 9) | none beyond the plan | Wilderness, Frontier |
 | Terraria | Granite / Marble caves | A stone-themed cave with its own mob | partial | Tors (granite), Banded Scarps, rockhounding (`docs/biomes.md`); Terralith caves (unverified ids) | Skip a cave of ours: "a cave biome of ours couldn't be tied to an act" (`docs/biomes.md` "Not taken") | — |
@@ -170,7 +170,13 @@ our names and the Starfall story.
    replaced Create's backtank, `ledger/create-core.csv:309`), tech (the kept AC submarine), build (a sealed room
    underwater holds air: the Act 9 sealed-room rule arriving early as a diving bell), alchemy (a breath draught), magic,
    knowledge (a sounding chart). *Hook:* the order sank its resonators where water deadens a ring, hiding them from the
-   Hollow Star: the first hint of the Warden's lesson. **M**. Add a `problems.json` row.
+   Hollow Star: the first hint of the Warden's lesson. **M**. Add a `problems.json` row. *Landed (#1170, call 2
+   default (a)):* two `area` sources in Core's `exile/exposure/core.json` (the Deep, and the dark Deep at light 7 or
+   less), biome tag `#exile_core:exposure/the_deep` (deep oceans, the Abyssal Chasm): from 24 blocks below sea level
+   with water over the head, one band more every 10, each squeezing 2 air ticks a second and dosing a new pressure
+   sickness (cured by sleeping in a sealed room). Air at the head (a sealed room, a diving bell) and the AC submarine
+   keep it off; Respiration and water breathing answer the breath. *Landed (#1299):* a Tinkers tank of oxygen worn
+   tops up breath under water (Exile Tinkers `BreathingTank`), and Tide's depth meter reads the Deep's band.
 2. **Containing the Dissonance.** Act 2, the Settling, faster at Act 8. *Verb:* the sour ground creeps by contact;
    you decide where it stops. *Condition:* contact (soil and stone touching; air gaps, running water and bellbronze
    edging don't carry it). *Lenses:* tech (Harmonizer), build (trench, edging), husbandry (chime lilies hold ground),
@@ -182,7 +188,11 @@ our names and the Starfall story.
    *Condition:* score held across waves. *Lenses:* fight, summon (sentries), tech (turrets), build (killing ground),
    people (the Command Post), magic. *Hook:* the order called stars down with bells (story spine 1); ringing one at night
    still calls. On the invasion framework: `when: summoned`, waves past the file's last repeat with a step up, drops by
-   wave. Distinct from Aequus's Demon Siege (left out, Part 8) because it upgrades nothing. **M**.
+   wave. Distinct from Aequus's Demon Siege (left out, Part 8) because it upgrades nothing. **M**. *Landed (#1171):*
+   `legends/invasions/long_toll.json`, roster 17 in [invasions-and-defense.md](../../invasions-and-defense.md), with
+   default (a) taken for call 3: the summon is a sound level (bell sounds within five seconds at a town at night adding
+   up to 4.5: a netherite or bronze bell alone, or three village bells), the fifth wave climbs 15% a wave to the
+   fifteenth, a second toll or first light makes the wave on the field the last, and coin pays by wave.
 4. **Starfall nights.** Act 1, the Wake and Settling, after the Tolling Ring. *Verb:* watch the sky; a shard falls, and
    you race to its crater before it cools and before others reach it. *Condition:* the crater is hot for a day (Core
    heat). *Lenses:* move (get there), gear (heat), people (the survey post's bearing), knowledge (the Weatherwise-style
@@ -197,7 +207,9 @@ our names and the Starfall story.
    `legends/invasions/wreckers.json`, roster 15 in [invasions-and-defense.md](../../invasions-and-defense.md): drowned
    and tortured souls, all `lander`s, each coming ashore at one of the landing points found on sixteen bearings (the
    first dry ground in from open water), where the Drowned Muster rises at one spot on the water on a new moon. Drop:
-   gunpowder, the coast guns' powder. The Lighthouse herald and a harbour boom are not built.
+   gunpowder, the coast guns' powder. *Landed (#1295):* the herald lights the shore (a light at night over every
+   landing point till they come, standing in for the unbuilt Lighthouse landmark), and a harbour boom (chains or Dusty
+   Decorations' buoys across the water, `#exile_legends:harbour_booms`) closes the landings behind it.
 6. **The Backlash (defend a working machine).** Act 2 to 3, at the Dissonance's edge. *Verb:* the Harmonizer has to run
    uninterrupted for a time; the Dissonance sends shardlings at it, and if it breaks the ground takes back what it
    cleaned. *Condition:* the machine's health and running time. *Lenses:* build, tech (turrets), summon (the Spark post),

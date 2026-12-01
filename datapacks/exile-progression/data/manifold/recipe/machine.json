@@ -1,0 +1,34 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:plates/nickel"
+    },
+    "Q": {
+      "tag": "c:gems/certus_quartz"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "X": {
+      "tag": "c:silicon"
+    }
+  },
+  "pattern": [
+    "NNNNN",
+    "WXQXW",
+    "WXQXW",
+    "NNNNN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "manifold:machine"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "manifold"
+    }
+  ]
+}

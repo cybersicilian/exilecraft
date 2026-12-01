@@ -2,12 +2,8 @@
   "buildingItemId": "manifold:container",
   "inputs": [
     {
-      "amount": 6,
-      "tag": "c:plates/steel"
-    },
-    {
-      "amount": 6,
-      "tag": "c:rods/iron"
+      "amount": 1,
+      "itemId": "manifold:container"
     }
   ]
 }

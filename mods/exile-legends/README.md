@@ -1,6 +1,6 @@
 # Exile Legends
 
-The living world, for the Friendsgiving 2027 pack (NeoForge 21.1, Minecraft 1.21.1). Design: the design document's
+The living world, for the Exilecraft pack (NeoForge 21.1, Minecraft 1.21.1). Design: the design document's
 Living world tab (https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm#7ee4cf99-8f62), tracked in #153. Dwarf Fortress
 gave the rules that make stories; the content is our own, in the Starfall's voice.
 

@@ -8,7 +8,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-credits="Upstream: Satiscraftory's engine module by Stasis, the Shattered (MIT). Ported to 1.21.1 for Friendsgiving 2027."
+credits="Upstream: Satiscraftory's engine module by Stasis, the Shattered (MIT). Ported to 1.21.1 for Exilecraft."
 description='''
 The engine that powers Satiscraftory's factory simulation backend: one world-wide graph of producers, machines,
 lanes, splitters, mergers, containers and power grids that runs whether or not its chunks are loaded.

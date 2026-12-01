@@ -343,7 +343,7 @@ public class EnchantmentCatalystBlockEntity extends BaseSoulCollectionEntity
     }
     
     @Override
-    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Exilecraft (#277)
         return slot == 0 ? Ghosts.of(Items.ENCHANTED_BOOK) : null;
     }
     

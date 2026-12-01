@@ -109,7 +109,7 @@ def rows_for(d):
 
 
 def write_matrix():
-    w.write_matrix("magic", NS, {"name": "Clay Soldiers (Friendsgiving port)", "subsystems": {"warband": w.sub(
+    w.write_matrix("magic", NS, {"name": "Clay Soldiers (Exilecraft port)", "subsystems": {"warband": w.sub(
         "The warband", "fight", 1,
         "Summoning's swarm: clay soldiers you set down, arm from the ground and send against your foes.",
         [w.take("irons_spellbooks:scribing", "part", "common ink writes the word on the clay"),

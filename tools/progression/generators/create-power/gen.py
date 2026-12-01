@@ -1,3 +1,10 @@
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/create-power.csv is kept by hand now. A run on 30 Nov changed 224 files (465+/603- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/create-power.csv"), "generators/create-power/gen.py")
 # create-power generator: writes docs/progression/ledger/create-power.csv and the data pack files for the
 # eight create-power mods. Run from the repo root: python3 tools/progression/generators/create-power/gen.py
 # rows.py holds the ledger rows, rewrites.py the recipe rewrites/additions (REWRITES, EXTRA).

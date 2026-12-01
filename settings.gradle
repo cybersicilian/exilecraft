@@ -1,4 +1,4 @@
-// Friendsgiving 2027: one Gradle composite over the pack's own mods.
+// Exilecraft: one Gradle composite over the pack's own mods.
 // Each mod under mods/ is a standalone NeoForge 1.21.1 project (ModDevGradle 2) and can be built on its own.
 pluginManagement {
     repositories {
@@ -10,7 +10,7 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'friendsgiving-mc-27'
+rootProject.name = 'exilecraft'
 
 includeBuild 'mods/exile-core'
 includeBuild 'mods/exile-tinkers'
@@ -26,10 +26,5 @@ includeBuild 'mods/exile-command'   // the Command Post: a tactical view to dire
 includeBuild 'mods/terramity'       // Terramity (Aurukel), a trimmed port with permission (#668)
 includeBuild 'mods/clay-soldiers'  // Clay Soldiers Reborn (MIT), ported to NeoForge 1.21.1; summoners' warband
 includeBuild 'mods/exile-genomics'  // Exile Genomics: the one genome for everything you breed, crops first (#54)
-// Resource Nodes (Apache-2.0) fork: depleting nodes and the node pressurizer (#1142). Its project is named after the
-// folder, so Satiscraftory's jd_resource_nodes dependency needs the substitution here as well as in its own settings.
-includeBuild('mods/resource-nodes') {
-    dependencySubstitution { substitute module('com.jamming_dino.jd_resource_nodes:jd_resource_nodes') using project(':') }
-}
 includeBuild 'mods/manifold'       // Manifold, the factory simulation engine (Satiscraftory's engine, MIT), ported to 1.21.1 (#1140)
 includeBuild 'mods/satiscraftory'  // Satiscraftory, factory content on Manifold (GPLv3), ported to 1.21.1 (#1141)

@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "goety:block/rotten_log",
+    "rings": "goety:block/rotten_log_top"
+  }
+}

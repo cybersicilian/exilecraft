@@ -17,6 +17,10 @@
     {
       "chance": 0.125,
       "id": "minecraft:netherrack"
+    },
+    {
+      "chance": 0.25,
+      "id": "exile_core:tailings"
     }
   ],
   "type": "create:crushing"

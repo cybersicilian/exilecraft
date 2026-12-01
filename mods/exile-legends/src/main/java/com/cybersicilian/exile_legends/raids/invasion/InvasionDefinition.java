@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_legends.raids.Eruption;
 import com.cybersicilian.exile_legends.raids.RaidTarget;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -31,16 +32,46 @@ import java.util.Optional;
  * @param drop         what each invader killed leaves, the stuff of its answer (invasion rule 4), if any
  * @param leader       the barred miniboss that comes with one wave (#1166), if any
  * @param block        with {@code "target": "block"}, the machine the waves go for and how many blows it takes (#1172)
+ * @param summon       with {@code "when": "summoned"}, the toll that calls it (#1171)
+ * @param climb        waves past the file's last, each the last again with a step up (#1171), if any
+ * @param drops        drops by wave: each invader killed in wave {@code from} or deeper leaves these too (#1171)
+ * @param eruption     how its {@code erupter} groups come up out of the ground inside a smoky town ({@link Eruption})
+ * @param darkOnly     {@code "dark_only": true}: waves come only in the dark; the wave on the field at first light is
+ *                     its last (biters played for horror), as a summoned night's climb stops at dawn (#1171)
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
                                  List<Wave> waves, List<String> requires, double minPollution, RaidTarget target,
                                  When when, List<String> biomes, boolean fromWater, Optional<Drop> drop,
-                                 Optional<Leader> leader, Optional<TargetBlock> block) {
+                                 Optional<Leader> leader, Optional<TargetBlock> block, Optional<Summon> summon,
+                                 Optional<Climb> climb, List<WaveDrop> drops, Optional<Eruption> eruption,
+                                 boolean darkOnly) {
     /** The nights an invasion comes on. */
     public enum When {
         NIGHT,
         /** Moon phase 4: the herald goes up the night before. */
-        NEW_MOON
+        NEW_MOON,
+        /** Never by chance and never heralded: a loud enough toll at a town at night calls it there and then (#1171). */
+        SUMMONED
+    }
+
+    /**
+     * The toll that calls a summoned invasion (#1171, the Long Toll): within {@code InvasionPlan.TOLL_WINDOW} at one
+     * town at night, the {@code sounds} (sound event ids) heard from different places add up to {@code volume}. It is
+     * a sound level, not one bell: a deep bell alone (Eternal Nether's netherite bell, 4.5) or three village bells
+     * rung together (2 each) call it; one alarm bell never does.
+     */
+    public record Summon(List<String> sounds, double volume) {
+    }
+
+    /**
+     * Waves past the file's last (#1171): wave {@code n} after it is the file's last wave with every group's count
+     * times {@code 1 + step * n} (rounded), up to wave {@code last} (1-based), the bell's last wave.
+     */
+    public record Climb(double step, int last) {
+    }
+
+    /** A drop that pays from wave {@code from} (1-based) on: the deeper wave pays more (#1171). */
+    public record WaveDrop(int from, Drop drop) {
     }
 
     /** {@code count} of {@code item} from each invader killed. */
@@ -82,7 +113,13 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
          * As a fighter, but comes ashore at its own landing point along the town's shoreline, not at the wave's muster
          * (#1172, the Wreckers): the waterfront is the wall.
          */
-        LANDER
+        LANDER,
+        /**
+         * As a fighter, but where the town's air is over the invasion's {@code eruption} line it bursts up out of the
+         * ground inside the town after a tremor, never through burrow-proof floor (MineTorio's concrete); below the
+         * line, or with no open ground, it musters with its wave.
+         */
+        ERUPTER
     }
 
     /** {@code count} of {@code entity}, each worth {@code points} toward the bar. */
@@ -97,6 +134,16 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         }
     }
 
+    /** Whether any wave brings landers (#1172): its herald lights the shore where they will land (#1295). */
+    public boolean landers() {
+        return waves.stream().anyMatch(w -> w.groups().stream().anyMatch(g -> g.role() == Role.LANDER));
+    }
+
+    /** Whether its waves stop at first light: a summoned night's climb (#1171), or a dark-only invasion's. */
+    public boolean stopsAtDawn() {
+        return darkOnly || when == When.SUMMONED;
+    }
+
     /** The flag set when this invasion is beaten: {@code invasion/<path>}, for a resident's {@code arrival: flag}. */
     public String victoryFlag() {
         return "invasion/" + id.substring(id.indexOf(':') + 1);
@@ -104,13 +151,37 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
 
     public int points() {
         int p = 0;
-        for (int w = 0; w < waves.size(); w++) p += wavePoints(w);
+        for (int w = 0; w < waveCount(); w++) p += wavePoints(w);
         return p;
+    }
+
+    /** How many waves it can come in: the file's, or the climb's last. */
+    public int waveCount() {
+        return climb.map(Climb::last).orElse(waves.size());
+    }
+
+    /** Wave {@code w} (from 0): the file's, or past its last the last again with the climb's step up (#1171). */
+    public Wave wave(int w) {
+        if (w < waves.size()) return waves.get(w);
+        double scale = 1 + climb.map(Climb::step).orElse(0.0) * (w - waves.size() + 1);
+        List<Group> gs = new ArrayList<>();
+        for (Group g : waves.get(waves.size() - 1).groups()) {
+            gs.add(new Group(g.entity(), Math.max(g.count(), (int) Math.round(g.count() * scale)), g.points(), g.role()));
+        }
+        return new Wave(List.copyOf(gs));
     }
 
     /** What wave {@code w} is worth toward the bar, its leader's points with it if the leader comes then. */
     public int wavePoints(int w) {
-        return waves.get(w).points() + leader.filter(l -> l.wave() == w).map(Leader::points).orElse(0);
+        return wave(w).points() + leader.filter(l -> l.wave() == w).map(Leader::points).orElse(0);
+    }
+
+    /** What an invader of wave {@code w} (from 0) leaves: the invasion's drop and every drop by wave it has reached. */
+    public List<Drop> dropsFor(int w) {
+        List<Drop> out = new ArrayList<>();
+        drop.ifPresent(out::add);
+        for (WaveDrop d : drops) if (w + 1 >= d.from()) out.add(d.drop());
+        return out;
     }
 
     /** Parses one file; throws {@link IllegalArgumentException} naming what is wrong. */
@@ -160,8 +231,42 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         if ((target == RaidTarget.BLOCK) != block.isPresent()) {
             throw new IllegalArgumentException(id + ": \"target\": \"block\" and a \"block\" go together");
         }
+        Optional<Summon> summon = o.has("summon") ? Optional.of(summon(id, o.getAsJsonObject("summon"))) : Optional.empty();
+        if ((when == When.SUMMONED) != summon.isPresent()) {
+            throw new IllegalArgumentException(id + ": \"when\": \"summoned\" and a \"summon\" go together");
+        }
+        Optional<Climb> climb = Optional.empty();
+        if (o.has("climb")) {
+            JsonObject c = o.getAsJsonObject("climb");
+            double step = c.has("step") ? c.get("step").getAsDouble() : 0.25;
+            int last = c.has("last") ? c.get("last").getAsInt() : waves.size();
+            if (step < 0 || last < waves.size()) throw new IllegalArgumentException(id + ": a climb steps up from 0 and ends at or past the file's last wave");
+            climb = Optional.of(new Climb(step, last));
+        }
+        List<WaveDrop> drops = new ArrayList<>();
+        if (o.has("drops")) {
+            for (JsonElement e : o.getAsJsonArray("drops")) {
+                JsonObject d = e.getAsJsonObject();
+                int from = d.has("wave") ? d.get("wave").getAsInt() : 1;
+                if (from < 1) throw new IllegalArgumentException(id + ": a drop by wave starts at wave 1 or later");
+                drops.add(new WaveDrop(from, drop(id, d)));
+            }
+        }
+        Optional<Eruption> eruption = Eruption.parse(id, o);
+        boolean erupters = waves.stream().anyMatch(w -> w.groups().stream().anyMatch(g -> g.role() == Role.ERUPTER));
+        if (erupters && eruption.isEmpty()) throw new IllegalArgumentException(id + ": erupter groups need an \"eruption\"");
+        boolean darkOnly = o.has("dark_only") && o.get("dark_only").getAsBoolean();
         return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
-                line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader, block);
+                line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader, block, summon,
+                climb, List.copyOf(drops), eruption, darkOnly);
+    }
+
+    private static Summon summon(String id, JsonObject s) {
+        List<String> sounds = new ArrayList<>();
+        if (s.has("sounds")) s.getAsJsonArray("sounds").forEach(e -> sounds.add(e.getAsString()));
+        double volume = s.has("volume") ? s.get("volume").getAsDouble() : 4.5;
+        if (sounds.isEmpty() || volume <= 0) throw new IllegalArgumentException(id + ": a summon names its sounds and a volume over 0");
+        return new Summon(List.copyOf(sounds), volume);
     }
 
     private static Drop drop(String id, JsonObject d) {

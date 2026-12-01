@@ -1,4 +1,4 @@
-# Oritech, forked for Friendsgiving 2027
+# Oritech, forked for Exilecraft
 
 Upstream: https://github.com/Rearth/oritech, branch `1.21`, commit `ffbbdde` (Oritech 1.2.15, Minecraft 1.21.1,
 NeoForge 21.1.248). Code is CC0 (see `LICENSE.md`). Check the README for assets under other terms before changing
@@ -100,7 +100,10 @@ changes what data cannot:
    stays a soft dependency, as in `Cues`), and a machine names its slots' ghosts in `ScreenProvider.getGhostItems`:
    the basic generator's fuel (`Ghosts.fuel()`, the pack's solid fuel), the bio generator's and reactor fuel port's
    recipe inputs, the absorber port's coolant tag, the fertilizer's fertilizer tag, the catalyst's enchanted book, and
-   the small tank's empty and full bucket. A rule, not `getNoItemIcon` sprites, so fuel looks the same in every screen.
+   the small tank's empty and full bucket, and the fluid generators' (fuel, lava) container slot, a filled bucket of
+   each fluid they burn. A rule, not `getNoItemIcon` sprites, so fuel looks the same in every screen. The charger's and
+   energy storages' slot shows Exile Core's `chargeable` silhouette from data (`exile_core/exile_ghosts/oritech.json`),
+   and the armor slots beside a machine screen show vanilla's empty armor and shield icons (`OritechScreenHandler`).
 13. **Laser power, the third grid (#1104, `docs/progression/design-calls-laser-power.md`).** The Enderic Laser powers
    only blocks in `#oritech:laser_powered` (the atomic forge, bedrock extractor, arcane catalyst, Schrödinger's safe,
    the accelerator's motors and the new receiver; Exile Core adds AE2's quantum link and spatial IO port and the
@@ -115,3 +118,7 @@ changes what data cannot:
    reflection). Numbers mirror exile-rules `units/LaserPower`. Textures: `tools/textures/laser_grid.py`. The tags and
    loot tables are written by hand into `common/src/main/generated` and also added to `BlockTagGenerator`, so a
    datagen run keeps them. Not yet: an in-world look (#632's boot).
+14. **The powered furnace answers the replacement rule (#1347).** Its own `serverTick` skipped `disabledViaRedstone`,
+   so the Redstone Addon never stopped it; it now stops like every other machine. Its item-in port cores asked
+   `acceptsInput` against the assembler's recipes (its `getOwnRecipeType` placeholder); it now accepts what a smelting
+   recipe takes. The audit table is in `docs/progression/design-calls-power-tiers.md`.

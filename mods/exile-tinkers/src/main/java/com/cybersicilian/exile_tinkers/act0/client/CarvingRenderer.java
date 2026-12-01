@@ -24,7 +24,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Draws a carving at the pixel: each cell of stock left is a sixteenth-of-a-block column of the stock's own texture,
  * that very pixel of it, so the piece on the ground is the part's sprite being cut out. Pixels splintered by a tear are
- * darker; the part's outline is chalked round its pixels until it is done.
+ * darker; the part's outline is chalked round its pixels, and the finished part turns above it ({@link TargetGhost}),
+ * until it is done.
  */
 public class CarvingRenderer implements BlockEntityRenderer<CarvingBlockEntity> {
     private static final float CELL = PixelCells.CELL;
@@ -80,6 +81,9 @@ public class CarvingRenderer implements BlockEntityRenderer<CarvingBlockEntity> 
         }
         if (!work.done()) {
             PixelCells.outline(facing, work.piece(), H + 0.004F, pose, buffers.getBuffer(RenderType.lines()));
+            if (carving.getLevel() != null) {
+                TargetGhost.render(carving.target(), H, partialTick, carving.getLevel(), pose, buffers, light, overlay);
+            }
         }
     }
 

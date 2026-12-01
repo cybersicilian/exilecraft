@@ -1,0 +1,7 @@
+{
+  "only_if_loaded": "undergarden",
+  "primitive_leaves": "undergarden:wigglewood_leaves",
+  "light_requirement": 0,
+  "cell_kit": "dynamictrees:acacia",
+  "smother": 2
+}

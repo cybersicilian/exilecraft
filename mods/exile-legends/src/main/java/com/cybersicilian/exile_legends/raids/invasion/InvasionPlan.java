@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.IntPredicate;
 
 /**
@@ -45,8 +48,19 @@ public final class InvasionPlan {
      * dry distance after water, or -1 when the bearing starts on land (no sea that way) or never comes ashore.
      */
     public static int shore(IntPredicate wet, int outer, int inner) {
-        if (!wet.test(outer)) return -1;
-        for (int r = outer - 1; r >= inner; r--) if (!wet.test(r)) return r;
+        return shore(wet, r -> false, outer, inner);
+    }
+
+    /**
+     * As {@link #shore(IntPredicate, int, int)}, but a harbour boom on the water on the way in ({@code boomed}, #1295)
+     * closes the bearing: no lander comes ashore behind a boom. A boom on dry ground past the shore doesn't count.
+     */
+    public static int shore(IntPredicate wet, IntPredicate boomed, int outer, int inner) {
+        if (boomed.test(outer) || !wet.test(outer)) return -1;
+        for (int r = outer - 1; r >= inner; r--) {
+            if (boomed.test(r)) return -1;
+            if (!wet.test(r)) return r;
+        }
         return -1;
     }
 
@@ -58,9 +72,45 @@ public final class InvasionPlan {
     /** Vanilla's moon phase with no light: {@code day % 8 == 4}. */
     public static final int NEW_MOON = 4;
 
-    /** Whether an invasion that comes {@code when} may be heralded on {@code day}: it comes the next night (#1240). */
+    /**
+     * Whether an invasion that comes {@code when} may be heralded on {@code day}: it comes the next night (#1240). A
+     * summoned one never is: only its toll calls it (#1171).
+     */
     public static boolean heralds(InvasionDefinition.When when, long day) {
+        if (when == InvasionDefinition.When.SUMMONED) return false;
         return when != InvasionDefinition.When.NEW_MOON || Math.floorMod(day + 1, 8) == NEW_MOON;
+    }
+
+    /** Tolls heard within this many ticks of each other (five seconds) ring together (#1171). */
+    public static final long TOLL_WINDOW = 100;
+    /** A toll is heard by the town it rings in, or the nearest town centre within this many blocks. */
+    public static final double TOLL_REACH = 48;
+
+    /** One toll heard at a town: the sound's id, where it rang ({@code BlockPos.asLong}), how loud, and when. */
+    public record Toll(String sound, long pos, double volume, long tick) {
+    }
+
+    /**
+     * How loud the toll at a town is now (#1171): over the tolls of {@code sounds} heard in the last
+     * {@link #TOLL_WINDOW} ticks, the loudest from each place, added up. Ringing one bell again is still one bell.
+     */
+    public static double loudness(List<Toll> heard, List<String> sounds, long now) {
+        Map<Long, Double> byPlace = new HashMap<>();
+        for (Toll t : heard) {
+            if (now - t.tick() > TOLL_WINDOW || !sounds.contains(t.sound())) continue;
+            byPlace.merge(t.pos(), t.volume(), Math::max);
+        }
+        double sum = 0;
+        for (double v : byPlace.values()) sum += v;
+        return sum;
+    }
+
+    /**
+     * The waves an invasion under way will send in all: its own count, or, once its last toll has rung or dawn has
+     * come on a summoned night ({@code stopAt}, else -1), no more than it has sent by then (#1171).
+     */
+    public static int lastWave(int waveCount, int stopAt) {
+        return stopAt < 0 ? waveCount : Math.min(waveCount, stopAt);
     }
 
     /** A heralded invasion begins on the first night after the day it was heralded. */

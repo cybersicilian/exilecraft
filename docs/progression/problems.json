@@ -192,14 +192,17 @@
       "id": "the-deep",
       "act": 5,
       "problem": "Go deep under the sea (the Drowned Resonator, the Abyssal Chasm), where breath drains faster and pressure builds the deeper and darker it gets.",
-      "test": "water depth below the surface and the light level there (Core's AREA exposure trigger, #1169)",
+      "test": "water over the head, depth below sea level (a band from 24 blocks down, one more every 10) and light at the head (7 or less doubles it): Core's AREA exposure trigger (#1169), two sources in exile/exposure/core.json",
       "roads": [
-        {"lens": "gear", "how": "Tinkers breathing and tank modifiers on a helmet carry air down.", "verb": "wear your air", "by": ["tconstruct:modifiers"], "status": "designed", "issue": "#1170"},
-        {"lens": "build", "how": "A sealed room on the sea floor holds air: a diving bell you build and come back to.", "verb": "build a pocket of air", "by": ["exile_core:home"], "status": "designed", "issue": "#1170"},
-        {"lens": "alchemy", "how": "A breath draught slows the drain for a dive.", "verb": "drink before the dive", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#1170"},
-        {"lens": "tech", "how": "A submarine carries you, your air and your light down.", "verb": "pilot down", "status": "designed", "issue": "#1170"},
-        {"lens": "knowledge", "how": "A sounding chart shows where the shelves and air pockets are, so you plan the dive.", "verb": "chart the descent", "status": "designed", "issue": "#1170"}
-      ]
+        {"lens": "gear", "how": "Respiration on a Tinkers helmet cuts the squeeze as it cuts drowning (an oxygen bonus of n keeps n breaths in n + 1).", "verb": "wear a breathing helmet", "by": ["tconstruct:modifiers"], "status": "wired", "issue": "#1170"},
+        {"lens": "gear", "how": "Tinkers' tank modifier on worn armour, filled with oxygen from electrolysis (#exile_tinkers:breathable), gives back the breath the water takes, drowning and the squeeze alike, until it runs dry (1,000 mB is about four minutes of plain diving).", "verb": "carry a tank of air", "by": ["tconstruct:modifiers", "chemlib:elements"], "status": "wired", "issue": "#1299"},
+        {"lens": "build", "how": "A sealed room on the sea floor holds air: a diving bell you build and come back to; sleeping in a sealed room cures pressure sickness.", "verb": "build a pocket of air", "by": ["exile_core:home"], "status": "wired", "issue": "#1170"},
+        {"lens": "build", "how": "Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose.", "verb": "light the deep", "by": ["minecraft:building"], "status": "wired", "issue": "#1170"},
+        {"lens": "alchemy", "how": "A kelp or diver's draught (water breathing) makes the squeeze moot for the dive; pressure still builds.", "verb": "drink before the dive", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#1170"},
+        {"lens": "tech", "how": "The Alex's Caves submarine seals its crew off from the water: no squeeze, no dose.", "verb": "pilot down", "by": ["alexscaves:tech"], "status": "wired", "issue": "#1170"},
+        {"lens": "knowledge", "how": "Tide's depth meter, held, reads the Deep's band beside the depth below sea level (\"-57 m, Deep band 4\"), by depth alone, so it reads from a diving bell too and the dive is planned band by band.", "verb": "chart the descent", "by": ["tide:fishing"], "status": "wired", "issue": "#1299"}
+      ],
+      "notes": "Pressure sickness (slows, drains stamina) is its own sickness, cured by sleeping in a sealed room. Core cannot see the rings, so depth is the gate: a Wake-ring deep ocean floor reaches only the first band (design-calls-sweep-1130.md)."
     },
     {
       "id": "dissonance-front",

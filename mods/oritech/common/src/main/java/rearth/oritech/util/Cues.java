@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * Friendsgiving 2027 pack change: feedback is diegetic (the pack's docs/feedback.md), so the fork reports through
+ * Exilecraft pack change: feedback is diegetic (the pack's docs/feedback.md), so the fork reports through
  * Exile Core's cue kit ({@code com.cybersicilian.exile_core.cue.Cue}) instead of chat or the action bar. Exile Core
  * is a soft dependency, found by reflection, so this fork still builds and runs alone; without it a refusal is the
  * same dull knock and a puff of dust, and a glance or a ghost is skipped. Calls from the client side do nothing.

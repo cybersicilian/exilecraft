@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile.rules.FishingRules.Water;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.body.AreaExposure;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.fishing.FlyCasting;
 import com.cybersicilian.exile_core.fishing.LegendSeeker;
@@ -128,6 +129,9 @@ public final class Fishing {
         InterModComms.sendTo(TIDE, "cast_aim", () -> aim);
         InterModComms.sendTo(TIDE, "target_weight", () -> target);
         InterModComms.sendTo(TIDE, "catch_roller", NightLines::sink);
+        // The Deep's band on the depth meter's reading (#1299, FORK.md change 12): the sounding road.
+        ToIntFunction<Player> deep = p -> p instanceof ServerPlayer sp ? AreaExposure.depthBand(sp) : 0;
+        InterModComms.sendTo(TIDE, "depth_band", () -> deep);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }

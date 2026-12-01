@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_legends.raids.Eruption;
+import com.cybersicilian.exile_legends.raids.Eruptions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -8,17 +10,22 @@ import java.util.OptionalDouble;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -31,6 +38,9 @@ final class InvasionSpawner {
     /** Persistent-data key naming the invasion run an invader belongs to. */
     static final String TAG = "exile_legends_invasion";
     private static final Random RNG = new Random();
+    /** Harbour booms (#1295): a line across the water stops landers coming ashore behind it. */
+    static final TagKey<Block> HARBOUR_BOOMS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath("exile_legends", "harbour_booms"));
 
     private InvasionSpawner() {
     }
@@ -66,11 +76,37 @@ final class InvasionSpawner {
         List<BlockPos> out = new ArrayList<>();
         for (int i = 0; i < InvasionPlan.LANDING_BEARINGS; i++) {
             double a = i * Math.PI * 2 / InvasionPlan.LANDING_BEARINGS;
-            int r = InvasionPlan.shore(d -> wet(level, ring(center, a, d)), MUSTER, InvasionPlan.SHORE_INNER);
+            int r = InvasionPlan.shore(d -> wet(level, ring(center, a, d)), d -> boomed(level, ring(center, a, d)), MUSTER,
+                    InvasionPlan.SHORE_INNER);
             BlockPos p = r < 0 ? null : ring(center, a, r);
             if (p != null && level.isPositionEntityTicking(p)) out.add(surface(level, p));
         }
         return out;
+    }
+
+    /**
+     * A harbour boom at the top of this column (#1295): a block of {@code #exile_legends:harbour_booms} (a chain or
+     * Dusty Decorations' buoys) in or on the water. A line of them across the water closes the landings behind it.
+     */
+    static boolean boomed(ServerLevel level, BlockPos p) {
+        if (!level.isLoaded(p)) return false;
+        BlockPos top = surface(level, p).below();
+        return level.getBlockState(top).is(HARBOUR_BOOMS) || level.getBlockState(top.below()).is(HARBOUR_BOOMS);
+    }
+
+    /**
+     * The Wreckers' herald (#1295): from the herald till they come, a light burns at night over every landing point,
+     * seen from the town (long-distance particles to each watcher), so the town knows which shore they come to and
+     * sees a boom close its stretch. A stand-in for the lit Lighthouse landmark until worldgen builds one.
+     */
+    static void shoreLights(ServerLevel level, BlockPos center, List<ServerPlayer> watchers) {
+        if (watchers.isEmpty()) return;
+        for (BlockPos p : landings(level, center)) {
+            for (ServerPlayer w : watchers) {
+                level.sendParticles(w, ParticleTypes.END_ROD, true, p.getX() + 0.5, p.getY() + 3, p.getZ() + 0.5, 8, 0.1, 2, 0.1, 0.01);
+                level.sendParticles(w, ParticleTypes.FLAME, true, p.getX() + 0.5, p.getY() + 5.5, p.getZ() + 0.5, 4, 0.15, 0.1, 0.15, 0.005);
+            }
+        }
     }
 
     /** Open water at the top of this column; unloaded ground counts as dry. */
@@ -103,14 +139,39 @@ final class InvasionSpawner {
         BlockPos p = surface(level, at.offset(RNG.nextInt(9) - 4, 0, RNG.nextInt(9) - 4));
         m.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, RNG.nextFloat() * 360F, 0F);
         m.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null);
-        m.setPersistenceRequired();
         for (EquipmentSlot slot : EquipmentSlot.values()) m.setDropChance(slot, 0F);
+        enlist(m, run);
+        level.addFreshEntityWithPassengers(m);
+        return m;
+    }
+
+    /** Makes a mob an invader of {@code run}: kept, tagged, after townsfolk too. */
+    private static void enlist(Mob m, java.util.UUID run) {
+        m.setPersistenceRequired();
         m.getPersistentData().putUUID(TAG, run);
         // The Cinder Host's brutes keep their nature out of the Nether (#1166): a zombified one would leave the fight.
         if (m instanceof AbstractPiglin piglin) piglin.setImmuneToZombification(true);
         targetTownsfolk(m);
-        level.addFreshEntityWithPassengers(m);
-        return m;
+    }
+
+    /**
+     * Queues one erupter of {@code group} in wave {@code wave} to burst up near {@code goal} inside the town
+     * ({@link Eruptions}); when it comes up it joins the run with its points, unless the run has ended by then.
+     */
+    static void erupt(ServerLevel level, InvasionData.Active a, InvasionDefinition.Group group, int wave, BlockPos goal,
+                      BlockPos center, BlockPos muster, Eruption e) {
+        java.util.UUID run = a.runId;
+        Eruptions.schedule(level, run, group.entity(), goal, center, muster, e, () -> {
+            InvasionData d = InvasionData.get(level.getServer());
+            return d.active != null && d.active.runId.equals(run);
+        }, m -> {
+            InvasionData d = InvasionData.get(level.getServer());
+            enlist(m, run);
+            d.active.alive.put(m.getUUID(), new InvasionData.Member(group.points(), wave, false, m.blockPosition().asLong()));
+            if (d.active.wavesSent - 1 == wave) d.active.lastWavePoints += group.points();
+            d.active.sentPoints += group.points();
+            d.setDirty();
+        });
     }
 
     /** Invaders go for townspeople too, not only players and golems: a town's people are what's defended. */

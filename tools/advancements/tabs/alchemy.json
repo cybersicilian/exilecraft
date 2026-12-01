@@ -4,7 +4,7 @@
   "title": "Alchemy",
   "description": "Herbs, heat and patience. A cauldron that pushes a brew where I want it.",
   "icon": "exile_core:draught",
-  "background": "minecraft:textures/block/mud_bricks.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/alchemy.png",
   "opens": [
     {
       "kind": "hint",

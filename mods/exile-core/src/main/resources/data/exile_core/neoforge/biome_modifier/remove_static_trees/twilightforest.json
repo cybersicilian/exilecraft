@@ -1,0 +1,34 @@
+{
+  "_comment": "The Twilight Forest's static trees, removed so its woods grow as Exile Core's Dynamic Trees (#812; trees/exile_core/world_gen/default.json). Many are its own feature types (dark canopy, mega oak, mega canopy, winter tree), which no Dynamic Trees canceller recognises, so they are named here. Kept: the huge mushrooms (vanilla_mushrooms, the canopy mushrooms, mushglooms), fallen logs and hollow stumps; the magic trees never generate.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "neoforge:remove_features",
+  "biomes": "#twilightforest:in_twilight_forest",
+  "features": [
+    "twilightforest:tree/selector/canopy_trees",
+    "twilightforest:tree/selector/dark_forest_tree_mix",
+    "twilightforest:tree/selector/dark_forest_trees",
+    "twilightforest:tree/selector/dense_canopy_trees",
+    "twilightforest:tree/selector/enchanted_forest_trees",
+    "twilightforest:tree/selector/firefly_forest_trees",
+    "twilightforest:tree/selector/highlands_trees",
+    "twilightforest:tree/selector/snowy_forest_trees",
+    "twilightforest:tree/selector/vanilla_trees",
+    "twilightforest:tree/darkwood_tree",
+    "twilightforest:tree/dead_canopy_tree",
+    "twilightforest:tree/forest_mega_oak_tree",
+    "twilightforest:tree/large_twilight_oak_tree",
+    "twilightforest:tree/mangrove_tree",
+    "twilightforest:tree/mega_canopy_tree",
+    "twilightforest:tree/oak_bush",
+    "twilightforest:tree/oak_bush_dense",
+    "twilightforest:tree/savannah_mega_oak_tree",
+    "twilightforest:tree/savannah_oak_tree",
+    "twilightforest:tree/swampy_oak_tree",
+    "twilightforest:tree/twilight_oak_tree"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "spawn:block/stripped_date_log",
+    "rings": "spawn:block/stripped_date_log_top"
+  }
+}

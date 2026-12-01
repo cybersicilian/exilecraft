@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.work;
 
+import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -76,9 +77,9 @@ public abstract class Work {
         return false;
     }
 
-    /** Hostiles within {@code r} blocks. */
+    /** Hostiles within {@code r} blocks; the town's own units (an enlisted Deep One is an {@code Enemy}) are not. */
     public static List<Mob> hostiles(PathfinderMob mob, double r) {
         AABB box = mob.getBoundingBox().inflate(r);
-        return mob.level().getEntitiesOfClass(Mob.class, box, e -> e instanceof Enemy && e.isAlive());
+        return mob.level().getEntitiesOfClass(Mob.class, box, e -> e instanceof Enemy && e.isAlive() && !Roles.unit(e));
     }
 }

@@ -23,6 +23,7 @@ public final class Factions extends SimpleJsonResourceReloadListener {
     private volatile Map<String, Faction> byMember = Map.of();
     private volatile Map<String, Faction> byForce = Map.of();
     private volatile Map<String, Faction> byInvasion = Map.of();
+    private volatile Map<String, Faction> byResident = Map.of();
 
     private Factions() {
         super(new com.google.gson.Gson(), "legends/factions");
@@ -31,7 +32,8 @@ public final class Factions extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         Map<String, Faction> ids = new LinkedHashMap<>();
-        Map<String, Faction> members = new HashMap<>(), forces = new HashMap<>(), invasions = new HashMap<>();
+        Map<String, Faction> members = new HashMap<>(), forces = new HashMap<>(), invasions = new HashMap<>(),
+                residents = new HashMap<>();
         files.forEach((rl, json) -> {
             try {
                 Faction f = Faction.parse(rl.toString(), json.getAsJsonObject());
@@ -40,6 +42,7 @@ public final class Factions extends SimpleJsonResourceReloadListener {
                 f.members().forEach(m -> members.putIfAbsent(m, f));
                 f.forces().forEach(m -> forces.putIfAbsent(m, f));
                 f.invasions().forEach(m -> invasions.putIfAbsent(m, f));
+                f.envoy().ifPresent(e -> residents.putIfAbsent(e.resident(), f));
             } catch (RuntimeException e) {
                 ExileLegends.LOG.error("Faction {} skipped: {}", rl, e.getMessage());
             }
@@ -48,6 +51,7 @@ public final class Factions extends SimpleJsonResourceReloadListener {
         byMember = Map.copyOf(members);
         byForce = Map.copyOf(forces);
         byInvasion = Map.copyOf(invasions);
+        byResident = Map.copyOf(residents);
     }
 
     public Collection<Faction> all() {
@@ -66,6 +70,11 @@ public final class Factions extends SimpleJsonResourceReloadListener {
     /** The faction a raid force's bands belong to. */
     public Optional<Faction> ofForce(String force) {
         return Optional.ofNullable(byForce.get(force));
+    }
+
+    /** The faction whose envoy lives as this Commons specialist ({@code ns:path} of its townsfolk file). */
+    public Optional<Faction> ofResident(String specialist) {
+        return specialist == null ? Optional.empty() : Optional.ofNullable(byResident.get(specialist));
     }
 
     /** The faction an invasion musters for. */

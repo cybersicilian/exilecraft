@@ -1,4 +1,11 @@
 {
+  "exile_legends.arrival.faction": "the town in good standing with %s",
+  "exile_legends.arrival.faction_missing": "a faction this world doesn't have (%s)",
+  "exile_legends.recruit.enough": "%s has enough of us already.",
+  "exile_legends.recruit.joined": "We stand with %s.",
+  "exile_legends.recruit.leaves_standing": "Your town is no friend of ours now. We go home.",
+  "exile_legends.recruit.leaves_unpaid": "Three days unfed. We go home.",
+  "exile_legends.recruit.unpaid": "Nothing in your stores for us today. %s more and we go.",
   "item.exile_legends.chronicle": "The Chronicle",
   "item.exile_legends.chronicle.empty": "The pages are blank. Nothing has happened yet that anyone thought to write down.",
   "item.exile_legends.carving_chisel": "Carving Chisel",
@@ -223,5 +230,8 @@
   "exile_legends.talk.family.child.dead": "Parent of %s, now gone",
   "exile_legends.talk.family.sibling": "Sibling of %s",
   "exile_legends.talk.family.sibling.dead": "Sibling of %s, now gone",
-  "exile_legends.thought.memory.courted": "Walked with %s by the river. Nice, that."
+  "exile_legends.thought.memory.courted": "Walked with %s by the river. Nice, that.",
+  "exile_legends.delver.digs": "I dig the %s, %s blocks off.",
+  "exile_legends.delver.no_node": "No ore to dig near %s.",
+  "exile_legends.delver.stores_full": "No room in the stores for my ore."
 }

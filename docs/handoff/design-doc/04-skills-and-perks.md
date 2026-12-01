@@ -98,16 +98,16 @@ Separate from perks, every skill's raw level gives a flat bonus to its own work,
 | Logging | +50% felling and bucking speed; +20% logs |
 | Farming | +25% crop and animal yield; +20% breeding success |
 | Fishing | +30 fishing power; 30% faster bites |
-| Exploration | +50% bestiary fill speed; +50% survey reveal radius |
+| Exploration | +50% bestiary fill speed; 50% chance a chest you open first holds one more of a find |
 | Trade | 20% better prices; relationships with townsfolk rise 50% faster |
 | Agility | +20% movement speed; 30% less stamina per move |
 | Smithing | +2 quality grades on forged parts; +25% forge heat retention |
-| Engineering | +20% speed on machines you build; 30% chance an engineering-station craft hands back a part |
-| Arcana | +30% Resonance machine output; enchanting costs 30% less Resonance |
+| Engineering | +20% speed on factory machines you build or open; 30% chance an engineering-station craft hands back a part |
+| Arcana | +30% Resonance Coil output; 30% chance of one more shard from a crystal cluster |
 | Alchemy | +40% brew strength and duration; nodes catch the marker from 50% farther |
 | Cooking | +2 quality grades on dishes; 30% less waste |
 | Construction | +20% furniture value; 30% less material per piece |
-| Tailoring | +2 quality grades on cloth and leather; 30% less thread and hide |
+| Tailoring | 50% chance a loom pattern leaves its dye; 30% less thread and hide |
 | Blades, Blunt, Polearms | +50% damage with the class; +20% attack speed |
 | Archery | +50% bow damage; +30% draw speed |
 | Channeling | +50% spell damage; +30% cast speed |

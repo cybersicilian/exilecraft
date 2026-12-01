@@ -5,7 +5,7 @@
       "modid": "aether"
     }
   ],
-  "parent": "exile_frontier:warden/root",
+  "parent": "exile_frontier:warden/aether_dungeons",
   "display": {
     "icon": {
       "id": "aether:angelic_stone"
@@ -28,23 +28,11 @@
         "match": "aether:valkyrie_queen",
         "count": 1
       }
-    },
-    "after": {
-      "trigger": "exile_core:earned",
-      "conditions": {
-        "advancements": [
-          "exile_frontier:slag_regent/aether_dungeons"
-        ],
-        "any": false
-      }
     }
   },
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "after"
     ]
   ]
 }

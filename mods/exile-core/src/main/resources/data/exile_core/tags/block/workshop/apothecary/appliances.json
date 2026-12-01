@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:workshop/apothecary/cauldron",
+    "#exile_core:workshop/apothecary/rack",
+    "#exile_core:workshop/apothecary/bench",
+    "#exile_core:workshop/apothecary/storage"
+  ]
+}

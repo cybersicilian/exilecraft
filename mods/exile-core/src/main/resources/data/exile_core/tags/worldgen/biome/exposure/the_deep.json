@@ -1,0 +1,8 @@
+{
+  "_comment": "Deep water: the Deep's pressure and breath bands (exile/exposure/core.json, #1170; docs/progression/terraria/world-and-events.md thin spot 1). The Drowned Resonator stands in deep ocean; the Abyssal Chasm is Alex's Caves' drowned cave under it.",
+  "replace": false,
+  "values": [
+    "#minecraft:is_deep_ocean",
+    { "id": "alexscaves:abyssal_chasm", "required": false }
+  ]
+}

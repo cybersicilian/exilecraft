@@ -11,7 +11,6 @@ to add to it.
 | Accessory pool (`curio`) | any accessory of any mod but wings, packs, ammo and shields (Ian, 2026-11-30): rings, necklaces, belts, charms, hats, gloves, shoes, goggles, the atlas, Tide's gauges, the Aether's gloves and pendants | 3, growing to 6 |
 | Back (`back`) | one backpack, or wings (the elytra): fly or carry. The Paraglider is held, not worn | 1 |
 | Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
-| Linked Typewriter (`linked_typewriter`) | Simulated's Linked Typewriter, worn to drive a ship's links with Y (Create Aeronautics: Curios Compat reads only this slot) | 1 |
 | Armour (head, chest, legs, feet) | armour only: any `ArmorItem` (Tinkers' armour too) and `#exile_core:worn_as_armor` | 4 |
 | Arrows (`ammo`) | arrows and rockets, drawn by bows and crossbows after a hand and before the bag | 1, growing to 3 |
 | Bullets (`bullets`) | rounds, drawn by guns | 1, growing to 3 |
@@ -32,15 +31,15 @@ hand for the block and goes back to its slot when the block ends; it is the same
 cooldowns are the held shield's (`gear/WornShield`, `compat/curios/CuriosShield`).
 
 - An item fits the pool when any mod makes it for any slot kind except those kept apart (`Accessories.APART`: back,
-  arrows, bullets, shield, spellbook, the linked typewriter, the hidden parts slot, Neo Vitae's armour sockets), and it
+  arrows, bullets, shield, spellbook, the hidden parts slot, Neo Vitae's armour sockets), and it
   doesn't block as a shield. Two sources say what an item is made for: its Curios tags (`compat/CuriosPool`), and
   Accessories' own rules for every kind it knows (Exile Compat's `accessories.PoolKinds`), which is how the Aether's
   gloves, pendants, rings, capes and shield of repulsion, and items tagged only for Accessories' kinds (Artifacts, Let's
   Do, Simple Hats), reach the pool now their own slots are cut. No retagging is needed for a new mod.
   `#exile_core:accessories` adds an item; `#exile_core:not_accessories` keeps one out.
 - Items whose mods find them in any worn slot work from the pool: the atlas (`world/atlas/AtlasCurios`, its own `atlas`
-  slot cut) and Tide's informational gauges (its `informational` slot cut). The spellbook and the Linked Typewriter keep
-  their own slots because their mods read only those.
+  slot cut) and Tide's informational gauges (its `informational` slot cut). The spellbook keeps its own slot because its mod
+  reads only that one.
 - The per-kind slots mods give the player are taken off by data that `tools/accessories/gen_slots.py` writes into
   `datapacks/exile-progression/data/<mod>/curios/entities/`. Mobs keep theirs (Artifacts' zombies still wear
   artifacts). Re-run it when a mod is added: `python3 tools/accessories/gen_slots.py` (`--check` in CI).
@@ -73,7 +72,8 @@ combination and listing its parts in the tooltip. Combinations chain: a part can
 
 The cost is a coin of the act and a part from the tier both came from (Act 1 brass plate, Act 2 electrum, Act 3
 bronze, Act 4 Scorchsteel, Act 5 cobalt). The name goes in Exile Core's lang as `combo.exile_core.combo.<name>`.
-Recipes: `datapacks/exile-progression/data/exile_core/recipe/combo/` (13 so far).
+Recipes: `datapacks/exile-progression/data/exile_core/recipe/combo/` (27 so far: 14 are Terra Curio's, #1298). Acts 6 and
+8 cost a gold coin and an echo shard, and a diamond chip and platinum.
 
 How the parts keep working: each part of a worn combined accessory is worn as a mirror in a hidden Curios slot
 (`fused`: no screen shows it, only mirrors fit it, and it is destroyed on death, never dropped). Every mod that looks
@@ -89,7 +89,9 @@ Rings, pendants and circlets are accessories the player builds from Tinkers part
 
 Artifacts (MIT) gives about 45 Terraria-style accessories found in loot, campsites and mimics; their acts, cuts and
 gates are `docs/progression/ledger/accessories.csv`. Cut: Everlasting Beef and Eternal Steak (infinite food), Golden
-Hook (vanilla XP), Pickaxe Heater (skips ore processing). The pack's other mods add about 120 more (Botania, Ars, Iron's,
+Hook (vanilla XP), Pickaxe Heater (skips ore processing). Terra Curio (LGPL) adds Terraria's own: 24 kept for
+its verbs, its duplicates of Artifacts and Tide merged, its stat-only ones cut and its workshop combinations made on the
+stump (`accessories.csv`, `docs/progression/design-calls-sweep-1130.md`, #1296, #1298). The pack's other mods add about 120 more (Botania, Ars, Iron's,
 Neo Vitae, Twilight, ParCool, Create).
 
 ## Known limits
@@ -97,5 +99,5 @@ Neo Vitae, Twilight, ParCool, Create).
 - Artifacts rolls any artifact in any chest it injects into; loot is not yet split by act (#418).
 - A mod that reads its accessory from one named slot only, beyond stats, loses that behaviour in the pool. Checked by
   scanning every jar for Curios lookups by slot name: only Iron's spellbook (kept), TFMG's multimeter belt display and
-  the Linked Typewriter's compat (kept as its own slot, 2026-11-30).
+  the Linked Typewriter's compat (cut with its slot, 2026-11-30).
 - If a mod later adds the Accessories mod (with its Curios compatibility layer), Artifacts may switch to it; re-check.

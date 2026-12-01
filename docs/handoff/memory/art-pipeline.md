@@ -7,7 +7,7 @@ metadata:
 
 - Dispatch path: eng-journal `call_tool start_agent` with harness codex, account codex-df, access edit, cwd `/Users/iancaltabiano/Documents/Projects/fg27-art`. 
 - fg27-art (not a git repo) holds STYLE_BRIEF.md, palette.json (shared ramps), tools/check.py (size, binary alpha, palette), quantize.py, preview.py, MANIFEST.md, batches/01..06. Copy also in project files `art/`.
-- Related: [[friendsgiving-mc-27]]
+- Related: [[exilecraft]]
 - Ian 2026-11-28 art rules: "make it pretty before we do more" (art is top priority); animations, glow, 3D protrusions supported; sky follows lore; skeuomorphic machine UI, NO MENUS (in-world panels); Ledger is a held book.
 - Gallery: https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7 (source /mnt/project-files/art/gallery/index.html); db `items` {area,title,caption,kind,batch,status,image,pixel,createdAt}; images = artifact assets /_blob/<id>; Ian verdicts in verdict/verdictNote.
 - Ian 2026-11-28 20:42: 3D models must be Minecraft style (boxes, Box UV, 1/16 texel, no mixels); machine panels are dynamic (drawn live from machine state via a data-driven panel JSON binding widgets to values).

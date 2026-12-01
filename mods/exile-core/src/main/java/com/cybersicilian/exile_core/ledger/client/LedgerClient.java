@@ -37,6 +37,7 @@ public final class LedgerClient {
         Ledger.onPages = p -> {
             latest = LedgerView.read(p.data());
             com.cybersicilian.exile_core.ledger.FishingPage.latest = com.cybersicilian.exile_core.ledger.FishingPage.read(p.data().getCompound("fishing"));
+            com.cybersicilian.exile_core.ledger.ChartPage.latest = com.cybersicilian.exile_core.ledger.ChartPage.read(p.data().getCompound("chart"));
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
         BestiaryInit.openBook = LedgerClient::openBestiary;
@@ -64,6 +65,17 @@ public final class LedgerClient {
     public static void openBestiary() {
         LedgerScreen.lastSpread = LedgerScreen.Spread.BESTIARY;
         open();
+    }
+
+    /** The Bestiary the server last sent with the Ledger's pages; empty until it has sent any. */
+    public static com.cybersicilian.exile_core.bestiary.BestiaryView bestiary() {
+        LedgerView view = latest;
+        return view == null ? com.cybersicilian.exile_core.bestiary.BestiaryView.EMPTY : view.bestiary();
+    }
+
+    /** Asks the server for the Ledger's pages without opening the book, for in-world devices that show them. */
+    public static void requestPages() {
+        PacketDistributor.sendToServer(new Ledger.Open());
     }
 
     /** Called when the Ledger shows its Places page. */

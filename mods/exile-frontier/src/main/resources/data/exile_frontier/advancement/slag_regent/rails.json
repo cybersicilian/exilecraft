@@ -5,7 +5,7 @@
       "modid": "create"
     }
   ],
-  "parent": "exile_frontier:slag_regent/regent",
+  "parent": "exile_frontier:slag_regent/root",
   "display": {
     "icon": {
       "id": "create:track_station"

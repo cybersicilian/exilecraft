@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * Friendsgiving fork (FORK.md, change 10): one fish for a line left out with no one at the rod, such as a rod set in
+ * Exilecraft fork (FORK.md, change 10): one fish for a line left out with no one at the rod, such as a rod set in
  * another mod's holder overnight. The caller gives a {@link LootParams} (Minecraft's own bundle, so no Tide type
  * crosses): the level, {@code ORIGIN} in the water, the baited rod as {@code TOOL} and the angler as
  * {@code THIS_ENTITY}. The fish is picked from Tide's fish tables for that spot and hour, through the angler's catch

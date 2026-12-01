@@ -58,4 +58,59 @@ class AreaTest {
         assertFalse(ash.doses(at(64, 15, 0, false, false, 6)), "at the edge of reach");
         assertTrue(ash.doses(at(64, 15, 0, false, false, 7)), "a cavern ceiling far overhead is no roof");
     }
+
+    private static Area.Here wet(int depth, int light, boolean underwater) {
+        return new Area.Here(63 - depth, light, 0, false, false, Area.NO_ROOF, depth, underwater);
+    }
+
+    /** #1170, the Deep: from 24 blocks below the sea, one more band every ten, only with water over the head. */
+    private static final Area DEEP = new Area(Integer.MIN_VALUE, Integer.MAX_VALUE, 0, 15, 0, false, 0, 24, 10, true);
+
+    @Test
+    void eachTenBlocksDeeperIsOneMoreBand() {
+        assertEquals(0, DEEP.bands(wet(23, 0, true)), "above the Deep");
+        assertEquals(1, DEEP.bands(wet(24, 0, true)), "the first band is inclusive");
+        assertEquals(1, DEEP.bands(wet(33, 0, true)));
+        assertEquals(2, DEEP.bands(wet(34, 0, true)));
+        assertEquals(10, DEEP.bands(wet(118, 0, true)), "the Abyssal Chasm's floor");
+    }
+
+    @Test
+    void airAroundTheHeadHoldsOffTheDeep() {
+        assertEquals(0, DEEP.bands(wet(60, 0, false)), "a sealed room or a diving bell at depth");
+        assertFalse(DEEP.doses(OPEN), "dry land at sea level");
+    }
+
+    @Test
+    void theDarkBandLiftsWithLight() {
+        Area dark = new Area(Integer.MIN_VALUE, Integer.MAX_VALUE, 0, 7, 0, false, 0, 24, 10, true);
+        assertEquals(3, dark.bands(wet(44, 7, true)));
+        assertEquals(0, dark.bands(wet(44, 8, true)), "a sea lantern brought down");
+    }
+
+    @Test
+    void aSoundingReadsTheBandByDepthAlone() {
+        assertEquals(0, DEEP.bandAt(23), "above the Deep");
+        assertEquals(1, DEEP.bandAt(24));
+        assertEquals(10, DEEP.bandAt(118), "the Abyssal Chasm's floor");
+        assertEquals(DEEP.bands(wet(60, 0, true)), DEEP.bandAt(60), "the band a diver feels there");
+        assertEquals(4, DEEP.bandAt(60), "read from a diving bell, where the Deep doesn't reach");
+        assertEquals(0, Area.ANYWHERE.bandAt(100), "no depth band");
+    }
+
+    @Test
+    void oneBandWithoutAStep() {
+        assertEquals(1, Area.ANYWHERE.bands(OPEN));
+        Area flat = new Area(Integer.MIN_VALUE, Integer.MAX_VALUE, 0, 15, 0, false, 0, 24, 0, true);
+        assertEquals(1, flat.bands(wet(100, 0, true)));
+    }
+
+    @Test
+    void respirationKeepsBreathAsItDoesFromDrowning() {
+        assertEquals(6, Area.breathDrain(2, 3, 0));
+        assertEquals(3, Area.breathDrain(2, 3, 1), "Respiration I keeps one breath in two");
+        assertEquals(2, Area.breathDrain(2, 3, 2));
+        assertEquals(0, Area.breathDrain(2, 0, 0), "out of the Deep");
+        assertEquals(0, Area.breathDrain(0, 5, 0), "a source that only doses");
+    }
 }

@@ -53,7 +53,7 @@ public enum CompatPatch {
      */
     CC_TABS_ON_DEMAND(Set.of("StartupTabsMixin", "ItemGroupsMixin"), Set.of(), Mods.CC_TWEAKED),
     /**
-     * The player has only the pack's accessory slot kinds (the pool, back, spellbook, typewriter, arrows, bullets and
+     * The player has only the pack's accessory slot kinds (the pool, back, spellbook, arrows, bullets and
      * shield; Ian, 2026-11-30), whichever mod adds others ({@code accessories.PlayerSlots}); and what the cut kinds
      * held goes in the pool instead ({@code accessories.PoolKinds}).
      */
@@ -63,6 +63,11 @@ public enum CompatPatch {
      * bridge installs Manifold's pollution sink.
      */
     MANIFOLD_POLLUTION(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
+    /**
+     * Manifold's machines run at their engineer's Engineering machine speed ({@code manifold.ManifoldPace}, #1266). No
+     * mixin: the bridge installs Manifold's pace source.
+     */
+    MANIFOLD_PACE(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
     /**
      * Gears n' Kinetics swaps Dreams &amp; Desires' cog cranks and gear motor for its own from inside {@code getBlock},
      * {@code getItem}, {@code defaultBlockState}, {@code getDefaultInstance} and both {@code setBlock}s: a callback object
@@ -80,6 +85,26 @@ public enum CompatPatch {
      */
     IRIS_RESOURCE_PATHS(Set.of("ResourceLocationPathMixin"), Set.of("net.irisshaders.iris.mixin.texture.MixinResourceLocation"),
             Mods.IRIS),
+    /**
+     * More Culling fills a block state's cull shapes on first use instead of baking every state's model at each reload
+     * ({@code moreculling.LazyCullShapesMixin}, #1047).
+     */
+    MORE_CULLING_LAZY_SHAPES("LazyCullShapesMixin", null, Mods.MORE_CULLING),
+    /**
+     * Seamless Loading Screen skips its leave screenshot when the world has no screenshot folder instead of crashing the
+     * client on leaving the world ({@code seamless.LeaveScreenshotMixin}, #1319).
+     */
+    SEAMLESS_LEAVE_SCREENSHOT("LeaveScreenshotMixin", null, Mods.SEAMLESS_LOADING_SCREEN),
+    /**
+     * Create Cosmonautics redraws its star plasma texture five times a second instead of every tick, a fifth of the
+     * render thread ({@code cosmonautics.StarPlasmaRateMixin}, FPS pass of 30 Nov).
+     */
+    COSMONAUTICS_STAR_PLASMA("StarPlasmaRateMixin", null, Mods.COSMONAUTICS),
+    /**
+     * Resting butterflies search for a perch once a second instead of every tick ({@code butterflies.RestSearchDelayMixin},
+     * FPS pass of 30 Nov).
+     */
+    BUTTERFLY_REST_SEARCH(Set.of("RestSearchDelayMixin", "MoveToBlockGoalAccess"), Set.of(), Mods.BUTTERFLIES),
     /**
      * Create: Advanced Electricity's camera samples block textures lazily: its whole-registry sampler stays off (it baked
      * every block's model on the render thread after each join and kept them all, #1047), and the server asks a client
@@ -154,6 +179,10 @@ public enum CompatPatch {
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
         public static final String JEI = "jei";
         public static final String EMI = "emi";
+        public static final String MORE_CULLING = "moreculling";
+        public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
+        public static final String COSMONAUTICS = "rocketnautics";
+        public static final String BUTTERFLIES = "butterflies";
 
         private Mods() {
         }

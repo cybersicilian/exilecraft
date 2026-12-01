@@ -65,6 +65,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(FoundryClearing.class);
         NeoForge.EVENT_BUS.register(Resonance.class);
         NeoForge.EVENT_BUS.register(Recurrence.class);
+        NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.wake.BossLadder.class);
         NeoForge.EVENT_BUS.register(com.cybersicilian.exile_frontier.boss.AttackDirector.class);
     }
 
@@ -95,5 +96,6 @@ public final class ExileFrontier {
         event.addListener(new FoundrySpawnTable());
         event.addListener(new BestiaryCheck());
         event.addListener(com.cybersicilian.exile_frontier.foundry.WakeLogText.INSTANCE);
+        event.addListener(com.cybersicilian.exile_frontier.wake.BossLadder.INSTANCE);
     }
 }

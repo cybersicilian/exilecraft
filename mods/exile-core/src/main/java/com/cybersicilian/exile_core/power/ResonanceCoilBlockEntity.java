@@ -21,7 +21,8 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * The Resonance Coil's tank and FE buffer. Each server tick it burns what {@link ResonancePower#burn} allows, then
  * pushes FE to every neighbour that takes it. Its faces only take Resonance and only give FE: one way.
  */
-@KeepsState.Exempt("Its tank and FE buffer are working stock, lost when broken like a cauldron's water; it has no settings.")
+@KeepsState.Exempt("Its tank and FE buffer are working stock, lost when broken like a cauldron's water; it has no settings, "
+        + "and its builder's Arcana output is taken again when it is placed.")
 public class ResonanceCoilBlockEntity extends BlockEntity {
     private final FluidTank tank = new FluidTank(ResonancePower.TANK_MB, LiquidResonance::is) {
         @Override
@@ -29,6 +30,8 @@ public class ResonanceCoilBlockEntity extends BlockEntity {
     };
     private final Buffer energy = new Buffer();
     private final IFluidHandler fluidFace = new FillOnly(tank);
+    /** FE each mB makes: its builder's {@code arcana.resonance_output} ({@link ResonancePower#fePerMb}, #1266). */
+    private int fePerMb = ResonancePower.FE_PER_MB;
 
     public ResonanceCoilBlockEntity(BlockPos pos, BlockState state) {
         super(ResonanceCoil.BE.get(), pos, state);
@@ -44,16 +47,28 @@ public class ResonanceCoilBlockEntity extends BlockEntity {
     /** FE in the buffer. */
     public int energy() { return energy.getEnergyStored(); }
 
+    /** FE each mB makes in this coil. */
+    public int fePerMb() { return fePerMb; }
+
+    /** Its builder's Arcana output bonus reaches it (0.3 at Arcana 99); never lowers it. */
+    public void attune(double output) {
+        int now = ResonancePower.fePerMb(output);
+        if (now > fePerMb) {
+            fePerMb = now;
+            setChanged();
+        }
+    }
+
     static void serverTick(Level level, BlockPos pos, BlockState state, ResonanceCoilBlockEntity be) {
         be.tick(level, pos);
     }
 
     /** One tick: burn, then push. Public for the GameTest. */
     public void tick(Level level, BlockPos pos) {
-        int mb = ResonancePower.burn(tank.getFluidAmount(), energy.getEnergyStored(), energy.getMaxEnergyStored());
+        int mb = ResonancePower.burn(tank.getFluidAmount(), energy.getEnergyStored(), energy.getMaxEnergyStored(), fePerMb);
         if (mb > 0) {
             tank.drain(mb, IFluidHandler.FluidAction.EXECUTE);
-            energy.make(ResonancePower.fe(mb));
+            energy.make(ResonancePower.fe(mb, fePerMb));
             setChanged();
         }
         for (Direction d : Direction.values()) {
@@ -70,6 +85,7 @@ public class ResonanceCoilBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.put("tank", tank.writeToNBT(registries, new CompoundTag()));
         tag.putInt("energy", energy.getEnergyStored());
+        tag.putInt("fe_per_mb", fePerMb);
     }
 
     @Override
@@ -77,6 +93,7 @@ public class ResonanceCoilBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         tank.readFromNBT(registries, tag.getCompound("tank"));
         energy.set(tag.getInt("energy"));
+        if (tag.contains("fe_per_mb")) fePerMb = Math.max(ResonancePower.FE_PER_MB, tag.getInt("fe_per_mb"));
     }
 
     /** The FE buffer: neighbours may take from it, never put into it. */

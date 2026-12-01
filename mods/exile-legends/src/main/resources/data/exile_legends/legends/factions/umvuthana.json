@@ -1,5 +1,5 @@
 {
-  "_comment": "Mowzie's Mobs' Umvuthana (\u00a7 4). Start hostile; Umvuthi's fall lifts every town to wary. Wants: gold and feathers. Their grove's guards fight as the mod has them; no invasion. The players' own followers (the Sol Visage's) are not members.",
+  "_comment": "Mowzie's Mobs' Umvuthana (\u00a7 4). Start hostile; Umvuthi's fall lifts every town to wary. Wants: gold and feathers. Their grove's guards fight as the mod has them; no invasion. The players' own followers (the Sol Visage's) are not members. Recruits at allied: raptors (#1282).",
   "name": "The Umvuthana",
   "requires": [
     "mowziesmobs"
@@ -17,5 +17,16 @@
   "locked": false,
   "forces": [],
   "invasions": [],
-  "lifted_by": "mowziesmobs:umvuthi"
+  "lifted_by": "mowziesmobs:umvuthi",
+  "envoy": {
+    "entity": "mowziesmobs:umvuthana_crane",
+    "resident": "exile_legends:umvuthana_crane_envoy",
+    "role": "medic"
+  },
+  "recruits": {
+    "entities": [
+      "mowziesmobs:umvuthana_raptor"
+    ],
+    "max": 4
+  }
 }

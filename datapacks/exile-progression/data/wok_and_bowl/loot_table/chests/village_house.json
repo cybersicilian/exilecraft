@@ -12,7 +12,7 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "wok_and_bowl:rice",
+          "name": "farmersdelight:rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -109,7 +109,7 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "wok_and_bowl:rice",
+          "name": "farmersdelight:rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -207,7 +207,7 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "wok_and_bowl:rice",
+          "name": "farmersdelight:rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -336,7 +336,7 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "wok_and_bowl:rice",
+          "name": "farmersdelight:rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -494,7 +494,7 @@
         {
           "type": "minecraft:item",
           "weight": 4,
-          "name": "wok_and_bowl:rice",
+          "name": "farmersdelight:rice",
           "functions": [
             {
               "function": "minecraft:set_count",

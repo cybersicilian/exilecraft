@@ -96,7 +96,7 @@ dependencies {
     createJar "maven.modrinth:create:${create_version}"
     compileOnly fileTree(layout.buildDirectory.dir('create-libraries')) { builtBy extractCreateLibraries }
 
-    // -PwithCreate puts Create in the dev runs, for the adapter GameTest's press line (#1144, AdapterGameTests).
+    // -PwithCreate puts Create in the dev runs, for the adapter GameTests' press and mixer lines (#1144, #1279, AdapterGameTests).
     if (project.hasProperty('withCreate')) localRuntime "maven.modrinth:create:${create_version}"
 
     testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"

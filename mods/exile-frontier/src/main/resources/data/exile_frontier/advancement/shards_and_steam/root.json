@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.shards_and_steam.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/copper_block.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false
@@ -21,9 +21,10 @@
       "conditions": {
         "advancements": [
           "exile_frontier:tolling_ring/root",
+          "exile_frontier:tolling_ring/smeltery",
+          "exile_frontier:tolling_ring/press",
           "exile_frontier:tolling_ring/night_bells",
-          "exile_frontier:tolling_ring/ring_falls",
-          "exile_frontier:tolling_ring/bellbronze"
+          "exile_frontier:tolling_ring/ring_falls"
         ],
         "any": false
       }

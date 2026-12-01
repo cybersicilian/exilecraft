@@ -44,6 +44,15 @@
         "match": "horseman:copper_horn",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/hunt"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -52,6 +61,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

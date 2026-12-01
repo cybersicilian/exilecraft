@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * The "Friendsgiving" page in Video Settings (Sodium's screen, which Reese's Sodium Options keeps as the pack's one
+ * The "Exilecraft" page in Video Settings (Sodium's screen, which Reese's Sodium Options keeps as the pack's one
  * video screen): a single Graphics profile switch. Sodium finds this class by its annotation; without Sodium it is
  * never loaded.
  */
@@ -28,7 +28,7 @@ public final class SodiumPerfPage implements ConfigEntryPoint {
 
     private static void register(ConfigBuilder b) {
         b.registerOwnModOptions()
-                .setName("Friendsgiving")
+                .setName("Exilecraft")
                 .addPage(b.createOptionPage()
                         .setName(Component.translatable("exile_core.graphics.page"))
                         .addOptionGroup(b.createOptionGroup()

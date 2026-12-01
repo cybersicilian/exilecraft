@@ -4,7 +4,7 @@
   "title": "Critters",
   "description": "Small lives in the grass, the reeds and the dark under logs. Caught, kept and named.",
   "icon": "butterflies:butterfly_net",
-  "background": "minecraft:textures/block/coarse_dirt.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/critters.png",
   "opens": [
     {
       "kind": "have",

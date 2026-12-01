@@ -18,8 +18,8 @@ Ian asked for everything in one place to test. Branch `integrate/test-all` (work
   - Commons: town links and migration (#29), trading over shop counters (#26), gun forms.
   - #558 magic-meets-industry: seams 2, 5 and 6, plus the design-rule pass. AstikorCarts' carpentry calls.
   - World: emerald as a gem, the Nether landing clearing and the lens Nether tour (#41), the lore books' JSON and loot pools (#45), and the keeps_state docs.
-  - Skipped because main already does it: action-bar cues (e448d6af; its few extra cues are [#973](https://github.com/cybersicilian/friendsgiving-mc-27/issues/973)), the Iron's dual-cast and scroll-wash tests, Integrated Farming.
-  - Skipped because it contradicts main: Quark's crab shell and soul bead as alchemy keys (d1f27ac8). Wave 2 already has a `ward` flask, Steadfast owns no-knockback, and the water map is full. Ian picks new verbs for the two ([#972](https://github.com/cybersicilian/friendsgiving-mc-27/issues/972)).
+  - Skipped because main already does it: action-bar cues (e448d6af; its few extra cues are [#973](https://github.com/cybersicilian/exilecraft/issues/973)), the Iron's dual-cast and scroll-wash tests, Integrated Farming.
+  - Skipped because it contradicts main: Quark's crab shell and soul bead as alchemy keys (d1f27ac8). Wave 2 already has a `ward` flask, Steadfast owns no-knockback, and the water map is full. Ian picks new verbs for the two ([#972](https://github.com/cybersicilian/exilecraft/issues/972)).
 - **Fix of my own:** `TransportTest` now uses a destination big enough that grain alone fills the trail. Main's smaller targets had let produce use up the leftover capacity.
 
 ## Checks at the end

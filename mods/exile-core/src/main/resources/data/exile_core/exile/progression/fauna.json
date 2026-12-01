@@ -2205,6 +2205,41 @@
       "change": "keep"
     },
     {
+      "id": "exile_scp:breach",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "exile_scp:carbuncle_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_scp:composer_organ",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_scp:composer_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_scp:cooked_carbuncle",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_scp:porcelain_shard",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_scp:raw_carbuncle",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "friendsandfoes:acacia_beehive",
       "act": 0,
       "change": "keep"

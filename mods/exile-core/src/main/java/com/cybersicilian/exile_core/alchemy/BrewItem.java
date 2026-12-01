@@ -154,6 +154,8 @@ public class BrewItem extends Item {
             AlchemyTables.EffectSpec spec = AlchemyTables.effect(e.id());
             if (spec != null && spec.instant() != null && TreeTonics.is(spec.instant())) {
                 TreeTonics.splash(level, BlockPos.containing(at), (int) Math.ceil(r) + 1, spec.instant(), player);
+            } else if (spec != null && KeystoneHerbBlock.COAX.equals(spec.instant())) {   // keystone herbs open where it lands
+                KeystoneHerbBlock.coax(level, BlockPos.containing(at), (int) Math.ceil(r) + 1);
             }
         }
         if (stats.lingering()) {

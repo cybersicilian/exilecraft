@@ -16,4 +16,4 @@ metadata:
 - Cauldrons (Ian, 2026-11-29): one family, no duplicates. exile_core:clay_cauldron (Act 0, campfire, water only, inner 6.5 of the water map) and exile_core:cauldron ("Cauldron", iron; was alchemist_cauldron, aliased). Vanilla and Iron's alchemist cauldrons are hidden; vanilla ones convert on use or place. Merged in PR #194.
 - Build route: a Remote Control session on Ian's Mac builds in worktrees under ~/Documents/Projects/fg27-build/ (server port 25599). Cloud can run libs/exile-rules tests only.
 
-Related: [[friendsgiving-mc-27]]
+Related: [[exilecraft]]

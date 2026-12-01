@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyIngredient;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile.rules.alchemy.Vec2;
+import com.cybersicilian.exile.rules.alchemy.Vec3;
 import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlock;
 import com.cybersicilian.exile_core.alchemy.AlchemyComponents;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
@@ -68,13 +69,13 @@ final class AlchemyPages {
                 if (entry == null) continue;
                 EmiIngredient items = anyOf(entry.items());
                 if (!items.isEmpty() && keys.size() < 4) keys.add(items);
-                for (Vec2 leg : entry.rules().legs()) {
-                    at = at.plus(leg);
+                for (Vec3 leg : entry.rules().legs()) {   // drawn in plan: a reagent's rise or sink leaves no line
+                    at = at.plus(leg.flat());
                     route.add(at);
                 }
             }
             AlchemistCauldronBlock.Vessel v = AlchemistCauldronBlock.CLAY;
-            this.clay = v.bases().contains(map.map().base()) && node.pos().length() <= v.reach();
+            this.clay = v.bases().contains(map.map().base()) && node.pos().flat().length() <= v.reach();
             this.output = brew(map.map().id(), node, spec);
             if (!base.isEmpty()) inputs.add(base);
             inputs.addAll(keys);
@@ -129,6 +130,12 @@ final class AlchemyPages {
             if (route.size() > 1) {
                 Vec2 end = route.get(route.size() - 1);
                 blit(g, NIB, c + (float) end.x() * scale, c - (float) end.y() * scale, 5);
+                // where the keys stop short of the node, the rest is steering with herbs: pencilled in (#1219)
+                Vec2 at = node.pos().flat();
+                if (end.distance(at) > node.catchRadius()) {
+                    dashed(g, c + (float) end.x() * scale, c - (float) end.y() * scale, c + (float) at.x() * scale,
+                            c - (float) at.y() * scale, 0x803B2414);
+                }
             }
             ResourceLocation icon = id(DIR + "effect/" + node.id() + ".png");
             if (Minecraft.getInstance().getResourceManager().getResource(icon).isEmpty()) {
@@ -286,6 +293,14 @@ final class AlchemyPages {
     private static void line(GuiGraphics g, float ax, float ay, float bx, float by, int argb) {
         int steps = Math.max(1, Math.round((float) Math.hypot(bx - ax, by - ay)));
         for (int i = 0; i <= steps; i++) {
+            float t = i / (float) steps;
+            dot(g, ax + (bx - ax) * t, ay + (by - ay) * t, argb);
+        }
+    }
+
+    private static void dashed(GuiGraphics g, float ax, float ay, float bx, float by, int argb) {
+        int steps = Math.max(1, Math.round((float) Math.hypot(bx - ax, by - ay)));
+        for (int i = 0; i <= steps; i += 2) {
             float t = i / (float) steps;
             dot(g, ax + (bx - ax) * t, ay + (by - ay) * t, argb);
         }

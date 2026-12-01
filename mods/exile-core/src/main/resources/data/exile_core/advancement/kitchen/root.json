@@ -16,7 +16,7 @@
       "translate": "exile_core.adv.kitchen.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/bricks.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/kitchen.png",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": false

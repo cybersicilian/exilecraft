@@ -11,33 +11,37 @@
     {
       "id": "mire_curse",
       "kind": "draught",
-      "x": -2.56,
-      "y": 0.49,
-      "radius": 1.0,
+      "x": -3.4,
+      "y": 0.0,
+      "z": 2.0,
+      "radius": 1.5,
       "xp": 21
     },
     {
       "id": "gloom_curse",
       "kind": "draught",
-      "x": -6.51,
-      "y": -6.61,
-      "radius": 1.0,
+      "x": -5.95,
+      "y": -5.95,
+      "z": -2.0,
+      "radius": 1.5,
       "xp": 21
     },
     {
       "id": "ooze_curse",
       "kind": "draught",
-      "x": -5.19,
-      "y": 0.4,
-      "radius": 1.0,
+      "x": -4.25,
+      "y": 0.0,
+      "z": -2.0,
+      "radius": 1.5,
       "xp": 21
     },
     {
       "id": "web_curse",
       "kind": "draught",
-      "x": -5.28,
-      "y": -4.88,
-      "radius": 1.0,
+      "x": -5.1,
+      "y": -5.1,
+      "z": -4.5,
+      "radius": 1.5,
       "xp": 21
     },
     {
@@ -45,39 +49,44 @@
       "kind": "draught",
       "x": 0.0,
       "y": -6.8,
-      "radius": 1.0,
+      "z": -2.0,
+      "radius": 1.5,
       "xp": 21
     },
     {
       "id": "gust_curse",
       "kind": "draught",
-      "x": -1.77,
-      "y": -1.77,
-      "radius": 1.0,
+      "x": -2.55,
+      "y": -1.7,
+      "z": -2.0,
+      "radius": 1.5,
       "xp": 21
     },
     {
       "id": "levity_curse",
       "kind": "draught",
-      "x": -6.22,
-      "y": -2.54,
-      "radius": 1.0,
+      "x": -5.95,
+      "y": -2.55,
+      "z": -2.5,
+      "radius": 1.5,
       "xp": 24
     },
     {
       "id": "binding_curse",
       "kind": "draught",
-      "x": -3.01,
-      "y": -5.24,
-      "radius": 1.0,
+      "x": -1.7,
+      "y": -1.7,
+      "z": 3.0,
+      "radius": 1.5,
       "xp": 24
     },
     {
       "id": "lichs_draught",
       "kind": "draught",
-      "x": -3.89,
-      "y": -3.31,
-      "radius": 1.0,
+      "x": -3.4,
+      "y": -4.25,
+      "z": 2.0,
+      "radius": 1.5,
       "xp": 24
     },
     {
@@ -85,31 +94,35 @@
       "kind": "draught",
       "x": 5.95,
       "y": 1.7,
-      "radius": 1.0,
+      "z": 2.0,
+      "radius": 1.5,
       "xp": 21
     },
     {
       "id": "sanguine_draught",
       "kind": "draught",
-      "x": -3.82,
-      "y": -1.2,
-      "radius": 1.0,
+      "x": -3.4,
+      "y": -1.7,
+      "z": -4.5,
+      "radius": 1.5,
       "xp": 21
     },
     {
       "id": "dread_curse",
       "kind": "draught",
-      "x": -7.18,
-      "y": -0.54,
-      "radius": 1.0,
+      "x": -5.1,
+      "y": -0.85,
+      "z": 3.0,
+      "radius": 1.5,
       "xp": 21
     },
     {
       "id": "wither_curse",
       "kind": "draught",
       "x": -5.95,
-      "y": -8.65,
-      "radius": 1.0,
+      "y": -8.5,
+      "z": -2.0,
+      "radius": 1.5,
       "xp": 21
     }
   ],
@@ -117,21 +130,25 @@
     {
       "x": 0,
       "y": 8,
+      "z": 0,
       "radius": 1.6
     },
     {
       "x": 4.5,
       "y": 9.5,
+      "z": 0,
       "radius": 1.3
     },
     {
       "x": -4.5,
       "y": 9.5,
+      "z": 0,
       "radius": 1.3
     },
     {
       "x": 8,
       "y": 4,
+      "z": 0,
       "radius": 1.1
     }
   ],

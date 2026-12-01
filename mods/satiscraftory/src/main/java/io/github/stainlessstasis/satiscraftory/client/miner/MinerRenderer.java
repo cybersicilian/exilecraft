@@ -50,8 +50,8 @@ public class MinerRenderer extends MultiblockRenderer<MinerBlockEntity, MinerRen
         );
         state.animationStates.copyFrom(blockEntity.animationStates);
 
-        state.resourceNodeId = blockEntity.getResourceNodeId() != null
-                ? blockEntity.getResourceNodeId()
+        state.resourceNodeId = blockEntity.getOreBlockId() != null
+                ? blockEntity.getOreBlockId()
                 : SCResourceNodes.IRON.getNodeId();
 
         DRILL_SOUND.playIfNeeded(

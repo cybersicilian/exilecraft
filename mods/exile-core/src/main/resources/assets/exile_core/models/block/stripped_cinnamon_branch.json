@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "expandeddelight:block/stripped_cinnamon_log",
+    "rings": "expandeddelight:block/stripped_cinnamon_log_top"
+  }
+}

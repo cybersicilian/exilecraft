@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.wiring.WireBundleBlockEntity;
 import com.cybersicilian.exile_core.wiring.WireGeometry;
 import com.cybersicilian.exile_core.wiring.WireLook;
+import com.cybersicilian.exile_core.wiring.WireMode;
 import com.cybersicilian.exile_core.wiring.WireReveal;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +36,7 @@ import org.joml.Vector3f;
  * goes and the strands show.
  */
 final class WireBundleModel extends BakedModelWrapper<BakedModel> {
-    private static final Map<Long, List<BakedQuad>> STRANDS = new ConcurrentHashMap<>();
+    private static final Map<WireLook, List<BakedQuad>> STRANDS = new ConcurrentHashMap<>();
     private static final FaceBakery BAKERY = new FaceBakery();
     private static final ChunkRenderTypeSet SOLID = ChunkRenderTypeSet.of(RenderType.solid());
 
@@ -60,7 +61,7 @@ final class WireBundleModel extends BakedModelWrapper<BakedModel> {
             }
         }
         if (side == null && look.showsWires(revealed) && (renderType == null || renderType == RenderType.solid())) {
-            out.addAll(STRANDS.computeIfAbsent(look.shapeKey(), k -> bake(look)));
+            out.addAll(STRANDS.computeIfAbsent(look.strands(), WireBundleModel::bake));
         }
         return out;
     }
@@ -85,7 +86,7 @@ final class WireBundleModel extends BakedModelWrapper<BakedModel> {
     private static List<BakedQuad> bake(WireLook look) {
         List<BakedQuad> out = new ArrayList<>();
         for (WireGeometry.Part p : WireGeometry.parts(look)) {
-            TextureAtlasSprite sprite = sprite(p.socket() ? "socket" : p.colour().id());
+            TextureAtlasSprite sprite = sprite(p.socket() == null ? p.colour().id() : socketSprite(p.socket()));
             float[] a = p.box().at();
             Vector3f from = new Vector3f(a[0], a[1], a[2]);
             Vector3f to = new Vector3f(a[3], a[4], a[5]);
@@ -95,6 +96,11 @@ final class WireBundleModel extends BakedModelWrapper<BakedModel> {
             }
         }
         return List.copyOf(out);
+    }
+
+    /** A socket's plates by its mode: brass for both ways, copper giving energy in, steel taking it out (#1301). */
+    private static String socketSprite(WireMode m) {
+        return switch (m) { case INSERT -> "socket_insert"; case EXTRACT -> "socket_extract"; default -> "socket"; };
     }
 
     private static TextureAtlasSprite sprite(String name) {

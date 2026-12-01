@@ -63,7 +63,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /**
  * A clay soldier. Soldiers of different colours fight; they pick up upgrades from the ground and ride doll horses.
  * A soldier placed by a player belongs to that player ({@link OwnableEntity}): it never turns on its owner, the
- * owner's other soldiers or the owner's tamed animals, it defends the owner and follows them (the Friendsgiving owner
+ * owner's other soldiers or the owner's tamed animals, it defends the owner and follows them (the Exilecraft owner
  * layer, FORK.md). Unowned soldiers behave as upstream's.
  */
 public class SoldierDollEntity extends PathfinderMob implements GeoEntity, IEntityWithComplexSpawn, OwnableEntity {
@@ -216,7 +216,7 @@ public class SoldierDollEntity extends PathfinderMob implements GeoEntity, IEnti
 
     /**
      * A punch from the soldier's owner (anyone's, for an unowned soldier) kills it outright, and it drops its doll:
-     * this is how dolls are picked back up. Anyone else's punch is an ordinary hit (Friendsgiving port).
+     * this is how dolls are picked back up. Anyone else's punch is an ordinary hit (Exilecraft port).
      */
     @Override
     public boolean skipAttackInteraction(Entity attacker) {

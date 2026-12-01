@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 logoFile="satiscraftory_icon.png"
 authors="${mod_authors}"
-credits="Upstream: Satiscraftory by Stasis, the Shattered (GPLv3). Ported to 1.21.1 for Friendsgiving 2027."
+credits="Upstream: Satiscraftory by Stasis, the Shattered (GPLv3). Ported to 1.21.1 for Exilecraft."
 description='''
 Satiscraftory is a factory automation mod inspired by the game Satisfactory.
 Build massive, world-spanning factories to harvest and process infinitely renewable resources by solving logistical challenges.
@@ -36,9 +36,3 @@ Build massive, world-spanning factories to harvest and process infinitely renewa
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
-    modId="jd_resource_nodes"
-    type="required"
-    versionRange="[${resource_nodes_version},)"
-    ordering="AFTER"
-    side="BOTH"

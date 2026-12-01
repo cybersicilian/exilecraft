@@ -3,7 +3,7 @@
 Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over its 60 KB budget. Ian's words: Create Propulsion:
 Simulated, and Clay Soldiers Reborn ("of course weave this into the other content and maybe make it useful for
 summoners"). Every call below is a default by the content rules, and each can be reversed by the line that names it.
-In-world checks: [#1050](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1050).
+In-world checks: [#1050](https://github.com/cybersicilian/exilecraft/issues/1050).
 
 ## Create Propulsion: Simulated (vehicles family, Acts 4 to 9)
 

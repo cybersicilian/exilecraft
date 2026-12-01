@@ -5,17 +5,22 @@ import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.EnumSet;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 
 /**
  * Carries out a unit's standing order. It runs at priority 0 and holds MOVE and LOOK, so while a unit has an order
  * nothing below it (fleeing, wandering, going home, its role) can move it. MOVE walks its waypoints in turn, then
  * holds; ATTACK_MOVE and PATROL fight what they meet on the way and then carry on; HOLD fights by its stance.
+ * VOLLEY looses at its spot on the beat and SHIELD_WALL holds its slot shield up; either turns into HOLD where the
+ * unit stands once it has no bow or no shield left.
  */
 public final class OrderGoal extends Goal {
     private final PathfinderMob mob;
@@ -27,12 +32,27 @@ public final class OrderGoal extends Goal {
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
-    /** Gives every commandable mob the goal once when it joins a server level. */
+    /** Gives every unit ({@link Roles#unit}) the goal once when it joins a server level. */
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m)) return;
-        if (!m.getType().is(CommandRegistries.COMMANDABLE)) return;
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m) || !Roles.unit(m)) return;
+        attach(m);
+    }
+
+    /** Gives the mob the goal unless it has it (also for a mob enlisted while in the world, {@link Roles#enlist}). */
+    public static void attach(PathfinderMob m) {
         for (WrappedGoal g : m.goalSelector.getAvailableGoals()) if (g.getGoal() instanceof OrderGoal) return;
         m.goalSelector.addGoal(0, new OrderGoal(m));
+    }
+
+    /**
+     * A unit blocking in a shield wall wears its shield as a player's is worn (1 plus the blow, for a blow of 3 or
+     * more), so a wall can be ground down; a broken shield breaks the unit out of the wall.
+     */
+    public static void onShieldBlock(LivingShieldBlockEvent event) {
+        if (!event.getBlocked() || !(event.getEntity() instanceof PathfinderMob m) || m.level().isClientSide()
+                || !m.hasData(CommandRegistries.ORDER) || m.getData(CommandRegistries.ORDER).kind() != OrderKind.SHIELD_WALL) return;
+        float blow = event.shieldDamage();
+        if (blow >= 3) m.getOffhandItem().hurtAndBreak(1 + Mth.floor(blow), m, EquipmentSlot.OFFHAND);
     }
 
     @Override
@@ -60,6 +80,8 @@ public final class OrderGoal extends Goal {
     public void tick() {
         combat.tick();
         Order order = mob.getData(CommandRegistries.ORDER);
+        if (order.kind() != OrderKind.SHIELD_WALL) combat.lower();
+        if (order.kind() != OrderKind.VOLLEY) combat.ease();
         boolean fighting = switch (order.kind()) {
             case MOVE -> {
                 if (combat.near(order.post(), 1.5)) set(order.arrived());
@@ -85,6 +107,14 @@ public final class OrderGoal extends Goal {
                     yield true;
                 }
                 set(Order.hold(mob.blockPosition()).withStance(order.stance()));
+                yield false;
+            }
+            case VOLLEY -> {
+                if (!combat.volley(order.aim().orElse(order.post()))) set(Order.hold(mob.blockPosition()).withStance(order.stance()));
+                yield false;
+            }
+            case SHIELD_WALL -> {
+                if (!combat.wall(order.post(), order.aim().orElse(order.post()))) set(Order.hold(mob.blockPosition()).withStance(order.stance()));
                 yield false;
             }
             case RELEASE, STANCE, WORK -> {

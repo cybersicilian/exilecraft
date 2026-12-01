@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "_comment": "Foxfire Hollows spore air (docs/biomes.md): below y -24 the spores hang thick. About 11 minutes to lung sickness; a respirator stops it, the clearbreath draught wards it, a good home's bed cures it.",
+      "sickness": "lung_sickness",
+      "trigger": "area",
+      "biomes": "#exile_wilderness:exposure/spore_air",
+      "max_y": -24,
+      "amount": 0.0015,
+      "protected_by": "#exile_core:respirators",
+      "protection": 1.0
+    }
+  ]
+}

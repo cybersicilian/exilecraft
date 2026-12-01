@@ -57,8 +57,15 @@ dependencies {
     // The engine: a separate mod (mods/manifold), resolved from the included build. Not jar-in-jar'd: the pack
     // installs manifold.jar beside satiscraftory.jar.
     implementation "io.github.stainlessstasis:manifold:${manifold_version}"
-    // Resource Nodes (mods/resource-nodes, Apache-2.0): the miner mines its nodes through its api package (#1141).
-    implementation "com.jamming_dino.jd_resource_nodes:jd_resource_nodes:${resource_nodes_version}"
+
+    // Plain JUnit for the rules with no Minecraft types (ore richness, the scanner's map filter, #1271).
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
@@ -73,7 +80,6 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             mod_version            : mod_version,
             mod_authors            : mod_authors,
             manifold_version       : manifold_version,
-            resource_nodes_version : resource_nodes_version,
     ]
     inputs.properties replaceProperties
     expand replaceProperties

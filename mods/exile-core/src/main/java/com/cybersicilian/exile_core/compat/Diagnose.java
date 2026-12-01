@@ -56,6 +56,7 @@ public final class Diagnose {
             if (e.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer) && p.tickCount % 20 == 7) {
                 tick(p);
                 Thump.secondly(p);   // Percussive Maintenance's Sweet Spot and Kick Start (#1280)
+                MachineWrench.secondly(p);   // overclocked machines show their mark (#1303)
             }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));

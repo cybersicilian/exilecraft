@@ -120,6 +120,9 @@ def validate(tabs, problems):
                 problems.append(f"{where}: frame {n['frame']!r}")
             if "parent" in n and n["parent"] not in nodes:
                 problems.append(f"{where}: unknown parent {n['parent']}")
+            elif set(nodes.get(n.get("parent"), {}).get("exists", [])) - set(n.get("exists", [])):
+                # a parent that may not load takes its children with it: hang them by `after` instead
+                problems.append(f"{where}: parent {n['parent']} has `exists` this node lacks")
             for a in n.get("after", []):
                 if qual(t, a) not in known:
                     problems.append(f"{where}: unknown after {qual(t, a)}")
@@ -127,6 +130,9 @@ def validate(tabs, problems):
                 problems.append(f"{where}: no criteria")
             for c in n.get("criteria", []):
                 check_criterion(where, c, problems)
+            for e in n.get("exists", []):
+                if not re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", e):
+                    problems.append(f"{where}: bad exists {e!r}")
             for g in n.get("give", []):
                 if not re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+(\*\d+)?", g.replace(" ", "")):
                     problems.append(f"{where}: bad give {g!r}")
@@ -202,10 +208,12 @@ def display(icon, key, frame, *, background=None, toast=True, announce=False, hi
     return d
 
 
-def advancement(conds, parent, disp, criteria, requirements, reward=None):
+def advancement(conds, parent, disp, criteria, requirements, reward=None, exists=()):
+    """conds: mods that must be loaded; exists: items that must be registered (content not built yet)."""
     out = {}
-    if conds:
-        out["neoforge:conditions"] = [{"type": "neoforge:mod_loaded", "modid": ns} for ns in conds]
+    if conds or exists:
+        out["neoforge:conditions"] = ([{"type": "neoforge:mod_loaded", "modid": ns} for ns in conds]
+                                      + [{"type": "neoforge:item_exists", "item": i} for i in exists])
     if parent:
         out["parent"] = parent
     out.update({"display": disp, "criteria": criteria, "requirements": requirements})
@@ -277,6 +285,8 @@ def generate(tabs, problems):
             frame = n.get("frame", "task")
             parent = qual(t, n["parent"]) if n.get("parent") else root_id
             after = [qual(t, a) for a in n.get("after", [])]
+            if t.get("sequence") and n.get("parent") and parent not in after:
+                after.insert(0, parent)  # a sequence tab: nothing completes before its parent
             crit, reqs = build_criteria(n.get("criteria", []), after, n.get("any", False))
             gives = n.get("give", [])
             reward = None
@@ -286,7 +296,8 @@ def generate(tabs, problems):
                     f"give @s {i} {c}\n" for i, c in map(item_of, gives))
             disp = display(n["icon"], key, frame, announce=frame == "challenge", hidden=n.get("hidden", False))
             files[f"{adv_dir}/{nid}.json"] = dump(advancement(
-                namespaces(t, n["icon"], n.get("criteria", []), gives), parent, disp, crit, reqs, reward))
+                namespaces(t, n["icon"], n.get("criteria", []), gives), parent, disp, crit, reqs, reward,
+                n.get("exists", [])))
             lang[mod][key] = n.get("title", "")
             lang[mod][key + ".desc"] = n.get("description", "")
             side["nodes"].append(node_id)

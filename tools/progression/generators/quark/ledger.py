@@ -1,4 +1,13 @@
-import csv, json, os
+"""Write docs/progression/ledger/quark.csv (Quark, Supplementaries, Amendments). Later rows win over earlier ones.
+
+    python3 -I tools/progression/generators/quark/ledger.py [--check]
+
+This file is the source of quark.csv: edit a row here and regenerate, never the CSV alone. --check writes nothing and
+fails when the CSV has drifted from it (#1293).
+"""
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from ledger_rows import emit, render  # noqa: E402
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../../docs/progression/ledger/quark.csv')
 COLS=['mod','item','name','kind','act','gate','station','skill','level','change','mechanism','replaced_by','notes']
 LV={0:1,1:5,2:10,3:15,4:22,5:30,6:38,7:46,8:55}
@@ -17,7 +26,8 @@ R(q,'quark:*_ladder','Variant ladders','block',0,'Sticks of the wood at the carp
 R(q,'quark:*_post','Wooden posts','block',0,'Logs at the carpentry bench',CB,'construction')
 R(q,'quark:stripped_*_post','Stripped posts','block',0,'Stripped logs at the carpentry bench',CB,'construction')
 R(q,'quark:*_hedge','Hedges','block',0,'Leaves and a log at the workbench',WB,'construction')
-R(q,'quark:*_leaf_carpet','Leaf carpets','block',0,'Leaves at the workbench',WB,'construction')
+R(q,'quark:*_leaf_carpet','Leaf carpets','block','-','Cut',change='cut',mech='config',rep='immersive_weathering:*_leaf_pile',
+  notes="Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off")
 R(q,'quark:hollow_*','Hollow logs','block',0,'Logs at the carpentry bench',CB,'construction',notes='Twilight Forest also has hollow logs for vanilla woods: one per wood, requested of the twilight family')
 R(q,'quark:*_furnace','Variant furnaces','block',0,'Same gate as the vanilla furnace (vanilla family)',MT,'construction',notes='Deepslate and blackstone furnaces, smokers and blast furnaces: siblings of the vanilla furnace')
 R(q,'quark:*_stool','Stools','block',0,'Wool and a wooden slab at the carpentry bench',CB,'construction',notes='Seat furniture; Handcrafted has no stools')
@@ -102,7 +112,7 @@ R(q,'quark:*_crystal_lamp','Crystal lamps','block',4,'Amethyst, glowstone and re
 R(q,'quark:stone_lamp','Quark stone lamp','block','-','Cut: one lamp family',change='cut',mech='config',rep='supplementaries:stone_lamp',notes='Celebratory Lamps off')
 R(q,'quark:stone_brick_lamp','Quark stone brick lamp','block','-','Cut: one lamp family',change='cut',mech='config',rep='supplementaries:stone_lamp')
 # corundum
-R(q,'quark:*corundum*','Corundum crystals, panes and lamps','block',2,'Mined from crystal pockets world generation places, one colour per climate; clusters grow on the blocks',WB,'construction',change='worldgen',mech='datapack',notes='exile-ores (#949), y 0-48: red badlands, orange savanna, yellow desert, green jungle, blue ocean, indigo forest, violet mountains, white snowy, black swamp. Quark's own placement stays off (dimensions list empty). A decor crystal for rockhounding; nothing in the pack uses alumina (materials.md)')
+R(q,'quark:*corundum*','Corundum crystals, panes and lamps','block',2,'Mined from crystal pockets world generation places, one colour per climate; clusters grow on the blocks',WB,'construction',change='worldgen',mech='datapack',notes="exile-ores (#949), y 0-48: red badlands, orange savanna, yellow desert, green jungle, blue ocean, indigo forest, violet mountains, white snowy, black swamp. Quark's own placement stays off (dimensions list empty). A decor crystal for rockhounding; nothing in the pack uses alumina (materials.md)")
 # woods: new
 R(q,'quark:*_boat','Boats and chest boats of Quark woods','item',0,'Planks at the carpentry bench (same as the vanilla boat)',CB,'construction',notes='Wood family members; act raised to the wood\'s act below')
 R(q,'quark:azalea_*','Azalea wood family','block',0,'Azalea trees (Quark replaces the azalea tree log); the carpentry bench',CB,'logging',notes='Wood family: logs, planks, stairs, slab, fence, gate, door, trapdoor, button, plate, signs, boat. Every Compat completes other mods\' sets')
@@ -121,7 +131,8 @@ R(q,'quark:root*','Roots','block',1,'The Glimmering Weald')
 R(q,'quark:chorus_*','Chorus vegetation','block',8,'The End')
 R(q,'quark:myalite_crystal','Myalite crystal','block',8,'Spiral Spires (End)')
 R(q,'quark:cloud','Cloud','block',0,'Bottled cloud',notes='Temporary building aid')
-R(q,'quark:bottled_cloud','Bottled cloud','item',0,'A bottle filled at cloud height',notes='Place a block in mid-air: a small building aid, nothing else does it')
+R(q,'quark:bottled_cloud','Bottled cloud','item',0,'A bottle filled at cloud height',notes='verb: a glass bottle used at cloud height (y 191-196, quark-common tools.bottled_cloud) fills it in code; it places a block '
+        'in mid-air, a small building aid nothing else gives (purpose audit, #1135)')
 # tools kept
 R(q,'quark:abacus*','Abacus','item',1,'Iron, planks and sticks at the carpentry bench',CB,'construction',notes='Measures block distances: a builder\'s tool, not tiered gear')
 R(q,'quark:trowel','Trowel','item',1,'Iron and a stick at the carpentry bench',CB,'construction',notes='Places a random block from the hotbar: a builder\'s tool, not tiered gear (no mining, no combat)')
@@ -132,10 +143,10 @@ R(q,'quark:music_disc_*','Ambient music discs','item',0,'Spiders and creepers dr
 R(q,'quark:tiny_potato','Tiny potato','block',1,'A potato and a heart of diamond',WB,notes='Decor (trophy). The diamond-and-emerald recipe only loads with stonelings off')
 R(q,'quark:diamond_heart','Heart of diamond','item',1,'Dropped by stonelings',notes='Crafts the tiny potato (the pickarang recipe is off)')
 R(q,'quark:monster_box','Monster box','block',1,'Found in deep caves (y -50 to 0); spawns a wave and drops loot',change='loot',mech='datapack',notes='Loot: no diamonds, golden apples, gear, horse armor, raw gold or enchanted books')
-R(q,'quark:soul_bead','Soul bead','item',4,'Dropped by wraiths (soul sand valley)',notes='No recipe in 4.1; offered to alchemy as an ingredient')
+R(q,'quark:soul_bead','Soul bead','item',4,'Dropped by wraiths (soul sand valley)',notes='No recipe in 4.1; Exile Core alchemy ingredient: key to the Soulsight draught (hostile creatures glow through walls; gravewater map; #972)')
 R(q,'quark:crab_leg','Crab leg','item',0,'Crabs on beaches',notes='Food row in foods/quark.json (raw_fish group); food family to add it to the dish table')
 R(q,'quark:cooked_crab_leg','Cooked crab leg','item',0,'A crab leg on the campfire or in a smoker',KT,'cooking')
-R(q,'quark:crab_shell','Crab shell','item',0,'Crabs on beaches',change='config',mech='config',notes='Its brewing recipe is off (Enable Brewing false); offered to alchemy as an ingredient')
+R(q,'quark:crab_shell','Crab shell','item',0,'Crabs on beaches',change='config',mech='config',notes='Its brewing recipe is off (Enable Brewing false); Exile Core alchemy ingredient: key to the Sidestep draught (faster strafing; brine map; #972)')
 R(q,'quark:crab_bucket*','Crab bucket','item',0,'Catch a crab in a water bucket')
 R(q,'quark:axolotl_bucket_*','Axolotl bucket variants','item',0,'Vanilla axolotl bucket (Buckets Show Inhabitants model ids)')
 R(q,'quark:tropical_fish_bucket_*','Tropical fish bucket variants','item',0,'Vanilla tropical fish bucket (model ids)')
@@ -147,7 +158,8 @@ R(q,'quark:obsidian_pressure_plate','Obsidian pressure plate','block',4,'Obsidia
 R(q,'quark:iron_button','Iron button','block',1,'Iron and a wooden button',WB,'engineering',change='hook',mech='core-hook',rep='wiring (#22)')
 R(q,'quark:gold_button','Gold button','block',2,'Gold and a wooden button',WB,'engineering',change='hook',mech='core-hook',rep='wiring (#22)')
 R(q,'quark:gravisand','Gravisand','block',1,'Sand and an ender pearl',WB,'engineering',change='hook',mech='core-hook',rep='wiring (#22)',notes='Falls when powered')
-R(q,'quark:weather_sensor','Weather sensor','block',1,'Redstone sensor',WB,'engineering',change='hook',mech='core-hook',rep='wiring (#22)')
+R(q,'quark:weather_sensor','Weather sensor','block',1,'Redstone sensor',WB,'engineering',change='hide',rep='wiring (#22)',
+  notes='No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)')
 # cuts
 R(q,'quark:*_chest','Variant chests','block','-','Cut',change='cut',mech='config',rep='minecraft:chest',notes='Variant Chests off; chests hold items, stockpiles hold blocks (#16)')
 R(q,'quark:trapped_*','Variant trapped chests','block','-','Cut',change='cut',mech='config',rep='minecraft:trapped_chest')
@@ -187,7 +199,7 @@ R(q,'quark:carrot_crate','Quark carrot crate','block','-','Cut: one crate per cr
 R(q,'quark:beetroot_crate','Quark beetroot crate','block','-','Cut: one crate per crop',change='cut',mech='config',rep='farmersdelight:beetroot_crate')
 R(q,'quark:iron_ladder','Quark iron ladder','block','-','Cut: one iron ladder',change='cut',mech='config',rep='twilightforest:iron_ladder',notes='Twilight\'s is made in the overworld from iron bars and nuggets (Act 1)')
 R(q,'recipe:quark:tweaks/crafting/utility/misc/dispenser_bow','Dispenser from a bow','recipe','-','Removed: uses a vanilla bow',change='cut',mech='datapack',rep='the vanilla dispenser recipe')
-R(q,'recipe:quark:oddities/crafting/tiny_potato_no_heart','Tiny potato from diamond or emerald','recipe','-','Removed: emeralds and Act 6 diamonds',change='cut',mech='datapack',rep='recipe:quark:oddities/crafting/tiny_potato_heart')
+R(q,'recipe:quark:oddities/crafting/tiny_potato_no_heart','Tiny potato from diamond or emerald','recipe','-','Removed: emeralds and Act 6 diamonds',change='cut',mech='datapack',rep='quark:tiny_potato (the heart recipe, recipe:quark:oddities/crafting/tiny_potato_heart, stays)')
 # mobs
 R(q,'mob:quark:crab','Crab','mob',0,'Beaches',notes='Fauna: drops crab legs (food) and shells. Bestiary entry owed (#18)')
 R(q,'mob:quark:shiba','Shiba','mob',0,'Mountains; tamed with bones',notes='Pet: fetches items')
@@ -245,9 +257,9 @@ R(s,'supplementaries:*','Supplementaries decor (default)','block',0,'Its recipe 
 R(s,'supplementaries:awning*','Awnings','block',0,'Flax and sticks at the loom',LM,'tailoring')
 R(s,'supplementaries:bunting*','Buntings','block',0,'Flax or wool at the loom',LM,'tailoring')
 R(s,'supplementaries:flag*','Flags','block',0,'Wool and a stick at the loom',LM,'tailoring')
-R(s,'supplementaries:ominous_flag','Ominous flag','block',0,'Raid banner on a pole',LM,'tailoring')
+R(s,'supplementaries:ominous_flag','Ominous flag','block',0,'Raid banner on a pole',LM,'tailoring',change='hide',
+  notes='No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)')
 R(s,'supplementaries:rope*','Rope (the one rope)','block',0,'Flax or string at the loom',LM,'tailoring',notes='The one rope (Quark\'s off). Farmer\'s Delight\'s rope is a second: food family asked to merge it (#c:ropes)')
-R(s,'supplementaries:rope_*chandelier','Rope chandeliers','block',1,'Rope and lights',WB,'construction')
 R(s,'supplementaries:*_tomatoes','Rope and stick tomatoes','block',0,'Farmer\'s Delight tomatoes on rope or a stick',notes='Compat crop block')
 R(s,'supplementaries:flax*','Flax','item',0,'Wild flax; planted on farmland',notes='Crop: fibre for rope, string, awnings, doormats. RightClickHarvest and Farming XP via #minecraft:crops (#101)')
 R(s,'supplementaries:wild_flax','Wild flax','block',0,'Grows wild (worldgen kept)')
@@ -273,12 +285,19 @@ R(s,'supplementaries:flower_box','Flower box','block',0,'Dirt and wooden slabs',
 R(s,'supplementaries:fire_pit','Fire pit','block',0,'Copper and coal',FG,'smithing',notes='A Fire-heat source (Act 0)')
 R(s,'supplementaries:urn','Urn','block',0,'Found in caves; crafted from terracotta',change='loot',mech='datapack',notes='Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)')
 R(s,'supplementaries:candle_holder*','Candle holders','block',1,'Iron and a candle at the forge',FG,'smithing')
-R(s,'supplementaries:candelabra','Candelabra','block',2,'Gold and candles',FG,'smithing')
+R(s,'supplementaries:candelabra','Candelabra','block',2,'Gold and candles',FG,'smithing',change='hide',
+  notes='No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)')
 R(s,'supplementaries:*sconce*','Sconces','block',0,'An iron nugget and a torch at the forge',FG,'smithing')
 R(s,'supplementaries:*soul*','Soul sconces and lights','block',4,'Soul torches (Nether)',FG,'smithing')
 R(s,'supplementaries:*ender*','Ender sconces and lights','block',8,'Ender (End)',FG,'smithing')
 R(s,'supplementaries:*nether_brass*','Nether brass sconces','block',4,'Nether',FG,'smithing')
 R(s,'supplementaries:*copper*','Copper sconces (weathering and waxed)','block',0,'Copper at the forge',FG,'smithing')
+# #594: Ian, 2026-11-29, picked Macaw's candle holders and chandeliers
+R(s,'supplementaries:candle_holder*','Candle holders','block',1,"Not offered: Macaw's candle holders do this job",change='hide',mech='datapack',
+  rep='mcwlights:iron_candle_holder',notes="#594: Ian, 2026-11-29, picked Macaw's candle holders (iron, copper, gold; single to triple and wall); "
+  'recipes off. After the soul and ender rows so it wins')
+R(s,'supplementaries:rope_*chandelier','Rope chandeliers','block',1,"Not offered: Macaw's chandeliers do this job",change='hide',mech='datapack',
+  rep='mcwlights:iron_chandelier',notes="#594: Ian, 2026-11-29, picked Macaw's candle holders and chandeliers; recipes off")
 R(s,'supplementaries:iron_gate','Iron gate','block',1,'Iron at the forge',FG,'smithing')
 R(s,'supplementaries:gold_*','Gold doors, gates and lanterns','block',2,'Gold at the forge',FG,'smithing')
 R(s,'supplementaries:gold_bars','Supplementaries gold bars','block','-','Cut: one gold bars',change='cut',mech='config',rep='quark:gold_bars')
@@ -404,6 +423,9 @@ R(q,'quark:framed_glass_pane','Framed glass pane','block',0,'Merged into Create'
 for c in ('white','orange','magenta','light_blue','yellow','lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black'):
     R(q,f'quark:{c}_framed_glass','Stained framed glass','block',1,'Merged into Create: Framed',MT,'construction',change='merge',mech='config',rep=f'createframed:{c}_stained_framed_glass',notes='"Framed Glass" module off; Create: Framed has all 16 colours')
     R(q,f'quark:{c}_framed_glass_pane','Stained framed glass pane','block',1,'Merged into Create: Framed',MT,'construction',change='merge',mech='config',rep=f'createframed:{c}_stained_framed_glass_pane',notes='"Framed Glass" module off')
-with open(OUT,'w',newline='') as f:
-    wr=csv.DictWriter(f,fieldnames=COLS); wr.writeheader(); wr.writerows(rows)
-print(len(rows),'rows')
+R(q,'mechanic:quark_double_door_opening','Double door opening','mechanic','-','Off',change='cut',mech='config',rep='Double Doors (double-doors)',
+  notes="Rule 1: Double Doors opens pairs of doors, gates and trapdoors, Macaw's included")
+R(s,'supplementaries:bunting','Buntings','block',0,'Flax or wool at the loom',LM,'tailoring',notes='verb: placed: hung on ropes (code)')
+
+if __name__ == '__main__':
+    sys.exit(emit(OUT, render(COLS, rows), f'quark/ledger.py ({len(rows)} rows)'))

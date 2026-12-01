@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.carving;
 
+import com.cybersicilian.exile_tinkers.act0.WorkTarget;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.knapping.CarveGrid;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
@@ -67,6 +68,7 @@ public class CarvingBlockEntity extends BlockEntity {
     private Medium medium = Medium.WOOD;
     @Nullable
     private ResourceLocation pattern;
+    private final WorkTarget target = new WorkTarget();
     private CarveGrid.Work work = new CarveGrid.Work(PixelMask.EMPTY, PixelMask.EMPTY, PixelMask.EMPTY, false,
             CarveGrid.Grain.NONE);
     private final Map<UUID, Stroke> strokes = new HashMap<>();
@@ -77,6 +79,11 @@ public class CarvingBlockEntity extends BlockEntity {
 
     public CarveGrid.Work work() {
         return work;
+    }
+
+    /** Client side: the part being cut, in the stock's material, for the renderer to show. */
+    public ItemStack target() {
+        return target.stack();
     }
 
     public Block display() {
@@ -212,6 +219,7 @@ public class CarvingBlockEntity extends BlockEntity {
 
     private void choose(KnapTable.Pattern p) {
         pattern = p.id();
+        target.set(p.result(), material);
         work = CarveGrid.Work.lay(p.pixels(), medium.grain());
         sync();
     }
@@ -248,6 +256,7 @@ public class CarvingBlockEntity extends BlockEntity {
         display = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(
                 tag.contains("Display") ? tag.getString("Display") : "minecraft:stripped_oak_log"));
         medium = Medium.byId(tag.getString("Medium")).orElse(Medium.WOOD);
+        target.read(tag);
         PixelMask piece = mask(tag, "Piece");
         work = new CarveGrid.Work(piece, mask(tag, "Stock"), mask(tag, "Rough"), tag.getBoolean("Tore"),
                 medium.grain() ? CarveGrid.grainOf(piece) : CarveGrid.Grain.NONE);
@@ -278,6 +287,7 @@ public class CarvingBlockEntity extends BlockEntity {
         put(tag, "Rough", work.rough());
         tag.putString("Display", BuiltInRegistries.BLOCK.getKey(display).toString());
         tag.putString("Medium", medium.id());
+        target.write(tag);
     }
 
     @Override

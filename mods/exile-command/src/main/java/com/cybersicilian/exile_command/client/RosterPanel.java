@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_command.client;
 
+import com.cybersicilian.exile.rules.command.SquadUpkeep;
+import com.cybersicilian.exile.rules.command.Squads;
 import com.cybersicilian.exile_command.net.CommandNetwork;
+import com.cybersicilian.exile_command.net.SquadView;
 import com.cybersicilian.exile_command.net.UnitState;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Task;
@@ -20,9 +23,10 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The roster (Tab): a table of the units in sight with a town line above it. Click a row to select the unit and
- * turn to it (shift adds rows); click a role to cycle it, for every selected row when the clicked one is selected;
- * click a header to sort by it (again to reverse). The roster is the post's use out of combat.
+ * The roster (Tab): a table of the units in sight with a town line and the town's squads ({@link SquadTable}) above
+ * it. Click a row to select the unit and turn to it (shift adds rows); click a role to cycle it, for every selected
+ * row when the clicked one is selected; click a squad to select the whole squad; click a header to sort by it (again
+ * to reverse). The roster is the post's use out of combat.
  */
 final class RosterPanel {
     private static final int X = 6, Y = 36, ROW = 11, HEADER = 12, PAD = 3;
@@ -30,7 +34,7 @@ final class RosterPanel {
 
     /** A table column: its header key, width, how it sorts and what it shows. */
     private enum Column {
-        NAME("name", 96), ROLE("role", 56), TASK("task", 92), STATION("station", 72), HEALTH("health", 40), DISTANCE("distance", 34);
+        NAME("name", 96), ROLE("role", 56), SQUAD("squad", 64), TASK("task", 92), STATION("station", 72), HEALTH("health", 40), DISTANCE("distance", 34);
 
         final String key;
         final int width;
@@ -48,6 +52,7 @@ final class RosterPanel {
     private static final int WIDTH = totalWidth();
 
     private final TacticalScreen screen;
+    private final SquadTable squads;
     boolean open;
     private Column sort = Column.DISTANCE;
     private boolean descending;
@@ -55,6 +60,7 @@ final class RosterPanel {
 
     RosterPanel(TacticalScreen screen) {
         this.screen = screen;
+        this.squads = new SquadTable(screen);
     }
 
     private static int totalWidth() {
@@ -70,6 +76,7 @@ final class RosterPanel {
         Comparator<PathfinderMob> by = switch (sort) {
             case NAME -> Comparator.comparing(e -> Draw.name(e).getString());
             case ROLE -> Comparator.comparing(e -> role(e).ordinal());
+            case SQUAD -> Comparator.comparingInt(e -> UnitBook.squadOf(e.getUUID()).map(SquadView::number).orElse(Squads.LAST + 1));
             case TASK -> Comparator.comparing(e -> task(e).ordinal());
             case STATION -> Comparator.comparing(this::station);
             case HEALTH -> Comparator.comparingDouble(e -> e.getHealth() / Math.max(1F, e.getMaxHealth()));
@@ -80,7 +87,7 @@ final class RosterPanel {
     }
 
     private int visibleRows() {
-        return Math.max(1, (screen.height - Y - townHeight() - HEADER - 40) / ROW);
+        return Math.max(1, (screen.height - Y - townHeight() - squads.height() - HEADER - 40) / ROW);
     }
 
     private static RoleKind role(PathfinderMob e) {
@@ -109,6 +116,7 @@ final class RosterPanel {
         int top = tableTop(), bottom = top + HEADER + shown * ROW + PAD;
         g.fill(X, Y, X + WIDTH, bottom, BG);
         townLine(g, font);
+        squads.render(g, font, X + PAD, Y + townHeight(), mouseX, mouseY);
         g.fill(X, top, X + WIDTH, top + HEADER, HEAD_BG);
         int cx = X + PAD;
         for (Column c : Column.values()) {
@@ -136,11 +144,18 @@ final class RosterPanel {
         return switch (c) {
             case NAME -> Draw.name(e).getString();
             case ROLE -> Component.translatable(role(e).langKey()).getString();
-            case TASK -> UnitBook.state(e.getId()).map(s -> Component.translatable(s.task().langKey()).getString()).orElse("-");
+            case SQUAD -> UnitBook.squadOf(e.getUUID()).map(s -> s.number() + " " + s.name()).orElse("-");
+            case TASK -> upkeep(e).orElseGet(() -> UnitBook.state(e.getId()).map(s -> Component.translatable(s.task().langKey()).getString()).orElse("-"));
             case STATION -> station(e);
             case HEALTH -> Math.round(e.getHealth()) + "/" + Math.round(e.getMaxHealth());
             case DISTANCE -> Math.round(Math.sqrt(e.distanceToSqr(Vec3.atCenterOf(screen.post)))) + "m";
         };
+    }
+
+    /** A squad soldier short of today's food or wage shows UNFED or UNPAID, as an unpaid station worker shows UNPAID. */
+    private static java.util.Optional<String> upkeep(PathfinderMob e) {
+        return UnitBook.squadOf(e.getUUID()).flatMap(s -> s.status(e.getUUID())).filter(st -> st != SquadUpkeep.Status.OK)
+                .map(st -> Component.translatable(st == SquadUpkeep.Status.UNFED ? "task.exile_command.unfed" : "task.exile_command.unpaid").getString());
     }
 
     /** "Idle 3 · Working 5 · Sheltering 1 · Repairs 12" and, below it, "Stores lack: 4 Oak Planks, …". */
@@ -172,7 +187,20 @@ final class RosterPanel {
     }
 
     private int tableTop() {
-        return Y + townHeight() + 1;
+        return Y + townHeight() + squads.height() + 1;
+    }
+
+    /** True while a squad's name is being typed: the keys are the name's. */
+    boolean typing() {
+        return squads.typing();
+    }
+
+    boolean key(int key) {
+        return squads.key(key);
+    }
+
+    boolean typed(char c) {
+        return squads.typed(c);
     }
 
     // --- input ---
@@ -185,7 +213,10 @@ final class RosterPanel {
     boolean click(double x, double y, int button) {
         if (!contains(x, y)) return false;
         int top = tableTop();
-        if (y < top) return true;
+        if (y < top) {
+            squads.click(x, y, X + PAD, Y + townHeight());
+            return true;
+        }
         Column col = columnAt(x);
         if (y < top + HEADER) {
             if (col != null) {
@@ -199,7 +230,9 @@ final class RosterPanel {
         if (index < 0 || index >= rows.size() || index >= scroll + visibleRows()) return true;
         PathfinderMob e = rows.get(index);
         if (col == Column.ROLE) cycleRole(e, button == 1 ? -1 : 1);
-        else select(e);
+        else if (col == Column.SQUAD && UnitBook.squadOf(e.getUUID()).isPresent()) {
+            screen.input.selectSquad(UnitBook.squadOf(e.getUUID()).get().number(), Screen.hasShiftDown());
+        } else select(e);
         return true;
     }
 

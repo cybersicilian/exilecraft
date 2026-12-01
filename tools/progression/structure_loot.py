@@ -17,7 +17,9 @@ condition, and rings whose copies come out the same share one. In another dimens
 
 With --index (a content index, tools/progression/index_jars.py), an item entry naming an item no indexed jar
 registers is dropped: a mod's table can name an item it never registers (Spawn's anthill and spawn:roly_poly, #835),
-and one such entry fails the whole table at load. Pass the same --index to --check.
+and one such entry fails the whole table at load. Only the jars the index lists (its index.tsv) are read: index_pack.sh
+indexes what the pack ships, and a pack-run keeps jars of mods that left it (Ender IO's tables after #1230, #1304).
+Pass the same --index to --check.
 
 --only GLOB... (last on the line) rebuilds just the tables those globs match (`mes:*` for one new mod) and keeps
 every other table and report entry as it is, so a pack-run that lacks some jars can't drop their tables.
@@ -45,6 +47,7 @@ RING = "exile_wilderness:ring"
 MARK = "Structure loot (tools/progression/structure_loot.py)"
 TABLE_RE = re.compile(r"^data/([^/]+)/loot_table/(.+)\.json$")  # 1.21 reads only loot_table/; a 1.20 loot_tables/ copy is dead (#834)
 REGISTERED = set()  # every item the --index jars register; empty means no pruning
+INDEXED = set()  # the jar names the --index lists; empty means every jar in the pack-run is read
 COINS = {"exile_commons:copper_coin", "exile_commons:silver_coin", "exile_commons:gold_coin", "exile_commons:diamond_chip"}
 
 
@@ -63,13 +66,19 @@ def kind_of(path, tbl):
     return "chest"
 
 
-def jars(run):
+def jars(run, quiet=False):
     out = [MC_JAR] if os.path.isfile(MC_JAR) else []
-    seen = set()
+    seen, left = set(), set()
     for d in ("client", "server"):
         for j in sorted(glob.glob(os.path.join(run, d, "mods", "*.jar"))):
-            if os.path.basename(j) not in seen:
-                seen.add(os.path.basename(j)); out.append(j)
+            b = os.path.basename(j)
+            if INDEXED and b not in INDEXED:
+                left.add(b)
+            elif b not in seen:
+                seen.add(b); out.append(j)
+    if left and not quiet:
+        print(f"note: {len(left)} pack-run jars the index does not list are not read (they left the pack):",
+              ", ".join(sorted(left)[:8]) + (" ..." if len(left) > 8 else ""), file=sys.stderr)
     return out
 
 
@@ -97,7 +106,7 @@ def shipped(run):
 
 def check_install(run):
     """Warn about manifest mods pack-run lacks: their tables would drop out of the rebuild."""
-    have = {os.path.basename(j) for j in jars(run)}
+    have = {os.path.basename(j) for j in jars(run, quiet=True)}
     missing = []
     for t in glob.glob(os.path.join(ROOT, "pack", "mods", "*.pw.toml")):
         txt = open(t).read()
@@ -183,6 +192,14 @@ def items_in(obj):
     elif isinstance(obj, list):
         for v in obj:
             yield from items_in(v)
+
+
+def indexed(index_dir):
+    """The jar names the content index lists (index.tsv's first column); empty without one."""
+    tsv = os.path.join(index_dir, "index.tsv")
+    if not os.path.isfile(tsv):
+        return set()
+    return {line.split("\t", 1)[0] for line in open(tsv).read().splitlines()[1:] if line}
 
 
 def registered(index_dir):
@@ -297,6 +314,7 @@ def main(argv):
     check = "--check" in argv
     if "--index" in argv:
         REGISTERED.update(registered(argv[argv.index("--index") + 1]))
+        INDEXED.update(indexed(argv[argv.index("--index") + 1]))
     only = argv[argv.index("--only") + 1:] if "--only" in argv else None
     cfg = json.load(open(CONFIG))
     G.load_ledger(LEDGER)

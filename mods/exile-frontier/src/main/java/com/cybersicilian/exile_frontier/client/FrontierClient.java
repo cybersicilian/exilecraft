@@ -28,6 +28,14 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), OrreryRenderer::orrery);
         event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), OrreryRenderer::planet);
         event.registerBlockEntityRenderer(FrontierRegistries.CRYOPOD_ENTITY.get(), CryopodRenderer::new);
+        event.registerBlockEntityRenderer(FrontierRegistries.SPECIMEN_GLASS_ENTITY.get(), SpecimenGlassRenderer::new);
+        event.registerBlockEntityRenderer(FrontierRegistries.RECKONING_BOARD_ENTITY.get(), ReckoningBoardRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void clientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        com.cybersicilian.exile_frontier.wake.ReckoningBoardBlock.openScreen =
+                board -> net.minecraft.client.Minecraft.getInstance().setScreen(new ReckoningBoardScreen(board));
     }
 
     @SubscribeEvent

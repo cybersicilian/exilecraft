@@ -8,7 +8,8 @@ player's chat with `sendSystemMessage` (#665): commands answer through their Com
 mods/exile-* and fails on any call below in a file the allow-list does not name, and on allow-list entries that no
 longer match anything (so the list only shrinks). A method of ours that makes such a call is a wrapper (a bench's
 `say`, say): calling it from another file (`Bench.say(...)`, or a bare `say(...)` in a class that extends Bench) counts
-as a call too, wrappers of wrappers included, so allow-listing a helper never hides its callers.
+as a call too, wrappers of wrappers included, so allow-listing a helper never hides its callers. Test sources (src/test,
+*GameTest.java) are not read: they put nothing in front of a player.
 
 Run: python3 tools/pack-audit/action_bar.py   (exit 1 lists the offenders)
      python3 tools/pack-audit/action_bar.py --third-party   (lists pack mods whose jars send such text, #245)
@@ -42,9 +43,13 @@ ALLOWED = {
 
 
 def sources(root=ROOT):
-    """Our mods' Java files, as paths relative to root (parts of root itself, such as .claude, never matter)."""
+    """Our mods' player-facing Java files, as paths relative to root (parts of root itself, such as .claude, never
+    matter). Tests are left out: unit tests (src/test) and GameTests (*GameTest.java) show nothing to a player, and a
+    GameTest that drives a wrapper would otherwise count as a caller of it (#1300)."""
     for path in sorted((root / "mods").glob("exile-*/src/*/java/**/*.java")):
-        yield path.relative_to(root)
+        rel = path.relative_to(root)
+        if rel.parts[3] != "test" and not rel.name.endswith("GameTest.java"):
+            yield rel
 
 
 # A method declaration, up to its body's brace: modifiers, a return type, the name, an opening parenthesis, and no

@@ -155,6 +155,14 @@ public final class DailyTick {
                 data.setDirty();
                 continue;
             }
+            Optional<Boolean> body = ResidentBodies.spawn(level, town, person); // another mod's mob (an envoy)
+            if (body.isPresent()) {
+                if (body.get()) {
+                    person.spawnPending = false;
+                    data.setDirty();
+                }
+                continue;
+            }
             TownspersonEntity entity = CommonsRegistries.TOWNSPERSON.get().create(level);
             if (entity == null) continue;
             entity.setVillage(town.village);
@@ -215,8 +223,11 @@ public final class DailyTick {
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof TownspersonEntity entity) || entity.isBound()
-                || !(entity.level() instanceof ServerLevel level)) return;
+        // A townsperson, or a specialist's body from another mod (ResidentBodies); a bound captive is no one's yet.
+        if (!(event.getEntity().level() instanceof ServerLevel level)) return;
+        if (event.getEntity() instanceof TownspersonEntity t ? t.isBound()
+                : !(event.getEntity() instanceof net.minecraft.world.entity.Mob m && ResidentBodies.isBody(m))) return;
+        net.minecraft.world.entity.LivingEntity entity = event.getEntity();
         SettlementData data = SettlementData.get(level.getServer());
         for (SettlementData.Town town : data.towns()) {
             Optional<Townsperson> removed = town.settlement.remove(entity.getUUID());

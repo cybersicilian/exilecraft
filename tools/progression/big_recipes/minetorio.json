@@ -1,6 +1,6 @@
 {
  "mod": "minetorio",
- "about": "Big-grid recipes (#700) for MineTorio's kept pieces (factory-sim, #1146): combinators, combat drones, the dimension gate and the spidertron. Generated into the data pack by tools/progression/big_recipes.py; tools/progression/generators/minetorio/gen_minetorio.py leaves these ids out of its removals.",
+ "about": "Big-grid recipes (#700) for MineTorio's kept pieces (factory-sim, #1146): combinators, combat drones, the dimension gate, the spidertron and, since 2026-11-30, the base defence and the bot network (gun, flamethrower, laser and artillery turrets, the radar, the roboport). Generated into the data pack by tools/progression/big_recipes.py; the hand-kept removal rule (recipe_rules/progression/minetorio.json) leaves these ids out.",
  "recipes": [
   {
    "item": "minetorio:arithmetic_combinator",
@@ -122,6 +122,114 @@
    },
    "category": "transportation",
    "why": "An aluminium airframe on six legs (aluminium's role: light frames), lithium cells for portable power, silicon and plastic for the brain (6x4)."
+  },
+  {
+   "item": "minetorio:gun_turret",
+   "id": "minetorio:gun_turret",
+   "pattern": [
+    "CCCP",
+    "IGGI",
+    "IIII"
+   ],
+   "key": {
+    "C": "#c:ingots/cast_iron",
+    "P": "create:precision_mechanism",
+    "G": "create:cogwheel",
+    "I": "#c:plates/iron"
+   },
+   "category": "combat",
+   "why": "Cast-iron barrels (cast iron's role: cannon blanks) spun by cogwheels, a brass precision mechanism to aim and feed the magazines, in an iron housing (4x3)."
+  },
+  {
+   "item": "minetorio:radar",
+   "id": "minetorio:radar",
+   "pattern": [
+    "IIII",
+    "WQQW",
+    " TC "
+   ],
+   "key": {
+    "I": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "Q": "#c:gems/quartz",
+    "T": "create:electron_tube",
+    "C": "create:cogwheel"
+   },
+   "category": "redstone",
+   "why": "An iron dish turned by a cogwheel; nether quartz keeps the pulse (quartz's role: the oscillator), copper feeds it and an electron tube hears the echo (4x3)."
+  },
+  {
+   "item": "minetorio:flamethrower_turret",
+   "id": "minetorio:flamethrower_turret",
+   "pattern": [
+    "PPPPB",
+    "SVTVS",
+    "CCCCC"
+   ],
+   "key": {
+    "P": "create:fluid_pipe",
+    "B": "minecraft:blaze_powder",
+    "S": "#c:plates/steel",
+    "V": "#c:plates/bronze",
+    "T": "create:fluid_tank",
+    "C": "#c:ingots/cast_iron"
+   },
+   "category": "combat",
+   "why": "A pipe nozzle with a blaze pilot flame (blaze's role: blazing heat), a steel pressure tank (steel's role), bronze valves (bronze's role: valves and pumps) on a cast-iron mount (5x3)."
+  },
+  {
+   "item": "minetorio:laser_turret",
+   "id": "minetorio:laser_turret",
+   "pattern": [
+    " IGI ",
+    "WCCCW",
+    "IIIII"
+   ],
+   "key": {
+    "I": "#c:plates/iron",
+    "G": "#c:glass_blocks/colorless",
+    "W": "#c:wires/copper",
+    "C": "createaddition:capacitor"
+   },
+   "category": "combat",
+   "why": "A glass lens (glass's role: lenses) over three capacitors that hold a shot's charge, fed by copper (copper's role: carries power), in an iron housing (5x3)."
+  },
+  {
+   "item": "minetorio:roboport",
+   "id": "minetorio:roboport",
+   "pattern": [
+    "IIIII",
+    "WMHMW",
+    "IKKKI"
+   ],
+   "key": {
+    "I": "#c:plates/iron",
+    "W": "#c:wires/copper",
+    "M": "create:precision_mechanism",
+    "H": "#c:chests/wooden",
+    "K": "createaddition:capacitor"
+   },
+   "category": "misc",
+   "why": "A robot bay (a chest) with two brass mechanisms to dispatch, copper charging contacts and a capacitor bank to recharge returning robots, in an iron frame (5x3)."
+  },
+  {
+   "item": "minetorio:artillery_turret",
+   "id": "minetorio:artillery_turret",
+   "pattern": [
+    "CCCCP",
+    "OSGSO",
+    "KKKKK"
+   ],
+   "key": {
+    "C": "#c:ingots/cast_iron",
+    "P": "create:precision_mechanism",
+    "O": "#c:plates/obsidian",
+    "S": "#c:plates/steel",
+    "G": "create:large_cogwheel",
+    "K": "#c:concretes"
+   },
+   "category": "combat",
+   "why": "A long cast-iron barrel (cannon blanks) laid by a brass mechanism, steel recoil parts (steel's role: load), blast-proof obsidian plates (obsidian's role) and a traversing ring, on a poured concrete base (concrete's role) (5x3)."
   }
  ]
 }

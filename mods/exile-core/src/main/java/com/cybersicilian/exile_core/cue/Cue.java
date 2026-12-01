@@ -184,6 +184,14 @@ public final class Cue {
         level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.6f, 1.1f);
     }
 
+    /** The stir's sound, a paddle through water (in-world vessels, #1097). */
+    public static final SoundEvent STIR = SoundEvents.BOAT_PADDLE_WATER;
+
+    /** Something was stirred (a pot on the fire): a slosh and a few splashes over it. */
+    public static void stirred(ServerLevel level, BlockPos pos) {
+        burst(level, Vec3.atCenterOf(pos).add(0, 0.4, 0), STIR, 0.6f, 1.3f, ParticleTypes.SPLASH, 8);
+    }
+
     /** A sound and a little burst at a point, for everyone near. */
     public static void burst(ServerLevel level, Vec3 at, SoundEvent sound, float volume, float pitch, ParticleOptions particle, int count) {
         level.playSound(null, at.x, at.y, at.z, sound, SoundSource.BLOCKS, volume, pitch);

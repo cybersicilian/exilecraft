@@ -8,7 +8,7 @@
 
 ## Boot tests are back; keep applying the design rules
 
-**Ian, 29 Nov 2026:** the boot-test pause ("skip boot tests and just get it all wired in, and then start aggressively applying our content design principles") was lifted when he said to run the single boot, [#632](https://github.com/cybersicilian/friendsgiving-mc-27/issues/632). Boots, `runClient`, `runServer` and GameTests run again, always through the one game slot (above). What stays:
+**Ian, 29 Nov 2026:** the boot-test pause ("skip boot tests and just get it all wired in, and then start aggressively applying our content design principles") was lifted when he said to run the single boot, [#632](https://github.com/cybersicilian/exilecraft/issues/632). Boots, `runClient`, `runServer` and GameTests run again, always through the one game slot (above). What stays:
 
 1. **Wire it all in.** Finish the integration you're on: configs, tags, recipes, gating, hiding, and the progression matrix and ledger rows. Then land it.
 2. **Apply the content design rules aggressively.** Hold every piece of content to `docs/progression/README.md` § "Rules every family follows". In short: one mod per job; verbs, not numbers; logical completion; skeuomorphic first; finite early; no vanilla gear; pack materials; no XP or emeralds; never leave a hole; don't block on balance; every material has its own role. Also keep proposals lean: small additions that plug into systems we already have. Settle each piece as keep (name its one verb), merge, gate, hide or cut. Use sensible defaults, and record real choices in `docs/progression/DESIGN-CALLS.md`. Ask Ian only the choices that are truly his, batched as question cards.

@@ -7,7 +7,7 @@ quark,quark:*_ladder,Variant ladders,block,0,Sticks of the wood at the carpentry
 quark,quark:*_post,Wooden posts,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 quark,quark:stripped_*_post,Stripped posts,block,0,Stripped logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 quark,quark:*_hedge,Hedges,block,0,Leaves and a log at the workbench,exile:workbench,construction,1,keep,none,,
-quark,quark:*_leaf_carpet,Leaf carpets,block,-,Cut,,,,cut,config,immersive_weathering:*_leaf_pile,"Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off"
+quark,quark:*_leaf_carpet,Leaf carpets,block,-,Cut,,,,cut,config,immersive_weathering:*_leaf_pile,Rule 1: Immersive Weathering's leaf piles are the one fallen-leaf layer (they fall from every tree on their own); Quark's leafCarpet module off
 quark,quark:hollow_*,Hollow logs,block,0,Logs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Twilight Forest also has hollow logs for vanilla woods: one per wood, requested of the twilight family"
 quark,quark:*_furnace,Variant furnaces,block,0,Same gate as the vanilla furnace (vanilla family),exile:masonry_table,construction,1,keep,none,,"Deepslate and blackstone furnaces, smokers and blast furnaces: siblings of the vanilla furnace"
 quark,quark:*_stool,Stools,block,0,Wool and a wooden slab at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Seat furniture; Handcrafted has no stools
@@ -207,7 +207,7 @@ quark,quark:carrot_crate,Quark carrot crate,block,-,Cut: one crate per crop,,,,c
 quark,quark:beetroot_crate,Quark beetroot crate,block,-,Cut: one crate per crop,,,,cut,config,farmersdelight:beetroot_crate,
 quark,quark:iron_ladder,Quark iron ladder,block,-,Cut: one iron ladder,,,,cut,config,twilightforest:iron_ladder,Twilight's is made in the overworld from iron bars and nuggets (Act 1)
 quark,recipe:quark:tweaks/crafting/utility/misc/dispenser_bow,Dispenser from a bow,recipe,-,Removed: uses a vanilla bow,,,,cut,datapack,the vanilla dispenser recipe,
-quark,recipe:quark:oddities/crafting/tiny_potato_no_heart,Tiny potato from diamond or emerald,recipe,-,Removed: emeralds and Act 6 diamonds,,,,cut,datapack,recipe:quark:oddities/crafting/tiny_potato_heart,
+quark,recipe:quark:oddities/crafting/tiny_potato_no_heart,Tiny potato from diamond or emerald,recipe,-,Removed: emeralds and Act 6 diamonds,,,,cut,datapack,"quark:tiny_potato (the heart recipe, recipe:quark:oddities/crafting/tiny_potato_heart, stays)",
 quark,mob:quark:crab,Crab,mob,0,Beaches,,,,keep,none,,Fauna: drops crab legs (food) and shells. Bestiary entry owed (#18)
 quark,mob:quark:shiba,Shiba,mob,0,Mountains; tamed with bones,,,,keep,none,,Pet: fetches items
 quark,mob:quark:stoneling,Stoneling,mob,1,Caves below y 0,,,,loot,datapack,,"Carry loot: no diamonds, emeralds (copper coins instead), lapis, gold, golden apples or horse armor. No pathfinder quill drop"

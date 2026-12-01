@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-17 problems, 73 roads: 38 built, 3 wired, 32 designed, 0 hole. 0 errors, 0 notes against the principle.
+17 problems, 75 roads: 38 built, 10 wired, 27 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -15,7 +15,7 @@ not the answers: anything that meets a problem's test solves it.
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
 | 5 | act5-bosses | build, fight, magic, summon, tech (5/2) | 5 of 5 |  |
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
-| 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 5 |  |
+| 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 7 |  |
 | 6 | deep-dark | fight, gear, stealth, tech (4/2) | 4 of 5 |  |
 | 7 | renewables | husbandry, people, tech (3/3) | 3 of 3 |  |
 | 7 | wither | fight, magic, summon, tech (4/3) | 3 of 4 |  |
@@ -103,15 +103,19 @@ Keep your footing on the sky islands, where falling off is the hazard.
 
 Go deep under the sea (the Drowned Resonator, the Abyssal Chasm), where breath drains faster and pressure builds the deeper and darker it gets.
 
-**Test:** water depth below the surface and the light level there (Core's AREA exposure trigger, #1169)
+**Test:** water over the head, depth below sea level (a band from 24 blocks down, one more every 10) and light at the head (7 or less doubles it): Core's AREA exposure trigger (#1169), two sources in exile/exposure/core.json
+
+_Pressure sickness (slows, drains stamina) is its own sickness, cured by sleeping in a sealed room. Core cannot see the rings, so depth is the gate: a Wake-ring deep ocean floor reaches only the first band (design-calls-sweep-1130.md)._
 
 | Lens | Verb | Road | Delivered by | Status |
 | --- | --- | --- | --- | --- |
-| gear | wear your air | Tinkers breathing and tank modifiers on a helmet carry air down. | `tconstruct:modifiers` | ○ designed #1170 |
-| build | build a pocket of air | A sealed room on the sea floor holds air: a diving bell you build and come back to. | `exile_core:home` | ○ designed #1170 |
-| alchemy | drink before the dive | A breath draught slows the drain for a dive. | `exile_core:alchemy` | ○ designed #1170 |
-| tech | pilot down | A submarine carries you, your air and your light down. |  | ○ designed #1170 |
-| knowledge | chart the descent | A sounding chart shows where the shelves and air pockets are, so you plan the dive. |  | ○ designed #1170 |
+| gear | wear a breathing helmet | Respiration on a Tinkers helmet cuts the squeeze as it cuts drowning (an oxygen bonus of n keeps n breaths in n + 1). | `tconstruct:modifiers` | ◐ wired #1170 |
+| gear | carry a tank of air | Tinkers' tank modifier on worn armour, filled with oxygen from electrolysis (#exile_tinkers:breathable), gives back the breath the water takes, drowning and the squeeze alike, until it runs dry (1,000 mB is about four minutes of plain diving). | `tconstruct:modifiers`, `chemlib:elements` | ◐ wired #1299 |
+| build | build a pocket of air | A sealed room on the sea floor holds air: a diving bell you build and come back to; sleeping in a sealed room cures pressure sickness. | `exile_core:home` | ◐ wired #1170 |
+| build | light the deep | Bring or build light down (sea lanterns, glowstone, Tinkers' glowing): above light 7 the dark band lifts, halving the squeeze and the dose. | `minecraft:building` | ◐ wired #1170 |
+| alchemy | drink before the dive | A kelp or diver's draught (water breathing) makes the squeeze moot for the dive; pressure still builds. | `exile_core:alchemy` | ◐ wired #1170 |
+| tech | pilot down | The Alex's Caves submarine seals its crew off from the water: no squeeze, no dose. | `alexscaves:tech` | ◐ wired #1170 |
+| knowledge | chart the descent | Tide's depth meter, held, reads the Deep's band beside the depth below sea level ("-57 m, Deep band 4"), by depth alone, so it reads from a diving bell too and the dive is planned band by band. | `tide:fishing` | ◐ wired #1299 |
 
 ## Act 6: deep-dark
 

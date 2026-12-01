@@ -22,8 +22,11 @@
     "exile_core:factory_port",
     "exile_core:coin_turret",
     "exile_core:resonance_coil",
+    "exile_core:breaker",
     "exile_core:retort",
     "exile_core:roasting_hearth",
-    "exile_core:cupel_hearth"
+    "exile_core:cupel_hearth",
+    "exile_core:vent_cap",
+    {"id": "exile_core:electric_heater", "required": false}
   ]
 }

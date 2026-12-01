@@ -7,7 +7,53 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:tsunami_in_a_bottle"
+          "name": "create:andesite_alloy"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -29,51 +75,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:aglet"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.3
-        },
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:flipper"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.3
-        },
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:sailfish_boots"
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -123,8 +125,32 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:tsunami_in_a_bottle"
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true
         }
       ],
       "conditions": [
@@ -146,7 +172,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:aglet"
+          "name": "artifacts:flippers"
         }
       ],
       "conditions": [
@@ -168,29 +194,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flipper"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.3
-        },
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "settling"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:sailfish_boots"
+          "name": "artifacts:running_shoes"
         }
       ],
       "conditions": [
@@ -241,7 +245,30 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:tsunami_in_a_bottle"
+          "name": "artifacts:cloud_in_a_bottle"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         }
       ],
       "conditions": [
@@ -263,7 +290,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:aglet"
+          "name": "artifacts:flippers"
         }
       ],
       "conditions": [
@@ -285,29 +312,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flipper"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.3
-        },
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "frontier"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:sailfish_boots"
+          "name": "artifacts:running_shoes"
         }
       ],
       "conditions": [
@@ -391,7 +396,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:tsunami_in_a_bottle"
+          "name": "artifacts:cloud_in_a_bottle"
         }
       ],
       "conditions": [
@@ -413,7 +418,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:aglet"
+          "name": "minecraft:netherite_scrap"
         }
       ],
       "conditions": [
@@ -435,7 +440,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flipper"
+          "name": "artifacts:flippers"
         }
       ],
       "conditions": [
@@ -457,7 +462,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sailfish_boots"
+          "name": "artifacts:running_shoes"
         }
       ],
       "conditions": [
@@ -570,7 +575,30 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:tsunami_in_a_bottle"
+          "name": "artifacts:cloud_in_a_bottle"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         }
       ],
       "conditions": [
@@ -592,7 +620,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:aglet"
+          "name": "artifacts:flippers"
         }
       ],
       "conditions": [
@@ -614,29 +642,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flipper"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.3
-        },
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "outlands"
-          ],
-          "default": false
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:sailfish_boots"
+          "name": "artifacts:running_shoes"
         }
       ],
       "conditions": [

@@ -24,6 +24,13 @@ The calls (docs/progression/DESIGN-CALLS.md, "Fruit trees and grafting"):
   - Picking pays Farming XP (exile/skill_xp/fruitsdelight.json, "use" entries) and a graft needs Farming 10 and trains
     Farming (exile/recipe_skills/fruitsdelight.json); both are hand-written Core data beside this generator's output.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/food.csv is kept by hand now. A run on 30 Nov changed food.csv (8+/16- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/food.csv"), "generators/food/fit_fruits_delight.py")
 import csv, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -119,7 +126,7 @@ def fit_data(d, acts, idx):
         fk.write(fk.rpath(f"{FD}:graft/{f}_sapling"), {
             "type": "minecraft:crafting_shapeless", "category": "misc",
             "ingredients": [{"item": f"{FD}:{f}_leaves"}, {"item": f"{DT}:{wood}_seed"}, {"item": "farmersdelight:straw"}],
-            "result": {"id": f"{FD}:{f}_sapling", "count": 1}})
+            "result": {"id": f"exile_core:{f}_seed", "count": 1}})  # the Dynamic Trees species seed (30 Nov 2026)
         made[f"{FD}:{f}_sapling"] = GRAFT_ACT
         loot = d["loot_tables"].get(f"{FD}:blocks/{f}_leaves")
         if loot is None:

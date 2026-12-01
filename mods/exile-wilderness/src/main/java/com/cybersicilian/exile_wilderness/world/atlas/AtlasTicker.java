@@ -63,6 +63,9 @@ public final class AtlasTicker {
                 ((MapItem) Items.FILLED_MAP).update(level, player, data);
             }
         }
+        if (player.tickCount % 10 == 3) {
+            sendHeld(player, level, dim);
+        }
         if (player.tickCount % 20 == 7) {
             List<AtlasContents.Sheet> near = near(AtlasItem.contents(atlas), dim, player);
             for (AtlasContents.Sheet s : near) {
@@ -72,6 +75,37 @@ public final class AtlasTicker {
                         PlaceMaps.letter(player, new MapId(s.id()), data);
                     }
                     send(player, s.id(), data);
+                }
+            }
+        }
+    }
+
+    /** Maps a held (open) atlas sends each pass, nearest first, so a big atlas fills in over a few seconds. */
+    private static final int READING_BUDGET = 8;
+
+    /**
+     * While an atlas is in hand (open or about to be), every map it holds in this dimension goes to the client, not
+     * only those round you, lettered first: the atlas screen shows them all.
+     */
+    private static void sendHeld(ServerPlayer player, ServerLevel level, String dim) {
+        ItemStack held = player.getMainHandItem().getItem() instanceof AtlasItem ? player.getMainHandItem() : player.getOffhandItem();
+        if (!(held.getItem() instanceof AtlasItem)) {
+            return;
+        }
+        List<AtlasContents.Sheet> sheets = new ArrayList<>();
+        for (AtlasContents.Sheet s : AtlasItem.contents(held).maps()) {
+            if (s.dimension().equals(dim)) {
+                sheets.add(s);
+            }
+        }
+        sheets.sort(java.util.Comparator.comparingDouble(s -> Math.abs(s.x() - player.getX()) + Math.abs(s.z() - player.getZ())));
+        int budget = READING_BUDGET;
+        for (AtlasContents.Sheet s : sheets) {
+            MapItemSavedData data = level.getMapData(new MapId(s.id()));
+            if (data != null) {
+                PlaceMaps.letter(player, new MapId(s.id()), data);
+                if (send(player, s.id(), data) && --budget == 0) {
+                    return;
                 }
             }
         }
@@ -105,7 +139,7 @@ public final class AtlasTicker {
     }
 
     /** Sends the part of the map that changed since this player was last sent it (all of it, the first time). */
-    private static void send(ServerPlayer player, int id, MapItemSavedData data) {
+    private static boolean send(ServerPlayer player, int id, MapItemSavedData data) {
         Map<Integer, Sent> sent = SENT.computeIfAbsent(player.getUUID(), u -> new HashMap<>());
         Sent was = sent.get(id);
         List<MapDecoration> decorations = new ArrayList<>();
@@ -113,11 +147,12 @@ public final class AtlasTicker {
         MapItemSavedData.MapPatch patch = was == null ? patch(data.colors, 0, 0, 127, 127) : diff(was.colours(), data.colors);
         boolean newDecorations = was == null || !was.decorations().equals(decorations);
         if (patch == null && !newDecorations) {
-            return;
+            return false;
         }
         player.connection.send(new ClientboundMapItemDataPacket(new MapId(id), data.scale, data.locked,
                 newDecorations ? decorations : null, patch));
         sent.put(id, new Sent(data.colors.clone(), decorations));
+        return true;
     }
 
     /** The smallest rectangle holding every changed pixel, or null if none changed. */

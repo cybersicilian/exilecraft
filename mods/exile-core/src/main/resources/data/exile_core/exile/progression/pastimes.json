@@ -45,7 +45,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "exposure:camera_active",

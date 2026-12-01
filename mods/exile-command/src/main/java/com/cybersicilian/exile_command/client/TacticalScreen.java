@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_command.client;
 
-import com.cybersicilian.exile_command.logic.ControlGroups;
 import com.cybersicilian.exile_command.logic.ScreenRect;
 import com.cybersicilian.exile_command.net.CommandNetwork;
 import com.cybersicilian.exile_command.net.UnitState;
@@ -9,18 +8,14 @@ import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.order.Sight;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -49,12 +44,6 @@ public final class TacticalScreen extends Screen {
     final Territory land;
     final List<PathfinderMob> inSight = new ArrayList<>();
     final Set<Integer> selected = new LinkedHashSet<>();
-    /**
-     * Control groups outlive the view (#467): kept per post for as long as the client stays in one level, the span
-     * the entity ids they hold are good for. A new level (logging out, changing dimension) starts afresh.
-     */
-    private static final Map<ClientLevel, Map<BlockPos, ControlGroups>> KEPT = new WeakHashMap<>();
-    final ControlGroups groups;
     final TacticalInput input = new TacticalInput(this);
     final RosterPanel roster = new RosterPanel(this);
     private boolean fromServer;
@@ -72,9 +61,6 @@ public final class TacticalScreen extends Screen {
         super(Component.translatable("screen.exile_command.tactical"));
         this.post = post;
         this.range = range;
-        ClientLevel level = Minecraft.getInstance().level;
-        this.groups = level == null ? new ControlGroups()
-                : KEPT.computeIfAbsent(level, l -> new HashMap<>()).computeIfAbsent(post.immutable(), p -> new ControlGroups());
         this.land = land;
     }
 
@@ -150,7 +136,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        moveByKeys(mouseX, mouseY);
+        if (!roster.typing()) moveByKeys(mouseX, mouseY);
         Minecraft mc = Minecraft.getInstance();
         for (PathfinderMob e : inSight) {
             Vec3 at = e.getPosition(partialTick);
@@ -291,6 +277,11 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        return input.key(key) || super.keyPressed(key, scan, modifiers);
+        return roster.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char c, int modifiers) {
+        return roster.typed(c) || super.charTyped(c, modifiers);
     }
 }

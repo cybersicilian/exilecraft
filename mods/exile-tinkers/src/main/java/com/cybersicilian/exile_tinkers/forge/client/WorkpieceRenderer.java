@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge.client;
 
+import com.cybersicilian.exile_tinkers.act0.client.TargetGhost;
 import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_tinkers.forge.Forge;
@@ -33,7 +34,8 @@ import net.minecraft.world.level.Level;
  * pixel sits on the cell a blow on it lands on) and its top away from the smith, drawn only as far
  * as the metal has reached and thinned pixels darker (the same marks the finished part carries, through
  * {@link MarkedModels}); the lump of ingot at its root, shrinking as it is drawn out; burrs as flecks over the line;
- * and the part's outline chalked round it. Hot metal is drawn full bright, so it glows on a dark anvil.
+ * the part's outline chalked round it; and the finished part turning above the anvil ({@link TargetGhost}). Hot metal
+ * is drawn full bright, so it glows on a dark anvil.
  */
 public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEntity> {
     /** The part lies flat: its pixels are a sixteenth thick, centred this high. */
@@ -86,6 +88,7 @@ public class WorkpieceRenderer implements BlockEntityRenderer<WorkpieceBlockEnti
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
         PixelCells.outline(facing, draw.piece(), TOP, pose, lines);
         marks(facing, draw, pose, lines);
+        TargetGhost.render(entity.target(), TOP, partialTick, level, pose, buffers, light, overlay);
     }
 
     /** Chalk ticks on the drawable edge and a filled progress bar along the near edge of the anvil. */

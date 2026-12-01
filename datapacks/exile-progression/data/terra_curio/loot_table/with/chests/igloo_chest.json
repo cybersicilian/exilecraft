@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flurry_boots"
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -24,14 +24,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:blizzard_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -78,7 +73,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flurry_boots"
+          "name": "artifacts:running_shoes"
         }
       ],
       "conditions": [
@@ -95,14 +90,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:blizzard_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "conditions": [
@@ -149,7 +139,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flurry_boots"
+          "name": "artifacts:running_shoes"
         }
       ],
       "conditions": [
@@ -166,14 +156,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:blizzard_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         }
       ],
       "conditions": [
@@ -253,7 +238,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flurry_boots"
+          "name": "artifacts:running_shoes"
         }
       ],
       "conditions": [
@@ -271,13 +256,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:blizzard_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "name": "minecraft:netherite_scrap"
         }
       ],
       "conditions": [
@@ -386,7 +365,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:flurry_boots"
+          "name": "artifacts:running_shoes"
         }
       ],
       "conditions": [
@@ -403,14 +382,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:blizzard_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         }
       ],
       "conditions": [

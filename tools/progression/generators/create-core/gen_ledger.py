@@ -1,3 +1,10 @@
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/create-core.csv is kept by hand now. Part of the first-pass chain (gen_ledger2.py execs it); the scratch files it needs are gone.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/create-core.csv"), "generators/create-core/gen_ledger.py")
 import csv,json
 LV={0:1,1:5,2:10,3:15,4:22,5:30,6:38,7:46,8:55,9:65,10:75,11:85}
 ROWS=[]

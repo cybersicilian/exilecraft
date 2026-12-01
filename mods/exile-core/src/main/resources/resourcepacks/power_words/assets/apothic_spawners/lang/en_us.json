@@ -1,0 +1,6 @@
+{
+  "advancements.apothic_spawners.redstone.desc": "Enable power control for a spawner",
+  "advancements.apothic_spawners.ultimate_spawner.desc": "Create a spawner with minimal delays that has power control, no AI, ignores spawn conditions, and ignores players.",
+  "stat.apothic_spawners.redstone_control": "Power Control",
+  "stat.apothic_spawners.redstone_control.desc": "The spawner requires power to activate"
+}

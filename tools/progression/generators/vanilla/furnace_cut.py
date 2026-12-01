@@ -12,6 +12,13 @@ recipe side into datapacks/exile-progression, idempotently:
 
 Usage: python3 tools/progression/generators/vanilla/furnace_cut.py --index DIR [--check]
 """
+# RETIRED (2026-11-30, #1293): datapacks/exile-progression/data is kept by hand now. A run on 30 Nov re-added 30 files recipe_rules.py folded.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "datapacks/exile-progression/data"), "generators/vanilla/furnace_cut.py")
 import glob
 import json
 import os

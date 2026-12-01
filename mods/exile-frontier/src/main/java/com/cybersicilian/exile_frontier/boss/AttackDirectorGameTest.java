@@ -36,7 +36,7 @@ public final class AttackDirectorGameTest {
         }
         GaleOrreryEntity boss = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(1, 2, 1));
         helper.runAtTickTime(25, () -> {
-            // The factor, not the health: vanilla caps max health at 1024, under 3.25 x 480.
+            // The factor itself; HealthCeilingGameTest checks the 1560 health it gives past vanilla's 1024 (#1020).
             AttributeModifier party = boss.getAttribute(Attributes.MAX_HEALTH).getModifier(PartyScaling.MODIFIER);
             double factor = party == null ? 1.0 : 1.0 + party.amount();
             helper.assertTrue(Math.abs(factor - 3.25) < 1.0E-6, "four players scaled the boss by " + factor);

@@ -69,7 +69,7 @@ public class FertilizerBlockEntity extends ItemEnergyFrameInteractionBlockEntity
     }
     
     @Override
-    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Exilecraft (#277)
         return slot == 0 ? Ghosts.tagged(TagContent.CONVENTIONAL_FERTILIZER) : null;
     }
     

@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:deep_dark",
+  "features": "exile_core:geothermal_vent_deep_dark",
+  "step": "underground_decoration"
+}

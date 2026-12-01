@@ -219,6 +219,34 @@ def resonance_panel(lit: int, seed: int = 391) -> Canvas:
     return c
 
 
+def reckoning_board(seed: int = 395) -> Canvas:
+    """The Wake Hall's Reckoning Board: the Resonance panel's brass plate with ten tube sockets, one per act, acts
+    1-5 along the top row and 6-10 along the bottom, a lit collar band between the rows. Every tube is drawn unlit
+    (smoked glass, one glint); ReckoningBoardRenderer lights them over the texture as acts are reckoned, so its
+    pixel layout must match: tube k of a row in column 2 + 3k, rows 2-5 (top) and 10-13 (bottom)."""
+    c = trim(seed)
+    c.set(rows(7, 8), streaks(seed, 0, [2, 3, 4], [2, 9, 2], run=(2, 3)))
+    c.set(rows(7), 4)  # the collar between the rows catches the light
+    c.set(rows(8), 2)
+    for k in range(5):
+        x = 2 + 3 * k
+        for top in (2, 10):
+            socket = box(x - 1, top - 1, x, top + 4)  # a brass column stands between each pair of sockets
+            c.set(socket, 1, "blackened_iron")
+            c.set(box(x - 1, top - 1, x, top - 1) | box(x - 1, top - 1, x - 1, top + 4), 0, "blackened_iron")
+            c.set(box(x + 1, top - 1, x + 1, top + 4), 4, "brass")  # its lit edge, against the socket's shadow
+            c.set(box(x, top, x, top + 3), clumps(seed + 7 * k + top, [1, 2], [3, 1], grain=1), "blackened_iron")
+            c.idx[top, x] = 4  # the glint at the tube's top
+    return c
+
+
+def reckoning_glow() -> Canvas:
+    """The light the board's tubes are drawn with (an additive render type): the brightest Resonance shade, so the
+    renderer's vertex colour sets the tint and strength."""
+    c = Canvas("resonance", 5)
+    return c
+
+
 def anvil_body(seed: int = 371) -> Canvas:
     """Hammered steel. template_anvil samples it by region, so each region gets its own chamfer: the top block
     (rows 0-5, columns 3-12), the waist in the top's shadow (rows 6-10), the foot (11) and the base (12-15)."""
@@ -275,6 +303,8 @@ DESIGNS: dict[str, tuple[str, Design, str]] = {
     "resonance_panel_standard": (FRONTIER, lambda: resonance_panel(1), "block/redstone_lamp"),
     "resonance_panel_dissonant": (FRONTIER, lambda: resonance_panel(2), "block/redstone_lamp_on"),
     "resonance_panel_hollow": (FRONTIER, lambda: resonance_panel(3), "block/redstone_lamp_on"),
+    "reckoning_board": (FRONTIER, reckoning_board, "block/redstone_lamp"),
+    "reckoning_glow": (FRONTIER, reckoning_glow, "block/sea_lantern"),
     "steel_anvil": (TINKERS, anvil_body, "block/anvil"),
     "steel_anvil_top": (TINKERS, anvil_top, "block/anvil_top"),
 }

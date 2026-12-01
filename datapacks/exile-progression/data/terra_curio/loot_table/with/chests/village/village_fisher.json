@@ -7,43 +7,21 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sextant",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "name": "create:andesite_alloy"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:weather_radio",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:angler_earring",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.05
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:fishermans_pocket_guide",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -90,7 +68,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sextant",
+          "name": "tide:lunar_calendar",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -99,28 +77,18 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:weather_radio",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:angler_earring",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.05
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:fishermans_pocket_guide",
+          "name": "tide:fish_finder",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -173,7 +141,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sextant",
+          "name": "tide:lunar_calendar",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -183,7 +151,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:weather_radio",
+          "name": "tide:weather_radio",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -192,18 +160,13 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:angler_earring",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.05
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:fishermans_pocket_guide",
+          "name": "tide:fish_finder",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -289,7 +252,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sextant",
+          "name": "tide:lunar_calendar",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -299,7 +262,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:weather_radio",
+          "name": "tide:weather_radio",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -309,17 +272,11 @@
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:angler_earring",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.05
-            }
-          ]
+          "name": "minecraft:netherite_scrap"
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:fishermans_pocket_guide",
+          "name": "tide:fish_finder",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -434,7 +391,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sextant",
+          "name": "tide:lunar_calendar",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -444,7 +401,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:weather_radio",
+          "name": "tide:weather_radio",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -453,18 +410,13 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:angler_earring",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.05
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         },
         {
           "type": "minecraft:item",
-          "name": "terra_curio:fishermans_pocket_guide",
+          "name": "tide:fish_finder",
           "conditions": [
             {
               "condition": "minecraft:random_chance",

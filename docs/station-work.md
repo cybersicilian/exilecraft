@@ -245,19 +245,19 @@ Everything is shown in the world (`feedback.md`):
 
 ## Build order and issues
 
-Tracking issue: [#695](https://github.com/cybersicilian/friendsgiving-mc-27/issues/695).
+Tracking issue: [#695](https://github.com/cybersicilian/exilecraft/issues/695).
 
 The riskiest step comes first: running the kiln's player path through the contract proves the contract fits.
 
 | Issue | Piece | Done when |
 | --- | --- | --- |
-| [#687](https://github.com/cybersicilian/friendsgiving-mc-27/issues/687) | Core: `Workable` contract, registry, pace rules; kilns (pit and built) through it, the player's path included | Kiln GameTests still pass; a new GameTest has a mock worker fire a kiln |
-| [#688](https://github.com/cybersicilian/friendsgiving-mc-27/issues/688) | Core: Work Crate (lid chalk, sample, item handlers, station binding) | A GameTest: a chute fills an *in* crate, and the crate binds to the hatch it touches |
-| [#689](https://github.com/cybersicilian/friendsgiving-mc-27/issues/689) | Command: `OrderKind.WORK`, `RoleKind.WORKER`, `StationHand`, roster columns | A GameTest: an assigned townsperson fires a kiln from *in* to *out* |
-| [#690](https://github.com/cybersicilian/friendsgiving-mc-27/issues/690) | Commons: hire and release, leaving the job choice, the leash, the wage, payday, quitting | A rules test for wage arithmetic; a GameTest: an unpaid worker stops, and a paid one works |
-| [#691](https://github.com/cybersicilian/friendsgiving-mc-27/issues/691) | Command: haulers empty *out* crates and stock sampled *in* crates | A GameTest: fired pieces reach a stockpile, and clay reaches the *in* crate |
-| [#692](https://github.com/cybersicilian/friendsgiving-mc-27/issues/692) | Core: blast furnace, grindstone and fletching table as workables (worktop block capabilities) | A GameTest for each: a worker produces the output |
-| [#693](https://github.com/cybersicilian/friendsgiving-mc-27/issues/693) | Core: crafting stations as workables (the out-crate sample sets the recipe; the rack's planner lays it out) | A GameTest: a worker crafts a stump recipe from an *in* crate |
-| [#694](https://github.com/cybersicilian/friendsgiving-mc-27/issues/694) | Ledger and matrix rows (Work Crate, Act 1), the Ledger page for workers, Lens tour | Rows are in; `docs/progression` checks pass |
+| [#687](https://github.com/cybersicilian/exilecraft/issues/687) | Core: `Workable` contract, registry, pace rules; kilns (pit and built) through it, the player's path included | Kiln GameTests still pass; a new GameTest has a mock worker fire a kiln |
+| [#688](https://github.com/cybersicilian/exilecraft/issues/688) | Core: Work Crate (lid chalk, sample, item handlers, station binding) | A GameTest: a chute fills an *in* crate, and the crate binds to the hatch it touches |
+| [#689](https://github.com/cybersicilian/exilecraft/issues/689) | Command: `OrderKind.WORK`, `RoleKind.WORKER`, `StationHand`, roster columns | A GameTest: an assigned townsperson fires a kiln from *in* to *out* |
+| [#690](https://github.com/cybersicilian/exilecraft/issues/690) | Commons: hire and release, leaving the job choice, the leash, the wage, payday, quitting | A rules test for wage arithmetic; a GameTest: an unpaid worker stops, and a paid one works |
+| [#691](https://github.com/cybersicilian/exilecraft/issues/691) | Command: haulers empty *out* crates and stock sampled *in* crates | A GameTest: fired pieces reach a stockpile, and clay reaches the *in* crate |
+| [#692](https://github.com/cybersicilian/exilecraft/issues/692) | Core: blast furnace, grindstone and fletching table as workables (worktop block capabilities) | A GameTest for each: a worker produces the output |
+| [#693](https://github.com/cybersicilian/exilecraft/issues/693) | Core: crafting stations as workables (the out-crate sample sets the recipe; the rack's planner lays it out) | A GameTest: a worker crafts a stump recipe from an *in* crate |
+| [#694](https://github.com/cybersicilian/exilecraft/issues/694) | Ledger and matrix rows (Work Crate, Act 1), the Ledger page for workers, Lens tour | Rows are in; `docs/progression` checks pass |
 
 Boot test deferred to #632 (`AGENTS.md`).

@@ -1,0 +1,12 @@
+{
+  "only_if_loaded": "beachparty",
+  "type": "dynamictrees:palm",
+  "common_species": "exile_core:palm",
+  "common_leaves": "exile_core:palm",
+  "primitive_log": "beachparty:palm_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Palm"
+  },
+  "primitive_stripped_log": "beachparty:stripped_palm_log"
+}

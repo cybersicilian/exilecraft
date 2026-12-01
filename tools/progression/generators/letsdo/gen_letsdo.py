@@ -15,6 +15,13 @@ Writes:
   mods/exile-core/.../exile/{foods,furniture,skill_xp}/<ns>.json, beverages/brewery.json
   tools/bestiary/species.csv and genera.csv rows (appended when missing)
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/letsdo.csv is kept by hand now. A run on 30 Nov changed 33 files (letsdo.csv 1996+/2301-).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/letsdo.csv"), "generators/letsdo/gen_letsdo.py")
 import argparse, csv, fnmatch, glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

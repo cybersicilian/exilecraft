@@ -6215,7 +6215,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "complicated_bees:bee_staff",
@@ -8502,10 +8502,152 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:almond_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:alpine_birch_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:arolla_pine_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:aspen_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:avocado_seed",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:baobab_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:beryl_crystal",
       "act": 0,
       "change": "keep",
       "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:blue_archwood_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:canopy_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:cashew_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:chestnut_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:cinderbloom",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cinderbloom_bloom",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:cinnamon_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:coconut_palm_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:cypress_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:darkwood_seed",
+      "act": 5,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:date_palm_seed",
+      "act": 2,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:ebony_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:echo_seed",
+      "act": 6,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:fan_palm_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:fir_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:flickerroot",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:flickerroot_bloom",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
       "level": 1
     },
     {
@@ -8516,6 +8658,20 @@
       "level": 1
     },
     {
+      "id": "exile_core:frostspine",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:frostspine_bloom",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
       "id": "exile_core:geode_nodule",
       "act": 0,
       "change": "keep",
@@ -8523,11 +8679,177 @@
       "level": 1
     },
     {
+      "id": "exile_core:giant_canopy_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:giant_twilight_oak_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:goety_pine_seed",
+      "act": 5,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:golden_larch_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:golden_oak_seed",
+      "act": 5,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:gravebell",
+      "act": 2,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:gravebell_bloom",
+      "act": 2,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:green_archwood_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:grongle_bush_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:grongle_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:hazelnut_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:larch_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:large_twilight_oak_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:lemon_seed",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:macadamia_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_core:malachite",
       "act": 0,
       "change": "keep",
       "skill": "mining",
       "level": 1
+    },
+    {
+      "id": "exile_core:maple_seed",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:marsh_seed",
+      "act": 3,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:meadow_pine_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:nightlace",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:nightlace_bloom",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:nut_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:orange_maple_seed",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:palm_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:peanut_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:pecan_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:pistachio_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:purple_archwood_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
     },
     {
       "id": "exile_core:pyrite_cube",
@@ -8544,11 +8866,157 @@
       "level": 1
     },
     {
+      "id": "exile_core:rainbow_oak_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:rainleaf",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:rainleaf_bloom",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:red_archwood_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:red_maple_seed",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:rotten_seed",
+      "act": 5,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:rubber_seed",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:skyroot_seed",
+      "act": 5,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:smogstem_bush_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:smogstem_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:sunwort",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:sunwort_bloom",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "exile_core:swamp_cypress_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:swamp_oak_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:thieves_mango_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:twilight_mangrove_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:twilight_oak_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:twilight_swamp_oak_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:walnut_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:wigglewood_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:windswept_seed",
+      "act": 5,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:yellow_maple_seed",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:yellow_meadow_pine_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
       "id": "exile_genomics:breeders_loupe",
       "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 1
+    },
+    {
+      "id": "exile_wilderness:atlas",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "exile_wilderness:cassiterite_ore",
@@ -8689,6 +9157,106 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:redwood_boat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_button",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_chest_boat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_door",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_fence",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_fence_gate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_heartwood",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_leaves",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_log",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_planks",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_pressure_plate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_slab",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_stairs",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_trapdoor",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_wall_hanging_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_wall_sign",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:redwood_wood",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:rubber_log",
       "act": 0,
       "change": "keep"
@@ -8701,6 +9269,16 @@
     {
       "id": "exile_wilderness:rushlight",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_redwood_log",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stripped_redwood_wood",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -14510,7 +15088,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 5,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "sereneseasons:ss_icon",

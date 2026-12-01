@@ -45,6 +45,9 @@ public class CrackedTuningForkItem extends Item {
         ring.setTarget(player);
         server.addFreshEntity(ring);
         server.playSound(null, player.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 3.0F, 0.7F);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:fork_struck", "tolling_ring");
+        }
         server.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("exile_frontier.boss.tolling_ring.summoned"), false);
         stack.consume(1, player);

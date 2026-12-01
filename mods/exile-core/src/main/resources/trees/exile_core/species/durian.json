@@ -1,0 +1,36 @@
+{
+  "only_if_loaded": "fruitsdelight",
+  "family": "dynamictrees:jungle",
+  "leaves_properties": "exile_core:durian",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "fruitsdelight:durian_sapling",
+  "lang_overrides": {
+    "species": "Durian",
+    "seed": "Durian Graft"
+  },
+  "tapering": 0.4,
+  "signal_energy": 10.0,
+  "up_probability": 1,
+  "lowest_branch_height": 3,
+  "growth_rate": 0.7,
+  "preferred_climate": "tropical",
+  "climate_tolerance": 0.4,
+  "fruits": [
+    "exile_core:durian"
+  ],
+  "features": [
+    {
+      "name": "fruit",
+      "properties": {
+        "fruit": "exile_core:durian"
+      }
+    }
+  ],
+  "seasonal_offsets": {
+    "fruiting": {
+      "temperate": 0.0,
+      "cold": 0.0
+    }
+  }
+}

@@ -211,7 +211,7 @@ public class SmallTankEntity extends NetworkedBlockEntity implements FluidApi.Bl
     }
     
     @Override
-    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Exilecraft (#277)
         return slot == 0 ? Ghosts.of(Items.BUCKET) : slot == 1 ? Ghosts.of(Items.WATER_BUCKET) : null; // empty to fill, full to drain
     }
     

@@ -1,4 +1,4 @@
-# Friendsgiving 2027 (create-core): only the keys the pack changes.
+# Exilecraft (create-core): only the keys the pack changes.
 [frictionHeater]
 	# Out of reach (top speed 256 rpm each way): rotation makes Heated, never Superheated. Superheat is a blaze
 	# (Act 4) and fuel-free superheat is Pyrrhium (Act 10), per the one heat ladder.

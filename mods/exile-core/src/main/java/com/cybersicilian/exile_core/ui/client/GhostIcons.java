@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.ui.client;
 
 import com.cybersicilian.exile_core.ui.GhostSlot;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
@@ -15,7 +16,9 @@ import net.minecraft.world.inventory.BrewingStandMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
@@ -23,7 +26,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * certain items, a picture of what goes there under a veil of the slot's own grey, so it reads as a hint and never
  * as an item. Our own slots implement {@link GhostSlot}; vanilla slots that take only certain things and show no
  * icon of their own get one from the rules below. Other mods' slots get rules from their compat code through
- * {@link #register} (Exile Tinkers: {@code compat/client/TinkersGhostIcons}).
+ * {@link #register} (Exile Tinkers: {@code compat/client/TinkersGhostIcons}), or, needing no code, a line of data in
+ * {@code assets/<ns>/exile_ghosts/} ({@link GhostTable}; the pack's audit of other mods' screens, #277, is there).
  */
 public final class GhostIcons {
     /** What one rule shows for a slot, or null when the rule does not cover it. */
@@ -44,17 +48,25 @@ public final class GhostIcons {
     /** What a solid-fuel slot shows, the same in every screen (vanilla furnaces, and other mods' rules). */
     public static List<ItemStack> fuel() { return Vanilla.FUEL; }
 
-    public static void init() {
+    public static void init(IEventBus modBus) {
         register(GhostIcons::vanilla);
+        modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener(new GhostTable()));
         NeoForge.EVENT_BUS.addListener(GhostIcons::draw);
     }
 
     private static void draw(ContainerScreenEvent.Render.Foreground e) {
         AbstractContainerMenu menu = e.getContainerScreen().getMenu();
         GuiGraphics g = e.getGuiGraphics();
+        Map<Integer, GhostTable.Entry> table = GhostTable.forMenu(menu);
         for (Slot slot : menu.slots) {
             if (!slot.isActive() || slot.hasItem() || slot.getNoItemIcon() != null) continue;
             List<ItemStack> ghosts = ghostsFor(menu, slot);
+            GhostTable.Entry data = ghosts == null && table != null ? table.get(slot.index) : null;
+            if (data != null && data.sprite != null) {
+                g.blitSprite(data.sprite, slot.x, slot.y, 16, 16); // a silhouette, faint already, as vanilla's are
+                continue;
+            }
+            if (data != null) ghosts = data.stacks();
             if (ghosts == null || ghosts.isEmpty()) continue;
             ItemStack show = ghosts.get((int) ((Util.getMillis() / 1000L) % ghosts.size()));
             g.renderFakeItem(show, slot.x, slot.y);

@@ -238,18 +238,21 @@
           "name": "minecraft:suspicious_stew"
         },
         {
-          "type": "minecraft:item",
-          "weight": 5,
-          "name": "minecraft:cake"
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
+          "weight": 5
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "weight": 5,
-          "name": "minecraft:cookie",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 7
               }
@@ -271,9 +274,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 7
         },
         {
@@ -338,7 +340,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/copper",
+          "name": "c:nuggets/copper",
           "expand": true,
           "weight": 12,
           "functions": [
@@ -380,8 +382,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true,
           "weight": 9,
           "functions": [
             {

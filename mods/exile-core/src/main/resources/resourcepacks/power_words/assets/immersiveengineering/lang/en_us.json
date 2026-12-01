@@ -1,0 +1,18 @@
+{
+  "block.immersiveengineering.conveyor_redstone": "Power-controlled Conveyor Belt",
+  "block.immersiveengineering.redstone_state_cell": "Power State Cell",
+  "chat.immersiveengineering.info.redstone_level": "Power Level: %1$s",
+  "chat.immersiveengineering.info.rsControl.invertedOff": "Power control: Not inverted",
+  "chat.immersiveengineering.info.rsControl.invertedOn": "Power control: Inverted",
+  "chat.immersiveengineering.info.rsControl.strongSignal.false": "Strong Power: Disabled",
+  "chat.immersiveengineering.info.rsControl.strongSignal.true": "Strong Power: Enabled",
+  "chat.immersiveengineering.info.rsSignal.invertedOff": "Power: Not inverted",
+  "chat.immersiveengineering.info.rsSignal.invertedOn": "Power: Inverted",
+  "desc.immersiveengineering.flavour.coil.redstone": "Transmits power",
+  "desc.immersiveengineering.info.redstone_level": "Power Level: %1$s",
+  "gui.immersiveengineering.config.item_batcher.redstone_color": "Power Color:",
+  "gui.immersiveengineering.config.machine_interface.not_connected": "The Machine Interface is not attached to a valid machine.\nPlease ensure that the interface was placed against the power control port of an Immersive Engineering multiblock.",
+  "gui.immersiveengineering.config.redstone_color": "Power Color:",
+  "gui.immersiveengineering.config.redstone_iomode": "Power IO Mode:",
+  "manual.immersiveengineering.redstone_control": "Power Control"
+}

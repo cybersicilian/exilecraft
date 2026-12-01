@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "exile_core:blocks/sunwort",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:sunwort"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:sunwort_bloom"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "exile_core:sunwort",
+              "properties": {
+                "bloom": "open"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "exile_core:sunwort",
+              "properties": {
+                "bloom": "coaxed"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

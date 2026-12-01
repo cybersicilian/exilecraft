@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-"""Generate docs/progression/ledger/twilight.csv (Twilight Forest). Later rows win over earlier ones."""
+"""Generate docs/progression/ledger/twilight.csv (Twilight Forest). Later rows win over earlier ones.
+
+    python3 -I tools/progression/generators/twilight/gen_ledger.py [--check] [--index DIR | DIR]
+
+This file is the source of twilight.csv: edit a row here and regenerate, never the CSV alone. --check writes nothing and
+fails when the CSV has drifted from it (#1293). The names come from the content index's lang, so it needs one.
+"""
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
-import csv, json, os, sys
+from ledger_rows import emit, render  # noqa: E402
+import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 OUT = os.path.join(ROOT, "docs/progression/ledger/twilight.csv")
-# The content index folder: first argument, else $EXILE_INDEX (tools/progression/index_pack.sh writes it)
-IDX_DIR = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("EXILE_INDEX", _IDX)
+# The content index folder: --index DIR or the first plain argument, else $EXILE_INDEX, else repo_paths' CONTENT_INDEX
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+IDX_DIR = (sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else
+           _args[0] if _args else os.environ.get("EXILE_INDEX", _IDX))
 IDX = json.load(open(os.path.join(IDX_DIR, "twilightforest-1.21.1-4.8.3345-universal.json")))
 PAGES = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/twilightforest/exile/bestiary")
 LANG = IDX["lang"]
@@ -141,7 +150,7 @@ R(T + "beanstalk_grower", 7, "hide", kind="block", notes="Technical: magic beans
 R(T + "lamp_of_cinders", 7, "keep", kind="item", notes="Troll vault; burns thorns; the key to the final plateau (progress_troll)")
 R(T + "wrought_iron_*", 5, "keep", gate="Wrought iron (Act 5)", kind="block", station="exile:forge", skill="smithing", nm="Wrought iron pieces")
 R(T + "candelabra", 5, "keep", gate="Wrought iron (Act 5)", kind="block", station="exile:forge", skill="smithing")
-R(T + "wrought_iron_bar", 5, "recipe", gate="Two iron ingots and a cobalt nugget at the forge (Act 5)", kind="item", station="exile:forge", skill="smithing",
+R(T + "wrought_iron_bar", 5, "recipe", gate="Two iron ingots and an iron nugget at the forge (Act 5; cobalt left, C10f #404)", kind="item", station="exile:forge", skill="smithing",
   notes="c:ingots/wrought_iron stays TF's own item (materials, wave 2); new recipe twilightforest:exile/wrought_iron_bar so the candelabra and fence are craftable")
 R(T + "uberous_soil", 7, "keep", kind="block", notes="Troll garden soil; bone meal grows plants instantly. Ask nature/food: soil-model row")
 R(T + "giant_cobblestone", 7, "keep", kind="block", notes="Giant miner drop and giant houses; crafts to 64 cobblestone")
@@ -152,6 +161,10 @@ R(T + "giant_log", 7, "keep", kind="block", notes="Giant log to oak planks is di
 for g in ("raspberry*", "blueberry*", "blackberry*", "maloberry*", "duskberry*", "blightberry*", "skyberry*", "stingberry*", "torchberr*",
           "berry_medley", "mushgloom", "huge_mushgloom*", "fiddlehead", "mayapple", "clover_patch", "four_leaf_clover", "moss_patch", "fallen_leaves",
           "liveroot*", "root", "root_strand", "huge_lily_pad", "huge_water_lily", "moss_soup", "thorn_rose", "*_thorn"):
+    if g == "four_leaf_clover":
+        R(T + g, 4, "hide", gate="Nothing gives it", kind="item", nm="Four-Leaf Clover",
+          notes="Nothing makes, drops or uses it in Twilight Forest 4.8, which hides it from recipe viewers itself (purpose audit, #1135)")
+        continue
     R(T + g, 4, "keep", kind="item", skill="farming", nm="TF wild plants and berries",
       notes="Foraged in TF; foods in exile/foods/twilightforest.json; bushes harvest by right click (RightClickHarvest)")
 for g in ("raw_venison", "cooked_venison", "shika_senbei", "stale_bread"):
@@ -329,8 +342,23 @@ STRUCT = [("naga_courtyard", 4, "keep", "Naga; drops naga scale"), ("lich_tower"
           ("yeti_cave", 6, "keep", "Alpha Yeti; snowy forest (Lich + Warden)"), ("aurora_palace", 6, "loot", "Snow Queen; glacier (Yeti + Warden)"),
           ("troll_cave", 7, "loot", "Trolls, Lamp of Cinders; highlands (all three + Wither)"), ("giant_house", 7, "keep", "Giants above the clouds"),
           ("final_castle", 7, "keep", "Final plateau; TF 4.8 has no final boss")]
+TREE = "loot and mobs: a tree_cache chest (twilightforest:tree_cache: saplings, charms) in a leaf dungeon with a Swarm Spider spawner; fireflies and cicadas on the trunk"
+LAIR = "boss lair: the {} (Twilight Forest progression, built in code)"
+VERB = {"naga_courtyard": LAIR.format("Naga's courtyard"), "hollow_tree": TREE, "swamp_hollow_tree": TREE,
+        "dark_tower": LAIR.format("Ur-Ghast's tower"),  # structures: purpose audit verbs (#1136, #1238)
+        "rising_zombie": "rolls the zombie's table (rotten flesh, the kitchen's dog food, #1237)",
+        "adherent": "drops ink sacs (#1237): alchemy's ink and Create's milling"}
+LOOT_MOBS = {"adherent"}
+
+
+def verbed(key, notes):
+    """A row's notes with its verified verb first (`verb: ...`, check_purpose.py reads it)."""
+    v = VERB.get(key)
+    return notes if not v else f"verb: {v}; {notes}" if notes else f"verb: {v}"
+
+
 for s, act, ch, n in STRUCT:
-    R("structure:twilightforest:" + s, act, ch, kind="structure", notes=n, nm=s.replace("_", " ").title())
+    R("structure:twilightforest:" + s, act, ch, kind="structure", notes=verbed(s, n), nm=s.replace("_", " ").title())
 
 # ------------------------------------------------------------ mobs (bestiary entries are a Core hook)
 MOBS = {
@@ -350,11 +378,9 @@ def has_page(m):
 
 for act, ms in MOBS.items():
     for m in ms:
-        if has_page(m):
-            R("mob:twilightforest:" + m, act, "keep", kind="mob", notes=(f"Level band {BAND[act]}. Bestiary page (#362). " + SPECIAL.get(m, "")).strip())
-        else:
-            R("mob:twilightforest:" + m, act, "keep", kind="mob",
-              notes=(f"Level band {BAND[act]}. No natural spawn in TF 4.8, so no bestiary page. " + SPECIAL.get(m, "")).strip())
+        page = "Bestiary page (#362)." if has_page(m) else "No natural spawn in TF 4.8, so no bestiary page."
+        R("mob:twilightforest:" + m, act, "loot" if m in LOOT_MOBS else "keep", kind="mob",
+          notes=verbed(m, f"Level band {BAND[act]}. {page} {SPECIAL.get(m, '')}".strip()))
 BOSSES = [("naga", 4, 26, "Naga scale, trophy. Opens the Lich tower (progress_naga)"),
           ("lich", 4, 30, "Exanimate essence, ender pearls, trophy (scepters and gold gear removed). Opens swamp, dark forest, snowy forest"),
           ("minoshroom", 5, 32, "Meef stroganoff, trophy (minotaur axe removed). The stroganoff opens the fire swamp"),
@@ -395,8 +421,8 @@ LN = "Gear (vanilla and TF), XP bottles, potions, brewing stands, charms, uncraf
 for path, act in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "loot_changed.json"))).items():
     R("loot:twilightforest:" + path, act, "loot", kind="loot", nm="", notes=LN)
 
-with open(OUT, "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"])
-    w.writeheader()
-    w.writerows(rows)
-print(len(rows), "rows")
+R(T + "cube_talisman", 4, "hide", gate="Nothing gives it (twilightforest:wip)", kind="item", nm="Cube Talisman",
+  notes="Work in progress in Twilight Forest 4.8 (tagged twilightforest:wip): nothing makes, drops or uses it (purpose audit, #1135)")
+
+COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
+sys.exit(emit(OUT, render(COLS, rows), f"twilight/gen_ledger.py ({len(rows)} rows)"))

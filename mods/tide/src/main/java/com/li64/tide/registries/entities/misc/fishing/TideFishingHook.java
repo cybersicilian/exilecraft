@@ -9,6 +9,7 @@ import com.li64.tide.compat.seasons.SeasonsCompat;
 import com.li64.tide.data.TideCriteriaTriggers;
 import com.li64.tide.data.TideTags;
 import com.li64.tide.data.fishing.CatchResult;
+import com.li64.tide.data.fishing.CreatureCatchData;
 import com.li64.tide.data.fishing.CrateData;
 import com.li64.tide.data.fishing.FishingContext;
 import com.li64.tide.data.fishing.mediums.FishingMedium;
@@ -110,9 +111,12 @@ public class TideFishingHook extends Projectile {
     private int particleTimer = 0;
     private boolean wasPerfectCatch;
     private long minigameStartTime;
-    // Friendsgiving fork (FORK.md, change 1): another mod's medium gate, asked once at cast, never per tick.
+    // Exilecraft fork (FORK.md, change 1): another mod's medium gate, asked once at cast, never per tick.
     private boolean lavaGate = true;
     private boolean voidGate = true;
+    // Exilecraft fork (FORK.md, change 11): a creature on the line, and, once reeled in, its rise to the surface.
+    private CreatureCatchData creatureCatch;
+    private CreatureSurfacing surfacing;
 
     private TideFishingHook(EntityType<? extends TideFishingHook> entityType, Level level, int luck, int lureSpeed, ItemStack rod) {
         super(entityType, level);
@@ -128,7 +132,7 @@ public class TideFishingHook extends Projectile {
 
     public TideFishingHook(EntityType<? extends TideFishingHook> hookType, Player player, Level level,
                            int luck, int lureSpeed, float charge, ItemStack rod) {
-        // Friendsgiving fork (FORK.md, change 4): another mod's luck and lure bonuses for this angler, asked at cast.
+        // Exilecraft fork (FORK.md, change 4): another mod's luck and lure bonuses for this angler, asked at cast.
         this(hookType, level, luck + CatchGates.luckBonus(player), lureSpeed + CatchGates.lureBonus(player), rod);
         this.setOwner(player);
         this.lavaGate = CatchGates.allowsMedium(player, Tide.resource("lava"));
@@ -151,7 +155,7 @@ public class TideFishingHook extends Projectile {
         vec3 = vec3.multiply(charge, charge, charge); // Slow the speed if not fully charged
         vec3 = vec3.multiply(0.6D / d3 + this.random.triangle(0.5D, 0.0103365D), 0.6D / d3 + this.random.triangle(0.5D, 0.0103365D), 0.6D / d3 + this.random.triangle(0.5D, 0.0103365D));
         this.setDeltaMovement(vec3);
-        // Friendsgiving fork (FORK.md, change 9): another mod may aim the cast at a point the angler sees.
+        // Exilecraft fork (FORK.md, change 9): another mod may aim the cast at a point the angler sees.
         Vec3 aim = CatchGates.castAim(player);
         if (aim != null) this.setDeltaMovement(CatchGates.aimedVelocity(this.position(), aim));
 
@@ -201,7 +205,8 @@ public class TideFishingHook extends Projectile {
 
     public enum CatchType {
         FISH, CRATE,
-        ITEM, NOTHING
+        ITEM, NOTHING,
+        CREATURE // Exilecraft fork (FORK.md, change 11): last, so the synced ordinals above keep their values
     }
 
     //? if >=1.21 {
@@ -261,6 +266,11 @@ public class TideFishingHook extends Projectile {
 
     @Override
     public void tick() {
+        // Exilecraft fork (FORK.md, change 11): a creature rising holds the line until it is up, rod in hand or not.
+        if (this.surfacing != null && !this.level().isClientSide()) {
+            this.surfacing.tick(this);
+            return;
+        }
         if (getRodItem() == null) discard();
 
         this.syncedRandom.setSeed(this.getUUID().getLeastSignificantBits() ^ this.level().getGameTime());
@@ -611,6 +621,7 @@ public class TideFishingHook extends Projectile {
 
     public int retrieve(ItemStack rod, ServerLevel level, Player player) {
         if (player == null || player.fishing == null || !(player instanceof ServerPlayer serverPlayer)) return 0;
+        if (this.surfacing != null) return 0; // Exilecraft fork (FORK.md, change 11): already coming up
         if (this.level().isClientSide || !shouldKeepFishing(player)) return 0;
         int i = 0;
         if (this.getHookedIn() != null) {
@@ -618,6 +629,12 @@ public class TideFishingHook extends Projectile {
             CriteriaTriggers.FISHING_ROD_HOOKED.trigger(serverPlayer, rod, player.fishing, Collections.emptyList());
             this.level().broadcastEntityEvent(this, (byte) 31);
             i = this.getHookedIn() instanceof ItemEntity ? 3 : 5;
+        }
+        else if (nibble > 0 && catchType == CatchType.CREATURE && creatureCatch != null) {
+            // Exilecraft fork (FORK.md, change 11): a creature is not pulled in; it surfaces at the bobber.
+            this.surfacing = new CreatureSurfacing(creatureCatch, this.position());
+            this.surfacing.start(this);
+            return 2;
         }
         else if (nibble > 0) {
             if (!hasHookedItem()) catchType = CatchType.NOTHING;
@@ -723,7 +740,7 @@ public class TideFishingHook extends Projectile {
                     if (fluidState.is(TideTags.Fluids.WATER_FISHING) && fluidState.is(Fluids.WATER)) level.setBlockAndUpdate(this.blockPosition(), Blocks.WATER.defaultBlockState());
 
                     TideCriteriaTriggers.PULLED_CRATE.trigger(serverPlayer);
-                    // Friendsgiving fork (FORK.md, change 2): a crate is a catch too, so skill mods see it.
+                    // Exilecraft fork (FORK.md, change 2): a crate is a catch too, so skill mods see it.
                     //? if neoforge {
                     /*NeoForge.EVENT_BUS.post(new ItemFishedEvent(List.of(new ItemStack(lootCrate.getBlock())), 1, player.fishing));
                     *///?}
@@ -747,6 +764,11 @@ public class TideFishingHook extends Projectile {
         FishingContext context = getContext();
         LootParams params = context.createFishingLootParams();
         CatchResult result = Tide.FISHING_MANAGER.selectCatch(context);
+        // Exilecraft fork (FORK.md, change 11): a creature bites; nothing comes up until it is reeled in.
+        if (result.entry().orElse(null) instanceof CreatureCatchData creature) {
+            hookCreature(creature);
+            return;
+        }
 
         if (result.isEmpty()) {
             Tide.LOG.warn("Could not find a valid catch for this context: {}", context);
@@ -776,6 +798,19 @@ public class TideFishingHook extends Projectile {
         }
 
         getEntityData().set(DATA_CATCH_TYPE, catchType.ordinal());
+    }
+
+    /** Exilecraft fork (FORK.md, change 11): {@code creature} is on the line; a bite is started if none was. */
+    void hookCreature(CreatureCatchData creature) {
+        this.creatureCatch = creature;
+        this.hookedItems = List.of();
+        this.catchType = CatchType.CREATURE;
+        getEntityData().set(DATA_CATCH_TYPE, catchType.ordinal());
+        if (this.nibble <= 0) {
+            this.nibble = 40;
+            getEntityData().set(DATA_BITING, true);
+        }
+        CreatureSurfacing.bite(this);
     }
 
     public void handleEntityEvent(byte event) {
@@ -903,7 +938,7 @@ public class TideFishingHook extends Projectile {
     }
 
     public TideFishingRodItem getRodItem() {
-        // Friendsgiving fork (FORK.md, change 5): a foreign rod in #tide:casts_tide_hook runs a Tide rod's logic.
+        // Exilecraft fork (FORK.md, change 5): a foreign rod in #tide:casts_tide_hook runs a Tide rod's logic.
         return ForeignRods.rodItem(rod);
     }
 

@@ -57,23 +57,26 @@ single rows wherever an item has its own place on the ladder.
 
 ## Acts
 
+An act ends on its boss (Ian, 2026-11-30): the kill is the act tab's last required node, and the boss's drop opens
+the next act, so "Opens with" is the previous act's boss drop. Each boss's summoner takes its own act's materials.
+
 | Act | Name | Age | Opens with | Materials | Coin | Default skill level |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Landfall | Copper Age | start | stone, flint, wood, copper, clay, andesite alloy | Copper | 1 |
-| 1 | The Tolling Ring | Brass Age | Cracked Tuning Fork at night | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | Copper | 5 |
-| 2 | Splinter Matriarch | Silver Age | three Discord Hearts | Shardglass, lead, silver, rose gold, electrum | Silver | 10 |
-| 3 | Mossback Engine | Electric Age | shrine heart repaired | Verdigris, bronze, Resonium (refined), amethyst bronze | Silver | 15 |
-| 4 | Foundry Keeper | Steel Age | the Sunken Foundry | Nether metals, steel, Scorchsteel, obsidian, blaze heat | Silver | 22 |
-| 5 | Overworld bosses | Alloy Age | their structures | cobalt, Nether alloys, netherite, manyullyn, hepatizon | Gold | 30 |
-| 6 | The Warden | Echo Age | Sculk Tuning Bell | echo-bearing ores | Gold | 38 |
-| 7 | The Wither | Silicon Age | fortress altar | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | Gold | 46 |
-| 8 | The Ender Dragon (Hardmode) | Void Age | the End | End and asteroid ores, platinum | Platinum | 55 |
-| 9 | Second wave | Orbital Age | Second Starfall | space metals, prometheum | Platinum | 65 |
-| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | each Reach's tech gate; then the four keys from the Stellar Cannon | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | Platinum | 75 |
+| 1 | The Tolling Ring | Brass Age | The wheel turns (Act 0's capstone: the first water wheel and millstone) | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | Copper | 5 |
+| 2 | Splinter Matriarch | Silver Age | Bellbronze and the Tuned Core (the Tolling Ring's drop) | Shardglass, lead, silver, rose gold, electrum | Silver | 10 |
+| 3 | Mossback Engine | Electric Age | the Splinter Core (the Splinter Matriarch's drop) | Verdigris, bronze, Resonium (refined), amethyst bronze | Silver | 15 |
+| 4 | Foundry Keeper | Steel Age | the Gearwork Heart (the Mossback Engine's drop) | Nether metals, steel, Scorchsteel, obsidian, blaze heat | Silver | 22 |
+| 5 | Overworld bosses | Alloy Age | Scorchsteel and the Keeper's Crucible (the Foundry Keeper's drop) | cobalt, Nether alloys, netherite, manyullyn, hepatizon | Gold | 30 |
+| 6 | The Warden | Echo Age | Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops) | echo-bearing ores | Gold | 38 |
+| 7 | The Wither | Silicon Age | the Heart of the Deep (the Warden's drop) | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | Gold | 46 |
+| 8 | The Ender Dragon (Hardmode) | Void Age | the Nether Star (the Wither's drop) | End and asteroid ores, platinum | Platinum | 55 |
+| 9 | Second wave | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | Platinum | 65 |
+| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Loom, Walker and Abbot Cores (the three war engines' drops) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | Platinum | 75 |
 
 Power is a ladder of three grids: Create rotation from Act 0, electricity (Crafts and Additions, the energy wires) from
 Act 3, and laser power from Act 7 (the Enderic Laser's beams, bent by mirrors, feeding laser-only machines; a lossy
-receiver turns a beam back into FE at Act 8). See [design-calls-laser-power.md](design-calls-laser-power.md). Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
+receiver turns a beam back into FE at Act 8). See [design-calls-laser-power.md](design-calls-laser-power.md). A line built on one grid is upgraded in place, not rebuilt: re-power it, re-feed one part or replace one machine ([design-calls-power-tiers.md](design-calls-power-tiers.md)). Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
 Drawers (3), Create logistics (4-5), AE2 (7, blocks in Resonium cells), quantum and dimensional (9). Heat: Fire (0),
 Hot (1, coke), Blazing (4, a blaze; Source in a sorcerer burner from 7), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator is
 allowed). The full material table, with acts, is `tools/encyclopedia/src/materials.md`
@@ -286,7 +289,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `immersive-engineering` | immersiveengineering; Acts 3 to 6: overhead wire, coke oven, blast furnace (the one steel), core samples and the excavator; the rest cut (DESIGN-CALLS § Immersive Engineering, #329) |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
 | `vehicles` | aeronautics, sable, aero_player_tilt, aero_cam_sync, createtranscontinental, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, astikorcartsredux, horseman|
-| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, culturaldelights, accdelight, amcdelight, oceansdelight |
+| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, culturaldelights, accdelight, amcdelight, oceansdelight, trailandtales_delight, twilightdelight; Trail&Tales cooks the 1.20 finds at Act 1, Twilight Delight the Twilight Forest's larder from Act 4 (#1296) |
 | `brewing` | brewinandchewin, vinery; the keg ferments every drink and cheese (Act 1), Vinery's barrel makes and ages wine only, vineyards by biome (`docs/guns-and-brewing.md`, #572) |
 | `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint, butterflies|
 
@@ -309,7 +312,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `fishing` | tide, betterfishtanks, mint_lib; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
 | `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, bits_n_bobs, decocraft, chalk, fairylights, bannerflags, mannequins |
-| `accessories` | artifacts, simplehats; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
+| `accessories` | artifacts, simplehats, terra_curio; Terra Curio's Terraria accessories keep their verbs, its duplicates of Artifacts and Tide merge, its stat-only ones are cut and its workshop gives way to the stump's combinations (#1296); the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
 | `fauna` | alexsmobs, magnumtorch, naturalist, duckling, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, spawn, species, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, ribbits, moremobvariants, hapi, yet_another_config_lib_v3, animal_feeding_trough; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
 | `wiring` | (none: the wires and facades are Exile Core's own blocks, and `exile_core`, like every `exile_*` namespace, is under no family); Exile Core's energy wires and facades (`docs/wiring-conduits.md`, matrix `exile_core:wiring` and `exile_core:facades`); Ender IO and Ender Core left the pack on 30 Nov 2026 (#1230), and the ledger keeps its `enderio` cut row |
@@ -320,4 +323,4 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `letsdo` | farm_and_charm, bakery, candlelight, brewery, herbalbrews, smoker, wok_and_bowl, meadow, bloomingnature, alpinewhispers, wildernature, beachparty, camping, lilis_lucky_lures, furniture, hearth_and_timber, lilis_pottery; the Let's Do set (Acts 0-1): farmhouse kitchen, bakery, tea, cheese, two biome mods and their furniture; its pots and boards fold into Farmer's Delight's, its beers into the keg (`families/letsdo.md`, #579-#584) |
 | `guns` | cgs, irons_artifice, ntgl; Create: Gunsmithing, Iron's Artifice and NTGL, the pack's one gun line (`families/guns.md`, #489-#498) |
 | `pastimes` | exposure, immersive_melodies; the camera and film (Exploration) and the Bard's instruments (#576) |
-| `factory-sim` | minetorio, manifold, satiscraftory, jd_resource_nodes; the factory simulation engine (Manifold) and the three factory mods on it: MineTorio's biters, combinators, drones and biter dimension, Satiscraftory's pieces, depleting resource nodes (`families/factory-sim.md`, `docs/simulation-engine.md`, #1139) |
+| `factory-sim` | minetorio, manifold, satiscraftory, jd_resource_nodes (cut); the factory simulation engine (Manifold) and the factory mods on it: MineTorio's biters, combinators, drones and biter dimension, Satiscraftory's pieces with miners on real ore (Resource Nodes cut, Ian 2026-11-30) (`families/factory-sim.md`, `docs/simulation-engine.md`, #1139) |

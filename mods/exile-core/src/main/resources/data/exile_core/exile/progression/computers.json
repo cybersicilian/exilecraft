@@ -7,7 +7,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "cccbridge:redrouter_block",
@@ -30,7 +30,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:cable",
@@ -38,7 +38,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:computer_advanced",
@@ -46,7 +46,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:computer_command",
@@ -93,7 +93,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_advanced",
@@ -101,7 +101,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_advanced_blinking",
@@ -109,7 +109,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_advanced_on",
@@ -117,7 +117,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_colour",
@@ -125,7 +125,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_colour_blinking",
@@ -133,7 +133,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_colour_on",
@@ -141,7 +141,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_normal",
@@ -149,7 +149,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_normal_blinking",
@@ -157,7 +157,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:pocket_computer_normal_on",
@@ -165,7 +165,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:printed_book",
@@ -197,7 +197,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:speaker",
@@ -205,7 +205,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:treasure_disk",
@@ -218,7 +218,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:turtle_normal",
@@ -226,7 +226,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:wired_modem",
@@ -234,7 +234,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:wired_modem_full",
@@ -247,7 +247,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "computercraft:wireless_modem_normal",
@@ -255,7 +255,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     }
   ]
 }

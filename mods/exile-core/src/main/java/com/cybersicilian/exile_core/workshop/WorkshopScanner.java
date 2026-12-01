@@ -82,6 +82,16 @@ public final class WorkshopScanner {
         }, maxBlocks);
     }
 
+    /**
+     * The room around {@code at} of a workshop with no table (the apothecary, the carpenter's shop, the textile room):
+     * the domain's appliances touching it, or touching one that does, up to its {@code max_blocks}. {@code at} may be any
+     * block of the room; it is not listed itself.
+     */
+    public static Workshop.Layout room(Level level, BlockPos at, String domain) {
+        WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(domain);
+        return scan(level, at, d.prefix(), s -> false, d.maxBlocks(), false);
+    }
+
     static Set<String> kinds(BlockState s, String prefix) {
         String all = prefix + "appliances";
         Set<String> k = s.getTags()
@@ -105,7 +115,7 @@ public final class WorkshopScanner {
     }
 
     /** Lit when it has a lit state, else hot when the heat ladder says so. */
-    static boolean burning(Level level, BlockPos pos, BlockState s) {
+    public static boolean burning(Level level, BlockPos pos, BlockState s) {
         if (s.hasProperty(BlockStateProperties.LIT)) return s.getValue(BlockStateProperties.LIT);
         return Heat.at(level, pos).isPresent();
     }

@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:rooty_aether_dirt",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_ashen_deepturf_block",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_coarse_deepsoil",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_deepsoil",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_deepturf_block",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_echo_soil",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_enchanted_aether_grass_block",
+      "required": false
+    },
+    {
+      "id": "exile_core:rooty_frozen_deepturf_block",
+      "required": false
+    }
+  ]
+}

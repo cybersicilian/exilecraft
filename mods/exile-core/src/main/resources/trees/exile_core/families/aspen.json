@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "bloomingnature",
+  "common_species": "exile_core:aspen",
+  "common_leaves": "exile_core:aspen",
+  "primitive_log": "bloomingnature:aspen_log",
+  "max_branch_radius": 8,
+  "lang_overrides": {
+    "branch": "Aspen Tree"
+  },
+  "primitive_stripped_log": "bloomingnature:stripped_aspen_log"
+}

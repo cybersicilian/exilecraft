@@ -15,13 +15,20 @@ installed). Writes:
     the jar removed by id.
 The audit is docs/progression/families/factory-sim.md; this applies it. Rerunning is safe: it rewrites the same files.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/factory-sim.csv is kept by hand now. The MineTorio jar is not in the installed pack, so it could not be checked on 30 Nov.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/factory-sim.csv"), "generators/minetorio/gen_minetorio.py")
 import csv, glob, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/factory-sim.csv")
 RULES = os.path.join(DP, "exile_core/exile/recipe_rules/progression/minetorio.json")
-BIGS = [os.path.join(ROOT, "tools/progression/big_recipes", f) for f in ("minetorio.json", "jd_resource_nodes.json", "manifold.json")]
+BIGS = [os.path.join(ROOT, "tools/progression/big_recipes", f) for f in ("minetorio.json", "manifold.json", "satiscraftory.json")]
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 NS = "minetorio"
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75}
@@ -273,19 +280,21 @@ NODE_ROWS = [
         "config", mechanism="config", replaced_by="satiscraftory resource scanner (Act 1, #1141)",
         notes="scanner_enabled=false and the key unbound"),
 ]
-# Manifold, the engine (mods/manifold). Its buildings are placed by Satiscraftory's build gun against building
-# costs (satiscraftory building_costs data), so their station is the build gun; the generic test blocks are hidden.
-BUILD_GUN = "satiscraftory:build_gun"
+# Manifold, the engine (mods/manifold). Its buildings are crafted at the bench like any block (Ian, 2026-11-30: "move
+# the Factorio stuff into the normal crafting"); the build gun places a crafted building at reach (its building_costs
+# data name the building itself). Stations come from the big-grid specs; the generic test blocks are hidden.
+BENCH = "Engineering {} at the engineering bench: {}"
+GRAND = "Engineering {} at the grand assembly table: {}"
 ENGINE_ROWS = [
-    row("manifold:container", "Container", "block", 6, "Built with the build gun from Act 6 materials (building cost)",
-        "recipe", station=BUILD_GUN, mechanism="datapack",
+    row("manifold:container", "Container", "block", 6, BENCH.format(38, "a chest boxed in steel and iron rods"),
+        "recipe", skill=ENG, mechanism="datapack",
         notes="the engine's edge to chests, hoppers, Create funnels and AE2 (IItemHandler, rate-limited)"),
-    row("manifold:machine", "Constructor", "block", 7, "Built with the build gun from Act 7 materials (building cost)",
-        "recipe", station=BUILD_GUN, mechanism="datapack", notes="the engine's machine; recipes in machine_recipes data, power and pollution from machine_kind data"),
-    row("manifold:splitter", "Splitter", "block", 7, "Built with the build gun from Act 7 materials (building cost)",
-        "recipe", station=BUILD_GUN, mechanism="datapack", notes="lane belts are Act 7 (Ian: Create's belts before)"),
-    row("manifold:merger", "Merger", "block", 7, "Built with the build gun from Act 7 materials (building cost)",
-        "recipe", station=BUILD_GUN, mechanism="datapack"),
+    row("manifold:machine", "Constructor", "block", 7, BENCH.format(46, "nickel, silicon, certus quartz, copper wire"),
+        "recipe", skill=ENG, mechanism="datapack", notes="the engine's machine; recipes in machine_recipes data, power and pollution from machine_kind data"),
+    row("manifold:splitter", "Splitter", "block", 7, BENCH.format(46, "nickel chutes and a silicon gate"),
+        "recipe", skill=ENG, mechanism="datapack", notes="lane belts are Act 7 (Ian: Create's belts before)"),
+    row("manifold:merger", "Merger", "block", 7, BENCH.format(46, "nickel chutes and a silicon gate"),
+        "recipe", skill=ENG, mechanism="datapack"),
     row("manifold:grid_interface", "Grid interface", "block", 7,
         "Engineering 46 at the engineering bench: nickel coils, a silicon switch, capacitors", "recipe", skill=ENG,
         mechanism="datapack", notes="FE in and out of the engine grid at 2 kW per FE/t (#35)"),
@@ -305,31 +314,31 @@ ENGINE_ROWS = [
 for r in ENGINE_ROWS:
     r["mod"] = "manifold"
 
-# Satiscraftory (mods/satiscraftory, GPLv3): buildings come from the build gun at each act's building cost; its
-# tier unlocks are cut (costs and research gate it); its intermediates are the pack's c: items (#1141).
-GUN = "Built with the build gun from Act {} materials (building cost)"
+# Satiscraftory (mods/satiscraftory, GPLv3): buildings are crafted at the bench in each act's materials and the build
+# gun places them at reach; its tier unlocks are cut (the recipes' materials and research gate it); its intermediates
+# are the pack's c: items (#1141).
 SATIS_ROWS = [
     row("satiscraftory:resource_scanner", "Resource scanner", "item", 1, "Brass and iron plates and a compass at the workbench",
         "recipe", mechanism="datapack", notes="finds nodes and shows purity; reads Satiscraftory's old node index until #1271"),
     row("satiscraftory:build_gun", "Build gun", "item", 2, "Electrum, Shardglass, brass and iron at the workbench", "recipe",
-        mechanism="datapack", notes="places the engine's buildings at reach for their building cost; demolish refunds"),
-    row("satiscraftory:miner_mk1", "Miner", "block", 6, GUN.format(6) + ": steel, screws, echo shards", "recipe",
-        station=BUILD_GUN, mechanism="datapack",
+        mechanism="datapack", notes="places crafted engine buildings at reach, lays lane belts in a line; demolish refunds the building"),
+    row("satiscraftory:miner_mk1", "Miner", "block", 6, BENCH.format(38, "steel, screws, echo shards, a steel rod"), "recipe",
+        skill=ENG, mechanism="datapack",
         notes="mines a jd_resource_nodes node at the node's own refill rate, strain settled; runs unloaded (#1141)"),
-    row("satiscraftory:biomass_burner", "Biomass burner", "block", 6, GUN.format(6) + ": steel, iron rods, copper wire",
-        "recipe", station=BUILD_GUN, mechanism="datapack", notes="the engine grid's first generator (300 kW), organic fuels"),
-    row("satiscraftory:power_pole_mk1", "Power pole", "block", 6, GUN.format(6) + ": a steel rod, copper wire", "recipe",
-        station=BUILD_GUN, mechanism="datapack"),
+    row("satiscraftory:biomass_burner", "Biomass burner", "block", 6, BENCH.format(38, "steel, iron rods, copper wire"),
+        "recipe", skill=ENG, mechanism="datapack", notes="the engine grid's first generator (300 kW), organic fuels"),
+    row("satiscraftory:power_pole_mk1", "Power pole", "block", 6, BENCH.format(38, "steel rods, copper wire"), "recipe",
+        skill=ENG, mechanism="datapack"),
     row("satiscraftory:cable", "Cable", "item", 6, "Copper wire", "recipe", mechanism="datapack",
         notes="links engine power poles and machines"),
     row("satiscraftory:screws", "Screws", "item", 6, "Iron rods", "recipe", mechanism="datapack",
         notes="kept: no other live screw (tfmg:screw is cut)"),
-    row("satiscraftory:belt_mk1", "Lane belt", "block", 7, GUN.format(7) + ": plastic and steel", "recipe",
-        station=BUILD_GUN, mechanism="datapack", notes="Ian: Create's belts for Acts 0-6, lane belts from Act 7"),
-    row("satiscraftory:belt_mk2", "Lane belt Mk2", "block", 8, GUN.format(8) + ": platinum, plastic, screws", "recipe",
-        station=BUILD_GUN, mechanism="datapack"),
-    row("satiscraftory:belt_mk3", "Lane belt Mk3", "block", 9, GUN.format(9) + ": prometheum, titanium, plastic", "recipe",
-        station=BUILD_GUN, mechanism="datapack"),
+    row("satiscraftory:belt_mk1", "Lane belt", "block", 7, BENCH.format(46, "plastic, steel, iron rods"), "recipe",
+        skill=ENG, mechanism="datapack", notes="Ian: Create's belts for Acts 0-6, lane belts from Act 7"),
+    row("satiscraftory:belt_mk2", "Lane belt Mk2", "block", 8, GRAND.format(55, "platinum, plastic, screws"), "recipe",
+        skill=ENG, mechanism="datapack"),
+    row("satiscraftory:belt_mk3", "Lane belt Mk3", "block", 9, GRAND.format(65, "prometheum, titanium, plastic"), "recipe",
+        skill=ENG, mechanism="datapack"),
     row("satiscraftory:iron_plate", "Iron plate", "item", 1, "Unified into create:iron_sheet", "merge", mechanism="datapack",
         replaced_by="create:iron_sheet (#c:plates/iron)"),
     row("satiscraftory:iron_rod", "Iron rod", "item", 1, "Unified into createaddition:iron_rod", "merge", mechanism="datapack",
@@ -345,7 +354,7 @@ SATIS_ROWS = [
     row("mechanic:satiscraftory:node_worldgen", "Satiscraftory's own node worldgen", "mechanic", "-",
         "Not offered: see replaced_by", "cut", mechanism="datapack", replaced_by="Resource Nodes (one node system)"),
     row("mechanic:satiscraftory:tier_unlocks", "Satiscraftory's tier unlocks", "mechanic", "-",
-        "Not offered: see replaced_by", "cut", mechanism="fork", replaced_by="building costs in act materials; research #1145"),
+        "Not offered: see replaced_by", "cut", mechanism="fork", replaced_by="bench recipes in act materials; research #1145"),
 ]
 for r in SATIS_ROWS:
     r["mod"] = "satiscraftory"

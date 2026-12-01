@@ -24,6 +24,10 @@ final class ClientBridge {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.alert(msg);
     }
 
+    static void squads(CommandNetwork.SquadList msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.squads(msg);
+    }
+
     static void close() {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TacticalScreen.closeFromServer();
     }

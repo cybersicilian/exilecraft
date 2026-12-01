@@ -6,6 +6,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
@@ -15,17 +17,30 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 /**
  * The atlas: a book of maps. Drop a filled map onto it in your inventory to bind it in; drop paper or blank maps on it
  * for the sheets it starts new maps on. Carried (best in its own Curios slot), it draws the map you're on, starts the
- * next one when you walk off the edge, and is the minimap (see {@link AtlasTicker}).
+ * next one when you walk off the edge, and is the minimap (see {@link AtlasTicker}). Used, it opens on all its maps.
  */
 public class AtlasItem extends Item {
     public AtlasItem(Properties properties) {
         super(properties.stacksTo(1).component(Atlases.CONTENTS.get(), AtlasContents.EMPTY));
+    }
+
+    /** Opens the atlas: its maps stitched across an open book ({@code client.AtlasScreen}). */
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack atlas = player.getItemInHand(hand);
+        if (level.isClientSide) {
+            com.cybersicilian.exile_wilderness.client.AtlasScreen.open(hand); // client only: never loaded on a server
+        } else {
+            level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.9f);
+        }
+        return InteractionResultHolder.sidedSuccess(atlas, level.isClientSide);
     }
 
     public static AtlasContents contents(ItemStack atlas) {

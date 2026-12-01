@@ -4,7 +4,7 @@
   "title": "The Library",
   "description": "Books on shelves, shelves around a table. Knowledge that settles into tools.",
   "icon": "minecraft:bookshelf",
-  "background": "minecraft:textures/block/bookshelf.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/library.png",
   "opens": [
     {
       "kind": "have",

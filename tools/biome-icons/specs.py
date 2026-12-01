@@ -370,3 +370,81 @@ def _terralith():
 
 S.update(_twilight())
 S.update(_terralith())
+
+def _undergarden():
+    """A dark cavern world: depthrock under a rock ceiling, deepturf floor, virulent-mix seas."""
+    rock = ['625c56', '57514b', '6e6862', '4c4743']
+    soil = ['3a2f26', '30271f', '45382d', '2a221b']
+    shiver = ['8ea6b8', '7e96a8', '9eb6c8', '6e8698']
+    tremble = ['5a4a42', '4e3f38', '66554c', '443630']
+    virulent = ['2a5a6a', '24505e', '306878', '1e4652']
+    smog = ['8a8270', '7a7262', '9a9280', '6a6252']
+    smog_leaf = ['5a8a6a', '4e7a5e', '68987a', '426a52']
+    wiggle = ['9a6238', '8a542e', 'aa7044', '7a4826']
+    grongle = ['5a3a5a', '4a2e4a', '6a466a', '3e2440']
+    turf = [(1, 'G'), (2, soil), (99, rock)]
+    frost = [(1, 'G'), (99, shiver)]
+    caps = {'blood': ['a02020', '8a1818', 'b83030', '701010'], 'indigo': ['3a3aa0', '2e2e8a', '4a4ab8', '5a5ac8'],
+            'ink': ['4a3e5a', '56486a', '3e3450', 'd8d8e0'], 'veil': ['c8b870', 'b8a860', 'd8c880', 'a89850']}
+    ug = lambda floor, feats, land=('hills', 12, 1, 7), back=rock: cave(back, floor, feats, land=land)
+
+    def sea(floor, water, feats=()):
+        s = ug(floor, feats, ('hills', 14, 1, 5))
+        s['water'] = (10, water)
+        return s
+
+    def bog(cap):
+        s = ug(turf, [T('mushroom', [3], 1.0, caps[cap], 'stem'), T('mushroom', [12], 0.8, caps[cap], 'stem'),
+                      ('mushrooms', caps[cap], [8])], ('hills', 13, 1, 6))
+        s['water'] = (13, virulent)
+        return s
+
+    ug_ = {
+        'ancient_sea': sea(turf, virulent, [('dots', 3, ['5ac06a', '7ae08a'], 11, 15)]),
+        'barren_abyss': ug(turf, [('rocks', rock, [4, 11]), ('drips', rock, [3, 8, 13], 1, 3)], ('canyon', 9, 14, 5, 10)),
+        'blood_mushroom_bog': bog('blood'),
+        'dead_sea': sea([(99, rock)], virulent, [('rocks', rock, [3])]),
+        'dense_forest': ug(turf, [T('tall', [1, 6, 11], 1.0, smog_leaf, smog), T('round', [14], 0.8, smog_leaf, smog)], ('flat', 13, 0)),
+        'depths': ug([(1, 'G'), (99, 'deepslate')], [('drips', 'deepslate', [2, 7, 12], 2, 4), ('rocks', rock, [9])],
+                     ('hills', 12, 1, 5), 'deepslate'),
+        'forgotten_field': ug(turf, [('tufts', 7, ['8aa88a', '7a987a']), ('rocks', rock, [10]),
+                                    ('flowers', ['white', 'cyan'], 3)], ('flat', 13, 0)),
+        'frostfields': ug(frost, [('spikes', 'ice', [4, 11], 2, 3), ('dots', 4, ['ffffff'], 3, 11)], back=shiver),
+        'frosty_smogstem_forest': ug(frost, [T('tall', [3, 11], 1.0, 'snowy', smog)], ('flat', 13, 0), shiver),
+        'gronglegrowth': ug(turf, [T('big', [3], 1.1, ['3a8a3a', '2e7a2e', '48a048', '246a24'], grongle),
+                                    T('round', [12], 0.9, ['3a8a3a', '2e7a2e', '48a048'], grongle)], ('flat', 13, 0)),
+        'icy_sea': sea(frost, 'ice', [('spikes', 'ice', [3, 12], 1, 2)]),
+        'indigo_mushroom_bog': bog('indigo'),
+        'infected_depths': ug([(99, rock)], [('crystals', ['c02a2a', 'e04040', '901818'], [4, 11], 4),
+                                             ('dots', 5, ['e04040', 'f06060'], 3, 11)]),
+        'ink_mushroom_bog': bog('ink'),
+        'puff_mushroom_forest': ug(turf, [('mushrooms', ['e8e8e0', 'd8d8d0', 'f4f4ee'], [2, 5, 9, 13]),
+                                          ('dots', 6, ['e8e8e0', 'c8c8c0'], 4, 11)], ('flat', 13, 0)),
+        'rogdorium_grove': ug(turf, [T('round', [3, 12], 1.0, 'F', smog), ('crystals', ['4a7ae0', '6a9af0', '3a5ac0'], [8], 3)],
+                              ('flat', 13, 0)),
+        'smog_spires': ug([(99, tremble)], [('dots', 7, ['8a8a8a', 'a0a0a0', '6a6a6a'], 3, 9)],
+                          ('spires', 13, (2, 7, 12), 4), tremble),
+        'smogstem_forest': ug(turf, [T('tall', [3, 11], 1.0, smog_leaf, smog), ('tufts', 3)], ('flat', 13, 0)),
+        'veil_mushroom_bog': bog('veil'),
+        'wigglewood_forest': ug(turf, [T('narrow', [2, 7, 12], 1.0, 'F', wiggle), ('tufts', 3)], ('flat', 13, 0)),
+    }
+    return {f'undergarden:{k}': v for k, v in ug_.items()}
+
+
+S.update({
+    'autumnity:maple_forest': {'land': ('flat', 13, 0), 'feats': [
+        T('round', [3], 1.0, 'maple'), T('round', [8], 0.9, 'autumn'), T('round', [13], 1.0, 'gold'),
+        ('dots', 3, ['d8602e', 'e0a838'], 12, 13)]},
+    'autumnity:pumpkin_fields': {'land': ('flat', 13, 0), 'feats': [
+        ('rocks', ['e08a20', 'd07a18', 'f09a30'], [3, 9], 2), ('rocks', ['e08a20', 'd07a18'], [13], 1),
+        ('tufts', 5), T('round', [6], 0.7, 'autumn')]},
+    'cyberspace:cyberspace_biome': {'sky': '06060f', 'sun': False, 'land': ('flat', 12, 0),
+                                    'layers': [(1, ['20e0e0', '10c0c0', '40f0f0']), (99, ['101828', '0c1420', '141c30'])],
+                                    'feats': [('columns', ['1a2a40', '20e0e0', '1a2a40'], [3, 12], 5),
+                                              ('dots', 8, ['20e0e0', 'e020e0', '40f0f0'], 0, 11)]},
+    'fishofthieves:tropical_island': {'land': ('island', 3, 12, 10, 12, 15), 'layers': 'sand', 'water': (12, 'warm'),
+                                      'feats': [T('palm', [5, 11], 1.0, 'F', 'jungle'), ('rocks', ['8a6a3a', '6a4a2a'], [8], 1)]},
+    'streamsreflowing:stream': {'land': ('canyon', 11, 14, 5, 10), 'water': (12, 'river'),
+                                'feats': [T('round', [2], 0.8), ('reeds', 2), ('tufts', 3)]},
+})
+S.update(_undergarden())

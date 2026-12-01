@@ -1,0 +1,6 @@
+{
+  "_comment": "What a vent cap draws heat from (#1118; power.GeothermalVents.VENTS).",
+  "values": [
+    "exile_core:geothermal_vent"
+  ]
+}

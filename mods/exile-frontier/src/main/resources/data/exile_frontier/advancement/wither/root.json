@@ -10,7 +10,7 @@
       "translate": "exile_frontier.adv.wither.root.desc"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/soul_sand.png",
+    "background": "exile_core:textures/gui/advancements/backgrounds/wither.png",
     "show_toast": false,
     "announce_to_chat": true,
     "hidden": false
@@ -21,6 +21,8 @@
       "conditions": {
         "advancements": [
           "exile_frontier:warden/root",
+          "exile_frontier:warden/cinderite",
+          "exile_frontier:warden/gimbal",
           "exile_frontier:warden/deep_dark",
           "exile_frontier:warden/warden_falls"
         ],

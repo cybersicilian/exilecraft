@@ -131,7 +131,8 @@ In peacetime the post is where the town is run from:
   row to look at that unit; click its role to change it (shift-select rows to change several at once). Above the
   table: how many units are idle, working or sheltering, how many repairs are waiting, and what the stores lack
   for them.
-- **The usual RTS controls**: control groups (Ctrl+number to set, the number to select, again to look), shift to
+- **The usual RTS controls**: squads (Ctrl+number to make or refill, the number to select, again to look; see
+  "From Villager Recruits" below), shift to
   queue waypoints, attack-move, patrol, stances (aggressive, defensive, passive), select the next idle unit, select
   all in sight. Waypoints and paths are drawn, and a unit another commander ordered shows in another colour. When
   a unit is hurt, its commander gets an alert at the screen edge pointing to it.
@@ -156,7 +157,7 @@ Ian's calls:
 | Sieges won by holding ground | Not taken |
 | Emerald hiring, noble villagers, claims, factions, diplomacy | Not taken: emeralds are never money (rule 8), townspeople come from Commons, and the server is co-op |
 
-**Two new orders** ([#1048](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1048); `OrderKind` VOLLEY and SHIELD_WALL, added at the end of the enum):
+**Two new orders** ([#1048](https://github.com/cybersicilian/exilecraft/issues/1048); `OrderKind` VOLLEY and SHIELD_WALL, added at the end of the enum):
 
 - **Volley (F, then left click a spot).** Each selected unit holding a bow or crossbow fires at the spot in a high
   arc, once per shot cooldown, until it gets another order or is released. Arrows are paid for the same way
@@ -168,7 +169,7 @@ Ian's calls:
   chase. The others in the selection form up one block behind. A unit that drops its shield, or gets another order,
   breaks the wall.
 
-**Squads** ([#1049](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1049)) take the place of today's control groups, which live in the client and are lost when the view closes:
+**Squads** ([#1049](https://github.com/cybersicilian/exilecraft/issues/1049)) take the place of today's control groups, which live in the client and are lost when the view closes:
 
 - A squad has a name and its members' UUIDs, and is saved with the town, so every commander of that town sees the
   same squads. Ctrl+1-9 makes or refills a squad and 1-9 selects it, as before. Membership holds while units are
@@ -183,6 +184,12 @@ Ian's calls:
   It goes back to its role, as a worker that quits does.
 - Townspeople outside a squad keep their roles at no cost. Iron golems and tamed mobs can join squads, and they need
   no upkeep.
+- **Built (#1049).** Ctrl+N with units selected refills squad N: the members in sight become the selection and those
+  out of sight stay. A unit is in one squad at a time. Split names the new squad after the old ("Vanguard 3") and
+  keeps its crate; a merged squad keeps its own name and crate, or takes the other's crate if it had none. An emptied
+  squad keeps its name and crate until disbanded. With no crate set, the wage too comes from coins in the stores near
+  home. The soldier's rate is `soldierRate` in `exile_command-server.toml` (default 1: a day at their trade). An
+  allied faction's recruit (#1282) in a squad eats its faction's wants from the squad's crate instead of the stores.
 
 ## Open calls for Ian
 

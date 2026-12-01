@@ -32,8 +32,22 @@ public final class HammerWear {
     private HammerWear() {
     }
 
+    /** Cuts a bare knapped blade ({@code #exile_tinkers:bare_blades}) lasts as a knife before it snaps. */
+    public static final int BLADE_USES = 96;
+
     /** One strike with the stone in {@code hand}. */
     public static void strike(ServerPlayer player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (!held.isEmpty()) {
+            wear(player, hand, KnapTable.hammerUses(held));
+        }
+    }
+
+    /**
+     * One use of the stackable item in {@code hand}, which lasts {@code uses} uses: a hammerstone's strike, a bare blade's
+     * cut. The first use splits one off the stack and gives it durability, as above.
+     */
+    public static void wear(ServerPlayer player, InteractionHand hand, int uses) {
         if (player.getAbilities().instabuild) {
             return;
         }
@@ -43,7 +57,6 @@ public final class HammerWear {
         }
         ItemStack worn = held;
         if (!held.has(DataComponents.MAX_DAMAGE)) {
-            int uses = KnapTable.hammerUses(held);
             worn = held.split(1);
             worn.set(DataComponents.MAX_STACK_SIZE, 1);
             worn.set(DataComponents.MAX_DAMAGE, uses);

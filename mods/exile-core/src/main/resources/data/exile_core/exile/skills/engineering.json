@@ -11,7 +11,7 @@
     {
       "stat": "engineering.machine_speed",
       "at99": 0.2,
-      "text": "speed on machines you build"
+      "text": "speed on factory machines you build or open (Manifold's machines)"
     },
     {
       "stat": "engineering.spare_parts",

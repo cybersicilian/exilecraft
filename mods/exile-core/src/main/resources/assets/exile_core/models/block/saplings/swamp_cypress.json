@@ -1,0 +1,8 @@
+{
+  "parent": "dynamictrees:block/smartmodel/sapling",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "leaves": "bloomingnature:block/swamp_cypress_leaves",
+    "log": "bloomingnature:block/swamp_cypress_log_side"
+  }
+}

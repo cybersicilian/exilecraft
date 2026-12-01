@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "culturaldelights:block/avocado_log",
+    "rings": "culturaldelights:block/avocado_log_top"
+  }
+}

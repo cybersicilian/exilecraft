@@ -4,7 +4,7 @@
   "title": "The Dark Arts",
   "description": "Altars of bone and blood. Power paid for in the body, and servants that don't sleep.",
   "icon": "goety:dark_wand",
-  "background": "minecraft:textures/block/nether_wart_block.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/dark_arts.png",
   "opens": [
     {
       "kind": "have",

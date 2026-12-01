@@ -29,7 +29,7 @@ import org.slf4j.Logger;
 
 /**
  * Exile Core: the pack's ARPG heart. Skills and the XP curve, calories and the stomach, the meals x home
- * multiplier, the room scanner, and the removal of vanilla XP (design bible, Friendsgiving 2027).
+ * multiplier, the room scanner, and the removal of vanilla XP (design bible, Exilecraft).
  */
 @Mod(ExileCore.MODID)
 public final class ExileCore {
@@ -46,6 +46,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.cosmetics.HeadMugs.init(modBus);
         com.cybersicilian.exile_core.work.WorkRegistry.init(modBus);
         com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
+        com.cybersicilian.exile_core.skills.ChestFinds.init(modBus);
         com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
@@ -95,6 +96,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.wiring.Wiring.init(modBus);
         com.cybersicilian.exile_core.budget.DfuCacheTrim.init();
         com.cybersicilian.exile_core.budget.TemplateExpiry.init();
+        com.cybersicilian.exile_core.budget.SpawnPregen.init();
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
         if (FMLEnvironment.dist == Dist.CLIENT) {
@@ -111,6 +113,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.workshop.Workshops.init(modBus);
         com.cybersicilian.exile_core.chemistry.SaltLine.init(modBus);
+        com.cybersicilian.exile_core.chemistry.ChemistsChart.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);
         com.cybersicilian.exile_core.world.FiniteWorld.init(modBus);
         com.cybersicilian.exile_core.world.WorldlyVessels.init(modBus);
@@ -123,10 +126,13 @@ public final class ExileCore {
         com.cybersicilian.exile_core.compat.resonance.ResonanceNames.init(modBus);
         // Paragliders' Zelda names renamed for the pack; a top pack, since ParCool's ordering puts Core before it.
         com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "paraglider_names", "Exile: Paragliders' names");
+        // Switches run on power (#405): every mod's text says power, not redstone signal (tools/lang/power_words.py, #1352).
+        com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "power_words", "Exile: power, not redstone signals");
         com.cybersicilian.exile_core.bestiary.BestiaryInit.init(modBus, container);
 
         com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);
         com.cybersicilian.exile_core.pollution.PollutionRegistry.init(modBus, container);
+        com.cybersicilian.exile_core.boost.MachineBoosts.init(modBus);   // drive shards and echo cores (#1116)
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

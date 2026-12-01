@@ -1,0 +1,5 @@
+{
+  "_comment": "#1298: Terra Curio's drop without its cut items, merged ones as their owner where the owner's act allows (terra_curio:bezoar (owner artifacts:antidote_vessel is Act 2); terra_curio:shoe_spikes cut).",
+  "type": "minecraft:entity",
+  "pools": []
+}

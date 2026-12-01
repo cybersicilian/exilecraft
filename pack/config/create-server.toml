@@ -1,4 +1,4 @@
-# Friendsgiving 2027: only the keys the pack changes; NeoForge fills in the rest with Create's defaults.
+# Exilecraft: only the keys the pack changes; NeoForge fills in the rest with Create's defaults.
 # Owner: world generation (docs/worldgen.md, "Fluids are finite"). One owner for every infinite-fluid setting:
 # this file, plus waterSourceConversion/lavaSourceConversion in datapacks/exile-world.
 [fluids]

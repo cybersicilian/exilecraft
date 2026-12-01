@@ -14,10 +14,11 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Piece | Where | State |
 | --- | --- | --- |
 | Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
-| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; four rosters, the Hollowed Muster (#421 playtest), the Cinder Host (Friends&Foes' Wildfire, #1166), Smog Night (MineTorio's biters, #1146) and the Drowned Muster (Alex's Caves' Deep Ones, #1240) |
+| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; four rosters, the Hollowed Muster (#421 playtest), the Cinder Host (Friends&Foes' Wildfire, #1166), Smog Night (MineTorio's biters, #1146), the Drowned Muster (Alex's Caves' Deep Ones, #1240), the Wreckers (#1172) and the Long Toll, summoned by a toll (#1171) |
 | Leaders: an invasion's leader comes with a wave as a barred miniboss (its own health bar, AttackDirector grace, party scaling, BossArena's leash, its invasion's verb, its own drop) | Legends `raids/invasion/InvasionLeader`, the file's `leader` | Built (#1166) for the Wildfire and the Stackfed; the Gleaning's elder and the Eclipse's elite wait on their invasions; GameTests unrun |
 | Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air, its biomes and the act of the players near it; MineTorio's biters are the polluter band, the kobolds come from swamps and caves and lay snares | Legends `raids/RaidForce`, `raids/ForceHabits`, `legends/raid_forces/*.json` | Built (#1146, #1284); in-game unverified |
-| Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); residents and recruits follow (#1281, #1282) |
+| Biters played for horror: burrowers erupt inside a smoky town (not through concrete), a biter pack thickens the fog and chitters before it's seen, nests blight and creep toward the polluter, the biter dimension is a midnight hive whose Queens and Overminds hunt | Legends `raids/Eruption(s)`, `raids/Dread`, `raids/DreadHunt`, `raids/client/Dread*`; Exile Core `pollution/NestBlight`; data pack dimension type | Built 2026-11-30 (#1327); in-game unverified; Ian's calls #1328 |
+| Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); envoys built (#1281: a member moves in as a resident with a shop, closed at hostile; GameTest unrun); recruits built (#1282: an allied faction's fighters enlist as Command units, fed its wants from the stores; GameTests unrun) |
 | Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
 | Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
 | The watch (guards per eight people), Command Post orders and roles (mender, hauler, guard, medic) | Commons, Exile Command | Built |
@@ -58,7 +59,7 @@ thing.
 | --- | --- | --- |
 | Fighter | Marches on the target and fights what it meets | Built |
 | Breacher | Breaks soft blocks (doors, planks, glass) in its way | Built |
-| Lander | Comes ashore at its own landing point along the town's shoreline, then fights: the waterfront is the wall | Built (#1172), the Wreckers, Act 4 |
+| Lander | Comes ashore at its own landing point along the town's shoreline, then fights: the waterfront is the wall; none lands behind a harbour boom | Built (#1172, boom #1295), the Wreckers, Act 4 |
 | Climber | Climbs any wall face; it can't climb past an overhang | Shard Brood, Act 2 |
 | Sapper | Digs under the wall at its lowest point, through blocks softer than stone bricks | Undermining, Act 3 |
 | Thief | Goes for the stores, takes a stack and runs for the edge of town; carries it until killed | Gleaning, Act 4 |
@@ -75,7 +76,14 @@ one invasion a night, and a town rests 5 days after one. **Built (#1146):** the 
 Frontier's `boss/` flags. **Built (#1240):** `when: new_moon` (heralded the night before a new moon, day % 8 = 3, so
 it comes on it); `biomes` (ids or `#tags`, as a raid force's: only a town with one near it is heralded); `from:
 water` (the herald and each wave take the nearest side with open water 48 blocks out, else the land as usual); and
-`drop` (an item and a count that each invader killed leaves, rule 4).
+`drop` (an item and a count that each invader killed leaves, rule 4). **Built (#1171):** `when: summoned`, with
+a `summon` block (`sounds`, sound event ids, and a `volume`): never heralded and never rolled, it begins the moment
+the toll at a town at night is loud enough (within five seconds, the loudest of those sounds from each place, added
+up; heard in the town or within 48 blocks of its centre), so a sound level calls it, not one item. `climb` (`step`,
+`last`): past the file's last wave that wave comes again with every count times 1 + step for each wave past it
+(rounded, never fewer), up to wave `last`; a summoned night's climb stops at the wave on the field when its toll
+rings loud again or at first light. `drops` (a list of `wave`, `item`, `count`): what each invader killed in that
+wave or deeper leaves on top of `drop`, so the deeper wave pays more.
 
 **`leader`** (built, #1166; [terraria/bosses.md](progression/terraria/bosses.md) thin spot 5). Every Terraria event
 ends on a boss-sized enemy; ours end on their leader. The file's optional `leader` names an `entity` that comes once
@@ -118,7 +126,7 @@ reaches the edge of town teleports away and its stack is gone, counted in the sa
 
 ## The roster
 
-Sixteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239; the Wreckers and the Backlash added 2026-11-30 from the Terraria audit, [terraria/world-and-events.md](progression/terraria/world-and-events.md) thin spots 5 and 6, #1172). The Hollowed Muster, the Cinder Host, Smog Night, the Drowned Muster and the Wreckers are built; the rest are data on the framework above once their mobs exist. The leaders of the Gleaning (Act 4), the Cinder Host (5), Smog Night (7) and the Eclipse (8) are barred minibosses (#1166, `leader` above).
+Seventeen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239; the Wreckers and the Backlash added 2026-11-30 from the Terraria audit, [terraria/world-and-events.md](progression/terraria/world-and-events.md) thin spots 5 and 6, #1172; the Long Toll from thin spot 3, #1171). The Hollowed Muster, the Cinder Host, Smog Night, the Drowned Muster, the Wreckers and the Long Toll are built; the rest are data on the framework above once their mobs exist. The leaders of the Gleaning (Act 4), the Cinder Host (5), Smog Night (7) and the Eclipse (8) are barred minibosses (#1166, `leader` above).
 
 | # | Invasion | Act | When | Who comes | Verb (what it tests) | Target |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -136,8 +144,9 @@ Sixteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md]
 | 12 | **Reach incursions** (four) | 10 | First when its key is taken, then recurs | The Reach's mobs, with its hazard over the town for the night | Defend under the Reach's hazard | Centre |
 | 13 | **The Last Muster** | 11 | First when the fourth key is taken, then recurs until the Hollow Star falls | Every Hollowed role at once; Hollowed defectors fight for the town | The final exam | Centre |
 | 14 | **The Drowned Muster** | 4 | After the Foundry Keeper, new moon, seaside towns | Deep Ones: deep ones, knights, mages | Hold the water side (sea wall, iron portcullis on the water gate) | Centre |
-| 15 | **The Wreckers** | 4 | After the Foundry Keeper, any night, seaside towns | Drowned crews out of the Ice Maze: drowned and Aquamirae's tortured souls, all landers | Hold the whole waterfront (a sea wall along the shore, coast guns) | Centre |
+| 15 | **The Wreckers** | 4 | After the Foundry Keeper, any night, seaside towns | Drowned crews out of the Ice Maze: drowned and Aquamirae's tortured souls, all landers | Hold the whole waterfront (a sea wall along the shore, a harbour boom, coast guns) | Centre |
 | 16 | **The Backlash** | 2-3 | While a Harmonizer runs at the Dissonance's edge | Shardlings | Keep a working machine alive (walls round it, turrets, wards) | Block (the Harmonizer) |
+| 17 | **The Long Toll** | 6-7 | After the Warden, summoned: a toll loud enough at a town at night | The Hollowed and their casters, in waves that climb past the file's last | Hold as long as you choose (the whole defence, scored by the wave you stop at) | Centre |
 
 Notes, one per row:
 
@@ -170,7 +179,10 @@ Notes, one per row:
    Night's verb). Waves scale with players watching like every invasion's; cumulative pollution doesn't scale them
    (Ian: raids only, #1115). Scrubbers lower the line (canon), and turrets by the stacks hold them. **The Stackfed**
    (#1166), a behemoth biter at three times its health, leads the last wave: fed by the stack it marched on, it takes
-   half damage until the town cleans that stack (`stack_fed` above); it drops eight soot.
+   half damage until the town cleans that stack (`stack_fed` above); it drops eight soot. **Played for horror
+   (2026-11-30, #1327):** `dark_only`, so its waves come only in the dark and the wave on the field at first light
+   is its last; its wave-2 burrowers are `erupter`s that come up out of the earth near the stack over a town at 0.4
+   (`eruption` below); and a pack of biters near thickens the fog and is heard chittering before it is seen.
 9. **Starfall Muster.** Bombards set up out of turret range behind shields and shell the walls. The town sallies
    (a Command Post sortie) or counter-fires: the spotter's glass lets a commander call fire control's cannons on a
    spot.
@@ -200,14 +212,30 @@ Notes, one per row:
     at random, so a wave lands all along the waterfront at once. That keeps it apart from the Drowned Muster, whose
     new-moon waves rise together at one spot on the water and test the water gate: the Muster asks for a gate, the
     Wreckers for a whole shore. Four waves of drowned, then tortured souls (worth two). Each invader killed leaves one
-    gunpowder from the barges' wet stores, the coast guns' powder. Not built: the Lighthouse landmark heralding them a
-    night early, and a log boom across the harbour (no such block).
+    gunpowder from the barges' wet stores, the coast guns' powder. **The herald lights the shore** (#1295): from the
+    herald till they come, a light burns at night over every landing point, seen from the town, so the night before
+    shows which stretches they will land on (a stand-in for the Lighthouse landmark, which worldgen hasn't built; when
+    it is, its lamp can be the light). **The harbour boom** (#1295) is the answer that isn't a wall: a line of
+    `#exile_legends:harbour_booms` (a vanilla chain, waterlogged at the surface, or Dusty Decorations' wooden or glass
+    buoys) across the water closes every bearing it crosses, so no lander comes ashore behind it and the shore lights
+    there go out. Boom the harbour and they land on the open beaches where the guns are; boom every bearing and the
+    landers come in at the wave's muster on the water instead, one spot, as the Drowned Muster does. No new block.
 16. **The Backlash.** Terraria's Old One's Army (#1172). While a Harmonizer purifies the Dissonance's edge, the
     Dissonance sends shardlings at it; if it breaks, the ground takes back what it cleaned. The framework is built
     (`target: block` above); the file waits on the Dissonance, its shardlings and the Harmonizer (#13). Its draft:
     `{"name": "The Backlash", "target": "block", "block": {"id": "exile_frontier:harmonizer", "health": 30},
     "waves": [shardlings...]}`, with an unlock on the Splinter Matriarch. A Backlash lost should also undo the
     Harmonizer's cleaning (the Harmonizer's side, #13).
+17. **The Long Toll.** Terraria's pumpkin and frost moons (#1171, built: `legends/invasions/long_toll.json`), the one
+    night the players choose. After the Warden (`killed/minecraft:warden`), a toll loud enough at a town at night
+    calls it at once: Eternal Nether's netherite bell (4.5) or Alloyed's bronze bell (5) alone, or three village bells
+    rung together (2 each, any three places), against a line of 4.5; one alarm bell never does. Five waves of the
+    Hollowed and their casters (pillagers, vindicators breaching, illificers, a witch, Iron's archevoker and cultists,
+    an evoker, then a ravager and a necromancer), then the fifth again 15% bigger each time up to the fifteenth. Ring
+    the toll again and the wave on the field is the last; first light ends the climb too; clear the field to win. Each
+    invader leaves a silver coin, four more from the sixth wave and a gold coin from the eleventh. Its answer is all of
+    the defence at once (turrets, sentries, a killing ground, the Command Post), which is why it pays in coin and not a
+    piece of its own. Three days' rest after one. Unlike Aequus's Demon Siege (left out) it upgrades nothing.
 
 The nightly bands go on between invasions. Each band now belongs to a force: it is a small detachment of one
 unlocked invasion's force (Hollowed bands after the Muster, shardling bands after the Brood), and before any
@@ -224,7 +252,20 @@ level's evolution (#1115), so no force scales its own numbers. A leader keeps it
 force so far is **the biters** (`biters.json`, MineTorio): air pressure 0.1, on the polluter; small biters from
 Act 3, medium biters and spitters 4, chargers and burrowers (the sappers) 5, big biters, big spitters and
 bombardiers 6, behemoths and tankers 7. Biters climb, so they fill the climber role; worms and flyers stay out.
-Without MineTorio the file is left out and bands are as before. A force's optional `lair` (a `core` block on a
+Without MineTorio the file is left out and bands are as before.
+
+**Eruptions (built 2026-11-30, biters played for horror, #1327).** A force's or an invasion's optional `eruption`
+(`{"min_pollution": 0.4, "share": 0.34, "delay_seconds": 30, "warning_seconds": 3}`, Legends `raids/Eruption`,
+glue `raids/Eruptions`) brings part of the attack up out of the ground inside the town instead of marching it in.
+In a force, over a town at the line, `share` of the band (at least one) is drawn from its `sapper` role, once a
+sapper's act has come (the biters' burrowers, Act 5); in an invasion, its groups with `"role": "erupter"` do (Smog
+Night's burrowers). After the delay a spot 6 to 24 blocks from the band's target, inside the town's ground, is chosen;
+the earth there trembles for the warning (its dust, a dull knock, chittering below, so the defenders see where), and
+they burst out and join the band or the bar. Only through earth (`#exile_legends:burrowable`), never through
+MineTorio's concrete, even two blocks under (`#exile_legends:stops_burrowers`): with nowhere open, they march in from
+the muster. A band or invasion that ends first takes its waiting erupters with it, and a band isn't beaten while some
+are still on their way. Kept in memory, so a restart drops them. Whether any built floor should keep them out, or
+only concrete, is Ian's (#1328). A force's optional `lair` (a `core` block on a
 patch of `ground`, #1277) is what an escaped leader's lair is built from: an escaped biter leader founds a MineTorio
 biter spawner on coarse dirt, a real nest to clear; with no `lair`, or a core that isn't registered, it's the
 raiders' camp. A force's optional `biomes` (ids or `#tags`, #1284) draws it only to a town with one of them
@@ -256,6 +297,7 @@ bands from that force (below).
 | Drowned Muster | Abyssmarine, two per invader (built, #1240) | The **sea wall**, cut at the masonry table; Macaw's iron portcullis on the water gate | |
 | Wreckers | Gunpowder, one per invader (built, #1172) | Powder for Create Big Cannons coast guns along the shore | |
 | Backlash | Chosen with its file (waits on #13) | What guards the machine | |
+| Long Toll | Coin by wave: a silver coin each, four more from wave 6, a gold coin from wave 11 (built, #1171) | Whatever defence the town buys; the score is the wave it stopped at | |
 
 **War banners** (decided, Ian, 2026-11-29). Every invasion's standard-bearer drops its banner. Hung inside a town,
 it stops that force's nightly bands at that town: the force has been beaten there, and its small parties keep away.
@@ -274,7 +316,7 @@ gifts (items or `#tags`) and `locked`. Each town holds a standing with each fact
 | Hostile (below −25) | Its bands come as now, and its muster when unlocked |
 | Wary (−25 to 25) | Its members near the town (its ground and 32 blocks round it) leave its people be unless struck; bands still come |
 | Friendly (25 and up) | No bands from its forces and no muster from its invasions at this town; a member moves in as a resident (#1281) |
-| Allied (60 and up) | Its fighters can be enlisted into squads, paid in its wants (#1282) |
+| Allied (60 and up) | Its fighters can be enlisted as the town's units, paid in its wants (#1282) |
 
 A gift is one of the faction's wants handed to a member (use it on the member): +5 to the nearest town in that
 dimension, three a day per town and faction (a fourth is refused). A barter or a sale at the faction's resident counts
@@ -285,6 +327,14 @@ The herald notes a kill once a day ("… will remember this") and the Chronicle 
 it for the Umvuthana, who start hostile. Open factions: the Deep Ones and the kobold warrens (start wary), the Umvuthana
 (start hostile). Locked, always hostile: the Hush, the Gleaning and the Cinder Host (Ian), and the Hollowed and the
 biters (default). A war banner still stops a force's bands at a wary or hostile town, as above.
+
+**Recruits (#1282).** At an allied town a player sneaks and hands one of the faction's fighters (its file's
+`"recruits": {"entities", "max"}`: the Deep Ones' knights, the Umvuthana's raptors; up to 4 per town) one of its
+wants. It enlists as an Exile Command unit (`exile_command.enlisted`): the town's posts order it, it guards until given
+another role, and the town's golems and guards don't take it for a monster. Each day it eats one of the wants from the
+stores within 24 blocks of it, else of the town's hall; after three dry days in a row, or as soon as the town falls
+below allied, it goes home, its own mob again. Once a commander puts it in a squad with a supply crate (#1049), its
+want comes from that crate instead of the stores.
 
 **The Chronicle** already records wins and losses; each invasion gets its own lines in
 `legends/chronicle/invasions.json`.
@@ -303,6 +353,7 @@ The defence system is this table: one answer per threat, each something built in
 | Sappers | Three blocks of foundation, or water or lava under the wall; the **listening drum** warns | Act 3 |
 | Thieves | **Strongboxes**; guards posted at the stores; haulers bring back what thieves drop | Act 4 |
 | From the water | A sea wall on the shore; Macaw's iron portcullis across the water gate | Act 4 |
+| Landers | A sea wall along the shore; a **harbour boom** (chains or buoys across the water) closes the shore behind it; coast guns on the open beaches | Act 4 |
 | Arsonists | Stone and tile roofs, water, menders; from Act 7 the CIWS shoots their fire down (Superb Warfare) | Act 5 |
 | Fliers | Roofed walks; the **storm lens**; archers | Act 5 |
 | Listeners | **Dampers** on machines; the alarm bell or a lure arrow at a killing ground | Act 6 |
@@ -319,7 +370,7 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 | 1 | Stone walls, Macaw's portcullis, **alarm bell**, barbed wire | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
 | 2 | **Barbed coping** | | |
 | 3 | **Listening drum**, sandbags, dragon teeth, claymores, C4 | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
-| 4 | **Strongbox** | Frost spire, mortar, Type-63 rocket battery | |
+| 4 | **Strongbox**, **harbour boom** | Frost spire, mortar, Type-63 rocket battery | |
 | 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell, TOW | |
 | 6 | **Damper** | Lure arrow (Trapper) | |
 | 7 | Scrubbers | Storm coil, wireless resupply, H/PJ-11 CIWS | **The Hollowed defector** |

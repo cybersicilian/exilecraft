@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "goety",
+  "common_species": "exile_core:goety_pine",
+  "common_leaves": "exile_core:goety_pine",
+  "primitive_log": "goety:pine_log",
+  "max_branch_radius": 16,
+  "lang_overrides": {
+    "branch": "Pine"
+  },
+  "primitive_stripped_log": "goety:stripped_pine_log"
+}

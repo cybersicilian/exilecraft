@@ -19,6 +19,13 @@ How an act is found: a structure's earliest ring (mods/exile-wilderness/.../ring
 floor if it has one, the Nether at 4 and the End at 8. A table takes the lowest act of the live structures whose
 templates (walked through their jigsaw pools) or tables reach it.
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/bosses.csv is kept by hand now. A run on 30 Nov changed 9 files (68+/8- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/bosses.csv"), "generators/bosses/fit_dungeons_and_taverns.py")
 import copy, glob, gzip, io, json, os, re, struct, sys
 from collections import defaultdict
 

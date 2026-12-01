@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_core:keystone_herb/rainleaf",
+  "features": "exile_core:keystone_herb/rainleaf",
+  "step": "vegetal_decoration"
+}

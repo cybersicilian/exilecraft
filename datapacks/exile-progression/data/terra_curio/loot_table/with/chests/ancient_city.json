@@ -7,13 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:lucky_horseshoe",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -30,14 +24,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -54,14 +43,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:blindfold",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.4
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -107,14 +91,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:lucky_horseshoe",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "conditions": [
@@ -131,14 +110,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true
         }
       ],
       "conditions": [
@@ -155,14 +129,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:blindfold",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.4
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
+          "expand": true
         }
       ],
       "conditions": [
@@ -233,7 +202,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -257,7 +226,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:blindfold",
+          "name": "artifacts:antidote_vessel",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -367,7 +336,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -391,7 +360,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:blindfold",
+          "name": "artifacts:antidote_vessel",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -530,7 +499,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -554,7 +523,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:blindfold",
+          "name": "artifacts:antidote_vessel",
           "conditions": [
             {
               "condition": "minecraft:random_chance",

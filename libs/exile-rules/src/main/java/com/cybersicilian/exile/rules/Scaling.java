@@ -13,6 +13,17 @@ public final class Scaling {
             {1, 5}, {5, 12}, {12, 20}, {20, 28}, {28, 36}, {36, 45}, {45, 55}, {55, 65}, {65, 75}, {75, 85}, {85, 100}
     };
 
+    /** Vanilla's ceiling on {@code generic.max_health}: anything above it is clamped down to it. */
+    public static final double VANILLA_MAX_HEALTH = 1024.0;
+
+    /**
+     * The pack's ceiling on max health, which Exile Core raises vanilla's to (#1020). Bosses start above 1024 (the
+     * Slag Regent's 1400) and party scaling multiplies them further (the Gale Orrery at 480 is 1560 for four), and a
+     * hard cap would quietly flatten both. A million matches AttributeFix's ceiling, which third-party bosses are
+     * tuned against, and stays far inside a float's exact range for health.
+     */
+    public static final double MAX_HEALTH_CEILING = 1_000_000.0;
+
     private Scaling() {}
 
     /** Monster health and damage multiplier over vanilla: growth^(level - 1). */

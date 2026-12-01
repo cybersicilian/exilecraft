@@ -41,7 +41,7 @@ import org.lwjgl.glfw.GLFW;
  * book with parchment pages and cloth ribbons, drawn over the world (no dimming, the game keeps running). Ribbons
  * or the scroll wheel turn the spreads: the character, Growth (the level-up draft), the three skill areas (only the
  * skills you have trained; click one for what you know of it), meals and home, the body, the Places found and Notes,
- * and the Brews you remember (#1220). Every number you plan with sits on one of these pages. One ribbon, the Tree,
+ * the Brews you remember (#1220) and the Chemist's Chart (#1122). Every number you plan with sits on one of these pages. One ribbon, the Tree,
  * is no spread: it opens the advancement tree, where progression is recorded ({@code docs/progression/advancements.md}).
  *
  * <p>Drawn with fills in the UI kit's colours until the art thread's sprites land; each surface checks for its
@@ -59,7 +59,7 @@ public final class LedgerScreen extends Screen {
     enum Spread {
         SELF(0xFF8A2A22), DRAFT(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A), ODD(0xFF5A5A2A),
         MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), TREE(0xFF3A5A52), PLACES(0xFF4A5A3A), NOTES(0xFF5A4A3A),
-        FISHING(0xFF2A5A7A), BREWS(0xFF6A3A5A), BESTIARY(0xFF2A6A5A), LIBRARY(0xFF704F42);
+        FISHING(0xFF2A5A7A), BREWS(0xFF6A3A5A), CHART(0xFF4A6A7A), BESTIARY(0xFF2A6A5A), LIBRARY(0xFF704F42);
 
         final int cloth;
 
@@ -101,6 +101,7 @@ public final class LedgerScreen extends Screen {
     private final SkillPages skillPages = new SkillPages();
     private final LibraryPage libraryPage = new LibraryPage();
     private final BrewsPage brewsPage = new BrewsPage();
+    private final ChartSpread chartSpread = new ChartSpread();
     private int left, top;
     private final List<Hotspot> hotspots = new ArrayList<>();
 
@@ -207,6 +208,7 @@ public final class LedgerScreen extends Screen {
             case NOTES -> notes(g);
             case FISHING -> fishing(g);
             case BREWS -> brewsPage.draw(g, font, lp(), rp(), pageTop(), pageBottom(), this::hot, this::send);
+            case CHART -> chartSpread.draw(g, font, lp(), rp(), pageTop(), pageBottom(), this::hot);
             case LIBRARY -> libraryPage.draw(g, font, view.library(), lp(), rp(), pageTop(), pageBottom(), this::hot, id -> send(Ledger.Action.READ_BOOK, id));
             case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lp(), rp(), pageTop(), pageBottom(), this::hot);
         }

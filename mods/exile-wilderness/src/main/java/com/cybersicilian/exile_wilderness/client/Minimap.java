@@ -82,8 +82,8 @@ public final class Minimap {
         g.fill(x0 + SIZE / 2, y0 - 2, x0 + SIZE / 2 + 1, y0 + 2, 0xFFC03A2A); // north, on the rim
     }
 
-    /** You: a small arrow pointing the way you face. */
-    private static void arrow(GuiGraphics g, float cx, float cy, float yaw) {
+    /** You: a small arrow pointing the way you face (the atlas screen draws it too). */
+    static void arrow(GuiGraphics g, float cx, float cy, float yaw) {
         PoseStack pose = g.pose();
         pose.pushPose();
         pose.translate(cx, cy, 50);

@@ -206,8 +206,8 @@
   "minecraft:mooshroom": {
     "kind": "creature",
     "job": "proposed",
-    "lore": "The mushroom fields grow a red cow with mushrooms on its back. Shear it and it is only a cow.",
-    "behaviour": "Milked with a bowl for mushroom stew, or with a bucket like a cow; shearing it drops mushrooms and leaves a plain cow. Gives beef and leather like a cow, and mushrooms and stew besides."
+    "lore": "The Spore Cow grazes the mycelium of the Foxfire Hollows, glowing foxfire growing on its back. Shear it and it is only a cow.",
+    "behaviour": "Milked with a bowl for mushroom stew, or with a bucket like a cow; shearing it drops foxfire and leaves a plain cow. Gives beef and leather like a cow, and mushrooms and stew besides."
   },
   "minecraft:zombie": {
     "kind": "monster",

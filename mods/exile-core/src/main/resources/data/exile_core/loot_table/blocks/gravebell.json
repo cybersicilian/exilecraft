@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "exile_core:blocks/gravebell",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:gravebell"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_core:gravebell_bloom"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "exile_core:gravebell",
+              "properties": {
+                "bloom": "open"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "exile_core:gravebell",
+              "properties": {
+                "bloom": "coaxed"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

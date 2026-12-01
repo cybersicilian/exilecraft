@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.event;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.SkillXpTable;
 import com.cybersicilian.exile_core.food.TableEffects;
@@ -107,7 +109,10 @@ public final class HarvestEvents {
                 break;
             }
         }
-        if (replant) level.setBlock(pos, crop.getStateForAge(0), Block.UPDATE_ALL);
+        if (replant) {
+            level.setBlock(pos, crop.getStateForAge(0), Block.UPDATE_ALL);
+            ExileHints.fire(player, "exile_core:replant", BuiltInRegistries.BLOCK.getKey(crop).toString());
+        }
         else level.destroyBlock(pos, false, player);
         for (ItemStack d : drops) if (!d.isEmpty()) Block.popResource(level, pos, d);
         level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1f, 1f);

@@ -48,4 +48,25 @@ public final class ResonanceCoilGameTest {
         h.assertValueEqual(ResonancePower.fe(burned), cable.extractEnergy(1_000_000, false), "FE a cable takes out");
         h.succeed();
     }
+
+    /** Arcana 99's output (0.3) makes 65 FE of each mB instead of 50, at the same burn (#1266). */
+    @GameTest(template = "empty")
+    public static void anAttunedCoilMakesMoreFromEachMb(GameTestHelper h) {
+        if (LiquidResonance.fluid() == Fluids.EMPTY) {
+            h.succeed();
+            return;
+        }
+        h.setBlock(COIL, ResonanceCoil.BLOCK.get());
+        BlockPos at = h.absolutePos(COIL);
+        ResonanceCoilBlockEntity be = (ResonanceCoilBlockEntity) h.getBlockEntity(COIL);
+        be.attune(0.3);
+        be.attune(0.1);   // a weaker builder never lowers it
+        h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, at, Direction.UP)
+                .fill(LiquidResonance.stack(100), IFluidHandler.FluidAction.EXECUTE);
+        be.tick(h.getLevel(), at);
+        int burned = ResonancePower.MAX_MB_PER_TICK;
+        h.assertValueEqual(100 - burned, be.resonance(), "mB left after a tick");
+        h.assertValueEqual(burned * 65, be.energy(), "FE made in a tick by an Arcana 99 coil");
+        h.succeed();
+    }
 }

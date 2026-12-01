@@ -181,6 +181,28 @@ public final class RoleGameTest {
         });
     }
 
+    /**
+     * A mob outside the commandable tag that another mod gave the {@link Roles#HINT} {@code medic} (Exile Legends'
+     * Umvuthana crane envoy, #1281) works as a medic: a cow here, so no faction mod is needed.
+     */
+    @GameTest(template = "field", timeoutTicks = 400)
+    public static void aHintedMobWorksAsAMedic(GameTestHelper h) {
+        floor(h);
+        BarrelBlockEntity stores = barrel(h, new BlockPos(10, 1, 10), new ItemStack(Items.BREAD, 1));
+        TownspersonEntity patient = person(h, new BlockPos(8, 1, 8), null);
+        patient.setHealth(10F);
+        net.minecraft.world.entity.animal.Cow cow = EntityType.COW.create(h.getLevel());
+        if (cow == null) { h.fail("no cow"); return; }
+        cow.getPersistentData().putString(Roles.HINT, "medic");
+        cow.moveTo(h.absoluteVec(new BlockPos(2, 1, 2).getCenter()));
+        h.getLevel().addFreshEntity(cow);
+        if (Roles.role(cow) != RoleKind.MEDIC) { h.fail("the hint should make it a medic, not " + Roles.role(cow)); return; }
+        h.succeedWhen(() -> {
+            if (patient.getHealth() < 10F + com.cybersicilian.exile_command.role.work.Medic.HEAL - 0.01F) h.fail("not tended yet");
+            if (count(stores, Items.BREAD) != 0) h.fail("the bread should come from the stores");
+        });
+    }
+
     @GameTest(template = "field", timeoutTicks = 300)
     public static void aGuardFightsWhatItSees(GameTestHelper h) {
         floor(h);

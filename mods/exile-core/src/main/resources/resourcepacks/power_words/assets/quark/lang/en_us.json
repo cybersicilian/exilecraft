@@ -1,0 +1,6 @@
+{
+  "quark.jei.hint.ender_watcher": "Emits power based on how close to the center of the eye a player is looking.",
+  "quark.jei.hint.gravisand": "Only falls when given power, taking adjacent ones along with it. If it can't fall, it'll float upwards. Emits a comparator signal of 15.",
+  "quark.jei.hint.magnet": "Can push and pull any blocks made of Copper or Iron when powered, depending on the side. If multiple magnets are moving the same block, the biggest force will win. A magnet's force on a block is the power it's given minus the distance to the block. Hoppers moved with a Magnet will drop one item in front for each block moved. If the item is a seed, it'll try to plant it instead. Stonecutters moved with a Magnet will try to break the block above them.",
+  "quark.jei.hint.pipe": "Will move items put in with a Hopper/Dropper or equivalent, or via dropped item form on an edge. Items will prefer to fall down, then forwards, then randomly sideways, and only then upwards. Items going into a full container will turn back. Any pipe can be disabled with power, and the amount of items in a Pipe can be read with a Comparator. Pipes with over 16 items will break."
+}

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terra_curio"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/frozen_shield",
+  "parts": [
+    "terra_curio:paladins_shield",
+    "terra_curio:frozen_turtle_shell"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:diamond_chip"
+    },
+    {
+      "tag": "c:ingots/platinum"
+    }
+  ]
+}

@@ -7,13 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:tabi",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.1
-            }
-          ]
+          "name": "minecraft:obsidian"
         }
       ]
     },

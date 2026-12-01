@@ -29,6 +29,15 @@
         "match": "exile_core:clay_cooking_pot",
         "count": 1
       }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fire"
+        ],
+        "any": false
+      }
     }
   },
   "requirements": [
@@ -37,6 +46,9 @@
     ],
     [
       "c1"
+    ],
+    [
+      "after"
     ]
   ]
 }

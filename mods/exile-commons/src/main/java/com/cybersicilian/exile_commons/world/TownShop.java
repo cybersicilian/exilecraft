@@ -63,7 +63,32 @@ public final class TownShop {
     public record WareLot(String key, long copper) {
     }
 
+    /** A content mod's reason a person's shop is shut today (an envoy's, while its faction is hostile, #1281). */
+    @FunctionalInterface
+    public interface Closure {
+        boolean closed(ServerLevel level, SettlementData.Town town, Townsperson person);
+    }
+
+    /** Told of every sale at a person's shop, after the goods and coins moved (a faction's standing, #1281). */
+    @FunctionalInterface
+    public interface SaleListener {
+        void sold(ServerLevel level, SettlementData.Town town, Townsperson person, @Nullable Player customer);
+    }
+
+    private static final List<Closure> CLOSURES = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static final List<SaleListener> SALES = new java.util.concurrent.CopyOnWriteArrayList<>();
+
     private TownShop() {
+    }
+
+    public static void closeWhen(Closure closure) { CLOSURES.add(java.util.Objects.requireNonNull(closure)); }
+
+    public static void onSale(SaleListener listener) { SALES.add(java.util.Objects.requireNonNull(listener)); }
+
+    /** Whether a content mod has shut this person's shop: it offers nothing, to a trade window or a Trading Post. */
+    public static boolean closed(ServerLevel level, SettlementData.Town town, Townsperson person) {
+        for (Closure c : CLOSURES) if (c.closed(level, town, person)) return true;
+        return false;
     }
 
     /**
@@ -80,7 +105,7 @@ public final class TownShop {
         if (town.isEmpty()) return stall;
         Settlement s = town.get().settlement;
         Townsperson p = s.person(person).orElse(null);
-        if (p == null) return stall;
+        if (p == null || closed(level, town.get(), p)) return stall;
         TownStock.refresh(level, town.get());   // the market's stock is what the town's storage holds
         if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
@@ -205,7 +230,10 @@ public final class TownShop {
             else goods(lot.commodity()).ifPresent(item -> TownStock.put(level, town.get(), new ItemStack(item, lot.units()), false));
             ShopLots.apply(s.market, lot);
         }
-        if (customer != null) s.person(person).ifPresent(p -> p.feel(customer.getUUID(), Relationship.Event.TRADE));
+        s.person(person).ifPresent(p -> {
+            if (customer != null) p.feel(customer.getUUID(), Relationship.Event.TRADE);
+            SALES.forEach(l -> l.sold(level, town.get(), p, customer));
+        });
         if (customer instanceof net.minecraft.server.level.ServerPlayer sp) {
             ExileHints.fire(sp, "exile_commons:trade", ware != null ? ware.key() : lot.commodity());
         }

@@ -18,15 +18,14 @@ public class SatiscraftoryConfig {
 
     public static final ModConfigSpec.BooleanValue GENERATE_RESOURCE_NODES = BUILDER
             .comment("Whether Satiscraftory's own resource nodes (and the iron node near spawn) generate in new chunks. " +
-                    "Off in Friendsgiving 2027: miners mine Resource Nodes' nodes, one node system (#1141). " +
+                    "Off in Exilecraft: miners read the real ore under them (#1271). " +
                     "Does not affect already generated nodes/chunks. MUST RESTART WORLD TO TAKE EFFECT!")
             .define("generateResourceNodes", false);
 
     public static final ModConfigSpec.IntValue RESOURCE_SCANNER_RANGE = BUILDER
-            .comment("Maximum range, in blocks, at which the Resource Scanner can detect nodes within. " +
-                    "Note that the scanner only finds nodes which have already generated and been cached. " +
-                    "Increasing this range will not suddenly make it find more nodes if the chunks aren't already generated")
-            .defineInRange("resourceScannerRange", 1000, 1, 100000);
+            .comment("Range, in blocks, of the Resource Scanner's ore map (at most 256: 16 chunks each way). " +
+                    "It reads only loaded chunks; nothing is loaded or generated for it (#1271)")
+            .defineInRange("resourceScannerRange", 256, 16, 256);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 }

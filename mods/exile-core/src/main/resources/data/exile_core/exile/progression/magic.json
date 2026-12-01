@@ -29,7 +29,7 @@
       "change": "hook",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create_enchantment_industry:blaze_forger",

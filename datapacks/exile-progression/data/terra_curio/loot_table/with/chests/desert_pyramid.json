@@ -7,13 +7,45 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:extendo_grip",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "name": "create:andesite_alloy"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -31,13 +63,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sandstorm_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "name": "create:andesite_alloy"
         }
       ],
       "conditions": [
@@ -54,62 +80,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:lucky_horseshoe",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.02
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.02
-            }
-          ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "exile_wilderness:ring",
-          "rings": [
-            "wake"
-          ],
-          "default": true
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "terra_curio:flying_carpet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.1
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
         }
       ],
       "conditions": [
@@ -155,14 +128,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:extendo_grip",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "conditions": [
@@ -179,14 +147,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:sandstorm_in_a_bottle",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.3
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true
         }
       ],
       "conditions": [
@@ -203,14 +166,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:lucky_horseshoe",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.02
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/brass",
+          "expand": true
         }
       ],
       "conditions": [
@@ -227,14 +185,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.02
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/iron",
+          "expand": true
         }
       ],
       "conditions": [
@@ -251,14 +204,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:flying_carpet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.1
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "conditions": [
@@ -304,14 +252,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:extendo_grip",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         }
       ],
       "conditions": [
@@ -329,7 +272,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sandstorm_in_a_bottle",
+          "name": "artifacts:cloud_in_a_bottle",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -377,7 +320,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -400,14 +343,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:flying_carpet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.1
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/lapis",
+          "expand": true
         }
       ],
       "conditions": [
@@ -487,13 +425,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:extendo_grip",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "name": "minecraft:netherite_scrap"
         }
       ],
       "conditions": [
@@ -511,7 +443,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sandstorm_in_a_bottle",
+          "name": "artifacts:cloud_in_a_bottle",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -559,7 +491,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -582,14 +514,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:flying_carpet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.1
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true
         }
       ],
       "conditions": [
@@ -697,14 +624,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:extendo_grip",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.5
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         }
       ],
       "conditions": [
@@ -722,7 +644,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:sandstorm_in_a_bottle",
+          "name": "artifacts:cloud_in_a_bottle",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -770,7 +692,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "terra_curio:treasure_magnet",
+          "name": "artifacts:universal_attractor",
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -793,14 +715,9 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "terra_curio:flying_carpet",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.1
-            }
-          ]
+          "type": "minecraft:tag",
+          "name": "c:gems/diamond",
+          "expand": true
         }
       ],
       "conditions": [

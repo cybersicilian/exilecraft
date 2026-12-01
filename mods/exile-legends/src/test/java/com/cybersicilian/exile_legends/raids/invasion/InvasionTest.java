@@ -101,7 +101,7 @@ class InvasionTest {
         assertFalse(InvasionPlan.breakable(-1F, 3_600_000F), "bedrock");
     }
 
-    /** Smog Night is the biters' (#1146): after the Wither, over the pollution line, on the polluter. Written, not run yet. */
+    /** Smog Night is the biters' (#1146): after the Wither, over the pollution line, on the polluter. */
     @Test
     void smogNightBringsTheBitersToThePolluter() throws java.io.IOException {
         InvasionDefinition d = InvasionDefinition.parse("exile_legends:smog_night", json(java.nio.file.Files.readString(
@@ -168,11 +168,13 @@ class InvasionTest {
         assertTrue(d.fromWater(), "the herald points to the water");
         assertTrue(d.drop().isPresent(), "rule 4: one drop");
         assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).allMatch(g -> g.role() == InvasionDefinition.Role.LANDER));
+        assertTrue(d.landers(), "its herald lights the shore where they land (#1295)");
         InvasionDefinition muster = InvasionDefinition.parse("exile_legends:drowned_muster", json(java.nio.file.Files.readString(
                 java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/drowned_muster.json"))));
         assertTrue(muster.waves().stream().flatMap(w -> w.groups().stream()).noneMatch(g -> g.role() == InvasionDefinition.Role.LANDER),
                 "the Muster rises at one spot on the water");
         assertEquals(InvasionDefinition.When.NEW_MOON, muster.when(), "and on another night");
+        assertFalse(muster.landers(), "the Muster's herald is the horn and the smoke alone");
     }
 
     /** A bearing's landing is the first dry ground walking in from open water; a bearing that starts on land has none. */
@@ -182,6 +184,15 @@ class InvasionTest {
         assertEquals(-1, InvasionPlan.shore(r -> false, 48, 16), "no sea that way");
         assertEquals(-1, InvasionPlan.shore(r -> true, 48, 16), "all sea to the inner ring: no shore");
         assertEquals(40, InvasionPlan.shore(r -> r > 40 || r < 20, 48, 16), "the first shore in, not a lagoon behind it");
+    }
+
+    /** A harbour boom on the water closes a bearing (#1295); one on the land past the shore doesn't. */
+    @Test
+    void aBoomOnTheWaterClosesTheLandingBehindIt() {
+        assertEquals(-1, InvasionPlan.shore(r -> r > 30, r -> r == 40, 48, 16), "a boom across the water at 40");
+        assertEquals(-1, InvasionPlan.shore(r -> r > 30, r -> r == 48, 48, 16), "a boom out at the muster ring");
+        assertEquals(30, InvasionPlan.shore(r -> r > 30, r -> r == 20, 48, 16), "a chain on the land behind the beach");
+        assertEquals(30, InvasionPlan.shore(r -> r > 30, r -> false, 48, 16), "no boom: the beach as before");
     }
 
     /** The Backlash's framework (#1172): {@code "target": "block"} names a machine; it cracks with blows and is lost with it. */
@@ -205,5 +216,77 @@ class InvasionTest {
         assertEquals(0, InvasionPlan.crack(0, 30));
         assertEquals(5, InvasionPlan.crack(15, 30));
         assertEquals(9, InvasionPlan.crack(29, 30), "the last crack before it breaks");
+    }
+
+    /**
+     * The Long Toll (#1171): summoned by a toll after the Warden, never heralded; past the file's fifth wave the fifth
+     * comes again with a step up to the fifteenth, and the deeper wave pays more.
+     */
+    @Test
+    void theLongTollIsSummonedAndClimbs() throws java.io.IOException {
+        InvasionDefinition d = InvasionDefinition.parse("exile_legends:long_toll", json(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/long_toll.json"))));
+        assertEquals("The Long Toll", d.name());
+        assertEquals("killed/minecraft:warden", d.unlock(), "Act 6");
+        assertEquals(InvasionDefinition.When.SUMMONED, d.when());
+        for (long day = 0; day < 16; day++) assertFalse(InvasionPlan.heralds(d.when(), day), "never by chance");
+        InvasionDefinition.Summon s = d.summon().orElseThrow();
+        assertTrue(s.sounds().contains("minecraft:block.bell.use"));
+        assertEquals(4.5, s.volume());
+        assertEquals(5, d.waves().size());
+        assertEquals(15, d.waveCount());
+        assertEquals(d.waves().get(4), d.wave(4), "the file's own waves as written");
+        java.util.function.BiFunction<Integer, String, Integer> count = (w, e) -> d.wave(w).groups().stream()
+                .filter(g -> g.entity().equals(e)).mapToInt(InvasionDefinition.Group::count).sum();
+        assertEquals(5, count.apply(5, "minecraft:vindicator"), "wave 6: four vindicators, 15% up");
+        assertEquals(1, count.apply(5, "minecraft:ravager"), "never fewer than the file's");
+        assertEquals(10, count.apply(14, "minecraft:vindicator"), "wave 15: two and a half times the fifth");
+        assertEquals(3, count.apply(14, "minecraft:ravager"));
+        for (int w = 5; w < 15; w++) assertTrue(d.wavePoints(w) >= d.wavePoints(w - 1), "each wave past the file's is no smaller");
+        assertTrue(d.wavePoints(14) > 2 * d.wavePoints(4));
+        assertEquals(java.util.List.of(new InvasionDefinition.Drop("exile_commons:silver_coin", 1)), d.dropsFor(0));
+        assertEquals(2, d.dropsFor(5).size(), "four more silver from the sixth wave");
+        assertEquals(3, d.dropsFor(14).size(), "and gold from the eleventh");
+        assertTrue(d.dropsFor(10).contains(new InvasionDefinition.Drop("exile_commons:gold_coin", 1)));
+        assertFalse(d.dropsFor(9).contains(new InvasionDefinition.Drop("exile_commons:gold_coin", 1)));
+    }
+
+    /** A toll is a sound level at a town (#1171): the loudest from each place in the last five seconds, added up. */
+    @Test
+    void aTollIsASoundLevelNotOneBell() {
+        java.util.List<String> bells = java.util.List.of("minecraft:block.bell.use", "alloyed:bronze_bell");
+        String bell = "minecraft:block.bell.use";
+        java.util.List<InvasionPlan.Toll> one = java.util.List.of(new InvasionPlan.Toll(bell, 1, 2, 100),
+                new InvasionPlan.Toll(bell, 1, 2, 110), new InvasionPlan.Toll(bell, 1, 2, 120));
+        assertEquals(2, InvasionPlan.loudness(one, bells, 120), "one alarm bell rung thrice is still one bell");
+        java.util.List<InvasionPlan.Toll> three = java.util.List.of(new InvasionPlan.Toll(bell, 1, 2, 100),
+                new InvasionPlan.Toll(bell, 2, 2, 130), new InvasionPlan.Toll(bell, 3, 2, 150));
+        assertEquals(6, InvasionPlan.loudness(three, bells, 150), "three village bells together");
+        assertEquals(4, InvasionPlan.loudness(three, bells, 150 + InvasionPlan.TOLL_WINDOW - 40), "the first has died away");
+        assertEquals(4.5, InvasionPlan.loudness(java.util.List.of(new InvasionPlan.Toll(bell, 9, 4.5, 0)), bells, 5),
+                "Eternal Nether's netherite bell alone");
+        assertEquals(0, InvasionPlan.loudness(java.util.List.of(new InvasionPlan.Toll("minecraft:entity.generic.explode", 9, 4, 0)),
+                bells, 5), "only the sounds it names");
+    }
+
+    /** A summoned night's last wave (#1171): its last toll or dawn stops the climb at the wave on the field. */
+    @Test
+    void theLastTollEndsTheClimb() {
+        assertEquals(15, InvasionPlan.lastWave(15, -1));
+        assertEquals(7, InvasionPlan.lastWave(15, 7));
+        assertEquals(15, InvasionPlan.lastWave(15, 20));
+        int last = InvasionPlan.lastWave(15, 7);
+        assertEquals(InvasionPlan.Step.NONE, InvasionPlan.step(7, last, 0, 10, 99999, 3, 40, 50, 1, 1), "the last wave's still on the field");
+        assertEquals(InvasionPlan.Step.WON, InvasionPlan.step(7, last, 0, 10, 99999, 0, 50, 50, 1, 1), "and no eighth comes");
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
+                json("{\"when\": \"summoned\", \"waves\": [{\"groups\": [{\"entity\": \"x\"}]}]}")), "a summoned one names its toll");
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b", json("""
+                {"summon": {"sounds": ["a:b"]}, "waves": [{"groups": [{"entity": "x"}]}]}""")), "a toll only for a summoned one");
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b", json("""
+                {"climb": {"last": 1}, "waves": [{"groups": [{"entity": "x"}]}, {"groups": [{"entity": "x"}]}]}""")),
+                "a climb ends past the file's last");
+        InvasionDefinition plain = InvasionDefinition.parse("a:b", json(MUSTER));
+        assertEquals(plain.waves().size(), plain.waveCount(), "no climb: the file's waves");
+        assertEquals(java.util.List.of(), plain.dropsFor(9));
     }
 }

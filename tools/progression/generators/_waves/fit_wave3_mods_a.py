@@ -9,6 +9,13 @@ Writes each mod's recipe rules, replaced recipes, ledger rows (every row of the 
 fit_wave3_mods_a.json beside this file (every file written, for staging by path). Helpers are fit_wave_1129d's.
 The calls are in docs/progression/DESIGN-CALLS.md, "Mod verdicts, wave 3 mods-a".
 """
+# RETIRED (2026-11-30, #1293): docs/progression/ledger is kept by hand now. A run on 30 Nov stopped midway after rewriting 4 files (151+/164- lines).
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger"), "generators/_waves/fit_wave3_mods_a.py")
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,7 +79,7 @@ def fit_ars_creo(d, idx):
                 notes="Keep. Verb: a moving contraption casts: a drill train's turret breaks or harvests as it goes, "
                 "jars on board feed it, a brazier rides along. Its display sources show jar and turret state on "
                 "Create display boards. Reachable with the first turret (Act 3); it adds no item to gate"),
-            cut_row(AC, f"{AC}:starbuncle_wheel", "Starbuncle Wheel", "block", "create:kinetics (water wheels, "
+            cut_row(AC, f"{AC}:starbuncle_wheel", "Starbuncle Wheel", "block", "create:water_wheel (Create kinetics: water wheels, "
                     "windmills, engines)", "rule 1: a second rotation source (a starbuncle running a wheel); "
                     "Create's own generators make rotation")]
     W.write_rules(AC, remove=[f"{AC}:starbuncle_wheel"], outputs_=[f"{AC}:starbuncle_wheel"])
@@ -248,7 +255,7 @@ CODEX = ("Ars' scribe's table", "codex pages are loot from its cut structures")
 AA_CUT = {  # exact path, or a suffix starting with "_": (replaced_by, why)
     "glyph_mark": TRAVEL, "glyph_recall": TRAVEL, "unstable_reliquary": TRAVEL, "exploration_warp_scroll": TRAVEL,
     "nexus_warp_scroll": TRAVEL, "warp_nexus": TRAVEL, "warp_index": REMOTE, "stabilized_warp_index": REMOTE,
-    "ritual_chunk_loading": ("exile_commons:keeping (Outpost Deeds)", "the pack's one chunk loader is paid upkeep"),
+    "ritual_chunk_loading": ("exile_commons:outpost_deed (chunk keeping)", "the pack's one chunk loader is paid upkeep"),
     "ritual_locate_structure": ("exile:survey_desk maps", "Exploration's maps find places"),
     "wayfinder": ("exile:survey_desk maps", "a structure compass; Exploration's maps find places"),
     "xp_jar": ("Resonance (Liquid Resonance)", "rule 8: no vanilla XP"),

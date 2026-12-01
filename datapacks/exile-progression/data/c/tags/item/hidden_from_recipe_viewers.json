@@ -9274,10 +9274,6 @@
       "required": false
     },
     {
-      "id": "chemlib:arsenic_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:arsenic_sulfide",
       "required": false
     },
@@ -10383,10 +10379,6 @@
     },
     {
       "id": "chemlib:iodine",
-      "required": false
-    },
-    {
-      "id": "chemlib:iodine_dust",
       "required": false
     },
     {
@@ -19710,6 +19702,10 @@
       "required": false
     },
     {
+      "id": "culturaldelights:avocado_sapling",
+      "required": false
+    },
+    {
       "id": "culturaldelights:bamboo_mat",
       "required": false
     },
@@ -19787,6 +19783,10 @@
     },
     {
       "id": "culturaldelights:glow_wine",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemon_sapling",
       "required": false
     },
     {
@@ -22574,7 +22574,35 @@
       "required": false
     },
     {
+      "id": "exile_compat:snuffed",
+      "required": false
+    },
+    {
+      "id": "exile_core:clay_forming",
+      "required": false
+    },
+    {
+      "id": "exile_core:core_regulator",
+      "required": false
+    },
+    {
       "id": "exile_core:factory_wall",
+      "required": false
+    },
+    {
+      "id": "exile_core:hunt_banner",
+      "required": false
+    },
+    {
+      "id": "exile_core:optic_lens",
+      "required": false
+    },
+    {
+      "id": "exile_core:resonance_cell_charged",
+      "required": false
+    },
+    {
+      "id": "exile_core:rubber_seed",
       "required": false
     },
     {
@@ -22582,11 +22610,107 @@
       "required": false
     },
     {
+      "id": "exile_core:servo",
+      "required": false
+    },
+    {
+      "id": "exile_core:test_wand",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:ascent_gate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cast_lock",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:cryopod",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:descent_gate",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:foundry_keeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:gale_orrery_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "required": false
     },
     {
+      "id": "exile_frontier:keeper_seal",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:resident_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:resonance_panel",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:slag_regent_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:tolling_ring_spawn_egg",
+      "required": false
+    },
+    {
       "id": "exile_legends:rat_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:breach",
+      "required": false
+    },
+    {
+      "id": "exile_scp:carbuncle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_scp:composer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:assembly",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:carving",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/spear/blocking",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/spear/broken",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/warhammer/blocking",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:tool/warhammer/broken",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:workpiece",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cinnamon_sapling",
       "required": false
     },
     {
@@ -23290,6 +23414,10 @@
       "required": false
     },
     {
+      "id": "fruitsdelight:bayberry_sapling",
+      "required": false
+    },
+    {
       "id": "fruitsdelight:cranberry",
       "required": false
     },
@@ -23303,6 +23431,50 @@
     },
     {
       "id": "fruitsdelight:durian_helmet",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:durian_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:fig_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lychee_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mangosteen_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:peach_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:persimmon_sapling",
       "required": false
     },
     {
@@ -29546,34 +29718,6 @@
       "required": false
     },
     {
-      "id": "jd_resource_nodes:node_configurator",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_deepslate_emerald_impure",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_deepslate_emerald_normal",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_deepslate_emerald_pure",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_emerald_impure",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_emerald_normal",
-      "required": false
-    },
-    {
-      "id": "jd_resource_nodes:node_emerald_pure",
-      "required": false
-    },
-    {
       "id": "kaleidoscope_cookery:chili_crop",
       "required": false
     },
@@ -35710,18 +35854,6 @@
       "required": false
     },
     {
-      "id": "minetorio:artillery_shell",
-      "required": false
-    },
-    {
-      "id": "minetorio:artillery_targeting_remote",
-      "required": false
-    },
-    {
-      "id": "minetorio:artillery_turret",
-      "required": false
-    },
-    {
       "id": "minetorio:artillery_wagon",
       "required": false
     },
@@ -35898,10 +36030,6 @@
       "required": false
     },
     {
-      "id": "minetorio:construction_robot",
-      "required": false
-    },
-    {
       "id": "minetorio:copper_cable",
       "required": false
     },
@@ -36046,19 +36174,11 @@
       "required": false
     },
     {
-      "id": "minetorio:firearm_magazine",
-      "required": false
-    },
-    {
       "id": "minetorio:flamethrower",
       "required": false
     },
     {
       "id": "minetorio:flamethrower_ammo",
-      "required": false
-    },
-    {
-      "id": "minetorio:flamethrower_turret",
       "required": false
     },
     {
@@ -36071,10 +36191,6 @@
     },
     {
       "id": "minetorio:fusion_reactor_equipment",
-      "required": false
-    },
-    {
-      "id": "minetorio:gate",
       "required": false
     },
     {
@@ -36091,10 +36207,6 @@
     },
     {
       "id": "minetorio:guide_book",
-      "required": false
-    },
-    {
-      "id": "minetorio:gun_turret",
       "required": false
     },
     {
@@ -36150,15 +36262,7 @@
       "required": false
     },
     {
-      "id": "minetorio:land_mine",
-      "required": false
-    },
-    {
       "id": "minetorio:landfill",
-      "required": false
-    },
-    {
-      "id": "minetorio:laser_turret",
       "required": false
     },
     {
@@ -36171,30 +36275,6 @@
     },
     {
       "id": "minetorio:locomotive",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_active_provider",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_buffer",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_passive_provider",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_requester",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_chest_storage",
-      "required": false
-    },
-    {
-      "id": "minetorio:logistic_robot",
       "required": false
     },
     {
@@ -36290,10 +36370,6 @@
       "required": false
     },
     {
-      "id": "minetorio:piercing_rounds_magazine",
-      "required": false
-    },
-    {
       "id": "minetorio:piercing_shotgun_shell",
       "required": false
     },
@@ -36362,10 +36438,6 @@
       "required": false
     },
     {
-      "id": "minetorio:radar",
-      "required": false
-    },
-    {
       "id": "minetorio:rail",
       "required": false
     },
@@ -36379,14 +36451,6 @@
     },
     {
       "id": "minetorio:rail_signal",
-      "required": false
-    },
-    {
-      "id": "minetorio:repair_pack",
-      "required": false
-    },
-    {
-      "id": "minetorio:roboport",
       "required": false
     },
     {
@@ -36527,10 +36591,6 @@
     },
     {
       "id": "minetorio:stone_furnace",
-      "required": false
-    },
-    {
-      "id": "minetorio:stone_wall",
       "required": false
     },
     {
@@ -50442,6 +50502,634 @@
       "required": false
     },
     {
+      "id": "terra_curio:aglet",
+      "required": false
+    },
+    {
+      "id": "terra_curio:amber_horseshoe_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:ambhipian_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:ancient_chisel",
+      "required": false
+    },
+    {
+      "id": "terra_curio:angler_earring",
+      "required": false
+    },
+    {
+      "id": "terra_curio:ankh_charm",
+      "required": false
+    },
+    {
+      "id": "terra_curio:ankh_shield",
+      "required": false
+    },
+    {
+      "id": "terra_curio:anklet_of_the_wind",
+      "required": false
+    },
+    {
+      "id": "terra_curio:architect_gizmo_pack",
+      "required": false
+    },
+    {
+      "id": "terra_curio:arctic_diving_gear",
+      "required": false
+    },
+    {
+      "id": "terra_curio:avenger_emblem",
+      "required": false
+    },
+    {
+      "id": "terra_curio:balloon_pufferfish",
+      "required": false
+    },
+    {
+      "id": "terra_curio:band_of_regeneration",
+      "required": false
+    },
+    {
+      "id": "terra_curio:base_point",
+      "required": false
+    },
+    {
+      "id": "terra_curio:bee_cloak",
+      "required": false
+    },
+    {
+      "id": "terra_curio:berserkers_glove",
+      "required": false
+    },
+    {
+      "id": "terra_curio:bezoar",
+      "required": false
+    },
+    {
+      "id": "terra_curio:black_belt",
+      "required": false
+    },
+    {
+      "id": "terra_curio:blindfold",
+      "required": false
+    },
+    {
+      "id": "terra_curio:blizzard_in_a_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:blizzard_in_a_bottle",
+      "required": false
+    },
+    {
+      "id": "terra_curio:blue_horseshoe_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:brick_layer",
+      "required": false
+    },
+    {
+      "id": "terra_curio:bundle_of_balloons",
+      "required": false
+    },
+    {
+      "id": "terra_curio:bundle_of_horseshoe_balloons",
+      "required": false
+    },
+    {
+      "id": "terra_curio:celestial_shell",
+      "required": false
+    },
+    {
+      "id": "terra_curio:celestial_starboard",
+      "required": false
+    },
+    {
+      "id": "terra_curio:celestial_stone",
+      "required": false
+    },
+    {
+      "id": "terra_curio:cell_phone",
+      "required": false
+    },
+    {
+      "id": "terra_curio:climbing_claws",
+      "required": false
+    },
+    {
+      "id": "terra_curio:cloud_in_a_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:cloud_in_a_bottle",
+      "required": false
+    },
+    {
+      "id": "terra_curio:cobalt_shield",
+      "required": false
+    },
+    {
+      "id": "terra_curio:compass",
+      "required": false
+    },
+    {
+      "id": "terra_curio:copper_watch",
+      "required": false
+    },
+    {
+      "id": "terra_curio:cross_necklace",
+      "required": false
+    },
+    {
+      "id": "terra_curio:demon_heart",
+      "required": false
+    },
+    {
+      "id": "terra_curio:depth_meter",
+      "required": false
+    },
+    {
+      "id": "terra_curio:destroyer_emblem",
+      "required": false
+    },
+    {
+      "id": "terra_curio:detoxification_capsule",
+      "required": false
+    },
+    {
+      "id": "terra_curio:diving_gear",
+      "required": false
+    },
+    {
+      "id": "terra_curio:diving_helmet",
+      "required": false
+    },
+    {
+      "id": "terra_curio:dunerider_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:energy_bar",
+      "required": false
+    },
+    {
+      "id": "terra_curio:everlasting",
+      "required": false
+    },
+    {
+      "id": "terra_curio:explorers_equipment",
+      "required": false
+    },
+    {
+      "id": "terra_curio:extendo_grip",
+      "required": false
+    },
+    {
+      "id": "terra_curio:eye_of_the_golem",
+      "required": false
+    },
+    {
+      "id": "terra_curio:fairy_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:fart_in_a_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:fart_in_a_jar",
+      "required": false
+    },
+    {
+      "id": "terra_curio:fast_clock",
+      "required": false
+    },
+    {
+      "id": "terra_curio:feral_claws",
+      "required": false
+    },
+    {
+      "id": "terra_curio:fire_gauntlet",
+      "required": false
+    },
+    {
+      "id": "terra_curio:fish_finder",
+      "required": false
+    },
+    {
+      "id": "terra_curio:fishermans_pocket_guide",
+      "required": false
+    },
+    {
+      "id": "terra_curio:flashlight",
+      "required": false
+    },
+    {
+      "id": "terra_curio:flipper",
+      "required": false
+    },
+    {
+      "id": "terra_curio:flurry_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:flying_carpet",
+      "required": false
+    },
+    {
+      "id": "terra_curio:frog_flipper",
+      "required": false
+    },
+    {
+      "id": "terra_curio:frog_gear",
+      "required": false
+    },
+    {
+      "id": "terra_curio:frog_leg",
+      "required": false
+    },
+    {
+      "id": "terra_curio:frog_webbing",
+      "required": false
+    },
+    {
+      "id": "terra_curio:frostspark_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:frozen_shield",
+      "required": false
+    },
+    {
+      "id": "terra_curio:goblin_tech",
+      "required": false
+    },
+    {
+      "id": "terra_curio:gold_watch",
+      "required": false
+    },
+    {
+      "id": "terra_curio:gps",
+      "required": false
+    },
+    {
+      "id": "terra_curio:green_horseshoe_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:hand_drill",
+      "required": false
+    },
+    {
+      "id": "terra_curio:hand_of_creation",
+      "required": false
+    },
+    {
+      "id": "terra_curio:hand_warmer",
+      "required": false
+    },
+    {
+      "id": "terra_curio:hermes_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:hero_shield",
+      "required": false
+    },
+    {
+      "id": "terra_curio:hive_pack",
+      "required": false
+    },
+    {
+      "id": "terra_curio:holy_water",
+      "required": false
+    },
+    {
+      "id": "terra_curio:honey_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:icon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:jellyfish_diving_gear",
+      "required": false
+    },
+    {
+      "id": "terra_curio:lava_charm",
+      "required": false
+    },
+    {
+      "id": "terra_curio:lava_waders",
+      "required": false
+    },
+    {
+      "id": "terra_curio:lightning_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:magic_mirror",
+      "required": false
+    },
+    {
+      "id": "terra_curio:magic_quiver",
+      "required": false
+    },
+    {
+      "id": "terra_curio:magiluminescence",
+      "required": false
+    },
+    {
+      "id": "terra_curio:magma_skull",
+      "required": false
+    },
+    {
+      "id": "terra_curio:magma_stone",
+      "required": false
+    },
+    {
+      "id": "terra_curio:master_ninja_gear",
+      "required": false
+    },
+    {
+      "id": "terra_curio:mechanical_glove",
+      "required": false
+    },
+    {
+      "id": "terra_curio:molten_charm",
+      "required": false
+    },
+    {
+      "id": "terra_curio:molten_quiver",
+      "required": false
+    },
+    {
+      "id": "terra_curio:molten_skull_rose",
+      "required": false
+    },
+    {
+      "id": "terra_curio:moon_shell",
+      "required": false
+    },
+    {
+      "id": "terra_curio:moon_stone",
+      "required": false
+    },
+    {
+      "id": "terra_curio:nutrient_solution",
+      "required": false
+    },
+    {
+      "id": "terra_curio:obsidian_horseshoe",
+      "required": false
+    },
+    {
+      "id": "terra_curio:obsidian_rose",
+      "required": false
+    },
+    {
+      "id": "terra_curio:obsidian_shield",
+      "required": false
+    },
+    {
+      "id": "terra_curio:obsidian_skull",
+      "required": false
+    },
+    {
+      "id": "terra_curio:obsidian_skull_rose",
+      "required": false
+    },
+    {
+      "id": "terra_curio:obsidian_water_walking_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:panic_necklace",
+      "required": false
+    },
+    {
+      "id": "terra_curio:pda",
+      "required": false
+    },
+    {
+      "id": "terra_curio:pink_horseshoe_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:platinum_watch",
+      "required": false
+    },
+    {
+      "id": "terra_curio:portable_cement_mixer",
+      "required": false
+    },
+    {
+      "id": "terra_curio:power_glove",
+      "required": false
+    },
+    {
+      "id": "terra_curio:ranger_emblem",
+      "required": false
+    },
+    {
+      "id": "terra_curio:recon_scope",
+      "required": false
+    },
+    {
+      "id": "terra_curio:rek_3000",
+      "required": false
+    },
+    {
+      "id": "terra_curio:rifle_scope",
+      "required": false
+    },
+    {
+      "id": "terra_curio:rocket_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sailfish_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sandstorm_in_a_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sandstorm_in_a_bottle",
+      "required": false
+    },
+    {
+      "id": "terra_curio:searchlight",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sextant",
+      "required": false
+    },
+    {
+      "id": "terra_curio:shackle",
+      "required": false
+    },
+    {
+      "id": "terra_curio:shark_tooth_necklace",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sharkron_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:shield_of_cthulhu",
+      "required": false
+    },
+    {
+      "id": "terra_curio:shiny_red_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:shoe_spikes",
+      "required": false
+    },
+    {
+      "id": "terra_curio:shot_put",
+      "required": false
+    },
+    {
+      "id": "terra_curio:silver_watch",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sniper_scope",
+      "required": false
+    },
+    {
+      "id": "terra_curio:soaring_insignia",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sorcerer_emblem",
+      "required": false
+    },
+    {
+      "id": "terra_curio:spectre_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:stalkers_quiver",
+      "required": false
+    },
+    {
+      "id": "terra_curio:star",
+      "required": false
+    },
+    {
+      "id": "terra_curio:star_veil",
+      "required": false
+    },
+    {
+      "id": "terra_curio:step_stool",
+      "required": false
+    },
+    {
+      "id": "terra_curio:stinger_necklace",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sun_stone",
+      "required": false
+    },
+    {
+      "id": "terra_curio:sweetheart_necklace",
+      "required": false
+    },
+    {
+      "id": "terra_curio:tabi",
+      "required": false
+    },
+    {
+      "id": "terra_curio:terraspark_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:the_plan",
+      "required": false
+    },
+    {
+      "id": "terra_curio:tiger_climbing_gear",
+      "required": false
+    },
+    {
+      "id": "terra_curio:tin_watch",
+      "required": false
+    },
+    {
+      "id": "terra_curio:titan_glove",
+      "required": false
+    },
+    {
+      "id": "terra_curio:toolbelt",
+      "required": false
+    },
+    {
+      "id": "terra_curio:toolbox",
+      "required": false
+    },
+    {
+      "id": "terra_curio:treasure_magnet",
+      "required": false
+    },
+    {
+      "id": "terra_curio:trifold_map",
+      "required": false
+    },
+    {
+      "id": "terra_curio:tsunami_in_a_bottle",
+      "required": false
+    },
+    {
+      "id": "terra_curio:tungsten_watch",
+      "required": false
+    },
+    {
+      "id": "terra_curio:vitamins",
+      "required": false
+    },
+    {
+      "id": "terra_curio:warrior_emblem",
+      "required": false
+    },
+    {
+      "id": "terra_curio:water_walking_boots",
+      "required": false
+    },
+    {
+      "id": "terra_curio:weather_radio",
+      "required": false
+    },
+    {
+      "id": "terra_curio:white_horseshoe_balloon",
+      "required": false
+    },
+    {
+      "id": "terra_curio:workshop",
+      "required": false
+    },
+    {
+      "id": "terra_curio:worm_scarf",
+      "required": false
+    },
+    {
+      "id": "terra_curio:yellow_horseshoe_balloon",
+      "required": false
+    },
+    {
       "id": "tfmg:accumulator",
       "required": false
     },
@@ -52823,6 +53511,270 @@
     },
     {
       "id": "toms_storage:wireless_terminal",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:bamboo_basket_covered",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:big_wooden_spoon_filled",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cheese_slice",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_blossom",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_curd_block",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cherry_iron_knife",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:crimson_crystal_ingot",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:crimson_crystal_knife",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:curd_block",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cyan_crystal_ingot",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cyan_crystal_knife",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:enchanted_golden_crystal_crabapple",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:mud_stove",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:mud_stove_on",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:pottery_bowl",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:pottery_cooking_pot",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:sniffer_eggshell_knife",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:sniffer_eggshell_slice",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:antler_bow",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_0",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_1",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:antler_bow_pulling_2",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:aurora_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:aurora_milkshake",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:book",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage1",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage2",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:chaos_ink_drink_stage3",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:copper_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:delicious_in_maze",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:essence_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:fiery_cooking_pot",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:fiery_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:glacier_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:glacier_ice_tea",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:glacier_milkshake",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:gold_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ice_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:iron_berry_jelly",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_leaves",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_log",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_sapling",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:knightmetal_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:maze_stove",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:naga_chip",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:nether_berry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:overworld_berry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:phytochemical_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:phytochemical_milkshake",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:plate_of_delicious_in_maze",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:rainbow_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:raw_metal_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:refreshing_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:steeleaf_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:teardrop_sword",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:torchberry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:torchberry_milkshake",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:twilight_ice_cream",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:twilight_spring",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:wrought_iron_sword",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:wrought_iron_sword_base",
       "required": false
     },
     {

@@ -5,6 +5,13 @@
 # structure's chest loot with them, by ring and dimension, and is the one writer of those tables.
 """Bosses family: write act-appropriate loot table overrides, recipe removals and rewrites, and biome tags into
 datapacks/exile-progression. Run from anywhere; writes into the repo. Re-runnable (overwrites its own files)."""
+# RETIRED (2026-11-30, #1293): datapacks/exile-progression/data is kept by hand now. Cataclysm left the pack; it no longer runs.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+if __name__ == "__main__":  # importing it for its tables stays allowed
+    _retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "datapacks/exile-progression/data"), "generators/bosses/gen_loot.py")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
 from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
@@ -123,7 +130,31 @@ def load_ledger(progression_dir):
         for e in json.load(open(f)).get("entries", []):
             if isinstance(e.get("act"), int):
                 LEDGER[e["id"]] = (e["act"], e.get("change", "keep"))
+    load_merges(os.path.join(REPO, "docs", "progression", "ledger"))
     return LEDGER
+
+# Ledger merges a table rolls the owner for (item id -> owner id), read from the ledger CSVs by load_merges(). Only the
+# mods in LOOT_MERGE_MODS: a merge into a different grade (Sophisticated Backpacks' gold backpack into the diamond one)
+# would change a chest's worth, so a mod joins the list once its merges are checked as loot. The owner then meets the
+# same rules as any item (cut, later act). Terra Curio's duplicates of Artifacts and Tide (#1298). Checked as loot
+# (#1304): Kaleidoscope Cookery's and Wok and Bowl's crops go to the Farmer's Delight / Expanded Delight / Farm and
+# Charm crop of the same act (0); Eternal Nether's warped ender pearl (Act 5) to the ender pearl (Act 1). Minecraft's
+# one item merge, the cauldron, goes to exile_core:cauldron, Act 1 like it (its ledger row, #1309).
+# Left off: sophisticatedbackpacks (copper -> iron backpack, Act 4; gold -> diamond, Act 7: a grade up in the outer
+# rings); immersiveengineering, neovitae, superbwarfare (their owners are c: tags, which
+# Almost Unified's loot_unification already applies, and a tag owner would skip the later-act rule).
+LOOT_MERGE_MODS = {"terra_curio", "kaleidoscope_cookery", "wok_and_bowl", "eternalnether", "minecraft"}
+LEDGER_MERGE = {}
+ITEM_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
+
+def load_merges(ledger_dir):
+    import csv, glob as _glob
+    for f in sorted(_glob.glob(os.path.join(ledger_dir, "*.csv"))):
+        for r in csv.DictReader(open(f, newline="", encoding="utf-8")):
+            owner = (r.get("replaced_by") or "").strip()
+            if r.get("change") == "merge" and r.get("mod") in LOOT_MERGE_MODS and ITEM_ID.fullmatch(owner):
+                LEDGER_MERGE[r["item"]] = owner
+    return LEDGER_MERGE
 
 def is_cut(i):
     return LEDGER.get(i, (0, ""))[1] == "cut"
@@ -208,6 +239,10 @@ def rewrite_entry(e, ctx):
     if i in MERGE:
         kind, val = MERGE[i]; ctx.changes.append("merge " + i)
         return mk(kind, val, w, c)
+    if i in LEDGER_MERGE:  # the owner takes the slot, then meets the rules below like any item
+        ctx.changes.append("merge " + i)
+        i = e["name"] = LEDGER_MERGE[i]
+        ns, p = i.split(":", 1)
     if is_gear(i):
         ctx.k += 1; ctx.changes.append("gear " + i)
         return sig_entry(ctx.act, w, ctx.k, (1, 2))

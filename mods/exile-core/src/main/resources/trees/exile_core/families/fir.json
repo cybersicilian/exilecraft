@@ -1,0 +1,11 @@
+{
+  "only_if_loaded": "bloomingnature",
+  "common_species": "exile_core:fir",
+  "common_leaves": "exile_core:fir",
+  "primitive_log": "bloomingnature:fir_log",
+  "max_branch_radius": 16,
+  "lang_overrides": {
+    "branch": "Fir Tree"
+  },
+  "primitive_stripped_log": "bloomingnature:stripped_fir_log"
+}

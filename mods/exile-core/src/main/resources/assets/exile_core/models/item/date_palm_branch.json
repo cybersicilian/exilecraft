@@ -1,0 +1,7 @@
+{
+  "parent": "dynamictrees:item/branch",
+  "textures": {
+    "bark": "spawn:block/date_log",
+    "rings": "spawn:block/date_log_top"
+  }
+}

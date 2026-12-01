@@ -5,6 +5,12 @@ import com.mojang.serialization.MapCodec;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import javax.annotation.Nullable;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.Level;
@@ -33,6 +39,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class ResonanceCoil extends BaseEntityBlock {
     public static final MapCodec<ResonanceCoil> CODEC = simpleCodec(ResonanceCoil::new);
+    static final String OUTPUT = "arcana.resonance_output";
 
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
@@ -68,6 +75,15 @@ public final class ResonanceCoil extends BaseEntityBlock {
 
     @Override
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+
+    /** The builder's Arcana draws more FE from each mB (#1266, {@code arcana.resonance_output}). */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (placer instanceof ServerPlayer p && !(p instanceof FakePlayer) && level.getBlockEntity(pos) instanceof ResonanceCoilBlockEntity be) {
+            be.attune(ExileSkills.bonus(p, OUTPUT));
+        }
+    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new ResonanceCoilBlockEntity(pos, state); }

@@ -1,18 +1,21 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.infrastructure.config.AllConfigs;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -23,6 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -35,10 +39,13 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *   <li><b>Field Repair</b> (30): a wrench click on the spot a machine popped from (the face next to it) puts the
  *       machine back as it was, taking the parts it dropped from the ground nearby or from your pack, so no new part is
  *       needed. The first repair at each spot pays Engineering ({@link com.cybersicilian.exile.rules.EngineeringLedger#repair}).
- *       If the network still spins it too fast, Create pops it again.</li>
+ *       If the network still spins it too fast, Create pops it again. Parts gone: a ghost of each part over the spot.</li>
  *   <li><b>Overclock</b> (50): a wrench in the off hand (main hand empty) on a kinetic block marks it, one per player
  *       (a new mark moves it; the same block again clears it). Create's over-speed pop is skipped where the marked
- *       block is one of the two meeting, and its stress impact doubles (mixins under {@code mixin.compat.create}).</li>
+ *       block is one of the two meeting, and its stress impact doubles (mixins under {@code mixin.compat.create}).
+ *       Marking it hisses sparks; clearing it sighs smoke. Between toggles the mark shows on the machine itself
+ *       ({@link #secondly}, #1303): a spark now and then while it turns, sparks and a wisp of smoke while it turns past
+ *       the limit, nothing while it stands still.</li>
  * </ul>
  */
 public final class MachineWrench {
@@ -48,6 +55,9 @@ public final class MachineWrench {
     static final double REPAIR_XP = 2;
     /** How far from the spot a dropped part may lie and still be picked back up. */
     static final double PARTS_REACH = 4;
+
+    /** How far (blocks) from a player an overclocked machine's strain shows. */
+    static final int STRAIN_REACH = 24;
 
     /** What a put-back did. */
     public enum PutBack { NOTHING_BROKEN, PARTS_GONE, DONE }
@@ -78,7 +88,7 @@ public final class MachineWrench {
         if (!ExileSkills.has(p, FIELD_REPAIR)) return false;
         Optional<BlockState> state = CreateBreaks.get(level).broken(spot, level.getGameTime()).map(CreateBreaks.Broken::state);
         PutBack r = putBack(p, level, spot);
-        if (r == PutBack.PARTS_GONE) p.displayClientMessage(Component.translatable("message.exile_core.field_repair.parts_gone"), true);
+        if (r == PutBack.PARTS_GONE) Cue.want(p, Block.getDrops(state.orElseThrow(), level, spot, null), spot);   // a ghost of each part
         if (r == PutBack.DONE) {
             MachineXpTable.Machine m = MachineXpTable.INSTANCE.get(BuiltInRegistries.BLOCK.getKey(state.orElseThrow().getBlock()));
             double xp = MachineBuilding.ledger(p).repair(MachineBuilding.positionKey(level, spot), m != null && m.build() > 0 ? m.build() : REPAIR_XP);
@@ -144,12 +154,45 @@ public final class MachineWrench {
         }
         if (!clear) here.setOverclock(p.getUUID(), pos);
         refreshStress(level, pos);
-        p.displayClientMessage(Component.translatable(clear ? "message.exile_core.overclock.off" : "message.exile_core.overclock.on"), true);
+        Vec3 at = Vec3.atCenterOf(pos);   // a governor let go (a hiss of sparks), or set back (a sigh of smoke)
+        if (clear) Cue.burst(level, at, SoundEvents.PISTON_CONTRACT, 0.6f, 0.7f, ParticleTypes.SMOKE, 6);
+        else Cue.burst(level, at, SoundEvents.PISTON_EXTEND, 0.6f, 1.6f, ParticleTypes.ELECTRIC_SPARK, 10);
         return true;
     }
 
+    /** How an overclocked machine shows its mark (#1303): not marked, standing still, turning, or past Create's limit. */
+    public enum Strain { NONE, STILL, TURNING, OVER }
+
+    /** The strain of the machine at {@code pos}: {@link Strain#NONE} unless it is a loaded, overclocked kinetic block. */
+    public static Strain strain(ServerLevel level, BlockPos pos) {
+        if (!level.isLoaded(pos) || !CreateBreaks.overclocked(level, pos) || !(level.getBlockEntity(pos) instanceof KineticBlockEntity k)) {
+            return Strain.NONE;
+        }
+        float speed = Math.abs(k.getSpeed());
+        if (speed == 0) return Strain.STILL;
+        return speed > AllConfigs.server().kinetics.maxRotationSpeed.get() ? Strain.OVER : Strain.TURNING;
+    }
+
+    /**
+     * Once a second per player ({@link Diagnose}'s tick): each overclocked machine within {@value #STRAIN_REACH} blocks
+     * shows its mark to them, from the marks the server already keeps, so nothing is sent per tick: a spark every other
+     * second or so while it turns, a shower of sparks and a wisp of smoke while it turns past the limit.
+     */
+    static void secondly(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        for (BlockPos pos : CreateBreaks.get(level).marks()) {
+            if (!pos.closerThan(p.blockPosition(), STRAIN_REACH)) continue;
+            Strain s = strain(level, pos);
+            if (s == Strain.NONE || s == Strain.STILL || s == Strain.TURNING && level.random.nextBoolean()) continue;
+            double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
+            boolean over = s == Strain.OVER;
+            level.sendParticles(p, ParticleTypes.ELECTRIC_SPARK, false, x, y, z, over ? 4 : 1, 0.35, 0.35, 0.35, 0.05);
+            if (over) level.sendParticles(p, ParticleTypes.SMOKE, false, x, y + 0.45, z, 1, 0.15, 0.05, 0.15, 0.01);
+        }
+    }
+
     /** Tells the block's network its stress impact changed (Overclock doubles it). */
-    static void refreshStress(Level level, BlockPos pos) {
+    public static void refreshStress(Level level, BlockPos pos) {
         if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof KineticBlockEntity k && k.hasNetwork()) {
             k.getOrCreateNetwork().updateStressFor(k, k.calculateStressApplied());
         }

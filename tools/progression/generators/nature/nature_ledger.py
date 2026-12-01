@@ -1,3 +1,9 @@
+# RETIRED (2026-11-30, #1293): docs/progression/ledger/nature.csv is kept by hand now. A run dropped about 900 of its rows.
+# Kept as a record of how the output was first made; --force-overwrite runs it anyway (then read the diff).
+import os as _gos, sys as _gsys  # noqa: E402
+_gsys.path.insert(0, _gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../.."))
+from ledger_rows import retire as _retire  # noqa: E402
+_retire(_gos.path.join(_gos.path.dirname(_gos.path.abspath(__file__)), "../../../..", "docs/progression/ledger/nature.csv"), "generators/nature/nature_ledger.py")
 import csv
 import os
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../../docs/progression/ledger/nature.csv")

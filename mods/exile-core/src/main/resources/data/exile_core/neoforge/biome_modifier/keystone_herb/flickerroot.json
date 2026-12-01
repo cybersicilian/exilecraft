@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_core:keystone_herb/flickerroot",
+  "features": "exile_core:keystone_herb/flickerroot",
+  "step": "vegetal_decoration"
+}

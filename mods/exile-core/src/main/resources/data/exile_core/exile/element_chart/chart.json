@@ -1,0 +1,223 @@
+{
+  "_comment": "The Chemist's Chart and the flame test (#1122, docs/progression/chemistry-early.md \u00a72; Java: chemistry/ElementChartData, rules: chemistry/ElementChart). canonical: items whose first obtaining isolates the element (fills its square, pays isolate_xp once); flame: further dusts and crystals the bench hearth's flame names it from (canonical forms burn too); glimpse: items whose flame shows a Starfall element not yet isolated as a question mark; colour: the flame's colour (RRGGBB), else particle: a plain vanilla particle for a flame with no colour (carbon glows, silver's button flashes, mercury fumes, phosphorus glows, gold burns plain); salt: the alchemy_ingredients row whose fully ground landing clears brew-map fog (patch_radius map units) once the element is isolated; skill: what isolating and the first flame train (default chemistry). Ids and tags that name nothing are skipped: exile_core:starglass_shard waits for #948, and the six Starfall elements get canonical forms when they are registered.",
+  "isolate_xp": 50,
+  "flame_xp": 8,
+  "patch_radius": 2.5,
+  "elements": {
+    "C": {
+      "canonical": [
+        "minecraft:charcoal"
+      ],
+      "flame": [
+        "minecraft:coal",
+        "#c:dusts/coal",
+        "#c:dusts/charcoal"
+      ],
+      "particle": "minecraft:small_flame",
+      "salt": "charcoal"
+    },
+    "Cu": {
+      "canonical": [
+        "minecraft:copper_ingot"
+      ],
+      "flame": [
+        "#c:dusts/copper",
+        "chemlib:copper_carbonate_dust"
+      ],
+      "colour": "2FBF9A",
+      "salt": "verdigris"
+    },
+    "Ca": {
+      "canonical": [
+        "chemlib:calcium_oxide_dust"
+      ],
+      "flame": [
+        "chemlib:calcium_hydroxide_dust",
+        "chemlib:calcium_carbonate_dust",
+        "chemlib:hydroxylapatite",
+        "minecraft:bone_meal"
+      ],
+      "colour": "FF5A1F",
+      "salt": "quicklime"
+    },
+    "K": {
+      "canonical": [
+        "chemlib:potassium_carbonate_dust"
+      ],
+      "flame": [
+        "chemlib:potassium_hydroxide_dust",
+        "#c:dusts/ash"
+      ],
+      "colour": "C8A2E8",
+      "salt": "potash"
+    },
+    "Na": {
+      "canonical": [
+        "exile_core:sea_salt",
+        "exile_core:rock_salt",
+        "chemlib:sodium_chloride_dust"
+      ],
+      "flame": [
+        "#c:dusts/salt"
+      ],
+      "colour": "FFD21F"
+    },
+    "S": {
+      "canonical": [
+        "chemlib:sulfur_dust"
+      ],
+      "flame": [
+        "#c:dusts/sulfur"
+      ],
+      "colour": "3A6BFF",
+      "salt": "sulfur"
+    },
+    "N": {
+      "canonical": [
+        "exile_core:saltpeter",
+        "chemlib:potassium_nitrate_dust"
+      ],
+      "flame": [
+        "#c:dusts/saltpeter"
+      ],
+      "colour": "C8A2E8"
+    },
+    "Fe": {
+      "canonical": [
+        "minecraft:iron_ingot"
+      ],
+      "flame": [
+        "#c:dusts/iron",
+        "chemlib:iron_oxide_dust"
+      ],
+      "colour": "FFC040",
+      "salt": "magnetite_dust"
+    },
+    "Sn": {
+      "canonical": [
+        "#c:ingots/tin"
+      ],
+      "flame": [
+        "#c:dusts/tin"
+      ],
+      "colour": "A8D0FF"
+    },
+    "Ag": {
+      "canonical": [
+        "chemlib:silver_nugget",
+        "#c:nuggets/silver",
+        "#c:ingots/silver"
+      ],
+      "flame": [
+        "#c:dusts/silver"
+      ],
+      "particle": "minecraft:flash"
+    },
+    "Hg": {
+      "canonical": [
+        "chemlib:mercury"
+      ],
+      "particle": "minecraft:white_smoke",
+      "salt": "mercury"
+    },
+    "Pb": {
+      "canonical": [
+        "#c:ingots/lead"
+      ],
+      "flame": [
+        "#c:dusts/lead",
+        "chemlib:lead_oxide_dust"
+      ],
+      "colour": "A8D0FF",
+      "salt": "litharge"
+    },
+    "P": {
+      "canonical": [
+        "chemlib:phosphorus_dust"
+      ],
+      "particle": "minecraft:glow",
+      "salt": "phosphorus"
+    },
+    "Au": {
+      "canonical": [
+        "minecraft:gold_ingot"
+      ],
+      "flame": [
+        "#c:dusts/gold",
+        "minecraft:gold_nugget"
+      ],
+      "particle": "minecraft:flame"
+    },
+    "Rs": {
+      "fantasy": true,
+      "canonical": [],
+      "glimpse": [
+        "exile_core:starglass_shard"
+      ],
+      "colour": "8A6CFF",
+      "skill": [
+        "arcana",
+        "chemistry"
+      ]
+    },
+    "Tn": {
+      "fantasy": true,
+      "canonical": [],
+      "colour": "8A6CFF",
+      "skill": [
+        "arcana",
+        "chemistry"
+      ]
+    },
+    "Py": {
+      "fantasy": true,
+      "canonical": [],
+      "colour": "8A6CFF",
+      "skill": [
+        "arcana",
+        "chemistry"
+      ]
+    },
+    "Fg": {
+      "fantasy": true,
+      "canonical": [],
+      "colour": "8A6CFF",
+      "skill": [
+        "arcana",
+        "chemistry"
+      ]
+    },
+    "Px": {
+      "fantasy": true,
+      "canonical": [],
+      "colour": "8A6CFF",
+      "skill": [
+        "arcana",
+        "chemistry"
+      ]
+    },
+    "Nl": {
+      "fantasy": true,
+      "canonical": [],
+      "colour": "8A6CFF",
+      "skill": [
+        "arcana",
+        "chemistry"
+      ]
+    },
+    "I": {
+      "canonical": [
+        "chemlib:iodine_dust"
+      ],
+      "particle": "minecraft:witch",
+      "salt": "iodine"
+    },
+    "As": {
+      "canonical": [
+        "chemlib:arsenic_dust"
+      ],
+      "colour": "8FB8FF",
+      "salt": "arsenic"
+    }
+  }
+}

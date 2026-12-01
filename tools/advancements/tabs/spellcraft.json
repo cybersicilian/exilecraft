@@ -4,7 +4,7 @@
   "title": "Spellcraft",
   "description": "Words that do things when spoken right. Scrolls first, then a book of my own.",
   "icon": "irons_spellbooks:scroll",
-  "background": "minecraft:textures/block/amethyst_block.png",
+  "background": "exile_core:textures/gui/advancements/backgrounds/spellcraft.png",
   "opens": [
     {
       "kind": "have",

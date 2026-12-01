@@ -40,7 +40,9 @@ Built in Exile Core (#1291): `compat/irons/LodestonePortal` writes the binding a
 frame glows and teleports as it does for a spell-linked pair, and one mixin (`mixin/compat/irons/PortalFrameCrossingMixin`)
 asks it before each crossing. The far end is the first free spot beside the lodestone (its four sides, then its top).
 A missing lodestone is noticed when someone tries to cross: the frame then goes dark. A frame bound to a lodestone in
-its own dimension is refused, because Iron's Portal spell already links frames there. `LodestonePortalGameTest` covers
+its own dimension is refused, because Iron's Portal spell already links frames there. Binding rings the lodestone
+compass's lock with a swirl of portal motes; a refusal knocks at the frame (a short pool also shows a dial of how much
+of the toll you hold), and the Ledger's Notes say why once (`exile/hints/lodestone_portal.json`, #1300). `LodestonePortalGameTest` covers
 the four cases (unrun while agent test runs are on hold).
 
 ## Road 3: ship yourself in a spatial cell (tech, built)

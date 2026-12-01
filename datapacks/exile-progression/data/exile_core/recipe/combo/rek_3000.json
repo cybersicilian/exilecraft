@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terra_curio"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/rek_3000",
+  "parts": [
+    "terra_curio:radar",
+    "terra_curio:life_form_analyzer",
+    "terra_curio:tally_counter"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:copper_coin"
+    },
+    {
+      "tag": "c:plates/brass"
+    }
+  ]
+}

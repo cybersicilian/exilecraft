@@ -160,7 +160,7 @@ function coverPage() {
       <div class="cv-title gilt">${esc(D.meta.title.replace(/^The\s+/i, ""))}</div>
       <div class="cv-sub gilt">${esc(cap(D.meta.subtitle))}</div>
       <div class="cv-emblem gilt" style="color:#e9be45">${EMBLEM("#e9be45")}</div>
-      <div class="cv-foot gilt">Friendsgiving · MMXXVII</div>
+      <div class="cv-foot gilt">Exilecraft · BC27</div>
       <div class="cv-open">Turn the cover to begin</div>
     </div>`);
   p.dataset.kind = "cover";
