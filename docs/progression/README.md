@@ -7,7 +7,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 
 - `ledger/<family>.csv`: the rows, one file per mod family (below).
 - `cuts.md`: every cut and merge, one line each, with what replaces it (generated).
-- `design-calls.md`: the calls that need Ian, each with the default we applied (collected from the families).
+- `DESIGN-CALLS.md`: the calls that need Ian, each with the default we applied (collected from the families); long topics have their own `design-calls-*.md`. The 1 Dec tightening pass's defaults are in [design-calls-tightening-1201.md](design-calls-tightening-1201.md), and its plan and scoreboard in [TIGHTENING.md](TIGHTENING.md).
 - `families/<family>.md`: each family's notes: what was checked, what the data pack and configs change, open issues.
 - `map/`: the progression map, one page showing acts, bosses, classes, magic, materials, the matrix's subsystems and links, the weave and a ledger search. `python3 tools/progression/progression_map.py` regenerates its data from the files here (`--check` fails when stale; `build.py --write` writes it too and `build.py --check` fails when it is stale, as CI runs, #1294); serve the folder (`progression-map` in `.claude/launch.json`) to view it. Published: https://claude.ai/artifact/PmKgtEUTLQWFDaAyuYXzqU
 - `ladder/<pillar>.json`: the tier ladder, one cell per pillar and act (0 to 10): the new verb, the materials that do it (each for its role), the gate and the subsystems that deliver it, with a status (built, wired, designed). `tools/progression/check_ladder.py` fails on an empty cell or a live material with no job, and writes `ladder.md`. Schema in `ladder/README.md`.
