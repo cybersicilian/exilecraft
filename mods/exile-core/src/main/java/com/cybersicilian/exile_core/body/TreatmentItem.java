@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.Treatments.Treatment;
@@ -61,6 +62,7 @@ public final class TreatmentItem extends Item {
             Cue.no(healer, patient.position().add(0, 1, 0));
             return;
         }
+        ExileHints.fire(healer, "exile_core:limb_treated", stack);   // the progression's "Patched up"
         stack.consume(1, healer);
         // the wrap goes on: a soft cloth sound; the part shows bandaged or splinted on the patient's body figure
         patient.level().playSound(null, patient.blockPosition(), net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(),

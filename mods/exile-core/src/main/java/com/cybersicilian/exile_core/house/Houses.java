@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.house;
 
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.HouseScan;
 import com.cybersicilian.exile.rules.Pos;
@@ -235,6 +236,9 @@ public final class Houses {
         }
         if (owner == null) return;
         setScore(owner, h.score);
+        for (HouseData.Room r : h.rooms) {   // a typed room, every scan (state, not an event: never count it)
+            if (!r.source().equals("pending")) ExileHints.fire(owner, "exile_core:room", r.type());
+        }
         Ledger.syncHud(owner, false);
         if (h.found()) HomeCollections.review(owner, level, h);   // Hoarding, Curating
         if (!byChange || h.changedAt == null) return;

@@ -100,6 +100,18 @@ Criteria (`kind`), using the pack's **match grammar**: an id, a glob with `*`, a
 | `advancement` | `match` | `exile_core:earned` | having every named advancement (alternatives: any) |
 | `raw` | `trigger`, `conditions` | as given | an escape hatch for a vanilla criterion |
 
+Progression's own hint triggers (each an `ExileHints.fire` at the moment it names; #907 lists those still to come):
+
+| Trigger | Fires when | Subject |
+|---|---|---|
+| `exile_core:room` | a home is scanned, once per typed room, every scan (a state: never count it) | the room's type |
+| `exile_core:limb_treated` | a bandage or splint goes on a hurt limb (credits the healer) | the item |
+| `exile_core:grave_recovered` | a player breaks open their own grave (GraveStone) | `own` |
+| `exile_core:brew` | a cauldron brew holds an effect this player never brewed before | the effect id |
+| `exile_core:catch` | a fish comes off the hook | the item |
+| `exile_tinkers:socket` | a gem is set in a tool at the lapidary | the gem |
+| `exile_commons:trade` | a town stall trade settles | the ware key or commodity |
+
 Counted kinds keep a per-player tally keyed by trigger and match (the `exile_core:tallies` attachment), so two nodes
 counting the same thing share it. Every file whose criteria name another mod's id gets a `neoforge:mod_loaded`
 condition, so a missing mod drops the node instead of failing the load.

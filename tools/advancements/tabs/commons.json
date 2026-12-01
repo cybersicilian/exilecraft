@@ -40,8 +40,13 @@
         {
           "kind": "have",
           "match": "exile_commons:copper_coin"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_commons:trade"
         }
-      ]
+      ],
+      "any": true
     },
     "calling": {
       "parent": "town",

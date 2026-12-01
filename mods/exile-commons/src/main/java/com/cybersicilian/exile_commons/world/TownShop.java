@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
 import com.cybersicilian.exile_commons.commission.Commission;
 import com.cybersicilian.exile_commons.commission.CommissionData;
@@ -205,6 +206,9 @@ public final class TownShop {
             ShopLots.apply(s.market, lot);
         }
         if (customer != null) s.person(person).ifPresent(p -> p.feel(customer.getUUID(), Relationship.Event.TRADE));
+        if (customer instanceof net.minecraft.server.level.ServerPlayer sp) {
+            ExileHints.fire(sp, "exile_commons:trade", ware != null ? ware.key() : lot.commodity());
+        }
         stall.lots().forEach((o, l) -> {
             if (l.side() == ShopLots.Side.BUYS && l.copper() > s.market.treasury()) o.setToOutOfStock();
         });

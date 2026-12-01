@@ -19,16 +19,7 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "place",
-        "match": "#minecraft:beds",
-        "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "#minecraft:doors",
+        "trigger": "exile_core:room",
         "count": 1
       }
     }
@@ -36,9 +27,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ]
   ]
 }

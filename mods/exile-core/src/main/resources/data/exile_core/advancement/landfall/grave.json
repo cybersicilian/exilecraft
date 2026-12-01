@@ -25,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:hint",
       "conditions": {
-        "trigger": "respawn",
+        "trigger": "exile_core:grave_recovered",
         "count": 1
       }
     }

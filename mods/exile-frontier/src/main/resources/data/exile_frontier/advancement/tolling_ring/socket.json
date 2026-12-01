@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "apotheosis"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
     }
   ],
   "parent": "exile_frontier:tolling_ring/root",
@@ -23,9 +27,9 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "apotheosis:gem",
+        "trigger": "exile_tinkers:socket",
         "count": 1
       }
     }

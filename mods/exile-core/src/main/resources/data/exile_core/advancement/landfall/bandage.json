@@ -17,9 +17,9 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:holding",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "match": "exile_core:bandage|exile_core:splint",
+        "trigger": "exile_core:limb_treated",
         "count": 1
       }
     }

@@ -82,8 +82,7 @@
       "criteria": [
         {
           "kind": "hint",
-          "trigger": "craft",
-          "match": "exile_core:draught|exile_core:flask",
+          "trigger": "exile_core:brew",
           "count": 5
         }
       ]

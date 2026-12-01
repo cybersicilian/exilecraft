@@ -17,11 +17,10 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "minecraft:fishing_rod_hooked",
+      "trigger": "exile_core:hint",
       "conditions": {
-        "item": {
-          "items": "#minecraft:fishes"
-        }
+        "trigger": "exile_core:catch",
+        "count": 1
       }
     }
   },

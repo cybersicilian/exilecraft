@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.bridge;
 
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
@@ -83,6 +84,7 @@ public final class GemSetting implements ItemFitter {
                 return false;
             }
             held.applyComponents(set.getComponentsPatch());
+            ExileHints.fire(smith, "exile_tinkers:socket", fitting);
         }
         return true;
     }

@@ -181,8 +181,8 @@
       "description": "Some of what falls has a stone in it that catches the light. A tool with a seat for it might carry whatever is inside.",
       "criteria": [
         {
-          "kind": "have",
-          "match": "apotheosis:gem"
+          "kind": "hint",
+          "trigger": "exile_tinkers:socket"
         }
       ]
     },

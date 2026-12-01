@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
 import com.cybersicilian.exile_core.alchemy.DraughtVerbs;
 import com.cybersicilian.exile.rules.FishingRules;
@@ -90,6 +91,7 @@ public final class Fishing {
         for (ItemStack stack : event.getDrops()) {
             if (stack.isEmpty()) continue;
             FishingRules.Catch kind = kindOf(stack);
+            if (kind == FishingRules.Catch.FISH) ExileHints.fire(player, "exile_core:catch", stack);
             double xp = FishingRules.xp(kind, waterOf(stack.getItemHolder()));
             if (FishingRules.isSpecies(kind)) {
                 ExileXp.awardFirst(player, Skill.FISHING, xp, "catch:" + BuiltInRegistries.ITEM.getKey(stack.getItem()));

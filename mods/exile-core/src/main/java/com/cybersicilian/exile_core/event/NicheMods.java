@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.Collection;
 import java.util.UUID;
@@ -81,6 +82,9 @@ public final class NicheMods {
         if (e.isCanceled() || !e.getState().is(GRAVES)) return;
         UUID owner = graveOwner(e.getLevel().getBlockEntity(e.getPos()));
         if (owner != null && !owner.equals(e.getPlayer().getUUID())) graveRecovered(e.getPlayer(), owner);
+        else if (owner != null && e.getPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) {
+            ExileHints.fire(sp, "exile_core:grave_recovered", "own");   // back for one's own things
+        }
     }
 
     public static void graveRecovered(Player player, UUID owner) {

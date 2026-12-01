@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
@@ -262,7 +263,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
             Set<String> ledger = AlchemyEffects.data(player).ledger();
             double xp = AlchemyXp.brew(brew, c.map(), ledger, src, AlchemyEffects.CFG);
             ExileXp.award(player, Skill.ALCHEMY, xp);
-            if (!brew.sludge()) for (AlchemyBrew.Effect e : brew.effects()) ledger.add(e.id());
+            if (!brew.sludge()) for (AlchemyBrew.Effect e : brew.effects()) {
+                if (ledger.add(e.id())) ExileHints.fire(player, "exile_core:brew", e.id());   // an effect never brewed before
+            }
             xpPaid = true;
         }
         List<AlchemyComponents.BrewEffect> effects = new ArrayList<>();
