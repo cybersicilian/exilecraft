@@ -2,7 +2,9 @@
   "_comment": [
     "Graphics profiles (Exile Core client/perf; docs/performance.md). Four tiers replace the video settings players had to tune one by one.",
     "Auto picks a tier from the GPU (first matching rule, lower-cased GL renderer string; Java regex, find), then caps it by the rest of the machine,",
-    "then the fps watch steps it down once a world runs under the tier's floor_fps for two 30-second windows (median frame time).",
+    "then the fps watch steps it down, one tier at a time, while a world runs under the tier's floor_fps for two 30-second windows (median frame time).",
+    "Every floor above Low is 60: the pack's budget is 60 fps on a mid-range machine (#36), so Auto keeps stepping down until 60 holds.",
+    "ultra_max_pixels 3686400 is 2560x1440: a bigger framebuffer (4K, Retina) gets High, since the shader pass costs per pixel (#1332).",
     "A pack may override this whole file with config/exile_core/perf-profiles.json.",
     "graphics: fast | fancy (never fabulous: Iris refuses it). particles: all | decreased | minimal. clouds: off | fast | fancy.",
     "leaves, weather: Sodium's default | fast | fancy. shader_profile: an Exile Lantern profile (CANDLE, LANTERN, HEARTH, STARGLASS)."
@@ -14,17 +16,17 @@
       "clouds": "off", "leaves": "fast", "weather": "fast", "shaders": false
     },
     "medium": {
-      "floor_fps": 40, "render_distance": 8, "simulation_distance": 6, "graphics": "fast", "smooth_lighting": true,
+      "floor_fps": 60, "render_distance": 8, "simulation_distance": 6, "graphics": "fast", "smooth_lighting": true,
       "biome_blend": 1, "particles": "all", "entity_distance": 1.0, "entity_shadows": true, "mipmaps": 4,
       "clouds": "fast", "leaves": "default", "weather": "default", "shaders": false
     },
     "high": {
-      "floor_fps": 50, "render_distance": 12, "simulation_distance": 8, "graphics": "fancy", "smooth_lighting": true,
+      "floor_fps": 60, "render_distance": 12, "simulation_distance": 8, "graphics": "fancy", "smooth_lighting": true,
       "biome_blend": 2, "particles": "all", "entity_distance": 1.0, "entity_shadows": true, "mipmaps": 4,
       "clouds": "fancy", "leaves": "default", "weather": "default", "shaders": false
     },
     "ultra": {
-      "floor_fps": 45, "render_distance": 12, "simulation_distance": 8, "graphics": "fancy", "smooth_lighting": true,
+      "floor_fps": 60, "render_distance": 12, "simulation_distance": 8, "graphics": "fancy", "smooth_lighting": true,
       "biome_blend": 2, "particles": "all", "entity_distance": 1.0, "entity_shadows": true, "mipmaps": 4,
       "clouds": "fancy", "leaves": "default", "weather": "default", "shaders": true, "shader_profile": "LANTERN"
     }
@@ -35,14 +37,14 @@
       "high_min_threads": 6,
       "high_min_heap_mb": 5500,
       "high_min_ram_mb": 12000,
-      "ultra_max_pixels": 0
+      "ultra_max_pixels": 3686400
     },
     "gpus": [
       { "pattern": "llvmpipe|softpipe|swiftshader|microsoft basic render|gdi generic", "tier": "low" },
       { "pattern": "apple m\\d+ (max|ultra)", "tier": "ultra" },
       { "pattern": "apple m\\d+ pro", "tier": "high" },
       { "pattern": "apple m\\d+", "tier": "medium" },
-      { "pattern": "rtx\\s*[2-5]0[7-9]0", "tier": "ultra" },
+      { "pattern": "rtx\\s*(30[8-9]0|40[7-9]0|50[7-9]0)", "tier": "ultra" },
       { "pattern": "rtx", "tier": "high" },
       { "pattern": "gtx\\s*10[7-8]0|gtx\\s*16[6-9]0\\s*(ti|super)", "tier": "high" },
       { "pattern": "gtx\\s*(10[5-6]0|16[5-6]0|9[7-8]0)", "tier": "medium" },
