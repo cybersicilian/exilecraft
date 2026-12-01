@@ -27,6 +27,12 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:cracked_tuning_fork",
+      "act": 0,
+      "change": "recipe",
+      "station": "exile:crafting_stump"
+    },
+    {
       "id": "exile_frontier:housing_ledger",
       "act": -1,
       "change": "cut"

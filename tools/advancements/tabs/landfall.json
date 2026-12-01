@@ -343,7 +343,7 @@
     "turning": {
       "parent": "copper",
       "frame": "goal",
-      "required": false,
+      "required": true,
       "icon": "create:water_wheel",
       "title": "Turning water",
       "description": "The river never stops pushing. A wheel set in it would turn all day, and a stone on the end of that would grind what my arms are tired of grinding.",
@@ -432,6 +432,48 @@
         {
           "kind": "have",
           "match": "horseman:copper_horn"
+        }
+      ]
+    },
+    "hum": {
+      "parent": "awake",
+      "icon": "minecraft:amethyst_shard",
+      "title": "A shard that hums",
+      "description": "Violet crystal, humming faintly against my palm. The dead camps out on the plains each kept one wrapped at the bottom of a pack, as if it mattered.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:amethyst_shard"
+        }
+      ]
+    },
+    "copper_sings": {
+      "parent": "turning",
+      "after": [
+        "copper",
+        "hum"
+      ],
+      "frame": "challenge",
+      "icon": "exile_frontier:cracked_tuning_fork",
+      "title": "Copper sings",
+      "description": "Mine came out of the mould cracked down the tine, like the ones in the dead camps. It still rings. Copper sings if you strike it right, and something up there is listening.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:cracked_tuning_fork"
+        }
+      ]
+    },
+    "glide": {
+      "parent": "dry",
+      "required": false,
+      "icon": "paraglider:paraglider",
+      "title": "Off the edge",
+      "description": "From up high the land looks smaller. Cloth stretched on rods would catch the air, and the heat rising off a fire would lift it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "paraglider:paraglider"
         }
       ]
     }

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 20:02 MST, by local-agent-mode-eng-journal: The Wake Hall has two ancient devices by the south door, paired with the wake log and the Resonance panel. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 20:12 MST, by local-agent-mode-eng-journal: Act 0 node map (docs/progression/acts/act-0-landfall.md) wired into the Landfall tab: the act ends on the capstone Copper sings (crafting the Cracked Tuning Fork, challenge frame), Act 1's first node is the fork's strik… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -60,6 +60,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 2026-11-30 night: **Master handoff for every chat: [docs/handoff/MASTER-HANDOFF.md](docs/handoff/MASTER-HANDOFF.md); a paste-ready prompt for the next agent: [MASTER-PROMPT.md](docs/handoff/MASTER-PROMPT.md).** Main loads again: cut-id pruning is off (`unload.json` `enabled: []`, 521b92d1) until [#1297](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1297)'s keep list is booted. Ian plays the "everything (test)" profile, refreshed by `pack/tools/install-instance.sh ~/Documents/Projects/fg27-build/instances/fg27-test-all`. MineTorio stays narrowed and Resource Nodes goes (Ian, in the "Drop MineTorio and re-point the biter raids" chat, which owns it).
+
+2026-11-30 night: **Act 0 node map and its capstone** ([#1321](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1321); [acts/act-0-landfall.md](docs/progression/acts/act-0-landfall.md)). Landfall ends on **Copper sings**, crafting the Cracked Tuning Fork (challenge frame); Act 1 opens on it, and the Tolling Ring tab's first node is the strike (`exile_frontier:fork_struck`, fired by `CrackedTuningForkItem`). New Landfall nodes `hum` (an amethyst shard) and `glide`; `turning` is required. Amethyst shards are Act 0 by three roads (Ian): one in every cold camp pack, geode shards at Mining 1, and the Peddler's wares (16 copper, two a day). The fork's recipes use `#c:` tags. Compiled and generated; not booted (test hold), so the toast, the Peddler's stall and the strike hint wait for #1251's boot.
 
 2026-11-30 night: **The Wake Hall's ancient devices** ([#1323](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1323); Frontier README row). Either side of the south door, paired with the wake log and the Resonance panel: the **Specimen Glass** (a figure of each creature you've studied turns in it; using it opens the Bestiary spread) and the **Reckoning Board** (ten Resonance tubes, one per act, lit as the ladder's bosses fall; using it names fallen and next bosses). The ladder is data, `exile_frontier/exile/boss_ladder/frontier.json`, and a new rung boss appears once its entity is registered. Older worlds get the devices once on their next start. Compiled, not yet seen in a client.
 
@@ -228,6 +230,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 ## Deltas
 
+- **2026-11-30 20:12 MST** · local-agent-mode-eng-journal · `h-150f2a` — Act 0 node map (docs/progression/acts/act-0-landfall.md) wired into the Landfall tab: the act ends on the capstone Copper sings (crafting the Cracked Tuning Fork, challenge frame), Act 1's first node is the fork's strike (new hint exile_frontier:fork_struck),… **Next:** At #1251's boot: a fresh world reaches act 1 only after Copper sings; the challenge toast and bell; the Peddler sells amethyst; a cold camp chest holds one shard; striking the fork earns Bells at nig… **Issues:** opened #1321; closed #1321.
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-30 20:02 MST** · local-agent-mode-eng-journal · `h-20853d` — The Wake Hall has two ancient devices by the south door, paired with the wake log and the Resonance panel. **Next:** #1323: look at both devices in a client (four checks in the issue). **Issues:** opened #1323.
@@ -239,7 +242,6 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-30 17:19 MST** · local-agent-mode-eng-journal · `h-82591b` — Engine agent lane, compile-only: Manifold's container gains a fluid tank edge counted and replayed in mB through one EdgeStore path (#1272); escaped biter leaders found a MineTorio biter spawner instead of a camp (#1277); original art for the node pressurizer…
 - **2026-11-30 17:06 MST** · local-agent-mode-eng-journal · `h-0f7d2a` — Engine follow-ups landed compile-only under the test hold: adapters replay foreign machines from port rates (#1144), Satiscraftory folded in (#1141), pack ores as Resource Nodes per act ring with Mining XP and a node index for the scanner and /findnode (#1221…
 - **2026-11-30 17:03 MST** · local-agent-mode-eng-journal · `h-6c4534` — #907, part 1: seven real progression triggers replace their stand-in steps, landed as f1e854ce. **Next:** #907 still has hooks to add: - resident joined (Commons DailyTick; needs a loop over the town's players); - invasion won (InvasionManager WON); - Legends ask done (ReeveHooks:169); - replant (Harvest…
-- **2026-11-30 16:32 MST** · local-agent-mode-eng-journal · `h-7fb861` — Issue sweep on 30 Nov, compile-only under the test hold. **Next:** Ian: run the unrun GameTests named in Current state (#1169, #1115, #744); boot with the cut-id filter (#1231, then #1269); answer #1267 (Engineering's breakdown text). **Issues:** opened #1266, #1267, #1268, #1269, #1270; closed #1054, #1154, #1190, #1226, #1232, #1234, #1238, #1242, #1244, #1250, #1258, #918.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

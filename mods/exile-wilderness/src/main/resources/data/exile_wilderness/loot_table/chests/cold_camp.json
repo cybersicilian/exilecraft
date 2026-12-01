@@ -190,6 +190,15 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "exile_core:lore_book",
           "functions": [
             {

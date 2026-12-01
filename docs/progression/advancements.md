@@ -82,7 +82,7 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `any`, `frame` (tab) | On the tab: `any` makes one of `opens` enough; `frame` is the root's frame (default `task`). |
 | `parent` | The node it hangs from (default the root); a bare id is this tab's. One parent (vanilla's tree). |
 | `after` | More nodes that must be earned first, as one extra criterion. Bare ids are this tab's. |
-| `frame` | `task` (default), `goal` (a station, a material, a place), `challenge` (a boss). |
+| `frame` | `task` (default), `goal` (a station, a material, a place), `challenge` (a boss, or an act's capstone: Landfall's `copper_sings`). |
 | `hidden` | Shown only once earned. Use it for nodes found by stumbling on their subject. |
 | `any` | `true`: any one criterion completes the node (default: all). |
 | `required` | Act tabs: counts toward opening the next act (default `true`). |
@@ -115,6 +115,7 @@ Progression's own hint triggers (each an `ExileHints.fire` at the moment it name
 | `exile_core:catch` | a fish comes off the hook | the item |
 | `exile_tinkers:socket` | a gem is set in a tool at the lapidary | the gem |
 | `exile_commons:trade` | a town stall trade settles | the ware key or commodity |
+| `exile_frontier:fork_struck` | the Cracked Tuning Fork calls the Tolling Ring down | `tolling_ring` |
 
 Counted kinds keep a per-player tally keyed by trigger and match (the `exile_core:tallies` attachment), so two nodes
 counting the same thing share it. Every file whose criteria name another mod's id gets a `neoforge:mod_loaded`

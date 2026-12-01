@@ -3566,6 +3566,20 @@ progression system." Guide: [advancements.md](advancements.md).
    now has a generated 16x16 ground at one lightness and low saturation (acts L 0.20 S 0.16 speckled stone, trades
    L 0.24 S 0.20 grained hide); the hue alone marks the tab. Palette in `tools/advancements/grounds.py`.
 
+## Act 0's capstone and amethyst from Act 0 (#1321, 30 Nov 2026)
+
+Ian asked for a node map of Act 0's core steps ending in a first capstone
+([acts/act-0-landfall.md](acts/act-0-landfall.md)).
+
+1. **The capstone is the Cracked Tuning Fork** (`copper_sings`, challenge frame): copper casting, andesite alloy and a
+   shard that hums, the act's three threads. Act 1 opens when it is earned; the Tolling Ring tab's first node is the
+   strike (`exile_frontier:fork_struck`). Default applied: challenge frames cover act capstones as well as bosses.
+2. **Amethyst shards from Act 0, by three roads** (Ian: fixes 1 and 2 "both, but I'd also like to be able to trade
+   for it"): one in every cold camp pack, geode shards and clusters at Act 0 (Mining 1), and the Peddler's wares.
+   Defaults applied: one shard per camp, 16 copper each, two a day at the Peddler; budding amethyst and amethyst
+   blocks stay Act 2.
+3. **`turning` is required.** The first machine is part of Landfall, since the fork needs andesite alloy.
+
 ## The factory engine's performance, units, nodes and biters (#1143, #35, #1144, #1221, #1146; 30 Nov 2026)
 
 Ian: "we'll need to figure out how to manage this though because I'm sure that these tech mods aren't optimized for

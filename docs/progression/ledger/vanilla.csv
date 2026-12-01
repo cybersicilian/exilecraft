@@ -317,8 +317,8 @@ minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile
 minecraft,minecraft:amethyst_*,Amethyst,block,2,Amethyst geodes (Act 2),,mining,10,keep,none,,
 minecraft,minecraft:*_amethyst_bud,Amethyst bud,block,2,Grows on budding amethyst,,mining,10,keep,none,,
 minecraft,minecraft:budding_amethyst,Budding Amethyst,block,2,Geodes only; can't be moved,,mining,10,keep,none,,
-minecraft,minecraft:amethyst_cluster,Amethyst Cluster,block,1,"Geodes under every ring; the shard's source, Act 1 for the tuning fork (#470)",,mining,5,keep,none,,
-minecraft,minecraft:amethyst_shard,Amethyst Shard,item,1,"Amethyst clusters in geodes under every ring (Act 1, the Tolling Ring's tuning fork, #470)",,mining,5,keep,none,,
+minecraft,minecraft:amethyst_cluster,Amethyst Cluster,block,0,"Geodes under every ring; the shard's source from Act 0, for the tuning fork (#470, #1321)",,mining,1,keep,none,,
+minecraft,minecraft:amethyst_shard,Amethyst Shard,item,0,"Three roads from Act 0 (#1321): clusters in geodes under every ring, one in every cold camp's pack, or bought from the Peddler; the Cracked Tuning Fork's resonator",,mining,1,keep,none,,
 minecraft,minecraft:emerald,Emerald,item,2,"Mountain emerald ore (Act 2): a gem, never money",,mining,10,keep,none,,"Roles (material-roles.md): the Tinkers emerald modifier and emerald reinforcement, the emerald block for building, and a gem for the gem systems (Gemcutting #548, rockhounding #315). No trade, shop or merchant takes or gives it (rule 8, #640)"
 minecraft,minecraft:emerald_block,Block of Emerald,block,2,Nine emeralds; a building block with its Chipped looks,,smithing,10,keep,none,,Emerald's building role
 minecraft,minecraft:emerald_ore,Emerald Ore,block,2,"Single crystals in mountain stone (exile-ores, #c:is_mountain)",,mining,10,worldgen,datapack,,datapacks/tools/gen_ores.py
