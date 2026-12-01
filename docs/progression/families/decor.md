@@ -259,8 +259,8 @@ Every Compat entry came back and no set was widened. Not booted.
   the one crafted paving (Ian's ruling): the full blocks join that stone's own Chipped group (`chipped:andesite`), where
   the paver already sits, and the slabs and stairs are groups on `stoneworks:<stone>_paver_slab` and `_stairs`. Their
   recipes stay off. Dark prismarine's 19 patterns, which were each crafted, are looks of its flagstone like every other
-  stone's, and its pavings and paths have the road speeds. Cobblestone's and mossy cobblestone's six pavings stay
-  crafted: neither has a flagstone or a paver to be a look of.
+  stone's, and its pavings and paths have the road speeds. Cobblestone's and mossy cobblestone's six pavings stayed
+  crafted in this pass ("neither has a flagstone or a paver to be a look of"); they are looks since #1591 (below).
 - **Rows a later glob had undone.** Later rows win, so a glob placed after a specific row silently reverses it:
   Create Deco's industrial iron coin and coin stack were live again (the only coins left), and Create: Framed's rose
   quartz window and pane were hidden by the Dye Depot colour "rose". Both are moved below the glob. Quark had the same
@@ -286,22 +286,64 @@ Every Compat entry came back and no set was widened. Not booted.
     Crabber's Delight's cod and salmon barrels are that crate (nine of the catch packed). They are the bases now, and
     Dusty's barrels are looks beside the wicker baskets, as its produce barrels are of the crop crates.
   - Dusty's life preserver merges into Crabber's Delight's (the same wool and rope; Crabber's can also be worn).
-- **For Ian** (families that only block states can make whole; nothing changed):
-  1. Chipped's wood looks cover the 11 vanilla woods; Every Compat's copies for modded woods have been off since
-     #1047. Whole costs 9,175 blocks, about 229,000 states (the 30 Nov census before and after), roughly 90 to 115 MB
-     of heap. Gone means cutting Chipped's wood variants (planks, doors, trapdoors and the rest) for every wood.
-     Beach, glass and paper doors and barred and classic trapdoors are part of this: Chipped's for vanilla woods,
-     nobody's for modded ones (the classic trapdoor alone is 54 blocks, 864 states; `mechanic:everycomp_wood_sets`).
-  2. Bits 'n' Bobs' encased flanged cogwheels and piston poles are live in andesite and brass casing and cut in its
-     two iron casings (6 ids, wave 3). Whole needs its encasing flags on (config, no new states); gone cuts the
-     andesite and brass ones too.
+- **Answered by Ian, 1 Dec, by card (#1591).** Two families that only block states or his word could make whole;
+  neither is open any more.
+  1. **Chipped's wood looks stay for the 11 vanilla woods only**, a recorded exception to whole-or-cut. Every
+     Compat's copies for modded woods have been off since #1047 and stay off: whole would cost 9,175 blocks, about
+     229,000 states (the 30 Nov census before and after), roughly 90 to 115 MB of heap, and gone would cut Chipped's
+     wood variants (planks, doors, trapdoors and the rest) for every wood. Beach, glass and paper doors and barred
+     and classic trapdoors are part of this: Chipped's for vanilla woods, nobody's for modded ones
+     (`mechanic:chipped_modded_woods`, `mechanic:everycomp_wood_sets`). The 54 modded woods get no Chipped looks.
+  2. **Bits 'n' Bobs' two iron casings stay cut.** Its encased flanged cogwheels and piston poles are live in
+     andesite and brass casing only (the 6 iron ids are cut rows, wave 3).
 - **Open.**
   - Looks groups cover vanilla woods only: Every Compat's copies of Macaw's pieces for 54 modded woods keep their own
     recipes and sit in no group (#615's open item), so an oak Macaw's door is made at a bench and a redwood one in the
     grid. No states; about 17 groups for each of 54 woods and Every Compat's generated recipes to switch off.
   - `generators/decor/looks.json` and `gen_macaws.py`'s `PAVING` are records now and say the old thing (no dark
-    prismarine in `stones`, the cushion groups, pavings hidden).
+    prismarine in `stones`, the cushion groups, pavings hidden, cobblestone's pavings crafted).
   - The in-game bench check of #615 is still to do, now with a known thing to look for.
+
+## Loose ends of the consistency pass (#1591, 2026-12-01)
+
+Not booted. What the bench does was read from Chipped 4.0.2's classes and NeoForge 21.1.267's sources.
+
+- **How the bench picks what to show.** `WorkbenchMenu.updateResults` calls
+  `RecipeManager.getRecipeFor(chipped:workbench, the stack)`, which is `byType(type).stream().filter(matches)
+  .findFirst()`: the first recipe with any ingredient holding the stack. `ChippedRecipe.getResults` then joins the
+  items of every ingredient of that one recipe that holds the stack. So groups in one recipe add up for a shared
+  item (Chipped does this itself: bricks sit in `bricks` and `borderless_bricks`), and groups in two recipes never
+  do. The menu knows nothing about which bench was opened (`WorkbenchBlock` passes only its name), so every bench
+  shows every recipe: Chipped's seven, the pack's `chipped:exile/looks`, the stove and kettle looks and Exile
+  Frontier's two stone groups.
+- **Recipe order cannot be set.** `byType` keeps the order in which `RecipeManager.apply` walks the `HashMap` of
+  recipe files (`SimpleJsonResourceReloadListener.prepare`), so "first" follows the hash of the recipe ids and the
+  number of recipe files in the pack; a mod update can flip it. The only sound layout is one recipe per input.
+- **No input sits in two recipes today.** A check in the lane's scratch folder (`bench_overlaps.py`: every jar's
+  tags and recipes, our mods' data, the data packs with `replace`, rule removals) finds 12 bench recipes and 0 items
+  that are an input of two. Run on the data pack as it stood before the consistency pass it finds 16: each wool,
+  in `chipped:<colour>_wool` and in `exile/<colour>_cushion`, which is the fault that pass fixed. Every Compat's
+  Chipped modules are off (`everycomp-hazardous.toml`, `[module] blacklist = ["chipped"]`), so no bench recipe is
+  made at run time. The layout stays as it is: Chipped's own recipes, plus the pack's for bases Chipped has no group
+  for. Rule for new groups, as before: a base in a Chipped group takes its looks into that group; run the check.
+- **Cobblestone's pavings are looks.** Macaw's makes ten paving patterns for a stone: four floors (flagstone,
+  running bond, crystal floor, windmill weave) and six pavings (basket weave, clover, diamond, dumble, honeycomb,
+  square). Eleven stones have all ten under one name. The stone family's are split by what they are cut from:
+  the four floors from stone bricks ("Stone Flagstone") and the six pavings from cobblestone ("Cobblestone Basket
+  Weave Paving"), and mossy stone bricks and mossy cobblestone split the same way (deepslate's are cut from two
+  blocks as well, deepslate and deepslate tiles, but keep one name). So the six cobblestone pavings join
+  `chipped:stone`, where Stoneworks' stone pavers and the four stone floors sit, and the six mossy ones join
+  `chipped:exile/mossy_stone_paving` on Macaw's mossy stone flagstone. Every stone's paving group now offers all ten
+  patterns, the twelve stonecutting recipes are off (`recipe_rules/loose_looks.json`), and the twelve have the
+  paving speed (`blockrunner:slightly_quick_blocks`), which they lacked. Not put to Ian. The other default: looks of
+  cobblestone itself in `chipped:cobblestone` and `chipped:mossy_cobblestone` (made from the material they are named
+  for, but stone and mossy stone keep four patterns each, and a paving with no paver behind it).
+- **Two Permafrosts are two things.** Immersive Weathering's is a soil (`#minecraft:dirt`, dug with a shovel, with
+  a grassy form, Grassy Permafrost; its own feature places it); Quark's is a stone (`#c:stones`, bricks, slabs,
+  stairs and walls, a stone tool material), placed in snowy biomes by exile-ores. No merge. One of them wants another name; nothing was renamed here (the
+  pack's renames live in Exile Core's `resourcepacks/one_name`).
+- **The merged life preserver no longer scores.** `exile/furniture/dustydecorations.json` scored
+  `dustydecorations:life_preserver`; the row is Crabber's Delight's now, the pack's one life preserver.
 
 ## Wave 3
 

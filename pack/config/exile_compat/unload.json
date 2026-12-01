@@ -1023,11 +1023,16 @@
    "turkey_piece"
   ],
   "bakery": [
+   "apple_jam",
+   "apple_pie",
+   "apple_pie_slice",
    "bakery_banner",
    "bakery_wall_banner",
    "dough",
+   "glowberry_jam",
    "pancake",
-   "small_cooking_pot"
+   "small_cooking_pot",
+   "sweetberry_jam"
   ],
   "beachparty": [
    "beach_hat",
@@ -1452,7 +1457,9 @@
    "brewfest_shoes",
    "brewfest_trousers",
    "copper_brewingstation",
+   "fried_chicken",
    "netherite_brewingstation",
+   "potato_salad",
    "wooden_brewingstation"
   ],
   "brewinandchewin": [
@@ -1467,6 +1474,7 @@
    "goodybag",
    "grill",
    "large_backpack",
+   "marshmallow",
    "multitool",
    "sheepbag",
    "small_backpack",
@@ -1480,6 +1488,7 @@
    "chefs_boots",
    "chefs_jacket",
    "chefs_pants",
+   "chocolate_box",
    "cooking_hat",
    "cooking_pan",
    "cooking_pot"
@@ -2612,6 +2621,7 @@
    "oat_pancake_block",
    "onion",
    "onion_bag",
+   "onion_soup",
    "pitchfork",
    "plow",
    "potato_bag",
@@ -6371,6 +6381,7 @@
    "coffee_pancakes",
    "cooked_calamari",
    "cooked_calamari_slice",
+   "cooking_oil",
    "cotton",
    "cotton_boll",
    "cotton_boll_crate",
@@ -6378,6 +6389,7 @@
    "cotton_seeds_bag",
    "dark_coffee",
    "fried_calamari",
+   "fried_fish",
    "golden_coffee_beans",
    "honey_coffee",
    "milk_coffee",
@@ -6392,6 +6404,8 @@
   ],
   "seeddelight": [
    "acorn",
+   "cherry",
+   "cherry_crate",
    "cherry_wine",
    "fried_sunflower_seed",
    "pine_needle_wine",
@@ -8133,8 +8147,10 @@
   ],
   "wok_and_bowl": [
    "bamboo_steamer",
+   "egg_fried_rice",
    "rice",
    "rice_bag",
+   "rice_ball",
    "rice_bundle",
    "wild_rice",
    "wok",

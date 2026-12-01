@@ -290,6 +290,30 @@
       "required": false
     },
     {
+      "id": "mcwpaths:cobblestone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobblestone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobblestone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobblestone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobblestone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobblestone_square_paving",
+      "required": false
+    },
+    {
       "id": "mcwpaths:dark_prismarine_basket_weave_paving",
       "required": false
     },
@@ -575,6 +599,30 @@
     },
     {
       "id": "mcwpaths:granite_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_square_paving",
       "required": false
     },
     {
