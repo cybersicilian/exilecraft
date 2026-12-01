@@ -104,7 +104,7 @@ public class MonsterExpansion {
    }
 
    private void commonSetup(FMLCommonSetupEvent event) {
-      ((RangedAttributeAccessor)Attributes.MAX_HEALTH).setMaxValue(Double.MAX_VALUE);
+      ((RangedAttributeAccessor)Attributes.MAX_HEALTH.value()).setMaxValue(Double.MAX_VALUE);
       NeoForge.EVENT_BUS.register(this);
       NeoForge.EVENT_BUS.register(new KillEventHandler());
    }
