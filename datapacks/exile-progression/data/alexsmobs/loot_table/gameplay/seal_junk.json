@@ -54,21 +54,6 @@
           "weight": 5
         },
         {
-          "functions": [
-            {
-              "damage": {
-                "max": 0.9,
-                "min": 0.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_damage"
-            }
-          ],
-          "name": "minecraft:fishing_rod",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
           "name": "minecraft:bowl",
           "type": "minecraft:item",
           "weight": 10

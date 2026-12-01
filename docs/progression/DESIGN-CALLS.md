@@ -3991,6 +3991,20 @@ demands") walked all 34 families. Calls taken as defaults:
    Exile Core's, the crossbow, bow and fishing rod to their Tinkers builds, the wooden shovel to a stick (it was only
    ever a handle) and the arrow to `#minecraft:arrows` (any arrow, Tinkers' included). Data, so a family adds a row
    when it cuts a part.
+2. **Dead variants go with their wood.** Vinery's dark cherry wood is cut for cherry, so its planks never exist; the
+   ten Let's Do Furniture and nine Hearth & Timber dark-cherry pieces (and our dark-cherry drying rack) could never be
+   made. They are cut to their cherry siblings, the same look. Quark's deepslate and blackstone furnaces are cut to the
+   kiln hatch: the vanilla furnace is cut (#410) and `#exile_core:retired_furnaces` kept them cold, so a crafted one
+   never lit.
+3. **Meat whose animal left goes with it.** WilderNature's deer and bison no longer spawn (Naturalist's and Alex's
+   replace them) and nothing else drops their meat: its venison is cut to Naturalist's, the bison meat and horns are
+   hidden (no source).
+4. **One barbed wire.** Create Crafts & Additions' passive fence that hurts is cut for Superb Warfare's (Act 1), the
+   same verb a tier earlier.
+5. **No vanilla gear in our own loot either.** Terramity's catacomb, mud hut, fire lookout and snow fort chests rolled
+   vanilla iron, chainmail and leather armour and iron tools (17 entries): they roll the Tinkers builds now, by the same
+   tier table as `scrub_gear_loot.py`. The vanilla fishing rod left the seal's junk and the trash bag (junk, not gear
+   worth rebuilding). Botania's Loonium keeps its bows by the standing #145 exception (mob AI, drop chance 0).
 
 ## Gun forms on Create: Gunsmithing guns: damage and bullet speed per shot, the rest at build (#727; 2026-12-01)
 

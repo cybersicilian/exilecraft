@@ -1933,6 +1933,7 @@
    "zinc_knife"
   ],
   "createaddition": [
+   "barbed_wire",
    "bioethanol",
    "bioethanol_bucket",
    "biomass",
@@ -2614,6 +2615,18 @@
    "durian_helmet",
    "potted_apple_sapling"
   ],
+  "furniture": [
+   "dark_cherry_bench",
+   "dark_cherry_cabinet",
+   "dark_cherry_clock",
+   "dark_cherry_desk",
+   "dark_cherry_desk_chair",
+   "dark_cherry_dresser",
+   "dark_cherry_grandfather_clock",
+   "dark_cherry_mirror",
+   "dark_cherry_shutter",
+   "dark_cherry_wardrobe"
+  ],
   "garnished": [
    "aeternium_hatchet",
    "ametrine_hatchet",
@@ -2916,6 +2929,17 @@
    "spectre_knife",
    "the_box_of_the_dead",
    "venomous_spider_knife"
+  ],
+  "hearth_and_timber": [
+   "dark_cherry_beam",
+   "dark_cherry_board",
+   "dark_cherry_pillar",
+   "dark_cherry_railing",
+   "dark_cherry_shingle_slab",
+   "dark_cherry_shingle_stairs",
+   "dark_cherry_shingles",
+   "dark_cherry_support",
+   "dark_cherry_window_casing"
   ],
   "herbalbrews": [
    "cauldron",
@@ -5285,6 +5309,7 @@
    "birch_leaf_carpet",
    "black_framed_glass",
    "black_framed_glass_pane",
+   "blackstone_furnace",
    "blossom_chest",
    "blue_framed_glass",
    "blue_framed_glass_pane",
@@ -5305,6 +5330,7 @@
    "cyan_framed_glass_pane",
    "dark_oak_chest",
    "dark_oak_leaf_carpet",
+   "deepslate_furnace",
    "diorite_pillar",
    "dragon_scale",
    "dripstone_pillar",
@@ -7712,6 +7738,7 @@
    "burst_of_experience",
    "cod_catcher_banner",
    "cod_catcher_wall_banner",
+   "cooked_venison",
    "deer_trophy",
    "diamond_ammunition",
    "elite_bounty",
@@ -7726,7 +7753,8 @@
    "stylin_purple_hat",
    "swift_fox_trophy",
    "thick_leather",
-   "tracking_order"
+   "tracking_order",
+   "venison"
   ],
   "wok_and_bowl": [
    "bamboo_steamer",
