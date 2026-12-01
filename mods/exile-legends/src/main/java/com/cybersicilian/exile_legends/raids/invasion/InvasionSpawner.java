@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_legends.raids.Eruption;
+import com.cybersicilian.exile_legends.raids.Eruptions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -137,14 +139,39 @@ final class InvasionSpawner {
         BlockPos p = surface(level, at.offset(RNG.nextInt(9) - 4, 0, RNG.nextInt(9) - 4));
         m.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, RNG.nextFloat() * 360F, 0F);
         m.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null);
-        m.setPersistenceRequired();
         for (EquipmentSlot slot : EquipmentSlot.values()) m.setDropChance(slot, 0F);
+        enlist(m, run);
+        level.addFreshEntityWithPassengers(m);
+        return m;
+    }
+
+    /** Makes a mob an invader of {@code run}: kept, tagged, after townsfolk too. */
+    private static void enlist(Mob m, java.util.UUID run) {
+        m.setPersistenceRequired();
         m.getPersistentData().putUUID(TAG, run);
         // The Cinder Host's brutes keep their nature out of the Nether (#1166): a zombified one would leave the fight.
         if (m instanceof AbstractPiglin piglin) piglin.setImmuneToZombification(true);
         targetTownsfolk(m);
-        level.addFreshEntityWithPassengers(m);
-        return m;
+    }
+
+    /**
+     * Queues one erupter of {@code group} in wave {@code wave} to burst up near {@code goal} inside the town
+     * ({@link Eruptions}); when it comes up it joins the run with its points, unless the run has ended by then.
+     */
+    static void erupt(ServerLevel level, InvasionData.Active a, InvasionDefinition.Group group, int wave, BlockPos goal,
+                      BlockPos center, BlockPos muster, Eruption e) {
+        java.util.UUID run = a.runId;
+        Eruptions.schedule(level, run, group.entity(), goal, center, muster, e, () -> {
+            InvasionData d = InvasionData.get(level.getServer());
+            return d.active != null && d.active.runId.equals(run);
+        }, m -> {
+            InvasionData d = InvasionData.get(level.getServer());
+            enlist(m, run);
+            d.active.alive.put(m.getUUID(), new InvasionData.Member(group.points(), wave, false, m.blockPosition().asLong()));
+            if (d.active.wavesSent - 1 == wave) d.active.lastWavePoints += group.points();
+            d.active.sentPoints += group.points();
+            d.setDirty();
+        });
     }
 
     /** Invaders go for townspeople too, not only players and golems: a town's people are what's defended. */

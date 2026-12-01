@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_legends.raids.Eruption;
 import com.cybersicilian.exile_legends.raids.RaidTarget;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -34,12 +35,16 @@ import java.util.Optional;
  * @param summon       with {@code "when": "summoned"}, the toll that calls it (#1171)
  * @param climb        waves past the file's last, each the last again with a step up (#1171), if any
  * @param drops        drops by wave: each invader killed in wave {@code from} or deeper leaves these too (#1171)
+ * @param eruption     how its {@code erupter} groups come up out of the ground inside a smoky town ({@link Eruption})
+ * @param darkOnly     {@code "dark_only": true}: waves come only in the dark; the wave on the field at first light is
+ *                     its last (biters played for horror), as a summoned night's climb stops at dawn (#1171)
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
                                  List<Wave> waves, List<String> requires, double minPollution, RaidTarget target,
                                  When when, List<String> biomes, boolean fromWater, Optional<Drop> drop,
                                  Optional<Leader> leader, Optional<TargetBlock> block, Optional<Summon> summon,
-                                 Optional<Climb> climb, List<WaveDrop> drops) {
+                                 Optional<Climb> climb, List<WaveDrop> drops, Optional<Eruption> eruption,
+                                 boolean darkOnly) {
     /** The nights an invasion comes on. */
     public enum When {
         NIGHT,
@@ -108,7 +113,13 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
          * As a fighter, but comes ashore at its own landing point along the town's shoreline, not at the wave's muster
          * (#1172, the Wreckers): the waterfront is the wall.
          */
-        LANDER
+        LANDER,
+        /**
+         * As a fighter, but where the town's air is over the invasion's {@code eruption} line it bursts up out of the
+         * ground inside the town after a tremor, never through burrow-proof floor (MineTorio's concrete); below the
+         * line, or with no open ground, it musters with its wave.
+         */
+        ERUPTER
     }
 
     /** {@code count} of {@code entity}, each worth {@code points} toward the bar. */
@@ -126,6 +137,11 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
     /** Whether any wave brings landers (#1172): its herald lights the shore where they will land (#1295). */
     public boolean landers() {
         return waves.stream().anyMatch(w -> w.groups().stream().anyMatch(g -> g.role() == Role.LANDER));
+    }
+
+    /** Whether its waves stop at first light: a summoned night's climb (#1171), or a dark-only invasion's. */
+    public boolean stopsAtDawn() {
+        return darkOnly || when == When.SUMMONED;
     }
 
     /** The flag set when this invasion is beaten: {@code invasion/<path>}, for a resident's {@code arrival: flag}. */
@@ -236,9 +252,13 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
                 drops.add(new WaveDrop(from, drop(id, d)));
             }
         }
+        Optional<Eruption> eruption = Eruption.parse(id, o);
+        boolean erupters = waves.stream().anyMatch(w -> w.groups().stream().anyMatch(g -> g.role() == Role.ERUPTER));
+        if (erupters && eruption.isEmpty()) throw new IllegalArgumentException(id + ": erupter groups need an \"eruption\"");
+        boolean darkOnly = o.has("dark_only") && o.get("dark_only").getAsBoolean();
         return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
                 line, target, when, List.copyOf(biomes), "water".equals(str(o, "from", "land")), drop, leader, block, summon,
-                climb, List.copyOf(drops));
+                climb, List.copyOf(drops), eruption, darkOnly);
     }
 
     private static Summon summon(String id, JsonObject s) {

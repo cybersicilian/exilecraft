@@ -236,9 +236,43 @@ checked with `ModList`), so the pack runs the same without it.
   the polluter: Exile Core's new `PollutionAccess.polluter`, the strongest emitter in the dirtiest chunk near the
   town. Kinds by the ledger's acts: small biters 3; medium biters and spitters 4; chargers and burrowers (sappers) 5;
   big biters, big spitters and bombardiers 6; behemoths and tankers 7. The band's size is the raid pressure's, which
-  already holds the town's air and evolution (#1115); nothing scales by evolution on its own.
+  already holds the town's air and evolution (#1115); nothing scales by evolution on its own. Like every band it rolls
+  only at night and slips away at first light. Over heavy smoke (0.4) from Act 5 a third of it (at least one) are
+  burrowers that **erupt** inside the town instead of marching (below).
 - **Smog Night** (invasion 8): `legends/invasions/smog_night.json`. After the Wither (`killed/minecraft:wither`), at a
-  town over pressure 0.25, four waves of Act 7's ground force on the polluter.
+  town over pressure 0.25, four waves of Act 7's ground force on the polluter. `dark_only`: waves come only in the
+  dark, and the wave on the field at first light is its last. Its wave-2 burrowers are erupters.
+
+**Played for horror (Ian, 2026-11-30, #1327).** Four small touches on the systems above; design calls in
+[DESIGN-CALLS.md](../DESIGN-CALLS.md) § "Biters played for horror (2026-11-30)", Ian's open choices in #1328.
+
+- **Night, fog and chittering.** A pack of biters near the player (3 or more of `#exile_legends:dread` within 48
+  blocks, thickest at 9) closes the fog in to 18 blocks and darkens it to a dried red-brown, easing in and out over
+  about two seconds; a pack heard but not seen (20 to 96 blocks, no line of sight) chitters from its direction
+  (MineTorio's biter voice, low). Client only, from the entities the client already tracks (`raids/Dread`,
+  `raids/client/DreadClient`); nests' guards count too, so a hive is felt before it is seen.
+- **Nests creep.** Exile Core's pollution step finds MineTorio's biter spawners in the block entity pass it already
+  makes and, per nest and 30 s step, blights 3 random columns within 10 blocks (leaves wither by the withering table,
+  grass and moss to coarse dirt, plants to dead bushes), and about once in 20 minutes founds a new spawner 20 blocks
+  toward the strongest polluter within 8 chunks, bending up to 30 degrees off the line. It halts 48 blocks short of
+  the polluter (nests besiege a factory, never found inside it), and never within 3000 of spawn, 32 of a player,
+  8 of a nest, or past 6 nests within 48 blocks. The `nests` and `blights` rows of
+  `exile_core/exile/pollution/minetorio.json`; rules in exile-rules `NestCreep`, glue `pollution/NestBlight`.
+  MineTorio's own random expansion (pinned at NORMAL, 30 minutes) runs beside it.
+- **Burrowers erupt.** `"eruption"` in a raid force or invasion (Legends `raids/Eruption`, glue `raids/Eruptions`):
+  over a town at the line, the erupters are queued instead of mustered; after the delay (30 s for the band, 20 for
+  Smog Night) a spot 6 to 24 blocks from the polluter inside the town's ground is chosen, the earth there trembles for
+  3 s (its dust, a dull knock, chittering below), and they burst out and join the band (their points join the bar).
+  Only through earth (`#exile_legends:burrowable`), never through MineTorio's concrete, even buried two blocks under
+  (`#exile_legends:stops_burrowers`); with nowhere open they march in. Concrete stays the counter, as it stops the
+  marching burrowers' own tunnels.
+- **The dread dimension.** The pack data pack overrides MineTorio's dimension type
+  (`datapacks/exile-progression/data/minetorio/dimension_type/biter_dimension.json`) with `fixed_time` 18000: always
+  midnight. Its effects id, which MineTorio never registered, is now the hive's (`raids/client/DreadSky`): no clouds,
+  thick fog solid at 40 blocks, the colour of old blood, and biter and worm calls all round. The hive hunts
+  (`raids/DreadHunt`): after two minutes inside, a Queen or Overmind (`#exile_legends:hunters`) with nothing to fight
+  that hears the player (48 blocks, growing 8 a minute to 160; half while crouching) screeches and comes for them.
+  The biomes stay the Overworld's (the dimension shares them), so nothing there is a biome override.
 - **Left out on purpose.** Worms (Factorio's are nest turrets; they don't march) and flyers (its guide keeps them in
   the biter dimension, and fliers are Storm Night's verb). Both stay where its nests and the dimension put them.
 - **Withered leaves.** Exile Core's pollution step withers leaves where a chunk's pressure is at least
@@ -249,5 +283,5 @@ checked with `ModList`), so the pack runs the same without it.
   leaves' 1.5, so a forest under heavy smog stops cleaning it.
 - **Not verified in game** (no runs): biters following our navigation to the polluter while their own raid goal
   idles (MineTorio's pollution is off), the leader's camp for a biter leader who escapes (still the raiders' camp),
-  withering's look and pace.
+  withering's look and pace, and every horror touch above (#1327).
 

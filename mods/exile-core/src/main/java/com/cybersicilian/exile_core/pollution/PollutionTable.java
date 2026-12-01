@@ -46,6 +46,12 @@ import net.neoforged.fml.ModList;
  * leaf turns into on top of a chunk whose pressure is at least {@code wither_pressure}; {@code wither_columns} random
  * columns a step are tried in each such chunk. A row naming a block that isn't registered is dropped, and a file whose
  * {@code "requires": ["modid"]} names a mod that isn't loaded is skipped whole, so another mod's rows wait for it.
+ *
+ * <p>Nests (biters played for horror): {@code "nests": { "minetorio:biter_spawner": { "blight_radius": 10, ... } }}
+ * names block entities that blight the ground round them and creep toward the strongest polluter ({@link Nest});
+ * {@code "blights": { "minecraft:grass_block": "minecraft:coarse_dirt", "#minecraft:small_flowers":
+ * "minecraft:dead_bush" }} is what the blight turns a block into (leaves wither by the {@code withers} rows). Rows
+ * naming unregistered blocks are dropped.
  */
 public final class PollutionTable extends SimpleJsonResourceReloadListener {
     public static final PollutionTable INSTANCE = new PollutionTable();
@@ -67,6 +73,24 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         private static <T extends Comparable<T>> String valueName(Property<T> p, Comparable<?> v) { return p.getName((T) v); }
     }
 
+    /**
+     * A nest: block entities of this block blight {@code blightColumns} random columns within {@code blightRadius} each
+     * step, and about once per {@code creepMinutes} found a copy of themselves {@code creepStep} blocks toward the
+     * strongest polluter within {@code reachChunks} chunks ({@code NestCreep}), halting {@code stopShort} blocks from
+     * it, never within {@code minSpawnDistance} of the level's spawn, {@code playerClearance} of a player, 8 blocks of
+     * another nest, or where {@code maxNearby} nests already stand within 48 blocks. {@code creepMinutes} 0: no creep.
+     */
+    public record Nest(int blightRadius, int blightColumns, double creepMinutes, int creepStep, int stopShort,
+                       int reachChunks, int minSpawnDistance, int playerClearance, int maxNearby) {
+        static Nest parse(JsonObject o) {
+            return new Nest(GsonHelper.getAsInt(o, "blight_radius", 10), GsonHelper.getAsInt(o, "blight_columns", 3),
+                    GsonHelper.getAsDouble(o, "creep_minutes", 20), GsonHelper.getAsInt(o, "creep_step", 20),
+                    GsonHelper.getAsInt(o, "stop_short", 48), GsonHelper.getAsInt(o, "reach_chunks", 8),
+                    GsonHelper.getAsInt(o, "min_spawn_distance", 0), GsonHelper.getAsInt(o, "player_clearance", 32),
+                    GsonHelper.getAsInt(o, "max_nearby", 6));
+        }
+    }
+
     private volatile Map<ResourceLocation, Row> byBlock = Map.of();
     private volatile List<Map.Entry<TagKey<Block>, Row>> byTag = List.of();
     private volatile AirModel.Params model = new AirModel.Params(900, 30, 0.15, 0.01);
@@ -78,6 +102,9 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
     private volatile Map<Block, BlockState> withered = Map.of();
     private volatile double witherPressure = 0.5;
     private volatile int witherColumns = 4;
+    private volatile Map<Block, Nest> nests = Map.of();
+    private volatile Map<Block, BlockState> blightBlock = Map.of();
+    private volatile List<Map.Entry<TagKey<Block>, BlockState>> blightTag = List.of();
 
     private PollutionTable() { super(new Gson(), "exile/pollution"); }
 
@@ -113,6 +140,21 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         return to.hasProperty(p) ? to.setValue(p, from.getValue(p)) : to;
     }
 
+    /** The nest row for a block, or null when it is no nest. */
+    @Nullable
+    public Nest nest(BlockState state) { return nests.isEmpty() ? null : nests.get(state.getBlock()); }
+
+    /** Whether any nest row resolved (the nests' mod is loaded). */
+    public boolean hasNests() { return !nests.isEmpty(); }
+
+    /** What a nest's blight turns this block into (its default state), or null. A block id wins over a tag. */
+    @Nullable
+    public BlockState blighted(BlockState state) {
+        BlockState to = blightBlock.get(state.getBlock());
+        if (to == null) for (Map.Entry<TagKey<Block>, BlockState> t : blightTag) if (state.is(t.getKey())) return t.getValue();
+        return to;
+    }
+
     /** Air per minute absorbed by a surface with no row, and by a chunk never sampled. */
     public double absorbDefault() { return absorbDefault; }
 
@@ -138,6 +180,9 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         Map<ResourceLocation, Double> absorbBlocks = new HashMap<>();
         Map<TagKey<Block>, Double> absorbTags = new LinkedHashMap<>();
         Map<Block, BlockState> wither = new HashMap<>();
+        Map<Block, Nest> nestRows = new HashMap<>();
+        Map<Block, BlockState> blightBlocks = new HashMap<>();
+        Map<TagKey<Block>, BlockState> blightTags = new LinkedHashMap<>();
         double[] p = {model.halfLifeSeconds(), model.stepSeconds(), model.spread(), model.prune(),
                 effects.clean(), effects.heavy(), effects.minCropGrowth(), absorbDefault, evolutionHalf, witherPressure,
                 witherColumns};
@@ -156,6 +201,24 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
                         var from = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getKey()));
                         var to = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getValue().getAsString()));
                         if (from.isPresent() && to.isPresent()) wither.put(from.get(), to.get().defaultBlockState());
+                    }
+                }
+                if (root.has("nests")) {
+                    for (Map.Entry<String, JsonElement> e : GsonHelper.getAsJsonObject(root, "nests").entrySet()) {
+                        BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getKey()))
+                                .ifPresent(b -> nestRows.put(b, Nest.parse(e.getValue().getAsJsonObject())));
+                    }
+                }
+                if (root.has("blights")) {
+                    for (Map.Entry<String, JsonElement> e : GsonHelper.getAsJsonObject(root, "blights").entrySet()) {
+                        var to = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getValue().getAsString()));
+                        if (to.isEmpty()) continue;
+                        if (e.getKey().startsWith("#")) {
+                            blightTags.put(TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey().substring(1))), to.get().defaultBlockState());
+                        } else {
+                            BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getKey()))
+                                    .ifPresent(b -> blightBlocks.put(b, to.get().defaultBlockState()));
+                        }
                     }
                 }
                 if (root.has("params")) {
@@ -193,12 +256,16 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         witherPressure = p[9];
         witherColumns = (int) Math.max(0, p[10]);
         withered = Map.copyOf(wither);
+        nests = Map.copyOf(nestRows);
+        blightBlock = Map.copyOf(blightBlocks);
+        blightTag = List.copyOf(new ArrayList<>(blightTags.entrySet()));
         byBlock = Map.copyOf(blocks);
         byTag = List.copyOf(new ArrayList<>(tags.entrySet()));
         absorbBlock = Map.copyOf(absorbBlocks);
         absorbTag = List.copyOf(new ArrayList<>(absorbTags.entrySet()));
-        ExileCore.LOGGER.info("Exile Core: {} pollution emitters and {} tags, {} absorbers, {} withering leaves, step {} s",
-                byBlock.size(), byTag.size(), absorbBlock.size() + absorbTag.size(), withered.size(), model.stepSeconds());
+        ExileCore.LOGGER.info("Exile Core: {} pollution emitters and {} tags, {} absorbers, {} withering leaves, {} nests, {} blights, step {} s",
+                byBlock.size(), byTag.size(), absorbBlock.size() + absorbTag.size(), withered.size(), nests.size(),
+                blightBlock.size() + blightTag.size(), model.stepSeconds());
     }
 
     private static Map<String, List<String>> when(JsonObject row) {

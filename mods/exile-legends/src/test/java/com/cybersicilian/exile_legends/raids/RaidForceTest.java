@@ -14,7 +14,7 @@ import java.util.Optional;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
-/** MineTorio's biters as the polluter raid (#1146): the shipped force file, by act and by air. Written, not run yet. */
+/** MineTorio's biters as the polluter raid (#1146): the shipped force file, by act and by air. */
 class RaidForceTest {
     private static RaidForce biters() throws java.io.IOException {
         JsonObject o = JsonParser.parseString(Files.readString(

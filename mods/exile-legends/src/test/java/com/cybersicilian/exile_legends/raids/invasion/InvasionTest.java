@@ -101,7 +101,7 @@ class InvasionTest {
         assertFalse(InvasionPlan.breakable(-1F, 3_600_000F), "bedrock");
     }
 
-    /** Smog Night is the biters' (#1146): after the Wither, over the pollution line, on the polluter. Written, not run yet. */
+    /** Smog Night is the biters' (#1146): after the Wither, over the pollution line, on the polluter. */
     @Test
     void smogNightBringsTheBitersToThePolluter() throws java.io.IOException {
         InvasionDefinition d = InvasionDefinition.parse("exile_legends:smog_night", json(java.nio.file.Files.readString(

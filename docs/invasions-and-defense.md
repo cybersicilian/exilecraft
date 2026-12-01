@@ -17,6 +17,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; four rosters, the Hollowed Muster (#421 playtest), the Cinder Host (Friends&Foes' Wildfire, #1166), Smog Night (MineTorio's biters, #1146), the Drowned Muster (Alex's Caves' Deep Ones, #1240), the Wreckers (#1172) and the Long Toll, summoned by a toll (#1171) |
 | Leaders: an invasion's leader comes with a wave as a barred miniboss (its own health bar, AttackDirector grace, party scaling, BossArena's leash, its invasion's verb, its own drop) | Legends `raids/invasion/InvasionLeader`, the file's `leader` | Built (#1166) for the Wildfire and the Stackfed; the Gleaning's elder and the Eclipse's elite wait on their invasions; GameTests unrun |
 | Raid forces: a nightly band drawn from a force instead of vanilla mobs, by the town's air, its biomes and the act of the players near it; MineTorio's biters are the polluter band, the kobolds come from swamps and caves and lay snares | Legends `raids/RaidForce`, `raids/ForceHabits`, `legends/raid_forces/*.json` | Built (#1146, #1284); in-game unverified |
+| Biters played for horror: burrowers erupt inside a smoky town (not through concrete), a biter pack thickens the fog and chitters before it's seen, nests blight and creep toward the polluter, the biter dimension is a midnight hive whose Queens and Overminds hunt | Legends `raids/Eruption(s)`, `raids/Dread`, `raids/DreadHunt`, `raids/client/Dread*`; Exile Core `pollution/NestBlight`; data pack dimension type | Built 2026-11-30 (#1327); in-game unverified; Ian's calls #1328 |
 | Faction standing: each town's reputation with each force, by gifts, trade and kills; friendly towns are spared its bands and musters | Legends `factions/`, `legends/factions/*.json`, exile-rules `FactionStanding` | Built (#1239); in-game unverified (GameTest unrun); envoys built (#1281: a member moves in as a resident with a shop, closed at hostile; GameTest unrun); recruits built (#1282: an allied faction's fighters enlist as Command units, fed its wants from the stores; GameTests unrun) |
 | Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
 | Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
@@ -178,7 +179,10 @@ Notes, one per row:
    Night's verb). Waves scale with players watching like every invasion's; cumulative pollution doesn't scale them
    (Ian: raids only, #1115). Scrubbers lower the line (canon), and turrets by the stacks hold them. **The Stackfed**
    (#1166), a behemoth biter at three times its health, leads the last wave: fed by the stack it marched on, it takes
-   half damage until the town cleans that stack (`stack_fed` above); it drops eight soot.
+   half damage until the town cleans that stack (`stack_fed` above); it drops eight soot. **Played for horror
+   (2026-11-30, #1327):** `dark_only`, so its waves come only in the dark and the wave on the field at first light
+   is its last; its wave-2 burrowers are `erupter`s that come up out of the earth near the stack over a town at 0.4
+   (`eruption` below); and a pack of biters near thickens the fog and is heard chittering before it is seen.
 9. **Starfall Muster.** Bombards set up out of turret range behind shields and shell the walls. The town sallies
    (a Command Post sortie) or counter-fires: the spotter's glass lets a commander call fire control's cannons on a
    spot.
@@ -248,7 +252,20 @@ level's evolution (#1115), so no force scales its own numbers. A leader keeps it
 force so far is **the biters** (`biters.json`, MineTorio): air pressure 0.1, on the polluter; small biters from
 Act 3, medium biters and spitters 4, chargers and burrowers (the sappers) 5, big biters, big spitters and
 bombardiers 6, behemoths and tankers 7. Biters climb, so they fill the climber role; worms and flyers stay out.
-Without MineTorio the file is left out and bands are as before. A force's optional `lair` (a `core` block on a
+Without MineTorio the file is left out and bands are as before.
+
+**Eruptions (built 2026-11-30, biters played for horror, #1327).** A force's or an invasion's optional `eruption`
+(`{"min_pollution": 0.4, "share": 0.34, "delay_seconds": 30, "warning_seconds": 3}`, Legends `raids/Eruption`,
+glue `raids/Eruptions`) brings part of the attack up out of the ground inside the town instead of marching it in.
+In a force, over a town at the line, `share` of the band (at least one) is drawn from its `sapper` role, once a
+sapper's act has come (the biters' burrowers, Act 5); in an invasion, its groups with `"role": "erupter"` do (Smog
+Night's burrowers). After the delay a spot 6 to 24 blocks from the band's target, inside the town's ground, is chosen;
+the earth there trembles for the warning (its dust, a dull knock, chittering below, so the defenders see where), and
+they burst out and join the band or the bar. Only through earth (`#exile_legends:burrowable`), never through
+MineTorio's concrete, even two blocks under (`#exile_legends:stops_burrowers`): with nowhere open, they march in from
+the muster. A band or invasion that ends first takes its waiting erupters with it, and a band isn't beaten while some
+are still on their way. Kept in memory, so a restart drops them. Whether any built floor should keep them out, or
+only concrete, is Ian's (#1328). A force's optional `lair` (a `core` block on a
 patch of `ground`, #1277) is what an escaped leader's lair is built from: an escaped biter leader founds a MineTorio
 biter spawner on coarse dirt, a real nest to clear; with no `lair`, or a core that isn't registered, it's the
 raiders' camp. A force's optional `biomes` (ids or `#tags`, #1284) draws it only to a town with one of them

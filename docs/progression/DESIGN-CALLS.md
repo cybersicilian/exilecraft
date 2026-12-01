@@ -3600,3 +3600,39 @@ this". Defaults, built:
    act's materials, and its building cost is one of itself (lane belts one a block). The gun stays as the reach and
    lane tool. Recipes are defaults by material role; the materials family may revise them (#1141).
 
+## Biters played for horror (2026-11-30)
+
+Ian, 2026-11-30: "keep the biter raids and nests, especially played up for horror", with all four touches. Each is a
+small addition on systems the pack already has (the raid framework, Exile Core's air and withering, the act gates);
+nothing new to craft, no new art, MineTorio's own sounds. Hooks in
+[factory-sim.md](families/factory-sim.md) § "Biters through the raids"; checks in #1327; Ian's open choices in #1328.
+
+1. **Waves come at night; dread is heard and seen in the fog.** Bands already roll only at night and leave at first
+   light; Smog Night is now `dark_only`, so its waves stop at first light and the wave then on the field is its last
+   (the Long Toll's dawn rule, reused). The fog and the chittering are client-only, read from the biters the client
+   already tracks (`#exile_legends:dread`): 3 biters within 48 blocks start the fog, 9 make it solid at 18 blocks, a
+   dried red-brown; a pack 20 to 96 blocks off and out of sight chitters from its direction. Nest guards count, so a
+   hive is felt before it is seen. No packets, no server cost.
+2. **Nests creep toward the factory, and stop at its edge.** Exile Core's pollution step blights 3 columns a nest
+   per 30 s (radius 10: withered crowns, coarse dirt, dead bushes) and creeps a new nest 20 blocks toward the
+   strongest polluter within 8 chunks about once in 20 minutes. It halts 48 blocks short: nests besiege a factory and
+   never found inside it, so the siege is a front a defence can meet, not a spawner in the yard (fair horror). Never
+   within 3000 of spawn (the Frontier ring, as `nestMinDistanceFromSpawn`), 32 of a player, or past 6 nests within 48
+   blocks. MineTorio's own random expansion stays on at its defaults (NORMAL, 30 minutes), pinned in the config.
+3. **Burrowers erupt through earth, never through concrete.** Over heavy smoke (0.4) from Act 5, a third of a biter
+   band, and Smog Night's wave-2 burrowers, come up 6 to 24 blocks from the polluter inside the town after a 3 s
+   tremor (dust, knocking, chittering below): the tell is the fairness. Only through earth (`#exile_legends:burrowable`),
+   so never onto a roof or through a built floor, and never through MineTorio's concrete even buried two blocks down.
+   Concrete stays the verb that stops burrowers outright: open yards between machines, and the marching burrowers'
+   own tunnels. Whether only concrete should stop eruptions is Ian's (#1328; one tag to empty).
+4. **The biter dimension is a midnight hive that hunts.** Its biomes are the Overworld's, so nothing is a biome
+   override: the pack data pack pins its dimension type at midnight (`fixed_time` 18000, #1328 for the alternative),
+   and the client gives its effects id (never registered by MineTorio) a hive sky: no clouds, fog solid at 40 blocks,
+   the colour of old blood, biter and worm calls all round. After a 2-minute grace the hive hears the player: a Queen
+   or Overmind with nothing to fight within 48 blocks (growing 8 a minute to 160) screeches and comes; crouching
+   halves the range. The bosses' own fights are unchanged (fair: their tells and bars), and the screech says one is
+   coming and from where. Leaving resets the grace.
+5. **Lean by data.** Eruptions are an `eruption` block on a raid force or invasion (and an `erupter` group role),
+   night-only is `dark_only`, the blight and creep are `nests`/`blights` rows beside the withering table, and every
+   MineTorio id is a `required: false` tag entry or a row dropped when unregistered, so the pack runs the same without
+   MineTorio. Erupters waiting to come up live in memory only (a restart drops them; the band fights on).
