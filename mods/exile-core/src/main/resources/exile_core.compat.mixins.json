@@ -39,7 +39,8 @@
     "weathering.LeafPileTwinMixin",
     "cif.FishingNetTrapMixin",
     "create.RotationPropagatorMixin",
-    "create.KineticStressMixin"
+    "create.KineticStressMixin",
+    "irons.PortalFrameCrossingMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",

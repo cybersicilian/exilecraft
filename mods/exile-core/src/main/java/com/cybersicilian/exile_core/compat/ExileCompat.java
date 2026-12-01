@@ -92,6 +92,7 @@ public final class ExileCompat {
             com.cybersicilian.exile_core.compat.irons.IronsResonance.init(game);
             com.cybersicilian.exile_core.compat.irons.IronsResonance.tests(modBus);
             com.cybersicilian.exile_core.compat.irons.ScrollWash.init();
+            com.cybersicilian.exile_core.compat.irons.LodestonePortal.init(game);   // the Moon's portal road (#1291)
         }
         // Liquid Resonance is CEI's fluid, so the faces need it too (compat/resonance).
         boolean resonance = mods.isLoaded(com.cybersicilian.exile_core.compat.resonance.LiquidResonance.MOD);

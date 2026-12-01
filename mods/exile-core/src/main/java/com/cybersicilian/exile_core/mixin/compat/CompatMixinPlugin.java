@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * Energistics 2, {@code computercraft} CC: Tweaked, {@code goety} Goety, {@code jumpoverfences} Jump Over Fences,
  * {@code vitae} Neo Vitae, {@code botania} Botania, {@code celestech} CelesTech,
  * {@code weathering} Immersive Weathering, {@code paraglider} Paragliders, {@code ars} Ars Nouveau,
- * {@code cif} Create: Integrated Farming, {@code create} Create). Without this, a missing target class is a
+ * {@code cif} Create: Integrated Farming, {@code create} Create, {@code irons} Iron's Spells 'n Spellbooks). Without this, a missing target class is a
  * load error.
  */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
@@ -32,6 +32,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String PARAGLIDER = "com.cybersicilian.exile_core.mixin.compat.paraglider.";
     private static final String CIF = "com.cybersicilian.exile_core.mixin.compat.cif.";
     private static final String CREATE = "com.cybersicilian.exile_core.mixin.compat.create.";
+    private static final String IRONS = "com.cybersicilian.exile_core.mixin.compat.irons.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -50,6 +51,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(PARAGLIDER)) return loaded("paraglider");
         if (mixinClassName.startsWith(CIF)) return loaded("create_integrated_farming");
         if (mixinClassName.startsWith(CREATE)) return loaded("create");
+        if (mixinClassName.startsWith(IRONS)) return loaded("irons_spellbooks");
         return true;
     }
 

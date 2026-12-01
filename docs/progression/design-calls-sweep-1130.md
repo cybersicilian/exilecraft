@@ -909,6 +909,12 @@ piece, and the other two need something placed on the Moon first. These are the 
    Cosmonautics' jetpack (one lava bucket of fuel, and it would take the first landing from the rocket). Cosmonautics
    moves any entity past Y 20,000 (`allowed_transfer: all`), so a later piece that can make the climb counts without
    a special case.
+7. **The portal build's defaults (#1291).** The lodestone must be in another dimension: in its own, Iron's Portal spell
+   already links frames, so a same-world binding is refused. The frame opens onto the first free two-high spot beside
+   the lodestone (its four sides, then its top). The frame notices a missing lodestone when someone tries to cross, as
+   vanilla's compass does when it ticks; it then goes dark and must be bound again. Anyone may bind or rebind a frame
+   (Iron's locks only dyeing to the owner). A player carrying another entity is refused like a passenger, and
+   creative players pay too.
 
 ## Broken chains, settled (#1134)
 Group 3 of the purpose audit. Each item got a consumer back, a `verb:` row for a use only code shows, or a cut row.

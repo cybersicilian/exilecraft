@@ -20,7 +20,7 @@ The register used to file this road under **move** rather than tech. A rocket is
 `move`, and the airship road over the End void is filed under move too. It carries the crew, their cargo and the
 vehicle itself. It is the only road that works before anyone has landed.
 
-## Road 2: bind a portal to a Moon lodestone (magic, designed, #1291)
+## Road 2: bind a portal to a Moon lodestone (magic, built, #1291)
 
 - **Gate.** An Iron's portal frame (`irons_spellbooks:portals`, Act 8: prometheum, electrum and ender pearls, Arcana
   55 at the Arcana bench). It also needs a **lodestone on the Moon**, and only a rocket gets one there for the first
@@ -36,7 +36,12 @@ vehicle itself. It is the only road that works before anyone has landed.
   Whoever holds the Moon base also holds the way in.
 - **The way back** follows the same rule: a frame on the Moon bound to a lodestone at home.
 
-Building it takes one small compat class beside `compat/irons/IronsResonance` (#1291).
+Built in Exile Core (#1291): `compat/irons/LodestonePortal` writes the binding as Iron's own portal link, so Iron's
+frame glows and teleports as it does for a spell-linked pair, and one mixin (`mixin/compat/irons/PortalFrameCrossingMixin`)
+asks it before each crossing. The far end is the first free spot beside the lodestone (its four sides, then its top).
+A missing lodestone is noticed when someone tries to cross: the frame then goes dark. A frame bound to a lodestone in
+its own dimension is refused, because Iron's Portal spell already links frames there. `LodestonePortalGameTest` covers
+the four cases (unrun while agent test runs are on hold).
 
 ## Road 3: ship yourself in a spatial cell (tech, built)
 
