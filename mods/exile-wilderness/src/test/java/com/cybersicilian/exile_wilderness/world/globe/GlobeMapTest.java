@@ -2,11 +2,12 @@ package com.cybersicilian.exile_wilderness.world.globe;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
-/** The sphere map's far side (docs/globe.md, #1575): its own inverse, the poles and the half turn. */
+/** The sphere map's far side (docs/globe.md, #1575), and the primitives generators measure the ball with (#1613). */
 class GlobeMapTest {
     private static final double R = 625;
 
@@ -71,5 +72,71 @@ class GlobeMapTest {
         assertEquals(90f, GlobeMap.flipYaw(90f));   // facing west stays west
         assertEquals(-90f, GlobeMap.flipYaw(270f));  // facing east stays east (-90 is 270)
         assertEquals(37f, GlobeMap.flipYaw(GlobeMap.flipYaw(37f)), 1e-4f);
+    }
+
+    private static final double BALL = 3189;
+
+    @Test
+    void aMapPositionComesBackFromTheBall() {
+        Random random = new Random(1613);
+        for (int i = 0; i < 1000; i++) {
+            double r = random.nextDouble() * (GlobeMap.poleDistance(BALL) - 1);
+            double bearing = random.nextDouble() * 2 * Math.PI;
+            double x = r * Math.sin(bearing);
+            double z = r * Math.cos(bearing);
+            double[] s = GlobeMap.toSphere(x, z, BALL);
+            assertEquals(BALL, Math.sqrt(s[0] * s[0] + s[1] * s[1] + s[2] * s[2]), 1e-6, "on the ball");
+            assertArrayEquals(new double[] {x, z}, GlobeMap.fromSphere(s[0], s[1], s[2], BALL), 1e-5);
+        }
+        assertArrayEquals(new double[] {0, GlobeMap.poleDistance(BALL)}, GlobeMap.fromSphere(0, -1, 0, BALL), 1e-9,
+                "the south pole maps due south");
+    }
+
+    @Test
+    void theArcFromTheFoundryIsTheMapDistance() {
+        Random random = new Random(3189);
+        for (int i = 0; i < 1000; i++) {
+            double r = random.nextDouble() * GlobeMap.poleDistance(BALL);
+            double bearing = random.nextDouble() * 2 * Math.PI;
+            assertEquals(r, GlobeMap.arc(0, 0, r * Math.sin(bearing), r * Math.cos(bearing), BALL), 1e-6);
+        }
+    }
+
+    @Test
+    void antipodesLieHalfAGreatCircleApart() {
+        double pole = GlobeMap.poleDistance(BALL);
+        Random random = new Random(1612);
+        for (int i = 0; i < 1000; i++) {
+            double r = 1 + random.nextDouble() * (pole - 2);
+            double bearing = random.nextDouble() * 2 * Math.PI;
+            double x = r * Math.sin(bearing);
+            double z = r * Math.cos(bearing);
+            double[] far = GlobeMap.antipode(x, z, pole);
+            assertEquals(pole, GlobeMap.arc(x, z, far[0], far[1], BALL), 1e-4);
+        }
+    }
+
+    @Test
+    void theRimRunsShortAndTheEquatorHoldsTwoOverPi() {
+        double equator = GlobeMap.poleDistance(BALL) / 2;
+        assertEquals(1, GlobeMap.areaScale(0, BALL), 1e-12);
+        assertEquals(2 / Math.PI, GlobeMap.areaScale(equator, BALL), 1e-12);
+        assertEquals(0, GlobeMap.areaScale(GlobeMap.poleDistance(BALL), BALL), 1e-9);
+        // A step toward the centre is true; one along the rim shrinks; both agree with the arc for short steps.
+        assertEquals(10, GlobeMap.stepLen(equator, 0, -10, 0, BALL), 1e-12);
+        assertEquals(10 * 2 / Math.PI, GlobeMap.stepLen(equator, 0, 0, 10, BALL), 1e-12);
+        Random random = new Random(625);
+        for (int i = 0; i < 200; i++) {
+            double x = (random.nextDouble() - 0.5) * 18000;
+            double z = (random.nextDouble() - 0.5) * 18000;
+            double dx = random.nextDouble() * 4 - 2;
+            double dz = random.nextDouble() * 4 - 2;
+            if (Math.hypot(x, z) < GlobeMap.poleDistance(BALL) - 50) {
+                assertEquals(GlobeMap.arc(x, z, x + dx, z + dz, BALL), GlobeMap.stepLen(x, z, dx, dz, BALL), 1e-2);
+            }
+        }
+        double d = 700;
+        assertEquals(GlobeMap.chord2For(d, BALL), GlobeMap.chord2(GlobeMap.toSphere(0, 0, BALL), GlobeMap.toSphere(d, 0, BALL)), 1e-6);
+        assertTrue(GlobeMap.chord2For(d + 1, BALL) > GlobeMap.chord2For(d, BALL), "chords grow with the arc");
     }
 }
