@@ -1,0 +1,21 @@
+{
+  "_comment": "Mowzie's Mobs' Umvuthana (\u00a7 4). Start hostile; Umvuthi's fall lifts every town to wary. Wants: gold and feathers. Their grove's guards fight as the mod has them; no invasion. The players' own followers (the Sol Visage's) are not members.",
+  "name": "The Umvuthana",
+  "requires": [
+    "mowziesmobs"
+  ],
+  "members": [
+    "mowziesmobs:umvuthana",
+    "mowziesmobs:umvuthana_crane",
+    "mowziesmobs:umvuthana_raptor"
+  ],
+  "start": -50,
+  "wants": [
+    "#c:ingots/gold",
+    "#c:feathers"
+  ],
+  "locked": false,
+  "forces": [],
+  "invasions": [],
+  "lifted_by": "mowziesmobs:umvuthi"
+}

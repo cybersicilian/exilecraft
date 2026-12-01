@@ -17,13 +17,15 @@
     {"groups": [
       {"entity": "minecraft:pillager", "count": 4},
       {"entity": "minecraft:vindicator", "count": 3, "points": 2, "role": "breacher"},
-      {"entity": "minecraft:witch", "count": 1, "points": 2}
+      {"entity": "minecraft:witch", "count": 1, "points": 2},
+      {"entity": "irons_spellbooks:magehunter_vindicator", "count": 1, "points": 3, "role": "breacher"}
     ]},
     {"groups": [
       {"entity": "minecraft:vindicator", "count": 3, "points": 2, "role": "breacher"},
       {"entity": "minecraft:evoker", "count": 1, "points": 5},
       {"entity": "minecraft:ravager", "count": 1, "points": 8, "role": "breacher"},
-      {"entity": "irons_artifice:illificer", "count": 2, "points": 3}
+      {"entity": "irons_artifice:illificer", "count": 2, "points": 3},
+      {"entity": "irons_spellbooks:magehunter_vindicator", "count": 2, "points": 3, "role": "breacher"}
     ]}
   ]
 }

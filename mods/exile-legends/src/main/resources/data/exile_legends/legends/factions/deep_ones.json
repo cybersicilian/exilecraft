@@ -1,0 +1,20 @@
+{
+  "_comment": "Alex's Caves' Deep Ones (docs/mob-uses-and-factions.md \u00a7 4, #1239). Start wary. Wants: pearls and fish. Their own barter counts as trade (follow-up). The Drowned Muster (#1240) is theirs when built.",
+  "name": "The Deep Ones",
+  "requires": [
+    "alexscaves"
+  ],
+  "members": [
+    "alexscaves:deep_one",
+    "alexscaves:deep_one_knight",
+    "alexscaves:deep_one_mage"
+  ],
+  "start": 0,
+  "wants": [
+    "alexscaves:pearl",
+    "#c:foods/raw_fish"
+  ],
+  "locked": false,
+  "forces": [],
+  "invasions": []
+}

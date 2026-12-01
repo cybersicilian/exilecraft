@@ -55,6 +55,8 @@ public final class RaidsInit {
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(Names.INSTANCE));
         game.addListener((AddReloadListenerEvent e) -> e.addListener(Forces.INSTANCE));
+        // Factions: who a force is to a town, and how the town stands with it (#1239).
+        game.addListener((AddReloadListenerEvent e) -> e.addListener(com.cybersicilian.exile_legends.factions.Factions.INSTANCE));
         game.addListener((RegisterCommandsEvent e) -> RaidManager.registerCommand(e.getDispatcher()));
         game.addListener(RaidManager::onServerTick);
         game.addListener(RaidManager::onDeath);
