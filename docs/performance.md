@@ -64,4 +64,22 @@ CLIENT_TOUR=mods/exile-lens/tours/perf.json CLIENT_JVM="-XX:StartFlightRecording
 `tools/perf/jfr_hot.py perf.jfr --after HH:MM:SS` shows where the render thread ("main" on macOS) spends its time, by
 code owner (sodium, create, exile_core and so on) and by method. Use `--thread "Server thread"` for the integrated
 server. The game slot rule applies (`tools/game-slot`): one game at a time, stopped when done. Another agent's build
-on the machine skews fps, so note the load average next to each run.
+on the machine skews fps, so note the load average next to each run. `--within PREFIX` (a package such as
+`com.bokmcdok.butterflies`) lists that code's methods by inclusive share and the callers that reach it.
+
+## Results
+
+**30 Nov 2026, FPS pass (compiled, not yet measured).** The perf.json baseline was started at 20:05 (load average
+about 60) and was stopped from outside at 20:18, during world creation, when the game-slot hold went on; no
+after-run followed. The changes rest on JFR of the 30 Nov smoothness run (`fg27-build/smooth8g-run/run-full/run.jfr`,
+the idle after 19:36, Auto picked Ultra with shaders on the M5 Max):
+
+| Cost found (share of thread samples) | Thread | Change (DESIGN-CALLS § "The 8 GB client budget") |
+|---|---|---|
+| Create Cosmonautics' star plasma texture rebuilt every tick, 22.5% | render | redrawn every 4 ticks (item 13) |
+| Bok's Butterflies' rest goal searching for a perch every tick, 8.4% (butterflies 15.9%) | server | at most once a second (item 14) |
+| Contextual keys compiling regexes every tick, 1.6% | render | compiled once (item 15) |
+| Iris shadow pass 6.3% (Ultra), Snow Under Trees 4.8%, Enhanced Celestials' spawn hooks 3.4%, Superb Warfare's camera trace 1.6% | both | not changed |
+
+To measure: `CLIENT_TOUR=mods/exile-lens/tours/perf.json` with JFR (above), once on jars from before these changes and
+once after, the same load average if possible; compare median and 1%-low fps per stop and the server's mean tick.

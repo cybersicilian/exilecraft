@@ -2719,6 +2719,16 @@ written at every server start) names the cost per mod. Defaults applied; each is
     37,000 chunks), later starts resume it. Singleplayer is left alone. A parallel chunk system (Moonrise or a C2ME
     port) stays in #1317 for later, because it needs a compat pass over the pack's ChunkMap mixins. Undo: delete
     `exile_spawn_pregen` from the world folder to queue it again, or drop the `init` call.
+14. **Create Cosmonautics' sun redraws five times a second** (Exile Compat `COSMONAUTICS_STAR_PLASMA`, FPS pass of
+    30 Nov). It rebuilt its 64x64 star plasma texture every game tick from about 90,000 noise samples on the render
+    thread, 22% of that thread in the 30 Nov smoothness run. It now reads the game time in 4-tick steps: same
+    animation speed, coarser steps, on a texture already drawn in 12 flat bands. Undo: drop the enum entry.
+15. **Resting butterflies look for a perch once a second** (Exile Compat `BUTTERFLY_REST_SEARCH`). Bok's Butterflies
+    zeroed vanilla's search countdown on every call, so each resting butterfly scanned its whole block box every
+    tick: 8% of the integrated server's tick (butterflies 16% in all). The countdown is capped at 20 ticks instead.
+    Undo: drop the enum entry.
+16. **Contextual keys compile each glob once** (`IdPattern`): the per-tick key arbitration compiled a regex per glob
+    per binding, 1.6% of the render thread; the compiled patterns are now shared.
 
 ## Ship and rail mods (30 Nov 2026)
 
