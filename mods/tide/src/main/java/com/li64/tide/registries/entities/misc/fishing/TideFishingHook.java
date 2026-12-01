@@ -151,6 +151,9 @@ public class TideFishingHook extends Projectile {
         vec3 = vec3.multiply(charge, charge, charge); // Slow the speed if not fully charged
         vec3 = vec3.multiply(0.6D / d3 + this.random.triangle(0.5D, 0.0103365D), 0.6D / d3 + this.random.triangle(0.5D, 0.0103365D), 0.6D / d3 + this.random.triangle(0.5D, 0.0103365D));
         this.setDeltaMovement(vec3);
+        // Friendsgiving fork (FORK.md, change 9): another mod may aim the cast at a point the angler sees.
+        Vec3 aim = CatchGates.castAim(player);
+        if (aim != null) this.setDeltaMovement(CatchGates.aimedVelocity(this.position(), aim));
 
         this.setYRot(f1);
         this.setXRot(0);

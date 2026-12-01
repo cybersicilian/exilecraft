@@ -203,7 +203,9 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
 
     @Override
     public double weight(FishingContext context) {
-        return this.modifyWeight(weight, quality, modifiers, context);
+        double w = this.modifyWeight(weight, quality, modifiers, context);
+        // Friendsgiving fork (FORK.md, change 9): another mod may make a fish likelier for this angler (a targeted species).
+        return context.hook() == null ? w : w * CatchGates.targetWeight(context.hook().getPlayerOwner(), fish().value());
     }
 
     @Override

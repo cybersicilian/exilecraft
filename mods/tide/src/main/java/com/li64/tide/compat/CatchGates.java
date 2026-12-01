@@ -4,11 +4,14 @@ import com.li64.tide.Tide;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiPredicate;
+import java.util.function.Function;
+import java.util.function.ToDoubleBiFunction;
 import java.util.function.ToIntFunction;
 
 /**
@@ -24,6 +27,10 @@ import java.util.function.ToIntFunction;
  *   medium ({@code tide:lava}, {@code tide:void}). Asked once per cast, never per tick.</li>
  *   <li>{@code "luck_bonus"} and {@code "lure_bonus"} (FORK.md, change 4): a {@code ToIntFunction<Player>}, levels of
  *   luck or lure speed the player's hook gets on top of the rod's, asked once at cast.</li>
+ *   <li>{@code "cast_aim"} (FORK.md, change 9): a {@code Function<Player, Vec3>}, the point this player's cast lands
+ *   on, or null for Tide's own cast; asked once at cast.</li>
+ *   <li>{@code "target_weight"} (FORK.md, change 9): a {@code ToDoubleBiFunction<Player, Item>}, a factor on a fish's
+ *   bite weight for this player's hook (1 leaves it as Tide has it).</li>
  * </ul>
  * Only JDK and Minecraft types cross the boundary, so neither mod compiles against the other.
  */
@@ -32,11 +39,17 @@ public final class CatchGates {
     public static final String MEDIUM_GATE = "medium_gate";
     public static final String LUCK_BONUS = "luck_bonus";
     public static final String LURE_BONUS = "lure_bonus";
+    public static final String CAST_AIM = "cast_aim";
+    public static final String TARGET_WEIGHT = "target_weight";
+    /** Tide's hook in flight: it falls this much a tick and keeps {@link #DRAG} of its speed ({@code TideFishingHook.tick}). */
+    private static final double GRAVITY = 0.03, DRAG = 0.92;
 
     private static final List<BiPredicate<Player, Item>> FISH = new CopyOnWriteArrayList<>();
     private static final List<BiPredicate<Player, ResourceLocation>> MEDIUM = new CopyOnWriteArrayList<>();
     private static final List<ToIntFunction<Player>> LUCK = new CopyOnWriteArrayList<>();
     private static final List<ToIntFunction<Player>> LURE = new CopyOnWriteArrayList<>();
+    private static final List<Function<Player, Vec3>> AIM = new CopyOnWriteArrayList<>();
+    private static final List<ToDoubleBiFunction<Player, Item>> TARGET = new CopyOnWriteArrayList<>();
 
     private CatchGates() {}
 
@@ -45,6 +58,14 @@ public final class CatchGates {
     public static void register(String method, Object gate) {
         if ((method.equals(LUCK_BONUS) || method.equals(LURE_BONUS)) && gate instanceof ToIntFunction<?> bonus) {
             (method.equals(LUCK_BONUS) ? LUCK : LURE).add((ToIntFunction<Player>) bonus);
+            return;
+        }
+        if (method.equals(CAST_AIM) && gate instanceof Function<?, ?> aim) {
+            AIM.add((Function<Player, Vec3>) aim);
+            return;
+        }
+        if (method.equals(TARGET_WEIGHT) && gate instanceof ToDoubleBiFunction<?, ?> target) {
+            TARGET.add((ToDoubleBiFunction<Player, Item>) target);
             return;
         }
         if (!(gate instanceof BiPredicate<?, ?> predicate)) {
@@ -73,6 +94,36 @@ public final class CatchGates {
     /** Extra lure-speed levels for {@code player}'s hook at cast (FORK.md, change 4); 0 with no bonus registered. */
     public static int lureBonus(Player player) {
         return sum(LURE, player);
+    }
+
+    /** Where {@code player}'s cast should land (FORK.md, change 9); null for Tide's own cast. */
+    public static @Nullable Vec3 castAim(Player player) {
+        for (Function<Player, Vec3> aim : AIM) {
+            Vec3 at = aim.apply(player);
+            if (at != null) return at;
+        }
+        return null;
+    }
+
+    /**
+     * The starting speed that lands a hook cast from {@code from} on {@code to}, by the hook's own flight: horizontally
+     * it covers {@code v * s} in {@code n} ticks ({@code s} the sum of {@code DRAG^k}), and it falls
+     * {@code GRAVITY * ((n - s) / (1 - DRAG) + s)}. Longer casts fly longer, up to two seconds.
+     */
+    public static Vec3 aimedVelocity(Vec3 from, Vec3 to) {
+        Vec3 d = to.subtract(from);
+        int n = Math.max(8, Math.min(40, (int) Math.round(8 + d.horizontalDistance() * 0.75)));
+        double s = (1 - Math.pow(DRAG, n)) / (1 - DRAG);
+        double fall = GRAVITY * ((n - s) / (1 - DRAG) + s);
+        return new Vec3(d.x / s, (d.y + fall) / s, d.z / s);
+    }
+
+    /** The factor on {@code fish}'s bite weight for {@code player}'s hook (FORK.md, change 9); 1 with no player. */
+    public static double targetWeight(@Nullable Player player, Item fish) {
+        if (player == null) return 1;
+        double w = 1;
+        for (ToDoubleBiFunction<Player, Item> target : TARGET) w *= target.applyAsDouble(player, fish);
+        return w;
     }
 
     private static int sum(List<ToIntFunction<Player>> bonuses, Player player) {

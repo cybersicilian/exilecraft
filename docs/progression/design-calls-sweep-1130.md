@@ -728,3 +728,7 @@ Defaults taken:
    bait is spent per fish. Bait speed +1 (Tide's plain bait is +2), no luck. Tied from an iron nugget, a feather and
    string; mended with a feather (a fresh lure back); both at the workbench and both train Fishing
    (`exile/recipe_skills/fishing.json`, Fishing 30, soft). Only an angler with Lure Making can put one on a rod.
+2. **Fly Casting (#1150).** No call on the cards, so the lean one: with the node, a cast lands on the water (or block)
+   the angler looks at, up to 24 blocks off, whatever the charge (looking at nothing in reach casts as Tide does). The
+   fish to target is the species held in the other hand (one caught before): it bites four times as often, still
+   only where its water's gates let it bite. Both are Tide fork hooks (change 9) fed by Core.

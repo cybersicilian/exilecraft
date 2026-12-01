@@ -8,11 +8,15 @@ import com.cybersicilian.exile.rules.FishingRules.Water;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.fishing.FlyCasting;
+import com.cybersicilian.exile_core.fishing.Tackle;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiPredicate;
+import java.util.function.Function;
+import java.util.function.ToDoubleBiFunction;
 import java.util.function.ToIntFunction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,6 +28,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.InterModComms;
 import net.neoforged.fml.ModList;
@@ -40,7 +45,8 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
  * <p>When Tide is loaded, its catch gates (the pack's Tide fork, {@code com.li64.tide.compat.CatchGates}) get two
  * predicates over InterModComms: a fish from a water the angler has not opened never bites, and a hook cast into lava
  * or the void before then works like a plain hook. At cast, the hook also takes the angler's Fishing bonuses as luck
- * ({@code fishing.power}) and lure speed ({@code fishing.bite_speed}, #353). Only JDK and Minecraft types cross, so
+ * ({@code fishing.power}) and lure speed ({@code fishing.bite_speed}, #353), and Fly Casting's aim and target
+ * ({@code fishing/FlyCasting}, #1150). Only JDK and Minecraft types cross, so
  * neither mod compiles against the other.
  */
 public final class Fishing {
@@ -64,7 +70,7 @@ public final class Fishing {
         NeoForge.EVENT_BUS.addListener(Fishing::onFished);
         FishRelease.init(modBus);
         FishingPerks.init();
-        com.cybersicilian.exile_core.fishing.Tackle.init(modBus);
+        Tackle.init(modBus);
         if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
     }
 
@@ -113,6 +119,10 @@ public final class Fishing {
         InterModComms.sendTo(TIDE, "medium_gate", () -> medium);
         InterModComms.sendTo(TIDE, "luck_bonus", () -> luck);
         InterModComms.sendTo(TIDE, "lure_bonus", () -> lure);
+        Function<Player, Vec3> aim = FlyCasting::aim;
+        ToDoubleBiFunction<Player, Item> target = FlyCasting::weight;
+        InterModComms.sendTo(TIDE, "cast_aim", () -> aim);
+        InterModComms.sendTo(TIDE, "target_weight", () -> target);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }

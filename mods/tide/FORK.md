@@ -84,6 +84,12 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
    and comes off the rod when worn out. Exile Core's lure (`exile_core:lure`, durability 64, Lure Making #1151) is the
    one such bait; its speed is ordinary bait data (`data/tide/bait/exile_core/lure.json` in Core).
 
+9. **Aimed casts and targeted fish.** `CatchGates` also takes `"cast_aim"` (`Function<Player, Vec3>`: the point a
+   player's cast should land, or null) and `"target_weight"` (`ToDoubleBiFunction<Player, Item>`: a factor on a fish's
+   bite weight for that player's hook). An aimed cast's speed is worked out from the hook's own flight
+   (`CatchGates.aimedVelocity`) in place of the charge; `FishData.weight` multiplies in the factor when a hook fishes.
+   Exile Core's Fly Casting (#1150) sends both.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
