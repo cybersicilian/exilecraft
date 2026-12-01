@@ -100,4 +100,20 @@ class InvasionTest {
         assertFalse(InvasionPlan.breakable(1.5F, 6.0F), "stone");
         assertFalse(InvasionPlan.breakable(-1F, 3_600_000F), "bedrock");
     }
+
+    /** Smog Night is the biters' (#1146): after the Wither, over the pollution line, on the polluter. Written, not run yet. */
+    @Test
+    void smogNightBringsTheBitersToThePolluter() throws java.io.IOException {
+        InvasionDefinition d = InvasionDefinition.parse("exile_legends:smog_night", json(java.nio.file.Files.readString(
+                java.nio.file.Path.of("src/main/resources/data/exile_legends/legends/invasions/smog_night.json"))));
+        assertEquals(java.util.List.of("minetorio"), d.requires());
+        assertEquals("killed/minecraft:wither", d.unlock());
+        assertEquals(com.cybersicilian.exile_legends.raids.RaidTarget.POLLUTER, d.target());
+        assertTrue(d.minPollution() > 0);
+        assertTrue(d.waves().stream().flatMap(w -> w.groups().stream()).allMatch(g -> g.entity().startsWith("minetorio:")
+                && !g.entity().contains("worm") && !g.entity().contains("flyer")));
+        InvasionDefinition muster = InvasionDefinition.parse("exile_legends:hollowed_muster", json(MUSTER));
+        assertEquals(com.cybersicilian.exile_legends.raids.RaidTarget.CENTRE, muster.target(), "the centre by default");
+        assertEquals(0, muster.minPollution());
+    }
 }

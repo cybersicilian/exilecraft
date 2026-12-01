@@ -10,9 +10,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.neoforged.fml.ModList;
 import org.slf4j.Logger;
 
-/** Every invasion in {@code data/<ns>/legends/invasions/*.json}; a broken file is logged and skipped. */
+/**
+ * Every invasion in {@code data/<ns>/legends/invasions/*.json}; a broken file is logged and skipped, and one whose
+ * {@code requires} names a mod that isn't loaded is left out (Smog Night waits for MineTorio's biters).
+ */
 public final class InvasionDefinitions extends SimpleJsonResourceReloadListener {
     public static final InvasionDefinitions INSTANCE = new InvasionDefinitions();
     private static final Logger LOG = LogUtils.getLogger();
@@ -27,7 +31,8 @@ public final class InvasionDefinitions extends SimpleJsonResourceReloadListener 
         Map<String, InvasionDefinition> next = new LinkedHashMap<>();
         files.forEach((rl, json) -> {
             try {
-                next.put(rl.toString(), InvasionDefinition.parse(rl.toString(), json.getAsJsonObject()));
+                InvasionDefinition d = InvasionDefinition.parse(rl.toString(), json.getAsJsonObject());
+                if (d.requires().stream().allMatch(ModList.get()::isLoaded)) next.put(d.id(), d);
             } catch (RuntimeException e) {
                 LOG.error("Invasion {} skipped: {}", rl, e.getMessage());
             }

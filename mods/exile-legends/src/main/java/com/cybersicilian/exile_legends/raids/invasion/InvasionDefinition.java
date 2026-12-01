@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_legends.raids.RaidTarget;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -13,14 +14,18 @@ import java.util.List;
  *
  * @param id           {@code <ns>:<path>}
  * @param name         shown on the boss bar and in the Chronicle
- * @param unlock       world flag (Frontier's {@code FoundryData}) that must be set first, or empty for always
+ * @param unlock       world flag that must be set first (Frontier's {@code FoundryData}, or a Commons flag such as
+ *                     {@code killed/minecraft:wither}), or empty for always
  * @param minTier      lowest town tier it targets (Commons' {@code Tier} ordinal: 0 hamlet)
  * @param chance       chance per eligible night once unlocked
  * @param cooldownDays days after one ends before it can be heralded again
  * @param waves        in order; each comes from a different side
+ * @param requires     mods the file waits for ({@code InvasionDefinitions} leaves it out while one is missing)
+ * @param minPollution the pollution line: only towns whose air pressure (0 to 1) is at least this are heralded
+ * @param target       what the waves march on: the centre, or the polluter (docs/invasions-and-defense.md)
  */
 public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
-                                 List<Wave> waves) {
+                                 List<Wave> waves, List<String> requires, double minPollution, RaidTarget target) {
     /** What a group does besides fighting. */
     public enum Role {
         /** Marches on the centre and fights what it meets. */
@@ -60,6 +65,10 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
         double chance = o.has("chance") ? o.get("chance").getAsDouble() : 0.15;
         int cooldown = o.has("cooldown_days") ? o.get("cooldown_days").getAsInt() : 10;
         if (chance < 0 || chance > 1) throw new IllegalArgumentException(id + ": chance must be 0 to 1");
+        List<String> requires = new ArrayList<>();
+        if (o.has("requires")) o.getAsJsonArray("requires").forEach(e -> requires.add(e.getAsString()));
+        double line = o.has("min_pollution") ? o.get("min_pollution").getAsDouble() : 0;
+        RaidTarget target = RaidTarget.parse(str(o, "target", "centre"));
         if (!o.has("waves") || !o.get("waves").isJsonArray()) throw new IllegalArgumentException(id + ": no waves");
         List<Wave> waves = new ArrayList<>();
         for (JsonElement w : o.getAsJsonArray("waves")) {
@@ -78,7 +87,8 @@ public record InvasionDefinition(String id, String name, String unlock, int minT
             waves.add(new Wave(List.copyOf(gs)));
         }
         if (waves.isEmpty()) throw new IllegalArgumentException(id + ": no waves");
-        return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves));
+        return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves), List.copyOf(requires),
+                line, target);
     }
 
     private static String str(JsonObject o, String key, String fallback) {

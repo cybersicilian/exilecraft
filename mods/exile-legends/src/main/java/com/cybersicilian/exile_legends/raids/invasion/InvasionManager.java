@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
 
 import com.cybersicilian.exile_commons.world.SettlementData;
@@ -82,16 +83,24 @@ public final class InvasionManager {
         }
         if (watched.isEmpty()) return;
         for (InvasionDefinition def : InvasionDefinitions.INSTANCE.all()) {
-            if (!def.unlock().isEmpty() && !flags.hasFlag(def.unlock())) continue;
+            if (!def.unlock().isEmpty() && !flags.hasFlag(def.unlock())
+                    && !SettlementData.get(server).hasFlag(def.unlock())) continue; // Frontier's boss/ or Commons' killed/
             Long ended = data.lastEnded.get(def.id());
             if (ended != null && day < ended + def.cooldownDays()) continue;
             if (RNG.nextDouble() >= def.chance()) continue;
             List<SettlementData.Town> fit = watched.stream()
-                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier()).toList();
+                    .filter(t -> t.settlement.tier.ordinal() >= def.minTier() && aboveLine(server, t, def)).toList();
             if (fit.isEmpty()) continue;
             herald(server, data, def, fit.get(RNG.nextInt(fit.size())), day);
             return;
         }
+    }
+
+    /** Whether a town's air is over the invasion's pollution line (always, for an invasion with none). */
+    private static boolean aboveLine(MinecraftServer server, SettlementData.Town t, InvasionDefinition def) {
+        if (def.minPollution() <= 0) return true;
+        ServerLevel level = RaidManager.level(server, t.dimension);
+        return level != null && ExileServices.pollution().pressure(level, t.center, RaidManager.AIR_RADIUS) >= def.minPollution();
     }
 
     /** Announces {@code def} against {@code town} for the next night. */
@@ -130,6 +139,10 @@ public final class InvasionManager {
         data.herald = null;
         data.active = new InvasionData.Active(UUID.randomUUID(), def.id(), town.settlement.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ(), day, angle);
+        BlockPos goal = RaidManager.marchTarget(level, town.center, def.target());
+        data.active.targetX = goal.getX();
+        data.active.targetY = goal.getY();
+        data.active.targetZ = goal.getZ();
         data.setDirty();
         ChronicleData.record(level, "invasion_begun", town.center,
                 Map.of("invasion", def.name(), "town", town.settlement.name), List.of(), true);
@@ -147,13 +160,14 @@ public final class InvasionManager {
             return;
         }
         BlockPos center = new BlockPos(a.centerX, a.centerY, a.centerZ);
+        BlockPos goal = new BlockPos(a.targetX, a.targetY, a.targetZ);
         for (Iterator<Map.Entry<UUID, InvasionData.Member>> it = a.alive.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, InvasionData.Member> e = it.next();
             Entity ent = level.getEntity(e.getKey());
             if (ent instanceof Mob m && m.isAlive()) {
                 e.getValue().lastPos = m.blockPosition().asLong();
-                InvasionSpawner.march(m, center);
-                if (e.getValue().breacher) InvasionSpawner.breach(level, m, center);
+                InvasionSpawner.march(m, goal);
+                if (e.getValue().breacher) InvasionSpawner.breach(level, m, goal);
             } else if (ent == null && level.isLoaded(BlockPos.of(e.getValue().lastPos))) {
                 it.remove(); // gone without dying (despawned, discarded): no points
             }

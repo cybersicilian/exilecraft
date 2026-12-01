@@ -41,6 +41,8 @@ public final class InvasionData extends SavedData {
         public final UUID town;
         public final String dimension;
         public final int centerX, centerY, centerZ;
+        /** Where the waves march: the centre, or the polluter for an invasion that goes for the smoke. */
+        public int targetX, targetY, targetZ;
         public final long startDay;
         public final double firstAngle;
         public int wavesSent;
@@ -59,6 +61,9 @@ public final class InvasionData extends SavedData {
             this.centerX = x;
             this.centerY = y;
             this.centerZ = z;
+            this.targetX = x;
+            this.targetY = y;
+            this.targetZ = z;
             this.startDay = startDay;
             this.firstAngle = firstAngle;
         }
@@ -110,6 +115,7 @@ public final class InvasionData extends SavedData {
             c.putUUID("town", a.town);
             c.putString("dim", a.dimension);
             c.putIntArray("center", new int[]{a.centerX, a.centerY, a.centerZ});
+            c.putIntArray("target", new int[]{a.targetX, a.targetY, a.targetZ});
             c.putLong("startDay", a.startDay);
             c.putDouble("firstAngle", a.firstAngle);
             c.putInt("wavesSent", a.wavesSent);
@@ -148,6 +154,12 @@ public final class InvasionData extends SavedData {
             if (at.length == 3) {
                 Active a = new Active(c.getUUID("run"), c.getString("id"), c.getUUID("town"), c.getString("dim"),
                         at[0], at[1], at[2], c.getLong("startDay"), c.getDouble("firstAngle"));
+                int[] goal = c.getIntArray("target");
+                if (goal.length == 3) {
+                    a.targetX = goal[0];
+                    a.targetY = goal[1];
+                    a.targetZ = goal[2];
+                }
                 a.wavesSent = c.getInt("wavesSent");
                 a.lastWavePoints = c.getInt("lastWavePoints");
                 a.lastWaveTick = c.getLong("lastWaveTick");
