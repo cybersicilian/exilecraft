@@ -100,7 +100,10 @@
     "world.ChunkStorageScanMixin",
     "world.ServerLevelUpdateMixin",
     "world.EntitySectionsAccess",
-    "world.EntityStorageAccess"
+    "world.EntityStorageAccess",
+    "paint.ChunkBlockChangePaintMixin",
+    "paint.PistonPaintMixin",
+    "paint.FallingBlockPaintMixin"
   ],
   "client": [
     "AdvancementToastAccessor",
@@ -124,7 +127,8 @@
     "paint.ModelBlockRendererPaintMixin",
     "paint.SectionCompilerPaintMixin",
     "paint.BlockFaceCullPaintMixin",
-    "paint.BlockEntityRenderDispatcherPaintMixin"
+    "paint.BlockEntityRenderDispatcherPaintMixin",
+    "paint.FallingBlockRendererPaintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

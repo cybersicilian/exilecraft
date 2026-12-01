@@ -51,6 +51,7 @@
     "create.WaterWheelFirstWorkMixin",
     "create.SteamEngineFirstWorkMixin",
     "create.SchematicannonFirstWorkMixin",
+    "create.ContraptionPaintMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",
     "oritech.OilSpringSeepMixin",
@@ -68,7 +69,11 @@
     "sodium.MeshingTaskPaintMixin",
     "sodium.OcclusionCachePaintMixin",
     "flywheel.ColoredLitInstancePaintMixin",
-    "flywheel.VisualStoragePaintMixin"
+    "flywheel.VisualStoragePaintMixin",
+    "sodium.TintingConsumerSodiumMixin",
+    "create.ContraptionRenderPaintMixin",
+    "create.VirtualRenderWorldPaintMixin",
+    "create.WrappedGetterPaintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

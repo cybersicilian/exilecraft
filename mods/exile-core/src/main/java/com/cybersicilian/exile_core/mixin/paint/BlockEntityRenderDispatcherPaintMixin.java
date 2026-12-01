@@ -33,8 +33,7 @@ abstract class BlockEntityRenderDispatcherPaintMixin {
 
     @ModifyArg(method = "setupAndRender", at = @At(value = "INVOKE", target = RENDER), index = 3)
     private static MultiBufferSource exile$tint(MultiBufferSource buffers, @Local(argsOnly = true) BlockEntity be) {
-        int paint = PaintView.at(be);
-        return Paint.hasColour(paint) || Paint.glow(paint) ? new PaintBufferSource(buffers, paint) : buffers;
+        return PaintBufferSource.of(buffers, PaintView.at(be));
     }
 
     @ModifyArg(method = "setupAndRender", at = @At(value = "INVOKE", target = RENDER), index = 4)

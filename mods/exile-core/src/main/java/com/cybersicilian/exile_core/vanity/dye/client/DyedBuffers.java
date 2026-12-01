@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.vanity.dye.client;
 
+import com.cybersicilian.exile_core.render.client.TintingConsumer;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.dye.Dyes;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -17,8 +18,8 @@ import org.joml.Vector3f;
  * A buffer source that draws one worn row in its dye. Asked for a textured entity render type ({@link
  * DyedRenderTypes#dyeable}), it hands out the dyed copy of it instead, so any model drawn through it is dyed: vanilla
  * armour and its trims, modded armour models, the cloak's banner. The glint and anything untextured pass through. A
- * look whose colour is per vertex gets a {@link TintingConsumer}; under a shader pack, or without the shader, every
- * look is a plain tint of its colour on the vanilla type.
+ * look whose colour is per vertex is recoloured by the shared {@link TintingConsumer}; under a shader pack, or without
+ * the shader, every look is a plain tint of its colour on the vanilla type.
  *
  * <p>A blend runs feet to head: each vertex is taken back to the wearer's model space (the pose when the row began)
  * and its height there, between {@code bottom} and {@code top} (model y points down), picks the colour.
@@ -81,9 +82,23 @@ public final class DyedBuffers implements MultiBufferSource {
     @Override
     public VertexConsumer getBuffer(RenderType type) {
         if (!DyedRenderTypes.dyeable(type)) return inner.getBuffer(type);
-        if (!DyeShader.usable()) return new TintingConsumer(inner.getBuffer(type), this, true);
+        if (!DyeShader.usable()) return tint(inner.getBuffer(type), true);
         VertexConsumer out = inner.getBuffer(DyedRenderTypes.of(type, dye.look()));
-        return dye.look().program().vertex ? new TintingConsumer(out, this, false) : out;
+        return dye.look().program().vertex ? tint(out, false) : out;
+    }
+
+    /**
+     * Each vertex in its dye colour ({@link #colourAt}). For the dye shader's vertex looks the dye colour replaces the
+     * vertex colour, scaled by that colour's lightness (so a dark leather or a banner's dark pattern stays darker);
+     * under a shader pack it multiplies the vertex colour, as vanilla tints leather.
+     */
+    private VertexConsumer tint(VertexConsumer out, boolean multiply) {
+        return new TintingConsumer().recolour(out, (argb, x, y, z) -> {
+            int c = colourAt(x, y, z);
+            if (multiply) return TintingConsumer.multiply(argb, c);
+            float k = 0.25f + 0.75f * (0.299f * (argb >> 16 & 0xFF) + 0.587f * (argb >> 8 & 0xFF) + 0.114f * (argb & 0xFF)) / 255f;
+            return argb & 0xFF000000 | (int) ((c >> 16 & 0xFF) * k) << 16 | (int) ((c >> 8 & 0xFF) * k) << 8 | (int) ((c & 0xFF) * k);
+        }, TintingConsumer.KEEP_LIGHT);
     }
 
     /** The dye's colour for a vertex at ({@code x}, {@code y}, {@code z}) as drawn (0xRRGGBB). */

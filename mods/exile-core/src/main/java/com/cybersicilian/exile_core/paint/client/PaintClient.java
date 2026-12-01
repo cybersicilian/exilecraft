@@ -1,33 +1,30 @@
 package com.cybersicilian.exile_core.paint.client;
 
 import com.cybersicilian.exile_core.ExileCore;
-import com.cybersicilian.exile_core.paint.Paint;
+import com.cybersicilian.exile_core.paint.ChunkPaint;
+import com.cybersicilian.exile_core.paint.PaintItem;
+import com.cybersicilian.exile_core.paint.PaintKind;
+import com.cybersicilian.exile_core.paint.Paints;
 import com.cybersicilian.exile_core.wiring.WireReveal;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import it.unimi.dsi.fastutil.ints.Int2IntMap;
+import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
- * The paint spike's client side (#1554): a test map of painted positions, redrawn through every path when it changes.
- * No item, storage or sync yet (#1555 brings those and replaces the command and the property with the chunk's data).
- *
- * <ul>
- *   <li>{@code /paintspike <pos> <dye|glow|ghost|clear>}: paint a block a dye's colour, toggle a coat, or clear it.</li>
- *   <li>{@code -Dexile.paintSpike=x,y,z=red;x,y,z=lime+glow;x,y,z=ghost}: the same, applied when a level loads.</li>
- *   <li>{@code /paintspike shaders <true|false>}: Iris shaders on or off, to check paint under a shader pack.</li>
- * </ul>
+ * Paint's client side (#1555): each chunk's synced paint goes into {@link PaintView} and the blocks whose paint changed
+ * redraw on every path; the Ghost Coat follows the wires' reveal; the pot's liquid takes its paint's colour.
  */
 @EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT)
 public final class PaintClient {
@@ -35,10 +32,22 @@ public final class PaintClient {
 
     private PaintClient() {}
 
-    /** Paints {@code pos} (0 clears) and redraws it on every path. */
-    public static void paint(BlockPos pos, int paint) {
-        PaintView.set(pos, paint);
-        redraw(pos);
+    public static void init(IEventBus modBus) {
+        modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register((stack, tint) -> {
+            PaintKind k = PaintItem.kind(stack);
+            return tint == 0 && k != null ? k.liquid() : 0xFFFFFFFF;
+        }, Paints.PAINT.get()));
+    }
+
+    /** A chunk's paint arrived in full or changed ({@code ChunkPaint.SYNC}): the view takes it; changed blocks redraw. */
+    public static void received(ChunkPos chunk, Int2IntMap paints) {
+        Int2IntMap was = PaintView.chunk(chunk.toLong());
+        IntOpenHashSet changed = new IntOpenHashSet();
+        for (Int2IntMap.Entry e : was.int2IntEntrySet()) if (paints.get(e.getIntKey()) != e.getIntValue()) changed.add(e.getIntKey());
+        for (Int2IntMap.Entry e : paints.int2IntEntrySet()) if (was.get(e.getIntKey()) != e.getIntValue()) changed.add(e.getIntKey());
+        if (changed.isEmpty()) return;
+        PaintView.setChunk(chunk, paints);
+        for (int k : changed) redraw(ChunkPaint.pos(chunk, k));
     }
 
     /** Re-mesh the block's section (and the neighbours whose faces a Ghost Coat uncovers); refresh its visual. */
@@ -55,73 +64,27 @@ public final class PaintClient {
         boolean now = mc.player != null && WireReveal.reveals(mc.player);
         if (now == PaintView.revealed()) return;
         PaintView.setRevealed(now);
-        PaintView.forEachGhost(p -> redraw(BlockPos.of(p)));
+        PaintView.forEachGhost(PaintClient::redraw);
+    }
+
+    /**
+     * A chunk (re)arrives or leaves: its paint starts empty, and what the server sends next ({@code ChunkWatchEvent.Sent})
+     * fills it. A chunk sent again in place keeps its attachment, so a stale copy is dropped here too.
+     */
+    @SubscribeEvent
+    static void chunk(ChunkEvent.Load e) {
+        if (!e.getLevel().isClientSide() || !(e.getChunk() instanceof LevelChunk chunk)) return;
+        if (chunk.hasData(Paints.CHUNK.get())) chunk.removeData(Paints.CHUNK.get());
+        PaintView.dropChunk(chunk.getPos());
     }
 
     @SubscribeEvent
-    static void load(LevelEvent.Load e) {
-        if (!e.getLevel().isClientSide()) return;
-        String spec = System.getProperty("exile.paintSpike", "");
-        for (String entry : spec.split(";")) {
-            String[] kv = entry.split("=");
-            if (kv.length != 2) continue;
-            String[] xyz = kv[0].split(",");
-            BlockPos pos = new BlockPos(Integer.parseInt(xyz[0].trim()), Integer.parseInt(xyz[1].trim()), Integer.parseInt(xyz[2].trim()));
-            int paint = Paint.NONE;
-            for (String word : kv[1].split("\\+")) paint = apply(paint, word.trim());
-            PaintView.set(pos, paint);
-        }
+    static void chunk(ChunkEvent.Unload e) {
+        if (e.getLevel().isClientSide()) PaintView.dropChunk(e.getChunk().getPos());
     }
 
     @SubscribeEvent
     static void unload(LevelEvent.Unload e) {
         if (e.getLevel().isClientSide()) PaintView.clear();
-    }
-
-    @SubscribeEvent
-    static void commands(RegisterClientCommandsEvent e) {
-        e.getDispatcher().register(Commands.literal("paintspike")
-                .then(Commands.literal("shaders").then(Commands.argument("on", BoolArgumentType.bool()).executes(ctx -> {
-                    if (ModList.get().isLoaded("iris")) IrisToggle.set(BoolArgumentType.getBool(ctx, "on"));
-                    return 1;
-                })))
-                .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .then(Commands.argument("paint", StringArgumentType.word())
-                                .suggests((ctx, b) -> {
-                                    for (DyeColor d : DyeColor.values()) b.suggest(d.getName());
-                                    b.suggest("glow");
-                                    b.suggest("ghost");
-                                    b.suggest("clear");
-                                    return b.buildFuture();
-                                })
-                                .executes(ctx -> {
-                                    BlockPos pos = BlockPosArgument.getBlockPos(ctx, "pos");
-                                    String word = StringArgumentType.getString(ctx, "paint");
-                                    int paint = apply(PaintView.at(pos), word);
-                                    paint(pos, paint);
-                                    ctx.getSource().sendSuccess(() -> Component.literal("Paint at " + pos.toShortString() + ": "
-                                            + Integer.toHexString(paint)), false);
-                                    return 1;
-                                }))));
-    }
-
-    /** Shaders on or off for the Iris check (only loaded when Iris is). */
-    private static final class IrisToggle {
-        static void set(boolean on) {
-            net.irisshaders.iris.api.v0.IrisApi.getInstance().getConfig().setShadersEnabledAndApply(on);
-        }
-    }
-
-    /** One word of a paint spec on top of {@code paint}: a dye name sets the colour; glow and ghost toggle a coat. */
-    private static int apply(int paint, String word) {
-        return switch (word) {
-            case "clear" -> Paint.NONE;
-            case "glow" -> Paint.withGlow(paint, !Paint.glow(paint));
-            case "ghost" -> Paint.withGhost(paint, !Paint.ghost(paint));
-            default -> {
-                DyeColor dye = DyeColor.byName(word, null);
-                yield dye == null ? paint : Paint.recolour(paint, Paint.colour(dye));
-            }
-        };
     }
 }
