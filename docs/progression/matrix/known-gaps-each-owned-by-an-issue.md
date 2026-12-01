@@ -1,0 +1,97 @@
+# The compatibility matrix: Known gaps (each owned by an issue)
+
+_A part of [matrix.md](../matrix.md), split there to stay under the size limit._
+
+## Known gaps (each owned by an issue)
+
+- `manifold:research`: dead end: nothing takes from it and it is no leaf (#1145)
+- `offroad:earthworks`: dead end: nothing takes from it and it is no leaf (#381)
+
+## Seams in the recipes that no link declares
+
+Recipe links (3 or more recipes) between two placed mods that the matrix doesn't name, leaving out vanilla on either side (the index holds Minecraft's and NeoForge's jars, `index_jars.py --vanilla`, so a vanilla or `#c:` tag is no one mod's part). Not an error: either declare the link (it is part of the weave) or leave it (incidental, such as a shared decorative block).
+
+| Consumer | Supplier | Recipes | Example parts |
+| --- | --- | --- | --- |
+| createframed | alexscaves | 32 | `alexscaves:radon_lamp_black`, `alexscaves:radon_lamp_blue`, `alexscaves:radon_lamp_brown`, `alexscaves:radon_lamp_cyan` |
+| alexscaves | createframed | 16 | `createframed:framed_radon_lamp_black`, `createframed:framed_radon_lamp_blue`, `createframed:framed_radon_lamp_brown`, `createframed:framed_radon_lamp_cyan` |
+| meadow | garnished | 8 | `#c:cheese` |
+| seeddelight | expandeddelight | 6 | `#c:foods/milk` |
+| brewery | garnished | 4 | `#farm_and_charm:flour` |
+
+## Excluded
+
+| Mod | Family | Why |
+| --- | --- | --- |
+| `accessories` | aether | Embedded in the Aether for its accessory slots; every Aether accessory is cut and its tab hidden (accessories are Curios). |
+| `aero_cam_sync` | vehicles | Aeronautics Camera Sync: the client camera turns with the deck you stand on; no content. Required by Aeronautics Player Tilt, and one job with it (riding a tilting deck). |
+| `almostunified` | materials | Library and config only: it folds duplicate materials into the canonical item; no content of its own. |
+| `apothic_attributes` | gear | Attribute library (crit, life steal, armour pierce) that affixes and gems roll on; its potion effects ride on Core's alchemy flasks. No items of its own. |
+| `apothic_spawners` | gear | Spawner module cut by config (#49): runes and modifiers removed, spawners stay fixed. Inert; may leave the manifest. |
+| `better_material` | materials | All content cut (material scrap, auto tuff); its tuff crushing override goes back to Create's. |
+| `betterdeserttemples` | bosses | All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour. |
+| `betterwitchhuts` | bosses | All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour. |
+| `blueprint` | nature | Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden. |
+| `codxlib` | fauna | Library for Alex's Mobs. |
+| `coroutil` | nature | Library for Weather, Storms & Tornadoes. |
+| `create_better_motors` | create-power | All content cut: stat tiers of the Crafts & Additions motor and alternator plus an off-table ore. |
+| `create_mixed_casing` | create-core | All content cut: merged into Create Encased (wave 3, design call 9). |
+| `create_new_age` | create-power | No longer in the pack (#1106, Ian 2026-11-30): its solar heating plate was the last kept piece; the factory engine grid (biomass burner Act 6, geothermal vents Act 7) and Oritech's big solar panel (Act 8) cover it. Every row is cut. |
+| `create_power_loader` | create-core | All content cut (#72): chunk keeping is Exile Commons' towns and Outpost Deeds; Create trains run through unloaded chunks without a loader. |
+| `create_stats` | create-power | All content cut: a third wire, battery and motor network with readouts in RPM and su. |
+| `create_wooden_sails` | decor | All content cut: its 11 sail recipes are removed for Create: Things and Misc's wooden sails (ruling R5). |
+| `createbb` | materials | No longer in the pack: Broken Bad was removed (materials design call 3); reagents are ChemLib compounds, effects Exile Core flasks. |
+| `createchromaticreturn` | materials | All items merged into Create's own chromatic compound, refined radiance and shadow steel; its three rewritten mixer recipes make Create's items (create-core places them). |
+| `createcontraptionterminals` | storage | No items of its own; its terminal mechanic is inert until retooled onto Exile stockpiles and AE2 (#73). |
+| `createmadlab` | materials | No longer in the pack: Mad Lab was removed with Broken Bad (materials design call 3). |
+| `createmetallurgy` | materials | All content cut or merged: the foundry and casting go to the Tinkers smeltery and Create mixer, its steel, coke, dusts and tungsten into Alloyed, TFMG and ChemLib. |
+| `createoreexcavation` | materials | Cut (#1043; IE call 3): endless veins break finite early and repeat IE's excavator, the one vein system (finite veins, Act 6); zinc and lead come from exile-ores. All its recipes are removed and its items hidden. |
+| `createornithopterglider` | vehicles | Cut (Ian, 2026-11-29: "Paraglider early, cut glider"): Paragliders is the one glider. |
+| `createschematicchecker` | create-core | QoL: compares a placed build with its schematic; no content of its own. |
+| `createtrackmap` | vehicles | A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items. |
+| `creatingspace` | late-tech | Dropped from the pack (hook 11, #120): design call 1 gives space to Cosmonautics and CelesTech. |
+| `cucumber` | nature | Library for Mystical Agriculture. |
+| `cumulus_menus` | aether | Embedded in the Aether: its title-screen menus. |
+| `curios` | storage | Library: the accessory and back slots (the backpack is worn there); no items of its own. |
+| `deep_aether` | aether | Not in the pack: only ids named by Integrated Aether's and Ascended Quark's optional data; all hidden. |
+| `exile_compat` | exile | Mixin patches between other mods; no content. |
+| `exile_lens` | exile | Dev-only screenshot client; not in the pack. |
+| `extendedwrenches` | create-core | All content cut: a second wrench; Create's wrench is the one (wave 3). |
+| `fastitemframes` | decor | Cut: Botania declares it incompatible (#881); vanilla item frames stay. |
+| `fragmentum` | depths | Library for Aquamirae. |
+| `frogport_overhaul` | create-core | No items: it reworks how Create's frogports behave (counted under create:packages). |
+| `guideme` | magic | Guide library for AE2; its item is hidden. |
+| `hapi` | fauna | Library for Hybrid Birds. |
+| `infiniverse` | ars | Dimension library bundled in the Ars jar; registers no content (the planarium that used it is cut). |
+| `integrated_api` | aether | Library for Integrated Aether's structures; no content of its own. |
+| `irons_lib` | magic | Library for Iron's Spells; its two blocks are Patreon cosmetics and cut. |
+| `irons_patreon_lib` | magic | Iron's Patreon cosmetics inside Iron's Lib; both blocks cut. |
+| `jd_resource_nodes` | factory-sim | Cut with its mod (Ian, 2026-11-30: "Universally, I don't like the ore system in the vision of the mod I have"); its ledger rows stay as cuts. Satiscraftory's miners read real ore instead (#1271). |
+| `lithostitched` | bosses | World generation library; no content. |
+| `mantle` | gear | Neo Mantle: library for Neo Tinkers'; no content. |
+| `mechanicals` | create-core | Library (Mechanicals Lib) for Create Mechanical Extruder; its one item is hidden. |
+| `mint_lib` | fishing | library for Better Fishtanks |
+| `modonomicon` | vitae | Library for Neo Vitae's guide book (Scriptura Vitae); the book stays until the Ledger holds it. |
+| `moogs_structures` | bosses | Library for Moog's Voyager Structures; no content. |
+| `moonlight` | weathering | Library for Immersive Weathering (and Supplementaries): dynamic wood and leaves sets, configs; no content of its own. |
+| `moremobvariants` | fauna | Set aside (#631): its common code loads a client class, so the server cannot start. Coats and small traits on vanilla mobs by biome when it returns. |
+| `nitrogen_internals` | aether | Embedded in the Aether: its shared library. |
+| `ntgl` | guns | Runtime library for Create: Gunsmithing; its own items and example guns are cut. |
+| `nuggets` | ars | Library bundled in the Ars jar; registers no content. |
+| `patchouli` | magic | Book library (Apotheosis, Botania); its books are hidden for the Ledger. |
+| `petrolpark` | create-core | Library for Petrol's Parts; its shared items are hidden or internal, and its drying rack is cut for Twilight Forest's. |
+| `polymorph` | storage | QoL with no content: picks between recipes that unification leaves in conflict. |
+| `powergrid` | create-power | All content cut: a second electricity system; its logic parts are Exile Core wiring's job (design call 1). |
+| `railwaysuntold` | vehicles | Not added on purpose (ROSTER): it froze the server 40-140 s per route and broke Dynamic Trees. |
+| `resourcefulconfig` | fauna | Config library. |
+| `sauce` | ars | Sauce Library, bundled in Not Enough Glyphs: test and template ids, all hidden; nothing in the pack makes or drops them. |
+| `smart_bounds` | create-core | QoL: easier schematic bounds selection; no content of its own. |
+| `sophisticatedcore` | storage | Library for Sophisticated Backpacks; its two items are cut. |
+| `starbunclemania` | ars | Not in the pack: only ids named by Create Ars Compat's optional data; all hidden. |
+| `struts` | create-core | Library (Strut Your Stuff) for Create: Bits 'n' Bobs; no content of its own. |
+| `teallib` | fauna | Library for Spawn (Teal Lib); its one item, a test mannequin, is hidden. |
+| `toms_storage` | storage | Library pulled in by Contraption Terminals; its one block is hidden (a second storage network, #49). |
+| `trashslot` | storage | An inventory-screen slot that deletes items; no items or blocks (the job of the cut Trash Cans). |
+| `yet_another_config_lib_v3` | fauna | Config library. |
+| `yungsbridges` | bosses | No longer in the pack: replaced by Abridged (Ian, 2026-11-29). |
+| `zeta` | quark | Library for Quark; no content of its own. |

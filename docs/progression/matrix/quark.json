@@ -13,7 +13,8 @@
             {"from": "minecraft:terrain", "via": "material", "what": "stone, clay, terracotta, iron and raw metal blocks"},
             {"from": "minecraft:building", "via": "material", "what": "the base brick, stone and terracotta families it completes"},
             {"from": "quark:world", "via": "material", "what": "jasper, shale, permafrost and myalite"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench and the masonry table"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench and the masonry table"},
+            {"from": "supplementaries:soap", "via": "part", "what": "soap washes a dirty shard clear; a feather block makes a stool", "optional": true}
           ]},
         "woods": {"name": "Azalea, blossom and ancient woods", "pillar": "explore", "act": 0,
           "role": "Three more wood families (azalea, blossom by biome, ancient from sniffer seeds) that every other mod's wood sets then cover.",
@@ -97,7 +98,8 @@
           "leaf": "Decor; lights, flags and presents count in rooms (furniture/supplementaries.json).",
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "sticks, planks and logs"},
-            {"from": "minecraft:terrain", "via": "material", "what": "clay, stone, gravel, flint, copper and iron"}
+            {"from": "minecraft:terrain", "via": "material", "what": "clay, stone, gravel, flint, copper and iron"},
+            {"from": "create:processing", "via": "material", "what": "copper nuggets in the copper sconce; cardboard wraps a present", "optional": true}
           ]},
         "kit": {"name": "Quiver, altimeter, flute, rope arrow, bamboo spikes", "pillar": "explore", "act": 0,
           "role": "Small carried kit: the quiver holds arrows for Tinkers bows, the altimeter reads depth, the flute calls pets home, rope arrows hang rope, bamboo spikes guard a base.",

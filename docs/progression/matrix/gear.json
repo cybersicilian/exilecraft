@@ -40,7 +40,8 @@
             {"from": "exile_core:fire", "via": "power", "what": "the heater burns from the pack's fuel table"},
             {"from": "exile_core:skills", "via": "gate", "what": "Smithing 5"},
             {"from": "minecraft:terrain", "via": "material", "what": "clay, sand and gravel for grout; sand for casts"},
-            {"from": "tconstruct:slime_islands", "via": "material", "what": "sky slime for slimesteel"}
+            {"from": "tconstruct:slime_islands", "via": "material", "what": "sky slime for slimesteel"},
+            {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "cobalt, rose gold, amethyst bronze and the Nether alloys grow as resource crops (Acts 7-8)", "optional": true}
           ]},
         "modifiers": {"name": "Modifiers: worktable, reinforcements, crystals", "pillar": "fight", "act": 1,
           "role": "Where a built tool gains abilities: reinforcements, modifier crystals, trims and enchantments turned into modifiers at the worktable; the slot other mods' gear ideas land in.",
@@ -53,7 +54,10 @@
             {"from": "twilightforest:bosses", "via": "drop", "what": "naga scale, a trim material for the trim modifier"},
             {"from": "exile_core:stations", "via": "gate", "what": "the worktable at the forge"},
             {"from": "alexsmobs:creatures", "via": "drop", "what": "crocodile and spiked scutes, rocky shells, froststalker horns and lost tentacles as modifier inputs"},
-            {"from": "species:hostiles", "via": "drop", "what": "kinetic cores and broken links (reflecting) and hanger coils (grapple) as modifier inputs"}
+            {"from": "species:hostiles", "via": "drop", "what": "kinetic cores and broken links (reflecting) and hanger coils (grapple) as modifier inputs"},
+            {"from": "create:kinetics", "via": "part", "what": "a mechanical piston in the spring modifiers (double jump, knockback, punch, reach, multishot, bounce)"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in the ability modifiers (Act 4)", "optional": true},
+            {"from": "chemlib:elements", "via": "material", "what": "silver in the Luck modifier (#1083)"}
           ]},
         "foundry": {"name": "The foundry, alloying and the Nether metals", "pillar": "make", "act": 4,
           "role": "Scorched bricks, the foundry controller and the alloyer: Act 4 alloying (steel, manyullyn, hepatizon) and every Nether, Twilight and boss metal melted into tool material.",

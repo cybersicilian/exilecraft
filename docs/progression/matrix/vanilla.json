@@ -74,6 +74,19 @@
             {"from": "minecraft:bosses", "via": "gate", "what": "eyes light the portal frame only after the Wither"}
           ]}
       }
+    },
+    "tradingpost": {
+      "name": "Trading Post",
+      "subsystems": {
+        "post": {"name": "The Trading Post", "pillar": "settle", "act": 2,
+          "role": "Trade with the whole square at once: one post lists every Commons shopkeeper and road peddler in the same Market Hall, priced in coins (Ian kept it, 2026-11-29); it works only inside a Market Hall.",
+          "leaf": "A view: one screen onto the hall's traders.",
+          "takes": [
+            {"from": "exile_commons:towns", "via": "host", "what": "it reaches the shopkeepers and peddlers of the Market Hall it stands in (Exile Compat MarketHallPost)"},
+            {"from": "exile_commons:market", "via": "trade", "what": "offers in the four coins; an emerald offer is converted on listing (rule 8)"},
+            {"from": "minecraft:wood", "via": "material", "what": "planks, sticks and a book and quill"}
+          ]}
+      }
     }
   },
   "excluded": {

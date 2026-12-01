@@ -17,7 +17,8 @@
         "altar": {"name": "The dark altar and pedestals", "pillar": "magic", "act": 5,
           "role": "The ritual station for what the apparatus can't do: summoning, binding and converting a living mob, the storm foci (the thunderstorm is their ingredient) and the lich potion (a sacrifice). Its other crafting rituals are Ars' apparatus recipes (#646), and a ritual's soul cost is the casting player's Resonance (#645).",
           "takes": [
-            {"from": "exile_core:skills", "via": "hook", "what": "a ritual's soul cost comes from the body's Resonance bar (DarkAltarSoulsMixin, #645)"}
+            {"from": "exile_core:skills", "via": "hook", "what": "a ritual's soul cost comes from the body's Resonance bar (DarkAltarSoulsMixin, #645)"},
+            {"from": "chemlib:elements", "via": "material", "what": "silver is its ominous metal (#goety:ominous_metal_ingot): the monstrous core, pale crystal ball and shackles"}
           ]},
         "places": {"name": "Crypts, graveyards, keeps, shrines and the Final Terminal", "pillar": "explore", "act": 5,
           "role": "Where the necromancer's craft is learned and its bosses wait: dark structures in the Frontier and Hardlands rings and the outer End, each one's biome tag set to its ring; their loot is coins, Goety's materials and scrolls, never gear.",
@@ -44,7 +45,8 @@
             {"from": "ars_nouveau:apparatus", "via": "gate", "what": "every focus is assembled on the apparatus (#646)"},
             {"from": "goety:altar", "via": "gate", "what": "the storm foci and the lich potion stay dark altar rituals (a thunderstorm, a sacrifice)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Channeling trains on every cast (hook #99)"},
-            {"from": "exile_core:home", "via": "hook", "what": "a lich's multiplier is the home score alone (#669)"}
+            {"from": "exile_core:home", "via": "hook", "what": "a lich's multiplier is the home score alone (#669)"},
+            {"from": "create:kinetics", "via": "part", "what": "a deployer or a mechanical piston in the bombardment, earth punch and magma bomb foci"}
           ]}
       }
     }

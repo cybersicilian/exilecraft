@@ -16,88 +16,47 @@
     "mannequins": {
       "name": "Mannequins",
       "subsystems": {
-        "mannequins": {
-          "name": "Posed mannequins and statues",
-          "pillar": "build",
-          "act": 0,
+        "mannequins": {"name": "Posed mannequins and statues", "pillar": "build", "act": 0,
           "role": "Tinkers armour and held items shown on a posed figure at home or in the museum; struck, it sways like a training dummy and gives nothing back.",
+          "leaf": "a look: a display stand",
           "takes": [
-            {
-              "from": "minecraft:workshop",
-              "via": "gate",
-              "what": "planks, sticks and smooth stone in the grid"
-            },
-            {
-              "from": "tconstruct:armor",
-              "via": "host",
-              "what": "the armour it wears",
-              "optional": true
-            }
-          ],
-          "leaf": "a look: a display stand"
-        }
+            {"from": "minecraft:workshop", "via": "gate", "what": "planks, sticks and smooth stone in the grid"},
+            {"from": "tconstruct:armor", "via": "host", "what": "the armour it wears", "optional": true}
+          ]}
       }
     },
     "bannerflags": {
       "name": "Banner Flags",
       "subsystems": {
-        "flags": {
-          "name": "Banners flown as flags",
-          "pillar": "build",
-          "act": 0,
+        "flags": {"name": "Banners flown as flags", "pillar": "build", "act": 0,
           "role": "Any banner, hunt banners included, placed on a pole flies as a waving flag.",
+          "leaf": "a look: the banner stays a banner",
           "takes": [
-            {
-              "from": "minecraft:building",
-              "via": "host",
-              "what": "a banner and a fence, wall or pole to fly it from"
-            }
-          ],
-          "leaf": "a look: the banner stays a banner"
-        }
+            {"from": "minecraft:building", "via": "host", "what": "a banner and a fence, wall or pole to fly it from"}
+          ]}
       }
     },
     "fairylights": {
       "name": "Fairy Lighting",
       "subsystems": {
-        "strings": {
-          "name": "Light strings, bunting and garlands",
-          "pillar": "build",
-          "act": 1,
+        "strings": {"name": "Light strings, bunting and garlands", "pillar": "build", "act": 1,
           "role": "Lights, pennants, letters and garlands strung between two points: festival halls, the Harvest Moon feast and a town's streets dressed by hand.",
+          "leaf": "a look: decor hung in the world",
           "takes": [
-            {
-              "from": "minecraft:workshop",
-              "via": "gate",
-              "what": "iron, string, paper, dyes and glowstone in the grid"
-            }
-          ],
-          "leaf": "a look: decor hung in the world"
-        }
+            {"from": "minecraft:workshop", "via": "gate", "what": "iron, string, paper, dyes and glowstone in the grid"}
+          ]}
       }
     },
     "chalk": {
       "name": "Chalk",
       "subsystems": {
-        "marks": {
-          "name": "Chalk marks on any face",
-          "pillar": "explore",
-          "act": 0,
+        "marks": {"name": "Chalk marks on any face", "pillar": "explore", "act": 0,
           "role": "Arrows, symbols and glowing marks drawn on any block face: the way friends mark mines, routes and warnings for each other, made from the soft stone of the first act.",
+          "leaf": "marks in the world: a verb, not a resource",
           "takes": [
-            {
-              "from": "minecraft:terrain",
-              "via": "material",
-              "what": "calcite, or the Wake's chalk stone"
-            },
-            {
-              "from": "minecraft:workshop",
-              "via": "gate",
-              "what": "the stick and the box in the grid"
-            }
-          ],
-          "leaf": "marks in the world: a verb, not a resource"
-        }
+            {"from": "minecraft:terrain", "via": "material", "what": "calcite, or the Wake's chalk stone"},
+            {"from": "minecraft:workshop", "via": "gate", "what": "the stick and the box in the grid"}
+          ]}
       }
     },
     "bedspreads": {
@@ -188,7 +147,10 @@
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "planks, logs and fences in every wood"},
             {"from": "minecraft:building", "via": "material", "what": "the vanilla stones, bricks and glass"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the workbench, carpentry bench, loom and forge"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the workbench, carpentry bench, loom and forge"},
+            {"from": "alpinewhispers:biomes", "via": "part", "what": "the alpine garland strung with lights"},
+            {"from": "supplementaries:decor", "via": "part", "what": "Supplementaries presents stacked into present piles"},
+            {"from": "chipped:variants", "via": "part", "what": "Chipped's orange and red oak leaves make the autumn leaf carpets"}
           ]}
       }
     },
@@ -347,7 +309,15 @@
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "every registered wood type"},
             {"from": "exile_core:congruency", "via": "gate", "what": "logical completion: a variant exists across every family it belongs to"},
-            {"from": "exile_wilderness:redwoods", "via": "material", "what": "the redwood wood type gets every wood block"}
+            {"from": "exile_wilderness:redwoods", "via": "material", "what": "the redwood wood type gets every wood block"},
+            {"from": "bloomingnature:biomes", "via": "part", "what": "a drying rack in each of its woods (our recipes for Every Compat's Twilight rack)"},
+            {"from": "tconstruct:slime_islands", "via": "part", "what": "a drying rack in each of its woods (our recipes for Every Compat's Twilight rack)"},
+            {"from": "quark:woods", "via": "part", "what": "a drying rack in each of its woods (our recipes for Every Compat's Twilight rack)"},
+            {"from": "garnished:nuts", "via": "part", "what": "a drying rack in each of its woods (our recipes for Every Compat's Twilight rack)"},
+            {"from": "goety:decor", "via": "part", "what": "a drying rack in each of its woods (our recipes for Every Compat's Twilight rack)", "optional": true},
+            {"from": "alexscaves:caves", "via": "part", "what": "a drying rack in each of its woods (our recipes for Every Compat's Twilight rack)", "optional": true},
+            {"from": "botania:stones", "via": "part", "what": "a drying rack in each of its woods (our recipes for Every Compat's Twilight rack)", "optional": true},
+            {"from": "spawn:islands", "via": "part", "what": "a drying rack in date wood and in the forests' rotten wood", "optional": true}
           ]}
       }
     },
@@ -360,7 +330,9 @@
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "andesite alloy, brass and metal sheets"},
             {"from": "minecraft:terrain", "via": "material", "what": "iron, clay and dye"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the masonry table"}
+            {"from": "exile_core:stations", "via": "gate", "what": "the masonry table"},
+            {"from": "createcasing:encased", "via": "material", "what": "industrial iron sheets (#c:plates/industrial_iron) in the industrial iron lamps, hull and trim"},
+            {"from": "chemlib:elements", "via": "material", "what": "zinc plates in the zinc lamps and trim"}
           ]},
         "shipping_containers": {"name": "Shipping containers", "pillar": "store", "act": 3,
           "role": "Item vaults in a shipping-container shell, in 16 colours: a look for Create's Act 3 bulk storage, not a second store.",
@@ -406,7 +378,8 @@
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "casings, gearshifts and Create machines as cores"},
             {"from": "create:processing", "via": "part", "what": "precision mechanisms, brass and gold sheets"},
-            {"from": "create:fluids", "via": "fluid", "what": "lava for hydraulic compacting"}
+            {"from": "create:fluids", "via": "fluid", "what": "lava for hydraulic compacting"},
+            {"from": "alloyed:alloys", "via": "material", "what": "bronze plates in the hydraulic press (it faces water)", "optional": true}
           ]},
         "stirling_engine": {"name": "Stirling engine", "pillar": "power", "act": 1,
           "role": "A small engine that turns fuel from the one fuel table into rotation at Act 1, before steam.",
@@ -419,7 +392,8 @@
           "leaf": "Decor.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "stone and gravel"},
-            {"from": "create:kinetics", "via": "part", "what": "andesite alloy, Create's asphalt mix"}
+            {"from": "create:kinetics", "via": "part", "what": "andesite alloy, Create's asphalt mix"},
+            {"from": "createdieselgenerators:asphalt", "via": "part", "what": "coloured asphalt is Diesel's asphalt block dyed in a fan's dye stream (Act 7)", "optional": true}
           ]},
         "milkshakes": {"name": "Milkshakes", "pillar": "survive", "act": 1,
           "role": "Five milkshakes mixed in a Create mixer from sugar, snow and a flavour: a cold Act 1 drink.",
@@ -494,6 +468,24 @@
           "leaf": "Decor: placed blocks; nothing is made from them.",
           "takes": [
             {"from": "minecraft:building", "via": "material", "what": "the vanilla stones"}
+          ]}
+      }
+    },
+    "terramity": {
+      "name": "Terramity (our trimmed port)",
+      "subsystems": {
+        "blocks": {"name": "Stone tiles, fairystone, igneostone, moonstone, reinforced blackstone; lamps and one-way stones", "pillar": "build", "act": 0,
+          "role": "The port's building sets: stone tiles (Act 0), fairystone lit with fairy dust (1), igneostone (2), moonstone (3) and reinforced blackstone (4) with their cut forms, plus the lamps and the one-way stones you walk through from one side.",
+          "leaf": "A palette: blocks to build with.",
+          "takes": [
+            {"from": "exile_core:stations", "via": "gate", "what": "the masonry table for cut forms"},
+            {"from": "minecraft:terrain", "via": "material", "what": "stone, amethyst and blackstone"},
+            {"from": "terramity:places", "via": "place", "what": "igneostone from the Scorched Caves; fairy dust from fairies; moonstone, lamps and one-way stones only from its structures until #668 gives them recipes"}
+          ]},
+        "places": {"name": "The Scorched Caves, the fairy fountain and five structures", "pillar": "explore", "act": 1,
+          "role": "Places to find: fairy fountains where fairies are caught for their dust (Act 1), the Scorched Caves' igneostone and lava deltas underground (Act 2), the fire lookout tower, mud hut, snow fort and mausoleum, and the Chthonian breach (Act 4); the rest of Terramity's world is still to port (#668).",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "the Overworld's caves and surface (a TerraBlender region and six structure sets)"}
           ]}
       }
     }

@@ -13,7 +13,9 @@
           "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels.",
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"},
-            {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"}
+            {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in the Grand Assembly Table and the vent cap (Act 7); a bronze arc on the sextant (Act 3)", "optional": true}
           ]},
         "body": {"name": "Body: calories, stomach, continence, sickness, adrenaline", "pillar": "survive", "act": 0,
           "root": "The body runs from the first minute.",
@@ -36,7 +38,13 @@
             {"from": "tide:fishing", "via": "drop", "what": "Tide's fish"},
             {"from": "spawn:creatures", "via": "drop", "what": "fish, clams, dodo and their dishes (foods/spawn.json)"},
             {"from": "species:creatures", "via": "drop", "what": "wraptor eggs and birtday cake (foods/species.json)"},
-            {"from": "duckling:ducks", "via": "drop", "what": "duck meat and duck eggs (foods/duckling.json)"}
+            {"from": "duckling:ducks", "via": "drop", "what": "duck meat and duck eggs (foods/duckling.json)"},
+            {"from": "fishofthieves:fish", "via": "drop", "what": "raw fish (#c:foods/raw_fish) and their cooked forms; food rows are a follow-up"},
+            {"from": "fishofthieves:island", "via": "material", "what": "banana, coconut and pomegranate (#c:fruits/sweet)"},
+            {"from": "farm_and_charm:kitchen", "via": "part", "what": "yeast in every keg ferment; wild nettle in nettle beer"},
+            {"from": "brewery:pub", "via": "part", "what": "hops and kiln-dried grains ferment into the pack's beers; its bottled beers and whiskeys empty into the same fluids", "optional": true},
+            {"from": "culturaldelights:drinks", "via": "part", "what": "agave and mint in tequila and the mojito; its bottled drinks empty into the pack's drink fluids", "optional": true},
+            {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon) in cola and butterbeer; cinnamon wood has its crate"}
           ]},
         "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
           "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
@@ -67,17 +75,24 @@
         "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
           "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
           "takes": [
-            {"from": "exile_core:home", "via": "hook", "what": "piles inside a home's bounds"}
+            {"from": "exile_core:home", "via": "hook", "what": "piles inside a home's bounds"},
+            {"from": "bloomingnature:biomes", "via": "part", "what": "a crate from each Blooming Nature wood's planks (#1025)", "items": ["bloomingnature:aspen_planks", "exile_core:aspen_crate"]},
+            {"from": "tconstruct:slime_islands", "via": "part", "what": "a crate from each slime-island wood's planks", "items": ["tconstruct:greenheart_planks", "exile_core:greenheart_crate"]},
+            {"from": "garnished:nuts", "via": "part", "what": "nut and sepia wood crates", "items": ["garnished:nut_planks", "exile_core:nut_crate"]},
+            {"from": "exile_wilderness:redwoods", "via": "part", "what": "redwood planks in its crate; withies weave a basket", "items": ["exile_wilderness:redwood_planks", "exile_core:redwood_crate"]},
+            {"from": "alexscaves:caves", "via": "part", "what": "pewen and thornwood crates", "items": ["alexscaves:pewen_planks", "exile_core:pewen_crate"], "optional": true},
+            {"from": "botania:stones", "via": "part", "what": "livingwood and dreamwood crates", "items": ["botania:livingwood_planks", "exile_core:livingwood_crate"], "optional": true},
+            {"from": "goety:decor", "via": "part", "what": "a crate from each Goety wood's planks (Acts 5-8)", "items": ["goety:chorus_planks", "exile_core:chorus_crate"], "optional": true}
           ]},
         "factories": {"name": "Factory buildings", "pillar": "build", "act": 9,
           "role": "A building bigger on the inside (after Factorissimo): a 7 by 7 shell's doorway opens onto a 32 by 12 by 32 room in the factory dimension, ports in the shell pass items, fluids and power, and the room's storage counts as stored at the controller (docs/factory-buildings.md).",
+          "leaf": "A place: what the machines inside make leaves through the ports into the systems outside; nothing is made from the building itself.",
           "takes": [
             {"from": "oritech:atomic", "via": "material", "what": "Prometheum in the factory controller, by its non-locality role"},
             {"from": "exile_core:stockpiles", "via": "host", "what": "the room's stockpiles and containers count as stored at the controller"},
             {"from": "create:logistics", "via": "carry", "what": "belts, funnels and pipes reach through the shell's ports"}
-          ],
-          "leaf": "A place: what the machines inside make leaves through the ports into the systems outside; nothing is made from the building itself."},
-        "ledger":{"name": "The Ledger", "pillar": "survive", "act": 0,
+          ]},
+        "ledger": {"name": "The Ledger", "pillar": "survive", "act": 0,
           "root": "Every player wakes with one.",
           "role": "The one guide book: hints, the bestiary and recipes in one place; every mod's guide or quest book is hidden in its favour.",
           "leaf": "A reader, not a resource: it shows the other systems."},
@@ -339,7 +354,12 @@
         "modifiers": {"name": "Pack tool types and modifiers", "pillar": "fight", "act": 0,
           "role": "Where other mods' gear ideas go: their tools and armour become Tinkers modifiers and materials (the gear rule).",
           "takes": [
-            {"from": "tconstruct:tools", "via": "hook", "what": "the modifier system"}
+            {"from": "tconstruct:tools", "via": "hook", "what": "the modifier system"},
+            {"from": "undergarden:metals", "via": "material", "what": "froststeel (Shatter) and utherium (Rotbane) are Exile Tinkers materials (#616)", "optional": true},
+            {"from": "undergarden:catacombs", "via": "drop", "what": "the Forgotten Guardian's forgotten ingot is forgotten metal (Homeground), #616"},
+            {"from": "create:processing", "via": "material", "what": "brass in the bandolier and opening shot modifiers; brass and iron sheets in the steampunk and heavy looks", "optional": true},
+            {"from": "deeperdarker:otherside", "via": "part", "what": "sculk bone (Echolocation) and resonarium (Sonic Ward), #347; echo wood strips to bark like any log", "optional": true},
+            {"from": "alexscaves:creatures", "via": "part", "what": "corrodent teeth (Burrowing), shadow silk (Shrouded) and heavyweight (Wrecking), #347", "optional": true}
           ]},
         "act0_tools": {"name": "Act 0 tools", "pillar": "fight", "act": 0,
           "role": "Flint, stone and copper tools by hand before the smeltery.",

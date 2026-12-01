@@ -45,7 +45,9 @@
             {"from": "tconstruct:tools", "via": "gate", "what": "the Tinkers dagger is the knife on the cutting board"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen (stove, pot, skillet)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 1, 5"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage for every dish"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage for every dish"},
+            {"from": "tfmg:industry", "via": "material", "what": "cast iron in the cooking pot, skillet and stove (Act 1)", "optional": true},
+            {"from": "create:food", "via": "material", "what": "wheat flour and dough in pie crust, pasta and cookies"}
           ]},
         "crops": {"name": "Wild crops, cabbage, tomato, onion, rice, straw", "pillar": "settle", "act": 0,
           "role": "Foraged wild crops planted into fields, plus straw and canvas from cut grass: the vegetables and fibre the kitchen needs that vanilla farming lacks.",
@@ -61,7 +63,8 @@
             {"from": "farmersdelight:kitchen", "via": "part", "what": "pie crust, tomato sauce, cooked rice, raw pasta"},
             {"from": "complicated_bees:products", "via": "material", "what": "honey (bottles filled from pressed-comb droplets) for the honey-glazed ham"},
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15"},
-            {"from": "exile_core:food", "via": "hook", "what": "table effects on complex dishes"}
+            {"from": "exile_core:food", "via": "hook", "what": "table effects on complex dishes"},
+            {"from": "delightfulcreators:kitchen", "via": "part", "what": "from Act 3 a Create line assembles the same dishes step by step (its incomplete dishes)", "optional": true}
           ]},
         "pantry": {"name": "Cabinets, baskets and crop crates", "pillar": "store", "act": 0,
           "role": "Where food is kept in the kitchen: crates of nine crops, baskets and cabinets that Core's storage aging will read by each food's spoilage group.",
@@ -92,7 +95,8 @@
             {"from": "farmersdelight:kitchen", "via": "part", "what": "apple cider, cooked rice", "items": ["farmersdelight:cooked_rice", "garnished:glow_ink_roll"]},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, complex dishes 20"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage; variety groups nut mixes as one flavour"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage; variety groups nut mixes as one flavour"},
+            {"from": "expandeddelight:crops", "via": "part", "what": "peanuts, garnished and in the shining dish"}
           ]},
         "far_cuisine": {"name": "Nether and End cuisine", "pillar": "survive", "act": 4,
           "role": "The only dishes made from Nether and End flora (sepia fungus, crimson tusk, soul roots, chorus, ender jelly), so food keeps a new verb in each later dimension.",
@@ -197,7 +201,8 @@
             {"from": "farmersdelight:kitchen", "via": "part", "what": "the pot and board"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "chemlib:elements", "via": "material", "what": "salt (#c:dusts/salt)"}
           ]}
       }
     },
@@ -214,7 +219,8 @@
             {"from": "create:processing", "via": "material", "what": "flour (#c:flours/wheat) and oil from the millstone"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "farm_and_charm:crops", "via": "material", "what": "lettuce (#c:crops/lettuce) in the stockpot soups"}
           ]}
       }
     },
@@ -262,7 +268,8 @@
           "takes": [
             {"from": "alexsmobs:creatures", "via": "drop", "what": "meats, eggs and parts"},
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board, pot and skillet"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "naturalist:animals", "via": "part", "what": "fat in the confit and jerky"}
           ]}
       }
     },
@@ -276,7 +283,9 @@
             {"from": "alexscaves:creatures", "via": "drop", "what": "dinosaur meat, gossamer worm grubs, cave fish"},
             {"from": "alexscaves:caves", "via": "place", "what": "cave plants and sweets"},
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board, pot and skillet"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
+            {"from": "naturalist:animals", "via": "part", "what": "fat in the confit and jerky"},
+            {"from": "chemlib:elements", "via": "material", "what": "sulfur in radgill jerky; a uranium nugget in the irradiated goulash (Act 8)"}
           ]}
       }
     },
@@ -303,7 +312,12 @@
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "the cutting board and cooking pot"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen (the oven is a kitchen oven)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5, 15"},
-            {"from": "exile_core:food", "via": "hook", "what": "calories, spoilage and table effects for every dish"}
+            {"from": "exile_core:food", "via": "hook", "what": "calories, spoilage and table effects for every dish"},
+            {"from": "farm_and_charm:crops", "via": "material", "what": "corn and its kernels (#c:crops/corn); butter (#c:butter) from its kitchen"},
+            {"from": "chemlib:elements", "via": "material", "what": "salt (#c:dusts/salt)"},
+            {"from": "create:food", "via": "material", "what": "wheat dough (#c:foods/dough/wheat) in crackers and wafers"},
+            {"from": "brewinandchewin:keg", "via": "part", "what": "the keg's cheese wedges in crackers, chips and wraps"},
+            {"from": "expandeddelight:crops", "via": "material", "what": "cinnamon (#c:dusts/cinnamon)"}
           ]},
         "drinks": {"name": "Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles", "pillar": "survive", "act": 1,
           "role": "CD's own drinks, moved from its vat to the one fermenter (Brewin' and Chewin's keg): a cold keg chills, a warm keg distils. Beer, vodka, mead, rum, wine and cider are other mods' drinks.",
@@ -347,6 +361,23 @@
             {"from": "twilightforest:dimension", "via": "place", "what": "the forest's plants and creatures"},
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board and cooking pot"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "displaydelight": {
+      "name": "Display Delight",
+      "subsystems": {
+        "plates": {"name": "Food plates and plated dishes", "pillar": "build", "act": 0,
+          "role": "Serve: a wooden food plate a finished dish is set on, so the meal shows on the table; each plated dish sits at its dish's act.",
+          "leaf": "A display: it shows the dish it holds.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "wooden slabs make the plate and the small plate"},
+            {"from": "farmersdelight:kitchen", "via": "host", "what": "Farmer's Delight's and vanilla's stews, sandwiches and rolls set on a plate"},
+            {"from": "farmersdelight:feasts", "via": "host", "what": "slices of its pies, roasts and feasts"},
+            {"from": "culturaldelights:kitchen", "via": "host", "what": "Cultural Delights' rolls, tacos and plates"},
+            {"from": "expandeddelight:pantry", "via": "host", "what": "Expanded Delight's dishes"},
+            {"from": "oceansdelight:dishes", "via": "host", "what": "Ocean's Delight's dishes"},
+            {"from": "brewinandchewin:keg", "via": "host", "what": "Brewin' and Chewin's cheese plates and pub dishes"}
           ]}
       }
     }

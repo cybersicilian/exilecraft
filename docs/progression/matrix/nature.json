@@ -121,7 +121,8 @@
         "storms": {"name": "Storms, tornadoes, sandstorms and wind", "pillar": "survive", "act": 0,
           "role": "The pack's one weather engine: what the weather is (storms, tornadoes, sandstorms, wind); Exile Core decides what it does.",
           "takes": [
-            {"from": "minecraft:terrain", "via": "place", "what": "forms over the overworld's biomes"}
+            {"from": "minecraft:terrain", "via": "place", "what": "forms over the overworld's biomes"},
+            {"from": "create:processing", "via": "part", "what": "electron tubes, a precision mechanism and pressed sheets in the tornado sensor, siren and deflector (Acts 3-4)", "optional": true}
           ]}
       }
     },
@@ -133,7 +134,9 @@
           "leaf": "A source: its essences go back into its own seeds and the materials they make.",
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "Farming"},
-            {"from": "minecraft:farming", "via": "place", "what": "farmland and crops"}
+            {"from": "minecraft:farming", "via": "place", "what": "farmland and crops"},
+            {"from": "ae2:certus", "via": "material", "what": "certus quartz in star grit and sifted grist; fluix in fine grist and the growth accelerator"},
+            {"from": "alloyed:alloys", "via": "material", "what": "steel in the infusion altar, pedestals, accelerator and harvester"}
           ]}
       }
     },

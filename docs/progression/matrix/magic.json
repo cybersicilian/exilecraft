@@ -5,25 +5,13 @@
     "clay": {
       "name": "Clay Soldiers (Exilecraft port)",
       "subsystems": {
-        "warband": {
-          "name": "The warband",
-          "pillar": "fight",
-          "act": 1,
+        "warband": {"name": "The warband", "pillar": "fight", "act": 1,
           "role": "Summoning's swarm: clay soldiers you set down, arm from the ground and send against your foes.",
+          "leaf": "fight: nothing is made from it; the Command Post orders them (exile_command commandable tag)",
           "takes": [
-            {
-              "from": "irons_spellbooks:scribing",
-              "via": "part",
-              "what": "common ink writes the word on the clay"
-            },
-            {
-              "from": "exile_core:skills",
-              "via": "gate",
-              "what": "Summoning sets the warband's size; kills train it"
-            }
-          ],
-          "leaf": "fight: nothing is made from it; the Command Post orders them (exile_command commandable tag)"
-        }
+            {"from": "irons_spellbooks:scribing", "via": "part", "what": "common ink writes the word on the clay"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Summoning sets the warband's size; kills train it"}
+          ]}
       }
     },
     "farmers_spell": {
@@ -95,15 +83,17 @@
           "role": "Loot-only drinks (evasion, oakskin, caster's tea, fire ale, netherward, forgetfulness) kept until Exile Core's draughts replace them; the alchemist cauldron that brewed them is off.",
           "leaf": "Drunk by the player; a stand-in for exile_core:alchemy (#63).",
           "takes": [
-            {"from": "irons_spellbooks:mages", "via": "drop", "what": "mangrove hut and mage loot"}
+            {"from": "irons_spellbooks:mages", "via": "drop", "what": "mangrove hut and mage loot"},
+            {"from": "farmers_spell:gluttony", "via": "part", "what": "the alchemist's pot cooks an oakskin elixir with foodgeist seasoning; a wheat book cuts back to dough and arcane essence", "optional": true}
           ]},
         "portals": {"name": "Portal frames and the pocket dimension", "pillar": "move", "act": 8,
           "role": "The ender school's travel verb: paired portal frames and Iron's pocket dimension, the pack's one crafted portal network (Ars' warp portals and planarium are cut for it).",
           "leaf": "Travel; nothing is made from it.",
           "takes": [
-            {"from": "chemlib:elements", "via": "material", "what": "#c:ingots/platinum and electrum"},
+            {"from": "oritech:atomic", "via": "material", "what": "prometheum (#c:ingots/prometheum) in the portal frame, by its non-locality role (C7)"},
             {"from": "irons_spellbooks:spells", "via": "gate", "what": "the ender school (Act 8)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 55 at the Arcana bench"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 55 at the Arcana bench"},
+            {"from": "createaddition:rolling", "via": "material", "what": "electrum (#c:ingots/electrum carries Resonance) in the portal frame, and in the chronicle (Act 2)"}
           ]}
       }
     },
@@ -119,7 +109,7 @@
           ]},
         "enchanting": {"name": "Blaze Enchanter, Blaze Forger and the Apotheosis machines", "pillar": "make", "act": 4,
           "role": "Automates by-hand enchanting and affixing with Create: the Blaze Enchanter runs Apothic Enchanting from a spouted template, the gem cutter and affix augmentor run Apotheosis, the infuser and brass bookshelf top the shelves; a faster machine for the same recipes (rule 1).",
-          "gap": "#81",
+          "leaf": "A sink: it finishes gear and gems on a Create line (enchantments, affixes, gem cuts); the gear is the product.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "brass sheets, brass casing and andesite alloy in every machine"},
             {"from": "create:kinetics", "via": "power", "what": "rotation and a blaze burner"},
