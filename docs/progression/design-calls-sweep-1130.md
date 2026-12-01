@@ -1659,6 +1659,11 @@ rows 6-7). Code: `exile_core.boost.MachineBoosts`; numbers in exile-rules `facto
    Built as a bonus loot table the Resource Nodes fork rolls on every harvest (`jd_resource_nodes:harvest_bonus`,
    empty by default) that Exile Core fills, gated on the node's act ring. IE and Crafts & Additions machines get no
    adapter yet; both are in the issue comment.
+   Built (lane nodeshard89, FORK.md change 11): Exile Core adds to the table with the global loot modifier
+   `exile_core:node_drive_shards` (table `exile_core:boosts/node_drive_shard`, chance 0.02), keyed on the table id so
+   no load order matters, and gated by Exile Wilderness's existing `exile_wilderness:ring` condition (frontier,
+   hardlands, outlands; past the border counts as outlands). A dimension without the ring layout (the Nether is Act
+   4, the End Act 8) permits it (`default: true`). The ledger row's act moves from 6 to 3, its earliest source.
 7. **Tests** (not run: agent test runs are on hold): `MachineBoostTest` (exile-rules, passes); GameTests
    `MachineBoostGameTest` (slot cap, take-out, a rushed furnace out-smelting a plain one, pollution arithmetic) and
    `CreateBoostGameTest` (stress scaling, an echo roll doubling; needs `-PwithIntegratedFarming`).

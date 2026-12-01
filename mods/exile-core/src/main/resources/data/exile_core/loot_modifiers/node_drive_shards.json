@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "jd_resource_nodes"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
+    }
+  ],
+  "type": "neoforge:add_table",
+  "table": "exile_core:boosts/node_drive_shard",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "jd_resource_nodes:harvest_bonus"
+    },
+    {
+      "condition": "exile_wilderness:ring",
+      "rings": ["frontier", "hardlands", "outlands"],
+      "default": true
+    }
+  ]
+}

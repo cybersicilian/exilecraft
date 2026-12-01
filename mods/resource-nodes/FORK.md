@@ -145,6 +145,14 @@ fork").
 
 10. **Load order for custom nodes.** Custom nodes resolve their `ready_block` and output while blocks register, so `neoforge.mods.toml` declares optional `ordering="AFTER"` dependencies on the mods whose ores the pack's nodes wrap (Create, Exile Wilderness, Oritech, TFMG, Chemlib). Without it, alphabetical order put `jd_resource_nodes` before `oritech` and `tfmg`, and the nickel and lead nodes fell back to stone.
 
+11. **A bonus roll on every harvest** (#1116; `ResourceNodeBlock.HARVEST_BONUS`, `rollHarvestBonus`). Each harvest, by
+   hand (normal or sneak) or by machine, rolls the loot table `jd_resource_nodes:harvest_bonus` once, beside the
+   node's own output, and its drops take the same `spawnSmartDrops` path (the inventory below first). Block params:
+   origin (the node), block state, tool (the held item; empty for a machine) and this entity (the player, when there
+   is one). The fork ships the table empty, so it stays independent of the pack; Exile Core adds to it with a global
+   loot modifier keyed on the id (`exile_core:node_drive_shards`: a drive shard 1 in 50 in the Act 3 ring or beyond).
+   A harvest with the wrong tool drops nothing and rolls nothing.
+
 ## Still to do (follow-ups)
 
 - **Done 2026-11-30:** the pressurizer's recipe (`tools/progression/big_recipes/jd_resource_nodes.json`), the ledger

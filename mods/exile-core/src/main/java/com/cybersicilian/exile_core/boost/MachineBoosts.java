@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -104,7 +105,11 @@ public final class MachineBoosts {
                 e.accept(ECHO_CORE);
             }
         });
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(MachineBoostGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(MachineBoostGameTest.class);
+            // Act 3 shards from node harvests (data: loot_modifiers/node_drive_shards) need both mods in the run.
+            if (ModList.get().isLoaded("jd_resource_nodes") && ModList.get().isLoaded("exile_wilderness")) e.register(NodeShardGameTest.class);
+        });
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener(MachineBoosts::onUse);
         game.addListener((BlockEvent.BreakEvent e) -> {

@@ -9,7 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -28,6 +30,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -40,6 +47,12 @@ import java.util.List;
 
 public class ResourceNodeBlock extends Block implements EntityBlock {
     public static final BooleanProperty REGENERATING = BooleanProperty.create("regenerating");
+    /**
+     * Exilecraft fork (FORK.md, change 11): rolled once per harvest, by hand or by machine, beside the node's own
+     * output. Empty here; another mod fills it (or adds to it with a global loot modifier keyed on this id).
+     */
+    public static final ResourceKey<LootTable> HARVEST_BONUS = ResourceKey.create(
+            Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(ResourceNodes.MODID, "harvest_bonus"));
 
     private final Block originalOre;
     private final Block readyBlock;
@@ -122,7 +135,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
         if (player.isShiftKeyDown()) {
             if (nodeBe != null) nodeBe.setPermanentlyRemoved(true);
             // Just one drop for breaking the block itself
-            if (canHarvest) dropConfiguredLoot(level, pos, 1);
+            if (canHarvest) dropConfiguredLoot(level, pos, state, player, 1);
             return true;
         }
 
@@ -134,7 +147,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
             return false;
         }
         // Loop drops based on tier
-        if (canHarvest) dropConfiguredLoot(level, pos, tier.getDropCount());
+        if (canHarvest) dropConfiguredLoot(level, pos, state, player, tier.getDropCount());
         deplete(level, pos, state);
 
         // Vanilla Tool Damage Logic
@@ -143,7 +156,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
         return false; // Cancel event
     }
 
-    private void dropConfiguredLoot(Level level, BlockPos pos, int amount) {
+    private void dropConfiguredLoot(Level level, BlockPos pos, BlockState state, @Nullable Player player, int amount) {
         Item outputItem = BuiltInRegistries.ITEM.get(outputItemId);
         if (outputItem == Items.AIR) {
             outputItem = Items.COBBLESTONE;
@@ -153,7 +166,23 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
         for (int i = 0; i < amount; i++) {
             drops.add(new ItemStack(outputItem));
         }
+        if (level instanceof ServerLevel server) drops.addAll(rollHarvestBonus(server, pos, state, player));
         spawnSmartDrops(level, pos, drops);
+    }
+
+    /**
+     * Exilecraft fork (FORK.md, change 11): one roll of {@link #HARVEST_BONUS} for a harvest at {@code pos}. Block
+     * params: the node's position and state, the harvester's held tool (empty for a machine) and the harvester when
+     * there is one.
+     */
+    public static List<ItemStack> rollHarvestBonus(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player player) {
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                .withParameter(LootContextParams.BLOCK_STATE, state)
+                .withParameter(LootContextParams.TOOL, player == null ? ItemStack.EMPTY : player.getMainHandItem())
+                .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
+                .create(LootContextParamSets.BLOCK);
+        return level.getServer().reloadableRegistries().getLootTable(HARVEST_BONUS).getRandomItems(params);
     }
 
     public void deplete(Level level, BlockPos pos, BlockState oldState) {
@@ -200,7 +229,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
                             newNodeBe.harvest();
 
                             // C. Machine Drops use configured output item.
-                            dropConfiguredLoot(level, pos, tier.getDropCount());
+                            dropConfiguredLoot(level, pos, state, null, tier.getDropCount());
                         } else {
                             // If it was already regenerating, keep the old timer (a spent node keeps none, and stays spent)
                             newNodeBe.activate(newNodeBe.isSpent() ? 0 : oldTimer);

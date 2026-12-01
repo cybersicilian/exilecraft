@@ -7517,7 +7517,7 @@
 ["factory-sim","satiscraftory:copper_resource_node","Copper resource node","block",0,"Not generated","hide","","","",""],
 ["factory-sim","mechanic:satiscraftory:node_worldgen","Satiscraftory's own node worldgen","mechanic",null,"Not offered: see replaced_by","cut","","","","Resource Nodes (one node system)"],
 ["factory-sim","mechanic:satiscraftory:tier_unlocks","Satiscraftory's tier unlocks","mechanic",null,"Not offered: see replaced_by","cut","","","","bench recipes in act materials; research #1145"],
-["factory-sim","exile_core:drive_shard","Drive Shard","item",6,"Found only: a quarter of ancient city and end city treasure chests hold one; never crafted","keep","","","",""],
+["factory-sim","exile_core:drive_shard","Drive Shard","item",3,"Found only: 1 in 50 Resource Node harvests in the Act 3 ring or beyond (hand or machine), and a quarter of ancient city and end city treasure chests; never crafted","keep","","","",""],
 ["factory-sim","exile_core:echo_core","Echo Core","item",6,"Act 6+ boss drop, one per kill by a player; never crafted","keep","","","",""],
 ["factory-sim","mechanic:exile_core:machine_upgrade_slot","Machine upgrade slot","mechanic",6,"Right-click a machine with a shard or core to seat it; sneak-click empty-handed to take it back","hook","","","",""],
 ["fauna","alexsmobs:*","","item",0,"Dropped by its mob, or made from those drops where the mob lives","keep","","","",""],

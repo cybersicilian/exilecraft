@@ -5,6 +5,7 @@
     "exile_core:specimens",
     "exile_core:pelts",
     "exile_core:drive_shards",
+    "exile_core:node_drive_shards",
     "exile_core:echo_cores",
     "exile_core:chest_finds"
   ]
