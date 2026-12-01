@@ -9,10 +9,13 @@ Reads docs/progression/ledger/*.csv (columns in docs/progression/README.md) and,
   - docs/progression/cuts.md  (every cut and merge with what replaces it)
   - mods/exile-core/src/main/resources/data/exile_core/exile/mob_levels/ledger.json  (mob rows' level bands, #671)
   - docs/progression/coverage.md  (per mod: how many of its items and blocks have a row)
+  - docs/progression/map/ledger.json and map-data.json  (the progression map's data: progression_map.py, #1294)
 Globs and tags in the item column are expanded against the content index (default $CONTENT_INDEX, else pack-run/content-index, built by
-index_jars.py). Without an index only cuts.md is generated (the rest needs the index) and the rows are validated.
+index_jars.py). Without an index only cuts.md, the mob level bands and the map are generated (the rest needs the
+index) and the rows are validated.
 Only --write writes files; every other run is a report that names how many generated files a --write would change.
---check exits non-zero on any invalid row. --coverage prints the ids no row covers (for one family, or all).
+--check exits non-zero on any invalid row, and on a stale output that needs no index (cuts.md, the mob level bands,
+the map): those can't drift from one content index to another, so a stale one is a ledger edit nobody regenerated. --coverage prints the ids no row covers (for one family, or all).
 --verify (needs --index) exits non-zero when a committed output differs from what a regeneration would write, naming
 the files (a hand merge or a ledger edit nobody regenerated). tools/progression/regen.sh runs them.
 A partial index (index_pack.sh's missing.txt names pack jars it could not index) keeps what the committed outputs hold
@@ -341,8 +344,13 @@ def main(argv):
     for r in cuts:
         what = (r.get("name") or "") + (" " if r.get("name") else "") + "`" + r["item"] + "`"
         text += f"| {r['_family']} | {r['mod']} | {what} | {r['change']} | {r.get('replaced_by', '')} | {r.get('notes', '').replace('|', '/')} |\n"
+    index_free = {os.path.join(ROOT, "docs/progression/cuts.md"), os.path.join(MOB_LEVELS, "ledger.json")}
     write_text(os.path.join(ROOT, "docs/progression/cuts.md"), text)
     write_json(os.path.join(MOB_LEVELS, "ledger.json"), mob_level_bands(rows))
+    import progression_map  # the map reads the ledger too; it drifted silently while only it wrote itself (#1294)
+    for name, text in progression_map.build().items():
+        index_free.add(os.path.join(ROOT, "docs/progression/map", name))
+        write_text(os.path.join(ROOT, "docs/progression/map", name), text)
     verify, write = "--verify" in argv, "--write" in argv
     if verify and (write or idx is None):
         print("ERROR --verify needs --index DIR (a full content index: tools/progression/index_pack.sh) and no --write")
@@ -354,7 +362,10 @@ def main(argv):
         for f in stale:
             print("STALE", f)
         print(f"{len(OUT)} generated files; {len(stale)} differ from a regeneration" + (": run with --write, or tools/progression/regen.sh" if stale else ""))
-    if ("--check" in argv and errors) or (verify and stale):
+    free_stale = [f for f in stale if os.path.join(ROOT, f) in index_free] if not write else []
+    if free_stale and "--check" in argv:
+        print(f"ERROR {len(free_stale)} outputs that need no index are stale: run with --write")
+    if ("--check" in argv and (errors or free_stale)) or (verify and stale):
         sys.exit(1)
 
 

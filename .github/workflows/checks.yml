@@ -50,5 +50,7 @@ jobs:
         run: python3 tools/progression/check_problems.py --check
       - name: The Ars ledger rows match their generator (#1292)
         run: python3 -I tools/progression/generators/ars/ars_ledger.py --check
+      - name: The ledger's index-free outputs and the progression map are current (#1294)
+        run: python3 tools/progression/build.py --check && python3 tools/progression/progression_map.py --check
       - name: Pack-audit regression tests
         run: python3 -m unittest discover -s tools/pack-audit -p 'test_*.py' -v

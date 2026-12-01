@@ -16,6 +16,9 @@ apply   Applies docs/progression/pacing.json: every selected ledger row moves to
         longer matches its from-acts. regen.sh runs it before build.py, so family generators can't undo it.
 check   Exits 1 when apply would change anything (a generator wrote rows back, or a key file is stale).
 
+Keys taken "from_rows" need --index too: without it their key file is left as committed, neither checked nor
+rewritten (an index-less run would otherwise compute an empty recipe list, #1294).
+
 Two more kinds of move need --index (without it they are skipped):
   "audit": true      its rows (selected as usual; "from" may be left out) go to their *material act* from act_audit.py:
                      the act of their recipes' latest ingredient, when the ledger placed them earlier. Apply repeats
@@ -276,7 +279,9 @@ def plan(index=None):
             else:
                 sys.exit(f"pacing: move {mv['id']}: no matrix subsystem {ref}")
         keys = mv.get("keys")
-        if keys:
+        if keys and keys.get("from_rows") and not index:  # its recipes come from the index: left as committed (#1294)
+            summary.append((mv["id"], mv.get("to", "own"), len(moved_items[mv["id"]]), "(needs --index)"))
+        elif keys:
             recipes = set(keys.get("recipes", []))
             if keys.get("from_rows"):
                 kinds = set(GRID) | set(keys.get("machines", []))

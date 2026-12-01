@@ -872,7 +872,7 @@
    "material": "Verdigris (copper carbonate)",
    "act": 3,
    "acts": "3",
-   "role": "Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427)",
+   "role": "The blue-green pigment (cyan dye, #1288) and verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427)",
    "where": "gear",
    "status": "ok"
   },
@@ -2233,6 +2233,16 @@
      "what": "elements and compounds as reagents"
     },
     {
+     "to": "minetorio:dimension",
+     "via": "material",
+     "what": "nickel and silicon in the gate"
+    },
+    {
+     "to": "minetorio:spidertron",
+     "via": "material",
+     "what": "aluminium plates, lithium and silicon"
+    },
+    {
      "to": "garnished:kitchen",
      "via": "part",
      "what": "salt (#c:dusts/sodium_chloride)"
@@ -2793,6 +2803,11 @@
      "what": "the Great Flywheel's kinetic gate (the Gearward)"
     },
     {
+     "to": "manifold:engine",
+     "via": "hook",
+     "what": "adapters (#1144): a Create, Oritech, IE or Crafts & Additions line behind a container or grid interface is counted while loaded and replays its measured rates unloaded"
+    },
+    {
      "to": "delightfulcreators:kitchen",
      "via": "power",
      "what": "rotation for the mixer, deployers and cutter"
@@ -2952,6 +2967,11 @@
      "to": "exile_core:factories",
      "via": "carry",
      "what": "belts, funnels and pipes reach through the shell's ports"
+    },
+    {
+     "to": "manifold:container",
+     "via": "carry",
+     "what": "Create funnels, chutes and belts move items in and out"
     }
    ]
   },
@@ -4061,6 +4081,11 @@
      "what": "the hose pulley's infinite sources wait for Act 7"
     },
     {
+     "to": "jd_resource_nodes:nodes",
+     "via": "hook",
+     "what": "NodeStrain is the finite rule"
+    },
+    {
      "to": "oritech:oil",
      "via": "gate",
      "what": "oil springs are finite wells"
@@ -4986,6 +5011,36 @@
      "what": "Engineering 15"
     },
     {
+     "to": "manifold:grid_interface",
+     "via": "gate",
+     "what": "Engineering 46"
+    },
+    {
+     "to": "jd_resource_nodes:pressurizer",
+     "via": "gate",
+     "what": "Engineering 46"
+    },
+    {
+     "to": "minetorio:dimension",
+     "via": "gate",
+     "what": "Engineering 46"
+    },
+    {
+     "to": "minetorio:signals",
+     "via": "gate",
+     "what": "Engineering 22"
+    },
+    {
+     "to": "minetorio:capsules",
+     "via": "gate",
+     "what": "Summoning 30, 38 and 46"
+    },
+    {
+     "to": "minetorio:spidertron",
+     "via": "gate",
+     "what": "Engineering 65"
+    },
+    {
      "to": "magnumtorch:ward_torch",
      "via": "gate",
      "what": "Arcana 65"
@@ -5765,6 +5820,51 @@
      "what": "the stations they work, through the Workable contract"
     },
     {
+     "to": "manifold:grid_interface",
+     "via": "gate",
+     "what": "the engineering bench"
+    },
+    {
+     "to": "satiscraftory:scanner",
+     "via": "gate",
+     "what": "the workbench"
+    },
+    {
+     "to": "satiscraftory:build_gun",
+     "via": "gate",
+     "what": "the workbench"
+    },
+    {
+     "to": "jd_resource_nodes:pressurizer",
+     "via": "gate",
+     "what": "the engineering bench"
+    },
+    {
+     "to": "minetorio:dimension",
+     "via": "gate",
+     "what": "the engineering bench"
+    },
+    {
+     "to": "minetorio:signals",
+     "via": "gate",
+     "what": "the workbench"
+    },
+    {
+     "to": "minetorio:capsules",
+     "via": "gate",
+     "what": "the engineering bench"
+    },
+    {
+     "to": "minetorio:spidertron",
+     "via": "gate",
+     "what": "the grand assembly table"
+    },
+    {
+     "to": "minetorio:floors",
+     "via": "gate",
+     "what": "the masonry table"
+    },
+    {
      "to": "magnumtorch:ward_torch",
      "via": "gate",
      "what": "the Arcana bench"
@@ -6374,6 +6474,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "minetorio:biters",
+     "via": "place",
+     "what": "nests from the Frontier ring, 3,000 blocks out"
+    },
     {
      "to": "chemlib:elements",
      "via": "place",
@@ -7789,6 +7894,57 @@
    "feeds": []
   },
   {
+   "id": "jd_resource_nodes:nodes",
+   "family": "factory-sim",
+   "mod": "jd_resource_nodes",
+   "modName": "Resource Nodes",
+   "name": "Depleting resource nodes",
+   "pillar": "explore",
+   "act": 0,
+   "role": "Each ring's ores as nodes of three purities: a node's reserve depletes with strain, refills slower, then is spent, so an early node is a rich vein that ends (rule 5, finite early).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "pack and vanilla ores become nodes (tin, zinc, nickel, lead beside copper, iron and coal)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:finite",
+     "via": "hook",
+     "what": "NodeStrain is the finite rule",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "jd_resource_nodes:pressurizer",
+     "via": "hook",
+     "what": "strain relief from Act 7 makes a node infinite on power",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "satiscraftory:scanner",
+     "via": "place",
+     "what": "the nodes it finds"
+    },
+    {
+     "to": "satiscraftory:miner",
+     "via": "place",
+     "what": "sits on a node, one miner per node"
+    },
+    {
+     "to": "jd_resource_nodes:pressurizer",
+     "via": "place",
+     "what": "sits beside the node it relieves"
+    }
+   ]
+  },
+  {
    "id": "lilis_lucky_lures:fish_meals",
    "family": "letsdo",
    "mod": "lilis_lucky_lures",
@@ -7976,6 +8132,58 @@
      "to": "mvs:structures",
      "via": "host",
      "what": "per-player chests"
+    }
+   ]
+  },
+  {
+   "id": "manifold:engine",
+   "family": "factory-sim",
+   "mod": "manifold",
+   "modName": "Manifold",
+   "name": "The factory simulation engine and its two clocks",
+   "pillar": "make",
+   "act": 0,
+   "role": "One world-wide graph runs every factory: a component in a loaded chunk ticks live, an unloaded one steps at its measured rate inside a 2 ms budget, so a factory keeps working while nobody is near it and no chunk is ever loaded; its pollution goes into Exile Core's air.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:kinetics",
+     "via": "hook",
+     "what": "adapters (#1144): a Create, Oritech, IE or Crafts & Additions line behind a container or grid interface is counted while loaded and replays its measured rates unloaded",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "manifold:container",
+     "via": "hook",
+     "what": "a component on the engine"
+    },
+    {
+     "to": "manifold:machines",
+     "via": "hook",
+     "what": "a component on the engine"
+    },
+    {
+     "to": "manifold:research",
+     "via": "hook",
+     "what": "a lab is a consumer on the engine"
+    },
+    {
+     "to": "satiscraftory:miner",
+     "via": "hook",
+     "what": "runs on the measured clock while unloaded"
+    },
+    {
+     "to": "satiscraftory:power",
+     "via": "hook",
+     "what": "the engine's power grid"
+    },
+    {
+     "to": "satiscraftory:lanes",
+     "via": "hook",
+     "what": "lanes are engine components"
     }
    ]
   },
@@ -8570,6 +8778,11 @@
      "what": "scored as furniture (exile/furniture/minecraft.json)"
     },
     {
+     "to": "minetorio:floors",
+     "via": "material",
+     "what": "concrete"
+    },
+    {
      "to": "quark:building_blocks",
      "via": "material",
      "what": "the base brick, stone and terracotta families it completes"
@@ -8668,6 +8881,11 @@
      "to": "exile_core:food",
      "via": "material",
      "what": "crops and meat"
+    },
+    {
+     "to": "satiscraftory:power",
+     "via": "material",
+     "what": "organic fuels from the fuel table"
     },
     {
      "to": "animal_feeding_trough:trough",
@@ -9180,6 +9398,16 @@
      "to": "exile_tinkers:act0_tools",
      "via": "material",
      "what": "flint, stone"
+    },
+    {
+     "to": "jd_resource_nodes:nodes",
+     "via": "place",
+     "what": "pack and vanilla ores become nodes (tin, zinc, nickel, lead beside copper, iron and coal)"
+    },
+    {
+     "to": "minetorio:floors",
+     "via": "material",
+     "what": "stone"
     },
     {
      "to": "crittersandcompanions:animals",
@@ -9739,6 +9967,48 @@
      "what": "the campfire cooks the Act 0 cuts"
     }
    ]
+  },
+  {
+   "id": "minetorio:floors",
+   "family": "factory-sim",
+   "mod": "minetorio",
+   "modName": "MineTorio",
+   "name": "Paving floors: stone brick, concrete, refined concrete",
+   "pillar": "build",
+   "act": 0,
+   "role": "Floors that work: walkers move faster on them, no mob spawns on them, and burrowers can't dig under concrete (hazard concrete is a look).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "material",
+     "what": "stone",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "minecraft:building",
+     "via": "material",
+     "what": "concrete",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "alloyed:alloys",
+     "via": "material",
+     "what": "steel in refined concrete (Act 4)",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the masonry table",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "mvs:structures",
@@ -12342,6 +12612,11 @@
      "what": "lava for hydraulic compacting"
     },
     {
+     "to": "jd_resource_nodes:pressurizer",
+     "via": "part",
+     "what": "a Create mechanical pump and pipes"
+    },
+    {
      "to": "oritech:oil",
      "via": "part",
      "what": "the refinery module takes a Create fluid tank"
@@ -12597,6 +12872,26 @@
      "to": "createframed:framed_glass_and_cardboard",
      "via": "part",
      "what": "Create's framed glass, cardboard and pulp"
+    },
+    {
+     "to": "satiscraftory:scanner",
+     "via": "material",
+     "what": "brass and iron plates"
+    },
+    {
+     "to": "satiscraftory:build_gun",
+     "via": "material",
+     "what": "brass and iron"
+    },
+    {
+     "to": "minetorio:signals",
+     "via": "material",
+     "what": "electron tubes in the arithmetic and decider combinators"
+    },
+    {
+     "to": "minetorio:capsules",
+     "via": "material",
+     "what": "electron tubes and a precision mechanism"
     },
     {
      "to": "delightfulcreators:kitchen",
@@ -13148,6 +13443,11 @@
      "to": "exile_core:wiring",
      "via": "material",
      "what": "copper wire (#c:wires/copper)"
+    },
+    {
+     "to": "satiscraftory:power",
+     "via": "material",
+     "what": "copper wire in the cable and poles"
     },
     {
      "to": "immersiveengineering:wires",
@@ -14560,6 +14860,27 @@
    "feeds": []
   },
   {
+   "id": "manifold:research",
+   "family": "factory-sim",
+   "mod": "manifold",
+   "modName": "Manifold",
+   "name": "Research: labs, kits and the tech tree",
+   "pillar": "make",
+   "act": 1,
+   "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from lanes or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
+   "gap": "#1145",
+   "takes": [
+    {
+     "from": "manifold:engine",
+     "via": "hook",
+     "what": "a lab is a consumer on the engine",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "mcwfurnitures:furniture",
    "family": "decor",
    "mod": "mcwfurnitures",
@@ -14631,6 +14952,11 @@
      "to": "exile_core:wiring",
      "via": "hook",
      "what": "a redstone signal into a wire tile stops it taking energy in"
+    },
+    {
+     "to": "minetorio:signals",
+     "via": "material",
+     "what": "redstone, a comparator and a torch"
     },
     {
      "to": "autumnity:pumpkins",
@@ -14874,6 +15200,41 @@
      "from": "exile_commons:market",
      "via": "hook",
      "what": "coin trades instead of amethyst (#591)",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "satiscraftory:scanner",
+   "family": "factory-sim",
+   "mod": "satiscraftory",
+   "modName": "Satiscraftory",
+   "name": "Resource scanner",
+   "pillar": "explore",
+   "act": 1,
+   "role": "Sweeps the ground for resource nodes and shows each one's purity (the V-key scanner is off).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "jd_resource_nodes:nodes",
+     "via": "place",
+     "what": "the nodes it finds",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "brass and iron plates",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the workbench",
      "known": true,
      "optional": false
     }
@@ -15240,6 +15601,11 @@
      "to": "exile_frontier:reach_gates",
      "via": "gate",
      "what": "the Mega Foundry's foundry gate (the Kiln)"
+    },
+    {
+     "to": "minetorio:capsules",
+     "via": "material",
+     "what": "cobalt in the defender"
     },
     {
      "to": "tconstruct:modifiers",
@@ -15959,6 +16325,11 @@
      "to": "exile_commons:market",
      "via": "drop",
      "what": "lair loot and raid trophies"
+    },
+    {
+     "to": "minetorio:biters",
+     "via": "hook",
+     "what": "waves come through Exile Core's invasions, drawn by its air; Smog Night is theirs (#1115, #1146)"
     }
    ]
   },
@@ -16417,6 +16788,60 @@
    "feeds": []
   },
   {
+   "id": "satiscraftory:build_gun",
+   "family": "factory-sim",
+   "mod": "satiscraftory",
+   "modName": "Satiscraftory",
+   "name": "Build gun",
+   "pillar": "build",
+   "act": 2,
+   "role": "Places the engine's buildings at reach from your inventory for their building cost in each act's materials, and demolishes them for a refund; those costs are the engine's tier gate.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "brass and iron",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the workbench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "manifold:container",
+     "via": "gate",
+     "what": "placed with the build gun for Act 6 materials"
+    },
+    {
+     "to": "manifold:machines",
+     "via": "gate",
+     "what": "placed with the build gun for Act 7 materials"
+    },
+    {
+     "to": "satiscraftory:miner",
+     "via": "gate",
+     "what": "placed with the build gun for Act 6 materials: steel, screws, echo shards"
+    },
+    {
+     "to": "satiscraftory:power",
+     "via": "gate",
+     "what": "placed with the build gun for Act 6 materials"
+    },
+    {
+     "to": "satiscraftory:lanes",
+     "via": "gate",
+     "what": "placed with the build gun for Act 7-9 materials"
+    }
+   ]
+  },
+  {
    "id": "spawn:islands",
    "family": "fauna",
    "mod": "spawn",
@@ -16707,6 +17132,11 @@
      "to": "createdieselgenerators:burner",
      "via": "material",
      "what": "bronze"
+    },
+    {
+     "to": "minetorio:floors",
+     "via": "material",
+     "what": "steel in refined concrete (Act 4)"
     },
     {
      "to": "oritech:machines",
@@ -18102,14 +18532,14 @@
      "what": "a capacitor in the fuse box"
     },
     {
-     "to": "light_bulb_addon_create_crafts_and__addions:high_voltage",
-     "via": "part",
-     "what": "a connector in every pylon arm"
-    },
-    {
      "to": "exile_core:wiring",
      "via": "power",
      "what": "FE from the first electricity"
+    },
+    {
+     "to": "jd_resource_nodes:pressurizer",
+     "via": "part",
+     "what": "Crafts & Additions capacitors"
     },
     {
      "to": "immersiveengineering:wires",
@@ -18764,7 +19194,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "light_bulb_addon_create_crafts_and__addions:high_voltage",
+     "via": "part",
+     "what": "an IE MV connector in every pylon arm"
+    }
+   ]
   },
   {
    "id": "light_bulb_addon_create_crafts_and__addions:fittings",
@@ -18818,6 +19254,40 @@
      "to": "exile_core:home",
      "via": "host",
      "what": "scored as furniture (exile/furniture/light_bulb_addon_create_crafts_and__addions.json)"
+    }
+   ]
+  },
+  {
+   "id": "minetorio:biters",
+   "family": "factory-sim",
+   "mod": "minetorio",
+   "modName": "MineTorio",
+   "name": "Biters, spitters, worms and their nests",
+   "pillar": "fight",
+   "act": 3,
+   "role": "The factory's enemy: nests that expand and send waves at polluted ground, sized by the world's cumulative pollution from small (Act 3) to behemoth (Act 7); where the air is bad, leaves wither too.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_legends:raids",
+     "via": "hook",
+     "what": "waves come through Exile Core's invasions, drawn by its air; Smog Night is theirs (#1115, #1146)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_frontier:biomes",
+     "via": "place",
+     "what": "nests from the Frontier ring, 3,000 blocks out",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "minetorio:dimension",
+     "via": "drop",
+     "what": "nest horns, carapace and worm resin make the biter frame"
     }
    ]
   },
@@ -20082,9 +20552,9 @@
    "gap": "",
    "takes": [
     {
-     "from": "createaddition:power",
+     "from": "immersiveengineering:wires",
      "via": "part",
-     "what": "a connector in every pylon arm",
+     "what": "an IE MV connector in every pylon arm",
      "known": true,
      "optional": false
     },
@@ -20207,6 +20677,48 @@
      "what": "Nether wastes, basalt deltas and soul sand valleys (Act 4)"
     }
    ]
+  },
+  {
+   "id": "minetorio:signals",
+   "family": "factory-sim",
+   "mod": "minetorio",
+   "modName": "MineTorio",
+   "name": "Combinators, circuit wire, display panel and speaker",
+   "pillar": "power",
+   "act": 4,
+   "role": "Numeric signals: arithmetic, decider and constant combinators on red and green wire, shown on a panel or sounded by a speaker; the number road beside redstone's on-off and CC: Tweaked's programs.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:redstone",
+     "via": "material",
+     "what": "redstone, a comparator and a torch",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "electron tubes in the arithmetic and decider combinators",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 22",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the workbench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "mowziesmobs:bosses",
@@ -21627,6 +22139,55 @@
    ]
   },
   {
+   "id": "minetorio:capsules",
+   "family": "factory-sim",
+   "mod": "minetorio",
+   "modName": "MineTorio",
+   "name": "Combat drone capsules",
+   "pillar": "fight",
+   "act": 5,
+   "role": "Summoning's tech road: thrown drones that fight beside you, a defender (Act 5), a distractor that draws fire (Act 6) and destroyers that chase and explode (Act 7).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "tconstruct:smeltery",
+     "via": "material",
+     "what": "cobalt in the defender",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "electron tubes and a precision mechanism",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "material",
+     "what": "plastic in the destroyer",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Summoning 30, 38 and 46",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "neovitae:blood",
    "family": "vitae",
    "mod": "neovitae",
@@ -22104,6 +22665,66 @@
    "feeds": []
   },
   {
+   "id": "manifold:container",
+   "family": "factory-sim",
+   "mod": "manifold",
+   "modName": "Manifold",
+   "name": "Container",
+   "pillar": "store",
+   "act": 6,
+   "role": "The engine's rate-limited edge to the world: chests, hoppers, Create funnels and AE2 move items in and out through its item handler, and a line behind it becomes an adapted component.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "manifold:engine",
+     "via": "hook",
+     "what": "a component on the engine",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:build_gun",
+     "via": "gate",
+     "what": "placed with the build gun for Act 6 materials",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:miner",
+     "via": "carry",
+     "what": "a miner's output",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:logistics",
+     "via": "carry",
+     "what": "Create funnels, chutes and belts move items in and out",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "ae2:network",
+     "via": "carry",
+     "what": "an ME network touching it moves items in and out (Act 7+)",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "manifold:machines",
+     "via": "carry",
+     "what": "inputs from a container"
+    },
+    {
+     "to": "satiscraftory:lanes",
+     "via": "carry",
+     "what": "items from a container"
+    }
+   ]
+  },
+  {
    "id": "minecraft:bosses",
    "family": "vanilla",
    "mod": "minecraft",
@@ -22200,6 +22821,124 @@
      "to": "irons_spellbooks:eldritch",
      "via": "drop",
      "what": "ancient knowledge fragments in the ancient city's library chests"
+    }
+   ]
+  },
+  {
+   "id": "satiscraftory:miner",
+   "family": "factory-sim",
+   "mod": "satiscraftory",
+   "modName": "Satiscraftory",
+   "name": "Miner on a node",
+   "pillar": "make",
+   "act": 6,
+   "role": "Mines a resource node into the engine at the node's own refill rate, unloaded too, and settles strain with it: simulated extraction, not a faster drill.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "jd_resource_nodes:nodes",
+     "via": "place",
+     "what": "sits on a node, one miner per node",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "manifold:engine",
+     "via": "hook",
+     "what": "runs on the measured clock while unloaded",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:power",
+     "via": "power",
+     "what": "50 kW from the engine grid",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:build_gun",
+     "via": "gate",
+     "what": "placed with the build gun for Act 6 materials: steel, screws, echo shards",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "manifold:container",
+     "via": "carry",
+     "what": "a miner's output"
+    },
+    {
+     "to": "satiscraftory:lanes",
+     "via": "carry",
+     "what": "a miner's output"
+    }
+   ]
+  },
+  {
+   "id": "satiscraftory:power",
+   "family": "factory-sim",
+   "mod": "satiscraftory",
+   "modName": "Satiscraftory",
+   "name": "Biomass burner, power poles and cable",
+   "pillar": "power",
+   "act": 6,
+   "role": "The engine's own grid in watts: the biomass burner burns the harvest, poles and cable carry it to miners and machines, loaded or not.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:farming",
+     "via": "material",
+     "what": "organic fuels from the fuel table",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:rolling",
+     "via": "material",
+     "what": "copper wire in the cable and poles",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "manifold:engine",
+     "via": "hook",
+     "what": "the engine's power grid",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:build_gun",
+     "via": "gate",
+     "what": "placed with the build gun for Act 6 materials",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "manifold:grid_interface",
+     "via": "power",
+     "what": "FE from the Act 7 network",
+     "known": true,
+     "optional": true
+    }
+   ],
+   "feeds": [
+    {
+     "to": "manifold:machines",
+     "via": "power",
+     "what": "40 kW from the engine grid"
+    },
+    {
+     "to": "manifold:grid_interface",
+     "via": "power",
+     "what": "the engine grid's watts"
+    },
+    {
+     "to": "satiscraftory:miner",
+     "via": "power",
+     "what": "50 kW from the engine grid"
     }
    ]
   },
@@ -22372,6 +23111,11 @@
      "to": "ars_nouveau:workers",
      "via": "gate",
      "what": "certus quartz holds the drygmy charm at Act 7"
+    },
+    {
+     "to": "manifold:container",
+     "via": "carry",
+     "what": "an ME network touching it moves items in and out (Act 7+)"
     },
     {
      "to": "oritech:atomic",
@@ -22723,6 +23467,220 @@
    ]
   },
   {
+   "id": "jd_resource_nodes:pressurizer",
+   "family": "factory-sim",
+   "mod": "jd_resource_nodes",
+   "modName": "Resource Nodes",
+   "name": "Node pressurizer",
+   "pillar": "make",
+   "act": 7,
+   "role": "Burns power beside a node or spent node to take strain off: at its rated draw a node holds at its pure rate, so a node becomes infinite only by spending power.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "jd_resource_nodes:nodes",
+     "via": "place",
+     "what": "sits beside the node it relieves",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:power",
+     "via": "power",
+     "what": "FE at its rated draw",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "part",
+     "what": "an Oritech motor drives its pump",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:power",
+     "via": "part",
+     "what": "Crafts & Additions capacitors",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:fluids",
+     "via": "part",
+     "what": "a Create mechanical pump and pipes",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 46",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "jd_resource_nodes:nodes",
+     "via": "hook",
+     "what": "strain relief from Act 7 makes a node infinite on power"
+    }
+   ]
+  },
+  {
+   "id": "manifold:grid_interface",
+   "family": "factory-sim",
+   "mod": "manifold",
+   "modName": "Manifold",
+   "name": "Grid interface",
+   "pillar": "power",
+   "act": 7,
+   "role": "The engine grid's FE edge (#35): watts in and out at 2,000 W per FE/t each way, so the engine grid and the Act 7 FE network feed each other, unloaded too.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "satiscraftory:power",
+     "via": "power",
+     "what": "the engine grid's watts",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:power",
+     "via": "power",
+     "what": "FE from the Act 7 network",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 46",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "satiscraftory:power",
+     "via": "power",
+     "what": "FE from the Act 7 network"
+    }
+   ]
+  },
+  {
+   "id": "manifold:machines",
+   "family": "factory-sim",
+   "mod": "manifold",
+   "modName": "Manifold",
+   "name": "Constructor",
+   "pillar": "make",
+   "act": 7,
+   "role": "The engine's machine: a recipe from pack data, power and pollution from machine-kind data; it makes while unloaded, which no live machine does.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "manifold:engine",
+     "via": "hook",
+     "what": "a component on the engine",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:build_gun",
+     "via": "gate",
+     "what": "placed with the build gun for Act 7 materials",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:power",
+     "via": "power",
+     "what": "40 kW from the engine grid",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:lanes",
+     "via": "carry",
+     "what": "inputs and outputs on lane belts",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "manifold:container",
+     "via": "carry",
+     "what": "inputs from a container",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "satiscraftory:lanes",
+     "via": "carry",
+     "what": "a constructor's output"
+    }
+   ]
+  },
+  {
+   "id": "minetorio:dimension",
+   "family": "factory-sim",
+   "mod": "minetorio",
+   "modName": "MineTorio",
+   "name": "The biter dimension, its gate, the Queen and the Overmind",
+   "pillar": "explore",
+   "act": 7,
+   "role": "An expedition world through a charged gate built from biter frames: four times the nests, rich nodes, the Queen (Act 7) and the Overmind (Act 8).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minetorio:biters",
+     "via": "drop",
+     "what": "nest horns, carapace and worm resin make the biter frame",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "chemlib:elements",
+     "via": "material",
+     "what": "nickel and silicon in the gate",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 46",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "mysticalagriculture:resource_crops",
    "family": "nature",
    "mod": "mysticalagriculture",
@@ -22919,6 +23877,26 @@
      "what": "refined diesel from Oritech's refinery (ruling R1)"
     },
     {
+     "to": "satiscraftory:lanes",
+     "via": "material",
+     "what": "plastic in every lane belt"
+    },
+    {
+     "to": "jd_resource_nodes:pressurizer",
+     "via": "part",
+     "what": "an Oritech motor drives its pump"
+    },
+    {
+     "to": "minetorio:capsules",
+     "via": "material",
+     "what": "plastic in the destroyer"
+    },
+    {
+     "to": "minetorio:spidertron",
+     "via": "material",
+     "what": "plastic"
+    },
+    {
      "to": "oritech:power",
      "via": "part",
      "what": "generators and batteries are built on machine cores, coils and motors"
@@ -23067,6 +24045,16 @@
      "what": "the Discharge Tower's FE gate (the Stormwire)"
     },
     {
+     "to": "manifold:grid_interface",
+     "via": "power",
+     "what": "FE from the Act 7 network"
+    },
+    {
+     "to": "jd_resource_nodes:pressurizer",
+     "via": "power",
+     "what": "FE at its rated draw"
+    },
+    {
      "to": "oritech:machines",
      "via": "power",
      "what": "FE through Oritech cables"
@@ -23154,6 +24142,68 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "satiscraftory:lanes",
+   "family": "factory-sim",
+   "mod": "satiscraftory",
+   "modName": "Satiscraftory",
+   "name": "Lane belts Mk1-3, splitters and mergers",
+   "pillar": "store",
+   "act": 7,
+   "role": "Simulated long-haul throughput from Act 7 (Create's belts before): two lanes at a measured rate that keep moving while unloaded; Manifold's splitters and mergers route them.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "manifold:engine",
+     "via": "hook",
+     "what": "lanes are engine components",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:build_gun",
+     "via": "gate",
+     "what": "placed with the build gun for Act 7-9 materials",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "material",
+     "what": "plastic in every lane belt",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "satiscraftory:miner",
+     "via": "carry",
+     "what": "a miner's output",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "manifold:machines",
+     "via": "carry",
+     "what": "a constructor's output",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "manifold:container",
+     "via": "carry",
+     "what": "items from a container",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "manifold:machines",
+     "via": "carry",
+     "what": "inputs and outputs on lane belts"
+    }
+   ]
   },
   {
    "id": "tlc:castle",
@@ -24306,6 +25356,48 @@
      "from": "exile_core:stations",
      "via": "gate",
      "what": "the Arcana bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "minetorio:spidertron",
+   "family": "factory-sim",
+   "mod": "minetorio",
+   "modName": "MineTorio",
+   "name": "Spidertron and its remote",
+   "pillar": "move",
+   "act": 9,
+   "role": "The late legged vehicle: a base-carrying mech that walks over any terrain, driven from afar by its remote.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "chemlib:elements",
+     "via": "material",
+     "what": "aluminium plates, lithium and silicon",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "material",
+     "what": "plastic",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 65",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the grand assembly table",
      "known": true,
      "optional": false
     }
@@ -26273,108 +27365,108 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 459,
-   "links": 1374,
-   "mods": 233
+   "subsystems": 477,
+   "links": 1443,
+   "mods": 237
   },
   "ledger": {
-   "rows": 23415,
+   "rows": 21717,
    "byChange": {
-    "keep": 10226,
-    "loot": 520,
-    "cut": 5955,
-    "hide": 2271,
-    "hook": 730,
+    "keep": 10028,
+    "loot": 525,
+    "cut": 5206,
+    "hide": 2087,
+    "hook": 525,
     "retag": 50,
-    "recipe": 1489,
-    "config": 87,
-    "gate": 1024,
-    "merge": 884,
-    "worldgen": 179
+    "recipe": 1460,
+    "config": 85,
+    "gate": 824,
+    "merge": 769,
+    "worldgen": 158
    },
    "byActChange": {
     "1": {
-     "keep": 1903,
-     "hook": 85,
-     "hide": 436,
-     "recipe": 404,
+     "keep": 1855,
+     "hook": 81,
+     "hide": 395,
+     "recipe": 397,
      "loot": 50,
      "worldgen": 27,
      "retag": 14,
-     "merge": 212,
-     "gate": 78,
+     "merge": 196,
+     "gate": 77,
      "config": 4,
      "cut": 1
     },
     "2": {
-     "loot": 47,
-     "keep": 837,
+     "loot": 48,
+     "keep": 810,
      "recipe": 59,
-     "hook": 32,
-     "hide": 36,
+     "hook": 31,
+     "hide": 26,
      "worldgen": 14,
      "config": 13,
-     "merge": 53,
+     "merge": 47,
      "gate": 47
     },
     "4": {
-     "loot": 141,
-     "recipe": 191,
-     "keep": 976,
+     "loot": 142,
+     "recipe": 190,
+     "keep": 959,
      "worldgen": 13,
-     "hook": 31,
+     "hook": 28,
      "gate": 120,
-     "hide": 75,
+     "hide": 73,
      "config": 13,
-     "merge": 86,
+     "merge": 83,
      "retag": 1
     },
     "5": {
-     "loot": 84,
-     "keep": 556,
-     "hide": 156,
+     "loot": 85,
+     "keep": 552,
+     "hide": 150,
      "retag": 3,
-     "recipe": 54,
+     "recipe": 55,
      "config": 13,
      "gate": 85,
      "hook": 36,
      "worldgen": 20,
-     "merge": 20
+     "merge": 18
     },
     "8": {
-     "loot": 24,
-     "recipe": 49,
-     "gate": 227,
-     "keep": 459,
-     "hide": 149,
-     "worldgen": 37,
-     "config": 7,
-     "merge": 105,
-     "hook": 126,
+     "loot": 25,
+     "recipe": 43,
+     "gate": 145,
+     "keep": 441,
+     "hide": 138,
+     "worldgen": 19,
+     "config": 6,
+     "merge": 74,
+     "hook": 68,
      "retag": 2,
-     "cut": 7
+     "cut": 4
     },
     "cut": {
-     "cut": 5939
+     "cut": 5194
     },
     "0": {
-     "hide": 965,
-     "hook": 60,
-     "keep": 3659,
-     "merge": 192,
+     "hide": 933,
+     "hook": 59,
+     "keep": 3640,
+     "merge": 191,
      "loot": 74,
-     "config": 25,
+     "config": 24,
      "recipe": 410,
      "cut": 4,
      "gate": 9,
      "retag": 14,
-     "worldgen": 39
+     "worldgen": 38
     },
     "6": {
-     "keep": 286,
+     "keep": 290,
      "retag": 1,
      "loot": 28,
-     "recipe": 31,
+     "recipe": 32,
      "worldgen": 6,
      "hide": 7,
      "gate": 22,
@@ -26383,44 +27475,44 @@
      "config": 1
     },
     "7": {
-     "keep": 402,
-     "loot": 34,
-     "hide": 165,
-     "recipe": 95,
-     "worldgen": 6,
-     "gate": 41,
+     "keep": 369,
+     "loot": 35,
+     "hide": 124,
+     "recipe": 79,
+     "worldgen": 4,
+     "gate": 26,
      "config": 1,
-     "cut": 3,
-     "merge": 122,
-     "hook": 48,
+     "cut": 2,
+     "merge": 79,
+     "hook": 43,
      "retag": 4
     },
     "3": {
-     "keep": 989,
-     "hook": 31,
-     "recipe": 148,
+     "keep": 982,
+     "hook": 30,
+     "recipe": 147,
      "gate": 112,
-     "hide": 223,
+     "hide": 201,
      "loot": 38,
      "worldgen": 17,
      "config": 10,
-     "merge": 62,
+     "merge": 58,
      "cut": 1,
      "retag": 10
     },
     "9": {
      "recipe": 32,
-     "keep": 159,
+     "keep": 130,
      "retag": 1,
-     "hide": 57,
-     "gate": 245,
-     "merge": 31,
-     "hook": 152
+     "hide": 39,
+     "gate": 143,
+     "merge": 22,
+     "hook": 76
     },
     "10": {
      "gate": 38,
-     "hide": 2,
-     "hook": 112,
+     "hide": 1,
+     "hook": 56,
      "recipe": 16
     }
    },
@@ -26439,11 +27531,11 @@
      "7": 13
     },
     "ars": {
-     "3": 136,
-     "5": 63,
+     "3": 137,
+     "5": 66,
      "8": 30,
      "0": 61,
-     "4": 24,
+     "4": 28,
      "7": 24,
      "6": 5,
      "1": 1,
@@ -26452,22 +27544,22 @@
     "automata": {
      "2": 1,
      "0": 2,
-     "1": 85,
+     "1": 83,
      "6": 1
     },
     "bosses": {
-     "5": 62,
+     "5": 60,
      "0": 195,
      "3": 76,
      "1": 63,
+     "6": 8,
      "4": 45,
-     "6": 7,
      "2": 25,
      "8": 31,
      "7": 20
     },
     "botania": {
-     "3": 84,
+     "3": 83,
      "8": 37,
      "7": 3,
      "0": 26,
@@ -26488,10 +27580,10 @@
      "4": 13
     },
     "create-core": {
-     "0": 235,
-     "1": 277,
-     "2": 152,
-     "4": 101,
+     "0": 230,
+     "1": 276,
+     "2": 151,
+     "4": 100,
      "5": 29,
      "3": 13,
      "7": 13,
@@ -26513,7 +27605,7 @@
      "2": 26,
      "4": 303,
      "5": 28,
-     "1": 781,
+     "1": 782,
      "3": 31,
      "6": 1,
      "8": 16
@@ -26556,12 +27648,13 @@
      "6": 1,
      "10": 38,
      "8": 15,
-     "5": 35,
+     "5": 36,
      "1": 10,
      "4": 5,
      "3": 4,
-     "7": 1,
-     "2": 135
+     "7": 2,
+     "2": 135,
+     "9": 1
     },
     "food": {
      "1": 504,
@@ -26570,8 +27663,8 @@
      "4": 86,
      "8": 64,
      "2": 195,
-     "6": 16,
-     "5": 53,
+     "6": 20,
+     "5": 51,
      "9": 1
     },
     "frameworks": {
@@ -26584,8 +27677,8 @@
     },
     "gear": {
      "1": 144,
-     "0": 262,
-     "4": 83,
+     "0": 264,
+     "4": 81,
      "8": 39,
      "3": 52,
      "2": 43,
@@ -26593,10 +27686,10 @@
      "6": 17,
      "7": 3,
      "9": 19,
-     "10": 2
+     "10": 1
     },
     "goety": {
-     "5": 223,
+     "5": 225,
      "8": 18,
      "3": 5,
      "6": 57,
@@ -26625,11 +27718,11 @@
      "8": 9
     },
     "late-tech": {
-     "7": 234,
-     "8": 442,
-     "9": 402,
-     "0": 4,
-     "10": 112
+     "7": 119,
+     "8": 231,
+     "9": 204,
+     "0": 2,
+     "10": 56
     },
     "letsdo": {
      "0": 1656,
@@ -26653,22 +27746,22 @@
      "9": 1
     },
     "materials": {
-     "0": 88,
-     "3": 71,
-     "9": 76,
-     "7": 83,
-     "8": 35,
-     "5": 24,
-     "2": 72,
-     "1": 229,
-     "4": 52
+     "0": 44,
+     "3": 36,
+     "9": 39,
+     "7": 42,
+     "8": 19,
+     "5": 12,
+     "2": 36,
+     "1": 114,
+     "4": 26
     },
     "nature": {
-     "0": 147,
+     "0": 141,
      "4": 25,
      "1": 56,
      "8": 256,
-     "2": 53,
+     "2": 47,
      "3": 19,
      "7": 224,
      "5": 3,
