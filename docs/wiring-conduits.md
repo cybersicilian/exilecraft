@@ -25,7 +25,8 @@ beam, its own grid (`docs/progression/design-calls-laser-power.md`, #1104); a La
 
 **The wrench** (any `#c:tools/wrench`, right-click):
 
-- on an arm to a block: cycles that colour's side **both → insert → extract → off**; the action bar says which;
+- on an arm to a block: cycles that colour's side **both → insert → extract → off**; a comparator click tells which (high in, low out,
+  middling both, dull off) with sparks drawn into the block, thrown off it, both ways, or a wisp of smoke (#1300);
 - on an arm to another wire, or on the core toward a side: turns that join **on or off**;
 - sneaking: takes the facade off first, then the strand aimed at (dropping the wire); the last strand breaks the tile.
 
@@ -72,7 +73,7 @@ Energy text reads in J and W (`libs/exile-rules` `units/EnergyUnits`, 1 FE = 100
 ## Not yet checked (needs a client)
 
 The look in a world: strands, sockets and textures, a facade in a wall and its tint, the wrench and goggles reveal,
-the action-bar messages, tooltips. [#1252](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1252).
+the wrench's mode clicks and sparks, tooltips. [#1252](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1252).
 
 ## Extension points
 

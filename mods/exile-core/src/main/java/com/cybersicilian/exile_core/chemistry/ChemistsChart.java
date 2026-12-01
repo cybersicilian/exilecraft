@@ -5,17 +5,16 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.alchemy.Vec2;
 import com.cybersicilian.exile.rules.chemistry.ElementChart;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.workshop.ApplianceBlockEntity;
 import com.cybersicilian.exile_core.workshop.WorkshopScanner;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,8 +40,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *
  * <ul>
  *   <li><b>The flame test.</b> Use a dust or crystal on an idle hearth ({@link #HEARTH}) with a lit fire touching it:
- *       the flame burns the element's colour and the action bar names it. A Starglass shard burns a colour no Chart
- *       element gives, and Resonium's square shows a question mark. The first time each element shows trains its
+ *       the flame burns the element's colour (the Chart's squares say which colour is whose; docs/feedback.md). A
+ *       Starglass shard burns a colour no Chart element gives, and Resonium's square shows a question mark. A cold
+ *       hearth knocks and marks the spot under it where a fire would go. The first time each element shows trains its
  *       skills once. A hearth working a batch takes the use as a stroke instead.</li>
  *   <li><b>Firsts.</b> Every {@value #POLL} ticks a player's inventory is read for canonical forms; the first one of
  *       each element fills its square and pays its skills once, however it was got (made, picked up, traded).</li>
@@ -90,7 +90,8 @@ public final class ChemistsChart {
     /** Holds {@code entry}'s item to the hearth's flame; empty when the hearth is cold. */
     static Optional<ElementChart.Flame> test(ServerPlayer p, ServerLevel level, BlockPos hearth, ElementChartData.Entry entry) {
         if (!lit(level, hearth)) {
-            p.displayClientMessage(Component.translatable("exile_core.chemistry.flame.cold"), true);
+            Cue.no(p, hearth);
+            Cue.mark(p, hearth.below());   // where a fire would go
             return Optional.empty();
         }
         Optional<ElementChart.Flame> shown = ElementChartData.chart().flame(progress(p), entry.symbol());
@@ -100,9 +101,6 @@ public final class ChemistsChart {
         level.sendParticles(ParticleTypes.SMALL_FLAME, x, y, z, 4, 0.1, 0.05, 0.1, 0.005);
         level.sendParticles(entry.flame(), x, y + 0.2, z, 14, 0.12, 0.2, 0.12, 0.02);
         level.playSound(null, hearth, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.3f, 1.6f);
-        p.displayClientMessage(f.named()
-                ? Component.translatable("exile_core.chemistry.flame." + key(f.symbol()))
-                : Component.translatable("exile_core.chemistry.flame.unknown"), true);
         if (f.first()) for (Skill s : entry.skills()) ExileXp.award(p, s, ElementChartData.flameXp());
         return shown;
     }
@@ -130,8 +128,6 @@ public final class ChemistsChart {
             if (!chart.isolate(progress, e.symbol())) continue;
             n++;
             for (Skill s : e.skills()) ExileXp.award(p, s, ElementChartData.isolateXp());
-            p.displayClientMessage(Component.translatable("exile_core.chemistry.isolated",
-                    Component.translatable("exile_core.element." + key(e.symbol()))), true);
             p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.2f);
         }
         return n;
@@ -144,6 +140,4 @@ public final class ChemistsChart {
         }
         return false;
     }
-
-    static String key(String symbol) { return symbol.toLowerCase(Locale.ROOT); }
 }

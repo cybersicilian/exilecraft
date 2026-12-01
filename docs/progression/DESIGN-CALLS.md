@@ -3485,7 +3485,7 @@ Ian chose "Rebuild wires, drop it": the four wire colours and the facades are Ex
 (`docs/wiring-conduits.md`) and Ender IO left the pack. Defaults taken without asking; Ian can overrule any:
 
 1. **The wrench configures a side in place; there is no screen.** Right-clicking a strand's arm cycles that colour's
-   side both → insert → extract → off, and on a join to another wire turns it on or off; the action bar says which.
+   side both → insert → extract → off, and on a join to another wire turns it on or off; a click and sparks at the socket say which (#1300).
    Fewer clicks than Ender IO's screen, and nothing to learn but the wrench.
 2. **No per-connection priority.** Ender IO let each connection carry a number; ours share round-robin, every insert
    end in turn. Rule 2 (verbs, not numbers): a player who wants one machine fed first wires it on its own colour.

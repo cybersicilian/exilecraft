@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -9,10 +10,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -35,10 +38,11 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *   <li><b>Field Repair</b> (30): a wrench click on the spot a machine popped from (the face next to it) puts the
  *       machine back as it was, taking the parts it dropped from the ground nearby or from your pack, so no new part is
  *       needed. The first repair at each spot pays Engineering ({@link com.cybersicilian.exile.rules.EngineeringLedger#repair}).
- *       If the network still spins it too fast, Create pops it again.</li>
+ *       If the network still spins it too fast, Create pops it again. Parts gone: a ghost of each part over the spot.</li>
  *   <li><b>Overclock</b> (50): a wrench in the off hand (main hand empty) on a kinetic block marks it, one per player
  *       (a new mark moves it; the same block again clears it). Create's over-speed pop is skipped where the marked
- *       block is one of the two meeting, and its stress impact doubles (mixins under {@code mixin.compat.create}).</li>
+ *       block is one of the two meeting, and its stress impact doubles (mixins under {@code mixin.compat.create}).
+ *       Marking it hisses sparks; clearing it sighs smoke.</li>
  * </ul>
  */
 public final class MachineWrench {
@@ -78,7 +82,7 @@ public final class MachineWrench {
         if (!ExileSkills.has(p, FIELD_REPAIR)) return false;
         Optional<BlockState> state = CreateBreaks.get(level).broken(spot, level.getGameTime()).map(CreateBreaks.Broken::state);
         PutBack r = putBack(p, level, spot);
-        if (r == PutBack.PARTS_GONE) p.displayClientMessage(Component.translatable("message.exile_core.field_repair.parts_gone"), true);
+        if (r == PutBack.PARTS_GONE) Cue.want(p, Block.getDrops(state.orElseThrow(), level, spot, null), spot);   // a ghost of each part
         if (r == PutBack.DONE) {
             MachineXpTable.Machine m = MachineXpTable.INSTANCE.get(BuiltInRegistries.BLOCK.getKey(state.orElseThrow().getBlock()));
             double xp = MachineBuilding.ledger(p).repair(MachineBuilding.positionKey(level, spot), m != null && m.build() > 0 ? m.build() : REPAIR_XP);
@@ -144,7 +148,9 @@ public final class MachineWrench {
         }
         if (!clear) here.setOverclock(p.getUUID(), pos);
         refreshStress(level, pos);
-        p.displayClientMessage(Component.translatable(clear ? "message.exile_core.overclock.off" : "message.exile_core.overclock.on"), true);
+        Vec3 at = Vec3.atCenterOf(pos);   // a governor let go (a hiss of sparks), or set back (a sigh of smoke)
+        if (clear) Cue.burst(level, at, SoundEvents.PISTON_CONTRACT, 0.6f, 0.7f, ParticleTypes.SMOKE, 6);
+        else Cue.burst(level, at, SoundEvents.PISTON_EXTEND, 0.6f, 1.6f, ParticleTypes.ELECTRIC_SPARK, 10);
         return true;
     }
 

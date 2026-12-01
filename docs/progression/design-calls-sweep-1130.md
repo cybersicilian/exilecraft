@@ -1272,3 +1272,24 @@ Defaults taken for the Deep's last two designed roads (gear and knowledge); neit
    open water, and above the Deep's floor it reads nothing. The dark doubling isn't shown; the player sees the light.
 6. **Air pockets are not charted.** The issue's "and air pockets nearby" would mean a scan for enclosed air every read;
    left out (lean). A diving bell you built is where you left it.
+
+## Tonight's HUD text becomes cues (#1300)
+
+`tools/pack-audit/action_bar.py` failed on 21 calls (docs/feedback.md). Defaults taken; Ian can overrule any:
+
+1. **The flame test is read against the Chart.** The flame's colour is the whole cue; no name appears. Each Chart square's
+   tooltip carries its element's flame line (a Starfall element's once isolated), so a chemist matches the colour to the
+   Chart as a real flame chart is used. A first isolation keeps its page-turn sound; the square fills.
+2. **A cold hearth knocks and marks the spot under it**, as the cold cauldron does.
+3. **Field Repair with the parts gone shows a ghost of each part** over the spot (`Cue.want`).
+4. **Overclock is heard and seen at the block**: marking it hisses electric sparks (a piston's rise), clearing it sighs
+   smoke (its fall). The mark itself is still not drawn on the block between uses.
+5. **A wire side's mode is a comparator click and sparks**: high for insert, low for extract, between for both, dull for
+   off; sparks drawn into the block, thrown off it, both, or smoke. The socket plate does not yet show the mode at rest
+   (#1301).
+6. **Lodestone portal refusals knock at the frame** (a short pool adds a FUEL dial of the toll held); binding rings the
+   lodestone compass's lock with reverse-portal motes. The why goes to the Ledger's Notes once per case
+   (`exile/hints/lodestone_portal.json`).
+7. **An unpainted facade just knocks**: its tooltip already says it wants paint.
+8. **The audit skips test sources** (`src/test`, `*GameTest.java`): they put nothing in front of a player, and a GameTest
+   driving a wrapper counted as its caller.

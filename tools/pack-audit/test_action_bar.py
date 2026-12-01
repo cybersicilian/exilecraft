@@ -61,6 +61,17 @@ class ActionBarTests(unittest.TestCase):
                              [(JAVA.format("Kiln"), 3), (JAVA.format("Lathe"), 4), (JAVA.format("Shop"), 3)])
             self.assertEqual(stale, [])
 
+    def test_tests_and_gametests_are_not_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write(root, "Bench", "class Bench {\n  public static void say(Player p) {\n    p.displayClientMessage(c, true);\n  }\n}")
+            self.write(root, "BenchGameTest", "class BenchGameTest {\n  void t(Player p) {\n    Bench.say(p);\n"
+                                              "    p.sendSystemMessage(c);\n  }\n}")
+            unit = root / "mods/exile-x/src/test/java/a/BenchTest.java"
+            unit.parent.mkdir(parents=True)
+            unit.write_text("class BenchTest {\n  void t(Player p) {\n    Bench.say(p);\n  }\n}")
+            self.assertEqual([(h[0], h[1]) for h in audit(root, {})[0]], [(JAVA.format("Bench"), 3)])
+
     def test_third_party_scan_finds_senders_by_packwiz_ids(self):
         with tempfile.TemporaryDirectory() as tmp:
             root, cache = Path(tmp) / "repo", Path(tmp) / "cache"
