@@ -26,7 +26,15 @@
     "exile_core:landfall/charcoal",
     "exile_core:landfall/clay",
     "exile_core:landfall/copper",
-    "exile_core:landfall/turning"
+    "exile_core:landfall/turning",
+    "exile_core:landfall/spear",
+    "exile_core:landfall/mortar",
+    "exile_core:landfall/bellows",
+    "exile_core:landfall/shingles",
+    "exile_core:landfall/salt",
+    "exile_core:landfall/chemist",
+    "exile_core:landfall/flour",
+    "exile_core:landfall/windmill"
   ],
   "required": [
     "exile_core:landfall/awake",

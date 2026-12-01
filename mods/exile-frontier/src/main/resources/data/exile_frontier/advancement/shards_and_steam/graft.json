@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/root",
+  "display": {
+    "icon": {
+      "id": "exile_core:peach_seed"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.graft"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.graft.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:bayberry_seed|exile_core:durian_seed|exile_core:fig_seed|exile_core:hawberry_seed|exile_core:kiwi_seed|exile_core:lychee_seed|exile_core:mango_seed|exile_core:mangosteen_seed|exile_core:orange_seed|exile_core:peach_seed|exile_core:pear_seed|exile_core:persimmon_seed",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

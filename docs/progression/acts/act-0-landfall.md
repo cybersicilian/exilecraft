@@ -1,7 +1,7 @@
 # Act 0 node map: Landfall (2026-11-30)
 
 The core steps through Act 0 as advancement nodes, ending on the act's **capstone**, and how the act hands over to
-Act 1. Sources: `tools/advancements/tabs/landfall.json` (25 nodes), the first hour
+Act 1. Sources: `tools/advancements/tabs/landfall.json` (33 nodes), the first hour
 ([act0-first-hour.md](../../act0-first-hour.md)), the Act 0 ladder row of every pillar ([ladder.md](../ladder.md)).
 Advancements are record only (rule 12, [advancements.md](../advancements.md)): no node gates anything; the required
 nodes decide when the player's act turns.
@@ -21,10 +21,10 @@ shafts.
 | Beat | Job | Target time | Required | Optional |
 | --- | --- | --- | --- | --- |
 | 1. Waking | out of the pod, bare hands | first 10 minutes | awake, hands, first_night | grave, first_kill, bandage |
-| 2. Hand tools | a station, cordage, an edge, a bound tool | first hour | stump, twist, edge, bound | |
+| 2. Hand tools | a station, cordage, an edge, a bound tool | first hour | stump, twist, edge, bound | spear, mortar |
 | 3. Camp | fire, food, storage, a roof | first day and night | fire, keep, hunt, table, roof | dry, glide, ride |
-| 4. Kiln and casting | charcoal heat, fired clay, poured copper | days 2 to 3 | charcoal, clay, copper | |
-| 5. First machine | the wheel turns | days 3 to 5 | **turning** (capstone) | |
+| 4. Kiln and casting | charcoal heat, fired clay, poured copper | days 2 to 3 | charcoal, clay, copper | bellows, shingles, salt, chemist |
+| 5. First machine | the wheel turns | days 3 to 5 | **turning** (capstone) | flour, windmill |
 | Anywhere | ranging out | | | camp, lore, hum |
 
 Target times are pacing goals, not measurements (#164).
@@ -41,12 +41,14 @@ all of them. In Better Advancements (key L) the columns read left to right:
 | 1 | awake |
 | 2 | hands, first_night, *grave*, *camp* |
 | 3 | stump (head: Hand tools), *first_kill*, *bandage*, *lore*, *hum* |
-| 4 | twist, edge, bound |
+| 4 | twist, edge, bound, *spear*, *mortar* |
 | 5 | fire (head: Camp) |
 | 6 | keep, roof, hunt, table |
 | 7 | charcoal (head: Kiln and casting), *dry*, *ride* |
-| 8 | clay, copper, *glide* |
-| 9 | **turning** (capstone) |
+| 8 | clay, copper, *glide*, *bellows* |
+| 9 | *shingles*, *salt*, *chemist* (under clay) |
+| 10 | **turning** (capstone) |
+| 11 | *flour*, *windmill* |
 
 ```mermaid
 flowchart LR
@@ -76,6 +78,14 @@ flowchart LR
   hunt -.-> dry[Hide to leather]:::side
   dry -.-> glide[Off the edge]:::side
   hunt -.-> ride[In the saddle]:::side
+  stump -.-> spear[A longer reach]:::side
+  stump -.-> mortar[Ground fine]:::side
+  charcoal -.-> bellows[More air]:::side
+  clay -.-> shingles[Fired shingles]:::side
+  clay -.-> salt[Salt from the sea]:::side
+  clay -.-> chemist[What it's made of]:::side
+  turning -.-> flour[Ground by the river]:::side
+  turning -.-> windmill[Wind, too]:::side
 
   classDef side stroke-dasharray: 4 3,color:#888
 ```
@@ -111,8 +121,16 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | dry | hunt | | goal | no | a drying rack; leather |
 | glide | dry | | task | no | a paraglider |
 | ride | hunt | | task, hidden | no | ride a horse; a copper horn |
+| spear | stump | | task | no | a spear |
+| mortar | stump | | task | no | a mortar and pestle |
+| bellows | charcoal | | task | no | bellows |
+| shingles | clay | | task | no | roof shingles |
+| salt | clay | | task | no | place a salt pan |
+| chemist | clay | | task | no | place a Chemist's bench |
+| flour | turning | | task | no | wheat flour |
+| windmill | turning | | task | no | place a windmill bearing |
 
-16 required, 9 optional. `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
+16 required, 17 optional: every stage has at least one (#1331). Acts 1 and 2 gained the same (Tolling Ring: blast, retort, crushing, survey, nightlace; Shards and Steam: cupel, resonance, graft, gravebell). `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
 
 ## Act 1, rebuilt to end on the Ring
 

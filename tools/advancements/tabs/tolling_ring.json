@@ -210,6 +210,73 @@
           "match": "exile_frontier:tolling_ring"
         }
       ]
+    },
+    "blast": {
+      "parent": "smeltery",
+      "required": false,
+      "icon": "exile_core:blast_furnace",
+      "title": "A hotter hearth",
+      "description": "The smeltery melts iron; a hearth that's blown hard enough would make it run like water.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:blast_furnace"
+        }
+      ]
+    },
+    "retort": {
+      "parent": "smeltery",
+      "required": false,
+      "icon": "exile_core:retort",
+      "title": "Distilled",
+      "description": "Heat a thing in a sealed vessel and catch what comes off it. Some of what comes off has a name.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "exile_core:retort"
+        }
+      ]
+    },
+    "crushing": {
+      "parent": "press",
+      "required": false,
+      "icon": "create:crushed_raw_iron",
+      "title": "Crushed ore",
+      "description": "Ore broken small before it's smelted gives more metal and leaves its grit behind.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create:crushed_raw_iron|create:crushed_raw_copper|create:crushed_raw_zinc"
+        }
+      ]
+    },
+    "survey": {
+      "parent": "press",
+      "required": false,
+      "icon": "exile_core:survey_chain",
+      "title": "Measured ground",
+      "description": "A chain of known length and a compass of brass. The land has edges, and now I can draw them.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:survey_chain|exile_core:brass_compass"
+        }
+      ]
+    },
+    "nightlace": {
+      "hidden": true,
+      "required": false,
+      "icon": "exile_core:nightlace_bloom",
+      "title": "Blooms by moonlight",
+      "description": "It sat closed all day. Under the night sky it opened, pale as frost.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:nightlace_bloom"
+        }
+      ]
     }
   }
 }
