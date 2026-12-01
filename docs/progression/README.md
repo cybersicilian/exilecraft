@@ -97,7 +97,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 
 ## Rules every family follows
 
-- **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint or trade turns materials into coins, and none melts them back. Coins enter the world only from loot, mob drops, townsfolk trade and bounties, and leave through fees and prices. Any coin route found in a mod is cut.
+- **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint or trade turns materials into coins, and none melts them back. Coins enter the world only from loot, mob drops, townsfolk trade and bounties, and leave through fees and prices. Any coin route found in a mod is cut, our own included: the Coin Die and forged coins went too (Ian, 2026-12-01, #1359).
 1. **One mod, unless it's a new road.** Redundancy that adds no verb is cut: a second recipe or system that does the
    same job the same kind of way (two crushers, two mods' copper wire), a stat-only copy, a mod repeating another's
    verb. A second machine may run the same recipe faster. Record every cut in the ledger with `replaced_by`. Check

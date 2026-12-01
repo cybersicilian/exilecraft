@@ -132,7 +132,7 @@ public final class Purse {
 
     /**
      * Marks coin stacks the purse refuses: they are worth nothing to it, so pickup, the sweep, payments and the
-     * shop counter all leave them as items. Exile Commons refuses forged coins, which must be passed at a Town Ledger.
+     * shop counter all leave them as items. (No consumer refuses any today; Exile Commons cut its forged coins, #1359.)
      */
     public static void refuse(java.util.function.Predicate<ItemStack> rule) {
         REFUSED.add(java.util.Objects.requireNonNull(rule));

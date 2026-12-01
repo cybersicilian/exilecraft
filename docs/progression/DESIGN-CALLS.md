@@ -354,6 +354,12 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     - **Loot: legendaries.** The chests and mobs that carried Immersive Armors' pieces carry prefab pieces with
       rolled materials and grade. Until that lands, its loot and mob armor are off (`pack/config/immersive_armors.json`)
       so no hidden piece drops.
+    **Fur (Ian, 1 Dec 2026, #1363): "fur armour returns as a prefab Tinkers piece with a cold-weather trait."**
+    Meadow's cut fur set comes back as the fur prefab (`exile_tinkers:fur_*`): plating, maille and two furs
+    (`#exile_tinkers:furs`: Naturalist fur, polar bear hide) on the assembly bench, Act 1, Tailoring. It is born with
+    **Fur-lined**, whose one verb is keeping you warm in the cold: the wearer can't freeze (`LivingEntity.canFreeze`,
+    as vanilla's leather), so powder snow never freezes them and Exile Core's whiteouts count them kept warm and build
+    no frost. One piece is enough. It draws as Tinkers' plate armor; Meadow's fur model is not carried over.
 11. **Ultimine reach from Mining (#932).** FTB Ultimine's own limit stays 3 blocks; the Mining skill adds to it
     through Ultimine's `max_blocks_modifier` attribute: 8 blocks at level 30, 16 at 45, 24 at 60, 32 at 70, 48 at 85,
     64 at 99 (`libs/exile-rules/.../skills/UltimineRange.java`). A sensible default; the steps are the numbers to tune.
@@ -4150,3 +4156,31 @@ Ian: "let's deepen Acts 0 - 3". Map: [acts/acts-1-3.md](acts/acts-1-3.md). Calls
    the computer and a physics-assembled vehicle. Each act turns on 8-10 required nodes now instead of 4-6.
 5. **Side bosses are optional nodes** (Ancient Guardian, Cumulonimbus, Brood Mother): worth a node, never a gate
    (soft gates rule).
+
+## Ian's calls on the content-pass questions (2026-12-01)
+
+Ian answered the content pass's question cards on 1 Dec 2026.
+
+1. **The Coin Die is cut, and forged coins with it (#1359).** Ian picked "cut the coin die entirely" over keeping
+   forgery as the coin rule's one exception or making forged coins unspendable. README rule "Coins can't be made" now
+   names it. Gone from Exile Commons: `CoinDieItem`, `economy/Forgery`, the `exile_commons:forged` data component,
+   the Ledger's pass-or-catch, the server's forgery totals (`/commons economy` no longer prints them), the
+   `forgery` block of `money.json`, the `COUNTERFEIT` relationship event, the recipe, model, texture and lang. Core's
+   `Purse.refuse` stays as a general hook (no consumer today; its GameTest uses its own stand-in), so a later refused
+   coin needs no new code. The ledger row goes, since the item no longer exists.
+2. **One superconductor: CelesTech's merges into Oritech's (#1367, item 4).** Ian took the default. The old reason to
+   keep both ("Oritech's is an energy cable block") went with #1104, which made Oritech's a crafting part. All 68
+   CelesTech recipes that took `celestech:superconductor` take `oritech:superconductor` (`merge_item.py`), and the
+   stellar foundry's two-copper route (`celestech:fundicion/superconductor`) is off, so Oritech's Act 8 recipe is the
+   only way to make one: a second, cheaper route at Act 9 would be a second job for the same part.
+3. **Sophisticated Backpacks' Advanced upgrades fold into the base ones (#1369).** Ian took the default. The twelve
+   Advanced upgrades are cut to their base upgrade. Each base upgrade takes its twin's filter size in
+   `pack/config/sophisticatedbackpacks-server.toml` (16 slots, refill 12), the magnet its range (5), and compacting
+   also tries the full 3x3, so nothing the Advanced compacting did is lost. Three chest injects that rolled Advanced
+   upgrades roll the base ones. What goes with the cut: the Advanced jukebox's twelve-disc playlist, the Advanced
+   pump's placing and taking fluids in the world, and the Advanced tool swapper's filters; their base upgrades stay.
+   Filter size growing with Tailoring (the issue's suggestion) is not built: a fixed size keeps the piece lean.
+4. **Fur armour returns as a prefab (#1363).** Built as gear call 10's fur set above: Tinkers plate born with
+   **Fur-lined** (the wearer can't freeze, which is also how Exile Core's whiteout tells who is kept warm), from
+   `#exile_tinkers:furs` (Naturalist's fur, Garnished's polar bear hide) at the assembly bench, Act 1, Tailoring 5.
+   Meadow's four fur pieces point at it.

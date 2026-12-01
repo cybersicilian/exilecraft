@@ -2732,10 +2732,8 @@
     },
     {
       "id": "celestech:superconductor",
-      "act": 9,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 65
+      "act": 8,
+      "change": "merge"
     },
     {
       "id": "celestech:superconductor_cable",

@@ -1,0 +1,38 @@
+{
+  "energia": 1000,
+  "entradas": [
+    {
+      "count": 2,
+      "item": "celestech:neutronium"
+    },
+    {
+      "count": 4,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 4,
+      "item": "celestech:plasma_conduit"
+    },
+    {
+      "count": 4,
+      "item": "celestech:stellar_diamond"
+    },
+    {
+      "count": 2,
+      "item": "celestech:copper_coil"
+    },
+    {
+      "count": 4,
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_selector_extraccion_2"
+      }
+    }
+  ],
+  "ticks": 900,
+  "type": "celestech:implant_table"
+}

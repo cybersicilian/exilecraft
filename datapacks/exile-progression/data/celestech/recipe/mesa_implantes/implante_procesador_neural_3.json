@@ -1,0 +1,30 @@
+{
+  "energia": 160,
+  "entradas": [
+    {
+      "count": 8,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 16,
+      "tag": "celestech:materiales/silicio"
+    },
+    {
+      "count": 4,
+      "tag": "c:ingots/titanium"
+    },
+    {
+      "count": 2,
+      "item": "oritech:superconductor"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_procesador_neural_3"
+      }
+    }
+  ],
+  "ticks": 1200,
+  "type": "celestech:implant_table"
+}

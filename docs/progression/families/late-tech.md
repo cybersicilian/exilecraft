@@ -285,7 +285,7 @@ hook** (acid), with 34 more recipes removed and 6 more rewritten.
 - **Kept, because each does a different job**:
   - CelesTech's iridium plate is rolled from its iridium alloy; ChemLib's is the element.
   - CelesTech's foundry core belongs to the stellar foundry (Act 9).
-  - CelesTech's superconductor is a crafting part; Oritech's is a cable block.
+  - (Merged 2026-12-01, #1367: CelesTech's superconductor became Oritech's, the crafting part since #1104.)
   - `rocketnautics:music_disc_space` is unique, and its home is Moon loot (hook 10).
 - **Chains kept**:
   - The neural visor is wearable tier I.

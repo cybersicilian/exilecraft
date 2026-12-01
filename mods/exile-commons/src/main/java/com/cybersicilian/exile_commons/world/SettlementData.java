@@ -96,7 +96,7 @@ public final class SettlementData extends SavedData {
     private final com.cybersicilian.exile_commons.economy.WorldEconomy economy =
             new com.cybersicilian.exile_commons.economy.WorldEconomy();
 
-    /** The server-wide economy: price level, the census behind it, forgery totals. */
+    /** The server-wide economy: price level and the census behind it. */
     public com.cybersicilian.exile_commons.economy.WorldEconomy economy() {
         return economy;
     }
@@ -336,8 +336,6 @@ public final class SettlementData extends SavedData {
     private static CompoundTag writeEconomy(com.cybersicilian.exile_commons.economy.WorldEconomy e) {
         CompoundTag tag = new CompoundTag();
         tag.putDouble("level", e.level());
-        tag.putLong("forgedPassed", e.forgedPassed());
-        tag.putLong("forgedCaught", e.forgedCaught());
         ListTag history = new ListTag();
         e.history().forEach(v -> history.add(net.minecraft.nbt.DoubleTag.valueOf(v)));
         tag.put("history", history);
@@ -357,7 +355,6 @@ public final class SettlementData extends SavedData {
     /** Reads the economy (absent in older saves: level 1, nobody seen) and sets the markets' price level. */
     private static void readEconomy(CompoundTag tag, com.cybersicilian.exile_commons.economy.WorldEconomy e) {
         e.setLevel(tag.contains("level") ? tag.getDouble("level") : 1.0);
-        e.restoreForgery(tag.getLong("forgedPassed"), tag.getLong("forgedCaught"));
         List<Double> history = new ArrayList<>();
         for (Tag raw : tag.getList("history", Tag.TAG_DOUBLE)) history.add(((net.minecraft.nbt.DoubleTag) raw).getAsDouble());
         e.restoreHistory(history);

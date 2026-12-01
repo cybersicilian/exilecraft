@@ -1,0 +1,34 @@
+{
+  "energia": 160,
+  "entradas": [
+    {
+      "count": 8,
+      "item": "celestech:battery_cell_1"
+    },
+    {
+      "count": 8,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 16,
+      "tag": "c:ingots/lithium"
+    },
+    {
+      "count": 2,
+      "item": "oritech:superconductor"
+    },
+    {
+      "count": 4,
+      "item": "celestech:containment_crystal"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_nucleo_energetico_3"
+      }
+    }
+  ],
+  "ticks": 1200,
+  "type": "celestech:implant_table"
+}

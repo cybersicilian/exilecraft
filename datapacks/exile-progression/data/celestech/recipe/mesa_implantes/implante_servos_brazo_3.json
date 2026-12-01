@@ -1,0 +1,30 @@
+{
+  "energia": 160,
+  "entradas": [
+    {
+      "count": 8,
+      "item": "celestech:copper_coil"
+    },
+    {
+      "count": 6,
+      "tag": "c:plates/titanium"
+    },
+    {
+      "count": 4,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 1,
+      "item": "oritech:superconductor"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "id": "celestech:implante_servos_brazo_3"
+      }
+    }
+  ],
+  "ticks": 1200,
+  "type": "celestech:implant_table"
+}

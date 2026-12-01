@@ -4,12 +4,12 @@ Settlements with a living market, for the Exilecraft pack (NeoForge 21.1, Minecr
 Design: the pack plan's "Villages and the economy" section.
 
 - **Logic, no Minecraft types** (unit-tested with plain JUnit):
-  `economy/` (four coins, commodities, price rule, market, tiers, the server price level `PriceLevel`/`WorldEconomy`,
-  counterfeiting rules `Forgery`), `town/` (settlement ledger and daily step,
+  `economy/` (four coins, commodities, price rule, market, tiers, the server price level `PriceLevel`/`WorldEconomy`),
+  `town/` (settlement ledger and daily step,
   needs and mood, jobs, relationships and service gates, migration, transport links that towns build),
   `keeping/` (chunk keeping paid by the economy), `room/` (room types, rules, the cached Jev judge).
 - **NeoForge glue**: `registry/` (coins, Outpost Deed), `world/` (saved settlements, daily tick, chunk tickets,
-  coin drops, Coin Die and forged coins, Coin Cannon, `/commons` commands including `/commons economy`).
+  coin drops, Coin Cannon, `/commons` commands including `/commons economy`).
 - Shared with Exile Core, no copies here (#49): `exile.rules.RoomSummary`, `exile.rules.JudgeService`
   (live: `ExileServices.judge()`), `exile_core.api.StockpileAccess` (live: `ExileServices.stockpiles()`, box-based, a
   settlement maps to its town-ground bounds). Commons only types rooms; home rules are Core's `HomeScore` (#27). Room pictures for the judge: `room/RoomViews`, `world/RoomViewNetwork`, `client/RoomViewCapture` (#60).
@@ -26,4 +26,4 @@ Townsfolk (`look/`, `town/DayPlan`, `town/Duties`, `world/FolkDay`, `world/Villa
 
 Money: copper, silver and gold coins and the diamond chip (`exile_commons:diamond_chip`, worth 100 gold; Ian 2026-11-29 swapped it in for the platinum coin, and registry aliases carry old saves' `platinum_coin` and `platinum_coin_pile` over). Their art and the coin piles' are drawn by `tools/textures/coins.py`: struck coins with a raised rim, a milled edge and an emblem each (a holed copper cash coin, a silver crescent, a gold crown), and the chip as a brilliant-cut gem. Forged chips are cut from quartz.
 
-Inflation and forgery: one server-wide price level scales every market price and upkeep fee, from the coin in circulation (treasuries, accounts, purses) against what towns and players can hold; tuning lives in `exile/economy/money.json`. Forged coins carry `exile_commons:forged` (quality), are refused by Core's purse (`Purse.refuse`), and are passed (or caught) only at a Town Ledger; sneak-using the Ledger empty-handed withdraws your account. Design: the bible's "Prices inflate with the money supply" and "Counterfeiting" paragraphs.
+Inflation: one server-wide price level scales every market price and upkeep fee, from the coin in circulation (treasuries, accounts, purses) against what towns and players can hold; tuning lives in `exile/economy/money.json`. Coins can't be made, so there is no forgery (the Coin Die was cut, #1359). Sneak-using the Ledger empty-handed withdraws your account. Design: the bible's "Prices inflate with the money supply" paragraph.

@@ -26,7 +26,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 /**
  * Immersive Armors' set gimmicks as Tinkers modifiers (docs/gear/immersive-armors.md): Aegis (divine) turns one hit
  * and then recharges, and never turns a hit with no attacker; Withering (wither, R3) withers a weapon's target and keeps
- * Wither I off whoever wears it.
+ * Wither I off whoever wears it; Fur-lined (the fur prefab, #1363) keeps its wearer from freezing.
  */
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
@@ -79,6 +79,16 @@ public final class SetGimmickGameTest {
             helper.assertTrue(!wearer.hasEffect(MobEffects.WITHER), "Withering armor keeps Wither I off");
             helper.succeed();
         });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void furLiningKeepsTheColdOff(GameTestHelper helper) {
+        Pig wearer = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 1, 1));
+        wearer.setItemSlot(EquipmentSlot.FEET, withModifier(helper, "tconstruct:plate_boots", FurLining.FUR_LINED));
+        Pig bare = helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 1, 1));
+        helper.assertTrue(bare.canFreeze(), "a bare pig can freeze");
+        helper.assertTrue(!wearer.canFreeze(), "one fur-lined piece keeps the cold off");
+        helper.succeed();
     }
 
     private static ItemStack withModifier(GameTestHelper helper, String itemId, ModifierId modifier) {

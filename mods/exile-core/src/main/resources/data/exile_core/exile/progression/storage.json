@@ -4104,51 +4104,33 @@
     },
     {
       "id": "sophisticatedbackpacks:advanced_compacting_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_deposit_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_feeding_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_filter_upgrade",
-      "act": 2,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 10,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_jukebox_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_magnet_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_mob_catcher_upgrade",
@@ -4157,51 +4139,33 @@
     },
     {
       "id": "sophisticatedbackpacks:advanced_pickup_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_pump_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_refill_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_restock_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_tool_swapper_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:advanced_void_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:alchemy_upgrade",

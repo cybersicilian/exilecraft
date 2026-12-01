@@ -25,14 +25,8 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
     public static final EconomyData INSTANCE = new EconomyData();
     private static Map<String, TagKey<Item>> tags = Map.of();
     private static PriceLevel.Params inflation = PriceLevel.Params.DEFAULTS;
-    private static Forgery.Params forgery = Forgery.Params.DEFAULTS;
-    private static Map<Coins.Kind, Forgery.Blank> blanks = Forgery.DEFAULT_BLANKS;
 
     public static PriceLevel.Params inflation() { return inflation; }
-
-    public static Forgery.Params forgery() { return forgery; }
-
-    public static Map<Coins.Kind, Forgery.Blank> blanks() { return blanks; }
 
     private EconomyData() { super(new Gson(), "exile/economy"); }
 
@@ -41,8 +35,6 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
         Map<String, Profession> jobs = new LinkedHashMap<>();
         Map<String, TagKey<Item>> itemTags = new LinkedHashMap<>();
         PriceLevel.Params[] money = {PriceLevel.Params.DEFAULTS};
-        Forgery.Params[] forging = {Forgery.Params.DEFAULTS};
-        Map<Coins.Kind, Forgery.Blank> strikes = new java.util.EnumMap<>(Forgery.DEFAULT_BLANKS);
         files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(file -> {
             try {
                 JsonObject root = file.getValue().getAsJsonObject();
@@ -57,18 +49,6 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                     itemTags.put(id, tag);
                 }
                 if (root.has("inflation")) money[0] = inflation(root.getAsJsonObject("inflation"), money[0]);
-                if (root.has("forgery")) {
-                    JsonObject f = root.getAsJsonObject("forgery");
-                    Forgery.Params d = forging[0];
-                    forging[0] = new Forgery.Params(num(f, "worst_quality", d.worstQuality()),
-                            num(f, "floor_chance", d.floorChance()), num(f, "trade_shield", d.tradeShield()));
-                    if (f.has("blanks")) for (var entry : f.getAsJsonObject("blanks").entrySet()) {
-                        Coins.Kind kind = Coins.Kind.valueOf(entry.getKey().toUpperCase(Locale.ROOT));
-                        JsonObject b = entry.getValue().getAsJsonObject();
-                        strikes.put(kind, new Forgery.Blank(kind, b.get("ingot_tag").getAsString(),
-                                b.get("coins_per_ingot").getAsInt(), b.get("min_smithing").getAsInt()));
-                    }
-                }
                 if (root.has("professions")) for (var entry : root.getAsJsonObject("professions").entrySet()) {
                     JsonObject row = entry.getValue().getAsJsonObject();
                     RoomType room = RoomType.byId(row.get("work_room").getAsString());
@@ -95,8 +75,6 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
         DailyTick.professions = Map.copyOf(jobs);
         tags = Map.copyOf(itemTags);
         inflation = money[0];
-        forgery = forging[0];
-        blanks = Map.copyOf(strikes);
     }
 
     private static PriceLevel.Params inflation(JsonObject o, PriceLevel.Params d) {

@@ -84,15 +84,6 @@ public final class CommonsRegistries {
         BLOCKS.addAlias(ExileCommons.id("platinum_coin_pile"), ExileCommons.id("diamond_chip_pile"));
     }
 
-    /** A forged coin's quality, 0 to 100 (Forgery); real coins have none. */
-    public static final DeferredRegister<net.minecraft.core.component.DataComponentType<?>> COMPONENTS =
-            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, ExileCommons.MOD_ID);
-    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Integer>> FORGED =
-            COMPONENTS.register("forged", () -> net.minecraft.core.component.DataComponentType.<Integer>builder()
-                    .persistent(net.minecraft.util.ExtraCodecs.intRange(0, 100))
-                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT).build());
-    public static final DeferredItem<com.cybersicilian.exile_commons.world.CoinDieItem> COIN_DIE = ITEMS.register("coin_die",
-            () -> new com.cybersicilian.exile_commons.world.CoinDieItem(new Item.Properties().durability(256)));
     public static final DeferredItem<com.cybersicilian.exile_commons.world.CoinCannonItem> COIN_CANNON = ITEMS.register("coin_cannon",
             () -> new com.cybersicilian.exile_commons.world.CoinCannonItem(new Item.Properties().stacksTo(1).durability(1024)
                     .rarity(Rarity.UNCOMMON)));
@@ -108,12 +99,6 @@ public final class CommonsRegistries {
         BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
-        COMPONENTS.register(modBus);
-    }
-
-    /** Is this a forged coin? */
-    public static boolean forged(net.minecraft.world.item.ItemStack stack) {
-        return stack.has(FORGED.get());
     }
 
     public static void capabilities(RegisterCapabilitiesEvent event) {
@@ -151,7 +136,6 @@ public final class CommonsRegistries {
             event.accept(TRADE_POST_ITEM.get());
             event.accept(MARKET_STALL_ITEM.get());
         }
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(COIN_DIE.get());
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(COPPER_COIN.get());

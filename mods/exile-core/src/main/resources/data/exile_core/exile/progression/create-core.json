@@ -14305,12 +14305,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_commons:coin_die",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing"
-    },
-    {
       "id": "exile_commons:copper_coin",
       "act": 0,
       "change": "keep"

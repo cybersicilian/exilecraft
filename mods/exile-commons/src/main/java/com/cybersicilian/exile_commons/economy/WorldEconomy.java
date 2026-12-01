@@ -9,8 +9,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The economy across every town on the server: the price level, the census it is set from, and what forgery has
- * done to it. No Minecraft types; the world glue reports each day's census and saves the fields.
+ * The economy across every town on the server: the price level, the census it is set from and its history.
+ * No Minecraft types; the world glue reports each day's census and saves the fields.
  */
 public final class WorldEconomy {
     /** Days of price level kept for the readout. */
@@ -31,8 +31,6 @@ public final class WorldEconomy {
     private final Map<UUID, Holder> holders = new HashMap<>();
     private final Deque<Double> history = new ArrayDeque<>();
     private double level = 1.0;
-    private long forgedPassed;
-    private long forgedCaught;
 
     public double level() {
         return level;
@@ -62,28 +60,6 @@ public final class WorldEconomy {
     private void record(double d) {
         history.addLast(d);
         while (history.size() > HISTORY_DAYS) history.removeFirst();
-    }
-
-    /** Copper of forged coin towns took as real, and the copper they caught and destroyed. */
-    public long forgedPassed() {
-        return forgedPassed;
-    }
-
-    public long forgedCaught() {
-        return forgedCaught;
-    }
-
-    public void restoreForgery(long passed, long caught) {
-        forgedPassed = Math.max(0, passed);
-        forgedCaught = Math.max(0, caught);
-    }
-
-    public void forgeryPassed(long copper) {
-        forgedPassed = Math.addExact(forgedPassed, Math.max(0, copper));
-    }
-
-    public void forgeryCaught(long copper) {
-        forgedCaught = Math.addExact(forgedCaught, Math.max(0, copper));
     }
 
     /** Money in circulation and the demand for it today: towns plus every player seen within the active window. */

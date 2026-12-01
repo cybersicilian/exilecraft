@@ -20,7 +20,7 @@ import net.minecraft.world.level.Level;
 /**
  * Create: Numismatics' machines on the pack's money (#507), the code its mixins ({@code mixin.numismatics}) call.
  * The rule they keep: no Numismatics coin item is ever made or taken. A player pays from the Core purse (and loose
- * coins, never forged ones: {@link Purse#value} is 0 for them), is paid into it, a machine's takings go to its owner's
+ * coins), is paid into it, a machine's takings go to its owner's
  * account, and every account is on the Town Ledger ({@link LedgerAccounts}). Cards keep working: they spend that account.
  * Vendors keep the prices their owners set; nothing here reads the server price level.
  */
