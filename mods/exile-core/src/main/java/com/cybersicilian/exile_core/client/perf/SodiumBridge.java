@@ -9,6 +9,11 @@ import net.caffeinemc.mods.sodium.client.gui.SodiumOptions;
 final class SodiumBridge {
     private SodiumBridge() {}
 
+    /** Sodium's video settings screen (every video option), coming back to {@code parent}. */
+    static net.minecraft.client.gui.screens.Screen screen(net.minecraft.client.gui.screens.Screen parent) {
+        return net.caffeinemc.mods.sodium.client.gui.VideoSettingsScreen.createScreen(parent);
+    }
+
     static String leaves() {
         return PerfSettings.text(SodiumClientMod.options().quality.leavesQuality);
     }

@@ -40,6 +40,8 @@ import org.lwjgl.glfw.GLFW;
  * and the arrow keys step through them. A bookmark shows only once its spread has something on it (a skill area once
  * you train a skill there, Fish once you land one, and so on), so an early book is short. One bookmark, the Tree, is
  * no spread: it opens the advancement tree, where progression is recorded ({@code docs/progression/advancements.md}).
+ * The Settings bookmark turns the book over to its back, where the game's settings are written on spreads of their own
+ * ({@link SettingsPages}), with their own bookmarks and one back to the Ledger; the pause menu's Options opens there.
  * Each spread's pages live in their own class ({@link SkillPages}, {@link HomePage}, {@link BodyPage}, {@link LogPages},
  * {@link BrewsPage}, {@link ChartSpread}, {@link LibraryPage}, {@link BestiaryPage}); the character and meals stay here.
  *
@@ -61,7 +63,9 @@ public final class LedgerScreen extends Screen {
         SELF(0xFF8A2A22, 0), DRAFT(0xFF5A3A7A, 0), BODY(0xFF2A4A6A, 0), MEALS(0xFFB07A2A, 0), HOME(0xFF7A4A2A, 0),
         SETTLE(0xFF3E6A2A, 1), MAKE(0xFF9A6A2A, 1), FIGHT(0xFF6A2A3A, 1), ODD(0xFF5A5A2A, 1),
         PLACES(0xFF4A5A3A, 2), NOTES(0xFF5A4A3A, 2), BESTIARY(0xFF2A6A5A, 2), FISHING(0xFF2A5A7A, 2), LIBRARY(0xFF704F42, 2),
-        BREWS(0xFF6A3A5A, 3), CHART(0xFF4A6A7A, 3), TREE(0xFF3A5A52, 4);
+        BREWS(0xFF6A3A5A, 3), CHART(0xFF4A6A7A, 3), TREE(0xFF3A5A52, 4), SETTINGS(0xFF4A4A52, 4),
+        // the back of the book
+        SOUND(0xFF5A4A6A, 5), SIGHT(0xFF3A5A6A, 5), KEYS(0xFF6A5A3A, 5), CHAT(0xFF4A6A4A, 5), COMFORT(0xFF6A4A4A, 5), FRONT(0xFF8A2A22, 6);
 
         final int cloth, bundle;
 
@@ -69,6 +73,12 @@ public final class LedgerScreen extends Screen {
             this.cloth = cloth;
             this.bundle = bundle;
         }
+
+        /** On the back of the book (the settings). */
+        boolean back() { return bundle >= 5; }
+
+        /** A bookmark that opens elsewhere instead of being a spread. */
+        boolean jump() { return this == TREE || this == SETTINGS || this == FRONT; }
 
         Skill.Area area() {
             return switch (this) {
@@ -85,7 +95,7 @@ public final class LedgerScreen extends Screen {
         boolean in(double mx, double my) { return mx >= x && mx < x + w && my >= y && my < y + h; }
     }
 
-    static Spread lastSpread = Spread.SELF;
+    static Spread lastSpread = Spread.SELF, lastBack = Spread.SOUND;
 
     private LedgerView view;
     private Spread spread = lastSpread;
@@ -98,6 +108,9 @@ public final class LedgerScreen extends Screen {
     private final LibraryPage libraryPage = new LibraryPage();
     private final BrewsPage brewsPage = new BrewsPage();
     private final ChartSpread chartSpread = new ChartSpread();
+    private final SettingsPages settings = new SettingsPages();
+    /** The screen the book came from (the pause menu, for Options), back to it on close; null when held in play. */
+    private Screen parent;
     private int left, top, ribbonW;
     /** How much larger than its drawn size the book stands, so it fills the screen (snapped to whole pixels). */
     private float k = 1f;
@@ -109,6 +122,14 @@ public final class LedgerScreen extends Screen {
     }
 
     void update(LedgerView v) { this.view = v; }
+
+    /** The book turned over to its settings, opened from {@code parent} (the pause menu) and back to it on close. */
+    static LedgerScreen settings(Screen parent) {
+        LedgerScreen s = new LedgerScreen(LedgerClient.latest);
+        s.spread = lastBack;
+        s.parent = parent;
+        return s;
+    }
 
     @Override
     protected void init() {
@@ -124,7 +145,7 @@ public final class LedgerScreen extends Screen {
     }
 
     @Override
-    public boolean isPauseScreen() { return false; }
+    public boolean isPauseScreen() { return parent != null; }   // from the pause menu the game stays paused
 
     /** The world stays in view: the book is held, not a menu over a dimmed game. */
     @Override
@@ -134,8 +155,10 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public void onClose() {
-        lastSpread = spread;
-        super.onClose();
+        if (spread.back()) lastBack = spread;
+        else lastSpread = spread;
+        if (parent != null && minecraft != null) minecraft.setScreen(parent);
+        else super.onClose();
     }
 
     // ---- Drawing helpers -------------------------------------------------------------------------------------
@@ -199,7 +222,7 @@ public final class LedgerScreen extends Screen {
         hotspots.clear();
         cover(g);
         ribbons(g);
-        if (view == null) {
+        if (view == null && !spread.back()) {
             g.drawCenteredString(font, tr("opening"), left + BW / 2, top + BH / 2, FADED);
             return null;
         }
@@ -221,7 +244,8 @@ public final class LedgerScreen extends Screen {
             case CHART -> chartSpread.draw(g, font, lp(), rp(), pageTop(), pageBottom(), this::hot);
             case LIBRARY -> libraryPage.draw(g, font, view.library(), lp(), rp(), pageTop(), pageBottom(), this::hot, id -> send(Ledger.Action.READ_BOOK, id));
             case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lp(), rp(), pageTop(), pageBottom(), this::hot);
-            case TREE -> { }
+            case SOUND, SIGHT, KEYS, CHAT, COMFORT -> settings.draw(c, spread);
+            case TREE, SETTINGS, FRONT -> { }
         }
         for (Hotspot h : hotspots) {
             if (h.in(mouseX, mouseY)) {
@@ -261,7 +285,9 @@ public final class LedgerScreen extends Screen {
 
     /** Whether a spread's bookmark shows: the open one always, the rest once there is something on them. */
     private boolean shown(Spread s) {
-        if (s == spread || view == null) return s == spread || s.bundle == 0 || s == Spread.TREE;
+        if (s.back() != spread.back()) return false;   // the front's bookmarks or the back's, never both
+        if (s.back()) return s != Spread.FRONT || view != null;
+        if (s == spread || view == null) return s == spread || s.bundle == 0 || s.bundle == 4;
         return switch (s) {
             case SETTLE, MAKE, FIGHT, ODD -> view.skills().stream().anyMatch(p -> p.skill().area() == s.area());
             case PLACES -> !view.places().isEmpty();
@@ -310,6 +336,10 @@ public final class LedgerScreen extends Screen {
     }
 
     void turnTo(Spread s, Skill skill) {
+        if (s == Spread.SETTINGS || s == Spread.FRONT) {   // the book turned over
+            turnTo(s == Spread.SETTINGS ? lastBack : lastSpread.back() ? Spread.SELF : lastSpread, null);
+            return;
+        }
         if (s == Spread.TREE) {   // the record of progression is the advancement tree; back here when it closes
             if (minecraft != null && minecraft.player != null) {
                 minecraft.setScreen(new AdvancementsScreen(minecraft.player.connection.getAdvancements(), this));
@@ -317,6 +347,11 @@ public final class LedgerScreen extends Screen {
             return;
         }
         if (s == spread && skill == open) return;
+        if (s.back() != spread.back()) {
+            if (spread.back()) lastBack = spread;
+            else lastSpread = spread;
+        }
+        settings.turned();
         spread = s;
         open = skill;
         focus = skill != null ? skill : focus;
@@ -528,6 +563,7 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean mouseClicked(double screenX, double screenY, int button) {
         double mouseX = screenX / k, mouseY = screenY / k;
+        if (spread.back() && settings.mouseClicked(spread, mouseX, mouseY, button)) return true;
         if (button == 1 && open != null) {   // right-click closes the stars, back to the area
             turnTo(spread, null);
             return true;
@@ -543,6 +579,7 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (spread.back() && settings.scrolled(spread, mouseX / k, mouseY / k, scrollY)) return true;
         turn(scrollY < 0 ? 1 : -1);
         return true;
     }
@@ -553,13 +590,34 @@ public final class LedgerScreen extends Screen {
         Spread next = spread;
         for (int i = 0; i < n; i++) {
             next = Spread.values()[Math.floorMod(next.ordinal() + dir, n)];
-            if (next != Spread.TREE && shown(next)) break;
+            if (!next.jump() && shown(next)) break;
         }
         turnTo(next, null);
     }
 
     @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        return settings.mouseDragged(mouseX / k, mouseY / k, dragX / k, dragY / k) || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        return settings.mouseReleased(mouseX / k, mouseY / k) || super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
+        return settings.keyReleased(spread, keyCode, scanCode) || super.keyReleased(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char ch, int modifiers) {
+        return settings.charTyped(spread, ch) || super.charTyped(ch, modifiers);
+    }
+
+    @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (settings.keyPressed(spread, keyCode, scanCode)) return true;
         if (LedgerClient.OPEN.matches(keyCode, scanCode) || minecraft.options.keyInventory.matches(keyCode, scanCode)) {
             onClose();
             return true;

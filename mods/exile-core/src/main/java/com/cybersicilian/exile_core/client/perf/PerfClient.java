@@ -75,6 +75,21 @@ public final class PerfClient {
         return state.auto() ? Choice.AUTO : Choice.of(state.tier());
     }
 
+    /** The full video settings: Sodium's screen when it is loaded, else vanilla's; {@code parent} on close. */
+    public static net.minecraft.client.gui.screens.Screen videoScreen(net.minecraft.client.gui.screens.Screen parent) {
+        Minecraft mc = Minecraft.getInstance();
+        return PerfSettings.sodium() ? SodiumBridge.screen(parent)
+                : new net.minecraft.client.gui.screens.options.VideoSettingsScreen(parent, mc, mc.options);
+    }
+
+    /** Whether shader packs can be chosen (Iris is loaded). */
+    public static boolean hasShaders() { return PerfSettings.iris(); }
+
+    /** Iris's shader pack screen, or null without Iris. */
+    public static net.minecraft.client.gui.screens.Screen shadersScreen(net.minecraft.client.gui.screens.Screen parent) {
+        return hasShaders() ? IrisBridge.screen(parent) : null;
+    }
+
     /** The tier in force (what Auto picked, or the fixed one). */
     public static PerfTier tier() {
         return state == null ? PerfTier.MEDIUM : state.tier();
