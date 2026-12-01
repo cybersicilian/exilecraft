@@ -18,6 +18,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | createcasing | createdeco | 47 | `#c:plates/andesite_alloy` |
 | botania | mysticalagriculture | 40 | `mysticalagriculture:elementium_essence`, `mysticalagriculture:gaia_spirit_essence`, `mysticalagriculture:manasteel_essence`, `mysticalagriculture:mystical_flower_essence` |
 | kaleidoscope_cookery | farm_and_charm | 40 | `#c:crops/lettuce` |
+| farmersdelight | dropthemeat | 34 | `dropthemeat:raw_allay`, `dropthemeat:raw_armadillo`, `dropthemeat:raw_axolotl`, `dropthemeat:raw_bat` |
 | exile_core | farm_and_charm | 32 | `#c:butter`, `farm_and_charm:wild_nettle`, `farm_and_charm:yeast` |
 | createframed | alexscaves | 32 | `alexscaves:radon_lamp_black`, `alexscaves:radon_lamp_blue`, `alexscaves:radon_lamp_brown`, `alexscaves:radon_lamp_cyan` |
 | furniture | meadow | 30 | `meadow:chambray_wool`, `meadow:jacquard_wool`, `meadow:linen`, `meadow:pine_planks` |
@@ -181,6 +182,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | `blueprint` | nature | Library for Autumnity (Team Abnormals): its modded biome slices place Autumnity's biomes; its one block, the template chest, is technical and hidden. |
 | `codxlib` | fauna | Library for Alex's Mobs. |
 | `coroutil` | nature | Library for Weather, Storms & Tornadoes. |
+| `cosycritters` | fauna | Client only: ambient particles (birds, moths, tiny spiders), no items, mobs or recipes. Its tells are in the ledger's mechanic rows (docs/progression/design-calls-mod-wave-1201-b.md). |
 | `create_better_motors` | create-power | All content cut: stat tiers of the Crafts & Additions motor and alternator plus an off-table ore. |
 | `create_mixed_casing` | create-core | All content cut: merged into Create Encased (wave 3, design call 9). |
 | `create_power_loader` | create-core | All content cut (#72): chunk keeping is Exile Commons' towns and Outpost Deeds; Create trains run through unloaded chunks without a loader. |
