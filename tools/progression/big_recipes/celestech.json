@@ -94,23 +94,6 @@
    "why": "Two cells: platinum electrodes (platinum's role) across a plastic membrane, water piped in (6x3, Act 8)."
   },
   {
-   "item": "celestech:resonant_pulverizer",
-   "id": "celestech:mesa/triturador",
-   "pattern": [
-    "HP  PH",
-    "GWUUWG",
-    "HHHHHH"
-   ],
-   "key": {
-    "H": "#c:ingots/steel",
-    "P": "create:mechanical_piston",
-    "G": "minecraft:grindstone",
-    "W": "#c:plates/steel",
-    "U": "oritech:superconductor"
-   },
-   "why": "Twin pistons drive steel crushing plates on a steel frame, fed by superconductors (6x3, Act 8 by the superconductor; #1083)."
-  },
-  {
    "item": "celestech:structure_loader",
    "id": "celestech:mesa/nucleo_cargador_estructuras",
    "pattern": [

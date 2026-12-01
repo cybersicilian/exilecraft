@@ -154,7 +154,7 @@ cut("summoning_crystal", "Summoning Crystal", "item", POOLST, "No recipe (old So
 cut("ritual", "Ritual block (legacy)", "block", BRAZ, "Block only; the brazier is the ritual block")
 
 # ====================================================================== the apparatus (Act 4) and its parts
-arc("enchanting_apparatus", "Enchanting Apparatus", 4, "Sourcestone, gold and a steel ingot", "recipe", "exile:arcana_bench", kind="block",
+arc("enchanting_apparatus", "Enchanting Apparatus", 4, "Sourcestone, gold and a manasteel ingot", "recipe", "exile:arcana_bench", kind="block",
     notes="THE assembly station (magic-roots Shape): Botania's and Neo Vitae's multi-item recipes move onto it. Was a diamond (Act 6)")
 arc("arcane_core", "Arcane Core", 4, "Sourcestone, gold, a source gem", kind="block", notes="The apparatus' base")
 arc("arcane_pedestal", "Arcane Pedestal", 3, "Sourcestone, gold nuggets, a source gem", kind="block")

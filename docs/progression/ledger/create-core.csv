@@ -231,10 +231,10 @@ create,create:incomplete_track,,block,5,Engineering 30; Sequenced assembly,exile
 create,create:minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:workbench,engineering,5,keep,none,,
 create,create:chest_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:workbench,engineering,5,keep,none,,
 create,create:furnace_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:workbench,engineering,5,keep,none,,
-create,create:weighted_ejector,Weighted Ejector,block,2,Engineering 10; Gold sheet,exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
+create,create:weighted_ejector,Weighted Ejector,block,2,"Engineering 10; brass sheet, lead counterweights",exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
 create,create:mechanical_arm,Mechanical Arm,block,2,Engineering 10; Precision mechanism,exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
 create,create:rotation_speed_controller,,block,2,Engineering 10; Precision mechanism,exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
-create,create:steam_engine,Steam Engine,block,2,"Engineering 10; Gold sheet, copper block",exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
+create,create:steam_engine,Steam Engine,block,2,"Engineering 10; lead governor weights, copper block",exile:workbench,engineering,10,keep,none,,ring 4 recipe (#700)
 create,create:steam_whistle,Steam Whistle,block,2,Engineering 10; Gold sheet,exile:workbench,engineering,10,keep,none,,
 create,create:steam_whistle_extension,,block,2,Engineering 10; Whistle,exile:workbench,engineering,10,keep,none,,
 create,create:cuckoo_clock,Cuckoo Clock,block,2,Engineering 10; Clock (gold),exile:workbench,engineering,10,keep,none,,

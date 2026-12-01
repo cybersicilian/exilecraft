@@ -74,40 +74,6 @@
    },
    "category": "misc",
    "why": "A plastic belt over steel rollers on iron axles; one belt lays one block of lane, so a craft makes 32 (5x2, Act 7)."
-  },
-  {
-   "item": "satiscraftory:belt_mk2",
-   "id": "satiscraftory:belt_mk2",
-   "new": true,
-   "count": 32,
-   "pattern": [
-    "PPPPPP",
-    "XLXXLX"
-   ],
-   "key": {
-    "P": "#c:plates/plastic",
-    "X": "satiscraftory:screws",
-    "L": "#c:ingots/rubber"
-   },
-   "category": "misc",
-   "why": "The plastic belt on rubber rollers (rubber's role: belts), screwed down; 32 to a craft (6x2, Act 8; the grand assembly table holds the act, #1083)."
-  },
-  {
-   "item": "satiscraftory:belt_mk3",
-   "id": "satiscraftory:belt_mk3",
-   "new": true,
-   "count": 32,
-   "pattern": [
-    "PPPPPP",
-    "TMTTMT"
-   ],
-   "key": {
-    "P": "#c:plates/plastic",
-    "T": "#c:plates/titanium",
-    "M": "#c:ingots/prometheum"
-   },
-   "category": "misc",
-   "why": "The plastic belt on a titanium bed, prometheum in the drive; 32 to a craft (6x2, Act 9)."
   }
  ]
 }

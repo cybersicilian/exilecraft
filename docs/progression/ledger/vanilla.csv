@@ -452,7 +452,7 @@ exile_core,exile_core:resonance_theodolite,Resonance Theodolite,item,6,"A diamon
 exile_core,exile_core:star_chart,Star Chart,item,8,"Paper inked with legendary ink, glow ink for the stars and dragon's breath (after the Ender Dragon, Act 8), at the workbench",exile:workbench,exploration,55,keep,none,,"verb: carried, it opens the drawn map's sky layer (the Starfall craters, the Reaches' entrances) at Exploration 70 (tag exile_core:survey/star_chart, #1191)"
 minecraft,minecraft:lead,Lead,item,0,String and a slime ball,exile:workbench,farming,1,keep,none,,
 minecraft,minecraft:name_tag,Name Tag,item,0,Loot only,,,,keep,none,,
-minecraft,minecraft:saddle,Saddle,item,0,Loot only; riding is the Act 0-1 vehicle,,,,keep,none,,
+minecraft,minecraft:saddle,Saddle,item,0,"Leather, cordage and a stick (Exile Core's recipe), or loot; riding is the Act 0-1 vehicle",,,,keep,none,,
 minecraft,minecraft:carrot_on_a_stick,Carrot on a Stick,item,0,A rod from #c:tools/fishing_rod (Tinkers' rod) and a carrot,exile:workbench,farming,1,recipe,datapack,,The vanilla rod is cut (gear)
 minecraft,minecraft:stick,Stick,item,0,Planks,,,,keep,none,,
 minecraft,minecraft:bowl,Bowl,item,0,Planks,exile:carpentry_bench,construction,1,keep,none,,

@@ -137,7 +137,7 @@ ars_nouveau,ars_nouveau:brazier_relay,Brazier Relay,block,-,Not offered: see rep
 ars_nouveau,ars_nouveau:crystallizer,Crystallizer,block,-,Not offered: see replaced_by,,,,cut,datapack,botania:mana_pool,"Block only, no item or recipe (old Source machine)"
 ars_nouveau,ars_nouveau:summoning_crystal,Summoning Crystal,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:mana_pool,No recipe (old Source machine)
 ars_nouveau,ars_nouveau:ritual,Ritual block (legacy),block,-,Not offered: see replaced_by,,,,cut,datapack,ars_nouveau:ritual_brazier,Block only; the brazier is the ritual block
-ars_nouveau,ars_nouveau:enchanting_apparatus,Enchanting Apparatus,block,4,"Sourcestone, gold and a steel ingot",exile:arcana_bench,arcana,22,recipe,datapack,,THE assembly station (magic-roots Shape): Botania's and Neo Vitae's multi-item recipes move onto it. Was a diamond (Act 6)
+ars_nouveau,ars_nouveau:enchanting_apparatus,Enchanting Apparatus,block,4,"Sourcestone, gold and a manasteel ingot",exile:arcana_bench,arcana,22,recipe,datapack,,THE assembly station (magic-roots Shape): Botania's and Neo Vitae's multi-item recipes move onto it. Was a diamond (Act 6)
 ars_nouveau,ars_nouveau:arcane_core,Arcane Core,block,4,"Sourcestone, gold, a source gem",,arcana,22,keep,none,,The apparatus' base
 ars_nouveau,ars_nouveau:arcane_pedestal,Arcane Pedestal,block,3,"Sourcestone, gold nuggets, a source gem",,arcana,15,keep,none,,
 ars_nouveau,ars_nouveau:arcane_platform,Arcane Platform,block,3,A pedestal,,arcana,15,keep,none,,
