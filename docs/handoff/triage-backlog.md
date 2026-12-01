@@ -190,3 +190,10 @@ Human (Ian), older:
 **Agents can pick up:**
 1. [#243](https://github.com/cybersicilian/exilecraft/issues/243) — small — land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
 2. [#1](https://github.com/cybersicilian/exilecraft/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
+
+## Moved from HANDOFF.md Triage (2026-11-30 night)
+
+- Agents: [#1319](https://github.com/cybersicilian/exilecraft/issues/1319) small: stop Seamless Loading Screen crashing on world leave; done when leaving a world in a client doesn't crash. [#1320](https://github.com/cybersicilian/exilecraft/issues/1320) small: keep armour and heads out of `exile_tinkers:accessory` and cover every rarity it rolls; done when a 10-min idle logs no AffixLootRule errors. [#1317](https://github.com/cybersicilian/exilecraft/issues/1317) medium: world generation keeps up with fast flight.
+- Human (Ian): [#1264](https://github.com/cybersicilian/exilecraft/issues/1264) small: Every Compat's Handcrafted furniture for every wood (287K states) or a short list.
+- Agents: [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) small: one recipe-viewer index (EMI keeps JEI's plugins, JEI builds no ingredient list); done when the histogram shows one.
+- Agents: [#1266](https://github.com/cybersicilian/exilecraft/issues/1266) medium: the skill passives still waiting on systems (Arcana resonance and crystals, machine speed, survey radius, tailoring quality); wire each when its system exists, or rewrite it as a verb.
