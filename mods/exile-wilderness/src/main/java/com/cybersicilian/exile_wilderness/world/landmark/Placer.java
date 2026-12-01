@@ -10,6 +10,7 @@ import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.loot.LootTable;
 import com.cybersicilian.exile_wilderness.world.decor.DecorPalettes;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -68,11 +70,17 @@ public final class Placer {
         /** How deep water stands over the ground (0 on dry land). */
         int water(int wx, int wz);
 
+        /**
+         * Each read is a noise-column scan, so a column's ground is kept for the rest of this chunk's build (one Placer
+         * per chunk, on one thread): a builder asking groundY and waterOver of one column pays two scans, not three.
+         */
         static Ground generated(WorldGenLevel level, ChunkGenerator generator) {
             RandomState rs = level.getLevel().getChunkSource().randomState();
+            Map<Long, Integer> floors = new HashMap<>();
             return new Ground() {
                 public int y(int wx, int wz) {
-                    return generator.getBaseHeight(wx, wz, Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
+                    return floors.computeIfAbsent(ChunkPos.asLong(wx, wz),
+                            k -> generator.getBaseHeight(wx, wz, Heightmap.Types.OCEAN_FLOOR_WG, level, rs));
                 }
 
                 public int water(int wx, int wz) {
@@ -153,6 +161,17 @@ public final class Placer {
 
     public boolean inside(BlockPos p) {
         return chunkBox.isInside(p);
+    }
+
+    /**
+     * Whether any column of the local rectangle (x0..x1, z0..z1) falls in this chunk's box: a part wholly outside it
+     * writes nothing here, so a builder may skip it (and its ground reads) once its own random draws are made.
+     */
+    public boolean touches(int x0, int z0, int x1, int z1) {
+        BlockPos a = world(x0, 0, z0);
+        BlockPos b = world(x1, 0, z1);
+        return Math.max(a.getX(), b.getX()) >= chunkBox.minX() && Math.min(a.getX(), b.getX()) <= chunkBox.maxX()
+                && Math.max(a.getZ(), b.getZ()) >= chunkBox.minZ() && Math.min(a.getZ(), b.getZ()) <= chunkBox.maxZ();
     }
 
     public void set(int x, int y, int z, BlockState s) {

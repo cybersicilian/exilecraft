@@ -21333,7 +21333,7 @@
 ["vanilla","minecraft:experience_bottle","Bottle o' Enchanting","item",null,"No vanilla XP","cut","","","","exile_core skill XP; Resonance"],
 ["vanilla","minecraft:knowledge_book","Knowledge Book","item",0,"Creative only","hide","","","",""],
 ["vanilla","minecraft:firework_rocket","Firework Rocket","item",1,"Paper and gunpowder","keep","alchemy","5","exile:alchemy_bench",""],
-["vanilla","minecraft:firework_star","Firework Star","item",1,"Gunpowder and a dye","keep","alchemy","5","exile:alchemy_bench",""],
+["vanilla","minecraft:firework_star","Firework Star","item",1,"Gunpowder and a dye","keep","alchemy","5","exile:alchemy_bench","verb: alchemy reagent that carries the brew toward the fire quarter and up (gen_alchemy.py); four land on starfire, its second road beside the fire charge (#1415)"],
 ["vanilla","minecraft:fire_charge","Fire Charge","item",4,"Blaze powder, coal and gunpowder","keep","alchemy","22","exile:alchemy_bench",""],
 ["vanilla","minecraft:snowball","Snowball","item",0,"Snow","keep","","","",""],
 ["vanilla","minecraft:egg","Egg","item",0,"Chickens","keep","farming","1","",""],

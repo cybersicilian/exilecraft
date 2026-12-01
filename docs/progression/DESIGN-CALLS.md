@@ -2818,6 +2818,36 @@ written at every server start) names the cost per mod. Defaults applied; each is
 24. **Perf runs load the data packs a player has** (`pack/tools/boot-client.sh`): Exile Lens carries only exile-ores and
     exile-world, so test worlds lacked exile-progression and generated MineTorio's ore patches (5% of the worldgen
     workers) that the pack switches off. The client script now mirrors `datapacks/*` into Moonlight's global data packs.
+25. **Perf tours measure the pack, not a throttle** (`pack/tools/boot-client.sh`, Exile Lens, #1333). 9 of 12 stops of
+    the 1 Dec after-run sat at a flat ~14.8 fps median at any profile: the test window was unfocused. Tours write
+    `dynamic_fps.json` `{"enabled": false}` (`CLIENT_DYNFPS=1` keeps it); since that alone left the ~14.9 fps stops,
+    the cause was macOS App Nap, and Exile Lens now holds a latency-critical `NSProcessInfo` activity while it measures
+    (no focus taken). Each `@perf` row ends in `unfocused_pct`; a row above 0 needs a second look. The client script
+    also stops at once when NeoForge finds no display (two tours hung 45 minutes on its dialog).
+26. **G1 flags: held, not landed** (#1450). The 1 Dec JFRs show a 5.0-6.3 GB live set and two 1.0-1.1 s full GCs
+    a session after evacuation failures under G1's default 10% reserve. A set with a 15% reserve, a 50 ms goal and a
+    fixed pre-touched heap removed the full GCs in the tour, but medians sat near 50 fps at every profile where main
+    reached ~112, so players keep the current three flags until a flags-only A/B (#1450).
+27. **Optimization-mod configs** (#1333). Spark's background profiler is off (the pack forces its thread-dump `java`
+    engine, which stalls the JVM briefly all session; `/spark profiler` still works). ModernFix
+    `mixin.perf.faster_item_rendering` is on (GUI item panels; #1361's boot checks it). Dynamic FPS gets a first-launch
+    config (`defaultoptions/extra`): 10 fps unfocused instead of 1, 0 minimized, sound kept, no runtime native
+    download. The rest (Sodium, EntityCulling, ImmediatelyFast, MoreCulling, Lithium) are already best at defaults.
+    New mods to try are #1396; content-visible choices (Weather2 density, Clumps, Cull Leaves) are Ian's, #1397.
+28. **Our client costs** (exile-core, exile-commons, #1333). Vanilla's ambient-particle roll skips its zoomed biome
+    lookup where the chunk sections' biome palettes hold no biome with ambient particles (`QuietAmbientBiomeMixin`;
+    6% of the render thread idle). Contextual keys run their arbiter only when a binding changes. Folk keep their look
+    per entity. `Sky.precipitating` and the rain hook test storms before the biome. Same results everywhere. Auto
+    graphics now waits for the title screen: applying it from the first screen of `Minecraft.<init>` reached
+    FramedBlocks' model-cache hook before models were baked and crashed a fresh install's first launch.
+29. **Third-party client costs** (Exile Compat `PARCOOL_X_SABLE_METHOD_CACHE`, `IRONS_CURIO_EQUIPPED_CACHE`). ParCool x
+    Sable looked methods up by reflection, throwing on each miss, every tick (8% of the render thread idle): each
+    lookup now happens once. Iron's Spells' invisibility-ring check walked Curios for every entity drawn: kept per
+    tick on the client. Ars Nouveau's second sky pass is #1393. Undo: drop the enum entries.
+30. **Landmark and pylon worldgen** (exile-wilderness). `LandmarkStructure.findGenerationPoint` reads a height only
+    where it can change the pick (`SiteSearch`, 38% fewer scans; `SiteSearchTest` checks 4,000 terrains against the
+    old search: identical picks). Relay pylon lines skip pylons outside the chunk being built. MineTorio's resource
+    patches are the bigger worldgen cost (8-13%), #1392.
 
 ## Ship and rail mods (30 Nov 2026)
 
@@ -4597,3 +4627,21 @@ as well that traders follow." Calls made with defaults:
    instead of the straight line.
 5. **Charting map at the survey desk, Exploration 5, Act 1**, with the vanilla map it is made from. The warp block
    stays creative-only; Traveller's Fatigue is the cost of a fast travel.
+
+## Starfire's second road: the firework star (#1415; 2026-12-01)
+
+The resonant map's starfire node (x -16.33, y -10.94, z 5.0, in Pyrrhium's far region) could only be brewed with the
+fire charge (Pyrrhium reagent), against #1219's rule that two different reagents can make the same brew. Ian's call:
+"Add second reagent": starfire stays where it is and gets a second reagent road.
+
+1. **The reagent is the firework star** (`minecraft:firework_star`, kept, Act 1, gunpowder and a dye at the Alchemy
+   bench, Alchemy 5). A star shell is fire that climbs into the sky, so it fits starfire's name and fire quarter; its
+   name implies no element, so the chemistry rule doesn't apply. Magnesium (the white star of real pyrotechnics) was
+   passed over because the chemistry makes no magnesium item (every `chemlib:magnesium*` row is hidden); the fallen
+   star was passed over because it is already the mana flask's plan ingredient, and a vertical leg would move it.
+2. **Its verb: it carries the brew out toward the fire and up, a little at a time.** One leg of 4.9 units at bearing
+   236 (toward starfire), then a 1.25 rise. Four stars, fully ground, land on starfire; kindle and ashen take the same
+   road with an herb or two to finish. No other reagent both crosses the plan and rises in small, stackable steps: the
+   element reagents make the trip in one Act 7 item, the element salts drift a unit or two.
+3. **Kept out of the depth palette.** It is not offered to `gen_alchemy.py`'s auto-assigned depths (its heading would
+   drag a brew sideways), so no node moved; `REAGENT_ACT` lists it at Act 1 for the route check only.

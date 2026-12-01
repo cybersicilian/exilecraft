@@ -285,6 +285,10 @@ file = "config/defaultoptions/extra/config/betterclouds-v1.json"
 hash = "335a610c1cb42f5db0af87ca296425d0e2621f8761826d7094c1aa7bb5cf59e5"
 
 [[files]]
+file = "config/defaultoptions/extra/config/dynamic_fps.json"
+hash = "49e94733630cb04c29a5f543870c8a83138ac338e6c6aa9f3d7f15841c030731"
+
+[[files]]
 file = "config/defaultoptions/extra/config/iris.properties"
 hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
@@ -482,7 +486,7 @@ hash = "7a8e524036f2d27b047ac7c96ead951ec5ebbc4788e937b8c9b71fc4416cd1a0"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "daf868a8dad85c20068a7e1f31ac81cb1838aff2aa9342c131d4067e757eca2d"
+hash = "c66ce679d342b4a67ed7fda7d6b305033e5557f373b74533a7bbec0294250333"
 
 [[files]]
 file = "config/mowziesmobs-common.toml"
@@ -594,7 +598,7 @@ hash = "84ed32d6d5617ea2c2313e8936735604f55c1bffd6684cae320a99b62ab0984f"
 
 [[files]]
 file = "config/spark/config.json"
-hash = "4cd2f78d82e1d431ec9e05f2e318299ea73e40cf88eb74a5f4897b2de52e8a9b"
+hash = "3cc236aa5b81417866544d571bf899c77610223c10f97d12d343ff93fb573bcf"
 
 [[files]]
 file = "config/storagedrawers-common.v2.toml"
