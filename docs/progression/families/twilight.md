@@ -237,3 +237,9 @@ The data pack now holds 244 files.
 Unverified: whether the questing ram places its reward-block table as blocks (if it does, the coin entries do nothing);
 what the pocket watch and mystic crown do; and whether Every Compat's TF module covers every mod listed above. None of the files
 have been loaded in a game yet.
+
+## 2026-12-01: weave pass (#1403)
+
+The Harbinger Cube and the Roving Cube are `hide` now: nothing in TF 4.8 spawns them (no biome, structure or spawner
+names either; the jar's classes only register them), and they drop nothing. `UNSPAWNED` in
+`tools/progression/generators/twilight/gen_ledger.py`.

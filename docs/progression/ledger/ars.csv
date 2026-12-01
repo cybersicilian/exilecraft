@@ -553,6 +553,7 @@ ars_additions,ars_additions:wayfinder/wayfinder_29,,item,0,Not obtainable: a mod
 ars_additions,ars_additions:wayfinder/wayfinder_30,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
 ars_additions,ars_additions:wayfinder/wayfinder_31,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
 ars_additions,ars_additions:wayfinder/wayfinder_blank,,item,0,Not obtainable: a model item,,,,hide,none,,a model state of the wayfinder
+ars_additions,ars_additions:bound_wayfinder,Bound Wayfinder,item,0,Not an item: the name a wayfinder shows once bound,,,,hide,none,,a lang key only (item.ars_additions.bound_wayfinder): no model and no registered item; the item is ars_additions:wayfinder
 ars_additions,ars_additions:wither_protection_charm,Charm of Decay's End,item,-,Cut,,,,cut,datapack,the accessory pool (docs/accessories.md),rule 1: a second accessory line of flat buffs
 ars_additions,ars_additions:xp_jar,Jar of Miner's Wisdom,item,-,Cut,,,,cut,datapack,Resonance (Liquid Resonance),rule 8: no vanilla XP
 sauce,sauce:*,Sauce Library ids,item,0,"Library items (Sauce Library, inside Not Enough Glyphs): test and template ids",,,,hide,none,,Nothing in the pack makes or drops them

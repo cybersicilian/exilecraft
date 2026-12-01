@@ -257,7 +257,9 @@ for e, nm, act in [("daemonium_animaris", "Daemonium Animaris", 7), ("daemonium_
                    ("daemonium_rancoris", "Daemonium Rancoris", 7), ("daemonium_voraxis", "Daemonium Voraxis", 7),
                    ("slime_vitae", "Slime of Vitae", 7)]:
     r(f"mob:{NV}:{e}", nm, "mob", act, "Demon Realm", "loot", skill="blades",
-      notes="Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept")
+      notes="Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept" if e != "slime_vitae" else
+      "The jar ships it no loot table, so it dropped nothing: it now drops slime balls at its smallest size, as the "
+      "vanilla slime it extends does (neovitae:entities/slime_vitae, #1403)")
 r(f"mob:{NV}:foreman", "The Foreman (empowered Daemonium Doloris)", "boss", 8, "Mine Entrance Key (Act 8)", "loot",
   notes="Treasure: nether star and standard key; upgrade tome, hellforged ingot and parts removed")
 for e, nm, rep in [("necromancy_summon", "Undead servants (all four)", "Iron's summons"), ("blood_light", "Blood Light", "Ars Light glyph"),

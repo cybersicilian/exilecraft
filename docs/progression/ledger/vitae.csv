@@ -151,7 +151,7 @@ neovitae,mob:neovitae:daemonium_ignis,Daemonium Ignis,mob,7,Demon Realm,,blades,
 neovitae,mob:neovitae:daemonium_pestis,Daemonium Pestis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
 neovitae,mob:neovitae:daemonium_rancoris,Daemonium Rancoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
 neovitae,mob:neovitae:daemonium_voraxis,Daemonium Voraxis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
-neovitae,mob:neovitae:slime_vitae,Slime of Vitae,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:slime_vitae,Slime of Vitae,mob,7,Demon Realm,,blades,46,loot,datapack,,"The jar ships it no loot table, so it dropped nothing: it now drops slime balls at its smallest size, as the vanilla slime it extends does (neovitae:entities/slime_vitae, #1403)"
 neovitae,mob:neovitae:foreman,The Foreman (empowered Daemonium Doloris),boss,8,Mine Entrance Key (Act 8),,,,loot,datapack,,"Treasure: nether star and standard key; upgrade tome, hellforged ingot and parts removed"
 neovitae,mob:neovitae:necromancy_summon,Undead servants (all four),mob,-,removed,,,,cut,datapack,Iron's summons,Comes from cut content
 neovitae,mob:neovitae:blood_light,Blood Light,mob,-,removed,,,,cut,datapack,Ars Light glyph,Comes from cut content

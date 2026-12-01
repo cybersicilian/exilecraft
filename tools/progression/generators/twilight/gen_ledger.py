@@ -349,6 +349,9 @@ VERB = {"naga_courtyard": LAIR.format("Naga's courtyard"), "hollow_tree": TREE, 
         "rising_zombie": "rolls the zombie's table (rotten flesh, the kitchen's dog food, #1237)",
         "adherent": "drops ink sacs (#1237): alchemy's ink and Create's milling"}
 LOOT_MOBS = {"adherent"}
+# No biome, structure or spawner places them in TF 4.8 (the index's worldgen names neither), and the roving cube has no
+# egg: unfinished mobs with no drop and no job, so they are hidden, not kept (#1403)
+UNSPAWNED = {"harbinger_cube", "roving_cube"}
 
 
 def verbed(key, notes):
@@ -379,7 +382,7 @@ def has_page(m):
 for act, ms in MOBS.items():
     for m in ms:
         page = "Bestiary page (#362)." if has_page(m) else "No natural spawn in TF 4.8, so no bestiary page."
-        R("mob:twilightforest:" + m, act, "loot" if m in LOOT_MOBS else "keep", kind="mob",
+        R("mob:twilightforest:" + m, act, "hide" if m in UNSPAWNED else "loot" if m in LOOT_MOBS else "keep", kind="mob",
           notes=verbed(m, f"Level band {BAND[act]}. {page} {SPECIAL.get(m, '')}".strip()))
 BOSSES = [("naga", 4, 26, "Naga scale, trophy. Opens the Lich tower (progress_naga)"),
           ("lich", 4, 30, "Exanimate essence, ender pearls, trophy (scepters and gold gear removed). Opens swamp, dark forest, snowy forest"),
