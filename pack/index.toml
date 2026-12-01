@@ -169,18 +169,6 @@ file = "config/bettermineshafts-neoforge-1_21.toml"
 hash = "21bee08f322e5aa071899dca391d318c554adced8350a63dc3792627664cfa8e"
 
 [[files]]
-file = "config/betterstrongholds/neoforge-1_21/armorstands.json"
-hash = "b932d429062bc1c75cb8f3c4b7894ff999ff3c1ca3d10224acb683cbadbd9d25"
-
-[[files]]
-file = "config/betterstrongholds/neoforge-1_21/itemframes.json"
-hash = "60f7eef07380cecb9070769f46487d17584a368e4c5a332070a9c9d194ccbfc0"
-
-[[files]]
-file = "config/betterstrongholds/neoforge-1_21/ores.json"
-hash = "81cd1f1313f5649b8a80172f23cdc79f5b082773d8a959200b3bd1590882013d"
-
-[[files]]
 file = "config/bits_n_bobs-common.toml"
 hash = "eb923879b71551e0e8b4e79dbb34ef6671e03b1523d30854a92d0632911a20bd"
 
@@ -2742,11 +2730,6 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-ocean-monuments.pw.toml"
 hash = "a2d7176026abf4a68a663b375811a603c508f36062cc7fb5b45416e1462682a8"
-metafile = true
-
-[[files]]
-file = "mods/yungs-better-strongholds.pw.toml"
-hash = "03084966c05070b5c4b17cd89234f3c0d813940a2d76b405a6699deac10a0ab8"
 metafile = true
 
 [[files]]

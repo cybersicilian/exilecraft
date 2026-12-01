@@ -102,9 +102,19 @@ public final class RingBiomeSource extends BiomeSource {
         this.voidRadius = radius;
     }
 
-    /** True for a chunk wholly beyond the world border when the ring data asks for a void there. Read by the mixins. */
+    /** True for a chunk wholly beyond the disc's edge when the ring data asks for a void there. Read by the mixins. */
     public boolean isVoidChunk(int chunkX, int chunkZ) {
         return VoidEdge.outside(voidRadius, chunkX, chunkZ);
+    }
+
+    /** True for a chunk the disc's edge runs through: its columns past the edge are emptied after the noise fill. */
+    public boolean isCutChunk(int chunkX, int chunkZ) {
+        return VoidEdge.cut(voidRadius, chunkX, chunkZ);
+    }
+
+    /** True for a column past the disc's edge (when the ring data asks for a void there). */
+    public boolean isVoidColumn(int x, int z) {
+        return VoidEdge.columnOutside(voidRadius, x, z);
     }
 
     @Override

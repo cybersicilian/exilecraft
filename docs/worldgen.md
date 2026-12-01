@@ -44,7 +44,7 @@ vanilla-plus blocks, but the pack ships them to both).
 | Nether | Incendium | 5.4.4 | Big, varied Nether biomes and structures | Alpha on 1.21.x; the Act 4 to 5 rework sits on it (#41) |
 | Nether | Amplified Nether | 1.2.16 | A 256-high Nether: the "bigger Nether" | Same authors as Incendium, made to stack |
 | End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | |
-| Structures | YUNG's API + Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
+| Structures | YUNG's API + Better Dungeons, Mineshafts, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
 | Structures | Create: Let The Adventure Begin | 4.1.1 | Create-themed ruins and outposts | Needs Create (#4); fits the brass-and-copper look; loot routed through Exile Core later |
 | Structures | Abridged | 2.0.2 | Eleven bridges over creeks, rivers and canyons; two keep a chest | Replaced YUNG's Bridges (Ian, 2026-11-29): one bridge family, with canyon spans YUNG's lacked. Loot rewrite and a Tectonic placement check are #596 |
 
@@ -176,7 +176,7 @@ structure's content stays where the ledger put it.
 | Buried treasure | Smuggler's Cache | Settler | Settling (2) | Heart of the sea | Planned (buried siting) |
 | Monument | Drowned Resonator | Artificer | Hardlands deep ocean (5) | Guardians, elder guardians | Planned |
 | Trial chambers | Proving Halls | Artificer | Frontier (3; ominous 5) | Trial spawners and vaults | Planned (underground siting) |
-| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal and its guardian: a boss arena, and the frames take eyes only once the guardian falls (replaces the Wither flag; Ian, 2026-11-29) | Planned |
+| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal: a gatehouse over a newel stair to a vault with twelve frames round a lava well, the stronghold's corridor and library chests, the order's record, silverfish in the walls. Three in the Hardlands; eyes of ender fly to the nearest (LandmarkLocate). Strongholds are gone (Ian, 2026-12-01: "Ditch strongholds"; YUNG's Better Strongholds cut). Its guardian (a boss arena; the frames take eyes once it falls, replacing the Wither flag; Ian, 2026-11-29) is still to come | Built (guardian planned) |
 | Ancient city | Hushed City | Artificer | Hardlands (6) | The Warden's arena | Planned (underground siting) |
 | Mineshafts | Old Workings | Artificer | under every ring (1) | Rails, cave spiders | Planned; YUNG's mineshafts until then |
 | Villages | Settlements | Settler | by ring | Commons towns | #131 |
@@ -206,7 +206,7 @@ refuses a start whose cell lies inside it. Held today: D&T's Trident Trial Monum
 (Settling), and Trek's Sunken City (Frontier). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
 under every ring at Act 1. `/locate` and explorer maps skip a refused spot (#763). The `minecraft:` sets that Trek and D&T both
 overwrite are held in `datapacks/exile-world`: pillager outposts at frequency 0 (the Hollowed Watch rebuilt them),
-strongholds back to vanilla's single entry, End cities on Nullscape's spacing 26 and separation 18, and Trek's
+strongholds switched off (a random spread at frequency 0, so no ring positions are computed; the Sealed Gate replaces them), End cities on Nullscape's spacing 26 and separation 18, and Trek's
 `stronghold_big` and four pillager outposts with no biomes.
 
 **Artificer ruins** (ours, Acts 0 to 3): the old order's works, weathered to verdigris. They tell the story and
@@ -408,7 +408,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   | Frontier | 3,000 to 5,400 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
   | Hardlands | 5,400 to 7,800 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
   | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera (mushroom fields retired 2026-11-30: the Foxfire Hollows replace them underground). |
-  | Border | 10,000 | | A square world border round the Foundry (`world_border`). |
+  | Border | 10,000 | | The edge of a disc round the Foundry (`world_border`): void past it, a round border at it. |
 
 - **Blooming Nature's sub-biomes take their parent's ring** (#581). Biolith places each inside a vanilla parent's
   climate (a share of it, or beside it), so each sits in the ring where its parent first appears: forest edge, flower
@@ -447,20 +447,33 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); amethyst
   canyon (mycelium, mooshrooms, amethyst trees). Sedgemere, Chalk Downs and flower forest left the Wake's list (#638):
   nothing they hold is found only there.
-- **World border.** On a world whose border is still vanilla's, Exile Wilderness sets a square border of
-  `world_border` blocks (10,000) round the Foundry once the server has started. A border set with `/worldborder` is
-  left alone. The Nether and the End get the same size and centre (vanilla's `DelegateBorderChangeListener` copies
-  the overworld's border to every other dimension, unscaled), so the Nether's border sits 10,000 Nether blocks out,
-  which is 80,000 overworld blocks; a portal's exit is clamped inside the target dimension's border, so no portal
-  opens onto the overworld's void. Confirm with `/worldborder get` in each dimension in the post-wave boot (#632).
-- **Void beyond the border.** With `void_beyond_border` (on; Ian, 2026-11-29: "it should just be void beyond that
-  radius"), every overworld chunk wholly outside the border generates empty: no terrain, water, surface, caves,
-  structures, features or first mobs, so the world ends in open sky. Two mixins in Exile Wilderness
-  (`mixin/VoidEdge*Mixin`) ask the ring source (`VoidEdge`, unit-tested); a radius of 10,000 falls on a chunk edge,
-  so no chunk inside is cut. Boot-tested: chunk 624 (x up to 9,999) is whole, chunk 625 (x from 10,000) is empty.
-  A tree or building that starts inside can reach a block or two over the edge. Other dimensions are untouched.
+- **The world is a disc** (Ian, 2026-12-01: "use a disc, but move to a circular world builder"). Everything that
+  knows the edge treats it as a circle of radius `world_border` (10,000) round the Foundry: the void, the border, the
+  pregen and placement. The square's corners (21% of the old square, 335,000 chunks) are gone.
+- **World border.** On a world whose border is still vanilla's, Exile Wilderness sets vanilla's border to a square of
+  `world_border` blocks each way round the Foundry once the server has started, and turns on its disc (`DiscBorder`,
+  a mixin on `WorldBorder`): the border is the circle inscribed in that square. In-bounds checks (placing and using
+  blocks, spawning, portal searches), the distance to the edge (border damage and the warning) and the clamp a portal
+  exit is pulled back by all answer for the circle; the square stays as the backstop and the wall a client draws, out
+  in the void. A border set with `/worldborder` is left alone, and the disc follows it (half its size). Past the edge
+  a wind blows players back toward the centre (`EdgeWind`: a push that grows the farther out, a gust and its sound),
+  and border damage applies to anyone who lingers.
+- **Every dimension's border is scaled** (Ian, 2026-12-01: "Appropriately scale the other dimensions";
+  `DimensionBorders`, data in `data/exile_wilderness/rings/dimensions.json`). Vanilla copies the overworld's border to
+  every dimension unscaled; Exile Wilderness listens after that copy and sets each dimension to the overworld's size
+  times its scale, centred on the overworld's centre times the scale, as a disc. A dimension reached through
+  coordinate-mapped portals takes its portal's mapping (the Nether 1/8, so 1,250), so every exit from inside the
+  overworld's disc lands inside its own; one whose content needs more room gets more. Exempt dimensions (pocket rooms,
+  instances and plots placed far out) get no border. The scales and their reasons are in the data file.
+- **Void beyond the edge.** With `void_beyond_border` (on; Ian, 2026-11-29: "it should just be void beyond that
+  radius"), every overworld chunk wholly outside the disc generates empty: no terrain, water, surface, caves,
+  structures, features or first mobs, so the world ends in open sky. In a chunk the edge runs through, the columns past
+  it are emptied as soon as the noise has filled them (`VoidCut`), so the edge is a true circle. Two mixins in Exile
+  Wilderness (`mixin/VoidEdge*Mixin`) ask the ring source (`VoidEdge`, unit-tested: a column is inside when its centre
+  is). A tree or building that starts inside can reach a block or two over the edge. Other dimensions are untouched.
 - **Story structures always generate.** Our landmarks are placed in code inside their ring (below), so they stand
-  inside the border on every seed. Other mods' story structures (strongholds, ancient cities, monuments, Mowzie's
+  inside the border on every seed. Other mods' structures sparse enough to miss the disc are given the same placement
+  by `tools/worldgen/structure_spread.py` (below). Other mods' story structures (ancient cities, monuments, Mowzie's
   Monastery, Umvuthana Grove and Wrought Chamber) use their own placement; checking that each has a copy inside the
   border is #158's job.
 - **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
@@ -482,7 +495,8 @@ and nudged toward its preferred biomes. Past `guaranteed_within` (10,000 blocks,
 widening circles, so with the border on there are none. Copies of one
 type are never closer than 3,500 blocks, and the spacing grows 20% per circle, so the far world thins out instead of
 repeating. Positions come from the world seed alone. `/exile_wilderness landmarks` lists them, and
-`/exile_wilderness goto <set> [n]` flies there. Vanilla `/locate` can't see this placement.
+`/exile_wilderness goto <set> [n]` flies there. `/locate`, explorer maps and eyes of ender find them too
+(`LandmarkLocate`, a mixin on vanilla's search, which knows only rings and random spread).
 
 **Built in code, ruined per copy.** Each type is a builder (`LandmarkKind`) laying its blocks from the copy's own
 seed: which side fell in, which panels are missing, where the moss and vines grow, snow where it's cold. Two copies

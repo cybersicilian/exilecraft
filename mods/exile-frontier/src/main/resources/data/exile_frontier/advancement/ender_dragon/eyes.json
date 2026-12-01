@@ -32,7 +32,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "minecraft:stronghold"
+                "structures": "exile_wilderness:sealed_gate"
               }
             }
           }

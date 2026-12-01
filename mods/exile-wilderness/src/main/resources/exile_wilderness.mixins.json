@@ -11,7 +11,9 @@
     "RingStructureCheckMixin",
     "SporeCowMixin",
     "SporeCowShearMixin",
-    "LogStrapTemplateMixin"
+    "LogStrapTemplateMixin",
+    "DiscBorderMixin",
+    "LandmarkLocateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

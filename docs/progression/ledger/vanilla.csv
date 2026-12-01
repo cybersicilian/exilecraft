@@ -492,7 +492,7 @@ minecraft,minecraft:nether_star,Nether Star,item,7,The Wither (Act 7),,,,keep,no
 minecraft,minecraft:dragon_egg,Dragon Egg,block,8,The Ender Dragon (Act 8): a trophy,,,,keep,none,,
 minecraft,minecraft:dragon_breath,Dragon's Breath,item,8,Bottled from the dragon,,alchemy,55,keep,none,,
 minecraft,minecraft:ender_pearl,Ender Pearl,item,1,Endermen,,,,keep,none,,
-minecraft,minecraft:ender_eye,Eye of Ender,item,4,A pearl and blaze powder (Act 4); finds strongholds; the End portal waits for Act 8 (hook),exile:alchemy_bench,alchemy,22,keep,none,,
+minecraft,minecraft:ender_eye,Eye of Ender,item,4,A pearl and blaze powder (Act 4); flies toward the nearest Sealed Gate; the End portal waits for Act 8 (hook),exile:alchemy_bench,alchemy,22,keep,none,,
 minecraft,minecraft:blaze_rod,Blaze Rod,item,4,Blazes (Nether fortresses),,,,keep,none,,
 minecraft,minecraft:blaze_powder,Blaze Powder,item,4,Blaze rods; Blazing heat,,alchemy,22,keep,none,,
 minecraft,minecraft:ghast_tear,Ghast Tear,item,4,Ghasts,,,,keep,none,,
@@ -603,7 +603,7 @@ minecraft,minecraft:sculk_vein,Sculk Vein,block,6,The Deep Dark (Act 6),,mining,
 minecraft,minecraft:sculk_catalyst,Sculk Catalyst,block,6,The Deep Dark (Act 6),,mining,38,keep,none,,
 minecraft,minecraft:sculk_shrieker,Sculk Shrieker,block,6,The Deep Dark (Act 6),,mining,38,keep,none,,
 minecraft,minecraft:reinforced_deepslate,Reinforced Deepslate,block,6,Ancient city frames; unbreakable,,,,hide,none,,Creative only
-minecraft,minecraft:end_portal_frame,End Portal Frame,block,8,Strongholds; eyes light it only from Act 8 (hook),,,,hook,core-hook,Frontier: the End opens after the Wither (Act 8),
+minecraft,minecraft:end_portal_frame,End Portal Frame,block,8,The Sealed Gates (Hardlands); eyes light it only from Act 8 (hook),,,,hook,core-hook,Frontier: the End opens after the Wither (Act 8),
 minecraft,minecraft:end_portal,End Portal,block,8,technical block,,,,keep,none,,
 minecraft,minecraft:end_gateway,End Gateway,block,8,technical block,,,,keep,none,,
 minecraft,minecraft:nether_portal,Nether Portal,block,-,Frames never light (Frontier NetherPortalLockout),,,,cut,core-hook,the Descent under the Sunken Foundry,
@@ -615,7 +615,7 @@ minecraft,minecraft:void_air,Void Air,block,0,technical block,,,,keep,none,,
 minecraft,minecraft:water,Water,block,0,technical block,,,,keep,none,,
 minecraft,minecraft:lava,Lava,block,0,technical block,,,,keep,none,,
 minecraft,minecraft:bubble_column,Bubble Column,block,0,technical block,,,,keep,none,,
-minecraft,minecraft:infested_*,Infested block,block,1,Strongholds and mountains; hides a silverfish,,,,hide,none,,Worldgen only
+minecraft,minecraft:infested_*,Infested block,block,1,Mountains and the Sealed Gates' walls; hides a silverfish,,,,hide,none,,Worldgen only
 minecraft,minecraft:petrified_oak_slab,Petrified Oak Slab,block,0,Legacy block,,,,hide,none,minecraft:oak_slab,
 minecraft,minecraft:bedrock,Bedrock,block,0,Creative or admin only,,,,hide,none,,
 minecraft,minecraft:barrier,Barrier,block,0,Creative or admin only,,,,hide,none,,
@@ -711,7 +711,7 @@ minecraft,mob:minecraft:witch,Witch,mob,1,Spawns: swamp huts and at night,,,,loo
 minecraft,mob:minecraft:enderman,Enderman,mob,1,Spawns: everywhere at night,,,,keep,none,,Pearls
 minecraft,mob:minecraft:endermite,Endermite,mob,1,Spawns: thrown pearls,,,,keep,none,,
 minecraft,mob:minecraft:cave_spider,Cave Spider,mob,1,Spawns: mineshafts,,,,keep,none,,
-minecraft,mob:minecraft:silverfish,Silverfish,mob,1,"Spawns: strongholds, infested stone",,,,keep,none,,
+minecraft,mob:minecraft:silverfish,Silverfish,mob,1,Spawns: infested stone in mountains and the Sealed Gates' walls,,,,keep,none,,
 minecraft,mob:minecraft:pillager,Pillager,mob,1,Spawns: outposts and patrols,,,,keep,none,,Raids become pollution raids (hook)
 minecraft,mob:minecraft:vindicator,Vindicator,mob,2,"Spawns: woodland mansions, raids",,,,loot,datapack,,"Coins, not emeralds"
 minecraft,mob:minecraft:evoker,Evoker,mob,2,"Spawns: woodland mansions, raids",,,,loot,datapack,,"Totem; coins, not emeralds"
@@ -771,7 +771,7 @@ minecraft,structure:minecraft:trail_ruins,Trail Ruins,structure,3,Archaeology ac
 minecraft,structure:minecraft:igloo,Igloo,structure,5,Loot act 5 (Hardlands snow),,,,worldgen,datapack,structure:exile_wilderness:trapper_lodge,Rebuilt: the trapper's lodge (Hardlands snow); same chest table in its cellar. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
 minecraft,structure:minecraft:monument,Monument,structure,3,Guardians and three elder guardians; gold blocks inside,,,,keep,none,,
 minecraft,structure:minecraft:trial_chambers,Trial Chambers,structure,3,"Loot act 3, ominous vaults act 5; vaults give mace parts (the heavy core)",,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
-minecraft,structure:minecraft:stronghold,Stronghold,structure,4,Loot act 4; the End portal waits for Act 8,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:stronghold,Stronghold,structure,4,"Switched off (Ian, 2026-12-01: ditch strongholds)",,,,cut,datapack,exile_wilderness:sealed_gate,The Sealed Gate holds the End portal and uses the stronghold's corridor and library chest tables
 minecraft,structure:minecraft:ancient_city,Ancient City,structure,6,Loot act 6; the Warden's arena,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
 minecraft,structure:minecraft:fortress,Fortress,structure,4,Loot act 4; the Wither's altar (Act 7),,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
 minecraft,structure:minecraft:nether_fossil,Nether Fossil,structure,4,Bone blocks,,,,keep,none,,"verb: terrain: bone blocks to mine in soul sand valleys; scenery otherwise (world dressing, #1193)"

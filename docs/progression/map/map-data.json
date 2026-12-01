@@ -27613,8 +27613,8 @@
    "rows": 23470,
    "byChange": {
     "keep": 10905,
-    "loot": 526,
-    "cut": 5558,
+    "loot": 523,
+    "cut": 5561,
     "hide": 2343,
     "hook": 560,
     "merge": 868,
@@ -27651,12 +27651,13 @@
      "retag": 1
     },
     "4": {
-     "loot": 142,
+     "loot": 139,
      "merge": 88,
      "recipe": 197,
      "keep": 1020,
      "worldgen": 13,
      "hook": 29,
+     "cut": 3,
      "hide": 92,
      "gate": 120,
      "config": 14,
