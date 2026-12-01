@@ -1430,7 +1430,8 @@ calls supersede #1219's calls 1, 2, 3, 5, 7 and 9 above.
    every other field at or above `AlchemyConfig.blendFloor` (0.25) lands too, each at its own (weaker) accuracy, up to
    the brewer's effect cap. The cauldron says "%s brews into the liquid, with weaker %s from the fields it overlaps".
    Field radius 1.5 (far nodes 1.8); centres stay at least 2.1 apart in 3D, so each node keeps a core where it brews
-   alone. On the resonant map 305 pairs of fields overlap.
+   alone. Two brews blend where their centres are within 0.75 of their summed radii: 148 pairs on the resonant map, 69
+   on water, more as the brewer's catch multiplier grows.
 3. **The core ten** (`gen_alchemy.py` `CORE`), each one even leg of two units: grain north (wheat), apple north-east,
    sugar east, red cap south-east (red mushroom), rotten flesh south, wood ash south-west (`#c:dusts/ash`), coal west, egg
    north-west, bone ash up, magnetite down. Bone ash rises 2.0 (was 1.5) and magnetite sinks 2.0 (was 2.5) to match.
