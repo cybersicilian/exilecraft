@@ -5,34 +5,53 @@ through and patch it all together." This is that plan. The ledger (`ledger/*.csv
 rules in [README.md](README.md) § "Rules every family follows" are the bar; this file only orders the work and says
 what proves each phase done. Umbrella issue: [#1403](https://github.com/cybersicilian/exilecraft/issues/1403).
 
-## What is in (measured 2026-12-01 on main, content index of 30 Nov 23:39)
+## What is in (measured 2026-12-01: before on main at the morning's index, after on `claude/weave-1403` at a fresh index of 454 jars)
 
-| Measure | Count | Source |
-| --- | --- | --- |
-| Ledger rows | 22,915 in 38 families | `ledger/*.csv` |
-| Live rows (not cut, merged or hidden) | 14,285 | same |
-| Cut / hidden / merged | 5,442 / 2,346 / 842 | same |
-| `hook` rows (wait on our code) | 546, of which 287 name no issue | same |
-| Mods in the matrix | 239, 478 subsystems, 1,445 links; 10 mods unplaced | `check_matrix.py` |
-| Undeclared seams (recipes join two subsystems, no link says so) | 158 | `check_matrix.py` |
-| Ladder cells (10 pillars x 11 acts) | 110: 81 built, 8 wired, 21 designed | `check_ladder.py` |
-| Holes (recipes using cut or missing items, empty tags) | about 250 findings | `check_holes.py` |
-| Content with no purpose | 157 items, 173 block leads, 27 mobs, 186 scenery structures | `check_purpose.py` |
-| Kitchen warnings | 206 | `check_foods.py --warnings` |
-| Open issues | 430; 101 marked "needs a boot" | GitHub |
+| Measure | Before | After the first pass | Source |
+| --- | --- | --- | --- |
+| Ledger rows | 22,915 in 38 families | 23,588 in 39 (main added mods meanwhile) | `ledger/*.csv` |
+| Live rows (not cut, merged or hidden) | 14,285 | 14,749 | same |
+| Cut / hidden / merged | 5,442 / 2,346 / 842 | 5,589 / 2,375 / 875 | same |
+| `hook` rows naming no issue | 287 of 546 | 0 of 549 | same |
+| Ids with disagreeing rows in two family files | 19 | 0 (`build.py` now fails on one) | same |
+| Mods in the matrix | 239, 10 seen unplaced, 35 more hidden | 262, 0 unplaced | `check_matrix.py` |
+| Undeclared seams | 158 | 0 | `check_matrix.py` |
+| Weave islands | 1 (Create: New Age, which had left the pack) | 0 | `check_weave.py` |
+| Ladder cells (10 pillars x 11 acts) | 110: 81 built, 8 wired, 21 designed | unchanged | `check_ladder.py` |
+| Holes | about 250 findings | 0 (`regen.sh --check` now fails on one) | `check_holes.py` |
+| Content with no purpose | 198 items, 73 mobs, 408 structures | 5 items (tree seeds with no row), 0 mobs, 0 structures | `check_purpose.py` |
+| Flora species under two systems | 24 of 204 | 0 of 199 | `check_foods.py --species` |
+| Kitchen warnings | 206 | 210 | `check_foods.py --warnings` |
+| Problems in the many-roads register | 17 | 20 | `check_problems.py` |
+| Open issues | 430; 101 marked "needs a boot" | 542 | GitHub |
 
-Biggest families by live rows: Let's Do 2,051, food 1,819, decor 1,732, create-core 735, vanilla 803, nature 780,
-gear 631, fauna 541, bosses 550, late-tech 513. Kitchen and decor alone are about half the live pack.
+Half of the first column was instrument error: see [design-calls-tightening-1201.md](design-calls-tightening-1201.md),
+"Instruments that were lying". Biggest families by live rows: Let's Do 2,036, food 1,869, decor 1,736, nature 957,
+vanilla 801, create-core 735, gear 691, bosses 553, fauna 548, late-tech 512.
 
-Rows per act after the pacing overlay (`pacing.py`):
+Rows per act after the pacing overlay (`pacing.py report`):
 
 | Act | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rows | 1300 | 1229 | 1046 | 1038 | 842 | 702 | 310 | 403 | 496 | 333 | 137 |
-| Rows per skill level | 325 | 246 | 209 | 148 | 105 | 88 | 39 | 45 | 50 | 33 | 5 (valley) |
+| Rows | 1349 | 1298 | 1060 | 1056 | 869 | 747 | 319 | 411 | 520 | 348 | 137 |
+| Rows per skill level | 337 | 260 | 212 | 151 | 109 | 93 | 40 | 46 | 52 | 35 | 5 (valley) |
 
-The shape: the front half is crowded and mostly made of other mods' content; the back half (Acts 6-10) is thin, and
-most of its unbuilt ladder cells are ours to make (the Reaches, the Moon, the war-engine metals, the exotics).
+The shape has not changed: the front half is crowded and mostly made of other mods' content; the back half (Acts
+6-10) is thin, and most of its unbuilt ladder cells are ours to make. That is phase 4, and no audit can do it.
+
+## Where the phases stand (2026-12-01)
+
+- **0. Trust the instruments: done.** Six tool bugs fixed, generated files current, the unplaced mods placed, a new hole
+  or a row in two families now fails a check.
+- **1. Close the holes: done**, except five tree seeds with no row and the hook rows collected in #1528 (each to be
+  confirmed built or filed).
+- **2. Collapse what repeats: not started.** One kitchen #1384 (now also: two cheese makers), decor sets, power tiers
+  #1385, material collisions #1386 and #1391. Ian's calls from the first pass: #1530 and the calls marked **Ian** in
+  the design-calls file.
+- **3. Stitch the seams: done for the matrix and the weave.** Roads: #1390 (three problems registered; the Dark Realm
+  and built roads remain). Act tabs for Acts 4-10: #1376.
+- **4. Fill the back half: not started** (#1380, #1389).
+- **5. Prove it in game: not started.** Nothing in this pass was booted.
 
 ## What "patched together" means
 
