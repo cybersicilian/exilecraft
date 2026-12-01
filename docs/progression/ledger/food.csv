@@ -301,7 +301,7 @@ create_confectionery,create_confectionery:cocoa_butter,Cocoa Butter,item,3,Creat
 create_confectionery,create_confectionery:cocoa_powder,Cocoa Powder,item,3,Create crushing and pressing of cocoa,create:crushing_wheel,cooking,15,keep,none,,
 create_confectionery,create_confectionery:crushed_cocoa,Crushed Cocoa,item,3,Create crushing and pressing of cocoa,create:crushing_wheel,cooking,15,keep,none,,
 create_confectionery,create_confectionery:create_confectionery_icon,Create Confectionery Icon,item,3,Creative tab icon,,,,hide,none,,
-create_confectionery,create_confectionery:the_bright_side,§bMusic Disc,item,3,Music disc,,,,keep,none,,Loot-only disc; kept as a find
+create_confectionery,create_confectionery:the_bright_side,Music Disc (The Bright Side),item,3,"Candy canes around a bar of black chocolate, in the grid",,,,keep,none,,verb: played in a jukebox (its own song). Made from candy canes around a bar of black chocolate
 create_confectionery,create_confectionery:little_gingerbread_man_spawn_egg,Gingerbread Man Spawn Egg,item,3,Spawn egg,,,,hide,none,,Creative only
 create_confectionery,mob:create_confectionery:little_gingerbread_man,Little gingerbread man,mob,3,Gingerbread man companion,,,,keep,none,,Made by placing a gingerbread man; a cosmetic companion
 create_confectionery,create_confectionery:candy_cane_block,§eCandy Cane Block,block,3,Candy cane block (decor),exile:masonry_table,construction,15,keep,none,,
@@ -764,7 +764,7 @@ vinery,vinery:bamboo_wine_rack_*,,block,2,bamboo planks at the carpentry bench,e
 vinery,vinery:crimson_lattice,Crimson Lattice,item,4,Unfinished in the mod: an item with no block or recipe,,,,hide,none,,Never obtainable
 vinery,vinery:warped_lattice,Warped Lattice,item,4,Unfinished in the mod: an item with no block or recipe,,,,hide,none,,Never obtainable
 vinery,vinery:grapevine_pot,Grapevine Pot,block,0,Planks and wooden slabs at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Stomp grapes into juice bottles. Cooking XP per stomp: hook (#497)
-vinery,vinery:fermentation_barrel,Fermentation Barrel,block,2,"Planks and iron hoops (#c:ingots/iron) at the carpentry bench, like the keg",exile:carpentry_bench,construction,10,recipe,datapack,,Makes and ages wine only; Brewin' and Chewin's keg is the one fermenter (#572). Was a vanilla barrel and sticks; paced: winery
+vinery,vinery:fermentation_barrel,Fermentation Barrel,block,2,"Planks and iron hoops (#c:ingots/iron) at the carpentry bench, like the keg",exile:carpentry_bench,construction,10,recipe,datapack,,"verb: ferments grape juice into wine and ages it (vinery:wine_fermentation, 23 recipes); Makes and ages wine only; Brewin' and Chewin's keg is the one fermenter (#572). Was a vanilla barrel and sticks; paced: winery"
 vinery,vinery:wine_bottle,Wine Bottle,item,0,Glass bottles,exile:workbench,,,recipe,datapack,,Two glass bottles make two wine bottles (the mod made four: glass from nothing)
 vinery,vinery:red_grapejuice,Red Grapejuice,item,0,Stomped in the grapevine pot: grapes of its kind,vinery:grapevine_pot,cooking,1,keep,none,,"Food row: 120 kcal, tier cooked; Poured into the barrel as the wine's base"
 vinery,vinery:white_grapejuice,White Grapejuice,item,0,Stomped in the grapevine pot: grapes of its kind,vinery:grapevine_pot,cooking,1,keep,none,,"Food row: 120 kcal, tier cooked; Poured into the barrel as the wine's base"
@@ -1192,7 +1192,7 @@ kaleidoscope_cookery,kaleidoscope_cookery:netherite_kitchen_knife,Netherite Kitc
 kaleidoscope_cookery,kaleidoscope_cookery:numbing_spicy_chicken,Numbing Spicy Chicken,item,3,"Act 3 kitchen, Cooking 15 (flex_stockpot)",exile:kitchen,cooking,15,keep,none,,paced: stockpot
 kaleidoscope_cookery,kaleidoscope_cookery:oil,Oil,item,2,"Act 2 kitchen, Cooking 10 (crafting_shapeless)",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines
 kaleidoscope_cookery,kaleidoscope_cookery:oil_block,Oil Block,item,2,"Act 2 kitchen, Cooking 10 (crafting_shaped)",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines
-kaleidoscope_cookery,kaleidoscope_cookery:oil_in_millstone,,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: second-cuisines
+kaleidoscope_cookery,kaleidoscope_cookery:oil_in_millstone,Oil in the millstone (model),item,2,Not an item: a model,,,,hide,none,,"A model the cut millstone draws its oil with (ItemModelGenerator, ModModelEvent), never an item; goes with kaleidoscope_cookery:millstone (#1403)"
 kaleidoscope_cookery,kaleidoscope_cookery:oil_pot,Oil Can,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,kept: holds the wok's oil; paced: second-cuisines
 kaleidoscope_cookery,kaleidoscope_cookery:oil_splashed_fish,Oil-Splashed Fish,item,2,"Act 2 kitchen, Cooking 10 (flex_pot)",exile:kitchen,cooking,10,keep,none,,paced: wok
 kaleidoscope_cookery,kaleidoscope_cookery:oolong,Dong Ding Oolong Tea,item,8,"Act 8 kitchen, Cooking 55 (teapot)",exile:kitchen,cooking,55,keep,none,,
@@ -1683,7 +1683,7 @@ fruitsdelight,fruitsdelight:persimmon_sapling,Persimmon Sapling,item,2,Hidden: g
 fruitsdelight,exile_core:persimmon_seed,Persimmon Graft,item,2,"Grafted: persimmon leaves on an ebony seed (Ebony Seed, exile_core:ebony_seed: the rootstock), with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,"The Dynamic Trees persimmon tree's seed (Dynamic Trees species, #812; Ian, 30 Nov 2026: all dynamic, orchards too). Sets fruit in winter; it grows on ebony wood and drops ebony seeds, not its own (Ian, 1 Dec 2026: fruit trees on pack woods, no vanilla trunks)"
 fruitsdelight,fruitsdelight:pineapple,Pineapple,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,"Serene Seasons sets when it fruits. Climate band (#21): beach, fruits in summer"
 fruitsdelight,fruitsdelight:pineapple_crate,Pineapple Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
-fruitsdelight,fruitsdelight:pineapple_sapling,Pineapple Sapling,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted. Climate band (#21): beach, fruits in summer"
+fruitsdelight,fruitsdelight:pineapple_sapling,Pineapple Sapling,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"verb: planted: the pineapple plant's own cutting, dropped by the grown plant; Bushes and melons are crops, not grafted. Climate band (#21): beach, fruits in summer"
 fruitsdelight,fruitsdelight:potted_apple_sapling,Potted Apple Sapling,block,-,Cut,,,,cut,datapack,dynamictrees:apple_oak_seed,the cut apple sapling's pot
 fruitsdelight,fruitsdelight:wild_pineapple,Wild Pineapple,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted. Climate band (#21): beach, fruits in summer"
 seeddelight,seeddelight:*,,item,1,"Fallback: Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Keep: forage foods from rosehips, cherries and pinecones, and dishes from them and from acorns, sunflower seeds and pine nuts. Nutrition in exile/foods/seeddelight.json"
@@ -2022,7 +2022,7 @@ farmers_spell,farmers_spell:boreal_knife,Boreal Paring Knife,item,-,Cut,,,,cut,d
 farmers_spell,farmers_spell:cherry_spoon,Cherrywood Ladle,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
 farmers_spell,farmers_spell:chiseled_ember_block,Chiseled Ember Block,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
 farmers_spell,farmers_spell:cinderous_stove,Cindersoul Stove,item,-,Cut,,,,cut,datapack,farmersdelight:stove,"a second stove, as Goety's Delight's"
-farmers_spell,farmers_spell:decrepit_scrap,Tattered Scrap,item,-,Cut,,,,cut,datapack,farmersdelight:stove,its one use was the cut stove
+farmers_spell,farmers_spell:decrepit_scrap,Tattered Scrap,item,5,"Citadel keepers drop it (the Nether Citadel, Act 5); an ember block breaks into four",,,,keep,none,,"verb: the ember stone's material: four make an ember block and six make ember bars (the Cinderous Vault's decor set). Was cut as 'its one use was the cut stove', which left the kept ember blocks and bars with no recipe (check_holes, #1403). The stove stays cut"
 farmers_spell,farmers_spell:echoing_knife,Echo Dagger,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
 farmers_spell,farmers_spell:ember_bars,Ember Bars,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
 farmers_spell,farmers_spell:ember_block,Ember Block,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
@@ -2030,7 +2030,7 @@ farmers_spell,farmers_spell:ember_block_slab,Ember Slab,item,4,"Cinder essence (
 farmers_spell,farmers_spell:ember_pillar,Ember Pillar,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
 farmers_spell,farmers_spell:foodgeist_ring,Foodgeist Ring,item,-,Cut,,,,cut,datapack,Channeling flat bonus,rule 2: numbers on a ring
 farmers_spell,farmers_spell:foodgeist_spawn_egg,Foodgeist Spawn Egg,item,3,Creative only,,,,hide,none,,"internal, a spell projectile, a spawn egg or marked WIP"
-farmers_spell,farmers_spell:glutton_rune,Glutton Rune,item,3,The arcane pot,farmers_spell:alchemist_pot,channeling,15,keep,none,,"the school's rune, as Iron's"
+farmers_spell,farmers_spell:glutton_rune,Glutton Rune,item,-,Cut,,,,cut,datapack,farmers_spell:foodgeist_seasoning,"As Iron's runes (magic.csv: runes only fed orbs, armor and rings): its ring, chef's wear and upgrade orb are cut, so nothing takes it, and its recipe is already off (weave_holes.json: it needs the cut blank rune). The school's reagent is Foodgeist spice (#farmers_spell:gluttony_focus) (#1403)"
 farmers_spell,farmers_spell:gluttony_chef_apron,Gluttonous Chef Apron,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
 farmers_spell,farmers_spell:gluttony_chef_boots,Gluttonous Chef Boots,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
 farmers_spell,farmers_spell:gluttony_chef_hat,Gluttonous Chef Hat,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
@@ -2423,3 +2423,6 @@ displaydelight,displaydelight:stuffed_pumpkin,Bowl of Stuffed Pumpkin Block,bloc
 displaydelight,displaydelight:sweet_berry_cheesecake_slice,Sweet Berry Cheesecake Slice,block,2,A Slice of Sweet Berry Cheesecake set on a food plate,,cooking,1,keep,none,,verb: serve: shows farmersdelight:sweet_berry_cheesecake_slice on a plate on a table; act of the dish
 displaydelight,displaydelight:vegetable_noodles,Vegetable Noodles Block,block,2,A Vegetable Noodles set on a food plate,,cooking,1,keep,none,,verb: serve: shows farmersdelight:vegetable_noodles on a plate on a table; act of the dish
 displaydelight,displaydelight:vegetable_soup,Vegetable Soup Block,block,1,A Vegetable Soup set on a food plate,,cooking,1,keep,none,,verb: serve: shows farmersdelight:vegetable_soup on a plate on a table; act of the dish
+farmers_spell,mob:farmers_spell:foodgeist,Foodgeist,mob,3,Drawn to the arcane cooking pot's mist,,,,keep,none,,"verb: fed a dish it likes, it gives Foodgeist spice (the Gluttony school's reagent), rare ink, sometimes cheese, and a blessing (loot farmers_spell:gameplay/foodgeist_gift)"
+garnished,garnished:incomplete_weeping_tangle,Incomplete Weeping Tangle,item,4,Sequenced assembly intermediates,,,,keep,none,,verb: the weeping tangle half-made on the belt: its sequenced assembly's transitional item
+expandeddelight,expandeddelight:lemon,Lemon (unused name),item,0,"Lang key only, no item",,,,hide,none,,lang key only: Expanded Delight 0.1.4 registers no lemon

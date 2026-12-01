@@ -464,7 +464,7 @@ minecraft,minecraft:enchanted_book,Enchanted Book,item,6,Only from the bridged t
 minecraft,minecraft:experience_bottle,Bottle o' Enchanting,item,-,No vanilla XP,,,,cut,datapack,exile_core skill XP; Resonance,Removed from loot (coins instead); other mods' recipes that use it are their families'
 minecraft,minecraft:knowledge_book,Knowledge Book,item,0,Creative only,,,,hide,none,,Recipe cards replace it (#20)
 minecraft,minecraft:firework_rocket,Firework Rocket,item,1,Paper and gunpowder,exile:alchemy_bench,alchemy,5,keep,none,,
-minecraft,minecraft:firework_star,Firework Star,item,1,Gunpowder and a dye,exile:alchemy_bench,alchemy,5,keep,none,"verb: alchemy reagent that carries the brew toward the fire quarter and up (gen_alchemy.py); four land on starfire, its second road beside the fire charge (#1415)"
+minecraft,minecraft:firework_star,Firework Star,item,1,Gunpowder and a dye,exile:alchemy_bench,alchemy,5,keep,none,,"verb: alchemy reagent that carries the brew toward the fire quarter and up (gen_alchemy.py); four land on starfire, its second road beside the fire charge (#1415)"
 minecraft,minecraft:fire_charge,Fire Charge,item,4,"Blaze powder, coal and gunpowder",exile:alchemy_bench,alchemy,22,keep,none,,
 minecraft,minecraft:snowball,Snowball,item,0,Snow,,,,keep,none,,
 minecraft,minecraft:egg,Egg,item,0,Chickens,,farming,1,keep,none,,
@@ -671,30 +671,30 @@ minecraft,mob:minecraft:donkey,Donkey,mob,0,"Spawns: plains, savanna",,,,keep,no
 minecraft,mob:minecraft:mule,Mule,mob,0,Spawns: bred,,,,keep,none,,
 minecraft,mob:minecraft:cat,Cat,mob,0,"Spawns: villages, swamp huts",,,,keep,none,,Morning gifts
 minecraft,mob:minecraft:wolf,Wolf,mob,0,"Spawns: forests, taiga",,,,loot,datapack,,"Tamed companion; wild, its fur (naturalist:fur, loot) lines cold-weather gear"
-minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,Critter: jar or cage (#314); no drop
+minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,"verb: scavenged with a knife for bat wings (Miner's Delight's loot modifier), the cave kitchen's meat. Caged too (#supplementaries:cage_catchable); Critter: jar or cage (#314); no drop"
 minecraft,mob:minecraft:squid,Squid,mob,0,Spawns: oceans and rivers,,,,keep,none,,
 minecraft,mob:minecraft:cod,Cod,mob,0,Spawns: oceans,,,,keep,none,,Fish follow water temperature (#21)
 minecraft,mob:minecraft:salmon,Salmon,mob,0,"Spawns: rivers, cold oceans",,,,keep,none,,
-minecraft,mob:minecraft:bee,Bee,mob,0,Spawns: flower and birch forests,,,,keep,none,,Scooped with Complicated Bees' scoop: a princess and drone of the common species (#811)
+minecraft,mob:minecraft:bee,Bee,mob,0,Spawns: flower and birch forests,,,,keep,none,,"verb: pollinates crops and fills nests and hives with honey. Scavenged with a knife for an arthropod (Miner's Delight), and jarred; Scooped with Complicated Bees' scoop: a princess and drone of the common species (#811)"
 minecraft,mob:minecraft:snow_golem,Snow Golem,mob,0,Spawns: player-built,,,,keep,none,,
-minecraft,mob:minecraft:fox,Fox,mob,1,Spawns: taiga (Settling ring),,,,keep,none,,
+minecraft,mob:minecraft:fox,Fox,mob,1,Spawns: taiga (Settling ring),,,,keep,none,,"verb: critter: caged (#supplementaries:cage_catchable), and bred with sweet berries into kits that trust the breeder"
 minecraft,mob:minecraft:glow_squid,Glow Squid,mob,1,Spawns: underwater caves,,,,keep,none,,
 minecraft,mob:minecraft:tropical_fish,Tropical Fish,mob,1,Spawns: warm oceans,,,,keep,none,,
 minecraft,mob:minecraft:pufferfish,Pufferfish,mob,1,Spawns: warm oceans,,,,keep,none,,
 minecraft,mob:minecraft:dolphin,Dolphin,mob,1,Spawns: oceans,,,,keep,none,,
 minecraft,mob:minecraft:turtle,Turtle,mob,1,Spawns: beaches,,,,keep,none,,Scutes
 minecraft,mob:minecraft:axolotl,Axolotl,mob,1,Spawns: lush caves,,,,keep,none,,
-minecraft,mob:minecraft:frog,Frog,mob,1,Spawns: swamps (Settling ring),,,,keep,none,,Froglights from magma cubes
+minecraft,mob:minecraft:frog,Frog,mob,1,Spawns: swamps (Settling ring),,,,keep,none,,"verb: eats a small magma cube and leaves a froglight. Scavenged with a knife for a frog leg (Crabber's Delight), and jarred; Froglights from magma cubes"
 minecraft,mob:minecraft:tadpole,Tadpole,mob,1,Spawns: frogspawn,,,,keep,none,,
 minecraft,mob:minecraft:llama,Llama,mob,1,"Spawns: savanna, windswept hills",,,,keep,none,,Pack animal
 minecraft,mob:minecraft:sniffer,Sniffer,mob,1,Spawns: hatched from a sniffer egg (ocean ruins),,,,keep,none,,Digs ancient seeds
-minecraft,mob:minecraft:armadillo,Armadillo,mob,1,Spawns: savanna and badlands,,,,keep,none,,Scutes
-minecraft,mob:minecraft:allay,Allay,mob,1,Spawns: pillager outposts and mansions (caged),,,,keep,none,,Item fetcher
+minecraft,mob:minecraft:armadillo,Armadillo,mob,1,Spawns: savanna and badlands,,,,keep,none,,"verb: brushed for armadillo scutes, the wolf armor's plates. Caged too (#supplementaries:cage_catchable); Scutes"
+minecraft,mob:minecraft:allay,Allay,mob,1,Spawns: pillager outposts and mansions (caged),,,,keep,none,,"verb: fetcher: handed an item, it gathers matching drops and brings them to its note block. Jarred too (#supplementaries:jar_catchable); Item fetcher"
 minecraft,mob:minecraft:skeleton_horse,Skeleton Horse,mob,1,Spawns: lightning traps,,,,keep,none,,
 minecraft,mob:minecraft:zombie_horse,Zombie Horse,mob,1,Spawns: unused in survival,,,,keep,none,,
-minecraft,mob:minecraft:goat,Goat,mob,3,Spawns: peaks (Frontier ring),,,,keep,none,,Horns
+minecraft,mob:minecraft:goat,Goat,mob,3,Spawns: peaks (Frontier ring),,,,keep,none,,"verb: milked with a bucket, and sheds its horn when it rams a block. Kids are caged (#supplementaries:cage_baby_catchable); Horns"
 minecraft,mob:minecraft:parrot,Parrot,mob,3,Spawns: jungles,,,,keep,none,,
-minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,
+minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,"verb: critter: caged (#supplementaries:cage_catchable). Fed raw fish it comes to trust, and creepers keep away from it"
 minecraft,mob:minecraft:camel,Camel,mob,3,Spawns: deserts and their villages,,,,keep,none,,Two-seat mount
 minecraft,mob:minecraft:panda,Panda,mob,5,Spawns: bamboo forests (Hardlands ring),,,,keep,none,,
 minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,loot,datapack,,"Fat (naturalist:fat) for the Hearthblood draught, fur (naturalist:fur) for cold-weather linings (loot)"
@@ -709,7 +709,7 @@ minecraft,mob:minecraft:phantom,Phantom,mob,0,"Spawns: the sky, after nights wit
 minecraft,mob:minecraft:slime,Slime,mob,1,Spawns: swamps and slime chunks,,,,keep,none,,
 minecraft,mob:minecraft:witch,Witch,mob,1,Spawns: swamp huts and at night,,,,loot,datapack,,"Drops redstone, not glowstone (loot)"
 minecraft,mob:minecraft:enderman,Enderman,mob,1,Spawns: everywhere at night,,,,keep,none,,Pearls
-minecraft,mob:minecraft:endermite,Endermite,mob,1,Spawns: thrown pearls,,,,keep,none,,
+minecraft,mob:minecraft:endermite,Endermite,mob,1,Spawns: thrown pearls,,,,keep,none,,"verb: scavenged with a knife for an arthropod (Miner's Delight's loot modifier), and jarred (#supplementaries:jar_catchable)"
 minecraft,mob:minecraft:cave_spider,Cave Spider,mob,1,Spawns: mineshafts,,,,keep,none,,
 minecraft,mob:minecraft:silverfish,Silverfish,mob,1,"Spawns: strongholds, infested stone",,,,keep,none,,
 minecraft,mob:minecraft:pillager,Pillager,mob,1,Spawns: outposts and patrols,,,,keep,none,,Raids become pollution raids (hook)
@@ -717,8 +717,8 @@ minecraft,mob:minecraft:vindicator,Vindicator,mob,2,"Spawns: woodland mansions, 
 minecraft,mob:minecraft:evoker,Evoker,mob,2,"Spawns: woodland mansions, raids",,,,loot,datapack,,"Totem; coins, not emeralds"
 minecraft,mob:minecraft:vex,Vex,mob,2,Spawns: summoned by evokers,,,,keep,none,,
 minecraft,mob:minecraft:ravager,Ravager,mob,2,Spawns: raids,,,,keep,none,,
-minecraft,mob:minecraft:illusioner,Illusioner,mob,2,Spawns: unused in survival,,,,keep,none,,
-minecraft,mob:minecraft:giant,Giant,mob,0,Spawns: unused in survival,,,,keep,none,,
+minecraft,mob:minecraft:illusioner,Illusioner,mob,2,Unused in survival: nothing spawns it,,,,hide,none,,"Vanilla never spawns it, and Friends&Foes swaps any that does appear for its own (IllusionerOnEntitySpawn): the pack's illusioner is friendsandfoes:illusioner (fauna), which drops the totem of illusion (purpose audit, #1403)"
+minecraft,mob:minecraft:giant,Giant,mob,0,Unused in survival: nothing spawns it,,,,hide,none,,"Vanilla's leftover giant zombie: no spawn, no egg, no drop. Nothing in the pack summons it (purpose audit, #1403)"
 minecraft,mob:minecraft:husk,Husk,mob,3,Spawns: deserts (Frontier ring),,,,loot,datapack,,"Rare drop is copper, not iron, as the zombie's (loot, #438)"
 minecraft,mob:minecraft:guardian,Guardian,mob,3,Spawns: ocean monuments,,,,keep,none,,
 minecraft,mob:minecraft:bogged,Bogged,mob,3,Spawns: swamps and trial chambers,,,,keep,none,,
@@ -727,7 +727,7 @@ minecraft,mob:minecraft:stray,Stray,mob,5,Spawns: snow and ice (Hardlands ring),
 minecraft,mob:minecraft:blaze,Blaze,mob,4,Spawns: Nether fortresses,,,,keep,none,,Blazing heat
 minecraft,mob:minecraft:ghast,Ghast,mob,4,Spawns: the Nether,,,,keep,none,,
 minecraft,mob:minecraft:magma_cube,Magma Cube,mob,4,Spawns: the Nether,,,,keep,none,,
-minecraft,mob:minecraft:piglin,Piglin,mob,4,Spawns: the Nether,,,,keep,none,,Barters (loot act 5)
+minecraft,mob:minecraft:piglin,Piglin,mob,4,Spawns: the Nether,,,,keep,none,,"verb: barters: given a gold ingot, it throws back an item from the barter table (minecraft:gameplay/piglin_bartering); Barters (loot act 5)"
 minecraft,mob:minecraft:zombified_piglin,Zombified Piglin,mob,4,Spawns: the Nether,,,,keep,none,,
 minecraft,mob:minecraft:hoglin,Hoglin,mob,4,Spawns: crimson forests,,,,keep,none,,
 minecraft,mob:minecraft:zoglin,Zoglin,mob,4,Spawns: zombified hoglins,,,,keep,none,,

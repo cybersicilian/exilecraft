@@ -12,7 +12,7 @@ exposure,exposure:lightroom,Lightroom,block,1,"Planks, an iron trapdoor and a re
 exposure,exposure:photograph,Photograph,item,0,"Old photographs in village, mineshaft and dungeon loot (Act 0); printed in the lightroom from Act 2",,,,keep,none,,Copying (paper and dyes) and stacking kept
 exposure,exposure:aged_photograph,Aged Photograph,item,0,"Loot, or a photograph aged with brown dye and a brush",,,,keep,none,,
 exposure,exposure:stacked_photographs,Stacked Photographs,item,0,Photographs stacked in hand,,,,keep,none,,
-exposure,exposure:chromatic_sheet,Chromatic Sheet,item,2,"Three black-and-white exposures through red, green and blue filters (Act 2)",,,,keep,none,,Tri-colour printing before colour film
+exposure,exposure:chromatic_sheet,Chromatic Sheet,item,2,"Three black-and-white exposures through red, green and blue filters (Act 2)",,,,keep,none,,verb: the Lightroom's chromatic mode prints one colour channel on it per frame. With three layers it becomes one colour photograph; Tri-colour printing before colour film
 exposure,exposure:album,Photo Album,item,0,A book and quill and a phantom membrane,,,,keep,none,,
 exposure,exposure:signed_album,Signed Photo Album,item,0,An album signed in hand,,,,keep,none,,
 exposure,exposure:photograph_frame,Photograph Frame,item,0,"An item frame, planks and sticks",,,,keep,none,,Hung like a painting (an entity). Hook: the room scan should score hung photographs and paintings as decor

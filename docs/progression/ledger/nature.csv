@@ -578,7 +578,7 @@ mysticalagriculture,mysticalagriculture:experience_capsule*,Experience capsules,
 mysticalagriculture,mysticalagriculture:*_growth_accelerator_static,Growth accelerator (static model),item,-,Cut,,,,cut,datapack,mysticalagriculture:inferium_growth_accelerator,
 mysticalagriculture,mysticalagriculture:inferium_growth_accelerator_static,Growth accelerator (static model),item,7,Model or name of a kept item,,farming,46,keep,none,,Model of the kept accelerator
 mysticalagriculture,mysticalagriculture:essence_*,"Grist model templates (diamond, dust, flame, gem...)",item,7,Model or name of a kept item,,farming,46,hide,datapack,,Item models MA tints per crop; not items
-mysticalagriculture,mysticalagriculture:mystical_essence,Grist name template,item,7,Model or name of a kept item,,farming,46,keep,none,,'%s grist': names every crop's grist
+mysticalagriculture,mysticalagriculture:mystical_essence,Grist name template,item,7,"Lang key only, no item",,,,hide,none,,"lang key only: '%s grist', the template that names every crop's grist; never an item"
 mysticalagriculture,mysticalagriculture:mystical_seeds,Seed name template,item,7,Model or name of a kept item,,farming,46,keep,none,,'%s seeds': names every crop's seeds
 mysticalagriculture,mysticalagriculture:guide_book,Mystical Agriculture guide,item,-,Cut,,,,cut,datapack,The Ledger (rule 4),Guide books are hidden
 mysticalagriculture,mysticalagriculture:upgrade_base,Upgrade base,item,-,Cut,,,,cut,datapack,Grades of grist each bring a verb (rule 2),
@@ -1280,3 +1280,4 @@ fishofthieves,fishofthieves:tropical_red_fern,Tropical Red Fern,block,0,Its trop
 fishofthieves,fishofthieves:potted_tropical_red_fern,Potted Tropical Red Fern,block,0,In a flower pot,,,,keep,none,,verb: decorate
 fishofthieves,fishofthieves:prismarized_log,Prismarized Log,block,3,The guardian fruit tree beside ocean monuments,,,,keep,none,,verb: grow: the guardian fruit tree's trunk
 fishofthieves,fishofthieves:budding_prismarized_log,Budding Prismarized Log,block,3,The guardian fruit tree beside ocean monuments,,,,keep,none,,verb: grow: buds guardian fruit
+butterflies,structure:butterflies:liangshanbo_grave,Liang Shanbo's grave,structure,0,Biomes in #butterflies:has_structure/liangshanbo_grave,,,,keep,none,,"verb: lore: Liang Shanbo's grave from the Butterfly Lovers, a signed spruce marker with two Light butterflies and a bottled one"

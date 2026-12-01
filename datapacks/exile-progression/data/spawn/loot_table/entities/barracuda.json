@@ -1,0 +1,37 @@
+{
+  "_comment": "Fauna family (#1403): the barracuda dropped nothing and has no other job. It gives fish meal, as bone meal, the way the pack's fish do (Exile Core #exile_core:fishing/gut_yield) and Spawn's own pilot fish and trevally.",
+  "random_sequence": "spawn:entities/barracuda",
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone_meal",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 2.0
+              }
+            },
+            {
+              "function": "minecraft:enchanted_count_increase",
+              "enchantment": "minecraft:looting",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
