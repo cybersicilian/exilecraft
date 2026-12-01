@@ -17,7 +17,6 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -36,6 +35,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * The Alchemist's Cauldron's state (Alchemy tab, the cauldron map): which base fills it, the steps taken (the brew
@@ -318,7 +318,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
 
     /**
      * Repeats a recipe by hand, from a card or from the player's memory (#1220): takes its ingredients and salts from
-     * the inventory and replays its steps. Null when it brewed; otherwise why not.
+     * the inventory, then from the apothecary's shelves ({@link Apothecary}, #1184), and replays its steps. Null when
+     * it brewed; otherwise why not.
      */
     public Component repeat(ServerPlayer player, AlchemyRecipeCard rc) {
         if (!hasLiquid()) return Component.translatable("exile_core.alchemy.no_base");
@@ -328,10 +329,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
         AlchemyPlayers.Needs needs = AlchemyPlayers.needs(rc);
         if (needs.unknown() != null) return Component.translatable("exile_core.alchemy.card_unknown", needs.unknown());
-        if (!AlchemyPlayers.carries(player, needs)) return Component.translatable("exile_core.alchemy.card_missing");
-        if (!player.getAbilities().instabuild) {
-            for (Map.Entry<List<String>, Integer> n : needs.items()) AlchemyPlayers.take(player, n.getKey(), n.getValue());
-        }
+        List<IItemHandler> shelves = Apothecary.shelves(level, worldPosition);   // the room's reagent shelves (#1184)
+        if (!Apothecary.carries(player, needs, shelves)) return Component.translatable("exile_core.alchemy.card_missing");
+        if (!player.getAbilities().instabuild) Apothecary.take(player, needs, shelves);
         brewer = AlchemyPlayers.brewer(player);
         brewerLocked = true;
         see(player);

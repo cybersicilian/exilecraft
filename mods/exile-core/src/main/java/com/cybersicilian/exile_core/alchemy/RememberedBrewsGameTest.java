@@ -41,9 +41,9 @@ public final class RememberedBrewsGameTest {
     private static final BlockPos POT = new BlockPos(1, 2, 1);
 
     /** A real water-map recipe: one plain ingredient added {@code n} times, stirred out and heated. */
-    private record Found(AlchemyRecipeCard card, Item item, int n, List<AlchemyBrew.Effect> effects) {}
+    record Found(AlchemyRecipeCard card, Item item, int n, List<AlchemyBrew.Effect> effects) {}
 
-    private static Found find() {
+    static Found find() {
         AlchemyTables.MapEntry water = AlchemyTables.map("water");
         if (water == null) throw new IllegalStateException("no water map");
         for (AlchemyTables.Ingredient ing : AlchemyTables.ingredients()) {

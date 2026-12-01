@@ -1,0 +1,81 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:acacia_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:bamboo_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:birch_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:canopy_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cherry_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:crimson_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:dark_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:dark_oak_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:jungle_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mangrove_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:mining_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:oak_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:sorting_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:spruce_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:time_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:transformation_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:twilight_oak_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:vangrove_drying_rack",
+      "required": false
+    },
+    {
+      "id": "twilightforest:warped_drying_rack",
+      "required": false
+    }
+  ]
+}

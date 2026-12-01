@@ -1224,3 +1224,28 @@ Defaults taken for docs/mob-uses-and-factions.md § 4's allied tier; Ian to conf
    allied. Its death at a player's hand costs `RECRUIT_KILLED` (−30), as #1239 set.
 7. **A recruit or envoy is nobody's foe by kind.** The town's golems, guards and units don't target a placed member
    though it is a monster, and it never turns on the town's people unprovoked.
+
+## The apothecary (#1184)
+Alchemy's room around the cauldron (docs/workshops.md § Workshops today). Defaults taken without a card:
+
+1. **The cauldron is the hub; there is no apothecary table.** The workshop scan runs from any block (`Apothecary.room`),
+   so the room needs no new block. A table would add a block, a ledger row and recipes to claim, and the guard forbids
+   folding the cauldron (a hands-on station) into one. The domain file `exile/workshops/apothecary.json` holds only the
+   skill (Alchemy) and the 48-block cap; there are no workshop recipes and no `heat` kind (the cauldron keeps its own fire).
+2. **Who joins, by tag** (`exile_core:workshop/apothecary/*`): `cauldron` (iron and clay), `rack` (Twilight Forest's
+   drying racks, the pack's one rack), `bench` (the Alchemy bench, so the finishing rack stands in the room and links
+   it), `storage` (the shared `workshop/storage` list: chests, barrels, crates, cabinets, baskets). No new shelf block:
+   the "reagent shelves" are the storage the pack already has.
+3. **What the shelves do.** A recipe card or remembered brew (#1220) repeated at the cauldron takes its makings from the
+   pack first, then off the room's shelves. Hand brewing is unchanged: ingredients still go in one at a time by hand.
+4. **What the rack does.** Herbs it dried itself (item tag `workshop/apothecary/dried`: dried herbs), taken by hand in a
+   room with a cauldron, pay Alchemy XP equal to one finish at the bench (2). Hung up already dry, or taken by a hopper,
+   or dried before a server restart: nothing. Cooking's pay for dried food is unchanged.
+5. **Drying time stays as it is** (dried herbs: 2 minutes on the rack). "Herbs dry over days" would slow the Act 0 camp
+   tea, which the workshop guard forbids; the rack already shows the herb hanging while it dries. Lengthening it is Ian's.
+6. **No still.** Ian kept the still cut (#762; #1082, 30 Nov): tincture fills from Create's ethanol at Act 3. The
+   apothecary has no distilling appliance; the lab's retort distils for Chemistry.
+7. **No ledger row.** The room adds no item or block; the progression check and baseline are untouched.
+8. **Tests** (`ApothecaryGameTest`, not run: agent test runs are on hold): the room joins by tag; a repeat takes its
+   makings off a shelf in the room, not one outside it, and the bottled repeat pays Alchemy XP; herbs dried in the room
+   pay Alchemy XP. The rack case needs Twilight Forest: run with `-PwithTwilight` (new flag, CurseForge 227639/7797302).
