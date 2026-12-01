@@ -1438,3 +1438,28 @@ issue's defaults are taken for the rest:
    placeholder items (`gen_alchemy.py` `ING`: dandelion, blue orchid, fern and so on) with no bloom condition. Rewriting
    it to grow plants would duplicate bone meal and the hive draught's bees, so it waits for herb blocks that bloom,
    tracked in #1310; brewed meanwhile, it cues a refusal.
+
+## Volley and shield wall orders (#1048)
+
+Defaults applied for the two drill orders taken from Villager Recruits (Ian's call: `DESIGN-CALLS.md` § "command post:
+from Villager Recruits"). Numbers are in `exile-rules` `command/Volley` and `command/ShieldWall`.
+
+1. **Archers loose together on one beat.** Every volleying unit looses on the same tick, every 30 ticks (a skeleton's
+   pace and the shot cooldown ordered archers already have), so a line fires as one. No draw-up delay.
+2. **A high arc, no lower than 45 degrees, up to 88.** The arc is solved by flying an arrow as Minecraft does (speed
+   1.6, drag 0.99, gravity 0.05) and taking the steep solution, so arrows drop over a wall; a spot under 3 blocks off
+   gets the 88-degree arc and lands a little past it. Scatter is inaccuracy 6, a few blocks of rain.
+3. **Reach 24 blocks; further out the archer walks nearer first**, then stands. Any projectile weapon counts (bow,
+   crossbow, modded bows). Units with none hold where they stand; a volley with no archer selected is refused
+   (knock at the spot).
+4. **Arrows are the mob's own, as `Combat`'s shots are** (call 5 of the Recruits section): free and unpickable.
+5. **The wall snaps to the nearest compass direction** of the camera's facing, so the line sits on the block grid and
+   shields face a block face. Bearers stand shoulder to shoulder (1 block apart); the rest hold in ranks 1 block
+   behind, each as wide as the wall, centred. They hold with their own stance, so archers behind a wall shoot over it.
+6. **Wall bearers only block; they don't strike or chase.** A blocking mob already knocks a melee attacker back.
+7. **A wall shield wears as a player's does** (1 plus the blow, for blows of 3 or more), since a mob's shield
+   otherwise never wears; a broken shield breaks that unit out of the wall into a hold.
+8. **A wall needs a shield.** With no shield bearer selected it is refused.
+9. **No on-screen text.** F and B arm as A and P do (the existing armed line names the order); a refused volley or
+   wall knocks at the spot; the order's spot or facing is drawn as a line from the unit like a path. The key help
+   line is unchanged; the keys are in the README table.

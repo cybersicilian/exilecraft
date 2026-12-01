@@ -42,6 +42,8 @@
   "order.exile_command.patrol": "Patrol",
   "order.exile_command.stance": "Stance",
   "order.exile_command.work": "Work",
+  "order.exile_command.volley": "Volley",
+  "order.exile_command.shield_wall": "Shield wall",
   "stance.exile_command.aggressive": "Aggressive",
   "stance.exile_command.defensive": "Defensive",
   "stance.exile_command.passive": "Passive",
