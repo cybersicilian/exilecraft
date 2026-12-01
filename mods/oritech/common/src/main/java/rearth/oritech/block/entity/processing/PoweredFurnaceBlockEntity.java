@@ -5,6 +5,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
@@ -46,6 +47,13 @@ public class PoweredFurnaceBlockEntity extends MultiblockMachineEntity {
         return RecipeContent.ASSEMBLER;
     }   // not used in this special case
     
+    /** Pack change (#1347): an item-in port core takes what the furnace can smelt, not the assembler's ingredients. */
+    @Override
+    public boolean acceptsInput(ItemStack stack) {
+        if (level == null || stack.isEmpty()) return false;
+        return level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(stack), level).isPresent();
+    }
+    
     @Override
     protected float calculateEnergyUsage() {
         return energyPerTick * getEfficiencyMultiplier() * (1 / getSpeedMultiplier()) / 2;
@@ -54,7 +62,7 @@ public class PoweredFurnaceBlockEntity extends MultiblockMachineEntity {
     @Override
     public void serverTick(Level world, BlockPos pos, BlockState state, NetworkedBlockEntity blockEntity) {
         
-        if (!isActive(state)) return;
+        if (!isActive(state) || disabledViaRedstone) return;  // pack change (#1347): the redstone addon stops it too
         
         var recipeCandidate = world.getRecipeManager().getRecipeFor(RecipeType.SMELTING, getFurnaceInput(), world);
         
