@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:dye_plant/dunebell",
+  "features": "exile_wilderness:dye_plant/dunebell",
+  "step": "vegetal_decoration"
+}

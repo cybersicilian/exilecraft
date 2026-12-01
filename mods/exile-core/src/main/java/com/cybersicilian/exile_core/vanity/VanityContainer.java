@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.vanity;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.dye.Dyes;
 import com.mojang.datafixers.util.Pair;
+import java.util.function.BooleanSupplier;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -14,12 +15,17 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The player's vanity places and row dyes as a {@link Container}, read and written straight through to their {@link
  * VanityItems} attachment, so the inventory menu's slots sync them to the owner and a change is sent to everyone
- * tracking them.
+ * tracking them. A {@code shut} supplier lets a menu refuse placement for a moment (a worn backpack's, while it
+ * shift-clicks in bulk, so gear doesn't land in a vanity place).
  */
 public final class VanityContainer implements Container {
     private final Player player;
+    private final BooleanSupplier shut;
 
-    public VanityContainer(Player player) { this.player = player; }
+    public VanityContainer(Player player, BooleanSupplier shut) {
+        this.player = player;
+        this.shut = shut;
+    }
 
     private VanityItems items() { return player.getData(Vanity.ITEMS.get()); }
 
@@ -68,6 +74,7 @@ public final class VanityContainer implements Container {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (shut.getAsBoolean()) return false;
         return slot < VanityItems.PLACES ? Vanity.fits(Place.values()[slot], stack, player) : Dyes.fits(stack);
     }
 

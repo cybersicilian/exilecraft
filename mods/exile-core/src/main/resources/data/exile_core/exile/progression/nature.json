@@ -10930,6 +10930,11 @@
       "level": 1
     },
     {
+      "id": "exile_wilderness:ashpetal",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:atlas",
       "act": 1,
       "change": "keep"
@@ -11020,6 +11025,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:brimstone_thistle",
+      "act": 5,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:cassiterite_ore",
       "act": 1,
       "change": "keep"
@@ -11088,6 +11098,11 @@
     {
       "id": "exile_wilderness:coppice_stool",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:dunebell",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -11173,6 +11188,11 @@
     {
       "id": "exile_wilderness:durian_wood",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:duskthorn",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -11281,6 +11301,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:four_oclock",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:foxfire",
       "act": 1,
       "change": "keep"
@@ -11293,6 +11318,16 @@
     {
       "id": "exile_wilderness:fumarole",
       "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:ghostbriar",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:gildleaf",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -11656,6 +11691,26 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:mirage_lily",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:nightglory",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:nightsedge",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:ochrebloom",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:peach_boat",
       "act": 0,
       "change": "keep"
@@ -11826,6 +11881,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:pearlrush",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:polished_chalk",
       "act": 0,
       "change": "hook",
@@ -11856,6 +11916,11 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:prismheath",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "exile_wilderness:raw_enderite",
@@ -11963,6 +12028,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:rimebloom",
+      "act": 5,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:rubber_log",
       "act": 0,
       "change": "keep"
@@ -11975,6 +12045,16 @@
     {
       "id": "exile_wilderness:rushlight",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:soulwick",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:starwort",
+      "act": 8,
       "change": "keep"
     },
     {
@@ -12092,6 +12172,16 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_wilderness:weepwort",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:wispbell",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "exile_wilderness:withy",

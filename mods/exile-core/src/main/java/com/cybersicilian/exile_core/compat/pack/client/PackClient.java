@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat.pack.client;
 import com.cybersicilian.exile_core.compat.pack.PackHosting;
 import com.cybersicilian.exile_core.compat.pack.PackInventoryMenu;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
+import com.cybersicilian.exile_core.vanity.VanityLayout;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
@@ -14,8 +15,8 @@ import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
 public final class PackClient {
     private PackClient() {}
 
-    /** Right of the panel: Sophisticated's settings tabs. */
-    private static final int RIGHT_INSET = 24;
+    /** Right of the panel: the vanity strip, and below it Sophisticated's settings tabs (24 wide). */
+    private static final int RIGHT_INSET = Math.max(24, VanityLayout.STRIP_WIDTH);
 
     public static void init(IEventBus modBus) {
         InventoryViews.register(s -> s instanceof PackInventoryScreen, RIGHT_INSET, 1,

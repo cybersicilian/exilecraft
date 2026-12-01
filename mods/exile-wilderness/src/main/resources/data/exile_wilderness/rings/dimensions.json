@@ -13,6 +13,10 @@
       "scale": 0.25,
       "_why": "Undergarden portals map 1:4 (coordinate_scale 4): 2,500."
     },
+    "exile_wilderness:core": {
+      "scale": 0.0625,
+      "_why": "The Core, the globe's inner core (docs/globe.md): 1:16 (Ian, 2026-12-01), 625. Its floor opens onto its own far side within that disc."
+    },
     "twilightforest:twilight_forest": {
       "scale": 0.15,
       "centre": "origin",

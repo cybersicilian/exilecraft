@@ -46,6 +46,7 @@ vanilla-plus blocks, but the pack ships them to both).
 | End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | |
 | Structures | YUNG's API + Better Dungeons, Mineshafts, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
 | Structures | Create: Let The Adventure Begin | 4.1.1 | Create-themed ruins and outposts | Needs Create (#4); fits the brass-and-copper look; loot routed through Exile Core later |
+| Water | Exile Wilderness (ours) | | Streams, lakes and their outlets from one plan; every water reaches the Boundary Seas | Replaced Streams Reflowing (Ian, 2026-12-01). [Water](#water), below |
 | Structures | Abridged | 2.0.2 | Eleven bridges over creeks, rivers and canyons; two keep a chest | Replaced YUNG's Bridges (Ian, 2026-11-29): one bridge family, with canyon spans YUNG's lacked. Loot rewrite and a Tectonic placement check are #596 |
 
 Left out, and why: When Dungeons Arise (huge medieval castles; a second architectural style that doesn't fit the
@@ -76,11 +77,54 @@ Terralith's until the tour says otherwise; any tuning goes in `datapacks/exile-w
 so no infinite water or lava sources before Act 7, and `pack/config/create-server.toml` sets Create's
 `hosePulleyBlockThreshold` to -1, so a hose pulley never treats a lake as infinite. This thread is the one owner of
 every infinite-fluid setting (agreed in the redundancy audit, #49). Wells, rain collectors and draining rivers are
-Exile Core's (#16).
+Exile Core's (#16). Streams and lakes are plain water too ([Water](#water)).
 
 **Climate and soil.** Exile Core owns them (#21): temperature and rainfall from biome, altitude, season (Serene
 Seasons) and pollution. World generation's part is that every biome Terralith adds gets a climate row; the ore and
 climate tables share one biome list so nothing is missing (#21 carries the list).
+
+## Water
+
+(#1578) Ian, 2026-12-01: "I'd like all bodies of water to ultimately connect and flow out into the boundary sea, though streams
+are allowed to go underground, or whatever to do this", then "rework streams reflowing into this system". Exile
+Wilderness plans the overworld's water as one drainage system (`world/drainage/`, the pure core in `geo/drainage/`
+with JUnit tests; data in `data/exile_wilderness/drainage/overworld.json`). It took Streams Reflowing's place: that
+mod planned streams one 768-block watershed at a time, so nothing tied its lakes and dead ends to the sea, and its code
+is closed (ARR, obfuscated), so this one is written from its public description, not its code.
+
+- **The plan.** On the first chunk that asks, the whole disc is read from the terrain noise on a 32-block grid (the
+  smooth initial density, as vanilla's aquifers read the surface, and the climate's humidity for rain), on all but two
+  cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; the asker waits.
+  A priority-flood from the sea past the land's circle gives every cell the water top it would stand at with every
+  basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
+- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` cells of it
+  has a stream, wider the more it carries (about 3 blocks at its head to 15 at the widest). A stream's water top is its
+  cell's ground less one, so it runs in a shallow bed; it never rises downstream.
+- **Lakes.** A basin holds a lake when a stream runs into it, or when it is at least `lake_depth` deep and `lake_cells`
+  across. A lake stands at its brim and spills out over its lowest pass, unless that is more than `lake_max_depth`
+  over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim.
+  Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
+  the land at that level.
+- **Underground.** Where a stream's planned top is more than `tunnel_cover` blocks below the ground it runs in a
+  tunnel with `headroom` of air; less than that, the ground is cut open over it. It comes out where the land falls
+  below its level again, as a spring in a hillside.
+- **Carving** (`DrainageFeature`, last of the top-layer step in every overworld biome; `Carve`). Each chunk carves its
+  own columns from the plan, so neighbours agree across their edge whichever generates first. Reaches are Bezier
+  curves through jittered cell nodes, bowed a little. Under standing water a stream only deepens the bed; open beds are
+  gravel, sand on sand, clay in patches. Water is never left against open air, a cave or lava off the plan: those are
+  sealed with the local ground, a low levee down to the ground under it. Where a stream steps down, the upper water is
+  set to flow, so the step falls. Frozen biomes freeze it. A column holding anything built is left alone.
+- **Currents** (`Currents`). In a stream, items, mobs, an empty boat and a swimming player are carried downstream at
+  `current`; a river runs the way its land drains. Fish and squid hold; lakes are still. A boat someone steers is not
+  pushed yet: its movement is the rider's own game's (#1581).
+- **Springs stay off.** Vanilla's water and lava springs are no-ops (`data/minecraft/worldgen/configured_feature/
+  spring_*.json`, moved from Streams Reflowing's data pack): fluids stay finite.
+- **Looking at it.** `/exile_wilderness drainage` gives the counts; `here` the cell you stand on (catchment, water,
+  how far to the sea); `nearest lake|stream|tunnel|sealed` the closest such place to go and see. The log reports how
+  long the reading took and how far the smooth surface strays from the full terrain.
+- **Not yet.** Streams and lakes have no names (the named rivers are still river biomes) and no river biome of their
+  own for fish and spawns (#485, #1582); our microbiome pools (kettle ponds, spring heads, warm springs, crater lakes)
+  are placed by chance and stand apart from the plan (#1580); not yet booted (#1579).
 
 ## Ores: one table, keyed to the acts
 
@@ -473,6 +517,10 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   wall never seen, since players wrap first. A border set with `/worldborder` is left alone, save the land-sized one
   an earlier build set, which the sea outgrows. The overworld has no disc (`DiscBorder` is for the other dimensions,
   below).
+- **The layered globe** (planned, `docs/globe.md`): the Undergarden, the Nether and a new 1:16 Core nest under the
+  overworld as mantle, outer core and inner core. The Foundry's Descent (north pole) and the Rising (due south on the
+  rim) are the only ways between the overworld and the underground, and digging through the Core's floor comes out
+  on the far side.
 - **Every dimension's border is scaled** (Ian, 2026-12-01: "Appropriately scale the other dimensions";
   `DimensionBorders`, data in `data/exile_wilderness/rings/dimensions.json`). Vanilla copies the overworld's border to
   every dimension unscaled; Exile Wilderness listens after that copy and sets each dimension to the overworld's land
@@ -784,6 +832,52 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Merging maps of the same square at a cartography table.
 
 **Not yet** (#485): tuning on the tour, and siting generated villages by fords (#131).
+
+## World updates: new worldgen in old land
+
+The group's server pregenerates the disc's heart (Exile Core `SpawnPregen`), so every chunk there exists before a
+release adds an ore, a plant, a structure or a biome. A **world update** carries that release's worldgen into land
+generated before it (#1563; rules in `libs/exile-rules` `world/WorldUpdateLedger`, Minecraft side in Exile Core
+`world/update/`).
+
+- Every chunk is stamped with the newest update's epoch when it starts generating, and marked **settled** once it
+  ticks (a player had it in view, or a ticket kept it loaded) or something builds in it with no player near (town
+  roads call `WorldUpdates.settle`; anything else that builds remotely must too).
+- A chunk stamped older than its dimension's newest update is stale. A stale chunk that was never settled and never
+  inhabited is dropped as it is read, with the creatures saved with it, and **generates afresh**: new biomes,
+  structures and features all arrive. Chunky and structure checks see it as missing too, so the next server start
+  reruns the pregen and regenerates that land ahead of players. Players never see land they once saw change.
+- Any other stale chunk keeps its blocks and has the update's **placed features replayed** into it as it loads (a few
+  chunks a tick, once its neighbours are loaded), only in biomes whose biome modifiers carry the feature.
+- Chunks generated before stamping existed (worlds made before #1563) only ever get replays, never regeneration,
+  because their use was never recorded.
+
+What an update cannot do in settled land: add structures or biomes, or change terrain (those arrive in unused and new
+land only, so a new structure can be cut off where unused land meets used land), or remove anything already placed.
+A light-giving ore replayed into stone keeps the old block light until the chunk relights. Chunky's pregen holds
+chunks at plain full status, which doesn't tick, so pregenerated land stays unused; never set Chunky's
+`chunky.tickingLoadDuration` property, or every pregenerated chunk ticks once and counts as used.
+
+**Writing one.** When a release changes worldgen, add a file under `data/<namespace>/exile/world_updates/`, epoch one
+higher than the newest (Exile Core's are in `mods/exile-core/src/main/resources/data/exile_core/exile/world_updates/`):
+
+```json
+{
+  "epoch": 1,
+  "note": "Tin ore joins the Act 1 table (#1234)",
+  "dimensions": ["minecraft:overworld"],
+  "replay": [
+    "exile_ores:tin",
+    { "feature": "exile_core:geothermal_vent_deep_dark", "max_inhabited_ticks": 6000 }
+  ]
+}
+```
+
+`dimensions` defaults to the Overworld. `replay` lists the new placed features (the ones the release's biome
+modifiers add); leave it out if the update only needs unused land regenerated. Ores need no limit, since they only
+replace stone. A feature that could land in a base (a vent, a boulder, a tree) takes `max_inhabited_ticks`: it is
+replayed only where players spent at most that long (6,000 ticks is five minutes). Never renumber or delete a
+shipped update; epochs only grow. The ledger is read once as the server starts.
 
 ## How we look at it
 

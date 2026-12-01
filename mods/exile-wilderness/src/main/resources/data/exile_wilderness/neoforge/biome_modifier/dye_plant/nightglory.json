@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:dye_plant/nightglory",
+  "features": "exile_wilderness:dye_plant/nightglory",
+  "step": "vegetal_decoration"
+}

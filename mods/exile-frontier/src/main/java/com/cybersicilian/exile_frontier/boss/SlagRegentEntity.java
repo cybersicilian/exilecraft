@@ -40,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The Slag Regent, rung 5's Nether-side boss: the slag-forged overseer the old artificer order set over the
- * Nether forges they dug the Foundry to reach. Called with a Kindled Crucible at the Nether landing.
+ * Nether forges they dug the Foundry to reach. Called with a Kindled Crucible in the Nether under the Foundry.
  *
  * <p>Phase one: it walks you down slowly and hits very hard, and every few seconds it stamps out a slag wave.
  * The wave is warned for a second (a ring of flame at its feet, with two gaps in it), then a ring of magma rolls

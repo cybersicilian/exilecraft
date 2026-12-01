@@ -1,0 +1,6 @@
+{
+  "epoch": 1,
+  "note": "The globe's layers open (docs/globe.md, #1574): the Undergarden's floor and the Nether's roof and floor turn from bedrock to seams.",
+  "dimensions": ["undergarden:undergarden", "minecraft:the_nether"],
+  "replay": ["exile_wilderness:layer_seams"]
+}

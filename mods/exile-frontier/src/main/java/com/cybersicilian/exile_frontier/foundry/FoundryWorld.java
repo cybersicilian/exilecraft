@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.world.DropFreeBuild;
 import java.util.Comparator;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -26,17 +27,18 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Builds the Sunken Foundry the first time a world starts, makes its Wake Hall the world spawn, and seats its
- * two captives; then builds the Nether landing below it once its chunks have generated in the background.
- * On a dedicated server the Foundry waits for its own chunks the same way, so neither build runs into the
- * watchdog (#833).
+ * two captives; then builds the landing in the layer below ({@link Below}) once its chunks have generated in the
+ * background. A world whose landing is in another layer (the Nether, before #1573) gets a new one the same way, so
+ * its Descent is re-pointed on start. On a dedicated server the Foundry waits for its own chunks the same way, so
+ * neither build runs into the watchdog (#833).
  */
 public final class FoundryWorld {
     private FoundryWorld() {
     }
 
-    /** Holds the Nether landing's chunks loaded while they generate in the background; dropped once it's built. */
+    /** Holds the landing's chunks loaded while they generate in the background; dropped once it's built. */
     private static final TicketType<ChunkPos> LANDING_TICKET =
-            TicketType.create("exile_frontier_nether_landing", Comparator.comparingLong(ChunkPos::toLong));
+            TicketType.create("exile_frontier_landing", Comparator.comparingLong(ChunkPos::toLong));
     private static final int LANDING_HALF = 4;
     /** Holds the Foundry's chunks loaded while they generate in the background, on a dedicated server's first start. */
     private static final TicketType<ChunkPos> FOUNDRY_TICKET =
@@ -46,9 +48,11 @@ public final class FoundryWorld {
     private static final ChunkPos CENTRE = new ChunkPos(0, 0);
     /** True while the Foundry's ticket is held and it waits to be built; main thread only. */
     private static boolean pendingFoundry;
-    /** The landing's centre chunk while its ticket is held; main thread only. */
+    /** The landing's centre chunk while its ticket is held, and the layer it's held in; main thread only. */
     @Nullable
     private static ChunkPos pendingLanding;
+    @Nullable
+    private static ResourceKey<Level> pendingLayer;
 
     @SubscribeEvent
     public static void serverStarted(ServerStartedEvent event) {
@@ -67,7 +71,7 @@ public final class FoundryWorld {
             }
         }
         WakeDevices.retrofit(server, town); // a hall built before the Specimen Glass and the Reckoning Board
-        prepareNetherLanding(server, town);
+        prepareLanding(server, town);
     }
 
     private static void buildPendingFoundry(MinecraftServer server) {
@@ -123,19 +127,20 @@ public final class FoundryWorld {
     }
 
     /**
-     * Builds the Nether landing ahead of the first trip down without stalling the server (#424). Asking for the
-     * chunks on the main thread, even through {@code getChunkFuture}, blocks until they're generated, and the pack's
-     * Nether takes longer than the watchdog allows. So a region ticket loads them in the background while the server
+     * Builds the landing ahead of the first trip down without stalling the server (#424). Asking for the chunks on
+     * the main thread, even through {@code getChunkFuture}, blocks until they're generated, and the pack's lower
+     * layers take longer than the watchdog allows. So a region ticket loads them in the background while the server
      * ticks, and {@link #serverTick} builds the landing once all of them are loaded. If someone reaches the Descent
-     * first, DescentGateBlock still builds it on the spot.
+     * first, DescentGateBlock still builds it on the spot. A landing recorded in another layer counts as none.
      */
-    private static void prepareNetherLanding(MinecraftServer server, FoundryData town) {
-        ServerLevel nether = server.getLevel(Level.NETHER);
-        if (nether == null || town.netherLanding() != null) {
+    private static void prepareLanding(MinecraftServer server, FoundryData town) {
+        ServerLevel below = Below.level(server);
+        if (below == null || town.landingIn(below.dimension()) != null) {
             return;
         }
-        pendingLanding = new ChunkPos(DescentGateBlock.LANDING);
-        nether.getChunkSource().addRegionTicket(LANDING_TICKET, pendingLanding, 1, pendingLanding);
+        pendingLanding = new ChunkPos(Below.LANDING);
+        pendingLayer = below.dimension();
+        below.getChunkSource().addRegionTicket(LANDING_TICKET, pendingLanding, 1, pendingLanding);
     }
 
     @SubscribeEvent
@@ -145,31 +150,35 @@ public final class FoundryWorld {
             buildPendingFoundry(server);
         }
         ChunkPos centre = pendingLanding;
-        if (centre == null) {
+        ResourceKey<Level> layer = pendingLayer;
+        if (centre == null || layer == null) {
             return;
         }
-        ServerLevel nether = server.getLevel(Level.NETHER);
-        if (nether == null) {
+        ServerLevel below = server.getLevel(layer);
+        if (below == null) {
             pendingLanding = null;
+            pendingLayer = null;
             return;
         }
-        BlockPos at = DescentGateBlock.LANDING;
-        if (!allLoaded(nether, (at.getX() - LANDING_HALF) >> 4, (at.getX() + LANDING_HALF) >> 4,
+        BlockPos at = Below.LANDING;
+        if (!allLoaded(below, (at.getX() - LANDING_HALF) >> 4, (at.getX() + LANDING_HALF) >> 4,
                 (at.getZ() - LANDING_HALF) >> 4, (at.getZ() + LANDING_HALF) >> 4)) {
             return;
         }
         FoundryData town = FoundryData.get(server);
-        if (town.netherLanding() == null) {
-            town.recordNetherLanding(FoundryBuilder.buildNetherLanding(nether, at));
-            ExileFrontier.LOG.info("Built the Nether landing at {}", at);
+        if (town.landingIn(layer) == null) {
+            town.recordLanding(layer, FoundryBuilder.buildLanding(below, at));
+            ExileFrontier.LOG.info("Built the Descent's landing at {} in {}", at, layer.location());
         }
-        nether.getChunkSource().removeRegionTicket(LANDING_TICKET, centre, 1, centre);
+        below.getChunkSource().removeRegionTicket(LANDING_TICKET, centre, 1, centre);
         pendingLanding = null;
+        pendingLayer = null;
     }
 
     @SubscribeEvent
     public static void serverStopped(ServerStoppedEvent event) {
         pendingLanding = null;
+        pendingLayer = null;
         pendingFoundry = false;
     }
 

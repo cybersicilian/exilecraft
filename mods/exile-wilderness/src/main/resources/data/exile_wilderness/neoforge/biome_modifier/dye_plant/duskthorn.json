@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:dye_plant/duskthorn",
+  "features": "exile_wilderness:dye_plant/duskthorn",
+  "step": "vegetal_decoration"
+}

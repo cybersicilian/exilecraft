@@ -1,0 +1,230 @@
+package com.cybersicilian.exile_wilderness.geo.drainage;
+
+import com.cybersicilian.exile_wilderness.geo.Seeded;
+
+/**
+ * The plan drawn at block scale. Each wet cell has a node near its centre (jittered from the seed); a stream runs from
+ * the midpoint shared with each wet cell flowing into it to the midpoint shared with the cell it flows to, bent
+ * through its own node (a quadratic Bezier, so reaches join smoothly at the midpoints) and bowed a little off the
+ * chord. A headwater starts at its own node; a mouth runs on to the node of the sea cell it reaches. The water top
+ * falls from the cell's level to the next cell's along the way, and the width grows with the catchment.
+ *
+ * <p>Every column's answer depends only on the plan and the seed, never on which chunk asks first, so neighbouring
+ * chunks carve the same stream across their shared edge. Pure: no Minecraft types.
+ */
+public final class Channel {
+    private static final int[] DI = {1, -1, 0, 0, 1, 1, -1, -1};
+    private static final int[] DJ = {0, 0, 1, -1, 1, -1, 1, -1};
+
+    private final DrainagePlan plan;
+    private final DrainageGrid grid;
+    private final DrainageConfig config;
+    private final long seed;
+
+    /** What the plan asks of each column of a box: its water top and depth if a stream runs there, its lake's top. */
+    public static final class Columns {
+        public final int x0;
+        public final int z0;
+        public final int w;
+        public final int h;
+        public final int[] level;
+        public final byte[] depth;
+        public final int[] lake;
+
+        public Columns(int x0, int z0, int w, int h) {
+            this.x0 = x0;
+            this.z0 = z0;
+            this.w = w;
+            this.h = h;
+            level = new int[w * h];
+            depth = new byte[w * h];
+            lake = new int[w * h];
+            java.util.Arrays.fill(level, DrainagePlan.DRY);
+            java.util.Arrays.fill(lake, DrainagePlan.DRY);
+        }
+
+        public int index(int x, int z) {
+            int dx = x - x0;
+            int dz = z - z0;
+            return dx < 0 || dz < 0 || dx >= w || dz >= h ? -1 : dz * w + dx;
+        }
+
+        public boolean any() {
+            for (int k = 0; k < level.length; k++) {
+                if (level[k] != DrainagePlan.DRY || lake[k] != DrainagePlan.DRY) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    public Channel(DrainagePlan plan, long seed) {
+        this.plan = plan;
+        this.grid = plan.grid();
+        this.config = plan.config();
+        this.seed = seed;
+    }
+
+    public DrainagePlan plan() {
+        return plan;
+    }
+
+    /** The cell holding a column, or -1 off the grid. */
+    public int cellAt(int x, int z) {
+        int i = grid.cellOf(x);
+        int j = grid.cellOf(z);
+        return grid.inside(i, j) ? grid.index(i, j) : -1;
+    }
+
+    /** A cell's node: its centre, wandered by the jitter. */
+    public double[] node(int cell) {
+        int i = grid.col(cell);
+        int j = grid.row(cell);
+        double spread = config.jitter() * grid.cell();
+        return new double[] {
+                grid.centre(i) + (Seeded.unit(Seeded.hash(seed, i, j, 0xD1)) * 2 - 1) * spread,
+                grid.centre(j) + (Seeded.unit(Seeded.hash(seed, i, j, 0xD2)) * 2 - 1) * spread};
+    }
+
+    /** Which way a wet cell's water runs, as a unit {x, z}; {0, 0} for a lake or dry ground. */
+    public double[] flow(int cell) {
+        if (cell < 0 || !plan.wet(cell) || plan.lake(cell) != DrainagePlan.DRY && plan.level(cell) >= plan.lake(cell)) {
+            return new double[2];
+        }
+        return toward(cell, plan.parent(cell));
+    }
+
+    /** The unit direction from a cell's node to its parent's, {0, 0} at sea. */
+    public double[] toward(int cell, int parent) {
+        if (parent < 0) {
+            return new double[2];
+        }
+        double[] a = node(cell);
+        double[] b = node(parent);
+        double dx = b[0] - a[0];
+        double dz = b[1] - a[1];
+        double len = Math.sqrt(dx * dx + dz * dz);
+        return len < 1e-9 ? new double[2] : new double[] {dx / len, dz / len};
+    }
+
+    /** Fills a box's columns with the plan's streams and lakes. */
+    public Columns paint(int x0, int z0, int w, int h) {
+        Columns out = new Columns(x0, z0, w, h);
+        double reach = grid.cell() * (1.5 + config.jitter() + config.bow()) + config.maxHalf() + 2;
+        int i0 = grid.cellOf((int) Math.floor(x0 - reach));
+        int i1 = grid.cellOf((int) Math.ceil(x0 + w + reach));
+        int j0 = grid.cellOf((int) Math.floor(z0 - reach));
+        int j1 = grid.cellOf((int) Math.ceil(z0 + h + reach));
+        for (int j = Math.max(0, j0); j <= Math.min(grid.size() - 1, j1); j++) {
+            for (int i = Math.max(0, i0); i <= Math.min(grid.size() - 1, i1); i++) {
+                int c = grid.index(i, j);
+                if (plan.lake(c) != DrainagePlan.DRY) {
+                    paintLake(c, out);
+                }
+                if (plan.wet(c)) {
+                    paintReaches(c, out);
+                }
+            }
+        }
+        return out;
+    }
+
+    private void paintLake(int c, Columns out) {
+        int sx = grid.origin() + grid.col(c) * grid.cell();
+        int sz = grid.origin() + grid.row(c) * grid.cell();
+        int top = plan.lake(c);
+        for (int z = Math.max(sz, out.z0); z < Math.min(sz + grid.cell(), out.z0 + out.h); z++) {
+            for (int x = Math.max(sx, out.x0); x < Math.min(sx + grid.cell(), out.x0 + out.w); x++) {
+                int k = out.index(x, z);
+                out.lake[k] = Math.min(out.lake[k], top);
+            }
+        }
+    }
+
+    private void paintReaches(int c, Columns out) {
+        int p = plan.parent(c);
+        boolean mouth = p < 0 || plan.sea(p);
+        double[] here = node(c);
+        double[] next = p < 0 ? here : node(p);
+        double[] end = mouth ? next : mid(here, next);
+        int fromLevel = plan.level(c);
+        int toLevel = mouth ? grid.seaLevel() - 1 : plan.level(p);
+        double halfHere = config.halfWidth(plan.catchment(c));
+        int i = grid.col(c);
+        int j = grid.row(c);
+        boolean fed = false;
+        for (int d = 0; d < DI.length; d++) {
+            int ui = i + DI[d];
+            int uj = j + DJ[d];
+            if (!grid.inside(ui, uj)) {
+                continue;
+            }
+            int u = grid.index(ui, uj);
+            if (plan.parent(u) == c && plan.wet(u)) {
+                fed = true;
+                double half = config.halfWidth(plan.catchment(u));
+                reach(mid(node(u), here), here, end, fromLevel, toLevel, half, halfHere, Seeded.hash(seed, i, j, 0xB0 + d), out);
+            }
+        }
+        if (!fed) {
+            reach(here, here, end, fromLevel, toLevel, halfHere, halfHere, Seeded.hash(seed, i, j, 0xBF), out);
+        }
+    }
+
+    private static double[] mid(double[] a, double[] b) {
+        return new double[] {(a[0] + b[0]) / 2, (a[1] + b[1]) / 2};
+    }
+
+    /** One reach: a Bezier from a through control c to b, sampled every half block onto the columns it covers. */
+    private void reach(double[] a, double[] c, double[] b, int fromLevel, int toLevel, double fromHalf, double toHalf,
+                       long hash, Columns out) {
+        double len = Math.hypot(c[0] - a[0], c[1] - a[1]) + Math.hypot(b[0] - c[0], b[1] - c[1]);
+        int steps = Math.max(2, (int) Math.ceil(len / 0.5));
+        double bow = (Seeded.unit(hash) * 2 - 1) * config.bow() * grid.cell();
+        int drop = fromLevel - toLevel;
+        for (int s = 0; s <= steps; s++) {
+            double t = (double) s / steps;
+            double u = 1 - t;
+            double px = u * u * a[0] + 2 * u * t * c[0] + t * t * b[0];
+            double pz = u * u * a[1] + 2 * u * t * c[1] + t * t * b[1];
+            double tx = 2 * u * (c[0] - a[0]) + 2 * t * (b[0] - c[0]);
+            double tz = 2 * u * (c[1] - a[1]) + 2 * t * (b[1] - c[1]);
+            double tl = Math.hypot(tx, tz);
+            if (tl > 1e-9) {
+                double off = bow * Math.sin(Math.PI * t);
+                px += -tz / tl * off;
+                pz += tx / tl * off;
+            }
+            int lvl = fromLevel - (int) Math.floor(drop * t);
+            double half = fromHalf + (toHalf - fromHalf) * t;
+            stamp(px, pz, half, lvl, (byte) DrainageConfig.depth(half), out);
+        }
+    }
+
+    private static void stamp(double px, double pz, double half, int lvl, byte depth, Columns out) {
+        double r2 = Math.max(half * half, 0.3);
+        int r = (int) Math.ceil(Math.max(half, 0.6));
+        int cx = (int) Math.floor(px);
+        int cz = (int) Math.floor(pz);
+        for (int dz = -r; dz <= r; dz++) {
+            for (int dx = -r; dx <= r; dx++) {
+                double ex = cx + dx + 0.5 - px;
+                double ez = cz + dz + 0.5 - pz;
+                if (ex * ex + ez * ez > r2) {
+                    continue;
+                }
+                int k = out.index(cx + dx, cz + dz);
+                if (k < 0) {
+                    continue;
+                }
+                if (lvl < out.level[k]) {
+                    out.level[k] = lvl;
+                }
+                if (depth > out.depth[k]) {
+                    out.depth[k] = depth;
+                }
+            }
+        }
+    }
+}

@@ -11,14 +11,17 @@ import net.neoforged.fml.ModList;
 
 /**
  * The inventory screens in EMI (#401): EMI's side panels keep clear of what stands outside each panel (the accessory
- * column; with a backpack worn, the body band, the rail and Sophisticated's upgrade column and tabs too,
+ * column, the vanity strip; with a backpack worn, the body band, the rail and Sophisticated's upgrade column and tabs too,
  * {@link PackEmi}), and EMI's "+" fills your own grid within its ring ({@link OwnGridHandler}).
  */
 final class InventoryEmi {
     private InventoryEmi() {}
 
     static void register(EmiRegistry r) {
-        r.addExclusionArea(ExileInventoryScreen.class, (screen, out) -> add(screen.column(), out));
+        r.addExclusionArea(ExileInventoryScreen.class, (screen, out) -> {
+            add(screen.column(), out);
+            add(screen.strip(), out);
+        });
         // your rows, the hotbar and the worn pack's rows: everything between the offhand and the accessories
         r.addRecipeHandler(ExileInventory.MENU.get(), new OwnGridHandler<ExileInventoryMenu>(
                 m -> m.slots.subList(ExileInventoryMenu.OWN, Math.min(m.slots.size(), ExileInventoryMenu.ACCESSORIES))));

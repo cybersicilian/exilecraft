@@ -105,8 +105,10 @@ public final class Prefabs {
                     : new ModifiableItem(new Item.Properties().stacksTo(1), definition)));
         }
         for (Set set : SETS) {
+            // No slot types: each piece below makes its own definition, and create(id, sound) alone would also make
+            // <set>_<slot> definitions, a duplicate of a full set's pieces that stops Tinkers loading.
             ModifiableArmorMaterial material = ModifiableArmorMaterial.create(set.id(),
-                    SoundEvents.ARMOR_EQUIP_IRON.value());
+                    SoundEvents.ARMOR_EQUIP_IRON.value(), new ArmorItem.Type[0]);
             for (Piece piece : set.pieces()) {
                 // The material already made <set>_<slot> definitions; a piece of that name uses its slot's, and
                 // making it again throws "Duplicate tool definition".

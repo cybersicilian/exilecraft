@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:dye_plant/rimebloom",
+  "features": "exile_wilderness:dye_plant/rimebloom",
+  "step": "vegetal_decoration"
+}

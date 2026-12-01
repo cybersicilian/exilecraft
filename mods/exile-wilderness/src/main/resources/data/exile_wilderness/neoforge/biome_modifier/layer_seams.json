@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_layer_seams",
+  "features": "exile_wilderness:layer_seams",
+  "step": "top_layer_modification"
+}

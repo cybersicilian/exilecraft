@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.town.RoutePlanner;
 import com.cybersicilian.exile_commons.town.Transport;
+import com.cybersicilian.exile_core.world.update.WorldUpdates;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -139,6 +140,7 @@ public final class RoadWorks {
             for (int w = -1; w <= 1; w++) {
                 int px = alongX ? x : x + w, pz = alongX ? z + w : z;
                 BlockPos ground = new BlockPos(px, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, px, pz) - 1, pz);
+                WorldUpdates.settle(level.getChunkAt(ground)); // built on, so a world update never regenerates it (#1563)
                 BlockState top = level.getBlockState(ground);
                 if (top.is(Blocks.WATER)) {
                     level.setBlock(ground, DECK, Block.UPDATE_ALL); // a bridge at the water's surface

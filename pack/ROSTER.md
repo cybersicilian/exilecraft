@@ -126,7 +126,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT | Default preset (#40) |
-| Streams Reflowing | `streams-reflowing` | 2.17.5 | ARR | Ian, 2026-11-29: streams that run downhill to rivers, lakes at their own heights, rivers with a current to the sea. Plain water, so fluids stay finite (`forceBakedFluid` off); its data pack makes vanilla's water and lava springs no-ops. Ships as a packwiz download. Worldgen time and the finite check #895 |
 | Lithostitched | `lithostitched` | 1.8.1-neoforge-21.1 | MIT |  |
 | Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures and recipe changes off (`pack/config/terralith.json`, #40) |
 | TerraBlender | `terrablender` | 4.1.0.8 (beta) | LGPL-3.0-only |  |
@@ -602,6 +601,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Goety: Awaken (asked for 2026-12-01): Forge 1.20.1 only, needs Goety 2.5.x. Cut, no port (Ian: "ditch Goety: Awaken"; #1461 closed).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).
 - Removed 2026-11-29 (late-tech hook 11, #120): Creating Space. Design call 1 gives space to Cosmonautics (crewed rockets, orbit, the Moon) and CelesTech (the space tier's tech); its content was already cut, so the jar left the pack.
+- Removed 2026-12-01 (Ian: "all bodies of water ultimately connect and flow out into the boundary sea"; "rework streams reflowing into this system"): Streams Reflowing. Exile Wilderness's drainage plan does its jobs from one plan of the whole disc: streams by catchment, lakes at their own heights, every outlet to the Boundary Seas (underground where the way out climbs), and currents. Written from its public description, not its code (the jar is closed: ARR and obfuscated). Its spring no-ops moved to Exile Wilderness; its ledger rows stay as cuts (docs/worldgen.md, Water).
 - Removed 2026-11-30 (Ian: "Universally, I don't like the ore system in the vision of the mod I have"): Resource Nodes, our fork in `mods/resource-nodes` (depleting ore nodes, NodeStrain, the Act 7 node pressurizer, #1142). Satiscraftory stays: its miners read the real ore under them and rich deposits with surface tells form from the Frontier ring out (`datapacks/exile-ores` `deposit_*`, #1271). Its ledger rows stay as cuts.
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
 - Removed 2026-11-29 (Ian): Create: Ornithopter Glider. Paragliders is the one glider (rule 1: both rode updrafts and couldn't climb). Its ledger rows stay as cuts with `replaced_by` `paraglider:paraglider`; its recipe stubs are written by `tools/progression/generators/vehicles/gen_dp.py`.

@@ -1,0 +1,7 @@
+{
+  "values": [
+    "#minecraft:is_nether",
+    { "id": "#undergarden:is_undergarden", "required": false },
+    "exile_wilderness:core"
+  ]
+}

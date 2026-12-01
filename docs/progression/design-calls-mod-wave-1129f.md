@@ -16,7 +16,8 @@ that names it.
    angles for control surfaces. The control desk and stand take modules (lever, button, keypad, pedal, joystick,
    wheel, yoke, throttle quadrant) whose outputs ride Create's redstone links. Copper and dyed modules are looks. Its
    recipes are Engineering 22 at the engineering bench, as Aeronautics' are.
-2. **Streams Reflowing: keep, world generation.** Streams follow the land downhill into rivers and the sea, lakes
+2. **Streams Reflowing: keep, world generation.** *Superseded 2026-12-01: cut; Exile Wilderness's drainage plan does
+   its jobs (#1578, DESIGN-CALLS "Water drains to the Boundary Seas").* Streams follow the land downhill into rivers and the sea, lakes
    sit at their own heights, and rivers get a current to the ocean that carries boats. Named rivers and spring heads
    (#485) can key off the streams.
    - **Finite fluids hold.** Streams are plain water (`forceBakedFluid` off), and source conversion is off

@@ -6,7 +6,7 @@
     },
     {
       "type": "neoforge:item_exists",
-      "item": "exile_wilderness:cinderbloom"
+      "item": "exile_wilderness:ashpetal"
     }
   ],
   "type": "minecraft:crafting_shapeless",
@@ -14,7 +14,7 @@
   "group": "exile_core:wearable_dye",
   "ingredients": [
     {
-      "item": "exile_wilderness:cinderbloom"
+      "item": "exile_wilderness:ashpetal"
     },
     {
       "item": "minecraft:glass_bottle"
