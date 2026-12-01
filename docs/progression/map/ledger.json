@@ -18170,6 +18170,7 @@
 ["nature","exile_wilderness:coppice_stool","Coppice Stool","block",0,"Hazel Coppice (worldgen); an axe keeps it","keep","","","",""],
 ["nature","exile_wilderness:withy","Withy","item",0,"Coppice stools","keep","","","",""],
 ["nature","exile_wilderness:wattle_fence*","Wattle fence and gate","block",0,"Withies and sticks","hook","construction","1","exile:workbench",""],
+["nature","exile_wilderness:log_strap","Log Strap","block",0,"Two cordage (#exile_core:cordage), by hand","keep","","","",""],
 ["nature","mechanic:lunar_events","Lunar events (blood, blue, harvest and super moons)","mechanic",0,"Overworld nights at random (blood moon 1 in 10, at least 4 nights apart)","keep","","","",""],
 ["nature","mechanic:blue_moon_chest_loot","Blue moon luck rolls in vanilla chests","mechanic",0,"Its luck pools in 16 vanilla chest tables","loot","","","",""],
 ["nature","mechanic:exile_core:rockhounding","Rockhounding","mechanic",0,"Breaking stone or ore by hand with a pick, by depth band and biome","keep","mining","1","",""],
